@@ -2,123 +2,79 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16B0A606A31C
-	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 11:11:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E18E5606A31C
+	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 11:11:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jaguarmicro.com header.i=@jaguarmicro.com header.a=rsa-sha256 header.s=selector2 header.b=KF3ujUCm
+	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=LIUty6w7
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id C1EDF40288;
-	Mon, 30 Nov 2026 12:11:29 +0100 (CET)
-Received: from TYPPR03CU001.outbound.protection.outlook.com
- (mail-japaneastazon11022074.outbound.protection.outlook.com [52.101.126.74])
- by mails.dpdk.org (Postfix) with ESMTPS id 9598840279;
- Mon, 30 Nov 2026 12:11:28 +0100 (CET)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=RqoScLEiYqUoNKQ66yBv9KgIHMLNfv+gHmwjGll6L1XfMpEY0UXuNOLWbq28eDGX4AJyO1QAGPpKUEd9/N/2mCCqTAZOgw1fIfMNclKaul9+jblo68E7lgagsUA1gh2O16DqUhMCx4AriHK125qS9NJdlKXtHSljC2isZ0fUo51fn0NmtLvxum6Ez4LOCzSR/dNZCqgSzjH8tus4+1QuyO41FkgGmPY6I7LbtK9eDg7gh60rcj4vuZO/5gtTZt8a3rSyjgIhnKB8G9zSlENWLpeh+T3pE0yLJTA8wDahGchZfhtMf07nitXfc3It8VcY7Pd/9u8bgRJ90ELFGj2rJA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6zI6S0dWONbbShrVT2N4qJM+sO0HN4elhfa5dz1yeps=;
- b=n62jRuTIQ6yHDn0RMN7Pyjmw/wC1pQVKO6Q/0Mgq7BAz4H+3vDjmRgUQfqVfsRSuE4EgPvnVXZyibC74xsgMdM4S5AFnrmwgDtlRrE3Sz1HoRSLRcc2cgVRBKYHXSJxwGKfQ/gtP9Ga3ikDg4xGJctZcowoFjNFFsHH7+3UJrWBklfpGbqSVQcOqAw4ePfcwptL1yUZjxAQH2wvtg6T0qfrKOsNflc9GDXk44C3F7RI6DhZQHebq1lE2L4bMmo63nIdJogIq4198PQ+dCiAJUOD/zpyJA+981y1yNADXHHhBs+4kTL8OVfsrHuL8I8y8ZDqCsOCrOOIyZyCnGWFBRw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=jaguarmicro.com; dmarc=pass action=none
- header.from=jaguarmicro.com; dkim=pass header.d=jaguarmicro.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaguarmicro.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6zI6S0dWONbbShrVT2N4qJM+sO0HN4elhfa5dz1yeps=;
- b=KF3ujUCm3nnOUWbn6qcn5XoBeCE2z2BtUOJSnFfLaKxS/p9CZ/TOOohk+m86m2Dmw+zjmOV2lf+9lDCS0FfAjYM4nl2x4qpwnRC84iUtEM77sGhBLtSAYhwE81vnLLLEm6T9NIRwdkXt3D4cAGLAOQjyR/tgqEMq2Jr6ZGiuqrhW5O1b4qUsNJK2Hf8pMzdy/KhsiQsrmt/L6WrSbMmVRKXOwsKjM7jZrXsJEmpuTkg1KDVQ8vpK370LhWommoixDg6LUmjDVZIe64f82oY27AZ3//HhawlwY9HRbD0Q+ZXYRa+hRKM6Ns/xAQ/snBOS4E1GVODfdxUs35aMbofYHg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=jaguarmicro.com;
-Received: from KL1PR0601MB5567.apcprd06.prod.outlook.com
- (2603:1096:820:c5::14) by SE3PR06MB8641.apcprd06.prod.outlook.com with HTTP
- via P2P; Mon, 30 Nov 2026 11:11:23 +0000
-Received: from KL1PR0601MB5567.apcprd06.prod.outlook.com
- ([fe80::5d45:e82a:e0bd:49f5]) by KL1PR0601MB5567.apcprd06.prod.outlook.com
- ([fe80::5d45:e82a:e0bd:49f5%6]) with mapi id 15.21.0688.008; Mon, 30 Nov 2026
- 11:11:23 +0000
-From: Sunyang Wu <sunyang.wu@jaguarmicro.com>
-To: dev@dpdk.org
-Cc: anatoly.burakov@intel.com, david.marchand@redhat.com,
- bruce.richardson@intel.com, thomas@monjalon.net, stable@dpdk.org
-Subject: [PATCH v3] eal/linux: ignore ENOENT when unlinking hugepages
-Date: Mon, 30 Nov 2026 19:11:02 +0800
-Message-Id: <20261130191102.39432-1-sunyang.wu@jaguarmicro.com>
-In-Reply-To: <20261129171247.50172-1-sunyang.wu@jaguarmicro.com>
-References: <20261129171247.50172-1-sunyang.wu@jaguarmicro.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: TY6PR01CA0017.jpnprd01.prod.outlook.com
- (2603:1096:405:3bb::10) To KL1PR0601MB5567.apcprd06.prod.outlook.com
- (2603:1096:820:c5::14)
+	by mails.dpdk.org (Postfix) with ESMTP id D397940288;
+	Mon, 30 Nov 2026 12:11:56 +0100 (CET)
+Received: from mx0b-0016f401.pphosted.com (mx0a-0016f401.pphosted.com
+ [67.231.148.174])
+ by mails.dpdk.org (Postfix) with ESMTPS id BBB3F40263
+ for <dev@dpdk.org>; Fri, 27 Nov 2026 10:53:59 +0100 (CET)
+Received: from pps.filterd (m0045849.ppops.net [127.0.0.1])
+ by mx0a-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6AR7Icsf677477 for <dev@dpdk.org>; Fri, 27 Nov 2026 01:53:58 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=pfpt0220; bh=P
+ vgx5vvdAX/Fi0LMYGgxi4egBnQDmhDvl5OwahxkRTI=; b=LIUty6w7HN/OEfzsr
+ pbpPjF6HWnjqg3GjuKY3jFY/vrRuxBDxlEhaCmoKKifYDOI2D2STyt49vIBgWQUw
+ 9Cy4/supdA22LvvGpYroqiDr3SWWHpFRfK61Ce7IqJiU4vKls3ABN4901ntTsui2
+ njKosIS3Iwmkey1zTFA5cjx2tG1mPrajHsyGP2HV9BuFP3V0yximhZvHLRq3S48Q
+ N4BveN8jszIVjS2hv/FX5OK21c5EpW7IjTQDowcw495RmMZffDLMtajYyZv87DaV
+ raVx5kElT6Tx8sYEJ0aW7YmCGlXqsc8Z8Khgn3lIVT1TexdkOEYA754TPsmlTvgP
+ R14xw==
+Received: from dc5-exch05.marvell.com ([199.233.59.128])
+ by mx0a-0016f401.pphosted.com (PPS) with ESMTPS id 4j6xhq9bwv-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
+ for <dev@dpdk.org>; Fri, 27 Nov 2026 01:53:57 -0800 (PST)
+Received: from DC5-EXCH05.marvell.com (10.69.176.209) by
+ DC5-EXCH05.marvell.com (10.69.176.209) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.17; Fri, 27 Nov 2026 01:53:57 -0800
+Received: from maili.marvell.com (10.69.176.80) by DC5-EXCH05.marvell.com
+ (10.69.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
+ Transport; Fri, 27 Nov 2026 01:53:57 -0800
+Received: from cavium-PowerEdge-T110-II.. (unknown [10.28.38.34])
+ by maili.marvell.com (Postfix) with ESMTP id 1D6163F7058;
+ Fri, 27 Nov 2026 01:53:55 -0800 (PST)
+From: Pratik Senapati <psenapati@marvell.com>
+To: <dev@dpdk.org>
+CC: <akhil.goyal@marvell.com>
+Subject: [PATCH v5 0/5] app/crypto-perf: extend PQC support
+Date: Fri, 27 Nov 2026 15:23:49 +0530
+Message-ID: <20261127095354.1676494-1-psenapati@marvell.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20260929122044.1344518-1-psenapati@marvell.com>
+References: <20260929122044.1344518-1-psenapati@marvell.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: KL1PR0601MB5567:EE_|SE3PR06MB8641:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 5d514403-6fc0-4e3b-80fd-dc9e96b34588
-request-id: 78b70f7b-f5ad-4da0-988b-08df4ed2aa76
-X-MS-Office365-Filtering-Correlation-Id: 78b70f7b-f5ad-4da0-988b-08df4ed2aa76
-X-MS-Exchange-AtpMessageProperties: SA
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|1800799024|23010399003|376014|52116014|38350700014|56012099006|10067099003|261026121527099003|261028144727099003|261022105027099003|261026140227099003|261022075727099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|18002099003|55112099003|22082099003;
-X-Microsoft-Antispam-Message-Info: G/kUCA+TVX5CsBgiKwc0mEATGu1ND10tbKtZvWh3oITK1uFWa+iBVLUNuFJpMJfiDOs1snv9hEYLjMTILy+shUyjQf345A69DS7lAJyIEv0Ygf0HDxwqOHrPXsnvW30mKX1tWSnmnNu8NfZ9DxaBYr5EfPKVnVtU7HVZtkxKuo4ixI0yaJxgAgt+V88WrLwMDu3uYtkmsjY1A1iYnQAZTHCoI34UoMm1mtAPsPDHZiR8k9yYK2mMxI9wMyFwkhR8DPexmjpx6NJB+e2xLTst49n3MQWyDjlXeKWun2GeYAf798tqoAOFeY2fykIVo/6CCwiMq34wALzagSVzH24vg9cBuvz1mKIHvNWKHT0eZRzjodJZD1EmUs4znbxGsK8u/nEbvCMML2QoXA+oZQT3w7mYVgnhSh+KRT/3vhI/oLLU5XJzbZVyO3+xUgd/9anpn8OA+P9QkehgqeuObZzW0a15fsg5o1DMftL0iXFZWnlVGPP+uhlwgfNTK65txTVSTYyKuQ1j6KOQnfZU//Uh7yeIfWU0IRe0+BKjActyseiDhHVCLMh5fLMIZPyJWUxxGaze+535zAnNQfU6aFcdQQV/PgT5+QtJZzFTw6kDHMEc36tpB2xaP3N9RmztGdZEaKsKL6cU4YnennKqeTyaY0IoCx/WKUDdxw1RXIx/VyXE9sGKCKiAYg13CYu5VXdqKT8ObEujWdMzklxrujM/0gksLkfGmP+I4jitjSvmzZk=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(52116014)(38350700014)(56012099006)(10067099003)(261026121527099003)(261028144727099003)(261022105027099003)(261026140227099003)(261022075727099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(18002099003)(55112099003)(22082099003);
- DIR:OUT; SFP:1102; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?eEt3WDRDbUJBS01uNW9PMlU3b0pzZXFXZXQwbE9KTmY1TmtFdWIxVHFTMHlw?=
- =?utf-8?B?dVVpSnJBaytSRUt2NlpCajNnQWc1T1lkNXdvSlRKRG5VUjdmQzVpdjNtN1NK?=
- =?utf-8?B?dkV4TkpoVmk1b3BWY2pLdTdsdE1GWjA2NGJkRzgxVUlIOGJZbFVHNkphdndZ?=
- =?utf-8?B?YkZSZjBwWDFIeWU2eTNZakZSOHFFay94SFFTdys5TmdPbnR6dis2QzdNSkFl?=
- =?utf-8?B?djEySDNCTWpMa0F1d0pVckxsTythY0VFM2RwUDFTNDU2dkxZcnQ5ajVLRG02?=
- =?utf-8?B?Q3N4VjdTWVNvQ2x6bU9vcmZhR1BTdGlaSWtaazdwUUw3dXJockxRbWxXam85?=
- =?utf-8?B?TVRRQkNMelVpRVJjc2lscWNqM0hiY05Jclo5N2YyK1EwcUpWcEZzUXZKQlAv?=
- =?utf-8?B?Vkp6cnRWbFYvU0Y2dFJ2YmNqOFR6eUM2cTg3Q3NyOVRhMjd0dnhPMlIxMTE2?=
- =?utf-8?B?a05tV0N6TDhkZTN1VDRNeS9xSndiNFZYajl2Ky92MnFJN3VWZ1piTXMzcGRY?=
- =?utf-8?B?S3h3M1BGdmFGNjlCVkk3d2owVmp2T1d3bnRlVE41OGs4S2Q4VnIyeGhIeTF3?=
- =?utf-8?B?R0EvYmYwSnQ0NmwxRjE0Mnlta0RTUFgrR0ZtTkd0RUpMWDRFaFBWNWM0UGQ5?=
- =?utf-8?B?TUV1bERMcUFDcDFmcmgxdndyMVpQSUZ2c1VTbUgrL3dsaFVXcFBUakVLWEhD?=
- =?utf-8?B?Nyt1OWI3QzZwTTg4bG1wZUNLRU5RYmJGc3JOVUI3VVIySE9QOGl0TTJKNGRs?=
- =?utf-8?B?bGRFSG9GODFRcjQ0NWUyTVhZZHFFVGwwS2xSOFBtY0RaaXNEaGxONjgwNDFw?=
- =?utf-8?B?aEFVdjJuU1NReWJmWVU0bVJBaXI3eVBqZEhuQm8rczljeTN3Z05laVJIUTlx?=
- =?utf-8?B?MGlIRjNMY21iVU1sVk16QmxRNHppWlcyQWV1R2N3YVVUV0JPd2w4SGExWXQz?=
- =?utf-8?B?NmxLbTdvdWIvRUkyTUFGbWp4VmRYUm1WdHZSbWxmYTdlN3FnNmF3U25mTm1r?=
- =?utf-8?B?bFRBOHN5eWNIS1k4VDBPUTRPYTJuSG1heTFyOFlLTzNKeHBhRllnTTh0cFVH?=
- =?utf-8?B?a2ticDV6NXU3dndLSyt6NFFKb0xwTW9GNCttc242Q29oZkdySzNvOGY2NTJj?=
- =?utf-8?B?ZnFVUFcvc25kNWw5UnVZZWpiVFJObXcxS1NZUGxqYit0dFJ3ZDc0TGpOOEdv?=
- =?utf-8?B?NWswVk1nK1dkSUxLNlY4WC9QMm9JVUVZSnZ6b3pITjdOZWlMMVJZNTFaaEpn?=
- =?utf-8?B?Vk5vWG5zREVwOVNKV3FDRlFYS1BHSzdGQVhha1VraWRrWUVHQ0Z0WlpWa1lH?=
- =?utf-8?B?WlJVbXR6OGdwbWoyODBrQmllT0pTaDkvdVpqa0hyMjZwbXd5QWJZc0lEMjFV?=
- =?utf-8?B?TldjQnlTL1FuMm9uWUxqd1kxb0VyMDhFYWFjRGptSzAyb214d2JPQ1FDbWg5?=
- =?utf-8?B?ckg5R1ZiekJjWVlKSkhjazNYV0d5ZURwOVgyQW92VVNqb1YwaTg1UVozWFJN?=
- =?utf-8?B?YmFsbzNOSG5FQzhEUytzczU4TzIxbTM2bjR0TURNejBQa2dlN1pXU2xORkd0?=
- =?utf-8?B?NjRNVlkxTGJiQy9aS3pjeUIvbk5rOG4wQW5JSUYreUx3aVIzSktTRDFMRiti?=
- =?utf-8?B?N21VNnVUNHFCTmVjRXpxZ1czUlVtcjgrSncrQ0pJUVBqU3lVQUhmNEhHYWhq?=
- =?utf-8?B?aWFsK3NLbHdTcnl2TzJIQmhFNU80dExVTlE2TDVPeHJsUXQ5UXA2aVVPTjM5?=
- =?utf-8?B?UU9pL1RvcTFNTHRFNHlucmlFZDRnRXV4M1ZDRXV3WEhsWkVLQ1ZPM01UVHlE?=
- =?utf-8?B?dktScnR2KzVhSFY0TkpVTUZOZUI3T3I4SjJCSVQzaE16OHgzTHhzcUdvNVBR?=
- =?utf-8?B?Yk9qbjdjdml5TjVFdXFBOXQ0OVNDdVpIa2M5RUE3d0dWa1hEUndlNlRJZUpQ?=
- =?utf-8?B?KzN5V0puVUtMZFA0SDJnRy9vVmF0TXhRSnhMZE5rWFpFbExiOVBtYmNaL2Nm?=
- =?utf-8?B?a21vamlpbllvSXdheFJiTXF3Rkx4Z0xQS1A2d3ZtcUdqbHJKME9FZlBMa3RB?=
- =?utf-8?B?d0x4OVo1M21WUGpaZHB5N1dzcWVuanNzWnhhalpnNks5UHhGcmxVNXFlbTA5?=
- =?utf-8?B?bGJ6VG5mQyt6aEtmZXNmYVowTjlOT0xIRXJyVElrMWZ0WXJncjY0Sk1rNytW?=
- =?utf-8?B?YU1oUkJnM2NmenFTT2o0MXBlVGl3WmZjUEJCTHgzc0pMd2d1cVBtZGIyU0U4?=
- =?utf-8?B?REVGK3JFMjdvbjZFRUxCa282VG9Ed241dFczWTdYc0ViY3FWeGFJb3NPNTRx?=
- =?utf-8?B?ZkRjSzBwOHRTdVpERHNhMGFEZ1lFeHQzYUxrSzZ1K1pGR3FDOGJkZ1BDVFE2?=
- =?utf-8?Q?M8etGrfLl2FMvNcM=3D?=
-X-OriginatorOrg: jaguarmicro.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 78b70f7b-f5ad-4da0-988b-08df4ed2aa76
-X-MS-Exchange-CrossTenant-AuthSource: KL1PR0601MB5567.apcprd06.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 11:11:22.1591 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 1e45a5c2-d3e1-46b3-a0e6-c5ebf6d8ba7b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: hlP8ENlypeSIdov+g2gn3BPigzXjhZXsXS71lS1yRYyr5WR7+KMMnvR7NXktpYeFCruoqDLgHQ+70xPWaBbOTfuObowNmyGySyrr7sMHkQQ=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SE3PR06MB8641
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI3MDAzOSBTYWx0ZWRfX8YCThRcByGXz
+ ozx8WClKGR9gVBqn+XqZKs1pNgFJj4gZRI4E2P/1QrH/UBXv7/O2N+T98R1Bdbs6LNyFi0PrFz9
+ gVS/TRxvJGPlG0k3Vz9YOWqU/jFs1u5DZyFLl85mqux8wWh5xjynJaKNaN3aiUCdA6OiLdNcbzW
+ rrosOBccKuRDIXYvoERuagyUdz+pyXKPZF3HKNqmz8ELN4dTiqBc9oR8aJxi+LsWk3nM3GdsrsV
+ 8t1wwKbptVnK3aOVYL3urIJrTlXHLfr7rtrCgoKjKgopV8qnyhhcV8GUDQd+qPMWeZoQjX8kqZK
+ bcyixoLt18BfQ84sS1cdrejJVCVJVRr1wzo6PHuM7qbAgURBDtw7rhZrENfS0b420LExwtd618x
+ 9WMwtkTrHcS0EWqNR4xnym0i3a4m/ECbj9k2NT+6h0FcW96GY9XtlgFaFRU7Ef1tyNacf5wuksn
+ caIXvVu35NDBoNOtFYw==
+X-Authority-Analysis: v=2.4 cv=IvWL47/g c=1 sm=1 tr=0 ts=6b095335 cx=c_pps
+ a=rEv8fa4AjpPjGxpoe8rlIQ==:117 a=rEv8fa4AjpPjGxpoe8rlIQ==:17
+ a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22 a=l0iWHRpgs5sLHlkKQ1IR:22
+ a=EAYMVhzMl8SCOHhVQcBL:22 a=M5GUcnROAAAA:8 a=I0lE1YXI1eU7kaK-2v8A:9
+ a=OBjm3rFKGHvpk9ecZwUJ:22
+X-Proofpoint-ORIG-GUID: fAsH9VqzGcj-41TCkTruXMeLY4STKSLq
+X-Proofpoint-GUID: fAsH9VqzGcj-41TCkTruXMeLY4STKSLq
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI3MDAzOSBTYWx0ZWRfX/LeHmgT8Y124
+ ye3FMXcfZL4KsiJbOYlttf2jWldk+bvRkLqQnR3lFXTazvWeegUKkLXRP9vYV1bPqLvW2g9fSRE
+ 7UBfK8oFBjdQ5yjnaO27Btw5eykWMCM=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-27_01,2026-11-26_02,2025-10-01_01
+X-Mailman-Approved-At: Mon, 30 Nov 2026 12:11:55 +0100
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -128,58 +84,59 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In --huge-unlink mode, alloc_seg() may attempt to unlink a hugepage
-file that has already been unlinked in a previous step (especially
-during dynamic memory allocation / memseg resize).
+This series extends the ML-KEM and ML-DSA support in test-crypto-perf
+that was introduced in v24.11 (ML-KEM-512 and ML-DSA-44).
 
-This leads to:
-EAL: alloc_seg(): unlink() failed: No such file or directory
-EAL: attempted to allocate 1 segments, but only 0 were allocated
+Patches 1-4 add the remaining key sizes and sign functionality:
+- ML-KEM-768 and ML-KEM-1024 encapsulation/decapsulation
+- ML-DSA-65 and ML-DSA-87 sign/verify
+- ML-DSA Sign-Iteration test mode (1, 5, 10 iterations) for all
+  ML-DSA variants, measuring per-signing-iteration latency
 
-Fix this by ignoring ENOENT (No such file or directory) on unlink(),
-as it means the file has already been successfully removed, which
-is the desired outcome for --huge-unlink.
+Patch 5 fixes a correctness issue in the PQC test vector output buffer
+handling. ML-KEM and ML-DSA output fields (sign, cipher, shared key)
+were pointing directly into shared global data, causing all ops in a
+burst to write to the same buffer and clobber each other's results.
+This patch routes PQC ops through the cperf_test_vector mechanism,
+allocating per-op writable output buffer pools (length * nb_descriptors)
+and using rte_free_sensitive() for private key material.
 
-The change only affects the unlink_before_mapping path and does not
-mask other real errors.
+v5 changes:
+- Added patch 5: fix PQC test vector output buffer handling
+- Added rte_free_sensitive() for ML-KEM dk/sk and ML-DSA privkey
+- Used rte_zmalloc for the test vector struct (NULL-initializes optional
+  fields; rte_free(NULL) is a defined no-op in DPDK)
+- Pre-allocate output buffer pool (length x nb_descriptors) so each
+  op in a burst has its own writable output slot
 
-Fixes: 44dfa8a17109 ("eal/linux: remove support for Linux < 3.17")
-Cc: stable@dpdk.org
+Testing:
+- ML-DSA and ML-KEM operations tested across all supported key sizes
+  by Pratik Senapati <psenapati@marvell.com>
 
-Signed-off-by: Sunyang Wu <sunyang.wu@jaguarmicro.com>
-Acked-by: Bruce Richardson <bruce.richardson@intel.com>
----
-v3:
-* Compare unlink() against 0 explicitly, as suggested by Bruce Richardson.
-  No functional change.
+Pratik Senapati (5):
+  app/crypto-perf: support mldsa Sign-Iteration
+  app/crypto-perf: add ML-KEM support
+  app/crypto-perf: add ML-DSA support
+  app/crypto-perf: add ML-DSA sign support
+  app/crypto-perf: fix PQC test vector output buffer handling
 
-v2:
-* Use 12 characters of sha1 in the Fixes tag, as checkpatch expects.
----
- lib/eal/linux/eal_memalloc.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ app/test-crypto-perf/cperf_ops.c                 | 121 +-
+ app/test-crypto-perf/cperf_options.h              |   7 +
+ app/test-crypto-perf/cperf_options_parsing.c      |  91 +-
+ app/test-crypto-perf/cperf_test_common.c          |   6 +-
+ app/test-crypto-perf/cperf_test_vector_parsing.c  |  12 +
+ app/test-crypto-perf/cperf_test_vectors.c         | 5586 ++++++++++++++++-
+ app/test-crypto-perf/cperf_test_vectors.h         |  65 +-
+ app/test-crypto-perf/main.c                       |  62 +-
+ doc/guides/tools/cryptoperf.rst                   |   8 +
+ 9 files changed, 5873 insertions(+), 85 deletions(-)
 
-diff --git a/lib/eal/linux/eal_memalloc.c b/lib/eal/linux/eal_memalloc.c
-index 8bfcbb1469..8de62db0c4 100644
---- a/lib/eal/linux/eal_memalloc.c
-+++ b/lib/eal/linux/eal_memalloc.c
-@@ -551,7 +551,7 @@ alloc_seg(struct rte_memseg *ms, void *addr, int socket_id,
- 		}
- 		if (internal_conf->hugepage_file.unlink_before_mapping &&
- 				!internal_conf->in_memory) {
--			if (unlink(path)) {
-+			if (unlink(path) != 0 && errno != ENOENT) {
- 				EAL_LOG(DEBUG, "%s(): unlink() failed: %s",
- 					__func__, strerror(errno));
- 				goto resized;
 -- 
-2.55.0.windows.3
-
-
+2.43.0
