@@ -2,73 +2,74 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDED4606A325
-	for <dpdk-dev@archiver.kernel.org>; Sun, 29 Nov 2026 20:53:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7033606A31C
+	for <dpdk-dev@archiver.kernel.org>; Sun, 29 Nov 2026 20:53:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ZsGRq4rO
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KI+Ouj9W
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id EDCF34067A;
-	Sun, 29 Nov 2026 21:50:59 +0100 (CET)
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com
- [209.85.215.169])
- by mails.dpdk.org (Postfix) with ESMTPS id 649DB40E39
- for <dev@dpdk.org>; Sun, 29 Nov 2026 21:50:56 +0100 (CET)
-Received: by mail-pg1-f169.google.com with SMTP id
- 41be03b00d2f7-cc758830601so7019265a12.2
- for <dev@dpdk.org>; Sun, 29 Nov 2026 12:50:56 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id D8B4340A73;
+	Sun, 29 Nov 2026 21:51:00 +0100 (CET)
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com
+ [209.85.216.52])
+ by mails.dpdk.org (Postfix) with ESMTPS id 8E71D40E44
+ for <dev@dpdk.org>; Sun, 29 Nov 2026 21:50:57 +0100 (CET)
+Received: by mail-pj1-f52.google.com with SMTP id
+ 98e67ed59e1d1-3ae6b4c669fso8186910a91.0
+ for <dev@dpdk.org>; Sun, 29 Nov 2026 12:50:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1795985455;
- x=1796590255; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1795985456;
+ x=1796590256; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=PjqUx90IFJ8h5aGaWZEiYXLoshkBfZ4AqbuWmO24UNA=;
- b=ZsGRq4rOmQmCEY8wW/uuutFg1CgKWWsjP98qFr47VpxRZ74Ar+ISzOiVYB8SCAYHFe
- AQ/VHQiLd1x+S+9mMjt/kfiOq44BBnBbl3CWzQkCVpsZUh+40lo3p4WFkd0rY1+XjwiE
- Czxf2TR4llPowmHKqd6Sj4mu/MTo15ZyunQMAKTjgIpjEtZHjvSDITcqFnxCiOJCLajC
- oGoWdT1EOF6WKB/WazBYkjtUDclO0sEGLeSxUGxcmBtgGi8yc6gtIBt6TdOENIs3pdPM
- ta+D1Mk5UcDdgHZWqq2/J987lt1JzfihsKT1mXH6fQ6nNJnYdpnHB2ILqWLefydwOB5F
- Anew==
+ bh=WZ/I7aHDqf9KEaDhaFrfJk8nQ4hhi+o3k6za3zvwwJI=;
+ b=KI+Ouj9WERcb/wGGT6SvZRmjeqcTsFfeCw074D1jGzZEy1+en4AwzzqYBRuDoDFoii
+ 4cllTIakhINlY9R3qooftQV4AcaSJc2UIvkk+WYXMUiXEPy4xaPOpwLdJ4PCq5Yy37OS
+ IZ8Fkpco7I1VIbEuxohX9txSS+GFeg38GC9/z10AQUh21o8aKEhheGe9FM5UReg4MMpG
+ 4rYjVCiMK0YgN7oID8licppZ3MukHJze+NsHGIBbiYFw4ZFj2qrh6emhfjk1XWEbrpho
+ QaFWptOzJ+6XH3+U7Axjt5zNNPCAzHDBRpGIAStiYGwKh3a/wZ7oC6rI2+ds51p8stuD
+ wqFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795985455; x=1796590255;
+ d=1e100.net; s=20260707; t=1795985456; x=1796590256;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=PjqUx90IFJ8h5aGaWZEiYXLoshkBfZ4AqbuWmO24UNA=;
- b=X2HlMvMzxtzPWY51uemMEMNhCy41urtASwoEnri0TEpsVpQZ5Ph+qLv8RqmqzVC4iJ
- S29Nhs7jptEWd6Zbbf1eTiGfBiyJyRy9dlJWadXTPCs/Q+fLEa3UIDqaE3X27CuzD18u
- Sh5JutWELiQHKRbdNWEpaQ470QHkI2W0EKUXFLqzTeE4MSvbHfhdnW/1vLl5mU4lKg7f
- 0BghXjjgdICX7ZZ+7Ax+qSANTwpeXJ76sJB1yjVtoK7E6exeJD/nqVFJDR1F6NH8mXJQ
- PxfTpknzXQRlp08hE2Vyo9DDdwwdq2uD7HdRWWQPr5SYB+kCqnsHTnG+hRyJ/r6V0NrW
- I8nw==
-X-Gm-Message-State: APuU4Z9U4yZfwJ/B9IDLzaom39CSWGlrmCUBB33wKeGcHDCN46lfwAmW
- jUFlTduwL6KckLjMv7I4jZrB5hq5W3luVPW8Gwp7tciYTj507nLuntrsXalYq7YTiX3IDvtPG42
- r/WUrJDg=
-X-Gm-Gg: AZFdTZffmQ59TaIChN2Sybf2EpbHl3HseyZzfPXhbXRkGArTiKpr92aHtdgRZ84cwfL
- dUPne8pz5+RnRRaldK8te9DZCBlLis2A4XNCaX6puF9tUPCpyA1cyPFLcqGoHR6HuY04kVRSDvq
- lrmdMbRisCMwSMtoM7d6AQzRfwT/6yk7GcaGMeyNL6KDqiDNXz7VuW1XKIIT5AMiX2b25FtIJdw
- 14UV3/GOke9oV6172kqUE4RWmUJP1lwL7lOR37Ow59ksyLmNeBgy40HhT+wA4QCaQH3YQfclkRN
- 0v6hGhNPqwqVQlu5ySlGCA6ikggUaJn//cnPj+xyT4gERfNxT3x65+/S5hY2+K/gj7QqHTRCeVX
- jf51ShsBTNws7aWOALAp6848b3aR/rEufGDXtYgGlMHz6lJqlUF4kgHo6VlTA3w+rKVCsdgXZv+
- vihT11GxvttfVuH6/zMJxnODT1sVnxYNYJg5LCqfJ+wuorEUM0U24cZZ4Pw27Lk9KG6DNjmQ3XK
- JGvnvcEyALTNIGq0jnxdYnPciEdIYPCG6zBVvUsE2nuOlTIPg8LPsjjLmwH4xEDlADmhvgY+Fa+
- tZhG+3JncwjRspIU8oNSq8zomY8/WbDnmzGsyRLzqh5iWaUkpP03flWZZFQcBkENJx+1
-X-Received: by 2002:a17:90b:3d4d:b0:3b4:402:b3f5 with SMTP id
- 98e67ed59e1d1-3b41c8fe48amr33932007a91.22.1795985454842; 
- Sun, 29 Nov 2026 12:50:54 -0800 (PST)
+ bh=WZ/I7aHDqf9KEaDhaFrfJk8nQ4hhi+o3k6za3zvwwJI=;
+ b=VK2bYDeJEFtEJLd7Ym9ekrHkonp/GiZsQjfbwNUfbGXZNiFqMWm62SyyHKg0uEz0mr
+ xsBLm4LvwYpXcMGwnuGBUM3j4GoYVe0+p4d0bquIgk5c8M7jwKMgOOvw83WXw5+hF8fE
+ NoUBo2L0icw/vFkb79thHr8rc+zVOmLa479lQT29xHc8ZMWsV+mSf7ZfNmHakjfqoGG8
+ DUTK4yDFEIScOYD5AGuZH/SOuFwkNK5gJrDC3Z07AOPfsLROWL5+9FMmWUpgDJcsMZLZ
+ oqId/ng4tecs7Rl5DxcddMQcgTYg3pTlRJuMxLw7b2x+31y55y2gDzAfr9CtvcTa6PX6
+ rPwQ==
+X-Gm-Message-State: APuU4Z/lGhywjT5nVQNbcBq1oJQTdgrTfR9gbU+FVkSRxH3+hPx9VIKj
+ m6rRwdkzhwcXjuPtTypm61MB2v88LQVZAE29cXcSegglO28O7fx8LU2BIFkS8YpUGOTtgEbaxP8
+ V5AQhCr0=
+X-Gm-Gg: AZFdTZdx9FQ21rd0uV8g2hCPaIkEhnh/8HNamNclwSpJBEK0VHvCSkgRi4NCXoNJM2r
+ WcF9Om3A2mHtqUNloxXSG8mJcR5LpzFvT0z4EvLm2PSvIbcDwS2lOUfnJxcGONmJmYHNfDWsf+E
+ vol9m7Vt/46l0H5w1de3x0vCxiwnoMxSZlCWHAaufCuf32rXEIzypigYpir3xTYJdyntIFR/Yec
+ lJhLKWPt78XHIk6moAL+zj6FwAuKdJogtkl4tdRbMPQsdkaZDM/AawnQ5hU+oYX/f7tabYVCdpz
+ t63M9NiP93T5mCKD4U1Z83GdqfJv+V4JaoGEvlTEYn9aFHqufs5VK47dlJ7zZ+r3N2kURa3t6BI
+ 9IPlFmvlt4NXlbUVeUdVfUe3IFdtfWpTg5PXgoetRqczbifnsdocA1Kpv39uJZWqNaiCi3Vnb7u
+ pKaCA1Tg9TPbtRqvdS8Oi3pbh5QchbEyB6P3zZWsL83a6TSGQJ/L0B7dMWvbP/ozD3QN/RzQjc5
+ JsA7FuOTwuKxuifJJioSB0asMw5fPEr6z99ptZlZeyoMPL4+uz/2ZYUNPj8u0WF9qGBDdGJB057
+ t3xfIe66qzyrY95XL7V6bqOYJLAS5UUjy6HLhJTE5eEje1mCnD4yhz8FTVJrIIP5ZleCu4OTJpu
+ jxhyAMO4PuRsuHg==
+X-Received: by 2002:a17:90b:4d86:b0:3ae:3b3d:c617 with SMTP id
+ 98e67ed59e1d1-3b41c93cdbdmr20820580a91.29.1795985456049; 
+ Sun, 29 Nov 2026 12:50:56 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b50234fb25sm10383968a91.2.2026.11.29.12.50.53
+ 98e67ed59e1d1-3b50234fb25sm10383968a91.2.2026.11.29.12.50.55
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 29 Nov 2026 12:50:54 -0800 (PST)
+ Sun, 29 Nov 2026 12:50:55 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Hemant Agrawal <hemant.agrawal@nxp.com>,
- Sachin Saxena <sachin.saxena@nxp.com>
-Subject: [PATCH 30/45] common/dpaax: remove unused IOVA table dump
-Date: Sun, 29 Nov 2026 12:49:15 -0800
-Message-ID: <20261129205006.1440292-31-stephen@networkplumber.org>
+ Jingjing Wu <jingjing.wu@intel.com>,
+ Praveen Shetty <praveen.shetty@intel.com>
+Subject: [PATCH 31/45] net/idpf: remove unused queue enable helper
+Date: Sun, 29 Nov 2026 12:49:16 -0800
+Message-ID: <20261129205006.1440292-32-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261129205006.1440292-1-stephen@networkplumber.org>
 References: <20261129205006.1440292-1-stephen@networkplumber.org>
@@ -91,81 +92,106 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-dpaax_iova_table_dump() has no caller. It is a debug helper meant to
-be called from a debugger, so say so if it should stay.
-
-Remove the function and the comment block that described it.
+idpf_vc_queues_ena_dis() has no caller. The idpf and cpfl drivers
+enable queue groups through idpf_vc_queue_switch().
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/common/dpaax/dpaax_iova_table.c | 41 -------------------------
- drivers/common/dpaax/dpaax_iova_table.h |  1 -
- 2 files changed, 42 deletions(-)
+ drivers/net/intel/idpf/idpf_common_virtchnl.c | 68 -------------------
+ drivers/net/intel/idpf/idpf_common_virtchnl.h |  1 -
+ 2 files changed, 69 deletions(-)
 
-diff --git a/drivers/common/dpaax/dpaax_iova_table.c b/drivers/common/dpaax/dpaax_iova_table.c
-index f76f50378b..3c9b817a8a 100644
---- a/drivers/common/dpaax/dpaax_iova_table.c
-+++ b/drivers/common/dpaax/dpaax_iova_table.c
-@@ -350,47 +350,6 @@ dpaax_iova_table_update(phys_addr_t paddr, void *vaddr, size_t length)
- 	return 0;
+diff --git a/drivers/net/intel/idpf/idpf_common_virtchnl.c b/drivers/net/intel/idpf/idpf_common_virtchnl.c
+index b1a13d1c56..986ceede7d 100644
+--- a/drivers/net/intel/idpf/idpf_common_virtchnl.c
++++ b/drivers/net/intel/idpf/idpf_common_virtchnl.c
+@@ -887,74 +887,6 @@ idpf_vc_queue_switch(struct idpf_vport *vport, uint16_t qid,
  }
  
--/* dpaax_iova_table_dump
-- * Dump the table, with its entries, on screen. Only works in Debug Mode
-- * Not for weak hearted - the tables can get quite large
-- */
--void
--dpaax_iova_table_dump(void)
+ #define IDPF_RXTX_QUEUE_CHUNKS_NUM	2
+-int
+-idpf_vc_queues_ena_dis(struct idpf_vport *vport, bool enable)
 -{
--	unsigned int i, j;
--	struct dpaax_iovat_element *entry;
+-	struct idpf_adapter *adapter = vport->adapter;
+-	struct virtchnl2_del_ena_dis_queues *queue_select;
+-	struct virtchnl2_queue_chunk *queue_chunk;
+-	uint32_t type;
+-	struct idpf_cmd_info args;
+-	uint16_t num_chunks;
+-	int err, len;
 -
--	/* In case DEBUG is not enabled, some 'if' conditions might misbehave
--	 * as they have nothing else in them  except a DPAAX_DEBUG() which if
--	 * tuned out would leave 'if' naked.
--	 */
--	if (rte_log_get_global_level() < RTE_LOG_DEBUG) {
--		DPAAX_ERR("Set log level to Debug for PA->Table dump!");
--		return;
+-	num_chunks = IDPF_RXTX_QUEUE_CHUNKS_NUM;
+-	if (vport->txq_model == VIRTCHNL2_QUEUE_MODEL_SPLIT)
+-		num_chunks++;
+-	if (vport->rxq_model == VIRTCHNL2_QUEUE_MODEL_SPLIT)
+-		num_chunks++;
+-
+-	len = sizeof(struct virtchnl2_del_ena_dis_queues) +
+-		sizeof(struct virtchnl2_queue_chunk) * (num_chunks - 1);
+-	queue_select = rte_zmalloc("queue_select", len, 0);
+-	if (queue_select == NULL)
+-		return -ENOMEM;
+-
+-	queue_chunk = queue_select->chunks.chunks;
+-	queue_select->chunks.num_chunks = num_chunks;
+-	queue_select->vport_id = vport->vport_id;
+-
+-	type = VIRTCHNL_QUEUE_TYPE_RX;
+-	queue_chunk[type].type = type;
+-	queue_chunk[type].start_queue_id = vport->chunks_info.rx_start_qid;
+-	queue_chunk[type].num_queues = vport->num_rx_q;
+-
+-	type = VIRTCHNL2_QUEUE_TYPE_TX;
+-	queue_chunk[type].type = type;
+-	queue_chunk[type].start_queue_id = vport->chunks_info.tx_start_qid;
+-	queue_chunk[type].num_queues = vport->num_tx_q;
+-
+-	if (vport->rxq_model == VIRTCHNL2_QUEUE_MODEL_SPLIT) {
+-		type = VIRTCHNL2_QUEUE_TYPE_RX_BUFFER;
+-		queue_chunk[type].type = type;
+-		queue_chunk[type].start_queue_id =
+-			vport->chunks_info.rx_buf_start_qid;
+-		queue_chunk[type].num_queues = vport->num_rx_bufq;
 -	}
 -
--	DPAAX_DEBUG(" === Start of PA->VA Translation Table ===");
--	if (dpaax_iova_table_p == NULL) {
--		DPAAX_DEBUG("\tNULL");
--		return;
+-	if (vport->txq_model == VIRTCHNL2_QUEUE_MODEL_SPLIT) {
+-		type = VIRTCHNL2_QUEUE_TYPE_TX_COMPLETION;
+-		queue_chunk[type].type = type;
+-		queue_chunk[type].start_queue_id =
+-			vport->chunks_info.tx_compl_start_qid;
+-		queue_chunk[type].num_queues = vport->num_tx_complq;
 -	}
 -
--	entry = dpaax_iova_table_p->entries;
--	for (i = 0; i < dpaax_iova_table_p->count; i++) {
--		DPAAX_DEBUG("\t(%16i),(%16"PRIu64"),(%16zu),(%16p)",
--			    i, entry[i].start, entry[i].len, entry[i].pages);
--		DPAAX_DEBUG("\t\t          (PA),          (VA)");
--		for (j = 0; j < (entry->len/DPAAX_MEM_SPLIT); j++) {
--			if (entry[i].pages[j] == 0)
--				continue;
--			DPAAX_DEBUG("\t\t(%16"PRIx64"),(%16"PRIx64")",
--				    (entry[i].start + (j * sizeof(uint64_t))),
--				    entry[i].pages[j]);
--		}
--	}
--	DPAAX_DEBUG(" === End of PA->VA Translation Table ===");
+-	args.ops = enable ? VIRTCHNL2_OP_ENABLE_QUEUES :
+-		VIRTCHNL2_OP_DISABLE_QUEUES;
+-	args.in_args = (uint8_t *)queue_select;
+-	args.in_args_size = len;
+-	args.out_buffer = adapter->mbx_resp;
+-	args.out_size = IDPF_DFLT_MBX_BUF_SIZE;
+-	err = idpf_vc_cmd_execute(adapter, &args);
+-	if (err != 0)
+-		DRV_LOG(ERR, "Failed to execute command of VIRTCHNL2_OP_%s_QUEUES",
+-			enable ? "ENABLE" : "DISABLE");
+-
+-	rte_free(queue_select);
+-	return err;
 -}
 -
- static void
- dpaax_memevent_cb(enum rte_mem_event type, const void *addr, size_t len,
- 		  void *arg __rte_unused)
-diff --git a/drivers/common/dpaax/dpaax_iova_table.h b/drivers/common/dpaax/dpaax_iova_table.h
-index f6cfc3e959..19af27c310 100644
---- a/drivers/common/dpaax/dpaax_iova_table.h
-+++ b/drivers/common/dpaax/dpaax_iova_table.h
-@@ -68,7 +68,6 @@ __rte_internal
- void dpaax_iova_table_depopulate(void);
+ RTE_EXPORT_INTERNAL_SYMBOL(idpf_vc_vport_ena_dis)
+ int
+ idpf_vc_vport_ena_dis(struct idpf_vport *vport, bool enable)
+diff --git a/drivers/net/intel/idpf/idpf_common_virtchnl.h b/drivers/net/intel/idpf/idpf_common_virtchnl.h
+index a8c693240a..c683c0dd2b 100644
+--- a/drivers/net/intel/idpf/idpf_common_virtchnl.h
++++ b/drivers/net/intel/idpf/idpf_common_virtchnl.h
+@@ -27,7 +27,6 @@ int idpf_vc_cmd_execute(struct idpf_adapter *adapter,
  __rte_internal
- int dpaax_iova_table_update(phys_addr_t paddr, void *vaddr, size_t length);
--void dpaax_iova_table_dump(void);
- 
- static inline void *dpaax_iova_table_get_va(phys_addr_t paddr) __rte_hot;
- 
+ int idpf_vc_queue_switch(struct idpf_vport *vport, uint16_t qid,
+ 			 bool rx, bool on, uint32_t type);
+-int idpf_vc_queues_ena_dis(struct idpf_vport *vport, bool enable);
+ __rte_internal
+ int idpf_vc_vport_ena_dis(struct idpf_vport *vport, bool enable);
+ __rte_internal
 -- 
 2.53.0
 
