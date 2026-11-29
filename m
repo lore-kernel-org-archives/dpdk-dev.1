@@ -2,73 +2,72 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 110FC606A325
-	for <dpdk-dev@archiver.kernel.org>; Sun, 29 Nov 2026 20:50:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D2DF606A31C
+	for <dpdk-dev@archiver.kernel.org>; Sun, 29 Nov 2026 20:51:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=RX5IYfI2
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=pKV+Yor+
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 80E2A406A2;
-	Sun, 29 Nov 2026 21:50:21 +0100 (CET)
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com
- [209.85.216.54])
- by mails.dpdk.org (Postfix) with ESMTPS id 26FE94064C
- for <dev@dpdk.org>; Sun, 29 Nov 2026 21:50:18 +0100 (CET)
-Received: by mail-pj1-f54.google.com with SMTP id
- 98e67ed59e1d1-3b413997581so6810951a91.2
- for <dev@dpdk.org>; Sun, 29 Nov 2026 12:50:18 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id A97C840A6F;
+	Sun, 29 Nov 2026 21:50:23 +0100 (CET)
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com
+ [209.85.210.169])
+ by mails.dpdk.org (Postfix) with ESMTPS id C5A754064C
+ for <dev@dpdk.org>; Sun, 29 Nov 2026 21:50:19 +0100 (CET)
+Received: by mail-pf1-f169.google.com with SMTP id
+ d2e1a72fcca58-8b2382bf051so4974358b3a.3
+ for <dev@dpdk.org>; Sun, 29 Nov 2026 12:50:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1795985416;
- x=1796590216; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1795985418;
+ x=1796590218; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=5MPM4c70u3Kpgy9S1BPxbN/m79BQeTTQJIqCNu6armA=;
- b=RX5IYfI2SmMCG4+hO6f+UzfMNnLtw/KraiOWG0I5DL/7O9/1dMu87jZxoIaTkRywR/
- IXd+hYRhyA1xPlVuY3PYR6op7qTrMQyB8xfPyQQmVIY44xFjED1RsO47+uTDnYnF7G21
- ialK7ZLA/b7T1kmad0tEk20oMiaDXe3EKhZJtFpQ+ZZ9OPq2mMAcI7L35KmWIpV+gpeZ
- v3uqPwkdPBSLfEgCvKm/OdayQjrVs9vWjGAiRVEHcYRup/SenQw+I0NpeuHqr3kBVFvL
- Twup7TtflBq0zH6k1fFzu6hD8djzatrE44PLWXrPdnSKEoACnF/bGgEIyHIphSKWjqkP
- jmQA==
+ bh=GQsBAfUnN8KUmoEI05J4VpsniEp4yorzOTMMB5iERVc=;
+ b=pKV+Yor+/FXsky8S0OME0MVX7Nge/hn3/nVcs6vZ/T321WWnNQvjVVPBaogViMNu0k
+ 3zA7Q080H61UoSOk04QnM8XqvI9GgUtJQJCrno00921C6+moPJR2yFXeh8/VYzHcHN/5
+ SJjcCo2bRtg7LWXUlx4/ymBbq1SuXibQUpvjcnw4l0c3bxidoufZPbiLAJcTEit3cfk5
+ ev3ZzyvE/4P1Iud5RaNPn3COpyPeSXFqEG4cmyWy4DN9gx/R2sVl6Cx7Ce54BIF/rwfA
+ KwEr8wHXOvfJaZny+ic6budprQkKGg1oUmSEMqO9q8sEvEU97YB86rUoaXbIAeZZF45L
+ VTSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795985416; x=1796590216;
+ d=1e100.net; s=20260707; t=1795985418; x=1796590218;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=5MPM4c70u3Kpgy9S1BPxbN/m79BQeTTQJIqCNu6armA=;
- b=S73ndyMDg2CQ+Mc2kb1QDS0hVYDtKVI8MXFI/eiewf5is6BenzmNxWz1VJr56cVlCn
- rqwDFom+tVuLRQ1d4OH32RHgHqgZouCoQy6HfU0NZp3A/iVUNBh37yNMg6x+Snev4WEW
- TCWdTra20/6ddmETOUlat0DKc6qQq1sFI/2nLM8a4gY8h8PrTSQBzUWg7JYpBO8gdfjB
- 09v3VrLrtc4yA68QnKJ4eHD0cIpRiBd6pOfCJxFMVYZB1j/xNMVZ/VsSgcfPfZ3ZDOFX
- x1vzUcq3bQZH6H6IKogD4R1NipYv5jr+fZIiVJ+iPXzvlPGpBbjQFRW5059PvYBd87kE
- KgIA==
-X-Gm-Message-State: APuU4Z+DlsaQO4/+RxwD5qUCTZZQ+VLiwWCjfknDyTzoxr+wB77HSyoB
- JUZj0ANATFhgAnPFyoyiDHCcjNagKQkQlye7+9YcYPyuIN8lpaIgY+LTZOKxGbEFUt9ZdqGaMK5
- jYC0xFlw=
-X-Gm-Gg: AZFdTZeVMAm9MZgm+0wq/McPjMpud7Edqd8uyAZ7T+QOcLp7Q3edSvAJnTmwVNZWnyl
- UApNoVYmh9MD5I+eEcGAeA6UtAinXvgD2NKjKJq1i98P5CRMs2J+zWX8OX81Z+ar55ZvqVRSwuA
- JNBwCTypYTcUyVWU3x2ysZZwgv4qXITGzrJ2J67ihoc9FTaGPLwVBYc9bmOP4t7XEpRU8mlabQk
- MuLTh4SbNqua8WMywenHmGGBUhbD7zT8aGfDYw1NppJ9YFncMhilCSYQhb4WCl6gGr1wa+89FcF
- V6mmVYG7urd+0nrIuDQNFFN2lCMewCLUy26Uvi+wlo+BZMm6v0u/O8lymgwxSsjPhW2sM6zlJbi
- cGDHU1QC3Qz3jCXcFa+qmHAylO4BcDkvpLN32dkJdpZX5sJppcY6W6+Q6czqhmoh/w7uJN5aXOA
- xZj0nDVtN/R8J60ifGt+J1yK4/DVuOzwIPQ6dFTSiypvCsBagvIA601JctpszEWzSZi+lKSozQv
- R5mR3pLipnxAkuOKLIZUlVwDu+XvsXGZG2Sx3Q+CxgCs/6wYLasYqCIqEkS2xAgZ/xdoBL7DcXH
- RDSrdjd19THwtpT2m49l8Kj4WiDFvjaY5Vbhir0Ufp7BSnpbKQ8xKonJIvb9J8eG09pFBMYsuO+
- 7mjG2rV0ZbAtLAHQ=
-X-Received: by 2002:a17:90b:57cc:b0:3b4:f23:43f8 with SMTP id
- 98e67ed59e1d1-3b41c908fa4mr27688619a91.20.1795985416576; 
- Sun, 29 Nov 2026 12:50:16 -0800 (PST)
+ bh=GQsBAfUnN8KUmoEI05J4VpsniEp4yorzOTMMB5iERVc=;
+ b=AhAXhltTV1OHGUq5WJ7zoVmGL/5ryVI56OUbuDle/oLkCxpad3gSI0glDSMeOGw56j
+ tooB4Z8HeV2sK2zpu07KqykEX+N4TsjhMV/+8pdV48mu4y56UDZ1UBpFpimB9zBfu85Y
+ 76CThloaslJPjT+3/BnxvDm1hFL9syhTfoXqWvaCcvWhlsu1/J7qw9WhzKVkhsoJGevI
+ LNpr2xqcvXMeE8/xQljTLBJNZeMtfT49voyq3eQ82nNZdqYivrtc2P+RaFT1QH5wOGe3
+ BfhK0fAIFbAOgAy68itaN0AWZ4WrPDcWCHMmU0lVQYqBXxh1H+5bHgKlFxFI3HwN5lFp
+ h+3g==
+X-Gm-Message-State: APuU4Z+GOXroSgdU+tPipwqa7S5CzHc3YXdzSDfbRhhCrampboYJGRfu
+ +QYlSeiqaMQq5rFDOKTCzK4UbF9hqeQzDq8x9ijn6RGW6y4ZGmrOcQGV8KwKToPQZDvqfehg7Fx
+ iH2WY
+X-Gm-Gg: AZFdTZdf3n5O+vr6eps56PDh1uZN0P8/t+0TvdwjqWW7d6UU6+2deWyfrkDeatTcXdo
+ Qqobe6NhpzNN4lVXQ4QGYPoD8o02TC7IEjvFjbTA+TMjLgUib+w6xvXJFns4BdVBjL948Qn8PxH
+ iNZ1i2E8X2uF6cwpKAsY4ZmM3W+Visk9w1u2KdmzSGfKacT+ldpIysFxG/C0KratdMMxHdZwrgR
+ 2uQ2xbomRvBSr2ubjHb+J6nVt5w9HX4f8OxsvLgMtJ6G/IERVaRNLWXpFFuZM8SOo9OvQ+zQ+Dz
+ gYSMvxL+s9Dc2Po+ZZL1kXD3/uKnR0+uHru2n2lv8cBdf2FhUYmXdbkQ+tpdj5518OpsqU3bMc6
+ 44rBhaYYL9D8uAK7/CKrnXpNKBDZXY0hDy1UDnJx8vGiTveDL2uE/HxqfozyZSmK7nG823v7/1m
+ zApG05A1dKAoscdjzBKaOsZV0EADcobx/rLb9t81+0+aw9ug/PQrQd6dnfiDYL5nwMhnsamMjSE
+ ks+EhMoEfVj7HNtcNSIynvVjlJUVR7Hg6b4wjrKix6fo+0mwu3gE5cLgwIQt7Trf1ZGZIboMXut
+ O188qWUpEXkZRmjeeDMGG/Lwu2jMn3TdCAkqEfO7mrCdJkoCpMT45RIo/nd+Lz5lqJfs
+X-Received: by 2002:a17:90b:2683:b0:3b5:348b:9322 with SMTP id
+ 98e67ed59e1d1-3b5348b9341mr9599198a91.30.1795985418209; 
+ Sun, 29 Nov 2026 12:50:18 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
  98e67ed59e1d1-3b50234fb25sm10383968a91.2.2026.11.29.12.50.16
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 29 Nov 2026 12:50:16 -0800 (PST)
+ Sun, 29 Nov 2026 12:50:17 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Srikanth Yalavarthi <syalavarthi@marvell.com>
-Subject: [PATCH 06/45] mldev: do not export internal PMD device helpers
-Date: Sun, 29 Nov 2026 12:48:51 -0800
-Message-ID: <20261129205006.1440292-7-stephen@networkplumber.org>
+ Elena Agostini <eagostini@nvidia.com>
+Subject: [PATCH 07/45] gpudev: do not export unused internal functions
+Date: Sun, 29 Nov 2026 12:48:52 -0800
+Message-ID: <20261129205006.1440292-8-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261129205006.1440292-1-stephen@networkplumber.org>
 References: <20261129205006.1440292-1-stephen@networkplumber.org>
@@ -91,73 +90,56 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-rte_ml_dev_pmd_allocate(), rte_ml_dev_pmd_release() and
-rte_ml_dev_pmd_get_dev() are used only inside the mldev library.
-ML drivers get their device pointer from the probe callback, so
-these helpers do not need an internal export.
+rte_gpu_attach() and rte_gpu_notify() are not called by any driver.
+The cuda driver only uses rte_gpu_allocate(), rte_gpu_complete_new(),
+rte_gpu_release() and rte_gpu_get_by_name(), which keep their export.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- lib/mldev/rte_mldev.c     | 3 ---
- lib/mldev/rte_mldev_pmd.h | 3 ---
- 2 files changed, 6 deletions(-)
+ lib/gpudev/gpudev.c        | 2 --
+ lib/gpudev/gpudev_driver.h | 2 --
+ 2 files changed, 4 deletions(-)
 
-diff --git a/lib/mldev/rte_mldev.c b/lib/mldev/rte_mldev.c
-index 7fae867882..2381af75c7 100644
---- a/lib/mldev/rte_mldev.c
-+++ b/lib/mldev/rte_mldev.c
-@@ -23,7 +23,6 @@ struct rte_ml_op_pool_private {
- 	uint16_t user_size; /* Size of private user data with each operation. */
- };
- 
--RTE_EXPORT_INTERNAL_SYMBOL(rte_ml_dev_pmd_get_dev)
- struct rte_ml_dev *
- rte_ml_dev_pmd_get_dev(int16_t dev_id)
- {
-@@ -49,7 +48,6 @@ rte_ml_dev_pmd_get_named_dev(const char *name)
- 	return NULL;
- }
- 
--RTE_EXPORT_INTERNAL_SYMBOL(rte_ml_dev_pmd_allocate)
- struct rte_ml_dev *
- rte_ml_dev_pmd_allocate(const char *name, uint8_t socket_id)
- {
-@@ -123,7 +121,6 @@ rte_ml_dev_pmd_allocate(const char *name, uint8_t socket_id)
+diff --git a/lib/gpudev/gpudev.c b/lib/gpudev/gpudev.c
+index 93a30464f0..11e8728211 100644
+--- a/lib/gpudev/gpudev.c
++++ b/lib/gpudev/gpudev.c
+@@ -245,7 +245,6 @@ rte_gpu_allocate(const char *name)
  	return dev;
  }
  
--RTE_EXPORT_INTERNAL_SYMBOL(rte_ml_dev_pmd_release)
- int
- rte_ml_dev_pmd_release(struct rte_ml_dev *dev)
+-RTE_EXPORT_INTERNAL_SYMBOL(rte_gpu_attach)
+ struct rte_gpu *
+ rte_gpu_attach(const char *name)
  {
-diff --git a/lib/mldev/rte_mldev_pmd.h b/lib/mldev/rte_mldev_pmd.h
-index 47c0f23223..6cf50662c5 100644
---- a/lib/mldev/rte_mldev_pmd.h
-+++ b/lib/mldev/rte_mldev_pmd.h
-@@ -51,7 +51,6 @@ struct rte_ml_dev;
-  * @return
-  *	The rte_ml_dev pointer for the given device ID.
-  */
--__rte_internal
- struct rte_ml_dev *
- rte_ml_dev_pmd_get_dev(int16_t dev_id);
+@@ -506,7 +505,6 @@ gpu_free_callbacks(struct rte_gpu *dev)
+ 	rte_rwlock_write_unlock(&gpu_callback_lock);
+ }
  
-@@ -84,7 +83,6 @@ rte_ml_dev_pmd_get_named_dev(const char *name);
-  * @return
-  *	Slot in the rte_ml_dev_devices array for a new device.
-  */
--__rte_internal
- struct rte_ml_dev *
- rte_ml_dev_pmd_allocate(const char *name, uint8_t socket_id);
+-RTE_EXPORT_INTERNAL_SYMBOL(rte_gpu_notify)
+ void
+ rte_gpu_notify(struct rte_gpu *dev, enum rte_gpu_event event)
+ {
+diff --git a/lib/gpudev/gpudev_driver.h b/lib/gpudev/gpudev_driver.h
+index b7621f6e5a..3f06bf89f0 100644
+--- a/lib/gpudev/gpudev_driver.h
++++ b/lib/gpudev/gpudev_driver.h
+@@ -95,7 +95,6 @@ __rte_internal
+ struct rte_gpu *rte_gpu_allocate(const char *name);
  
-@@ -99,7 +97,6 @@ rte_ml_dev_pmd_allocate(const char *name, uint8_t socket_id);
-  *	- 0 on success.
-  *	- < 0, error code on failure.
-  */
+ /* First step of initialization in secondary process. */
 -__rte_internal
- int
- rte_ml_dev_pmd_release(struct rte_ml_dev *dev);
+ struct rte_gpu *rte_gpu_attach(const char *name);
  
+ /* Last step of initialization. */
+@@ -107,7 +106,6 @@ __rte_internal
+ int rte_gpu_release(struct rte_gpu *dev);
+ 
+ /* Call registered callbacks. No multi-process event. */
+-__rte_internal
+ void rte_gpu_notify(struct rte_gpu *dev, enum rte_gpu_event);
+ 
+ #ifdef __cplusplus
 -- 
 2.53.0
 
