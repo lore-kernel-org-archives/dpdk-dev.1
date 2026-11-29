@@ -2,76 +2,74 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A7BB606A327
-	for <dpdk-dev@archiver.kernel.org>; Sun, 29 Nov 2026 20:52:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B94AB606A31C
+	for <dpdk-dev@archiver.kernel.org>; Sun, 29 Nov 2026 20:52:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hYekzRP8
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cWmkr3a/
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id C2E9E40B91;
-	Sun, 29 Nov 2026 21:50:38 +0100 (CET)
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com
- [209.85.216.46])
- by mails.dpdk.org (Postfix) with ESMTPS id 2EA8240B99
- for <dev@dpdk.org>; Sun, 29 Nov 2026 21:50:37 +0100 (CET)
-Received: by mail-pj1-f46.google.com with SMTP id
- 98e67ed59e1d1-3b439e37813so4985856a91.3
- for <dev@dpdk.org>; Sun, 29 Nov 2026 12:50:37 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 9D91440DD6;
+	Sun, 29 Nov 2026 21:50:40 +0100 (CET)
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com
+ [209.85.214.170])
+ by mails.dpdk.org (Postfix) with ESMTPS id 06A9540BA4
+ for <dev@dpdk.org>; Sun, 29 Nov 2026 21:50:39 +0100 (CET)
+Received: by mail-pl1-f170.google.com with SMTP id
+ d9443c01a7336-2f07a960666so74111925ad.1
+ for <dev@dpdk.org>; Sun, 29 Nov 2026 12:50:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1795985435;
- x=1796590235; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1795985437;
+ x=1796590237; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=0rETUFJPEMRo0rUjaHetVjHfFAVN42tzeJcjI1NNhwo=;
- b=hYekzRP8YvJK34vmpsw9DtjcKaTU0R6IA7v9JX6sK2cy9+uM3vvd/45rrpcMYR/nUJ
- b5FF7Iw71gOP4p8grZxzgJXTrZcZGsDXyJQhN5Bx89jHOB+XnJwnmPA1IWNsD6oCCQo5
- kIwZSUaKH+Z7ARuYn+CZAm+EDQCkfbvHaCnHhA1hv5SVzSb9XPn8xCbZx5g3X6L1umVR
- 52jHjNpBX5iGgxTEJGw7Y8RTAbUx+BeCgGFj/JGXDZr4P5IUrKdKxyzh/E8n9ZSfk3Jt
- YqUlTP9clGywWG2sAH9tIcXsIGX+PWthOf783i14wIIRuh9nbeVvJmhf+Bfend2YPHNv
- dhhw==
+ bh=r8R/AWpmwsyvZBSNKjGj5UoOWK2a7iu8jDAGtnn1gus=;
+ b=cWmkr3a/uun0POFu6g1qjf6VS4HTJjwLaDdEEctjVhYozKQZ5t2+iF+ns3pGMZJ6x8
+ pQhpcZTCtBzNY1B+RajnHYL2mC2Bn7YeoNuPNRT4mmZ6BTIr5kwcRWYEL1xZtY4QkwuD
+ Cdk/i0Qqw9EnAZf8VIT/cTy885ddDyhZ4lov5rq95dXNSPzv9gB9qRfcrXRH0o5S8yYP
+ yE+nSoWAbSWG0neAFqXOkR7oYu0rQaNhAQZ4ZkDyyDqcw707hQbrwiruyIqJCFnX7naR
+ HHe4/lu6D48lN26My8lUwLTIMj+vxBX6SmDNtjv6YVdN4WEXcZ7O3bKH4VuyllDkdMb0
+ rYvg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795985435; x=1796590235;
+ d=1e100.net; s=20260707; t=1795985437; x=1796590237;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=0rETUFJPEMRo0rUjaHetVjHfFAVN42tzeJcjI1NNhwo=;
- b=W2NvGDmSKcaxBSeDFTUEXJDt7xy309TS+2cJWbEGxGhEI1XwLAY2HorPnh1XLT51BG
- pVzyke4F87R7AoJ7iXbdC/W+21mhT7wB5YXmgYs+lQzM3h5l0uNfOGIS4KBW2ZUxoTNy
- D4VVRXdBfUfsla7ajhajo3YZ4rHThn5POVzjhbPDS5P5SjNDuGH8n6fTgu0u6AotEMVO
- +NDVlRM2wCPd9h69xU2Jc7fAJdoFJx3pKYjx5AelkeQQ086z8DWscwlw1aQH/LiCk86S
- Uuhx6e+Kd59AZahu15cZiFM83++1Mn+Hjvjaxht5EJm2+AVxppLYHBIqSYKOqH3dlrMG
- U+Iw==
-X-Gm-Message-State: APuU4Z/zlUZyzBWDmEhex+LYxZDGEpC//UX3IMfrEngpW0GCW3mwRm4y
- vjeX2iUQJpEsKZRkEALIXyx1r0TR2bu5es2tfqj22fgNZUq7Bhsx+24nx8EfO7ltZRxHsXj5HYZ
- WWz7G5bA=
-X-Gm-Gg: AZFdTZcXlffmKRXpqabO8V9ZCuclvY0F8/fSCgmKHzxnZWTa+3trhCUBOt4rQQZ1+oH
- e9KzC0+qkdFoVEf6RrECDIjkV+zspNKtz2u9WiwGPfDBb32PgcBpFDufz9DLQMSjH+EMmS4XVHZ
- eRgIXshsFk0cbQMN5cr6f/cvRVxfrn0eiUoPdrBm8Ma36BfL1LQfzADgRtKA5WUd8OzFNHQjGVH
- TJChBjHbB/sQW+55MgEvkbPBhqFlyafa88zYTny5mZ9YySguaDl2vdJ7Eigk7ZYJXBGQVB7LwiF
- aW6zu7EJuW0sxwvbBYiBKEDzY0yQifYL17JDEgCeWZs6JMv8W4+56X45CQMdpJ+EEa36RZcq0eq
- P9G/Ey2AzGBqzJzd9+L9Vy/9Y3HrfFnqwW+Zh2S473ccPifAsSjX6MA+WdXyVdV8FjrRDjSLEQM
- 3U1nF6N/Dg3+LHJrK40LvB8BiN/wiad8+AC5EEKA9AR9KzWqepz50yGvc5Svnr3PujbketFmRwu
- v+1RPwgEBBvYBVOFpYH++xQm6v0otXQJ8ArY5tnHC7TsxC4p6fe18pC8XWZeg7WsrxxI+hAH3AJ
- EVfSg4JfSuLTtX7veWyzcqHoGO5yjZjySfljYN1OB0dp7W1SJpBCrfbReu1e8wY6mW1Q
-X-Received: by 2002:a17:90b:1cc4:b0:3b3:af8e:ea98 with SMTP id
- 98e67ed59e1d1-3b41caeb09cmr27114298a91.37.1795985435586; 
- Sun, 29 Nov 2026 12:50:35 -0800 (PST)
+ bh=r8R/AWpmwsyvZBSNKjGj5UoOWK2a7iu8jDAGtnn1gus=;
+ b=wKuk8b/xTpahgL7D66xae5x6aDrDW8OukBxdDvutJbFenYpbqC4lslNKcEmne/AQH2
+ qc85a7VNtZAIRFcO7Ws/MFaXSAvWZI7u10L4SwWv8LMzLlFkEXm5taGslJLeKsO0F1O6
+ AKirq89TEAVhN4AiHlprX09gLhlMVdzZ0umt8EnKj2pPrmsPgUs02bPWVmI71Q5wjIXs
+ UlapEo9Yeg3z35tm5G4YrR93hcgpm128IbSKbxwVVA01heM/TWa58i3fDKuQb+Dnb3dH
+ mWPSE21k0MnQr1mNqBoA3CMKAFmz2vqgWETHQeO+lBf80ClnEkdLN7Hz5OPAprX9/QuQ
+ jK0g==
+X-Gm-Message-State: APuU4Z/DvJER8ZCAFU0gV7k0bYfI+Eo0yTALhaJA7rQ/KVNrsDPJIqOH
+ bqQtm5MuMFq3gIHNZ2Hpwyopr8mDpXmaEGrqPK0qeeowYp1xlac0p32C6yfx6eQlZWvA/6eiG7n
+ J8CfB3bg=
+X-Gm-Gg: AZFdTZfAmthP6DDyHrwyoLUAi1fRM3VYc8CUGQ5eV50zPtb9RDgGlNViIRg7DrRf/RO
+ 4GgMHfjyX0L/nkr88ojJhcyoOm3c/oTFQkAUbGTqJLPlIz4JTXMqFXJv9J+ZVWUr2jLts9BcXKr
+ 0kIuRhFYda/kzHDIb8q3VTN/LcK0maVfueHb6GXQvjVvmI3rCOC1+Gqq8MYZjkWc6Sgr3lIoR1m
+ cFTxwb6gFgoxxoHCPkM83H0DHiwVnVAyelefA2YQWDdoh00BJ50epULlITzs5WOEwEbGdQsWj3R
+ ZQYEnEQLxygYIyaRQ+gI+foyRUZ8/aNJQGa8UDjankZe1JNSR6xxibraMQ7+L220XCNlaCiGVOc
+ 3hZVgmZrZvNXtlpneH73XFqgHPDfdRf5Zacn3coQQNDxZkULc1stqtlOl7j/KCFKMzNNpBqiNUm
+ v1CCIJeGyFM1WznmNamUBk6Y6ICILGCcSCLOaYxZfCl/Myyc+CmPghm4BGFy0+RE8rYT5pWEKQl
+ NcQW+CMKupASdBfIWpKMrjg4zQj/K/S57gGM6SRQtgbyiGoaI5C0O4nRfxwXwOuHcVA91E8szSO
+ bP2wepjo41hMGwMAenBJOBUPzTucfM0DZbLQIAMlUdb9JY8tMzPsYd2BRu36hykGSagE
+X-Received: by 2002:a17:90a:e70c:b0:3b3:c04e:4b61 with SMTP id
+ 98e67ed59e1d1-3b41cafe407mr32615075a91.47.1795985437358; 
+ Sun, 29 Nov 2026 12:50:37 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b50234fb25sm10383968a91.2.2026.11.29.12.50.33
+ 98e67ed59e1d1-3b50234fb25sm10383968a91.2.2026.11.29.12.50.35
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 29 Nov 2026 12:50:34 -0800 (PST)
+ Sun, 29 Nov 2026 12:50:36 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Dariusz Sosnowski <dsosnowski@nvidia.com>,
- Viacheslav Ovsiienko <viacheslavo@nvidia.com>,
- Bing Zhao <bingz@nvidia.com>, Ori Kam <orika@nvidia.com>,
- Suanming Mou <suanmingm@nvidia.com>, Matan Azrad <matan@nvidia.com>
-Subject: [PATCH 17/45] common/mlx5: do not export internal symbols used only
- in common code
-Date: Sun, 29 Nov 2026 12:49:02 -0800
-Message-ID: <20261129205006.1440292-18-stephen@networkplumber.org>
+ Jingjing Wu <jingjing.wu@intel.com>,
+ Praveen Shetty <praveen.shetty@intel.com>
+Subject: [PATCH 18/45] net/idpf: do not export internal symbols used only in
+ the driver
+Date: Sun, 29 Nov 2026 12:49:03 -0800
+Message-ID: <20261129205006.1440292-19-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261129205006.1440292-1-stephen@networkplumber.org>
 References: <20261129205006.1440292-1-stephen@networkplumber.org>
@@ -94,257 +92,377 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-These DevX commands, the multi-process request helpers, the list
-lookup and the malloc statistics dump are only used inside
-common/mlx5. The net, crypto, compress and regex mlx5 drivers use
-other entry points, which keep their exports.
+The single queue and split queue burst functions are installed
+through the Rx and Tx path info tables, and the listed virtchnl and
+queue helpers are called from the idpf driver itself. The cpfl
+driver, which is the only other user of the idpf common code, does
+not reference any of them.
+
+Drop the internal exports and the matching __rte_internal tags.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/common/mlx5/mlx5_common.c       | 1 -
- drivers/common/mlx5/mlx5_common_mp.c    | 4 ----
- drivers/common/mlx5/mlx5_common_mp.h    | 4 ----
- drivers/common/mlx5/mlx5_common_utils.c | 1 -
- drivers/common/mlx5/mlx5_common_utils.h | 1 -
- drivers/common/mlx5/mlx5_devx_cmds.c    | 7 -------
- drivers/common/mlx5/mlx5_devx_cmds.h    | 7 -------
- drivers/common/mlx5/mlx5_malloc.c       | 1 -
- drivers/common/mlx5/mlx5_malloc.h       | 1 -
- 9 files changed, 27 deletions(-)
+ drivers/net/intel/idpf/idpf_common_device.c      |  1 -
+ drivers/net/intel/idpf/idpf_common_device.h      |  1 -
+ drivers/net/intel/idpf/idpf_common_rxtx.c        |  9 ---------
+ drivers/net/intel/idpf/idpf_common_rxtx.h        | 16 ----------------
+ drivers/net/intel/idpf/idpf_common_rxtx_avx2.c   |  3 ---
+ drivers/net/intel/idpf/idpf_common_rxtx_avx512.c |  4 ----
+ drivers/net/intel/idpf/idpf_common_virtchnl.c    |  8 --------
+ drivers/net/intel/idpf/idpf_common_virtchnl.h    |  8 --------
+ 8 files changed, 50 deletions(-)
 
-diff --git a/drivers/common/mlx5/mlx5_common.c b/drivers/common/mlx5/mlx5_common.c
-index f4b8904366..6180402105 100644
---- a/drivers/common/mlx5/mlx5_common.c
-+++ b/drivers/common/mlx5/mlx5_common.c
-@@ -21,7 +21,6 @@
- #include "mlx5_common_defs.h"
- #include "mlx5_common_private.h"
- 
--RTE_EXPORT_INTERNAL_SYMBOL(mlx5_haswell_broadwell_cpu)
- uint8_t mlx5_haswell_broadwell_cpu;
- 
- /* Driver type key for new device global syntax. */
-diff --git a/drivers/common/mlx5/mlx5_common_mp.c b/drivers/common/mlx5/mlx5_common_mp.c
-index 1ff268f348..dd05c17a6e 100644
---- a/drivers/common/mlx5/mlx5_common_mp.c
-+++ b/drivers/common/mlx5/mlx5_common_mp.c
-@@ -25,7 +25,6 @@
-  * @return
-  *   0 on success, a negative errno value otherwise and rte_errno is set.
-  */
--RTE_EXPORT_INTERNAL_SYMBOL(mlx5_mp_req_mr_create)
- int
- mlx5_mp_req_mr_create(struct mlx5_common_device *cdev, uintptr_t addr)
- {
-@@ -65,7 +64,6 @@ mlx5_mp_req_mr_create(struct mlx5_common_device *cdev, uintptr_t addr)
-  * @param reg
-  *   True to register the mempool, False to unregister.
-  */
--RTE_EXPORT_INTERNAL_SYMBOL(mlx5_mp_req_mempool_reg)
- int
- mlx5_mp_req_mempool_reg(struct mlx5_common_device *cdev,
- 			struct rte_mempool *mempool, bool reg,
-@@ -215,7 +213,6 @@ mlx5_mp_init_primary(const char *name, const rte_mp_t primary_action)
- /**
-  * Un-initialize by primary process.
-  */
--RTE_EXPORT_INTERNAL_SYMBOL(mlx5_mp_uninit_primary)
- void
- mlx5_mp_uninit_primary(const char *name)
- {
-@@ -237,7 +234,6 @@ mlx5_mp_init_secondary(const char *name, const rte_mp_t secondary_action)
- /**
-  * Un-initialize by secondary process.
-  */
--RTE_EXPORT_INTERNAL_SYMBOL(mlx5_mp_uninit_secondary)
- void
- mlx5_mp_uninit_secondary(const char *name)
- {
-diff --git a/drivers/common/mlx5/mlx5_common_mp.h b/drivers/common/mlx5/mlx5_common_mp.h
-index ab8bcccba6..eb1d9521a0 100644
---- a/drivers/common/mlx5/mlx5_common_mp.h
-+++ b/drivers/common/mlx5/mlx5_common_mp.h
-@@ -126,15 +126,11 @@ mp_init_port_agnostic_msg(struct rte_mp_msg *msg, enum mlx5_mp_req_type type)
- 
- __rte_internal
- int mlx5_mp_init_primary(const char *name, const rte_mp_t primary_action);
--__rte_internal
- void mlx5_mp_uninit_primary(const char *name);
- __rte_internal
- int mlx5_mp_init_secondary(const char *name, const rte_mp_t secondary_action);
--__rte_internal
- void mlx5_mp_uninit_secondary(const char *name);
--__rte_internal
- int mlx5_mp_req_mr_create(struct mlx5_common_device *cdev, uintptr_t addr);
--__rte_internal
- int mlx5_mp_req_mempool_reg(struct mlx5_common_device *cdev,
- 			    struct rte_mempool *mempool, bool reg,
- 			    bool is_extmem);
-diff --git a/drivers/common/mlx5/mlx5_common_utils.c b/drivers/common/mlx5/mlx5_common_utils.c
-index 14056cebcb..f6f7c27f76 100644
---- a/drivers/common/mlx5/mlx5_common_utils.c
-+++ b/drivers/common/mlx5/mlx5_common_utils.c
-@@ -122,7 +122,6 @@ _mlx5_list_lookup(struct mlx5_list_inconst *l_inconst,
- 	return entry;
+diff --git a/drivers/net/intel/idpf/idpf_common_device.c b/drivers/net/intel/idpf/idpf_common_device.c
+index 1586dae96c..b03f34bae3 100644
+--- a/drivers/net/intel/idpf/idpf_common_device.c
++++ b/drivers/net/intel/idpf/idpf_common_device.c
+@@ -636,7 +636,6 @@ idpf_vport_rss_config(struct idpf_vport *vport)
+ 	return ret;
  }
  
--RTE_EXPORT_INTERNAL_SYMBOL(mlx5_list_lookup)
- struct mlx5_list_entry *
- mlx5_list_lookup(struct mlx5_list *list, void *ctx)
- {
-diff --git a/drivers/common/mlx5/mlx5_common_utils.h b/drivers/common/mlx5/mlx5_common_utils.h
-index e56f367bf2..4f20058245 100644
---- a/drivers/common/mlx5/mlx5_common_utils.h
-+++ b/drivers/common/mlx5/mlx5_common_utils.h
-@@ -184,7 +184,6 @@ struct mlx5_list *mlx5_list_create(const char *name, void *ctx,
-  * @return
-  *   Pointer of the list entry if found, NULL otherwise.
-  */
--__rte_internal
- struct mlx5_list_entry *mlx5_list_lookup(struct mlx5_list *list,
- 					   void *ctx);
- 
-diff --git a/drivers/common/mlx5/mlx5_devx_cmds.c b/drivers/common/mlx5/mlx5_devx_cmds.c
-index e5d9c92779..93c0d8d329 100644
---- a/drivers/common/mlx5/mlx5_devx_cmds.c
-+++ b/drivers/common/mlx5/mlx5_devx_cmds.c
-@@ -138,7 +138,6 @@ mlx5_devx_cmd_register_read(void *ctx, uint16_t reg_id, uint32_t arg,
-  * @return
-  *   0 on success, a negative value otherwise.
-  */
--RTE_EXPORT_INTERNAL_SYMBOL(mlx5_devx_cmd_register_write)
+-RTE_EXPORT_INTERNAL_SYMBOL(idpf_vport_irq_map_config)
  int
- mlx5_devx_cmd_register_write(void *ctx, uint16_t reg_id, uint32_t arg,
- 			     uint32_t *data, uint32_t dw_cnt)
-@@ -987,7 +986,6 @@ mlx5_devx_query_pkt_integrity_match(void *hcattr)
-  * @return
-  *   0 on success, a negative value otherwise.
-  */
--RTE_EXPORT_INTERNAL_SYMBOL(mlx5_devx_cmd_query_hca_attr)
- int
- mlx5_devx_cmd_query_hca_attr(void *ctx,
- 			     struct mlx5_hca_attr *attr)
-@@ -1772,7 +1770,6 @@ mlx5_devx_cmd_query_rq(struct mlx5_devx_obj *rq_obj, void *out, size_t outlen)
-  * @return
-  *   The DevX object created, NULL otherwise and rte_errno is set.
-  */
--RTE_EXPORT_INTERNAL_SYMBOL(mlx5_devx_cmd_create_rmp)
- struct mlx5_devx_obj *
- mlx5_devx_cmd_create_rmp(void *ctx,
- 			 struct mlx5_devx_create_rmp_attr *rmp_attr,
-@@ -2359,7 +2356,6 @@ mlx5_devx_cmd_flow_single_dump(void *rule_info __rte_unused,
-  * @return
-  *   The DevX object created, NULL otherwise and rte_errno is set.
-  */
--RTE_EXPORT_INTERNAL_SYMBOL(mlx5_devx_cmd_create_cq)
- struct mlx5_devx_obj *
- mlx5_devx_cmd_create_cq(void *ctx, struct mlx5_devx_cq_attr *attr)
+ idpf_vport_irq_map_config(struct idpf_vport *vport, uint16_t nb_rx_queues)
  {
-@@ -2981,7 +2977,6 @@ mlx5_devx_cmd_create_flow_hit_aso_obj(void *ctx, uint32_t pd)
-  * @return
-  *   The DevX object created, NULL otherwise and rte_errno is set.
-  */
--RTE_EXPORT_INTERNAL_SYMBOL(mlx5_devx_cmd_alloc_pd)
- struct mlx5_devx_obj *
- mlx5_devx_cmd_alloc_pd(void *ctx)
- {
-@@ -3394,7 +3389,6 @@ mlx5_devx_cmd_create_dek_obj(void *ctx, struct mlx5_devx_dek_attr *attr)
-  * @return
-  *   The DevX object created, NULL otherwise and rte_errno is set.
-  */
--RTE_EXPORT_INTERNAL_SYMBOL(mlx5_devx_cmd_create_import_kek_obj)
- struct mlx5_devx_obj *
- mlx5_devx_cmd_create_import_kek_obj(void *ctx,
- 				    struct mlx5_devx_import_kek_attr *attr)
-@@ -3442,7 +3436,6 @@ mlx5_devx_cmd_create_import_kek_obj(void *ctx,
-  * @return
-  *   The DevX object created, NULL otherwise and rte_errno is set.
-  */
--RTE_EXPORT_INTERNAL_SYMBOL(mlx5_devx_cmd_create_credential_obj)
- struct mlx5_devx_obj *
- mlx5_devx_cmd_create_credential_obj(void *ctx,
- 				    struct mlx5_devx_credential_attr *attr)
-diff --git a/drivers/common/mlx5/mlx5_devx_cmds.h b/drivers/common/mlx5/mlx5_devx_cmds.h
-index 504b4a4f64..d6f0d35d91 100644
---- a/drivers/common/mlx5/mlx5_devx_cmds.h
-+++ b/drivers/common/mlx5/mlx5_devx_cmds.h
-@@ -748,7 +748,6 @@ int mlx5_devx_cmd_flow_counter_query(struct mlx5_devx_obj *dcs,
- 				     uint32_t mkey, void *addr,
- 				     void *cmd_comp,
- 				     uint64_t async_id);
--__rte_internal
- int mlx5_devx_cmd_query_hca_attr(void *ctx,
- 				 struct mlx5_hca_attr *attr);
+diff --git a/drivers/net/intel/idpf/idpf_common_device.h b/drivers/net/intel/idpf/idpf_common_device.h
+index f4c7f1b2d1..96a2bb1d7f 100644
+--- a/drivers/net/intel/idpf/idpf_common_device.h
++++ b/drivers/net/intel/idpf/idpf_common_device.h
+@@ -250,7 +250,6 @@ __rte_internal
+ int idpf_vport_deinit(struct idpf_vport *vport);
  __rte_internal
-@@ -771,7 +770,6 @@ struct mlx5_devx_obj *mlx5_devx_cmd_create_rq(void *ctx,
- __rte_internal
- int mlx5_devx_cmd_modify_rq(struct mlx5_devx_obj *rq,
- 			    struct mlx5_devx_modify_rq_attr *rq_attr);
+ int idpf_vport_rss_config(struct idpf_vport *vport);
 -__rte_internal
- struct mlx5_devx_obj *mlx5_devx_cmd_create_rmp(void *ctx,
- 			struct mlx5_devx_create_rmp_attr *rq_attr, int socket);
+ int idpf_vport_irq_map_config(struct idpf_vport *vport, uint16_t nb_rx_queues);
  __rte_internal
-@@ -805,7 +803,6 @@ int mlx5_devx_cmd_flow_dump(void *fdb_domain, void *rx_domain, void *tx_domain,
- 			    FILE *file);
- __rte_internal
- int mlx5_devx_cmd_flow_single_dump(void *rule, FILE *file);
--__rte_internal
- struct mlx5_devx_obj *mlx5_devx_cmd_create_cq(void *ctx,
- 					      struct mlx5_devx_cq_attr *attr);
- __rte_internal
-@@ -846,7 +843,6 @@ __rte_internal
- int mlx5_devx_cmd_register_read(void *ctx, uint16_t reg_id,
- 				uint32_t arg, uint32_t *data, uint32_t dw_cnt);
- 
--__rte_internal
- int mlx5_devx_cmd_register_write(void *ctx, uint16_t reg_id,
- 				 uint32_t arg, uint32_t *data, uint32_t dw_cnt);
- 
-@@ -890,7 +886,6 @@ int mlx5_devx_cmd_query_virtio_q_counters(struct mlx5_devx_obj *couners_obj,
- __rte_internal
- struct mlx5_devx_obj *mlx5_devx_cmd_create_flow_hit_aso_obj(void *ctx,
- 							    uint32_t pd);
--__rte_internal
- struct mlx5_devx_obj *mlx5_devx_cmd_alloc_pd(void *ctx);
- 
- __rte_internal
-@@ -926,12 +921,10 @@ __rte_internal
- struct mlx5_devx_obj *
- mlx5_devx_cmd_create_dek_obj(void *ctx, struct mlx5_devx_dek_attr *attr);
- 
--__rte_internal
- struct mlx5_devx_obj *
- mlx5_devx_cmd_create_import_kek_obj(void *ctx,
- 				    struct mlx5_devx_import_kek_attr *attr);
- 
--__rte_internal
- struct mlx5_devx_obj *
- mlx5_devx_cmd_create_credential_obj(void *ctx,
- 				    struct mlx5_devx_credential_attr *attr);
-diff --git a/drivers/common/mlx5/mlx5_malloc.c b/drivers/common/mlx5/mlx5_malloc.c
-index 86e2b8881e..fc19f5408e 100644
---- a/drivers/common/mlx5/mlx5_malloc.c
-+++ b/drivers/common/mlx5/mlx5_malloc.c
-@@ -289,7 +289,6 @@ mlx5_free(void *addr)
- 	}
+ int idpf_vport_irq_unmap_config(struct idpf_vport *vport, uint16_t nb_rx_queues);
+diff --git a/drivers/net/intel/idpf/idpf_common_rxtx.c b/drivers/net/intel/idpf/idpf_common_rxtx.c
+index eb29024547..61e5bc035c 100644
+--- a/drivers/net/intel/idpf/idpf_common_rxtx.c
++++ b/drivers/net/intel/idpf/idpf_common_rxtx.c
+@@ -284,7 +284,6 @@ idpf_qc_split_tx_complq_reset(struct idpf_complq *cq)
+ 	cq->expected_gen_id = 1;
  }
  
--RTE_EXPORT_INTERNAL_SYMBOL(mlx5_memory_stat_dump)
+-RTE_EXPORT_INTERNAL_SYMBOL(idpf_splitq_rearm_common)
  void
- mlx5_memory_stat_dump(void)
+ idpf_splitq_rearm_common(struct idpf_rx_queue *rx_bufq)
  {
-diff --git a/drivers/common/mlx5/mlx5_malloc.h b/drivers/common/mlx5/mlx5_malloc.h
-index 46ea5bc8f0..5ca426c55e 100644
---- a/drivers/common/mlx5/mlx5_malloc.h
-+++ b/drivers/common/mlx5/mlx5_malloc.h
-@@ -47,7 +47,6 @@ void mlx5_malloc_mem_select(uint32_t sys_mem_en);
- /**
-  * Dump the PMD memory usage statistic.
-  */
--__rte_internal
- void mlx5_memory_stat_dump(void);
+@@ -372,7 +371,6 @@ idpf_qc_single_tx_queue_reset(struct ci_tx_queue *txq)
+ 	txq->tx_next_rs = txq->tx_rs_thresh - 1;
+ }
  
- /**
+-RTE_EXPORT_INTERNAL_SYMBOL(idpf_qc_rx_queue_release)
+ void
+ idpf_qc_rx_queue_release(void *rxq)
+ {
+@@ -403,7 +401,6 @@ idpf_qc_rx_queue_release(void *rxq)
+ 	rte_free(q);
+ }
+ 
+-RTE_EXPORT_INTERNAL_SYMBOL(idpf_qc_tx_queue_release)
+ void
+ idpf_qc_tx_queue_release(void *txq)
+ {
+@@ -651,7 +648,6 @@ idpf_split_rx_bufq_refill(struct idpf_rx_queue *rx_bufq)
+ 	rx_bufq->rx_tail = next_avail;
+ }
+ 
+-RTE_EXPORT_INTERNAL_SYMBOL(idpf_dp_splitq_recv_pkts)
+ uint16_t
+ idpf_dp_splitq_recv_pkts(void *rx_queue, struct rte_mbuf **rx_pkts,
+ 			 uint16_t nb_pkts)
+@@ -932,7 +928,6 @@ idpf_get_context_desc(uint64_t ol_flags, const struct rte_mbuf *mbuf,
+ 	return 1;
+ }
+ 
+-RTE_EXPORT_INTERNAL_SYMBOL(idpf_dp_splitq_xmit_pkts)
+ uint16_t
+ idpf_dp_splitq_xmit_pkts(void *tx_queue, struct rte_mbuf **tx_pkts,
+ 			 uint16_t nb_pkts)
+@@ -1164,7 +1159,6 @@ idpf_singleq_rx_rss_offload(struct rte_mbuf *mb,
+ 
+ }
+ 
+-RTE_EXPORT_INTERNAL_SYMBOL(idpf_dp_singleq_recv_pkts)
+ uint16_t
+ idpf_dp_singleq_recv_pkts(void *rx_queue, struct rte_mbuf **rx_pkts,
+ 			  uint16_t nb_pkts)
+@@ -1288,7 +1282,6 @@ idpf_dp_singleq_recv_pkts(void *rx_queue, struct rte_mbuf **rx_pkts,
+ 	return nb_rx;
+ }
+ 
+-RTE_EXPORT_INTERNAL_SYMBOL(idpf_dp_singleq_recv_scatter_pkts)
+ uint16_t
+ idpf_dp_singleq_recv_scatter_pkts(void *rx_queue, struct rte_mbuf **rx_pkts,
+ 			       uint16_t nb_pkts)
+@@ -1434,7 +1427,6 @@ idpf_dp_singleq_recv_scatter_pkts(void *rx_queue, struct rte_mbuf **rx_pkts,
+ }
+ 
+ /* TX function */
+-RTE_EXPORT_INTERNAL_SYMBOL(idpf_dp_singleq_xmit_pkts)
+ uint16_t
+ idpf_dp_singleq_xmit_pkts(void *tx_queue, struct rte_mbuf **tx_pkts,
+ 			  uint16_t nb_pkts)
+@@ -1444,7 +1436,6 @@ idpf_dp_singleq_xmit_pkts(void *tx_queue, struct rte_mbuf **tx_pkts,
+ 			idpf_get_context_desc, NULL, NULL);
+ }
+ 
+-RTE_EXPORT_INTERNAL_SYMBOL(idpf_dp_singleq_xmit_pkts_simple)
+ uint16_t
+ idpf_dp_singleq_xmit_pkts_simple(void *tx_queue, struct rte_mbuf **tx_pkts,
+ 				   uint16_t nb_pkts)
+diff --git a/drivers/net/intel/idpf/idpf_common_rxtx.h b/drivers/net/intel/idpf/idpf_common_rxtx.h
+index a4843c9f69..128455b595 100644
+--- a/drivers/net/intel/idpf/idpf_common_rxtx.h
++++ b/drivers/net/intel/idpf/idpf_common_rxtx.h
+@@ -221,13 +221,10 @@ __rte_internal
+ void idpf_qc_split_tx_release_mbufs(struct ci_tx_queue *txq);
+ __rte_internal
+ void idpf_qc_split_tx_complq_reset(struct idpf_complq *cq);
+-__rte_internal
+ void idpf_splitq_rearm_common(struct idpf_rx_queue *rx_bufq);
+ __rte_internal
+ void idpf_qc_single_tx_queue_reset(struct ci_tx_queue *txq);
+-__rte_internal
+ void idpf_qc_rx_queue_release(void *rxq);
+-__rte_internal
+ void idpf_qc_tx_queue_release(void *txq);
+ __rte_internal
+ int idpf_qc_ts_mbuf_register(struct idpf_rx_queue *rxq);
+@@ -235,19 +232,14 @@ __rte_internal
+ int idpf_qc_single_rxq_mbufs_alloc(struct idpf_rx_queue *rxq);
+ __rte_internal
+ int idpf_qc_split_rxq_mbufs_alloc(struct idpf_rx_queue *rxq);
+-__rte_internal
+ uint16_t idpf_dp_splitq_recv_pkts(void *rx_queue, struct rte_mbuf **rx_pkts,
+ 				  uint16_t nb_pkts);
+-__rte_internal
+ uint16_t idpf_dp_splitq_xmit_pkts(void *tx_queue, struct rte_mbuf **tx_pkts,
+ 				  uint16_t nb_pkts);
+-__rte_internal
+ uint16_t idpf_dp_singleq_recv_pkts(void *rx_queue, struct rte_mbuf **rx_pkts,
+ 				   uint16_t nb_pkts);
+-__rte_internal
+ uint16_t idpf_dp_singleq_xmit_pkts(void *tx_queue, struct rte_mbuf **tx_pkts,
+ 				   uint16_t nb_pkts);
+-__rte_internal
+ uint16_t idpf_dp_singleq_xmit_pkts_simple(void *tx_queue, struct rte_mbuf **tx_pkts,
+ 				   uint16_t nb_pkts);
+ __rte_internal
+@@ -257,34 +249,26 @@ __rte_internal
+ int idpf_qc_singleq_rx_vec_setup(struct idpf_rx_queue *rxq);
+ __rte_internal
+ int idpf_qc_splitq_rx_vec_setup(struct idpf_rx_queue *rxq);
+-__rte_internal
+ uint16_t idpf_dp_singleq_recv_pkts_avx512(void *rx_queue,
+ 					  struct rte_mbuf **rx_pkts,
+ 					  uint16_t nb_pkts);
+-__rte_internal
+ uint16_t idpf_dp_splitq_recv_pkts_avx512(void *tx_queue, struct rte_mbuf **tx_pkts,
+ 					 uint16_t nb_pkts);
+-__rte_internal
+ uint16_t idpf_dp_singleq_xmit_pkts_avx512(void *tx_queue,
+ 					  struct rte_mbuf **tx_pkts,
+ 					  uint16_t nb_pkts);
+-__rte_internal
+ uint16_t idpf_dp_splitq_xmit_pkts_avx512(void *tx_queue, struct rte_mbuf **tx_pkts,
+ 					 uint16_t nb_pkts);
+-__rte_internal
+ uint16_t idpf_dp_splitq_recv_pkts_avx2(void *rxq, struct rte_mbuf **rx_pkts,
+ 				     uint16_t nb_pkts);
+-__rte_internal
+ uint16_t idpf_dp_singleq_recv_scatter_pkts(void *rx_queue, struct rte_mbuf **rx_pkts,
+ 			  uint16_t nb_pkts);
+-__rte_internal
+ uint16_t idpf_dp_splitq_xmit_pkts_avx2(void *tx_queue, struct rte_mbuf **tx_pkts,
+ 				       uint16_t nb_pkts);
+ __rte_internal
+ uint16_t idpf_dp_singleq_recv_pkts_avx2(void *rx_queue,
+ 					struct rte_mbuf **rx_pkts,
+ 					uint16_t nb_pkts);
+-__rte_internal
+ uint16_t idpf_dp_singleq_xmit_pkts_avx2(void *tx_queue,
+ 					struct rte_mbuf **tx_pkts,
+ 					uint16_t nb_pkts);
+diff --git a/drivers/net/intel/idpf/idpf_common_rxtx_avx2.c b/drivers/net/intel/idpf/idpf_common_rxtx_avx2.c
+index 14f9350c01..7ed407a4df 100644
+--- a/drivers/net/intel/idpf/idpf_common_rxtx_avx2.c
++++ b/drivers/net/intel/idpf/idpf_common_rxtx_avx2.c
+@@ -482,7 +482,6 @@ idpf_dp_singleq_recv_pkts_avx2(void *rx_queue, struct rte_mbuf **rx_pkts, uint16
+ 	return _idpf_singleq_recv_raw_pkts_vec_avx2(rx_queue, rx_pkts, nb_pkts);
+ }
+ 
+-RTE_EXPORT_INTERNAL_SYMBOL(idpf_dp_splitq_recv_pkts_avx2)
+ uint16_t
+ idpf_dp_splitq_recv_pkts_avx2(void *rxq, struct rte_mbuf **rx_pkts, uint16_t nb_pkts)
+ {
+@@ -757,7 +756,6 @@ idpf_singleq_xmit_fixed_burst_vec_avx2(void *tx_queue, struct rte_mbuf **tx_pkts
+ 	return nb_pkts;
+ }
+ 
+-RTE_EXPORT_INTERNAL_SYMBOL(idpf_dp_singleq_xmit_pkts_avx2)
+ uint16_t
+ idpf_dp_singleq_xmit_pkts_avx2(void *tx_queue, struct rte_mbuf **tx_pkts,
+ 			       uint16_t nb_pkts)
+@@ -939,7 +937,6 @@ idpf_splitq_xmit_fixed_burst_vec_avx2(void *tx_queue, struct rte_mbuf **tx_pkts,
+ 	return nb_pkts;
+ }
+ 
+-RTE_EXPORT_INTERNAL_SYMBOL(idpf_dp_splitq_xmit_pkts_avx2)
+ uint16_t
+ idpf_dp_splitq_xmit_pkts_avx2(void *tx_queue, struct rte_mbuf **tx_pkts,
+ 					uint16_t nb_pkts)
+diff --git a/drivers/net/intel/idpf/idpf_common_rxtx_avx512.c b/drivers/net/intel/idpf/idpf_common_rxtx_avx512.c
+index 5788a009ab..7d29e0b12d 100644
+--- a/drivers/net/intel/idpf/idpf_common_rxtx_avx512.c
++++ b/drivers/net/intel/idpf/idpf_common_rxtx_avx512.c
+@@ -548,7 +548,6 @@ _idpf_singleq_recv_raw_pkts_avx512(struct idpf_rx_queue *rxq,
+  * Notice:
+  * - nb_pkts < IDPF_DESCS_PER_LOOP, just return no packet
+  */
+-RTE_EXPORT_INTERNAL_SYMBOL(idpf_dp_singleq_recv_pkts_avx512)
+ uint16_t
+ idpf_dp_singleq_recv_pkts_avx512(void *rx_queue, struct rte_mbuf **rx_pkts,
+ 				 uint16_t nb_pkts)
+@@ -966,7 +965,6 @@ _idpf_splitq_recv_raw_pkts_avx512(struct idpf_rx_queue *rxq,
+ }
+ 
+ /* only bufq2 can receive pkts */
+-RTE_EXPORT_INTERNAL_SYMBOL(idpf_dp_splitq_recv_pkts_avx512)
+ uint16_t
+ idpf_dp_splitq_recv_pkts_avx512(void *rx_queue, struct rte_mbuf **rx_pkts,
+ 			     uint16_t nb_pkts)
+@@ -1124,7 +1122,6 @@ idpf_singleq_xmit_pkts_vec_avx512_cmn(void *tx_queue, struct rte_mbuf **tx_pkts,
+ 	return nb_tx;
+ }
+ 
+-RTE_EXPORT_INTERNAL_SYMBOL(idpf_dp_singleq_xmit_pkts_avx512)
+ uint16_t
+ idpf_dp_singleq_xmit_pkts_avx512(void *tx_queue, struct rte_mbuf **tx_pkts,
+ 				 uint16_t nb_pkts)
+@@ -1326,7 +1323,6 @@ idpf_splitq_xmit_pkts_vec_avx512_cmn(void *tx_queue, struct rte_mbuf **tx_pkts,
+ 	return nb_tx;
+ }
+ 
+-RTE_EXPORT_INTERNAL_SYMBOL(idpf_dp_splitq_xmit_pkts_avx512)
+ uint16_t
+ idpf_dp_splitq_xmit_pkts_avx512(void *tx_queue, struct rte_mbuf **tx_pkts,
+ 				uint16_t nb_pkts)
+diff --git a/drivers/net/intel/idpf/idpf_common_virtchnl.c b/drivers/net/intel/idpf/idpf_common_virtchnl.c
+index 4befd5fc83..b1a13d1c56 100644
+--- a/drivers/net/intel/idpf/idpf_common_virtchnl.c
++++ b/drivers/net/intel/idpf/idpf_common_virtchnl.c
+@@ -187,7 +187,6 @@ idpf_read_msg_from_cp(struct idpf_adapter *adapter, uint16_t buf_len,
+ #define MAX_TRY_TIMES 200
+ #define ASQ_DELAY_MS  10
+ 
+-RTE_EXPORT_INTERNAL_SYMBOL(idpf_vc_one_msg_read)
+ int
+ idpf_vc_one_msg_read(struct idpf_adapter *adapter, uint32_t ops, uint16_t buf_len,
+ 		     uint8_t *buf)
+@@ -262,7 +261,6 @@ idpf_vc_cmd_execute(struct idpf_adapter *adapter, struct idpf_cmd_info *args)
+ 	return err;
+ }
+ 
+-RTE_EXPORT_INTERNAL_SYMBOL(idpf_vc_api_version_check)
+ int
+ idpf_vc_api_version_check(struct idpf_adapter *adapter)
+ {
+@@ -303,7 +301,6 @@ idpf_vc_api_version_check(struct idpf_adapter *adapter)
+ 	return 0;
+ }
+ 
+-RTE_EXPORT_INTERNAL_SYMBOL(idpf_vc_caps_get)
+ int
+ idpf_vc_caps_get(struct idpf_adapter *adapter)
+ {
+@@ -328,7 +325,6 @@ idpf_vc_caps_get(struct idpf_adapter *adapter)
+ 	return 0;
+ }
+ 
+-RTE_EXPORT_INTERNAL_SYMBOL(idpf_vc_vport_create)
+ int
+ idpf_vc_vport_create(struct idpf_vport *vport,
+ 		     struct virtchnl2_create_vport *create_vport_info)
+@@ -647,7 +643,6 @@ idpf_vc_rss_hash_get(struct idpf_vport *vport)
+ 	return err;
+ }
+ 
+-RTE_EXPORT_INTERNAL_SYMBOL(idpf_vc_rss_hash_set)
+ int
+ idpf_vc_rss_hash_set(struct idpf_vport *vport)
+ {
+@@ -674,7 +669,6 @@ idpf_vc_rss_hash_set(struct idpf_vport *vport)
+ 	return err;
+ }
+ 
+-RTE_EXPORT_INTERNAL_SYMBOL(idpf_vc_irq_map_unmap_config)
+ int
+ idpf_vc_irq_map_unmap_config(struct idpf_vport *vport, uint16_t nb_rxq, bool map)
+ {
+@@ -893,7 +887,6 @@ idpf_vc_queue_switch(struct idpf_vport *vport, uint16_t qid,
+ }
+ 
+ #define IDPF_RXTX_QUEUE_CHUNKS_NUM	2
+-RTE_EXPORT_INTERNAL_SYMBOL(idpf_vc_queues_ena_dis)
+ int
+ idpf_vc_queues_ena_dis(struct idpf_vport *vport, bool enable)
+ {
+@@ -988,7 +981,6 @@ idpf_vc_vport_ena_dis(struct idpf_vport *vport, bool enable)
+ 	return err;
+ }
+ 
+-RTE_EXPORT_INTERNAL_SYMBOL(idpf_vc_ptype_info_query)
+ int
+ idpf_vc_ptype_info_query(struct idpf_adapter *adapter,
+ 			 struct virtchnl2_get_ptype_info *req_ptype_info,
+diff --git a/drivers/net/intel/idpf/idpf_common_virtchnl.h b/drivers/net/intel/idpf/idpf_common_virtchnl.h
+index 90fce65676..a8c693240a 100644
+--- a/drivers/net/intel/idpf/idpf_common_virtchnl.h
++++ b/drivers/net/intel/idpf/idpf_common_virtchnl.h
+@@ -8,11 +8,8 @@
+ #include "idpf_common_device.h"
+ #include "idpf_common_rxtx.h"
+ 
+-__rte_internal
+ int idpf_vc_api_version_check(struct idpf_adapter *adapter);
+-__rte_internal
+ int idpf_vc_caps_get(struct idpf_adapter *adapter);
+-__rte_internal
+ int idpf_vc_vport_create(struct idpf_vport *vport,
+ 			 struct virtchnl2_create_vport *vport_info);
+ __rte_internal
+@@ -21,9 +18,7 @@ __rte_internal
+ int idpf_vc_rss_key_set(struct idpf_vport *vport);
+ __rte_internal
+ int idpf_vc_rss_lut_set(struct idpf_vport *vport);
+-__rte_internal
+ int idpf_vc_rss_hash_set(struct idpf_vport *vport);
+-__rte_internal
+ int idpf_vc_irq_map_unmap_config(struct idpf_vport *vport,
+ 				 uint16_t nb_rxq, bool map);
+ __rte_internal
+@@ -32,7 +27,6 @@ int idpf_vc_cmd_execute(struct idpf_adapter *adapter,
+ __rte_internal
+ int idpf_vc_queue_switch(struct idpf_vport *vport, uint16_t qid,
+ 			 bool rx, bool on, uint32_t type);
+-__rte_internal
+ int idpf_vc_queues_ena_dis(struct idpf_vport *vport, bool enable);
+ __rte_internal
+ int idpf_vc_vport_ena_dis(struct idpf_vport *vport, bool enable);
+@@ -40,11 +34,9 @@ __rte_internal
+ int idpf_vc_vectors_alloc(struct idpf_vport *vport, uint16_t num_vectors);
+ __rte_internal
+ int idpf_vc_vectors_dealloc(struct idpf_vport *vport);
+-__rte_internal
+ int idpf_vc_ptype_info_query(struct idpf_adapter *adapter,
+ 			     struct virtchnl2_get_ptype_info *req_ptype_info,
+ 			     struct virtchnl2_get_ptype_info *recv_ptype_info);
+-__rte_internal
+ int idpf_vc_one_msg_read(struct idpf_adapter *adapter, uint32_t ops,
+ 			 uint16_t buf_len, uint8_t *buf);
+ __rte_internal
 -- 
 2.53.0
 
