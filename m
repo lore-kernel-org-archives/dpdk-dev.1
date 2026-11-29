@@ -2,50 +2,50 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFC0B606A323
-	for <dpdk-dev@archiver.kernel.org>; Sun, 29 Nov 2026 13:59:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CA7C606A323
+	for <dpdk-dev@archiver.kernel.org>; Sun, 29 Nov 2026 13:59:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O+5iEFFs
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lMRHKLxA
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 0B3C240678;
-	Sun, 29 Nov 2026 14:58:43 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id 21C8D40685;
+	Sun, 29 Nov 2026 14:58:46 +0100 (CET)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
- by mails.dpdk.org (Postfix) with ESMTPS id 94C9940285;
- Sun, 29 Nov 2026 14:58:41 +0100 (CET)
+ by mails.dpdk.org (Postfix) with ESMTPS id 4469740664;
+ Sun, 29 Nov 2026 14:58:44 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1795960723; x=1827496723;
+ t=1795960725; x=1827496725;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=3bhOf2amyVDeBJjRmNlD+bldce6E2Mmyr0CnnW4M/Go=;
- b=O+5iEFFsyAdaV+UfRBYF04qQQdqs0VkQ1T3hYFoUWeqqbbWptxqPEyy2
- wsXBeusIIxo7LdqE2yLrMDm4p7XDqayM0XHHdi8cyV1Azc2Gi4gu2jJPR
- CG6lUDL7mC5QavZgITjO2QyGHH+qvltbr8uSOkttAXqXBzcOcjgdWbwoA
- CRhKGAd/lkgt7b5hnueUlW6nnwBHab7lZpIyQLopiGsIJBCLY0Ss17ccL
- IHRqoFLLzedCqxG9O4j0K6TXnq9XvC3IEtGrP04YSx+EmVG15QrGR+k/+
- RlCCozfZb1hJQ4vxM+YkTtDZXyE/98HCTSNhJKEchBNiKgwToBAGE2AjF A==;
-X-CSE-ConnectionGUID: 7UjyOelOQ/+EpTgJRrm9Kg==
-X-CSE-MsgGUID: o1Ycuf69Ry2mkJkkGzQyCg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4707278"
+ bh=DdbvK927rnK0stiXfMU6xqcV2UWOAmOTh16o2XWrB7Y=;
+ b=lMRHKLxAf/28qyN3r4ck/+OfLHio1eFsljV53xdNlA26ZN4rCZPYC69r
+ tqEaBc4pqGqMFbeFDh3ao4DKg2CF4HTpRrh3oRsciVGKICzbLtbQ7vt/e
+ RlRF4mxpBkNFjRzJOkHIzWgcS/WNtQSG0TBtvL8SPBfGUypfYmbvp6NOf
+ aKA5wHDiRxXJpubD0bc19XdizTaLN7fz5bs5bDVnvhTL6UzFZZ3SbkuV5
+ oLUUNMUF5si+kfIwNwqU8RNXH2anZvhKOBAP/8n1AMVSpumPVRUilBB+i
+ GWG3Iecgt6UMXxmUYHQLjmOubcTP1Ix5kQfi8eqfkeW6NZTrJosdwGBNX Q==;
+X-CSE-ConnectionGUID: DKRcP1oPTaSqT3JIyJNiEg==
+X-CSE-MsgGUID: Rll6/1glRviOKEL504ORrA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4707285"
 X-IronPort-AV: E=Sophos;i="6.27,240,1787036400"; 
-   d="scan'208";a="4707278"
+   d="scan'208";a="4707285"
 Received: from orviesa006.jf.intel.com ([10.64.159.146])
  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Nov 2026 05:58:42 -0800
-X-CSE-ConnectionGUID: 6yVmRsSUTDOxW/xe0YoWyQ==
-X-CSE-MsgGUID: bLizUVaWTIOHtjgJ+vJRGA==
+ 29 Nov 2026 05:58:45 -0800
+X-CSE-ConnectionGUID: sEKH510BRNemIO8QTrJZSg==
+X-CSE-MsgGUID: XBel8mF/TDO1Kiw/yi2Wug==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,240,1787036400"; d="scan'208";a="12775281"
+X-IronPort-AV: E=Sophos;i="6.27,240,1787036400"; d="scan'208";a="12775287"
 Received: from pae.iind.intel.com (HELO PAE-35.iind.intel.com) ([10.49.105.82])
- by orviesa006.jf.intel.com with ESMTP; 29 Nov 2026 05:58:40 -0800
+ by orviesa006.jf.intel.com with ESMTP; 29 Nov 2026 05:58:43 -0800
 From: Anurag Mandal <anurag.mandal@intel.com>
 To: dev@dpdk.org
 Cc: bruce.richardson@intel.com, vladimir.medvedkin@intel.com,
  anatoly.burakov@intel.com, Anurag Mandal <anurag.mandal@intel.com>,
  stable@dpdk.org
-Subject: [PATCH 3/8] net/ixgbe: fix Rx mbuf leak on queue start failure
-Date: Sun, 29 Nov 2026 13:53:08 +0000
-Message-Id: <2f00296e0855afda6acab216a576210ff2ebd8ea.1795959867.git.anurag.mandal@intel.com>
+Subject: [PATCH 4/8] net/ixgbe: fix MAC address leak on device reset
+Date: Sun, 29 Nov 2026 13:53:09 +0000
+Message-Id: <c03f722c929fdb5a6d1641592ea4b56e1e31ca1e.1795959867.git.anurag.mandal@intel.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <cover.1795959867.git.anurag.mandal@intel.com>
 References: <cover.1795959867.git.anurag.mandal@intel.com>
@@ -68,43 +68,63 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ixgbe_alloc_rx_queue_mbufs() returns on the first
-allocation failure and leaves the mbufs already
-allocated in the software ring.
+Since the MAC address arrays are freed by
+rte_eth_dev_release_port(), the driver uninit
+functions no longer free them.
+A device reset runs uninit and init without
+releasing the port, and init allocates new arrays
+over the old ones.
+Each PF reset leaks the MAC and hash MAC address
+arrays, and each VF reset leaks the MAC address
+array.
 
-When called from ixgbe_dev_rx_queue_start(),
-nothing releases them and the queue stays in
-stopped state, so the ethdev layer does not
-call the queue stop callback either.
-The next start attempt overwrites the ring
-entries and leaks those mbufs.
+Free the previous array just before allocating
+its replacement in init.
+Freeing it in the reset callbacks instead would
+leave it NULL when init fails earlier, e.g. when
+a VF reset returns -EAGAIN while the PF is resetting,
+and ixgbevf_dev_close() would then walk a NULL array.
 
-Free the partially allocated mbufs before
-returning the error.
-
-Fixes: 029fd06d40fa ("ixgbe: queue start and stop")
+Fixes: e16adf08e54d ("ethdev: free all common data when releasing port")
 Cc: stable@dpdk.org
 
 Signed-off-by: Anurag Mandal <anurag.mandal@intel.com>
 ---
- drivers/net/intel/ixgbe/ixgbe_rxtx.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/net/intel/ixgbe/ixgbe_ethdev.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/net/intel/ixgbe/ixgbe_rxtx.c b/drivers/net/intel/ixgbe/ixgbe_rxtx.c
-index 32db2410b0..c9fe970cf6 100644
---- a/drivers/net/intel/ixgbe/ixgbe_rxtx.c
-+++ b/drivers/net/intel/ixgbe/ixgbe_rxtx.c
-@@ -4653,6 +4653,10 @@ ixgbe_alloc_rx_queue_mbufs(struct ci_rx_queue *rxq)
- 		if (mbuf == NULL) {
- 			PMD_INIT_LOG(ERR, "RX mbuf alloc failed queue_id=%u",
- 				     (unsigned) rxq->queue_id);
-+			while (i-- > 0) {
-+				rte_mbuf_raw_free(rxe[i].mbuf);
-+				rxe[i].mbuf = NULL;
-+			}
- 			return -ENOMEM;
- 		}
+diff --git a/drivers/net/intel/ixgbe/ixgbe_ethdev.c b/drivers/net/intel/ixgbe/ixgbe_ethdev.c
+index a284dd485a..cbf8175c56 100644
+--- a/drivers/net/intel/ixgbe/ixgbe_ethdev.c
++++ b/drivers/net/intel/ixgbe/ixgbe_ethdev.c
+@@ -1186,6 +1186,9 @@ eth_ixgbe_dev_init(struct rte_eth_dev *eth_dev, void *init_params __rte_unused)
+ 	/* reset mappings for queue statistics hw counters*/
+ 	ixgbe_reset_qstat_mappings(hw);
  
++	/* dev_reset re-runs init with the previous arrays still allocated */
++	rte_free(eth_dev->data->mac_addrs);
++
+ 	/* Allocate memory for storing MAC addresses */
+ 	eth_dev->data->mac_addrs = rte_zmalloc("ixgbe", RTE_ETHER_ADDR_LEN *
+ 					       hw->mac.num_rar_entries, 0);
+@@ -1202,6 +1205,7 @@ eth_ixgbe_dev_init(struct rte_eth_dev *eth_dev, void *init_params __rte_unused)
+ 			&eth_dev->data->mac_addrs[0]);
+ 
+ 	/* Allocate memory for storing hash filter MAC addresses */
++	rte_free(eth_dev->data->hash_mac_addrs);
+ 	eth_dev->data->hash_mac_addrs = rte_zmalloc(
+ 		"ixgbe", RTE_ETHER_ADDR_LEN * IXGBE_VMDQ_NUM_UC_MAC, 0);
+ 	if (eth_dev->data->hash_mac_addrs == NULL) {
+@@ -1562,6 +1566,9 @@ eth_ixgbevf_dev_init(struct rte_eth_dev *eth_dev)
+ 	/* Get Rx/Tx queue count via mailbox, which is ready after reset_hw */
+ 	ixgbevf_get_queues(hw, &tcs, &tc);
+ 
++	/* dev_reset re-runs init with the previous array still allocated */
++	rte_free(eth_dev->data->mac_addrs);
++
+ 	/* Allocate memory for storing MAC addresses */
+ 	eth_dev->data->mac_addrs = rte_zmalloc("ixgbevf", RTE_ETHER_ADDR_LEN *
+ 					       hw->mac.num_rar_entries, 0);
 -- 
 2.25.1
 
