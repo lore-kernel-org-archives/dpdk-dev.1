@@ -2,72 +2,73 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BFF9606A331
-	for <dpdk-dev@archiver.kernel.org>; Sun, 29 Nov 2026 20:54:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F3BB606A31C
+	for <dpdk-dev@archiver.kernel.org>; Sun, 29 Nov 2026 20:54:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=MEi3QEjp
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=eSueftqn
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 69D9E410D4;
-	Sun, 29 Nov 2026 21:51:09 +0100 (CET)
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com
- [209.85.216.41])
- by mails.dpdk.org (Postfix) with ESMTPS id 565F540E8A
- for <dev@dpdk.org>; Sun, 29 Nov 2026 21:51:07 +0100 (CET)
-Received: by mail-pj1-f41.google.com with SMTP id
- 98e67ed59e1d1-3b567ae3d54so331338a91.0
- for <dev@dpdk.org>; Sun, 29 Nov 2026 12:51:07 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 3D882410D9;
+	Sun, 29 Nov 2026 21:51:12 +0100 (CET)
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com
+ [209.85.210.170])
+ by mails.dpdk.org (Postfix) with ESMTPS id 8F69A40F1A
+ for <dev@dpdk.org>; Sun, 29 Nov 2026 21:51:08 +0100 (CET)
+Received: by mail-pf1-f170.google.com with SMTP id
+ d2e1a72fcca58-8a070781f63so4534993b3a.1
+ for <dev@dpdk.org>; Sun, 29 Nov 2026 12:51:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1795985466;
- x=1796590266; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1795985467;
+ x=1796590267; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=k7IRII5NTpssT+tPt0gkTfvkCOcuIbzuAH6LevzgHGM=;
- b=MEi3QEjpWF/CGNIpS9NSpb8vSAq20gPXbxS0gswSQP6sbZiUaM/CN3d2Fzu0Tsond0
- jf5qFncK/u6zUdnfpIQWEULwzvg7m4kr3nWn4QO84aWZVp7prQM9G/TzbDZxIvhS5fvp
- scOrgtYxNUG5Yov1PlNdxABEhxhI0z41UD6N7jiXf2778fAZqX+XEfxV7QO5t2AI2GmD
- ueb2WFv4bNEOqvyticiYe6VJ9/NJN9XERc6HMrLB7vipB8M7dbp01rvmFA5Wf+OkdUXE
- voxPYiEjHPmLjjatZULBCfbbtN5t54PrVtmEtHFeBgnJEUg5aTQ8eIiwYVkNftwISU+6
- UzZg==
+ bh=KCk0didHV9eBrHrfQDERwJALi57KGljzP1J/ZqlLJvU=;
+ b=eSueftqn+FI9VzAwzmXoBEd+y+Ih0k033ZlAxA4292veSfH19LBkwdptCiLxE0ELp2
+ 3bfXvj99SvDTa977qzCvVom2r4soaq9rOSh3vFMvHd2chI9Zv2MesECwDpZ5L/XHiMo5
+ sT/rnXm8JuK4UcgFCD16yOFfg4LS4NtAx627c9XAn3iclFLWePl9dCNCWqOuDPgtPZPl
+ 8bcV6/WTWpswQ8CDFDOSV3GbjnisuQhPRpGUeJZ16DWrWziBv7a+8eSznUSZkhUhpANo
+ yNi8dxC4ILZ4uUcAeMk0pvs9r3QFc4Gr5BMkOM7Vt2HBrqwvnTKz3DWPdC+OEFN09oOM
+ AuoA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795985466; x=1796590266;
+ d=1e100.net; s=20260707; t=1795985467; x=1796590267;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=k7IRII5NTpssT+tPt0gkTfvkCOcuIbzuAH6LevzgHGM=;
- b=hDV2kWbTSwaQ3JlrvmGnYqjTuo2QkKaS7JaeYFj4aC/ooOU83bdSQSy4Fw+zEm3UrV
- 7AlH9sOvYXnKqd2bglToc1EhKT4jIOtBmOSzjZ25LMJkkJ2kWUzbJ412TtuS0w9L4AuJ
- 76XE+ALiwUC1n992feO7XuvHhqF1eGyO3PqfKinzL/RHf7AeRQN3Qvh97SxFHX+PFVRM
- qxZ0ztAlm52+VvuyMgBIb/+bm4WyXQvi518dH8t9sIMcF3tJqwIpEq9f8ea2jj12ZLoC
- xo26Q9xbolCLO4bbMNYZktTkDz8rcvyqLFBFPufWgoF6tf2sCURAf+Y6k5RZ7ksX9Jf2
- qmmg==
-X-Gm-Message-State: APuU4Z+9aEPvSMyBJ1zylHMisk/+fmev7RGUv/y9E6ZNnMJsQskcUMsP
- mFBvlvkCz8JYGH43U/h/glxXIh4NRELbW+uNKn5hU3m6m9VJ6TKKJvGOfpl8RYK6p0oGQbzAXhY
- Gi/RhwpA=
-X-Gm-Gg: AZFdTZeKAFWx9RJPGPeS9CKbyBfOV1PfDNuivAkCxWnQQxNOI4k84XcXn1OpeoCZHPq
- CpZjJFA3i8Usv25FROmWdU173AvzpJw9eHa9MVvJUmPXjeWXJxji74T+bCaEYLXIyakLGzfdJcR
- Ax7z5d5/FafgEld+T1oiqiwx/2xgWawtkb3dVKsb++sEiknBsw7nlpnquHxwAwlVswdN5d8RmEr
- 92smoCDTPbLmEekLldBz1mrMJHIvfeYZ2tRlByBf9mJjMthXgnk/QoRq+ed6ZrFVVVDVXhcbhCa
- F22kkaQCRKOD9rbooZ6pWGlX5aPUGl09aFEXcOLzdLO1kXfkSEb6eTffE0dCCPM85rQPeqJMW4/
- Z1yZanEZcH27P39fzxokHqDH1U/vV78GNDOcY4XRZSQ1CW6YDIAHElO7sTOuHg223KRpfBE3z/o
- XbrnClpWnBHc2UQ7YZq9lGK4r6+y6jbLqpZnDGUnPhOH/sFGutI+tMF7Gbc7KbiT4ilyeEJ7sIb
- ycyqIA8dgy1vxtmgimB/hYthxCFkAtGiSYJFjqaO/NbVYRdv/LYN1nhS4iKiwIqCxHsR6S4kNyA
- Kqy+PffmyEZw7Aa62HPdBZ0XF6ed0S0fWhtV4JzPykiImvijlZ3SqCtxVpAvre7ywnUH
-X-Received: by 2002:a17:90b:4d86:b0:3ac:7c52:faeb with SMTP id
- 98e67ed59e1d1-3b41c93b0dfmr33599861a91.41.1795985465777; 
- Sun, 29 Nov 2026 12:51:05 -0800 (PST)
+ bh=KCk0didHV9eBrHrfQDERwJALi57KGljzP1J/ZqlLJvU=;
+ b=r48NUntlrFAUmBzskwSrPEX+O+jTjXCeP2xdIRGfHQX2Ks+gZVwYB4JH+Tr35X2l5V
+ NqibS2iox+EoiQKRzDJZ7uczKh23vmYu1cw+5S+iU8HdC5zUVoMYvA20Q1los6ejzSJm
+ GefQep3SJzqZAuZBoQqIQtEpSpkAdoLDHmz+Juq8zjzhsfqK4vB5jmGxoEQ3HYNUHL+/
+ F5ITt7Okc19AmTO+3qaivctBaGQFXS+rGAs+PAxv7LJrelSptB+boCTNsQPl2wFWWEWq
+ MpYfxV3uj9FSA2yoM3KWDDWu22/dl65DZVfew3ghC+f7E7dHxYndOBrfp7KIbiDo7G6e
+ /KGA==
+X-Gm-Message-State: APuU4Z/aZYHFotA5Z/dDJXmqP9VTjdqnhZwz2TagSf1P559tJPW0izFg
+ u2yneiRIuuRGZtNIymefGv9b4oJRJ7E3R4NOvlq/fF6+xF62YR5tY9e8+i1irInDjHwXxF44g2Q
+ SALxpGoA=
+X-Gm-Gg: AZFdTZdg3QuxpvrQztSa4q3bZC3M1QDgu0qghP0Q5tEz0Fq9I+U6nXTfkQAO3iREKbk
+ BsMDRKNk8S1vX/K1TGpNRJ0n+rMdHKq3sNK2+tTljJeSFFaWAo/9ItSXzE4bxJvndaaNLHf+QuO
+ iYrkRil387vHSHB0sFRMpps5kvtsi0MSrNF6x2Qa66kIQw2b2Klw9+9nXvUafOgBCsrJSKYXIMC
+ 6Tb4cuafqb7v38Fjvx8ddvVkQd7mf7OieJgokR9aBnXSh/sAysgX2c6q2keXoB1rHDoJcCgxUx3
+ b9Bqx19Krg1b1azjZ+4k+XHOlbIE4IlncTKl93HwOR3N03mdPKNBSY8t1bI+l51iwSSUwvxG5My
+ Wo64AWqqspcTSpHHtvO2TbzmXVL4kYJcFTfqlG2QV7DonBzWETzyRgCuuYQLT9EK8EFWRuPb46w
+ JclbP6wrXbQB/Krf9HP+NKJEOj2ZNnTYYGskyxZf+kRevw7faQjmmpAILr+0Vjc9n0YM2G6kGwA
+ L7PYWxSEg+er0gOHvGqapEGix1WhGUjn193ZbnwFKvu5/1kVE/h+fJoar/CjxtmgyIXHKgMimDJ
+ I7w1Fu/gjSdOBS/a/IBUrv9YrieimOVWy8Kiv8a1UVSYZgAzZTHqZZ2JrvoRLM6qkb8eu9bafWH
+ 3UofPkvp7lM1zLg==
+X-Received: by 2002:a17:90b:3f0f:b0:3b4:1b37:ac89 with SMTP id
+ 98e67ed59e1d1-3b41c8ff71dmr45113092a91.34.1795985467023; 
+ Sun, 29 Nov 2026 12:51:07 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b50234fb25sm10383968a91.2.2026.11.29.12.51.04
+ 98e67ed59e1d1-3b50234fb25sm10383968a91.2.2026.11.29.12.51.06
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 29 Nov 2026 12:51:05 -0800 (PST)
+ Sun, 29 Nov 2026 12:51:06 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Andrew Rybchenko <andrew.rybchenko@oktetlabs.ru>
-Subject: [PATCH 38/45] common/sfc_efx: make efx_family static
-Date: Sun, 29 Nov 2026 12:49:23 -0800
-Message-ID: <20261129205006.1440292-39-stephen@networkplumber.org>
+ Elena Agostini <eagostini@nvidia.com>
+Subject: [PATCH 39/45] gpudev: make event notify helper static
+Date: Sun, 29 Nov 2026 12:49:24 -0800
+Message-ID: <20261129205006.1440292-40-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261129205006.1440292-1-stephen@networkplumber.org>
 References: <20261129205006.1440292-1-stephen@networkplumber.org>
@@ -90,47 +91,51 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-efx_family() is only called from efx_family_probe_bar() in the same
-file. Make it static and drop the declaration.
+rte_gpu_notify() is only called from gpudev.c when a device is
+added or removed. Make it static, with a forward declaration
+alongside the existing one for gpu_free_callbacks().
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/common/sfc_efx/base/efx.h     | 8 --------
- drivers/common/sfc_efx/base/efx_nic.c | 2 +-
- 2 files changed, 1 insertion(+), 9 deletions(-)
+ lib/gpudev/gpudev.c        | 3 ++-
+ lib/gpudev/gpudev_driver.h | 3 ---
+ 2 files changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/common/sfc_efx/base/efx.h b/drivers/common/sfc_efx/base/efx.h
-index 5626563cb8..5c58bdb9a9 100644
---- a/drivers/common/sfc_efx/base/efx.h
-+++ b/drivers/common/sfc_efx/base/efx.h
-@@ -80,14 +80,6 @@ typedef struct efx_bar_region_s {
- 	efsys_dma_addr_t	ebr_length;
- } efx_bar_region_t;
+diff --git a/lib/gpudev/gpudev.c b/lib/gpudev/gpudev.c
+index 78bfd5bed3..9ee956366d 100644
+--- a/lib/gpudev/gpudev.c
++++ b/lib/gpudev/gpudev.c
+@@ -50,6 +50,7 @@ struct rte_gpu_callback {
+ };
+ static rte_rwlock_t gpu_callback_lock = RTE_RWLOCK_INITIALIZER;
+ static void gpu_free_callbacks(struct rte_gpu *dev);
++static void rte_gpu_notify(struct rte_gpu *dev, enum rte_gpu_event event);
  
--/* The function is deprecated. It is used only if Riverhead is not supported. */
--extern	__checkReturn	efx_rc_t
--efx_family(
--	__in		uint16_t venid,
--	__in		uint16_t devid,
--	__out		efx_family_t *efp,
--	__out		unsigned int *membarp);
+ RTE_EXPORT_EXPERIMENTAL_SYMBOL(rte_gpu_init, 21.11)
+ int
+@@ -456,7 +457,7 @@ gpu_free_callbacks(struct rte_gpu *dev)
+ 	rte_rwlock_write_unlock(&gpu_callback_lock);
+ }
+ 
+-void
++static void
+ rte_gpu_notify(struct rte_gpu *dev, enum rte_gpu_event event)
+ {
+ 	int16_t dev_id;
+diff --git a/lib/gpudev/gpudev_driver.h b/lib/gpudev/gpudev_driver.h
+index 7a569beb67..87b896ad46 100644
+--- a/lib/gpudev/gpudev_driver.h
++++ b/lib/gpudev/gpudev_driver.h
+@@ -102,9 +102,6 @@ void rte_gpu_complete_new(struct rte_gpu *dev);
+ __rte_internal
+ int rte_gpu_release(struct rte_gpu *dev);
+ 
+-/* Call registered callbacks. No multi-process event. */
+-void rte_gpu_notify(struct rte_gpu *dev, enum rte_gpu_event);
 -
- #if EFSYS_OPT_PCI
- 
- /* PCIe interface numbers for multi-host configurations. */
-diff --git a/drivers/common/sfc_efx/base/efx_nic.c b/drivers/common/sfc_efx/base/efx_nic.c
-index f21c59fb00..9c7d17823f 100644
---- a/drivers/common/sfc_efx/base/efx_nic.c
-+++ b/drivers/common/sfc_efx/base/efx_nic.c
-@@ -8,7 +8,7 @@
- #include "efx_impl.h"
- 
- 
--	__checkReturn	efx_rc_t
-+static	__checkReturn	efx_rc_t
- efx_family(
- 	__in		uint16_t venid,
- 	__in		uint16_t devid,
+ #ifdef __cplusplus
+ }
+ #endif
 -- 
 2.53.0
 
