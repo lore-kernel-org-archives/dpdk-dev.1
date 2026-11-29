@@ -2,73 +2,73 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07FCE606A31C
-	for <dpdk-dev@archiver.kernel.org>; Sun, 29 Nov 2026 20:53:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95CB6606A31C
+	for <dpdk-dev@archiver.kernel.org>; Sun, 29 Nov 2026 20:53:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=WxkFPa0A
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=IaB8aKpm
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id A53AF40E28;
-	Sun, 29 Nov 2026 21:50:56 +0100 (CET)
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com
- [209.85.216.43])
- by mails.dpdk.org (Postfix) with ESMTPS id 6D04540272
- for <dev@dpdk.org>; Sun, 29 Nov 2026 21:50:53 +0100 (CET)
-Received: by mail-pj1-f43.google.com with SMTP id
- 98e67ed59e1d1-3b4cd193b50so3060207a91.1
- for <dev@dpdk.org>; Sun, 29 Nov 2026 12:50:53 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 7640440E42;
+	Sun, 29 Nov 2026 21:50:57 +0100 (CET)
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com
+ [209.85.215.178])
+ by mails.dpdk.org (Postfix) with ESMTPS id 3916240E32
+ for <dev@dpdk.org>; Sun, 29 Nov 2026 21:50:55 +0100 (CET)
+Received: by mail-pg1-f178.google.com with SMTP id
+ 41be03b00d2f7-cde827b7b95so3259712a12.0
+ for <dev@dpdk.org>; Sun, 29 Nov 2026 12:50:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1795985452;
- x=1796590252; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1795985454;
+ x=1796590254; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=oNdCQf7kn0zQaSfRVXwP9lP37kAelj2DluDvS8syHNQ=;
- b=WxkFPa0AunEgY6ots8lweKZKyr2eW2wgur6T7FZvklUuPjcGUC6JTsgkmdCAyRgZvU
- wFoOsIc6ZgkJuPrPN6/ACYw5ukZhTGV3geN7/Tef9e83ILGz5V2fDOkGHzSc1Fz3iV8N
- b6LWw2uk6bgQLe2mlpgUgqMMyHqJnNuwks0VDyvNUWUcIeHFCRSJN1TLJcq32ymIRp4e
- FT0cDl8Fto5WJc8AupQWSawSoRayafvP8yIftQfkHlib2gPxS72W5/3+GMNW3FRlTHlj
- Jjc9Q7hprSWC2ztXwyRoS4v2PQ9650bd0u0aDQb5SLqbPFNj69Vp6uU6eJ7zrS1WXGRi
- nFRQ==
+ bh=cERcLDQ6iljltHr9Hu8q79rMZaQzAbtLvPFivo+DWOU=;
+ b=IaB8aKpmqgveVuv7Mfs03J7VLVARhOwVwQTRqOxb25m3+1ZqDTkkSRBvCZtD5TH4AY
+ 8EdPfU2R/0NTKbMtIw4ZNvMlzwV1g72fbEn95yAQI+b+WlsEUFuCu3/Ik5M+44CGj9zT
+ WBGDZw1tdoQomUyVpNZKzPx9BnGOmKMWlEPNXszG023uzKRhK4uq9VPe8jt8V4RXIfV6
+ C6J9S+qAcs0MbQP0CItxBCPQhaZL1VH0z5hktZru8CbI9lUQiRYJneU+j/VF2ucvfkzb
+ mdnuurWCItw+sdlW4fGDZKcZxTJYvPH6JzaSph2eUC5m+e4kmym2akrp6yL0CJXRLHb1
+ 1voQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795985452; x=1796590252;
+ d=1e100.net; s=20260707; t=1795985454; x=1796590254;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=oNdCQf7kn0zQaSfRVXwP9lP37kAelj2DluDvS8syHNQ=;
- b=f8NJ286l1szGoWw9PSkTSWw4amIRH2wKePn3kmGJEyhIAzTqQfCCuUbWAwkOw9z0he
- qErzYwQswhQhf9xmWpVCxqs9baO1YBKK6bS5cmyGjS2B1LW/CKZkmvUd4nc7xWohQmYM
- lsWuqUCZpYP28s1D6zVjc/rH4NpZud2k/861INjnQpCU/cSWBK4c1pEQY2FWrF5AVIzo
- ErBMdkbPzRuDOWGzzPZesJgoiErhsUEkWGDHZDBLhjD3bEK6l0Z7qHsGFx3rOdmrQQD7
- ozURcr0S2ohhFLefpr/7RItIEu8ST7PVw/t1k6ulQZHy2ztU1UnSE5kpRGXqU+b5Uc2m
- HmKA==
-X-Gm-Message-State: APuU4Z9p7Kur+tlpuj7JerKUQXKW2GnCa7GZNt80M/ffs90kzK1AaEvY
- kwXtp1Fl3Z68Gh4sFq7WlJT52XBq8ViQaskgCdZZdsYbzR9wdbOUkyp6AuWMVxJlCvj74/tk1ig
- yn3vAz8g=
-X-Gm-Gg: AZFdTZfG49CzEwiBtVn94FYliJeFcA1xjluylte+oOSGHcsvCJPf1jm3Tv4W1AIfDNU
- KhBch+0O3CRPdWwP0N8Dc/NfdCHwdUBSv6lzA8KzFl89ApqBFyZLKN1kAE7eD5ooKKFZzLHQZRo
- e4gqsbp660tjwMHeqeDFYQSADzuLYNP4/+CU45P43E/N4cdlqYznOUUZnFiXkioza+6YmNRduCO
- SjsrX9QJgkIiiufVB+yvmbQ08A65fytMT2prk+IybU7pe7Hr6RjStJP5Qbdrxp1BA2nGQke7PVR
- VDwEsw/LJEppbUP4cG7D+hsTfZ2+Cn3o+NtBryboIZ9M1QmtYBJeSgN8VEGFPt6MbfkBgIBYLnx
- HnzC/IUNhnKcekWE3RRqXBiMQsPkc8IhZui6iMsqDA8rdU4lQiGUk7BwK5beZRTmZcAqbASGVfq
- FpjalGptFod1HnpaoymlacO5G7I2cMbVUzhk3Y+4sQ+/E0Q/k393ed+q4j0dViYtBSwNqQh5s21
- J3qqFVWGwERyPg33lQr54+Edi+vbZNfvNRPoK4gyext2R2PtOHyvjXh+zO0lzlN6nNjnoiu33bZ
- rgrV5/tnA32s+wUxF5UqCZ/V5dnwHabRHtZrR2srFj10zmrr5/D76NvcntT788i3k/JK
-X-Received: by 2002:a17:90b:5887:b0:3a0:4668:4cb0 with SMTP id
- 98e67ed59e1d1-3b41c95ecf5mr31592514a91.47.1795985451874; 
- Sun, 29 Nov 2026 12:50:51 -0800 (PST)
+ bh=cERcLDQ6iljltHr9Hu8q79rMZaQzAbtLvPFivo+DWOU=;
+ b=tftGQLuIRd6fmFenhe9lcwpFz+M439BKdEIhHBEo8k8qhRD4hPhziKhifUnnzW6ws5
+ lRai3uB14SIz6BSW39jeGiemn8bEIfPuy9pZ3uuGho1d4sYWstOW4pRPTKxzwRkg2lHe
+ AgfwRjRRZw17pm7jIAYAdIC5FBP8fQBdczt3Mb2N11rbjlSsfBiAO6NyDdxfiDnyZSGh
+ 8TKD3uOuaHhkqJ2l4H3KhLPDjpb7S9JFHE8FzykZcQpueYGpC4I/TZ/KIH6KuDJZSE9W
+ epEvNuzuBtLEd4URxpKFTSX/7nwzzT30hMImIv7WYXcqbAhxms6JIJRTtlATIDBTOSNX
+ j/qA==
+X-Gm-Message-State: APuU4Z/Z6Mlq1YcpOQuGUKt4IsKpYAH48c2tYOqm8qhhZ5Kfc6shKsL5
+ ZOicTelSoX6c80iBUmbDU5W8HFt604iV7EP08wt2oWCLPxJO4Yn8bCtXGn9pAtYt75ImXruxPl2
+ 0Qqyj
+X-Gm-Gg: AZFdTZfz40Yuszgxl4G8ZhWqKGOVxIqpQDOnrkv22f4V8rLz8E+OCYyE/gm/vOxgdG1
+ BjYu52zhnKY1oQfVMpF4Fouc6785BJclT89K8vpRWA6GfdDeALkWtg2KRJXBPecaYhRhRLzR5q1
+ x7P8whnmUBsq6GVRjXmVDYkQtjLlYg3iRzEcJLia3oxcahAQ+1dVI1CLEtsv9t2GBLNsQifP5Mq
+ uGE9IbGFIdS07SB/BFkY/RhgXAJ8sP6vHOf+CXJgzOaQ9Tzv/AoCBm0vuJHcjBJO6TfcbHv4ffD
+ IreMG+C5d+1FnW4lPqtNAPE3CsYRIJ7hFgro5jJ5u6B6PAt+3A7L+whJJ+bIuZVUcPoh+ncExzS
+ RZ0hhiflBhpCHE2AITJkQHlz6Jsms2InKY50Bc0Ea9W9n55resMfjiTBVP52QiwWWgBLXmY77Kr
+ /ZSp+PigHGAVI8lI0KgldRepMWSBfFVqJrjvVBcObH0nAAql+Ffd80Iyz1PDy/ck5jTDXjq5L4B
+ 6Fc9H3Gux0/DVdAQie7f5wfAUzMvoYzOETkLsvF+3kDD3DLVb1eJM1z9URA3BvpQ6TLo+OhTvSU
+ SxOVJZoAgzTz2OCxzqwhnKQZZYPWPZQVJwEKrhNljnLL9Z0IWJasRWZTyNpiiTnh4K57
+X-Received: by 2002:a17:90b:4d86:b0:3ad:4a8b:c6fd with SMTP id
+ 98e67ed59e1d1-3b41c93b159mr26688954a91.28.1795985453609; 
+ Sun, 29 Nov 2026 12:50:53 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b50234fb25sm10383968a91.2.2026.11.29.12.50.50
+ 98e67ed59e1d1-3b50234fb25sm10383968a91.2.2026.11.29.12.50.52
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 29 Nov 2026 12:50:51 -0800 (PST)
+ Sun, 29 Nov 2026 12:50:52 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
  Hemant Agrawal <hemant.agrawal@nxp.com>,
  Sachin Saxena <sachin.saxena@nxp.com>
-Subject: [PATCH 28/45] bus/fslmc: remove unused VFIO helpers
-Date: Sun, 29 Nov 2026 12:49:13 -0800
-Message-ID: <20261129205006.1440292-29-stephen@networkplumber.org>
+Subject: [PATCH 29/45] bus/dpaa: remove unused FMan and netcfg helpers
+Date: Sun, 29 Nov 2026 12:49:14 -0800
+Message-ID: <20261129205006.1440292-30-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261129205006.1440292-1-stephen@networkplumber.org>
 References: <20261129205006.1440292-1-stephen@networkplumber.org>
@@ -91,103 +91,121 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The IO IOVA conversion helpers and rte_fslmc_vfio_mem_dmaunmap()
-have no caller. The dpaa2 drivers use the DMA map path and the
-generic conversion helpers.
+fman_if_get_fdoff(), fman_if_discard_rx_errors() and
+netcfg_release() have no caller. The netcfg teardown path frees the
+configuration directly.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/bus/fslmc/bus_fslmc_driver.h |  8 -------
- drivers/bus/fslmc/fslmc_vfio.c       | 36 ----------------------------
- 2 files changed, 44 deletions(-)
+ drivers/bus/dpaa/base/fman/fman_hw.c      | 34 -----------------------
+ drivers/bus/dpaa/base/fman/netcfg_layer.c | 11 --------
+ drivers/bus/dpaa/include/fsl_fman.h       |  2 --
+ drivers/bus/dpaa/include/netcfg.h         |  1 -
+ 4 files changed, 48 deletions(-)
 
-diff --git a/drivers/bus/fslmc/bus_fslmc_driver.h b/drivers/bus/fslmc/bus_fslmc_driver.h
-index 2e2fbd67e6..2ed17f3b08 100644
---- a/drivers/bus/fslmc/bus_fslmc_driver.h
-+++ b/drivers/bus/fslmc/bus_fslmc_driver.h
-@@ -127,8 +127,6 @@ struct rte_dpaa2_object {
- 
- int
- rte_fslmc_vfio_mem_dmamap(uint64_t vaddr, uint64_t iova, uint64_t size);
--int
--rte_fslmc_vfio_mem_dmaunmap(uint64_t iova, uint64_t size);
- 
- /**
-  * A structure describing a DPAA2 driver.
-@@ -143,8 +141,6 @@ struct rte_dpaa2_driver {
- 
- int
- rte_fslmc_vfio_mem_dmamap(uint64_t vaddr, uint64_t iova, uint64_t size);
--int
--rte_fslmc_vfio_mem_dmaunmap(uint64_t iova, uint64_t size);
- __rte_internal
- uint64_t
- rte_fslmc_cold_mem_vaddr_to_iova(void *vaddr,
-@@ -158,10 +154,6 @@ rte_fslmc_mem_vaddr_to_iova(void *vaddr);
- __rte_internal
- __rte_hot void *
- rte_fslmc_mem_iova_to_vaddr(uint64_t iova);
--uint64_t
--rte_fslmc_io_vaddr_to_iova(void *vaddr);
--void *
--rte_fslmc_io_iova_to_vaddr(uint64_t iova);
- 
- /**
-  * Register a DPAA2 driver.
-diff --git a/drivers/bus/fslmc/fslmc_vfio.c b/drivers/bus/fslmc/fslmc_vfio.c
-index 8b5c2b637a..466e688c62 100644
---- a/drivers/bus/fslmc/fslmc_vfio.c
-+++ b/drivers/bus/fslmc/fslmc_vfio.c
-@@ -1060,36 +1060,6 @@ rte_fslmc_mem_iova_to_vaddr(uint64_t iova)
- 	return rte_fslmc_cold_mem_iova_to_vaddr(iova, 0);
- }
- 
--uint64_t
--rte_fslmc_io_vaddr_to_iova(void *vaddr)
--{
--	struct fslmc_dmaseg *dmaseg = NULL;
--	uint64_t va = (uint64_t)vaddr;
--
--	TAILQ_FOREACH(dmaseg, &fslmc_iosegs, next) {
--		if ((va >= dmaseg->vaddr) &&
--			va < dmaseg->vaddr + dmaseg->size)
--			return dmaseg->iova + va - dmaseg->vaddr;
--	}
--
--	return RTE_BAD_IOVA;
--}
--
--void *
--rte_fslmc_io_iova_to_vaddr(uint64_t iova)
--{
--	struct fslmc_dmaseg *dmaseg = NULL;
--
--	TAILQ_FOREACH(dmaseg, &fslmc_iosegs, next) {
--		if ((iova >= dmaseg->iova) &&
--			iova < dmaseg->iova + dmaseg->size)
--			return (void *)((uintptr_t)dmaseg->vaddr
--				+ (uintptr_t)(iova - dmaseg->iova));
--	}
--
--	return NULL;
--}
--
- static void
- fslmc_memevent_cb(enum rte_mem_event type, const void *addr,
- 	size_t len, void *arg __rte_unused)
-@@ -1193,12 +1163,6 @@ rte_fslmc_vfio_mem_dmamap(uint64_t vaddr, uint64_t iova, uint64_t size)
- 	return fslmc_map_dma(vaddr, iova, size);
+diff --git a/drivers/bus/dpaa/base/fman/fman_hw.c b/drivers/bus/dpaa/base/fman/fman_hw.c
+index 3aa502c6e1..42e4f677a4 100644
+--- a/drivers/bus/dpaa/base/fman/fman_hw.c
++++ b/drivers/bus/dpaa/base/fman/fman_hw.c
+@@ -572,23 +572,6 @@ fman_if_set_fc_quanta(struct fman_if *fm_if, u16 pause_quanta)
+ 	return 0;
  }
  
 -int
--rte_fslmc_vfio_mem_dmaunmap(uint64_t iova, uint64_t size)
+-fman_if_get_fdoff(struct fman_if *fm_if)
 -{
--	return fslmc_unmap_dma(0, iova, size);
+-	u32 fmbm_rebm;
+-	int fdoff;
+-
+-	struct __fman_if *__if = container_of(fm_if, struct __fman_if, __if);
+-
+-	assert(fman_ccsr_map_fd != -1);
+-
+-	fmbm_rebm = in_be32(&((struct rx_bmi_regs *)__if->rx_bmi_map)->fmbm_rebm);
+-
+-	fdoff = (fmbm_rebm >> FMAN_SP_EXT_BUF_MARG_START_SHIFT) & 0x1ff;
+-
+-	return fdoff;
 -}
 -
- int
- fslmc_vfio_dmamap(void)
+ void
+ fman_if_set_err_fqid(struct fman_if *fm_if, uint32_t err_fqid)
  {
+@@ -747,23 +730,6 @@ fman_if_set_dnia(struct fman_if *fm_if, uint32_t nia)
+ 	out_be32(fmqm_pndn, nia);
+ }
+ 
+-void
+-fman_if_discard_rx_errors(struct fman_if *fm_if)
+-{
+-	struct __fman_if *__if = container_of(fm_if, struct __fman_if, __if);
+-	unsigned int *fmbm_rfsdm, *fmbm_rfsem;
+-
+-	fmbm_rfsem = &((struct rx_bmi_regs *)__if->rx_bmi_map)->fmbm_rfsem;
+-	out_be32(fmbm_rfsem, 0);
+-
+-	/* Configure the discard mask to discard the error packets which have
+-	 * DMA errors, Frame size error, Header error etc. The mask 0x010EE3F0
+-	 * is to configured discard all the errors which come in the FD[STATUS]
+-	 */
+-	fmbm_rfsdm = &((struct rx_bmi_regs *)__if->rx_bmi_map)->fmbm_rfsdm;
+-	out_be32(fmbm_rfsdm, 0x010EE3F0);
+-}
+-
+ void
+ fman_if_receive_rx_errors(struct fman_if *fm_if,
+ 	unsigned int err_eq)
+diff --git a/drivers/bus/dpaa/base/fman/netcfg_layer.c b/drivers/bus/dpaa/base/fman/netcfg_layer.c
+index 9bc4447dd0..3ac9f103f9 100644
+--- a/drivers/bus/dpaa/base/fman/netcfg_layer.c
++++ b/drivers/bus/dpaa/base/fman/netcfg_layer.c
+@@ -146,14 +146,3 @@ netcfg_acquire(void)
+ 
+ 	return NULL;
+ }
+-
+-void
+-netcfg_release(struct netcfg_info *cfg_ptr)
+-{
+-	rte_free(cfg_ptr);
+-	/* Close socket for shared interfaces */
+-	if (skfd >= 0) {
+-		close(skfd);
+-		skfd = -1;
+-	}
+-}
+diff --git a/drivers/bus/dpaa/include/fsl_fman.h b/drivers/bus/dpaa/include/fsl_fman.h
+index a4f6eb59fc..86869320ca 100644
+--- a/drivers/bus/dpaa/include/fsl_fman.h
++++ b/drivers/bus/dpaa/include/fsl_fman.h
+@@ -133,7 +133,6 @@ int fman_if_set_ic_params(struct fman_if *fm_if,
+ 			  const struct fman_if_ic_params *icp);
+ 
+ /* Get interface fd->offset value */
+-int fman_if_get_fdoff(struct fman_if *fm_if);
+ 
+ /* Set interface fd->offset value */
+ __rte_internal
+@@ -159,7 +158,6 @@ void fman_if_set_maxfrm(struct fman_if *fm_if, uint16_t max_frm);
+ void fman_if_set_dnia(struct fman_if *fm_if, uint32_t nia);
+ 
+ /* discard error packets on rx */
+-void fman_if_discard_rx_errors(struct fman_if *fm_if);
+ 
+ __rte_internal
+ void fman_if_receive_rx_errors(struct fman_if *fm_if,
+diff --git a/drivers/bus/dpaa/include/netcfg.h b/drivers/bus/dpaa/include/netcfg.h
+index 842ce95d92..c69a9464da 100644
+--- a/drivers/bus/dpaa/include/netcfg.h
++++ b/drivers/bus/dpaa/include/netcfg.h
+@@ -38,7 +38,6 @@ struct netcfg_info *netcfg_acquire(void);
+ /* cfg_ptr: configuration information pointer.
+  * Frees the resources allocated by the configuration layer.
+  */
+-void netcfg_release(struct netcfg_info *cfg_ptr);
+ 
+ #ifdef RTE_LIBRTE_DPAA_DEBUG_DRIVER
+ /* cfg_ptr: configuration information pointer.
 -- 
 2.53.0
 
