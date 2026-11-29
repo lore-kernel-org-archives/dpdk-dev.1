@@ -2,50 +2,50 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FACE606A31C
-	for <dpdk-dev@archiver.kernel.org>; Sun, 29 Nov 2026 13:59:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41CCE606A31C
+	for <dpdk-dev@archiver.kernel.org>; Sun, 29 Nov 2026 13:59:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FGZUnbR/
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FfMQkGCx
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id B50C040A70;
-	Sun, 29 Nov 2026 14:58:54 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id B6C8F40A72;
+	Sun, 29 Nov 2026 14:58:56 +0100 (CET)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
- by mails.dpdk.org (Postfix) with ESMTPS id 66AB840A6B;
- Sun, 29 Nov 2026 14:58:52 +0100 (CET)
+ by mails.dpdk.org (Postfix) with ESMTPS id 1A09240A75;
+ Sun, 29 Nov 2026 14:58:54 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1795960733; x=1827496733;
+ t=1795960736; x=1827496736;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=s6BjCYSqIBAKNNmHR82Gpc5aQh/XbKN8jUmP11jjnG4=;
- b=FGZUnbR/C6K813ctNj0IfZ70QDcdxReBZlv0o4/rA8XZTanj08NM7kYW
- NjEiV/NCz4TjExoTfvKg4CAnt9SmP6+yScUWa2B6Po9EWv/rAZ0XAHvsd
- zFeIzFxXdjBV/eBWapXEXBe8qHGmIrqYUkMCGmlNDc22b0IgW2PdLQ2RN
- Eapa364U6/+hEl4GJahIgxt/MXnvhaVfqmiCIKUuJ9ukB6iaCTj7HZx04
- rA6ZVfzyh+Farg7/ZHbShyKsC5bF0xcvjU21K+zIzmhNalFakdAIcE9oC
- cvt/s6ve5v97kZdqn56oxOsay2k6kUe5GZIeTDVn1qPbi3v3kXYXKJWpd g==;
-X-CSE-ConnectionGUID: WRORAOQkRYyGbdThqQez+A==
-X-CSE-MsgGUID: Eg4f5WCpTLGSsg9cLHDHgw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4707294"
+ bh=Renp3JX0qUtCJPKsOMk+W3X78hwPkcB6UJV56ktdHW8=;
+ b=FfMQkGCxqTMyyh6ykyxcuaMc+8KoIZ91Xmf0MndX5DbrlbAyGN1LYal9
+ YIUQaHQTRRE1yS5iG0UlUlnvWa2QzcM96zAutJZTeejNE7LEEuelryI9B
+ Q+TnoBQQDl8L/06Jisqi2bzuj0owdnjzere6JcKttAm+BTanP0RJc9NwB
+ TVoIvrfwlEYkjNc8LlSa9ElbK2DumlfMZJyiTohN1wNnB2Lyg2xkEfy2Z
+ qGXNphIbT16heNt8P8YfDP6tu5PGQLtyYMWUeXC7x2cFhHnLcEyXAlcD0
+ E3kNym7sFDNyudOc2T80vobH83jrO8rbURDJTeVMYTmKKiY3NkGZEEU0o w==;
+X-CSE-ConnectionGUID: gTkffkrASGai52yZGxaDDA==
+X-CSE-MsgGUID: d5yoRe3qQzeTrxBrOQ8IGg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4707297"
 X-IronPort-AV: E=Sophos;i="6.27,240,1787036400"; 
-   d="scan'208";a="4707294"
+   d="scan'208";a="4707297"
 Received: from orviesa006.jf.intel.com ([10.64.159.146])
  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Nov 2026 05:58:53 -0800
-X-CSE-ConnectionGUID: a0Ei/oPwQwuFFNB5UKfTFw==
-X-CSE-MsgGUID: VMT7h8OJSr6bPWbs0T0GJg==
+ 29 Nov 2026 05:58:55 -0800
+X-CSE-ConnectionGUID: tHsq7x4TTYCozjNhYC6ljA==
+X-CSE-MsgGUID: W32y65LDTMCyunTmB9rq8w==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,240,1787036400"; d="scan'208";a="12775299"
+X-IronPort-AV: E=Sophos;i="6.27,240,1787036400"; d="scan'208";a="12775304"
 Received: from pae.iind.intel.com (HELO PAE-35.iind.intel.com) ([10.49.105.82])
- by orviesa006.jf.intel.com with ESMTP; 29 Nov 2026 05:58:51 -0800
+ by orviesa006.jf.intel.com with ESMTP; 29 Nov 2026 05:58:53 -0800
 From: Anurag Mandal <anurag.mandal@intel.com>
 To: dev@dpdk.org
 Cc: bruce.richardson@intel.com, vladimir.medvedkin@intel.com,
  anatoly.burakov@intel.com, Anurag Mandal <anurag.mandal@intel.com>,
  stable@dpdk.org
-Subject: [PATCH 7/8] net/ixgbe: fix eventfd leak on start failure
-Date: Sun, 29 Nov 2026 13:53:12 +0000
-Message-Id: <e56d82011d0c78f5f81eab712859e4834dbff899.1795959867.git.anurag.mandal@intel.com>
+Subject: [PATCH 8/8] net/ixgbe: fix VF interrupt callback leak on close
+Date: Sun, 29 Nov 2026 13:53:13 +0000
+Message-Id: <835b4859952819ed3e4a4ab454aff5a40a2a6b1a.1795959868.git.anurag.mandal@intel.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <cover.1795959867.git.anurag.mandal@intel.com>
 References: <cover.1795959867.git.anurag.mandal@intel.com>
@@ -68,58 +68,52 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When Rx queue interrupts are enabled, the PF
-and VF start functions create eventfds with
-rte_intr_efd_enable().
-If start fails afterwards, the eventfds are not
-released: the ethdev layer does not call dev_stop
-after a failed start, and the next start creates
-new eventfds over the old ones.
-For the VF, close does not release them either,
-because ixgbevf_dev_stop() returns early once
-the adapter is stopped.
+ixgbevf_dev_close() unregisters its interrupt callback
+only once. If the callback is running at that time,
+rte_intr_callback_unregister() returns -EAGAIN and the
+callback stays registered: its allocation is leaked,
+it keeps a pointer to the closed device, and a reset
+registers a second one.
+The PF close already retries in that case.
 
-Disable the eventfds on the start error paths,
-and free the PF interrupt vector list there as
-well, as dev_stop does.
+Wait for the running callback to complete before
+unregistering.
+When close is called from the callback itself, like
+by an application resetting the port on
+RTE_ETH_EVENT_INTR_RESET, waiting would never end,
+so defer the removal until the callback returns instead.
 
-Fixes: 0eb609239efd ("ixgbe: enable Rx queue interrupts for PF and VF")
+Fixes: 77234603fba0 ("net/ixgbe: support VF mailbox interrupt for link up/down")
 Cc: stable@dpdk.org
 
 Signed-off-by: Anurag Mandal <anurag.mandal@intel.com>
 ---
- drivers/net/intel/ixgbe/ixgbe_ethdev.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/net/intel/ixgbe/ixgbe_ethdev.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/net/intel/ixgbe/ixgbe_ethdev.c b/drivers/net/intel/ixgbe/ixgbe_ethdev.c
-index 65314ee80c..798a14bedd 100644
+index 798a14bedd..94564055d9 100644
 --- a/drivers/net/intel/ixgbe/ixgbe_ethdev.c
 +++ b/drivers/net/intel/ixgbe/ixgbe_ethdev.c
-@@ -2576,6 +2576,7 @@ ixgbe_dev_start(struct rte_eth_dev *dev)
- 						   dev->data->nb_rx_queues)) {
- 			PMD_INIT_LOG(ERR, "Failed to allocate %d rx_queues"
- 				     " intr_vec", dev->data->nb_rx_queues);
-+			rte_intr_efd_disable(intr_handle);
- 			return -ENOMEM;
- 		}
- 	}
-@@ -2796,6 +2797,8 @@ ixgbe_dev_start(struct rte_eth_dev *dev)
- error:
- 	PMD_INIT_LOG(ERR, "failure in ixgbe_dev_start(): %d", err);
- 	ixgbe_dev_clear_queues(dev);
-+	rte_intr_efd_disable(intr_handle);
-+	rte_intr_vec_list_free(intr_handle);
- 	return -EIO;
- }
+@@ -5641,8 +5641,16 @@ ixgbevf_dev_close(struct rte_eth_dev *dev)
+ 	ixgbevf_remove_mac_addr(dev, 0);
  
-@@ -5532,6 +5535,7 @@ ixgbevf_dev_start(struct rte_eth_dev *dev)
- 			PMD_INIT_LOG(ERR, "Failed to allocate %d rx_queues"
- 				     " intr_vec", dev->data->nb_rx_queues);
- 			ixgbe_dev_clear_queues(dev);
-+			rte_intr_efd_disable(intr_handle);
- 			return -ENOMEM;
- 		}
- 	}
+ 	rte_intr_disable(intr_handle);
+-	rte_intr_callback_unregister(intr_handle,
+-				     ixgbevf_dev_interrupt_handler, dev);
++	if (rte_intr_callback_unregister(intr_handle,
++			ixgbevf_dev_interrupt_handler, dev) == -EAGAIN) {
++		/* the handler may be our caller and cannot be waited for */
++		if (rte_thread_is_intr())
++			rte_intr_callback_unregister_pending(intr_handle,
++					ixgbevf_dev_interrupt_handler, dev, NULL);
++		else
++			rte_intr_callback_unregister_sync(intr_handle,
++					ixgbevf_dev_interrupt_handler, dev);
++	}
+ 
+ 	return ret;
+ }
 -- 
 2.25.1
 
