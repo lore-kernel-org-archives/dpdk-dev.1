@@ -2,46 +2,122 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D408B606A31F
-	for <dpdk-dev@archiver.kernel.org>; Sat, 28 Nov 2026 05:45:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A081606A31C
+	for <dpdk-dev@archiver.kernel.org>; Sun, 29 Nov 2026 08:53:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=tHd+qBio
+	dkim=pass (2048-bit key, unprotected) header.d=jaguarmicro.com header.i=@jaguarmicro.com header.a=rsa-sha256 header.s=selector2 header.b=P7id5pXI
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 051634067D;
-	Sat, 28 Nov 2026 06:44:39 +0100 (CET)
-Received: from forward504d.mail.yandex.net (forward504d.mail.yandex.net
- [31.44.14.20]) by mails.dpdk.org (Postfix) with ESMTPS id 88EE240647
- for <dev@dpdk.org>; Sat, 28 Nov 2026 06:44:34 +0100 (CET)
-Received: from mail-nwsmtp-smtp-production-main-84
- (mail-nwsmtp-smtp-production-main-84.yp-c.yandex.net)
- by forward504d.mail.yandex.net (postfix) with ESMTPS id 1825E1003AD;
- Sat, 28 Nov 2026 08:44:34 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-84 with ESMTPSA id
- GhcEfrlcXuQ0-lcFpPXb6; Sat, 28 Nov 2026 08:44:33 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
- t=1795844673; bh=Eho/nOKHXUEO/YgPmUMODE7lITYGfAruoTY2IVi1xZg=;
- h=Message-ID:Date:In-Reply-To:Cc:Subject:References:To:From;
- b=tHd+qBioShwLEmiD0ou7rTt+4cCM3Zf77L/h5IWKkwLVbzBYRjlWRtdn2o2zmNbJ4
- T8oqfg16kuWb10UzyR8Smt7b0r8LDGhH05iDNQtU5w8GkOQfMU26WIlFccUvjoEHAF
- b1etbH7bgXk15OeJnNah+Pejg+7tpUPPggFgtrwQ=
-Authentication-Results: mail-nwsmtp-smtp-production-main-84;
- dkim=pass header.i=@yandex.ru
-From: Roman Khromenok <roma55592@yandex.ru>
+	by mails.dpdk.org (Postfix) with ESMTP id 690CF402E0;
+	Sun, 29 Nov 2026 09:53:38 +0100 (CET)
+Received: from SEYPR02CU001.outbound.protection.outlook.com
+ (mail-koreacentralazon11023139.outbound.protection.outlook.com
+ [40.107.44.139])
+ by mails.dpdk.org (Postfix) with ESMTPS id CF5AC4003C;
+ Sun, 29 Nov 2026 09:53:36 +0100 (CET)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=xfFBx4ZgOdOnXIV/xt3Dlnr7uxezwZcS9S2P+L7P70AD6TWuEvnhAGiRevXUTJW1VzO9RcBWU8JTtB3SKLi0zPCNiYJo14YZVvLGKJ39yvR/YTMCfM741u7yD0TyjIyAC7HK3VoCWfetZyaGOjv1s5HjgcWz8ePgFYPa+vyoUB4//Ot+GvH/RKa3ByTcAP30V5DK5+TOJz6MQPBA2d3pKTRhm2cWAlt5pocFzjuGiiJBM9qkMeQUBt91N1QaRFSa5Yu6lNklC9RWG6fOc+X+/BOtkcVt5ZL+yyHk8kYCu2szdAvSMZ4+y7Y+h6NzhvLNJVhPxavecPe9wL9YfbIrYg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=go3HoAUyjF4OJkJcy9f2ConuLlPFipW+WnPaFVmqkZQ=;
+ b=BeiunfDpYff5GPOAQ0nWrZUp1PajJ7qhkZw+2JSie2jFf0oioWcz2svlgSgydZO5FgEddRoUL8EeIVRYEfIrGXuYSjiXFLeVNqRNVW+2XhuIbzHRWiGOL2uaEnKjwFTraAGH4c0ne2Q5Zcf/es2uJ0E0qaGYygobZY35T9kQ4dSNILB3QC9SpmQ9Ksgtl8hheriVDWfr3n76nz0jQ/yz81+haImavqAvcrQu2XCjE83ksJmkSZCAKKL/D8VBbQI7xIXQDX9iKmifDoqbXuW+D6UQ1zilvgQEuBYu23EDFdrsgH9yl8imDZUpPjAtPo5kMDaom4ZHcjFPZ6log2oJkg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=jaguarmicro.com; dmarc=pass action=none
+ header.from=jaguarmicro.com; dkim=pass header.d=jaguarmicro.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaguarmicro.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=go3HoAUyjF4OJkJcy9f2ConuLlPFipW+WnPaFVmqkZQ=;
+ b=P7id5pXIbmsUf7/1Vsu1chOFOluBIROIgNjPqat8fm1Dm07pYqfhTBgen1zrfeTou+MkWtUi/gvMrxGANvBGlaZ3Zrp2kB9ghkppUQIsVrJ36kFXC37RmSnssgi7QpsK83HGQnwHgKTVUzakexsBPVed78AQqXJAqATQ5GZ5AkIUxjnQOCKfP9zxKsXpgWE4XrkKsxwW7FCY/QRn205upF1BuGRllW8hPhNsFvOMhkht3XYLod+Dl6XBeiHYUI3Il5OrrwtPDU3vVdADtk0FpGZimvftPFc2UaaDA8syJ13cgze0ry3WRGV/FVBgi9ysoF6Dm2UCvyBMv4yE+BEZYw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=jaguarmicro.com;
+Received: from KL1PR0601MB5567.apcprd06.prod.outlook.com
+ (2603:1096:820:c5::14) by TYSPR06MB6527.apcprd06.prod.outlook.com with HTTP
+ via P2P; Sun, 29 Nov 2026 08:53:29 +0000
+Received: from KL1PR0601MB5567.apcprd06.prod.outlook.com
+ ([fe80::5d45:e82a:e0bd:49f5]) by KL1PR0601MB5567.apcprd06.prod.outlook.com
+ ([fe80::5d45:e82a:e0bd:49f5%6]) with mapi id 15.21.0688.008; Sun, 29 Nov 2026
+ 08:53:29 +0000
+From: Sunyang Wu <sunyang.wu@jaguarmicro.com>
 To: dev@dpdk.org
-Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Thomas Monjalon <thomas@monjalon.net>,
- Andrew Rybchenko <andrew.rybchenko@oktetlabs.ru>
-Subject: [PATCH v3 4/4] ethdev: remove module EEPROM decoding wrapper
-Date: Sat, 28 Nov 2026 07:43:15 +0200
-Message-ID: <53482881b0883f83d33a49927766eb46b1e73202.1795844373.git.roma55592@yandex.ru>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1795844373.git.roma55592@yandex.ru>
-References: <cover.1795810230.git.roma55592@yandex.ru>
- <cover.1795844373.git.roma55592@yandex.ru>
+Cc: anatoly.burakov@intel.com, david.marchand@redhat.com,
+ stephen@networkplumber.org, scott.k.mitch1@gmail.com, stable@dpdk.org
+Subject: [PATCH] eal/linux: ignore ENOENT when unlinking hugepages
+Date: Sun, 29 Nov 2026 16:53:26 +0800
+Message-Id: <20261129165326.41928.5520@jaguarmicro.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: KU2P306CA0027.MYSP306.PROD.OUTLOOK.COM
+ (2603:1096:d10:3b::13) To KL1PR0601MB5567.apcprd06.prod.outlook.com
+ (2603:1096:820:c5::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: KL1PR0601MB5567:EE_|TYSPR06MB6527:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: d41739ed-c057-425a-82c9-63fa1a458e64
+request-id: 7320ca88-fbcf-47cb-d901-08df4df63d09
+X-MS-Office365-Filtering-Correlation-Id: 7320ca88-fbcf-47cb-d901-08df4df63d09
+X-MS-Exchange-AtpMessageProperties: SA
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|23010399003|1800799024|376014|52116014|366016|18002099003|55112099003|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022075727099003|261021121427099003|261009223027099003|261021123027099003|261022105027099003|261102123227099003|38350700014;
+X-Microsoft-Antispam-Message-Info: itzykmyLvCMy14w04R93Pv0jnXRgBTnthechD7ip2IA2PUHtoIFyG6/NdeKYrtUi+YE89gbffLMezMGcD4JDcAo9YEHcoFjj9t17I9jPsBLpd1vrquWaBLaLlLcy/CJTXFgDMnYwFz5znigVxV0NLnXd5IVUQPsqeQWKERhs8DYAT94yaZxV9Wn9MffefFwTS+vl5kJ+rfiA9eKR9jWi5fQeJDQkPbVk6sfciMqvm5bs5NNqcPdYqjfe8Afp6w0JhJlg2sSQ1nqKqfnQg6fITfdk+ojhj19lwS9dO8sp8Qy8/0FKcqyqsI+3h1DVn2cqEy17169J8DvHVBcjrryzOLlG4jmk1mKwR0V7ebPCrac9zmLg/+VnvW+e3xfuFQFRB65/le6qt9HJtRAtQjkdBdq4CmZ0FCfL0PFYTkIUNNEDiiUEbbA0lH6mmilB8zxLTlT142iKJEm2GMzCpu7PrQ9kIFUZitLrzhVDa5+kQfwTXEJYWwEA+8vrQmGc3hDo6SdBIUjxtHawrFXiOe1efwZI94CkwCzwz7txhdfAzfTeDt1DRuHCJvkMAyMyrr+xnjfoDWJLwgkZWeT8HpdMvk+hWLaWWU7vxcPchR9wltNmqEbsV1EIYXaMwdwHIMSozVA7rJ4HWJQ3JZgIVIec9I+dA6aHvc/BU2QZossZ0wrTPHNL5a0vft5x1QlzsPva+l091Dh9TdO2T1rBcEnUsnjWriI8YP9tuRGO4jFlM4Y=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(1800799024)(376014)(52116014)(366016)(18002099003)(55112099003)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022075727099003)(261021121427099003)(261009223027099003)(261021123027099003)(261022105027099003)(261102123227099003)(38350700014);
+ DIR:OUT; SFP:1102; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ZUVRcVNmU3hIQm9GLzhoS2ZWV3dWMjF5bWdJSXQ1OHV4MG9lZC9yeGx3UXdv?=
+ =?utf-8?B?NW5LQXFWRGdwRllmOFcrb1RGNUJNb0t1WkI0TjM1NU9HTXgzMDhKNUlOdzJY?=
+ =?utf-8?B?VGpqN3B3YWhMcElJUUt6RlFxazNDVCtsWk1IS0JhaUhkTzdmZHZzS3RneUZa?=
+ =?utf-8?B?cElDcVlmVldTSVNkNmllekRqMFdicldZeFFzdWhFUmx2eDlvaUhMTjU0TzRP?=
+ =?utf-8?B?UXFpT2RwZVlrOG1CblpMc0ZHR2xpbm9mam5Lc3hZSXlOSVdtcnNRbzlHeUhw?=
+ =?utf-8?B?ZnNSUHU1ekRqVDd3WlBlWDVJSkZTT2h4L0dORmJ3VjhIenNzVDNFVHY3Y2Uy?=
+ =?utf-8?B?QkFzaE54Z0JnUi9GNm9lWkU3S3hSZml5c2wwYnlSSWV4THN3Lyt6U0lxUkpZ?=
+ =?utf-8?B?TzZwRWtSZEM0QVZVRkl3UHBCMHFzcXdsQkEyQk9UV1doSTZuRGNhUHlLdXha?=
+ =?utf-8?B?ZUpxL2VUTE5ZZ0IvbDZvMHpKZkNudXBtakQwdi9KbTV2UlRNKzVjN1RXdFRu?=
+ =?utf-8?B?SEJadEN5dFhkUGVGR09yRm9UaG9ldzYvb2ZuUkhXV0dDY09kNVNUNWVOMHBm?=
+ =?utf-8?B?aWhkMnpzb2MxNFRSUExvZ3lybVcyYzVMTnphaTJ6ZGJCTVg0anhEdTlHWjlI?=
+ =?utf-8?B?elgyV1dHK3NtU21RUXhKTWJKZXpmWFFwb0I5bDRhY2t0bUJERUdJQzArQlJ3?=
+ =?utf-8?B?bjhncStHT3pvUDQ3cVhEdVZwU2pGZUtYd1ZuWmw1QVQ1R1ZwdTRrMkhRbVNx?=
+ =?utf-8?B?MUVLNU5GdEY0QkZTLzg2SDRKbEQ3OXd5Yys1NWNsV0N6amU4L3JqdmFGdXRu?=
+ =?utf-8?B?NWVKZEZUajMweHFUMGQ3NkRoU2hwQnFIaDhGSUFCMVdHU2k5eW5CZDY1UUtn?=
+ =?utf-8?B?eGQvK0ZGU0doN0UwYk5KUUtXdUJhcTAzUnRqZFpaT28vcXNCNDBTR3BxeDVU?=
+ =?utf-8?B?L0QxajNPM0lPYjFvMGpXenFRREhEUUwzUzEyQzh3T3l6SFIzRlJIRms1UXdN?=
+ =?utf-8?B?TlhHMCtaWkV2Njh2VnhGOVByaUw2Nm5JMlBLY0VpRjgreFRuTU03NTdHMEpK?=
+ =?utf-8?B?djgwTmh1NmJJRGFISHR0ZUs0OUZKU2NkQWhKU1kwam9sN2dPYm5MZi9qRWUr?=
+ =?utf-8?B?blc5QkIrVTNyOVJodm1pbm5zamNUSndIUnQ5b1Y1ZGJnQk4yTUh5cXVzYVFU?=
+ =?utf-8?B?bE1QTnUrM3FpK1VvdTFLbHZrcDcwZnN4NForMks1cWRscnJINVJkc2IwOWw1?=
+ =?utf-8?B?Y3hydU9Ba1pKZGtvdUxlcHZYejhmVittU2djd3BveVM0a1FCdjdNRVBjNFpI?=
+ =?utf-8?B?SXdZSTlhaHh3Mlo2M2dsQzM0NXJkWVVlb0Fzd3ZRdkY4Ti8wekE0bTFvWmtO?=
+ =?utf-8?B?TE90ZEREMi9rL3N0d0ZhYUV5STBIQUdWWTRiTjFtTDFlbjVaWS9JVXR2VFNV?=
+ =?utf-8?B?cW1NbmN3M0ZGRCt1RVlaNG1GRTlQZ2EzOTVpTkZSU0E4akFVVHEvMUNHR3hX?=
+ =?utf-8?B?MHBXSlZUYjRCaFpuRG1mbnNTNFBxYnJxN1Via0g0VDk1NE9YQkVKR29pN2JN?=
+ =?utf-8?B?WldtWFpGVjJkclFIcm8vMHd5blp6SHV5RUpONW1rMjBTRnRxUlVQVFhYY3R3?=
+ =?utf-8?B?Vy8rRkIrSDVySVFpa2w0a2cxc1JxaGhmdG5Fajd2RXRhZFFZdkdCU2dLT2pu?=
+ =?utf-8?B?aDRZOFBvYkg1Vm9nV2hTWmdVc2ZSckdjNUpiSnlHZkN0NnB3ZnBNbnJ6eVR5?=
+ =?utf-8?B?dWk5eUthNTF4enRmU3pKTDgwQVR3SC9MNTI2aTJEdWR5N1ArSzBhWE1VbjJZ?=
+ =?utf-8?B?dWN0R000MGtacFlwd2g0dTVuYzBudUtqK0lwbzdzcjBvWWF0VWlRaWtBbWlq?=
+ =?utf-8?B?dDlpUnR0SHhUYWljUkgzQ1hDdUJob3YrbWJDaFZtcW52MUhOS1NHUndkb080?=
+ =?utf-8?B?T0VKRjU4anFyTlZ0Q0tXS1hLUHY3Nmo4bjUyLzlJbng5N1Zuc1lVaEYvS2VN?=
+ =?utf-8?B?UVBhdWFzZmJJVmtXdlZYSVJoTjZKSjhQcUlGUE1DRGdjdXZGMU81aUNYaUVF?=
+ =?utf-8?B?d3VaYm93OWVFSlFKeHhCaG16QzFlN0piS0VxWWhmaHBVSW5oK3RDSG10K3pG?=
+ =?utf-8?B?MlNyUXhjbDdKNERhS2RaZ0dPZy9ZOFRnREUvZUExMG95QlVObmk1eHFhMmMz?=
+ =?utf-8?B?Y3MxcVJXS2pFRHRSdS95MEdIclBwd0RIZ1BzZzBBK1k2M2tIL0dUc2p5TEFl?=
+ =?utf-8?B?YUxUaXFzaENJUnpaNkhOREdJT1M0SDJRV3pqZFNLVU1TTjRnZEo4NXJFSTc4?=
+ =?utf-8?B?K2pzeHlvUHFaWDJXT2x1b1ViaFdjQ2ZWNnIxeldFKzl2eXpLS0RkdGtIRzI2?=
+ =?utf-8?Q?glmPGqzYynGpjFnA=3D?=
+X-OriginatorOrg: jaguarmicro.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7320ca88-fbcf-47cb-d901-08df4df63d09
+X-MS-Exchange-CrossTenant-AuthSource: KL1PR0601MB5567.apcprd06.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 08:53:29.3622 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 1e45a5c2-d3e1-46b3-a0e6-c5ebf6d8ba7b
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: jOh9p+AD4zjJZXeYWEq3nsL9ick4tEvG1BCOc2tJCFaye+Vqnt7XCdjMHAVfPAhiNOwdClq4Y/SIr0Q1smFydxzycVIAoVIQAGyeGRaw3dw=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYSPR06MB6527
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,309 +127,50 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-15.7 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-rte_eth_module_eeprom_parse() was added in 26.11 as an experimental
-API and is now only a wrapper of rte_transceiver_decode().
-Remove it, as discussed on the mailing list, so that applications
-use the transceiver library directly.
+In --huge-unlink mode, alloc_seg() may attempt to unlink a hugepage
+file that has already been unlinked in a previous step (especially
+during dynamic memory allocation / memseg resize).
 
-The build time check of the module type values moves to the telemetry
-command, which is the remaining ethdev user of the library.
-The transceiver tests no longer depend on ethdev.
+This leads to:
+EAL: alloc_seg(): unlink() failed: No such file or directory
+EAL: attempted to allocate 1 segments, but only 0 were allocated
 
-Signed-off-by: Roman Khromenok <roma55592@yandex.ru>
+Fix this by ignoring ENOENT (No such file or directory) on unlink(),
+as it means the file has already been successfully removed, which
+is the desired outcome for --huge-unlink.
+
+The change only affects the unlink_before_mapping path and does not
+mask other real errors.
+
+Fixes: 44dfa8a171 ("eal/linux: remove support for Linux < 3.17")
+Cc: stable@dpdk.org
+
+Signed-off-by: Sunyang Wu <sunyang.wu@jaguarmicro.com>
 ---
- app/test/meson.build                      |  2 +-
- app/test/test_transceiver.c               | 26 ----------
- doc/guides/prog_guide/ethdev/ethdev.rst   | 39 +--------------
- doc/guides/prog_guide/transceiver_lib.rst |  3 ++
- doc/guides/rel_notes/release_27_03.rst    |  6 +++
- lib/ethdev/rte_ethdev.c                   | 24 ---------
- lib/ethdev/rte_ethdev.h                   | 60 -----------------------
- lib/ethdev/sff_telemetry.c                |  6 +++
- 8 files changed, 17 insertions(+), 149 deletions(-)
+ lib/eal/linux/eal_memalloc.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/app/test/meson.build b/app/test/meson.build
-index 254ee36de2..bcdc72cc6f 100644
---- a/app/test/meson.build
-+++ b/app/test/meson.build
-@@ -215,7 +215,7 @@ source_file_deps = {
-     'test_trace.c': [],
-     'test_trace_perf.c': [],
-     'test_trace_register.c': [],
--    'test_transceiver.c': ['transceiver', 'ethdev'],
-+    'test_transceiver.c': ['transceiver'],
-     'test_vdev.c': ['kvargs', 'bus_vdev', 'net_null'],
-     'test_version.c': [],
- }
-diff --git a/app/test/test_transceiver.c b/app/test/test_transceiver.c
-index b37126ed08..b7ec2b95e8 100644
---- a/app/test/test_transceiver.c
-+++ b/app/test/test_transceiver.c
-@@ -9,7 +9,6 @@
- #include <string.h>
- 
- #include <rte_common.h>
--#include <rte_ethdev.h>
- #include <rte_transceiver.h>
- #include <rte_string_fns.h>
- 
-@@ -636,30 +635,6 @@ test_module_eeprom_invalid(void)
- 	return TEST_SUCCESS;
- }
- 
--/* rte_eth_module_eeprom_parse() is kept as a wrapper of the library */
--static int
--test_module_eeprom_ethdev_wrapper(void)
--{
--	uint8_t data[RTE_ETH_MODULE_SFF_8472_LEN];
--	int ret;
--
--	fill_sfp(data);
--	memset(&fields, 0, sizeof(fields));
--	TEST_ASSERT_SUCCESS(rte_eth_module_eeprom_parse(RTE_ETH_MODULE_SFF_8472, data,
--		sizeof(data), collect_field, &fields),
--		"Failed to parse SFF-8472 data with the ethdev API");
--	TEST_ASSERT_SUCCESS(check_sfp_identity(), "Wrong SFF-8472 base information");
--	CHECK_FIELD("Laser bias current", "39.580 mA");
--
--	ret = rte_eth_module_eeprom_parse(RTE_ETH_MODULE_SFF_8472, NULL,
--		sizeof(data), collect_field, &fields);
--	TEST_ASSERT_EQUAL(ret, -EINVAL, "NULL data: expected %d, got %d", -EINVAL, ret);
--	ret = rte_eth_module_eeprom_parse(RTE_ETH_MODULE_SFF_8472, data,
--		sizeof(data), NULL, NULL);
--	TEST_ASSERT_EQUAL(ret, -EINVAL, "NULL callback: expected %d, got %d", -EINVAL, ret);
--	return TEST_SUCCESS;
--}
--
- static struct unit_test_suite module_eeprom_testsuite = {
- 	.suite_name = "transceiver module EEPROM decoding",
- 	.setup = NULL,
-@@ -681,7 +656,6 @@ static struct unit_test_suite module_eeprom_testsuite = {
- 		TEST_CASE(test_module_eeprom_qsfp_8636_signals_not_implemented),
- 		TEST_CASE(test_module_eeprom_qsfp_8636_signals),
- 		TEST_CASE(test_module_eeprom_invalid),
--		TEST_CASE(test_module_eeprom_ethdev_wrapper),
- 		TEST_CASES_END()
- 	}
- };
-diff --git a/doc/guides/prog_guide/ethdev/ethdev.rst b/doc/guides/prog_guide/ethdev/ethdev.rst
-index ff2ab69b0f..cad7d3e7f4 100644
---- a/doc/guides/prog_guide/ethdev/ethdev.rst
-+++ b/doc/guides/prog_guide/ethdev/ethdev.rst
-@@ -812,43 +812,6 @@ and diagnostic data in an EEPROM with a layout defined by the SFF specifications
- Use ``rte_eth_dev_get_module_info()`` to get the module type and the EEPROM size,
- then ``rte_eth_dev_get_module_eeprom()`` to read the raw EEPROM data.
- 
--The raw data can be decoded with ``rte_eth_module_eeprom_parse()``.
--It supports the SFF-8079, SFF-8472, SFF-8436 and SFF-8636 layouts,
--and reports each decoded field, such as the vendor name, the serial number
--or the measured optical power, through an application callback
--as a pair of human readable strings.
--The field names and value formats are intended for display
--and may change in future releases:
--
--.. code-block:: c
--
--   static void
--   print_field(const char *name, const char *value, void *arg)
--   {
--       RTE_SET_USED(arg);
--       printf("%s: %s\n", name, value);
--   }
--
--   struct rte_eth_dev_module_info info;
--   struct rte_dev_eeprom_info eeprom = {0};
--
--   if (rte_eth_dev_get_module_info(port_id, &info) == 0) {
--       eeprom.data = malloc(info.eeprom_len);
--       eeprom.length = info.eeprom_len;
--       if (eeprom.data != NULL &&
--               rte_eth_dev_get_module_eeprom(port_id, &eeprom) == 0)
--           rte_eth_module_eeprom_parse(info.type, eeprom.data, eeprom.length,
--                   print_field, NULL);
--       free(eeprom.data);
--   }
--
--The decoding function does not access the device,
--so it can also decode EEPROM data obtained from other sources.
--For ports managed by the Linux kernel, the ethtool ioctls
--``ETHTOOL_GMODULEINFO`` and ``ETHTOOL_GMODULEEEPROM``
--return the same module types and data layout.
--The ethtool netlink request ``ETHTOOL_MSG_MODULE_EEPROM_GET``
--is page addressed and does not report the module type,
--so its data has to be assembled into this layout first.
-+The raw data can be decoded with the :doc:`../transceiver_lib`.
- The same decoding is available through the telemetry command
- ``/ethdev/module_eeprom``.
-diff --git a/doc/guides/prog_guide/transceiver_lib.rst b/doc/guides/prog_guide/transceiver_lib.rst
-index 45bcf4302c..f146a0deef 100644
---- a/doc/guides/prog_guide/transceiver_lib.rst
-+++ b/doc/guides/prog_guide/transceiver_lib.rst
-@@ -19,6 +19,9 @@ ethdev ports
- Kernel ports
-    The Linux ethtool ioctls ``ETHTOOL_GMODULEINFO`` and ``ETHTOOL_GMODULEEEPROM``
-    give the same module types and EEPROM layout.
-+   The ethtool netlink request ``ETHTOOL_MSG_MODULE_EEPROM_GET``
-+   is page addressed and does not report the module type,
-+   so its data has to be assembled into this layout first.
- 
- 
- Supported Specifications
-diff --git a/doc/guides/rel_notes/release_27_03.rst b/doc/guides/rel_notes/release_27_03.rst
-index 2829654c14..82991b7e2c 100644
---- a/doc/guides/rel_notes/release_27_03.rst
-+++ b/doc/guides/rel_notes/release_27_03.rst
-@@ -75,6 +75,12 @@ Removed Items
-    =======================================================
- 
- 
-+* ethdev: Removed the experimental function
-+  ``rte_eth_module_eeprom_parse()``
-+  and the type ``rte_eth_module_eeprom_field_cb``,
-+  use ``rte_transceiver_decode()`` from the transceiver library instead.
-+
-+
- API Changes
- -----------
- 
-diff --git a/lib/ethdev/rte_ethdev.c b/lib/ethdev/rte_ethdev.c
-index 6cabef0b9d..3a3c05ba50 100644
---- a/lib/ethdev/rte_ethdev.c
-+++ b/lib/ethdev/rte_ethdev.c
-@@ -33,7 +33,6 @@
- #include "ethdev_profile.h"
- #include "ethdev_private.h"
- #include "ethdev_trace.h"
--#include <rte_transceiver.h>
- 
- #define ETH_XSTATS_ITER_NUM	0x100
- 
-@@ -7059,29 +7058,6 @@ rte_eth_dev_get_module_eeprom(uint16_t port_id,
- 	return ret;
- }
- 
--RTE_EXPORT_EXPERIMENTAL_SYMBOL(rte_eth_module_eeprom_parse, 26.11)
--int
--rte_eth_module_eeprom_parse(uint32_t type, const uint8_t *data, uint32_t length,
--		rte_eth_module_eeprom_field_cb cb, void *arg)
--{
--	RTE_BUILD_BUG_ON(RTE_ETH_MODULE_SFF_8079 != RTE_TRANSCEIVER_SFF_8079);
--	RTE_BUILD_BUG_ON(RTE_ETH_MODULE_SFF_8472 != RTE_TRANSCEIVER_SFF_8472);
--	RTE_BUILD_BUG_ON(RTE_ETH_MODULE_SFF_8636 != RTE_TRANSCEIVER_SFF_8636);
--	RTE_BUILD_BUG_ON(RTE_ETH_MODULE_SFF_8436 != RTE_TRANSCEIVER_SFF_8436);
--
--	if (data == NULL) {
--		RTE_ETHDEV_LOG_LINE(ERR, "Cannot parse module EEPROM from NULL data");
--		return -EINVAL;
--	}
--
--	if (cb == NULL) {
--		RTE_ETHDEV_LOG_LINE(ERR, "Cannot parse module EEPROM with NULL callback");
--		return -EINVAL;
--	}
--
--	return rte_transceiver_decode(type, data, length, cb, arg);
--}
--
- RTE_EXPORT_SYMBOL(rte_eth_dev_get_dcb_info)
- int
- rte_eth_dev_get_dcb_info(uint16_t port_id,
-diff --git a/lib/ethdev/rte_ethdev.h b/lib/ethdev/rte_ethdev.h
-index e021cc97b2..939bbed734 100644
---- a/lib/ethdev/rte_ethdev.h
-+++ b/lib/ethdev/rte_ethdev.h
-@@ -5235,66 +5235,6 @@ int
- rte_eth_dev_get_module_eeprom(uint16_t port_id, struct rte_dev_eeprom_info *info)
- 	__rte_warn_unused_result;
- 
--/**
-- * Callback invoked by rte_eth_module_eeprom_parse() for each decoded field.
-- *
-- * @param name
-- *   Field name, for example "Vendor name" or "Laser bias current".
-- *   The same name may be reported more than once,
-- *   for example when a module complies with several transceiver types.
-- * @param value
-- *   Field value as a human readable string, including the unit if any.
-- * @param arg
-- *   The opaque argument passed to rte_eth_module_eeprom_parse().
-- *
-- * @note The field names and the value formats are intended for display.
-- *   They follow the ethtool output and may change in future releases,
-- *   so they should not be parsed or matched by applications.
-- */
--typedef void (*rte_eth_module_eeprom_field_cb)(const char *name,
--		const char *value, void *arg);
--
--/**
-- * @warning
-- * @b EXPERIMENTAL: this API may change without prior notice.
-- *
-- * Decode pluggable module EEPROM data according to the SFF specifications.
-- *
-- * This is a wrapper of rte_transceiver_decode()
-- * for the RTE_ETH_MODULE_SFF_* module types.
-- *
-- * The data may come from rte_eth_dev_get_module_eeprom()
-- * or from any other source using the same layout,
-- * for example the Linux ethtool ioctls ETHTOOL_GMODULEINFO
-- * and ETHTOOL_GMODULEEEPROM.
-- * The function does not access any device
-- * and can be called without EAL initialization.
-- *
-- * @param type
-- *   Module type, one of RTE_ETH_MODULE_SFF_*,
-- *   as reported by rte_eth_dev_get_module_info().
-- * @param data
-- *   Module EEPROM data starting at offset 0.
-- * @param length
-- *   Length of the data in bytes.
-- *   SFF-8472 diagnostics are decoded only if at least
-- *   RTE_ETH_MODULE_SFF_8472_LEN bytes are provided.
-- *   SFF-8436 and SFF-8636 thresholds and alarm flags are decoded
-- *   only if at least RTE_ETH_MODULE_SFF_8636_MAX_LEN bytes are provided.
-- * @param cb
-- *   Callback invoked for each decoded field.
-- * @param arg
-- *   Opaque argument passed to the callback.
-- * @return
-- *   - (0) if successful.
-- *   - (-EINVAL) if bad parameter or data is too short for the module type.
-- *   - (-ENOTSUP) if the module type is not supported.
-- */
--__rte_experimental
--int
--rte_eth_module_eeprom_parse(uint32_t type, const uint8_t *data, uint32_t length,
--		rte_eth_module_eeprom_field_cb cb, void *arg);
--
- /**
-  * Set the list of multicast addresses to filter on an Ethernet device.
-  *
-diff --git a/lib/ethdev/sff_telemetry.c b/lib/ethdev/sff_telemetry.c
-index 758e1dc7f2..bc5c0eea9e 100644
---- a/lib/ethdev/sff_telemetry.c
-+++ b/lib/ethdev/sff_telemetry.c
-@@ -48,6 +48,12 @@ sff_port_module_eeprom_parse(uint16_t port_id, struct rte_tel_data *d)
- 	struct rte_dev_eeprom_info einfo;
- 	int ret;
- 
-+	/* The module type is passed as is to the transceiver library. */
-+	RTE_BUILD_BUG_ON(RTE_ETH_MODULE_SFF_8079 != RTE_TRANSCEIVER_SFF_8079);
-+	RTE_BUILD_BUG_ON(RTE_ETH_MODULE_SFF_8472 != RTE_TRANSCEIVER_SFF_8472);
-+	RTE_BUILD_BUG_ON(RTE_ETH_MODULE_SFF_8636 != RTE_TRANSCEIVER_SFF_8636);
-+	RTE_BUILD_BUG_ON(RTE_ETH_MODULE_SFF_8436 != RTE_TRANSCEIVER_SFF_8436);
-+
- 	if (d == NULL) {
- 		RTE_ETHDEV_LOG_LINE(ERR, "Dict invalid");
- 		return;
+diff --git a/lib/eal/linux/eal_memalloc.c b/lib/eal/linux/eal_memalloc.c
+index 8bfcbb1469..3157b9c9f1 100644
+--- a/lib/eal/linux/eal_memalloc.c
++++ b/lib/eal/linux/eal_memalloc.c
+@@ -551,7 +551,7 @@ alloc_seg(struct rte_memseg *ms, void *addr, int socket_id,
+ 		}
+ 		if (internal_conf->hugepage_file.unlink_before_mapping &&
+ 				!internal_conf->in_memory) {
+-			if (unlink(path)) {
++			if (unlink(path) && errno != ENOENT) {
+ 				EAL_LOG(DEBUG, "%s(): unlink() failed: %s",
+ 					__func__, strerror(errno));
+ 				goto resized;
 -- 
-2.47.3
+2.55.0.windows.3
+
 
