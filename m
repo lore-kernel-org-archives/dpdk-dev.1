@@ -2,87 +2,147 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46F0C606A31C
-	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 16:51:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D23FE606A320
+	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 16:51:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=d7wRkw/n
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IPRe606g
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 9418040279;
-	Mon, 30 Nov 2026 17:51:30 +0100 (CET)
-Received: from mail-pg1-f226.google.com (mail-pg1-f226.google.com
- [209.85.215.226])
- by mails.dpdk.org (Postfix) with ESMTPS id 1D5B14026E
- for <dev@dpdk.org>; Mon, 30 Nov 2026 17:51:29 +0100 (CET)
-Received: by mail-pg1-f226.google.com with SMTP id
- 41be03b00d2f7-cde5a7d79b0so5443815a12.2
- for <dev@dpdk.org>; Mon, 30 Nov 2026 08:51:28 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796057487; x=1796662287;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
- :from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=Yu/tsnFQM29tEz2gpXOQigPXUWB2+vD3b0TAlYp7y/I=;
- b=NlShGwPGDlXS9fneSlk0UJ5v3PsZTulnymnKSQcBrA8VwiU/iBv91NtpmVAkFGZTwS
- m53DSSvJZp0DnMjMP4oRLR6HCdcVD3xJ1F3td+HJ/2Jw3gEyJCm3yRdwpvDvCNNX4w30
- F3QJu0ugLLBQQKje2EszO2o0arC/wNZyh8g99+wYjITGxzUAbfWwetH4HiFMrzfdYDZN
- Tn2g8Viby25K7SogxZOxxVzRMyd1ApfDrEyYi2kHg5TJ7wHMouXvaxckxV+e2gAo43eu
- WhfDKOX3MazKzMlJku5orcaUTirdhF0IeP6OSbKXlcMtZMNo0m2/IpNzqeX+2GbXBN6p
- 1N8Q==
-X-Gm-Message-State: APuU4Z9G+Hp+Gh+weIC1uF9hNzstBdzwlL3CP6bOD50inBW6CkONzisv
- edNA4pS1c2fHJ0AtojAVCp4+i5TqtgXeUkEOV02nPX4NK647ha/PS2KQ1KVpqz0Ng67yAKtLEVH
- yoJjlyeJwYBIYYaGDk6XY/wjKTOe3NfGLeQtixUkIhzJMRZPh4/U2UJcaxa+5RnVadtnJDYmv22
- bL5yQ95xNC6E02VtgR9lu3/tLzCbuvVnApJCJk2tsJ7/8XbXPwCehMbPmveOytxsNBjvnUmnJVg
- q7eqQ==
-X-Gm-Gg: AZFdTZfuyfHmYxDOSL+Lihs435+PJwul9Z+RtXkMAVqv7qoJDWsKidqT+EQUwtd9+ae
- XubrtMzDdIfIwr4Yy3m0VmCg4ypIQFL3S2a4xW/smLb04Bs43jTYzWmckdYHWI/egQknfcFtiv6
- 3xwojC9u9O0Z2gYsfTsy7/NS1+f8LNe+fC++8NSYpSrSd4FebqSmlMKHowMU6ZKbm67Ic8/E7J4
- 60beksWXat/h6ErZGeWM/kvfTmocRsZEKo/bc2DbzVJGH0byYwI0WqEGUVpJ4aLm6w3ajQzwUAI
- cWp/d72i0SC0ZO/fR7nZ+SssiqSkxx7kXolgYfVDXdNAk8OJehNvhcTa1yVv8/bPwvtRokS2TVb
- zOduROEvEhoiO3IzGRLXM8/H6QzJFdCIg+FBl3iV/2JofkuWvL0bysK/+vOdMR4gtpEi3GpsN60
- hzb4LML/kZuGYREuRue3lJ80focNClNGY3yp0YAurPNX+n5A==
-X-Received: by 2002:a17:90b:2f07:b0:3b5:a68:297c with SMTP id
- 98e67ed59e1d1-3b50a689b5cmr18938308a91.66.1796057487029; 
- Mon, 30 Nov 2026 08:51:27 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com
- (address-144-49-247-100.dlp.protect.broadcom.com. [144.49.247.100])
- by smtp-relay.gmail.com with ESMTPS id
- 98e67ed59e1d1-3b411775fa6sm23350633a91.1.2026.11.30.08.51.26
- for <dev@dpdk.org>
- (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
- Mon, 30 Nov 2026 08:51:27 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-ed1-f69.google.com with SMTP id
- 4fb4d7f45d1cf-6a615ab0c06so11628498a12.2
- for <dev@dpdk.org>; Mon, 30 Nov 2026 08:51:25 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id AA2814027B;
+	Mon, 30 Nov 2026 17:51:58 +0100 (CET)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+ by mails.dpdk.org (Postfix) with ESMTPS id 3C3DE40279;
+ Mon, 30 Nov 2026 17:51:56 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=broadcom.com; s=google; t=1796057485; x=1796662285; darn=dpdk.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=Yu/tsnFQM29tEz2gpXOQigPXUWB2+vD3b0TAlYp7y/I=;
- b=d7wRkw/nLnIi2aDwYG0ffXwn7AYbBvW2Q7DhUtE4pYHG94KOib2+DN8JB/kmTuPsz5
- VJexLiz7KS086+zOh56B/WROFjz11YlCUI3NeXedOG1nrBnB1TPp42n1tisWJIvbmKKQ
- TxnEAAKSFCDRfwm+ks+kwhhXzn4CbD/rTa9wY=
-X-Received: by 2002:a05:6402:4028:b0:6bb:791:ff67 with SMTP id
- 4fb4d7f45d1cf-6bb079203damr15693688a12.5.1796057484500; 
- Mon, 30 Nov 2026 08:51:24 -0800 (PST)
-X-Received: by 2002:a05:6402:4028:b0:6bb:791:ff67 with SMTP id
- 4fb4d7f45d1cf-6bb079203damr15693655a12.5.1796057483924; Mon, 30 Nov 2026
- 08:51:23 -0800 (PST)
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796057517; x=1827593517;
+ h=date:from:to:cc:subject:message-id:references:
+ in-reply-to:mime-version;
+ bh=jmgB0nbhNy3vHJ9D5XQz6fXaTXEOSB/54ehOPaxrjDA=;
+ b=IPRe606gptbkzjLHGJMkW37fTwrRCq1CspHZZkSwa9n+8pAbcjQo/7tM
+ 4Rh0Lvafcd679/x2bRpxrM4K5qzHPaqdT5QtT4MDk/XnS5ZcVFRcItZKD
+ dLewpwCN4f9oSm3/JkFqO0yKjSRQwHSDC+TJ56hLBY5PWoda64BegMQBi
+ f59wiOqeZyoqdctK5j2K7e8vpivvKt5EYTAkGQLSGZBjopJgrttt9jraQ
+ 84mJM5YyFjMegZzPuT5zYkbs2ZYCPIGTc4eiit7q1NupztlhwdNK63zGU
+ ng3I3C3AE2Svf2cIJTg0X1H/vbzuYTOBGL2MiEw/8Xv88s6v756Fz/So1 A==;
+X-CSE-ConnectionGUID: JJtcKMqrQhGubxN7wl4/RQ==
+X-CSE-MsgGUID: M11Mku2oSjKFkRlTi6hAfQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4885702"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="4885702"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+ by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Nov 2026 08:51:54 -0800
+X-CSE-ConnectionGUID: PnWeXiCNS7y5cOxvlP1X2Q==
+X-CSE-MsgGUID: MSnfcDKYTDa9PfL1mNaFTw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; d="scan'208";a="13006783"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+ by orviesa006.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Nov 2026 08:51:54 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 30 Nov 2026 08:51:53 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 08:51:53 -0800
+Received: from DM1PR04CU001.outbound.protection.outlook.com (52.101.61.36) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 30 Nov 2026 08:51:52 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=K9BaYCDwAWQUpAg50ECbGnZF0QriKsETMEX0CmC26QLpGSY9WM3BYpTnJfPG9+Tfg6J0KQFgq7CTqoRYZiFkNZjlmcPDZ8qtEV/zeviPyFILyQwjLczaiGT5Q5hyXOJgLWtDRheIozE4AKLF24CWprGXxBfl7yJ2j9lbBWGNlmSlGxoSn1fsoUMFK+QZc1iWjAszDR1bK1PQ4jsw3qnsz5XnTGdRgxfMgftIwroUMKlAz+9vqJvG8VnJ1btWDSpSeEhthwH7zCIuOFlTdTIUpxCTzH9Z6+kkadCSTKMen8d9wuEYQav1cM0PJ8UR0UEsKTgduAU3O5Y/BiFngApHig==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=jmgB0nbhNy3vHJ9D5XQz6fXaTXEOSB/54ehOPaxrjDA=;
+ b=Srp6f4YHa6AaRs9AOgADAdBy455qp/N9bdx6J/OhgqXNfN2X47SYRQY9AkTYJQrmbU4PGd9ohmv/jpjZK8Fs7IwFq1CWZzi5oqWPEC9+oc8+x0ZLe0VOCE9L+0bUm/2usfJMlqkr7ogy6vN6bRUykrUVl8JyS4/Er1utW56xx3BXURNws0AmE+Z9FEY4U7G3N+iOJSxtiY5l37QqlnTaVj0bBOmfP+7L0H1l12JUDznX2hBgxV+klUqsH4by7Zgpwd4S0gbtEO3QzNK+FwB1ZM0Zyq12+7IVDPSqgXZe3RXnqfdn9cHe94RyyIDVpUPxjxFPIfc+PBES5GOLf4i1eg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from SN7PR11MB8066.namprd11.prod.outlook.com (2603:10b6:806:2df::18)
+ by SA1PR11MB7040.namprd11.prod.outlook.com (2603:10b6:806:2b7::20)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 16:51:44 +0000
+Received: from SN7PR11MB8066.namprd11.prod.outlook.com
+ ([fe80::983e:d43f:94ff:21f9]) by SN7PR11MB8066.namprd11.prod.outlook.com
+ ([fe80::983e:d43f:94ff:21f9%5]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 16:51:44 +0000
+Date: Mon, 30 Nov 2026 16:51:38 +0000
+From: Bruce Richardson <bruce.richardson@intel.com>
+To: Anurag Mandal <anurag.mandal@intel.com>
+CC: <dev@dpdk.org>, <vladimir.medvedkin@intel.com>,
+ <anatoly.burakov@intel.com>, <stable@dpdk.org>
+Subject: Re: [PATCH 1/8] net/ixgbe: fix Tx mbuf leak on queue stop
+Message-ID: <aw2pmmdGW9A1PxrG@bricha3-mobl1.ger.corp.intel.com>
+References: <cover.1795959867.git.anurag.mandal@intel.com>
+ <611993e4018655985cedd37c70c2bc61b1d9669c.1795959867.git.anurag.mandal@intel.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <611993e4018655985cedd37c70c2bc61b1d9669c.1795959867.git.anurag.mandal@intel.com>
+X-ClientProxiedBy: DU7P195CA0029.EURP195.PROD.OUTLOOK.COM
+ (2603:10a6:10:54d::12) To SN7PR11MB8066.namprd11.prod.outlook.com
+ (2603:10b6:806:2df::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <cku3Z3NASyqANwzCcnMu7g@monjalon.net>
-In-Reply-To: <cku3Z3NASyqANwzCcnMu7g@monjalon.net>
-From: Kishore Padmanabha <kishore.padmanabha@broadcom.com>
-Date: Mon, 30 Nov 2026 11:51:06 -0500
-X-Gm-Features: Aa3M54o2-J-S47U3vH8fTvOJ10S3qJaMFExTF-FoxqEZxgF2QtgCS0cGfh-gfsw
-Message-ID: <CA+BST0=9LUCtLBCg5P=HoTZik5EJWTaEswiEdHY=91_+yUDhFQ@mail.gmail.com>
-Subject: Re: DPDK release candidate 26.11-rc4
-To: Thomas Monjalon <thomas@monjalon.net>
-Cc: dpdk <dev@dpdk.org>
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Content-Type: multipart/signed; protocol="application/pkcs7-signature";
- micalg=sha-256; boundary="00000000000064f20106618138e7"
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN7PR11MB8066:EE_|SA1PR11MB7040:EE_
+X-MS-Office365-Filtering-Correlation-Id: a51a0449-8f0a-45be-c209-08df4f02370e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|23010399003|1800799024|376014|10067099003|56012099006|261028144727099003|261026140227099003|261026121527099003|261021123027099003|261021121427099003|261022113327099003|261102123227099003|261022075727099003|261022105027099003|261009220027099003|261009221727099003|261009223327099003|261009223027099003|261009221227099003|22082099003|18002099003|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info: yZOSLtkGv5QRm9cFxNFsB+BwZq2Yb6dmqsqjmonfvz5OX/O+Pk0vJBLYO8dAxWPwopwNwHGBlIRHtRiAFgdtUilNGGNoa5MKdMyZjWkWAP4lKOSm/RwlRHgYr7e/nVEHJOt36tTD5j3eG4x2Nc3aW/i3h7Kbjt+OJtZHkDOMzLXKXetfA4n4V1MUEDdj6HI6da2WUOsEJGT1WZmP7yTBTpi+yP+sa7fbtFjgI02z7GN5BHZrC6FsxlM8E16nvL+oKqXTQ4g0TtY1fvMMwzOj8+5lmPqyrQNlQPtnOjKdwc4LR3e6sYPxT31eCFrXBNlcHkwUyvfIrV0vgoChWselpDRQMentNJ+0G7SuhreqdnRg4j0m6WEjkjE3qSFaS8bYbBr8eGd0vms8wzxGoKsq2S+qk0Yjp/kEPzaKaA09ZS+xmFJn9U64061V0L2DI/pi4NozUOIpMiLuy3CDJGFAXSfHFFCmJzBxeSdsin1JT97VL0XOetlP0+VTOoOSr/DK6+v5wpDoiKlHG+2Kbz+Po91S5l8DBm/aoM+i89sk2HIpSZDhZlT7KMhUnx8ze/GML5A69vzWIoFlZS3qhV3urHTs5LWomkPHdJmwbnsJCmDzSY33aUgnLcRXOCMBSZnKFSubP3Wk6/Xuji/9DKts9wg6zfe5LeyqLu1eLuB0hGo=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:SN7PR11MB8066.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261026121527099003)(261021123027099003)(261021121427099003)(261022113327099003)(261102123227099003)(261022075727099003)(261022105027099003)(261009220027099003)(261009221727099003)(261009223327099003)(261009223027099003)(261009221227099003)(22082099003)(18002099003)(11063799006)(4143699003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?zqFxJOghVQRYpOUQHbeV7OmgBafoQ6S2R1rLOB2qxECOYADjEbRLOBUQsjMf?=
+ =?us-ascii?Q?0nnGknt5DCkFsMQuuqyzuYLb0EPFjVOs/x8Q/jttWrVetWwaqicM7gQhX7WA?=
+ =?us-ascii?Q?TzPvCEG2a5Zuy2nH3CfOotGcmVlDc7ZYxO9KpZRRWFxFqyF/9hVdrmYYA24g?=
+ =?us-ascii?Q?ea7UnhStQFSaZRPmrXXjOF1eIZA8YW6hwHDu1/TyaI10aGcSLC/L/7f+gTy5?=
+ =?us-ascii?Q?UwOw3/vJH4B9WIx6OwsXz6iJh62KEsdgohywEZ5T1XZGcJ/JCFQ6lrOEETIc?=
+ =?us-ascii?Q?8EJO0FJmuIVr6rM6A+fYWnAQX1t+FjKRw0yoOb1BMZCLJKqMT34xSUqU+e+7?=
+ =?us-ascii?Q?bZlMD0GIZKKqOxwq3JOx8ohYAogfDJAS3EWwP4T0pQlZVb7vIpiWwXt82+IK?=
+ =?us-ascii?Q?mY/Fj/6SRygBPbg1WQAz+s29qHMOrXlRsGk4LfaovprxUyxGT0CC/tyxu5BP?=
+ =?us-ascii?Q?XH7eEJODGvPOKRo52bIBYqO6R75w4i/M1QOt5VGUWGzxiPbib9DE+XFOzvR4?=
+ =?us-ascii?Q?I3Aw6AF3RsnLiBhztiGGlH3NA5ROVbQu87jF6SRPRtOh1Oq8Ei0ExfCvAyLi?=
+ =?us-ascii?Q?U4nysLh7truDzYs45jc6xrtJc7eHzl/n+aAWboA6WaJqg3XeACK5qViWM8C4?=
+ =?us-ascii?Q?kTQLtsgeIoHQZazHZEZzOfYs9DC9a996jcc5oNIUOmfPbSTIqSKvT1b08Cxp?=
+ =?us-ascii?Q?gcnEM2/GpaFCK4Zl92x/2GlomHJryvGAT69ilZ6cG2TzYgsyJrnVJSoltV0S?=
+ =?us-ascii?Q?XH0Nynstfi4Kmzi/YrQUsmyhhIT4nJiQEF9dePhCEc/1fEGdQeSPof9fzEpy?=
+ =?us-ascii?Q?LRp8Pq4jr5HGYp2oLcqkyvPpSD6iHranhA8LCpX/RkywvDMy1VONO34/LDHh?=
+ =?us-ascii?Q?EWyfE5/9700kv1+1RmExaiRaxkGocusi3q14Xv02mtO3L4TKstGlT4BemdBB?=
+ =?us-ascii?Q?MEe2sCM0beAanO5ZenXBTUCyY70D8KwmpavcRCT9KSPt8FXKmk/caw8hQaoY?=
+ =?us-ascii?Q?lHs+U4Xu2bu8Vj2st/CwKbSROnlM4XR+UqiWZDXaTdkaMeVbmD89BqlH1Z9U?=
+ =?us-ascii?Q?clnknuiVoH5l67gYGZ8+gXpAwS0sjxE0AbZb6mtvJdTH9TxVSLb1z+hNSsdF?=
+ =?us-ascii?Q?7jtHEE34XI9rlzZND+KJuDU3ZnJnp/cMwppQaNQcQBvV3WLtOYNvIp+BG5II?=
+ =?us-ascii?Q?tR+oqUs9crhAGNG2ziWKMSCY66/VR2kpdRjRVo3cyUpXFYan39Ffo1nz5y3j?=
+ =?us-ascii?Q?fKzbg+SLfyRuOP0cMSDzRPZD9w4PJZGE2ED41PIoPriD58j6fSK35UWTh58R?=
+ =?us-ascii?Q?O99rI/21pyzjm6UPYAzqTrk8I2c1mpDu0yRYqPTDnzniLyxL0Vef2zG01goR?=
+ =?us-ascii?Q?Hlqv6qlV2gf0Q2+9xuUcETs+aMOkWFYgHoiA3FG4De/ooTDA6jCqtpgkKIkT?=
+ =?us-ascii?Q?m4PP4/X4exHhRZmiPVfoWuMH/xUg99TYr4peVhfGu+AdpfkuQTzGRQo2Xr7B?=
+ =?us-ascii?Q?+YYiYVqYI7z7I20Y9mRlB1GetWNltV50caDHCfYwAu8aC48W63eJLm84Qsho?=
+ =?us-ascii?Q?XnHrsQEVSFM5EgA5K1bdtBimWBZZBomZIMgaJ/kuppM3fTLwULlCRh3SLY+x?=
+ =?us-ascii?Q?5Ywq/T9PIhdQKix3fQ7NuK2bUY3EHnyxUUeRYFhP8jcKVsJXRocaDKOWwvll?=
+ =?us-ascii?Q?XmEaCZuZPOjMN6HgA+lMoz3gx8BTJmPZXHqzdKVZhDXwxNrB/CQnEXNHTMQO?=
+ =?us-ascii?Q?fe/wxO7ui5MSz0bAwlSUQUVjnu6AK4o=3D?=
+X-Exchange-RoutingPolicyChecked: W1qGx8EDAqZgL5fDtvvF/sUtGnuOU9LdLy1jkkDuzwhRxq0urSmIVGexkWP/bbldof8d2BF56P8rNwWH5fY6qAbUjcF4Y+DOHzyAxokzyFgO/2HmSVDjpFXrt5Pm41sI4iALGp+vgV5tvA0kS04zHrOYbKMWNLTiKo2ccmSXfMMN4wF+uf+qspkVNJOzEf+7G3UEw0jKlQzx4J3/XqdVPmWUFiwQwt5e9kihxCWH1TNLOXbEyLjVdw+iRzJ/xvxnvfyUZXjXIfPSQigBLxKZKCgrT/IK2aB4SX6YqVQ4yaHetkDLT9+y9LsTCj6da1PcL5K00kvbhOZ6qdVzehTDHQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: a51a0449-8f0a-45be-c209-08df4f02370e
+X-MS-Exchange-CrossTenant-AuthSource: SN7PR11MB8066.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 16:51:44.4654 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: hGN5rQ9U7xzFShY5M9VSgKEgRw70MWeacJemM8JQKJqn8uFyxNi2VUOU6XjiY10qBhBqesiMvKdulNK4o232Nvnx0zqOplUGHiFr/UvSEQI=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR11MB7040
+X-OriginatorOrg: intel.com
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -92,311 +152,41 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	HTML_MESSAGE,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---00000000000064f20106618138e7
-Content-Type: multipart/alternative; boundary="0000000000005386ac066181383a"
-
---0000000000005386ac066181383a
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-HI,
-
-
-We have completed the verification of DPDK v26.11-rc4. Please find the test
-report details below:
-
-Broadcom - DPDK Patch Testing
-DPDK v26.11-rc4 (tag v26.11-rc4, commit c36aa2ffce)
-
-- [Truflow Improvement] Multi-flow support: Created single and multiple
-VxLAN ingress and egress flows (IPv4/IPv6, partial masks, priorities,
-overlapping flows), checked flow hit counters, rejection of unsupported
-flows, TruFlow resource usage and multi-instance (hot-up) behaviour.
-- Verify 3 vector processing modes in testpmd: Checked the burst mode
-reported for the default (AVX2), SSE and Scalar paths and when
-scatter/multi-segment disables vector mode, including a loop of the three
-modes under background traffic.
-- DPDK RSS RTE action verification [PF]: Created rte_flow RSS flows
-(L2/L3/L4 with masks, IPv4/IPv6, RSS levels, queue lists, group id),
-invalid and duplicate queue rejection, queue redirection, VLAN and VxLAN
-traffic, and dynamic queue stop/start.
-- DPDK + IPGRE Tunnelling [TCP/UDP+IPV4] with and without CSO: Ran GRE
-tunnelled TCP/UDP traffic through testpmd, with and without checksum
-offload, including good and bad inner/outer checksum packets.
-- DPDK + VxLan Tunnelling traffic/CSO: Ran VxLAN tunnelled traffic
-(IPv4/IPv6) through testpmd, with and without checksum offload, including
-good and bad inner/outer checksum packets.
-- Linux: DPDK Baseline Conformance: Verified link speed, MTU, RSS
-(IPv4/IPv6), CSO/TSO offloads, stress testing (link toggles, testpmd
-stability) and statistics (xstats).
-- DPDK DTS Verification: Executed the DPDK Test Suite (DTS) Python
-framework: smoke tests (device binding, device listing in testpmd) and unit
-tests (meson fast-tests and driver-tests).
-
-
-- Operating System:
-     RHEL 9.6 (kernel: 5.14.0-570.24.1.el9_6.x86_64) with gcc version
-11.5.0 20240719 (Red Hat 11.5.0-5)
-
-
-Systems Tested:
-- Dell PowerEdge R750 server (x86_64)
-- NICs:
-
-     - THOR2 - P2200
-
-     - THOR - P2100
-
-     - WH+ - Broadcom Adv. Dual 25Gb Ethernet
-- Firmware/Driver Version: 240.1.134.0
-
-Thanks,
-Kishore
-
-On Fri, Nov 20, 2026 at 8:21=E2=80=AFAM Thomas Monjalon <thomas@monjalon.ne=
-t> wrote:
-
-> A new DPDK release candidate is ready for testing:
->         https://git.dpdk.org/dpdk/tag/?id=3Dv26.11-rc4
->
-> There are 44 new patches in this snapshot.
->
-> Release notes:
->         https://doc.dpdk.org/guides/rel_notes/release_26_11.html
->
-> Please test and report issues on bugs.dpdk.org.
->
-> You may share some release validation results
-> by replying to this message at dev@dpdk.org
-> and by adding tested hardware in the release notes.
->
-> We'll close the 26.11 release cycle
-> once we have received enough positive validation results.
->
-> Thank you everyone
->
->
->
-
---0000000000005386ac066181383a
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><p class=3D"MsoNormal" style=3D"margin:0in;font-size:12pt;=
-font-family:Aptos,sans-serif">HI,</p><p class=3D"MsoNormal" style=3D"margin=
-:0in;font-size:12pt;font-family:Aptos,sans-serif"><br></p><p class=3D"MsoNo=
-rmal" style=3D"margin:0in;font-size:12pt;font-family:Aptos,sans-serif">We h=
-ave completed the verification of DPDK v26.11-rc4. Please
-find the test report details below:<br>
-<br>
-Broadcom - DPDK Patch Testing<br>
-DPDK v26.11-rc4 (tag v26.11-rc4, commit c36aa2ffce)<br>
-<br>
-- [Truflow Improvement] Multi-flow support: Created single and multiple VxL=
-AN
-ingress and egress flows (IPv4/IPv6, partial masks, priorities, overlapping
-flows), checked flow hit counters, rejection of unsupported flows, TruFlow
-resource usage and multi-instance (hot-up) behaviour.<br>
-- Verify 3 vector processing modes in testpmd: Checked the burst mode repor=
-ted
-for the default (AVX2), SSE and Scalar paths and when scatter/multi-segment
-disables vector mode, including a loop of the three modes under background
-traffic.<br>
-- DPDK RSS RTE action verification [PF]: Created rte_flow RSS flows (L2/L3/=
-L4
-with masks, IPv4/IPv6, RSS levels, queue lists, group id), invalid and
-duplicate queue rejection, queue redirection, VLAN and VxLAN traffic, and
-dynamic queue stop/start.<br>
-- DPDK + IPGRE Tunnelling [TCP/UDP+IPV4] with and without CSO: Ran GRE
-tunnelled TCP/UDP traffic through testpmd, with and without checksum offloa=
-d,
-including good and bad inner/outer checksum packets.<br>
-- DPDK + VxLan Tunnelling traffic/CSO: Ran VxLAN tunnelled traffic (IPv4/IP=
-v6)
-through testpmd, with and without checksum offload, including good and bad
-inner/outer checksum packets.<br>
-- Linux: DPDK Baseline Conformance: Verified link speed, MTU, RSS (IPv4/IPv=
-6),
-CSO/TSO offloads, stress testing (link toggles, testpmd stability) and
-statistics (xstats).<br>
-- DPDK DTS Verification: Executed the DPDK Test Suite (DTS) Python framewor=
-k:
-smoke tests (device binding, device listing in testpmd) and unit tests (mes=
-on
-fast-tests and driver-tests).</p>
-
-<p class=3D"MsoNormal" style=3D"margin:0in;font-size:12pt;font-family:Aptos=
-,sans-serif"><br>
-- Operating System:<br>
-=C2=A0 =C2=A0 =C2=A0RHEL 9.6 (kernel: 5.14.0-570.24.1.el9_6.x86_64) with gc=
-c
-version 11.5.0 20240719 (Red Hat 11.5.0-5)</p>
-
-<p class=3D"MsoNormal" style=3D"margin:0in;font-size:12pt;font-family:Aptos=
-,sans-serif">=C2=A0 =C2=A0<br>
-Systems Tested:<br>
-- Dell PowerEdge R750 server (x86_64)<br>
-- NICs:</p>
-
-<p class=3D"MsoNormal" style=3D"margin:0in;font-size:12pt;font-family:Aptos=
-,sans-serif">=C2=A0 =C2=A0 =C2=A0- THOR2 - P2200</p>
-
-<p class=3D"MsoNormal" style=3D"margin:0in;font-size:12pt;font-family:Aptos=
-,sans-serif">=C2=A0 =C2=A0 =C2=A0- THOR - P2100</p>
-
-<p class=3D"MsoNormal" style=3D"margin:0in;font-size:12pt;font-family:Aptos=
-,sans-serif">=C2=A0 =C2=A0 =C2=A0- WH+ - Broadcom Adv. Dual 25Gb Ethernet</=
-p>
-
-<span style=3D"font-size:12pt;font-family:Aptos,sans-serif">- Firmware/Driv=
-er Version: 240.1.134.0<br>
-<br>
-</span><div><span style=3D"font-size:12pt;font-family:Aptos,sans-serif">Tha=
-nks,</span></div><div><span style=3D"font-size:12pt;font-family:Aptos,sans-=
-serif">Kishore=C2=A0</span></div></div><br><div class=3D"gmail_quote gmail_=
-quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Fri, Nov 20, 2026=
- at 8:21=E2=80=AFAM Thomas Monjalon &lt;<a href=3D"mailto:thomas@monjalon.n=
-et">thomas@monjalon.net</a>&gt; wrote:<br></div><blockquote class=3D"gmail_=
-quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,=
-204);padding-left:1ex">A new DPDK release candidate is ready for testing:<b=
-r>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 <a href=3D"https://git.dpdk.org/dpdk/tag/?id=3D=
-v26.11-rc4" rel=3D"noreferrer" target=3D"_blank">https://git.dpdk.org/dpdk/=
-tag/?id=3Dv26.11-rc4</a><br>
-<br>
-There are 44 new patches in this snapshot.<br>
-<br>
-Release notes:<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 <a href=3D"https://doc.dpdk.org/guides/rel_note=
-s/release_26_11.html" rel=3D"noreferrer" target=3D"_blank">https://doc.dpdk=
-.org/guides/rel_notes/release_26_11.html</a><br>
-<br>
-Please test and report issues on <a href=3D"http://bugs.dpdk.org" rel=3D"no=
-referrer" target=3D"_blank">bugs.dpdk.org</a>.<br>
-<br>
-You may share some release validation results<br>
-by replying to this message at <a href=3D"mailto:dev@dpdk.org" target=3D"_b=
-lank">dev@dpdk.org</a><br>
-and by adding tested hardware in the release notes.<br>
-<br>
-We&#39;ll close the 26.11 release cycle<br>
-once we have received enough positive validation results.<br>
-<br>
-Thank you everyone<br>
-<br>
-<br>
-</blockquote></div>
-
---0000000000005386ac066181383a--
-
---00000000000064f20106618138e7
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
-
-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
-tJVewHuOmXgWQxNWV7Oiszu1d9xAcqyj65s1PrEIIaHnxEM3eTK+teecLEy8QymZjjDTrCHg4x36
-2AczdlQAIiq5TSAucGja5VP8g1zTnfL/RAxEZvLS471GABptArolXY2hMVHdVEYcTduZlu8aHARc
-phXveOB5/l3bPqpMVf2aFalv4ab733Aw6cPuQkbtwpMFifp9Y3s/0HGBfADomK4OeDTDJfuvCp8g
-a907E48SjOJBGkh6c6B3ace2XH+CyB7+WBsoK6hsrV5twAXSe7frgP4lN/4Cm2isQl3D7vXM3PBQ
-ddI2aZzmewTfbgZptt4KCUhZh+t7FGB6ZKppQ++Rx0zsGN1s71MtjJnhXvJyPs9UyL1n7KQPTEX/
-07kwIwdMjxC/hpbZmVq0mVccpMy7FYlTuiwFD+TEnhmxGDTVTJ267fcfrySVBHioA7vugeXaX3yL
-SqGQdCWnsz5LyCxWvcfI7zjiXJLwefechLp0LWEBIH5+0fJPB1lfiy1DUutGDJTh9WZHeXfVVFsf
-rSQ3y0VaTqBESMjYsJnFFYQJ9tZJScBluOYacW6gqPGC6EU+bNYC1wpngwVayaQQMIIGpzCCBI+g
-AwIBAgIMTxuM8PbwRQIs9uJeMA0GCSqGSIb3DQEBCwUAMFIxCzAJBgNVBAYTAkJFMRkwFwYDVQQK
-ExBHbG9iYWxTaWduIG52LXNhMSgwJgYDVQQDEx9HbG9iYWxTaWduIEdDQyBSNiBTTUlNRSBDQSAy
-MDIzMB4XDTI1MDYyMDEzNTIxOFoXDTI3MDYyMTEzNTIxOFowgekxCzAJBgNVBAYTAlVTMRMwEQYD
-VQQIEwpDYWxpZm9ybmlhMREwDwYDVQQHEwhTYW4gSm9zZTEZMBcGA1UEYRMQTlRSVVMrREUtNjYx
-MDExNzETMBEGA1UEBBMKUGFkbWFuYWJoYTEQMA4GA1UEKhMHS2lzaG9yZTEWMBQGA1UEChMNQlJP
-QURDT00gSU5DLjEoMCYGA1UEAwwfa2lzaG9yZS5wYWRtYW5hYmhhQGJyb2FkY29tLmNvbTEuMCwG
-CSqGSIb3DQEJARYfa2lzaG9yZS5wYWRtYW5hYmhhQGJyb2FkY29tLmNvbTCCASIwDQYJKoZIhvcN
-AQEBBQADggEPADCCAQoCggEBALtFWP+ax39qiJZsJuukdoqMyp0GWGaJ6MdaHvAxXWiEY5zmTiVU
-QnpmNYp5SO1Cd1cBqDB0dcelQbiQ1qh+lnlUchJLR63y0ysUvUNvqV493q8+pHCm/2jPb0/R9rec
-/jxwM9jaPAVkhGBwvudSfOAQlMPORtAHZyLHKFINcsNfLrGP/3lx+zj30v5tmDN7isOLWos7Jm/U
-qRdC7UuUiXgX7q8xXd1MQlA95O73IY/Qb/y0ChEjGPb+U1wr+OsAWJ5fcjQXA/ffBb2GmMp9OUOs
-wVNq8iHfie9nzNaaRw+yoyn0ovoiq2W3Q6r+U53ha/lz0itqCrJZN+G0MFf+cX8CAwEAAaOCAeMw
-ggHfMA4GA1UdDwEB/wQEAwIFoDAMBgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggr
-BgEFBQcwAoY6aHR0cDovL3NlY3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1l
-Y2EyMDIzLmNydDA5BggrBgEFBQcwAYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2Ny
-NnNtaW1lY2EyMDIzMGUGA1UdIAReMFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGg
-MgoDAjA0MDIGCCsGAQUFBwIBFiZodHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5
-LzBBBgNVHR8EOjA4MDagNKAyhjBodHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWlt
-ZWNhMjAyMy5jcmwwKgYDVR0RBCMwIYEfa2lzaG9yZS5wYWRtYW5hYmhhQGJyb2FkY29tLmNvbTAT
-BgNVHSUEDDAKBggrBgEFBQcDBDAfBgNVHSMEGDAWgBQAKTaeXHq6D68tUC3boCOFGLCgkjAdBgNV
-HQ4EFgQURIyot+ZP/mdwQsofZexqAvOm5pMwDQYJKoZIhvcNAQELBQADggIBAKc5gYnhyTf+f6cm
-kAHy1a4cLIWou43yaS+M/r69Pv44EVYvHxqt0mMvKh3U40Y+pHKph+VCjdoINKCd1SaqAFIqqEO4
-XHWrFi3QAI3snUB6spPIoHN/srAcpX9tdrnAlyK593pq+H+mTMoFIGBP/oc8XCtaDgHp37rpuK9Q
-qhF9h5cEJWgShmD7/Q02YydW3jsioy8HdTUD9fib1fRwiSc9uGq8JV5NJsYiJsi9FUz7kTUPohO0
-h6U9tRUVmAf9gPbU46rin9By5X4Lt1jKge5O0vFEawCTr/pLmDcIf7CqRZfBoNalKOsBDovoeAOf
-pXmQzQEMhnaf93MvbFvZaxC9Ir92DR45BH42xZuLKcQVUsqyLKwC6kEZg81AnZsRAUVpMvqiGbVb
-hZnabsHragNY7Br3VCA2OaWk9yRRjt1UwzfIEEMNWqZeQzzAqKIR3XdXIrqAUlMQOX42tSV9FaIv
-PSmR3uaH2M0/bRtz4TE1qRuTsLlr+XEGMxHssK7u7+WYM7EGF3ueZLcE7WmnwXEFli5Y5QX0SnmT
-W8uDQvdvRdxXg4lkBLyifOudYTP3fULjpD6RWQPFlUPlh8F5QQEdKlfKW94rGD+O0u4sWi/msZw0
-6VTvZ6C2BbUMJAo7coFff48NkW2xfICC8Kn1eU1eiWCrPSAls8STm9q25wOQMYICVzCCAlMCAQEw
-YjBSMQswCQYDVQQGEwJCRTEZMBcGA1UEChMQR2xvYmFsU2lnbiBudi1zYTEoMCYGA1UEAxMfR2xv
-YmFsU2lnbiBHQ0MgUjYgU01JTUUgQ0EgMjAyMwIMTxuM8PbwRQIs9uJeMA0GCWCGSAFlAwQCAQUA
-oIHHMC8GCSqGSIb3DQEJBDEiBCBkBqtbGrkkG+OAHIB1ug2QKDtFxEJDdD5bTxkQItaCYzAYBgkq
-hkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwGCSqGSIb3DQEJBTEPFw0yNjExMzAxNjUxMjVaMFwGCSqG
-SIb3DQEJDzFPME0wCwYJYIZIAWUDBAEqMAsGCWCGSAFlAwQBFjALBglghkgBZQMEAQIwCgYIKoZI
-hvcNAwcwCwYJKoZIhvcNAQEHMAsGCWCGSAFlAwQCATANBgkqhkiG9w0BAQEFAASCAQCnGEup6jEI
-1mt+NZRwBM0umCJcyRKO3eXR5ZPU1gQv5TjPFeI7g2R6gRVx+4iZGuRC/w9ZslP51kq4kPZpwgr8
-bRGPeEmmTieuxRzEVQR9eNEgj4nv07huWXmQsADAziU+xH6fIvGqVz5gTrBokIxPwCPdO/+5IZd+
-uE3NBYo+D4BBcHTxPlZliKNT5uug6lN0tx34pTvJQu2kgfn7l0IY7SRXSQ5peYynL2/CXJx+x2yG
-bSislwz6UGVhvX0JKpncyD57fwcDjZ5B1U1Iqe15fGik3UflF+R5feZr0PtEaOwoFqUmITNkPqPT
-3PNB4GV6zjYkPmL/2MInKoD/Hs7x
---00000000000064f20106618138e7--
+On Sun, Nov 29, 2026 at 01:53:06PM +0000, Anurag Mandal wrote:
+> Since the common scalar Tx path frees mbufs during
+> descriptor cleanup, ci_txq_release_all_mbufs() only
+> frees the entries between last_desc_cleaned + 1 and
+> tx_tail - 1 for non-vector queues, and then clears
+> the whole software ring.
+> 
+> ixgbe pmd does not use the common scalar Tx path.
+> Its full-featured Tx function frees an mbuf only
+> when the ring slot is reused, and its simple Tx
+> function never updates last_desc_cleaned.
+> Once the ring has wrapped, completed (full-featured)
+> or in-flight (simple) mbufs outside that window are
+> dropped without being freed.
+> Up to a ring of mbufs is leaked per Tx queue on every
+> queue stop, port stop and queue release, which
+> exhausts the mempool after repeated stop/start cycles.
+> 
+> Free every non-NULL software ring entry for the scalar
+> paths, as was done earlier.
+> The vector path keeps using the common helper.
+> 
+> Fixes: bfe024981f41 ("net/intel: optimize for fast-free hint")
+> Cc: stable@dpdk.org
+> 
+> Signed-off-by: Anurag Mandal <anurag.mandal@intel.com>
+> ---
+>  drivers/net/intel/ixgbe/ixgbe_rxtx.c | 28 +++++++++++++++++++++++++---
+>  1 file changed, 25 insertions(+), 3 deletions(-)
+> 
+Acked-by: Bruce Richardson <bruce.richardson@intel.com>
