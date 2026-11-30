@@ -2,72 +2,73 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64561606A31C
-	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 00:30:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64A04606A31C
+	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 00:30:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=S6B6CTiA
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=IvQmjmRs
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 0A17940E0A;
-	Mon, 30 Nov 2026 01:28:26 +0100 (CET)
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com
- [209.85.216.43])
- by mails.dpdk.org (Postfix) with ESMTPS id 8613140DCB
- for <dev@dpdk.org>; Mon, 30 Nov 2026 01:28:20 +0100 (CET)
-Received: by mail-pj1-f43.google.com with SMTP id
- 98e67ed59e1d1-3ac9f49b984so5420270a91.1
- for <dev@dpdk.org>; Sun, 29 Nov 2026 16:28:20 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 6773740E19;
+	Mon, 30 Nov 2026 01:28:28 +0100 (CET)
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com
+ [209.85.215.172])
+ by mails.dpdk.org (Postfix) with ESMTPS id 41FEB40695
+ for <dev@dpdk.org>; Mon, 30 Nov 2026 01:28:21 +0100 (CET)
+Received: by mail-pg1-f172.google.com with SMTP id
+ 41be03b00d2f7-cddac941ed1so4358908a12.2
+ for <dev@dpdk.org>; Sun, 29 Nov 2026 16:28:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1795998499;
- x=1796603299; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1795998500;
+ x=1796603300; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=683mSRpqultRTx02bhe54sZGnhj+Xk4hQu9mEho7DCc=;
- b=S6B6CTiAXCgpuhCTDcTLG/KjVzisBHM8P/qFfHoNJ2kf01BozQ1Z72UXLkmxPptK0q
- aQnvtvJE2tZdENtfqhWHNTi/AowfLCy11h6ovV+uwxmsarK6BNS5TWPZcSlrmu8UUPaF
- JjeJ2XFP9j+326tYZ75YJmcBoVWk3UxVQNOjAovbSV98Sojo5S/dt4ihSktCXmDg0Dm2
- BR+Jx37y2xJPhOWFsFyotySbXL9w+ueG35CKICVcKuaFS8IZHjSRn9+oO6yaAcvGUW1i
- 8FUV7oZdZSxMvgTH/mycOGNRRicJHMybvF6y9wCZ/Zs6+BMdjifUsYTqlaAv0Of8w/8T
- KSTQ==
+ bh=h4m622UslyVc3RF+tpNkfXqEl4NneoAMOIym+nXVpOc=;
+ b=IvQmjmRsYP09Y83LTBoOJkKnVgjtTZM8B7+l/AwxywvttU3xNF3VM5B32X9OyQP9tY
+ exiiDn34edKi2wyHZ/CWrxm+hKb0FKPwJxjFiGAzxGLkCSOF4BkQrLPa3SxpFoccWiZp
+ TlDAazJlcD68eaGnShAhmPWt45yO7C2IJ2RAwpAO6Hxf1Pyz+9gxqbAsE38g/E1sk0fV
+ lxe4Su+8jdqHvmI4O76CDvF+uWYuR+FfnzwuRcMx1DcNDas+CpqybqHf0Y4B5U6YrpJi
+ ZckyfwpXjYi8KrritTLBxNmWzz8QXWQ1AmjJnvqO6m7Xvp8y6EYp6Va65g8vRAVfGTsL
+ GNoA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795998499; x=1796603299;
+ d=1e100.net; s=20260707; t=1795998500; x=1796603300;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=683mSRpqultRTx02bhe54sZGnhj+Xk4hQu9mEho7DCc=;
- b=TbWQII/aYWI3ZiulF4Y9Qhumunl8+k23RbXjQwh2iksMK1mN8oN90FIXDgaUI8NPMJ
- QDhz1XiK4z6QYcxH4a6Tvsqt7/M9vh+W0SnmSTFoez9CB8em+Wr4rDrzxQDmM7POZujh
- 194r6BOtLpSYAfD7Rpv1UJpRoujkfaWg1ekRYdwigC8b0cnTlwxRv49icecPHMXJL8aB
- ozHskWciKOAwIPTiRt5N2U+lkcWsv0Wvpjj0DYakZJcfmbD8BAPgY8zwHdexMO8Rz9x+
- SWMfRoISBj6BU1wLomKh7WKRBNUrvLDmOnlyRh7UoEBTIEyWNyXFKLYr8Jo51SSLQwX0
- sr9w==
-X-Gm-Message-State: APuU4Z8Pn5U1orukqP1+MJeHAMBpbfnIN4uMfv8QLvIbau/eD+WRuiCF
- I+kRDYbOG3PfJc/uqTVEH7i2c9WUmQGawFGW988KbDTMQ1ZZB6ucrDYaVC00f29yXReGgmZdDk/
- ZCcb1
-X-Gm-Gg: AZFdTZc0aXNlpsq/UlvqaV6f8Pgkl2wzUV+8k7cE4/fZZsA0ONVPIdn/abP8PLb190L
- 5QdEis17Oczr/hMwD9/VX6bT3Sf7/Q4amLgFiAKc+5snZaOLnPOnCNRAKpxmVtUJXyn+Q/qTTNy
- 9lmJtM+evvI8tGtXBIhV4P5sugRXpSuJuxpLBqiyQEAxiGAXUhdlRuFRHh1qF4kb7fyIknAVV+7
- cLtiRv85U+l9sJfZzPdqj+8yJtS8w1BoZfGdsLZHQDbqiC850ESiWhXkL9kpZfBEXWETC8vFHLt
- nJqSJ1igcvhxK+2pR8vLqaT9kqTHdpqt+bsZcwFU93j/LjdFrm4vsDAOhMBr69nJf5Lfu+cH+op
- U/FRxm4ONeF6dgtqRckDislStPv2MAw1wrbGntoIy846NojSV2EHMr63YIy6xT3aD171niZDGNh
- 2jDtEe6BfqhrQ21U8WvjCkfOMyZ16QdkVTAGGoE7iadWkmBEHUecSzlrYjzqcPK8GmSEscIPFhX
- E90fXsIW9PffDZTsUJForREhsxneJ2byuONNTyEm2sCMfYGZSgvB9Yx1rN2bDwDXLyywoqzkhQd
- Vq3GLhlnE56HnkxgOVkKQy/vPltUtAGN03RN9PDekD7N7oxNonRBaVg9so2bVRLIHE4F
-X-Received: by 2002:a17:90b:2cce:b0:3ac:928a:68ce with SMTP id
- 98e67ed59e1d1-3b41c95e0ecmr20651366a91.33.1795998498829; 
- Sun, 29 Nov 2026 16:28:18 -0800 (PST)
+ bh=h4m622UslyVc3RF+tpNkfXqEl4NneoAMOIym+nXVpOc=;
+ b=i8uJwruvgQYLcSrim8FNyCpwl+E0yiSHJ8mH3bC0RU9CqS4KplOtjTLLaPSro/hhF6
+ tVPGC7v0JtUDgEv5vqd4lHqZ/6SZ41HfX7DYRjmN6QNP4suMD3S0vS3uargmGr+fMVW8
+ T7Mj/xbv/BPJlXoRcgsz0AkW3dhjDO+G5kpzDDY7IrLCiRbhaPXIcbxLx3HgpibTMI86
+ dqSd6Qjrieo1a65PoZQJYIJJv2tHaEKomHR4Bwms4G4XZwrr0M+oFWo7kShbklqyHdyb
+ drAey+QX2hEG1R4EnAcxsv5B2QaYsrN55irrw3VyRfxS+AoGQ/nF3elwUNsAVdRWKqdi
+ Huwg==
+X-Gm-Message-State: APuU4Z82obHDhQUOLKUiXvWZXNxKY+LtRFOgEBCiSPRyyoYFRT3IIwqq
+ sMEEWtA/fTUMsrK2TwO1DFfMyBhTEk5jIygTWkCcpGgY1BInDTrHhlBjetpHj6FggKnA1sPYiiX
+ 2M+sKTFQ=
+X-Gm-Gg: AZFdTZeqWfNbpLxp24bTxpeiQUjLeiHcyAZ8zlww7bOnVPxlrqZzCzCXCeXirPzAxJV
+ kT06pdkC4iMo1qfIWGUh6xCxiWHu5s2TUQopLNNjqmHZn0k2K3E5a2pv75myWuRyVPECpm4hAxy
+ ITJNFBsHbhZ7BoobuD8r8LePPWCSw6bluROGxjvDjnUfE2cs3z3LVbH8ryqQNLW6XTZPp6m+Bt7
+ YmgMAeuUusIREJqwxk83utwUFA73r/Xwp6kljyIN00XWfdJHUqD1n949cFTe21xN/xZVj24hYas
+ 6caX/KvRgMCE4tJRKTxBLGU+PMDjZC9uDNNfA0WwLIjS8zfkpBQK7dZbPXz4iT0LlX4Fg4Q7khO
+ fppkVNWXk9m+ubLYelxoLQh1CqGK2rCHcEwTJo9JY4n3vM+/z/aIxhlEN1cu/ycgqSfs0ZoxpHQ
+ 5zRmK7Urq6mTgYsiq+O5/ssvmZshi7jzj7rIGVOJssru9NE5fF76h8FYxdpLc55lQuwEL2SrIDE
+ UgiUIJRLf+dvfphLuBNfm3gjPtbToTUO8k/1xf6T7QhWueZgIZjHrJxBtjqaaJfMH3ewtYIbB6M
+ Fc8aWFHolobavKfDz+KW0bZYklxUtYuCoA3XM1Ef7epaTZ5q1n0N929gzVqNdj9MUg7t
+X-Received: by 2002:a17:90b:2e4b:b0:3b4:e3e:647 with SMTP id
+ 98e67ed59e1d1-3b41c55f771mr31895863a91.0.1795998499725; 
+ Sun, 29 Nov 2026 16:28:19 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b44b21e19fsm19455840a91.0.2026.11.29.16.28.18
+ 98e67ed59e1d1-3b44b21e19fsm19455840a91.0.2026.11.29.16.28.19
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 29 Nov 2026 16:28:18 -0800 (PST)
+ Sun, 29 Nov 2026 16:28:19 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Harman Kalra <hkalra@marvell.com>
-Subject: [PATCH 23/37] net/octeontx: replace unreachable code
-Date: Sun, 29 Nov 2026 16:27:08 -0800
-Message-ID: <20261130002752.2342213-24-stephen@networkplumber.org>
+ Andrew Rybchenko <andrew.rybchenko@oktetlabs.ru>
+Subject: [PATCH 24/37] common/sfc_efx: disable unreachable code check for base
+ code
+Date: Sun, 29 Nov 2026 16:27:09 -0800
+Message-ID: <20261130002752.2342213-25-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130002752.2342213-1-stephen@networkplumber.org>
 References: <20261130002752.2342213-1-stephen@networkplumber.org>
@@ -90,57 +91,32 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The PKO flow control register value encoded the DQ stride with
-"(PKO_DQ_FC_STRIDE == PKO_DQ_FC_STRIDE_16) ? 1 : 0", which clang
-reports as unreachable because PKO_DQ_FC_STRIDE is defined as
-PKO_DQ_FC_STRIDE_16.
+In efx_mon_init() the monitor type switch only has cases when
+EFSYS_OPT_MON_MCDI is enabled. DPDK builds with it set to zero, so
+only the default case which jumps to the error path remains and
+clang reports the assignment after the switch as unreachable.
 
-The conditional documents nothing on its own: the reader has to
-work out that it is constant and then look up the register layout.
-
-Hard code the stride bit and add a static_assert() on the
-PKO_DQ_FC_STRIDE definition, so changing the stride fails the
-build instead of silently programming the wrong value.
+The code is correct in the upstream libefx where the option is
+enabled, so add the flag to the list of warnings already disabled
+for this base code.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/octeontx/base/octeontx_pkovf.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ drivers/common/sfc_efx/base/meson.build | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/net/octeontx/base/octeontx_pkovf.c b/drivers/net/octeontx/base/octeontx_pkovf.c
-index 5326fe24b9..112b3a217b 100644
---- a/drivers/net/octeontx/base/octeontx_pkovf.c
-+++ b/drivers/net/octeontx/base/octeontx_pkovf.c
-@@ -2,6 +2,7 @@
-  * Copyright(c) 2017 Cavium, Inc
-  */
+diff --git a/drivers/common/sfc_efx/base/meson.build b/drivers/common/sfc_efx/base/meson.build
+index 78383a38a2..885bf837cd 100644
+--- a/drivers/common/sfc_efx/base/meson.build
++++ b/drivers/common/sfc_efx/base/meson.build
+@@ -80,6 +80,7 @@ else
+             '-Wno-unused-variable',
+             '-Wno-empty-body',
+             '-Wno-unused-but-set-variable',
++            '-Wno-unreachable-code',
+     ]
+ endif
  
-+#include <assert.h>
- #include <stdbool.h>
- #include <string.h>
- #include <stdio.h>
-@@ -17,6 +18,12 @@
- #include "octeontx_io.h"
- #include "octeontx_pkovf.h"
- 
-+/*
-+ * The DQ_FC_CONFIG STRIDE bit below is hard coded for a stride of 16.
-+ */
-+static_assert(PKO_DQ_FC_STRIDE == PKO_DQ_FC_STRIDE_16,
-+	      "PKO flow control stride must be 16");
-+
- struct octeontx_pko_iomem {
- 	uint8_t		*va;
- 	rte_iova_t	iova;
-@@ -523,7 +530,7 @@ octeontx_pko_init_fc(const size_t pko_vf_count)
- 			(sizeof(struct octeontx_pko_fc_ctl_s) * dq_ix)) & ~0x7F;
- 		reg |=			/* BASE */
- 		    (0x2 << 3) |	/* HYST_BITS */
--		    (((PKO_DQ_FC_STRIDE == PKO_DQ_FC_STRIDE_16) ? 1 : 0) << 2) |
-+		    (1 << 2) |		/* STRIDE: 16 */
- 		    (0x1 << 0);		/* ENABLE */
- 
- 		octeontx_write64(reg, vf_bar0 + PKO_VF_DQ_FC_CONFIG);
 -- 
 2.53.0
 
