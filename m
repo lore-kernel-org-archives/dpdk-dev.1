@@ -2,74 +2,72 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0F45606A32E
-	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 21:55:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80787606A327
+	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 21:55:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Vde5nUWW
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=p4/64An4
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 818A940E1C;
-	Mon, 30 Nov 2026 22:52:41 +0100 (CET)
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com
- [209.85.210.173])
- by mails.dpdk.org (Postfix) with ESMTPS id EE11440A71
- for <dev@dpdk.org>; Mon, 30 Nov 2026 22:52:24 +0100 (CET)
-Received: by mail-pf1-f173.google.com with SMTP id
- d2e1a72fcca58-8b271e573adso4708441b3a.2
- for <dev@dpdk.org>; Mon, 30 Nov 2026 13:52:24 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 483D940E22;
+	Mon, 30 Nov 2026 22:52:42 +0100 (CET)
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com
+ [209.85.210.171])
+ by mails.dpdk.org (Postfix) with ESMTPS id 8BDF540A73
+ for <dev@dpdk.org>; Mon, 30 Nov 2026 22:52:25 +0100 (CET)
+Received: by mail-pf1-f171.google.com with SMTP id
+ d2e1a72fcca58-8b904d10882so4549245b3a.0
+ for <dev@dpdk.org>; Mon, 30 Nov 2026 13:52:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796075543;
- x=1796680343; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796075544;
+ x=1796680344; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=K5JkLUI8+vlX/IX9e7TvSAs3ig545/NX1vsQnOTeWdA=;
- b=Vde5nUWWecta7PJ/23rGdqvCKXGXrCkwVa6/0iQy4DM1kny4v2AZhPoKrzx7yKOjZi
- EaZDM/JomUDCV74+yvxgIFAFJv4wxrJILy3IVmj0asMWR6ArN55QPYlCW+N/h6qxDZDD
- AretG1ET5mY07xQOv3EbZkcmBUqrdx6GajQa/jyv/iGFNHLe5onjYNLXtmL9IfDozAzL
- GHjtGLdxaHAA1obAhCORpR08NolyjW2reN7AD8DV3unhSk5CSFE8VP4EgEbgHr7QIDx/
- nYaoynvHTIRFKDND+/ExUsxGykypjD3HAWUVXYubiQGHTqz09c0MZTecFYGw9y8OG13p
- fHpw==
+ bh=DOer12glCHU91aEJSE2DekLofJnQ7q6h5nqCH5eW0VQ=;
+ b=p4/64An4reLjZGK6JGQVOHS310C8UoX4Uui33cIDTI6Pj7S03FFuSvOLz9NsJxm9WZ
+ lQ1ZgJzIZlkbngqDH/vF9rYXKvEMGt4bP7OMSNKpPw5mtLMGz4XM4w/LpTq1OQd9sLfT
+ 8oY0y9arB1B6NiPWRo+16KcY+/CqGnrmH5ss4xRYk3oUPu/E3PVl/n1Er+N58Iwr6063
+ YbK5tJUdcA2G7X6mk1ezjyi4BM/GGR1bogj5UbWb/T56bbNzITQXh/Lz7w61WHPmWv80
+ fyA99q9w4PJoP2BaiblvL+iSIvUaMnrNgBCFM3e6ucmjgElhnLXMud0CMJMTwTAqEZGa
+ Zs9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796075543; x=1796680343;
+ d=1e100.net; s=20260707; t=1796075544; x=1796680344;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=K5JkLUI8+vlX/IX9e7TvSAs3ig545/NX1vsQnOTeWdA=;
- b=ZVe3B4qRU9wbtYHLWC3pEyNFnNCTmG0Sm2MRUCwp6L7TsCnwfTm1vrpRvqkPWpPHKf
- ZV2ZiG/pHdaWTKE4swx61sFkVmlUPmjzXi9R/e+xSRFGXX1HQrvonBm8Oi4i7OjTttKS
- mXUA9brABDBft8pnPFjRYBRda3XjFmWO7MTk4aH+YB99JZGR+Laft2riKMB188YmLMa/
- QXUH838vK0NKWNG9N56lh3oSyYCkbWRHVGikgXIiuMURxm0TwvmRWgkssBOLcsuO3Elt
- MI7CGi/uoHWgwEYKVfvggNGAskrpofpd6w04P4e6hP4CQE4t0p5/9JMNeKhD5vzxLh+W
- bI9A==
-X-Gm-Message-State: APuU4Z+AgOUUKG2Ym4S+7MTDPgpKlwCJYEHayWgr8bZlSqJinJzEvCR9
- InBl6Fi/fLI8CGTnBBdENcqKLSxGbPglmRroZ/nf2KH4sq1J5Yro+rlFqki9wyK5i++QE+icBSN
- qLAXd7iw=
-X-Gm-Gg: AZFdTZepNDT3O+N4oSWLJii3REuhx5VaFXQIdalB+QKcXf5pignFMf9bfz1An4vABEx
- vCCWRd7MoYMR2ukWGVfiYLyYH199NR+SClkOzoXG0gXUCfweZmZ7SDB0KE1jJr0JiodG2H8sZYe
- jrLmgGE1U1OP5sCsIS/k8XVAm8zR23ADQbjiBMgtCz6u9NDDNfNhD2j4x27eVunVb4zaw0B+jqu
- ZkSR9q3x+VWTB+DtNc8qD60a8Y9iwBa0Iy8/sa69lgw5xsvcUSvDzG2f69wdWx8O3C5Kgqlo11J
- 8zvxIP+TSU92m2xCx10BctLM4LkJ2rRX5HHhFSoE2xu3yEE702xzx27yYz6YMuQ57NNADz+wceH
- 0Ii9wKmX991OvX7u8l1hyo3fWIAze3ACnZ7dDMzqJ+K79Z/jwe55+rG7DMmAPqyu/8Kbmoz4HMS
- I4K6TpTGBI7KI/vojA+ujraR3o5mMVCNlixyca/OaSlPAyZz7FXM+c8E6pt4PcSwe9Lhr4iUzpL
- YSeMtmwQgNOV3X9Bb4KwtkQ5BsnuSlFDbVspNP+w7uB5yxQ9RIG2EQrDEgn0508kyYNc69cbbZ5
- iG78sZGHdCGnj19sl/FPGcdjzYyPVeFBcNdAmijwUL2ykKYp79WyWueq5KbqQQB9rnKnJg8oTSz
- eybygsa++//zakw==
-X-Received: by 2002:a05:6a00:2196:b0:878:3538:8f77 with SMTP id
- d2e1a72fcca58-8c87c6701c8mr34305776b3a.37.1796075543463; 
- Mon, 30 Nov 2026 13:52:23 -0800 (PST)
+ bh=DOer12glCHU91aEJSE2DekLofJnQ7q6h5nqCH5eW0VQ=;
+ b=1zLkz3qNJnJkKHRu5lT1ePa4BiKmc1RCvbgRDSLAg5rVHOV6kAZAx/RFGye0nKnc5u
+ Vr/od2zk2L+SpSNKUSQhfxo27PJ1iSBfwnoJU8FjAeGFTRc3fwxsZTVpDMsEUhBfWxYV
+ DJqCNU1oEqXK06Ktv0PB8OEjWGJrLAwEg1QIwPqC7f9xplR8f+mAsNS9Gli8N5QpXjp6
+ QIeokuAFAsxic0hcGN0igL6M/tqAchzBzqW0pjVHfKC6iRC6jOxG2lbWQ2+zG3fG6lbK
+ jbXQlKV5ywauUnQZMG4hMn9dVGNAfqYoi7IPqOkZiQhuCQvmO9fG9xPmYzdbGrtzKFU1
+ iDCQ==
+X-Gm-Message-State: APuU4Z8l9oTq9HHQJqpyTYJECQo3MV/Ck+XdF/gh5cZc65+plmlnriTc
+ UnO5+AA4j2RbdJcgJImdNiJhborDo15K1vIQf7xgDacG0+uS201uE+5Yt5V4sEX1JTq8udUNEg0
+ vqxlajH0=
+X-Gm-Gg: AZFdTZeJmlM15gK29kHMpuuPDQV9okmWCMfbJNzhtsFsZ4GoRtq1NpytQkGy2hhbE9P
+ f8zG/k1UOLcxkc6dzEkh79yHchtccjzVDOH9/khzYnldFa8KvHbwB1VHYrlRmz8pbu25AvlG0sX
+ NyFEC19GlgqVSQGE9D34MKNPfDbQNToYfX+wjdoVhEHGW6u5LsL8/gl9pkx9L2VpSlgQPqxLiM+
+ SsvEnk9GORPemVzAONuWvP6t6vtt24OVZ+a/TzPkof5LvPMEb0F3+VpBlrbAl1qAyv6YfPaf6un
+ GvJLjklxj+vpvsBPy5AZCmJ1m+qwPP/hVe9VAIMecdIfD1Iw0sQ8NMgE4y/4gL2YuOL786xf7oJ
+ 3IOKlApA2VbLInVY2eADTgSM0welsLh0+Kzp3js/agD/1mIiG7aOdy+Vt7CkkKSZVRkLIj0/YAx
+ ZOlStqXon8Pi3gAk7wLQiSFeFCaWvjOEcwS6K+7Lx3Eh21xBM69Put8AV2wghXXwLJk0Oy/QAgf
+ m01ttM8TYC3G91eCx3t6yMVdE/W4xYhg53jb0ard47EgXct/iJfHwjn7ZUlAGeyaENknY6S3B5k
+ fsOPnLtchrUTb6+I6MJeMmafvaOwGDM7qBHNdl4UgPqY+PnUkkG96ZPCwMa12j9IO85hhw==
+X-Received: by 2002:a05:6300:6bd2:20b0:40d:f5c0:8533 with SMTP id
+ adf61e73a8af0-40df5c08656mr5217784637.68.1796075544067; 
+ Mon, 30 Nov 2026 13:52:24 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8c872e45756sm18561940b3a.27.2026.11.30.13.52.22
+ d2e1a72fcca58-8c872e45756sm18561940b3a.27.2026.11.30.13.52.23
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
  Mon, 30 Nov 2026 13:52:23 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
  Bruce Richardson <bruce.richardson@intel.com>
-Subject: [PATCH v2 27/38] net/e1000: disable unreachable code check for base
- code
-Date: Mon, 30 Nov 2026 13:49:33 -0800
-Message-ID: <20261130215203.886245-28-stephen@networkplumber.org>
+Subject: [PATCH v2 28/38] net/ice: disable unreachable code check for base code
+Date: Mon, 30 Nov 2026 13:49:34 -0800
+Message-ID: <20261130215203.886245-29-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130215203.886245-1-stephen@networkplumber.org>
 References: <20261129205006.1440292-1-stephen@networkplumber.org>
@@ -100,23 +98,23 @@ base_cflags, so the driver's own sources are still checked.
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 Acked-by: Bruce Richardson <bruce.richardson@intel.com>
 ---
- drivers/net/intel/e1000/meson.build | 3 +++
+ drivers/net/intel/ice/meson.build | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/drivers/net/intel/e1000/meson.build b/drivers/net/intel/e1000/meson.build
-index 6f1e300718..4c35db5067 100644
---- a/drivers/net/intel/e1000/meson.build
-+++ b/drivers/net/intel/e1000/meson.build
-@@ -22,6 +22,9 @@ base_sources = files(
-         'base/e1000_vf.c',
+diff --git a/drivers/net/intel/ice/meson.build b/drivers/net/intel/ice/meson.build
+index 00077be30a..f8eb1e0015 100644
+--- a/drivers/net/intel/ice/meson.build
++++ b/drivers/net/intel/ice/meson.build
+@@ -76,6 +76,9 @@ base_sources = files(
+         'base/ice_vf_mbx.c',
  )
  
 +# base code has unreachable code
 +base_cflags += no_unreachable_cflag
 +
- sources += files(
-         'e1000_logs.c',
-         'e1000_osdep.c',
+ if is_ms_compiler
+     base_error_cflags = [
+             '/wd4101', # unreferenced local variable
 -- 
 2.53.0
 
