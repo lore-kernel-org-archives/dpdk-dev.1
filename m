@@ -2,73 +2,72 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E73606A330
-	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 21:52:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38BE5606A31A
+	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 21:52:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=B8JjJOUz
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=NTvl6+Au
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 1D5EE40614;
-	Mon, 30 Nov 2026 22:52:13 +0100 (CET)
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com
- [209.85.210.176])
- by mails.dpdk.org (Postfix) with ESMTPS id 307BE40279
+	by mails.dpdk.org (Postfix) with ESMTP id 208FF40658;
+	Mon, 30 Nov 2026 22:52:15 +0100 (CET)
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com
+ [209.85.210.172])
+ by mails.dpdk.org (Postfix) with ESMTPS id CF9914027B
  for <dev@dpdk.org>; Mon, 30 Nov 2026 22:52:09 +0100 (CET)
-Received: by mail-pf1-f176.google.com with SMTP id
- d2e1a72fcca58-8b600fae14dso4116523b3a.2
+Received: by mail-pf1-f172.google.com with SMTP id
+ d2e1a72fcca58-8b68e59ab33so8049098b3a.2
  for <dev@dpdk.org>; Mon, 30 Nov 2026 13:52:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796075527;
- x=1796680327; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796075528;
+ x=1796680328; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=K/X+M33it7RztcgOUx5U9tcD5o03poHK3x8H532jwz0=;
- b=B8JjJOUztTZxT+RbmwHo9Ccdd2P8L50yZZ6dPGb5w4erYdldVkBQ/YC6nulWfBK4Vi
- 0rOWtgjyywpZqjFfs9Q/54y2ImEDukL+v3vHEyfg0mFUSy51VTfm129QefJ3ydX+oFmi
- 9H4wavFmC3xk0ZPXoBnxsc/8+BdLQK4mh6vfAr0lXfFixQF2Qd4mGXHB3UTTY2StYbzE
- APd7JEu9dFCBbeUcoHSaBkmPOW8yuUGH2Uw7aNs7J6g6+jU9xdzrc/hFKRr/UUUJG8Zz
- hlwMdD2Xi00d5DnxqYjrBoF4SNLBKTCQAg5MQ0N5wem/4Z+Wit3RypiE4Ps8qHHZIdky
- c5jg==
+ bh=wNakTWXwYwcvYqWX1He6nsFMtZd0Lh44AjoTBpl7mMU=;
+ b=NTvl6+Au/FfskXYpenUcHtxXU2lsE6DvZFGV3hZwfhCHtz/rr6+DBv1J9I6WZ7IBN5
+ TS6xCdkO8Oo76y8oqjK8w2VAVnvq6A57iiujRTsc87TlA5OajalJhN35ETCbDyoxPOw8
+ A/72IjZKlZClY73IumxPjksN3yAw2j23heU1Alq7Oj5GSeclgoYUWoMoh6zUCzgMlGfT
+ dn4M1ragG6qZCSCqm4P9zgmVAVT+jEFVdB+TIGy0+WDRrpVNkySdVaWdwvrZlK86cv6r
+ pASq3tD80Gl6p0826PNXZJHFdpxw8pNks0Sl+wKqVUwq+UCOQFMo2BHQiFzmfY5Jd3BS
+ ojzg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796075527; x=1796680327;
+ d=1e100.net; s=20260707; t=1796075528; x=1796680328;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=K/X+M33it7RztcgOUx5U9tcD5o03poHK3x8H532jwz0=;
- b=KcmM5jP2OTK3pmbai0rX1A1SF0QTDAKDIjAOwu/fMd+gKoTwFH4GOrTgipqpCDzfQ8
- ZafoYkq7mqNaEb9CHKj8vsjZSh1E53vYWEubkHfUm5L7FOyqt7bV4JNxgmZBcvvVwyYZ
- DQdAGs2XibxXfeXm4UczV27AnJoQs1KpKPCVilw39zRI6Q5Bge9iteZ4jOJLOFLcA0XK
- nD/c1Rj9JOPl/poOA3SnoTiyksWs8x7G79/l/hU+S2EmTAsuZOIoyB3xU0DDkF9NXs5j
- keKUGvTgnDQWKECLyV/J5nBVdn7c376BNBepUaokwnyId5TTqIxwDtWRmvqamYSRyi6S
- RP0w==
-X-Gm-Message-State: APuU4Z9Sn9k/lazqW20WeEeq8MLEN4XAdCwnVk4J2BIgqobQ9Ma73nxs
- /+2X06YLVKcBzA9cmCMF+UHQcCUyCELZG/d5dMWoLL7AsUAp9sHa47tSPBhhvHKdgWNCFSrV27y
- onr3CUkU=
-X-Gm-Gg: AZFdTZepvywSnrEfhmwc+vEwF70c3lgcvIiWRU11NxUZaUOyIH0v16dk0H8MuEN5hcK
- ORZc5mmJDCfRW0ClL8pBfhbi2pvDPQFX7jzcA66h7QmR90vBys7MDUMr08nzefA8wbpcxotjCKt
- KRQlwTPJsXWAZUmITAZVmnmEC1FriNN8lBhND0+gyy5xocM/Jh46I+8ZflM+6XwBGIs5hr4xtAy
- qZvrFbtJ5iNM2dHDWkd26qm7gtkbl3NrD+KYGZTdKXgxx9QaYLa2Ccmyr9Esa1VCtFBFY3rFWnR
- Fp6DNvqFKaqX9BlFili98e/DV5bfaXk1rpXnhtFHv0gQJ8oyzi1CtKnKUxURRb0fM0V2QKuL+DA
- bq9FnT3wiO/UBTo2GyRNxFVvS/KxLjPSEPgh+AoSIQvmHQgKbRPLLschS7S+uDchMKlQbpm7dMQ
- /HJrtuIs23EwmQa4ChOLnb+/dWtShQASKM8MiK6d+dNF1ZA0PBS2+yYfcDdj+/Vso7GqXiusZz/
- 0HwNqoefJ77Z/xsORk3hxQhsksJCmjWbfS/dxw60lxUgRzx4qP8WwyJuBaKW8VmTVriKJ7v4OrQ
- cgkAVL9rAZ2ee8JYEJtRx26vpXCH5y2azkI0U7W62QAwNR1Lvgtll3wdX1u8qwPckAb4
-X-Received: by 2002:a05:6372:a713:b0:3e2:2b76:bf20 with SMTP id
- adf61e73a8af0-4014d4579cdmr31436078637.51.1796075527612; 
- Mon, 30 Nov 2026 13:52:07 -0800 (PST)
+ bh=wNakTWXwYwcvYqWX1He6nsFMtZd0Lh44AjoTBpl7mMU=;
+ b=c+y0zVJbo0pNjPi/cQLZiQ+yecnp4g3DKVOljkiR6p5ZeBVb14QugR1pZHPwj1HZmW
+ Y+3IbH/a2FxmoQoTL0EJmjqpDtZbA59t6SlgBjpJ+fvbCafAvglL/n4jegGOM2oXfjZm
+ D+OZW4XBVzT5NR1Ca4ijdtID6/ouF5rU81t2HFnf03mFNh9oHv9FDQ+RaS70B7Z3su2A
+ koLZbM/SK0UorTIcHAi4yUw4gT7mykl9dfxC++f8HbqFmcy0X3jS6+JyJwEst22jDlQf
+ Y54RdlFdmFVYOym6ckEebFanJiNQ9KceSBAQpJK/gyNNT+phk7ola+JAzmyGNIlxBNZa
+ vwPw==
+X-Gm-Message-State: APuU4Z9l06AO6SHXhcI+M4kZqP4Pxuy8OAE0cE4tUqifRZRfNwyJXE4f
+ zRCEsGcASaiPdUsq/WjqroqktHR8uZxA4ttFuteGCOMp71bi1xsYEiGWS0W+2RoN5Y1M6T0PiWA
+ zIQ5+aQI=
+X-Gm-Gg: AZFdTZfMsi9fhFDh8mwlfGEiAGsTcaQAq5RSymAD9pmOD2RM8pyimMLpTZXId5Hti6k
+ QZN8iUNrEqL9VcYPcyuMakWdvW13s/+i7n+xzObgr3rKNd/Bz/WeWzV7ILpeyfJkOqk3lOF4ZN3
+ gnV+h1LiOtcgCnMBOq9+0kCM2lOHbAtQX8rC3DxEaXxqHiMmOMc3Xm7tx71xVJYMUuxSaoHZYic
+ w1qxNqnrY4PUYXNt2ZwzT9KrpgckTjl+5W4Vy/xzaIAmHmmksY/YZlfk7S0VQ2CY4dULOl1fCxl
+ 4Bf2vIg5a9ZEZvSWpOdDtEypp02eBu02vpMO3e7AQFysoIzh+VlbB2nAglow8FNw7F1fxsPdPkC
+ lFjeclf5f9KRiGMPlcwr5pmvau4auBo8x2wpwcDrT61bh2/rwBLCYXjS+rWAKY45NQsUXo7DusM
+ 21CBARczV7OliDg1M43RcP1GsarjvLCrV2JC/GVqxZI0DYc7n9nLBx8jb++uOsPuk1MvXpBZIUN
+ 3hvKkncYqJY8HaA85Qpws0KS4heuG36hrdxKBZ1+znSxJeeHHk8fxHvNZmCVecwOekA8p/r14bJ
+ 45jaiN+gTw1eQk0BUZytVEGu8yglaEUl9FcU9U48aWe/fRS4emBVAGxjYPku4tQneNUe
+X-Received: by 2002:a05:6a21:880a:b0:400:aa18:3206 with SMTP id
+ adf61e73a8af0-4014bc55764mr29507420637.30.1796075528279; 
+ Mon, 30 Nov 2026 13:52:08 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
  d2e1a72fcca58-8c872e45756sm18561940b3a.27.2026.11.30.13.52.07
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 13:52:07 -0800 (PST)
+ Mon, 30 Nov 2026 13:52:08 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
-Cc: Dariusz Sosnowski <dsosnowski@nvidia.com>, xuemingl@nvidia.com,
- 14pwcse1224@uetpeshawar.edu.pk, stable@dpdk.org,
- Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH v2 02/38] net/mlx5: fix unreachable code warnings
-Date: Mon, 30 Nov 2026 13:49:08 -0800
-Message-ID: <20261130215203.886245-3-stephen@networkplumber.org>
+Cc: Radu Nicolau <radu.nicolau@intel.com>, stable@dpdk.org,
+ stephen@networkplumber.org
+Subject: [PATCH v2 03/38] examples/ipsec-secgw: remove dead code
+Date: Mon, 30 Nov 2026 13:49:09 -0800
+Message-ID: <20261130215203.886245-4-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130215203.886245-1-stephen@networkplumber.org>
 References: <20261129205006.1440292-1-stephen@networkplumber.org>
@@ -92,141 +91,123 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Dariusz Sosnowski <dsosnowski@nvidia.com>
+From: Radu Nicolau <radu.nicolau@intel.com>
 
-Building with clang and -Wunreachable-code produces warnings:
+rte_panic() does not return, so the goto statements following it
+in parse_cfg_file() and the error_exit cleanup block are unreachable.
+Remove them.
 
-- In flow_verbs_discover_priorities()
-    - With recent rdma-core versions, a condition is skipped
-      because of goto statement under ifdefs for new version.
-- In flow_hw_validate_rule_pattern() and
-  flow_hw_validate_rule_actions()
-    - On variable declarations inside switch at the beginning of
-      switch blocks.
-
-This patch silences these warnings.
-First issue is resolved by reorganizing ifdef guards
-to remove the need for goto.
-Second issue is resolved by moving variable declarations
-out of the switch block.
-
-Bugzilla ID: 2140
-Fixes: 1d47e9335e2f ("net/mlx5: improve Verbs flow priority discovery")
-Fixes: 57c7b94301ee ("net/mlx5: add async flow operation validation")
-Fixes: 179e70fd7ad2 ("net/mlx5: fix connection tracking state item validation")
-Cc: xuemingl@nvidia.com
-Cc: 14pwcse1224@uetpeshawar.edu.pk
+Bugzilla ID: 2144
+Fixes: 0d547ed03717 ("examples/ipsec-secgw: support configuration file")
 Cc: stable@dpdk.org
-
-Reported-by: Stephen Hemminger <stephen@networkplumber.org>
-Signed-off-by: Dariusz Sosnowski <dsosnowski@nvidia.com>
+Cc: stephen@networkplumber.org
+Signed-off-by: Radu Nicolau <radu.nicolau@intel.com>
 ---
- drivers/net/mlx5/mlx5_flow_hw.c    | 17 ++++++++---------
- drivers/net/mlx5/mlx5_flow_verbs.c | 16 +++++++---------
- 2 files changed, 15 insertions(+), 18 deletions(-)
+ examples/ipsec-secgw/parser.c | 40 +++++++----------------------------
+ 1 file changed, 8 insertions(+), 32 deletions(-)
 
-diff --git a/drivers/net/mlx5/mlx5_flow_hw.c b/drivers/net/mlx5/mlx5_flow_hw.c
-index 6e6bf07799..62482c911d 100644
---- a/drivers/net/mlx5/mlx5_flow_hw.c
-+++ b/drivers/net/mlx5/mlx5_flow_hw.c
-@@ -17351,6 +17351,11 @@ flow_hw_validate_rule_pattern(struct rte_eth_dev *dev,
- 		pt_item++;
+diff --git a/examples/ipsec-secgw/parser.c b/examples/ipsec-secgw/parser.c
+index 29c4d3cb3d..fda6384e5a 100644
+--- a/examples/ipsec-secgw/parser.c
++++ b/examples/ipsec-secgw/parser.c
+@@ -434,15 +434,11 @@ parse_cfg_file(const char *cfg_filename)
+ 	uint32_t line_num = 0;
+ 	struct parse_status status = {0};
  
- 	for (; pt_item->type != RTE_FLOW_ITEM_TYPE_END; pt_item++, items++) {
-+		const struct rte_flow_item_ethdev *ethdev;
-+		const struct rte_flow_item_tx_queue *tx_queue;
-+		const struct rte_flow_item_conntrack *spec;
-+		struct mlx5_txq_ctrl *txq;
-+
- 		if (pt_item->type != items->type)
- 			return rte_flow_error_set(error, EINVAL, RTE_FLOW_ERROR_TYPE_ITEM,
- 						  items, "Item type does not match the template");
-@@ -17375,11 +17380,6 @@ flow_hw_validate_rule_pattern(struct rte_eth_dev *dev,
- 						  items, "Item spec is required");
+-	if (f == NULL) {
++	if (f == NULL)
+ 		rte_panic("Error: invalid file descriptor %s\n", cfg_filename);
+-		goto error_exit;
+-	}
  
- 		switch (items->type) {
--		const struct rte_flow_item_ethdev *ethdev;
--		const struct rte_flow_item_tx_queue *tx_queue;
--		const struct rte_flow_item_conntrack *spec;
--		struct mlx5_txq_ctrl *txq;
+-	if (cl == NULL) {
++	if (cl == NULL)
+ 		rte_panic("Error: cannot create cmdline instance\n");
+-		goto error_exit;
+-	}
+ 
+ 	cfg_sp_add_rule.data = &status;
+ 	cfg_sa_add_rule.data = &status;
+@@ -460,12 +456,10 @@ parse_cfg_file(const char *cfg_filename)
+ 
+ 		line_num++;
+ 
+-		if (strlen(oneline) > 1022) {
++		if (strlen(oneline) > 1022)
+ 			rte_panic("%s:%u: error: "
+ 				"the line contains more characters the parser can handle\n",
+ 				cfg_filename, line_num);
+-			goto error_exit;
+-		}
+ 
+ 		/* process comment char '#' */
+ 		if (oneline[0] == '#')
+@@ -478,47 +472,37 @@ parse_cfg_file(const char *cfg_filename)
+ 		/* process line concatenator '\' */
+ 		pos = strchr(oneline, 92);
+ 		if (pos != NULL) {
+-			if (pos != oneline+strlen(oneline) - 2) {
++			if (pos != oneline+strlen(oneline) - 2)
+ 				rte_panic("%s:%u: error: "
+ 					"no character should exist after '\\'\n",
+ 					cfg_filename, line_num);
+-				goto error_exit;
+-			}
+ 
+ 			*pos = '\0';
+ 
+-			if (strlen(oneline) + strlen(str) > 1022) {
++			if (strlen(oneline) + strlen(str) > 1022)
+ 				rte_panic("%s:%u: error: "
+ 					"the concatenated line contains more characters the parser can handle\n",
+ 					cfg_filename, line_num);
+-				goto error_exit;
+-			}
+ 
+ 			strcpy(str + strlen(str), oneline);
+ 			continue;
+ 		}
+ 
+ 		/* copy the line to str and process */
+-		if (strlen(oneline) + strlen(str) > 1022) {
++		if (strlen(oneline) + strlen(str) > 1022)
+ 			rte_panic("%s:%u: error: "
+ 				"the line contains more characters the parser can handle\n",
+ 				cfg_filename, line_num);
+-			goto error_exit;
+-		}
+ 		strcpy(str + strlen(str), oneline);
+ 
+ 		str[strlen(str)] = '\n';
+-		if (cmdline_parse(cl, str) < 0) {
++		if (cmdline_parse(cl, str) < 0)
+ 			rte_panic("%s:%u: error: parsing \"%s\" failed\n",
+ 				cfg_filename, line_num, str);
+-			goto error_exit;
+-		}
+ 
+-		if (status.status < 0) {
++		if (status.status < 0)
+ 			rte_panic("%s:%u: error: %s", cfg_filename,
+ 				line_num, status.parse_msg);
+-			goto error_exit;
+-		}
+ 
+ 		memset(str, 0, 1024);
+ 	} while (1);
+@@ -531,12 +515,4 @@ parse_cfg_file(const char *cfg_filename)
+ 	sp6_sort_arr();
+ 
+ 	return 0;
 -
- 		case RTE_FLOW_ITEM_TYPE_REPRESENTED_PORT:
- 			ethdev = items->spec;
- 			if (flow_hw_validate_target_port_id(dev, ethdev->port_id)) {
-@@ -17486,7 +17486,10 @@ flow_hw_validate_rule_actions(struct rte_eth_dev *dev,
- 	 * Configuration of masked actions is ignored.
- 	 */
- 	LIST_FOREACH(act_data, &hw_acts->act_list, next) {
-+		const struct rte_flow_action_modify_field *mf;
-+		const struct rte_flow_action_ethdev *ethdev;
- 		const struct rte_flow_action *user_action;
-+		enum rte_flow_action_type expected_type;
- 
- 		user_action = &actions[act_data->action_src];
- 
-@@ -17507,10 +17510,6 @@ flow_hw_validate_rule_actions(struct rte_eth_dev *dev,
- 						  "Action requires configuration");
- 
- 		switch ((int)user_action->type) {
--		enum rte_flow_action_type expected_type;
--		const struct rte_flow_action_ethdev *ethdev;
--		const struct rte_flow_action_modify_field *mf;
+-error_exit:
+-	if (cl)
+-		cmdline_stdin_exit(cl);
+-	if (f)
+-		fclose(f);
 -
- 		case RTE_FLOW_ACTION_TYPE_INDIRECT:
- 			expected_type = act_data->indirect.expected_type;
- 			if (!flow_hw_valid_indirect_action_type(user_action, expected_type))
-diff --git a/drivers/net/mlx5/mlx5_flow_verbs.c b/drivers/net/mlx5/mlx5_flow_verbs.c
-index eb576f73d4..f404d2c739 100644
---- a/drivers/net/mlx5/mlx5_flow_verbs.c
-+++ b/drivers/net/mlx5/mlx5_flow_verbs.c
-@@ -50,14 +50,15 @@ struct ibv_spec_header {
-  */
- static int
- flow_verbs_discover_priorities(struct rte_eth_dev *dev,
--			       const uint16_t *vprio, int vprio_n)
-+			       const uint16_t *vprio __rte_unused,
-+			       int vprio_n __rte_unused)
- {
- 	struct mlx5_priv *priv = dev->data->dev_private;
- 	struct {
- 		struct ibv_flow_attr attr;
- 		struct ibv_flow_spec_eth eth;
- 		struct ibv_flow_spec_action_drop drop;
--	} flow_attr = {
-+	} __rte_unused flow_attr = {
- 		.attr = {
- 			.num_of_specs = 2,
- 			.port = (uint8_t)priv->dev_port,
-@@ -79,16 +80,15 @@ flow_verbs_discover_priorities(struct rte_eth_dev *dev,
- 			.type = IBV_FLOW_SPEC_ACTION_DROP,
- 		},
- 	};
--	struct ibv_flow *flow;
--	struct mlx5_hrxq *drop = priv->drop_queue.hrxq;
--	int i;
-+	struct ibv_flow *flow __rte_unused;
-+	struct mlx5_hrxq *drop __rte_unused = priv->drop_queue.hrxq;
-+	int i __rte_unused;
- 	int priority = 0;
- 
- #if defined(HAVE_MLX5DV_DR_DEVX_PORT) || defined(HAVE_MLX5DV_DR_DEVX_PORT_V35)
- 	/* If DevX supported, driver must support 16 verbs flow priorities. */
- 	priority = 16;
--	goto out;
--#endif
-+#else
- 	if (!drop->qp) {
- 		rte_errno = ENOTSUP;
- 		return -rte_errno;
-@@ -101,8 +101,6 @@ flow_verbs_discover_priorities(struct rte_eth_dev *dev,
- 		claim_zero(mlx5_glue->destroy_flow(flow));
- 		priority = vprio[i];
- 	}
--#if defined(HAVE_MLX5DV_DR_DEVX_PORT) || defined(HAVE_MLX5DV_DR_DEVX_PORT_V35)
--out:
- #endif
- 	DRV_LOG(INFO, "port %u supported flow priorities:"
- 		" 0-%d for ingress or egress root table,"
+-	return -1;
+ }
 -- 
 2.53.0
 
