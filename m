@@ -2,126 +2,48 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9316D606A32F
-	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 10:59:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4621C606A337
+	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 11:07:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=KW65NuM1
+	dkim=pass (1024-bit key, unprotected) header.d=peresvet.it header.i=@peresvet.it header.a=rsa-sha256 header.s=mail header.b=wxIsHrWn
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id C95C940288;
-	Mon, 30 Nov 2026 11:59:52 +0100 (CET)
-Received: from SA9PR02CU001.outbound.protection.outlook.com
- (mail-southcentralusazon11013049.outbound.protection.outlook.com
- [40.93.196.49]) by mails.dpdk.org (Postfix) with ESMTPS id 5EF9340279
- for <dev@dpdk.org>; Mon, 30 Nov 2026 11:59:51 +0100 (CET)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Woaewl3XMC6+WLsLx2sF+T0nbmEYBR7BdZvWLL3sLGyjkNw76GGpN9UILd6P0hsy/DvmPbGLNPZGqd35N8X8XLGQgY7EWMtk3Cg8oESCevnV7K9Az8rJtmbn2Pn+nlBzJ6wcWJJMWCJBVlUD6CvCJqVceflUC8CHTforxE8GNT127ThjLr++czeBTwa0fdBjal6fR20kwCAoUqdEOT63bOZl/nR+HmLbSTC5uBdZ45+z/4J43BxhaSwcGuKWj94equN1Y8IDko370yK6ziOlg515n5ICYsY4uGrgWYSV1mj0m1Iazw+diW41h3J4Hardj1vblbBg+pz8Y8Lc6X/mYw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=39ghsAG0OjehlmwiHq4K8P0Yz8o8naDFAVqu1Zq/Ckk=;
- b=gNbeeKXLEF11zhYfgSsRhMLYiWmmCG0+Uj7fdukWkWmiSTLbVRhPewyogbdrOFwzKrEyk+T+FbkdDM3AAAvuKvpRJJ908x3HDLIYW7SEuK/bSLTT81tpXYYEm1xANz5B7GPtnWeaxuqJtgOaCfsqMh0UPkITg6RsGM93RA+gLGWQgKfm/aEzPY8eOYhDakibDjFpCmF/36hLn47+cn5kqYL4Gfp+9KZC3rzPVbpA4OzlWXwunG6ezHGG6j7SNI8szTcXIpPTW1fvmlQzhZXgdzdYQmPpcvJmetj8gacfXt3fNiWTL1NYb+jkvQqRVRRL9nyTWhyiuDyijwjTXb+bNQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=39ghsAG0OjehlmwiHq4K8P0Yz8o8naDFAVqu1Zq/Ckk=;
- b=KW65NuM1bSKPR6zCv6/PM11d+eA9OFgIs5k+SXh/tTIW1s+kuN+TbUa8lMeIlfeXPO8S/4OMoPHILJENnm8lXgQvvSxXj5G9GCqk5AMwAmB+kia2XI/G8IcTkwqYwfkC03ZheAj3IDR5hZErgCKI1AjCItIasMwm/fhKVKLv9+qcm8QCrNaHinRJhU1Hdjgic+6e+HLwL2s30pft8W3DWESy03Wxygj915HEKDyXVnkubPO1ZEw7ETQ9semJ8m1MyRngHjyjnyimNRUFaT1LyotNVdTrqZiG3pS39OxhGDsTsYWI/BnGs0R9g9gAnYY9oOF1Gokk4OsouaO/MCck9A==
-Received: from PH0PR12MB7077.namprd12.prod.outlook.com (2603:10b6:510:21d::7)
- by BL4PR12MB9536.namprd12.prod.outlook.com (2603:10b6:208:590::21)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 10:59:43 +0000
-Received: from PH0PR12MB7077.namprd12.prod.outlook.com
- ([fe80::af33:9226:1e78:5033]) by PH0PR12MB7077.namprd12.prod.outlook.com
- ([fe80::af33:9226:1e78:5033%5]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 10:59:43 +0000
-From: Dariusz Sosnowski <dsosnowski@nvidia.com>
-To: Stephen Hemminger <stephen@networkplumber.org>, "dev@dpdk.org"
- <dev@dpdk.org>
-CC: Nithin Dabilpuram <ndabilpuram@marvell.com>, Kiran Kumar K
- <kirankumark@marvell.com>, Sunil Kumar Kori <skori@marvell.com>, Satha Rao
- <skoteshwar@marvell.com>, Harman Kalra <hkalra@marvell.com>, Slava Ovsiienko
- <viacheslavo@nvidia.com>, Bing Zhao <bingz@nvidia.com>, Ori Kam
- <orika@nvidia.com>, Suanming Mou <suanmingm@nvidia.com>, Matan Azrad
- <matan@nvidia.com>, Gagandeep Singh <g.singh@nxp.com>, Hemant Agrawal
- <hemant.agrawal@nxp.com>, Kai Ji <kai.ji@intel.com>, Sachin Saxena
- <sachin.saxena@nxp.com>, =?iso-8859-1?Q?Mattias_R=F6nnblom?=
- <mattias.ronnblom@ericsson.com>, Srikanth Yalavarthi
- <syalavarthi@marvell.com>, Julien Aube <julien_dpdk@jaube.fr>, Rosen Xu
- <rosen.xu@altera.com>, Andrew Rybchenko <andrew.rybchenko@oktetlabs.ru>
-Subject: RE: [PATCH 35/37] drivers: remove unreachable statements
-Thread-Topic: [PATCH 35/37] drivers: remove unreachable statements
-Thread-Index: AQHdgGG9nUYpJSYrYkux2Uu+1LUSlLdGcvEg
-Date: Mon, 30 Nov 2026 10:59:43 +0000
-Message-ID: <PH0PR12MB7077638CA8D8F93DE9ADFC24A44E2@PH0PR12MB7077.namprd12.prod.outlook.com>
-References: <20261130002752.2342213-1-stephen@networkplumber.org>
- <20261130002752.2342213-36-stephen@networkplumber.org>
-In-Reply-To: <20261130002752.2342213-36-stephen@networkplumber.org>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: PH0PR12MB7077:EE_|BL4PR12MB9536:EE_
-x-ms-office365-filtering-correlation-id: e6495a67-25f4-404b-7f56-08df4ed10a05
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|1800799024|7416014|376014|23010399003|366016|4143699003|261009223027099003|18002099003|22082099003|10067099003|56012099006|11063799006|261026121527099003|261026140227099003|261021135927099003|261022105027099003|261028144727099003|38070700021;
-x-microsoft-antispam-message-info: Jwct9Y+5j2SQyiW8wp5T2ImY+i73aQHt/tEMZzw/viT7PapWB8nhb4kZKMo0ZF+/SZg9vj5Y2fKy+RaeZceZW88v5Z8YdpaIAVULPTPOyS2d3RP/giH80dcVf9l/rptfi6KV5TO59Zl66nsZvnjNzXclfKodOZLAzzVEfP5f0cYCXamY0YfwIvbbo//Uh8SRQiYhn/T0KJ+mJIoB7+gMjfKIS3/DhyqIBSy69URWUKACmJeUUWMuPm93R+2i9Kul+sj5datSBPbyYgGr/xYLAAmJwrKyXcNA+vuHTeQHfDO1EG2luPTJBhxKxmKak9RL6Nrs/+mlnh+/IM89qT5RVOfWKrRTtKhvqfvSulIgt6/FiLnCF2Bqnnqs+Ymo2lnhNa0rhklwcJy/MmTHEBULd5F+Q4cdcMHlkWtNMB6EXL9xiYEZ+aZO3eDsojwttC0IWq5F2UfbK2vnU2ehlaA87SmkRdiWI2c0GYE0nOkrMvdKSGgN5ZPrC8El40OPQ57BDtkykknUmPwrPv1B1kPJ7hJLHNB2H2TXOwAsdaU01Nk27Jwa4XuQyqNwiJbjqisNzp4acwmsazEY1+IKxJrigO1F6/bmVwQuFdfQgXC5K6j/e5uyKPH1E3w1D5Qf8Vu9HEbv1qT/SeNjPNGk5pwLNoc26womsj1hrjoTyj2DXit5nKanyXoBuvgzsExtbqBUoyEAUJ2dZe3w+mK6h8ua/RSa28TeM4SY21862ou7sZ0=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH0PR12MB7077.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(7416014)(376014)(23010399003)(366016)(4143699003)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(11063799006)(261026121527099003)(261026140227099003)(261021135927099003)(261022105027099003)(261028144727099003)(38070700021);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?VRdwvFlV9gcW5wGBajSqqkWINGlxUOfyq+lga4vwskEwk3O2OepPVyHRwm?=
- =?iso-8859-1?Q?rSJW3jgZI/Ase+vIedR8lvFMrYil734e/8zCUCMK3PfgJRJD3XJ4Xhaz0B?=
- =?iso-8859-1?Q?Oc0/bQMlJts5PW4glnnPbBilT+2FK7o2GhvmZq/mKD7zEVuigy4VSxsjYh?=
- =?iso-8859-1?Q?LtyNtNhvJ1o1z9A9qdH9eEAAogAgcQNxu7d2+/+Bqjf7IOabvPJly+ojGF?=
- =?iso-8859-1?Q?3d06E/3nz33Dxf5PhjWyEd4cmfRrhpVeJn6f9HB3Wf9PhgXDaOOmyZuRSI?=
- =?iso-8859-1?Q?r0hJSaaq7po9aAcP5Evo/Oqeanz5rjTJGArGv/Pq8aK4MyD7t+SE/GecrE?=
- =?iso-8859-1?Q?3CT5ZJXqjrxy8+mroUAXgHnsl2dcCjcA1AAR3AWEeD3LyNax7T3jZegcol?=
- =?iso-8859-1?Q?Rr4fPvkfqm+YL95+OtXLXmOAuM/f1WZzO0tCkSlsP7uE7nwwxPbeqxSg6D?=
- =?iso-8859-1?Q?VqWQ4OLsJjI3PADHcJugHYVCWn9g1n/oTQd0bJBPZvFtaMSwqax/jNrkzP?=
- =?iso-8859-1?Q?+Sm3jL+egASXk3OoqDzptzjj9ky4XMgxXFnqXDNQ5CzBthismuC2HCvr6j?=
- =?iso-8859-1?Q?7wmCdOoc4ze/JjwmNV7fjET/D5YvDMFpc6wBI+8qp9OcWNO8P9Zl1rPphD?=
- =?iso-8859-1?Q?Ck8p+nvjTvp+RdJDJu3wLMt82bPbm8RnQDkyjEjmb3Gb/oTAlHSu2W56A9?=
- =?iso-8859-1?Q?Pusd+BDDlfugG0sshGu12mYscSZfXt/UbAau3CaqA7x5AV4opCA1xJogPI?=
- =?iso-8859-1?Q?TiJdatNOInspZI4KvVwEwx3X8JN65OLdyw/yr1z3QApACCorYewaaxX9rn?=
- =?iso-8859-1?Q?ccywYZeaBtLf+6bUFJHrF5Swu7hw3/eX4yFPZqrVvZ4G8rK1EVopdOIw0W?=
- =?iso-8859-1?Q?iaHiDd4h/CMC5pZlNfxe7vcujoyJZCeKo6zjwS0TmNnMOBTYIz3ciZP5Yj?=
- =?iso-8859-1?Q?f8h2pTy084kmc8jCs09Ef354D97pYabPlrsQpef/tYqQZJMELNIYAROWLw?=
- =?iso-8859-1?Q?fVFcIXitmP4SVQnNfhrBKzrjRWNs/tyononwckvm7nFde+bIWPPdHgEFSf?=
- =?iso-8859-1?Q?+u8XWBYgOXb0Ic9ELy0uxAUuvxk9YFuOqzIblITAW4VJlGGkqgYO5dwCZU?=
- =?iso-8859-1?Q?nZODZO1eLidQFoqnB7nCpIzJZqqMGIeYHmLql6N9/V6NGbOU+dM+4uqZMH?=
- =?iso-8859-1?Q?quidEumHc2OFvUY9ys9+yZXrmcRRcoo7pl62+DjjlIH6q4VA3YM1lv8k4D?=
- =?iso-8859-1?Q?oCUCVhpibbbwXqw0WW7XNmBgpdBjmWycBN/rps/wKEeqkXVhgyNCr44S4o?=
- =?iso-8859-1?Q?d27LaRZt1itbHxbEa91VA/bFSeVt7wgXUsqpvT53+Xnaeew4oU+jeBY2nQ?=
- =?iso-8859-1?Q?N1mu6m9GSYYToEkH86QYOK1nzS0nLnyP6eaPLkh7tWuG74RYoWU06E1IEi?=
- =?iso-8859-1?Q?3i3sU0Z4bpp33dbOvY4RE6CHQS43z9t7gnHZUi2dli5MibzPG4aRu05Bad?=
- =?iso-8859-1?Q?my0zQZeV7bWInJ5gS7mAupcpy1/HazWFRoQ/pOk9kkKM68nn5/FapTSRd2?=
- =?iso-8859-1?Q?fGQtJepom3s7/3Pftq3+FwqBJw/f9kGEmS4J4cLF6lJxKlgYeTM77ob/mE?=
- =?iso-8859-1?Q?PtMmyFKLYhzz5M2A8LtAZFfOyrMCwwePQz4SqmKaAaNZOeirYqisUmLe8Q?=
- =?iso-8859-1?Q?JGSoRRnV/0vJGxsEnrFI1k3DpN6TZcxGF6fidELL3IEnciUSQOb5+qIk6n?=
- =?iso-8859-1?Q?4xg0P1Cv3fZSpl4cAThoNZp/nG5ub4lWcuzdVcLSgs7H1s?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	by mails.dpdk.org (Postfix) with ESMTP id 8657140288;
+	Mon, 30 Nov 2026 12:07:36 +0100 (CET)
+Received: from forward503a.mail.yandex.net (forward503a.mail.yandex.net
+ [37.230.174.43])
+ by mails.dpdk.org (Postfix) with ESMTPS id 33D9E40279;
+ Mon, 30 Nov 2026 12:07:35 +0100 (CET)
+Received: from mail-nwsmtp-smtp-production-main-71
+ (mail-nwsmtp-smtp-production-main-71.yp-c.yandex.net)
+ by forward503a.mail.yandex.net (postfix) with ESMTPS id 5A42D1400B5;
+ Mon, 30 Nov 2026 14:07:33 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-71 with ESMTPSA id
+ U7k3N8CcPeA0-ITb9KT0F; Mon, 30 Nov 2026 14:07:32 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=peresvet.it; s=mail;
+ t=1796036852; bh=xxZrr0noI20/uzh/HYdT+HmY5ChO6J3AL8vOgr+kA1s=;
+ h=Subject:Message-ID:Date:In-Reply-To:Cc:References:To:From;
+ b=wxIsHrWnzoF43AT4foQJ5VZr7OhUS7OWIYFcEOp9a7kg2u08ki1sUEl0gpdvPj3Wq
+ uppwIBVHQFBcOfDVncjSlyQZA3vNAJZbC67ri8o8oB8w6uZN57ngvBJ5WUiGW8czK1
+ upCcn02ah1j4TrBjCusl9kcuDRkUnacEAk1eC1J8=
+Authentication-Results: mail-nwsmtp-smtp-production-main-71;
+ dkim=pass header.i=@peresvet.it
+From: "Daniil Bobryshev (daniil@peresvet.it)" <daniil@peresvet.it>
+To: dev@dpdk.org
+Cc: stable@dpdk.org, Dariusz Sosnowski <dsosnowski@nvidia.com>,
+ Viacheslav Ovsiienko <viacheslavo@nvidia.com>, Bing Zhao <bingz@nvidia.com>,
+ Ori Kam <orika@nvidia.com>, Suanming Mou <suanmingm@nvidia.com>,
+ Matan Azrad <matan@nvidia.com>
+Date: Mon, 30 Nov 2026 14:03:29 +0300
+Message-ID: <179603660915.82721.5070254488054742299@peresvet.it>
+In-Reply-To: <20261119203447.41203-2-daniil@peresvet.it>
+References: <20261119203447.41203-2-daniil@peresvet.it>
+Subject: [PATCH v2 1/2] net/mlx5: fix Rx queue count with enhanced CQE
+ compression
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: PH0PR12MB7077.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e6495a67-25f4-404b-7f56-08df4ed10a05
-X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Nov 2026 10:59:43.2901 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 1AIdAX6N4QmeTDnK9tTmJLZgMc4L44186VKHqPCDbdBlo/1z6vjvgnYHBoXfB5ZAI4f74c1+0maYE3jGwkrjaQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL4PR12MB9536
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -131,42 +53,84 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> -----Original Message-----
-> From: Stephen Hemminger <stephen@networkplumber.org>
-> Sent: Monday, November 30, 2026 1:27 AM
-> To: dev@dpdk.org
-> Cc: Stephen Hemminger <stephen@networkplumber.org>; Nithin Dabilpuram
-> <ndabilpuram@marvell.com>; Kiran Kumar K <kirankumark@marvell.com>;
-> Sunil Kumar Kori <skori@marvell.com>; Satha Rao
-> <skoteshwar@marvell.com>; Harman Kalra <hkalra@marvell.com>; Dariusz
-> Sosnowski <dsosnowski@nvidia.com>; Slava Ovsiienko
-> <viacheslavo@nvidia.com>; Bing Zhao <bingz@nvidia.com>; Ori Kam
-> <orika@nvidia.com>; Suanming Mou <suanmingm@nvidia.com>; Matan
-> Azrad <matan@nvidia.com>; Gagandeep Singh <g.singh@nxp.com>; Hemant
-> Agrawal <hemant.agrawal@nxp.com>; Kai Ji <kai.ji@intel.com>; Sachin
-> Saxena <sachin.saxena@nxp.com>; Mattias R=F6nnblom
-> <mattias.ronnblom@ericsson.com>; Srikanth Yalavarthi
-> <syalavarthi@marvell.com>; Julien Aube <julien_dpdk@jaube.fr>; Rosen Xu
-> <rosen.xu@altera.com>; Andrew Rybchenko
-> <andrew.rybchenko@oktetlabs.ru>
-> Subject: [PATCH 35/37] drivers: remove unreachable statements
->=20
-> Clang with -Wunreachable-code-aggressive reports break statements after a
-> return or rte_panic(), and returns after a switch where every case return=
-s.
->=20
-> Remove them. Extra defensive code does not help: with the trailing return
-> gone, adding a case that forgets to return becomes a compiler error inste=
-ad
-> of silently returning zero.
->=20
-> Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
+From: Daniil Bobryshev <daniil@peresvet.it>
 
+With the enhanced CQE compression layout (bit 7 of the rxq_cqe_comp_en
+devarg) the Rx burst checks CQE ownership with the validity iteration
+count and takes the number of packets of a compressed session from
+op_own (MLX5_CQE_NUM_MINIS() + 1). rx_queue_count() was not updated:
+it still checks the owner bit and reads the session size from byte_cnt
+of the title CQE, as in the basic layout.
+
+In the enhanced layout byte_cnt of a compressed CQE holds mini-CQE data
+(a packet length), so the walk moves the consumer index by an arbitrary
+amount, and since consumed CQEs are not invalidated in this layout the
+owner bit check keeps accepting stale entries. rte_eth_rx_queue_count()
+and rte_eth_rx_descriptor_status() return wrong values, and datapath
+threads that poll the queue depth were observed stuck inside
+rx_queue_count() on ConnectX-6 Dx.
+
+When the enhanced layout is enabled, check the CQE with
+check_cqe_iteration() and count MLX5_CQE_NUM_MINIS() + 1 packets per
+compressed CQE, the same way the Rx burst does.
+
+Fixes: 02a6195cbeaa ("net/mlx5: support enhanced CQE compression in Rx burst")
+Cc: stable@dpdk.org
+
+Signed-off-by: Daniil Bobryshev <daniil@peresvet.it>
 Acked-by: Dariusz Sosnowski <dsosnowski@nvidia.com>
+---
+v2:
+- no changes, added Acked-by.
+
+ .mailmap                   | 1 +
+ drivers/net/mlx5/mlx5_rx.c | 8 ++++++--
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/.mailmap b/.mailmap
+index a0096fb97..f7d683ee6 100644
+--- a/.mailmap
++++ b/.mailmap
+@@ -348,6 +348,7 @@ Daniel Shelepov <dashel@microsoft.com>
+ Daniel Verkamp <daniel.verkamp@intel.com>
+ Daniele Di Proietto <ddiproietto@vmware.com>
+ Daniil Agalakov <ade@amicon.ru>
++Daniil Bobryshev <daniil@peresvet.it>
+ Daniil Iskhakov <dish@amicon.ru>
+ Daniil Ushkov <daniil.ushkov@yandex.ru>
+ Danny Patel <dannyp@marvell.com>
+diff --git a/drivers/net/mlx5/mlx5_rx.c b/drivers/net/mlx5/mlx5_rx.c
+index c0ad8d670..f55b96aeb 100644
+--- a/drivers/net/mlx5/mlx5_rx.c
++++ b/drivers/net/mlx5/mlx5_rx.c
+@@ -94,13 +94,17 @@ rx_queue_count(struct mlx5_rxq_data *rxq)
+ 		cq_ci = rxq->cq_ci;
+ 	}
+ 	cqe = &(*rxq->cqes)[cq_ci & cqe_cnt];
+-	while (check_cqe(cqe, cqe_n, cq_ci) != MLX5_CQE_STATUS_HW_OWN) {
++	while ((rxq->cqe_comp_layout ?
++		check_cqe_iteration(cqe, rxq->cqe_n, cq_ci) :
++		check_cqe(cqe, cqe_n, cq_ci)) != MLX5_CQE_STATUS_HW_OWN) {
+ 		int8_t op_own;
+ 		unsigned int n;
+ 
+ 		op_own = cqe->op_own;
+ 		if (MLX5_CQE_FORMAT(op_own) == MLX5_COMPRESSED)
+-			n = rte_be_to_cpu_32(cqe->byte_cnt);
++			n = rxq->cqe_comp_layout ?
++			    MLX5_CQE_NUM_MINIS(op_own) + 1U :
++			    rte_be_to_cpu_32(cqe->byte_cnt);
+ 		else
+ 			n = 1;
+ 		cq_ci += n;
+-- 
+2.54.0 (Apple Git-157)
+
