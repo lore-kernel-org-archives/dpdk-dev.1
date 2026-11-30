@@ -2,72 +2,71 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BC29606A31A
-	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 21:54:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92BFF606A320
+	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 21:55:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FYDbyM4h
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=iCjMtqGo
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 97CB740DFD;
-	Mon, 30 Nov 2026 22:52:37 +0100 (CET)
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com
- [209.85.210.180])
- by mails.dpdk.org (Postfix) with ESMTPS id 0883B406BA
+	by mails.dpdk.org (Postfix) with ESMTP id 623ED40E09;
+	Mon, 30 Nov 2026 22:52:38 +0100 (CET)
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com
+ [209.85.210.175])
+ by mails.dpdk.org (Postfix) with ESMTPS id 9EF80406FF
  for <dev@dpdk.org>; Mon, 30 Nov 2026 22:52:22 +0100 (CET)
-Received: by mail-pf1-f180.google.com with SMTP id
- d2e1a72fcca58-8b271e573adso4708430b3a.2
- for <dev@dpdk.org>; Mon, 30 Nov 2026 13:52:21 -0800 (PST)
+Received: by mail-pf1-f175.google.com with SMTP id
+ d2e1a72fcca58-8a070781f63so5211940b3a.1
+ for <dev@dpdk.org>; Mon, 30 Nov 2026 13:52:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796075540;
- x=1796680340; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796075541;
+ x=1796680341; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=MV0v5XLNhwrqQUHCAQOS3H/uU4WsG2bvklIKeqmc2Ag=;
- b=FYDbyM4hIeI9bTW5BTROjzWa3V0O6YfyCpevdcBz+DDVk1hqwpINvo6mcQP2rhKWTX
- 5yg1cGMJLBCWtUyO0hLMk1oJQ1+frm/oWc+GKy4EDSXCihbeu0Zk4/MJNiU9za895K3/
- nwMmaQ3uJtjmmNjCXfn+BpLSkz1J3w/hJ654br16CvuwTM9KX+zJtuFNOTkb2AE+Jv7d
- jrIS+tduO/uJY/UpTqfLaMjNUbxOBdhBNhUZJHHDjatBUcdu9M5m1sp1/qQVpSZRcOeU
- zYdv5q0t6mw43bJDKhwAQ6NrhX9dkufPPyHhZSDVGsXZ7eJKz/Sy33R/JnvcK8mruwr2
- O0Uw==
+ bh=WpjCrRuYI53hpmIGtwJkBhlJGXIRcURcQfp55AHTvBs=;
+ b=iCjMtqGo5aSP3tQkhcGAw7NTsEf9P0OrX+eDLgsqkXrQYISYfkQA2e9o/Jkzd11xmy
+ vQlZ3GfpmbgYBT2nbYijjLsle3LnNHmAHqJGxtcWIWnX+tzhpLAfaXnHMTjKSdUbj+Zw
+ 8DgWTDQK68hc/mMOEe3NmnEhQtku7NWEzIEjd9umbnGGZoRdzAktvBOv2dg25ea/JJ3Z
+ hu4JsV4C1A22D4hfiguixE22DelLcoGqGeQUK1tG4aJEmkAwRzPKsoT23xmOfSwNeo8U
+ Ewv8Pay4GEaOsiGmy+ylBbGkL6JFoIFjIiZB2fX+Ti3cl8472ljvcQGwmV3610xF+Dfi
+ ACLQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796075540; x=1796680340;
+ d=1e100.net; s=20260707; t=1796075541; x=1796680341;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=MV0v5XLNhwrqQUHCAQOS3H/uU4WsG2bvklIKeqmc2Ag=;
- b=zEHj3I1W4lJC5LpQ57lIF5oAghh0axkhccqhBa7z1vIQDA7xXOsF5EpIrKSh4i+OMs
- t6ZFxLdW8sfoINXuUulTjUmave36hOqZU7+o3+jE4q+TzPGk+W/yhsCIuadNEwDIIhdk
- n0872v/lItDFvno06cV7IcptOywNEzNBqgFVFygIn2s5ii8ScTzXsqMnIKVhF/5Up98w
- KAWUTtRFhTwSxl3k1GVcpa0LooBxRiYK7RZ91G+NWkKGcGVkUpg3C+1UXjir60qyvtuT
- eR+4h+k1oy2ioeJjKJF3CUDsaNU0mdvkOCpmEBW66eEVeZE+PI7IZRl1WzG3u/gdu1qa
- ukZA==
-X-Gm-Message-State: APuU4Z/+8v3k0PoFdrqvA7cIQvfQZIFAXIerqcwQ87XHrwqkPwgqSEjH
- ArL9+C2qGnya06nG95OAaGIpaSlUDTH2VI4QmcLqWkzRHx0mJ4g4Sa1Kgy4XL4NM89Aw5an2fO0
- zYVa2exo=
-X-Gm-Gg: AZFdTZeKmnYg5uPkI2SMlm+pvOV914rGjQbMxpPeyENT1eSxWT4bnjKcWm/zxD4lCfa
- Sp2qpcqekfE1D4wZ2GkkbiXsOhKwKLD+Zrjgam83gFDq021et+j83B7HBabW/B8k+aLFfwu/FXs
- 2mSb/uyX2T9L/ILMG29bpid/3GPBz4tysCBNZGBQPtrXB4+eR4hbSUax4qdcMQQQOT/vQnQM+47
- xvsVBZvf5CAkiOoMlhAtsXsbrs61g8F2qHQgbG00n+NW5ueli2d5RFUB5WeiD0Sb5xwHD1h4e8V
- tZ1DowU29tqdyhX61hqxWUCSbCelDvWYTn1Oa0Ov2Ytb4a3jzkmkCtG2kkJLFnyse0OJzKmGCYj
- f8y2vy0BkJCILhIyYwyFtjwnzRno33X9G9LOml0DhI/xukB/cNGNYqEWkWGY4grTEh3oQ4VtT1I
- O+CZ57389QefHwPKk2dSdHDNlTXRw7hvSOk97I7bOvgSlzQzd8ZPlXNk2eLTIVjJjM9R5Mag/h6
- RLYCy9jJxlbca8COUMBnKXRLyawEsLH+Y/uHEwQNZagf4Oro79PwjwUAvbEBcm+cxBL8vL6cVOb
- oSLYfqC/2sRD1/p7qtUTzS+jnZqFKRwDvr2eTlLDr3OuQ6mzp/yJ3LNzfqN8g3OxErX4
-X-Received: by 2002:a05:6a00:3d0a:b0:8b4:b88a:c2d5 with SMTP id
- d2e1a72fcca58-8c87b8da815mr37636913b3a.13.1796075540468; 
- Mon, 30 Nov 2026 13:52:20 -0800 (PST)
+ bh=WpjCrRuYI53hpmIGtwJkBhlJGXIRcURcQfp55AHTvBs=;
+ b=OU5agKjx27arm69riGIypjO092I/530stbk2crXT3efO7STreMSmhagqVIja597hDD
+ or8t8csnCb8yrOMuPhFa0lf+DgwAllb5wwW+GzWeDtG+X0v1VF0AE200pqlrjqWBeX1L
+ w+ZgLvNIWsm9nH6Yd9LcNGxJDXfvs/mvFTv6BuHbAxh52QJ/P+CCfNb5ffPIj8nb0qKa
+ ffzy6LpaCm1dzv2ezmLdJLchyZjWgw/xQoxBbpS57XvuxMO3CT0UUo3LzvqMW3I/F7tK
+ Ghmgk+dE/CqfN590HibPvXk+G8lCkuJuGOOSN7h0qmcbKajW+JpdkAPtZLTcVWHxbrAx
+ rP+g==
+X-Gm-Message-State: APuU4Z9LXJy8dAS2CN414Z6TPChHO+dZ0d/MMaat2dgwEfAafgk7tYjI
+ Rw/CQZIPKmUgFfox19IB/jGq612XhkSaPXwV1ieM2UG48JMywlRajUooEHQKkN6/qk5RtosoFHD
+ X36tBf1U=
+X-Gm-Gg: AZFdTZdBFxiJYsKwIjAv9CRPffGgr+i3Ts37JJAlEATbeW39Wk+yJgv5ZG1Ofy1EBUX
+ RxYheBxWrebbga47mlvIag5ey9o6hno4eFaTY01Lwfmqk2Lp6XwTuivr0reeU8IGlTr86Inggl2
+ cD6KsvEYSJnVmnoLc0rdxt9YY3RgXPSZRJ6v9flZICv4cLZTt9PSBJZSBbH4KUbmbuUvq18XTH0
+ GAObNialaWa7oXcoVeXXw6aIWXgTJG/sR2bRa8BIFTFHoT9ibhsknKrAc9fQoStc0hfZd3jp+pc
+ fveUNrS1lE1UoZ98FgSnACVjk481q7WcCPV/3ZZ/HhWycjS1gLbvdwAwfVqRHYeT2Of1poAFHvF
+ pRy5cYcsjwTItTLeoEpcfWuk7SdPzSv/aqI4OHR1LHLgIxY1+fiuOSqzoL2Uwd5gwB2cEpYo/Vu
+ 8Pb44tNblNsoBehclMYSPWHxTd//OHv1zmlNGjEWS8qPejlWngO8b+JPZONvE4Uao1gTha0o0sS
+ 0JI6SrP1sIR7gGVux8XI7bp5Ris4ZdFwZOryrpydi+77btJTK4sGfidiCsI8DaEcsAj+lkoH7E6
+ XzdK0jrABPeUVcyHN/KDaUpyPwdaKHmdWJu/NbE5mrjD/6F4TtX1NQy7JyfNSuE15fBj
+X-Received: by 2002:a05:6a00:1c87:b0:8c6:71c1:e66d with SMTP id
+ d2e1a72fcca58-8c87c38b626mr33450096b3a.30.1796075541064; 
+ Mon, 30 Nov 2026 13:52:21 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8c872e45756sm18561940b3a.27.2026.11.30.13.52.19
+ d2e1a72fcca58-8c872e45756sm18561940b3a.27.2026.11.30.13.52.20
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
  Mon, 30 Nov 2026 13:52:20 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
-Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Bruce Richardson <bruce.richardson@intel.com>
-Subject: [PATCH v2 22/38] net/ixgbe: disable unreachable code check
-Date: Mon, 30 Nov 2026 13:49:28 -0800
-Message-ID: <20261130215203.886245-23-stephen@networkplumber.org>
+Cc: Stephen Hemminger <stephen@networkplumber.org>
+Subject: [PATCH v2 23/38] net/ngbe: disable unreachable code check
+Date: Mon, 30 Nov 2026 13:49:29 -0800
+Message-ID: <20261130215203.886245-24-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130215203.886245-1-stephen@networkplumber.org>
 References: <20261129205006.1440292-1-stephen@networkplumber.org>
@@ -96,25 +95,21 @@ vendor. Disable the check for the base code only, using
 base_cflags, so the driver's own sources are still checked.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
-Acked-by: Bruce Richardson <bruce.richardson@intel.com>
 ---
- drivers/net/intel/ixgbe/meson.build | 3 +++
+ drivers/net/ngbe/base/meson.build | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/drivers/net/intel/ixgbe/meson.build b/drivers/net/intel/ixgbe/meson.build
-index 7e26700835..a3d6979b2b 100644
---- a/drivers/net/intel/ixgbe/meson.build
-+++ b/drivers/net/intel/ixgbe/meson.build
-@@ -20,6 +20,9 @@ base_sources = files(
-         'base/ixgbe_x550.c',
+diff --git a/drivers/net/ngbe/base/meson.build b/drivers/net/ngbe/base/meson.build
+index 6932f648af..83844049b8 100644
+--- a/drivers/net/ngbe/base/meson.build
++++ b/drivers/net/ngbe/base/meson.build
+@@ -14,3 +14,6 @@ base_sources = files(
  )
  
+ cflags += no_wvla_cflag
++
 +# base code has unreachable code
 +base_cflags += no_unreachable_cflag
-+
- sources += files(
-         'ixgbe_82599_bypass.c',
-         'ixgbe_bypass.c',
 -- 
 2.53.0
 
