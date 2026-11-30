@@ -2,83 +2,83 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AABD0606A699
-	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 18:13:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44BA9606A31A
+	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 20:52:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=LvNRNEly
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iFcYn/nV
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 024554027B;
-	Mon, 30 Nov 2026 19:13:10 +0100 (CET)
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com
- [209.85.216.44])
- by mails.dpdk.org (Postfix) with ESMTPS id 8325140279
- for <dev@dpdk.org>; Mon, 30 Nov 2026 19:13:08 +0100 (CET)
-Received: by mail-pj1-f44.google.com with SMTP id
- 98e67ed59e1d1-3b41e5a1719so4478512a91.3
- for <dev@dpdk.org>; Mon, 30 Nov 2026 10:13:08 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 939CE4027B;
+	Mon, 30 Nov 2026 21:52:29 +0100 (CET)
+Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com
+ [209.85.219.41])
+ by mails.dpdk.org (Postfix) with ESMTPS id 183BF40279
+ for <dev@dpdk.org>; Mon, 30 Nov 2026 21:52:29 +0100 (CET)
+Received: by mail-qv1-f41.google.com with SMTP id
+ 6a1803df08f44-9214b9e4d74so60018496d6.1
+ for <dev@dpdk.org>; Mon, 30 Nov 2026 12:52:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796062387;
- x=1796667187; darn=dpdk.org; 
+ d=gmail.com; s=20260707; t=1796071948; x=1796676748; darn=dpdk.org;
  h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=S3+uB89swaomYRidvbgPdbFoi82zZq89zdESCag0uQo=;
- b=LvNRNElyTJRGCOeT3GLmsipdTTr2zXv+JCLW9SYE7zxlMO6OkeLHV236FkBd/oCXpb
- ZI08xegnpdjHhHGY4lPzEQeqrxHHvV6oQvpJGsY6YTn6pqMPbm12LPF3lwBwMM7iP4dW
- v8V2f/bA9Ma6joNY7EW/VSSiQURZFjYbfZwL2C4xpNTAWs2ZQqwI4SCuiTqWtLrE0/O3
- 6EXcpQsMxMO42/7diU9AEdr7BIEPKby9TMXYc+pklYHpKrUImmeOlbOazXN/3qN/Pajv
- 8W+K/eWaBvjNnMWNQuxN6USomRdafIyE8cOcpMVIQQHBI02RESBSqZmj7isvByg4vrFL
- ltiw==
+ bh=1o0bqAcC4m0BrHZ+pv7vHZvfoUjY9CWtJO2tpPAIzSQ=;
+ b=iFcYn/nVcjTzX8QT0jwwZpbLdnsoo7N6UWd6oSqvlmJqaONsP37NzfxwPydQ4h0Lb0
+ k0uJiHNXKpJQRiLdvw8idu6WLsnja/Rx8n8kLzb7HdLfHcyDzQ4EeIYuduglmAoMR90T
+ H9CLeIZYihoEuqdfjS6McnpLn0Z3Q1T81L2TFwR+yI3K6o+e2TCLCVgSZGs9g8/4N8eW
+ W7uuKQ33GLNZeyc4UFbIJqccohcsAhxCcZCK3NVa4YJoYPbz7iv5Puu7MmFuYtwcHQKX
+ FPEHRfw+Yrn2VvhvNCuzPwSgxTk8ooR1rVl08Ny17iRMzO6sdPiE+mGt8khiMJcgVtu9
+ oxAg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796062387; x=1796667187;
+ d=1e100.net; s=20260707; t=1796071948; x=1796676748;
  h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=S3+uB89swaomYRidvbgPdbFoi82zZq89zdESCag0uQo=;
- b=H/gCXrBNRMzktnbkDj8vqHbA17Q6OJi28AElmD1aLZRaH693/0milK3Kuvkc7kQfqs
- 8odY1aaKwvaPeZWXe/OXw8iDCwfGoZEDP/OAloEWumkL9bbL+arY/Rdp5dBJhF4xhTET
- zQu2UwR/6s/JHqcKSJSnULkCuLSyjE9lRW1XXvXTNkKcO6vFOVz+r+1f32CVNSLfovHY
- iR0iQ6tCes4zIn26jg5Lr28po8rfK1oek9/vXytQuWGXy9cWIo8E01pci2BADD40qEQX
- bOfJ+WNI/AhjXs2/AyA3nesqERhv3nm7H89qqfaGx0LicutZur7/c95V3exlXObUdUVC
- hY1g==
-X-Forwarded-Encrypted: i=1;
- AL+hErGsH5pROIZIVscRYERl1/4oCNtuICmOYUuRDYw9pHZlkgM1dq1IWR5ugX5OJ+90D/1M5W0=@dpdk.org
-X-Gm-Message-State: APuU4Z9zkXgNedKis9ekl3NbUvrM7wnqM9xjYO4jPgQ+STYp+13iOxqG
- 7kBbQpV2TxUX43zv5whrFwiJ0I1h4MuchT70sPnQJK9xJp8QC4IqKMk1wE6gvx/zkGU=
-X-Gm-Gg: AZFdTZd2eeRw6ndvrctcKkukq0hQvtRQc1k5A9dw/edrNbYwPrxplDKqy6tBfgCZ9IL
- mN4i3ha1ss6lRB3FqGku2sHktyX1v6rGrqMKW8Qhagmr5giMXt7E0uk3xiAaKSKvJuIrGnKtJ2V
- 1gt9bXNESxPDUUjsx/rin9GGcuLYNDxJhMsu+IM9P/yT93M5pWz4qJZYvnW+DGDvBa/u5MsHYR8
- 0V8fZ7KQiQvnY5fLA58jEy+Yfen/406DsnqlLzL24uyYuQKxSFBYX2+s+tur0bOU7oNc9nMWxI2
- 33vcjwLbtSs3Z/6yTm9STceCZMiV8flP5iinRYemtftYUnMG5SESyu05wZGWKmcsRjQnp/6sFCh
- GJhgNbPu9ej+8B9CoFNWYnDvUSqTCv7glRwJwzJeUHwinp4HWCxR5Mae9vATOp5ZvNYOzmpTk8Q
- kBJqbY5DTdYhRolMXZp8De3QJu4sagLk7DVIGWRQoyTf6tVUt4Yshh5wy5mnlTFpfclcDWy96bl
- RPFDM0hXZHeiAvPdLp7kFixMwKVPnnrIVdeG/xk90ZgKLpjRvy5sLIyKsVPD0zlFGgr9VmlbF7j
- OiKQ+KOildowQbQ/V3YxEvh4yGZG1rP1Fd+tTrX+i7mOGK5oTm4GJ9LgRzv+jf62jePG7qU=
-X-Received: by 2002:a17:90b:534b:b0:3b5:32db:12b with SMTP id
- 98e67ed59e1d1-3b532db04c4mr13028039a91.22.1796062386646; 
- Mon, 30 Nov 2026 10:13:06 -0800 (PST)
-Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
+ bh=1o0bqAcC4m0BrHZ+pv7vHZvfoUjY9CWtJO2tpPAIzSQ=;
+ b=UQF+4SYXIJTIMsPXgBBsVsO2wjWew5mVScohbI+ofu3osZrSAzxaOgaJfjEXDb8r3o
+ PBWGAFZovf0anJuql9q7HpKIIaHxRd8H3vp+sskMP16x4ttM4JBKR2pmpjaPRk0BcYY4
+ RXLI6BPsh5/H02+EPvYVmYxGgOf/TC4Appaurz/nNTpDyK85BQUeQAKqPK/XHYmNhjU1
+ b6xFnFhR+u++wGC2FjCwW6vuPIJ5tuUN+jpeuitnlzJXlb3zV4uFzVH9ji26yBbht5nW
+ Yvhk3C+MsxExftchH7xn46SXzdYRe6P5AaRYNq7gRT9KSGbElJZNHVsCU2SoQC6aRbUZ
+ s0ag==
+X-Gm-Message-State: APuU4Z80TPG6pgWXNCoPt6QlHX3/M0MFaBNCFweb2DEOwuzHfULlQFsH
+ 5r2Iq6EzEa9jDHqUDGxR6rsj+o1lEB+e9CVrpbhJst3NVj3GeDpiYyXo7gqJsrCF
+X-Gm-Gg: AZFdTZdBS6wrjjDxgnqBXNQ1NFWfZsJBMeY1rU8lDr+/ryxE5eGCqpp7VEVdp/TBS+R
+ Rr25r8e5/LfL9TdB+fmZsZe1WOBZHQron6nHy0ANFUUcIFfYjLIL67D4ABce/w285DEQgTRAbxr
+ gSB7LppZ5R2WnqGfKuITOGQq4drUmPxOrvVsecTaEMKNw5gnLUyr3ASd6JipjOZZjF9lnQQw08s
+ 3+lP4T3mg1Nvq5BBj2Z8GJlebaAH5sJ6/gsRwKTiGM+hFYwOQUH2dxUgBqnHB6/K/wonPcayliN
+ 8QhQOMpoC9sHqEs3+9xkDRCmNTxmNSjvnL+k5F9NXJyl9g0OmoTd6N5UxlhGimK7nP7gtHDxQCx
+ fQYwrv5jrXb35A9eb2EP0myzoDyhXCjeiEEXIfd7ji85f4P8Luj67qqDcBqq3MQaFTWlkx2HFwU
+ 9P/DP/4j3Xw3cPxngnONBi61+ZhN+n5x+JJdEkprBXZybjEfeCQFyw/SSuIVCdzglCsNdfmZFvg
+ ewLOVGBtTBmi3pZY0pnxEReLpVbVD5EycR3GPAGbYCKnS71mg+uxPqSndzysXEPIDgZYkpSkHwy
+ Cwyk2qscqs4CEWSnk/J6fiHZ0ByoHjjlvTNDlr9MlAdgM1f8O2VHo7HUVIsUhd7SdCdsxldZu10
+ 9U+va9EWhiXYEOCl8of0j1XHh+LXZ7pfQC6oCEt/nLpuD58WqABZXjqdRgYl7ztO67XmROHEKaU
+ 3Er1hZmU+WFVChN42Y9ZND
+X-Received: by 2002:a05:6214:458e:b0:91f:1fb1:850b with SMTP id
+ 6a1803df08f44-9212e10f95dmr677149646d6.29.1796071947859; 
+ Mon, 30 Nov 2026 12:52:27 -0800 (PST)
+Received: from bos-lhvwah.bos01.corp.akamai.com
+ (g2001-4878-8037-0700-526b-8dff-fef6-cfbf.deploy.static.akamaitechnologies.com.
+ [2001:4878:8037:700:526b:8dff:fef6:cfbf])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b4dfbe54a2sm34329716a91.17.2026.11.30.10.13.06
+ 6a1803df08f44-921349b3a0csm304029476d6.14.2026.11.30.12.52.26
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 10:13:06 -0800 (PST)
-Date: Mon, 30 Nov 2026 10:13:01 -0800
-From: Stephen Hemminger <stephen@networkplumber.org>
-To: "Prusty, Subhransu Sekhar" <subhransu.sekhar.prusty@altera.com>
-Cc: david.marchand@redhat.com, dev@dpdk.org, rtice@cisco.com,
- cheryl.bansal@altera.com, nanditha.jayarajan@altera.com
-Subject: Re: [RFC 0/4] net/mcdma: add Altera MCDMA poll mode driver
-Message-ID: <20261130101301.24cee12c@phoenix.local>
-In-Reply-To: <9c12255e-1c08-40b2-9e5f-61f6f54faee8@altera.com>
-References: <20261109160926.800828-1-subhransu.sekhar.prusty@altera.com>
- <20261109092513.59d8b647@phoenix.local>
- <83697e5f-5142-4aa2-a907-290b1da1603a@altera.com>
- <9c12255e-1c08-40b2-9e5f-61f6f54faee8@altera.com>
+ Mon, 30 Nov 2026 12:52:26 -0800 (PST)
+From: Robert Sanford <rsanford2@gmail.com>
+To: dev@dpdk.org
+Cc: andrew.rybchenko@oktetlabs.ru, mb@smartsharesystems.com,
+ olivier.matz@6wind.com, thomas@monjalon.net,
+ Robert Sanford <rsanford@akamai.com>
+Subject: [PATCH v5 0/3] mempool: fix races between list walk and create/free
+Date: Mon, 30 Nov 2026 15:51:49 -0500
+Message-Id: <20261130205152.7107-1-rsanford2@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261112154342.1484709-1-rsanford2@gmail.com>
+References: <20261112154342.1484709-1-rsanford2@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -88,53 +88,88 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 30 Nov 2026 14:51:04 +0530
-"Prusty, Subhransu Sekhar" <subhransu.sekhar.prusty@altera.com> wrote:
+From: Robert Sanford <rsanford@akamai.com>
 
-> On 16-11-2026 19:47, Prusty, Subhransu Sekhar wrote:
-> > Hi Stephen,
-> >   
-> >>
-> >> PCI ID and PF/VF model (you asked about devargs). The ID table is
-> >> vendor 0x1172, device 0x0000, i.e. the Altera default IDs. Any
-> >> Altera design left at default IDs will probe as MCDMA. Whether a
-> >> function is PF or VF is decided by the presence of pf_index=, and a
-> >> VF needs parent_pf_idx= to find its channel count. The usual way to
-> >> do this in DPDK is distinct device IDs for PF and VF (and a real  
-> > 
-> > Since ours is FPGA drivers this will be tricky as the IP configuration 
-> > in a design may not always have the device IDs assigned and even though 
-> > assigned every design can have a different device IDs which may be 
-> > difficult to add in the enumeration list. This is why we have this 
-> > approach to distinguish with devargs. Is there any other way we can 
-> > approach this?  
-> 
-> Hi Stephen and all,
-> 
-> Thank you for reviewing the MCDMA RFC. Before preparing the next 
-> revision, we would appreciate guidance on the PCI device identification 
-> and PF/VF discovery model.
-> 
-> For context, the original RFC and review discussion are available here:
-> 
-> https://lore-kernel.gnuweeb.org/all/20261109092513.59d8b647@phoenix.local/T/
-> 
-> The accompanying RFC patch shows our latest proposed change to replace
-> the PF/VF index devargs with topology-based discovery. It is a 
-> preliminary proposal for discussion and does not change PCI device matching.
-> 
-> There are two separate questions we would like to resolve:
-> 
-> 1. How should the PMD safely identify a PCI function as an MCDMA device?
-> 2. After identifying it, how should the PMD determine its PF/VF role and
->     the hardware PF index needed to interpret the channel configuration?
+A thread walking the mempool list with rte_mempool_walk(),
+rte_mempool_lookup() or rte_mempool_list_dump() can crash while other
+threads create and free mempools. We hit this in production, in a
+process that walks the mempools while other threads create and free
+them.
 
+There are two races:
 
-I have little hardware expertise, Thomas, Bruce or David might have more insight.
-I would think you want the same methodology as already done by similar kernel drivers.
+- rte_mempool_free() unlinks and frees the list entry without the
+  mempool list lock that the walkers hold, so a walker can reach a
+  freed entry or mempool. Patch 1 takes the lock in rte_mempool_free(),
+  as rte_mempool_create_empty() already does. A rte_mempool_walk()
+  callback can therefore no longer free a mempool; this is documented.
+
+- A mempool is on the list before its store exists, but
+  rte_mempool_dump() queries the mempool driver, which reads the store.
+  So rte_mempool_list_dump() and the telemetry /mempool/info handler
+  crash on such a mempool. Patch 2 adds rte_mempool_is_created(),
+  makes them report the mempool without querying the driver until it
+  returns true, and documents that rte_mempool_walk() callbacks must
+  check it before querying the driver.
+
+Patch 3 adds a test to mempool_autotest. On x86 with 4 or 8 lcores,
+it crashed in all 20 runs without patch 1, without patch 2, or
+without both, and passed in all 20 runs with both patches.
+
+v5:
+- Patch 2: the commit log explains why rte_mempool_is_created() is
+  public and added directly as stable API, as asked by Thomas Monjalon.
+  The release note moved to 27.03.
+- Rebased on main (27.03).
+- Patches 1 and 3: unchanged.
+
+v4:
+- Patch 3, as suggested by Morten Brørup: the dump goes to "NUL" instead
+  of "/dev/null" on Windows. Acked-by added.
+- Rebased on main.
+- Patches 1 and 2: unchanged.
+
+v3:
+- Patch 2, as suggested by Morten Brørup: the helper that tests
+  RTE_MEMPOOL_F_POOL_CREATED is now the public function
+  rte_mempool_is_created(), and the rte_mempool_walk() documentation
+  refers to it instead of the flag. Release note added. Acked-by added.
+- Patch 3: the walk callback uses rte_mempool_is_created().
+- Patch 1: unchanged.
+
+v2:
+- Patch 2 reworked as suggested by Morten Brørup: rte_mempool_walk()
+  no longer skips mempools that are not populated yet. Instead,
+  rte_mempool_dump() and the telemetry callback report them without
+  querying the mempool driver, and the rte_mempool_walk() documentation
+  asks callbacks to check RTE_MEMPOOL_F_POOL_CREATED. The flag is now
+  set and tested with release/acquire atomics instead of plain accesses
+  with fences. New title.
+- Patch 3: the walk callback dumps every mempool, and checks the flag
+  before querying the driver. The test waits 100 us instead of 10 us
+  before populating, so that it still finds unpopulated mempools
+  reliably.
+- Patch 1: unchanged, Reviewed-by added.
+
+Robert Sanford (3):
+  mempool: fix race between list walk and free
+  mempool: fix dump of unpopulated pool
+  test/mempool: add list walk race test
+
+ app/test/test_mempool.c                | 150 +++++++++++++++++++++++++
+ doc/guides/rel_notes/release_27_03.rst |   7 ++
+ lib/mempool/rte_mempool.c              |  45 +++++++-
+ lib/mempool/rte_mempool.h              |  29 +++++
+ 4 files changed, 227 insertions(+), 4 deletions(-)
+
+-- 
+2.34.1
+
