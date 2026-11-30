@@ -2,72 +2,71 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B11E3606A31A
-	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 21:54:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61D2C606A320
+	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 21:54:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=AKc7ldvQ
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=DVPscPEb
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 5A70140A89;
-	Mon, 30 Nov 2026 22:52:28 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id 4351640B92;
+	Mon, 30 Nov 2026 22:52:29 +0100 (CET)
 Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com
  [209.85.210.172])
- by mails.dpdk.org (Postfix) with ESMTPS id 761DF40689
- for <dev@dpdk.org>; Mon, 30 Nov 2026 22:52:17 +0100 (CET)
+ by mails.dpdk.org (Postfix) with ESMTPS id 18C4A4068E
+ for <dev@dpdk.org>; Mon, 30 Nov 2026 22:52:18 +0100 (CET)
 Received: by mail-pf1-f172.google.com with SMTP id
- d2e1a72fcca58-8a0880a46e7so6526891b3a.1
- for <dev@dpdk.org>; Mon, 30 Nov 2026 13:52:17 -0800 (PST)
+ d2e1a72fcca58-8b3577deeb0so4932875b3a.3
+ for <dev@dpdk.org>; Mon, 30 Nov 2026 13:52:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796075536;
  x=1796680336; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=y+iKhxOox5EWMVeQFSnBtjvrmZ1huE/8b/14q0ZYlrM=;
- b=AKc7ldvQ5l8XtdkvvkYETmiD1z2+85KTyYGhezYhu08SK9v4aexbo6M0vWUJTyO4wA
- pkcyhq1oQ9XM4v/+1IE+qbqkK8waQVitLhu25svdV7GOYaAU6BZVX2BCRd63UA0TNEAX
- kF3+xwGufT55jjnNdOdpViFdoAmLhh+W+9scujsd2dSWzlrlG6XVSptIoERndTpyn2SG
- GWDI/z6a0r3KWskVu0A3mfb55WodFQ1CaBHVMptbk0ubqkwEx4FXAsF2FdR3BediJlKz
- J+P9uLjelxeD1HmuKjTMESS6YNh/6CSHkmYDNYb38RjiBXFguKQ4IfQCxRCWZn8EaYS8
- r6Ig==
+ bh=KfQPm4YB9Vzn+CXSM6MqbAAdfJCY3F9cJjt5sUmJvPY=;
+ b=DVPscPEb1XZ0Emz3J5oBlaswi5DuQvnN2hYcTusiWEVGf7VlBrRuHa340UFYmW2cF/
+ UWE94+wtZU7caFm3fHBEjmb+B33N2qWBHghof+2Cbmg5wjYTSH7m8o6RcesWQPTUalSE
+ LWUgZKvbTf/dd+IBHV8XIcZB8pkIxaR4pAHINyt5Bp3uSXC+/EBFAyKW6Tz9cvBG4zoP
+ XOqDqrznVp7sFf4c3y+A9wQczhgDaLXTCCjFnwnEicsgOXtZfQErUWhmVsZSaUaFk6yq
+ Fnrg3Syr90jelMQIHWRsvM21X/GyTvTHOGxD4eC5SpUEKf5pNwDkJzXHypr+6P1Gawlt
+ qCsA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20260707; t=1796075536; x=1796680336;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=y+iKhxOox5EWMVeQFSnBtjvrmZ1huE/8b/14q0ZYlrM=;
- b=0cUK8Uzmp2ls5Rn90bcKiIDfD9Vn+H9Rj3ZkoDm56B8i+Ip1RpaZjs8mbWyM8AvjXi
- hiZBKXHHlrdCAUYx0nHFEr8Ca88yd9dgos0+pDIz5FQBH5u8USyPciBuX49ao5SjYmXw
- 60qLSKwac2dklUR5N7hnMLPs3C96CqzzmZw67T+tZcfKnfZJwnl9LiSy6FWwNmmaHre0
- RuR+Gpyn/OF7npdPz7hAIWL5Ok7GT39KRgBjcA8+7FY/ssax2jrD3cLjDnXXCn2WywgJ
- NuWOecLOv8m3TCrKk9zrzD66TVh1KnI+zMXF8xer6/bdmFSmLkxusBjPIh88Otv4sLvB
- +MXg==
-X-Gm-Message-State: APuU4Z//fLkFMR9+J+D7UUsT1drDjp1aOREAJyhNTLAUDvZOPKsHJVLW
- EhuZ0JGWRySGkJzzTflG8mCqA/zzngr7DR07FtDbLj2Cy/mBzN6PTuGKxXSWHUxnGvLgkK/tEF7
- Rb4FUixI=
-X-Gm-Gg: AZFdTZcmD6kiBksGi3V3wfG+KeYGPxwUjwecYjylIPn1ytJy66SPO9cb8s3WwjmP8MU
- I8ynvwHekvn+UoIe9mV9kKrA4jdOpa01Dlmq5sssfAGR8jlpSPxY1Om38UMUVhRoeO9A57C4/Ty
- Zb5WBlmNAMtwMN8XIa6kcAZLwjDH0/t8aAqbHCEEhN4Kc9O5oAc0H5fIm/Ozo/n8E7K687Lk+ZG
- yMBxTA08+Lj6nVL4O8T8ll5ehW5E0gLBY1RCz7+lotWb0WVLxSATuetTQB/qG6ZnAD8e7YFDaU3
- Dg+uUYqOfN06PjZ1l/NBSSMob4IGV4VXQ4zuXwkEuiraciZ5QHEs4p/uDXgUiQje2sZQceLXUAL
- CNnqgNCU+M+zyOzxMWVx5JcTr1I0aXM2NdlGLKlIfGvp9DvCM6q9RmXfWhypNkywyF3nGaHTPEO
- ahnlbkkpd/7cCR195EKox4ogtEa9hh7SgQp4E1CekbNRsB7oiDr3FXixMrrFC/pVphkP91S2nvs
- lC5TZq2v1YvkBu5AqRA5PGSIH+1RNDYWhVfq7WkajMapL3Hwpl0UXM8ryU3ZrGlZ3GEe5WcnMzk
- EogYoLLpQI26kgyHvneyjarjEXX78DGdBmoljSIjnlQ17vsx50Aa1qWHldt/ToVFRpXTvA==
-X-Received: by 2002:aa7:9066:0:b0:890:9f61:6b21 with SMTP id
- d2e1a72fcca58-8c7de19fcd8mr26977202b3a.37.1796075535884; 
- Mon, 30 Nov 2026 13:52:15 -0800 (PST)
+ bh=KfQPm4YB9Vzn+CXSM6MqbAAdfJCY3F9cJjt5sUmJvPY=;
+ b=sTbNjWNk6IMsO4czX48RUiani8hx3qTYfTA8g2/99f/tXzq547JMgkrHLHPm8pEVHT
+ L4kT1kwdlVBcRCNn6nRwKUaprOSX31Pi3SxqXIiyWS0pM6C2OUBhwU2Jde4VXKVYJ+Lh
+ Q/tzCMvfLxsYoAEV64YFdRsN3wDhjkGY7JZxX4VgQQQEL8Jot8q/Oc69v0qXmKRIiQBS
+ DW/8zwUKVvLik0kY/mJAxie+MkfN5f8gHiFF/XLSbIy7JraokS5yHXE/iJL6ApbITcWj
+ zYZP5t3AV8vGyCuQzEjys/i4Eg6tCcNA+0sVZPfg/yDJMkErRlZFBk7hyzI2XLXIiZye
+ xnIA==
+X-Gm-Message-State: APuU4Z9nLRHlTZkV+Q4O2UFBc+5uz+l4kLGDVXohXSqQyBq1dE6wjUJk
+ au8h648aoscGhJHroY+zEG4rizckQiudJ3RiKsRTUNJhISGDcY9ketSwcIt6B7p13ReKfqIMY+m
+ Tggilj8A=
+X-Gm-Gg: AZFdTZeQ47USbZ/SsgZQqUZpK86gHpyyZs1muIL2uzihTBnh8PI7Q+8VlTkXS1NI8xe
+ Wt8Ai+G3Fzy6zW+28In8rKJCufi4V0g2YTL7rCo8OMYnTm71+aYuqidJBXENguqvlgJU/Mj4e8a
+ dzuWpUEfasBX9JDuFSHGq8AUNNGFufM5B14C4+mCb7/G6hV6GvaH9BJnp28dQt7CqZlWXhV92mM
+ ++EDJPa5168Pz/HIvPlubSBHzHeeLw1MdL5RvsbkWtT6VMTLlGrTydv/znkfFjzen5Yauc9Ghrl
+ H1CmUSuGRkoTEBG18yzQcDw5zqYhy3YvzjwvzW54Uw/duCHmPgiszAOzmYL1etVWz5Nf3g4gM7M
+ mcqn0sPQSvzd3pgc0xoA0odROw3oxajLz8vkgiajZ797yW0+Uh6MJnaYlYC9wzMpTlh+WJK0Kbe
+ 9qvCt+aXcCxvFvjNnRODF37deIWmhVSkTHuML4IYyNMLXa5FHrl48En5XSH0NmrMKsAf4G/WZxE
+ XEcKYGCewoUMuVDZhGp1OeIkZJQRTg6HYYSYT3rhhWdk1Qm1KoOLI1s2ZDtps+qk2QIzxEI+PVi
+ 8aIuKsIPkDAy+I8FdmewNA4KsCG01Vv8UI1k54WYlolFwh2IQ7DvrAw8fAcD2B2PxdTG
+X-Received: by 2002:a05:6a20:6a03:b0:3eb:acc3:1a4e with SMTP id
+ adf61e73a8af0-4014e25bbf2mr37883604637.82.1796075536523; 
+ Mon, 30 Nov 2026 13:52:16 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8c872e45756sm18561940b3a.27.2026.11.30.13.52.15
+ d2e1a72fcca58-8c872e45756sm18561940b3a.27.2026.11.30.13.52.16
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 13:52:15 -0800 (PST)
+ Mon, 30 Nov 2026 13:52:16 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH v2 15/38] examples/server_node_efd: handle SIGINT and SIGTERM
- in node
-Date: Mon, 30 Nov 2026 13:49:21 -0800
-Message-ID: <20261130215203.886245-16-stephen@networkplumber.org>
+Subject: [PATCH v2 16/38] examples/pipeline: handle SIGINT and SIGTERM
+Date: Mon, 30 Nov 2026 13:49:22 -0800
+Message-ID: <20261130215203.886245-17-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130215203.886245-1-stephen@networkplumber.org>
 References: <20261129205006.1440292-1-stephen@networkplumber.org>
@@ -91,38 +90,45 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The packet handling loop in main() never terminates, so the
+The dispatch loop in main() never terminates, so the
 rte_eal_cleanup() after it is unreachable. Clang reports this
 with -Wunreachable-code.
 
-Add a signal handler setting force_quit, as done by l2fwd and
-others, and test it in the loop so that cleanup runs on exit.
-Return zero explicitly rather than falling off the end of main(),
-and drop the "Never returns" comment which no longer applies.
+This example has two independent dispatch loops: the control
+plane loop in main() and the data plane loop in thread_main()
+running on every worker lcore. Stopping only the control plane
+would tear down the EAL while the workers are still running
+pipelines, so force_quit is declared in thread.h and tested by
+both loops.
+
+The connectivity poll functions are non blocking, so the control
+plane loop notices the flag immediately.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- examples/server_node_efd/efd_node/node.c | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+ examples/pipeline/main.c   | 21 ++++++++++++++++++++-
+ examples/pipeline/thread.c |  2 +-
+ examples/pipeline/thread.h |  6 ++++++
+ 3 files changed, 27 insertions(+), 2 deletions(-)
 
-diff --git a/examples/server_node_efd/efd_node/node.c b/examples/server_node_efd/efd_node/node.c
-index fc2aa5ffef..94ff4e9e0e 100644
---- a/examples/server_node_efd/efd_node/node.c
-+++ b/examples/server_node_efd/efd_node/node.c
+diff --git a/examples/pipeline/main.c b/examples/pipeline/main.c
+index da5dd2b3f6..57f9584a64 100644
+--- a/examples/pipeline/main.c
++++ b/examples/pipeline/main.c
 @@ -2,6 +2,8 @@
-  * Copyright(c) 2016-2017 Intel Corporation
+  * Copyright(c) 2020 Intel Corporation
   */
  
 +#include <signal.h>
 +#include <stdbool.h>
- #include <stdint.h>
  #include <stdio.h>
- #include <inttypes.h>
-@@ -298,9 +300,18 @@ handle_packets(struct rte_hash *h, struct rte_mbuf **bufs, uint16_t num_packets)
+ #include <stdlib.h>
+ #include <string.h>
+@@ -131,6 +133,15 @@ parse_args(int argc, char **argv)
+ 	return 0;
  }
- /* >8 End of packets dequeuing. */
  
-+static volatile bool force_quit;
++volatile bool force_quit;
 +
 +static void
 +signal_handler(int signum)
@@ -131,39 +137,72 @@ index fc2aa5ffef..94ff4e9e0e 100644
 +		force_quit = true;
 +}
 +
- /*
-  * Application main function - loops through
-- * receiving and processing packets. Never returns
-+ * receiving and processing packets until interrupted
-  */
  int
- main(int argc, char *argv[])
-@@ -318,6 +329,9 @@ main(int argc, char *argv[])
- 	retval = rte_eal_init(argc, argv);
- 	if (retval  < 0)
- 		return -1;
-+
+ main(int argc, char **argv)
+ {
+@@ -149,6 +160,9 @@ main(int argc, char **argv)
+ 		return status;
+ 	};
+ 
 +	signal(SIGINT, signal_handler);
 +	signal(SIGTERM, signal_handler);
- 	argc -= retval;
- 	argv += retval;
++
+ 	/* Thread */
+ 	status = thread_init();
+ 	if (status) {
+@@ -178,12 +192,17 @@ main(int argc, char **argv)
+ 	};
  
-@@ -356,7 +370,7 @@ main(int argc, char *argv[])
- 	printf("\nNode process %d handling packets\n", node_id);
- 	printf("[Press Ctrl-C to quit ...]\n");
- 
--	for (;;) {
+ 	/* Dispatch loop */
+-	for ( ; ; ) {
 +	while (!force_quit) {
- 		uint16_t  rx_pkts = PKT_READ_SIZE;
- 		uint16_t port;
+ 		conn_poll_for_conn(conn);
  
-@@ -392,4 +406,6 @@ main(int argc, char *argv[])
+ 		conn_poll_for_msg(conn);
+ 	}
  
++	/* wait for the data plane threads to stop running the pipelines */
++	rte_eal_mp_wait_lcore();
++
  	/* clean up the EAL */
  	rte_eal_cleanup();
 +
 +	return 0;
  }
+diff --git a/examples/pipeline/thread.c b/examples/pipeline/thread.c
+index cf2af55f68..8cdbd4fade 100644
+--- a/examples/pipeline/thread.c
++++ b/examples/pipeline/thread.c
+@@ -359,7 +359,7 @@ thread_main(void *arg __rte_unused)
+ 	t = &threads[thread_id];
+ 
+ 	/* Dispatch loop. */
+-	for ( ; ; ) {
++	while (!force_quit) {
+ 		uint32_t i;
+ 
+ 		/* Pipelines. */
+diff --git a/examples/pipeline/thread.h b/examples/pipeline/thread.h
+index f2e643def5..ad83b27506 100644
+--- a/examples/pipeline/thread.h
++++ b/examples/pipeline/thread.h
+@@ -5,10 +5,16 @@
+ #ifndef _INCLUDE_THREAD_H_
+ #define _INCLUDE_THREAD_H_
+ 
++#include <stdbool.h>
+ #include <stdint.h>
+ 
+ #include <rte_swx_pipeline.h>
+ 
++/**
++ * Set by the signal handler to stop the control and data plane threads.
++ */
++extern volatile bool force_quit;
++
+ /**
+  * Control plane (CP) thread.
+  */
 -- 
 2.53.0
 
