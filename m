@@ -2,75 +2,76 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18478606A31C
-	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 00:31:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E90C3606A31C
+	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 00:31:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=HHeiyO3t
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=rEBaUMuu
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id D2DDE40E3E;
-	Mon, 30 Nov 2026 01:28:36 +0100 (CET)
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com
- [209.85.215.170])
- by mails.dpdk.org (Postfix) with ESMTPS id A93E5406FF
- for <dev@dpdk.org>; Mon, 30 Nov 2026 01:28:27 +0100 (CET)
-Received: by mail-pg1-f170.google.com with SMTP id
- 41be03b00d2f7-cded697ba49so873305a12.1
- for <dev@dpdk.org>; Sun, 29 Nov 2026 16:28:27 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id B3F5F40E43;
+	Mon, 30 Nov 2026 01:28:37 +0100 (CET)
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com
+ [209.85.215.174])
+ by mails.dpdk.org (Postfix) with ESMTPS id 8398040E22
+ for <dev@dpdk.org>; Mon, 30 Nov 2026 01:28:29 +0100 (CET)
+Received: by mail-pg1-f174.google.com with SMTP id
+ 41be03b00d2f7-cded697ba49so873313a12.1
+ for <dev@dpdk.org>; Sun, 29 Nov 2026 16:28:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1795998506;
- x=1796603306; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1795998508;
+ x=1796603308; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=7gGl8ywqDREl6qdDgTRj1YQnwDsXjpgLmdalYs7JyfI=;
- b=HHeiyO3tHawQZwi6eC0hk46GRUF+brna1U4clCkLAkA44sZaO/ckwyBHWna7rn9XOo
- NwihYjxg4HqFOCoK3ddEDp5oYxyd+nDD9DC/rdUH+dhd8YigqnXEyaM/7JlJERt0nGMc
- jqe2Hu9YCE4kk3ziVNAWiQvtFzttCagHywPDBrLrJ8+GNMaaLpOKQWPXcVBGuyxcP1+S
- iDU7D3q1njKv1qv4HyXUhFhavUNNLmYjZHeO7shPxwpTE6nqvZ3JliYU2mX7ypJW4GRo
- b5TDlNC8+QOSgusRE1nKDViQRSY5u0uNndSB0P1TjoK1JaPvawEneLE5TqrG08izoWAc
- TNIw==
+ bh=r4PxGnKgSG7lzXbAGI/oB63IP4mZLi65UAT+o2ATMhE=;
+ b=rEBaUMuuOzEAbHzZV7O0qUdwVNu06mVNtpEvWuKXEAKjMsGbw/1W51lieXgDxZHoYQ
+ uh+ieslSM2+AWnr35BCnnkGJK4UgS5Ba/8sA/mOWo3VfpItvWRPD2OD2LSQ2SlZH0dZH
+ YqJsKX9uHMcHvycfcz54c7V6vakA9zy9GqLZN+qEPNrs4TJZTUts3KF3iLxuVep6B+Si
+ FpdYui7ginhW9C+aXM+BC4XV1o6eiz1XCZPnoEomeb+yx/Iv9npwAok4UTYiD6g6bwvg
+ J+ZY7nmNQucWSbvn4tqS5Dd3RBDl0ZROrQ3Lvj8s+DK3MN9FY2KqnGDNuFJw6T29GMfF
+ /PUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795998506; x=1796603306;
+ d=1e100.net; s=20260707; t=1795998508; x=1796603308;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=7gGl8ywqDREl6qdDgTRj1YQnwDsXjpgLmdalYs7JyfI=;
- b=QSf+VBQoIy3B77AP4YBiYDtMLV76ZOD1Dxl9OkZNVKe4nab5bZF+mpsGNtQwiYRBD0
- e+GoBaRSUOflQPiBlskwnTmedHIfheky8kugbU/nAcyHp+dQ3zQILnB5Q5Ff/gzgq4cz
- LSmfTSZWeAUxFZAc0t3/K/xPYkXLqZ+en7PN6cqH9Yl0ZxxkJrubZlobq8V8N2ko2suz
- zxegvIful+uHutc9wtLcBo5woEYuJhs0smGpNT4xgRo65stG/Ip/2GOpKnb41KKb4cCK
- UIqS/ckRGxpBo99cIkeln5ymT6lup4onuLqSKvrYDf1rGt+A2ahflNFaNNfeRqGb9YbX
- FowA==
-X-Gm-Message-State: APuU4Z/41FWo5IVDP2Zy43ZQO+szdZBm+a2v0Y613Lnn3wB0bisQpmfw
- +mzf14soO1uWl5Erp3WQB+5hbOY3HszaBnRplocCIifK3A0KgeS8iEt6kXpQ1xm2Bj5/8kMeCmQ
- lDpt5D2s=
-X-Gm-Gg: AZFdTZfT3zrKWHNv63ahyPCMEb6lM3dHJNFtht9ZBjIxRd3Du52xgovXToOgt/RTx73
- iwkTP1qHK+F3ZwGYACQn+XnBLIG/hqRl7Kv5c8pcPaII5Wx3sjr1qJHsDtIXDg072unsHVqEGXL
- qlmrGJ4RPqcgjRqYywL/HwWCZnCt7plG1G4xfSKjKgTBv58j2dYrqpkULrv2T26UQZVSdNDuKj0
- nFVBVbGhl2XrQAzczq2x55mLi8KQ9r0Hnv60NGm933PLkVRk0/mR3jCdGjGfRfXBVZZjGYD6HFN
- r3S9o2okb+rgQ7vYeoWcO0RNtZLFvMn5cRXwW/UCwY8Pw4Cjk14J8+c5gBHJSV33Eci+BOcnxQ/
- jlEGxoC0RubKk/P0pzD52ubH/fru7v4VA8TvFxGycGWHbXHpw9OpPtL2m6K2vipWTE8gIF4w8Zu
- j6Ezbtelb12zbZg2YbG8pfNOaYP/NgjPk6+RDXUSQvnAXG9OvOlKCAJlORVkiJj1+0KoNHQ2VBI
- alSPiDHeI8ikEeiW2DaFqJn+wK6Kyq+oKX5Wba5Dc/Zr0xALH8CiWiSdfYMmasZrJ7LTvl9nVWQ
- +c4Kw8BwgAD0XY92CvoRXZEcz3DHVRLg0594qwSycbLwSq/DLpMGkHTxmBFYYOZhaHRF
-X-Received: by 2002:a17:90b:4a48:b0:3b3:c675:d923 with SMTP id
- 98e67ed59e1d1-3b41c908109mr29103840a91.28.1795998506125; 
- Sun, 29 Nov 2026 16:28:26 -0800 (PST)
+ bh=r4PxGnKgSG7lzXbAGI/oB63IP4mZLi65UAT+o2ATMhE=;
+ b=0f4iC3BdzTwMFCkMKPiz2ZdqCZq+tRMooKGkeus2UZy79w/L3Eg8rCqgii9ze61LBV
+ Ar9JUgKDFr8rLfcRbFXeZFoVqWUoiRpvngn8eceqDE1ZEXPOh4b/N1RDpcCBb7iwT/JU
+ ewiB73lkTlbezS6fPidluiZvOkFnV0k1p4viUiN2Mh6qM9xEN7h4cLEhO9f5cA1rn5xd
+ 43YQ0FLtBNZMYy7mVYW7QL2+w2VfFD1zmZL2VGmqCzF7J1cgnqM+gCp4TBf79b5VtwPW
+ IQoUNON54A5sRnqPhTBIPvvKfzTFQrHnBihrvtX7GbqMdMVbE8KpjszgbGKbi6/nyYrH
+ fUQQ==
+X-Gm-Message-State: APuU4Z9kTUmWZjR0CVJ3a7ityQsWlf5U3Uw3INWx2j8ZZ1Veu7rZoKow
+ 3j69DjFo1CkyFhIvG+V9IuWB3B56D/l1SmSTtXMjd834oinZKg1BqHZEjBVHja5SmYt0+yk3RyY
+ TE8OPc8w=
+X-Gm-Gg: AZFdTZc+ZdpVhs+vocMHs6oLWnDhH2vd4Sr4aeWuk5A3qH9tXvr844ihFE9sZU4ZmY1
+ tKhYFdaR2AT94eerGj6aialH/FpQ0b9rkqqv32cbPceKI7nZQvLLtjFzK9jNi0yFjzvxfrtLLn9
+ cxQ9fUuCUmnf+RXJwUCtdB6fiQiMAWs+l3uCgkk4+ZA0H0YClfzv+GdjhyrnWraHhBYfljRQ5YG
+ Tp4Qca/OBMHHnLrPAxSHCgqklX+vYWbOSP/Iq6ULUhpzUjfjC156LlJA3XdEprUnCCkiWKdkMhe
+ pOLBqtgqc3bMxCRSaKGFw1w4b+sVI1iVDJKZzwxZKyk/VDYRjT7DFQ6qeYCibDYTXU7RSnpINPl
+ S8Po8vGWkzge894JRjAsygbjy8ke53Sav9LfR6amfOu7aAeHBVUgDmQqyzwRWOR8U6q+IoG+m9F
+ A0EiHJZ2zdfZ7bcVnK+xI/HFxmCgWw6G1xGgB5AtKhBimFiOzjMU4tbK8/hM2Yd8LLaWveX2gej
+ wK6QrcwKIcaEqohEoaBcpq11PaN4r16lMEOivn6P/6lxsZy4OE/yzhh146hrVVemJ7QlxWwuuMe
+ yid1RZ2vXkPygPLFmE0DYgGXSRaSw0Er2AfuC6Atix0AvMrxjI4b2NyWBVNEcl7DiKk7
+X-Received: by 2002:a17:90b:388b:b0:3b4:574:3bd6 with SMTP id
+ 98e67ed59e1d1-3b41c982e09mr31552161a91.66.1795998507924; 
+ Sun, 29 Nov 2026 16:28:27 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b44b21e19fsm19455840a91.0.2026.11.29.16.28.25
+ 98e67ed59e1d1-3b44b21e19fsm19455840a91.0.2026.11.29.16.28.26
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 29 Nov 2026 16:28:25 -0800 (PST)
+ Sun, 29 Nov 2026 16:28:27 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Abhinandan Gujjar <abhinandan.gujjar@intel.com>,
- Jerin Jacob <jerinj@marvell.com>,
+ Yipeng Wang <yipeng1.wang@intel.com>,
+ Vladimir Medvedkin <vladimir.medvedkin@intel.com>,
+ Cristian Dumitrescu <cristian.dumitrescu@intel.com>,
  Maxime Coquelin <maxime.coquelin@redhat.com>,
  Chenbo Xia <chenbox@nvidia.com>
-Subject: [PATCH 31/37] lib: mark never returning thread functions
-Date: Sun, 29 Nov 2026 16:27:16 -0800
-Message-ID: <20261130002752.2342213-32-stephen@networkplumber.org>
+Subject: [PATCH 32/37] lib: remove unreachable statements
+Date: Sun, 29 Nov 2026 16:27:17 -0800
+Message-ID: <20261130002752.2342213-33-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130002752.2342213-1-stephen@networkplumber.org>
 References: <20261130002752.2342213-1-stephen@networkplumber.org>
@@ -93,65 +94,130 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-rxa_intr_thread() and vhost_user_client_reconnect() loop forever,
-so the return after the loop can never be reached and clang
-reports it with -Wunreachable-code-aggressive.
+Clang with -Wunreachable-code-aggressive reports break statements
+after a return and returns after a switch where every case
+returns.
 
-Removing the return is not enough: GCC does not notice that the
-loop never exits and warns that a non void function has no return
-statement. Mark both functions __rte_noreturn instead, which is
-what they are, and drop the dead return.
+Remove them. Extra defensive code does not help: with the trailing
+return gone, adding a case that forgets to return becomes a
+compiler error instead of silently returning zero.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- lib/eventdev/rte_event_eth_rx_adapter.c | 4 +---
- lib/vhost/socket.c                      | 4 +---
- 2 files changed, 2 insertions(+), 6 deletions(-)
+ lib/cmdline/cmdline_parse_num.c | 2 --
+ lib/efd/rte_efd.c               | 6 ------
+ lib/fib/rte_fib.c               | 1 -
+ lib/fib/rte_fib6.c              | 1 -
+ lib/sched/rte_sched.c           | 1 -
+ lib/vhost/vhost_crypto.c        | 1 -
+ 6 files changed, 12 deletions(-)
 
-diff --git a/lib/eventdev/rte_event_eth_rx_adapter.c b/lib/eventdev/rte_event_eth_rx_adapter.c
-index 26c0a26db1..ba264d0ba0 100644
---- a/lib/eventdev/rte_event_eth_rx_adapter.c
-+++ b/lib/eventdev/rte_event_eth_rx_adapter.c
-@@ -1163,7 +1163,7 @@ rxa_intr_ring_del_entries(struct event_eth_rx_adapter *rx_adapter,
-  * These events are picked up by rxa_intr_ring_dequeue() which is invoked from
-  * the adapter service function.
-  */
--static uint32_t
-+static __rte_noreturn uint32_t
- rxa_intr_thread(void *arg)
- {
- 	struct event_eth_rx_adapter *rx_adapter = arg;
-@@ -1181,8 +1181,6 @@ rxa_intr_thread(void *arg)
- 					epoll_events[i].epdata.data);
+diff --git a/lib/cmdline/cmdline_parse_num.c b/lib/cmdline/cmdline_parse_num.c
+index 4cfc900391..ab2a55eb82 100644
+--- a/lib/cmdline/cmdline_parse_num.c
++++ b/lib/cmdline/cmdline_parse_num.c
+@@ -285,7 +285,6 @@ cmdline_parse_num(cmdline_parse_token_hdr_t *tk, const char *srcbuf, void *res,
+ 		} else {
+ 			return -1;
  		}
- 	}
--
--	return 0;
- }
+-		break;
  
- /* Dequeue <port, q> from interrupt ring and enqueue received
-diff --git a/lib/vhost/socket.c b/lib/vhost/socket.c
-index 2d3fe1fd53..dd32bb69e2 100644
---- a/lib/vhost/socket.c
-+++ b/lib/vhost/socket.c
-@@ -446,7 +446,7 @@ vhost_user_connect_nonblock(char *path, int fd, struct sockaddr *un, size_t sz)
- 	return 0;
- }
- 
--static uint32_t
-+static __rte_noreturn uint32_t
- vhost_user_client_reconnect(void *arg __rte_unused)
+ 	case DEC_NEG_OK:
+ 		if (nd.type == RTE_INT8 &&
+@@ -307,7 +306,6 @@ cmdline_parse_num(cmdline_parse_token_hdr_t *tk, const char *srcbuf, void *res,
+ 		} else {
+ 			return -1;
+ 		}
+-		break;
+ 	default:
+ 		debug_printf("error\n");
+ 		return -1;
+diff --git a/lib/efd/rte_efd.c b/lib/efd/rte_efd.c
+index 4dfc0ec9a4..9d5969e151 100644
+--- a/lib/efd/rte_efd.c
++++ b/lib/efd/rte_efd.c
+@@ -1286,8 +1286,6 @@ efd_lookup_internal(const struct efd_online_group_entry * const group,
+ 		const uint32_t hash_val_a, const uint32_t hash_val_b,
+ 		enum efd_lookup_internal_function lookup_fn)
  {
- 	int ret;
-@@ -486,8 +486,6 @@ vhost_user_client_reconnect(void *arg __rte_unused)
- 		pthread_mutex_unlock(&reconn_list.mutex);
- 		sleep(1);
+-	efd_value_t value = 0;
+-
+ 	switch (lookup_fn) {
+ 
+ #if defined(RTE_ARCH_X86)
+@@ -1296,7 +1294,6 @@ efd_lookup_internal(const struct efd_online_group_entry * const group,
+ 					group->lookup_table,
+ 					hash_val_a,
+ 					hash_val_b);
+-		break;
+ #endif
+ #if defined(RTE_ARCH_ARM64)
+ 	case EFD_LOOKUP_NEON:
+@@ -1304,7 +1301,6 @@ efd_lookup_internal(const struct efd_online_group_entry * const group,
+ 					group->lookup_table,
+ 					hash_val_a,
+ 					hash_val_b);
+-		break;
+ #endif
+ 	case EFD_LOOKUP_SCALAR:
+ 	/* Fall-through */
+@@ -1314,8 +1310,6 @@ efd_lookup_internal(const struct efd_online_group_entry * const group,
+ 					hash_val_a,
+ 					hash_val_b);
  	}
 -
+-	return value;
+ }
+ 
+ RTE_EXPORT_SYMBOL(rte_efd_lookup)
+diff --git a/lib/fib/rte_fib.c b/lib/fib/rte_fib.c
+index 184210f380..17909f0759 100644
+--- a/lib/fib/rte_fib.c
++++ b/lib/fib/rte_fib.c
+@@ -115,7 +115,6 @@ init_dataplane(struct rte_fib *fib, __rte_unused int socket_id,
+ 	default:
+ 		return -EINVAL;
+ 	}
 -	return 0;
  }
  
- static int
+ RTE_EXPORT_SYMBOL(rte_fib_add)
+diff --git a/lib/fib/rte_fib6.c b/lib/fib/rte_fib6.c
+index 770becdb61..e2cbf0db25 100644
+--- a/lib/fib/rte_fib6.c
++++ b/lib/fib/rte_fib6.c
+@@ -113,7 +113,6 @@ init_dataplane(struct rte_fib6 *fib, __rte_unused int socket_id,
+ 	default:
+ 		return -EINVAL;
+ 	}
+-	return 0;
+ }
+ 
+ RTE_EXPORT_SYMBOL(rte_fib6_add)
+diff --git a/lib/sched/rte_sched.c b/lib/sched/rte_sched.c
+index daa31e8b99..1f0d99d40b 100644
+--- a/lib/sched/rte_sched.c
++++ b/lib/sched/rte_sched.c
+@@ -2920,7 +2920,6 @@ grinder_handle(struct rte_sched_port *port,
+ 
+ 	default:
+ 		rte_panic("Algorithmic error (invalid state)\n");
+-		return 0;
+ 	}
+ }
+ 
+diff --git a/lib/vhost/vhost_crypto.c b/lib/vhost/vhost_crypto.c
+index 38a7bd75d6..da59d84126 100644
+--- a/lib/vhost/vhost_crypto.c
++++ b/lib/vhost/vhost_crypto.c
+@@ -107,7 +107,6 @@ cipher_algo_transform(uint32_t virtio_cipher_algo,
+ 		break;
+ 	default:
+ 		return -VIRTIO_CRYPTO_BADMSG;
+-		break;
+ 	}
+ 
+ 	return 0;
 -- 
 2.53.0
 
