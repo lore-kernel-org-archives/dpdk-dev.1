@@ -2,72 +2,74 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2F15606A31C
-	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 00:29:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16781606A327
+	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 00:29:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=rzb6YFeM
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=BFd3sDEA
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id E267840BA2;
-	Mon, 30 Nov 2026 01:28:16 +0100 (CET)
-Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com
- [209.85.215.177])
- by mails.dpdk.org (Postfix) with ESMTPS id 6FA2F40B92
- for <dev@dpdk.org>; Mon, 30 Nov 2026 01:28:13 +0100 (CET)
-Received: by mail-pg1-f177.google.com with SMTP id
- 41be03b00d2f7-cdebab6fdb3so1767071a12.2
- for <dev@dpdk.org>; Sun, 29 Nov 2026 16:28:13 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id D077F40B97;
+	Mon, 30 Nov 2026 01:28:17 +0100 (CET)
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com
+ [209.85.215.171])
+ by mails.dpdk.org (Postfix) with ESMTPS id B06A740B90
+ for <dev@dpdk.org>; Mon, 30 Nov 2026 01:28:14 +0100 (CET)
+Received: by mail-pg1-f171.google.com with SMTP id
+ 41be03b00d2f7-cdb684859cbso5731717a12.1
+ for <dev@dpdk.org>; Sun, 29 Nov 2026 16:28:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1795998492;
- x=1796603292; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1795998493;
+ x=1796603293; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=KfQPm4YB9Vzn+CXSM6MqbAAdfJCY3F9cJjt5sUmJvPY=;
- b=rzb6YFeMilkoeSZBMQFVEytiuQuvSQimyCmdRJT2RHQ3e84wAKw/0yUmFIsjuvXpYn
- yG0G6CJtp6JbBb9DuJtNmpTPfLMx+P0q3YKaTIQj3CqdwTBr0nF1B2U1DIZHOwY8K3jt
- 7+OKZ+QbHuN4vueiNP2J03ZrmrYLRM7dIbOK+ixKhncDstexx8rhWDgek9gwOesxi50H
- nFiKBUDHGuRs85RQg9cWmxOr7lxMYLQFgPXZC+RtEwbQLu7l39JJKOdKGS4hncZe5ZNU
- 6D5ni2fKRDcyq5oXp4sVNZO2hmPIaXN/iE/wYLSRwjTsElccC09/GvlClMothv+rFUh+
- EYHA==
+ bh=5W5c+im96PGZoHbm/fd+Q1h1JP8KLuOz+pptsxTpuj4=;
+ b=BFd3sDEAWzH0GkKbgE40mUw5JlD6xfKoHx3A/yIv2y2EJLDQhlDWXHRCqLoJun9cOe
+ bc2wT1TnSPqihLDzUGKDD1hlnyShgxSfBmiysDd/3WP5+exfG8mJhUma0/LCF95kASku
+ /UqSaiczgEJX1fcc2oQNAwVqrNBBg0EbjH5xAR0FCVYy38sFJV+EQo1tP7Rv47Y9fG+V
+ eXOEB+VdJOGlH/zblsChRGIROIIbIufGi/LyMFCVXDlhFp8qEvfwNiU1kQfWzItiGoBk
+ R9IH8ePIEaDW1i1WELNZMwCeyaGVQDTarTM5mq/honk4QU4TxRjaQ44Wbb2XnBIHZJNl
+ Z5gg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795998492; x=1796603292;
+ d=1e100.net; s=20260707; t=1795998493; x=1796603293;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=KfQPm4YB9Vzn+CXSM6MqbAAdfJCY3F9cJjt5sUmJvPY=;
- b=gbqqPv9n50M5yvejx829to73UXLeG34mI8ZHv2uCMJoy+I7v7GTUcrMQMRlwT2i7S1
- vqvI4/tn2wEhU/9sQMn1BIlc4ANdfdX4I9axl8wegE2xNVrwPJMEb+sGjNxGDISGjrCY
- WcDio33vPyq16Hx2ZFf6hWCfgGPqH9xaBD+oP8uHURdaD2uDVTPxFZAnD3a1mWuc5TkR
- VrW+uqK37IMya/1vhzJh2mmqJh17TjvUrF7XAgzd36sIzty6yE7/6z9BAmxvOW8CQXdT
- oK9vi9l/GH1pqKns53lY21y0jeeOD314g9kbUgOKvhdeXN2BUpCGmCeBDm0JTyDCjmlF
- Qm5w==
-X-Gm-Message-State: APuU4Z/BBfqnbuV5/1zDOKmwvT4/R2Ih30Vbk4xl/nS5JceEErwmnAeS
- 5KHhY1YvnWMnH1i32V1R6pparMr3kWrpNx93/j0V1AH0PynY5XdxcbJVxRWFOUd5xYW9FzN92Mu
- O8J3i
-X-Gm-Gg: AZFdTZdj08fib6NnjgjPAe1LXtRndcGMUyrjpNQNeHrtaGJyGsRfPLS40RdHoNj9/X3
- Iu6LLmVu50I/PvEfmyZ6+UWA/F++Pw25E+Avb19ndqWH70DNbJVXAsmV/J8dlfrQJsQs7d2Zan4
- rTctp2w3nvh6POqkiUwPbx4iJ8M3ch4j2Y7Qbhtcs+EPotvBAgUjVzDXruL6NvYkNAUiW6Js8lb
- 6KFhl4CmxMyhraiqne5VW7uvABqef0TsNjgDfGYeDXMzE5EsqmJzQVfNI397BqaAiwA5y7M+GBU
- Zlp6cylaI8q8v3qQcFgs/EHKzhglfrxFgQDjhATCIoEFe/3NuAzMxq0inXblojuVxg5uOlOKYTQ
- ZzPFLhfZKI1fsUmLa3pSMsyVqrOrElaLTfTOfimS3cHEsK8trhZnbAnBq7Zve1l8QfSLf2oPtI8
- 7zC0MsTXx7/3p27IzxwsBdqj9dJOQFoVO2bf0k0SWSWglZvTfNa9TshjVJGPgYXxW9xPGj7tztW
- 0Gkd8K2rla/NfnR3IJ2GlMLF9el2CezjuLS+r3uyvf8spCLZLVQFG7L4/+A8H0hxUXaapWZPJyE
- WSDtS6mliFJBFsR3ftFOQoYT1QNxGh7c3SQuf2wsDZSrNP4FLDyN2ZH6JH6d9FOqcqGV
-X-Received: by 2002:a17:90b:2ecb:b0:3b0:e2a9:3466 with SMTP id
- 98e67ed59e1d1-3b41c98a1d1mr27886398a91.16.1795998491830; 
- Sun, 29 Nov 2026 16:28:11 -0800 (PST)
+ bh=5W5c+im96PGZoHbm/fd+Q1h1JP8KLuOz+pptsxTpuj4=;
+ b=TOFm2juUKn/H9NVa405JmlLbm4WS5bFTymVVpVJ9piu1FRwIQSxDuBrntwGMz9rf3/
+ KZ57uOgtaKhvw80c2dEFW4kVc5GN6+KewPVfAPtRgs0ojbSz/Tf4TK0kwPlR0EMVox0m
+ 98xaDnExQrFRBZ3ooTUqKfT+W84ecNsY50spo0l1fGp+ghN7a7U67YkG1dPtV61dfXG6
+ VKtGw72y6e5fk/9EGiO+QuAho7+zh+g7k7uDgt6oYuXYhH9MxbOUCeCATlAXElX21EZJ
+ 4te1gp7VqqCKbL4e7+NGCRtq4LMGOVmAdkGED5TDWAPit62qqlmPbApgzCE6Nl981bVY
+ ao9w==
+X-Gm-Message-State: APuU4Z8mIheKBIg0Zk/iixpVKol0tdR0WFcYLVuQaUY5G17V68wvlTA4
+ x8Qid6P+oBuDBwS4glc1lBbE7Od6vVWwNT/2qaT3K1fk0MH4ajbgR2ClR76jLFITHem4picq9ik
+ 9uztOpu0=
+X-Gm-Gg: AZFdTZe8WumPoVMtXLWAmploOcGr4de2gnlNthukdihEP6c/cMRZveWu3EqXQAeCztG
+ 925gyDCzha+4LeDABeBOUZTbqT2989YLH/cXVRgHfYet9wRH82dhdr0TA0H0aUATf6wEPi5j2es
+ n/dLzS89psAxF7hMO3+9FbctLCXS1FGluT5225cSSkDQQwcGzj3T5imb62RDp93c2QlVRbJSTCh
+ 6eyu39iZ1VIRpx9hXpLcAsCOt32Z+DrVLj/EptN591mZCpNRj9T3P4hxrCf/qFdAd7MLW2kkNuh
+ Bhq+pDvz9E0zW9AEARj+Kn7PYN5//qk4NlUMTojasLNITClBXTyV73iAaCIrfGJcoeM3PjRc/2/
+ PUE4Y9ZS4hyngoJhpnBrUpTN+cAP4b3BEzWMa0WM6SpU4BtS1Ef1wbq2PnP643DPr4ARwss6Fhv
+ LztayR+q+r+r32Bas29DUE64XtkatvgugmyYMeIgSq+1cbkt/81yQFbZR951pKj0bz7YYfHbS9/
+ KyBUUzctbJhSkqR4nkddQnQd/K8Tic6xiJdnW2xv37BzA2EtgmYRob3NkrHX+7iTKrXCK55XDwm
+ 9VH+4e5tYHXeOi1pK8RJ3LpDZQPvsjlLSerlv1eHVrAiEnrVjfe7zny9XvT/yBFxQBjm
+X-Received: by 2002:a17:90b:1802:b0:3b4:e19:e127 with SMTP id
+ 98e67ed59e1d1-3b41cb5009emr30784112a91.63.1795998493074; 
+ Sun, 29 Nov 2026 16:28:13 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b44b21e19fsm19455840a91.0.2026.11.29.16.28.11
+ 98e67ed59e1d1-3b44b21e19fsm19455840a91.0.2026.11.29.16.28.12
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 29 Nov 2026 16:28:11 -0800 (PST)
+ Sun, 29 Nov 2026 16:28:12 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
-Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Cristian Dumitrescu <cristian.dumitrescu@intel.com>
-Subject: [PATCH 15/37] examples/pipeline: handle SIGINT and SIGTERM
-Date: Sun, 29 Nov 2026 16:27:00 -0800
-Message-ID: <20261130002752.2342213-16-stephen@networkplumber.org>
+Cc: Stephen Hemminger <stephen@networkplumber.org>, Ori Kam <orika@nvidia.com>,
+ Thomas Monjalon <thomas@monjalon.net>,
+ Andrew Rybchenko <andrew.rybchenko@oktetlabs.ru>
+Subject: [PATCH 16/37] ethdev: fix unreachable warnings from switch
+ declarations
+Date: Sun, 29 Nov 2026 16:27:01 -0800
+Message-ID: <20261130002752.2342213-17-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130002752.2342213-1-stephen@networkplumber.org>
 References: <20261130002752.2342213-1-stephen@networkplumber.org>
@@ -90,119 +92,118 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The dispatch loop in main() never terminates, so the
-rte_eal_cleanup() after it is unreachable. Clang reports this
-with -Wunreachable-code.
-
-This example has two independent dispatch loops: the control
-plane loop in main() and the data plane loop in thread_main()
-running on every worker lcore. Stopping only the control plane
-would tear down the EAL while the workers are still running
-pipelines, so force_quit is declared in thread.h and tested by
-both loops.
-
-The connectivity poll functions are non blocking, so the control
-plane loop notices the flag immediately.
+Putting declarations inside switch block but before the first
+case statement cause clang to flag them as unreachable code.
+Simpler to just move.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- examples/pipeline/main.c   | 21 ++++++++++++++++++++-
- examples/pipeline/thread.c |  2 +-
- examples/pipeline/thread.h |  6 ++++++
- 3 files changed, 27 insertions(+), 2 deletions(-)
+ lib/ethdev/rte_flow.c | 71 +++++++++++++++++++++----------------------
+ 1 file changed, 34 insertions(+), 37 deletions(-)
 
-diff --git a/examples/pipeline/main.c b/examples/pipeline/main.c
-index da5dd2b3f6..57f9584a64 100644
---- a/examples/pipeline/main.c
-+++ b/examples/pipeline/main.c
-@@ -2,6 +2,8 @@
-  * Copyright(c) 2020 Intel Corporation
-  */
+diff --git a/lib/ethdev/rte_flow.c b/lib/ethdev/rte_flow.c
+index ae08e100fa..393e365f9f 100644
+--- a/lib/ethdev/rte_flow.c
++++ b/lib/ethdev/rte_flow.c
+@@ -704,29 +704,28 @@ rte_flow_conv_item_spec(void *buf, const size_t size,
+ 		type == RTE_FLOW_CONV_ITEM_LAST ? item->last :
+ 		type == RTE_FLOW_CONV_ITEM_MASK ? item->mask :
+ 		NULL;
++	union {
++		const struct rte_flow_item_raw *raw;
++		const struct rte_flow_item_geneve_opt *geneve_opt;
++	} spec;
++	union {
++		const struct rte_flow_item_raw *raw;
++	} last;
++	union {
++		const struct rte_flow_item_raw *raw;
++	} mask;
++	union {
++		const struct rte_flow_item_raw *raw;
++		const struct rte_flow_item_geneve_opt *geneve_opt;
++	} src;
++	union {
++		struct rte_flow_item_raw *raw;
++		struct rte_flow_item_geneve_opt *geneve_opt;
++	} dst;
++	void *deep_src;
++	size_t tmp;
  
-+#include <signal.h>
-+#include <stdbool.h>
- #include <stdio.h>
- #include <stdlib.h>
- #include <string.h>
-@@ -131,6 +133,15 @@ parse_args(int argc, char **argv)
- 	return 0;
- }
- 
-+volatile bool force_quit;
-+
-+static void
-+signal_handler(int signum)
-+{
-+	if (signum == SIGINT || signum == SIGTERM)
-+		force_quit = true;
-+}
-+
- int
- main(int argc, char **argv)
+ 	switch (item->type) {
+-		union {
+-			const struct rte_flow_item_raw *raw;
+-			const struct rte_flow_item_geneve_opt *geneve_opt;
+-		} spec;
+-		union {
+-			const struct rte_flow_item_raw *raw;
+-		} last;
+-		union {
+-			const struct rte_flow_item_raw *raw;
+-		} mask;
+-		union {
+-			const struct rte_flow_item_raw *raw;
+-			const struct rte_flow_item_geneve_opt *geneve_opt;
+-		} src;
+-		union {
+-			struct rte_flow_item_raw *raw;
+-			struct rte_flow_item_geneve_opt *geneve_opt;
+-		} dst;
+-		void *deep_src;
+-		size_t tmp;
+-
+ 	case RTE_FLOW_ITEM_TYPE_RAW:
+ 		spec.raw = item->spec;
+ 		last.raw = item->last ? item->last : item->spec;
+@@ -809,21 +808,20 @@ rte_flow_conv_action_conf(void *buf, const size_t size,
+ 			  const struct rte_flow_action *action)
  {
-@@ -149,6 +160,9 @@ main(int argc, char **argv)
- 		return status;
- 	};
+ 	size_t off;
++	union {
++		const struct rte_flow_action_rss *rss;
++		const struct rte_flow_action_vxlan_encap *vxlan_encap;
++		const struct rte_flow_action_nvgre_encap *nvgre_encap;
++	} src;
++	union {
++		struct rte_flow_action_rss *rss;
++		struct rte_flow_action_vxlan_encap *vxlan_encap;
++		struct rte_flow_action_nvgre_encap *nvgre_encap;
++	} dst;
++	size_t tmp;
++	int ret;
  
-+	signal(SIGINT, signal_handler);
-+	signal(SIGTERM, signal_handler);
-+
- 	/* Thread */
- 	status = thread_init();
- 	if (status) {
-@@ -178,12 +192,17 @@ main(int argc, char **argv)
- 	};
+ 	switch (action->type) {
+-		union {
+-			const struct rte_flow_action_rss *rss;
+-			const struct rte_flow_action_vxlan_encap *vxlan_encap;
+-			const struct rte_flow_action_nvgre_encap *nvgre_encap;
+-		} src;
+-		union {
+-			struct rte_flow_action_rss *rss;
+-			struct rte_flow_action_vxlan_encap *vxlan_encap;
+-			struct rte_flow_action_nvgre_encap *nvgre_encap;
+-		} dst;
+-		size_t tmp;
+-		int ret;
+-
+ 	case RTE_FLOW_ACTION_TYPE_RSS:
+ 		src.rss = action->conf;
+ 		dst.rss = buf;
+@@ -1241,12 +1239,11 @@ rte_flow_conv(enum rte_flow_conv_op op,
+ 	      const void *src,
+ 	      struct rte_flow_error *error)
+ {
++	const struct rte_flow_attr *attr;
++	const struct rte_flow_item *item;
+ 	int ret;
  
- 	/* Dispatch loop */
--	for ( ; ; ) {
-+	while (!force_quit) {
- 		conn_poll_for_conn(conn);
- 
- 		conn_poll_for_msg(conn);
- 	}
- 
-+	/* wait for the data plane threads to stop running the pipelines */
-+	rte_eal_mp_wait_lcore();
-+
- 	/* clean up the EAL */
- 	rte_eal_cleanup();
-+
-+	return 0;
- }
-diff --git a/examples/pipeline/thread.c b/examples/pipeline/thread.c
-index cf2af55f68..8cdbd4fade 100644
---- a/examples/pipeline/thread.c
-+++ b/examples/pipeline/thread.c
-@@ -359,7 +359,7 @@ thread_main(void *arg __rte_unused)
- 	t = &threads[thread_id];
- 
- 	/* Dispatch loop. */
--	for ( ; ; ) {
-+	while (!force_quit) {
- 		uint32_t i;
- 
- 		/* Pipelines. */
-diff --git a/examples/pipeline/thread.h b/examples/pipeline/thread.h
-index f2e643def5..ad83b27506 100644
---- a/examples/pipeline/thread.h
-+++ b/examples/pipeline/thread.h
-@@ -5,10 +5,16 @@
- #ifndef _INCLUDE_THREAD_H_
- #define _INCLUDE_THREAD_H_
- 
-+#include <stdbool.h>
- #include <stdint.h>
- 
- #include <rte_swx_pipeline.h>
- 
-+/**
-+ * Set by the signal handler to stop the control and data plane threads.
-+ */
-+extern volatile bool force_quit;
-+
- /**
-  * Control plane (CP) thread.
-  */
+ 	switch (op) {
+-		const struct rte_flow_attr *attr;
+-		const struct rte_flow_item *item;
+-
+ 	case RTE_FLOW_CONV_OP_NONE:
+ 		ret = 0;
+ 		break;
 -- 
 2.53.0
 
