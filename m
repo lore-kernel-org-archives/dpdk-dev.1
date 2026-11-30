@@ -2,63 +2,64 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BE74606A31C
-	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 00:29:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 815C4606A31C
+	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 00:29:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ARSwp3U/
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=c47wd0Au
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id A8B2340A75;
-	Mon, 30 Nov 2026 01:28:10 +0100 (CET)
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com
- [209.85.214.174])
- by mails.dpdk.org (Postfix) with ESMTPS id 22FDC4067A
- for <dev@dpdk.org>; Mon, 30 Nov 2026 01:28:07 +0100 (CET)
-Received: by mail-pl1-f174.google.com with SMTP id
- d9443c01a7336-2efe591a1f6so31170665ad.2
- for <dev@dpdk.org>; Sun, 29 Nov 2026 16:28:07 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 8100440A7D;
+	Mon, 30 Nov 2026 01:28:11 +0100 (CET)
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com
+ [209.85.216.45])
+ by mails.dpdk.org (Postfix) with ESMTPS id 29A05406B8
+ for <dev@dpdk.org>; Mon, 30 Nov 2026 01:28:08 +0100 (CET)
+Received: by mail-pj1-f45.google.com with SMTP id
+ 98e67ed59e1d1-3b439e37813so5023861a91.3
+ for <dev@dpdk.org>; Sun, 29 Nov 2026 16:28:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1795998485;
- x=1796603285; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1795998486;
+ x=1796603286; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=/zdn2k76PIEt0DLf+d63aIyWha7ppZKg6JqRARmfntY=;
- b=ARSwp3U/lKKil0lC0ft770rqQ1NsbPrYNLpLuJcat+JVwIw3/6KF8uWPB43wZkcTtL
- cPwWP3qsk7crVPWoiC+pAadigLwIc+KdSeCJ3r6kKJ7zOZ9xCSjjTfn5oQGwYa0mSH+q
- ykamX799RjeUxlfPHXu+9tg6WA7EGBspiBbMjvXjFoeIJXMDc77BGhHRNBXlY8twfg6Y
- fab3Q65CTIQrXRB2rE72eho8yY3H1TtaJyONLQ/TkrTqEem6by4fsobDmCYON5yIp5TW
- JUH2FQinr/3x7ocpwiJ3cnWJomt/3rl9uzCHpDoNPNeCjRXdA9gCI1C3WXaW7UtONKkI
- QOTw==
+ bh=ch+g9cDJseKod0tdesAnpNvbN7alBSraB3LkNzhYzjw=;
+ b=c47wd0AujLsqoAsmSq7p29Acb7Bcs5FelWlLyhtm0yVcZ4bXyO1ob/+23cckJGRZ3c
+ fnx0rqva92rb4N3foF18Mna6FUV83oD/VeiBfvrPjnEFNKcEXX9Va9ioZnWbZxbQOG1Y
+ lPltlrmfwDOB7+/hRiL775oHzWAiPPcevJ4SlIAMed8srNIEXvQqxkeeC0EzVZX0E8xV
+ r6jeJ17aK8CVOpxr9NDWVtA0d8hHGfHbyCj6USzMQf/tlIMbR9Sr5e4E7jrUhXITotDE
+ PlR4P7f7jC53qkQPkgMR57KGcTXhWrVeWrm97oT/ObLnyK+sqYyn/xXCW7BXiIcQhAoM
+ QHFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795998485; x=1796603285;
+ d=1e100.net; s=20260707; t=1795998486; x=1796603286;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=/zdn2k76PIEt0DLf+d63aIyWha7ppZKg6JqRARmfntY=;
- b=vlmqPRbZdwbwpSRld7gg/4rjBpTIDsUtBLmkOlkgEePqdVPiJeAKaPAVGHh8i9Fv1F
- EpRpQycfLUmm+1NXf9RzKqVX4LSRoH5E63zSaSASSA2QIKSpMO0XyYeERxhA7cAZHL0O
- wtlsiLxG3fNccQ6oHDX8obfmOJocBXsXhijkPdm21yxgU5F3kXlnTFV9yP04iOEJtYxm
- JD+yb8vCp5/Vv50RucnpChPQIHunAhg/Tzz8DFwCNpO330BD3EaHtY4dE6MXIKAFnfO8
- aDJ58KQMWEHZvPKl2XKB2g0tRW+NrxLwq6lWpgQliO2w9qQnhoobDVgIPj6RBs6KAfGz
- yOtQ==
-X-Gm-Message-State: APuU4Z8jNMTmjOUu6NlPYE7TLpn4khnG7+f0yJ3BPxPnU+hpVnBryxzK
- 1/8So4b7Mk0pUMDlmzXYyCBVobiMOgouokB1eRDTiOBofj5BWXfUZbYWCvLaZbwLvIwo3vSBmDA
- oCyngG5M=
-X-Gm-Gg: AZFdTZegN5OW6AOzTI68A6lvOnD3fpCB99c0n5s7vtFoYHaNvE0CCbXGmaxs1YNxygS
- iPRG8g6nZtER7DZGyef0xUScB3WPHit2v8XFkNkwvVdG0XW1oIupnZBA92c6yLy7RyLLaSFQRUn
- c9UW/Lg75xLfEE2fkOEYE4j7Z+VHfsXcoI5W49TWu1IXjZ00txeynlKcNAm3XIZO3IguPVrEsrK
- f/dtmIlEQ5YyngQ8366D/+MVm+bYvQYyWUQOFDpAFHotgP5dksZHMFC5IfqIWZpWPxGAujWjL0w
- drjf2hcHWMIPn0JQ1QLQEzangpY47kYiFs5ZA+wBoUHBjM1oyaCnAvhDwUMMLP7Zk/THQPrq27K
- NsE3d5G42NoBseL7jqsC55Op/mSoLPbk/RZwI593lGpNKsK11a5K+VJD/634wfUNtuqqMKdyn8n
- KiTmxMf5AB2n/1c49wBZNRDWKPTKQWFTEfRqAjxWGz0HollosBUNj3WAyVIjWO8qHndoiiD0LZr
- FwSstkz20sVu+occVt2z6LaGKQrwl3DO5SIPoJBN488peb5RZGinSVvijTNjbEJkh2KHwG6E0Xa
- vXDcggCha+ogZBWSjLLEtPGorPjFSmrWTZTwKLb/HSDmfkDauzcp+UcKCU8FWxoLEo/L
-X-Received: by 2002:a17:90b:3cc7:b0:3b1:8300:f48e with SMTP id
- 98e67ed59e1d1-3b41c9715a7mr33277365a91.49.1795998485516; 
- Sun, 29 Nov 2026 16:28:05 -0800 (PST)
+ bh=ch+g9cDJseKod0tdesAnpNvbN7alBSraB3LkNzhYzjw=;
+ b=JccJpIq6prRTZWkvCkQu/T2/zO1DD7F9oXr/GtvcQXJ+VFZupZTVDI0ALYPwGibtJX
+ OjY7Pn9A8+hW2+eRwWFQFNgipbBXdscTEmFPgw4OfyLC+Y9nyuDZ9gX5zDom3f5h6sne
+ YgKlhy65ZmOWE29LZLmBhRUjWrKrEDzA4UBvhERIralVFTEMANhDo80JqYW0oFXOzKEN
+ it+ICNW10dBPNHuuKeKm1a82Yu8V9Vltvc3IjnitEYJW9199T/oQ8EWza4EvTpYgd0t2
+ M82R7ebvxVp2fVpYGbcl6e+CnLEo0C1lM1DcS95XprE2U8k0+bllUI2a+XpH7jFHFFPu
+ 4lww==
+X-Gm-Message-State: APuU4Z873sk17+Dz4TMuLAYvTlV0/kHqQV3RjhAE8yM7W8mfht61gxIk
+ ZoI4N4NxCIupyPGIOAJoFbCzsZfTYecXFS8c284sYu834bBuOLnPZCR2bdcGERejWcu9luv6Y3/
+ togpe7js=
+X-Gm-Gg: AZFdTZcAUFAzP0q07n92mUHwZNFUTVEilDO9uzLvB9lgDRKo84k8k0vIiF0dHYfKLYP
+ iF9Y39qxhnAKNVWmq6HP9oo8DUsvqc5zmXi+xy+jlfotsCnAFS1YpSpKT8erJwNej9Ylb5cKubb
+ 7ZMa7uwU9y650NFMQ9bieCqh9nYX1df3w4npSBeWV1GxN3rngnaagaGinqwkpfbUTzeTzZG16ej
+ wy5NPq3DJvDnSvejbs+Z5xJXrBNNcyslYgyU0AiU+/pbEKAlyvM0JrK2L1AACfXhFDVg8aYNs4t
+ wIyuaUyuUFo1iHzrovvNbMFPwGOME2jdP6dJNEC0rzfcPG3kIrXp1quu0xoEaLWX7wAkM+7KiDL
+ 8LVIAX29waLa/7wDnnJMxcU416NqEvMsPQCAeec8r9FbErttwntU5T2XZB1jHYBKJI495lAxV7q
+ Jj4cm+gKhPdV2rUok+FkjOPVq86yfQ09iZ0QRAaArcrSQLabTzd33TQ1YtV4uKORgt+xmwjRAQG
+ FXm4047W8ggo4LKd1CPCJi92muhc1XSiufdQboCsYEvnc50VmFdvxG71Uh/gmjjchlhYJnLROXg
+ WPxVmP0kJcfYPkH/ylDiYm8sz3316mqfUNR10KmO98vio3f0j9epplu/U7uBb8HUh+0UE0ZTsRm
+ TyEXAyN11VjudnQ==
+X-Received: by 2002:a17:90b:3e48:b0:3ac:adce:60ad with SMTP id
+ 98e67ed59e1d1-3b41c98a343mr27210026a91.22.1795998486560; 
+ Sun, 29 Nov 2026 16:28:06 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b44b21e19fsm19455840a91.0.2026.11.29.16.28.04
+ 98e67ed59e1d1-3b44b21e19fsm19455840a91.0.2026.11.29.16.28.05
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
  Sun, 29 Nov 2026 16:28:05 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
@@ -66,9 +67,9 @@ To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
  Bruce Richardson <bruce.richardson@intel.com>,
  John McNamara <john.mcnamara@intel.com>
-Subject: [PATCH 09/37] examples/skeleton: handle SIGINT and SIGTERM
-Date: Sun, 29 Nov 2026 16:26:54 -0800
-Message-ID: <20261130002752.2342213-10-stephen@networkplumber.org>
+Subject: [PATCH 10/37] examples/rxtx_callbacks: handle SIGINT and SIGTERM
+Date: Sun, 29 Nov 2026 16:26:55 -0800
+Message-ID: <20261130002752.2342213-11-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130002752.2342213-1-stephen@networkplumber.org>
 References: <20261130002752.2342213-1-stephen@networkplumber.org>
@@ -101,25 +102,26 @@ __rte_noreturn, so the existing cleanup now runs on exit.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- examples/skeleton/basicfwd.c | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ examples/rxtx_callbacks/main.c | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
-diff --git a/examples/skeleton/basicfwd.c b/examples/skeleton/basicfwd.c
-index ca433fc89e..a05c8ea381 100644
---- a/examples/skeleton/basicfwd.c
-+++ b/examples/skeleton/basicfwd.c
-@@ -2,6 +2,8 @@
+diff --git a/examples/rxtx_callbacks/main.c b/examples/rxtx_callbacks/main.c
+index 4682921285..fe26e7cde2 100644
+--- a/examples/rxtx_callbacks/main.c
++++ b/examples/rxtx_callbacks/main.c
+@@ -2,7 +2,9 @@
   * Copyright(c) 2010-2015 Intel Corporation
   */
  
 +#include <signal.h>
+ #include <stdalign.h>
 +#include <stdbool.h>
  #include <stdint.h>
  #include <stdlib.h>
  #include <inttypes.h>
-@@ -18,6 +20,15 @@
- #define MBUF_CACHE_SIZE 250
- #define BURST_SIZE 32
+@@ -23,6 +25,15 @@
+ 
+ static int hwts_dynfield_offset = -1;
  
 +static volatile bool force_quit;
 +
@@ -130,31 +132,32 @@ index ca433fc89e..a05c8ea381 100644
 +		force_quit = true;
 +}
 +
- /* basicfwd.c: Basic DPDK skeleton forwarding example. */
- 
- /*
-@@ -113,7 +124,7 @@ port_init(uint16_t port, struct rte_mempool *mbuf_pool)
+ static inline rte_mbuf_timestamp_t *
+ hwts_field(struct rte_mbuf *mbuf)
+ {
+@@ -244,7 +255,7 @@ port_init(uint16_t port, struct rte_mempool *mbuf_pool)
+  * Main thread that does the work, reading from INPUT_PORT
+  * and writing to OUTPUT_PORT
   */
- 
-  /* Basic forwarding application lcore. 8< */
--static __rte_noreturn void
+-static  __rte_noreturn void
 +static void
  lcore_main(void)
  {
  	uint16_t port;
-@@ -134,7 +145,7 @@ lcore_main(void)
- 			rte_lcore_id());
+@@ -259,7 +270,7 @@ lcore_main(void)
  
- 	/* Main work of application loop. 8< */
+ 	printf("\nCore %u forwarding packets. [Ctrl+C to quit]\n",
+ 			rte_lcore_id());
 -	for (;;) {
 +	while (!force_quit) {
- 		/*
- 		 * Receive packets on a port and forward them on the paired
- 		 * port. The mapping is 0 -> 1, 1 -> 0, 2 -> 3, 3 -> 2, etc.
-@@ -182,6 +193,9 @@ main(int argc, char *argv[])
- 		rte_exit(EXIT_FAILURE, "Error with EAL initialization\n");
- 	/* >8 End of initializing the Environment Abstraction Layer (EAL). */
+ 		RTE_ETH_FOREACH_DEV(port) {
+ 			struct rte_mbuf *bufs[BURST_SIZE];
+ 			const uint16_t nb_rx = rte_eth_rx_burst(port, 0,
+@@ -301,6 +312,10 @@ main(int argc, char *argv[])
  
+ 	if (ret < 0)
+ 		rte_exit(EXIT_FAILURE, "Error with EAL initialization\n");
++
 +	signal(SIGINT, signal_handler);
 +	signal(SIGTERM, signal_handler);
 +
