@@ -2,60 +2,60 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5831606A31A
-	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 21:56:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDBD4606A32D
+	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 21:56:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cP0qcOJM
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=VRRtzYc4
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 5706F40E4D;
-	Mon, 30 Nov 2026 22:52:50 +0100 (CET)
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com
- [209.85.210.171])
- by mails.dpdk.org (Postfix) with ESMTPS id 1A81D40B9B
+	by mails.dpdk.org (Postfix) with ESMTP id 2DB9A40E5A;
+	Mon, 30 Nov 2026 22:52:51 +0100 (CET)
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com
+ [209.85.210.173])
+ by mails.dpdk.org (Postfix) with ESMTPS id AAE9940B99
  for <dev@dpdk.org>; Mon, 30 Nov 2026 22:52:31 +0100 (CET)
-Received: by mail-pf1-f171.google.com with SMTP id
- d2e1a72fcca58-8b68e59ab33so8049284b3a.2
+Received: by mail-pf1-f173.google.com with SMTP id
+ d2e1a72fcca58-8a0880a46e7so6527039b3a.1
  for <dev@dpdk.org>; Mon, 30 Nov 2026 13:52:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796075549;
- x=1796680349; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796075550;
+ x=1796680350; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Ava+aO1T0Uf0vC87Di8UIUEs78giPModfduF4DoRXho=;
- b=cP0qcOJMnCUlEFobPtxF9wSbjSlab29zIcsM7aRexlWqxtwDcijGV3wd6BlHdb5iDN
- c/ZCfUd4/Vxzi3V37Kb/guEUFZlGhuSdnWhLV6BF8a98BtTSCzwfDIwlSxRfb7f0ymuY
- gol7n3/5eKiq1wSEN0zR/yDQgcSqKfDGqMwEgMnIgyZjdHPlpo5RNHzIRykiK9AxXkkM
- BoAE21x36wcjqH/Y/0laVQcQO060e3B6hvRAyZnO2EeHjIpMA0s817j8oDdwyCSBOzzx
- BGaq2V+78IkOI920dJbpANDEsJOFqQb5VG9tgJ9FwfAmjKRqLfeNN3gvEGdR/WUG/e7B
- 7vYg==
+ bh=CFQozCmlfL/UdA5eLKxcH5xuNr/UpIfD+LkaLOI6oeI=;
+ b=VRRtzYc44RbJ/0/SAEcC92QUFloUyUqTfxblcogXiP4AMw2Cnr4kijMuSpJ37qhIG3
+ n3Zuncb5/mHBIs0Bfc/7w4pBESjMidtNxda68cWeBwKncWz90duWL0L793TbPC/VPMg+
+ ANPpO3fo6s+7ztMoy3WZ6qZufLuy9ioU3ao0V1+yL/GkcXXjtCKmagCz+A/g+v3qzlrd
+ VNV8hAZOciT2oPFU+26s7FJ5CfbnkUaphzQ77qJiku3r3IWoj8HlCSNTBxIZ176RDgg4
+ gB+57q5MGxgBXpuO3VslnuvepuVYvSv1Ja+XO9Pfw7CqtVuTZ95fT5gjRrQfuskyjdSx
+ PA4w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796075549; x=1796680349;
+ d=1e100.net; s=20260707; t=1796075550; x=1796680350;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=Ava+aO1T0Uf0vC87Di8UIUEs78giPModfduF4DoRXho=;
- b=OXv/IKTReBRt11o4T7rC/S/m7sGZPO2N1pfyLp1zuf2C9nSYyJsL4ZUQQLvvrgnhCg
- fr2ox+DkWC6E2wzrebcf60mIqvrqX/ZWp/CCMG1VYkIxvPp8/aadVozPMABZ4jPKG6dF
- mL4maTaVkKEH1NhBQtuhyLoxSM8v1zCOpvGH9fX1jRVym8qvIYrYxoAYEqpM6vangX10
- /15/G+/EB1TKDB+v7VVtTzUOycUA5M6sRRIa8Z76SJ5LS5rLShPJTSmZvqLwZOJo0U8E
- q32U676Xwzvw8HscrOWsch+rgmsWXlSpovhxggSL5WeBfmca9vupYsJ7Lfmp+++G+FfL
- SIYA==
-X-Gm-Message-State: APuU4Z8Qr3zP0ZKLQb3SRToP1ONXRgFbBUspZaoYrDVSFZiB36KQz6VJ
- 9utsCLDK2yzhwpYTV6vHeFWQoJndROmn5jlcmd154mBe6x6uKMJa4FuHRddiFCK5cY/ofasFUiv
- /VNWc2go=
-X-Gm-Gg: AZFdTZfyEJ0kMXJmKeBjn0cXJZJeORjgMSeEZgQ7PIfPBBNwt6EPFx23KasQ9zhJ0by
- +8ST5pSArTTAj5N+5qK2OeM1I3jY31WhR1x3CoxergrNn8iSP7llWQZxnu+ReoCsRVwzluco8U9
- z74Zgie8hn4xkZ36g0K0uUmbD2Q8vvnNAPf0EH4LrxxXXQkH3GZ/IIt8CKegA+4yUjBx8jCRima
- fZjlJxrf36SX/jClbAjMENN5/HDnnFuEUpJzE1qXWttj8e0UM3NUsW2t0fOin38PSOm1ekmzohf
- g+WNXevZXX1w19g2LNcZeSP5eKrz+5CT/QG0pv9HZPu5Q7D7er/Yo8njkQuzFDukgXKgmOwm9tJ
- vSrsyqqH5bzryvj/uWsMY/NzS5QHUtWkIBuLhbrWj5JMO3bPfTBdIfr4tAp9Sob7ndiuH7GqKVF
- OiKgRHYqHxpCHqcYeIGPSGRDODVdbpHcgPoHo5bCyyPfstx3n7bfaCSG+huIeEV/tts2wybskH2
- tsDptdEiUENIPEfnmNrInGehONklH8yIqiaUBLStJKlAy/dslcmv4QZxvWbOm7X6GMUPWGu/mM4
- ohzennEhdTRVusj1qHarzA60rILmbCFx8/nXyH8o2ZjkfDnPRUeK1AuV0Cb0YnQZ+EKx
-X-Received: by 2002:a05:6a00:10d3:b0:89f:6989:cb9b with SMTP id
- d2e1a72fcca58-8c87bfa1ebemr32613899b3a.27.1796075549548; 
- Mon, 30 Nov 2026 13:52:29 -0800 (PST)
+ bh=CFQozCmlfL/UdA5eLKxcH5xuNr/UpIfD+LkaLOI6oeI=;
+ b=LPwoLJpx5eGLVXwrhuXXiHjW/RMxvS4HFdrrR3fNU/tkik2UE12MuicuHyQxes6E4O
+ caGaPdX77DGBX2rA8vpD16xOvdCV7GuAH+mosiKBq445SD/4KFSW4SIoPK2hhgTpUpYN
+ E51A0CGvJdyH2Ago23cWT9BY22bNAoxvXbcc/IUM27GAoOMi8HDFnrxhvItmLHDgBUkI
+ 7ZRUOuyj5Uj1Leryfccm+H2yRfoy8l945GmojbhxPwtSahkVs8UVtseiMm8nOYXtBfys
+ Evv+XTX1xCdqaYbQxeTGfiHXP/ElQ3ujb13vvQpHq+I/ITM15XAT6JvtOJYqxtk4/gbk
+ FaCw==
+X-Gm-Message-State: APuU4Z/tjz1Nbpd/dg918odbndveOCnXUs/jf6IKzYH4CVSdyu5bo0Em
+ yK8PfSWzrOcFkNtVqUhFpq6TJRHtTiNWbVRDzR4m0cujh/5jM7bsEnairZZNBMGpNaeheT3rUsv
+ daugmF/U=
+X-Gm-Gg: AZFdTZfZ2MqwLWlblimbMyg2sqb0Qxpp/doIf1bOoQ7x5hLasTFMogza9S7LCb/Nd+Y
+ W+iRrd/J5r2kanZMavQLn26tVGCM7DL8cnaS+Y/4WZYNib1DwAbMTk39IX7WKOpy+uCIOgAnnfG
+ d7CEhviKDP71LxB/6REzJKQjOsDoc6fmn9sIoUiVpzLM+8/ucKyr8Icw6Uuwxt5F50wHo3hiSgQ
+ 3VuLII6N7+cVZTBZk26eLAaCPxa7kdI9yNtPGWC+yS1/udSVFoICNQRkuPbFio9v9NyfKAjaLkf
+ jLPx8aDdWo8FjtyLEM2O37xlLocD8wuv9mF/A2N1rzQSONxYqUOGxpGNr9EJ/L6WZE4SD1ZS66V
+ 9MM7bk7ZEEHdM4aUeodEOdboik/XaHUXoHhdDGAxnfOm22NDX3GevfdOZJ6lGVf2BL1H1lIBdZn
+ 2+YjRs+3LA7gzif40E/VpJG0mOu/a0iezOy2bJhF5ITN/L03NfSUMU2mpT++9ONC9joSmdxh8rp
+ +1iPFfAEgiBPX60JYVgRVoLwsndJnjaKavrBRDkTBMMndm7TCztswV13KI9xepxEcnhQA84BKx4
+ 0yKdFRlfiNwSRrH6ILI3vecnCjjZ8AODe5b9bYg5RelC8YkP4Q0NPKEPzlYCIaHsvdOimw==
+X-Received: by 2002:a05:6a00:2e1e:b0:8b9:227b:c0a with SMTP id
+ d2e1a72fcca58-8c7db1ecac6mr24970243b3a.5.1796075550126; 
+ Mon, 30 Nov 2026 13:52:30 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
  d2e1a72fcca58-8c872e45756sm18561940b3a.27.2026.11.30.13.52.29
@@ -64,9 +64,9 @@ Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH v2 37/38] efd: mark configuration dependent vector selection
-Date: Mon, 30 Nov 2026 13:49:43 -0800
-Message-ID: <20261130215203.886245-38-stephen@networkplumber.org>
+Subject: [PATCH v2 38/38] config: enable unreachable code detection
+Date: Mon, 30 Nov 2026 13:49:44 -0800
+Message-ID: <20261130215203.886245-39-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130215203.886245-1-stephen@networkplumber.org>
 References: <20261129205006.1440292-1-stephen@networkplumber.org>
@@ -90,48 +90,49 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The AVX2 and NEON lookup functions are only selected when
-RTE_EFD_VALUE_NUM_BITS is large enough to make the vectorised
-version worthwhile. That value is a user settable knob documented
-in rte_efd.h as being between 1 and 32, and defaults to 8.
+All the unreachable code reported by clang has been fixed, or
+excluded in the drivers where it is in imported base code, so turn
+the check on for the whole tree.
 
-At the default the NEON comparison is false, so clang on Arm
-reports the assignment as unreachable. The AVX2 comparison is true
-at the default but would report the same on a build with
-RTE_EFD_VALUE_NUM_BITS of 3 or less.
+Use -Wunreachable-code-aggressive, which adds
+-Wunreachable-code-break and -Wunreachable-code-return to the plain
+check. Those two find the dead break after a return and the return
+after a switch where every case returns.
 
-Parenthesizing the constant tells clang the comparison is
-configuration dependent. A preprocessor guard would stop compiling
-the selection in the default build, and the generated code is
-unchanged either way.
+Note that only clang implements these warnings. GCC rejects
+-Wunreachable-code-aggressive and documents -Wunreachable-code as
+doing nothing.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- lib/efd/rte_efd.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ config/meson.build | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/lib/efd/rte_efd.c b/lib/efd/rte_efd.c
-index 9d5969e151..6c89d3dade 100644
---- a/lib/efd/rte_efd.c
-+++ b/lib/efd/rte_efd.c
-@@ -659,7 +659,7 @@ rte_efd_create(const char *name, uint32_t max_num_rules, uint32_t key_len,
- 	 * For less than 4 bits, scalar function performs better
- 	 * than vectorised version
- 	 */
--	if (RTE_EFD_VALUE_NUM_BITS > 3
-+	if (RTE_EFD_VALUE_NUM_BITS > (3)
- 			&& rte_cpu_get_flag_enabled(RTE_CPUFLAG_AVX2)
- 			&& rte_vect_get_max_simd_bitwidth() >= RTE_VECT_SIMD_256)
- 		table->lookup_fn = EFD_LOOKUP_AVX2;
-@@ -670,7 +670,7 @@ rte_efd_create(const char *name, uint32_t max_num_rules, uint32_t key_len,
- 	 * For less than or equal to 16 bits, scalar function performs better
- 	 * than vectorised version
- 	 */
--	if (RTE_EFD_VALUE_NUM_BITS > 16 &&
-+	if (RTE_EFD_VALUE_NUM_BITS > (16) &&
- 	    rte_cpu_get_flag_enabled(RTE_CPUFLAG_NEON) &&
- 			rte_vect_get_max_simd_bitwidth() >= RTE_VECT_SIMD_128)
- 		table->lookup_fn = EFD_LOOKUP_NEON;
+diff --git a/config/meson.build b/config/meson.build
+index 9f501589b7..14c50b501f 100644
+--- a/config/meson.build
++++ b/config/meson.build
+@@ -338,6 +338,7 @@ global_cflags = [
+         '-Wsign-compare',
+         '-Wstrict-prototypes',
+         '-Wundef',
++        '-Wunreachable-code-aggressive',
+         '-Wwrite-strings',
+ 
+         # globally disabled warnings
+@@ -372,8 +373,11 @@ if cc.has_argument('-Wno-shadow')
+     no_shadow_cflag = '-Wno-shadow'
+ endif
+ 
++# test the positive flag, GCC accepts any unknown -Wno-* option
+ no_unreachable_cflag = []
+-if cc.has_argument('-Wunreachable-code')
++if cc.has_argument('-Wunreachable-code-aggressive')
++    no_unreachable_cflag = '-Wno-unreachable-code-aggressive'
++elif cc.has_argument('-Wunreachable-code')
+     no_unreachable_cflag = '-Wno-unreachable-code'
+ endif
+ 
 -- 
 2.53.0
 
