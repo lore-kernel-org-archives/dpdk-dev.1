@@ -2,49 +2,49 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADA2E606A31C
-	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 08:32:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4135606A31C
+	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 08:32:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=Hgnkc/PT
+	dkim=pass (2048-bit key, unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=vBiVWRmS
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 51A6A40430;
-	Mon, 30 Nov 2026 09:32:09 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id 0C0434064F;
+	Mon, 30 Nov 2026 09:32:12 +0100 (CET)
 Received: from CY3PR05CU001.outbound.protection.outlook.com
  (mail-westcentralusazon11013008.outbound.protection.outlook.com
- [40.93.201.8]) by mails.dpdk.org (Postfix) with ESMTPS id B1C7C40659
- for <dev@dpdk.org>; Mon, 30 Nov 2026 09:32:07 +0100 (CET)
+ [40.93.201.8]) by mails.dpdk.org (Postfix) with ESMTPS id 0A31A4065A
+ for <dev@dpdk.org>; Mon, 30 Nov 2026 09:32:08 +0100 (CET)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=TlbaKBsKgl7IoIpy5Qgs8q6UX21MEHFm5JhWchRTMnT9kcT7ThI8fOQG5nnxXnvSdrbd2He4FGzJygAXrsTKA85yNh2BVaNdEeqSStT8/75achpmQANr/3RmubQv7oBYKtH82k8+/+XeBGux9d8tKQCo31wsXiewqx7pifBP+jwpBZR4YDM4ZXu02ks8y9YFHk4acQzUkijaHhs68Ror2T5v1bSWxdwufDrXehKn8c2GFJ3KvTCKPGNqxSuIRO9BWrg7P6LItUjGZ1thMUXhk32UO4/uvfmY1HSBqU+RMM+WWxpvL8FSoNlEz4XRGGRkNO+zXQZx1JI3/AGHo38DTw==
+ b=Qn+JHzyhyHPxujep0IBkXOUFX9QCLXXLLGqMulPdDn1IML39FEei0hGbE7ZIbWUHKEl5FzFaut7lgTwhbR4pS7Vxr0y5XY3JIzF1zgt5MQ2NlYShMgDW+vIQkWdto4vEf+ezZfEVWWXlpopDjEuZbC4r5KQLtdgvdQk7IcZR+sg8f3qCTqZ0W+8KwPFaHPgiA1jO06upszMuxGp+7zBnrdZ+OlLDPwPj8PM27Ke384oiK2hr9HKqPmYD5DpjvieD+tfH/Wp+c8r/BPh9XlG4veVixQwHNZ/rbTySsotadAStd9Z9vLVp3ymmzATQtbXwkrHqxRG7BNxZ2d20xN1qjA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=I/1PA0cwyI2CsbNPzISE7zl+cMTgIoxWZomvjve6rNY=;
- b=sjYLoA6dodtTJlhlKIj188ANUwFb5eXZtyGkvRgUJT20NEBSX1+JyE8aqeivG0gzmMR0imof59+3uDofu8UFYYeQ6rJfFCnX3ViQHW1+mm7g+XBycjoCr1yZFPkVGrNwxTmRc0C4Tg1pjyEIVOkY6QS+MykD7h5u1soQ680Pn8YrU1glHg+pfGMZQLCY4XIDLYxy6bNY8ozYztt0nht1aPVMxUBjLbXT38tMXW+F+Wej3uFY3AM5K1xXiviWkYI+rHdfIcBrRmhCPUrVVC2wEpGVtDFIo9MFYQ2gFwyfL36Hwk5uk4rWDJlJfpG02fIZQQzlqii4sVFgLodiy3eT6w==
+ bh=Zp6EkYa/6kAs6AFLx90Yn+D0j5skxS64yYeTXVcQI8Q=;
+ b=XQyC5tme8DH4tj0lO8lHcCiQ/8MNM19HvYiavR22NAN3erC/rGzQhthnw1DaqUf3SjdZtaYmnC405sJHXcMBictudKZDUebI3qDQsMSG+j3Ie6crFts/cGiU8jwSwf6gkpagpDXytRxHk1HzP09DuyyQULuKXD56R9dxv62eXVOuC4Jg5ruiIaOap7FMBIdkVtfYaSV8BLJ3DV7J++6SWpvcJmBuxppwmOVtMoW2YFddNj5vJwdMGxSe5ZiJgZye6Bz1Mob5voH/i9xuX5mraspXNL5VY9H9ui/NBvT6n8z3P+TQ5oNXBoaK5qqe90KrL/c5aXk/Hc0+t/rx/QV4tg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=altera.com; dmarc=pass action=none header.from=altera.com;
  dkim=pass header.d=altera.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=altera.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=I/1PA0cwyI2CsbNPzISE7zl+cMTgIoxWZomvjve6rNY=;
- b=Hgnkc/PTzcMycNAvcpkqpnNm8KyZkaszlS7m+Khl0YypAQpP9u+r2nhFxNu+GLysnTrh9KrgUikSKGeWkvCpZtYK2TOzi0e07nMwaD3kOEZl0UxqAXu2KwmRrpnSzSmgiA65+ZXabOb2xUgA1cPuTZWMlQno8gx0WpIQuZk6LU47MyDO+B9zDMr1WI4+RHTVwyzV5HHdP2f74BgWvlMThxPca2zrzCyiM4veNAKo7Adso6uqjFhYyX+zZ7TOoE3EChmQLQ2nwZ6Hcl/9x/pkE2ew6oDzQTRMQ2/80L9ETGUZ1SfdhJzeMk1S+pZwcXnerAIK0UxJoZ4Jmbm5htljdg==
+ bh=Zp6EkYa/6kAs6AFLx90Yn+D0j5skxS64yYeTXVcQI8Q=;
+ b=vBiVWRmS6c4J+h8tpJXCfrbQcl0E74QPJSHAOge7i1XUVNNw8Ts7R/hiDb1aaY1H5GdXDJ4vV5T3MMXt6i7LWtGVcsyVxGDTHPUYCxn78he59iauQI8jJ0qotBi6cLUbxTzUqeEgBb0ibcW5OH7MlaKH4qJHcyka1V5RFXjTDU5kpGW1RfpyN5rVLFrGqV3+LFhaZOYYfj8NehEx8RDoZ1rqsqj684jk1mo2VuqpBDrDKpgatUUTo05fsXDqG146jYZygElpq5F4cb1U673PL2HTy18kkkm/f/pqwl2PJpp6uEn9JuhYFBFepw9iMtrtjDHXrc+1y5kfN14E1fMUyg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=altera.com;
 Received: from DS4PR03MB8131.namprd03.prod.outlook.com (2603:10b6:8:280::9) by
  CO1PR03MB7940.namprd03.prod.outlook.com (2603:10b6:303:26e::17) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 08:32:02 +0000
+ 2026 08:32:05 +0000
 Received: from DS4PR03MB8131.namprd03.prod.outlook.com
  ([fe80::5759:ab24:f49c:ac71]) by DS4PR03MB8131.namprd03.prod.outlook.com
  ([fe80::5759:ab24:f49c:ac71%7]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 08:32:02 +0000
+ 08:32:04 +0000
 From: Cheryl Bansal <cheryl.bansal@altera.com>
 To: dev@dpdk.org
 Cc: Cheryl Bansal <cheryl.bansal@altera.com>
-Subject: [PATCH 02/12] mempool/bucket: fix minsize build
-Date: Mon, 30 Nov 2026 14:01:33 +0530
-Message-Id: <20261130083143.1629652-3-cheryl.bansal@altera.com>
+Subject: [PATCH 03/12] dma/skeleton: fix minsize build
+Date: Mon, 30 Nov 2026 14:01:34 +0530
+Message-Id: <20261130083143.1629652-4-cheryl.bansal@altera.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261130083143.1629652-1-cheryl.bansal@altera.com>
 References: <20261130083143.1629652-1-cheryl.bansal@altera.com>
@@ -57,57 +57,57 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: DS4PR03MB8131:EE_|CO1PR03MB7940:EE_
-X-MS-Office365-Filtering-Correlation-Id: c29b57d9-1878-4f48-c00d-08df4ebc6829
+X-MS-Office365-Filtering-Correlation-Id: cfe9df75-80df-4338-22e9-08df4ebc69c5
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|376014|55112099003|10067099003|56012099006|261026121527099003|261102123227099003|261021123027099003|261021121427099003|261009223027099003|18002099003|22082099003|11063799006;
-X-Microsoft-Antispam-Message-Info: UFeq+YIsXuzbTIecTYxDBcuMESEFo8VpzFnTVHQrC+9VWQ1BN06R6X6ETiHHdF3WXaPJwsKnZEAxEfFbOQSXuuZLukzgDh1iv3gvv16ltDsWDa+GO4H6Xi5ULP9IRsvdgVas+w3jbcc8uoYU4+BsfbyivBDvEpdfmmZuqqTJyPJZRQbg19oxgJC21NaNHmMpu4pzQZNUt4XLdpniRsfMLOU/WvyUqVgY+9O8hc3jpY7UGKQpd0N0uXiLeCmMtRPKWv0nKShpskgrbroAMneN3rqCP6iUSw7JFhbCmbA18D4P48REu8AZWBd3PtUazlAR4/7xoJMHZL8+guxqLUFkvm3iW0Ic8j5mG8veW9yRdsizHwVnOrDhwyAxSKw8+gaZ3CtsTHzuKeLRdo2aU2t3LE5HWSOxp3C0NKe5N6T30jD9IxrimVfIn+XmbFfB4z/Hr1X7CX/rx6KH6KjKpECFMHpiBZh/SNgg7vqQBjdW9MWyHh5UOazYfiHE0/GPFYi2SDf6Mj+5tgUvg11VqBfd6Nm2ZzWjXFgctTC3o2kVcH7y3mfFTUneV4X2UKtonBcfu4H936+kc0IIgDYHH2BTESrAEoxjsRnID/APHybwnooBeSUpIoeDDKgevCC0fB7bFA3hwx1JJK2c6Qi2uKGkrycXXZ1BLkPXuUH/BvvdBh8=
+ ARA:13230040|366016|23010399003|1800799024|376014|55112099003|10067099003|56012099006|261028144727099003|261102123227099003|261026140227099003|261021123027099003|261021121427099003|261022075727099003|261022105027099003|261009223027099003|18002099003|22082099003|11063799006;
+X-Microsoft-Antispam-Message-Info: asvRFuYrUZ72I4mhLkwDrZEy5IN65av8ETH6Lysvn+AvvmVlYo6wa0Aqce8ZolfSSWMQRueiq+onTK5d/tpJkUxIBtRy2zB/PSHlhykBPDcOeXB/Cie5+WIGiXEXwlIf+TpDnxDlLMb/2fLg+0TmB8iJkFs+/ADn2xHV0lDt8XuQrF0Z/jIw65dQNCOFfI1HP260JaShnJccUKZdNptC4p0USxbVAH0/ctjoC+mrsJ4K67gCVgh83sQ5iQzv5UWtVI5AIfu8kWYzm8klQa9K5fTSAEmHVqiwH7Y+mbfGFXv6pfXY849FSniNSssFEI/lAh0K/eghV6g3EsSOHwfXgoIad+T0qvCGvxSVKOdExh45XKTXlEQ0K0xZVT31LlEt77YtTfBn/FlkR3eGeRYk2gpk89yaFRVaNAcDaRJdaTHWE/KRotkhNZgxl2fVUxoYa841Y3UZJU4u6+pVXtB1lO5+2kiMbgRcHBQOh+opGbrsgbKWzit7HcLIVUW7pXXWddPjqs8IF24Yj6Y79qMrzHPT/JvdMjvZ5EPaCCcga4PWxkFbYVxeZR9xj8/SSS3fkIifqVuoP7tDn3ZHhtRqU8hMiTbMp/k8oo4p6elizJTYnIpw/oL9290hft8S0JFitwES4LozRtnYLRfhKeiyUGKxFgZPpSUfFAbrdLIZUfM=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:DS4PR03MB8131.namprd03.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(55112099003)(10067099003)(56012099006)(261026121527099003)(261102123227099003)(261021123027099003)(261021121427099003)(261009223027099003)(18002099003)(22082099003)(11063799006);
+ SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(55112099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022075727099003)(261022105027099003)(261009223027099003)(18002099003)(22082099003)(11063799006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?eEKqWqOaBrTszSq3lmPJ6wzApeIHx/gFdHqpFmQlYTJT7GzE361h4wqi0Zha?=
- =?us-ascii?Q?L1sGeqtwZ8r23ka6hG+38+kkRsVwASmoU9jnD6vQUh+Ga5AUOjY5C4bgvOTB?=
- =?us-ascii?Q?YdIAULplTb/n7KttB9Br213XyY4o2Ek2IkHg49UDJJ/2oiNsTINf46FgVqS/?=
- =?us-ascii?Q?+kLD89Q1SJX/A5U4U7e/VvDPNXs0Y8l9yz/OuqZlaiwLkSsoU9RLS4JO+cY3?=
- =?us-ascii?Q?rQuWCVe2Jx9SlJPXv2yEOXNUtVKkFtvWt4qhDGojDpEzJETfVbi2eA+UZRK7?=
- =?us-ascii?Q?cu+DrxrFQMMJWdg/0G8ZcbYRCTnJH8RzKbVdkyL8OCdN2xSo/DJd5A2dc3EP?=
- =?us-ascii?Q?0ITF5q/BnEbr34eoALwWqxVgcxRBayzUxiFhnNHLMJkAKR+mwVu+lyKyUCRo?=
- =?us-ascii?Q?B3qtAG2m+bP8eM1Z4wxLouBuu9IJduC265dFZcoI8JnHTQ145b+KVdb4OsmW?=
- =?us-ascii?Q?lMv5Pxbm0Q9ZedN/lm1+GHFWH+0flhGh8z7flFENGOZEg9MMfiweZm90+5+w?=
- =?us-ascii?Q?TVF5cvWKbjYUQSbjfE9dYr8rkE2iB/gpKndCyQ+OCO9DFPXcs2p0Ol4jmZgq?=
- =?us-ascii?Q?cGTARrUBE9+q5rulHy0SaXmTcYFWCvopBREj1eYbg444ATAdFrVB4wwQ9pQC?=
- =?us-ascii?Q?Gu9raw7nFVP9o2IsDV29/rUQlF7MM4S0waTMa0D5lt+9D/RQ3gl/9HIq/GQX?=
- =?us-ascii?Q?Q3E9Ypeppwy7Z6EmeH4zi6UfhEaCIwJl2+UPeOCrxIzUGs4gbkx2us0icnIW?=
- =?us-ascii?Q?7/DeWhySXilZrTEQ8vzXSeZWueYOgihkf1Bkvlasz02QrhythG+d7RD9pURQ?=
- =?us-ascii?Q?JZtNbFV4XFmgz6Nr+MIhfVB/0FQDPsP1/jwFD0ohdPR3DChCXpBsWkxf+mgI?=
- =?us-ascii?Q?AgAk9s6noHYx9qkMuJXEBM1XuH/Amr8jmHz9KwnlXdhU0c0IIIs4MeZ4hQAL?=
- =?us-ascii?Q?ByX/SG0yYramd/AY7FnXChD7U7a9/onE7v1aoDHh4PeFuIUhVePkXPK/2ToW?=
- =?us-ascii?Q?bdVf+4iMBypjndwzq3u0edvJ0navzx8gSKfx+ZXWOWwMyS1Dd+w6T999r48q?=
- =?us-ascii?Q?x2jxnNiAgy3wQHOcf1rO6CpHhQAztw39q2Wm+A7umFYy2CwvUfo+opyfZXbs?=
- =?us-ascii?Q?41RBzE1q+hZ7Y87IHGc7+JlvKsXQPX+Rk6W85x1lSMhkK9ogEUZeEjqcRswg?=
- =?us-ascii?Q?i/gE0oPZkOOL/TI4bkMDNwK+OwU8zJlrw28jqtWtZDVfnfdDWBjF62lyH9ei?=
- =?us-ascii?Q?ZUzUCBuZSt1hE7baHcT9JR7Lq9mB1bsYiJoBcxwgwmXsiJ/k1o40BfJAAMKx?=
- =?us-ascii?Q?7WOZfDeSTs2d/Bhu65c7D3ecl/QmDvMeKYoQIaANRvPSAj0jfh8ShEvNP969?=
- =?us-ascii?Q?Zx7hTIgzRUMK3+wLO6064XlasdjRdq5FeOTiudvIoN3zuLYZrh2l7EeV+gra?=
- =?us-ascii?Q?KE1j6GvXUodGyoACf28cXuAC1tSdnnCNdzkdajXOfxItBNCNsou0Bjgh2rAl?=
- =?us-ascii?Q?TY5A9Dd7CVFWnZHytTqLHjbuJHfehifrO7yCpahPNG9MXvcm23x/BJDBSJHE?=
- =?us-ascii?Q?RnEesSj9R98Z2/7bvzQeD2tT9o+MwoFdHfRRPUB2aZ3TXn0Mws9SeH6fJs3T?=
- =?us-ascii?Q?f/VYKumj/cWgTHgewAKvm/msXAyBQVlKsxPIwtNEZVVoP0NgnJdwryqXU9Nt?=
- =?us-ascii?Q?HjNZ37j8qx0BFI7vKnTai/ClxilK6ZGuPpvvflCLdHnahgQAsKrL78q9HmDS?=
- =?us-ascii?Q?we0gPPj9Sg=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?W4izPcfwPpQfMxDO7ZhNfz1ECYE4UDMoczLq+Sf2VEnYLUA8v739cUnxkBzB?=
+ =?us-ascii?Q?rDoLH3r1ste8smS0kETJ/9bxMsTh7YdMAzieVCc18fzIQXI9Ms0d0iVgIFVd?=
+ =?us-ascii?Q?uIKt2aj488bazLonrn8lBrqgm93h1DUDtlE/iknz8tLKhX/GAgCxmLCAfBpz?=
+ =?us-ascii?Q?YV98V2D+VtNj9wzfpPX5SYe3svtr6oh9sICaFtSWUGGgtsjMh5ddiZkpM63S?=
+ =?us-ascii?Q?y1/YRBVRGrT4k60in2ajYNkz6jq54f0jcrerW2iMMJMzP9HIBX4YNTDBO+tL?=
+ =?us-ascii?Q?sfMZssr4bIogrxcIQNKOJtAi85Q1ok0qMY4HdZhjdqZf0tTADoKmgsPkvQyI?=
+ =?us-ascii?Q?1XV9gW/VdqpB3kCYa4+U14HozhPRs/YETYPo1GHpS8O0+qQsmpVSmvVLsa1N?=
+ =?us-ascii?Q?jxn53j8VR1XZp9gYqEX0eEZrRIy6Sl+4SlON62xKKLFnHFUtr1Rzf7XUGQpU?=
+ =?us-ascii?Q?J8gv2Gt1yEdm40kADDh9fKAU4jCJhe3Q/VFKjYTFvOFhhwC9tUbdEgFi9X4c?=
+ =?us-ascii?Q?V6lM2h+lQdTW19kI5LOcgqhlE6cv3Dt9FWqtu/K2rgEtcptDr+MtpmWhREQz?=
+ =?us-ascii?Q?R8gy+dJhl8E4FgGG0xtFknH8cQoobNIEoboqdIzL55GRQliFREWg6jYKAmW6?=
+ =?us-ascii?Q?V8XsLbgh8WjgoLxX/YtGomoMfbt8NNs+VMcGWEcWf3ku7Vsz7z35cDAq1sdB?=
+ =?us-ascii?Q?/KySoLNQLiPXJkl108aBgHB6gYM3PJAc+Y4mpVbYXwHbjqG+MM69WyR8kwq5?=
+ =?us-ascii?Q?G+Y3zMfxx1sFGLL6WGDzbiEA1CaEwilHeKkKpRFAAQbC0yt0hjHmHTWOxeGh?=
+ =?us-ascii?Q?hpg87/+3xc1U0Ja8iZrhAveZfbMgDN5uhhONOA0kjAdSSYvJwQSI5Hb/EBbn?=
+ =?us-ascii?Q?OMjypom7vu2YPYvvAikuUtLXOLqPU4PJZeAdz9BCpTddbQz/UpigXUB9ONMW?=
+ =?us-ascii?Q?7pP38PeTye/9ekMZFYNAVzO9NnCQTQZcTZXBAUNfNS//LuaQrNbvAx14VzZ2?=
+ =?us-ascii?Q?kKL/nIPJBqIfE9K0MDpheyYHNTTc2jNBQrqS8n0xDzDUETjAqdTme2iCldrh?=
+ =?us-ascii?Q?2DCk7tTKj/QjS+7ELu4SYpJQT1DHWMILUIKtKSuMbW8lYTE9srxOCyKZ/lWR?=
+ =?us-ascii?Q?7n06AhMEItjFmjoyvHCUmZMMDY7vdHk3VsfSQSu8T9FE5DYXtCSLUu1C3Vxu?=
+ =?us-ascii?Q?QXN+FWvXRBJYYxaMHqG8oS4jSECGiJFuJvqZWUjtK3diMa2UyyDNnym2Nbif?=
+ =?us-ascii?Q?JAqm1kc92179+e6R63uBBnPShF8CvCHMhivaavUFDpVfCLeOEyt5+qtZz5u6?=
+ =?us-ascii?Q?GnJZW75WS2Ynab9xDB18Eozz5miJencn71xLloASvs1/FyWOhJe0QqEAZ/2B?=
+ =?us-ascii?Q?zcFVixNpSnA9kHhz2N4R39hTMcuVDmKenYLlEn3pnH72vRPMYANIS21YtLux?=
+ =?us-ascii?Q?G5hbxQOiqzRxWelTWJ+pSbrXOkXUXAOYJlsJxD+6LDerT3e0px4/7+7Y1HbZ?=
+ =?us-ascii?Q?n/l2OkikG+uJERaM2uVKQReJ4hd6EWlLwskEkZ3vbWB/yNjlo5IW5hFca5di?=
+ =?us-ascii?Q?ChLe+hMUel31flRdq3kXixdd1ebhORC7+zq+/zbJXDrcvOUxqsfK06Xp/v34?=
+ =?us-ascii?Q?jg8ZWv1DLzh142A0lPgeZkFnFGwhSst2PgYy394py1ey+Uyd/OZPwW/VVK9J?=
+ =?us-ascii?Q?43lG5CfP6r1iej7sJFOCGAKhGuDpgg6vZlkXgn8ThBfDEpi8ossqo6/6oZvc?=
+ =?us-ascii?Q?6Ld2e+bumQ=3D=3D?=
 X-OriginatorOrg: altera.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c29b57d9-1878-4f48-c00d-08df4ebc6829
+X-MS-Exchange-CrossTenant-Network-Message-Id: cfe9df75-80df-4338-22e9-08df4ebc69c5
 X-MS-Exchange-CrossTenant-AuthSource: DS4PR03MB8131.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 08:32:02.0437 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 08:32:04.9540 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: fbd72e03-d4a5-4110-adce-614d51f2077a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: d8X0Ru+Z0ckG6TTHZb9YG9aM4fTt3kFb4dqA4n/l1OSuF7QABpnhjcagjcJNSADjumlLvvdtf1RNeh0aoMa3wo4oI/Ux/7XrOEzAT42WJEM=
+X-MS-Exchange-CrossTenant-UserPrincipalName: epdWSraBacG28ST5mwBg+GMnbU9oSXk5zNK6knhw47CK+iaHhZJ/xv5Z/01nntK1XptQo7LYyjG+EgyiRx9FbgTOYa8i04Xv1VSIs748Boc=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: CO1PR03MB7940
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
@@ -127,45 +127,54 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 This error is seen in build of type "minsize":
 
-drivers/mempool/bucket/rte_mempool_bucket.c:271:30: error:
-'orphan' may be used uninitialized [-Werror=maybe-uninitialized]
-drivers/mempool/bucket/rte_mempool_bucket.c:171:21: error:
-'hdr' may be used uninitialized [-Werror=maybe-uninitialized]
+drivers/dma/skeleton/skeleton_dmadev.c:439:24: error:
+'desc' may be used uninitialized [-Werror=maybe-uninitialized]
 
-It looks to be a compiler issue because the values are only used
-when the ring dequeue succeeded.
+It looks to be a compiler issue because we return -ENOSPC
+if rte_ring_dequeue() fails, before using the descriptor.
 
 The variables are initialized to allow compiling with "minsize" option.
 
-Fixes: 4ed00862c81d ("mempool/bucket: implement bucket mempool manager")
+Fixes: 05d5fc66a269 ("dma/skeleton: introduce skeleton driver")
+Fixes: e1d7b79a246c ("dma/skeleton: support scatter-gather copy")
+Fixes: 0335480f5bac ("dma/skeleton: support fill operation")
 
 Signed-off-by: Cheryl Bansal <cheryl.bansal@altera.com>
 ---
- drivers/mempool/bucket/rte_mempool_bucket.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/dma/skeleton/skeleton_dmadev.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/mempool/bucket/rte_mempool_bucket.c b/drivers/mempool/bucket/rte_mempool_bucket.c
-index 6fee10176b..e93a9cefb5 100644
---- a/drivers/mempool/bucket/rte_mempool_bucket.c
-+++ b/drivers/mempool/bucket/rte_mempool_bucket.c
-@@ -235,7 +235,7 @@ bucket_dequeue_buckets(struct bucket_data *bd, void **obj_table,
- 						  bd->obj_per_bucket);
- 	}
- 	while (n_buckets-- > 0) {
--		struct bucket_header *hdr;
-+		struct bucket_header *hdr = NULL;
+diff --git a/drivers/dma/skeleton/skeleton_dmadev.c b/drivers/dma/skeleton/skeleton_dmadev.c
+index e287802eb9..b5c7155fc7 100644
+--- a/drivers/dma/skeleton/skeleton_dmadev.c
++++ b/drivers/dma/skeleton/skeleton_dmadev.c
+@@ -423,7 +423,7 @@ skeldma_copy(void *dev_private, uint16_t vchan,
+ 	     uint32_t length, uint64_t flags)
+ {
+ 	struct skeldma_hw *hw = dev_private;
+-	struct skeldma_desc *desc;
++	struct skeldma_desc *desc = NULL;
+ 	int ret;
  
- 		if (unlikely(rte_ring_dequeue(bd->shared_bucket_ring,
- 					      (void **)&hdr) != 0)) {
-@@ -265,7 +265,7 @@ bucket_adopt_orphans(struct bucket_data *bd)
- 		bd->adoption_buffer_rings[rte_lcore_id()];
+ 	RTE_SET_USED(vchan);
+@@ -454,7 +454,7 @@ skeldma_copy_sg(void *dev_private, uint16_t vchan,
+ 		uint64_t flags)
+ {
+ 	struct skeldma_hw *hw = dev_private;
+-	struct skeldma_desc *desc;
++	struct skeldma_desc *desc = NULL;
+ 	int ret;
  
- 	if (unlikely(!rte_ring_empty(adopt_ring))) {
--		void *orphan;
-+		void *orphan = NULL;
+ 	RTE_SET_USED(vchan);
+@@ -483,7 +483,7 @@ skeldma_fill(void *dev_private, uint16_t vchan,
+ 	     uint32_t length, uint64_t flags)
+ {
+ 	struct skeldma_hw *hw = dev_private;
+-	struct skeldma_desc *desc;
++	struct skeldma_desc *desc = NULL;
+ 	int ret;
  
- 		while (rte_ring_sc_dequeue(adopt_ring, &orphan) == 0) {
- 			rc = bucket_enqueue_single(bd, orphan);
+ 	RTE_SET_USED(vchan);
 -- 
 2.43.0
 
