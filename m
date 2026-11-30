@@ -2,73 +2,75 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12847606A31C
-	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 00:31:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18478606A31C
+	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 00:31:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=pr6fdBWC
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=HHeiyO3t
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id EF17240E38;
-	Mon, 30 Nov 2026 01:28:35 +0100 (CET)
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com
- [209.85.216.51])
- by mails.dpdk.org (Postfix) with ESMTPS id C043340DF6
- for <dev@dpdk.org>; Mon, 30 Nov 2026 01:28:26 +0100 (CET)
-Received: by mail-pj1-f51.google.com with SMTP id
- 98e67ed59e1d1-3b4021b572dso6029859a91.2
- for <dev@dpdk.org>; Sun, 29 Nov 2026 16:28:26 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id D2DDE40E3E;
+	Mon, 30 Nov 2026 01:28:36 +0100 (CET)
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com
+ [209.85.215.170])
+ by mails.dpdk.org (Postfix) with ESMTPS id A93E5406FF
+ for <dev@dpdk.org>; Mon, 30 Nov 2026 01:28:27 +0100 (CET)
+Received: by mail-pg1-f170.google.com with SMTP id
+ 41be03b00d2f7-cded697ba49so873305a12.1
+ for <dev@dpdk.org>; Sun, 29 Nov 2026 16:28:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1795998505;
- x=1796603305; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1795998506;
+ x=1796603306; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=ojdBj/kXD0wr3CQuoeXURdNiuFXtAxOi2N2EsSJaoBY=;
- b=pr6fdBWCRn2BNuyFfFt8b0HwRpeRv5n6fygLkOH3U6YUeIyooafTSbPRu9yCbrChTU
- LK75HJJSMDIOBdct1P2GbeIlRcp0Pi4l4i132NOvfduxhKrv31z58JJJGWKQNrUZ5b17
- 0GTYcvP7ANuyozw6q1/zHSJyQU/mbBeap02ViG70U1Fts+5PcT05AeJ10yS+1VAqvvxy
- 2CYOmrlkbtrt7SwoCKbN9qpm+TKksivpo9uSZp+FJ9DVYLNDMvJAabUL+vu1X0+sv7qF
- u8TE3bTZoCwiDvd7iWjFmpvyXRjtaV+3+zu2JNhI7R/BRTWTj2wFLsuYropQS+CGj0Fg
- nJ3Q==
+ bh=7gGl8ywqDREl6qdDgTRj1YQnwDsXjpgLmdalYs7JyfI=;
+ b=HHeiyO3tHawQZwi6eC0hk46GRUF+brna1U4clCkLAkA44sZaO/ckwyBHWna7rn9XOo
+ NwihYjxg4HqFOCoK3ddEDp5oYxyd+nDD9DC/rdUH+dhd8YigqnXEyaM/7JlJERt0nGMc
+ jqe2Hu9YCE4kk3ziVNAWiQvtFzttCagHywPDBrLrJ8+GNMaaLpOKQWPXcVBGuyxcP1+S
+ iDU7D3q1njKv1qv4HyXUhFhavUNNLmYjZHeO7shPxwpTE6nqvZ3JliYU2mX7ypJW4GRo
+ b5TDlNC8+QOSgusRE1nKDViQRSY5u0uNndSB0P1TjoK1JaPvawEneLE5TqrG08izoWAc
+ TNIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795998505; x=1796603305;
+ d=1e100.net; s=20260707; t=1795998506; x=1796603306;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=ojdBj/kXD0wr3CQuoeXURdNiuFXtAxOi2N2EsSJaoBY=;
- b=OnnCJnWubA9/pKpJ6gqS688/dRJw6mTnaaltJX2YFLIRL3gjBKdRN+8o9PwB9JCcEp
- HhdI9LnkeW+JACQAQz2Z3NIo7tj8+nlNjOK+WTcWVU2eL7OSrz7UZw+Tyqg84OR/UrSJ
- rGnxWSSfBM4c/JVPFzAJbRAWX2DZg8o5hDIDsQo8Et1+tM92Ap/JayxEJN3tX3EBbqMU
- uoDDlvaokNNht4Y7OXYWA3uhfCDLsTWAY8NOkQ4E3Kk1eQXX90Kt+1g4chFHw5b5fAvQ
- sU01WYFwr1rhYS9cHpveNYepOsQbFGTTLoOg+BipGHKZn5Wu1bYTIC8LV5khkLnOJ6kx
- YrJg==
-X-Gm-Message-State: APuU4Z+zCdWRCYmIrPEYUKw24A+9kNXPfvdcV4i9xWRzc8Gbh19CEmrG
- hkm81j/EJ7FYgTsd8+1SDp8HQiWX7qDJt9Essr9doy54iLrkcXdhGbQuGXFxiD/1BiVyx1S1rSq
- vTKIvSFg=
-X-Gm-Gg: AZFdTZeQEMNZOxAlgXvG/xe65amNMDfULXQlNmK8H5J2uEMVAr2ffXf9qiLOYelRUIj
- NyIdLNuM1o7CZ2i9bdEobfOO5lUOoaW+PfyD2kk7NVNx8oko0A3zrZLCWBYJhslRageyEP6cJcM
- 3IkiCqMGLJPrAfHd/WBwnTh6/CjtXjgV/n7PfDbI8JtM4TYyBqzZXkixYUk4xP5zN97TmFztHhb
- Ds1hgP8nEFGQK82yW623mFtYRga7ynqk+dtnKtv2B9Tyr2X8/yzuPLjCu3A6M5C/i6VXLYpFkwd
- J5D5aCjtCdPdHSBdn5yoL4e+856kjiQRA19XW8TkidX/c0VFPSdosuCBzNrWXnooGTaSjxYvWAw
- P5vShGBSMnrcZMJTTpJxxZsJZjZ08i9wOUxDBB6EphkjfYqTz/ax7XAjMhSJKxR+Ltj6pBgAryl
- Th8McKBpVbrtA7J4LSog6/6KpOjXwWQnRnUDZlCbqOlR0NxvYeCX1rTRYKivZ9KTaPsfiRyfQaw
- VG9n0MFWI/eenfy4lt8VsbeWJbhI2rDHKuarJsMWSHKtGHoudoKuxVTNNYzHhEBucuU4dgv0jhz
- +FVYEqi6PpcvpzEw+6oo1p1h3LcSO4A8eGjegTwcKFCapaLJVnyPWqcqlxjDrlddXgJB
-X-Received: by 2002:a17:90b:39a7:b0:3ab:a3ee:33ad with SMTP id
- 98e67ed59e1d1-3b41c8d95f0mr32417124a91.22.1795998505250; 
- Sun, 29 Nov 2026 16:28:25 -0800 (PST)
+ bh=7gGl8ywqDREl6qdDgTRj1YQnwDsXjpgLmdalYs7JyfI=;
+ b=QSf+VBQoIy3B77AP4YBiYDtMLV76ZOD1Dxl9OkZNVKe4nab5bZF+mpsGNtQwiYRBD0
+ e+GoBaRSUOflQPiBlskwnTmedHIfheky8kugbU/nAcyHp+dQ3zQILnB5Q5Ff/gzgq4cz
+ LSmfTSZWeAUxFZAc0t3/K/xPYkXLqZ+en7PN6cqH9Yl0ZxxkJrubZlobq8V8N2ko2suz
+ zxegvIful+uHutc9wtLcBo5woEYuJhs0smGpNT4xgRo65stG/Ip/2GOpKnb41KKb4cCK
+ UIqS/ckRGxpBo99cIkeln5ymT6lup4onuLqSKvrYDf1rGt+A2ahflNFaNNfeRqGb9YbX
+ FowA==
+X-Gm-Message-State: APuU4Z/41FWo5IVDP2Zy43ZQO+szdZBm+a2v0Y613Lnn3wB0bisQpmfw
+ +mzf14soO1uWl5Erp3WQB+5hbOY3HszaBnRplocCIifK3A0KgeS8iEt6kXpQ1xm2Bj5/8kMeCmQ
+ lDpt5D2s=
+X-Gm-Gg: AZFdTZfT3zrKWHNv63ahyPCMEb6lM3dHJNFtht9ZBjIxRd3Du52xgovXToOgt/RTx73
+ iwkTP1qHK+F3ZwGYACQn+XnBLIG/hqRl7Kv5c8pcPaII5Wx3sjr1qJHsDtIXDg072unsHVqEGXL
+ qlmrGJ4RPqcgjRqYywL/HwWCZnCt7plG1G4xfSKjKgTBv58j2dYrqpkULrv2T26UQZVSdNDuKj0
+ nFVBVbGhl2XrQAzczq2x55mLi8KQ9r0Hnv60NGm933PLkVRk0/mR3jCdGjGfRfXBVZZjGYD6HFN
+ r3S9o2okb+rgQ7vYeoWcO0RNtZLFvMn5cRXwW/UCwY8Pw4Cjk14J8+c5gBHJSV33Eci+BOcnxQ/
+ jlEGxoC0RubKk/P0pzD52ubH/fru7v4VA8TvFxGycGWHbXHpw9OpPtL2m6K2vipWTE8gIF4w8Zu
+ j6Ezbtelb12zbZg2YbG8pfNOaYP/NgjPk6+RDXUSQvnAXG9OvOlKCAJlORVkiJj1+0KoNHQ2VBI
+ alSPiDHeI8ikEeiW2DaFqJn+wK6Kyq+oKX5Wba5Dc/Zr0xALH8CiWiSdfYMmasZrJ7LTvl9nVWQ
+ +c4Kw8BwgAD0XY92CvoRXZEcz3DHVRLg0594qwSycbLwSq/DLpMGkHTxmBFYYOZhaHRF
+X-Received: by 2002:a17:90b:4a48:b0:3b3:c675:d923 with SMTP id
+ 98e67ed59e1d1-3b41c908109mr29103840a91.28.1795998506125; 
+ Sun, 29 Nov 2026 16:28:26 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b44b21e19fsm19455840a91.0.2026.11.29.16.28.24
+ 98e67ed59e1d1-3b44b21e19fsm19455840a91.0.2026.11.29.16.28.25
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 29 Nov 2026 16:28:24 -0800 (PST)
+ Sun, 29 Nov 2026 16:28:25 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Christian Koue Muf <ckm@napatech.com>,
- Serhii Iliushyk <sil-plv@napatech.com>
-Subject: [PATCH 30/37] net/ntnic: disable unreachable code check
-Date: Sun, 29 Nov 2026 16:27:15 -0800
-Message-ID: <20261130002752.2342213-31-stephen@networkplumber.org>
+ Abhinandan Gujjar <abhinandan.gujjar@intel.com>,
+ Jerin Jacob <jerinj@marvell.com>,
+ Maxime Coquelin <maxime.coquelin@redhat.com>,
+ Chenbo Xia <chenbox@nvidia.com>
+Subject: [PATCH 31/37] lib: mark never returning thread functions
+Date: Sun, 29 Nov 2026 16:27:16 -0800
+Message-ID: <20261130002752.2342213-32-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130002752.2342213-1-stephen@networkplumber.org>
 References: <20261130002752.2342213-1-stephen@networkplumber.org>
@@ -91,27 +93,65 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-There is unreachable code in the nthw/ files imported from the
-vendor. Those are listed in sources rather than base_sources, so
-they are not built separately and the exemption has to apply to
-the whole driver.
+rxa_intr_thread() and vhost_user_client_reconnect() loop forever,
+so the return after the loop can never be reached and clang
+reports it with -Wunreachable-code-aggressive.
+
+Removing the return is not enough: GCC does not notice that the
+loop never exits and warns that a non void function has no return
+statement. Mark both functions __rte_noreturn instead, which is
+what they are, and drop the dead return.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/ntnic/meson.build | 3 +++
- 1 file changed, 3 insertions(+)
+ lib/eventdev/rte_event_eth_rx_adapter.c | 4 +---
+ lib/vhost/socket.c                      | 4 +---
+ 2 files changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/net/ntnic/meson.build b/drivers/net/ntnic/meson.build
-index 60688c8aaf..3bed975b73 100644
---- a/drivers/net/ntnic/meson.build
-+++ b/drivers/net/ntnic/meson.build
-@@ -131,3 +131,6 @@ sources = files(
+diff --git a/lib/eventdev/rte_event_eth_rx_adapter.c b/lib/eventdev/rte_event_eth_rx_adapter.c
+index 26c0a26db1..ba264d0ba0 100644
+--- a/lib/eventdev/rte_event_eth_rx_adapter.c
++++ b/lib/eventdev/rte_event_eth_rx_adapter.c
+@@ -1163,7 +1163,7 @@ rxa_intr_ring_del_entries(struct event_eth_rx_adapter *rx_adapter,
+  * These events are picked up by rxa_intr_ring_dequeue() which is invoked from
+  * the adapter service function.
+  */
+-static uint32_t
++static __rte_noreturn uint32_t
+ rxa_intr_thread(void *arg)
+ {
+ 	struct event_eth_rx_adapter *rx_adapter = arg;
+@@ -1181,8 +1181,6 @@ rxa_intr_thread(void *arg)
+ 					epoll_events[i].epdata.data);
+ 		}
+ 	}
+-
+-	return 0;
+ }
  
- # Suppress shadow warnings for this driver due to extensive variable shadowing
- cflags += no_shadow_cflag
-+
-+# nthw/ code has unreachable code
-+cflags += no_unreachable_cflag
+ /* Dequeue <port, q> from interrupt ring and enqueue received
+diff --git a/lib/vhost/socket.c b/lib/vhost/socket.c
+index 2d3fe1fd53..dd32bb69e2 100644
+--- a/lib/vhost/socket.c
++++ b/lib/vhost/socket.c
+@@ -446,7 +446,7 @@ vhost_user_connect_nonblock(char *path, int fd, struct sockaddr *un, size_t sz)
+ 	return 0;
+ }
+ 
+-static uint32_t
++static __rte_noreturn uint32_t
+ vhost_user_client_reconnect(void *arg __rte_unused)
+ {
+ 	int ret;
+@@ -486,8 +486,6 @@ vhost_user_client_reconnect(void *arg __rte_unused)
+ 		pthread_mutex_unlock(&reconn_list.mutex);
+ 		sleep(1);
+ 	}
+-
+-	return 0;
+ }
+ 
+ static int
 -- 
 2.53.0
 
