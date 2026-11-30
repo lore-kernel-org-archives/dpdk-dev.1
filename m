@@ -2,73 +2,72 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 816A5606A31A
-	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 21:52:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8C5B606A320
+	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 21:53:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=M4uRO4e6
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=AYuc+o2t
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 3160740695;
-	Mon, 30 Nov 2026 22:52:18 +0100 (CET)
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com
- [209.85.210.177])
- by mails.dpdk.org (Postfix) with ESMTPS id AEF8B40614
- for <dev@dpdk.org>; Mon, 30 Nov 2026 22:52:11 +0100 (CET)
-Received: by mail-pf1-f177.google.com with SMTP id
- d2e1a72fcca58-8a0880a46e7so6526842b3a.1
- for <dev@dpdk.org>; Mon, 30 Nov 2026 13:52:11 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 097F84067A;
+	Mon, 30 Nov 2026 22:52:21 +0100 (CET)
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com
+ [209.85.210.172])
+ by mails.dpdk.org (Postfix) with ESMTPS id 55976402BF
+ for <dev@dpdk.org>; Mon, 30 Nov 2026 22:52:12 +0100 (CET)
+Received: by mail-pf1-f172.google.com with SMTP id
+ d2e1a72fcca58-8a070781f63so5211898b3a.1
+ for <dev@dpdk.org>; Mon, 30 Nov 2026 13:52:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796075530;
- x=1796680330; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796075531;
+ x=1796680331; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=mv5noGofyCgW2j3vnfcPf3v015+8J2a3hW/+tVknBWU=;
- b=M4uRO4e6oB7ircqRCiffU9rta95fYN29zLHJIlZdxmpITcbdVimYIJSR78QOgOquSA
- MfMgAIxl3OYqyozXABBE6DPcxZeYsmKgbI+7tQ5cqTiqYYiHTfeWgx0aQpYtzWaLXdD7
- 4REycTip8WRxYDE1EcsOzfm7Mo9Q93gNwHvcrL1ECp/wEEdei5OSx2zBPpwpB6igp/ZA
- bdFgqJSkBcEJX74TUYC5ivJ6QTFMOepMzhincq/wb830BbNgOFDpFTx6SNpNhcGdPRjJ
- S+0gN3Dl+8uF3sG7UaWmX/8COXKUe4u4M35yJFxKYlB2MPmAqJHgPNzXq3AGvY/JT/lL
- 7JRg==
+ bh=HDNk0eiFPL+Bb95WTW5HLLbJjEm1gbmzVH4lRfmMLwk=;
+ b=AYuc+o2tMtLYqclm7o7AH0cAdnStie1TSGMgEvgD8tQ7Wh7fkeN4xBKH3f4Ufgb6YN
+ 9N5GRSDEyTWJciImGV6tdId+yPRmaNSHA2wRIcDCl7d+/bHVqTf03aeAq8ptukVG5I8N
+ AXR2CfpjwpYswQYClb0RZRW4F7hyYoVWspFCS5UZCnNYivxlRyogHc1SyVT3DjKePrnj
+ zm599mWEP4eosggBTEbKS0Rr0y0XRO7R2KhCrYj1F8UtC2EyRzuDrOb6gnwLmtgZwujM
+ DCyeYyUTf1+87kIfcVw/1NaUG+vqBasZaT+ZDQQ/KimecEDa136JLSGb3vYiT2Do99VL
+ e7fQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796075530; x=1796680330;
+ d=1e100.net; s=20260707; t=1796075531; x=1796680331;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=mv5noGofyCgW2j3vnfcPf3v015+8J2a3hW/+tVknBWU=;
- b=bGBzeie4o9cMwpdAGPc3E23DpFUkWrXpQ6RtN0aOn8bRUUZn7E+3A66O/V3QA9mfES
- PL+mjVN+U9OKd0rXbKVr2FNb/T3ThUYaVfRDm/Vvb4/pB3qYLUnXNzFn6KaDI0tN46ui
- 3v9LtPlAi90l40iKpG50dBydMycteUM1GMT1buW9LWaRx4qymFg18kGBLwZGv/THeQm9
- 0J3CImOonSLjnybSnUwr3VV33X5J1AHNPFJCJYMCtODEINNQB0MPz7G5b2hGRDgxkazL
- fb59v69T+W6bS3cuo1XOTN7ZN9RRNBf2TpGxL+g/RTKybAr5aZR8dCTZvCmmjbw83cTr
- ZnOw==
-X-Gm-Message-State: APuU4Z//FelfRGSUodvCdEFdFNyJAKN2eHqasnRHaI/DldtnAH2f7KHH
- XwwrmRelISjOu4+HVc0Ysit8RPKKc90/zb9in8rBvctdDAP0LxQPeHmIIOvRCJgLWhvdDc8VUa4
- uY0jbTaY=
-X-Gm-Gg: AZFdTZdmp9kCb+X86vq99ZCds+qYax1rXhUDBsO0dfqQCOQEn2hb1JaUSfq9wP85Rmc
- sMJDe6wv+xexwhbqiLNwSIkpqUfutaaycxeajboyQz37eFaXMD9OI7FPt5Fj2uJGf+G56M3FDPT
- zPy3SKxs68DsznjVZmG5GgKEtoX6hoMAten65uza6qMS9/l8X6uLxnDHdGyMRt4CTqKKGTSXiub
- qGM0bQC+x+VmnZEfsn9EEbZYeJQILFWZQnNB3+ppHbGaffFS/iOofZCvfiyjK5JGAf04US1zhmy
- ym9z5Hn1DRIgKiucn9UPCaJ1AFhPmCIBl7gLa177w3sgQCV2OjkAbG6RQCgQsMnarqB/xWilivl
- AYsBUCioY3P4Z3gCi7ur9z7ctD0FjJLgq66dKx273cyOzgHp/X5VDtIbU1bG4+mTc3myZ0rZM80
- JI1FzUJX1SC9YcTzFy5vR8CYy/TrCgNmfTbMFpUM9PrLye96+kNe0Z5Zvu9HZ348Ji36lA5vOdP
- 0jA0LFPn29INjGy/n46Xg55ZU8lq5AlNFcskSwALw+Kk0al3DC2HBpsgcRxfFkFtcXHydCtZzAv
- Hg5z7UnKspWBW9y2moLMFvi6CgyE/d1UJMUN9pPg4nBnOBqa5RVbaTGvjhhQ4jNVrR7XJq5Fqm1
- 5/nVb+uG+U6LfiA==
-X-Received: by 2002:a05:6a00:b90:b0:884:831e:d0e3 with SMTP id
- d2e1a72fcca58-8c87cc43678mr24605304b3a.17.1796075530163; 
+ bh=HDNk0eiFPL+Bb95WTW5HLLbJjEm1gbmzVH4lRfmMLwk=;
+ b=L0TBr2BQ+v7stt/qyHffvBN0UNeRIFn/6tUI25fQ/gzStiCKhwg/FfByu5+CK51pkC
+ momHpgl7sTmm7Uz6fPfumAEG0XgIjQx++Gpko3eqD86hBYSnoKRFyYX/CbbbWZn5oNbI
+ rxUhdJRYGJfIneKPVRCrjc6/HZprlHErKn1z7etPRPLIcHIwMOpIZfXplgUtYGptuEdK
+ XJ59ceBkJrKGs9N6oScme5Q6Lg7KG8ZShXnYU3RuKaaUuRB9bODme5an+0o/MDSEZUKB
+ lwmGcRoKWc+lKvE7JC27ei3JZo+rKVn8pjXTHKy/edoD+PfkigSbd9Hhq/DFvCHwcQ/T
+ ASWQ==
+X-Gm-Message-State: APuU4Z/due6mFZ4u7NGZj+YrwQF9CG1qWOvRSbkl3Hzbl5J4vcTLNWBd
+ wzXyL1o09GmepxOnCOyTBgmEzCH8qevX84RnorViCxwgLxYvemk9IZtLUPS7Rw5x5sCFv8zyTdO
+ B9U/IIgU=
+X-Gm-Gg: AZFdTZe5ZRVbwpqnLwmXdNPuoa5i5Cmp0iPxNIHmwkNG0zKUooLjmzzEmQ/IAEZs+c9
+ 8gpd0uQnA32jK6bw4gWYzVspAAEryCxb3X/VfKGsDFeIQM5gkLL2lAJPpYaubF9Iof2myMFoNZc
+ OcUo9urx68qiDQj44g4gN8rbTmZ1RQTkv3SeBhI9NEUEGpuo7pOaecuLB+mVo0zZjTYVvhhYRSC
+ I95uTrxr5xm5PZioXC23Nk6JOnAyVP325Z2HqC/Vvjo8fqjpLYi1mS3+wrmbTWwHxrd2KzIW4rc
+ J9mfCxAgsH83hdGTX84pAuM3XJ/hFurBPxP32pMMCGMFlbfMsZaTolGSL2CRBLSjfSR5ed/5UwN
+ /rpnSmrJesX/ViLOBYDAWxBr1bPkynquly6r3qHUfZ0fXqcQc2lNfqs/KYiZ7GxjBJ1IJyUWGn4
+ ge1ViVy6E/yYAlui7vI6+E5CB0ovTgQtu9ulcC84LwJIbYIRPGuE+GGWdCCkX//VZOszwHc+lFs
+ c0KoncGuJd2bJP6dqmavPBH7BMnITBU5d30noh5zoaaF0UgISry9cEdo6+8+7r9rwO/A5TwkeOI
+ Wk7cA2U+fCMNmwFCA6nL+cV/RoyQR0Ntw4skZau2csBdCuBCPWkZ3icWk8644H976g3Y
+X-Received: by 2002:a05:6a00:a117:b0:8bf:cc92:55c0 with SMTP id
+ d2e1a72fcca58-8c87ca5202dmr30634978b3a.37.1796075530794; 
  Mon, 30 Nov 2026 13:52:10 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8c872e45756sm18561940b3a.27.2026.11.30.13.52.09
+ d2e1a72fcca58-8c872e45756sm18561940b3a.27.2026.11.30.13.52.10
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 13:52:09 -0800 (PST)
+ Mon, 30 Nov 2026 13:52:10 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Bruce Richardson <bruce.richardson@intel.com>
-Subject: [PATCH v2 06/38] eal: silence unreachable code in version string
-Date: Mon, 30 Nov 2026 13:49:12 -0800
-Message-ID: <20261130215203.886245-7-stephen@networkplumber.org>
+	stable@dpdk.org
+Subject: [PATCH v2 07/38] net/dpaa2: remove debug abort in flow destroy
+Date: Mon, 30 Nov 2026 13:49:13 -0800
+Message-ID: <20261130215203.886245-8-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130215203.886245-1-stephen@networkplumber.org>
 References: <20261129205006.1440292-1-stephen@networkplumber.org>
@@ -92,47 +91,37 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-rte_version() used "strlen(RTE_VER_SUFFIX) == 0" to detect an empty
-suffix. Clang evaluates strlen of a constant string at compile time
-and then reports the other branch as unreachable code.
+Removing a QoS entry when destroying a flow calls abort() on
+failure, killing the application. Clang reports the following
+"goto error" as unreachable.
 
-Use sizeof instead, which clang treats as a configuration value and
-does not warn about. Note that sizeof of a string literal includes
-the NUL terminator, so the empty string is sizeof 1 rather than 0.
+The abort() looks like leftover debug code: it is the only one in
+the driver, and the identical RSS case below reports the same
+failure through the error path instead.
 
-Also fix the indentation of the else.
+Remove it so the failure is reported to the caller with
+rte_flow_error_set() like every other error in this function.
 
-Bugzilla ID: 2135
+Fixes: 56c1817d532e ("net/dpaa2: refactor flow engine")
+Cc: stable@dpdk.org
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
-Acked-by: Bruce Richardson <bruce.richardson@intel.com>
 ---
- lib/eal/common/rte_version.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ drivers/net/dpaa2/dpaa2_flow.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/lib/eal/common/rte_version.c b/lib/eal/common/rte_version.c
-index 627b89d4a8..864d0cfdc5 100644
---- a/lib/eal/common/rte_version.c
-+++ b/lib/eal/common/rte_version.c
-@@ -36,14 +36,15 @@ rte_version(void)
- 	static char version[32];
- 	if (version[0] != 0)
- 		return version;
--	if (strlen(RTE_VER_SUFFIX) == 0)
-+
-+	if (sizeof(RTE_VER_SUFFIX) == 1)	/* empty string */
- 		snprintf(version, sizeof(version), "%s %d.%02d.%d",
- 				RTE_VER_PREFIX,
- 				RTE_VER_YEAR,
- 				RTE_VER_MONTH,
- 				RTE_VER_MINOR);
--		else
--			snprintf(version, sizeof(version), "%s %d.%02d.%d%s%d",
-+	else
-+		snprintf(version, sizeof(version), "%s %d.%02d.%d%s%d",
- 				RTE_VER_PREFIX,
- 				RTE_VER_YEAR,
- 				RTE_VER_MONTH,
+diff --git a/drivers/net/dpaa2/dpaa2_flow.c b/drivers/net/dpaa2/dpaa2_flow.c
+index 979ab4cae0..cf2d66ed26 100644
+--- a/drivers/net/dpaa2/dpaa2_flow.c
++++ b/drivers/net/dpaa2/dpaa2_flow.c
+@@ -5398,7 +5398,6 @@ dpaa2_flow_destroy(struct rte_eth_dev *dev, struct rte_flow *_flow,
+ 				DPAA2_PMD_ERR("Remove FS QoS entry failed");
+ 				dpaa2_flow_qos_entry_log("Delete failed", flow,
+ 							 -1);
+-				abort();
+ 				goto error;
+ 			}
+ 		}
 -- 
 2.53.0
 
