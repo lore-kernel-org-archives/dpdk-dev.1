@@ -2,48 +2,48 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1849E606A31A
-	for <dpdk-dev@archiver.kernel.org>; Tue,  1 Dec 2026 15:17:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A9F3606A320
+	for <dpdk-dev@archiver.kernel.org>; Tue,  1 Dec 2026 15:17:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lrIyM6zy
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L4psgecb
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 7BD9A4064C;
-	Tue,  1 Dec 2026 16:16:50 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id C68084066C;
+	Tue,  1 Dec 2026 16:16:51 +0100 (CET)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
- by mails.dpdk.org (Postfix) with ESMTPS id 72F11402D9
+ by mails.dpdk.org (Postfix) with ESMTPS id 9D809402E1
  for <dev@dpdk.org>; Tue,  1 Dec 2026 16:16:47 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
  t=1796138208; x=1827674208;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=pdKweQ7F5qGCkjXUdEgKkTvMk9x7TI0grevtgHiNslM=;
- b=lrIyM6zyfNv7SKLs8AqeWDCWY6fD3sXRak6TogUEK4CpyYrZWSp8DMXd
- RwQucDQmtbFEf1gBVMTjk4X5WekVudMtnKAyx6+Yv4xbPl0/ppINWFFyA
- vd7Q9uIGFhX0pwsXoz3VLxfqCtV78lGozGG0aBg1/rQz2JarGZLo/mg6G
- rVVniTV1SGwmz9xzZn9eBEd/XKpRdHOrLRYFXkOM54zGCYSnK6loXUKTH
- xCh4HHDkCqSFhu0FMYABhmZrU1ubvfMviGY8bhAe/AM72/xHzDJhn8gzE
- CoNATLbrCaPX2/94uYRCaivDlC4I64j8p+7ceJnAIEkKIAchTqCqsjrzu A==;
-X-CSE-ConnectionGUID: wCMYTs4GRMKoutuD7Mm5eA==
-X-CSE-MsgGUID: FpSCKWvsTJG8H7TH2FQi7w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5023486"
+ bh=tCHkgGA9WCKsphFmAxKwK2MkEjCrwAsH+aFMxR+RInk=;
+ b=L4psgecbZMWb+uK1wn8gyzkA5qUy3H6rl8snup8jSOwwTsNctAh130MK
+ OCj6cnVj07rLBsoEevAkUGDh9vkSGyQJEF5BxLCjpOfEpmUlUPA5TR2HV
+ Fet8hcMvY0d9xn4M7IGpYg2cqmRnHcUGFqil12ZpQedz6Zks2UqPNPRd7
+ mtZt+KNq6qn2LvnwsOtYWB7/4fTKUgj7y1iHIy3/r72b0Rp+vXe5nUF9w
+ k97VqviqFQ0ha2i8UHapsGfOGsq9kWWHCc65TJkcjUuuUNJ+3/bH41C6L
+ e/Oq674+C7pb+p3oVlEPwBuafSGByjEnELPzzvJ20ei3REbehiPZ11T88 Q==;
+X-CSE-ConnectionGUID: uNT1qunxQVmokE5Chfed/A==
+X-CSE-MsgGUID: IFVRf3ITRWCMYPLbyV65EQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5023487"
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="5023486"
+   d="scan'208";a="5023487"
 Received: from fmviesa001.fm.intel.com ([10.60.135.141])
  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 07:16:45 -0800
-X-CSE-ConnectionGUID: w2TmzId9TJOoBdMmzWsNhA==
-X-CSE-MsgGUID: bs6w9NuVRRCUffcid1wRxw==
+ 01 Dec 2026 07:16:46 -0800
+X-CSE-ConnectionGUID: Xz468mKLTrqnoXyKsN8CJg==
+X-CSE-MsgGUID: dGlS0JYsS0m5YS8ZVmBhwQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13749386"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13749395"
 Received: from silpixa00401385.ir.intel.com ([10.20.224.226])
- by fmviesa001.fm.intel.com with ESMTP; 01 Dec 2026 07:16:44 -0800
+ by fmviesa001.fm.intel.com with ESMTP; 01 Dec 2026 07:16:45 -0800
 From: Bruce Richardson <bruce.richardson@intel.com>
 To: dev@dpdk.org
 Cc: Bruce Richardson <bruce.richardson@intel.com>
-Subject: [PATCH 03/11] hash: create library internal header file for thash
-Date: Tue,  1 Dec 2026 15:16:15 +0000
-Message-ID: <20261201151623.2240031-4-bruce.richardson@intel.com>
+Subject: [PATCH 04/11] hash: add functions for GFNI RSS hash calculations
+Date: Tue,  1 Dec 2026 15:16:16 +0000
+Message-ID: <20261201151623.2240031-5-bruce.richardson@intel.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261201151623.2240031-1-bruce.richardson@intel.com>
 References: <20261201151623.2240031-1-bruce.richardson@intel.com>
@@ -66,108 +66,100 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Create a private header file, internal to the library, to hold function
-prototypes and other content that is not to be exposed to applications.
-This is better than having the content marked as internal in public
-headers.
+The RSS is computed over IPv4 or IPv6 headers using 8 or 32-byte keys
+respectively, or over IP + TCP/UDP headers using 12 or 36 byte keys.
+Therefore create explicit non-inline functions for those key lengths. By
+making these non-inline functions we can compile them using GFNI
+instructions for later runtime selection, even when the current target
+instruction set does not include all necessary instructions, e.g.
+building for a "default" target.
 
 Signed-off-by: Bruce Richardson <bruce.richardson@intel.com>
 ---
- lib/hash/rte_thash.c               |  2 ++
- lib/hash/rte_thash.h               | 13 -------------
- lib/hash/rte_thash_gf2_poly_math.c |  4 ++--
- lib/hash/thash_private.h           | 16 ++++++++++++++++
- 4 files changed, 20 insertions(+), 15 deletions(-)
- create mode 100644 lib/hash/thash_private.h
+ lib/hash/meson.build         |  8 ++++++++
+ lib/hash/thash_gfni_avx512.c | 35 +++++++++++++++++++++++++++++++++++
+ lib/hash/thash_private.h     | 12 ++++++++++++
+ 3 files changed, 55 insertions(+)
+ create mode 100644 lib/hash/thash_gfni_avx512.c
 
-diff --git a/lib/hash/rte_thash.c b/lib/hash/rte_thash.c
-index fcd41248b9..dfbcb931d9 100644
---- a/lib/hash/rte_thash.c
-+++ b/lib/hash/rte_thash.c
-@@ -16,6 +16,8 @@
- #include <rte_malloc.h>
- #include <rte_cpuflags.h>
- 
-+#include "thash_private.h"
+diff --git a/lib/hash/meson.build b/lib/hash/meson.build
+index 7ce504ee8b..de21cfac50 100644
+--- a/lib/hash/meson.build
++++ b/lib/hash/meson.build
+@@ -29,3 +29,11 @@ sources = files(
+ deps += ['net']
+ deps += ['ring']
+ deps += ['rcu']
 +
- RTE_LOG_REGISTER_SUFFIX(thash_logtype, thash, INFO);
- #define RTE_LOGTYPE_HASH thash_logtype
- #define HASH_LOG(level, ...) \
-diff --git a/lib/hash/rte_thash.h b/lib/hash/rte_thash.h
-index 8bca430663..98115081b1 100644
---- a/lib/hash/rte_thash.h
-+++ b/lib/hash/rte_thash.h
-@@ -100,19 +100,6 @@ union rte_thash_tuple {
- 	struct rte_ipv6_tuple	v6;
- };
- 
--/** @internal
-- *  @brief Generates a random polynomial
-- *
-- * @param poly_degree
-- *   degree of the polynomial
-- *
-- * @return
-- *   random polynomial
-- */
--__rte_internal
--uint32_t
--thash_get_rand_poly(uint32_t poly_degree);
--
- /**
-  * Longest RSS hash key currently supported
-  */
-diff --git a/lib/hash/rte_thash_gf2_poly_math.c b/lib/hash/rte_thash_gf2_poly_math.c
-index ddf4dd863b..286797a8d4 100644
---- a/lib/hash/rte_thash_gf2_poly_math.c
-+++ b/lib/hash/rte_thash_gf2_poly_math.c
-@@ -1,7 +1,6 @@
- /* SPDX-License-Identifier: BSD-3-Clause
-  * Copyright(c) 2024 Intel Corporation
-  */
--#include <eal_export.h>
- #include <rte_random.h>
- #include <rte_common.h>
- #include <rte_bitops.h>
-@@ -9,6 +8,8 @@
- #include <rte_thash.h>
- #include <rte_log.h>
- 
-+#include "thash_private.h"
-+
- #define MAX_POLY_DEGREE 32
- #define MAX_TOEPLITZ_KEY_LENGTH 64
- RTE_LOG_REGISTER_SUFFIX(thash_poly_logtype, thash_poly, INFO);
-@@ -242,7 +243,6 @@ thash_test_poly_order(uint32_t poly, int degree)
- 	return 0;
- }
- 
--RTE_EXPORT_INTERNAL_SYMBOL(thash_get_rand_poly)
- uint32_t
- thash_get_rand_poly(uint32_t poly_degree)
- {
-diff --git a/lib/hash/thash_private.h b/lib/hash/thash_private.h
++if dpdk_conf.has('RTE_ARCH_X86') and cc_has_avx512
++        thash_gfni_cflags = ['-mgfni', '-mavx512vbmi']
++        if cc.has_multi_arguments(thash_gfni_cflags)
++                sources_avx512 += files('thash_gfni_avx512.c')
++                cflags_avx512 += thash_gfni_cflags
++        endif
++endif
+diff --git a/lib/hash/thash_gfni_avx512.c b/lib/hash/thash_gfni_avx512.c
 new file mode 100644
-index 0000000000..ed13b605a3
+index 0000000000..d62b5acc1f
 --- /dev/null
-+++ b/lib/hash/thash_private.h
-@@ -0,0 +1,16 @@
++++ b/lib/hash/thash_gfni_avx512.c
+@@ -0,0 +1,35 @@
 +/* SPDX-License-Identifier: BSD-3-Clause
 + * Copyright(c) 2026 Intel Corporation
 + */
 +
-+#ifndef THASH_PRIVATE_H
-+#define THASH_PRIVATE_H
++#include <rte_thash_x86_gfni.h>
 +
-+#include <stdint.h>
++#include "thash_private.h"
 +
-+/**
-+ * Get a random polynomial of the specified degree.
-+ */
++#ifndef RTE_THASH_GFNI_DEFINED
++#error "GFNI and required AVX512 extensions must be enabled to build this file"
++#endif
++
 +uint32_t
-+thash_get_rand_poly(uint32_t poly_degree);
++thash_gfni_avx512_8B(const uint64_t *mtrx, const uint8_t *tuple)
++{
++	return rte_thash_gfni(mtrx, tuple, 8);
++}
 +
-+#endif /* THASH_PRIVATE_H */
++uint32_t
++thash_gfni_avx512_12B(const uint64_t *mtrx, const uint8_t *tuple)
++{
++	return rte_thash_gfni(mtrx, tuple, 12);
++}
++
++uint32_t
++thash_gfni_avx512_32B(const uint64_t *mtrx, const uint8_t *tuple)
++{
++	return rte_thash_gfni(mtrx, tuple, 32);
++}
++
++uint32_t
++thash_gfni_avx512_36B(const uint64_t *mtrx, const uint8_t *tuple)
++{
++	return rte_thash_gfni(mtrx, tuple, 36);
++}
+diff --git a/lib/hash/thash_private.h b/lib/hash/thash_private.h
+index ed13b605a3..520d156d1d 100644
+--- a/lib/hash/thash_private.h
++++ b/lib/hash/thash_private.h
+@@ -13,4 +13,16 @@
+ uint32_t
+ thash_get_rand_poly(uint32_t poly_degree);
+ 
++uint32_t
++thash_gfni_avx512_8B(const uint64_t *mtrx, const uint8_t *tuple);
++
++uint32_t
++thash_gfni_avx512_12B(const uint64_t *mtrx, const uint8_t *tuple);
++
++uint32_t
++thash_gfni_avx512_32B(const uint64_t *mtrx, const uint8_t *tuple);
++
++uint32_t
++thash_gfni_avx512_36B(const uint64_t *mtrx, const uint8_t *tuple);
++
+ #endif /* THASH_PRIVATE_H */
 -- 
 2.55.0
 
