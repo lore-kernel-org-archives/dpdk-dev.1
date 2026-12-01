@@ -2,50 +2,50 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE7B5606A31A
-	for <dpdk-dev@archiver.kernel.org>; Tue,  1 Dec 2026 11:02:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C14E2606A31A
+	for <dpdk-dev@archiver.kernel.org>; Tue,  1 Dec 2026 11:02:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZbcBFhdz
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mmvWL6k5
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 0E3E34067B;
-	Tue,  1 Dec 2026 12:01:29 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id E9E3E40687;
+	Tue,  1 Dec 2026 12:01:30 +0100 (CET)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
- by mails.dpdk.org (Postfix) with ESMTPS id 707EF4067B;
- Tue,  1 Dec 2026 12:01:27 +0100 (CET)
+ by mails.dpdk.org (Postfix) with ESMTPS id 4E95D40687;
+ Tue,  1 Dec 2026 12:01:29 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796122888; x=1827658888;
+ t=1796122890; x=1827658890;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=HUI/XC04vTHmvB88E8Wk0z5Vt7aOF9eUmNFUmlIpTfU=;
- b=ZbcBFhdz0wCzReibv7IICyRbNsmEi1JFTgk2nec/92MHZT4tD5VerDFv
- eksdCmNrTE+pmFd/pbGlL5nqSjAVEZl6JvhyICKRUhaFcJQiaqFNPwbcV
- 1NMzWzL3Ck1nRQCcvOQaUYPxigamwGc9kH1LOjfQKs3oCq2xinIPHo+T9
- R4gtKp2O1Ei7qKX3P7lBIKlUd5TZrnl/X5XCibbiGpyMCiWEOXGeipdU0
- PhSilulQFHkOgldIgxcT0UbioiL+QYtL8SvKuNe+qD/GTkwyyUEVjXXn4
- Ejggw5fAWf6RgXSmIl4+xErMqmRFAU4CiXC0V3YmvvYkr8CqMscLyVdJu Q==;
-X-CSE-ConnectionGUID: wKZ5lifwTIG5hi5NKCQruQ==
-X-CSE-MsgGUID: g7RFV7abSICbyYx0ejKZAg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4839274"
+ bh=MBK1ebvdXlUGyCWSLUAVn00R6DhrhpB8lLawrpJcg+8=;
+ b=mmvWL6k53gRkYtNyBcAvPOwzmEhGuesbWLuLj36WFoDKO7ztp142qG23
+ RI3mN0sZgrANL3uoe3Mq0myQmB3oKdcWSPp6ksu6QfMMZsiEptJK82s7M
+ 7wol8RzfrSanYTCXbUb/qztjVdfCdIry7IwYAoJt8X+4bckQ+Qkp4V6K9
+ yzNZDseI0FRXHFqUswbS2yqF5esuHUy91rhXnNO52h8eAQqcSK1yTAgVj
+ 8E/4w0oFU4wbEK51lAZKo0OT6aTcm5vkwHyXHn4B6aCCTr/X90D0uJZt6
+ ZUhhCQH4loKIArJ47Oqn3ghXakRThO131tkks+DxGFj0DKAbl3SZ8RV0Z A==;
+X-CSE-ConnectionGUID: qSQQeMBdTkqJfAsyG/HlyQ==
+X-CSE-MsgGUID: P6AFo6JcQE+zdVPbqXaC2g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4839276"
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4839274"
+   d="scan'208";a="4839276"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 03:01:27 -0800
-X-CSE-ConnectionGUID: tBD3Ahz7RG62qeAxfGn+Bg==
-X-CSE-MsgGUID: T7AbKh+nSYG0bjOdm0M9nw==
+ 01 Dec 2026 03:01:29 -0800
+X-CSE-ConnectionGUID: wisxbTKFRwqsBd9WebLKzQ==
+X-CSE-MsgGUID: N8Wsudt6QKSV8fdA0wiJeA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; d="scan'208";a="13055244"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; d="scan'208";a="13055248"
 Received: from pae.iind.intel.com (HELO PAE-35.iind.intel.com) ([10.49.105.82])
- by orviesa004.jf.intel.com with ESMTP; 01 Dec 2026 03:01:25 -0800
+ by orviesa004.jf.intel.com with ESMTP; 01 Dec 2026 03:01:27 -0800
 From: Anurag Mandal <anurag.mandal@intel.com>
 To: dev@dpdk.org
 Cc: bruce.richardson@intel.com, vladimir.medvedkin@intel.com,
  anatoly.burakov@intel.com, Anurag Mandal <anurag.mandal@intel.com>,
  stable@dpdk.org
-Subject: [PATCH v2 5/9] net/ixgbe: fix VF representor port leak
-Date: Tue,  1 Dec 2026 10:55:16 +0000
-Message-Id: <355c52420650b6003c9c7a82b53664d231f2c75c.1796122038.git.anurag.mandal@intel.com>
+Subject: [PATCH v2 6/9] net/ixgbe: fix security context leak on init failure
+Date: Tue,  1 Dec 2026 10:55:17 +0000
+Message-Id: <c5bcb2202ba952788e6ac92fa222db0bb8ed9e4f.1796122038.git.anurag.mandal@intel.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <cover.1796122038.git.anurag.mandal@intel.com>
 References: <cover.1796122038.git.anurag.mandal@intel.com>
@@ -68,101 +68,41 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VF representor ports are never released.
+ixgbe_ipsec_ctx_create() stores the newly allocated
+security context in the device before registering the
+security dynamic mbuf field.
+If that registration fails, eth_ixgbe_dev_init()
+returns without freeing the context, and
+rte_eth_dev_release_port() does not free it either.
 
-They have no close callback, so rte_eth_dev_close()
-returns -ENOTSUP before releasing the port.
-On device removal, eth_ixgbe_pci_remove() looks up
-the port by the PCI device name, which always finds
-the PF, so the representor branch is dead code.
-Each representor leaks its port and private data,
-and its MAC address pointer is left pointing into the
-per-VF data of the PF, which is freed when the PF is
-closed.
+Go through the existing error path, which frees the context.
 
-Add a close callback for representors, and release
-them before the PF on device removal, failing the
-removal if one cannot be released so the PF is not
-removed underneath it.
-As close may also be called from a secondary process,
-only clear the shared MAC address pointer in the primary.
-
-Fixes: cf80ba6e2038 ("net/ixgbe: add support for representor ports")
+Fixes: 614af7548968 ("security: switch metadata to dynamic mbuf field")
 Cc: stable@dpdk.org
 
 Signed-off-by: Anurag Mandal <anurag.mandal@intel.com>
+Acked-by: Bruce Richardson <bruce.richardson@intel.com>
 ---
- drivers/net/intel/ixgbe/ixgbe_ethdev.c        | 24 ++++++++++++-------
- .../net/intel/ixgbe/ixgbe_vf_representor.c    |  5 +++-
- 2 files changed, 19 insertions(+), 10 deletions(-)
+ drivers/net/intel/ixgbe/ixgbe_ethdev.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/net/intel/ixgbe/ixgbe_ethdev.c b/drivers/net/intel/ixgbe/ixgbe_ethdev.c
-index 475045c825..8b1ffb0739 100644
+index 8b1ffb0739..6df98f2d09 100644
 --- a/drivers/net/intel/ixgbe/ixgbe_ethdev.c
 +++ b/drivers/net/intel/ixgbe/ixgbe_ethdev.c
-@@ -1711,17 +1711,23 @@ eth_ixgbe_pci_probe(struct rte_pci_driver *pci_drv __rte_unused,
- static int eth_ixgbe_pci_remove(struct rte_pci_device *pci_dev)
- {
- 	struct rte_eth_dev *ethdev;
-+	uint16_t port_id;
-+	int ret;
+@@ -1114,8 +1114,10 @@ eth_ixgbe_dev_init(struct rte_eth_dev *eth_dev, void *init_params __rte_unused)
+ 	ixgbe_swfw_lock_reset(hw);
  
--	ethdev = rte_eth_dev_allocated(pci_dev->device.name);
--	if (!ethdev)
--		return 0;
-+	/* representors point into PF private data, so release them first */
-+	RTE_ETH_FOREACH_DEV_OF(port_id, &pci_dev->device) {
-+		ethdev = &rte_eth_devices[port_id];
-+		if (!rte_eth_dev_is_repr(ethdev))
-+			continue;
-+		ret = rte_eth_dev_destroy(ethdev, ixgbe_vf_representor_uninit);
-+		if (ret != 0) {
-+			PMD_DRV_LOG(ERR, "failed to release representor port %u: %d",
-+				    port_id, ret);
-+			return ret;
-+		}
+ 	/* Initialize security_ctx only for primary process*/
+-	if (ixgbe_ipsec_ctx_create(eth_dev))
+-		return -ENOMEM;
++	if (ixgbe_ipsec_ctx_create(eth_dev)) {
++		ret = -ENOMEM;
++		goto err_exit;
 +	}
  
--	if (rte_eth_dev_is_repr(ethdev))
--		return rte_eth_dev_pci_generic_remove(pci_dev,
--					ixgbe_vf_representor_uninit);
--	else
--		return rte_eth_dev_pci_generic_remove(pci_dev,
--						eth_ixgbe_dev_uninit);
-+	return rte_eth_dev_pci_generic_remove(pci_dev, eth_ixgbe_dev_uninit);
- }
- 
- static struct rte_pci_driver rte_ixgbe_pmd = {
-diff --git a/drivers/net/intel/ixgbe/ixgbe_vf_representor.c b/drivers/net/intel/ixgbe/ixgbe_vf_representor.c
-index c11983e307..83f8f667a9 100644
---- a/drivers/net/intel/ixgbe/ixgbe_vf_representor.c
-+++ b/drivers/net/intel/ixgbe/ixgbe_vf_representor.c
-@@ -5,6 +5,7 @@
- #include <rte_ethdev.h>
- #include <rte_pci.h>
- #include <rte_malloc.h>
-+#include <rte_eal.h>
- 
- #include "ethdev_driver.h"
- #include "base/ixgbe_type.h"
-@@ -173,6 +174,7 @@ static const struct eth_dev_ops ixgbe_vf_representor_dev_ops = {
- 	.dev_start		= ixgbe_vf_representor_dev_start,
- 	.dev_configure		= ixgbe_vf_representor_dev_configure,
- 	.dev_stop		= ixgbe_vf_representor_dev_stop,
-+	.dev_close		= ixgbe_vf_representor_uninit,
- 
- 	.rx_queue_setup		= ixgbe_vf_representor_rx_queue_setup,
- 	.tx_queue_setup		= ixgbe_vf_representor_tx_queue_setup,
-@@ -267,7 +269,8 @@ int
- ixgbe_vf_representor_uninit(struct rte_eth_dev *ethdev)
- {
- 	/* mac_addrs must not be freed because part of ixgbe_vf_info */
--	ethdev->data->mac_addrs = NULL;
-+	if (rte_eal_process_type() == RTE_PROC_PRIMARY)
-+		ethdev->data->mac_addrs = NULL;
- 
- 	return 0;
- }
+ 	/* Initialize DCB configuration*/
+ 	memset(dcb_config, 0, sizeof(struct ixgbe_dcb_config));
 -- 
 2.25.1
 
