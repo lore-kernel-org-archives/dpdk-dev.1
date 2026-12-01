@@ -2,52 +2,53 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4740606A336
-	for <dpdk-dev@archiver.kernel.org>; Tue,  1 Dec 2026 11:01:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF656606A31A
+	for <dpdk-dev@archiver.kernel.org>; Tue,  1 Dec 2026 11:01:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N0hzgp3e
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ji4Pqo9+
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 90203402E1;
-	Tue,  1 Dec 2026 12:01:20 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id 69F3C40647;
+	Tue,  1 Dec 2026 12:01:22 +0100 (CET)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
- by mails.dpdk.org (Postfix) with ESMTPS id 547A640289
- for <dev@dpdk.org>; Tue,  1 Dec 2026 12:01:19 +0100 (CET)
+ by mails.dpdk.org (Postfix) with ESMTPS id 179EF40289;
+ Tue,  1 Dec 2026 12:01:19 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796122879; x=1827658879;
+ t=1796122880; x=1827658880;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=hKEI7RUhAFJlaeSYAl2hmMHHaxvJK+W4zyXfuRbEqCk=;
- b=N0hzgp3e+NxsaSy5Mg1VJ/y95vqKKSqWqymN7pJuLqkMyiNGS3yGFs/p
- DOfdPL0NrTAPOkXQ7orcqiD/GMdmSxpEtmOXb12QthEO1tA5HJGa+IVs0
- hkYlyUcZ147DzpGDM2fTvvYwC+g+rTw/TJCoeBeH8NEuSpla5SHiIymhq
- sLzfmv++pgs5iEmDarWrfUqplxErL5qXHpDtroJgs5TIVixCVfiSBS1w9
- jeOcRW4ub8yCxwSDxdM+i5yIhFfCoEmE2Cy0bpV90/r5h8T9n7I02MuwT
- WMCQZNwy27OQMZVt0dkhqdiu0Yv+Qb6B5kaIHj18e5erdmzD9S/3kIgHq A==;
-X-CSE-ConnectionGUID: SX0m18zTRx610mepX2WtJw==
-X-CSE-MsgGUID: xsDwsC1BSC+GGnBbQDWlCg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4839253"
+ bh=08TGAlQh+EwLYVlsb974TQ3M9bdxVvX95hwnKKtsFGg=;
+ b=ji4Pqo9+dbtOOZ200LW+KyUoO+pu1eptmU8LyHx9yAmM0JU+ekRzwOdD
+ EgxvbBtJwsPBF/wqDmFG4t3V6uHdMA/0+B1U0NMUQZneH32L6WvyQ/0FD
+ cPvRQlqMtyCMWf1//+WYyP2tCbxVudD/IFW/qsAx7jNuWBXYHDQCaaWWb
+ pZx9jeYw0Riq6WbqhjDNz7KTf8a5dcG7fG676MnC2kZ0viVdit/ctpPKb
+ LNdFDjNR7XGhepyKpYqhTs9mjpYpaqoFnGczdx7xtUJKH8l8YDMscTDYG
+ tT6g0H7fn5OSOtw8CqGbrVldOqlk+2T3Rj+2QoyBTtdyuIYd1mFhvckgg Q==;
+X-CSE-ConnectionGUID: z11yuQHFRHO0u5k1dVvtDw==
+X-CSE-MsgGUID: xwH8/qKzTyKQOZDFWV2MEQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4839254"
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4839253"
+   d="scan'208";a="4839254"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 03:01:18 -0800
-X-CSE-ConnectionGUID: 8FUJmQd1RqSAeJP2OGRt5w==
-X-CSE-MsgGUID: w0LwN1q7StOdQQuFaP6WVQ==
+ 01 Dec 2026 03:01:20 -0800
+X-CSE-ConnectionGUID: lKx/KwhLRxSQZw6fKb4E7w==
+X-CSE-MsgGUID: 0l7NYbsIRp+1KF8AKzScvg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; d="scan'208";a="13055218"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; d="scan'208";a="13055223"
 Received: from pae.iind.intel.com (HELO PAE-35.iind.intel.com) ([10.49.105.82])
- by orviesa004.jf.intel.com with ESMTP; 01 Dec 2026 03:01:16 -0800
+ by orviesa004.jf.intel.com with ESMTP; 01 Dec 2026 03:01:18 -0800
 From: Anurag Mandal <anurag.mandal@intel.com>
 To: dev@dpdk.org
 Cc: bruce.richardson@intel.com, vladimir.medvedkin@intel.com,
- anatoly.burakov@intel.com, Anurag Mandal <anurag.mandal@intel.com>
-Subject: [PATCH v2 0/9] net/ixgbe: fix memory and resource leaks
-Date: Tue,  1 Dec 2026 10:55:11 +0000
-Message-Id: <cover.1796122038.git.anurag.mandal@intel.com>
+ anatoly.burakov@intel.com, Anurag Mandal <anurag.mandal@intel.com>,
+ stable@dpdk.org
+Subject: [PATCH v2 1/9] net/ixgbe: fix Tx mbuf leak on queue stop
+Date: Tue,  1 Dec 2026 10:55:12 +0000
+Message-Id: <ddae8d3dde138b92fe5b2df80b469ebbffaf9b02.1796122038.git.anurag.mandal@intel.com>
 X-Mailer: git-send-email 2.25.1
-In-Reply-To: <cover.1795959867.git.anurag.mandal@intel.com>
-References: <cover.1795959867.git.anurag.mandal@intel.com>
+In-Reply-To: <cover.1796122038.git.anurag.mandal@intel.com>
+References: <cover.1796122038.git.anurag.mandal@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -60,56 +61,100 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-V2-changes:
- - patch 5: fail PCI removal if a representor cannot be released
- - patch 8: new, report the VF reset event only once the interrupt
-   handler is done with the device
- - patch 9 (patch 8 in v1): mention closing the port from the reset
-   callback in the commit message
+Since the common scalar Tx path frees mbufs during
+descriptor cleanup, ci_txq_release_all_mbufs() only
+frees the entries between last_desc_cleaned + 1 and
+tx_tail - 1 for non-vector queues, and then clears
+the whole software ring.
 
-This patch series fixes memory and resource leaks in the ixgbe PMD.
+ixgbe pmd does not use the common scalar Tx path.
+Its full-featured Tx function frees an mbuf only
+when the ring slot is reused, and its simple Tx
+function never updates last_desc_cleaned.
+Once the ring has wrapped, completed (full-featured)
+or in-flight (simple) mbufs outside that window are
+dropped without being freed.
+Up to a ring of mbufs is leaked per Tx queue on every
+queue stop, port stop and queue release, which
+exhausts the mempool after repeated stop/start cycles.
 
-1. The first patch fixes a regression from 26.07: since the common Tx path
-frees mbufs during descriptor cleanup, stopping an ixgbe Tx queue that
-uses a scalar path (full-featured or simple) drops mbufs without
-freeing them. Repeated port stop/start cycles exhaust the mempool.
+Free every non-NULL software ring entry for the scalar
+paths, as was done earlier.
+The vector path keeps using the common helper.
 
-2. The other patches fix leaks on error paths and in device lifecycle
-operations:
-a. Tx queue structure when the descriptor ring cannot be reserved
-b. Rx mbufs when a failed runtime queue start is retried
-c. MAC address arrays on every PF and VF device reset
-d. VF representor ports, which are never released
-e. security context when the dynamic mbuf field registration fails
-f. Rx interrupt eventfds when device start fails
-g. Not a leak fix but it makes the VF interrupt handler stop using
-the device once it has reported a PF reset, so that the port can be
-closed from the event callback.
-h. VF interrupt callback when it is running during close
+Fixes: bfe024981f41 ("net/intel: optimize for fast-free hint")
+Cc: stable@dpdk.org
 
-Anurag Mandal (9):
-  net/ixgbe: fix Tx mbuf leak on queue stop
-  net/ixgbe: fix Tx queue leak on ring allocation failure
-  net/ixgbe: fix Rx mbuf leak on queue start failure
-  net/ixgbe: fix MAC address leak on device reset
-  net/ixgbe: fix VF representor port leak
-  net/ixgbe: fix security context leak on init failure
-  net/ixgbe: fix eventfd leak on start failure
-  net/ixgbe: fix VF use after free in interrupt handler
-  net/ixgbe: fix VF interrupt callback leak on close
+Signed-off-by: Anurag Mandal <anurag.mandal@intel.com>
+Acked-by: Bruce Richardson <bruce.richardson@intel.com>
+---
+ drivers/net/intel/ixgbe/ixgbe_rxtx.c | 28 +++++++++++++++++++++++++---
+ 1 file changed, 25 insertions(+), 3 deletions(-)
 
- drivers/net/intel/ixgbe/ixgbe_ethdev.c        | 75 +++++++++++++------
- drivers/net/intel/ixgbe/ixgbe_rxtx.c          | 34 ++++++++-
- .../net/intel/ixgbe/ixgbe_vf_representor.c    |  5 +-
- 3 files changed, 88 insertions(+), 26 deletions(-)
-
+diff --git a/drivers/net/intel/ixgbe/ixgbe_rxtx.c b/drivers/net/intel/ixgbe/ixgbe_rxtx.c
+index 1901811883..49295b5dc8 100644
+--- a/drivers/net/intel/ixgbe/ixgbe_rxtx.c
++++ b/drivers/net/intel/ixgbe/ixgbe_rxtx.c
+@@ -2482,11 +2482,33 @@ ixgbe_tx_free_swring(struct ci_tx_queue *txq)
+ 		rte_free(txq->sw_ring);
+ }
+ 
++static void __rte_cold
++ixgbe_tx_queue_release_mbufs(struct ci_tx_queue *txq)
++{
++	uint16_t i;
++
++	if (txq->use_vec_entry) {
++		ci_txq_release_all_mbufs(txq, false);
++		return;
++	}
++
++	if (txq->sw_ring == NULL)
++		return;
++
++	/* scalar paths only overwrite or NULL an entry after freeing it */
++	for (i = 0; i < txq->nb_tx_desc; i++) {
++		if (txq->sw_ring[i].mbuf != NULL) {
++			rte_pktmbuf_free_seg(txq->sw_ring[i].mbuf);
++			txq->sw_ring[i].mbuf = NULL;
++		}
++	}
++}
++
+ static void __rte_cold
+ ixgbe_tx_queue_release(struct ci_tx_queue *txq)
+ {
+ 	if (txq != NULL && txq->ops != NULL) {
+-		ci_txq_release_all_mbufs(txq, false);
++		ixgbe_tx_queue_release_mbufs(txq);
+ 		txq->ops->free_swring(txq);
+ 		rte_free(txq->rs_last_id);
+ 		rte_memzone_free(txq->mz);
+@@ -3465,7 +3487,7 @@ ixgbe_dev_clear_queues(struct rte_eth_dev *dev)
+ 		struct ci_tx_queue *txq = dev->data->tx_queues[i];
+ 
+ 		if (txq != NULL) {
+-			ci_txq_release_all_mbufs(txq, false);
++			ixgbe_tx_queue_release_mbufs(txq);
+ 			txq->ops->reset(txq);
+ 			dev->data->tx_queue_state[i] = RTE_ETH_QUEUE_STATE_STOPPED;
+ 		}
+@@ -5754,7 +5776,7 @@ ixgbe_dev_tx_queue_stop(struct rte_eth_dev *dev, uint16_t tx_queue_id)
+ 	}
+ 
+ 	if (txq->ops != NULL) {
+-		ci_txq_release_all_mbufs(txq, false);
++		ixgbe_tx_queue_release_mbufs(txq);
+ 		txq->ops->reset(txq);
+ 	}
+ 	dev->data->tx_queue_state[tx_queue_id] = RTE_ETH_QUEUE_STATE_STOPPED;
 -- 
 2.25.1
 
