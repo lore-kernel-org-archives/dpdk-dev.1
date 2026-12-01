@@ -2,72 +2,73 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A94AB606A31A
-	for <dpdk-dev@archiver.kernel.org>; Tue,  1 Dec 2026 19:33:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11090606A31A
+	for <dpdk-dev@archiver.kernel.org>; Tue,  1 Dec 2026 19:33:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=GMg4MdPv
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=YAKwTB6t
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 3C283406A2;
-	Tue,  1 Dec 2026 20:32:55 +0100 (CET)
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com
- [209.85.215.180])
- by mails.dpdk.org (Postfix) with ESMTPS id C563A402B8
- for <dev@dpdk.org>; Tue,  1 Dec 2026 20:32:52 +0100 (CET)
-Received: by mail-pg1-f180.google.com with SMTP id
- 41be03b00d2f7-cdebab6fdb3so2851131a12.2
- for <dev@dpdk.org>; Tue, 01 Dec 2026 11:32:52 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 0C3A0406FF;
+	Tue,  1 Dec 2026 20:32:56 +0100 (CET)
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com
+ [209.85.214.181])
+ by mails.dpdk.org (Postfix) with ESMTPS id 1CA6F4068E
+ for <dev@dpdk.org>; Tue,  1 Dec 2026 20:32:54 +0100 (CET)
+Received: by mail-pl1-f181.google.com with SMTP id
+ d9443c01a7336-2f0464dd6b6so74624155ad.1
+ for <dev@dpdk.org>; Tue, 01 Dec 2026 11:32:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796153571;
- x=1796758371; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796153572;
+ x=1796758372; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=W8AfjfUQ90d7AY/RTb2JPJPUGyi5+IqIzSFfud7LP4c=;
- b=GMg4MdPvnRkvmmrXghcwHlAJ5cLjHZCRDJgrb9KQXnMt9OuG2mhG3Tro0zjTImuu6H
- P4xtNqoE1mlU+EvpXDSgWzm/RipVTacpCRZ+ceEiGmfYR/SrGtTkXcOZHpwBFKnU0eZH
- OzF6ykGwbWNF3+pNqcTLRPhUW+G4ELXK0NvddG3szAXp7uWLUFuddsIklZBxy1j3KQ/q
- p8uKq1//nhDuJJYK2VHTMlXbHroNrYQT/cBr70clfVXQn9I62BjPkkmsfVAvsW3M+5rp
- yOjgZ5EFxUL2C82eXAyKjT2oEy45eXEGtBDWDlIU7DkeTUaJMN+YK9L5vS0D1HOn28KV
- 03pg==
+ bh=ysFRpeSySdmPaUIjD2OCFwarCQSYKi8e3wyr0oA/mJs=;
+ b=YAKwTB6tEI09V+/501qwyxarBuTtO2mDsCK74msXquxrKWqFegzq2OGbtN7aScdlA6
+ 1DSqDjPEqCpS4XM63Atja/9pqk3RLOmg5P6dEtxHRcj23Toim0pPoqcz/zdcPWWR2JUK
+ gRMnOznadqHN77EP2g8Jk7qUdUn3xv3OeQv1eG9u2v5yhDvhW5CAy9Hu+Dxg55CsJLh9
+ K4FmsnDeXLXcbi9z7oqv29nGWw2+q99fVc+EvPkcbGv85O9vEGoIVqq46p9Zeh+j7XAV
+ tEYLvF6Z4yiiUB4ZyauJSX8+rK3Une9Rmc5zLf9Os/fBpVd0aBc+xU23Wl9JZ9zoz0NQ
+ DUIA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796153571; x=1796758371;
+ d=1e100.net; s=20260707; t=1796153572; x=1796758372;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=W8AfjfUQ90d7AY/RTb2JPJPUGyi5+IqIzSFfud7LP4c=;
- b=KUsoW8Y/y2oUGkxA+EEVsqauccH+6BWz0Wz89FDu3CsdUL327sRs04Euwlehdy1v0z
- R0PmBMZv4fWX4OzkG/OAEdi2afCXdhLPpfD7isTansAVkPA1Zmpd4hYTMupdloFAiKT0
- S7MbOQIKnNHEw4yn/dJ5I4oDg+UrqTRD776BPbFy2+NQE4XczJnzrli0n3MwfmteOzyU
- CprCBacCj781nPd5z/RS/slcfryniUW5rR4Rkdf7Wzxgw3a+McIx32L1uuC0fkBAWHBu
- HXdEOyOnWNfNP5CCar+aUnc/AhoxnEUO7qg8HKQ8lhsxL4iqT6020lcZCMQcBdgoMgLJ
- ETsA==
-X-Gm-Message-State: APuU4Z9TngiL5pcnv82AoShLequhjgv9iwJpY1PoDgRPRDM5DjTeG1Hl
- TN0SrS7dU9NaU8q6y1KquwpaCKOTagAyWbTgJJHpi65bUZLNWSnewRQmbbIGTOYCAPeNDEwV3Wo
- JklMP
-X-Gm-Gg: AZFdTZc+yETQoc4Ry2CSwHO0uKBR+OKOOnHP52PZdUawMARHqp8Fy75GrcUiNq8nSQX
- SEe4ibEOgiGX+0dukglRU0e7NwIhyGPQ1SQK4kRuKQF85Z4lezmoNpJNMwehZn6dTB01qHqFK16
- bUL3rek+OxGjlSKpQ0ttdYZ2/1C/T2aFBy/5NJ4hWLSLeKE5SplqSthV8Z3ZrnpB939wMu/h8d8
- wwPco5CUGCSy6fNu4DMKhHUFDl4Vy7yNyyP28HOJSu6tg1eu9iG2GQf1+FUnGVktN+s3QWmHzka
- Lv50jDE1wYR6egoLynXF7TngFGdiCPNf8x4B1Rkj4GB5MhGNf6knxeU4E06F1InMeB2JharyHau
- uGMk1omkBCAtLjq/+BgIzP8jrRvViAMD+1QLzx/nALGbcyGjlZeE0vVRTZIsKZlK4QJuU7TAx1A
- xR1faF60Ut5mHjbm1bJCNiYLp/4RYuhJwtz7woHf1DwRLznmXsbL5KecgYE4SUEPcDxqN6/xvxF
- 8DOcp71wL2v/98noEoU/ORYcM1gxjmL3DlIqKOcU+KSOAVqVdbtykscv6vh3iTjW1Jm2Qx0EbRb
- jOnNxOM3ENG+Xo+utaUtOVusLD2O4wLSx+FEkcJagT6cq7XrujG8wg==
-X-Received: by 2002:a17:90b:288e:b0:3ac:7556:8eda with SMTP id
- 98e67ed59e1d1-3b41c9cf219mr34763363a91.26.1796153571156; 
- Tue, 01 Dec 2026 11:32:51 -0800 (PST)
+ bh=ysFRpeSySdmPaUIjD2OCFwarCQSYKi8e3wyr0oA/mJs=;
+ b=FPGyr2000DzZoRcAXqpwnE2Jvu7VhGWz5zC9oQfc2iP56hvZi31jZt0OiWB09vuBy/
+ //PyDgFpUF3+uAz+uJArHxMknT6gR+Ey8eK5hDaOd3FCw1jWSUUnF/ffIgThbU9m/i/V
+ UH0ta4FhkDEaRnMNZkjp1fI6ApYJ6jWeGRgaH41EQNNKOaxtSyLp6zXmpxjNXFX8pB8N
+ h92kOTuSaL7Dmj9ji36fykVc9KUpb8IB/LUxctCWXQqGe9nCkgWOEn+k73guCJhPdWYD
+ mRBb0x0+9ZlKvMqyjKgVREmy5TTYnW0QJtj3+SMq0D4vY9EtXWbfPUQSJILfZ+sZsYwO
+ 4uSQ==
+X-Gm-Message-State: APuU4Z9kKrrnjkze4HQKj5F0DcvHyY7QsiwvfuNFnToD6FGbgu/W29Y5
+ /NsHN3K9Sh4T5SbP/4l1WFFqNgqar/BPc3qN0PJbV9MQ0kw43+rx5w5DZhKCLMtQYPVKcCRHnJ9
+ ZWBdL
+X-Gm-Gg: AZFdTZd6xhm31SG9RDtNEhtJ1QWiPxzpHs8YBxTYWvbXZA2wlKsYizoZNSnBFQcxMlE
+ 0htzHCT+L2z2vJWgoaWkzCV1efXjVDkAo2oK9BMhc9JRllHHdXVbHGxSw1PVxc5BOiL9zpcBMAp
+ PV9QI1ztCfUAdAQkyLykVNoXZu2Lc8fkFD9xPx1+iSrehrvN++8LHNcFFJUF1/aHfV0bKE1+JHx
+ 61NLEOi55z0JTSxImsXXAj7Tjevp396SNTSxc2faA1njicEf5w/5X8YOgvEsvuACTp1f/M3tqsP
+ Z0ac8qrIHqchAyA7Okq5EGU1tUeepM4YPP6URyKU/BE8MD8o6das40ar+ewRXxSbLKMQF5zRkkl
+ h5RKe2vgNToginsZXqiTzsGbBP8vseLLY0hbUUm4NeW20yw+1ZHiBiDKbaO1VRh4hPfT3Hx7hAB
+ 1PAJXgLKqbanUz8u4SiMV/ckpNSjOn9ybNYtTiIb1kyrBtT5Az1RPcdoouDn2maxylVkoWoUlyI
+ 4AsXTKCnsbgHYEwwvtQ8s+G5cTJ8GrFPxvV3Oi2VU7qzQdtjYYF3M+dDh664LaCBrnFx36sAoP6
+ PpjDE3mnVyhS0NqYiDHG0REj1LGuuBAm+0lXIXIgHJx1RyEGQ7pR4BcffDWyJqYNT76/
+X-Received: by 2002:a17:90b:4ec4:b0:3ac:7116:434a with SMTP id
+ 98e67ed59e1d1-3b41c900858mr35131620a91.15.1796153572431; 
+ Tue, 01 Dec 2026 11:32:52 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b44b21e19fsm23264700a91.0.2026.12.01.11.32.50
+ 98e67ed59e1d1-3b44b21e19fsm23264700a91.0.2026.12.01.11.32.51
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 11:32:50 -0800 (PST)
+ Tue, 01 Dec 2026 11:32:51 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
-Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Anatoly Burakov <anatoly.burakov@intel.com>
-Subject: [PATCH v3 6/8] test/mp: check request with no registered handler
-Date: Tue,  1 Dec 2026 11:31:15 -0800
-Message-ID: <20261201193243.1008280-7-stephen@networkplumber.org>
+Cc: Stephen Hemminger <stephen@networkplumber.org>, stable@dpdk.org,
+ Reshma Pattan <reshma.pattan@intel.com>,
+ Konstantin Ananyev <konstantin.ananyev@huawei.com>
+Subject: [PATCH v3 7/8] pdump: report secondary process failures
+Date: Tue,  1 Dec 2026 11:31:16 -0800
+Message-ID: <20261201193243.1008280-8-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261201193243.1008280-1-stephen@networkplumber.org>
 References: <20261028141750.310963-1-stephen@networkplumber.org>
@@ -91,133 +92,209 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add coverage for requests the peer has no action for. The secondary
-asks the primary for an action nobody registered and checks that the
-call fails with ENOTSUP rather than blocking until the timeout.
+The primary broadcasts an enable to every secondary but ignored the
+replies, so a secondary that could not install its callbacks only
+logged the error. The client was told the enable succeeded and had
+no reason to clean up.
 
-The async form of the same request is checked as well. Its callback
-has to run even though no reply comes back, reporting the request as
-sent and nothing received.
+Return the first error from the enable replies. Disable the
+processes that did enable, so a failed request leaves nothing
+holding the ring. The undo carries the request's ring, so it only
+removes the callbacks that this request installed, and a secondary
+with none left is not an error.
 
-The MP_IGN direction is not covered here. That needs a primary
-broadcasting to a secondary which did not register the action, and
-the test primary is blocked waiting for the secondary to exit.
+A secondary need not own every port. Report a missing port as ENODEV
+and let the secondary handler treat that as nothing to do, otherwise
+a process started with a different set of devices would fail the
+enable for the processes that did install callbacks.
+
+The client has to wait longer than the primary can take, which is
+the enable broadcast plus the undo broadcast.
+
+A disable reply is not propagated. The primary has already removed
+its own callbacks and a secondary started after the enable never
+had any.
+
+This depends on the IPC change earlier in this series. Without it a
+secondary that never called rte_pdump_init() does not reply at all,
+the broadcast times out, and every enable fails. Both patches have
+to be backported together.
+
+Fixes: 278f945402c5 ("pdump: add new library for packet capture")
+Cc: stable@dpdk.org
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- app/test/test_mp_secondary.c | 85 +++++++++++++++++++++++++++++++++++-
- 1 file changed, 84 insertions(+), 1 deletion(-)
+ lib/pdump/rte_pdump.c | 85 ++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 71 insertions(+), 14 deletions(-)
 
-diff --git a/app/test/test_mp_secondary.c b/app/test/test_mp_secondary.c
-index d89419c253..8101c2cafc 100644
---- a/app/test/test_mp_secondary.c
-+++ b/app/test/test_mp_secondary.c
-@@ -53,6 +53,7 @@ test_mp_secondary(void)
- #endif /* RTE_LIB_LPM */
+diff --git a/lib/pdump/rte_pdump.c b/lib/pdump/rte_pdump.c
+index 6b1de5c3ad..b57e4a7a33 100644
+--- a/lib/pdump/rte_pdump.c
++++ b/lib/pdump/rte_pdump.c
+@@ -261,7 +261,7 @@ pdump_tx(uint16_t port, uint16_t queue,
+  */
+ static int
+ pdump_check_queues(uint16_t port, uint16_t queue, uint16_t end_q,
+-		   bool rx, uint16_t operation)
++		   bool rx, uint16_t operation, const struct rte_ring *ring)
+ {
+ 	struct rte_eth_dev *dev = &rte_eth_devices[port];
+ 	bool all = queue == RTE_PDUMP_ALL_QUEUES;
+@@ -297,7 +297,11 @@ pdump_check_queues(uint16_t port, uint16_t queue, uint16_t end_q,
+ 			return -EEXIST;
+ 		}
+ 		if (operation == DISABLE && cbs->cb == NULL) {
+-			if (all)
++			/*
++			 * An undo carries the ring of the failed request and
++			 * only has to remove what that request installed.
++			 */
++			if (all || ring != NULL)
+ 				continue;
+ 			PDUMP_LOG_LINE(ERR,
+ 				"no existing %s callback for port=%u queue=%u",
+@@ -486,7 +490,7 @@ set_pdump_rxtx_cbs(const struct pdump_request *p)
+ 		PDUMP_LOG_LINE(ERR,
+ 			  "failed to get port id for device id=%s",
+ 			  p->device);
+-		ret = -EINVAL;
++		ret = -ENODEV;
+ 		goto free_filter;
+ 	}
  
- #include <rte_string_fns.h>
-+#include <rte_cycles.h>
- 
- #include "process.h"
- 
-@@ -197,6 +198,85 @@ run_object_creation_tests(void)
- 	return 0;
+@@ -534,13 +538,13 @@ set_pdump_rxtx_cbs(const struct pdump_request *p)
+ 	/* check all queues before changing any */
+ 	nb_queues = 0;
+ 	if (flags & RTE_PDUMP_FLAG_RX) {
+-		ret = pdump_check_queues(port, queue, nb_rx_q, true, operation);
++		ret = pdump_check_queues(port, queue, nb_rx_q, true, operation, ring);
+ 		if (ret < 0)
+ 			goto free_filter;
+ 		nb_queues += ret;
+ 	}
+ 	if (flags & RTE_PDUMP_FLAG_TX) {
+-		ret = pdump_check_queues(port, queue, nb_tx_q, false, operation);
++		ret = pdump_check_queues(port, queue, nb_tx_q, false, operation, ring);
+ 		if (ret < 0)
+ 			goto free_filter;
+ 		nb_queues += ret;
+@@ -602,12 +606,13 @@ set_pdump_rxtx_cbs(const struct pdump_request *p)
+ 	return ret;
  }
  
-+#define NO_SUCH_ACTION "test_mp_no_action"
-+#define MP_WAIT_S 5
-+
-+static int async_replied;
-+static int async_nb_sent;
-+static int async_nb_received;
-+
+-static void
 +static int
-+unsupported_async_reply(const struct rte_mp_msg *request __rte_unused,
-+			const struct rte_mp_reply *reply)
-+{
-+	async_nb_sent = reply->nb_sent;
-+	async_nb_received = reply->nb_received;
-+	async_replied = 1;
-+	return 0;
-+}
-+
-+/*
-+ * Run in the secondary to check requests the primary has no handler for.
-+ * The primary answers MP_ERR, so the request fails right away instead of
-+ * waiting for the timeout.
-+ */
-+static int
-+run_unsupported_request_tests(void)
-+{
-+	struct timespec ts = { .tv_sec = MP_WAIT_S, .tv_nsec = 0 };
-+	struct rte_mp_msg msg = { .len_param = 0, .num_fds = 0 };
-+	struct rte_mp_reply reply = { };
-+	time_t start;
-+	int ret;
-+
-+	printf("### Testing request with no handler in primary:\n");
-+
-+	strlcpy(msg.name, NO_SUCH_ACTION, sizeof(msg.name));
-+
-+	start = time(NULL);
-+	ret = rte_mp_request_sync(&msg, &reply, &ts);
-+	if (ret == 0 || rte_errno != ENOTSUP) {
-+		printf("Error: rte_mp_request_sync() returned %d errno %d, expected -1/ENOTSUP\n",
-+		       ret, rte_errno);
-+		free(reply.msgs);
-+		return -1;
+ pdump_request_to_secondary(const struct pdump_request *req)
+ {
+ 	struct rte_mp_msg mp_req = { };
+ 	struct rte_mp_reply mp_reply;
+ 	struct timespec ts = {.tv_sec = MP_TIMEOUT_S, .tv_nsec = 0};
++	int ret = 0, i;
+ 
+ 	PDUMP_LOG_LINE(DEBUG, "forward req %s to secondary", pdump_opname(req->op));
+ 
+@@ -615,14 +620,34 @@ pdump_request_to_secondary(const struct pdump_request *req)
+ 	strlcpy(mp_req.name, PDUMP_MP, sizeof(mp_req.name));
+ 	mp_req.len_param = sizeof(*req);
+ 
+-	if (rte_mp_request_sync(&mp_req, &mp_reply, &ts) != 0)
+-		PDUMP_LOG_LINE(ERR, "rte_mp_request_sync failed");
++	if (rte_mp_request_sync(&mp_req, &mp_reply, &ts) != 0) {
++		PDUMP_LOG_LINE(ERR, "rte_mp_request_sync failed: %s",
++			       rte_strerror(rte_errno));
++		return -rte_errno;
 +	}
-+	/* a dropped request would have cost the full timeout */
-+	if (time(NULL) - start >= MP_WAIT_S) {
-+		printf("Error: rte_mp_request_sync() waited for the timeout\n");
-+		return -1;
-+	}
-+	printf("# Checked rte_mp_request_sync() returns ENOTSUP\n");
-+
-+	async_replied = 0;
-+	if (rte_mp_request_async(&msg, &ts, unsupported_async_reply) != 0) {
-+		printf("Error: rte_mp_request_async() failed: %s\n",
-+		       rte_strerror(rte_errno));
-+		return -1;
-+	}
-+
-+	/* the callback runs on the interrupt thread */
-+	for (int i = 0; i < MP_WAIT_S * 10 && !async_replied; i++)
-+		rte_delay_ms(100);
-+
-+	if (!async_replied) {
-+		printf("Error: rte_mp_request_async() callback never ran\n");
-+		return -1;
-+	}
+ 
+-	else if (mp_reply.nb_sent != mp_reply.nb_received)
+-		PDUMP_LOG_LINE(ERR, "not all secondary's replied (sent %u recv %u)",
+-			       mp_reply.nb_sent, mp_reply.nb_received);
 +	/*
-+	 * The request was sent and answered with an error, so the callback
-+	 * must see it as sent but carrying no reply.
++	 * A secondary that failed has already undone its own callbacks.
++	 * A process without pdump registered is skipped by the IPC layer
++	 * rather than counted as a reply, so every reply here is from a
++	 * process that ran the request.
 +	 */
-+	if (async_nb_sent != 1 || async_nb_received != 0) {
-+		printf("Error: async reply sent %d received %d, expected 1/0\n",
-+		       async_nb_sent, async_nb_received);
-+		return -1;
++	for (i = 0; i < mp_reply.nb_received; i++) {
++		const struct pdump_response *resp =
++			(const struct pdump_response *)mp_reply.msgs[i].param;
++
++		if (resp->err_value != 0) {
++			PDUMP_LOG_LINE(ERR, "secondary failed to %s: %s",
++				       pdump_opname(req->op),
++				       rte_strerror(-resp->err_value));
++			if (ret == 0)
++				ret = resp->err_value;
++		}
 +	}
-+	printf("# Checked rte_mp_request_async() callback runs with no reply\n");
-+
-+	return 0;
-+}
-+
- /* if called in a primary process, just spawns off a secondary process to
-  * run validation tests - which brings us right back here again...
-  * if called in a secondary process, this runs a series of API tests to check
-@@ -211,7 +291,10 @@ test_mp_secondary(void)
  
- 	printf("IN SECONDARY PROCESS\n");
- 
--	return run_object_creation_tests();
-+	if (run_object_creation_tests() < 0)
-+		return -1;
+ 	free(mp_reply.msgs);
 +
-+	return run_unsupported_request_tests();
++	return ret;
  }
  
- #endif /* !RTE_EXEC_ENV_WINDOWS */
+ /* Allocate temporary storage for passing state to the alarm thread for deferred handling */
+@@ -682,6 +707,17 @@ pdump_handle_primary_request(const struct rte_mp_msg *mp_msg, const void *peer)
+ 
+ 		/* Can just do it now, no need for interrupt thread */
+ 		ret = set_pdump_rxtx_cbs(req);
++
++		/*
++		 * Not every secondary owns every port. A process that does
++		 * not have this one has nothing to install and must not fail
++		 * the request for the processes that do.
++		 */
++		if (ret == -ENODEV) {
++			PDUMP_LOG_LINE(DEBUG, "port %s not present, nothing to do",
++				       req->device);
++			ret = 0;
++		}
+ 	}
+ 
+ 	return pdump_send_response(req, ret, peer);
+@@ -701,10 +737,30 @@ __pdump_request(void *param)
+ 	PDUMP_LOG_LINE(DEBUG, "primary pdump %s", pdump_opname(req->op));
+ 
+ 	ret = set_pdump_rxtx_cbs(req);
++	if (ret != 0)
++		goto respond;
+ 
+ 	/* Primary process is responsible for broadcasting request to all secondaries */
+-	if (ret == 0)
+-		pdump_request_to_secondary(req);
++	ret = pdump_request_to_secondary(req);
++
++	if (req->op != ENABLE) {
++		/*
++		 * The primary already removed its callbacks. A secondary
++		 * started after the enable never had any, so its failure
++		 * does not mean the capture is still live.
++		 */
++		ret = 0;
++	} else if (ret != 0) {
++		/* Undo the processes that did enable, the rest have nothing */
++		struct pdump_request undo = *req;
++
++		undo.op = DISABLE;
++		undo.prm = NULL;	/* no filter needed to remove callbacks */
++		set_pdump_rxtx_cbs(&undo);
++		pdump_request_to_secondary(&undo);
++	}
++
++respond:
+ 
+ 	pdump_send_response(req, ret, bundle->peer);
+ 	free(bundle);
+@@ -883,7 +939,8 @@ pdump_prepare_client_request(const char *device, uint16_t queue,
+ 	int ret = -1;
+ 	struct rte_mp_msg mp_req, *mp_rep;
+ 	struct rte_mp_reply mp_reply;
+-	struct timespec ts = {.tv_sec = MP_TIMEOUT_S, .tv_nsec = 0};
++	/* the primary may broadcast an enable and then an undo */
++	struct timespec ts = {.tv_sec = 2 * MP_TIMEOUT_S + 1, .tv_nsec = 0};
+ 	struct pdump_request *req = (struct pdump_request *)mp_req.param;
+ 	struct pdump_response *resp;
+ 
 -- 
 2.53.0
 
