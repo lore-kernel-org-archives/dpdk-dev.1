@@ -2,49 +2,48 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E48E8606A320
-	for <dpdk-dev@archiver.kernel.org>; Tue,  1 Dec 2026 15:17:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB252606A329
+	for <dpdk-dev@archiver.kernel.org>; Tue,  1 Dec 2026 15:17:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cnzL/k80
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S/hM9+Fj
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 67EC44069F;
-	Tue,  1 Dec 2026 16:16:55 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id 2E833406B7;
+	Tue,  1 Dec 2026 16:16:56 +0100 (CET)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
- by mails.dpdk.org (Postfix) with ESMTPS id 4FEED40616
- for <dev@dpdk.org>; Tue,  1 Dec 2026 16:16:50 +0100 (CET)
+ by mails.dpdk.org (Postfix) with ESMTPS id D90F740678
+ for <dev@dpdk.org>; Tue,  1 Dec 2026 16:16:51 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796138211; x=1827674211;
+ t=1796138212; x=1827674212;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=cP7zhjJy0I5Sphd8k6l9IomNKAQMfyJy53pWbQ6WlTw=;
- b=cnzL/k80WbXk3/NZTUbfCDdR7R7EympLStori9TrYYcOrDAP7ZG+egQx
- IR9E+I5h0JCN0JtigbtrZ6uTl23Zyjq/dsPCDTZyxtn7Ps0Q9N8nneXpr
- i8PRtA4UVG7Acwgg+UGaMvMH3LoIpiGepXEYMziYg0NN84aM/ECqIT5Vv
- NFr953HcYzYjjDy6X9jrmzfgjng4+qku0ba2mK99gVBmeefQ4sEiY8LRF
- typsPeJKnP+BV6ughu54kocndO+n4pj4mggANtKeE31Rg8xy3hBdQO+CO
- QsWTgXL2tXxpBloKWgWulPa99wTYRpgkTvJFBdptpQ3FQxta201YaLZYi g==;
-X-CSE-ConnectionGUID: 1XGcXCnjSeqZfhWw1i+3Ow==
-X-CSE-MsgGUID: qUB4iWXwQBSwfjZ7mI5ouw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5023497"
+ bh=ZWXlZtieZlKSIF1agjOJaEwEwhz3KUX8zzfWG8Z0yqU=;
+ b=S/hM9+Fjx/Kho8UUw261by65mnbK5ZNFnYrF+G+oqS+BKrmhblfDs6kl
+ OTTm4tkrpcp+QUpBAwivZ66Jt8ceiGqREgzP+HXzFvb63fMy+ZjgiZG+2
+ efEs7ol/NxpFDvAnGBMFampofENcFmd0VsuW186dQXkfbZt/AFKqvApqm
+ GmS9h49J4uvWtHutBa6x+alO7WFeej2fByE0xbc70PT0DyjPCkd23Aq5P
+ B9yDMq4MPCWLqejO6k6pUXzlJjcW1MUbi9uZ/zkKHOcV2MKZMguvV+BVr
+ ghPgG+1qYmJreHKMgtCjO9sn/oBZvr+rL6u1Ta9HYxVffMKIDbcFFFV2H g==;
+X-CSE-ConnectionGUID: kkYVSkgARB24rSUp+/AZgQ==
+X-CSE-MsgGUID: kUU4N0q5SpaOPnqWOigoVQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5023500"
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="5023497"
+   d="scan'208";a="5023500"
 Received: from fmviesa001.fm.intel.com ([10.60.135.141])
  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 07:16:50 -0800
-X-CSE-ConnectionGUID: wbFVL/EwTSiClX2JMLqK+g==
-X-CSE-MsgGUID: qv83FesMQcisxfJjAIP3Eg==
+ 01 Dec 2026 07:16:51 -0800
+X-CSE-ConnectionGUID: q8gdy8bNT6aIPOXPqCT9uQ==
+X-CSE-MsgGUID: DTP9hZhtQM2mCW29C8r0/Q==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13749413"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13749417"
 Received: from silpixa00401385.ir.intel.com ([10.20.224.226])
- by fmviesa001.fm.intel.com with ESMTP; 01 Dec 2026 07:16:48 -0800
+ by fmviesa001.fm.intel.com with ESMTP; 01 Dec 2026 07:16:49 -0800
 From: Bruce Richardson <bruce.richardson@intel.com>
 To: dev@dpdk.org
 Cc: Bruce Richardson <bruce.richardson@intel.com>
-Subject: [PATCH 08/11] hash: add explicit handling for RSS with split L3/L4
- data
-Date: Tue,  1 Dec 2026 15:16:20 +0000
-Message-ID: <20261201151623.2240031-9-bruce.richardson@intel.com>
+Subject: [PATCH 09/11] test/thash: add perf tests for new RSS functions
+Date: Tue,  1 Dec 2026 15:16:21 +0000
+Message-ID: <20261201151623.2240031-10-bruce.richardson@intel.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261201151623.2240031-1-bruce.richardson@intel.com>
 References: <20261201151623.2240031-1-bruce.richardson@intel.com>
@@ -67,384 +66,172 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If the L3 header has options or extension headers after the IP
-addresses, then we cannot just compute the RSS hash of the L3+L4 data as
-a contiguous block. Creating a generic function which merges the data
-together using scalar functions leads to slowdown in the subsequent
-vector functions, due to failed store forwarding (small stores followed
-by larger loads). We can fix this by creating explicit vector split-key
-handling functions, which will use vector stores rather than scalar when
-merging the values to be hashed.
+Add performance tests for the RSS calculation functions for L3/L4 keys.
+For each look at l3, l3+contiguous l4, and l3+split l4.
 
 Signed-off-by: Bruce Richardson <bruce.richardson@intel.com>
 ---
- app/test/test_thash.c        | 129 +++++++++++++++++++++++++++++++++++
- lib/hash/thash_gfni_avx512.c |  33 +++++++++
- lib/hash/thash_private.h     |  20 ++++++
- lib/hash/thash_rss.c         |  52 +++++++-------
- 4 files changed, 210 insertions(+), 24 deletions(-)
+ app/test/test_thash_perf.c | 97 ++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 94 insertions(+), 3 deletions(-)
 
-diff --git a/app/test/test_thash.c b/app/test/test_thash.c
-index 413292943d..148213be4b 100644
---- a/app/test/test_thash.c
-+++ b/app/test/test_thash.c
-@@ -2,6 +2,9 @@
-  * Copyright(c) 2015-2019 Vladimir Medvedkin <medvedkinv@gmail.com>
+diff --git a/app/test/test_thash_perf.c b/app/test/test_thash_perf.c
+index 9d391fd296..44bda932c7 100644
+--- a/app/test/test_thash_perf.c
++++ b/app/test/test_thash_perf.c
+@@ -3,8 +3,10 @@
   */
  
+ #include <stdio.h>
 +#include <stdbool.h>
+ #include <stdint.h>
+ #include <stdlib.h>
 +#include <string.h>
-+
- #include <rte_common.h>
- #include <rte_eal.h>
- #include <rte_errno.h>
-@@ -9,7 +12,9 @@
- #include <rte_random.h>
- #include <rte_malloc.h>
- #include <rte_byteorder.h>
-+#include <rte_vect.h>
+ #include <math.h>
  
-+#include "generic/rte_vect.h"
+ #include <rte_cpuflags.h>
+@@ -12,12 +14,14 @@
+ #include <rte_malloc.h>
+ #include <rte_random.h>
+ #include <rte_thash.h>
++#include <rte_thash_rss.h>
+ #include <rte_vect.h>
+ 
  #include "test.h"
  
- #include <rte_thash.h>
-@@ -402,6 +407,129 @@ test_rss_ctx_create_free(void)
- 	return TEST_SUCCESS;
+ #define ITERATIONS	(1 << 15)
+ #define BATCH_SZ	(1 << 10)
++#define RSS_ITERATIONS	(1 << 12)
+ 
+ #define IPV4_2_TUPLE_LEN	(8)
+ #define IPV4_4_TUPLE_LEN	(12)
+@@ -86,6 +90,66 @@ run_rss_calc_bulk(uint32_t *tuples[BATCH_SZ], int len, const void *key)
+ 	return end_tsc - start_tsc;
  }
  
++#define RUN_PACKET_BENCH(label, call) do { \
++	volatile uint32_t accumulated = 0; \
++	const uint64_t start = rte_rdtsc_precise(); \
++	for (unsigned int i = 0; i < RSS_ITERATIONS; i++) { \
++		for (unsigned int j = 0; j < BATCH_SZ; j++) { \
++			uint32_t hash; \
++			if ((call) != 0) \
++				return -1; \
++			accumulated ^= hash; \
++		} \
++	} \
++	const uint64_t elapsed = rte_rdtsc_precise() - start; \
++	printf("Average %-32s %.1f cycles (%s)\n", label, \
++		(double)elapsed / (RSS_ITERATIONS * BATCH_SZ), mode); \
++	RTE_SET_USED(accumulated); \
++} while (0)
++
 +static int
-+check_rss_packet_hashes(const struct rte_thash_rss_ctx *ctx)
++run_rss_packet_perf(const struct rte_thash_rss_ctx *ctx, const char *mode)
 +{
-+	struct {
++	static struct {
 +		struct rte_ipv4_hdr ip;
 +		uint8_t ports[4];
-+	} v4_packet = {0};
-+	struct {
++	} v4[BATCH_SZ];
++	static struct {
 +		struct rte_ipv6_hdr ip;
 +		uint8_t ports[4];
-+	} v6_packet = {0};
-+	uint8_t split_ports[4];
-+	uint32_t hash;
++	} v6[BATCH_SZ];
++	static uint8_t split_ports[BATCH_SZ][4];
 +
-+	for (unsigned int i = 0; i < RTE_DIM(v4_tbl); i++) {
-+		const rte_be16_t sport = rte_cpu_to_be_16(v4_tbl[i].src_port);
-+		const rte_be16_t dport = rte_cpu_to_be_16(v4_tbl[i].dst_port);
++	for (unsigned int i = 0; i < BATCH_SZ; i++) {
++		const uint32_t ports = rte_rand();
 +
-+		v4_packet.ip.src_addr = rte_cpu_to_be_32(v4_tbl[i].src_ip);
-+		v4_packet.ip.dst_addr = rte_cpu_to_be_32(v4_tbl[i].dst_ip);
-+		memcpy(v4_packet.ports, &sport, sizeof(sport));
-+		memcpy(v4_packet.ports + sizeof(sport), &dport, sizeof(dport));
-+		memcpy(split_ports, v4_packet.ports, sizeof(split_ports));
-+
-+		TEST_ASSERT_SUCCESS(rte_thash_rss_ipv4_l3(ctx, &v4_packet.ip, &hash),
-+			"IPv4 L3 hash failed at %u", i);
-+		TEST_ASSERT_EQUAL(hash, v4_tbl[i].hash_l3, "IPv4 L3 hash mismatch at %u", i);
-+		TEST_ASSERT_SUCCESS(rte_thash_rss_ipv4_l4(ctx, &v4_packet.ip,
-+				v4_packet.ports, &hash), "IPv4 adjacent L4 hash failed at %u", i);
-+		TEST_ASSERT_EQUAL(hash, v4_tbl[i].hash_l3l4,
-+			"IPv4 adjacent L4 hash mismatch at %u", i);
-+		TEST_ASSERT_SUCCESS(rte_thash_rss_ipv4_l4(ctx, &v4_packet.ip, split_ports, &hash),
-+			"IPv4 split L4 hash failed at %u", i);
-+		TEST_ASSERT_EQUAL(hash, v4_tbl[i].hash_l3l4,
-+			"IPv4 split L4 hash mismatch at %u", i);
-+	}
-+
-+	for (unsigned int i = 0; i < RTE_DIM(v6_tbl); i++) {
-+		const rte_be16_t sport = rte_cpu_to_be_16(v6_tbl[i].src_port);
-+		const rte_be16_t dport = rte_cpu_to_be_16(v6_tbl[i].dst_port);
-+
-+		v6_packet.ip.src_addr = v6_tbl[i].src_ip;
-+		v6_packet.ip.dst_addr = v6_tbl[i].dst_ip;
-+		memcpy(v6_packet.ports, &sport, sizeof(sport));
-+		memcpy(v6_packet.ports + sizeof(sport), &dport, sizeof(dport));
-+		memcpy(split_ports, v6_packet.ports, sizeof(split_ports));
-+
-+		TEST_ASSERT_SUCCESS(rte_thash_rss_ipv6_l3(ctx, &v6_packet.ip, &hash),
-+			"IPv6 L3 hash failed at %u", i);
-+		TEST_ASSERT_EQUAL(hash, v6_tbl[i].hash_l3, "IPv6 L3 hash mismatch at %u", i);
-+		TEST_ASSERT_SUCCESS(rte_thash_rss_ipv6_l4(ctx, &v6_packet.ip,
-+				v6_packet.ports, &hash), "IPv6 adjacent L4 hash failed at %u", i);
-+		TEST_ASSERT_EQUAL(hash, v6_tbl[i].hash_l3l4,
-+			"IPv6 adjacent L4 hash mismatch at %u", i);
-+		TEST_ASSERT_SUCCESS(rte_thash_rss_ipv6_l4(ctx, &v6_packet.ip, split_ports, &hash),
-+			"IPv6 split L4 hash failed at %u", i);
-+		TEST_ASSERT_EQUAL(hash, v6_tbl[i].hash_l3l4,
-+			"IPv6 split L4 hash mismatch at %u", i);
-+	}
-+
-+	TEST_ASSERT_EQUAL(rte_thash_rss_ipv4_l3(NULL, &v4_packet.ip, &hash), -EINVAL,
-+		"IPv4 L3 accepted NULL context");
-+	TEST_ASSERT_EQUAL(rte_thash_rss_ipv4_l3(ctx, NULL, &hash), -EINVAL,
-+		"IPv4 L3 accepted NULL header");
-+	TEST_ASSERT_EQUAL(rte_thash_rss_ipv4_l3(ctx, &v4_packet.ip, NULL), -EINVAL,
-+		"IPv4 L3 accepted NULL result");
-+	TEST_ASSERT_EQUAL(rte_thash_rss_ipv6_l3(NULL, &v6_packet.ip, &hash), -EINVAL,
-+		"IPv6 L3 accepted NULL context");
-+	TEST_ASSERT_EQUAL(rte_thash_rss_ipv6_l3(ctx, NULL, &hash), -EINVAL,
-+		"IPv6 L3 accepted NULL header");
-+	TEST_ASSERT_EQUAL(rte_thash_rss_ipv6_l3(ctx, &v6_packet.ip, NULL), -EINVAL,
-+		"IPv6 L3 accepted NULL result");
-+	TEST_ASSERT_EQUAL(rte_thash_rss_ipv4_l4(NULL, &v4_packet.ip, split_ports, &hash),
-+		-EINVAL, "IPv4 L4 accepted NULL context");
-+	TEST_ASSERT_EQUAL(rte_thash_rss_ipv4_l4(ctx, NULL, split_ports, &hash),
-+		-EINVAL, "IPv4 L4 accepted NULL header");
-+	TEST_ASSERT_EQUAL(rte_thash_rss_ipv4_l4(ctx, &v4_packet.ip, NULL, &hash),
-+		-EINVAL, "IPv4 L4 accepted NULL ports");
-+	TEST_ASSERT_EQUAL(rte_thash_rss_ipv4_l4(ctx, &v4_packet.ip, split_ports, NULL),
-+		-EINVAL, "IPv4 L4 accepted NULL result");
-+	TEST_ASSERT_EQUAL(rte_thash_rss_ipv6_l4(NULL, &v6_packet.ip, split_ports, &hash),
-+		-EINVAL, "IPv6 L4 accepted NULL context");
-+	TEST_ASSERT_EQUAL(rte_thash_rss_ipv6_l4(ctx, NULL, split_ports, &hash),
-+		-EINVAL, "IPv6 L4 accepted NULL header");
-+	TEST_ASSERT_EQUAL(rte_thash_rss_ipv6_l4(ctx, &v6_packet.ip, NULL, &hash),
-+		-EINVAL, "IPv6 L4 accepted NULL ports");
-+	TEST_ASSERT_EQUAL(rte_thash_rss_ipv6_l4(ctx, &v6_packet.ip, split_ports, NULL),
-+		-EINVAL, "IPv6 L4 accepted NULL result");
-+
-+	return TEST_SUCCESS;
-+}
-+
-+static int
-+test_rss_packet_hashes(void)
-+{
-+	const uint16_t original_bitwidth = rte_vect_get_max_simd_bitwidth();
-+	const uint16_t bitwidths[] = { RTE_VECT_SIMD_DISABLED, RTE_VECT_SIMD_512 };
-+	bool bitwidth_changed = false;
-+	int ret = TEST_SUCCESS;
-+
-+	for (unsigned int i = 0; i < RTE_DIM(bitwidths); i++) {
-+		const bool forced = rte_vect_set_max_simd_bitwidth(bitwidths[i]) != 0;
-+		struct rte_thash_rss_ctx *ctx = rte_thash_rss_ctx_create(default_rss_key,
-+				sizeof(default_rss_key), 0);
-+
-+		if (!forced)
-+			bitwidth_changed = true;
-+		if (ctx == NULL)
-+			ret = -TEST_FAILED;
-+		else {
-+			ret = check_rss_packet_hashes(ctx);
-+			rte_thash_rss_ctx_free(ctx);
++		v4[i].ip.src_addr = rte_rand();
++		v4[i].ip.dst_addr = rte_rand();
++		for (unsigned int byte = 0; byte < sizeof(v6[i].ip.src_addr); byte++) {
++			v6[i].ip.src_addr.a[byte] = rte_rand();
++			v6[i].ip.dst_addr.a[byte] = rte_rand();
 +		}
-+		if (ret != TEST_SUCCESS || forced)
-+			break;
-+		printf("Checked RSS packet hashes with SIMD bitwidth: %u\n", bitwidths[i]);
++		memcpy(v4[i].ports, &ports, sizeof(ports));
++		memcpy(v6[i].ports, &ports, sizeof(ports));
++		memcpy(split_ports[i], &ports, sizeof(ports));
 +	}
 +
-+	if (bitwidth_changed)
-+		rte_vect_set_max_simd_bitwidth(original_bitwidth);
-+	return ret;
-+}
++	printf("\nRSS packet hash (%s):\n", mode);
++	RUN_PACKET_BENCH("rte_thash_rss_ipv4_l3", rte_thash_rss_ipv4_l3(ctx, &v4[j].ip, &hash));
++	RUN_PACKET_BENCH("rte_thash_rss_ipv4_l4 direct",
++		rte_thash_rss_ipv4_l4(ctx, &v4[j].ip, v4[j].ports, &hash));
++	RUN_PACKET_BENCH("rte_thash_rss_ipv4_l4 split",
++		rte_thash_rss_ipv4_l4(ctx, &v4[j].ip, split_ports[j], &hash));
++	RUN_PACKET_BENCH("rte_thash_rss_ipv6_l3", rte_thash_rss_ipv6_l3(ctx, &v6[j].ip, &hash));
++	RUN_PACKET_BENCH("rte_thash_rss_ipv6_l4 direct",
++		rte_thash_rss_ipv6_l4(ctx, &v6[j].ip, v6[j].ports, &hash));
++	RUN_PACKET_BENCH("rte_thash_rss_ipv6_l4 split",
++		rte_thash_rss_ipv6_l4(ctx, &v6[j].ip, split_ports[j], &hash));
 +
++	return 0;
++}
++#undef RUN_PACKET_BENCH
++
+ static void
+ run_thash_test(unsigned int tuple_len)
+ {
+@@ -137,7 +201,7 @@ run_thash_test(unsigned int tuple_len)
+ static void
+ enable_gfni_simd_bitwidth(void)
+ {
+-#ifdef RTE_THASH_GFNI_DEFINED
++#ifdef RTE_ARCH_X86
+ 	const uint16_t cur = rte_vect_get_max_simd_bitwidth();
+ 
+ 	if (cur >= RTE_VECT_SIMD_512)
+@@ -151,7 +215,8 @@ enable_gfni_simd_bitwidth(void)
+ 
+ 	const int ret = rte_vect_set_max_simd_bitwidth(RTE_VECT_SIMD_512);
+ 	if (ret != 0) {
+-		printf("WARNING: CPU supports GFNI, but max SIMD bitwidth is pinned at %u, so GFNI is not benchmarked\n",
++		printf("WARNING: CPU supports GFNI, but max SIMD bitwidth is pinned at %u, "
++			"so GFNI is not benchmarked\n",
+ 			cur);
+ 		return;
+ 	}
+@@ -164,14 +229,40 @@ enable_gfni_simd_bitwidth(void)
  static int
- test_create_invalid(void)
+ test_thash_perf(void)
  {
-@@ -1075,6 +1203,7 @@ static struct unit_test_suite thash_tests = {
- 	TEST_CASE(test_toeplitz_hash_gfni_bulk),
- 	TEST_CASE(test_big_tuple_gfni),
- 	TEST_CASE(test_rss_ctx_create_free),
-+	TEST_CASE(test_rss_packet_hashes),
- 	TEST_CASE(test_create_invalid),
- 	TEST_CASE(test_multiple_create),
- 	TEST_CASE(test_free_null),
-diff --git a/lib/hash/thash_gfni_avx512.c b/lib/hash/thash_gfni_avx512.c
-index 3804341f7b..e738812807 100644
---- a/lib/hash/thash_gfni_avx512.c
-+++ b/lib/hash/thash_gfni_avx512.c
-@@ -2,6 +2,9 @@
-  * Copyright(c) 2026 Intel Corporation
-  */
++	const uint16_t original_bitwidth = rte_vect_get_max_simd_bitwidth();
++	const bool scalar_selected =
++		rte_vect_set_max_simd_bitwidth(RTE_VECT_SIMD_DISABLED) == 0;
++	struct rte_thash_rss_ctx *scalar = rte_thash_rss_ctx_create(default_rss_key,
++			sizeof(default_rss_key), 0);
++	struct rte_thash_rss_ctx *simd = NULL;
++	int ret;
++
++	if (scalar_selected)
++		rte_vect_set_max_simd_bitwidth(original_bitwidth);
++	if (scalar == NULL)
++		return -1;
++
+ 	enable_gfni_simd_bitwidth();
++	if (scalar_selected && rte_vect_get_max_simd_bitwidth() >= RTE_VECT_SIMD_512) {
++		simd = rte_thash_rss_ctx_create(default_rss_key, sizeof(default_rss_key), 0);
++		if (simd == NULL) {
++			rte_thash_rss_ctx_free(scalar);
++			return -1;
++		}
++	}
  
-+#include <stdalign.h>
-+#include <string.h>
-+
- #include <rte_thash_x86_gfni.h>
+ 	run_thash_test(IPV4_2_TUPLE_LEN);
+ 	run_thash_test(IPV4_4_TUPLE_LEN);
+ 	run_thash_test(IPV6_2_TUPLE_LEN);
+ 	run_thash_test(IPV6_4_TUPLE_LEN);
  
- #include "thash_private.h"
-@@ -33,3 +36,33 @@ thash_gfni_avx512_36B(const struct rte_thash_rss_ctx *ctx, const uint8_t *tuple)
- {
- 	return rte_thash_gfni(ctx->data.matrices, tuple, 36);
- }
+-	return 0;
++	ret = run_rss_packet_perf(scalar, scalar_selected ? "scalar" : "configured SIMD");
++	if (ret == 0 && simd != NULL)
++		ret = run_rss_packet_perf(simd, "512-bit limit");
++	rte_thash_rss_ctx_free(scalar);
++	rte_thash_rss_ctx_free(simd);
 +
-+uint32_t
-+thash_gfni_avx512_12B_split(const struct rte_thash_rss_ctx *ctx,
-+	const uint8_t *addresses, const uint8_t *ports)
-+{
-+	alignas(64) uint8_t tuple[64];
-+	uint32_t ports_value;
-+
-+	memcpy(&ports_value, ports, sizeof(ports_value));
-+	__m512i value = _mm512_maskz_loadu_epi8(UINT64_C(0xff), addresses);
-+	value = _mm512_mask_set1_epi32(value, UINT16_C(1) << 2, ports_value);
-+	_mm512_store_si512(tuple, value);
-+
-+	return rte_thash_gfni(ctx->data.matrices, tuple, 12);
-+}
-+
-+uint32_t
-+thash_gfni_avx512_36B_split(const struct rte_thash_rss_ctx *ctx,
-+	const uint8_t *addresses, const uint8_t *ports)
-+{
-+	alignas(64) uint8_t tuple[64];
-+	uint32_t ports_value;
-+
-+	memcpy(&ports_value, ports, sizeof(ports_value));
-+	__m512i value = _mm512_maskz_loadu_epi8(UINT64_C(0xffffffff), addresses);
-+	value = _mm512_mask_set1_epi32(value, UINT16_C(1) << 8, ports_value);
-+	_mm512_store_si512(tuple, value);
-+
-+	return rte_thash_gfni(ctx->data.matrices, tuple, 36);
-+}
-diff --git a/lib/hash/thash_private.h b/lib/hash/thash_private.h
-index 2860866c4a..a7a1b0148f 100644
---- a/lib/hash/thash_private.h
-+++ b/lib/hash/thash_private.h
-@@ -13,12 +13,16 @@
- struct rte_thash_rss_ctx;
- 
- typedef uint32_t (*thash_fn_t)(const struct rte_thash_rss_ctx *ctx, const uint8_t *tuple);
-+typedef uint32_t (*thash_split_fn_t)(const struct rte_thash_rss_ctx *ctx,
-+	const uint8_t *addresses, const uint8_t *ports);
- 
- struct thash_rss_ops {
- 	thash_fn_t hash_8;
- 	thash_fn_t hash_12;
- 	thash_fn_t hash_32;
- 	thash_fn_t hash_36;
-+	thash_split_fn_t hash_12_split;
-+	thash_split_fn_t hash_36_split;
- };
- 
- struct rte_thash_rss_ctx {
-@@ -47,6 +51,14 @@ thash_gfni_avx512_32B(const struct rte_thash_rss_ctx *ctx, const uint8_t *tuple)
- uint32_t
- thash_gfni_avx512_36B(const struct rte_thash_rss_ctx *ctx, const uint8_t *tuple);
- 
-+uint32_t
-+thash_gfni_avx512_12B_split(const struct rte_thash_rss_ctx *ctx, const uint8_t *addresses,
-+		const uint8_t *ports);
-+
-+uint32_t
-+thash_gfni_avx512_36B_split(const struct rte_thash_rss_ctx *ctx, const uint8_t *addresses,
-+		const uint8_t *ports);
-+
- uint32_t
- thash_scalar_8B(const struct rte_thash_rss_ctx *ctx, const uint8_t *tuple);
- 
-@@ -59,6 +71,14 @@ thash_scalar_32B(const struct rte_thash_rss_ctx *ctx, const uint8_t *tuple);
- uint32_t
- thash_scalar_36B(const struct rte_thash_rss_ctx *ctx, const uint8_t *tuple);
- 
-+uint32_t
-+thash_scalar_12B_split(const struct rte_thash_rss_ctx *ctx, const uint8_t *addresses,
-+		const uint8_t *ports);
-+
-+uint32_t
-+thash_scalar_36B_split(const struct rte_thash_rss_ctx *ctx, const uint8_t *addresses,
-+		const uint8_t *ports);
-+
- bool
- thash_gfni_avx512_usable(void);
- 
-diff --git a/lib/hash/thash_rss.c b/lib/hash/thash_rss.c
-index ddc07720a3..95fecd6d92 100644
---- a/lib/hash/thash_rss.c
-+++ b/lib/hash/thash_rss.c
-@@ -53,11 +53,35 @@ thash_scalar_36B(const struct rte_thash_rss_ctx *ctx, const uint8_t *tuple)
- 	return thash_scalar((const uint8_t *)ctx->data.key, tuple, 36);
++	return ret;
  }
  
-+uint32_t
-+thash_scalar_12B_split(const struct rte_thash_rss_ctx *ctx,
-+	const uint8_t *addresses, const uint8_t *ports)
-+{
-+	uint8_t tuple[12];
-+
-+	memcpy(tuple, addresses, 8);
-+	memcpy(&tuple[8], ports, 4);
-+	return thash_scalar((const uint8_t *)ctx->data.key, tuple, 12);
-+}
-+
-+uint32_t
-+thash_scalar_36B_split(const struct rte_thash_rss_ctx *ctx,
-+	const uint8_t *addresses, const uint8_t *ports)
-+{
-+	uint8_t tuple[36];
-+
-+	memcpy(tuple, addresses, 32);
-+	memcpy(&tuple[32], ports, 4);
-+	return thash_scalar((const uint8_t *)ctx->data.key, tuple, 36);
-+}
-+
- static const struct thash_rss_ops scalar_ops = {
- 	.hash_8 = thash_scalar_8B,
- 	.hash_12 = thash_scalar_12B,
- 	.hash_32 = thash_scalar_32B,
- 	.hash_36 = thash_scalar_36B,
-+	.hash_12_split = thash_scalar_12B_split,
-+	.hash_36_split = thash_scalar_36B_split,
- };
- 
- #ifdef CC_THASH_GFNI_AVX512_SUPPORT
-@@ -66,6 +90,8 @@ static const struct thash_rss_ops gfni_avx512_ops = {
- 	.hash_12 = thash_gfni_avx512_12B,
- 	.hash_32 = thash_gfni_avx512_32B,
- 	.hash_36 = thash_gfni_avx512_36B,
-+	.hash_12_split = thash_gfni_avx512_12B_split,
-+	.hash_36_split = thash_gfni_avx512_36B_split,
- };
- #endif
- 
-@@ -130,17 +156,6 @@ rte_thash_rss_ipv6_l3(const struct rte_thash_rss_ctx *ctx,
- 	return 0;
- }
- 
--static __rte_noinline uint32_t
--thash_ipv4_l4_gather(const struct rte_thash_rss_ctx *ctx,
--	const struct rte_ipv4_hdr *ip, const void *l4_hdr)
--{
--	uint8_t tuple[12];
--
--	memcpy(tuple, &ip->src_addr, 2 * sizeof(ip->src_addr));
--	memcpy(&tuple[8], l4_hdr, 4);
--	return ctx->ops->hash_12(ctx, tuple);
--}
--
- RTE_EXPORT_EXPERIMENTAL_SYMBOL(rte_thash_rss_ipv4_l4, 27.03)
- int
- rte_thash_rss_ipv4_l4(const struct rte_thash_rss_ctx *ctx,
-@@ -152,22 +167,11 @@ rte_thash_rss_ipv4_l4(const struct rte_thash_rss_ctx *ctx,
- 	if (l4_hdr == ip + 1)
- 		*hash = ctx->ops->hash_12(ctx, (const uint8_t *)&ip->src_addr);
- 	else
--		*hash = thash_ipv4_l4_gather(ctx, ip, l4_hdr);
-+		*hash = ctx->ops->hash_12_split(ctx, (const uint8_t *)&ip->src_addr, l4_hdr);
- 
- 	return 0;
- }
- 
--static __rte_noinline uint32_t
--thash_ipv6_l4_gather(const struct rte_thash_rss_ctx *ctx,
--	const struct rte_ipv6_hdr *ip, const void *l4_hdr)
--{
--	uint8_t tuple[36];
--
--	memcpy(tuple, &ip->src_addr, 2 * sizeof(ip->src_addr));
--	memcpy(&tuple[32], l4_hdr, 4);
--	return ctx->ops->hash_36(ctx, tuple);
--}
--
- RTE_EXPORT_EXPERIMENTAL_SYMBOL(rte_thash_rss_ipv6_l4, 27.03)
- int
- rte_thash_rss_ipv6_l4(const struct rte_thash_rss_ctx *ctx,
-@@ -179,7 +183,7 @@ rte_thash_rss_ipv6_l4(const struct rte_thash_rss_ctx *ctx,
- 	if (l4_hdr == ip + 1)
- 		*hash = ctx->ops->hash_36(ctx, (const uint8_t *)&ip->src_addr);
- 	else
--		*hash = thash_ipv6_l4_gather(ctx, ip, l4_hdr);
-+		*hash = ctx->ops->hash_36_split(ctx, (const uint8_t *)&ip->src_addr, l4_hdr);
- 
- 	return 0;
- }
+ REGISTER_PERF_TEST(thash_perf_autotest, test_thash_perf);
 -- 
 2.55.0
 
