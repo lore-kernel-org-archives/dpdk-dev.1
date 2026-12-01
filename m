@@ -2,45 +2,43 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BE65606A32F
-	for <dpdk-dev@archiver.kernel.org>; Tue,  1 Dec 2026 09:08:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 789FE606A320
+	for <dpdk-dev@archiver.kernel.org>; Tue,  1 Dec 2026 09:09:55 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 38B75402B8;
-	Tue,  1 Dec 2026 10:08:31 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id 55F09402B8;
+	Tue,  1 Dec 2026 10:09:54 +0100 (CET)
 Received: from dkmailrelay1.smartsharesystems.com
  (smartserver.smartsharesystems.com [77.243.40.215])
- by mails.dpdk.org (Postfix) with ESMTPS id A445F40289;
- Tue,  1 Dec 2026 10:08:29 +0100 (CET)
+ by mails.dpdk.org (Postfix) with ESMTPS id 084CF40289;
+ Tue,  1 Dec 2026 10:09:53 +0100 (CET)
 Received: from smartserver.smartsharesystems.com
  (smartserver.smartsharesys.local [192.168.4.10])
- by dkmailrelay1.smartsharesystems.com (Postfix) with ESMTP id 08813201BD;
- Tue,  1 Dec 2026 10:08:29 +0100 (CET)
+ by dkmailrelay1.smartsharesystems.com (Postfix) with ESMTP id AB950201BD;
+ Tue,  1 Dec 2026 10:09:52 +0100 (CET)
 Content-class: urn:content-classes:message
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain;
 	charset="utf-8"
 Content-Transfer-Encoding: base64
-Subject: RE: [PATCH dpdk v3] ring: suppress unoptimized GCC string warnings
- locally
+Subject: RE: [PATCH dpdk v2] ring: assert wraparound enqueue stays within input
 X-MimeOLE: Produced By Microsoft Exchange V6.5
-Date: Tue, 1 Dec 2026 10:08:27 +0100
-Message-ID: <98CBD80474FA8B44BF855DF32C47DC35F65B44@smartserver.smartshare.dk>
-In-Reply-To: <20261201090119.387607-2-rjarry@redhat.com>
+Date: Tue, 1 Dec 2026 10:09:51 +0100
+Message-ID: <98CBD80474FA8B44BF855DF32C47DC35F65B45@smartserver.smartshare.dk>
+In-Reply-To: <20261201090034.387274-2-rjarry@redhat.com>
 X-MS-Has-Attach: 
 X-MS-TNEF-Correlator: 
-Thread-Topic: [PATCH dpdk v3] ring: suppress unoptimized GCC string warnings
- locally
-Thread-Index: Ad2Bcptkz23I+SJwQJW8avwZJHxZFAAAK1FA
-References: <20261130122929.246502-2-rjarry@redhat.com>
- <20261201090119.387607-2-rjarry@redhat.com>
+Thread-Topic: [PATCH dpdk v2] ring: assert wraparound enqueue stays within
+ input
+Thread-Index: Ad2BcnjJ6EgEUJtMRiKD9V8IAlob3QAATl+Q
+References: <20261130123100.247604-2-rjarry@redhat.com>
+ <20261201090034.387274-2-rjarry@redhat.com>
 From: =?utf-8?B?TW9ydGVuIEJyw7hydXA=?= <mb@smartsharesystems.com>
 To: "Robin Jarry" <rjarry@redhat.com>, <dev@dpdk.org>,
  "Konstantin Ananyev" <konstantin.ananyev@huawei.com>,
  "Wathsala Vithanage" <wathsala.vithanage@arm.com>,
  "Stephen Hemminger" <stephen@networkplumber.org>
-Cc: <stable@dpdk.org>,
-	"Bruce Richardson" <bruce.richardson@intel.com>
+Cc: <stable@dpdk.org>
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,66 +56,30 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 PiBGcm9tOiBSb2JpbiBKYXJyeSBbbWFpbHRvOnJqYXJyeUByZWRoYXQuY29tXQ0KPiBTZW50OiBU
-dWVzZGF5LCAxIERlY2VtYmVyIDIwMjYgMTAuMDENCj4gDQo+IFRoZSBnbG9iYWxfY2ZsYWdzIGNo
-YW5nZSBpbiA4MTJhMThjMTY3ZjQgKCJidWlsZDogZGlzYWJsZSBHQ0Mgc3RyaW5nDQo+IG9wIHdh
-cm5pbmdzIHdoZW4gdW5vcHRpbWl6ZWQiKSBvbmx5IGFwcGxpZXMgdG8gRFBESydzIG93biBidWls
-ZC4gSXQgaXMNCj4gbm90IHByb3BhZ2F0ZWQgdGhyb3VnaCBwa2ctY29uZmlnIG9yIGFzIHN1YnBy
-b2plY3QgZXhwb3J0ZWQgZmxhZ3MsIHNvDQo+IGFwcGxpY2F0aW9ucyB0aGF0IHB1bGwgaW4gcnRl
-X3JpbmdfZWxlbV9wdnQuaCBhbmQgYnVpbGQgYXQgLU8wIHdpdGgNCj4gR0NDIDE0IG9yIEdDQyAx
-NiBzdGlsbCBoaXQgdGhlIHN0cmluZ29wLW92ZXJmbG93L3N0cmluZ29wLW92ZXJyZWFkDQo+IGZh
-bHNlIHBvc2l0aXZlcywgYW5kIHRyZWF0aW5nIHdhcm5pbmdzIGFzIGVycm9ycyB0dXJucyB0aGF0
-IGludG8gYQ0KPiBjb21waWxlIGVycm9yLg0KPiANCj4gUHJhZ21hcyBhcmUgZ2VuZXJhbGx5IGRp
-c2NvdXJhZ2VkIGluIERQREssIGJ1dCB0aGVyZSBpcyBubyBvdGhlciB3YXkNCj4gdG8gc3VwcHJl
-c3MgYSB3YXJuaW5nIGZvciBjb2RlIGluY2x1ZGVkIGJ5IGFuIGV4dGVybmFsIGFwcGxpY2F0aW9u
-DQo+IGJ1aWxkLiBSZXN0cmljdCB0aGUgcHJhZ21hcyB0byB0aGUgMTI4LWJpdCBjb3B5IGhlbHBl
-cnMgc28gYXBwbGljYXRpb24NCj4gZGlhZ25vc3RpY3Mgc3RheSBlbmFibGVkIGV2ZXJ5d2hlcmUg
-ZWxzZS4NCj4gDQo+IFVubGlrZSB0aGUgcHJhZ21hcyB0aGVzZSByZXBsYWNlLCB3aGljaCBkaXNh
-YmxlZCB0aGUgd2FybmluZ3MNCj4gdW5jb25kaXRpb25hbGx5IGZyb20gR0NDIDEyIG9ud2FyZCwg
-dGhlc2Ugb25seSBhcHBseSB3aXRoIEdDQyAqYW5kKg0KPiAtTzAsIG1hdGNoaW5nIHRoZSBjb25k
-aXRpb24gaW4gY29uZmlnL21lc29uLmJ1aWxkLiBUaGUgdmVyc2lvbiBjaGVjaw0KPiBpcyBkcm9w
-cGVkIGJlY2F1c2UgaXQgaXMgdW5jbGVhciB3aGljaCBHQ0MgdmVyc2lvbnMgYXJlIGFjdHVhbGx5
-DQo+IGFmZmVjdGVkLg0KPiANCj4gRml4ZXM6IDgxMmExOGMxNjdmNCAoImJ1aWxkOiBkaXNhYmxl
-IEdDQyBzdHJpbmcgb3Agd2FybmluZ3Mgd2hlbg0KPiB1bm9wdGltaXplZCIpDQo+IENjOiBzdGFi
-bGVAZHBkay5vcmcNCj4gU2lnbmVkLW9mZi1ieTogUm9iaW4gSmFycnkgPHJqYXJyeUByZWRoYXQu
-Y29tPg0KPiAtLS0NCj4gDQo+IE5vdGVzOg0KPiAgICAgdjM6IHJlcGxhY2VkIG5vbnNlbnNlIGhh
-Y2sgd2l0aCBsb2NhbCB3YXJuaW5ncyBzdXBwcmVzc2lvbnMNCj4gDQo+ICAgICB2MjogYWxzbyBm
-aXggdGhlIGRlcXVldWUgcGF0aA0KPiANCj4gIGxpYi9yaW5nL3J0ZV9yaW5nX2VsZW1fcHZ0Lmgg
-fCAyMSArKysrKysrKysrKysrKysrKysrKysNCj4gIDEgZmlsZSBjaGFuZ2VkLCAyMSBpbnNlcnRp
-b25zKCspDQo+IA0KPiBkaWZmIC0tZ2l0IGEvbGliL3JpbmcvcnRlX3JpbmdfZWxlbV9wdnQuaA0K
-PiBiL2xpYi9yaW5nL3J0ZV9yaW5nX2VsZW1fcHZ0LmgNCj4gaW5kZXggNzdhMmVmYWZlMTE5Li4x
-ODVjMjYyODEwMDUgMTAwNjQ0DQo+IC0tLSBhL2xpYi9yaW5nL3J0ZV9yaW5nX2VsZW1fcHZ0LmgN
-Cj4gKysrIGIvbGliL3JpbmcvcnRlX3JpbmdfZWxlbV9wdnQuaA0KPiBAQCAtOTAsNiArOTAsMTMg
-QEAgX19ydGVfcmluZ19lbnF1ZXVlX2VsZW1zXzY0KHZvaWQgKnJpbmdfdGFibGUsIGNvbnN0DQo+
-IHZvaWQgKm9ial90YWJsZSwNCj4gIAl9DQo+ICB9DQo+IA0KPiArLyogRFBESydzIC1PMCB3YXJu
-aW5nIGZsYWdzIGRvIG5vdCBhcHBseSB0byBhcHBsaWNhdGlvbnMgaW5jbHVkaW5nDQo+IHRoaXMg
-aGVhZGVyLiAqLw0KPiArI2lmIGRlZmluZWQoUlRFX1RPT0xDSEFJTl9HQ0MpICYmICFkZWZpbmVk
-KF9fT1BUSU1JWkVfXykNCj4gKyNwcmFnbWEgR0NDIGRpYWdub3N0aWMgcHVzaA0KPiArI3ByYWdt
-YSBHQ0MgZGlhZ25vc3RpYyBpZ25vcmVkICItV3N0cmluZ29wLW92ZXJmbG93Ig0KPiArI3ByYWdt
-YSBHQ0MgZGlhZ25vc3RpYyBpZ25vcmVkICItV3N0cmluZ29wLW92ZXJyZWFkIg0KPiArI2VuZGlm
-DQo+ICsNCj4gIHN0YXRpYyBfX3J0ZV9hbHdheXNfaW5saW5lIHZvaWQNCj4gIF9fcnRlX3Jpbmdf
-ZW5xdWV1ZV9lbGVtc18xMjgodm9pZCAqcmluZ190YWJsZSwgY29uc3Qgdm9pZCAqb2JqX3RhYmxl
-LA0KPiAgCXVpbnQzMl90IHNpemUsIHVpbnQzMl90IGlkeCwgdWludDMyX3QgbikNCj4gQEAgLTEx
-OSw2ICsxMjYsMTAgQEAgX19ydGVfcmluZ19lbnF1ZXVlX2VsZW1zXzEyOCh2b2lkICpyaW5nX3Rh
-YmxlLA0KPiBjb25zdCB2b2lkICpvYmpfdGFibGUsDQo+ICAJfQ0KPiAgfQ0KPiANCj4gKyNpZiBk
-ZWZpbmVkKFJURV9UT09MQ0hBSU5fR0NDKSAmJiAhZGVmaW5lZChfX09QVElNSVpFX18pDQo+ICsj
-cHJhZ21hIEdDQyBkaWFnbm9zdGljIHBvcA0KPiArI2VuZGlmDQo+ICsNCj4gIC8qIHRoZSBhY3R1
-YWwgZW5xdWV1ZSBvZiBlbGVtZW50cyBvbiB0aGUgcmluZy4NCj4gICAqIFBsYWNlZCBoZXJlIHNp
-bmNlIGlkZW50aWNhbCBjb2RlIG5lZWRlZCBpbiBib3RoDQo+ICAgKiBzaW5nbGUgYW5kIG11bHRp
-IHByb2R1Y2VyIGVucXVldWUgZnVuY3Rpb25zLg0KPiBAQCAtMjMzLDYgKzI0NCwxMiBAQCBfX3J0
-ZV9yaW5nX2RlcXVldWVfZWxlbXNfNjQodm9pZCAqb2JqX3RhYmxlLCBjb25zdA0KPiB2b2lkICpy
-aW5nX3RhYmxlLA0KPiAgCX0NCj4gIH0NCj4gDQo+ICsjaWYgZGVmaW5lZChSVEVfVE9PTENIQUlO
-X0dDQykgJiYgIWRlZmluZWQoX19PUFRJTUlaRV9fKQ0KPiArI3ByYWdtYSBHQ0MgZGlhZ25vc3Rp
-YyBwdXNoDQo+ICsjcHJhZ21hIEdDQyBkaWFnbm9zdGljIGlnbm9yZWQgIi1Xc3RyaW5nb3Atb3Zl
-cmZsb3ciDQo+ICsjcHJhZ21hIEdDQyBkaWFnbm9zdGljIGlnbm9yZWQgIi1Xc3RyaW5nb3Atb3Zl
-cnJlYWQiDQo+ICsjZW5kaWYNCj4gKw0KPiAgc3RhdGljIF9fcnRlX2Fsd2F5c19pbmxpbmUgdm9p
-ZA0KPiAgX19ydGVfcmluZ19kZXF1ZXVlX2VsZW1zXzEyOCh2b2lkICpvYmpfdGFibGUsIGNvbnN0
-IHZvaWQgKnJpbmdfdGFibGUsDQo+ICAJdWludDMyX3Qgc2l6ZSwgdWludDMyX3QgaWR4LCB1aW50
-MzJfdCBuKQ0KPiBAQCAtMjU3LDYgKzI3NCwxMCBAQCBfX3J0ZV9yaW5nX2RlcXVldWVfZWxlbXNf
-MTI4KHZvaWQgKm9ial90YWJsZSwNCj4gY29uc3Qgdm9pZCAqcmluZ190YWJsZSwNCj4gIAl9DQo+
-ICB9DQo+IA0KPiArI2lmIGRlZmluZWQoUlRFX1RPT0xDSEFJTl9HQ0MpICYmICFkZWZpbmVkKF9f
-T1BUSU1JWkVfXykNCj4gKyNwcmFnbWEgR0NDIGRpYWdub3N0aWMgcG9wDQo+ICsjZW5kaWYNCj4g
-Kw0KPiAgLyogdGhlIGFjdHVhbCBkZXF1ZXVlIG9mIGVsZW1lbnRzIGZyb20gdGhlIHJpbmcuDQo+
-ICAgKiBQbGFjZWQgaGVyZSBzaW5jZSBpZGVudGljYWwgY29kZSBuZWVkZWQgaW4gYm90aA0KPiAg
-ICogc2luZ2xlIGFuZCBtdWx0aSBwcm9kdWNlciBlbnF1ZXVlIGZ1bmN0aW9ucy4NCj4gLS0NCj4g
-Mi41Ni4xDQoNClJldmlld2VkLWJ5OiBNb3J0ZW4gQnLDuHJ1cCA8bWJAc21hcnRzaGFyZXN5c3Rl
-bXMuY29tPg0KDQo=
+dWVzZGF5LCAxIERlY2VtYmVyIDIwMjYgMTAuMDENCj4gDQo+IEdDQyAxMyBhdCAtTzIgcmVwb3J0
+cyAtV21heWJlLXVuaW5pdGlhbGl6ZWQgZm9yIGEgZnVsbHkgaW5pdGlhbGl6ZWQNCj4gMjQtYnl0
+ZSBpdGVtIHBhc3NlZCB0byBydGVfcmluZ19lbnF1ZXVlX2VsZW0oKS4gVGhlIGFjcXVpcmUgZmVu
+Y2UNCj4gaW50cm9kdWNlZCBieSBjb21taXQgZjJmM2NmNmQwOThhICgicmluZzogcmVwbGFjZSBT
+TVAgYmFycmllciB3aXRoDQo+IGFjcXVpcmUgZmVuY2UiKSBleHBvc2VzIEdDQydzIGluYWJpbGl0
+eSB0byBpbmZlciB0aGF0IGEgdmFsaWQgd3JhcA0KPiBjb25zdW1lcyBmZXdlciB0aGFuIG4gaW5w
+dXQgd29yZHMgYmVmb3JlIHJlc3RhcnRpbmcuDQo+IA0KPiBTdGF0ZSB0aGF0IGludmFyaWFudCB3
+aXRoIF9fcnRlX2Fzc3VtZSgpIGluc2lkZSB0aGUgd3JhcCBsb29wIGluc3RlYWQNCj4gb2YNCj4g
+YWRkaW5nIGEgY29uZGl0aW9uIHRvIHRoZSBsb29wLg0KPiANCj4gRml4ZXM6IGYyZjNjZjZkMDk4
+YSAoInJpbmc6IHJlcGxhY2UgU01QIGJhcnJpZXIgd2l0aCBhY3F1aXJlIGZlbmNlIikNCj4gQ2M6
+IHN0YWJsZUBkcGRrLm9yZw0KPiBTaWduZWQtb2ZmLWJ5OiBSb2JpbiBKYXJyeSA8cmphcnJ5QHJl
+ZGhhdC5jb20+DQo+IC0tLQ0KPiANCj4gTm90ZXM6DQo+ICAgICB2MjogcmVwbGFjZWQgbG9vcCBj
+b25kaXRpb24gd2l0aCBfX3J0ZV9hc3N1bWUoKQ0KPiANCj4gIGxpYi9yaW5nL3J0ZV9yaW5nX2Vs
+ZW1fcHZ0LmggfCA0ICsrKy0NCj4gIDEgZmlsZSBjaGFuZ2VkLCAzIGluc2VydGlvbnMoKyksIDEg
+ZGVsZXRpb24oLSkNCj4gDQo+IGRpZmYgLS1naXQgYS9saWIvcmluZy9ydGVfcmluZ19lbGVtX3B2
+dC5oDQo+IGIvbGliL3JpbmcvcnRlX3JpbmdfZWxlbV9wdnQuaA0KPiBpbmRleCAzZDY4MDc0OWFk
+OTYuLjc3YTJlZmFmZTExOSAxMDA2NDQNCj4gLS0tIGEvbGliL3JpbmcvcnRlX3JpbmdfZWxlbV9w
+dnQuaA0KPiArKysgYi9saWIvcmluZy9ydGVfcmluZ19lbGVtX3B2dC5oDQo+IEBAIC00Nyw4ICs0
+NywxMCBAQCBfX3J0ZV9yaW5nX2VucXVldWVfZWxlbXNfMzIodm9pZCAqcmluZ190YWJsZSwgY29u
+c3QNCj4gdm9pZCAqb2JqX3RhYmxlLA0KPiAgCQkJcmluZ1tpZHgrK10gPSBvYmpbaSsrXTsgLyog
+ZmFsbHRocm91Z2ggKi8NCj4gIAkJfQ0KPiAgCX0gZWxzZSB7DQo+IC0JCWZvciAoaSA9IDA7IGlk
+eCA8IHNpemU7IGkrKywgaWR4KyspDQo+ICsJCWZvciAoaSA9IDA7IGlkeCA8IHNpemU7IGkrKywg
+aWR4KyspIHsNCj4gKwkJCV9fcnRlX2Fzc3VtZShpIDwgbik7DQo+ICAJCQlyaW5nW2lkeF0gPSBv
+YmpbaV07DQo+ICsJCX0NCj4gIAkJLyogU3RhcnQgYXQgdGhlIGJlZ2lubmluZyAqLw0KPiAgCQlm
+b3IgKGlkeCA9IDA7IGkgPCBuOyBpKyssIGlkeCsrKQ0KPiAgCQkJcmluZ1tpZHhdID0gb2JqW2ld
+Ow0KPiAtLQ0KPiAyLjU2LjENCg0KUmV2aWV3ZWQtYnk6IE1vcnRlbiBCcsO4cnVwIDxtYkBzbWFy
+dHNoYXJlc3lzdGVtcy5jb20+DQoNCg==
