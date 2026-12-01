@@ -2,47 +2,55 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B13606A325
-	for <dpdk-dev@archiver.kernel.org>; Tue,  1 Dec 2026 10:57:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4740606A336
+	for <dpdk-dev@archiver.kernel.org>; Tue,  1 Dec 2026 11:01:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=menPnhz2
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N0hzgp3e
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id A7D33402B8;
-	Tue,  1 Dec 2026 11:57:47 +0100 (CET)
-Received: from forward501d.mail.yandex.net (forward501d.mail.yandex.net
- [31.44.14.17]) by mails.dpdk.org (Postfix) with ESMTPS id 8009A402B8
- for <dev@dpdk.org>; Tue,  1 Dec 2026 11:57:45 +0100 (CET)
-Received: from mail-nwsmtp-smtp-production-main-59 (unknown)
- by forward501d.mail.yandex.net (postfix) with ESMTPS id 973E5813DB;
- Tue, 01 Dec 2026 13:57:44 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-59 with ESMTPSA id
- XvkEw59d1Sw0-7UCtLTfJ; Tue, 01 Dec 2026 13:57:43 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
- t=1796122663; bh=aqr8ctmFK9pw6km6j6y7kYQ6r/YVc93qwczEJ9kbKGw=;
- h=From:In-Reply-To:Cc:Date:References:To:Subject:Message-ID;
- b=menPnhz2KgYyRRtIoNGyC1jfjqTnzi2UkVJrxektOBrasgxQm3LF/2RC2zR5bNrck
- Pxl9P0d3YoYKs8DuNuAfVgDZ/k3bAxeGsIvfM3WD8u+nIxtym/JSIdBBW/aaL5RBtt
- q24D1JuGU1a9Kiy1uveATKDBCYYRILJrAd/KiNpE=
-Authentication-Results: mail-nwsmtp-smtp-production-main-59;
- dkim=pass header.i=@yandex.ru
-Message-ID: <65025e7b-e69f-4483-93dd-3e689fc03554@yandex.ru>
-Date: Tue, 1 Dec 2026 10:57:33 +0000
+	by mails.dpdk.org (Postfix) with ESMTP id 90203402E1;
+	Tue,  1 Dec 2026 12:01:20 +0100 (CET)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+ by mails.dpdk.org (Postfix) with ESMTPS id 547A640289
+ for <dev@dpdk.org>; Tue,  1 Dec 2026 12:01:19 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796122879; x=1827658879;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=hKEI7RUhAFJlaeSYAl2hmMHHaxvJK+W4zyXfuRbEqCk=;
+ b=N0hzgp3e+NxsaSy5Mg1VJ/y95vqKKSqWqymN7pJuLqkMyiNGS3yGFs/p
+ DOfdPL0NrTAPOkXQ7orcqiD/GMdmSxpEtmOXb12QthEO1tA5HJGa+IVs0
+ hkYlyUcZ147DzpGDM2fTvvYwC+g+rTw/TJCoeBeH8NEuSpla5SHiIymhq
+ sLzfmv++pgs5iEmDarWrfUqplxErL5qXHpDtroJgs5TIVixCVfiSBS1w9
+ jeOcRW4ub8yCxwSDxdM+i5yIhFfCoEmE2Cy0bpV90/r5h8T9n7I02MuwT
+ WMCQZNwy27OQMZVt0dkhqdiu0Yv+Qb6B5kaIHj18e5erdmzD9S/3kIgHq A==;
+X-CSE-ConnectionGUID: SX0m18zTRx610mepX2WtJw==
+X-CSE-MsgGUID: xsDwsC1BSC+GGnBbQDWlCg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4839253"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4839253"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+ by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 03:01:18 -0800
+X-CSE-ConnectionGUID: 8FUJmQd1RqSAeJP2OGRt5w==
+X-CSE-MsgGUID: w0LwN1q7StOdQQuFaP6WVQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; d="scan'208";a="13055218"
+Received: from pae.iind.intel.com (HELO PAE-35.iind.intel.com) ([10.49.105.82])
+ by orviesa004.jf.intel.com with ESMTP; 01 Dec 2026 03:01:16 -0800
+From: Anurag Mandal <anurag.mandal@intel.com>
+To: dev@dpdk.org
+Cc: bruce.richardson@intel.com, vladimir.medvedkin@intel.com,
+ anatoly.burakov@intel.com, Anurag Mandal <anurag.mandal@intel.com>
+Subject: [PATCH v2 0/9] net/ixgbe: fix memory and resource leaks
+Date: Tue,  1 Dec 2026 10:55:11 +0000
+Message-Id: <cover.1796122038.git.anurag.mandal@intel.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <cover.1795959867.git.anurag.mandal@intel.com>
+References: <cover.1795959867.git.anurag.mandal@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] bpf/arm64: detect atomics at build time or runtime
-To: Nick Hudson <nhudson@akamai.com>, dev@dpdk.org
-Cc: Wathsala Vithanage <wathsala.vithanage@arm.com>,
- Konstantin Ananyev <konstantin.ananyev@huawei.com>,
- Marat Khalili <qm2k21@gmail.com>
-References: <20261130163306.11116-1-nhudson@akamai.com>
- <20261130163306.11116-4-nhudson@akamai.com>
-Content-Language: en-US, ru
-From: Konstantin Ananyev <konstantin.v.ananyev@yandex.ru>
-In-Reply-To: <20261130163306.11116-4-nhudson@akamai.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,64 +60,56 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+V2-changes:
+ - patch 5: fail PCI removal if a representor cannot be released
+ - patch 8: new, report the VF reset event only once the interrupt
+   handler is done with the device
+ - patch 9 (patch 8 in v1): mention closing the port from the reset
+   callback in the commit message
 
+This patch series fixes memory and resource leaks in the ixgbe PMD.
 
+1. The first patch fixes a regression from 26.07: since the common Tx path
+frees mbufs during descriptor cleanup, stopping an ixgbe Tx queue that
+uses a scalar path (full-featured or simple) drops mbufs without
+freeing them. Repeated port stop/start cycles exhaust the mempool.
 
-> Use LSE instructions when __ARM_FEATURE_ATOMICS or
-> RTE_ARM_FEATURE_ATOMICS is defined. Otherwise, check runtime CPU flags
-> before selecting LSE instructions for JIT-generated code.
+2. The other patches fix leaks on error paths and in device lifecycle
+operations:
+a. Tx queue structure when the descriptor ring cannot be reserved
+b. Rx mbufs when a failed runtime queue start is retried
+c. MAC address arrays on every PF and VF device reset
+d. VF representor ports, which are never released
+e. security context when the dynamic mbuf field registration fails
+f. Rx interrupt eventfds when device start fails
+g. Not a leak fix but it makes the VF interrupt handler stop using
+the device once it has reported a PF reset, so that the port can be
+closed from the event callback.
+h. VF interrupt callback when it is running during close
 
-Just to understand: so we'll have all other dpdk binaries build without 
-RM_FEATURE_ATOMICS,
-i.e. not allowed to use stadd/swapl instructions, but we still want to 
-generate bpf binary code
-that would use these instructions, correct?
-If so, I wonder do we really want it, and if yes, then what for?
+Anurag Mandal (9):
+  net/ixgbe: fix Tx mbuf leak on queue stop
+  net/ixgbe: fix Tx queue leak on ring allocation failure
+  net/ixgbe: fix Rx mbuf leak on queue start failure
+  net/ixgbe: fix MAC address leak on device reset
+  net/ixgbe: fix VF representor port leak
+  net/ixgbe: fix security context leak on init failure
+  net/ixgbe: fix eventfd leak on start failure
+  net/ixgbe: fix VF use after free in interrupt handler
+  net/ixgbe: fix VF interrupt callback leak on close
 
->
-> Signed-off-by: Nick Hudson <nhudson@akamai.com>
-> ---
->   lib/bpf/bpf_jit_arm64.c | 10 +++++-----
->   1 file changed, 5 insertions(+), 5 deletions(-)
->
-> diff --git a/lib/bpf/bpf_jit_arm64.c b/lib/bpf/bpf_jit_arm64.c
-> index 4b897dccb8..8e17c21e8f 100644
-> --- a/lib/bpf/bpf_jit_arm64.c
-> +++ b/lib/bpf/bpf_jit_arm64.c
-> @@ -8,6 +8,7 @@
->   
->   #include <rte_common.h>
->   #include <rte_byteorder.h>
-> +#include <rte_cpuflags.h>
->   #include <rte_debug.h>
->   
->   #include "bpf_impl.h"
-> @@ -1031,15 +1032,14 @@ emit_stxr(struct a64_jit_ctx *ctx, bool is64, uint8_t rs, uint8_t rt,
->   	emit_insn(ctx, insn, check_reg(rs) || check_reg(rt) || check_reg(rn));
->   }
->   
-> -static int
-> +static bool
->   has_atomics(void)
->   {
-> -	int rc = 0;
-> -
->   #if defined(__ARM_FEATURE_ATOMICS) || defined(RTE_ARM_FEATURE_ATOMICS)
-> -	rc = 1;
-> +	return true;
-> +#else
-> +	return rte_cpu_get_flag_enabled(RTE_CPUFLAG_ATOMICS) == 1;
->   #endif
-> -	return rc;
->   }
->   
->   static void
+ drivers/net/intel/ixgbe/ixgbe_ethdev.c        | 75 +++++++++++++------
+ drivers/net/intel/ixgbe/ixgbe_rxtx.c          | 34 ++++++++-
+ .../net/intel/ixgbe/ixgbe_vf_representor.c    |  5 +-
+ 3 files changed, 88 insertions(+), 26 deletions(-)
+
+-- 
+2.25.1
 
