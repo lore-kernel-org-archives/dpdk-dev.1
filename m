@@ -2,127 +2,115 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD003606A339
-	for <dpdk-dev@archiver.kernel.org>; Tue,  1 Dec 2026 09:26:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53D99606A320
+	for <dpdk-dev@archiver.kernel.org>; Tue,  1 Dec 2026 10:39:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Zt4/lNA9
+	dkim=pass (2048-bit key, unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=GoK3OzMM
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id EA34A402B8;
-	Tue,  1 Dec 2026 10:26:27 +0100 (CET)
-Received: from BL0PR03CU003.outbound.protection.outlook.com
- (mail-eastusazon11012020.outbound.protection.outlook.com [52.101.53.20])
- by mails.dpdk.org (Postfix) with ESMTPS id 9F73840289;
- Tue,  1 Dec 2026 10:26:26 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id 6421E40289;
+	Tue,  1 Dec 2026 11:39:23 +0100 (CET)
+Received: from CH4PR04CU002.outbound.protection.outlook.com
+ (mail-northcentralusazon11013008.outbound.protection.outlook.com
+ [40.107.201.8]) by mails.dpdk.org (Postfix) with ESMTPS id 5E0064027A
+ for <dev@dpdk.org>; Tue,  1 Dec 2026 11:39:21 +0100 (CET)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wjJaUDcuAtc120hG9ToY/05nXYvLcs9gFJZPU0NGRGVSgicFEQ/1GPadACYrCOJhUYAAEIy5s+ucPxVr2AM15P2hO+3srwtOyEPodENFEcZHOA7M/nRNG5agBhdo2NMLFcswgFqO/+66/mKd0t82NY4xlgXzCZsFztLoWLGfu5xQK35cOYrzH+zONCa7ZFYA/MIBFMtb9nfOohZ32Hs6/7Emmbu9bo4B4kpV9/XNla6Pl2UaQxiTHBjq0zDsl0LBGng5saOGNOo1z01kiUuGjfpXvmykiaAwXeeg54aSIVUepUMnNY+qkpyhIksqyR4u+vnuYSlfCUd3nVs/uy8H4g==
+ b=TEptZjW3lPlihEZ41EM4utFPwY8H6kIVJpXZVlA9g+kdNkZevVFnuofx5tdGmuv7tfjNQziQTB/5rAkFC3gcQ3Kn74ETkPycRRYnteY8xGqKZ/8uUA2mON5Bn5UqGSlUbYDYWYTZcsqmOXYXHnCPm3wwzQ/42Cgl8oi5Agyrr/XzjgRh1uPm/MknI1TsqHYcNoVnd9LsLuAjpEDUBSBoc2j7JZgWbfVGrtSuLrJeBvTa9NEyCN9kbcnsDoMn7RqRVzLcif+g6L4mE6b0S1R8fKthhdTQ/sTiCL+EsHNwHvcZ0dLBCQTWF6hjD+4Yn7xzwDOoOv/rzEr03MhJeDOCjg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=g/L/uG3ynf3xTvEx8liHFqjmwPboR99TxTmCPTjLds0=;
- b=NduEjgtJ38FIXw9694RXxn1K6CaO/vLm9FxVY0LIdFjGJZ7LjCd321MSrjE8VbR9MK0UoxzMP7ioX0cCV4ChETxlNTlJMcnxVfY9Hk4D39UAh0pNEVaaUgAdn9HrhfI+6Zh/OKpLJvI7OALKTlhVE9MkET5jm+8YCyeJ27wsqha7OI5MKVZuzyNiiyO33TQakbJTJzO+bAsfFaPSjdeAJvRr7sUIBZRdc3WxSrbUg+w4lVhDbacichTK2pyHjywVklbIX98FlV1jMzvtt8Ix/1xImLBnHZhFlcCQL0vxPCLVf5pY9TQh0qPRsEhGybvnmrc7tM/sgCVPoymeNZgInw==
+ bh=QDFC7AtqA6XXIITfDowYnACbG7pTHvPeoSxwXAQZ8MU=;
+ b=ItM0XZ3tEPlGLeC6r26J0tGsereA/a44P31uJ+K3R1/8hRcXR2JqVt8Le2U8AhD6zOwAPG3FjljTQoDf1Xb8lsvMtL3HQlyJgpw5avjbTvXRKLGdcmfUvBaBpCdNgLLvkS83nm9UwFu01hm+xj4Jc8qp3xHuUVABJ0KP/UNHVuPQgsgXofhiRK3EqFXJFgGJ2ZOET4utt8/kVx+3nEKm0IGV/HJW9jJfmGp3GsO8yd4UeLNkpSdD04UifMSEmycbfeYp/b+cbXAXA/GPxWnx2iM7qmde+bs81CsfqcnONp5sUwKvOqzQFHoydGQVZtA50z5rj8iDMtiFhgM88E5lmQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ smtp.mailfrom=altera.com; dmarc=pass action=none header.from=altera.com;
+ dkim=pass header.d=altera.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=altera.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=g/L/uG3ynf3xTvEx8liHFqjmwPboR99TxTmCPTjLds0=;
- b=Zt4/lNA9JEvUKblrK80qtU97zMeI1dEkKfFb0sgw1SyoVzq6Tt/+gVj7Ec6Otqy1NO9U21i0AMdgwqVA6dCoHcU4vNTjl98uAEYDo0NsV+GIW3ttlGqdmdNwGc/4PpC4PKxhn2yO8MJ6ZI0I6Cv8G2ide+RfSwjsErMepgv1iLbep8AGSjunoj3bxYfHIIrHDCOSjBBgTSN2AoZ96Xfqvi+EGrghLwfg6hynvM0GNJLL9+UXCG+2/QIz9LWqa/BzrgiFI+jwiExnY8oBoOPgBHT9Yh+i2B+2dRd8C8j05k3KDMZUcm4RRGjnM4G4h2+eh7oFTJLtiwDeWSEaNxqoOg==
-Received: from MW6PR12MB7070.namprd12.prod.outlook.com (2603:10b6:303:238::7)
- by PH7PR12MB6659.namprd12.prod.outlook.com (2603:10b6:510:210::5)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
- 2026 09:26:21 +0000
-Received: from MW6PR12MB7070.namprd12.prod.outlook.com
- ([fe80::4fc6:295e:d915:3efc]) by MW6PR12MB7070.namprd12.prod.outlook.com
- ([fe80::4fc6:295e:d915:3efc%4]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
- 09:26:21 +0000
-From: Dariusz Sosnowski <dsosnowski@nvidia.com>
-To: "Daniil Bobryshev (daniil@peresvet.it)" <daniil@peresvet.it>,
- "dev@dpdk.org" <dev@dpdk.org>
-CC: "stable@dpdk.org" <stable@dpdk.org>, Slava Ovsiienko
- <viacheslavo@nvidia.com>, Bing Zhao <bingz@nvidia.com>, Ori Kam
- <orika@nvidia.com>, Suanming Mou <suanmingm@nvidia.com>, Matan Azrad
- <matan@nvidia.com>
-Subject: RE: [PATCH] net/mlx5: fix MPRQ title packet flags in vector Rx
-Thread-Topic: [PATCH] net/mlx5: fix MPRQ title packet flags in vector Rx
-Thread-Index: AQHdeOAze82b7gDfMkKewyPjVzcAkbdH+itA
-Date: Tue, 1 Dec 2026 09:26:21 +0000
-Message-ID: <MW6PR12MB7070F9F37D0B321FEA721AEFA44D2@MW6PR12MB7070.namprd12.prod.outlook.com>
-References: <179517316488.3655.8104203747001839155@peresvet.it>
-In-Reply-To: <179517316488.3655.8104203747001839155@peresvet.it>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: MW6PR12MB7070:EE_|PH7PR12MB6659:EE_
-x-ms-office365-filtering-correlation-id: 37163069-fd7f-4f8e-be42-08df4f8d298f
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|376014|38070700021|56012099006|10067099003|261026140227099003|261021121427099003|261026121527099003|261028144727099003|261026130827099003|261021135927099003|261102123227099003|261021133027099003|261022115727099003|261022105027099003|261022075727099003|261021123027099003|261021130227099003|261022113327099003|261026135527099003|261009223027099003|22082099003|18002099003|11063799006;
-x-microsoft-antispam-message-info: sAFSWdpMRPBapcwDmZX9wW1lJHpZBF7xiwDPtcioqWwKyDnL3hZDEK/ZQw9aVEC6Xs4KzPJgpYMLDXeYcpubIHmZX6NzzeeK1hnGQhR3DunkvMnFyfukNST7W8T7TBZiYLYh3Uhf6Bs15Tweyrf8ZbyNuJAh8Ev04DulG2kQv5/gPij5BZbfXKzNiO62kmFlt0n81HpuaM2GCy04huPU8CfpJdXR7Exuyb4N2bBDxT6nNYab7RE3tdte/33dTRxLxLcuzy/1n0f/1+ok9gh5mYHt43T8J24twygjFFqNNOMfsvEt0gWRZo2cvylOq9931MS9eBXymchA1g+B+w/KliRmFGKR/SC5N00ha0Wt8mxh6YbCM0VPb1Bf4oVdx4J+2bWFNkphb+3lCss6u2ZAelQtjsUFewuWjj7e/zBu7u3tO7YuRdgp+jP1I0JOkV3WD3Gfwm40KYjx8lGeCnHT14TCyx6qT9JbrmTfM8DrNyxod4u5HRjH7R2cFnWnPx34Kjmb40DJFF0znCMscxuf0xvzQ/boALGTzhva4Gg6Jmn1a8IXBzt49CAOifh8SflOXT6sQaCV7hZDYuTOxjs9MJntqsMHuFGcZRO1NVbHXB8D2p6S74qznP03Gp4xXS802KR2mRTBVkqPbBIGjMFXlSDH2HHpzzAibhi+RqiLXBVDpmy61LOvgiD4oh1flKJrbwFxfxKC9GB8QRFCDRz9AvK/Dn3iCuQI0fOKGWuIg8M=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:MW6PR12MB7070.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(38070700021)(56012099006)(10067099003)(261026140227099003)(261021121427099003)(261026121527099003)(261028144727099003)(261026130827099003)(261021135927099003)(261102123227099003)(261021133027099003)(261022115727099003)(261022105027099003)(261022075727099003)(261021123027099003)(261021130227099003)(261022113327099003)(261026135527099003)(261009223027099003)(22082099003)(18002099003)(11063799006);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?WmFCSWFkVzBuOVFqQnlYU2J2SVRIVEdRZkVjUlFQSHptcjcwYjZWYURpdmI1?=
- =?utf-8?B?UTB1T2pFMGxEclY1RmRsNG8ycFltZWwzSkNxblR1N2IvSTl0K3VMMlgreVFo?=
- =?utf-8?B?Rzl0VWdWd1NGeE1pMEh1RTQ3NlJCbzNMUTVObGZoN2pSOXZSNnN3WTVVSGV3?=
- =?utf-8?B?NnJTVnJ6Z0txb293aGtWNmFtR3ptcldYWHdORXZlcUhOODFXVkFVOUhHdWlu?=
- =?utf-8?B?b0JxUEVFdzc1MDMvNFJCVU56Q1lJUXhHVTZyNlFldGpXMThYMG9VY1NnOXpz?=
- =?utf-8?B?VisyN1JITitjRTdpQmNCMFJBYkg5QTF4QzNGNU9OazZkWDFFZnFRVytNanRU?=
- =?utf-8?B?MjNaWnFEanhiMXA3N1Nra28vbG1IbmdSOGQwMkRhdnQxNFpSNkhzUEUrQ0Nh?=
- =?utf-8?B?cHZ5clBLQ2xoaUR3ZDVVVUJsUTFKS1V2azZRWVA4VzFRbFIyWTFDYnJIeWcz?=
- =?utf-8?B?YnJZVTVxRmlXcVFSOFFpTU5IWWxwTU1CSmJpbkxyZjIweXd5Q1dpV0d6cjBl?=
- =?utf-8?B?U2VkdGJ2YTNjWC90VnJnb3BNOUNWOWs3Sk1RYzlPM1JIUXRhWTl2VmpJZ2FJ?=
- =?utf-8?B?dnlGVERNSEN2cXB1T0luNXlIUlpUam9iaEFvUGthYndKdzdNYTF4TnNqaTNh?=
- =?utf-8?B?eVNYbHpmcXVKMWJUVk9IK1VIT05YNElpalBXakZMVWRjM0krMGRYTnhZT001?=
- =?utf-8?B?Zkc1Mm41dDY0eDEvWUR6RlE1SUxwTG5qYlBjZUZLZkRvd1BiQ29FdmU2NzFR?=
- =?utf-8?B?UWV6ZVlBMERmT1RhaGZTSURaVmQyZ2hrbHJmN05VMDgwcXJSUk0rNFA2dDFF?=
- =?utf-8?B?SGZOR2hhV1BaSURqMkRmYS9iT0JCblpWRmdXdkxXUzZDNTNWckx4aHdRYmdK?=
- =?utf-8?B?ZFZCK3M3ai9LSzlkL2k2YktyekFMalpuOHJlRTdHZEhqNUwxaXltSzkyVXZ3?=
- =?utf-8?B?MHAzbmsrNGtrbE1HMTNXandNV2luL1ZncEdBMlYzalhYbTF0ZmkrU2hCQndu?=
- =?utf-8?B?Y3BJaHdZbTgreDJrQ0lTcGlyK3F0L1oyU2sza3JpaWp5YVpsR2R1aDViWHBW?=
- =?utf-8?B?UStYaUJReDVJMVNBQ1Q4Vnp5NE1FWm0xVWhZM1Z6VXNVaTdXZHp6dUNzUDVV?=
- =?utf-8?B?Smh6NEpKUFZsQVpsN3Zlc1lDdGVWOWJVM2ptd1hGemRwT2ROem1Zb3ZaVVpt?=
- =?utf-8?B?VWh6QWhPS0Z5Qk43Y251bHcwVlJjaW1ZNlI1bG1ldVhiQ3lZVUJ1UVF0TG1i?=
- =?utf-8?B?TTVMS1loRGlHaStqWmhjWXNBVzJxaEQyNHVlM3czazZ5VnROUytESEV0QUxJ?=
- =?utf-8?B?VTg2b0tLVm5OQXJoZkc0MFREUkZ1NytEWUtZcEVkUkFBakFjUGdPTDIzdzRi?=
- =?utf-8?B?dWl6dGdkZUxlVzg3YkJhNjREbHNFcnAwWm5jMHV2NEV5YnZWbVlQTUxrK21O?=
- =?utf-8?B?bVBOblVwMkcrbU9uL09rVXlpbkY3cTBzSFZMNEdPcSsrTVhld3BnczlRSUFr?=
- =?utf-8?B?SnhEamdGVldzSjNic2lKMjVYUWZqZVhyTzhKdGdQbWZTNGpoM254TTU0b0h5?=
- =?utf-8?B?L1AycUtxa2JkQXdPY3hubWZYWkYxM2Vpa3BpSjBBeWw1THo4TStYajI3ZTVS?=
- =?utf-8?B?N1VKVC93THJ0ajNsTVg1TTlYb1hUczZlaDhaR3RZcVVFMDV1TSt2STA5WFBk?=
- =?utf-8?B?bnEycFFMZ3c3VUhQSWh3bmYzUU5tQ0M0UXNNRjhwemRyYU9QOWJ2b2ZuUXRF?=
- =?utf-8?B?TzFEcXNoN1cwSGJrOWZFbTRaQVBTVXVBOXMwbzNzdFA3OXZweGNsMWs2ek1s?=
- =?utf-8?B?cVBpaksydlNaTDZ0MTdjMDE0bzROMitOUHVjRSsyTzhJYTF0Q1B0cTNDUUhF?=
- =?utf-8?B?a0RhNGU5bnZlMlJ2ZWw0QWtnSUNJNUNQTHNQaFJFUlBCWGpSRW1rOW8ramI3?=
- =?utf-8?B?UE9SWHBhQjRiWGVabkoyYUNwQ1M2SzJDT0kySm5VR0R2VHMxRVdFZHVyeUdi?=
- =?utf-8?B?bjVYaU9RYjRiUXlyVmR4cG5xS0Y0emNuZC9ydmpnN0NlbDZyMmlPQ2wzQ1hC?=
- =?utf-8?B?OGhXUDlmcHA5c2t3Z0sxSmt6aldleDF3T2RCaUdnbHc5QVBzRUFrQk5DdWZR?=
- =?utf-8?B?ZExwVXdvc1dEVjRuRTlrRlJjcVJLU3ZLdFFVOVQvSHZIbmovODk5U1B2T25F?=
- =?utf-8?B?ZHdxTnlKaEdUWW1WelBEZ3ZiMEltMklBdS9ISnlvTlRwZDQwdXJNaWw5cGV0?=
- =?utf-8?B?WE5RMExjMGQvUHJwUFhMWjFDbXB3MEgyTmJjVk9sc2MzcXc5RkNuSXJ4S3Yz?=
- =?utf-8?B?U3ZDNmRXa0NEcVNvNTBoRjlIa1pBQnhDRitXSWY4TkVVeXFPbENIZz09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+ bh=QDFC7AtqA6XXIITfDowYnACbG7pTHvPeoSxwXAQZ8MU=;
+ b=GoK3OzMMWewDtSUtdYpl9Mhp9PvjF3ST6h3dF4E5Oy+c2RUkEfHOK8KAFfGbUBlfVhm9VjjHnPHP1l3N+x+K2+80fSsc+pG5swo2/utGEcn+jBfZKAksCkDM30WFW2EhY3pkvG2qLmmp8CVkPtRPkzGOOASh7QJNUUXaqFsh4rhgQbotQAXmtMnMGoPrXoHIob78RbnfFroG9YjG+g1iUKP5cyRSd0nYVqXraKPrgpv+vMY9qhtdbV73wzJMHZwsP/x7Jur20AAgobLoACaomnMC8fsflCpbbYEFcmMldvcn/N7nbS2QfDh3jKVduIQWsTch/0rX/7snWCiPRj8NBQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=altera.com;
+Received: from DS4PR03MB8131.namprd03.prod.outlook.com (2603:10b6:8:280::9) by
+ PH7PR03MB7133.namprd03.prod.outlook.com (2603:10b6:510:2b6::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 10:39:17 +0000
+Received: from DS4PR03MB8131.namprd03.prod.outlook.com
+ ([fe80::5759:ab24:f49c:ac71]) by DS4PR03MB8131.namprd03.prod.outlook.com
+ ([fe80::5759:ab24:f49c:ac71%7]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
+ 10:39:17 +0000
+From: Cheryl Bansal <cheryl.bansal@altera.com>
+To: chenbox@nvidia.com,
+	nipun.gupta@amd.com
+Cc: david.marchand@redhat.com, stephen@networkplumber.org, dev@dpdk.org,
+ Cheryl Bansal <cheryl.bansal@altera.com>
+Subject: [PATCH v2] bus/pci: map selected BARs from the driver
+Date: Tue,  1 Dec 2026 16:09:06 +0530
+Message-Id: <20261201103906.2722589-1-cheryl.bansal@altera.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261123061319.163645-2-cheryl.bansal@altera.com>
+References: <20261123061319.163645-2-cheryl.bansal@altera.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SI1PR02CA0056.apcprd02.prod.outlook.com
+ (2603:1096:4:1f5::7) To DS4PR03MB8131.namprd03.prod.outlook.com
+ (2603:10b6:8:280::9)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: Nvidia.com
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS4PR03MB8131:EE_|PH7PR03MB7133:EE_
+X-MS-Office365-Filtering-Correlation-Id: deba896b-b861-40ca-b9ec-08df4f975900
+X-MS-Exchange-AtpMessageProperties: SA
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|23010399003|366016|1800799024|376014|11063799006|18002099003|261009221227099003|261009223027099003|55112099003|22082099003|260925022911599003|260925021911599003|260925021311599003|10067099003|56012099006|261102130727099003|261102123227099003|261021123027099003|261021121427099003|261026121527099003|261028144727099003|261022105027099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info: lrJcaCtQj78Izzb4vmOb52wrA1QdB2eqjwrUndvSC/C6F1SgAKy2XEiLU9Pbb6fi6octVzT+TAho6tz0+b02oecTt055fy5caN/VdCwFfHXkyqkBFcoZ31+FrWLYQzpj9tw7OHaRtkABmw4clpOAEjch5ZDEnqTaoAHKzu5zBvJY+YWlXooKFI+TQ1q51IypzovPhtA2JNvlx8V8z5m3iUawNpBFCodiiuJVWJb6ZBlUvUaLknAhaLXMiiT4Bcs+q1KiuUzHZzX1tbsx0sGTWKGSfTBsdnQHAUw1xhNT2PIE8QFVgG6FRYiDhH6r9vm+sHat7i7AnddFVoqPWsuZbU28esLGQix6ah0b+zbtmIGwYQ68dIbIuhDlrhse2Iy/iB96Oy6ldR5fhTPeCMAPWzhGC7JOYTZaMxKcUYzDCz5BTL6MX4shs1hJ0HwxEJnt8aTY3NelXvTQsCX+VEXX9hEZRx8kq+9bgR0eDY7S1iLQEtPheLnBWXa9DY4LApkPfQhNAHRu/qvbr01GQS5z3KPKVRphISNGFtySllJFVSVBhiLWfO9SJBVq+YnVIfgPz4AzGfSlIn6P9TW4zMTbhixD5ha4n0LMH/3+r7QOmT01wsdxFxa0x8Uq7U8dH8T1xjH44rvF2tlZ5pgMlFyDoPt2Xrajvj1/UstdCyRd0ww=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DS4PR03MB8131.namprd03.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(11063799006)(18002099003)(261009221227099003)(261009223027099003)(55112099003)(22082099003)(260925022911599003)(260925021911599003)(260925021311599003)(10067099003)(56012099006)(261102130727099003)(261102123227099003)(261021123027099003)(261021121427099003)(261026121527099003)(261028144727099003)(261022105027099003)(261026140227099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ibtF++Mku61d/BEoyS0ApiVVzOTNTL+WHKR4L3pL6au0y9Sy1OPd8OcSd5h4?=
+ =?us-ascii?Q?mrMe7qmW7BD1FnDtAsbQWTzkYlWbiakS6XaUr9jQZg/FUHnoW6ivEDptIKnz?=
+ =?us-ascii?Q?+RQvbjgYhg6NCQWfwnYHtUtvtmYgwmzs/IdXiqN2cm+MTBWvjb3S+UNGacB9?=
+ =?us-ascii?Q?HQpNMgPGa9VqxcI6g0cXYUnPpoOKr6YrG9mYym/3WNtUXIdsJiljveMH1CX9?=
+ =?us-ascii?Q?t7oXl2st9IQvbPd3RcW2MypKkKbOx1JBudRrC9n+rJhZJWznkimjaGr4adn7?=
+ =?us-ascii?Q?kIjEKzEIGXzH6i7xMFlKaiwFekY1FXCwogLt73KQLlkFyznoCbMHBUr1YJg6?=
+ =?us-ascii?Q?UmnJ+bd5pmS497ia355+J1KxXVBn+QeihJ95EI2DhhRunjjEa7PpZfBdy6S7?=
+ =?us-ascii?Q?6o+Z6ATH9EbHfL1fMunQnerffKWjlGERj9KE8OHjrlqZ9setKH6I9goMUCjP?=
+ =?us-ascii?Q?mjSz50+v70xPhnQSJ6PreS54E1jsbTGmta3kVZMicPPmlsIYY3k0LDE2Dzq1?=
+ =?us-ascii?Q?vQGLmwxNi4ccCdfwuGSEyVvRi2HFCyt5hBzsPfC+UGXetgc7zkXZ7y1iFFUt?=
+ =?us-ascii?Q?0q12K8tQxK5NKQEqYe4nYLizGAak/rYztxcpAbM0VMHQDYbMCK06/WlHpP8R?=
+ =?us-ascii?Q?kLLEqhZKLoYE7ujRDndF1+ZGjC1j+ElHyhPgwJ/2r0i+IgYY4seYkVox3L5b?=
+ =?us-ascii?Q?nwQK0hTOLP9T76I/CFYLeWww0rvFa8WBH4kFejgFZDfqaks0tos3eK8YrHxi?=
+ =?us-ascii?Q?XCgZwBZyfmJ1lau/fLmBGbKhpmrK6Cb/cgmKJu4pUFfCkQXpXTS4ewiQxqlN?=
+ =?us-ascii?Q?D5JqNkHMJFJ1fMSkd4XoqxWxKp+B0IUBkhK5UJjOYEpzPRt+QDeUeQ6R2EpZ?=
+ =?us-ascii?Q?V9Buf8gdN030qbrgKTKsZorq1d8KnIpAu/feK/aBH5p6mhg/56aZByrHKGgC?=
+ =?us-ascii?Q?pneu2Vx0OOtNK+Mo1ZsjGPksOXjydZBxPHfBPI8b0te00lEggNcBTfNAZPyd?=
+ =?us-ascii?Q?LRpgtPsW6vmj9nuU31bYn0sb8LDqtpMHAh/18L9D77PY3AHZs1RsrwAUxCoz?=
+ =?us-ascii?Q?vz2oCDIdFG4v4Q6NFrFKSRXultK/6pBD0s9kvfze02IIvVcIaXKSwsmopnf1?=
+ =?us-ascii?Q?lD77vCBiZ9VwJtlT0m4B2Qma6PVvPPyD04jAIQl/qUNtg6aNIvfxPTFaO0oe?=
+ =?us-ascii?Q?urywC5iyQMWIf0Z4iY8zSW6Yq04Hzsn9tKZB1+T51lrHo977pYOl3bgtIEqF?=
+ =?us-ascii?Q?W2/scrwnH9IwaY/6Tc2K0uDQ4Sw0MivQBivUK/DQ1bwGjj+b7By3mP0RZd3X?=
+ =?us-ascii?Q?xFaThSqAuJLVsgXsJBqgv6YPKtVQblkWVyT8omawTSG9vyApqKmsLAM4DFRF?=
+ =?us-ascii?Q?8hiQxXZP5vPoQDid7mMCR9Miyuy9n/j3CUN8H/sSvpOBNqVWlSTLlpTqlPYH?=
+ =?us-ascii?Q?ttD7GkjqCjsoZfDL+7E3VK7sQZaynsixnYRiLhyohrR5ZVe2WoKBih5A/ILW?=
+ =?us-ascii?Q?QU3Gv5G1unkMePj3u+Msw6S+pkBTx2jVOB2LwcSdCmbMMrd3gO8uMUw7w+b9?=
+ =?us-ascii?Q?RhS8BafQiou14acTjrggmRqxQveqcKRvhVS/KUHRTQduknORJj3v+VhLos25?=
+ =?us-ascii?Q?bxqbVgD+OO5FhsA4stVbONOK4JGC+3Tz4gTh1jEVjigCqfWN3TK/2MmWVozk?=
+ =?us-ascii?Q?5+SFNZ/8+g4zHyFMwKXwlc+ZgLFlzI4qC5mhCO9L5hWjhu+GJ24H7Giuvj/f?=
+ =?us-ascii?Q?gdvgOwTFXg=3D=3D?=
+X-OriginatorOrg: altera.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: deba896b-b861-40ca-b9ec-08df4f975900
+X-MS-Exchange-CrossTenant-AuthSource: DS4PR03MB8131.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: MW6PR12MB7070.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 37163069-fd7f-4f8e-be42-08df4f8d298f
-X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 09:26:21.5870 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: oXR9ott+eQLlkawBm7oFGy975X4Of9VPp/Hww2iOw7SX9WFLeWW8j4b0poKOvWDDL9WeRfCwksnSTOoN1ZhbZQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6659
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 10:39:17.0778 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: fbd72e03-d4a5-4110-adce-614d51f2077a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: NK25ynXGIWcLhz06tRDc/ffvrBRLuIuJ4oAiTBcd1f7KIfFpo2L1YUbQyU3C+AnlbJhEZVIE7u257fG4vCwFlD37Ci1gSglnLYLmmEiGH5E=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR03MB7133
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -132,55 +120,374 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PiAtLS0tLU9yaWdpbmFsIE1lc3NhZ2UtLS0tLQ0KPiBGcm9tOiBEYW5paWwgQm9icnlzaGV2IChk
-YW5paWxAcGVyZXN2ZXQuaXQpIDxkYW5paWxAcGVyZXN2ZXQuaXQ+DQo+IFNlbnQ6IEZyaWRheSwg
-Tm92ZW1iZXIgMjAsIDIwMjYgMTI6MTMgUE0NCj4gVG86IGRldkBkcGRrLm9yZw0KPiBDYzogc3Rh
-YmxlQGRwZGsub3JnOyBEYXJpdXN6IFNvc25vd3NraSA8ZHNvc25vd3NraUBudmlkaWEuY29tPjsg
-U2xhdmENCj4gT3ZzaWllbmtvIDx2aWFjaGVzbGF2b0BudmlkaWEuY29tPjsgQmluZyBaaGFvIDxi
-aW5nekBudmlkaWEuY29tPjsgT3JpDQo+IEthbSA8b3Jpa2FAbnZpZGlhLmNvbT47IFN1YW5taW5n
-IE1vdSA8c3Vhbm1pbmdtQG52aWRpYS5jb20+OyBNYXRhbg0KPiBBenJhZCA8bWF0YW5AbnZpZGlh
-LmNvbT4NCj4gU3ViamVjdDogW1BBVENIXSBuZXQvbWx4NTogZml4IE1QUlEgdGl0bGUgcGFja2V0
-IGZsYWdzIGluIHZlY3RvciBSeA0KPiANCj4gRnJvbTogRGFuaWlsIEJvYnJ5c2hldiA8ZGFuaWls
-QHBlcmVzdmV0Lml0Pg0KPiANCj4gV2l0aCB0aGUgZW5oYW5jZWQgQ1FFIGNvbXByZXNzaW9uIGxh
-eW91dCB0aGUgdmVjdG9yaXplZCBNdWx0aS1QYWNrZXQgUlENCj4gYnVyc3Qga2VlcHMgYSBjb3B5
-IG9mIHRoZSB0aXRsZSBwYWNrZXQgaW4gcnhxLT50aXRsZV9wa3QsIGFuZA0KPiByeHFfY3FfZGVj
-b21wcmVzc192KCkgc3RvcmVzIGl0cyByZWFybSBkYXRhIGFuZCBvZmZsb2FkIGZsYWdzIChvbmUg
-MTYtYnl0ZQ0KPiBzdG9yZSkgaW50byBldmVyeSBwYWNrZXQgb2YgdGhlIGNvbXByZXNzZWQgc2Vz
-c2lvbi4NCj4gDQo+IHJ4cV9idXJzdF9tcHJxX3YoKSB0YWtlcyB0aGF0IGNvcHkgYWZ0ZXIgcnhx
-X2NvcHlfbXBycV9tYnVmX3YoKS4gQnkgdGhlbg0KPiBtcHJxX2J1Zl90b19wa3QoKSBoYXMgYXR0
-YWNoZWQgYSB0aXRsZSBwYWNrZXQgbG9uZ2VyIHRoYW4NCj4gbXBycV9tYXhfbWVtY3B5X2xlbiB0
-byBpdHMgc3RyaWRlLCBzbyB0aGUgY29weSBjYXJyaWVzDQo+IFJURV9NQlVGX0ZfRVhURVJOQUwg
-KGFuZCBuYl9zZWdzIDIgaWYgYSBoZWFkcm9vbSBvdmVybGFwIHdhcyBjaGFpbmVkKS4NCj4gRXZl
-cnkgcGFja2V0IG9mIHRoZSBzZXNzaW9uIGluaGVyaXRzIHRoZSBmbGFnLiBBIHBhY2tldCB0aGF0
-IGlzIHRoZW4gYXR0YWNoZWQNCj4gZ2V0cyBhIHZhbGlkIHNoaW5mbywgYnV0IGEgcGFja2V0IHRo
-YXQgaXMgY29waWVkIGludG8gaXRzIG93biBidWZmZXIgKHNob3J0DQo+IGZyYW1lcywgb3V0IG9m
-IE1QUlEgYnVmZmVycywgZmlsbGVyIENRRXMpIGtlZXBzIFJURV9NQlVGX0ZfRVhURVJOQUwgd2l0
-aA0KPiB0aGUgc2hpbmZvIG9mIGEgZnJlc2ggbWJ1ZiAoTlVMTCkgb3IgYSBzdGFsZSBvbmUuIEZy
-ZWVpbmcgaXQgY3Jhc2hlcyBpbg0KPiBydGVfbWJ1Zl9leHRfcmVmY250X3VwZGF0ZSgpLCBvciBk
-ZWNyZW1lbnRzIHRoZSByZWZlcmVuY2UgY291bnQgb2YgYSBzdHJpZGUNCj4gdGhhdCBpcyBzdGls
-bCBpbiB1c2UuDQo+IA0KPiBTZWVuIG9uIENvbm5lY3RYLTYgRHggd2l0aCByeHFfY3FlX2NvbXBf
-ZW49MTI5IGFuZCBtcHJxX2VuPTE6IDE1MTQtDQo+IGJ5dGUgdHJhZmZpYyB3aXRoIG9jY2FzaW9u
-YWwgNjAtYnl0ZSBBUlAgZnJhbWVzIGJldHdlZW4gdGhlIGxvbmcgb25lcw0KPiBzZWdmYXVsdHMg
-d2l0aGluIGEgc2Vjb25kIGluIHJ0ZV9wa3RtYnVmX2ZyZWUoKSBvZiBhIDYwLWJ5dGUgbWJ1ZiB3
-aG9zZQ0KPiBidWZfYWRkciBpcyBpdHMgb3duIGRhdGEgcm9vbSBhbmQgd2hvc2Ugb2xfZmxhZ3Mg
-YXJlDQo+IDB4MjAwMDAwMDAwMDAwMDE4MiB3aXRoIHNoaW5mbyBOVUxMLiA2NC1ieXRlIHRyYWZm
-aWMsIHdoaWNoIGlzIGFsd2F5cw0KPiBjb3BpZWQsIGFuZCB0aGUgYmFzaWMgbGF5b3V0LCB3aGVy
-ZSB0aGUgdGl0bGUgaXMgdGFrZW4gYmVmb3JlIHRoZSBzdHJpZGUgYXR0YWNoLA0KPiBkbyBub3Qg
-aGl0IGl0Lg0KPiANCj4gTVBSUSBpcyBuZXZlciBlbmFibGVkIGZvciBwb29scyB3aXRoIHBpbm5l
-ZCBleHRlcm5hbCBidWZmZXJzLCBzbyBpbiB0aGlzIGJ1cnN0DQo+IFJURV9NQlVGX0ZfRVhURVJO
-QUwgY2FuIG9ubHkgY29tZSBmcm9tIHRoZSBzdHJpZGUgYXR0YWNoLg0KPiBDbGVhciBpdCBhbmQg
-cmVzZXQgbmJfc2VncyBpbiB0aGUgdGl0bGUgY29weS4gTW92aW5nIHRoZSBjb3B5IGJlZm9yZQ0K
-PiByeHFfY29weV9tcHJxX21idWZfdigpIGlzIG5vdCBzaW1wbGVyOiB0aGUgY2hlY2sgdGhhdCBk
-ZWNpZGVzIHdoZXRoZXIgdG8NCj4gdGFrZSBpdCByZWFkcyByeHEtPmNxX2NpLCB3aGljaCByeHFf
-Y29weV9tcHJxX21idWZfdigpIGFkdmFuY2VzLg0KPiANCj4gRml4ZXM6IGZjM2UxNzk4ZWJhMiAo
-Im5ldC9tbHg1OiBzdXBwb3J0IGVuaGFuY2VkIENRRSB6aXBwaW5nIGluIHZlY3RvciBSeA0KPiBi
-dXJzdCIpDQo+IENjOiBzdGFibGVAZHBkay5vcmcNCj4gDQo+IFNpZ25lZC1vZmYtYnk6IERhbmlp
-bCBCb2JyeXNoZXYgPGRhbmlpbEBwZXJlc3ZldC5pdD4NCg0KQWNrZWQtYnk6IERhcml1c3ogU29z
-bm93c2tpIDxkc29zbm93c2tpQG52aWRpYS5jb20+DQo=
+Drivers that only need a subset of PCI BARs still pay the cost of
+mapping every valid BAR. There is no bus-level way for a driver to
+select which BARs are mapped.
+
+Add the internal rte_pci_map_device_bars(). A driver calls it from
+probe() and does not set RTE_PCI_DRV_NEED_MAPPING. Bit N selects
+BAR N. A zero mask maps every valid BAR, which is what
+rte_pci_map_device() does. A mask outside BAR0-BAR5 is rejected.
+UIO and VFIO map slots stay indexed by BAR number so primary and
+secondary processes stay consistent when some BARs are skipped.
+
+Signed-off-by: Cheryl Bansal <cheryl.bansal@altera.com>
+---
+v2:
+* Drop the PCI bus devarg. A driver calls rte_pci_map_device_bars()
+  from probe() and does not set RTE_PCI_DRV_NEED_MAPPING.
+  A failed map is the driver's probe error. Linux, FreeBSD and
+  Windows all use the same mask.
+* Rebased on v26.11. For 27.03.
+
+ drivers/bus/pci/bsd/pci.c        | 25 +++++++++++++---
+ drivers/bus/pci/linux/pci.c      | 25 +++++++++++++---
+ drivers/bus/pci/linux/pci_vfio.c |  4 +++
+ drivers/bus/pci/pci_common.c     |  2 ++
+ drivers/bus/pci/pci_common_uio.c | 49 ++++++++++++++++----------------
+ drivers/bus/pci/private.h        | 14 +++++++++
+ drivers/bus/pci/rte_bus_pci.h    | 17 +++++++++++
+ drivers/bus/pci/windows/pci.c    | 12 ++++++++
+ 8 files changed, 116 insertions(+), 32 deletions(-)
+
+diff --git a/drivers/bus/pci/bsd/pci.c b/drivers/bus/pci/bsd/pci.c
+index 2d29f8d2e2..5c10f2e823 100644
+--- a/drivers/bus/pci/bsd/pci.c
++++ b/drivers/bus/pci/bsd/pci.c
+@@ -48,10 +48,8 @@
+  * PCI probing under BSD.
+  */
+ 
+-/* Map pci device */
+-RTE_EXPORT_SYMBOL(rte_pci_map_device)
+-int
+-rte_pci_map_device(struct rte_pci_device *dev)
++static int
++pci_map_device(struct rte_pci_device *dev)
+ {
+ 	int ret = -1;
+ 
+@@ -70,6 +68,25 @@ rte_pci_map_device(struct rte_pci_device *dev)
+ 	return ret;
+ }
+ 
++/* Map pci device */
++RTE_EXPORT_SYMBOL(rte_pci_map_device)
++int
++rte_pci_map_device(struct rte_pci_device *dev)
++{
++	return rte_pci_map_device_bars(dev, 0);
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(rte_pci_map_device_bars)
++int
++rte_pci_map_device_bars(struct rte_pci_device *dev, uint8_t bar_mask)
++{
++	if (bar_mask > PCI_BAR_MASK_ALL)
++		return -EINVAL;
++
++	RTE_PCI_DEVICE_INTERNAL(dev)->bar_mask = bar_mask;
++	return pci_map_device(dev);
++}
++
+ /* Unmap pci device */
+ RTE_EXPORT_SYMBOL(rte_pci_unmap_device)
+ void
+diff --git a/drivers/bus/pci/linux/pci.c b/drivers/bus/pci/linux/pci.c
+index 28949e3720..74ff60dcf0 100644
+--- a/drivers/bus/pci/linux/pci.c
++++ b/drivers/bus/pci/linux/pci.c
+@@ -55,10 +55,8 @@ pci_get_kernel_driver_by_path(const char *filename, char *dri_name,
+ 	return -1;
+ }
+ 
+-/* Map pci device */
+-RTE_EXPORT_SYMBOL(rte_pci_map_device)
+-int
+-rte_pci_map_device(struct rte_pci_device *dev)
++static int
++pci_map_device(struct rte_pci_device *dev)
+ {
+ 	int ret = -1;
+ 
+@@ -84,6 +82,25 @@ rte_pci_map_device(struct rte_pci_device *dev)
+ 	return ret;
+ }
+ 
++/* Map pci device */
++RTE_EXPORT_SYMBOL(rte_pci_map_device)
++int
++rte_pci_map_device(struct rte_pci_device *dev)
++{
++	return rte_pci_map_device_bars(dev, 0);
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(rte_pci_map_device_bars)
++int
++rte_pci_map_device_bars(struct rte_pci_device *dev, uint8_t bar_mask)
++{
++	if (bar_mask > PCI_BAR_MASK_ALL)
++		return -EINVAL;
++
++	RTE_PCI_DEVICE_INTERNAL(dev)->bar_mask = bar_mask;
++	return pci_map_device(dev);
++}
++
+ /* Unmap pci device */
+ RTE_EXPORT_SYMBOL(rte_pci_unmap_device)
+ void
+diff --git a/drivers/bus/pci/linux/pci_vfio.c b/drivers/bus/pci/linux/pci_vfio.c
+index 4363d7ff2c..43ef810cc6 100644
+--- a/drivers/bus/pci/linux/pci_vfio.c
++++ b/drivers/bus/pci/linux/pci_vfio.c
+@@ -738,6 +738,7 @@ pci_vfio_map_resource_primary(struct rte_pci_device *dev)
+ 	struct mapped_pci_resource *vfio_res = NULL;
+ 	struct mapped_pci_res_list *vfio_res_list =
+ 		RTE_TAILQ_CAST(dev_vfio_tailq.head, mapped_pci_res_list);
++	uint8_t bar_mask = pci_get_bar_mask(dev);
+ 
+ 	struct pci_map *maps;
+ 
+@@ -814,6 +815,9 @@ pci_vfio_map_resource_primary(struct rte_pci_device *dev)
+ 		struct vfio_info_cap_header *hdr;
+ 		struct vfio_region_info_cap_sparse_mmap *sparse;
+ 
++		if ((bar_mask & (1 << i)) == 0)
++			continue;
++
+ 		ret = pci_vfio_get_region_info(vfio_dev_fd, &reg, i);
+ 		if (ret < 0) {
+ 			PCI_LOG(ERR, "%s cannot get device region info error %i (%s)",
+diff --git a/drivers/bus/pci/pci_common.c b/drivers/bus/pci/pci_common.c
+index 3770b4ad75..21d8708b84 100644
+--- a/drivers/bus/pci/pci_common.c
++++ b/drivers/bus/pci/pci_common.c
+@@ -3,6 +3,7 @@
+  * Copyright 2013-2014 6WIND S.A.
+  */
+ 
++#include <errno.h>
+ #include <string.h>
+ #include <inttypes.h>
+ #include <stdint.h>
+@@ -25,6 +26,7 @@
+ #include <rte_string_fns.h>
+ #include <rte_common.h>
+ #include <rte_devargs.h>
++#include <rte_kvargs.h>
+ #include <rte_tailq.h>
+ 
+ #include "private.h"
+diff --git a/drivers/bus/pci/pci_common_uio.c b/drivers/bus/pci/pci_common_uio.c
+index 52a10f806a..4635216eff 100644
+--- a/drivers/bus/pci/pci_common_uio.c
++++ b/drivers/bus/pci/pci_common_uio.c
+@@ -27,7 +27,7 @@ EAL_REGISTER_TAILQ(rte_uio_tailq)
+ static int
+ pci_uio_map_secondary(struct rte_pci_device *dev)
+ {
+-	int fd, i = 0, j, res_idx;
++	int fd, i, j;
+ 	struct mapped_pci_resource *uio_res;
+ 	struct mapped_pci_res_list *uio_res_list =
+ 			RTE_TAILQ_CAST(rte_uio_tailq.head, mapped_pci_res_list);
+@@ -38,15 +38,11 @@ pci_uio_map_secondary(struct rte_pci_device *dev)
+ 		if (rte_pci_addr_cmp(&uio_res->pci_addr, &dev->addr))
+ 			continue;
+ 
+-		/* Map all BARs */
+-		for (res_idx = 0; res_idx != PCI_MAX_RESOURCE; res_idx++) {
+-			/* skip empty BAR */
+-			if (dev->mem_resource[res_idx].phys_addr == 0)
++		/* Replay primary mappings (indexed by BAR) */
++		for (i = 0; i != PCI_MAX_RESOURCE; i++) {
++			if (uio_res->maps[i].size == 0)
+ 				continue;
+ 
+-			if (i >= uio_res->nb_maps)
+-				return -1;
+-
+ 			/*
+ 			 * open devname, to mmap it
+ 			 */
+@@ -80,9 +76,7 @@ pci_uio_map_secondary(struct rte_pci_device *dev)
+ 				}
+ 				return -1;
+ 			}
+-			dev->mem_resource[res_idx].addr = mapaddr;
+-
+-			i++;
++			dev->mem_resource[i].addr = mapaddr;
+ 		}
+ 		return 0;
+ 	}
+@@ -95,11 +89,12 @@ pci_uio_map_secondary(struct rte_pci_device *dev)
+ int
+ pci_uio_map_resource(struct rte_pci_device *dev)
+ {
+-	int i, map_idx = 0, ret;
++	int i, ret;
+ 	uint64_t phaddr;
+ 	struct mapped_pci_resource *uio_res = NULL;
+ 	struct mapped_pci_res_list *uio_res_list =
+ 		RTE_TAILQ_CAST(rte_uio_tailq.head, mapped_pci_res_list);
++	uint8_t bar_mask = pci_get_bar_mask(dev);
+ 
+ 	/* allocate uio resource */
+ 	ret = pci_uio_alloc_resource(dev, &uio_res);
+@@ -110,31 +105,34 @@ pci_uio_map_resource(struct rte_pci_device *dev)
+ 	if (rte_eal_process_type() != RTE_PROC_PRIMARY)
+ 		return pci_uio_map_secondary(dev);
+ 
+-	/* Map all BARs */
++	/* Index maps[] by BAR number */
+ 	for (i = 0; i != PCI_MAX_RESOURCE; i++) {
++		if ((bar_mask & (1 << i)) == 0)
++			continue;
++
+ 		/* skip empty BAR */
+ 		phaddr = dev->mem_resource[i].phys_addr;
+ 		if (phaddr == 0)
+ 			continue;
+ 
+ 		ret = pci_uio_map_resource_by_index(dev, i,
+-				uio_res, map_idx);
++				uio_res, i);
+ 		if (ret)
+ 			goto error;
+-
+-		map_idx++;
+ 	}
+ 
+-	uio_res->nb_maps = map_idx;
++	uio_res->nb_maps = PCI_MAX_RESOURCE;
+ 
+ 	TAILQ_INSERT_TAIL(uio_res_list, uio_res, next);
+ 
+ 	return 0;
+ error:
+-	for (i = 0; i < map_idx; i++) {
+-		pci_unmap_resource(uio_res->maps[i].addr,
+-				(size_t)uio_res->maps[i].size);
+-		rte_free(uio_res->maps[i].path);
++	for (i = 0; i < PCI_MAX_RESOURCE; i++) {
++		if (uio_res->maps[i].addr != NULL) {
++			pci_unmap_resource(uio_res->maps[i].addr,
++					(size_t)uio_res->maps[i].size);
++			rte_free(uio_res->maps[i].path);
++		}
+ 	}
+ 	pci_uio_free_resource(dev, uio_res);
+ 	return -1;
+@@ -149,6 +147,8 @@ pci_uio_unmap(struct mapped_pci_resource *uio_res)
+ 		return;
+ 
+ 	for (i = 0; i != uio_res->nb_maps; i++) {
++		if (uio_res->maps[i].addr == NULL)
++			continue;
+ 		pci_unmap_resource(uio_res->maps[i].addr,
+ 				(size_t)uio_res->maps[i].size);
+ 		if (rte_eal_process_type() == RTE_PROC_PRIMARY)
+@@ -166,10 +166,11 @@ pci_uio_remap_resource(struct rte_pci_device *dev)
+ 	if (dev == NULL)
+ 		return -1;
+ 
+-	/* Remap all BARs */
++	/* Remap mapped BARs only */
+ 	for (i = 0; i != PCI_MAX_RESOURCE; i++) {
+-		/* skip empty BAR */
+-		if (dev->mem_resource[i].phys_addr == 0)
++		/* skip empty or unmapped BAR */
++		if (dev->mem_resource[i].phys_addr == 0 ||
++				dev->mem_resource[i].addr == NULL)
+ 			continue;
+ 		map_address = mmap(dev->mem_resource[i].addr,
+ 				(size_t)dev->mem_resource[i].len,
+diff --git a/drivers/bus/pci/private.h b/drivers/bus/pci/private.h
+index f266a1b04d..09c035112c 100644
+--- a/drivers/bus/pci/private.h
++++ b/drivers/bus/pci/private.h
+@@ -43,8 +43,22 @@ struct rte_pci_device_internal {
+ 	struct rte_pci_device device;
+ 	/* PCI regions provided by e.g. VFIO. */
+ 	struct rte_pci_region region[RTE_MAX_PCI_REGIONS];
++	uint8_t bar_mask;	/* 0 = map all BARs. Set by rte_pci_map_device_bars(). */
+ };
+ 
++#define PCI_BAR_MASK_ALL ((1U << PCI_MAX_RESOURCE) - 1)
++
++static inline uint8_t
++pci_get_bar_mask(struct rte_pci_device *dev)
++{
++	struct rte_pci_device_internal *pdev = RTE_PCI_DEVICE_INTERNAL(dev);
++	uint8_t mask = pdev->bar_mask;
++
++	if (mask == 0)
++		mask = PCI_BAR_MASK_ALL;
++	return mask;
++}
++
+ /**
+  * Scan the content of the PCI bus, and the devices in the devices
+  * list
+diff --git a/drivers/bus/pci/rte_bus_pci.h b/drivers/bus/pci/rte_bus_pci.h
+index 22a7beb1fc..72e3ce1395 100644
+--- a/drivers/bus/pci/rte_bus_pci.h
++++ b/drivers/bus/pci/rte_bus_pci.h
+@@ -51,6 +51,23 @@ struct rte_devargs;
+  */
+ int rte_pci_map_device(struct rte_pci_device *dev);
+ 
++/**
++ * Map a selected set of PCI BARs.
++ *
++ * Bit N of bar_mask selects BAR N (0-5). A zero mask maps every valid BAR,
++ * which is what rte_pci_map_device() does. The driver calls this from probe()
++ * and must not set RTE_PCI_DRV_NEED_MAPPING, or the bus maps every BAR first.
++ *
++ * @param dev
++ *   PCI device to map.
++ * @param bar_mask
++ *   Bitmask of BARs to map.
++ * @return
++ *   0 on success, negative on error and positive if no driver is found.
++ */
++__rte_internal
++int rte_pci_map_device_bars(struct rte_pci_device *dev, uint8_t bar_mask);
++
+ /**
+  * Unmap this device
+  *
+diff --git a/drivers/bus/pci/windows/pci.c b/drivers/bus/pci/windows/pci.c
+index 383c6bdc2f..9706033938 100644
+--- a/drivers/bus/pci/windows/pci.c
++++ b/drivers/bus/pci/windows/pci.c
+@@ -42,6 +42,18 @@ RTE_EXPORT_SYMBOL(rte_pci_map_device)
+ int
+ rte_pci_map_device(struct rte_pci_device *dev)
+ {
++	return rte_pci_map_device_bars(dev, 0);
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(rte_pci_map_device_bars)
++int
++rte_pci_map_device_bars(struct rte_pci_device *dev, uint8_t bar_mask)
++{
++	if (bar_mask > PCI_BAR_MASK_ALL)
++		return -EINVAL;
++
++	RTE_PCI_DEVICE_INTERNAL(dev)->bar_mask = bar_mask;
++
+ 	/* Only return success for devices bound to netuio.
+ 	 * Devices that are bound to netuio are mapped at
+ 	 * the bus probing stage.
+-- 
+2.43.0
+
