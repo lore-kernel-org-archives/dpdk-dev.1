@@ -2,73 +2,78 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31F0B606A31A
-	for <dpdk-dev@archiver.kernel.org>; Mon, 30 Nov 2026 22:17:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4242E606A31A
+	for <dpdk-dev@archiver.kernel.org>; Tue,  1 Dec 2026 00:06:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=DV35Ufqy
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=PNdZaAww
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 69A9A40279;
-	Mon, 30 Nov 2026 23:17:28 +0100 (CET)
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com
- [209.85.216.45])
- by mails.dpdk.org (Postfix) with ESMTPS id 8A7CE40272
- for <dev@dpdk.org>; Mon, 30 Nov 2026 23:17:26 +0100 (CET)
-Received: by mail-pj1-f45.google.com with SMTP id
- 98e67ed59e1d1-3b54096b2d0so2089890a91.1
- for <dev@dpdk.org>; Mon, 30 Nov 2026 14:17:26 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 72F75402B8;
+	Tue,  1 Dec 2026 01:06:20 +0100 (CET)
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com
+ [209.85.214.182])
+ by mails.dpdk.org (Postfix) with ESMTPS id C7DF740285
+ for <dev@dpdk.org>; Tue,  1 Dec 2026 01:06:18 +0100 (CET)
+Received: by mail-pl1-f182.google.com with SMTP id
+ d9443c01a7336-2f0414c1062so66167865ad.2
+ for <dev@dpdk.org>; Mon, 30 Nov 2026 16:06:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796077045;
- x=1796681845; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796083577;
+ x=1796688377; darn=dpdk.org; 
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=DJOZrN+Da1jXt5ZkiIK6FQkvCun9W+9NnCeyJ79b4Sk=;
- b=DV35UfqybgT2Gm4OP0uKo02zVTBD/h4PosjM8sZabI/MkAvfvEUZCoGJ28Se2e514x
- b5jUMrVcuHVd2WvKoGIrO6DMV53IvHoXqSMYK4RZL6d6CYXWdHPaNWXl9ltWqp7k+jMf
- E4hcqGL1nO4mEoZxT6MmAZ1EnC0zFBqKGyshENk67qaDh7XQYIzSCXvzJksSbyd4Ln3/
- 72iCOsmp47Y0iElFu069T9oL/DJSanmJKtLqlXkVOJgCn84uP+9P0TcV7ISgFZHKJ+uA
- nJmiou9OUE/3n7UHoDOOOqTMSGN766z5TGzyyPCl1B/CzCwWk+STFr3NaiUWKAxv1Gwk
- uFhg==
+ bh=qP6LadWMITFjxZ4tM2DYjHaAzbPmdYdAN3Z6+iY3xEw=;
+ b=PNdZaAwwv/JV0aJRPCuPng+bEjDO7jg+IMU6ie1Pd+nw8e6h2tU0+YzarQlV4ptI5C
+ tZ0XSgwFKG2GxhLxPyiNG1LoyvoNAU3tOVfeSM+i026GVTRVrHby/WXDeXPH/XuWvxfP
+ bB+NUOGbcWPzTRWgc5hEf85KGQWZAh/7m1loXl/xy3rwiQI665BVVRpFnTFLdeT2PFll
+ 3VIGd59bY2TUXR2us+axCVbDsPE6MX9r7wxUg/9cgYNHQ58djDfxERKHkRTyJtWyBRWl
+ +AIGDXaR3jr//snw1qapXqRPbC/xhCJgX+EPG/FsRiUfPLiRoQh/9Plwb29myhNehCLX
+ YN/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796077045; x=1796681845;
+ d=1e100.net; s=20260707; t=1796083577; x=1796688377;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=DJOZrN+Da1jXt5ZkiIK6FQkvCun9W+9NnCeyJ79b4Sk=;
- b=BCmvJT9nqHw4QR6Ogi2b12eBUvg4MlCgQmKSomRy4DJzY2UedYZbyvJXz9Xpu4nAHi
- 6f1j/g6SbrD/+JfxFalS7a+dDtcpU0HsQn7KVbQhrTud80auZP7okWA8CMG7HK0kaOtB
- mAiVTMU4jl8mpWZInYhQcnwL/vPvBrM/udRJ1jyqzDBbEIO7tcG0gUZR7iwNJvj3qVSp
- YB1TgxyHk5bk9eU1pvilbQgnKbjwMC4n9iPpjTuoBx3s8Ox6tAKIp9KJgkOjhW6Lhsr6
- Bvz645uTEXrykeazjOC06Z2bQSbXAO7GR/Cgx/3XudO7ZZJIOutvF+lrqsAO1/yz5sp8
- 3wYQ==
-X-Gm-Message-State: APuU4Z9c0XRzRhF1aR2hhFyfYVkbxBPWrVvr13n6Dpqn5C1zEGXiMtfd
- 4FXAl7DTogTMglJmVl2mAEZ9TbNOTTjubs0pr2loECBZcd6CuJae1NWeOpfMDFhcpRA=
-X-Gm-Gg: AZFdTZfEE+iKt+BPr0GIlQgjrSIixJZqN2Qw8extYYzaIxxFu6FPKOorT67SsIGVqG2
- pQ/rRUZITu2NQgjDTfSffeValLqxjGlVzehKoq3Lu0qHDHAVI2LtXSIqTM4zYV3I/3PMm5TKN3m
- 3gSUl6i/12bGjXa8aCMWxyl2xsCCWLw79fxqQUYpmwIjF8hcMQrsMtHvzDAwy4xtGuK6r3TAkLn
- GXj3YHC2j9pKI/zCVKR62tcNABgpo60MMkH45AjVCQG249zYCwvWe9ktP/b1UIgHwRkwF7Kj0ay
- muFEgBj2p8Jb5Lp1IeD+8vKivwC2DE1Rvm/JmZgLgz4KSyFGqap+SOwtPCF1kNvyl8e8fsw5huv
- w6s6pQi0qpGar2gsA1smffTSXZ32Jt36LZSAk8lrvfn0zerq0xqDv6rP946EQzzO/OfkAqtDbYU
- SBnYzJSJIQrepXFCUzvbzAp+85RWXZE5YLe7l1g1apj8WtHfCQ6wakLmNJbVixspXe1+qHsAL6E
- zqLPzv4kaq3+AvqBbzzAlZSX8WGZ4buYDx4UBsP+PxwL9ZapRUmmhvoj/0wAdyXKqmkl8ieEFk6
- kSsjv7nTTce2Kyw062E/yXJ+e2Jd5VOpiWKWzYYNEcAxAuQY3szR9m2HU6az+JvryA3kkww=
-X-Received: by 2002:a17:90b:2688:b0:3ac:ffb8:183b with SMTP id
- 98e67ed59e1d1-3b41c97ab4emr34481629a91.51.1796077044780; 
- Mon, 30 Nov 2026 14:17:24 -0800 (PST)
+ bh=qP6LadWMITFjxZ4tM2DYjHaAzbPmdYdAN3Z6+iY3xEw=;
+ b=WX4ouQOfGs29eIkLyfl5JLf/mLf8thYwEgxtWtlzMx9zExTJsegogDilywEorSEmhw
+ JzRHa1TsTwCcpP4LZdIKtZy4l69dAlwWanH8Kg4HuERUIwytMN32aPv3Tj3XI23uRj6a
+ ESE4DGU+/lxjzFFEk3b1gi9pRbsj+K5jLooxKMqbsn0GU0iN2nF11/4DjvcnTIG7IBgN
+ t9JCWCOKx4M8FjhgFKu4pgyMDDdcZ0ZmpwOOE+6k11Z0fiTBTiFq78pEK0Ys+lOpRNZT
+ J95m2JRo52sy95kM6pS/sGfcGdlqx4BznNTqOs02La5s28y/XA6Otk3M1GyoEBKChkWV
+ 64Zw==
+X-Gm-Message-State: APuU4Z+QddjViZglbc+anX3d7ZHu4xzYBUtZU4BlflsFdiJ6qD40RCk5
+ Dv2oJQgfAlgdJKO9igDaS5TVViv8Gd27VLAnUDBzQnlbaKCQC5OWYBSGDvgHIf8nenk=
+X-Gm-Gg: AZFdTZc0fC5BM/hTXg0Hp6S1EzKAQdhMtGV25S8p3nQUqY3ctTYqLAl6HFt/ffH2hhx
+ 5ShUIoaiJbrcghlyQ1SoFbpO0oKAkcB9jXVyolbg0Kxko3SYLn0ST6lsLm3Yqe1zKCS9tTTUN3o
+ bah10tNh29sKKnZP9Q6CDC7a6QU/OJmIi4Z6wmeLFUBjwceeq6n0OjYBCHlCjdAzpd5HNMKPm++
+ 1NC5WbvxRb+VekM5GiFnapCDlcso7T68pUrE7MD7LCMk9EHUPGJoELSem/IRp4Hhs84j/qvfWv2
+ gIHgM0LRmzfthbz8JI81NzMtYdan2+PQ/hoXLjJC7Hb5MGt9EbXseQiKfms/QwXCdFSGai0zm1n
+ PpHayM/yK3/Z4Nkqqqij5giRSD6Fj+XiaZaEENExUtzZLccILvuFdPpTYYkfuVsnNIWT2iLpzks
+ tDfJA7Ah1vTBXRWtm96RtqPdWvnfazCJ3ahvPO2Ij2SRsnBIGmqQjmyhArKcM34SXud9UyWbwbs
+ g4WziPyJRtEzQIp74PzwlEMyxw3qxhyZbct2MlVZPpE1pDPlzCt+oOEm3Vmzi+UvpxVV006PsGr
+ 08HLyKLrzWUKWvXQAY71dfYw10Ly+bR+ZXr3GN1HmA9c/KtzVX2vBsTna8yGXhAT4JAwfW/y2gQ
+ x95c514ambuNyoR2a
+X-Received: by 2002:a17:903:b0e:b0:2ef:f9a6:1e5f with SMTP id
+ d9443c01a7336-2f03f144747mr334154675ad.27.1796083576961; 
+ Mon, 30 Nov 2026 16:06:16 -0800 (PST)
 Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b40578dca0sm57522744a91.2.2026.11.30.14.17.23
+ d9443c01a7336-2f0fe7f9d1asm73278475ad.54.2026.11.30.16.06.16
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 14:17:24 -0800 (PST)
-Date: Mon, 30 Nov 2026 14:17:22 -0800
+ Mon, 30 Nov 2026 16:06:16 -0800 (PST)
+Date: Mon, 30 Nov 2026 16:06:14 -0800
 From: Stephen Hemminger <stephen@networkplumber.org>
-To: xiaoliang yang <xiaoliangyang69@gmail.com>
-Cc: dev@dpdk.org, cristian.dumitrescu@intel.com
-Subject: Re: [PATCH] meter: fix typo in trTCM params comment
-Message-ID: <20261130141722.29e0a464@phoenix.local>
-In-Reply-To: <CADzw_-kHt_jnnt_Me5A_oTF+ekwsrXZnxnEwkx2JKeChUFQuVA@mail.gmail.com>
-References: <CADzw_-kHt_jnnt_Me5A_oTF+ekwsrXZnxnEwkx2JKeChUFQuVA@mail.gmail.com>
+To: Robert Sanford <rsanford2@gmail.com>
+Cc: dev@dpdk.org, andrew.rybchenko@oktetlabs.ru, mb@smartsharesystems.com,
+ olivier.matz@6wind.com, thomas@monjalon.net, Robert Sanford
+ <rsanford@akamai.com>, stable@dpdk.org
+Subject: Re: [PATCH v5 2/3] mempool: fix dump of unpopulated pool
+Message-ID: <20261130160614.7885e568@phoenix.local>
+In-Reply-To: <20261130205152.7107-3-rsanford2@gmail.com>
+References: <20261112154342.1484709-1-rsanford2@gmail.com>
+ <20261130205152.7107-1-rsanford2@gmail.com>
+ <20261130205152.7107-3-rsanford2@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
@@ -82,46 +87,60 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 29 Nov 2026 11:37:11 +0800
-xiaoliang yang <xiaoliangyang69@gmail.com> wrote:
+On Mon, 30 Nov 2026 15:51:51 -0500
+Robert Sanford <rsanford2@gmail.com> wrote:
 
-> The comment referenced EBS, but struct rte_meter_trtcm_params has no
-> EBS field; the peak burst size field is PBS. Change "Both CBS or EBS"
-> to "Both CBS and PBS" to match the struct fields and the validation in
-> rte_meter.c, which rejects zero CBS and PBS.
+> From: Robert Sanford <rsanford@akamai.com>
 > 
-> Signed-off-by: Yang Xiaoliang <xiaoliangyang69@gmail.com>
-> ---
->  lib/meter/rte_meter.h | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+> rte_mempool_create_empty() adds a mempool to the mempool list before
+> the mempool has a store. The store is allocated, and
+> RTE_MEMPOOL_F_POOL_CREATED is set, by the first populate call. In
+> between, rte_mempool_dump() queries the mempool driver for the number
+> of objects in the store. With the ring driver this dereferences a NULL
+> ring, and the process crashes. rte_mempool_list_dump() calls
+> rte_mempool_dump() for every mempool on the list, so it crashes when
+> another thread has created a mempool but not populated it yet. The
+> telemetry /mempool/info handler has the same problem: its
+> rte_mempool_walk() callback queries the driver for the same count.
 > 
-> diff --git a/lib/meter/rte_meter.h b/lib/meter/rte_meter.h
-> index ab2380c154..7bd728c609 100644
-> --- a/lib/meter/rte_meter.h
-> +++ b/lib/meter/rte_meter.h
-> @@ -46,7 +46,7 @@ struct rte_meter_srtcm_params {
+> Add rte_mempool_is_created(), which tests RTE_MEMPOOL_F_POOL_CREATED.
+> In rte_mempool_dump() and in the telemetry callback, query the mempool
+> driver only when it returns true, and report a common pool count of 0
+> otherwise, since the mempool has no objects yet. The rest of the
+> mempool information is still reported. In statistics builds,
+> rte_mempool_dump() also skips rte_mempool_ops_get_info() for such a
+> mempool. The info is now zeroed first; it was left uninitialized for
+> drivers without a get_info operation.
 > 
->  /** trTCM parameters per metered traffic flow. The CIR, PIR, CBS and
-> PBS parameters
->  only count bytes of IP packets and do not include link specific
-> headers. PIR has to
-> -be greater than or equal to CIR. Both CBS or EBS have to be greater
-> than zero. */
-> +be greater than or equal to CIR. Both CBS and PBS have to be greater
-> than zero. */
->  struct rte_meter_trtcm_params {
->         uint64_t cir; /**< Committed Information Rate (CIR). Measured
-> in bytes per second. */
->         uint64_t pir; /**< Peak Information Rate (PIR). Measured in
-> bytes per second. */
-> --
-> 2.43.0
+> The populating thread sets the flag without holding a lock, so set it
+> with an atomic fetch-or with release ordering, and test it with an
+> atomic load with acquire ordering. A reader that sees the flag then
+> also sees the store.
+> 
+> rte_mempool_walk() still passes mempools that are not populated yet to
+> its callback. Document that the callback must check
+> rte_mempool_is_created() before querying the mempool driver.
+> 
+> rte_mempool_is_created() is public API because applications need it
+> too: a callback passed to rte_mempool_walk() must not query the
+> mempool driver of a mempool that is not created yet, and it has no
+> other way to check that. The function is trivial and the library
+> itself uses it, in rte_mempool_dump() and in the telemetry callback,
+> so it is added directly as stable API, without an experimental stage.
+> It is not inline, since it is not used in the fast path.
+> 
+> Fixes: 449c49b93a6b ("mempool: support handler operations")
+> Fixes: ab8a1cc4e3d8 ("mempool: add object usage counts in telemetry")
+> Cc: stable@dpdk.org
 
-Patch is getting corrupted by line wrapping in your mailer.
+Looks like you are using AI to write code and commits, thats ok.
+But you need to ask it to be more concise.
+
+See: SLOP-MSG here https://github.com/masoncl/review-prompts/blob/main/kernel/slop-indicators.md
