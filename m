@@ -2,48 +2,48 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB252606A329
-	for <dpdk-dev@archiver.kernel.org>; Tue,  1 Dec 2026 15:17:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85740606A32F
+	for <dpdk-dev@archiver.kernel.org>; Tue,  1 Dec 2026 15:18:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S/hM9+Fj
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BRojGyBa
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 2E833406B7;
+	by mails.dpdk.org (Postfix) with ESMTP id F2BF1406BC;
 	Tue,  1 Dec 2026 16:16:56 +0100 (CET)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
- by mails.dpdk.org (Postfix) with ESMTPS id D90F740678
- for <dev@dpdk.org>; Tue,  1 Dec 2026 16:16:51 +0100 (CET)
+ by mails.dpdk.org (Postfix) with ESMTPS id 4C8654067A
+ for <dev@dpdk.org>; Tue,  1 Dec 2026 16:16:52 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796138212; x=1827674212;
+ t=1796138213; x=1827674213;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=ZWXlZtieZlKSIF1agjOJaEwEwhz3KUX8zzfWG8Z0yqU=;
- b=S/hM9+Fjx/Kho8UUw261by65mnbK5ZNFnYrF+G+oqS+BKrmhblfDs6kl
- OTTm4tkrpcp+QUpBAwivZ66Jt8ceiGqREgzP+HXzFvb63fMy+ZjgiZG+2
- efEs7ol/NxpFDvAnGBMFampofENcFmd0VsuW186dQXkfbZt/AFKqvApqm
- GmS9h49J4uvWtHutBa6x+alO7WFeej2fByE0xbc70PT0DyjPCkd23Aq5P
- B9yDMq4MPCWLqejO6k6pUXzlJjcW1MUbi9uZ/zkKHOcV2MKZMguvV+BVr
- ghPgG+1qYmJreHKMgtCjO9sn/oBZvr+rL6u1Ta9HYxVffMKIDbcFFFV2H g==;
-X-CSE-ConnectionGUID: kkYVSkgARB24rSUp+/AZgQ==
-X-CSE-MsgGUID: kUU4N0q5SpaOPnqWOigoVQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5023500"
+ bh=XcDe1v2bbWfIcbk+2jEI14KtQTxreqygj/hSqTAnThE=;
+ b=BRojGyBazsGJ80F+j5lLBMARBn2b2p/qrZM0ZNWIF94j4ZTZoFHsTmXf
+ jjYdfwSf168MgadlYmO7BYUPj9BADsNTAAf/fdlDWfzRcWhC2lDo7s8hM
+ xSHfg0O+eQiD9krNc9y9facQ2a6FblaakVH5rAIVjJ1HuT+XJdY83o86D
+ cBbln5e5JQbx2S1QZ+VqKevmZWUCj/57+FIdtig75JOMy5h3ClLYzX3xK
+ rCdA7fFqVqtSaiNJ7nB/x5r97QKY4IwWVEgAulVCrFfx8eW283iXlpfiT
+ WSS/QlihQTBxp4BPrye0dKGa6LnDK+73Rc+PUyeonVEeu4hSJ35/wUXP/ Q==;
+X-CSE-ConnectionGUID: fHqC3SQ2QSatVf5T58n7NQ==
+X-CSE-MsgGUID: CQstjN6vQYaBjb1QPf+bTQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5023503"
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="5023500"
+   d="scan'208";a="5023503"
 Received: from fmviesa001.fm.intel.com ([10.60.135.141])
  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 07:16:51 -0800
-X-CSE-ConnectionGUID: q8gdy8bNT6aIPOXPqCT9uQ==
-X-CSE-MsgGUID: DTP9hZhtQM2mCW29C8r0/Q==
+ 01 Dec 2026 07:16:52 -0800
+X-CSE-ConnectionGUID: DPp+ygYhSVuIrEg6b6JOzw==
+X-CSE-MsgGUID: 70EvymzXSRazChOqj3mQPQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13749417"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13749423"
 Received: from silpixa00401385.ir.intel.com ([10.20.224.226])
- by fmviesa001.fm.intel.com with ESMTP; 01 Dec 2026 07:16:49 -0800
+ by fmviesa001.fm.intel.com with ESMTP; 01 Dec 2026 07:16:50 -0800
 From: Bruce Richardson <bruce.richardson@intel.com>
 To: dev@dpdk.org
 Cc: Bruce Richardson <bruce.richardson@intel.com>
-Subject: [PATCH 09/11] test/thash: add perf tests for new RSS functions
-Date: Tue,  1 Dec 2026 15:16:21 +0000
-Message-ID: <20261201151623.2240031-10-bruce.richardson@intel.com>
+Subject: [PATCH 10/11] hash: remove extra store-load when performing RSS
+Date: Tue,  1 Dec 2026 15:16:22 +0000
+Message-ID: <20261201151623.2240031-11-bruce.richardson@intel.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261201151623.2240031-1-bruce.richardson@intel.com>
 References: <20261201151623.2240031-1-bruce.richardson@intel.com>
@@ -66,172 +66,168 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add performance tests for the RSS calculation functions for L3/L4 keys.
-For each look at l3, l3+contiguous l4, and l3+split l4.
+Because of the need to handle cases where the L4 is not contiguous with
+the L3 addresses, we have to build up a tuple locally before calling the
+hash calculation. This building the tuple, even using AVX-512, still
+leads to an extra store of that tuple before loading it back inside the
+calculation loop. We can eliminate this unnecessary store and load back
+by making a simplified copy of the core calculation function that only
+handles tuples of up to 64-bytes in size and that takes those as input
+via an already populated AVX-512 register.
 
 Signed-off-by: Bruce Richardson <bruce.richardson@intel.com>
 ---
- app/test/test_thash_perf.c | 97 ++++++++++++++++++++++++++++++++++++--
- 1 file changed, 94 insertions(+), 3 deletions(-)
+ lib/hash/thash_gfni_avx512.c | 94 ++++++++++++++++++++++++++++++------
+ 1 file changed, 79 insertions(+), 15 deletions(-)
 
-diff --git a/app/test/test_thash_perf.c b/app/test/test_thash_perf.c
-index 9d391fd296..44bda932c7 100644
---- a/app/test/test_thash_perf.c
-+++ b/app/test/test_thash_perf.c
-@@ -3,8 +3,10 @@
+diff --git a/lib/hash/thash_gfni_avx512.c b/lib/hash/thash_gfni_avx512.c
+index e738812807..8c8384919a 100644
+--- a/lib/hash/thash_gfni_avx512.c
++++ b/lib/hash/thash_gfni_avx512.c
+@@ -2,7 +2,6 @@
+  * Copyright(c) 2026 Intel Corporation
   */
  
- #include <stdio.h>
-+#include <stdbool.h>
- #include <stdint.h>
- #include <stdlib.h>
-+#include <string.h>
- #include <math.h>
+-#include <stdalign.h>
+ #include <string.h>
  
- #include <rte_cpuflags.h>
-@@ -12,12 +14,14 @@
- #include <rte_malloc.h>
- #include <rte_random.h>
- #include <rte_thash.h>
-+#include <rte_thash_rss.h>
- #include <rte_vect.h>
+ #include <rte_thash_x86_gfni.h>
+@@ -13,56 +12,121 @@
+ #error "GFNI and required AVX512 extensions must be enabled to build this file"
+ #endif
  
- #include "test.h"
- 
- #define ITERATIONS	(1 << 15)
- #define BATCH_SZ	(1 << 10)
-+#define RSS_ITERATIONS	(1 << 12)
- 
- #define IPV4_2_TUPLE_LEN	(8)
- #define IPV4_4_TUPLE_LEN	(12)
-@@ -86,6 +90,66 @@ run_rss_calc_bulk(uint32_t *tuples[BATCH_SZ], int len, const void *key)
- 	return end_tsc - start_tsc;
- }
- 
-+#define RUN_PACKET_BENCH(label, call) do { \
-+	volatile uint32_t accumulated = 0; \
-+	const uint64_t start = rte_rdtsc_precise(); \
-+	for (unsigned int i = 0; i < RSS_ITERATIONS; i++) { \
-+		for (unsigned int j = 0; j < BATCH_SZ; j++) { \
-+			uint32_t hash; \
-+			if ((call) != 0) \
-+				return -1; \
-+			accumulated ^= hash; \
-+		} \
-+	} \
-+	const uint64_t elapsed = rte_rdtsc_precise() - start; \
-+	printf("Average %-32s %.1f cycles (%s)\n", label, \
-+		(double)elapsed / (RSS_ITERATIONS * BATCH_SZ), mode); \
-+	RTE_SET_USED(accumulated); \
-+} while (0)
-+
-+static int
-+run_rss_packet_perf(const struct rte_thash_rss_ctx *ctx, const char *mode)
++static inline uint32_t
++thash_gfni_avx512_hash(const uint64_t *mtrx, __m512i tuple_bytes, int len)
 +{
-+	static struct {
-+		struct rte_ipv4_hdr ip;
-+		uint8_t ports[4];
-+	} v4[BATCH_SZ];
-+	static struct {
-+		struct rte_ipv6_hdr ip;
-+		uint8_t ports[4];
-+	} v6[BATCH_SZ];
-+	static uint8_t split_ports[BATCH_SZ][4];
++	__m512i permute_idx = _mm512_set_epi32(0x07060504, 0x07060504,
++		0x06050403, 0x06050403,
++		0x05040302, 0x05040302,
++		0x04030201, 0x04030201,
++		0x03020100, 0x03020100,
++		0x020100FF, 0x020100FF,
++		0x0100FFFE, 0x0100FFFE,
++		0x00FFFEFD, 0x00FFFEFD);
++	const __m512i rewind_idx = _mm512_set_epi32(0, 0, 0, 0,
++		0, 0, 0, 0,
++		0, 0, 0x0000003B, 0x0000003B,
++		0x00003B3A, 0x00003B3A,
++		0x003B3A39, 0x003B3A39);
++	const __m512i shift_8 = _mm512_set1_epi8(8);
++	__m512i xor_acc = _mm512_setzero_si512();
++	__m512i perm_bytes = _mm512_setzero_si512();
++	__mmask64 permute_mask = RTE_THASH_FIRST_ITER_MSK;
++	const int full_len = (len + 3) / 8;
++	uint32_t val, val_zero;
 +
-+	for (unsigned int i = 0; i < BATCH_SZ; i++) {
-+		const uint32_t ports = rte_rand();
++	for (int i = 0; i < full_len; i++, mtrx += 8) {
++		perm_bytes = _mm512_mask_permutexvar_epi8(perm_bytes,
++			permute_mask, permute_idx, tuple_bytes);
++		const __m512i matrixes = _mm512_maskz_loadu_epi64(UINT8_MAX, mtrx);
++		const __m512i vals = _mm512_gf2p8affine_epi64_epi8(perm_bytes, matrixes, 0);
 +
-+		v4[i].ip.src_addr = rte_rand();
-+		v4[i].ip.dst_addr = rte_rand();
-+		for (unsigned int byte = 0; byte < sizeof(v6[i].ip.src_addr); byte++) {
-+			v6[i].ip.src_addr.a[byte] = rte_rand();
-+			v6[i].ip.dst_addr.a[byte] = rte_rand();
-+		}
-+		memcpy(v4[i].ports, &ports, sizeof(ports));
-+		memcpy(v6[i].ports, &ports, sizeof(ports));
-+		memcpy(split_ports[i], &ports, sizeof(ports));
++		xor_acc = _mm512_xor_si512(xor_acc, vals);
++		permute_idx = _mm512_add_epi8(permute_idx, shift_8);
++		permute_mask = RTE_THASH_PERM_MSK;
 +	}
 +
-+	printf("\nRSS packet hash (%s):\n", mode);
-+	RUN_PACKET_BENCH("rte_thash_rss_ipv4_l3", rte_thash_rss_ipv4_l3(ctx, &v4[j].ip, &hash));
-+	RUN_PACKET_BENCH("rte_thash_rss_ipv4_l4 direct",
-+		rte_thash_rss_ipv4_l4(ctx, &v4[j].ip, v4[j].ports, &hash));
-+	RUN_PACKET_BENCH("rte_thash_rss_ipv4_l4 split",
-+		rte_thash_rss_ipv4_l4(ctx, &v4[j].ip, split_ports[j], &hash));
-+	RUN_PACKET_BENCH("rte_thash_rss_ipv6_l3", rte_thash_rss_ipv6_l3(ctx, &v6[j].ip, &hash));
-+	RUN_PACKET_BENCH("rte_thash_rss_ipv6_l4 direct",
-+		rte_thash_rss_ipv6_l4(ctx, &v6[j].ip, v6[j].ports, &hash));
-+	RUN_PACKET_BENCH("rte_thash_rss_ipv6_l4 split",
-+		rte_thash_rss_ipv6_l4(ctx, &v6[j].ip, split_ports[j], &hash));
++	const int rest_len = (len + 3) % 8;
++	if (rest_len != 0) {
++		const __mmask8 mtrx_mask = (1U << rest_len) - 1;
++		const __m512i matrixes = _mm512_maskz_loadu_epi64(mtrx_mask, mtrx);
 +
-+	return 0;
++		if (full_len == 8)
++			perm_bytes = _mm512_maskz_permutexvar_epi8(RTE_THASH_REWIND_MSK,
++				rewind_idx, perm_bytes);
++		else
++			perm_bytes = _mm512_mask_permutexvar_epi8(perm_bytes,
++				permute_mask, permute_idx, tuple_bytes);
++
++		const __m512i vals = _mm512_gf2p8affine_epi64_epi8(perm_bytes, matrixes, 0);
++		xor_acc = _mm512_xor_si512(xor_acc, vals);
++	}
++
++	__rte_thash_xor_reduce(xor_acc, &val, &val_zero);
++	return val;
 +}
-+#undef RUN_PACKET_BENCH
 +
- static void
- run_thash_test(unsigned int tuple_len)
+ uint32_t
+ thash_gfni_avx512_8B(const struct rte_thash_rss_ctx *ctx, const uint8_t *tuple)
  {
-@@ -137,7 +201,7 @@ run_thash_test(unsigned int tuple_len)
- static void
- enable_gfni_simd_bitwidth(void)
- {
--#ifdef RTE_THASH_GFNI_DEFINED
-+#ifdef RTE_ARCH_X86
- 	const uint16_t cur = rte_vect_get_max_simd_bitwidth();
- 
- 	if (cur >= RTE_VECT_SIMD_512)
-@@ -151,7 +215,8 @@ enable_gfni_simd_bitwidth(void)
- 
- 	const int ret = rte_vect_set_max_simd_bitwidth(RTE_VECT_SIMD_512);
- 	if (ret != 0) {
--		printf("WARNING: CPU supports GFNI, but max SIMD bitwidth is pinned at %u, so GFNI is not benchmarked\n",
-+		printf("WARNING: CPU supports GFNI, but max SIMD bitwidth is pinned at %u, "
-+			"so GFNI is not benchmarked\n",
- 			cur);
- 		return;
- 	}
-@@ -164,14 +229,40 @@ enable_gfni_simd_bitwidth(void)
- static int
- test_thash_perf(void)
- {
-+	const uint16_t original_bitwidth = rte_vect_get_max_simd_bitwidth();
-+	const bool scalar_selected =
-+		rte_vect_set_max_simd_bitwidth(RTE_VECT_SIMD_DISABLED) == 0;
-+	struct rte_thash_rss_ctx *scalar = rte_thash_rss_ctx_create(default_rss_key,
-+			sizeof(default_rss_key), 0);
-+	struct rte_thash_rss_ctx *simd = NULL;
-+	int ret;
+-	return rte_thash_gfni(ctx->data.matrices, tuple, 8);
++	uint64_t value;
 +
-+	if (scalar_selected)
-+		rte_vect_set_max_simd_bitwidth(original_bitwidth);
-+	if (scalar == NULL)
-+		return -1;
++	memcpy(&value, tuple, sizeof(value));
++	const __m512i tuple_bytes = _mm512_maskz_set1_epi64(1, value);
 +
- 	enable_gfni_simd_bitwidth();
-+	if (scalar_selected && rte_vect_get_max_simd_bitwidth() >= RTE_VECT_SIMD_512) {
-+		simd = rte_thash_rss_ctx_create(default_rss_key, sizeof(default_rss_key), 0);
-+		if (simd == NULL) {
-+			rte_thash_rss_ctx_free(scalar);
-+			return -1;
-+		}
-+	}
- 
- 	run_thash_test(IPV4_2_TUPLE_LEN);
- 	run_thash_test(IPV4_4_TUPLE_LEN);
- 	run_thash_test(IPV6_2_TUPLE_LEN);
- 	run_thash_test(IPV6_4_TUPLE_LEN);
- 
--	return 0;
-+	ret = run_rss_packet_perf(scalar, scalar_selected ? "scalar" : "configured SIMD");
-+	if (ret == 0 && simd != NULL)
-+		ret = run_rss_packet_perf(simd, "512-bit limit");
-+	rte_thash_rss_ctx_free(scalar);
-+	rte_thash_rss_ctx_free(simd);
-+
-+	return ret;
++	return thash_gfni_avx512_hash(ctx->data.matrices, tuple_bytes, 8);
  }
  
- REGISTER_PERF_TEST(thash_perf_autotest, test_thash_perf);
+ uint32_t
+ thash_gfni_avx512_12B(const struct rte_thash_rss_ctx *ctx, const uint8_t *tuple)
+ {
+-	return rte_thash_gfni(ctx->data.matrices, tuple, 12);
++	const __m512i tuple_bytes = _mm512_maskz_loadu_epi8(UINT64_C(0xfff), tuple);
++
++	return thash_gfni_avx512_hash(ctx->data.matrices, tuple_bytes, 12);
+ }
+ 
+ uint32_t
+ thash_gfni_avx512_32B(const struct rte_thash_rss_ctx *ctx, const uint8_t *tuple)
+ {
+-	return rte_thash_gfni(ctx->data.matrices, tuple, 32);
++	const __m512i tuple_bytes = _mm512_zextsi256_si512(
++		_mm256_loadu_si256((const __m256i *)tuple));
++
++	return thash_gfni_avx512_hash(ctx->data.matrices, tuple_bytes, 32);
+ }
+ 
+ uint32_t
+ thash_gfni_avx512_36B(const struct rte_thash_rss_ctx *ctx, const uint8_t *tuple)
+ {
+-	return rte_thash_gfni(ctx->data.matrices, tuple, 36);
++	const __m512i tuple_bytes = _mm512_maskz_loadu_epi8(UINT64_C(0xfffffffff), tuple);
++
++	return thash_gfni_avx512_hash(ctx->data.matrices, tuple_bytes, 36);
+ }
+ 
+ uint32_t
+ thash_gfni_avx512_12B_split(const struct rte_thash_rss_ctx *ctx,
+ 	const uint8_t *addresses, const uint8_t *ports)
+ {
+-	alignas(64) uint8_t tuple[64];
+ 	uint32_t ports_value;
++	uint64_t address_value;
+ 
+ 	memcpy(&ports_value, ports, sizeof(ports_value));
+-	__m512i value = _mm512_maskz_loadu_epi8(UINT64_C(0xff), addresses);
+-	value = _mm512_mask_set1_epi32(value, UINT16_C(1) << 2, ports_value);
+-	_mm512_store_si512(tuple, value);
++	memcpy(&address_value, addresses, sizeof(address_value));
++	__m512i tuple_bytes = _mm512_maskz_set1_epi64(1, address_value);
++	tuple_bytes = _mm512_mask_set1_epi32(tuple_bytes, UINT16_C(1) << 2, ports_value);
+ 
+-	return rte_thash_gfni(ctx->data.matrices, tuple, 12);
++	return thash_gfni_avx512_hash(ctx->data.matrices, tuple_bytes, 12);
+ }
+ 
+ uint32_t
+ thash_gfni_avx512_36B_split(const struct rte_thash_rss_ctx *ctx,
+ 	const uint8_t *addresses, const uint8_t *ports)
+ {
+-	alignas(64) uint8_t tuple[64];
+ 	uint32_t ports_value;
+ 
+ 	memcpy(&ports_value, ports, sizeof(ports_value));
+-	__m512i value = _mm512_maskz_loadu_epi8(UINT64_C(0xffffffff), addresses);
+-	value = _mm512_mask_set1_epi32(value, UINT16_C(1) << 8, ports_value);
+-	_mm512_store_si512(tuple, value);
++	__m512i tuple_bytes = _mm512_zextsi256_si512(
++		_mm256_loadu_si256((const __m256i *)addresses));
++	tuple_bytes = _mm512_mask_set1_epi32(tuple_bytes, UINT16_C(1) << 8, ports_value);
+ 
+-	return rte_thash_gfni(ctx->data.matrices, tuple, 36);
++	return thash_gfni_avx512_hash(ctx->data.matrices, tuple_bytes, 36);
+ }
 -- 
 2.55.0
 
