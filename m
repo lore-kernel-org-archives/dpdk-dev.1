@@ -2,74 +2,73 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6966B606A336
-	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 18:08:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18106606A68F
+	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 18:08:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=mNYJdEhO
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Mw6vg4I/
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 668F64064A;
-	Wed,  2 Dec 2026 19:08:26 +0100 (CET)
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com
- [209.85.216.42])
- by mails.dpdk.org (Postfix) with ESMTPS id 9D954402D5
- for <dev@dpdk.org>; Wed,  2 Dec 2026 19:08:24 +0100 (CET)
-Received: by mail-pj1-f42.google.com with SMTP id
- 98e67ed59e1d1-3b59eb092f9so69784a91.1
- for <dev@dpdk.org>; Wed, 02 Dec 2026 10:08:24 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 5667740659;
+	Wed,  2 Dec 2026 19:08:27 +0100 (CET)
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com
+ [209.85.216.43])
+ by mails.dpdk.org (Postfix) with ESMTPS id 7216D402ED
+ for <dev@dpdk.org>; Wed,  2 Dec 2026 19:08:25 +0100 (CET)
+Received: by mail-pj1-f43.google.com with SMTP id
+ 98e67ed59e1d1-3b44bdcea8aso76557a91.1
+ for <dev@dpdk.org>; Wed, 02 Dec 2026 10:08:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796234903;
- x=1796839703; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796234904;
+ x=1796839704; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=DivFkBqlEK/R3TLeBT2ax1oE2yGupqQvjyyBYib3MH0=;
- b=mNYJdEhOaAFmI1ncb7WVN1R++URTtoE4g1igvirLnckbD5ZfFyeFvIfVkY/M3xL3W4
- hCaT8+gDMdf1nj3WlkzmAHxqeU4ZeSnI6afhdtDS0Wq3rkrH8kWFHIpsnoCZDbgPQM8J
- cT8VIb5h6F8ZEZk5ZidYCqYm2/jdw7Wtsy80+o2G23bQZo/dgpQK+PqFLXORnBpYXrnz
- a50vPEk3ZUUIYFZXsYO9QgXvjizugNDl83YL+/J1Fz2BksmeAtvtFEUJTukr+oxlHHr4
- BBCbD04/qjdMfrwo++MvDJ3/+KQ18tMVcAzgS8g3qIOObZtYpTLaP8GXMAvWyxyws9JT
- 84EA==
+ bh=ykO+DvzoUci+U4mYz7iUfTXDAYMPO0cTzIvQjxhwdc0=;
+ b=Mw6vg4I/IVmH6T4DKavB98haQKQpFub1BGxg6AhJub3z52GbcU3OAr5Qa5F9WYdz6n
+ MjHUcncov0OEz/vMWmWJaqKeFBB+teQ7JS6c1QpknWjiDyeoXAZybdw3AwUpMlQHrTvm
+ YrnfgMFIN2Mh886S70AdClk8qn9SegawIXX69sxlapZ1cvi0w/IV99zttsQ6lc8d+vjY
+ KRabq/1hMxov1IPB1mKaq6Wb4ICJAVu/hWtFSvd8+7jjm7SGrhuZSuc5T2sqo1VarHD5
+ WmBUSgBeRDLjtYAV/KQh1CIu7gW+iFeIg90ecKBtCsoV7a9WfRksMTdqUqyyS3r0nJee
+ xB5Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796234903; x=1796839703;
+ d=1e100.net; s=20260707; t=1796234904; x=1796839704;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=DivFkBqlEK/R3TLeBT2ax1oE2yGupqQvjyyBYib3MH0=;
- b=GydtjYPxJd/mBmwxeXGk9BdJ4rMiKDlpi5o3nuOLkJTMgdzwXsUncXCh6cF3K1bi2e
- Zz/+FLT3DwZ5Vr27Y7TplGOfWHR1AG9MrxcU/nv2SUiqEHXyQY5wQ5bfqx80t6Ecm9e4
- vd/TlNprcleSLeLmyKYQa0TiH0qG7WtCuMkplNrLIEzNSVBGBcuazdUxYCWmc5ZG/yMI
- nNFEbkqjlMOFl1Ea9y5PGV6g1pPEYcrZPZOs81JyYoRTW02c0GC6HPgieIYZ1ypp0nCa
- kbv87KpnS+Vqwk5xAHseOOJstb0F5HDsF38v36LcKv8G38Etf60NoDmggQNn2hwrbJR6
- nduA==
-X-Gm-Message-State: APuU4Z8CUqKPFfL70S0CgiFOI35XAeoUtGW0qoqgzWDzuGRKNlnivbBi
- fnLD7h1cRzjDTpvvQQvHwxEKrK2GCoK+MGhQolfT9ZyB7N92KuMCAabJ0wFzQPhoBlH20x+Au+F
- GgA144nE=
-X-Gm-Gg: AZFdTZcPG7lItS3n0F08AmlNvfmDh0+aInHEP8tdmOykS9b2S7wLMQdv6BjgSHyQydP
- xO+QghqyDQy4atHOm57eLAArq9PdmVJzJdf64MI5Hm0zyhz433ONebS3U+AGqbVURKNI2WpXoee
- qMxfysdFRvvcJMPjDLbtzXQBNJ6LCKYeLIF4T30KJcfQ8pZbCxhTDKAcxy5QjjcUVBgs20uBfGn
- rEhNETEzqy1ktTMKcBybq/vWuR59EnfwPJhjCce0QpS/VvNR4kq2FFBIV7anO0krhFUI5XyCHqm
- duLZF3Es5h170Hf8XX6Qy2yJAjgu2uxRQsbDPAkANBdX653OdhA0ZvbmKkyapmehr6MjG1tdn92
- Oc2jzvQlemwHGfY4qKTVjU2594hsTble7nOaA6hcerGpHswwV5Lx+voeVXcZEflWVOsT1NH1T26
- rShd4sJupz/R6j4aeo4JMqZrpjXLVpkEsMaHekxu3V54jN+1WCFEih/5G8QyUaSgVFLrf2Jv+tg
- 8qA6TxecH0UaVELtmGR3lENA8bmC/R+Eq+zQTMp5auZw8lnWFPCJPjjZMiDbAibhkQ0vkY/tCGN
- 8g4XZWkDb08kWb5rW7nZhKTJyFSJzb9lEfOBgddKZU5oRs2FYC6hXtp7gwK4LFm3wERj
-X-Received: by 2002:a17:90b:4a91:b0:3b5:35eb:5ea8 with SMTP id
- 98e67ed59e1d1-3b535eb6064mr14820316a91.24.1796234903101; 
+ bh=ykO+DvzoUci+U4mYz7iUfTXDAYMPO0cTzIvQjxhwdc0=;
+ b=BYI9XNtmPpOm7PxHDMEnGbm/rpq8aXCWQ3pp5UlOPyUKyaSXo7IdC6zZ44jTGCNXbR
+ 9z7orWhYdySgzcKabrh+ej1ycGHh0958Z4u/k3vUcgZALVK9oBSDgeCk474aFbWn86Zz
+ OCQZd66bP4BVJkUA9eTcLMGobiud6tHEhVMYb6BtnZyfz0yWVIFIiFl59H2vw3C1RB07
+ 3JvNvptLlSeruu2HZuKbrN8MgD0+6PsIaMzTMEUbvQnuqcr6w9gsMgDRdSHkIy7PTObl
+ 7nhknGOOFsh5R02rmFgnzxQ4sul+Z2OyLfACd2pzD9ir/x6aYOMH6q/xzSScn8xH4j+f
+ fvTQ==
+X-Gm-Message-State: APuU4Z9FKPagknB3wIuIjyhrHAvnQMHxQg8n4OfU/0cli3EyLbqADNTV
+ Qf3GK6G+5CuMrG8wq6Y0LBXe+UzgS/q1b2fT1xVkf3P3tP+TvcCFiDg6pDbyskjkzcdsPmSActY
+ Kz3lRsAs=
+X-Gm-Gg: AZFdTZcynoTilZ5FikGRAQQBXPRoAcPv5qrXR3iZHu7ztG3Zzh3Vy42GlJP7UTxNAgW
+ 1ThQ5HLVd4EzexWHusRuRJPEL2cej7MsaM3ekVm4ZRTl3pXEkMgRHFkTwYlxaoQ/hpU55P1hOpC
+ P74UykyLHx+OGNR9iXLWmNKVABBRm6Weq75JiOxeqqca1Al4z1cHhVmRIWF76wzNVX9/EhxcavQ
+ f65f+J3bq5LkjpiO874oE0cnRxGr+xlyZ9Fq6yW3dtE62SMPVf2PoZC7QQNwSVfVqlzaudxc9ih
+ kRjzEvdOzrWwEzv83UDblEyExFwNu8Yqx0ydeGTAaFN5DGzQLX4AJ98BCNy8tXUX9tSLbGe6Mb9
+ cWq5X2FHauXqYU/m3CtVxP9DmLGAipwDXpxjru1LpmvXEFLa7uYKuH8GwAzji1MaKiFYDWzELvC
+ e2YlgIbQpMvtrQ/HkSvDrldqiIGhABiTYvEJiidEj9sCmf5N74PCX8x9R4zudHq4S3lXXY9HMu8
+ OeRbxnyd7qOq8+dKFZtB1IOVIhrPUwiWR1hvOJxneaAPTaPrNS6QRI6+Bwi7HwCEOSq4C8xCQNE
+ ay2VgCeL8BLhvVqR88TDcvsCwEMTDyVZ14aqDtZVy/SLyUSryWZ2QiSGwD9QzJPTgbNI
+X-Received: by 2002:a17:90b:5546:b0:3b0:a1c6:95ae with SMTP id
+ 98e67ed59e1d1-3b41c941f9amr26331204a91.31.1796234903961; 
  Wed, 02 Dec 2026 10:08:23 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b5c7d65000sm214204a91.11.2026.12.02.10.08.22
+ 98e67ed59e1d1-3b5c7d65000sm214204a91.11.2026.12.02.10.08.23
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 10:08:22 -0800 (PST)
+ Wed, 02 Dec 2026 10:08:23 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>, stable@dpdk.org,
- Thomas Monjalon <thomas@monjalon.net>,
- Andrew Rybchenko <andrew.rybchenko@oktetlabs.ru>,
- Ori Kam <orika@nvidia.com>
-Subject: [PATCH v4 1/8] ethdev: reject hairpin queue in add first Rx callback
-Date: Wed,  2 Dec 2026 10:07:34 -0800
-Message-ID: <20261202180820.4107462-2-stephen@networkplumber.org>
+ Reshma Pattan <reshma.pattan@intel.com>,
+ Konstantin Ananyev <konstantin.ananyev@huawei.com>
+Subject: [PATCH v4 2/8] pdump: fix error code when adding callback fails
+Date: Wed,  2 Dec 2026 10:07:35 -0800
+Message-ID: <20261202180820.4107462-3-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261202180820.4107462-1-stephen@networkplumber.org>
 References: <20261028141750.310963-1-stephen@networkplumber.org>
@@ -93,34 +92,41 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-rte_eth_add_rx_callback() and rte_eth_add_tx_callback() refuse
-hairpin queues, but rte_eth_add_first_rx_callback() was missed.
-A callback installed on a hairpin queue is never invoked.
+The register functions returned positive rte_errno on failure.
+The caller only checks for negative values, so a failed Rx enable
+fell through to Tx, and the positive value sent back to the client
+was negated into rte_errno, giving messages like "Unknown error -22".
 
-Fixes: cf5516696d77 ("ethdev: add hairpin queue")
+Fixes: 278f945402c5 ("pdump: add new library for packet capture")
 Cc: stable@dpdk.org
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- lib/ethdev/rte_ethdev.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ lib/pdump/rte_pdump.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/lib/ethdev/rte_ethdev.c b/lib/ethdev/rte_ethdev.c
-index 13c82a2783..60dc8aa2c8 100644
---- a/lib/ethdev/rte_ethdev.c
-+++ b/lib/ethdev/rte_ethdev.c
-@@ -6234,6 +6234,11 @@ rte_eth_add_first_rx_callback(uint16_t port_id, uint16_t queue_id,
- 		return NULL;
- 	}
+diff --git a/lib/pdump/rte_pdump.c b/lib/pdump/rte_pdump.c
+index 3d494592b3..56a12f96ca 100644
+--- a/lib/pdump/rte_pdump.c
++++ b/lib/pdump/rte_pdump.c
+@@ -283,7 +283,7 @@ pdump_register_rx_callbacks(enum pdump_version ver,
+ 				PDUMP_LOG_LINE(ERR,
+ 					"failed to add rx callback, errno=%d",
+ 					rte_errno);
+-				return rte_errno;
++				return -rte_errno;
+ 			}
  
-+	if (rte_eth_dev_is_rx_hairpin_queue(&rte_eth_devices[port_id], queue_id)) {
-+		rte_errno = EINVAL;
-+		return NULL;
-+	}
-+
- 	struct rte_eth_rxtx_callback *cb = rte_zmalloc(NULL, sizeof(*cb), 0);
- 
- 	if (cb == NULL) {
+ 			memset(&pdump_stats->rx[port][qid], 0, sizeof(struct rte_pdump_stats));
+@@ -345,7 +345,7 @@ pdump_register_tx_callbacks(enum pdump_version ver,
+ 				PDUMP_LOG_LINE(ERR,
+ 					"failed to add tx callback, errno=%d",
+ 					rte_errno);
+-				return rte_errno;
++				return -rte_errno;
+ 			}
+ 			memset(&pdump_stats->tx[port][qid], 0, sizeof(struct rte_pdump_stats));
+ 		} else if (operation == DISABLE) {
 -- 
 2.53.0
 
