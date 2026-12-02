@@ -2,51 +2,51 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93729606A322
-	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 12:58:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 403A5606A31A
+	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 12:58:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h5dM5oFO
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ElA1slIf
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 9C20E40663;
-	Wed,  2 Dec 2026 13:57:58 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id 6F296402D9;
+	Wed,  2 Dec 2026 13:57:59 +0100 (CET)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
- by mails.dpdk.org (Postfix) with ESMTPS id C2136402D9
- for <dev@dpdk.org>; Wed,  2 Dec 2026 13:57:56 +0100 (CET)
+ by mails.dpdk.org (Postfix) with ESMTPS id 7994C402ED
+ for <dev@dpdk.org>; Wed,  2 Dec 2026 13:57:57 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796216277; x=1827752277;
+ t=1796216278; x=1827752278;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=vFUfOJT51j5cdKNWSn84tMSqIRgsh0lMyZ19fvjVdj0=;
- b=h5dM5oFOiASThZznrq6hARu4/S3oei4wKliXsepv9a0cwafoX3wabSuG
- NF81b4CyGofiCO3M9BX3kyTfTfN/TkfFpRK5/0eUgRB4wX3VurfLUnKpm
- HRxcgxelWg6EbX3mBdzizwrWHnZ52PenATjFZqYr7bv1t6Zm4wV/VLA/E
- 3/CqCoXqFGLcq+ix4G+aMlK+ugqrGTvGiUFs/nLjU6TVlH+59Uu14LIxz
- f1QNiZE5GRrSglkxMj/OxNmvCVkcUmaDYEoCVRwh+vVz0Lz+aEtn7mq4j
- zTf7FVuhMQPNL3xu1NP7h5p0xX3cOnW1MLMb4satOBevJM5LZ1aAYf+wk Q==;
-X-CSE-ConnectionGUID: xFujPo6YSmiSdkLqcUBPZA==
-X-CSE-MsgGUID: TyxdKMKFSn+5Gefq+4Pt2w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5052785"
+ bh=w5SwFvzrl2QX4x0iJHNVRLM1pHpCuhuSuuvIrH1cbhc=;
+ b=ElA1slIfxcC15S0bx6E7ww9FQzsausI0GsE561L0xsh3odim6QjvryQ5
+ 4mwtJHaBKx3S+zDH1kELp4U5+1ffhDPvpirD0IMHlu/HA161tHzMn4elL
+ 0L5VXqx8tT0oX/ELHUtC+XZHu55jaRWTcka4Z0EtQmQlrbhPr6P79gmyv
+ sGjtnAAI2l+Dj6inC5RNry6K+EhLkx5tdHzrPUY7Qu7hoagKtLk7rJKMZ
+ zKH/TEUH8HadHbvZEOcxDPrUBMENHv8JKJARKFBRKX7qqrGLNI+iCfdB4
+ FSwp2yn5bGekP93tp+KOYMvaH0oBAIfC5GUANutcA0hhgKa4oYWIg7EUv A==;
+X-CSE-ConnectionGUID: xelSw6knSCuqVifxs9Cy0g==
+X-CSE-MsgGUID: ZhfBMWyxQA2jOX1d0xkvGQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5052788"
 X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5052785"
+   d="scan'208";a="5052788"
 Received: from fmviesa012.fm.intel.com ([10.60.135.152])
  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 04:57:51 -0800
-X-CSE-ConnectionGUID: FVogkt8mSFq5JZ4o/RfwZA==
-X-CSE-MsgGUID: m8QeSp9gQxGtzFnzYPZgog==
+ 02 Dec 2026 04:57:54 -0800
+X-CSE-ConnectionGUID: SvUxMipDSD6cE+gfiUWU+Q==
+X-CSE-MsgGUID: 1F5vxxEURgCEmFsgutGXYA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="15169996"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="15170009"
 Received: from gnrd03.iind.intel.com ([10.190.213.135])
- by fmviesa012.fm.intel.com with ESMTP; 02 Dec 2026 04:57:48 -0800
+ by fmviesa012.fm.intel.com with ESMTP; 02 Dec 2026 04:57:51 -0800
 From: Soumyadeep Hore <soumyadeep.hore@intel.com>
 To: dev@dpdk.org, bruce.richardson@intel.com, rajesh3.kumar@intel.com,
  aman.deep.singh@intel.com
 Cc: dawid.wesierski@intel.com, manoj.kumar.subbarao@intel.com,
  Paul Greenwalt <paul.greenwalt@intel.com>, vladimir.medvedkin@intel.com
-Subject: [PATCH v1 1/6] net/iavf/base: add VF Earliest TxTime First offload
- support
-Date: Wed,  2 Dec 2026 18:27:34 +0530
-Message-ID: <20261202125739.3662552-2-soumyadeep.hore@intel.com>
+Subject: [PATCH v1 2/6] net/iavf/base: add VF Earliest TxTime First offload
+ flag
+Date: Wed,  2 Dec 2026 18:27:35 +0530
+Message-ID: <20261202125739.3662552-3-soumyadeep.hore@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202125739.3662552-1-soumyadeep.hore@intel.com>
 References: <20261202125739.3662552-1-soumyadeep.hore@intel.com>
@@ -71,77 +71,89 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Paul Greenwalt <paul.greenwalt@intel.com>
 
-Virtual Function (VF) Earliest TxTime First (ETF) hardware offload
-support is available on E830 hardware.
+Add the VF capability flag VIRTCHNL_VF_OFFLOAD_TXTIME to negotiate VF ETF
+support between the PF and VF driver.
 
-Changes made to support VF ETF:
-
-- VIRTCHNL_MAX_TXTIME_FETCH_TX_DESC accounts for the additional timestamp
-  descriptors required when wrapping around the timestamp ring. This
-  addresses a known hardware requirement when wrapping around the
-  timestamp ring that can produce a malicious driver detection event.
-- struct virtchnl_txq_info and struct virtchnl_vsi_queue_config_info have
-  been updated to use a deprecated union for the ETF TxTime stamp.
+As the flag is beyond bit 31 of the legacy vf_cap_flags field, it is
+negotiated through the extended capability message VIRTCHNL_OP_GET_VF_CAPS2
+(struct virtchnl_vf_caps2), which is gated by the VIRTCHNL_VF_CAPS2 flag
+in vf_cap_flags.
 
 Signed-off-by: Paul Greenwalt <paul.greenwalt@intel.com>
 Signed-off-by: Soumyadeep Hore <soumyadeep.hore@intel.com>
 ---
- drivers/net/intel/iavf/base/virtchnl.h | 30 +++++++++++++++++++++++---
- 1 file changed, 27 insertions(+), 3 deletions(-)
+ drivers/net/intel/iavf/base/virtchnl.h | 30 ++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
 
 diff --git a/drivers/net/intel/iavf/base/virtchnl.h b/drivers/net/intel/iavf/base/virtchnl.h
-index c0d52ddd32..513e4b5d52 100644
+index 513e4b5d52..f3f1965f00 100644
 --- a/drivers/net/intel/iavf/base/virtchnl.h
 +++ b/drivers/net/intel/iavf/base/virtchnl.h
-@@ -531,13 +531,36 @@ struct virtchnl_txq_info {
- 	u16 vsi_id;
- 	u16 queue_id;
- 	u16 ring_len;		/* number of descriptors, multiple of 8 */
--	u16 headwb_enabled; /* deprecated with AVF 1.0 */
-+	union {
-+		u16 headwb_enabled; /* deprecated with AVF 1.0 */
-+		u16 flags;	/* see virtchnl_txq_info_flags */
-+	};
- 	u64 dma_ring_addr;
--	u64 dma_headwb_addr; /* deprecated with AVF 1.0 */
-+	union {
-+		u64 dma_headwb_addr; /* deprecated with AVF 1.0 */
-+		u64 dma_txtime_addr; /* address of the txtime buffer */
-+	};
+@@ -195,6 +195,7 @@ enum virtchnl_ops {
+ 	VIRTCHNL_OP_HQOS_ELEMS_DEL = 133,
+ 	VIRTCHNL_OP_HQOS_ELEMS_MOVE = 134,
+ 	VIRTCHNL_OP_HQOS_ELEMS_CONF = 135,
++	VIRTCHNL_OP_GET_VF_CAPS2 = 136,
+ 	VIRTCHNL_OP_MAX,
  };
  
- VIRTCHNL_CHECK_STRUCT_LEN(24, virtchnl_txq_info);
- 
-+/* virtchnl_txq_info_flags - definition of bits in the flags field of the
-+ *			     virtchnl_txq_info structure.
-+ *
-+ * @VIRTCHNL_TXQ_FLAG_TXTIME_ENABLED: request to enable TXTIME offload
-+ *
-+ * Other flag bits are currently reserved and they may be extended in the
-+ * future.
+@@ -361,6 +362,8 @@ static inline const char *virtchnl_op_str(enum virtchnl_ops v_opcode)
+ 		return "VIRTCHNL_OP_HQOS_ELEMS_MOVE";
+ 	case VIRTCHNL_OP_HQOS_ELEMS_CONF:
+ 		return "VIRTCHNL_OP_HQOS_ELEMS_CONF";
++	case VIRTCHNL_OP_GET_VF_CAPS2:
++		return "VIRTCHNL_OP_GET_VF_CAPS2";
+ 	case VIRTCHNL_OP_MAX:
+ 		return "VIRTCHNL_OP_MAX";
+ 	default:
+@@ -471,6 +474,10 @@ VIRTCHNL_CHECK_STRUCT_LEN(16, virtchnl_vsi_resource);
+ #define VIRTCHNL_VF_OFFLOAD_L2			BIT(0)
+ #define VIRTCHNL_VF_OFFLOAD_IWARP		BIT(1)
+ #define VIRTCHNL_VF_OFFLOAD_RSVD		BIT(2)
++/* If set in vf_cap_flags, the VF and PF support the extended capability
++ * negotiation via VIRTCHNL_OP_GET_VF_CAPS2 (shares bit 2 with RSVD).
 + */
-+enum virtchnl_txq_info_flags {
-+	VIRTCHNL_TXQ_FLAG_TXTIME_ENABLED = BIT(0),
++#define VIRTCHNL_VF_CAPS2			BIT(2)
+ #define VIRTCHNL_VF_OFFLOAD_RSS_AQ		BIT(3)
+ #define VIRTCHNL_VF_OFFLOAD_RSS_REG		BIT(4)
+ #define VIRTCHNL_VF_OFFLOAD_WB_ON_ITR		BIT(5)
+@@ -501,6 +508,14 @@ VIRTCHNL_CHECK_STRUCT_LEN(16, virtchnl_vsi_resource);
+ #define VIRTCHNL_VF_CAP_DCF			BIT(30)
+ #define VIRTCHNL_VF_CAP_PTP			BIT(31)
+ 
++/* Extended VF capability flags negotiated via VIRTCHNL_OP_GET_VF_CAPS2.
++ * These are bit positions in the extended capability bitmap (which includes
++ * the original 32 bits at the same positions), not bits within the 32-bit
++ * vf_cap_flags field. Flags greater than 31 are only available via caps2.
++ */
++#define VIRTCHNL_VF_OFFLOAD_TXTIME		32
++#define VIRTCHNL_VF_CAPS_MAX			33
++
+ #define VF_BASE_MODE_OFFLOADS (VIRTCHNL_VF_OFFLOAD_L2 | \
+ 			       VIRTCHNL_VF_OFFLOAD_VLAN | \
+ 			       VIRTCHNL_VF_OFFLOAD_RSS_PF)
+@@ -520,6 +535,21 @@ struct virtchnl_vf_resource {
+ 
+ VIRTCHNL_CHECK_STRUCT_LEN(36, virtchnl_vf_resource);
+ 
++/* VIRTCHNL_OP_GET_VF_CAPS2
++ * Generic extended capability flags. The VF sends this message to negotiate an
++ * extended set of capability flags if VIRTCHNL_VF_CAPS2 is set in
++ * virtchnl_vf_resource::vf_cap_flags. On send, the VF sets what capabilities it
++ * requests; on reply, the PF indicates what has been enabled for the VF. The
++ * bitmap includes the original 32 vf_cap_flags bits at the same positions, plus
++ * flags that do not fit there (e.g. VIRTCHNL_VF_OFFLOAD_TXTIME).
++ */
++struct virtchnl_vf_caps2 {
++	u32 flags_len;
++	u32 vf_cap_flags[];
 +};
 +
-+/* Additional timestamp descriptors are required when wrapping around the
-+ * timestamp ring, to avoid a malicious driver detection (MDD) event.
-+ */
-+#define VIRTCHNL_MAX_TXTIME_FETCH_TX_DESC 16
++VIRTCHNL_CHECK_STRUCT_LEN(4, virtchnl_vf_caps2);
 +
- /* RX descriptor IDs (range from 0 to 63) */
- enum virtchnl_rx_desc_ids {
- 	VIRTCHNL_RXDID_0_16B_BASE		= 0,
-@@ -658,7 +681,8 @@ VIRTCHNL_CHECK_STRUCT_LEN(64, virtchnl_queue_pair_info);
- struct virtchnl_vsi_queue_config_info {
- 	u16 vsi_id;
- 	u16 num_queue_pairs;
--	u32 pad;
-+	u16 txtime_txqs; /* bitmap of TX queues with txtime enabled */
-+	u16 pad;
- 	struct virtchnl_queue_pair_info qpair[1];
- };
- 
+ /* VIRTCHNL_OP_CONFIG_TX_QUEUE
+  * VF sends this message to set up parameters for one TX queue.
+  * External data buffer contains one instance of virtchnl_txq_info.
 -- 
 2.43.0
 
