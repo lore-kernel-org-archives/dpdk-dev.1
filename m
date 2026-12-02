@@ -2,42 +2,45 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B01B2606A31A
-	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 12:27:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83491606A31A
+	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 12:27:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=h-partners.com header.i=@h-partners.com header.a=rsa-sha256 header.s=dkim header.b=qknSj181
+	dkim=pass (1024-bit key) header.d=h-partners.com header.i=@h-partners.com header.a=rsa-sha256 header.s=dkim header.b=eEXPvb+v
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 1990E4067C;
+	by mails.dpdk.org (Postfix) with ESMTP id E27D540685;
 	Wed,  2 Dec 2026 13:26:48 +0100 (CET)
-Received: from canpmsgout12.his.huawei.com (canpmsgout12.his.huawei.com
- [113.46.200.227])
- by mails.dpdk.org (Postfix) with ESMTPS id 5939B402D5
- for <dev@dpdk.org>; Wed,  2 Dec 2026 13:26:42 +0100 (CET)
+Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com
+ [113.46.200.219])
+ by mails.dpdk.org (Postfix) with ESMTPS id 45452402D5
+ for <dev@dpdk.org>; Wed,  2 Dec 2026 13:26:43 +0100 (CET)
 dkim-signature: v=1; a=rsa-sha256; d=h-partners.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=x1W649IByATLIz2FL/AqbN3AJFhgZHSRabt+f+HTUQs=;
- b=qknSj181hufz3tAyqE2XtRVz0niUgHMzbE+if2ksdk/OKww+MdWEBxZ80lJxdkL02gcvMoPU7
- bmZdhAiUR8sdjQdatAXhp58fN81O2dmcFVbl/HAuzPHs+WHCLSYW7SZS9EbP3bxOhSWmebGJr7o
- dETPLu10p/HPsmBa76VfSpA=
-Received: from mail.maildlp.com (unknown [172.19.163.127])
- by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jfcRf6gyqznTY1
- for <dev@dpdk.org>; Wed,  2 Dec 2026 20:25:50 +0800 (CST)
+ bh=EMzCQQB2Y5Jcul2Adh4LQbwiNiBeWheYigMal+GnhjY=;
+ b=eEXPvb+vd3QqLsdzcUMM/x0rPNnOWHFkA6yl01+1DZa6kre/MCBV6mmy7o9mG/OckfjefhusH
+ 22+CUaz5UcSz5tyrlnhXAEGPb8mi8yhQTfkrEh2G7nygEUbtzsbPKcYPiwn+CIBS4BdPzW0F2C9
+ 3BDRU8l44WRinIrsZ9sjaxA=
+Received: from mail.maildlp.com (unknown [172.19.163.0])
+ by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jfcQy2vxtz1prPv;
+ Wed,  2 Dec 2026 20:25:14 +0800 (CST)
 Received: from dggpemr100003.china.huawei.com (unknown [7.185.36.150])
- by mail.maildlp.com (Postfix) with ESMTPS id D06A440572
- for <dev@dpdk.org>; Wed,  2 Dec 2026 20:26:35 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id 8870F40537;
+ Wed,  2 Dec 2026 20:26:38 +0800 (CST)
 Received: from localhost.localdomain (10.50.163.32) by
  dggpemr100003.china.huawei.com (7.185.36.150) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 2 Dec 2026 20:26:35 +0800
+ 15.2.2562.56; Wed, 2 Dec 2026 20:26:37 +0800
 From: Shuaisong Yang <yangshuaisong@h-partners.com>
-To: 
+To: Anatoly Burakov <anatoly.burakov@intel.com>, Sivaprasad Tummala
+ <sivaprasad.tummala@amd.com>
 CC: <dev@dpdk.org>, <yangshuaisong@h-partners.com>,
  <tangchengchang@huawei.com>, <liuyonglong@huawei.com>,
- <fengchengwen@huawei.com>
-Subject: [PATCH v2 0/9] support uncore power management on Hisilicon platforms
-Date: Wed, 2 Dec 2026 20:26:20 +0800
-Message-ID: <20261202122629.3631041-1-yangshuaisong@h-partners.com>
+ <fengchengwen@huawei.com>, Huisong Li <lihuisong@huawei.com>
+Subject: [PATCH v2 4/9] examples/l3fwd-power: add rollback in uncore init
+Date: Wed, 2 Dec 2026 20:26:24 +0800
+Message-ID: <20261202122629.3631041-5-yangshuaisong@h-partners.com>
 X-Mailer: git-send-email 2.33.0
+In-Reply-To: <20261202122629.3631041-1-yangshuaisong@h-partners.com>
+References: <20261202122629.3631041-1-yangshuaisong@h-partners.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -60,62 +63,121 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series reworks the uncore frequency handling of the l3fwd-power
-sample and extends the power library with a Hisilicon uncore driver
-and uncore frequency telemetry.
+From: Huisong Li <lihuisong@huawei.com>
 
-The first six patches restructure the power management code of
-l3fwd-power: the uncore and cpufreq/QoS setup and cleanup paths are
-extracted into dedicated helpers, the failure paths now roll back
-the steps already taken, and the sample can set the frequency of a
-specific package/die instead of applying the change to all of them.
+Make power_uncore_init() roll back the packages and dies that were
+already initialized when a later step fails, instead of leaving
+them configured after an error return.
 
-The last three patches extend the power library:
-
-- a detect callback is added to the uncore driver ops, letting a
-  driver report by itself whether it can manage the platform;
-- a new Hisilicon uncore driver is added on top of the devfreq
-  sysfs interface of those platforms;
-- the current uncore frequency is exposed through telemetry.
-
-Changes in v2:
-- Fix the driver list in drivers/power/meson.build: place the new
-  entry alphabetically and add the missing trailing comma, so the
-  series passes devtools/check-meson.py.
-
+Signed-off-by: Huisong Li <lihuisong@huawei.com>
 Signed-off-by: Shuaisong Yang <yangshuaisong@h-partners.com>
+---
+ examples/l3fwd-power/main.c | 44 ++++++++++++++++++++++++++++++-------
+ 1 file changed, 36 insertions(+), 8 deletions(-)
 
-Huisong Li (9):
-  examples/l3fwd-power: extract function to deinit uncore
-  examples/l3fwd-power: extract functions for cpufreq library
-  examples/l3fwd-power: extract functions for power QoS
-  examples/l3fwd-power: add rollback in uncore init
-  examples/l3fwd-power: add rollback and best-effort deinit
-  examples/l3fwd-power: set freq for specific uncore
-  power: add detect callback for uncore driver
-  power/hisi_uncore: support Hisilicon uncore driver
-  power: add uncore frequency telemetry
-
- MAINTAINERS                                   |   4 +
- doc/guides/prog_guide/power_man.rst           |  38 +
- doc/guides/rel_notes/release_26_11.rst        |  11 +
- .../sample_app_ug/l3_forward_power_man.rst    |  13 +
- drivers/power/hisi_uncore/hisi_uncore.c       | 693 ++++++++++++++++++
- drivers/power/hisi_uncore/hisi_uncore.h       |  39 +
- drivers/power/hisi_uncore/meson.build         |  17 +
- drivers/power/meson.build                     |   1 +
- examples/l3fwd-power/main.c                   | 567 ++++++++++----
- lib/power/meson.build                         |   3 +-
- lib/power/power_uncore_ops.h                  |  17 +
- lib/power/rte_power_telemetry.c               | 129 ++++
- lib/power/rte_power_uncore.c                  |  14 +-
- lib/power/rte_power_uncore.h                  |   3 +-
- 14 files changed, 1401 insertions(+), 148 deletions(-)
- create mode 100644 drivers/power/hisi_uncore/hisi_uncore.c
- create mode 100644 drivers/power/hisi_uncore/hisi_uncore.h
- create mode 100644 drivers/power/hisi_uncore/meson.build
- create mode 100644 lib/power/rte_power_telemetry.c
-
+diff --git a/examples/l3fwd-power/main.c b/examples/l3fwd-power/main.c
+index 03d8b3f5e1..857b885f43 100644
+--- a/examples/l3fwd-power/main.c
++++ b/examples/l3fwd-power/main.c
+@@ -2193,6 +2193,8 @@ static int
+ power_uncore_init(void)
+ {
+ 	unsigned int die, pkg, max_pkg, max_die;
++	unsigned int init_pkg = 0, init_die = 0;
++	bool init_done = false;
+ 	int ret;
+ 
+ 	if (enabled_uncore == -1)
+@@ -2210,22 +2212,28 @@ power_uncore_init(void)
+ 
+ 	for (pkg = 0; pkg < max_pkg; pkg++) {
+ 		max_die = rte_power_uncore_get_num_dies(pkg);
+-		if (max_die == 0)
+-			return -1;
++		if (max_die == 0) {
++			ret = -1;
++			goto uninit_uncore;
++		}
+ 		for (die = 0; die < max_die; die++) {
+ 			ret = rte_power_uncore_init(pkg, die);
+ 			if (ret == -1) {
+ 				RTE_LOG(INFO, L3FWD_POWER, "Unable to initialize uncore for pkg %02u die %02u\n"
+ 				, pkg, die);
+-				return ret;
++				goto uninit_uncore;
+ 			}
++			init_pkg = pkg;
++			init_die = die;
++			init_done = true;
++
+ 			if (uncore_cfg.uncore_choice == UNCORE_MIN) {
+ 				ret = rte_power_uncore_freq_min(pkg, die);
+ 				if (ret == -1) {
+ 					RTE_LOG(INFO, L3FWD_POWER,
+ 					"Unable to set the uncore frequency to minimum value for pkg %02u die %02u\n"
+ 					, pkg, die);
+-					return ret;
++					goto uninit_uncore;
+ 				}
+ 			} else if (uncore_cfg.uncore_choice == UNCORE_MAX) {
+ 				ret = rte_power_uncore_freq_max(pkg, die);
+@@ -2233,32 +2241,52 @@ power_uncore_init(void)
+ 					RTE_LOG(INFO, L3FWD_POWER,
+ 					"Unable to set uncore frequency to maximum value for pkg %02u die %02u\n"
+ 					, pkg, die);
+-					return ret;
++					goto uninit_uncore;
+ 				}
+ 			} else if (uncore_cfg.uncore_choice == UNCORE_IDX) {
+ 				int freq_array_len = rte_power_uncore_get_num_freqs(pkg, die);
+ 				if (freq_array_len <= 0) {
+ 					RTE_LOG(INFO, L3FWD_POWER, "Get uncore frequency number failed.\n");
+-					return -1;
++					ret = -1;
++					goto uninit_uncore;
+ 				}
+ 				if (uncore_cfg.freq_idx > (uint32_t)(freq_array_len - 1)) {
+ 					RTE_LOG(INFO, L3FWD_POWER,
+ 					"Frequency index given out of range, please choose a value from 0 to %d.\n",
+ 					freq_array_len - 1);
+-					return -1;
++					ret = -1;
++					goto uninit_uncore;
+ 				}
+ 				ret = rte_power_set_uncore_freq(pkg, die, uncore_cfg.freq_idx);
+ 				if (ret == -1) {
+ 					RTE_LOG(INFO, L3FWD_POWER,
+ 					"Unable to set specified frequency index for pkg %02u die %02u\n",
+ 					pkg, die);
+-					return ret;
++					goto uninit_uncore;
+ 				}
+ 			}
+ 		}
+ 	}
+ 
+ 	return 0;
++
++uninit_uncore:
++	/* Roll back the pkg/die that were initialized before the failure. */
++	if (init_done) {
++		for (pkg = 0; pkg <= init_pkg; pkg++) {
++			if (pkg == init_pkg)
++				max_die = init_die + 1;
++			else {
++				max_die = rte_power_uncore_get_num_dies(pkg);
++				if (max_die == 0)
++					break;
++			}
++			for (die = 0; die < max_die; die++)
++				rte_power_uncore_exit(pkg, die);
++		}
++	}
++
++	return ret;
+ }
+ 
+ static int
 -- 
 2.33.0
 
