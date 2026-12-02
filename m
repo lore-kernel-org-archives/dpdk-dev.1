@@ -2,79 +2,60 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B8B0606A323
-	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 07:09:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF7B3606A31A
+	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 07:18:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FnLskkh9
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=ahyXN4W4
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id A4F24402D9;
-	Wed,  2 Dec 2026 08:09:47 +0100 (CET)
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com
- [209.85.214.172])
- by mails.dpdk.org (Postfix) with ESMTPS id 2AE11402D5
- for <dev@dpdk.org>; Wed,  2 Dec 2026 08:09:45 +0100 (CET)
-Received: by mail-pl1-f172.google.com with SMTP id
- d9443c01a7336-2f04244c3d0so97240845ad.3
- for <dev@dpdk.org>; Tue, 01 Dec 2026 23:09:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796195384;
- x=1796800184; darn=dpdk.org; 
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=UuvUh8sjh4UdqYIxSAcbxtVieR4hS/OwGEySLvw+f6o=;
- b=FnLskkh9fooRwZlVcDI9UAFDD7k5xcqPpcRHEuBnmGZ7Mi2dtyRM1+bHAKEa5Jj/Gm
- 5iq8cGKs4SsYbxpoiLyPc0uyMRkoHFroPPpMw6HFmcbft8MklHqkfPsocvgK9dsy6Mw/
- 3zsehM3lWEHswPBGNUCKipOTsJ/mBHV8ph+wZl8MTuC4xPPJCqqBRr/E+C+ZhLP8thjy
- NTEInc0j+ddEafON279hlSBC/Q4HfZhNIL/KQBuPrkOdW2nqbH1i8HAvKsYKafAv8X8f
- bPQC2r6ImDzkByjoyFVwc58pPPZx96SarIY+LfB1clSVjSXllX+q9in5PZnwQMKfLBAz
- bgdw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796195384; x=1796800184;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=UuvUh8sjh4UdqYIxSAcbxtVieR4hS/OwGEySLvw+f6o=;
- b=faPqkX3MpwiIaMaStFPbAv+7E473whlK6osum/d3H3UU3WyJHS/wDuqF/Ni5f+qbyS
- wVsPcme1Ex+uRAyU54UrfOUhvYa0/7Dx3CxXoX5F7MU7qOnxGltZ/6b3D5DorOL/V7Z6
- KIZWOkJ0LS9SzxsncFPZWYsA/zRPilQk7Er38hx9LCI3jiC4PVTR7XSpSsANFUDAHb9M
- lJAyFh6Ppkm9O/RMIiuH5sSoRWEQEjMa24g3vNFBBr9WqXBCVK+esuhzX2/N6uP4ecI4
- cN9SeOwwXzecZjMmmeNd964LX9Zt0Qtln0+MzNtU1//QFTDvlY86n3i+g4/7vOl0+hdj
- BlTw==
-X-Gm-Message-State: APuU4Z9jOrQurftHlg0nPgbUTt8NRPbO9tPBzhOegALzhc3C/Q35QAkL
- DAt/z0uXYG2Mi7Hwfo5bgprYm1Fuyw/pvneOogURY7gPEf47T1X5XvOJ+NUKVtHyXcE=
-X-Gm-Gg: AZFdTZeXanGU25+/MU+6a87CRMpM+CfEh//XkdCpfJGcc5s9e/NO3JS2t7etvGu7+Ab
- 5+K81PyJx2qxIqyvPHtByVkAq66AgxS/K9pc2EPggQXAMg6OMRriudh6UttR97MzRwawYnfnjlG
- wE8K1QCaMXWaOJlk2b+APPQgxjddGiW+dU0DB3XqePRS6bSs+x8I37qXH0Q31axHz4nsvw3MA9s
- p3fhnk2IVNdoWMe3JKEly0ehbdlZ0k7q5Yowg69yjnZWwHnUA6xMltCkmOn46Lf5g+H8CziUqXM
- JSOYXPQtRZI+XyfvmvWWGyV0XVxWpyp2mP3kwu8MCi/AA42Rpt1wSACGC3C7vokn8mdo5xNMcMw
- U6H0Mksmx5fJpl+PojSCBaKRHC5qHPWQieSf696xwhf+wqaT1B91orzFZMZYi+aasY/EJajgeuB
- jlY+q8ZJmnOM0+YvFvThLDIOD7p4VKCUeiM02GD3lNRrrLo+f1wt962EkqInBDamdEacFIjSAL7
- tJOoERvq6lR5DnVJcHdSyWBrBreEyZtpevyx1RKWG63TOaClzc8OnU72WxIyGv6vfZ8EW8YLkLR
- hd4nOx6YIDNZ9WBERlm3XqO3pbRl+64VfQ+0tOAWKJR6xzju6zhe8qAp8MxrzsMRwj4lCQ==
-X-Received: by 2002:a17:903:b0e:b0:2eb:3599:aa2a with SMTP id
- d9443c01a7336-2f03f18520amr451141105ad.56.1796195384012; 
- Tue, 01 Dec 2026 23:09:44 -0800 (PST)
-Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
- by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f03f0dc13fsm195659245ad.29.2026.12.01.23.09.43
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 23:09:43 -0800 (PST)
-Date: Tue, 1 Dec 2026 23:09:42 -0800
-From: Stephen Hemminger <stephen@networkplumber.org>
-To: Scott Mitchell <scott.k.mitch1@gmail.com>
-Cc: dev@dpdk.org, Thomas Monjalon <thomas@monjalon.net>, David Marchand
- <david.marchand@redhat.com>
-Subject: Re: [PATCH v7 0/4] net/af_packet: correctness, performance, cksum
-Message-ID: <20261201230942.2e0f97ca@phoenix.local>
-In-Reply-To: <20261201222405.88922-1-scott.k.mitch1@gmail.com>
-References: <20260206011141.2377-1-scott.k.mitch1@gmail.com>
- <20261201222405.88922-1-scott.k.mitch1@gmail.com>
+	by mails.dpdk.org (Postfix) with ESMTP id 00223402D9;
+	Wed,  2 Dec 2026 08:18:57 +0100 (CET)
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
+ by mails.dpdk.org (Postfix) with ESMTPS id 3A267402D5
+ for <dev@dpdk.org>; Wed,  2 Dec 2026 08:18:56 +0100 (CET)
+Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jfTdT2qFjz8Xrrc
+ for <dev@dpdk.org>; Wed, 02 Dec 2026 15:18:53 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+ s=z202610; t=1796195933;
+ bh=wQd5h9pRRq2/yQ4T+J9Az6JYcQOPNKkDip9JXOe6Cn4=;
+ h=From:To:Cc:Subject:Date;
+ b=ahyXN4W4i9J8WncjgpyK94MLUChb28HduPK/FlqfCXVj0vxgHWeTcvpsdtv/eixxf
+ vkXGrubAuV3G9FmBznClN83hSoh394TC3Lqxe/QmPzDCPe6eBMeSGar9HQ6TxuHPJQ
+ 1S5yMTvLcxAcZo+IURCtRTQYFCDzFc+AatJK1oJhnyE1GkYcbPS8qmR6SR8DDhFFuy
+ F4sKPde+BWGMh1FyCGo7ruNX9I8mI9O7Dkig1YPLDNYfbOBXh/C8HNYYx1+D1uCxRP
+ 1pqUgsO1svrEYj8OYEz6ky5Cr6R/ahv18yku91eKN59sMy4OimmuD6owg7kaz4/oMz
+ u39giC+J+Qz3w==
+Received: from szxl2zmapp06.zte.com.cn ([10.1.32.108])
+ by mse-fl2.zte.com.cn with SMTP id 6B27IfqM082811
+ for <dev@dpdk.org>; Wed, 2 Dec 2026 15:18:41 +0800 (+08)
+ (envelope-from yang.hua17@zte.com.cn)
+Received: from localhost.localdomain (unknown [192.168.6.15])
+ by smtp (Zmail) with SMTP; Wed, 2 Dec 2026 15:18:43 +0800
+X-Zmail-TransId: 3e816b0fc64e034-07c8e
+X-Zmail-LocalSMTP: 1
+X-Zmail-RealSender: yang.hua17@zte.com.cn
+From: Hua Yang <yang.hua17@zte.com.cn>
+To: dev@dpdk.org
+Cc: wang.junlong1@zte.com.cn, Hua Yang <yang.hua17@zte.com.cn>
+Subject: [PATCH] net/zxdh: support E310S/E312SD/E316L/E318 devices
+Date: Wed,  2 Dec 2026 15:05:48 +0800
+Message-ID: <20261202070548.4178497-1-yang.hua17@zte.com.cn>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: multipart/mixed;
+	boundary="=====_001_next====="
+X-MAIL: mse-fl2.zte.com.cn 6B27IfqM082811
+X-TLS: YES
+X-ENVELOPE-SENDER: yang.hua17@zte.com.cn
+X-SOURCE-IP: 10.5.228.133 unknown Wed, 02 Dec 2026 15:18:53 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B0FC65D.000/4jfTdT2qFjz8Xrrc
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -84,288 +65,244 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue,  1 Dec 2026 14:24:01 -0800
-Scott Mitchell <scott.k.mitch1@gmail.com> wrote:
-
-> Fixes and improvements for the af_packet PMD. Each patch adds tests to
-> app/test/test_pmd_af_packet.c.
-> 
-> 1/4 fixes tp_status memory ordering and frame addressing.
-> 2/4 bulk-frees TX mbufs.
-> 3/4 adds a txpollnotrdy devarg so TX does not block in poll().
-> 4/4 adds software TX checksum offload, shared with the tap driver.
-> 
-> Depends-on: patch-<fix id> ("test/cksum: fix EtherType of IPv6 TCP packet")
-
-The long form AI review from Fable agrees with what I was going to
-say about this series. There are sublties here because of differences
-in atomics load/store vs fences and what C11 std is.
-
-Review: [PATCH v7 0/4] net/af_packet fixes and tx features
-Applied to main (ddb3b0c, 27.03-rc0). Each commit builds with
--Dwerror=true. Tests not run.
-
-Series
-------
-The two real fixes in 1/4 are small (about 15 and 20 lines of driver
-code) but arrive with 370 lines of test, new devarg validation and
-unrelated cleanup, all under one Fixes tag and Cc: stable. That is
-not backportable as is. Suggested split:
-
-  1  fix tp_status memory ordering          (Fixes, stable)
-  2  fix frame address with unused block tail (Fixes, stable)
-  3  test: frame layout                      (stable optional)
-  4  validate ring devargs                   (not stable)
-  5  tx cleanup: overhead macro, bulk free, unlikely
-  6  tx: non-blocking when ring is full
-  7  net: add rte_net_ip_udptcp_cksum_mbuf() + test_cksum
-  8  net/tap: use it
-  9  net/af_packet: tx checksum offload + test
-
-1/4 subject says "thread safety". Nothing here is about threads in
-the application; it is ordering against the kernel side of the ring.
 
 
-Patch 1/4
----------
-Warning: ordering primitive
-
-  tpacket_read_status() is a plain load followed by
-  rte_atomic_thread_fence(acquire); tpacket_write_status() is a
-  fence(release) followed by a plain store. The C11 model only gives
-  a fence meaning relative to atomic operations, so this relies on
-  what the compiler happens to emit. It does emit a barrier on arm64,
-  so the generated code is right, but there is no reason not to use
-  the defined form.
-
-  What others do with the same ring:
-
-    libpcap pcap-linux.c
-        __atomic_load_n(&h.h2->tp_status, __ATOMIC_ACQUIRE)
-        __atomic_store_n(&pkt->tp_status, TP_STATUS_KERNEL,
-                         __ATOMIC_RELEASE)
-    kernel net/packet/af_packet.c
-        __packet_set_status: WRITE_ONCE(); smp_wmb()
-        __packet_get_status: smp_rmb(); READ_ONCE()
-        tpacket_rcv: smp_mb() between frame fill and status
-    kernel selftest psock_tpacket.c
-        plain store then __sync_synchronize()
-
-  In DPDK, net/memif does load-acquire/store-release on the shared
-  ring indexes and virtio does load-acquire on the weak-barrier
-  path. Match libpcap and memif:
-
-	static inline uint32_t
-	tpacket_read_status(struct tpacket2_hdr *ppd)
-	{
-		return rte_atomic_load_explicit(
-			(RTE_ATOMIC(uint32_t) *)&ppd->tp_status,
-			rte_memory_order_acquire);
-	}
-
-	static inline void
-	tpacket_write_status(struct tpacket2_hdr *ppd, uint32_t status)
-	{
-		rte_atomic_store_explicit(
-			(RTE_ATOMIC(uint32_t) *)&ppd->tp_status, status,
-			rte_memory_order_release);
-	}
-
-  tp_status is at offset 0 of a frame and frames are
-  TPACKET_ALIGNMENT aligned, so the unaligned_uint32_t casts are
-  not needed.
-
-Warning: remove the new PMD_LOG(WARNING) block
-
-  rte_eth_from_packet() is the probe path. A bad devarg is an error
-  to return from probe, not something to warn about and carry on.
-  As written, the three "must be" cases log a WARNING and then fail
-  at setsockopt(PACKET_RX_RING) anyway, since they are exactly what
-  packet_set_ring() rejects with EINVAL.
-
-  Reject at probe, next to the existing framesize > blocksize test,
-  so nothing later can see an invalid ring geometry:
-
-	if (blocksize % pagesize != 0 ||
-	    framesize % TPACKET_ALIGNMENT != 0 ||
-	    framecount % frames_per_block != 0) {
-		PMD_LOG(ERR,
-			"%s: invalid AF_PACKET MMAP parameters", name);
-		return -1;
-	}
-
-  Two of the sub-conditions in the patch cannot be true and go away:
-    frames_per_block == 0
-        framesize > blocksize already returned -1 above
-    frames_per_block > UINT_MAX / blockcount
-        blockcount = framecount / frames_per_block, so the product
-        is <= framecount
-
-  The two "hint" warnings (blocksize not a multiple of framesize,
-  blocksize not a power of two) are valid configurations. The first
-  is the layout the address fix in this patch exists to support.
-  Drop both.
-
-Info: num_rx_bytes/num_tx_bytes narrowed from unsigned long to
-  uint32_t with no explanation. The queue counters are unsigned
-  long. Drop this hunk, along with the int -> uint16_t and
-  while -> do/while changes; none belong in a stable fix.
+--=====_001_next=====
+Content-Type: multipart/related;
+	boundary="=====_002_next====="
 
 
-Patch 2/4
----------
-Error: tx can stall permanently when the ring is full
-
-	if (unlikely(num_tx > 0 &&
-		     sendto(pkt_q->sockfd, NULL, 0, MSG_DONTWAIT, ...
-
-  sendto() is what makes the kernel walk SEND_REQUEST frames. Frames
-  stay in SEND_REQUEST when tpacket_snd() bails out early: -ENETDOWN
-  when the interface is down, or sock_alloc_send_skb() failing with
-  MSG_DONTWAIT. The existing comment under this sendto() describes
-  that case.
-
-  Once every slot is SEND_REQUEST the next burst breaks at i == 0,
-  num_tx is 0, and sendto() is never called again. Nothing else will
-  move those frames, so the queue is dead even after the link comes
-  back. Before this patch every tx_burst kicked the kernel and the
-  ring drained.
-
-  The test added in 3/4 builds exactly this state (link down, ring
-  full, second burst returns 0) and then destroys the port. Bring
-  the link up and burst again there and it will show the stall.
-
-  Fix: keep the kick unconditional.
-
-	if (unlikely(sendto(pkt_q->sockfd, NULL, 0, MSG_DONTWAIT,
-			    NULL, 0) == -1 &&
-		     errno != ENOBUFS && errno != EAGAIN)) {
-
-Info: commit message says "RX/TX bulk free"; only tx is changed.
-  The tp_len/tp_snaplen move is undone by 4/4.
+--=====_002_next=====
+Content-Type: multipart/alternative;
+	boundary="=====_003_next====="
 
 
-Patch 3/4
----------
-Warning: wrong fix for a blocking tx_burst
+--=====_003_next=====
+Content-Type: text/plain;
+	charset="UTF-8"
+Content-Transfer-Encoding: base64
 
-  tx_burst is not supposed to sleep. poll(-1) in the tx path is the
-  bug; a devarg that lets the user opt out of it makes af_packet
-  behave differently from every other ethdev and leaves the bad
-  default. Remove the poll() and return short when the ring is full,
-  which is the normal ethdev backpressure contract. No devarg, no doc
-  change, and the test becomes "tx never blocks".
+QWRkIFBDSSBkZXZpY2UgSURzIGZvciB0aGUgRTMxMFMsIEUzMTJTRCwgRTMxNkwgYW5kIEUzMTgN
+CmV0aGVybmV0IGNvbnRyb2xsZXJzLCBjb3ZlcmluZyBQRiBhbmQgVkYuDQoNClNpZ25lZC1vZmYt
+Ynk6IEh1YSBZYW5nIDx5YW5nLmh1YTE3QHp0ZS5jb20uY24+DQotLS0NCiBkb2MvZ3VpZGVzL25p
+Y3MvenhkaC5yc3QgICAgICAgICAgICAgICB8ICA0ICsrKysNCiBkb2MvZ3VpZGVzL3JlbF9ub3Rl
+cy9yZWxlYXNlXzI3XzAzLnJzdCB8ICA1ICsrKysrDQogZHJpdmVycy9uZXQvenhkaC96eGRoX2V0
+aGRldi5jICAgICAgICAgfCAxMyArKysrKysrKysrKystDQogZHJpdmVycy9uZXQvenhkaC96eGRo
+X2V0aGRldi5oICAgICAgICAgfCAgOCArKysrKysrKw0KIDQgZmlsZXMgY2hhbmdlZCwgMjkgaW5z
+ZXJ0aW9ucygrKSwgMSBkZWxldGlvbigtKQ0KDQpkaWZmIC0tZ2l0IGEvZG9jL2d1aWRlcy9uaWNz
+L3p4ZGgucnN0IGIvZG9jL2d1aWRlcy9uaWNzL3p4ZGgucnN0DQppbmRleCBhY2FiOWMxMTIyLi5j
+YTU2MDZhYzcwIDEwMDY0NA0KLS0tIGEvZG9jL2d1aWRlcy9uaWNzL3p4ZGgucnN0DQorKysgYi9k
+b2MvZ3VpZGVzL25pY3MvenhkaC5yc3QNCkBAIC0xOSw2ICsxOSwxMCBAQCBTdXBwb3J0ZWQgTklD
+cw0KIC0gWlhESCBFMzEyIDEwMCBHaWdhYml0IEV0aGVybmV0IENvbnRyb2xsZXINCiAtIFpYREgg
+RTMxMlMgMTAwIEdpZ2FiaXQgRXRoZXJuZXQgQ29udHJvbGxlcg0KIC0gWlhESCBFMzE2IDIwMCBH
+aWdhYml0IEV0aGVybmV0IENvbnRyb2xsZXINCistIFpYREggRTMxMFMgMjUgR2lnYWJpdCBFdGhl
+cm5ldCBDb250cm9sbGVyDQorLSBaWERIIEUzMTBTRCAyNSBHaWdhYml0IEV0aGVybmV0IENvbnRy
+b2xsZXINCistIFpYREggRTMxNkwgMjAwIEdpZ2FiaXQgRXRoZXJuZXQgQ29udHJvbGxlcg0KKy0g
+WlhESCBFMzE4IDQwMCBHaWdhYml0IEV0aGVybmV0IENvbnRyb2xsZXINCiANCiANCiBGZWF0dXJl
+cw0KZGlmZiAtLWdpdCBhL2RvYy9ndWlkZXMvcmVsX25vdGVzL3JlbGVhc2VfMjdfMDMucnN0IGIv
+ZG9jL2d1aWRlcy9yZWxfbm90ZXMvcmVsZWFzZV8yN18wMy5yc3QNCmluZGV4IGE5MTgxM2ZhY2Eu
+LmIzNjcyMDdkOGQgMTAwNjQ0DQotLS0gYS9kb2MvZ3VpZGVzL3JlbF9ub3Rlcy9yZWxlYXNlXzI3
+XzAzLnJzdA0KKysrIGIvZG9jL2d1aWRlcy9yZWxfbm90ZXMvcmVsZWFzZV8yN18wMy5yc3QNCkBA
+IC01NSw2ICs1NSwxMSBAQCBOZXcgRmVhdHVyZXMNCiAgICAgIEFsc28sIG1ha2Ugc3VyZSB0byBz
+dGFydCB0aGUgYWN0dWFsIHRleHQgYXQgdGhlIG1hcmdpbi4NCiAgICAgID09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0NCiANCisqICoqVXBkYXRl
+ZCBaVEUgenhkaCBldGhlcm5ldCBkcml2ZXIuKioNCisNCisgICogQWRkZWQgUENJIGRldmljZSBJ
+RHMgZm9yIHRoZSBFMzEwUywgRTMxMlNELCBFMzE2TCBhbmQgRTMxOA0KKyAgICBFdGhlcm5ldCBj
+b250cm9sbGVycywgY292ZXJpbmcgUEYgYW5kIFZGIGZ1bmN0aW9ucy4NCisNCiANCiBSZW1vdmVk
+IEl0ZW1zDQogLS0tLS0tLS0tLS0tLQ0KZGlmZiAtLWdpdCBhL2RyaXZlcnMvbmV0L3p4ZGgvenhk
+aF9ldGhkZXYuYyBiL2RyaXZlcnMvbmV0L3p4ZGgvenhkaF9ldGhkZXYuYw0KaW5kZXggZjNlZmM5
+MjdiMi4uM2FkYjA3YjhhMSAxMDA2NDQNCi0tLSBhL2RyaXZlcnMvbmV0L3p4ZGgvenhkaF9ldGhk
+ZXYuYw0KKysrIGIvZHJpdmVycy9uZXQvenhkaC96eGRoX2V0aGRldi5jDQpAQCAtMjE3NCw3ICsy
+MTc0LDEwIEBAIGlzX3BmKHVpbnQxNl90IGRldmljZV9pZCkNCiAJCQlkZXZpY2VfaWQgPT0gWlhE
+SF9JNTEwX09WU19QRl9ERVZJQ0VJRCB8fA0KIAkJCWRldmljZV9pZCA9PSBaWERIX0k1MTBfQk9O
+RF9QRl9ERVZJQ0VJRCB8fA0KIAkJCWRldmljZV9pZCA9PSBaWERIX0k1MTFfT1ZTX1BGX0RFVklD
+RUlEIHx8DQotCQkJZGV2aWNlX2lkID09IFpYREhfSTUxMV9CT05EX1BGX0RFVklDRUlEKTsNCisJ
+CQlkZXZpY2VfaWQgPT0gWlhESF9FMzEwU19QRl9ERVZJQ0VJRCB8fA0KKwkJCWRldmljZV9pZCA9
+PSBaWERIX0UzMTJTRF9QRl9ERVZJQ0VJRCB8fA0KKwkJCWRldmljZV9pZCA9PSBaWERIX0UzMTZM
+X1BGX0RFVklDRUlEIHx8DQorCQkJZGV2aWNlX2lkID09IFpYREhfRTMxOF9QRl9ERVZJQ0VJRCk7
+DQogfQ0KIA0KIHN0YXRpYyB1aW50OF90DQpAQCAtMjMzOCw2ICsyMzQxLDE0IEBAIHN0YXRpYyBj
+b25zdCBzdHJ1Y3QgcnRlX3BjaV9pZCBwY2lfaWRfenhkaF9tYXBbXSA9IHsNCiAJe1JURV9QQ0lf
+REVWSUNFKFpYREhfUENJX1ZFTkRPUl9JRCwgWlhESF9JNTEwX0JPTkRfUEZfREVWSUNFSUQpfSwN
+CiAJe1JURV9QQ0lfREVWSUNFKFpYREhfUENJX1ZFTkRPUl9JRCwgWlhESF9JNTExX09WU19QRl9E
+RVZJQ0VJRCl9LA0KIAl7UlRFX1BDSV9ERVZJQ0UoWlhESF9QQ0lfVkVORE9SX0lELCBaWERIX0k1
+MTFfQk9ORF9QRl9ERVZJQ0VJRCl9LA0KKwl7UlRFX1BDSV9ERVZJQ0UoWlhESF9QQ0lfVkVORE9S
+X0lELCBaWERIX0UzMTBTX1BGX0RFVklDRUlEKX0sDQorCXtSVEVfUENJX0RFVklDRShaWERIX1BD
+SV9WRU5ET1JfSUQsIFpYREhfRTMxMFNfVkZfREVWSUNFSUQpfSwNCisJe1JURV9QQ0lfREVWSUNF
+KFpYREhfUENJX1ZFTkRPUl9JRCwgWlhESF9FMzEyU0RfUEZfREVWSUNFSUQpfSwNCisJe1JURV9Q
+Q0lfREVWSUNFKFpYREhfUENJX1ZFTkRPUl9JRCwgWlhESF9FMzEyU0RfVkZfREVWSUNFSUQpfSwN
+CisJe1JURV9QQ0lfREVWSUNFKFpYREhfUENJX1ZFTkRPUl9JRCwgWlhESF9FMzE2TF9QRl9ERVZJ
+Q0VJRCl9LA0KKwl7UlRFX1BDSV9ERVZJQ0UoWlhESF9QQ0lfVkVORE9SX0lELCBaWERIX0UzMTZM
+X1ZGX0RFVklDRUlEKX0sDQorCXtSVEVfUENJX0RFVklDRShaWERIX1BDSV9WRU5ET1JfSUQsIFpY
+REhfRTMxOF9QRl9ERVZJQ0VJRCl9LA0KKwl7UlRFX1BDSV9ERVZJQ0UoWlhESF9QQ0lfVkVORE9S
+X0lELCBaWERIX0UzMThfVkZfREVWSUNFSUQpfSwNCiAJey52ZW5kb3JfaWQgPSAwLCAvKiBzZW50
+aW5lbCAqLyB9LA0KIH07DQogc3RhdGljIHN0cnVjdCBydGVfcGNpX2RyaXZlciB6eGRoX3BtZCA9
+IHsNCmRpZmYgLS1naXQgYS9kcml2ZXJzL25ldC96eGRoL3p4ZGhfZXRoZGV2LmggYi9kcml2ZXJz
+L25ldC96eGRoL3p4ZGhfZXRoZGV2LmgNCmluZGV4IDQxZmE4OWQyMGMuLjNiMDJkMmYxMDQgMTAw
+NjQ0DQotLS0gYS9kcml2ZXJzL25ldC96eGRoL3p4ZGhfZXRoZGV2LmgNCisrKyBiL2RyaXZlcnMv
+bmV0L3p4ZGgvenhkaF9ldGhkZXYuaA0KQEAgLTE4LDEyICsxOCwyMCBAQA0KIA0KICNkZWZpbmUg
+WlhESF9FMzEwX1BGX0RFVklDRUlEICAgICAweDgwNjENCiAjZGVmaW5lIFpYREhfRTMxMF9WRl9E
+RVZJQ0VJRCAgICAgMHg4MDYyDQorI2RlZmluZSBaWERIX0UzMTBTX1BGX0RFVklDRUlEICAgIDB4
+ODBiNg0KKyNkZWZpbmUgWlhESF9FMzEwU19WRl9ERVZJQ0VJRCAgICAweDgwYjcNCiAjZGVmaW5l
+IFpYREhfRTMxMl9QRl9ERVZJQ0VJRCAgICAgMHg4MGEwDQogI2RlZmluZSBaWERIX0UzMTJfVkZf
+REVWSUNFSUQgICAgIDB4ODBhMQ0KICNkZWZpbmUgWlhESF9FMzEyU19QRl9ERVZJQ0VJRCAgICAw
+eDgwN2QNCiAjZGVmaW5lIFpYREhfRTMxMlNfVkZfREVWSUNFSUQgICAgMHg4MDg4DQorI2RlZmlu
+ZSBaWERIX0UzMTJTRF9QRl9ERVZJQ0VJRCAgICAweDgwYTINCisjZGVmaW5lIFpYREhfRTMxMlNE
+X1ZGX0RFVklDRUlEICAgIDB4ODBhMw0KICNkZWZpbmUgWlhESF9FMzE2X1BGX0RFVklDRUlEICAg
+ICAweDgwN2UNCiAjZGVmaW5lIFpYREhfRTMxNl9WRl9ERVZJQ0VJRCAgICAgMHg4MDdmDQorI2Rl
+ZmluZSBaWERIX0UzMTZMX1BGX0RFVklDRUlEICAgIDB4ODBiZA0KKyNkZWZpbmUgWlhESF9FMzE2
+TF9WRl9ERVZJQ0VJRCAgICAweDgwYmUNCisjZGVmaW5lIFpYREhfRTMxOF9QRl9ERVZJQ0VJRCAg
+ICAgMHg4MGFiDQorI2RlZmluZSBaWERIX0UzMThfVkZfREVWSUNFSUQgICAgIDB4ODBhYw0KIA0K
+ICNkZWZpbmUgWlhESF9FMzEwX1JETUFfUEZfREVWSUNFSUQgICAgIDB4ODA4NA0KICNkZWZpbmUg
+WlhESF9FMzEwX1JETUFfVkZfREVWSUNFSUQgICAgIDB4ODA4NQ0KLS0gDQoyLjQzLjU=
 
-  If blocking has to stay for compatibility, the default should be
-  non-blocking and the name should say what it does (tx_poll=1).
 
-Warning: "bool sw_cksum" is added to struct pkt_tx_queue here but
-  belongs to 4/4.
+--=====_003_next=====
+Content-Type: text/html ;
+	charset="UTF-8"
+Content-Transfer-Encoding: base64
 
-Info: the pfd setup is now conditional on txpollnotrdy; it saves
-  nothing measurable and pfd.revents = 0 after memset() is redundant.
-  The doc example command line gains txpollnotrdy=0, i.e. the
-  example no longer shows defaults.
+QWRkJm5ic3A7UENJJm5ic3A7ZGV2aWNlJm5ic3A7SURzJm5ic3A7Zm9yJm5ic3A7dGhlJm5ic3A7
+RTMxMFMsJm5ic3A7RTMxMlNELCZuYnNwO0UzMTZMJm5ic3A7YW5kJm5ic3A7RTMxODxiciAvPmV0
+aGVybmV0Jm5ic3A7Y29udHJvbGxlcnMsJm5ic3A7Y292ZXJpbmcmbmJzcDtQRiZuYnNwO2FuZCZu
+YnNwO1ZGLjxiciAvPg08YnIgLz5TaWduZWQtb2ZmLWJ5OiZuYnNwO0h1YSZuYnNwO1lhbmcmbmJz
+cDsmbHQ7eWFuZy5odWExN0B6dGUuY29tLmNuJmd0Ow08YnIgLz4tLS08YnIgLz4mbmJzcDtkb2Mv
+Z3VpZGVzL25pY3MvenhkaC5yc3QmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsm
+bmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDt8Jm5i
+c3A7Jm5ic3A7NCZuYnNwOysrKys8YnIgLz4mbmJzcDtkb2MvZ3VpZGVzL3JlbF9ub3Rlcy9yZWxl
+YXNlXzI3XzAzLnJzdCZuYnNwO3wmbmJzcDsmbmJzcDs1Jm5ic3A7KysrKys8YnIgLz4mbmJzcDtk
+cml2ZXJzL25ldC96eGRoL3p4ZGhfZXRoZGV2LmMmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJz
+cDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDt8Jm5ic3A7MTMmbmJzcDsrKysrKysrKysrKystPGJy
+IC8+Jm5ic3A7ZHJpdmVycy9uZXQvenhkaC96eGRoX2V0aGRldi5oJm5ic3A7Jm5ic3A7Jm5ic3A7
+Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7fCZuYnNwOyZuYnNwOzgmbmJzcDsr
+KysrKysrKzxiciAvPiZuYnNwOzQmbmJzcDtmaWxlcyZuYnNwO2NoYW5nZWQsJm5ic3A7MjkmbmJz
+cDtpbnNlcnRpb25zKCspLCZuYnNwOzEmbmJzcDtkZWxldGlvbigtKTxiciAvPg08YnIgLz5kaWZm
+Jm5ic3A7LS1naXQmbmJzcDthL2RvYy9ndWlkZXMvbmljcy96eGRoLnJzdCZuYnNwO2IvZG9jL2d1
+aWRlcy9uaWNzL3p4ZGgucnN0PGJyIC8+aW5kZXgmbmJzcDthY2FiOWMxMTIyLi5jYTU2MDZhYzcw
+Jm5ic3A7MTAwNjQ0PGJyIC8+LS0tJm5ic3A7YS9kb2MvZ3VpZGVzL25pY3MvenhkaC5yc3Q8YnIg
+Lz4rKysmbmJzcDtiL2RvYy9ndWlkZXMvbmljcy96eGRoLnJzdDxiciAvPkBAJm5ic3A7LTE5LDYm
+bmJzcDsrMTksMTAmbmJzcDtAQCZuYnNwO1N1cHBvcnRlZCZuYnNwO05JQ3M8YnIgLz4mbmJzcDst
+Jm5ic3A7WlhESCZuYnNwO0UzMTImbmJzcDsxMDAmbmJzcDtHaWdhYml0Jm5ic3A7RXRoZXJuZXQm
+bmJzcDtDb250cm9sbGVyPGJyIC8+Jm5ic3A7LSZuYnNwO1pYREgmbmJzcDtFMzEyUyZuYnNwOzEw
+MCZuYnNwO0dpZ2FiaXQmbmJzcDtFdGhlcm5ldCZuYnNwO0NvbnRyb2xsZXI8YnIgLz4mbmJzcDst
+Jm5ic3A7WlhESCZuYnNwO0UzMTYmbmJzcDsyMDAmbmJzcDtHaWdhYml0Jm5ic3A7RXRoZXJuZXQm
+bmJzcDtDb250cm9sbGVyPGJyIC8+Ky0mbmJzcDtaWERIJm5ic3A7RTMxMFMmbmJzcDsyNSZuYnNw
+O0dpZ2FiaXQmbmJzcDtFdGhlcm5ldCZuYnNwO0NvbnRyb2xsZXI8YnIgLz4rLSZuYnNwO1pYREgm
+bmJzcDtFMzEwU0QmbmJzcDsyNSZuYnNwO0dpZ2FiaXQmbmJzcDtFdGhlcm5ldCZuYnNwO0NvbnRy
+b2xsZXI8YnIgLz4rLSZuYnNwO1pYREgmbmJzcDtFMzE2TCZuYnNwOzIwMCZuYnNwO0dpZ2FiaXQm
+bmJzcDtFdGhlcm5ldCZuYnNwO0NvbnRyb2xsZXI8YnIgLz4rLSZuYnNwO1pYREgmbmJzcDtFMzE4
+Jm5ic3A7NDAwJm5ic3A7R2lnYWJpdCZuYnNwO0V0aGVybmV0Jm5ic3A7Q29udHJvbGxlcjxiciAv
+PiZuYnNwOw08YnIgLz4mbmJzcDsNPGJyIC8+Jm5ic3A7RmVhdHVyZXM8YnIgLz5kaWZmJm5ic3A7
+LS1naXQmbmJzcDthL2RvYy9ndWlkZXMvcmVsX25vdGVzL3JlbGVhc2VfMjdfMDMucnN0Jm5ic3A7
+Yi9kb2MvZ3VpZGVzL3JlbF9ub3Rlcy9yZWxlYXNlXzI3XzAzLnJzdDxiciAvPmluZGV4Jm5ic3A7
+YTkxODEzZmFjYS4uYjM2NzIwN2Q4ZCZuYnNwOzEwMDY0NDxiciAvPi0tLSZuYnNwO2EvZG9jL2d1
+aWRlcy9yZWxfbm90ZXMvcmVsZWFzZV8yN18wMy5yc3Q8YnIgLz4rKysmbmJzcDtiL2RvYy9ndWlk
+ZXMvcmVsX25vdGVzL3JlbGVhc2VfMjdfMDMucnN0PGJyIC8+QEAmbmJzcDstNTUsNiZuYnNwOys1
+NSwxMSZuYnNwO0BAJm5ic3A7TmV3Jm5ic3A7RmVhdHVyZXM8YnIgLz4mbmJzcDsmbmJzcDsmbmJz
+cDsmbmJzcDsmbmJzcDsmbmJzcDtBbHNvLCZuYnNwO21ha2UmbmJzcDtzdXJlJm5ic3A7dG8mbmJz
+cDtzdGFydCZuYnNwO3RoZSZuYnNwO2FjdHVhbCZuYnNwO3RleHQmbmJzcDthdCZuYnNwO3RoZSZu
+YnNwO21hcmdpbi48YnIgLz4mbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDs9PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PGJyIC8+
+Jm5ic3A7DTxiciAvPisqJm5ic3A7KipVcGRhdGVkJm5ic3A7WlRFJm5ic3A7enhkaCZuYnNwO2V0
+aGVybmV0Jm5ic3A7ZHJpdmVyLioqPGJyIC8+KzxiciAvPismbmJzcDsmbmJzcDsqJm5ic3A7QWRk
+ZWQmbmJzcDtQQ0kmbmJzcDtkZXZpY2UmbmJzcDtJRHMmbmJzcDtmb3ImbmJzcDt0aGUmbmJzcDtF
+MzEwUywmbmJzcDtFMzEyU0QsJm5ic3A7RTMxNkwmbmJzcDthbmQmbmJzcDtFMzE4PGJyIC8+KyZu
+YnNwOyZuYnNwOyZuYnNwOyZuYnNwO0V0aGVybmV0Jm5ic3A7Y29udHJvbGxlcnMsJm5ic3A7Y292
+ZXJpbmcmbmJzcDtQRiZuYnNwO2FuZCZuYnNwO1ZGJm5ic3A7ZnVuY3Rpb25zLjxiciAvPis8YnIg
+Lz4mbmJzcDsNPGJyIC8+Jm5ic3A7UmVtb3ZlZCZuYnNwO0l0ZW1zPGJyIC8+Jm5ic3A7LS0tLS0t
+LS0tLS0tLTxiciAvPmRpZmYmbmJzcDstLWdpdCZuYnNwO2EvZHJpdmVycy9uZXQvenhkaC96eGRo
+X2V0aGRldi5jJm5ic3A7Yi9kcml2ZXJzL25ldC96eGRoL3p4ZGhfZXRoZGV2LmM8YnIgLz5pbmRl
+eCZuYnNwO2YzZWZjOTI3YjIuLjNhZGIwN2I4YTEmbmJzcDsxMDA2NDQ8YnIgLz4tLS0mbmJzcDth
+L2RyaXZlcnMvbmV0L3p4ZGgvenhkaF9ldGhkZXYuYzxiciAvPisrKyZuYnNwO2IvZHJpdmVycy9u
+ZXQvenhkaC96eGRoX2V0aGRldi5jPGJyIC8+QEAmbmJzcDstMjE3NCw3Jm5ic3A7KzIxNzQsMTAm
+bmJzcDtAQCZuYnNwO2lzX3BmKHVpbnQxNl90Jm5ic3A7ZGV2aWNlX2lkKTxiciAvPiZuYnNwOyZu
+YnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNw
+OyZuYnNwOyZuYnNwO2RldmljZV9pZCZuYnNwOz09Jm5ic3A7WlhESF9JNTEwX09WU19QRl9ERVZJ
+Q0VJRCZuYnNwO3x8PGJyIC8+Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5i
+c3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7ZGV2aWNlX2lkJm5ic3A7PT0m
+bmJzcDtaWERIX0k1MTBfQk9ORF9QRl9ERVZJQ0VJRCZuYnNwO3x8PGJyIC8+Jm5ic3A7Jm5ic3A7
+Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5i
+c3A7Jm5ic3A7ZGV2aWNlX2lkJm5ic3A7PT0mbmJzcDtaWERIX0k1MTFfT1ZTX1BGX0RFVklDRUlE
+Jm5ic3A7fHw8YnIgLz4tJm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7
+Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7ZGV2aWNlX2lkJm5ic3A7PT0mbmJzcDtaWERI
+X0k1MTFfQk9ORF9QRl9ERVZJQ0VJRCk7PGJyIC8+KyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZu
+YnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwO2RldmljZV9pZCZu
+YnNwOz09Jm5ic3A7WlhESF9FMzEwU19QRl9ERVZJQ0VJRCZuYnNwO3x8PGJyIC8+KyZuYnNwOyZu
+YnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNw
+OyZuYnNwO2RldmljZV9pZCZuYnNwOz09Jm5ic3A7WlhESF9FMzEyU0RfUEZfREVWSUNFSUQmbmJz
+cDt8fDxiciAvPismbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJz
+cDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDtkZXZpY2VfaWQmbmJzcDs9PSZuYnNwO1pYREhfRTMx
+NkxfUEZfREVWSUNFSUQmbmJzcDt8fDxiciAvPismbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJz
+cDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDtkZXZpY2VfaWQmbmJz
+cDs9PSZuYnNwO1pYREhfRTMxOF9QRl9ERVZJQ0VJRCk7PGJyIC8+Jm5ic3A7fTxiciAvPiZuYnNw
+Ow08YnIgLz4mbmJzcDtzdGF0aWMmbmJzcDt1aW50OF90PGJyIC8+QEAmbmJzcDstMjMzOCw2Jm5i
+c3A7KzIzNDEsMTQmbmJzcDtAQCZuYnNwO3N0YXRpYyZuYnNwO2NvbnN0Jm5ic3A7c3RydWN0Jm5i
+c3A7cnRlX3BjaV9pZCZuYnNwO3BjaV9pZF96eGRoX21hcFtdJm5ic3A7PSZuYnNwO3s8YnIgLz4m
+bmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDt7UlRFX1BDSV9ERVZJQ0UoWlhESF9QQ0lfVkVO
+RE9SX0lELCZuYnNwO1pYREhfSTUxMF9CT05EX1BGX0RFVklDRUlEKX0sPGJyIC8+Jm5ic3A7Jm5i
+c3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7e1JURV9QQ0lfREVWSUNFKFpYREhfUENJX1ZFTkRPUl9JRCwm
+bmJzcDtaWERIX0k1MTFfT1ZTX1BGX0RFVklDRUlEKX0sPGJyIC8+Jm5ic3A7Jm5ic3A7Jm5ic3A7
+Jm5ic3A7Jm5ic3A7e1JURV9QQ0lfREVWSUNFKFpYREhfUENJX1ZFTkRPUl9JRCwmbmJzcDtaWERI
+X0k1MTFfQk9ORF9QRl9ERVZJQ0VJRCl9LDxiciAvPismbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDt7
+UlRFX1BDSV9ERVZJQ0UoWlhESF9QQ0lfVkVORE9SX0lELCZuYnNwO1pYREhfRTMxMFNfUEZfREVW
+SUNFSUQpfSw8YnIgLz4rJm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7e1JURV9QQ0lfREVWSUNFKFpY
+REhfUENJX1ZFTkRPUl9JRCwmbmJzcDtaWERIX0UzMTBTX1ZGX0RFVklDRUlEKX0sPGJyIC8+KyZu
+YnNwOyZuYnNwOyZuYnNwOyZuYnNwO3tSVEVfUENJX0RFVklDRShaWERIX1BDSV9WRU5ET1JfSUQs
+Jm5ic3A7WlhESF9FMzEyU0RfUEZfREVWSUNFSUQpfSw8YnIgLz4rJm5ic3A7Jm5ic3A7Jm5ic3A7
+Jm5ic3A7e1JURV9QQ0lfREVWSUNFKFpYREhfUENJX1ZFTkRPUl9JRCwmbmJzcDtaWERIX0UzMTJT
+RF9WRl9ERVZJQ0VJRCl9LDxiciAvPismbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDt7UlRFX1BDSV9E
+RVZJQ0UoWlhESF9QQ0lfVkVORE9SX0lELCZuYnNwO1pYREhfRTMxNkxfUEZfREVWSUNFSUQpfSw8
+YnIgLz4rJm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7e1JURV9QQ0lfREVWSUNFKFpYREhfUENJX1ZF
+TkRPUl9JRCwmbmJzcDtaWERIX0UzMTZMX1ZGX0RFVklDRUlEKX0sPGJyIC8+KyZuYnNwOyZuYnNw
+OyZuYnNwOyZuYnNwO3tSVEVfUENJX0RFVklDRShaWERIX1BDSV9WRU5ET1JfSUQsJm5ic3A7WlhE
+SF9FMzE4X1BGX0RFVklDRUlEKX0sPGJyIC8+KyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwO3tSVEVf
+UENJX0RFVklDRShaWERIX1BDSV9WRU5ET1JfSUQsJm5ic3A7WlhESF9FMzE4X1ZGX0RFVklDRUlE
+KX0sPGJyIC8+Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7ey52ZW5kb3JfaWQmbmJzcDs9
+Jm5ic3A7MCwmbmJzcDsvKiZuYnNwO3NlbnRpbmVsJm5ic3A7Ki8mbmJzcDt9LDxiciAvPiZuYnNw
+O307PGJyIC8+Jm5ic3A7c3RhdGljJm5ic3A7c3RydWN0Jm5ic3A7cnRlX3BjaV9kcml2ZXImbmJz
+cDt6eGRoX3BtZCZuYnNwOz0mbmJzcDt7PGJyIC8+ZGlmZiZuYnNwOy0tZ2l0Jm5ic3A7YS9kcml2
+ZXJzL25ldC96eGRoL3p4ZGhfZXRoZGV2LmgmbmJzcDtiL2RyaXZlcnMvbmV0L3p4ZGgvenhkaF9l
+dGhkZXYuaDxiciAvPmluZGV4Jm5ic3A7NDFmYTg5ZDIwYy4uM2IwMmQyZjEwNCZuYnNwOzEwMDY0
+NDxiciAvPi0tLSZuYnNwO2EvZHJpdmVycy9uZXQvenhkaC96eGRoX2V0aGRldi5oPGJyIC8+Kysr
+Jm5ic3A7Yi9kcml2ZXJzL25ldC96eGRoL3p4ZGhfZXRoZGV2Lmg8YnIgLz5AQCZuYnNwOy0xOCwx
+MiZuYnNwOysxOCwyMCZuYnNwO0BAPGJyIC8+Jm5ic3A7DTxiciAvPiZuYnNwOyNkZWZpbmUmbmJz
+cDtaWERIX0UzMTBfUEZfREVWSUNFSUQmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsweDgw
+NjE8YnIgLz4mbmJzcDsjZGVmaW5lJm5ic3A7WlhESF9FMzEwX1ZGX0RFVklDRUlEJm5ic3A7Jm5i
+c3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7MHg4MDYyPGJyIC8+KyNkZWZpbmUmbmJzcDtaWERIX0UzMTBT
+X1BGX0RFVklDRUlEJm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7MHg4MGI2PGJyIC8+KyNkZWZpbmUm
+bmJzcDtaWERIX0UzMTBTX1ZGX0RFVklDRUlEJm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7MHg4MGI3
+PGJyIC8+Jm5ic3A7I2RlZmluZSZuYnNwO1pYREhfRTMxMl9QRl9ERVZJQ0VJRCZuYnNwOyZuYnNw
+OyZuYnNwOyZuYnNwOyZuYnNwOzB4ODBhMDxiciAvPiZuYnNwOyNkZWZpbmUmbmJzcDtaWERIX0Uz
+MTJfVkZfREVWSUNFSUQmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsweDgwYTE8YnIgLz4m
+bmJzcDsjZGVmaW5lJm5ic3A7WlhESF9FMzEyU19QRl9ERVZJQ0VJRCZuYnNwOyZuYnNwOyZuYnNw
+OyZuYnNwOzB4ODA3ZDxiciAvPiZuYnNwOyNkZWZpbmUmbmJzcDtaWERIX0UzMTJTX1ZGX0RFVklD
+RUlEJm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7MHg4MDg4PGJyIC8+KyNkZWZpbmUmbmJzcDtaWERI
+X0UzMTJTRF9QRl9ERVZJQ0VJRCZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOzB4ODBhMjxiciAvPisj
+ZGVmaW5lJm5ic3A7WlhESF9FMzEyU0RfVkZfREVWSUNFSUQmbmJzcDsmbmJzcDsmbmJzcDsmbmJz
+cDsweDgwYTM8YnIgLz4mbmJzcDsjZGVmaW5lJm5ic3A7WlhESF9FMzE2X1BGX0RFVklDRUlEJm5i
+c3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7MHg4MDdlPGJyIC8+Jm5ic3A7I2RlZmluZSZuYnNw
+O1pYREhfRTMxNl9WRl9ERVZJQ0VJRCZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOzB4ODA3
+ZjxiciAvPisjZGVmaW5lJm5ic3A7WlhESF9FMzE2TF9QRl9ERVZJQ0VJRCZuYnNwOyZuYnNwOyZu
+YnNwOyZuYnNwOzB4ODBiZDxiciAvPisjZGVmaW5lJm5ic3A7WlhESF9FMzE2TF9WRl9ERVZJQ0VJ
+RCZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOzB4ODBiZTxiciAvPisjZGVmaW5lJm5ic3A7WlhESF9F
+MzE4X1BGX0RFVklDRUlEJm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7MHg4MGFiPGJyIC8+
+KyNkZWZpbmUmbmJzcDtaWERIX0UzMThfVkZfREVWSUNFSUQmbmJzcDsmbmJzcDsmbmJzcDsmbmJz
+cDsmbmJzcDsweDgwYWM8YnIgLz4mbmJzcDsNPGJyIC8+Jm5ic3A7I2RlZmluZSZuYnNwO1pYREhf
+RTMxMF9SRE1BX1BGX0RFVklDRUlEJm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7MHg4MDg0
+PGJyIC8+Jm5ic3A7I2RlZmluZSZuYnNwO1pYREhfRTMxMF9SRE1BX1ZGX0RFVklDRUlEJm5ic3A7
+Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7MHg4MDg1PGJyIC8+LS0mbmJzcDsNPGJyIC8+Mi40My41
+PGJyIC8+
 
 
-Patch 4/4
----------
-Error: shared/indirect mbuf with L4 header not in first segment
+--=====_003_next=====--
 
-  The length check was relaxed from the old tap test
-  (data_len >= l2 + l3 + l4 header) to data_len >= l2 + l3 so the
-  direct case can linearize. The copy path still needs the old
-  condition:
+--=====_002_next=====--
 
-	seg = rte_pktmbuf_copy(mbuf, mbuf->pool, 0, hdrlens);
-	...
-	rte_pktmbuf_adj(mbuf, hdrlens);
-	rte_pktmbuf_chain(seg, mbuf);
+--=====_001_next=====--
 
-  rte_pktmbuf_adj() returns NULL and does nothing when
-  hdrlens > data_len. The result is seg (hdrlens bytes) chained in
-  front of the untrimmed original: the headers go out twice and
-  pkt_len is hdrlens too long. test_cksum_offload_cases() covers
-  split headers only for the direct path.
-
-	if (!RTE_MBUF_DIRECT(mbuf) || rte_mbuf_refcnt_read(mbuf) > 1) {
-		struct rte_mbuf *seg;
-
-		if (unlikely(rte_pktmbuf_data_len(mbuf) < hdrlens))
-			return NULL;
-		seg = rte_pktmbuf_copy(mbuf, mbuf->pool, 0, hdrlens);
-		if (seg == NULL)
-			return NULL;
-		rte_pktmbuf_adj(mbuf, hdrlens);
-		if (rte_pktmbuf_chain(seg, mbuf) != 0) {
-			rte_pktmbuf_prepend(mbuf, hdrlens);
-			rte_pktmbuf_free(seg);
-			return NULL;
-		}
-		mbuf = seg;
-	}
-
-Warning: refcnt > 1 on a direct mbuf
-
-  In that case rte_pktmbuf_adj() and rte_pktmbuf_chain() rewrite
-  data_off, data_len and pkt_len of an rte_mbuf another holder still
-  references. The other holder now sees a packet with its headers
-  cut off. This was already true in tap, but it is now a public
-  lib/net function documented as safe for shared mbufs. The test
-  only covers the indirect (clone) case, where the metadata is
-  private. Either return NULL for refcnt > 1 (as rte_vlan_insert()
-  does) or copy the whole packet.
-
-Warning: af_packet does not need to touch the mbuf
-
-  The driver copies every packet into the ring frame. Compute the
-  checksums there, after the copy and before the status write. The
-  frame is contiguous and private, so there is no allocation, no
-  linearize, no shared/indirect special case and no bufs[i] rewrite:
-
-	static inline bool
-	af_packet_tx_cksum(uint8_t *frame, const struct rte_mbuf *m)
-	{
-		uint64_t l4 = m->ol_flags & RTE_MBUF_F_TX_L4_MASK;
-		uint32_t off = m->l2_len + m->l3_len;
-		void *l3 = frame + m->l2_len;
-		unaligned_uint16_t *ck;
-
-		struct rte_udp_hdr *udp = (void *)(frame + off);
-		struct rte_tcp_hdr *tcp = (void *)(frame + off);
-
-		if (l4 == RTE_MBUF_F_TX_UDP_CKSUM)
-			ck = &udp->dgram_cksum;
-		else if (l4 == RTE_MBUF_F_TX_TCP_CKSUM)
-			ck = &tcp->cksum;
-		else if (l4 == RTE_MBUF_F_TX_L4_NO_CKSUM)
-			ck = NULL;
-		else
-			return false;
-		/* caller checks off + L4 header <= pkt_len */
-
-		if (m->ol_flags & RTE_MBUF_F_TX_IP_CKSUM) {
-			struct rte_ipv4_hdr *ip = l3;
-
-			ip->hdr_checksum = 0;
-			ip->hdr_checksum = rte_ipv4_cksum(ip);
-		}
-		if (ck != NULL) {
-			*ck = 0;
-			*ck = (m->ol_flags & RTE_MBUF_F_TX_IPV4) ?
-				rte_ipv4_udptcp_cksum(l3, frame + off) :
-				rte_ipv6_udptcp_cksum(l3, frame + off);
-		}
-		return true;
-	}
-
-  That leaves rte_net_ip_udptcp_cksum_mbuf() with tap as its only
-  user, which weakens the case for a new lib/net API. If it stays,
-  it goes in its own patch with the test_cksum changes, and the tap
-  conversion in another.
