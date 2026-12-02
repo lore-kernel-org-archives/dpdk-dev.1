@@ -2,73 +2,73 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0041606A69C
-	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 18:08:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DC36606A682
+	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 18:09:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=jJqfyO0G
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=BKtYFORU
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 4D2CF40685;
-	Wed,  2 Dec 2026 19:08:30 +0100 (CET)
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com
- [209.85.215.172])
- by mails.dpdk.org (Postfix) with ESMTPS id 5CEE14065A
- for <dev@dpdk.org>; Wed,  2 Dec 2026 19:08:27 +0100 (CET)
-Received: by mail-pg1-f172.google.com with SMTP id
- 41be03b00d2f7-cd60c5da24cso7975926a12.0
- for <dev@dpdk.org>; Wed, 02 Dec 2026 10:08:27 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 8E21340691;
+	Wed,  2 Dec 2026 19:08:31 +0100 (CET)
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com
+ [209.85.215.175])
+ by mails.dpdk.org (Postfix) with ESMTPS id 3E7DD402E7
+ for <dev@dpdk.org>; Wed,  2 Dec 2026 19:08:28 +0100 (CET)
+Received: by mail-pg1-f175.google.com with SMTP id
+ 41be03b00d2f7-cde7e8abf9cso5471037a12.0
+ for <dev@dpdk.org>; Wed, 02 Dec 2026 10:08:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796234906;
- x=1796839706; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796234907;
+ x=1796839707; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=V5HHWMVdHAcICQmRsROpH4FenMv0yY1vrDUBK1f1+Kc=;
- b=jJqfyO0G5QDeb0gd7WtkrQR46wR2YMMWNMIE37nlkgi5xs82Werv/N3kLB+Jy+9GDN
- 74VVFfLGF2S5yuA771tVw+gYBqoS2HePslR838h+apLyt4Dk6+o2pY/7cfT8YpQ4oUIy
- 4el4v0ahcT16o95wE52alOngmscn9dx75s/eqDROOLV2FSIAcIAxsZfs4WN0oqCJITer
- rNE9f8NC22fSG6dSNk08g9AZFipVX+S5fZWDqPzalx+LPSovt1f9JAut90QIpz7uMB8/
- 3m/tJra6r1hn0qO6xCBhbk80jf1IGVdgBby1XeijoMJbtoyjARFY5kTzx9P5b7PjEKsJ
- FKxg==
+ bh=LzaR5Up1f3ceCGihO6nNa77ymtVIJAjhBXlzRFkrnt0=;
+ b=BKtYFORU0SbtBCeKd5hCgkhbzIp6WftEMERcCqaIiekoL9agwAulWSqufjc2/dg0Hh
+ h2MezHn9K3ujdoQQxvVZbORn8ANU+q/pw3Nsx6dMrv/73xwSrcWZpvfUQRwymulOh68h
+ 9IlDZQO5KomY0U6SWQwi4KlrWLegQxiPfOPWUv2lsLNN+Cf03RV/xdEHbwesvekBbiKD
+ tza6GrZ3Eot1MIbkjiTCVGTKf6cNE8jc/nCMqj0dZFh4NXhLm8EO0h5brylTyNYdHZL8
+ 7o0P0y8LCLvkrJjkpaD+IOskJvQ50BgmbpFJa4xmOVRBJv+39p2YlX1buCAlxF3f+gbP
+ 5Jcg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796234906; x=1796839706;
+ d=1e100.net; s=20260707; t=1796234907; x=1796839707;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=V5HHWMVdHAcICQmRsROpH4FenMv0yY1vrDUBK1f1+Kc=;
- b=mWUgHCB6hhn4tiDUWfVPZKqVPgkB0YnnhPL95gnKLvnbtiiQAscsr7b/Zde4E0OfLD
- X4Zne1X4S7v8TWwo7Tu8sdn6iqovw/OWbxycjRRpck1P94SA0GzBWZ6BUJTCGiFUUDFS
- eJ+tDvw2n2eYL+3NeoQWyn9wkm0sas/swC3ByCwBshkRCegDrg4mdcP8/5JUZu+RCK+K
- CsJ6viqjRfGPXDWtFsKYlWValnK21zAEeijVjsHhADWM9pQulwvXHdUyp5AevILo8ip+
- l3iW3LxDHhK1/5FvjtwwKbbmHA18es635zynFQ6RguN40HYZ1vXJzYrUbq5vo+9Af7Am
- g+2w==
-X-Gm-Message-State: APuU4Z8BIsGP0/BvJ+xnp3i7A1RNbAXNS6u7yCHYQxhkMqHQYQ3yFauu
- 832zIIuyHwJEDHG4th/3mN2mHBBllA588p6W/MALjuRuRLmCo8wfWJgxymqW3Kggu1R53P2PXvl
- 9gjggCGw=
-X-Gm-Gg: AZFdTZfyotyikCQhbUkxSwv4dA3XU1oyc3QG+daASXS+aEMfvb4r0eezZfDUwV0fD3C
- eTeXSKHD8BK3kT/l23xb426Wzhp+FDaiaeY9BxwJuatdwks5bCbW80hFHN4dd+FSwZsIQMELY0b
- 6qvIoQBwBZzf1YsazksM4fuRhfQRMNrUVT/q1470DCL8fsjb2iQFsASp+xGmUl1ee0hdTVmzClN
- mqtbSk4u4C2DqQkweLrIjhRLSD2VzTKX3x8TqWg54bXWSB/XbkYMJhGKglxwVomPwovr4hs6RyV
- AoHkSyP17zCW/toBy7Rikzh89lbcEW3ott9zV/ttzA+L7U2hvjAFuQjrz1rxCuZaMf1VOzb91RD
- c4kXbawxKvWkUJ7WqyKwHuI2R07dIdYaiqWbTGNyjef9bsvLbzfxzNhfIRNbsgOVT/KQ5/5qKgI
- qBUhyvWdpTNJEC1rX8WRQ/mW6a+kxd6YTEmA8rEg4kBj4dt72sESpW53BdI7PETjo5y2oxN593O
- 5toXPvTwG0cQUtlOkgxvmb5Xe/YrQeRrMNz6mnKocbsG/YjpmwaoAPoOLzHKzpbetLUA+LqrQbr
- NUS4rTdMYxQC4a+ev5ucGLparponFS6CZJSsK1qsdZNKjuugGlpDCA5OmSmmrpK1zJ00
-X-Received: by 2002:a17:90b:4d10:b0:3ac:9669:846b with SMTP id
- 98e67ed59e1d1-3b41c852826mr41209723a91.9.1796234905732; 
- Wed, 02 Dec 2026 10:08:25 -0800 (PST)
+ bh=LzaR5Up1f3ceCGihO6nNa77ymtVIJAjhBXlzRFkrnt0=;
+ b=tNCbSxiK2uLIXaWEqDWxEZLTydMNwjsAjnu9YTn/qQt4D6bkVdCjPZ0gJ2E96xNCYn
+ sU3Y4PyDwVJhv6A+HAsPuMxBVQ5UcJr3EnimCQotv1uDyMy4PaZIYC3cd6CVWXnw5bMe
+ j3JLIwiQI5zNkYb5BQMTdrw7gQpurfEo6o7qzRhb5TxV6lBIbqeEI+a+uecj3OVJUggq
+ EkgvyQKoR46tJYFyUVdxqpYl2CVOM3U6x16wfVZfOvElTkHs4svRocGqlF/dZ/WLVEjq
+ DWY9mkgUBQymkC/PAQtG9f+PdxibCPQr6h8KyB+YPgo16XPW9x3kksI/c+UcMaqoPgXd
+ GQOg==
+X-Gm-Message-State: APuU4Z/qlmTknfcVcJOE83QrcxqqBgBmL4Q+LVkl8QGK8PRupNCWNOLF
+ x2JPgWWHxJLHNwaYvL14lsXSRSz1t6/UEzUZt8RyT2mTVY7AVSTxmA2r5eWHYF8KrtBVNjAF/y6
+ wYZb/C4c=
+X-Gm-Gg: AZFdTZcRf4vQqDPqrhrm3rIRgLCazV2gZR0nr6qxjPDGRkrgkQTpJbZegTrhHuQsOBr
+ EVoLJvl1R+cMbiRGvjd/fBrvOHLKSpQ7Z6BR6a0zx6f84RyggOcK3sThQHkOzF+E+WLfU7Hkk4o
+ xqJinmHe4LqcdzikUEy6SD0Nr5eT1XTibZl7aflgF9Rg/OxBag/O5wOMmAmpnMDF7MUET224LZD
+ h4xG/QusqTB/2r3+iU1KJXiaM6ZQDFehZN6xLhp37cXlIg5Nv5nuuApBjIPpZ36UDLt1gglAcF7
+ /SmkEhFwBIK4jNLDmwTuGcsS61kGqFqqD57K8azlrAojnyvoobVAFkn5WIFJhQY3yOjKK5uErXF
+ wacA1z+fqq634fY+57K1Nlxc9R3Wm3nWF6tITR6KfzMkSGZpCOsiqw8OuZUcE4FM00XvzsFzNP1
+ n3haEQUVyB++jEZ5PcHBWEDB6KlqDgIKsUXSn2lY9KkXssM9DeJ7gpcxEE8Pb6LJBu+IT2vnJ63
+ DxhhDBDU85OMwE2VvmPLl0m74HdNOcrYll+rgvdwedc6IZ65RvCLq0rYDtS4X8TSxQvF7ftOptR
+ d0z/Ft8Qqzjvbm6/Dss9cCLXsckXRCnYtpitJigg2LKC1gL+UE6xHfIMGN15HV8BVZ4c
+X-Received: by 2002:a17:90b:2f8f:b0:3b3:b915:2c03 with SMTP id
+ 98e67ed59e1d1-3b41c92ce36mr42131549a91.31.1796234906659; 
+ Wed, 02 Dec 2026 10:08:26 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
  98e67ed59e1d1-3b5c7d65000sm214204a91.11.2026.12.02.10.08.25
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 10:08:25 -0800 (PST)
+ Wed, 02 Dec 2026 10:08:26 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>, stable@dpdk.org,
- Reshma Pattan <reshma.pattan@intel.com>,
- Konstantin Ananyev <konstantin.ananyev@huawei.com>
-Subject: [PATCH v4 4/8] pdump: release BPF filter on error
-Date: Wed,  2 Dec 2026 10:07:37 -0800
-Message-ID: <20261202180820.4107462-5-stephen@networkplumber.org>
+ Anatoly Burakov <anatoly.burakov@intel.com>,
+ Jianfeng Tan <jianfeng.tan@intel.com>
+Subject: [PATCH v4 5/8] eal: fix IPC request when no handler is registered
+Date: Wed,  2 Dec 2026 10:07:38 -0800
+Message-ID: <20261202180820.4107462-6-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261202180820.4107462-1-stephen@networkplumber.org>
 References: <20261028141750.310963-1-stephen@networkplumber.org>
@@ -92,111 +92,164 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The BPF filter loaded for a request was leaked if the request
-failed. A successful enable keeps it, the callbacks reference it.
+A process only answers an IPC request if it registered an action for
+that name. When no action is found the request is dropped silently
+unless EAL init is still in progress, so the requester waits for the
+full timeout and then sees ETIMEDOUT.
 
-Fixes: 278f945402c5 ("pdump: add new library for packet capture")
+This is what happens when a primary broadcasts a pdump request and any
+secondary did not call rte_pdump_init() then the primary would
+wait for timeout on response. The secondary should just respond
+with MP_IGN.
+
+When secondary sends a request to primary that has not registered
+an action, then the primary needs to respond to secondary with
+new reply MP_ERR indicating that this action is not supported.
+
+A secondary request to a primary that is still initializing now
+fails with ENOTSUP. Before it got MP_IGN and the request returned
+success with no replies. Waiting is not an option since there is no
+way to know whether the primary will ever register that action.
+
+The async path counts an MP_ERR as processed so the callback still
+runs. No in tree user can reach that case today, since the only
+async requests go from secondary to primary, but rte_mp_request_async
+is public and dropping the reply would leave its callback pending.
+
+Fixes: 579a4ccc345c ("eal: ignore IPC messages until init is complete")
 Cc: stable@dpdk.org
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- lib/pdump/rte_pdump.c | 28 +++++++++++++++++++---------
- 1 file changed, 19 insertions(+), 9 deletions(-)
+ lib/eal/common/eal_common_proc.c | 55 ++++++++++++++++++++------------
+ 1 file changed, 35 insertions(+), 20 deletions(-)
 
-diff --git a/lib/pdump/rte_pdump.c b/lib/pdump/rte_pdump.c
-index eb4bd11acc..6b1de5c3ad 100644
---- a/lib/pdump/rte_pdump.c
-+++ b/lib/pdump/rte_pdump.c
-@@ -486,7 +486,8 @@ set_pdump_rxtx_cbs(const struct pdump_request *p)
- 		PDUMP_LOG_LINE(ERR,
- 			  "failed to get port id for device id=%s",
- 			  p->device);
--		return -EINVAL;
-+		ret = -EINVAL;
-+		goto free_filter;
- 	}
+diff --git a/lib/eal/common/eal_common_proc.c b/lib/eal/common/eal_common_proc.c
+index b70e9189a4..65dceed1b6 100644
+--- a/lib/eal/common/eal_common_proc.c
++++ b/lib/eal/common/eal_common_proc.c
+@@ -32,7 +32,6 @@
+ #include "eal_memcfg.h"
+ #include "eal_private.h"
+ #include "eal_filesystem.h"
+-#include "eal_internal_cfg.h"
  
- 	ret = rte_eth_dev_info_get(port, &dev_info);
-@@ -494,7 +495,7 @@ set_pdump_rxtx_cbs(const struct pdump_request *p)
- 		PDUMP_LOG_LINE(ERR,
- 			"Error during getting device (port %u) info: %s",
- 			port, strerror(-ret));
--		return ret;
-+		goto free_filter;
- 	}
+ static RTE_ATOMIC(int) mp_fd = -1;
+ static rte_thread_t mp_handle_tid;
+@@ -58,6 +57,7 @@ enum mp_type {
+ 	MP_REQ, /* Request for information, Will block for a reply */
+ 	MP_REP, /* Response to previously-received request */
+ 	MP_IGN, /* Response telling requester to ignore this response */
++	MP_ERR, /* Response telling requester that request not handled */
+ };
  
- 	if (queue == RTE_PDUMP_ALL_QUEUES) {
-@@ -503,25 +504,29 @@ set_pdump_rxtx_cbs(const struct pdump_request *p)
- 		if (nb_rx_q == 0 && flags & RTE_PDUMP_FLAG_RX) {
- 			PDUMP_LOG_LINE(ERR,
- 				"number of rx queues cannot be 0");
--			return -EINVAL;
-+			ret = -EINVAL;
-+			goto free_filter;
- 		}
- 		if (nb_tx_q == 0 && flags & RTE_PDUMP_FLAG_TX) {
- 			PDUMP_LOG_LINE(ERR,
- 				"number of tx queues cannot be 0");
--			return -EINVAL;
-+			ret = -EINVAL;
-+			goto free_filter;
- 		}
- 		if ((nb_tx_q == 0 || nb_rx_q == 0) &&
- 			flags == RTE_PDUMP_FLAG_RXTX) {
- 			PDUMP_LOG_LINE(ERR,
- 				"both tx&rx queues must be non zero");
--			return -EINVAL;
-+			ret = -EINVAL;
-+			goto free_filter;
- 		}
- 	} else {
- 		if (((flags & RTE_PDUMP_FLAG_RX) && queue >= dev_info.nb_rx_queues) ||
- 		    ((flags & RTE_PDUMP_FLAG_TX) && queue >= dev_info.nb_tx_queues)) {
- 			PDUMP_LOG_LINE(ERR,
- 				"invalid queue %u for port %u", queue, port);
--			return -EINVAL;
-+			ret = -EINVAL;
-+			goto free_filter;
- 		}
- 		nb_rx_q = nb_tx_q = queue + 1;
- 	}
-@@ -531,13 +536,13 @@ set_pdump_rxtx_cbs(const struct pdump_request *p)
- 	if (flags & RTE_PDUMP_FLAG_RX) {
- 		ret = pdump_check_queues(port, queue, nb_rx_q, true, operation);
- 		if (ret < 0)
--			return ret;
-+			goto free_filter;
- 		nb_queues += ret;
- 	}
- 	if (flags & RTE_PDUMP_FLAG_TX) {
- 		ret = pdump_check_queues(port, queue, nb_tx_q, false, operation);
- 		if (ret < 0)
--			return ret;
-+			goto free_filter;
- 		nb_queues += ret;
- 	}
+ /* Message sent from primary EAL to secondary EAL */
+@@ -357,25 +357,27 @@ cleanup_msg_fds(const struct rte_mp_msg *msg)
+ static void
+ process_msg(struct mp_msg_internal *m, struct sockaddr_un *s)
+ {
+-	struct pending_request *pending_req;
+ 	struct action_entry *entry;
+ 	struct rte_mp_msg *msg = &m->msg;
+ 	rte_mp_t action = NULL;
+-	const struct internal_config *internal_conf =
+-		eal_get_internal_configuration();
  
-@@ -549,7 +554,8 @@ set_pdump_rxtx_cbs(const struct pdump_request *p)
- 	if (nb_queues == 0 && operation == ENABLE) {
- 		PDUMP_LOG_LINE(ERR, "no queue available to capture on port=%u",
- 			port);
--		return -EINVAL;
-+		ret = -EINVAL;
-+		goto free_filter;
- 	}
+ 	EAL_LOG(DEBUG, "msg: %s", msg->name);
  
- 	/* register RX callback */
-@@ -589,6 +595,10 @@ set_pdump_rxtx_cbs(const struct pdump_request *p)
- 						    DISABLE, p->snaplen);
- 	}
+-	if (m->type == MP_REP || m->type == MP_IGN) {
++	if (m->type == MP_REP || m->type == MP_IGN || m->type == MP_ERR) {
++		struct pending_request *pending_req;
+ 		struct pending_request *req = NULL;
  
-+free_filter:
-+	if (filter != NULL)
-+		rte_bpf_destroy(filter);
+ 		pthread_mutex_lock(&pending_requests.lock);
+ 		pending_req = find_request_by_name(s->sun_path, msg->name);
+ 		if (pending_req) {
+ 			memcpy(pending_req->reply, msg, sizeof(*msg));
+-			/* -1 indicates that we've been asked to ignore */
+-			pending_req->reply_received =
+-				m->type == MP_REP ? 1 : -1;
 +
- 	return ret;
- }
++			if (m->type == MP_REP)
++				pending_req->reply_received = 1;
++			else if (m->type == MP_IGN)
++				pending_req->reply_received = -1;
++			else /* MP_ERR */
++				pending_req->reply_received = -2;
  
+ 			if (pending_req->type == REQUEST_TYPE_SYNC)
+ 				pthread_cond_signal(&pending_req->sync.cond);
+@@ -398,18 +400,20 @@ process_msg(struct mp_msg_internal *m, struct sockaddr_un *s)
+ 		action = entry->action;
+ 	pthread_mutex_unlock(&mp_mutex_action);
+ 
+-	if (!action) {
+-		if (m->type == MP_REQ && !internal_conf->init_complete) {
+-			/* if this is a request, and init is not yet complete,
+-			 * and callback wasn't registered, we should tell the
+-			 * requester to ignore our existence because we're not
+-			 * yet ready to process this request.
++	if (action == NULL) {
++		if (m->type == MP_REQ) {
++			/*
++			 * No handler is registered, either because init is not
++			 * complete or because this process does not use the
++			 * feature. A secondary only gets broadcasts from the
++			 * primary and can ignore them. A primary must tell the
++			 * requester it is unsupported.
+ 			 */
+-			struct rte_mp_msg dummy;
++			struct rte_mp_msg dummy = { 0 };
+ 
+-			memset(&dummy, 0, sizeof(dummy));
+ 			strlcpy(dummy.name, msg->name, sizeof(dummy.name));
+-			mp_send(&dummy, s->sun_path, MP_IGN);
++			mp_send(&dummy, s->sun_path,
++				rte_eal_process_type() == RTE_PROC_PRIMARY ? MP_ERR : MP_IGN);
+ 		} else {
+ 			EAL_LOG(ERR, "Cannot find action: %s",
+ 				msg->name);
+@@ -501,6 +505,13 @@ process_async_request(struct pending_request *sr, const struct timespec *now)
+ 	} else if (sr->reply_received == -1) {
+ 		/* we were asked to ignore this process */
+ 		reply->nb_sent--;
++	} else if (sr->reply_received == -2) {
++		/*
++		 * peer has no handler for this request. Count it as
++		 * processed so the callback still runs, but not as
++		 * received since there is no reply to pass up.
++		 */
++		param->n_responses_processed++;
+ 	} else if (timeout) {
+ 		/* count it as processed response, but don't increment
+ 		 * nb_received.
+@@ -1019,19 +1030,23 @@ mp_request_sync(const char *dst, struct rte_mp_msg *req,
+ 
+ 	TAILQ_REMOVE(&pending_requests.requests, &pending_req, next);
+ 
+-	if (pending_req.reply_received == 0) {
++	switch (pending_req.reply_received) {
++	case 0:
+ 		EAL_LOG(ERR, "Fail to recv reply for request %s:%s",
+ 			dst, req->name);
+ 		rte_errno = ETIMEDOUT;
+ 		return -1;
+-	}
+-	if (pending_req.reply_received == -1) {
++	case -1:
+ 		EAL_LOG(DEBUG, "Asked to ignore response");
+ 		/* not receiving this message is not an error, so decrement
+ 		 * number of sent messages
+ 		 */
+ 		reply->nb_sent--;
+ 		return 0;
++	case -2:
++		EAL_LOG(DEBUG, "Request not supported");
++		rte_errno = ENOTSUP;
++		return -1;
+ 	}
+ 
+ 	tmp = realloc(reply->msgs, sizeof(msg) * (reply->nb_received + 1));
 -- 
 2.53.0
 
