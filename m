@@ -2,168 +2,116 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3DAB606A32D
-	for <dpdk-dev@archiver.kernel.org>; Fri,  4 Dec 2026 14:47:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34B49606A32C
+	for <dpdk-dev@archiver.kernel.org>; Fri,  4 Dec 2026 14:47:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.net header.i=georgmueller@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=fE+8TdaC
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=MBVImzEq
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 57A80402E1;
-	Fri,  4 Dec 2026 15:47:48 +0100 (CET)
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.19])
- by mails.dpdk.org (Postfix) with ESMTPS id EBF284027A
- for <dev@dpdk.org>; Tue,  1 Dec 2026 13:16:54 +0100 (CET)
-DKIM2-Signature: i=1; m=1; t=1796127413; mf=PGdlb3JnbXVlbGxlckBnbXgubmV0Pg==;
- rt=PGRldkBkcGRrLm9yZz4=; d=gmx.net;
- s=s31663417:rsa-sha256:kFcZ4utJBG4NAwGUdcQ9GMqjvq4E
- 5JznCf8+7BmGGe5e00n5tRqfZ9Hxb8//+Zem5PGAXfrL7tb4xXnpYk0cYEeCzRVhOoSuKNTKN0l
- S+i4IOVXgZljjXU8H5d+XOvKyFjsfpTbefygDTBMcJm2KTRIsQ/7ru6EoKE0kxbHHP5BbDnAAGd
- h6xHRdrGh/0RhN7/g2TNjDYEsyigMXPsPUrckztCI8UlYnuTRox/4ZIAsnG1nC1Qq14JEDji5oz
- Bf3R8JSwxTE/OPTh13iurYT5BheIF5zkdQ2vJV8uip3X41y/bh0nWcDsy9bVEpkbipz9xb89ug0
- ZCPq+m/R5iQbIQ==;
-Message-Instance: m=1; h=sha256: Yfz3v9VDIajdRZA/6IYD9KPO2tI4dFadThLbsUR6dAI=:
- KgWnxUNiqSkBz8pqpfNtbcYsH5tpkjE1ah7jFeysQqQ=, sha512:
- JVoP9tD2XtB0nyY0N3yA0uO6VIOh+oWj5cxbvlchGmS/Fe/rRLU3nJeJWkZM3Et3r6H0S6Fh1ir3y+FY/I7+/A==:
- 7kTTWrBY9ACHY0+5aNNNNVt2P1EWtwo1MoUryFw097T+4Npr7xY3N+Y6GqYMy1Uerhkc5dSH9HjHfLA93zn4rg==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
- s=s31663417; t=1796127413; x=1796732213; i=georgmueller@gmx.net;
- bh=Z6u0v7QtlfJvKgGWzZHfNfZNCEJfpiLrx4kbwMaoRMs=;
- h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
- References:MIME-Version:Content-Type:Content-Transfer-Encoding:cc:
- content-transfer-encoding:content-type:date:from:message-id:
- mime-version:reply-to:subject:to;
- b=fE+8TdaCZjAmCXnePgQ4Bb+VtwsdWMPfTPe8nk5j2cqcIgoOSLzkNb8MwLV/b/ly
- gEh8dxphhh9jjk80KCUJEZclIxhLiUgTGcdHxgWgQ8vJBoSb4s1qUtg8gBPbg8TOo
- TyHM1AXOb4knQWn3N5p0zmcYuTLP4zKKL6kMBXRAqKC40Z94lORaTqUu3lc3piY1b
- tyfI2+SxRsSvoRD9I+gR3J7i/8yQBNmU6qfAI/kf9RsAPE/R39Ow1v91o7zYq/COb
- 1XrBVz0kuUCTrus6i1nhNuz70cVXyrP0dBuHZEwsuh0nIFRDs9rJC9S2PgSpjJPvv
- WGcwuO/pRwNx5ONZxg==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1MvK4Z-1yPN120wr3-015kJg; Tue, 01
- Dec 2026 13:16:53 +0100
-From: =?UTF-8?q?Georg=20M=C3=BCller?= <georgmueller@gmx.net>
-To: Thomas Monjalon <thomas@monjalon.net>,
- Vladimir Medvedkin <vladimir.medvedkin@intel.com>,
- Jingjing Wu <jingjing.wu@intel.com>
-Cc: dev@dpdk.org, =?UTF-8?q?Georg=20M=C3=BCller?= <georgmueller@gmx.net>,
- stable@dpdk.org, Bruce Richardson <bruce.richardson@intel.com>
-Subject: [PATCH v2] net/iavf: fix max Rx frame size to respect PF limit
-Date: Tue,  1 Dec 2026 13:16:31 +0100
-Message-ID: <20261201121632.319219-1-georgmueller@gmx.net>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261126170503.1365081-1-georgmueller@gmx.net>
-References: <20261126170503.1365081-1-georgmueller@gmx.net>
+	by mails.dpdk.org (Postfix) with ESMTP id 157FC40A6D;
+	Fri,  4 Dec 2026 15:47:49 +0100 (CET)
+Received: from CH5PR02CU005.outbound.protection.outlook.com
+ (mail-northcentralusazon11012007.outbound.protection.outlook.com
+ [40.107.200.7]) by mails.dpdk.org (Postfix) with ESMTPS id 881FD402D5
+ for <dev@dpdk.org>; Wed,  2 Dec 2026 14:59:17 +0100 (CET)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=neJjR2CbBROZ4/q3+IcaeUL5GnwNxTG7O0fembAYxGlhTeUCJ8NgBRAfOGTp57IwgyVkgub0HAJH25miGuDCzXaymIMQdjzH5LIAy8NpAK++2AzPv0vwH07IBtj8tr0dB2A4m28I/qTLWpmj4mHx4VhXxpk6cksz9tA8EAsLCwDoaSZITEmjSguNROnGxNkdityR1UkZ/PgXu3qqDmnLHIzII/uZxB1hFBCZnvTxWpXr6SIDyJNGHYXULobvaHHF4h3rhx9Wnls7NMemEas1L42vUbfnjnFOCWtK/+7v4UmIwUW39cuJLi4cJFik6NFG5Dx+FklSRKCGDlHhG8R5dA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=y48LRJCk6bnWuUozr2sipizHoX+e8QiBg9gowy5iDb4=;
+ b=XmGMb70/smuIBNjoz3Mfj29fxfenUoTOndf3kVqEok1fdk40Hn61MfBH52m7Ge16dicu+GvMa3Fs8NvXkWyyvLYMzdTBEepb5DVZaF4oKwwVy/PRcBx4FZjoZKL1IUMfUfcprpzRDdN1aGQBuonEA3/T88RX3Y7V2YcCUXoA8Rt7rYsQQ4PYV8haHpFbB7OnXnYzhUrrez1KbMZ8rJXaNXt2vHCgRUCrU1o83eqMHddU5t1wPOnzwpKarVntN9nxgiFbJRH1tLrBoruVsFTqAJQUIeUbyNJlEeQdoaTRSjdo57qerDnDnRVV7ZLWpTpc483Uyag6ZlK0vj+GGA6FZg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=y48LRJCk6bnWuUozr2sipizHoX+e8QiBg9gowy5iDb4=;
+ b=MBVImzEqzTAag1rmhTeFBjLiO6Lego5AWQKWHPn1gIg8QhlEfDbd9vxBDQ+k6kNg5Vc7rT1hiom3w8NIjOcJ/gnxYEFGXtTelv4F04SFbqz48fkRuYNL57hpHKNo7Qz5fp3Q9hvwNM6J2ocOorn49WCmwTDseBc4ZfDsY1CNgPk=
+Received: from MW4PR12MB7213.namprd12.prod.outlook.com (2603:10b6:303:22a::18)
+ by CY5PR12MB6273.namprd12.prod.outlook.com (2603:10b6:930:22::16)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 13:59:12 +0000
+Received: from MW4PR12MB7213.namprd12.prod.outlook.com
+ ([fe80::f8d3:54f6:4c9e:c50a]) by MW4PR12MB7213.namprd12.prod.outlook.com
+ ([fe80::f8d3:54f6:4c9e:c50a%4]) with mapi id 15.21.0662.012; Wed, 2 Dec 2026
+ 13:59:11 +0000
+From: "P, Johnathen" <Johnathen.P@amd.com>
+To: "dev@dpdk.org" <dev@dpdk.org>
+Subject: [PERF] crypto/aesni_mb: throughput regression with IPsec-MB 3.0
+Thread-Topic: [PERF] crypto/aesni_mb: throughput regression with IPsec-MB 3.0
+Thread-Index: Ad2CR2kmWqzE6jbRSva/mQbuO9IRAg==
+Date: Wed, 2 Dec 2026 13:59:11 +0000
+Message-ID: <MW4PR12MB721322EA2FF251D79342EF81F64C2@MW4PR12MB7213.namprd12.prod.outlook.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: yes
+X-MS-TNEF-Correlator: 
+msip_labels: MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Enabled=True;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-02T10:23:27.0000000Z;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Name=AMD General
+ v26; MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_ContentBits=3;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Method=Standard
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: MW4PR12MB7213:EE_|CY5PR12MB6273:EE_
+x-ms-office365-filtering-correlation-id: 94a8273b-407c-4b5a-576a-08df507c7142
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|23010399003|6049299003|366016|1800799024|376014|11063799006|18002099003|6133799003|3023799007|8096899003|4053099003|260925021911599003|56012099006|10067099003|260925022911599003|260925021311599003|261026121527099003|261102123227099003|261021121427099003|261028144727099003|261022105027099003|261022075727099003|261026140227099003|38070700021;
+x-microsoft-antispam-message-info: Rq1fRBRiC1BTU6Jb8ky7VDXXxLPDsTNX7AciwDGR9Z+l9ZVu6cK/oawqmNyjHL6YMUqDTYpMr+gG4gY5hfVPg3khIgiuc5uEgbah+RO1/1y3u4dZ9FE6nT876Rdm0VlFhGWnIMXDG/XZm+x8KQWRNiNxtq2H17/Q96lacvwT9KVFTAeYTOl5LwggCY25kziaSMYm7paVNSvPn3NqrJCxBko3+MAZ79ybirIIs5zgMRBX0VWzoQK40LICEVrBODiWEB0eTBLVyKL54M5n6nxbxvFEMp5izadhHFRyuF6176qevNeSWdyTlMF2Seeo+ewKfsGKFabZDJf5EiU2PX3XRGalD4sr+mu757UvlAsaikoKsXlR4I+6p3c3dPg3vudB2zGNM62tf1Clj0YE5kgzOgM4GwdJ0u+Cf4Ad7V/WoH8iZ0/1YvYYQZBe6PXVT6OscOP+wdNqoeOhtcUEbw54idchktz+mBKaBjkqIQ7kxRYZUfqnvabu3r5HlzjTeuL+IFnPslJBdyE3+TCzAy/5Oyr70m3aZY1yb8P7mI3W5nCn5++PZQdlbS+v/OYd3DaPYbVSANK8V5ol+mY3MYt7uZaCcva4kA8+WkV3jy886RaIgQvEuZSepGGi9ypXMfLNs6Uhqgz/StQRvvC7s+IbRDKa2rqfb/E+x5TPGAuohAI=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:MW4PR12MB7213.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(6049299003)(366016)(1800799024)(376014)(11063799006)(18002099003)(6133799003)(3023799007)(8096899003)(4053099003)(260925021911599003)(56012099006)(10067099003)(260925022911599003)(260925021311599003)(261026121527099003)(261102123227099003)(261021121427099003)(261028144727099003)(261022105027099003)(261022075727099003)(261026140227099003)(38070700021);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?ydPeJk9zS1O31vX3y85Pywogr7mEswup0x6VJElrPhrSaysobLzkmZoC5L6e?=
+ =?us-ascii?Q?R6aoRX4eBSEUbvIv6gWMD8xHBqxsHuGLOiGb7iU4qX/HWLvDtDyruKol/Uv/?=
+ =?us-ascii?Q?KCZPEI7VksDQpJ2d+qOfDV39p5+zdqBdvuepk0Nag3CJ+KDP9SObnmJJWcdg?=
+ =?us-ascii?Q?nFA4IZloVRVWfMHG7H1QBqenl4tC0OfPugDa/M14t6AdOzMhLGCEQ3m8y46+?=
+ =?us-ascii?Q?eFpzVOuhfWxH+jelgnL2JNrUqL6mLJs5zOaYpPI9s/jFoEZGIdv+zlW2tTEI?=
+ =?us-ascii?Q?88r5TduualdZC7mEyM7TssaLDzt/+baDSMW0ngxknuj1mIOY64UJKV0MfD3x?=
+ =?us-ascii?Q?TQY0gmn0fqJJFOzEcFqfgaATYUF1zEhjFDMgzHR9mOG05at6N5foOJEPwBwC?=
+ =?us-ascii?Q?BP88to7bIO/K6J/wxrTaOVTC2jTipzYL7RQJrcLvf2Ir6xSfKzqdU0+nQbSs?=
+ =?us-ascii?Q?2j1uXKHBpxJ2YZa3JhUZusnIx4iaJ++6zIKWF29qAETW7s6kjczBw/ce1oAM?=
+ =?us-ascii?Q?Zvt9KWeGGjU0ZeA0o/hY1RCWrtdiG6CNdWe0L4kJ6B4pcr1BEbDv8/loA4/9?=
+ =?us-ascii?Q?r1sRAaSuXA+XArabWjVDGtHgc/LOTnmSd5CgU1RYk2GdovVhwGpcHH5d1KMp?=
+ =?us-ascii?Q?+Fyy0DmXssxo19JNBBRLPzVGjp1sMEZ+rjQuMmC8oysgpv94YHk7bQ7EOydJ?=
+ =?us-ascii?Q?rlooQSm098x8d7JOh8Gn2Txyjy3atPyq1vy4AKxY7e1AX6/0ODv1OfA8ABHI?=
+ =?us-ascii?Q?NRt56Q+8OfVG4Veemv3C3onEhAKWmboFMlFOru6ggGr5xsa9vyI4GqodT916?=
+ =?us-ascii?Q?oSf1YLhneo7JK4WzKxFGBvwXeqi1MV6KzVkOOaLKNsL8xUmZCjWgyEKFObcu?=
+ =?us-ascii?Q?SbDfNK6AQe9Y4A0bZaY23ucaAFr3RfqlDg1W5k36ssy6kTy97CekubOkjCxD?=
+ =?us-ascii?Q?DzswC66AnraKYCIKN8Nj4uyx/D7f07YC7jWcbfUDacGKV9f3Lvr/E+Bn4Cm9?=
+ =?us-ascii?Q?7VPy8lZbAefMUq1jimCra4wKBafYVqStL3XaiJK+Gym35rC9Ry8UO2SSzI7l?=
+ =?us-ascii?Q?k6h288q+L+PUAIyZvhiTc5fpBTKlcLgjEo58UGHWV7PdA/qB5LFivt/qhnAI?=
+ =?us-ascii?Q?h51ftWMijUn+EgeYWredPTjCqTFO/pmH38ZrpLCDAFid72s1vOpVZtx+s9Y1?=
+ =?us-ascii?Q?k/Daqy7eoRrNmjEQzuu4e0w+VPwSxMgS6739L5VOU9W2KPTa0pki5qN/iENg?=
+ =?us-ascii?Q?VmAh44biidZGo64UZOveH/E6lZJT81lXxrLXuT/6IRXviqCTvWgeSxTwPw6n?=
+ =?us-ascii?Q?mhOm8gB98L4S3j/uWuqsbUXXzaUPxcoyuhAEZlpzcK06jaqgmzL1wTz2mNKJ?=
+ =?us-ascii?Q?pY7AMt/RNroA68YChtp3NDRPEOxrSnyco7prtxNolZYvsUB1+DTRS85wPQx1?=
+ =?us-ascii?Q?DMzhptJPZaCn18ELCkzSnAvWftd+fyS9xLSqjh153hXTxF+cyEty7yVx6Fy8?=
+ =?us-ascii?Q?pq+4BFC354lMHve3A9kFrZnFBSmnEi+bCrUwqNdgJfGfa2FVVSmZnybxsqZw?=
+ =?us-ascii?Q?2w1nG5w+08jbK1DPPzBkDeVupF7JuDkYiqqEKdVMMUhpghdLFX4rKH2oLa49?=
+ =?us-ascii?Q?xPaclAJgoMOQJH7rJ6n1FVdB75RxLsZ0AcQ4D56RlCbc5d8NnU5quRG4p2LZ?=
+ =?us-ascii?Q?WlKiDrbzLO0+/VAyqH/d83GnrbY=3D?=
+Content-Type: multipart/related;
+ boundary="_004_MW4PR12MB721322EA2FF251D79342EF81F64C2MW4PR12MB7213namp_";
+ type="multipart/alternative"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:eBEtLFGP9tXegcamyTpX9X+OT8l03D2OVwpUdUnVXXkxPlU5LK5
- DaiAGcIDCvag2VBZ3yjpm8c7/z9BdKMsoeT0a37tbKuz1tCDjacVMyFfzxd8nhVhE9VUtqO
- Ta3ECgS5/3iZnjvdE9f+2l4jjPuR07Kw8TGVIjAb9FSYCxkrVp0gbpxh5JmTCd7FrWeA5ya
- cM08OD1jWyaBGFiBcjLEQ==
-UI-OutboundReport: notjunk:1;M01:P0:RSTQzIXWiK8=;PfExumkre6tEYGd0eqGJWhhE0+N
- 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
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB7213.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 94a8273b-407c-4b5a-576a-08df507c7142
+X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Dec 2026 13:59:11.1002 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: U3kUtfm0ph/xvzWU2STh1WzHAoIil3uK2oLoD3cgJoNFsJG6P8ZEQTWC1dln+YoH
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6273
 X-Mailman-Approved-At: Fri, 04 Dec 2026 15:47:46 +0100
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
@@ -174,115 +122,541 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.2 required=3.0 tests=BAYES_00,DC_PNG_UNO_LARGO,
+	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,
+	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Linux PFs report the max frame size of the VF in max_mtu of the VF
-resources, minus 4 bytes for a port VLAN, and reject
-VIRTCHNL_OP_CONFIG_VSI_QUEUES with a larger max_pkt_size. The driver
-always reported 9728 bytes as max Rx packet length instead. With a port
-VLAN on an ice PF and an MTU of 9702, starting the port failed with
-"Failed to execute command VIRTCHNL_OP_CONFIG_VSI_QUEUES".
+--_004_MW4PR12MB721322EA2FF251D79342EF81F64C2MW4PR12MB7213namp_
+Content-Type: multipart/alternative;
+	boundary="_000_MW4PR12MB721322EA2FF251D79342EF81F64C2MW4PR12MB7213namp_"
 
-Report the PF limit as max_rx_pktlen, so ethdev rejects a larger MTU
-at configuration time, and use it for the Rx queue check. Fall back to
-9728 if the PF reports 0 or a value out of range.
+--_000_MW4PR12MB721322EA2FF251D79342EF81F64C2MW4PR12MB7213namp_
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 
-Fixes: 69dd4c3d0898 ("net/avf: enable queue and device")
-Cc: stable@dpdk.org
+AMD General
 
-Suggested-by: Bruce Richardson <bruce.richardson@intel.com>
-Signed-off-by: Georg M=C3=BCller <georgmueller@gmx.net>
-=2D--
-v2:
-* report the PF limit as max_rx_pktlen, so that ethdev rejects a larger
-  MTU at configuration time, instead of silently clamping max_pkt_len
-  at port start (suggested by Bruce Richardson)
-* add .mailmap entry
-=20
-Tested with a VF in a port VLAN on an Intel E810-C (ice PF).
+Hello,
 
- .mailmap                             |  1 +
- drivers/net/intel/iavf/iavf_ethdev.c | 25 ++++++++++++++++++++++---
- 2 files changed, 23 insertions(+), 3 deletions(-)
+During performance validation of DPDK 26.11-RC3, we observed a reproducible=
+ throughput regression in the crypto_aesni_mb PMD when it is built against =
+Intel IPsec Multi-Buffer 3.0.
 
-diff --git a/.mailmap b/.mailmap
-index a0096fb97a..09015b13d3 100644
-=2D-- a/.mailmap
-+++ b/.mailmap
-@@ -546,6 +546,7 @@ Gena Tertychnyi <genter@microsoft.com>
- Geoff Thorpe <geoff.thorpe@nxp.com>
- Geoffrey Le Gourri=C3=A9rec <geoffrey.le_gourrierec@6wind.com>
- Geoffrey Lv <geoffrey.lv@gmail.com>
-+Georg M=C3=BCller <georgmueller@gmx.net>
- Georg Sauthoff <mail@gms.tf>
- George Prekas <prekageo@amazon.com>
- George Wilkie <george.wilkie@intl.att.com> <gwilkie@brocade.com>
-diff --git a/drivers/net/intel/iavf/iavf_ethdev.c b/drivers/net/intel/iavf=
-/iavf_ethdev.c
-index 10069feae2..84e9b0ae10 100644
-=2D-- a/drivers/net/intel/iavf/iavf_ethdev.c
-+++ b/drivers/net/intel/iavf/iavf_ethdev.c
-@@ -779,10 +779,29 @@ iavf_dev_configure(struct rte_eth_dev *dev)
- 	return 0;
- }
-=20
-+/*
-+ * The PF reports the max frame size of the VF in max_mtu,
-+ * reduced by the VLAN tag if a port VLAN is set.
-+ * A value of 0 or out of range means the PF does not report a limit.
-+ */
-+static uint32_t
-+iavf_get_max_frame_size(struct iavf_info *vf)
-+{
-+	uint32_t max_frame_size =3D vf->vf_res->max_mtu;
-+
-+	if (max_frame_size < RTE_ETHER_MIN_MTU + IAVF_ETH_OVERHEAD ||
-+	    max_frame_size > IAVF_FRAME_SIZE_MAX)
-+		return IAVF_FRAME_SIZE_MAX;
-+
-+	return max_frame_size;
-+}
-+
- static int
- iavf_init_rxq(struct rte_eth_dev *dev, struct ci_rx_queue *rxq)
- {
- 	struct iavf_hw *hw =3D IAVF_DEV_PRIVATE_TO_HW(dev->data->dev_private);
-+	struct iavf_info *vf =3D IAVF_DEV_PRIVATE_TO_VF(dev->data->dev_private);
-+	uint32_t max_frame_size =3D iavf_get_max_frame_size(vf);
- 	struct rte_eth_dev_data *dev_data =3D dev->data;
- 	uint16_t buf_size, max_pkt_len;
- 	uint32_t frame_size =3D dev->data->mtu + IAVF_ETH_OVERHEAD;
-@@ -797,11 +816,11 @@ iavf_init_rxq(struct rte_eth_dev *dev, struct ci_rx_=
-queue *rxq)
-=20
- 	/* Check if maximum packet length is set correctly.  */
- 	if (max_pkt_len <=3D RTE_ETHER_MIN_LEN ||
--	    max_pkt_len > IAVF_FRAME_SIZE_MAX) {
-+	    max_pkt_len > max_frame_size) {
- 		PMD_DRV_LOG(ERR, "maximum packet length must be "
- 			    "larger than %u and smaller than %u",
- 			    (uint32_t)IAVF_ETH_MAX_LEN,
--			    (uint32_t)IAVF_FRAME_SIZE_MAX);
-+			    max_frame_size);
- 		return -EINVAL;
- 	}
-=20
-@@ -1193,7 +1212,7 @@ iavf_dev_info_get(struct rte_eth_dev *dev, struct rt=
-e_eth_dev_info *dev_info)
- 	dev_info->max_rx_queues =3D max_queue_pairs;
- 	dev_info->max_tx_queues =3D max_queue_pairs;
- 	dev_info->min_rx_bufsize =3D IAVF_BUF_SIZE_MIN;
--	dev_info->max_rx_pktlen =3D IAVF_FRAME_SIZE_MAX;
-+	dev_info->max_rx_pktlen =3D iavf_get_max_frame_size(vf);
- 	dev_info->max_mtu =3D dev_info->max_rx_pktlen - IAVF_ETH_OVERHEAD;
- 	dev_info->min_mtu =3D RTE_ETHER_MIN_MTU;
- 	dev_info->hash_key_size =3D vf->vf_res->rss_key_size;
-=2D-=20
-2.56.1
+The issue was reproduced on both AMD EPYC and Intel Xeon platforms. This in=
+dicates that the behaviour is not specific to one CPU vendor or platform.
 
+Summary
+
+
+  *   DPDK 26.11 with IPsec-MB 2.0/2.0.1 performs close to our established =
+baseline.
+  *   With the DPDK version and test configuration held constant, changing =
+to IPsec-MB 3.0 results in lower throughput.
+  *   The regression is most visible at small buffer sizes, especially 64 b=
+ytes.
+  *   The impact reduces as the buffer size increases.
+  *   The behaviour is reproducible across multiple runs and several AES-CB=
+C and AES-CTR workloads.
+  *   We did not observe failed enqueue or dequeue operations or functional=
+ failures.
+
+In the representative 64-byte cases examined, the throughput reduction was =
+approximately 4% to 7%, depending on the processor and workload. Some confi=
+gurations in the broader validation matrix showed larger deviations.
+
+Initial profiling indicates that most of the additional cost is in the DPDK=
+ PMD dequeue job-setup path, particularly around set_mb_job_params(). The I=
+Psec-MB crypto execution itself accounts for a smaller part of the measured=
+ increase.
+
+We have not yet determined whether the appropriate fix belongs in the DPDK =
+PMD implementation, the IPsec-MB 3.0 integration interface, compiler-sensit=
+ive code organization, or a combination of these.
+
+Interim recommendation
+
+Users who depend on crypto_aesni_mb performance, particularly for small-buf=
+fer AES workloads, may want to evaluate IPsec-MB 3.0 against their workload=
+s before upgrading. Where IPsec-MB 3.0 functionality is not required, retai=
+ning IPsec-MB 2.0/2.0.1 may be a temporary workaround.
+
+We can provide the exact reproduction commands, software revisions, compile=
+r configuration, and representative performance and profiling data to the r=
+elevant maintainers.
+
+A DPDK Bugzilla issue has been opened to track the investigation and suppor=
+ting results: Bug 2166<https://bugs.dpdk.org/show_bug.cgi?id=3D2166>.
+
+Has anyone else observed similar behavior with DPDK 26.11 and IPsec-MB 3.0?
+
+Thanks & Regards,
+Johnathen.P
+Project Manager
+Ph:+91 8056224784
+[AMD logo]
+Johnathen.P@amd.com<mailto:Johnathen.P@amd.com>
+
+
+
+--_000_MW4PR12MB721322EA2FF251D79342EF81F64C2MW4PR12MB7213namp_
+Content-Type: text/html; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-micr=
+osoft-com:office:office" xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" xmlns=3D"http:=
+//www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
+>
+<meta name=3D"Generator" content=3D"Microsoft Word 15 (filtered medium)">
+<!--[if !mso]><style>v\:* {behavior:url(#default#VML);}
+o\:* {behavior:url(#default#VML);}
+w\:* {behavior:url(#default#VML);}
+.shape {behavior:url(#default#VML);}
+</style><![endif]--><style><!--
+/* Font Definitions */
+@font-face
+	{font-family:Wingdings;
+	panose-1:5 0 0 0 0 0 0 0 0 0;}
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:Aptos;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0in;
+	font-size:12.0pt;
+	font-family:"Aptos",sans-serif;
+	mso-ligatures:standardcontextual;}
+a:link, span.MsoHyperlink
+	{mso-style-priority:99;
+	color:#467886;
+	text-decoration:underline;}
+span.EmailStyle17
+	{mso-style-type:personal-compose;
+	font-family:"Aptos",sans-serif;
+	color:windowtext;}
+.MsoChpDefault
+	{mso-style-type:export-only;}
+@page WordSection1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.0in 1.0in 1.0in;}
+div.WordSection1
+	{page:WordSection1;}
+/* List Definitions */
+@list l0
+	{mso-list-id:1465149916;
+	mso-list-template-ids:-448465274;}
+@list l0:level1
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	mso-ansi-font-size:10.0pt;
+	font-family:Symbol;}
+@list l0:level2
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:1.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	mso-ansi-font-size:10.0pt;
+	font-family:"Courier New";
+	mso-bidi-font-family:"Times New Roman";}
+@list l0:level3
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:1.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	mso-ansi-font-size:10.0pt;
+	font-family:Wingdings;}
+@list l0:level4
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:2.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	mso-ansi-font-size:10.0pt;
+	font-family:Wingdings;}
+@list l0:level5
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:2.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	mso-ansi-font-size:10.0pt;
+	font-family:Wingdings;}
+@list l0:level6
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:3.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	mso-ansi-font-size:10.0pt;
+	font-family:Wingdings;}
+@list l0:level7
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:3.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	mso-ansi-font-size:10.0pt;
+	font-family:Wingdings;}
+@list l0:level8
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:4.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	mso-ansi-font-size:10.0pt;
+	font-family:Wingdings;}
+@list l0:level9
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:4.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	mso-ansi-font-size:10.0pt;
+	font-family:Wingdings;}
+ol
+	{margin-bottom:0in;}
+ul
+	{margin-bottom:0in;}
+--></style><!--[if gte mso 9]><xml>
+<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+<o:shapelayout v:ext=3D"edit">
+<o:idmap v:ext=3D"edit" data=3D"1" />
+</o:shapelayout></xml><![endif]-->
+</head>
+<body lang=3D"EN-US" link=3D"#467886" vlink=3D"#96607D" style=3D"word-wrap:=
+break-word">
+<p style=3D"font-family:Calibri;font-size:10pt;color:#0000FF;margin:5pt;fon=
+t-style:normal;font-weight:normal;text-decoration:none;" align=3D"Left">
+AMD General<br>
+</p>
+<br>
+<div>
+<div class=3D"WordSection1">
+<p class=3D"MsoNormal"><span lang=3D"EN-IN">Hello,<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN">During performance validation o=
+f DPDK 26.11-RC3, we observed a reproducible throughput regression in the c=
+rypto_aesni_mb PMD when it is built against Intel IPsec Multi-Buffer 3.0.<o=
+:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN">The issue was reproduced on bot=
+h AMD EPYC and Intel Xeon platforms. This indicates that the behaviour is n=
+ot specific to one CPU vendor or platform.<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><b><span lang=3D"EN-IN"><o:p>&nbsp;</o:p></span></b>=
+</p>
+<p class=3D"MsoNormal"><b><span lang=3D"EN-IN">Summary<o:p></o:p></span></b=
+></p>
+<p class=3D"MsoNormal"><b><span lang=3D"EN-IN"><o:p>&nbsp;</o:p></span></b>=
+</p>
+<ul style=3D"margin-top:0in" type=3D"disc">
+<li class=3D"MsoNormal" style=3D"mso-list:l0 level1 lfo1"><span lang=3D"EN-=
+IN">DPDK 26.11 with IPsec-MB 2.0/2.0.1 performs close to our established ba=
+seline.<o:p></o:p></span></li><li class=3D"MsoNormal" style=3D"mso-list:l0 =
+level1 lfo1"><span lang=3D"EN-IN">With the DPDK version and test configurat=
+ion held constant, changing to IPsec-MB 3.0 results in lower throughput.<o:=
+p></o:p></span></li><li class=3D"MsoNormal" style=3D"mso-list:l0 level1 lfo=
+1"><span lang=3D"EN-IN">The regression is most visible at small buffer size=
+s, especially 64 bytes.&nbsp;<o:p></o:p></span></li><li class=3D"MsoNormal"=
+ style=3D"mso-list:l0 level1 lfo1"><span lang=3D"EN-IN">The impact reduces =
+as the buffer size increases.<o:p></o:p></span></li><li class=3D"MsoNormal"=
+ style=3D"mso-list:l0 level1 lfo1"><span lang=3D"EN-IN">The behaviour is re=
+producible across multiple runs and several AES-CBC and AES-CTR workloads.<=
+o:p></o:p></span></li><li class=3D"MsoNormal" style=3D"mso-list:l0 level1 l=
+fo1"><span lang=3D"EN-IN">We did not observe failed enqueue or dequeue oper=
+ations or functional failures.<o:p></o:p></span></li></ul>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN">In the representative 64-byte c=
+ases examined, the throughput reduction was approximately 4% to 7%, dependi=
+ng on the processor and workload. Some configurations in the broader valida=
+tion matrix showed larger deviations.<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN">Initial profiling indicates tha=
+t most of the additional cost is in the DPDK PMD dequeue job-setup path, pa=
+rticularly around set_mb_job_params(). The IPsec-MB crypto execution itself=
+ accounts for a smaller part of the
+ measured increase.<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-IN">We have not yet determined whet=
+her the appropriate fix belongs in the DPDK PMD implementation, the IPsec-M=
+B 3.0 integration interface, compiler-sensitive code organization, or a com=
+bination of these.<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><b>Interim recommendation<o:p></o:p></b></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal">Users who depend on crypto_aesni_mb performance, par=
+ticularly for small-buffer AES workloads, may want to evaluate IPsec-MB 3.0=
+ against their workloads before upgrading. Where IPsec-MB 3.0 functionality=
+ is not required, retaining IPsec-MB
+ 2.0/2.0.1 may be a temporary workaround.<o:p></o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal">We can provide the exact reproduction commands, soft=
+ware revisions, compiler configuration, and representative performance and =
+profiling data to the relevant maintainers.<o:p></o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal">A DPDK Bugzilla issue has been opened to track the i=
+nvestigation and supporting results:
+<a href=3D"https://bugs.dpdk.org/show_bug.cgi?id=3D2166" target=3D"_blank" =
+title=3D"https://bugs.dpdk.org/show_bug.cgi?id=3D2166">
+Bug 2166</a>.<span lang=3D"EN-IN"><o:p></o:p></span></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal">Has anyone else observed similar behavior with DPDK =
+26.11 and IPsec-MB 3.0?<o:p></o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal" style=3D"background:white"><b><span style=3D"font-fa=
+mily:&quot;Calibri&quot;,sans-serif;color:#242424">Thanks &amp; Regards,</s=
+pan></b><b><span style=3D"font-family:&quot;Calibri&quot;,sans-serif"><o:p>=
+</o:p></span></b></p>
+<p class=3D"MsoNormal" style=3D"background:white"><b><span style=3D"font-fa=
+mily:&quot;Calibri&quot;,sans-serif;color:black">Johnathen.P</span></b><spa=
+n style=3D"font-family:&quot;Calibri&quot;,sans-serif"><o:p></o:p></span></=
+p>
+<p class=3D"MsoNormal" style=3D"background:white"><b><span style=3D"font-fa=
+mily:&quot;Calibri&quot;,sans-serif;color:#242424">Project Manager</span></=
+b><span style=3D"font-family:&quot;Calibri&quot;,sans-serif"><o:p></o:p></s=
+pan></p>
+<p class=3D"MsoNormal" style=3D"background:white"><b><span style=3D"font-fa=
+mily:&quot;Calibri&quot;,sans-serif;color:#242424">Ph:+91 8056224784<o:p></=
+o:p></span></b></p>
+<p class=3D"MsoNormal" style=3D"background:white"><span style=3D"font-famil=
+y:&quot;Calibri&quot;,sans-serif;color:black"><img border=3D"0" width=3D"66=
+" height=3D"36" style=3D"width:.6833in;height:.375in" id=3D"Picture_x0020_1=
+" src=3D"cid:image001.png@01DD8275.BFDA6B50" alt=3D"AMD logo"></span><span =
+style=3D"font-family:&quot;Calibri&quot;,sans-serif"><o:p></o:p></span></p>
+<p class=3D"MsoNormal"><b><span style=3D"font-family:&quot;Calibri&quot;,sa=
+ns-serif;color:#242424"><a href=3D"mailto:Johnathen.P@amd.com"><span style=
+=3D"color:#467886">Johnathen.P@amd.com</span></a></span></b><o:p></o:p></p>
+<p class=3D"MsoNormal" style=3D"background:white"><span style=3D"font-famil=
+y:&quot;Calibri&quot;,sans-serif"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+</div>
+</div>
+</body>
+</html>
+
+--_000_MW4PR12MB721322EA2FF251D79342EF81F64C2MW4PR12MB7213namp_--
+
+--_004_MW4PR12MB721322EA2FF251D79342EF81F64C2MW4PR12MB7213namp_
+Content-Type: image/png; name="image001.png"
+Content-Description: image001.png
+Content-Disposition: inline; filename="image001.png"; size=11284;
+	creation-date="Wed, 02 Dec 2026 13:59:10 GMT";
+	modification-date="Wed, 02 Dec 2026 13:59:10 GMT"
+Content-ID: <image001.png@01DD8275.BFDA6B50>
+Content-Transfer-Encoding: base64
+
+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
+
+--_004_MW4PR12MB721322EA2FF251D79342EF81F64C2MW4PR12MB7213namp_--
