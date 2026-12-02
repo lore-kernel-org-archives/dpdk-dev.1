@@ -2,76 +2,74 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C765606A322
-	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 17:50:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94BB1606A322
+	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 17:50:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=c4T+4sol
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=HmscBPgL
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id C436F402E7;
-	Wed,  2 Dec 2026 18:50:33 +0100 (CET)
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com
- [209.85.216.50])
- by mails.dpdk.org (Postfix) with ESMTPS id 9D11F402D5
- for <dev@dpdk.org>; Wed,  2 Dec 2026 18:50:32 +0100 (CET)
-Received: by mail-pj1-f50.google.com with SMTP id
- 98e67ed59e1d1-3b564fe29cfso2396058a91.3
- for <dev@dpdk.org>; Wed, 02 Dec 2026 09:50:32 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 7F5C64064A;
+	Wed,  2 Dec 2026 18:50:34 +0100 (CET)
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com
+ [209.85.215.170])
+ by mails.dpdk.org (Postfix) with ESMTPS id DBA104026F
+ for <dev@dpdk.org>; Wed,  2 Dec 2026 18:50:31 +0100 (CET)
+Received: by mail-pg1-f170.google.com with SMTP id
+ 41be03b00d2f7-cde4b4e936fso35322a12.1
+ for <dev@dpdk.org>; Wed, 02 Dec 2026 09:50:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796233831;
- x=1796838631; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796233830;
+ x=1796838630; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=6f6oFVYGuEodqWsWEzNLAm8sQaEWZiTsgxOGM0Jh3h8=;
- b=c4T+4solNA7Hlw7gtjfwV6WbGqAJqRqXkvfpOhOkOYJxPTypcExfRLVprzik1rIbwz
- cdbNjc0SNprnqF03Vhli5aFBmQ7d340Vu2ZeJ/peWlsvcBzK6BLDSJWzQ6PjOk3l28lG
- dPZTdAw7Q/vmgqYetJITWpUqSCN3aJpTKbol96J2ePtNFwMa4HU1qK4K5XyhoPj2F7Qc
- 3lhqWTXx9rV0mplGdgBcizidghnj36m7dvDxgj7IP5bNTntrfZfI68mqP8JZmIJ0EDYa
- TKVKd2ubI9KNHL5pnR0zBNbc9Sb4edrXMiKYhCHDw9k94QAncTCaZUMgrDQ4YAalti35
- ZbJw==
+ bh=4fOCbn/wtx5o2nmJHGpV20WJpqoJ4q5lsSjRKpLMKz4=;
+ b=HmscBPgL1u4DCy4zh9KuYc7sNZzZS83nwNIhZIeUbRwqh9r8VijEcdP96Dpcr8GvWJ
+ TaZz4oKvU6cLtwTbqQ08ber0EoUNoG5YijOuzLs6nS39qWsCllNO1j1SXxx0Ul1NpgOY
+ RUxa2RdWlBth2gR6HPnt3aFZzgHo8B8eSxWv4WCibtoV3+Rrx1pGomPaqKT65V5l2ffF
+ I76I6kDkNN79abRXItlgur/EzKp1P2ItwPvXSPBQz76M7iMIEt+nvLfFV+56xIulw89n
+ 6JuiilNffO6UNTofSYR5jULMNmDZChkdgYfXd/1sh93kBcdFvdDX29DHhuzBP7RsH2Sp
+ WRKQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796233831; x=1796838631;
+ d=1e100.net; s=20260707; t=1796233830; x=1796838630;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=6f6oFVYGuEodqWsWEzNLAm8sQaEWZiTsgxOGM0Jh3h8=;
- b=oxAAEouoyaJ9GafgLac5QtQK7zCyuT6eYM4gzkJfODPhNhnmC3jcHti244SfESImC8
- FJMfUUhCtHHC4CVRf7pxm/LvvW+rL8VdphXNLEIpIEF3/BM2TzeEll4N5+DkkJfFe4ei
- cyK+l87RL25nIDZfd2EKDNwY3olkkBtr33/Si76EP8G5oPRivQiL4a9TA0+91W7BMFnT
- ax9rtB4kDjZenwB7QdfnTq2PPdNv7ODL3NsGxAAAHOM/TeEdd9Pv8bcgVojxQ7ItPdpO
- uRDXB01PcSDf0zYsNaBHzfnprcXTefZDRgjDki9euvNGV+0qUvJu4N5Ixpy8fQnYg9R+
- 5cAw==
-X-Gm-Message-State: APuU4Z8MarJHf/qu3tQ3dt7vi4Haa5r+R14hvsApj90kyOx3IoOwzpcJ
- FdXlRllzhcnVo16kAgk49gXCBen4dT9gQ/ElhhabfgvcomoQDOOVcHd4MbEarl5Hu2CPC7zxtjp
- 1hWoP0xU=
-X-Gm-Gg: AZFdTZdJqMzZ/bUnIvk0gITqYgko/yPzq5huxzdmxSbMuoh0vJWt3sb6fGsCgyngu3t
- dmbLCm0If+5aUY/rXHTaWuL476YxLFA9/4vbe9qpfwj96G9WjlwxD2hR2jpcSLwi0nqsAiXRaVm
- 1cfXIjOdQSbzgM9VuyLC2H7YwJ0U/loiyGz5y0fNBcIggDmMo8OrLwAervW1TKVfXFqS8xP9vm1
- tPwvKKteADh+RgJ+RRmF0K75pL7orfLMyv7cLEiWRmXZuQ/wofx7N/zjzusk1Jh3x+Yx2Wswd9W
- kK4VpUgzsC9gr8qQq14AQ0A6m3grQ2wvUsiwoNMStuaRPWu7OZS8773xRY8zZ+IyVbVKkAollx8
- B7ypWFXCMxYvUgLnBukV/9f3F9ljli9XpcXLK4mpElLOJ6ht4DQHsJQMV5uDmhl5rlytnpmF6B5
- t3sxEJU7QH76q3zO7cOKuq91X7IPeGKrmelIzVo7Sv7bryCkLYndGBayanIdvF9wJmN2HhB/axY
- TGOIMytYclp03mkQ6G+7SsD/vFCROO8WwPfaDZdOFcwwjMkjhPdiEzU4j+CSSZTCICx5T3FzUQs
- AC3492eG+GNNP4INW52nffPCfn7XnA01j2pSdH0QmDCgS4fOWl5f/Ztr6o1REkv/aqE4
-X-Received: by 2002:a17:90a:e70f:b0:3b3:c8dc:a109 with SMTP id
- 98e67ed59e1d1-3b41c7abf75mr38776457a91.6.1796233830956; 
+ bh=4fOCbn/wtx5o2nmJHGpV20WJpqoJ4q5lsSjRKpLMKz4=;
+ b=KH4xrE1TolMFPAdW6pMRPoQbHz4bRoxoeKhCmFYnbjitdGrFUWG9h8gWCBga6lExBt
+ YVKIfBY+sO1qnLqH57CkFwZqX0JvI33AHfbCUoT9gGh5jngG+goFkbZWRGqUU6Zok12t
+ qvjtfIgtcqxPSSVw50jX/jKy9rGiAl1NOT9CDflS1CKOJ1M3Kz4lcXSKdr9u9iur8FzY
+ mPli5Ei9/WJCXRH9mkb6jYcP5gfnllA9VrwMMm4X8v1waWguDHmVD/+o2pWeHPKQKTDq
+ WFxjcW6Ktam487OZEF9MxbVF+dNO2VuwlYHLUZxr3/oEyzphxXSh83gSCyjKKJ7MqsvQ
+ 6RmQ==
+X-Gm-Message-State: APuU4Z8BxUoiDpk3EKyluhOd1L3Vi4RCkNKdZIIteVRgiESXo/5wPLCk
+ daRE3oUpBpRMPbqXbQLZXSgvbt8JigM1WEnWS3RHHzBSsaEz6H51MWPjXklJYKLMAsNR3Zjmm2+
+ eBopduBI=
+X-Gm-Gg: AZFdTZc9fah9Gwns9U8vJRukmsb/7dW/IhYIrXYXKzVah35jVoHkaUlCov8Oo3NFhOm
+ JUtO6zcLWmL8PsDjuJoiQANFQxIMQSfa6XbKrijnvoHSDuYaJYyYk6FILCzANf8oHuPx6oLoON/
+ VXG2dJfBuRo4Mh+GI4lLUV/zcn2OQcNYGlHUm63uN8FIriAzvlIB68nM1pK/q8PXjt5mz/unwIM
+ KR5DyUR7Ei3J6na+31+NbCeLjAUSfQw0WXv9PuwxmZsFIm+ugn/lPZtcXMh0ob3/54mADlcc+Ui
+ s7nZWrMqfqHNSueRWtxHvrW0P7Im4tcnhYAxuupITV/Dd0QGdRlLePx0ceKgOLSfMeUCWQDZks8
+ mY8lD7GjsiuVo6Lu5dd5suTGL6C5NmCJgWR+iziFGyLKvnOAjV63tu38TA2TezHMMxY1lbc8upV
+ ZMQhgdusOn/OSfsc9rlVmtsZKoeDt9vbNBBheB29uKSXrsGIBoWBQZE1XRpwWO9PFwvvW7TSNOk
+ 2IV9ZguTQdQZog5/xk7XJ/+M/OMX6XpxzHpw5H9S149DAiON4iyKvyRPVhWiZLFJfII+1zYUgvv
+ v7+JicMENxB04dGPUTaaEWlUZOQaTi4CPaTUb9g9EmhD31InzHtrY2fLC0V/QOnPi/Cj
+X-Received: by 2002:a17:90b:57c6:b0:3a8:786a:cfed with SMTP id
+ 98e67ed59e1d1-3b41c9617ffmr31368881a91.37.1796233830286; 
  Wed, 02 Dec 2026 09:50:30 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b5c784e74esm211314a91.6.2026.12.02.09.50.30
+ 98e67ed59e1d1-3b5c784e74esm211314a91.6.2026.12.02.09.50.29
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
  Wed, 02 Dec 2026 09:50:30 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
-Cc: Stephen Hemminger <stephen@networkplumber.org>,
-	stable@dpdk.org
-Subject: [PATCH v2 1/7] graph: fix double close of pcapng file
-Date: Wed,  2 Dec 2026 09:49:39 -0800
-Message-ID: <20261202175028.4071813-2-stephen@networkplumber.org>
+Cc: Stephen Hemminger <stephen@networkplumber.org>
+Subject: [PATCH v2 0/7] pcapng: fixes, timestamps and stdio output
+Date: Wed,  2 Dec 2026 09:49:38 -0800
+Message-ID: <20261202175028.4071813-1-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261202175028.4071813-1-stephen@networkplumber.org>
+In-Reply-To: <20261201224258.1962108-1-stephen@networkplumber.org>
 References: <20261201224258.1962108-1-stephen@networkplumber.org>
- <20261202175028.4071813-1-stephen@networkplumber.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -84,46 +82,46 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If adding an interface to the capture file failed, the error path
-called rte_pcapng_close(), which closes the file descriptor,
-and then closed the same descriptor again.
+Mostly pcapng, with one graph fix and one EAL addition.
 
-Only close the descriptor directly if rte_pcapng_fdopen() failed.
+The first two patches are unrelated bug fixes marked for stable.
 
-Fixes: df5908c98abc ("graph: fix pcapng file support")
-Cc: stable@dpdk.org
+The user-timestamp patch is based on an earlier submission from Marek
+Kasiewicz and Dawid Wesierski.
 
-Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
----
- lib/graph/graph_pcap.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+v2 - fix windows os shim
 
-diff --git a/lib/graph/graph_pcap.c b/lib/graph/graph_pcap.c
-index 78859ec2d4..07678d967d 100644
---- a/lib/graph/graph_pcap.c
-+++ b/lib/graph/graph_pcap.c
-@@ -128,11 +128,13 @@ graph_pcap_file_open(const char *filename)
- done:
- 	return 0;
- error:
-+	/* once rte_pcapng_fdopen() succeeds, the fd is closed by rte_pcapng_close() */
- 	if (pcapng_fd != NULL) {
- 		rte_pcapng_close(pcapng_fd);
- 		pcapng_fd = NULL;
-+	} else {
-+		close(fd);
- 	}
--	close(fd);
- 	return -1;
- }
- 
+Dawid Wesierski (1):
+  pcapng: add user-supplied timestamp support
+
+Stephen Hemminger (6):
+  graph: fix double close of pcapng file
+  pcapng: call writev as needed on highly segmented mbuf
+  eal: add function to convert TSC to epoch time
+  pcapng: use EAL TSC to epoch conversion
+  test/pcapng: compare timestamps in one clock domain
+  pcapng: use stdio for output
+
+ app/test/test_cycles.c                 |  34 +++
+ app/test/test_pcapng.c                 | 356 +++++++++++++++----------
+ doc/api/doxy-api-index.md              |   1 +
+ doc/guides/prog_guide/pcapng_lib.rst   |   4 +
+ doc/guides/rel_notes/release_27_03.rst |  19 ++
+ lib/eal/common/eal_common_timer.c      |  59 ++++
+ lib/eal/include/rte_time.h             |  34 +++
+ lib/eal/windows/include/rte_os_shim.h  |   7 +
+ lib/graph/graph_pcap.c                 |   4 +-
+ lib/pcapng/rte_pcapng.c                | 314 +++++++++++-----------
+ lib/pcapng/rte_pcapng.h                | 100 ++++++-
+ 11 files changed, 629 insertions(+), 303 deletions(-)
+
 -- 
 2.53.0
 
