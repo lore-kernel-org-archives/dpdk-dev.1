@@ -2,43 +2,40 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6646606A31A
-	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 07:39:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BA51606A31A
+	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 07:53:39 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 4088D402D9;
-	Wed,  2 Dec 2026 08:39:23 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id 77119402D9;
+	Wed,  2 Dec 2026 08:53:37 +0100 (CET)
 Received: from dkmailrelay1.smartsharesystems.com
  (smartserver.smartsharesystems.com [77.243.40.215])
- by mails.dpdk.org (Postfix) with ESMTPS id 6BB0F402D5;
- Wed,  2 Dec 2026 08:39:21 +0100 (CET)
+ by mails.dpdk.org (Postfix) with ESMTPS id 716BC402D5;
+ Wed,  2 Dec 2026 08:53:35 +0100 (CET)
 Received: from smartserver.smartsharesystems.com
  (smartserver.smartsharesys.local [192.168.4.10])
- by dkmailrelay1.smartsharesystems.com (Postfix) with ESMTP id 19B0021EB3;
- Wed,  2 Dec 2026 08:39:20 +0100 (CET)
+ by dkmailrelay1.smartsharesystems.com (Postfix) with ESMTP id 16ECB21EB3;
+ Wed,  2 Dec 2026 08:53:35 +0100 (CET)
 Content-class: urn:content-classes:message
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain;
-	charset="utf-8"
-Content-Transfer-Encoding: base64
-Subject: RE: [PATCH v20] eal: add may_alias to unaligned typedefs
+	charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+Subject: RE: [PATCH] test/cksum: fix EtherType of IPv6 TCP packet
 X-MimeOLE: Produced By Microsoft Exchange V6.5
-Date: Wed, 2 Dec 2026 08:39:19 +0100
-Message-ID: <98CBD80474FA8B44BF855DF32C47DC35F65B4B@smartserver.smartshare.dk>
-In-Reply-To: <20261201201801.23189-1-scott.k.mitch1@gmail.com>
+Date: Wed, 2 Dec 2026 08:53:34 +0100
+Message-ID: <98CBD80474FA8B44BF855DF32C47DC35F65B4C@smartserver.smartshare.dk>
+In-Reply-To: <20261201215921.67854-1-scott.k.mitch1@gmail.com>
 X-MS-Has-Attach: 
 X-MS-TNEF-Correlator: 
-Thread-Topic: [PATCH v20] eal: add may_alias to unaligned typedefs
-Thread-Index: Ad2B0UFo0slkP1YBREeIaicBWr9IQAAXJ+kw
-References: <20260202044841.90945-1-scott.k.mitch1@gmail.com>
- <20261201201801.23189-1-scott.k.mitch1@gmail.com>
-From: =?utf-8?B?TW9ydGVuIEJyw7hydXA=?= <mb@smartsharesystems.com>
+Thread-Topic: [PATCH] test/cksum: fix EtherType of IPv6 TCP packet
+Thread-Index: Ad2B33C3xPvctTeEQyO8ciR0yiHgVgAUgoRw
+References: <20261201215921.67854-1-scott.k.mitch1@gmail.com>
+From: =?iso-8859-1?Q?Morten_Br=F8rup?= <mb@smartsharesystems.com>
 To: "Scott Mitchell" <scott.k.mitch1@gmail.com>,
 	<dev@dpdk.org>
-Cc: "Thomas Monjalon" <thomas@monjalon.net>,
- "David Marchand" <david.marchand@redhat.com>,
- "Stephen Hemminger" <stephen@networkplumber.org>,
- "Cyril Chemparathy" <cchemparathy@ezchip.com>, <stable@dpdk.org>
+Cc: "Stephen Hemminger" <stephen@networkplumber.org>,
+ "Olivier Matz" <olivier.matz@6wind.com>, <stable@dpdk.org>
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -55,64 +52,41 @@ X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PiBGcm9tOiBTY290dCBNaXRjaGVsbCBbbWFpbHRvOnNjb3R0LmsubWl0Y2gxQGdtYWlsLmNvbV0N
-Cj4gU2VudDogVHVlc2RheSwgMSBEZWNlbWJlciAyMDI2IDIxLjE4DQo+IA0KPiBUaGUgdW5hbGln
-bmVkX3VpbnR7MTYsMzIsNjR9X3QgdHlwZXMgYXJlIHVzZWQgdG8gcmVhZCBtZW1vcnkgdGhhdCB3
-YXMNCg0KImFyZSB1c2VkIHRvIiAtPiAibWF5IGJlIHVzZWQgdG8iDQoNCj4gd3JpdHRlbiB0aHJv
-dWdoIG90aGVyIHR5cGVzLCBlLmcuIGNoZWNrc3VtbWluZyBhIHBhY2tldCBoZWFkZXIgdGhhdCB3
-YXMNCj4ganVzdCBmaWxsZWQgaW4gZmllbGQgYnkgZmllbGQuIFdpdGhvdXQgbWF5X2FsaWFzLCB0
-eXBlLWJhc2VkIGFsaWFzDQo+IGFuYWx5c2lzIG1heSBhc3N1bWUgdGhvc2UgcmVhZHMgZG8gbm90
-IGFsaWFzIHRoZSBwcmVjZWRpbmcgc3RvcmVzIGFuZA0KPiBtb3ZlIHRoZW0gYWhlYWQgb2YgdGhl
-IHN0b3Jlcy4gY2xhbmcgMjIgZG9lcyB0aGlzIHRvIGEgcmF3IGNoZWNrc3VtDQo+IGxvb3AgcmVh
-ZGluZyB0aHJvdWdoIHVuYWxpZ25lZF91aW50MTZfdCwgcHJvZHVjaW5nIFRDUCBjaGVja3N1bXMg
-b3Zlcg0KPiBzdGFsZSBoZWFkZXIgYnl0ZXMuDQo+IA0KPiBBZGQgbWF5X2FsaWFzIHRvIHRoZSBu
-b24tTVNWQyB0eXBlZGVmcywgYXMgYSBsZWFkaW5nIGF0dHJpYnV0ZSBzbyB0aGUNCj4gZXhpc3Rp
-bmcgX19ydGVfYWxpZ25lZCgxKSBkZWNsYXJhdGlvbnMgYXJlIHVuY2hhbmdlZC4gVGhlIGF0dHJp
-YnV0ZSBpcw0KPiBzcGVsbGVkIG91dCBiZWNhdXNlIF9fcnRlX21heV9hbGlhcyBpcyBkZWZpbmVk
-IGxhdGVyIGluIHJ0ZV9jb21tb24uaC4NCg0KUGxlYXNlIG1vdmUgdXAgdGhlIGRlZmluaXRpb24g
-b2YgX19ydGVfbWF5X2FsaWFzIGluc3RlYWQuDQpTdWdnZXN0IG1vdmluZyBpdCB1cCBiZWZvcmUg
-dGhlIGRlZmluaXRpb24gb2YgX19ydGVfYWxpZ25lZCgpLg0KDQo+IE1TVkMga2VlcHMgX191bmFs
-aWduZWQgYW5kIGhhcyBubyB0eXBlLWJhc2VkIGFsaWFzIGFuYWx5c2lzIHRvIGRpc2FibGUuDQo+
-IA0KPiBGaXhlczogNzYyMWQ2YThkMGJkICgiZWFsOiBhZGQgYW5kIHVzZSB1bmFsaWduZWQgaW50
-ZWdlciB0eXBlcyIpDQo+IENjOiBDeXJpbCBDaGVtcGFyYXRoeSA8Y2NoZW1wYXJhdGh5QGV6Y2hp
-cC5jb20+DQo+IENjOiBzdGFibGVAZHBkay5vcmcNCj4gDQo+IFNpZ25lZC1vZmYtYnk6IFNjb3R0
-IE1pdGNoZWxsIDxzY290dC5rLm1pdGNoMUBnbWFpbC5jb20+DQo+IC0tLQ0KPiB2MjA6DQo+IC0g
-cmViYXNlIG9uICJlYWw6IG1ha2UgdW5hbGlnbmVkIHR5cGVzIHJlYWxseSB1bmFsaWduZWQiLCB3
-aGljaCBhbHJlYWR5DQo+ICAgbWFkZSB0aGUgdHlwZXMgX19ydGVfYWxpZ25lZCgxKTsgb25seSBt
-YXlfYWxpYXMgaXMgYWRkZWQgbm93DQo+IC0gYWRkIG1heV9hbGlhcyBhcyBhIGxlYWRpbmcgYXR0
-cmlidXRlIHNvIHRoZSBleGlzdGluZyBfX3J0ZV9hbGlnbmVkKDEpDQo+ICAgZGVjbGFyYXRpb25z
-IGFyZSB1bmNoYW5nZWQgKG5vIF9fcnRlX2FsaWduZWQgb3V0c2lkZSBzdHJ1Y3QvdW5pb24pDQo+
-IC0gZHJvcCAibmV0OiBfX3J0ZV9yYXdfY2tzdW0gcG9pbnRlcnMgZW5hYmxlIGNvbXBpbGVyIG9w
-dGltaXphdGlvbnMiOg0KPiAgICJlYWw6IGltcHJvdmUgcG9pbnRlciBhZGQvc3ViL2FsaWduIG1h
-Y3JvcyIgYWxyZWFkeSBsZXRzIGNvbXBpbGVycw0KPiAgIHZlY3Rvcml6ZSBfX3J0ZV9yYXdfY2tz
-dW0NCj4gLSBkcm9wIHRoZSB0ZXN0X2hhc2hfZnVuY3Rpb25zIGNoYW5nZSwgZml4ZWQgdXBzdHJl
-YW0gYnkNCj4gICAidGVzdC9oYXNoOiBmaXggamhhc2ggMzItYml0IGtleSB0eXBlIg0KPiAtLS0N
-Cj4gIGxpYi9lYWwvaW5jbHVkZS9ydGVfY29tbW9uLmggfCA3ICsrKysrKysNCj4gIDEgZmlsZSBj
-aGFuZ2VkLCA3IGluc2VydGlvbnMoKykNCj4gDQo+IGRpZmYgLS1naXQgYS9saWIvZWFsL2luY2x1
-ZGUvcnRlX2NvbW1vbi5oDQo+IGIvbGliL2VhbC9pbmNsdWRlL3J0ZV9jb21tb24uaA0KPiBpbmRl
-eCBmZWQzNzNmNDEyLi4wMjZlZWFiMDJlIDEwMDY0NA0KPiAtLS0gYS9saWIvZWFsL2luY2x1ZGUv
-cnRlX2NvbW1vbi5oDQo+ICsrKyBiL2xpYi9lYWwvaW5jbHVkZS9ydGVfY29tbW9uLmgNCj4gQEAg
-LTE1MSwxNCArMTUxLDIxIEBAIGV4dGVybiAiQyIgew0KPiANCj4gIC8qKg0KPiAgICogSW50ZWdl
-ciB0eXBlcyB3aXRoIG5vIGFsaWdubWVudCByZXF1aXJlbWVudC4NCj4gKyAqDQo+ICsgKiBtYXlf
-YWxpYXMgLSBQcmV2ZW50cyBzdHJpY3QtYWxpYXNpbmcgb3B0aW1pemF0aW9uIGJ1Z3Mgd2hlcmUN
-Cj4gKyAqICAgICAgICAgICAgIGNvbXBpbGVycyBtYXkgaW5jb3JyZWN0bHkgZWxpZGUgbWVtb3J5
-IG9wZXJhdGlvbnMNCj4gKyAqICAgICAgICAgICAgIHdoZW4gY2FzdGluZyBiZXR3ZWVuIHBvaW50
-ZXIgdHlwZXMuDQo+ICAgKi8NCj4gICNpZmRlZiBSVEVfVE9PTENIQUlOX01TVkMNCj4gIHR5cGVk
-ZWYgX191bmFsaWduZWQgdWludDY0X3QgdW5hbGlnbmVkX3VpbnQ2NF90Ow0KPiAgdHlwZWRlZiBf
-X3VuYWxpZ25lZCB1aW50MzJfdCB1bmFsaWduZWRfdWludDMyX3Q7DQo+ICB0eXBlZGVmIF9fdW5h
-bGlnbmVkIHVpbnQxNl90IHVuYWxpZ25lZF91aW50MTZfdDsNCj4gICNlbHNlDQo+ICtfX2F0dHJp
-YnV0ZV9fKChfX21heV9hbGlhc19fKSkNCj4gIHR5cGVkZWYgdWludDY0X3QgdW5hbGlnbmVkX3Vp
-bnQ2NF90IF9fcnRlX2FsaWduZWQoMSk7DQoNCkknbSBub3Qgc3VyZSB0aGlzIHBsYWNlbWVudCBv
-ZiB0aGUgYXR0cmlidXRlIHdvcmtzLg0KVGhlIEdDQyBtYW51YWwgc3VnZ2VzdHMgcGxhY2luZyBp
-dCBiZXR3ZWVuIHRoZSB0eXBlIGFuZCB0aGUgbmV3IHR5cGUgbmFtZToNCmh0dHBzOi8vZ2NjLmdu
-dS5vcmcvb25saW5lZG9jcy9nY2MtMTUuMy4wL2djYy9Db21tb24tVHlwZS1BdHRyaWJ1dGVzLmh0
-bWwjaW5kZXgtbWF5XzAwNWZhbGlhcy10eXBlLWF0dHJpYnV0ZQ0KDQpJLmUuOg0KdHlwZWRlZiB1
-aW50NjRfdCBfX3J0ZV9tYXlfYWxpYXMgdW5hbGlnbmVkX3VpbnQ2NF90IF9fcnRlX2FsaWduZWQo
-MSk7DQoNCkNhbiBpdCAoZm9yIGNvbnNpc3RlbmN5KSBiZSBwbGFjZWQgdG9nZXRoZXIgd2l0aCBf
-X3J0ZV9hbGlnbmVkKDEpPw0KdHlwZWRlZiB1aW50NjRfdCB1bmFsaWduZWRfdWludDY0X3QgX19y
-dGVfYWxpZ25lZCgxKSBfX3J0ZV9tYXlfYWxpYXM7DQoNCkkgZG9uJ3Qga25vdyENCg0KPiArX19h
-dHRyaWJ1dGVfXygoX19tYXlfYWxpYXNfXykpDQo+ICB0eXBlZGVmIHVpbnQzMl90IHVuYWxpZ25l
-ZF91aW50MzJfdCBfX3J0ZV9hbGlnbmVkKDEpOw0KPiArX19hdHRyaWJ1dGVfXygoX19tYXlfYWxp
-YXNfXykpDQo+ICB0eXBlZGVmIHVpbnQxNl90IHVuYWxpZ25lZF91aW50MTZfdCBfX3J0ZV9hbGln
-bmVkKDEpOw0KPiAgI2VuZGlmDQo+IA0KPiAtLQ0KPiAyLjU0LjAgKEFwcGxlIEdpdC0xNTcpDQoN
-Cg==
+> From: Scott Mitchell [mailto:scott.k.mitch1@gmail.com]
+> Sent: Tuesday, 1 December 2026 22.59
+>=20
+> The IPv6/TCP test packet has EtherType 0x0800 (IPv4), so its IPv6
+> header is not recognized and test_l4_cksum() skips it. Use 0x86dd
+> (IPv6).
+>=20
+> Fixes: 30a65c6cb769 ("test/cksum: add L3/L4 checksum API test")
+> Cc: stable@dpdk.org
+>=20
+> Signed-off-by: Scott Mitchell <scott.k.mitch1@gmail.com>
+> ---
+>  app/test/test_cksum.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>=20
+> diff --git a/app/test/test_cksum.c b/app/test/test_cksum.c
+> index d94539820a..7eba82fe16 100644
+> --- a/app/test/test_cksum.c
+> +++ b/app/test/test_cksum.c
+> @@ -42,7 +42,7 @@ static const char test_cksum_ipv4_tcp[] =3D {
+>  /* generated in scapy with Ether()/IPv6()/TCP()) */
+>  static const char test_cksum_ipv6_tcp[] =3D {
+>  	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00, 0x00,
+> -	0x00, 0x00, 0x00, 0x00, 0x08, 0x00, 0x60, 0x00,
+> +	0x00, 0x00, 0x00, 0x00, 0x86, 0xdd, 0x60, 0x00,
+>  	0x00, 0x00, 0x00, 0x14, 0x06, 0x40, 0x00, 0x00,
+>  	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+>  	0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00,
+> --
+> 2.54.0 (Apple Git-157)
+
+Good catch.
+While reviewing, searching for same bug elsewhere, I noticed the =
+Ether()/IPv6()/UDP() below uses the correct EtherType.
+And the IP header of the packet is actually IPv6.
+
+Reviewed-by: Morten Br=F8rup <mb@smartsharesystems.com>
+
