@@ -2,48 +2,77 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B1A3606A330
-	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 21:12:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C00BB606A322
+	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 23:01:43 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=iol.unh.edu header.i=@iol.unh.edu header.a=rsa-sha256 header.s=unh-iol header.b=T1yaWM19
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 49D04402D5;
-	Wed,  2 Dec 2026 22:12:07 +0100 (CET)
-Received: from inbox.dpdk.org (inbox.dpdk.org [95.142.172.178])
- by mails.dpdk.org (Postfix) with ESMTPS id B1532402D1
- for <dev@dpdk.org>; Wed,  2 Dec 2026 22:12:05 +0100 (CET)
-Received: by inbox.dpdk.org (Postfix, from userid 33)
- id 8D15B4D34B; Wed,  2 Dec 2026 22:12:05 +0100 (CET)
-From: bugzilla@dpdk.org
-To: dev@dpdk.org
-Subject: [DPDK/ethdev Bug 2167] net/mlx5: regression since 24.11.5: Linux
- software bond on sibling PF misdetected as LAG, PMD binds to sibling PF's IB
- device
-Date: Wed, 02 Dec 2026 21:12:05 +0000
-X-Bugzilla-Reason: AssignedTo
-X-Bugzilla-Type: new
-X-Bugzilla-Watch-Reason: None
-X-Bugzilla-Product: DPDK
-X-Bugzilla-Component: ethdev
-X-Bugzilla-Version: 24.11
-X-Bugzilla-Keywords: 
-X-Bugzilla-Severity: major
-X-Bugzilla-Who: prezhdarov@alfaromeo-bg.com
-X-Bugzilla-Status: UNCONFIRMED
-X-Bugzilla-Resolution: 
-X-Bugzilla-Priority: Normal
-X-Bugzilla-Assigned-To: dev@dpdk.org
-X-Bugzilla-Target-Milestone: ---
-X-Bugzilla-Flags: 
-X-Bugzilla-Changed-Fields: bug_id short_desc product version rep_platform
- op_sys bug_status bug_severity priority component assigned_to reporter
- target_milestone
-Message-ID: <bug-2167-3@https.bugs.dpdk.org/>
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-X-Bugzilla-URL: https://bugs.dpdk.org/
-Auto-Submitted: auto-generated
-X-Auto-Response-Suppress: All
+	by mails.dpdk.org (Postfix) with ESMTP id 0FA6A402A7;
+	Thu,  3 Dec 2026 00:01:42 +0100 (CET)
+Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com
+ [209.85.222.179])
+ by mails.dpdk.org (Postfix) with ESMTPS id 7590B4028B
+ for <dev@dpdk.org>; Thu,  3 Dec 2026 00:01:40 +0100 (CET)
+Received: by mail-qk1-f179.google.com with SMTP id
+ af79cd13be357-93f269e335eso1546380385a.3
+ for <dev@dpdk.org>; Wed, 02 Dec 2026 15:01:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=iol.unh.edu; s=unh-iol; t=1796252499; x=1796857299; darn=dpdk.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=hRZ2aw39oe4nuL34YAraZD7Fmv9z90u65mt7rQoQ6ms=;
+ b=T1yaWM19zaIIGZigAZzMocqI4Fkb5hNqrVtZQKChBqIFYFgbQyohlsRRH8SFJrdfez
+ lyjr34MBdvSq9biovW8/6jlfXrif2Pra7XkjGjXds4bpfk8pnXsv3pTKGrKKJHiHkQcm
+ Y9V77wsUw0bBUZRnK10eY3YSDGQH0MAr59pTY=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796252499; x=1796857299;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=hRZ2aw39oe4nuL34YAraZD7Fmv9z90u65mt7rQoQ6ms=;
+ b=HYGKvlTphyWZL4S2edTgl5VbrfHGhipdAnC58D0z7KNUMv3yUHeC978CpIMtyoO5FL
+ g3rLrfG25qEiUlIE1VJ+G6W/vGIwcA7XHsSOLu1PRAoB0IvW3/2pNwi9hxQ+61C9s2Ng
+ M1NXI8KOXG1SwSwDR2z5pyFKSS0+J1h4RQixI6pDFEUtvqyM4olbH50/APgFOoUfAlMp
+ JpURSWqvF/dODwWdtVWIVS13sw6T0Kl9mfSk1e6XUJJrqUxc8hs8GqE0Pb3bBHk6pQkB
+ oEWhSF0KQn67bjDJh//95zNLEqniJeA495wY/kIbChk6AcF4eCMX7gpPoMRKbqXsi1d4
+ blVw==
+X-Gm-Message-State: APuU4Z+vPlgTWzxODN84kr8J+U5CWiY3xzCiGLSSpwkcaXeJsQYIMwQ8
+ 8fs+sJyGDp8uvREUx4RyI5apwpquZEUazopRNFMSoE/jf6KPuLjuaE+MraTRHMH3MzK1HehvXTV
+ sQNYUhSEOikx/nTG7c9GddpXanDSp0vgNQmdpgXeekbcy6BEvqtDh//0d57sV3ebfBnhJyoznpG
+ MNaPex99cXE6tp+q/PBEDBtzH309Y=
+X-Gm-Gg: AZFdTZe848SPWh3RhAhO7IedqjeMxtWFQSz9DHcFHKh3XT1K/UAru3SfnF99e5qFDaz
+ J487eHsWNa5ZAhueaEp3xQity0nvaPNcVkT6130osPpWbh4J3X7wN1bl1TGRXGJEKTx8gb0s+t4
+ Tbq6HYmBgAolIgkdXmJBBs3mpHG9Z//h246EmORsURpUK1vCyg7DCHl6uj3dPUSuJ84uPiFZ5dN
+ IUMwboevEWzlF4OtwBoTqILLegYiTH836m0Pa0lG/G3biwhgPN89YlJgv38o8YSD1luWCOSHRHq
+ 1b1Cs88/6F1w3073NgXJbUBQ95M0OSTFoEK82VCD+epWBdQeh81LUqBwezf+QtuSAd2A5+H23kG
+ +ZNIuQPKlKvy/efVxHi+wG8qMBXuP/4iWzB0yVMAZOZF9mTZzkN+e+r0GZ0wylc64tZ6cT+E6bc
+ i3D2v89UCLgoemP9KZofUZhA3Rr3wei651dtb2h87YLpUzuAYO3u0WgAxIt2WhVY+XRVjxUuhZc
+ DhRPlNmAmC9VfZbCO089+Ej635EPw82krntmBDUWnoQs8fc/8Si7HWj5NqxqeE2TJ9GGmQ6Dq2J
+ ZpAdSEpoRLXHemkejYdlaym4pG0/5eTDTXXgaG6R4pUi5GC4MamDKSzDjy21EyAiGiIZKYFNz/A
+ Qxi4t
+X-Received: by 2002:a05:620a:f0e:b0:949:a03c:a6fe with SMTP id
+ af79cd13be357-949bab1a6f2mr7900102985a.61.1796252499121; 
+ Wed, 02 Dec 2026 15:01:39 -0800 (PST)
+Received: from syn-2603-7083-bf01-19bf-0000-0000-0000-1a64.res6.spectrum.com
+ ([2606:4100:3880:1257::1039]) by smtp.gmail.com with ESMTPSA id
+ af79cd13be357-949bb3f5c31sm3216990485a.30.2026.12.02.15.01.37
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 02 Dec 2026 15:01:38 -0800 (PST)
+From: Andrew Bailey <abailey@iol.unh.edu>
+To: dev@dpdk.org,
+	luca.vizzarro@arm.com,
+	patrickrobb1997@gmail.com
+Cc: knimoji@iol.unh.edu, dladd@iol.unh.edu, Andrew Bailey <abailey@iol.unh.edu>
+Subject: [PATCH v2] dts: add missing rss offload flag
+Date: Wed,  2 Dec 2026 18:01:27 -0500
+Message-ID: <20261202230127.78137-1-abailey@iol.unh.edu>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261201185153.27801-1-abailey@iol.unh.edu>
+References: <20261201185153.27801-1-abailey@iol.unh.edu>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,99 +82,40 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-https://bugs.dpdk.org/show_bug.cgi?id=3D2167
+Currently, running DTS can crash when testpmd reports ib-bth offload
+flag. This commit adds this flag to prevent this crash.
 
-            Bug ID: 2167
-           Summary: net/mlx5: regression since 24.11.5: Linux software
-                    bond on sibling PF misdetected as LAG, PMD binds to
-                    sibling PF's IB device
-           Product: DPDK
-           Version: 24.11
-          Hardware: All
-                OS: Linux
-            Status: UNCONFIRMED
-          Severity: major
-          Priority: Normal
-         Component: ethdev
-          Assignee: dev@dpdk.org
-          Reporter: prezhdarov@alfaromeo-bg.com
-  Target Milestone: ---
+Bugzilla-ID: 2165
+Fixes: 3c6f2b5f8dff ("dts: add RSS functions to testpmd shell")
+Signed-off-by: Andrew Bailey <abailey@iol.unh.edu>
+---
 
-Since 24.11.5, starting an mlx5 port on PF0 steers away the RX traffic of
-PF1 on the same ConnectX card when PF1's netdev is a member of a plain Linux
-(software) bond. No HW LAG exists in this setup. 24.11.4 is not affected.
+v2:
+ * added fixes tag for the commit this change addresses.
+---
+ dts/api/testpmd/types.py | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Reproduced on three hosts. Downgrading ONLY librte-common-mlx5-25 and
-librte-net-mlx5-25 to 24.11.4 (rest of DPDK left at 24.11.8) fixes it.
+diff --git a/dts/api/testpmd/types.py b/dts/api/testpmd/types.py
+index 7f8f449941..7e9d540b66 100644
+--- a/dts/api/testpmd/types.py
++++ b/dts/api/testpmd/types.py
+@@ -166,6 +166,8 @@ class RSSOffloadTypesFlag(Flag):
+     #:
+     esp = auto()
+     #:
++    ib_bth = auto()
++    #:
+     ah = auto()
+     #:
+     l2tpv3 = auto()
+--
+2.56.0
 
-## Environment
-- Debian 13 (trixie), DPDK 24.11.8 (Debian 24.11.8-0+deb13u1), OVS 3.5
-- Kernel: 7.3.4+deb13-amd64
-- 2x ConnectX-6 Lx (15b3:101f), FW 26.50.10.02, legacy E-Switch mode
-  card 1: 0000:c4:00.0 (ens1f0np0), 0000:c4:00.1 (ens1f1np1)
-  card 2: 0000:81:00.0 (ens2f0np0), 0000:81:00.1 (ens2f1np1)
-- PF1 of both cards (ens1f1np1 + ens2f1np1) in a Linux 802.3ad bond
-  (LACP rate fast), spanning both cards, so no HW LAG / no mlx5_bond IB
-  device. Carries iSCSI (root filesystem, dm-multipath).
-- PF0 of both cards used by OVS-DPDK (userspace bond), EAL args:
-  -a 0000:81:00.0 -a 0000:c4:00.0
-
-## Steps to reproduce
-1. Linux bond over the PF1 netdevs of two ConnectX cards, traffic flowing.
-2. Start a DPDK port on a PF0 (OVS: add-bond-iface with
-   dpdk-devargs=3D0000:81:00.0; also reproduces at vswitchd start).
-
-## Actual
-- ens2f1np1 (kernel netdev, bond member) immediately stops receiving
-  traffic. Link stays up, addresses unchanged.
-- LACPDUs still reach the kernel, so the Linux bond keeps the slave in
-  sync and the switch keeps hashing flows to it -> traffic black-holed,
-  no failover. In our case iSCSI sessions time out, root fs is lost,
-  host dies.
-- Not affected by EAL allowlist (-a), nor by OVS hw-offload=3Dfalse.
-
-## Expected
-- A Linux software bond on a sibling PF, not offloaded as HW LAG, must not
-  affect probing of an unrelated PF. PF0 should bind to its own IB device.
-
-## Analysis
-Introduced by the bond-check rework backported to 24.11.5:
-- common/mlx5: fix bonding check (upstream 2aa207b1144a)
-- net/mlx5: fix bonding check
-```
-mlx5_os_get_ibv_device() now accepts
-  bond_match =3D !is_vf_dev && mlx5_os_is_device_bond(ibdev) &&
-               (guid_match || pci_partial_match)
-```
-mlx5_os_is_device_bond() returns true if ANY netdev of the IB device has
-/sys/class/net/<netdev>/master/bonding -- true for a plain software bond,
-not just HW LAG. For 0000:81:00.0, the IB device of 0000:81:00.1 then
-matches via GUID / function-less PCI match and is selected.
-
-Previously the "bond" name check only matched real LAG IB devices
-(mlx5_bond_*), so this setup worked.
-
-24.11.7 "net/mlx5: redirect LACP traffic for legacy E-Switch" then adds
-the LACP-to-kernel rule on the (misdetected) bond device, which is what
-keeps the Linux bond from detecting the failure.
-
-The same change is in 23.11.7 and 25.11.1.
-
-Suggested fix
-Treat an IB device as a bond only if it is an actual LAG IB device
-(shared by the bonded PFs), not merely because one of its netdevs is
-enslaved to a Linux bond.
-
-Happy to test patches. Can provide mlx5 debug logs
-(--log-level=3Dpmd.common.mlx5:debug --log-level=3Dpmd.net.mlx5:debug).
-
-Reproduced on 3 hosts (2 ConnectX-6, 1 ConnectX-4), AMD and Intel platforms.
-
---=20
-You are receiving this mail because:
-You are the assignee for the bug.=
