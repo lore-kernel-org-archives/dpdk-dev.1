@@ -2,71 +2,72 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9850F606A31A
-	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 17:02:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BA87606A336
+	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 17:03:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TXYpUOMA
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=c+4pUamv
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 269A4402E1;
-	Wed,  2 Dec 2026 18:02:23 +0100 (CET)
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com
- [209.85.210.173])
- by mails.dpdk.org (Postfix) with ESMTPS id 70292402D5
- for <dev@dpdk.org>; Wed,  2 Dec 2026 18:02:22 +0100 (CET)
-Received: by mail-pf1-f173.google.com with SMTP id
- d2e1a72fcca58-8b6b22be970so5089510b3a.1
- for <dev@dpdk.org>; Wed, 02 Dec 2026 09:02:22 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 0984140614;
+	Wed,  2 Dec 2026 18:03:19 +0100 (CET)
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com
+ [209.85.210.179])
+ by mails.dpdk.org (Postfix) with ESMTPS id F3B6740613
+ for <dev@dpdk.org>; Wed,  2 Dec 2026 18:03:17 +0100 (CET)
+Received: by mail-pf1-f179.google.com with SMTP id
+ d2e1a72fcca58-89d6bd67045so27100b3a.0
+ for <dev@dpdk.org>; Wed, 02 Dec 2026 09:03:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796230941;
- x=1796835741; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796230996;
+ x=1796835796; darn=dpdk.org; 
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=ePszl9fwAm1PvhzpWofSlbjCCj3M7um9zzgLolvyp8g=;
- b=TXYpUOMAJjnJrtoSxx1IZ2QPPycsSMsNHmsqiVp47t9GdkNxPLsXU7ittV0TK3OZLy
- vsqdpA3YVlsK//4npuvIRIzdsvLBYfGdWgExXcNmmsSNDuP+JlKFx2hEGG9Lp8roM77Y
- QsuG8uaClJLJzwhQodL0oO/HA9sj8+2xuK87ehDrtlRHy1idG5GjLkBP1hHHsktRNXxE
- gMM2nxc90YOuL6UMBuJecQNlFPOWgHonKsssVHS8GxHVHSOJjHeGUlHubAjVvU+8iClr
- tiwoCT3R4ceqQd3iZEIzqoGcULw+fWcWmDYaTWDzhcpqsOImhfRVEB/qY57Yp57Gs29u
- cctQ==
+ bh=1jdnVunI+cXAWJ3evqDYJszwKsPxycPLZFHNcz8oKyA=;
+ b=c+4pUamvrcXxJDjrjAoamshU2JZFHt2/IW8hUYVIJhyhEwlfn/qcaIW2GkfE0cFK9g
+ 6rnB9FYH90FGVXum3kRt9l4vDCxB4CY9e/FgLf2bif8SwEBmR8/atSDs4DvZENK4X9Wr
+ sS1MjPQDc0br81ywODnb8XZ1Vanr2MVgc5lSELdaMZGQw+34lfjumbVakiooZ+QctFnm
+ uMyEy90RCvdCUWN6Yp2xRgDZ6GnahRWGmrZ3RAT80k0lfLFtEzOCV8yWl/esLWnuk/YR
+ +cOUVqlwupE4FCAfPGr2Wyy5vj/JVBb2KdaHjLHsZGfSEMa3sqP/xrqOS7JkVCadYISu
+ okig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796230941; x=1796835741;
+ d=1e100.net; s=20260707; t=1796230996; x=1796835796;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=ePszl9fwAm1PvhzpWofSlbjCCj3M7um9zzgLolvyp8g=;
- b=EugB29/0M/bO+qwl97fYWTI+X+kWDZdfHP0VKt3ctJE8tOD2wbZ4fqRxcPuIUV4YiS
- t4PiXcikgRvwQFP+R5eooeyl9PQ4xRLng9vBn4rPB/51/i/4chXGw6eoP81kZa/TJSWC
- fS1dVcqz7OJGvdOpASYWhz05RwVkySq3rWfLX/Ha9NgO57EQaPW5lJQSo4W4P9d7Tf1B
- kHkxN7bz4CIRBMfdjnkJn6IagyzDsdDwosYxAwv3T6M5+cBoMQM5MFgjQLHdCsbmEHcx
- 6h5Aj5KOQKHS6dd633qK2N9/ZZ3vJz26vVepiiySB/4ptGh6dIKZK7IenBR9U/uCzNtr
- OFjA==
-X-Gm-Message-State: APuU4Z8vqpDsvdglduIpaoaF0VRrak7cLFjv2DlFzRCmCGow30RDHtkb
- +p494JhaPoLQhul6UExpC97kCjNHGWa6n3Mwwe45PswPFeDijSgBlawnJCYfahHjgK4=
-X-Gm-Gg: AZFdTZcoLS6NtNClRgucugCCcre4q+CS31L/HVOsq/B5xBPY2ua41flmUl5E1JrQaKg
- 6sroJHFFqa2iE22CKCo59kanKTToit70ehEUK79peNV0u0AGbHnZ/3bS/XPLvxG+p1zHyjtJgXD
- qvCfzSA9pdsgc7xEVs8lwjlvwLAmDhBbsAVqiIZ4Q55+Eh+0iD0MBYs2JZp7+KoIPUJcSZlxya0
- EqQvxkmP9svrD5q2ee3aIxx7EhNKGlHdxHgXSrvbTBcQjPrdgTe6dmyBPAro7rT+9FFl/CsGEAI
- JNmKQ70tjaDC0TZpwPFeVZQXKOGu+Ff25ExGS/F3ZjpOui4yGaO+lF18KjgEnsd0Gwuka73d8Ku
- Z6IgmpQBGl9mOssDtGmOE2tcBSndPsG5T5SeUlq/MnTop/tCpTw3frnwPSdg7whcK7wHwzSIcZW
- pd2LSszNxn97x8Fqh/I88OIDqxTzkuD8NU+532b9/3udb9z+hsdbor6g7nF9g8CmzsvzlIn5MrQ
- mBZo+z5GhMmrVDJPgtaW5uio92tHy5MrGo3mzphUQYgqhIOaDEcMlpJmAusg6vbLwj8+uwRQR7w
- 0Hzf621jJ9yvqXEPjh6XjK2c31J4sUYvzPnch1WNrQwD1mYDAs9xykwB8mFe2bx1o+URyQ==
-X-Received: by 2002:a05:6a00:1818:b0:89e:261c:448b with SMTP id
- d2e1a72fcca58-8c87cb46a15mr39199264b3a.34.1796230940640; 
- Wed, 02 Dec 2026 09:02:20 -0800 (PST)
+ bh=1jdnVunI+cXAWJ3evqDYJszwKsPxycPLZFHNcz8oKyA=;
+ b=s0wKcdvPCHXPDIIGyrfrr/qP1/tGOKEGJHggnt+e1sUTS247Q3xS0KCuOxMB2vqefo
+ qRCdJtOeFIM3uHvW45ML4b0S1C6y+zJK3S1kxPFQEo93sE9vrahuvPypyexxBxG3ivC1
+ 5xBuzg7tnbO1ELghyxk7KAAl7L7xxGVHOUJDwRx1X88XASHjgGw1ZR8lgv2sm1DjLpPq
+ JQiyyEMf45HEvrKxoSVqe0d/MUhfPar7gbXCLU4w/+KVHEtj3YLUEun0g2xAuryzmTl/
+ c8pliz+U8R1BGbFlpJMSJEg6vI6SPjvUX167VjX20HS2QgUKn6LvphKb2WtJFjdfdKcO
+ fbDw==
+X-Gm-Message-State: APuU4Z8Q1xOwZgSacrXL/Ecm/u07iZhDk+oWEQZaEb8rcxY39B5BWMl3
+ ITY+ZMTt+gjmbkIJAPgoq+Xk6oKzrPvs53BvIQ1goDrJ51spQoGabBqbuzUHw+QKFTA=
+X-Gm-Gg: AZFdTZegL86stj4pbOqHzvJa1Q906mPuzxmx4G8xsB6dP9NZYBLIuwZJcUMrAgAhL82
+ oUxQNIwym143qkiTGkgP8KZRCvUUHE9SSQQw8YyoT7Mz1D/W+Fw70n13ptY2Z5YJsZSnfWojIYi
+ sF9DyHajk1L+zPo2vZICeSrlp2p7wDR3eJBJcLL0igqbLOyK1K4/e13Osodv0vTKJ1OuMjQ1sjq
+ WWB1mxM5iayY+mre/dWAD/LpxaR6uJtH9d4wOER9ExCBQ2la2rAsHwKXYRsQ8lmq4kcb3OvKQGC
+ y0KUIErq8PpAVDs3TORgH0jyh213u6xbgT2aKUlyfAzD8or9IrJ5O3aSgywj7rrRbAnog87TFOH
+ QR1OGd2UxhTTvFr32V+6bOvr2dMLRZykvyLa7WtrBzwDEx56W+wTjPJfE3hzACBDmcTAIz0QOX+
+ 1g83zb5rbmkI5YyOEG6YWEgAAVMqpVHW9zfmqz1CCIofr4eFT5olLMrCRcSWJFoF9f6PA0nTsLs
+ r1/U1OQCc0A7UVkq4rSuYT90eq2vJSIeixgcpCOuNKUe7hL0aDur2wvqtL/DHsooDXBb1xf6JyX
+ gtfnFSUf+mAKU0aiMoM8zlMuyoO2eU2CJtUCjsfA4xvAXXBriFPkhVIFZpRemLK6idb+6FAE0ZW
+ bQ5w9Hb0Pge9MdtY=
+X-Received: by 2002:a05:6a00:84d:b0:883:4a94:8132 with SMTP id
+ d2e1a72fcca58-8c7dd9d6a17mr30026443b3a.20.1796230996448; 
+ Wed, 02 Dec 2026 09:03:16 -0800 (PST)
 Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8c87334890csm22420140b3a.33.2026.12.02.09.02.20
+ d2e1a72fcca58-8c87343f726sm23133261b3a.36.2026.12.02.09.03.16
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 09:02:20 -0800 (PST)
-Date: Wed, 2 Dec 2026 09:02:18 -0800
+ Wed, 02 Dec 2026 09:03:16 -0800 (PST)
+Date: Wed, 2 Dec 2026 09:03:14 -0800
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: scott.k.mitch1@gmail.com
 Cc: dev@dpdk.org
 Subject: Re: [RFC v1] net/af_packet: add io_uring TX acceleration
-Message-ID: <20261202090218.4072357a@phoenix.local>
+Message-ID: <20261202090314.66531ee7@phoenix.local>
 In-Reply-To: <20260204161202.36805-1-scott.k.mitch1@gmail.com>
 References: <20260204161202.36805-1-scott.k.mitch1@gmail.com>
 X-Archived-By: <archiver.kernel.org>
@@ -82,25 +83,25 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On Wed,  4 Feb 2026 08:12:02 -0800
 scott.k.mitch1@gmail.com wrote:
 
-> +	if (rc < 0) {
-> +		PMD_LOG(WARNING, "AF_PACKET PMD Failed io_uring_queue_init_params (error %d: %s), "
-> +			"tx_queue=%u sq_size=%" PRIu32 " flags=0x%X sq_thread_cpu=%u "
-> +			"sq_thread_idle=%u, falling back to synchronous sendto()",
-> +			-rc, strerror(-rc), q, tx_io_uring_sq_size, uring_params.flags,
-> +			uring_params.sq_thread_cpu, uring_params.sq_thread_idle);
-> +		return;
+> @@ -834,6 +1119,12 @@ rte_pmd_init_internals(struct rte_vdev_device *dev,
+>  		       unsigned int qdisc_bypass,
+>  		       const char *fanout_mode,
+>  			bool txpollnotrdy,
+> +			bool tx_io_uring_enabled,
+> +			uint32_t tx_io_uring_sq_size,
+> +			uint32_t tx_io_uring_sq_thread_idle_ms,
+> +			uint32_t *tx_io_uring_kq_cores,
+> +			uint32_t tx_io_uring_kq_cores_size,
+> +			uint32_t tx_io_uring_wq_num,
 
-The log messages here are getting too long. If you really need debug info better
-done by tracing.
-
-Also it looks like if any of this fails driver will be left in a bad state
-without telling user.
+These all look like they should be in one struct.
