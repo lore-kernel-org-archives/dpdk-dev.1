@@ -2,99 +2,51 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F206606A329
-	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 11:24:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CA75606A31A
+	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 12:26:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=kaspersky.com header.i=@kaspersky.com header.a=rsa-sha256 header.s=mail202505 header.b=ayUsRe8U
+	dkim=pass (1024-bit key, unprotected) header.d=h-partners.com header.i=@h-partners.com header.a=rsa-sha256 header.s=dkim header.b=WJSlFtpE
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 603AC402D9;
-	Wed,  2 Dec 2026 12:24:57 +0100 (CET)
-Received: from mx15.kaspersky-labs.com (mx15.kaspersky-labs.com
- [46.165.235.169])
- by mails.dpdk.org (Postfix) with ESMTPS id 76C6E402D5;
- Wed,  2 Dec 2026 12:24:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kaspersky.com;
- s=mail202505; t=1796210696;
- bh=lfPqhiHSb0JODVFH91eFmDZY+88Uu3ib7OrYeKOVkIk=;
- h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
- b=ayUsRe8UaQ4lzWZTI9+yKe2DWSmJongRWSUuNtaQEaH3STOj5T5ZzhioyZ3BrHCCF
- +BXi6YG1/YLPv7EEDUv8kfRb/1hWg43R+9vNEWvck/Eg0jOrHlCwusyxV9QvYHUegW
- ui+/UhQmEFGTjrJ9M7YlYzcgT9yNsgKLkdUW8i2CeBkSOU205HO12cMY7xl4WpFdrK
- BU2MP0j/o/YryyVMckcqmq9PsrnkQxtIyEch7D25WoQ6KhsvdIdP97HrMRh1m9/UkE
- A1B821U6Yy0rZ/xpwt77Q/LWPfsIXMzqyLmMvGDktxyca8Vjdpyj9yP2erZlDYpVp8
- ZMrH5vEmUxRiA==
-Received: from relay15.kaspersky-labs.com (localhost [127.0.0.1])
- by relay15.kaspersky-labs.com (Postfix) with ESMTP id 22D72A082F;
- Wed,  2 Dec 2026 14:24:56 +0300 (MSK)
-Received: from mail-hq2.kaspersky.com (unknown [91.103.66.202])
- (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
- (Client CN "mail-hq2.kaspersky.com",
- Issuer "Kaspersky MailRelays CA G3" (verified OK))
- by mailhub15.kaspersky-labs.com (Postfix) with ESMTPS id 04D1FA0825;
- Wed,  2 Dec 2026 14:24:54 +0300 (MSK)
-Received: from kotkov-o.avp.ru (10.16.105.25) by HQMAILSRV4.avp.ru
- (10.64.57.54) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 14:24:53 +0300
-From: Oleg Kotkov <Oleg.Kotkov@kaspersky.com>
-To: <dimon.zhao@nebula-matrix.com>, <leon.yu@nebula-matrix.com>,
- <sam.chen@nebula-matrix.com>
-CC: <dev@dpdk.org>, Oleg Kotkov <Oleg.Kotkov@kaspersky.com>, <stable@dpdk.org>
-Subject: [PATCH] net/nbl: fix late device data check in configure callback
-Date: Wed, 2 Dec 2026 14:24:43 +0300
-Message-ID: <20261202112444.2643835-1-Oleg.Kotkov@kaspersky.com>
-X-Mailer: git-send-email 2.43.0
+	by mails.dpdk.org (Postfix) with ESMTP id 9D56A402E1;
+	Wed,  2 Dec 2026 13:26:43 +0100 (CET)
+Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com
+ [113.46.200.217])
+ by mails.dpdk.org (Postfix) with ESMTPS id E6C5B402D5
+ for <dev@dpdk.org>; Wed,  2 Dec 2026 13:26:40 +0100 (CET)
+dkim-signature: v=1; a=rsa-sha256; d=h-partners.com; s=dkim;
+ c=relaxed/relaxed; q=dns/txt; h=From;
+ bh=hFjkrV8Mv/IbRZcjrYGamufbRiddiHpUQ+g+djql2x4=;
+ b=WJSlFtpEYJpTRC1VzZ4pYbVWjK0MNycmuHtTdTzOzPb7Va9xTCk+Wdk6W8tQPT5SYRYA932nE
+ OCZabzctGFM0XAgLTfLhlRusMmrUcp1SiMj72RNCXj8f47CpLYtdAOTtrnDRRC2/zemmouVYxum
+ GGGvReIaOWitzRPsvr2UoV0=
+Received: from mail.maildlp.com (unknown [172.19.162.140])
+ by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jfcR3213pzcb0f;
+ Wed,  2 Dec 2026 20:25:19 +0800 (CST)
+Received: from dggpemr100003.china.huawei.com (unknown [7.185.36.150])
+ by mail.maildlp.com (Postfix) with ESMTPS id DFC62202E6;
+ Wed,  2 Dec 2026 20:26:37 +0800 (CST)
+Received: from localhost.localdomain (10.50.163.32) by
+ dggpemr100003.china.huawei.com (7.185.36.150) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 2 Dec 2026 20:26:37 +0800
+From: Shuaisong Yang <yangshuaisong@h-partners.com>
+To: Anatoly Burakov <anatoly.burakov@intel.com>, Sivaprasad Tummala
+ <sivaprasad.tummala@amd.com>
+CC: <dev@dpdk.org>, <yangshuaisong@h-partners.com>,
+ <tangchengchang@huawei.com>, <liuyonglong@huawei.com>,
+ <fengchengwen@huawei.com>, Huisong Li <lihuisong@huawei.com>
+Subject: [PATCH v2 3/9] examples/l3fwd-power: extract functions for power QoS
+Date: Wed, 2 Dec 2026 20:26:23 +0800
+Message-ID: <20261202122629.3631041-4-yangshuaisong@h-partners.com>
+X-Mailer: git-send-email 2.33.0
+In-Reply-To: <20261202122629.3631041-1-yangshuaisong@h-partners.com>
+References: <20261202122629.3631041-1-yangshuaisong@h-partners.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: HQMAILSRV3.avp.ru (10.64.57.53) To HQMAILSRV4.avp.ru
- (10.64.57.54)
-X-KSE-ServerInfo: HQMAILSRV4.avp.ru, 9
-X-KSE-AntiSpam-Interceptor-Info: scan successful
-X-KSE-AntiSpam-Version: 6.1.1, Database issued on: 12/02/2026 11:04:53
-X-KSE-AntiSpam-Status: KAS_STATUS_NOT_DETECTED
-X-KSE-AntiSpam-Method: none
-X-KSE-AntiSpam-Rate: 0
-X-KSE-AntiSpam-Info: Lua profiles 208044 [Dec 02 2026]
-X-KSE-AntiSpam-Info: Version: 6.1.1.27
-X-KSE-AntiSpam-Info: Envelope from: Oleg.Kotkov@kaspersky.com
-X-KSE-AntiSpam-Info: LuaCore: 137 0.3.137
- b38bf689564ab3736c649271a1585df5cebd87d6
-X-KSE-AntiSpam-Info: {date_rfc_vio_soft_silent}
-X-KSE-AntiSpam-Info: {Tracking_cluster_exceptions}
-X-KSE-AntiSpam-Info: {Tracking_real_kaspersky_domains}
-X-KSE-AntiSpam-Info: {Tracking_black_eng_exceptions}
-X-KSE-AntiSpam-Info: {Tracking_from_domain_doesnt_match_to}
-X-KSE-AntiSpam-Info: kotkov-o.avp.ru:7.1.1,5.0.1; kaspersky.com:7.1.1,5.0.1;
- 127.0.0.199:7.1.2; d41d8cd98f00b204e9800998ecf8427e.com:7.1.1
-X-KSE-AntiSpam-Info: {Tracking_white_helo}
-X-KSE-AntiSpam-Info: {Tracking_black_eng_exceptions_lk}
-X-KSE-AntiSpam-Info: FromAlignment: s
-X-KSE-AntiSpam-Info: Rate: 0
-X-KSE-AntiSpam-Info: Status: not_detected
-X-KSE-AntiSpam-Info: Method: none
-X-KSE-Antiphishing-Info: Clean
-X-KSE-Antiphishing-ScanningType: Deterministic
-X-KSE-Antiphishing-Method: None
-X-KSE-Antiphishing-Bases: 12/02/2026 11:07:00
-X-KSE-AttachmentFiltering-Interceptor-Info: no applicable attachment filtering
- rules found
-X-KSE-Antivirus-Interceptor-Info: scan successful
-X-KSE-Antivirus-Info: Clean, bases: 12/2/2026 9:35:00 AM
-X-KSE-BulkMessagesFiltering-Scan-Result: InTheLimit
-X-KSE-AttachmentFiltering-Interceptor-Info: no applicable attachment filtering
- rules found
-X-KSE-BulkMessagesFiltering-Scan-Result: InTheLimit
-X-KSMG-AntiPhishing: NotDetected
-X-KSMG-AntiSpam-Interceptor-Info: not scanned
-X-KSMG-AntiSpam-Status: not scanned, disabled by settings
-X-KSMG-AntiVirus: Kaspersky Secure Mail Gateway, version 3.1.0.9599,
- bases: 2026/12/02 05:45:00 #29019544
-X-KSMG-AntiVirus-Status: NotDetected, skipped
-X-KSMG-LinksScanning: NotDetected
-X-KSMG-Message-Action: skipped
-X-KSMG-Rule-ID: 52
+X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
+ dggpemr100003.china.huawei.com (7.185.36.150)
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -104,52 +56,174 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-16.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-nbl_dev_configure() reads eth_dev->data->dev_private before checking
-whether eth_dev->data is NULL. Move the adapter lookup after the check
-so the callback can return -EINVAL when device data is missing.
+From: Huisong Li <lihuisong@huawei.com>
 
-Fixes: 93b38df5a2ec ("net/nbl: support basic configuration")
-Cc: stable@dpdk.org
+Extract the power QoS initialization and deinitialization from
+init_power_library() and deinit_power_library() into dedicated
+power_qos_init() and power_qos_uninit() helpers.
 
-Signed-off-by: Oleg Kotkov <Oleg.Kotkov@kaspersky.com>
+power_qos_init() also gains a rollback path which restores the CPU
+resume latency of the cores that were already configured when a
+later step fails.
+
+Signed-off-by: Huisong Li <lihuisong@huawei.com>
+Signed-off-by: Shuaisong Yang <yangshuaisong@h-partners.com>
 ---
-When backporting to 25.11, also move the rx_mq_mode read below the
-device data check.
+ examples/l3fwd-power/main.c | 109 ++++++++++++++++++++++++------------
+ 1 file changed, 72 insertions(+), 37 deletions(-)
 
- drivers/net/nbl/nbl_dev/nbl_dev.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/net/nbl/nbl_dev/nbl_dev.c b/drivers/net/nbl/nbl_dev/nbl_dev.c
-index d28eea082f..1ab38efa81 100644
---- a/drivers/net/nbl/nbl_dev/nbl_dev.c
-+++ b/drivers/net/nbl/nbl_dev/nbl_dev.c
-@@ -13,11 +13,16 @@ static int nbl_dev_port_configure(struct nbl_adapter *adapter)
+diff --git a/examples/l3fwd-power/main.c b/examples/l3fwd-power/main.c
+index dc0002982a..03d8b3f5e1 100644
+--- a/examples/l3fwd-power/main.c
++++ b/examples/l3fwd-power/main.c
+@@ -2369,11 +2369,77 @@ static int power_cpufreq_uninit(void)
+ }
  
- int nbl_dev_configure(struct rte_eth_dev *eth_dev)
+ static int
+-init_power_library(void)
++power_qos_init(void)
  {
--	struct rte_eth_dev_data *dev_data = eth_dev->data;
--	struct nbl_adapter *adapter = ETH_DEV_TO_NBL_DEV_PF_PRIV(eth_dev);
-+	struct rte_eth_dev_data *dev_data;
-+	struct nbl_adapter *adapter;
++	int lcore_init[RTE_MAX_LCORE] = {0};
+ 	unsigned int lcore_id;
  	int ret;
  
--	if (dev_data == NULL || adapter == NULL)
-+	dev_data = eth_dev->data;
-+	if (dev_data == NULL)
-+		return -EINVAL;
++	if (cpu_resume_latency == -1)
++		return 0;
 +
-+	adapter = ETH_DEV_TO_NBL_DEV_PF_PRIV(eth_dev);
-+	if (adapter == NULL)
- 		return -EINVAL;
++	RTE_LCORE_FOREACH(lcore_id) {
++		/* Back old CPU resume latency. */
++		ret = rte_power_qos_get_cpu_resume_latency(lcore_id);
++		if (ret < 0) {
++			RTE_LOG(ERR, L3FWD_POWER,
++				"Failed to get cpu resume latency on lcore-%u, ret=%d.\n",
++				lcore_id, ret);
++			goto uninit_qos;
++		}
++		resume_latency_bk[lcore_id] = ret;
++
++		/*
++		 * Set the cpu resume latency of the worker lcore based
++		 * on user's request. If set strict latency (0), just
++		 * allow the CPU to enter the shallowest idle state to
++		 * improve performance.
++		 */
++		ret = rte_power_qos_set_cpu_resume_latency(lcore_id, cpu_resume_latency);
++		if (ret != 0) {
++			RTE_LOG(ERR, L3FWD_POWER,
++				"Failed to set cpu resume latency on lcore-%u, ret=%d.\n",
++				lcore_id, ret);
++			goto uninit_qos;
++		}
++		lcore_init[lcore_id] = 1;
++	}
++
++	return 0;
++
++uninit_qos:
++	RTE_LCORE_FOREACH(lcore_id) {
++		if (lcore_init[lcore_id] == 0)
++			break;
++
++		/* Restore the original value. */
++		rte_power_qos_set_cpu_resume_latency(lcore_id,
++						     resume_latency_bk[lcore_id]);
++	}
++
++	return ret;
++}
++
++static void
++power_qos_uninit(void)
++{
++	unsigned int lcore_id;
++
++	if (cpu_resume_latency == -1)
++		return;
++
++	RTE_LCORE_FOREACH(lcore_id) {
++		/* Restore the original value. */
++		rte_power_qos_set_cpu_resume_latency(lcore_id,
++						     resume_latency_bk[lcore_id]);
++	}
++}
++
++static int
++init_power_library(void)
++{
++	int ret;
++
+ 	ret = power_cpufreq_init();
+ 	if (ret != 0) {
+ 		RTE_LOG(ERR, L3FWD_POWER,
+@@ -2385,34 +2451,10 @@ init_power_library(void)
+ 	if (ret != 0)
+ 		return ret;
  
- 	NBL_LOG(DEBUG, "Begin to configure the device, state: %d", adapter->state);
+-	if (cpu_resume_latency != -1) {
+-		RTE_LCORE_FOREACH(lcore_id) {
+-			/* Back old CPU resume latency. */
+-			ret = rte_power_qos_get_cpu_resume_latency(lcore_id);
+-			if (ret < 0) {
+-				RTE_LOG(ERR, L3FWD_POWER,
+-					"Failed to get cpu resume latency on lcore-%u, ret=%d.\n",
+-					lcore_id, ret);
+-				return ret;
+-			}
+-			resume_latency_bk[lcore_id] = ret;
+-
+-			/*
+-			 * Set the cpu resume latency of the worker lcore based
+-			 * on user's request. If set strict latency (0), just
+-			 * allow the CPU to enter the shallowest idle state to
+-			 * improve performance.
+-			 */
+-			ret = rte_power_qos_set_cpu_resume_latency(lcore_id,
+-							cpu_resume_latency);
+-			if (ret != 0) {
+-				RTE_LOG(ERR, L3FWD_POWER,
+-					"Failed to set cpu resume latency on lcore-%u, ret=%d.\n",
+-					lcore_id, ret);
+-				return ret;
+-			}
+-		}
+-	}
++	ret = power_qos_init();
++	if (ret != 0)
++		RTE_LOG(ERR, L3FWD_POWER,
++			"Initialize power QoS lib failed, ret = %d.\n", ret);
+ 
+ 	return ret;
+ }
+@@ -2420,7 +2462,6 @@ init_power_library(void)
+ static int
+ deinit_power_library(void)
+ {
+-	unsigned int lcore_id, max_pkg, max_die, die, pkg;
+ 	int ret = 0;
+ 
+ 	ret = power_cpufreq_uninit();
+@@ -2437,13 +2478,7 @@ deinit_power_library(void)
+ 		return ret;
+ 	}
+ 
+-	if (cpu_resume_latency != -1) {
+-		RTE_LCORE_FOREACH(lcore_id) {
+-			/* Restore the original value. */
+-			rte_power_qos_set_cpu_resume_latency(lcore_id,
+-						resume_latency_bk[lcore_id]);
+-		}
+-	}
++	power_qos_uninit();
+ 
+ 	return ret;
+ }
 -- 
-2.43.0
+2.33.0
 
