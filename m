@@ -2,73 +2,71 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61690606A322
-	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 17:51:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 703B8606A322
+	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 17:51:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=t6LdetAv
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tcS3czXR
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 1DE3C4068E;
-	Wed,  2 Dec 2026 18:50:38 +0100 (CET)
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com
- [209.85.216.41])
- by mails.dpdk.org (Postfix) with ESMTPS id 8943B40664
- for <dev@dpdk.org>; Wed,  2 Dec 2026 18:50:35 +0100 (CET)
-Received: by mail-pj1-f41.google.com with SMTP id
- 98e67ed59e1d1-3b41188c8b9so8516071a91.0
- for <dev@dpdk.org>; Wed, 02 Dec 2026 09:50:35 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 27979406B8;
+	Wed,  2 Dec 2026 18:50:39 +0100 (CET)
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com
+ [209.85.216.48])
+ by mails.dpdk.org (Postfix) with ESMTPS id 3985640664
+ for <dev@dpdk.org>; Wed,  2 Dec 2026 18:50:36 +0100 (CET)
+Received: by mail-pj1-f48.google.com with SMTP id
+ 98e67ed59e1d1-3b53db3d0a5so2591608a91.0
+ for <dev@dpdk.org>; Wed, 02 Dec 2026 09:50:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796233834;
- x=1796838634; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796233835;
+ x=1796838635; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=+CmjF249SkS/vb3YR6c6C9T9DxP5Oli6KKpVnMVT2us=;
- b=t6LdetAv6G4I00lTOCOsucQWybZ2bhkNwZuhEWz2u5ZEDKSvc5RqvmppKgX1ByHj4m
- K1pf0mMVIKQSng8t/mQM/eWrpwS+EcyJUHjr0xLlxCvLN1tmWd5ZQpGybP1dTlhncznZ
- A5uq9WDP0df4sArWJ2RGK21HEK3+xKv6LHKH/pSuZbgnjscW9oPaoMekRSmV/ynTpveX
- hUDQceq7fMUblTbQmN+9NN1EyUe35CRjdzCx0YygOO/CdDA7r6JS2pPZLoUTcCwao6g0
- wd3RhyPV15IUZGeI9yP5A4wgUt525vSEq2xhGAt7gjPnDHeha6jG1ei5ndBn2du6e+Mi
- IzKA==
+ bh=bg5gdun//LTcFrUYPJnGEjLAQhUVtGFVi0+hL7HzO9U=;
+ b=tcS3czXRLSSPJRPlwWnCbimhITHXvCBT44A0r+zB+Kj/Lo/LakGsCmJzyibrcDC0B1
+ jo12YQDM8ddE5d7DEcGgOcDSbWwQpQnp/5A8CFPjt/aJzyqkfVmuVLjq7rUEFfecZNGZ
+ qNbA7Z7N5rkWXbUvHEemUX8ltNS/5XGvgJm8VHroiNUAQTBJadDUQkbIlL2NgJ4OLKF/
+ FShLDrDExxWOtEtqnJskH3/7EpQMUaKqsXbtrkdxVZsj0SyzE/00BSkz90JlPwTe7XCO
+ Mp+HYQAC+GSwUqN7cCBvmaHb/yTjZ9bfBvsnl6YeOLbzZRZJyW9g6J5w6MgfhIy5Ywn9
+ YGHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796233834; x=1796838634;
+ d=1e100.net; s=20260707; t=1796233835; x=1796838635;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=+CmjF249SkS/vb3YR6c6C9T9DxP5Oli6KKpVnMVT2us=;
- b=aKgb6h/m1b8LZzj7SOfO18/UVn5N2CBV2UqxkLygGAW3rjjUtx1nr+r6ioDvuoRWn+
- +Bez/a5G3wVmtCBBnM1IPiJUZ3VvT2Qr4M9VZ0tMlB67jPJl1eOBHNDehoAf/GETdNjL
- KHvDpNbhmpwylCVu4I+1IBEBYIa5e74oQx94idSfyjXIudB7/m3D2Hb/X8aDz/5LPo5o
- keSMk+J217jnCJ3CSndNclsAJtvbN9k4puW7mY/RaPsa5/RVsaN7fV3YLRxi4oAuWOyj
- csS9SqSG73UWBa7gTDXNAFXVbTcKAGjZgzr5tOgPgh+bF3FYl5892vqsY1zWsyQPSsyq
- tV1g==
-X-Gm-Message-State: APuU4Z/JFKLruGmSiEPU70/hZ6xrK90nCXhb2afuxuKrZwqkhyB5iA83
- U0UqeqYXtzWB3iLXm5jAxrpgFEJDsawrcGeljxIMNQFaJsDyc65KJ5FAbROymB+SoWEsw0p4RSV
- qBppq
-X-Gm-Gg: AZFdTZeX7mP6VFUipdkVOgHrRAtL+c5/PiPttP/OClEEGNW8cuHG3wCBAaw/DSPx5Mz
- c50WkzAY8HZmWtZskm7zPiKZ9mrHegduH1gkbU5YH9EvHaD7jewx+Ti1fQ7lYt9JsETH3m+dGfY
- yKMBFF2a2GVUKBzgtsymQLcEysZ/hYTF1PKhuQB6jYd0gr1c2KCD23zsUd/lQCYRy3XwWq1kTmK
- G6d2DA7+AziamDopNc3BOj3Ilf0vEHd4H01kgytIA7Nfle0qQ0gx+7hXjUDUTOjRA4AQBGx6M/I
- zW+PXFsZkgUR9EZeCipGukQ1FJ1Mmm8Y0KY0iuQCrwisAkT4u27uzAGH7XuKxV7dOp1mM6Afmap
- 0XLcqhHdvzgkwj6pDRjtATMG/SBbeDSOMrHnIxtRB3ovtc2adIW2EqOZry59I5vKdjQOxZ46UEb
- kXVLFYv91TCF1LZj1mV8wPlNMIDvlzPdNuWGZQpRYV5qLIvQxFfSfxTXt7P444VjxRuTwO41tm3
- rad7ZQI6n1hmfFncfPNWi8IqfRj0wUqpl40fKljJP6cWNH7uKnQUwM+6oQtWPalmVJyaVYKyRbu
- ikFhfm3B+q1u+2Xkx6snIeIJ+i8uwRSf2WXoSUWv9O0UUb9gWo7J5ZVwqIaoVGV9qH4ItQ==
-X-Received: by 2002:a17:90b:5843:b0:3b5:776f:b4e8 with SMTP id
- 98e67ed59e1d1-3b5776fb60cmr12525792a91.65.1796233833799; 
- Wed, 02 Dec 2026 09:50:33 -0800 (PST)
+ bh=bg5gdun//LTcFrUYPJnGEjLAQhUVtGFVi0+hL7HzO9U=;
+ b=mJqwjbF6yxSlWoYfTYanHmO0kRe5CXcHpmHJ0dy7Tf9s1jQUBq9AGlbeOzpI2/M2wy
+ wQKU7EkzCZi8xk4EiSZCJp+dBONUCApAqCvy4nqkvJEPb/LaLIgNlknrLOrDgzOOPb9F
+ /+LGofB9WJOMM1j0i/Mc51QBYSwz3nI0DIhJQbYFC+DyZuuzWKGe+3o8X3DuF9ms74sX
+ UknC8FqFHf/8BOJebSBQwHJ+mAaXmAead2mKf+T1rg5vMOenIl9C2Eqy/mATIQ50RiT4
+ 5b5RXqqWEdJnYl7KYa0s3d00u/y2CYOmjbAq2H0JuhQppgccV+A+d1egcMX9BN8uBZVN
+ EIEw==
+X-Gm-Message-State: APuU4Z/+TRoLKTN33NNMAZ5bznb/IL3MDjUqSIQw9KsxTWnyuW6fmAmi
+ +g5iUaDcsuwpf4MT5nfSN4Cvrf9tZuvZg6ODG7knkeWfpvj4TOZymv0NBOdLDFmUyh499noECT/
+ 0abqo
+X-Gm-Gg: AZFdTZdG5zw5FgUCQASo8/ulmuhrlq7jTvzjSKU9pCW/paSBQAUY4WjnJjwipcjERsT
+ kLbdLtSuJWzfNat6LTnzGX7+UPIMGC0KGWd0EWN7gUm+Myli3nW3khMpA2Sq2qMxoapYpnem/oB
+ SCObftMv1AZFD1czZ4gz5IvdM+HItIxMLGuJGOQHuR5ZluyHIZ8MRYziwA5RjKLWSitasZJr0Bg
+ mQAyGq11z1pbPJMtBRrZTJU6X/9LSyEtjqJb98X8WpOK3ynR5ftEsDDuvxbWcl+WqsBXZNCvYud
+ QGZSscP54b/W+fnOSyA+/JNXMLGPHRiypI75IzVfsZwORust56lEKBcXANwjRKr9xn5ZRR6NoAj
+ ixNE/a82Q8DhNlCnMSfWGApVUf/969YcvaeLoamjpBBHXMCUqVWK+UreibqsHQV5999rGf17hPx
+ 1CaCuoCjhr17vSueZa0VGSupb1f4k/g+HZDdstQ+Gt92chn/9gU2GW+OJZhCPdTOX6aJ5X+iP/n
+ z28k4BwV8PyZ0hwZLIZSdG1rLpdg20nA+r7SqO5eDVu4s4NFWRae8yH+fPQ58F8nsqD2VdBnfTI
+ 1fso6DTTbwf+eXr+N7f55u768KuxfUYHWGZT8iAb6JxXEw8KVBKmo3UCo9JOYtD3qhht
+X-Received: by 2002:a17:90b:2c84:b0:3b3:c3b9:7de6 with SMTP id
+ 98e67ed59e1d1-3b41c8fe20emr39218600a91.13.1796233834546; 
+ Wed, 02 Dec 2026 09:50:34 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
  98e67ed59e1d1-3b5c784e74esm211314a91.6.2026.12.02.09.50.33
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 09:50:33 -0800 (PST)
+ Wed, 02 Dec 2026 09:50:34 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
-Cc: Dawid Wesierski <dawid.wesierski@intel.com>,
- Marek Kasiewicz <marek.kasiewicz@intel.com>,
- Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH v2 5/7] pcapng: add user-supplied timestamp support
-Date: Wed,  2 Dec 2026 09:49:43 -0800
-Message-ID: <20261202175028.4071813-6-stephen@networkplumber.org>
+Cc: Stephen Hemminger <stephen@networkplumber.org>
+Subject: [PATCH v2 6/7] test/pcapng: compare timestamps in one clock domain
+Date: Wed,  2 Dec 2026 09:49:44 -0800
+Message-ID: <20261202175028.4071813-7-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261202175028.4071813-1-stephen@networkplumber.org>
 References: <20261201224258.1962108-1-stephen@networkplumber.org>
@@ -92,314 +90,104 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Dawid Wesierski <dawid.wesierski@intel.com>
+The pcapng test bounded the packet timestamps it read back using
+clock_gettime(CLOCK_REALTIME) sampled around the capture, but the
+timestamps in the file come from the TSC converted with the reference
+point EAL records at init. Comparing the two measures the drift
+between the calibrated TSC rate and NTP's slewing of the wall clock,
+which grows with process uptime. Packets were reported a few tens of
+microseconds before the start of the window.
 
-An application may have a better time for a packet than the TSC at
-copy time, for example a hardware Rx timestamp, but rte_pcapng_copy()
-always timestamps with the TSC.
+Bound the window with rte_tsc_to_ns() so both sides of the comparison
+come from the same reference point.
 
-Add rte_pcapng_copy_ts(), which takes the time of the packet in
-nanoseconds since the Unix epoch and stores it as given.
-rte_pcapng_copy() becomes a wrapper that converts the TSC with
-rte_tsc_to_ns() and passes the result, so both entry points share one
-implementation.
+What matters for analysis is the time between packets rather than the
+absolute offset, so also check that the timestamps never go backwards.
+A reference point that moved during the capture would show up as a
+negative delta, which no test covered before.
 
-rte_pcapng_copy() keeps its signature, so no API or ABI is broken and
-no deprecation notice is needed. The new function is experimental.
-
-Signed-off-by: Marek Kasiewicz <marek.kasiewicz@intel.com>
-Signed-off-by: Dawid Wesierski <dawid.wesierski@intel.com>
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- app/test/test_pcapng.c                 | 89 ++++++++++++++++++++++++++
- doc/guides/prog_guide/pcapng_lib.rst   |  4 ++
- doc/guides/rel_notes/release_27_03.rst |  7 ++
- lib/pcapng/rte_pcapng.c                | 39 +++++++----
- lib/pcapng/rte_pcapng.h                | 50 ++++++++++++++-
- 5 files changed, 177 insertions(+), 12 deletions(-)
+ app/test/test_pcapng.c | 30 ++++++++++++++++++++++++++----
+ 1 file changed, 26 insertions(+), 4 deletions(-)
 
 diff --git a/app/test/test_pcapng.c b/app/test/test_pcapng.c
-index 3e190888b6..7e19aa4096 100644
+index 7e19aa4096..0cf5d469e5 100644
 --- a/app/test/test_pcapng.c
 +++ b/app/test/test_pcapng.c
-@@ -18,6 +18,7 @@
- #endif
- 
- #include <rte_bus_vdev.h>
-+#include <rte_errno.h>
- #include <rte_ethdev.h>
- #include <rte_ether.h>
- #include <rte_ip.h>
-@@ -673,6 +674,93 @@ test_write_before_open(void)
- 	return -1;
- }
- 
-+static int
-+test_pcapng_timestamp(void)
-+{
-+	char file_name[PATH_MAX] = "/tmp/pcapng_test_XXXXXX.pcapng";
-+	char errbuf[PCAP_ERRBUF_SIZE];
-+	rte_pcapng_t *pcapng = NULL;
-+	struct dummy_mbuf mbfs;
-+	struct pcap_pkthdr h;
-+	struct rte_mbuf *mc;
-+	uint64_t pcap_ts, ns;
-+	pcap_t *pcap;
-+	int ret, tmp_fd;
-+
-+	tmp_fd = mkstemps(file_name, strlen(".pcapng"));
-+	if (tmp_fd == -1) {
-+		perror("mkstemps() failure");
-+		return -1;
-+	}
-+
-+	pcapng = rte_pcapng_fdopen(tmp_fd, NULL, NULL, "pcapng_ts_test", NULL);
-+	if (pcapng == NULL) {
-+		printf("rte_pcapng_fdopen failed\n");
-+		close(tmp_fd);
-+		goto fail;
-+	}
-+
-+	ret = rte_pcapng_add_interface(pcapng, port_id, DLT_EN10MB, NULL, NULL, NULL);
-+	if (ret < 0) {
-+		printf("can not add port %u\n", port_id);
-+		goto fail;
-+	}
-+
-+	mbuf1_prepare(&mbfs);
-+
-+	/* One second ahead, so that it cannot be the TSC of the copy */
-+	pcap_ts = current_timestamp() + NS_PER_S;
-+	mc = rte_pcapng_copy_ts(port_id, 0, &mbfs.mb[0], mp,
-+				rte_pktmbuf_pkt_len(&mbfs.mb[0]),
-+				RTE_PCAPNG_DIRECTION_IN, "custom_ts", pcap_ts);
-+	if (mc == NULL) {
-+		printf("rte_pcapng_copy_ts failed\n");
-+		goto fail;
-+	}
-+
-+	ret = rte_pcapng_write_packets(pcapng, &mc, 1);
-+	rte_pktmbuf_free(mc);
-+	if (ret <= 0) {
-+		printf("Write of custom timestamp packet failed\n");
-+		goto fail;
-+	}
-+
-+	rte_pcapng_close(pcapng);
-+	pcapng = NULL;
-+
-+	pcap = pcap_open_offline_with_tstamp_precision(file_name,
-+						       PCAP_TSTAMP_PRECISION_NANO,
-+						       errbuf);
-+	if (pcap == NULL) {
-+		printf("pcap_open_offline failed: %s\n", errbuf);
-+		goto fail;
-+	}
-+
-+	if (pcap_next(pcap, &h) == NULL) {
-+		printf("No packets in file\n");
-+		pcap_close(pcap);
-+		goto fail;
-+	}
-+	pcap_close(pcap);
-+
-+	/* With nanosecond precision, tv_usec holds nanoseconds. */
-+	ns = (uint64_t)h.ts.tv_sec * NS_PER_S + h.ts.tv_usec;
-+	if (ns != pcap_ts) {
-+		printf("Timestamp mismatch: expected %"PRIu64" got %"PRIu64"\n",
-+		       pcap_ts, ns);
-+		goto fail;
-+	}
-+
-+	remove(file_name);
-+	return 0;
-+
-+fail:
-+	if (pcapng)
-+		rte_pcapng_close(pcapng);
-+	remove(file_name);
-+	return -1;
-+}
-+
- static void
- test_cleanup(void)
- {
-@@ -689,6 +777,7 @@ unit_test_suite test_pcapng_suite  = {
- 		TEST_CASE(test_add_interface),
- 		TEST_CASE(test_write_packets),
- 		TEST_CASE(test_write_before_open),
-+		TEST_CASE(test_pcapng_timestamp),
- 		TEST_CASES_END()
- 	}
+@@ -350,6 +350,7 @@ struct pkt_print_ctx {
+ 	unsigned int count;
+ 	uint64_t start_ns;
+ 	uint64_t end_ns;
++	uint64_t prev_ns;
  };
-diff --git a/doc/guides/prog_guide/pcapng_lib.rst b/doc/guides/prog_guide/pcapng_lib.rst
-index d18ebdbd1f..598cc6c93b 100644
---- a/doc/guides/prog_guide/pcapng_lib.rst
-+++ b/doc/guides/prog_guide/pcapng_lib.rst
-@@ -32,6 +32,10 @@ to determine the lower bound based on MTU.
- Collecting packets is done in two parts.
- The function ``rte_pcapng_copy`` is used to format and copy mbuf data
- and ``rte_pcapng_write_packets`` writes a burst of packets to the output file.
-+The timestamp of each packet is the TSC at the time of ``rte_pcapng_copy``.
-+An application that has a better time for the packet,
-+for example a hardware timestamp,
-+can give it in nanoseconds to ``rte_pcapng_copy_ts`` instead.
  
- The function ``rte_pcapng_write_stats`` can be used
- to write statistics information into the output file.
-diff --git a/doc/guides/rel_notes/release_27_03.rst b/doc/guides/rel_notes/release_27_03.rst
-index 63bb5ad42d..726c5b1e3f 100644
---- a/doc/guides/rel_notes/release_27_03.rst
-+++ b/doc/guides/rel_notes/release_27_03.rst
-@@ -61,6 +61,13 @@ New Features
-   to convert a TSC value into nanoseconds since 1/1/1970,
-   using a reference point recorded during EAL initialization.
+ static void
+@@ -398,6 +399,19 @@ parse_pcap_packet(u_char *user, const struct pcap_pkthdr *h,
+ 		goto error;
+ 	}
  
-+* **Added pcapng support for user-supplied timestamps.**
++	/*
++	 * Packets are stamped from the TSC and written in order, so the
++	 * time between them must never go backwards. A reference point
++	 * that moved mid-capture, for example by following a wall clock
++	 * step, would show up here as a negative delta.
++	 */
++	if (ns < ctx->prev_ns) {
++		printf("Timestamp went backwards by %"PRIu64" ns\n",
++		       ctx->prev_ns - ns);
++		goto error;
++	}
++	ctx->prev_ns = ns;
 +
-+  Added the experimental ``rte_pcapng_copy_ts()`` function,
-+  which takes the time of the packet in nanoseconds since the Unix epoch,
-+  for example a hardware Rx timestamp.
-+  ``rte_pcapng_copy()`` is unchanged and still uses the TSC at copy time.
-+
+ 	if (!rte_is_broadcast_ether_addr(&eh->dst_addr)) {
+ 		printf("Destination is not broadcast\n");
+ 		goto error;
+@@ -441,8 +455,16 @@ valid_pcapng_file(const char *file_name, uint64_t started, unsigned int expected
+ 	struct pkt_print_ctx ctx = { };
+ 	int ret;
  
- Removed Items
- -------------
-diff --git a/lib/pcapng/rte_pcapng.c b/lib/pcapng/rte_pcapng.c
-index f09253ab94..d6f50c2fc0 100644
---- a/lib/pcapng/rte_pcapng.c
-+++ b/lib/pcapng/rte_pcapng.c
-@@ -473,20 +473,25 @@ pcapng_vlan_insert(struct rte_mbuf *m, uint16_t ether_type, uint16_t tci)
-  *    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-  */
++	/*
++	 * Packet timestamps come from the TSC converted with the reference
++	 * point EAL took at init. Comparing them against CLOCK_REALTIME
++	 * read now would measure the drift between the calibrated TSC rate
++	 * and NTP's slewing of the wall clock, so bound the window using
++	 * the same conversion the library uses.
++	 */
+ 	ctx.start_ns = started;
+-	ctx.end_ns = current_timestamp() + NS_PER_S;
++	ctx.end_ns = rte_tsc_to_ns(rte_get_tsc_cycles()) + NS_PER_S;
++	ctx.prev_ns = started;
  
--/* Make a copy of original mbuf with pcapng header and options */
--RTE_EXPORT_SYMBOL(rte_pcapng_copy)
-+/*
-+ * Make a copy of original mbuf with pcapng header and options.
-+ *
-+ * The timestamp is the caller's time of the packet, in nanoseconds
-+ * since the Unix epoch, and is stored as given.
-+ */
-+RTE_EXPORT_EXPERIMENTAL_SYMBOL(rte_pcapng_copy_ts, 27.03)
- struct rte_mbuf *
--rte_pcapng_copy(uint16_t port_id, uint32_t queue,
--		const struct rte_mbuf *md,
--		struct rte_mempool *mp,
--		uint32_t length,
--		enum rte_pcapng_direction direction,
--		const char *comment)
-+rte_pcapng_copy_ts(uint16_t port_id, uint32_t queue,
-+		   const struct rte_mbuf *md,
-+		   struct rte_mempool *mp,
-+		   uint32_t length,
-+		   enum rte_pcapng_direction direction,
-+		   const char *comment,
-+		   uint64_t timestamp)
- {
- 	struct pcapng_enhance_packet_block *epb;
- 	uint32_t orig_len, pkt_len, padding, flags;
- 	struct pcapng_option *opt;
--	uint64_t timestamp;
- 	uint16_t optlen;
- 	struct rte_mbuf *mc;
- 	bool rss_hash;
-@@ -618,8 +623,6 @@ rte_pcapng_copy(uint16_t port_id, uint32_t queue,
- 	/* Interface index is filled in later during write */
- 	mc->port = port_id;
+ 	ctx.pcap = pcap_open_offline_with_tstamp_precision(file_name,
+ 							   PCAP_TSTAMP_PRECISION_NANO,
+@@ -474,7 +496,7 @@ test_add_interface(void)
+ 	char file_name[PATH_MAX] = "/tmp/pcapng_test_XXXXXX.pcapng";
+ 	static rte_pcapng_t *pcapng;
+ 	int ret, tmp_fd;
+-	uint64_t now = current_timestamp();
++	uint64_t now = rte_tsc_to_ns(rte_get_tsc_cycles());
  
--	/* Put timestamp in nanoseconds */
--	timestamp = rte_tsc_to_ns(rte_get_tsc_cycles());
- 	epb->timestamp_hi = timestamp >> 32;
- 	epb->timestamp_lo = (uint32_t)timestamp;
+ 	tmp_fd = mkstemps(file_name, strlen(".pcapng"));
+ 	if (tmp_fd == -1) {
+@@ -535,7 +557,7 @@ test_write_packets(void)
+ 	char file_name[PATH_MAX] = "/tmp/pcapng_test_XXXXXX.pcapng";
+ 	rte_pcapng_t *pcapng = NULL;
+ 	int ret, tmp_fd, count;
+-	uint64_t now = current_timestamp();
++	uint64_t now = rte_tsc_to_ns(rte_get_tsc_cycles());
  
-@@ -636,6 +639,20 @@ rte_pcapng_copy(uint16_t port_id, uint32_t queue,
- 	return NULL;
- }
+ 	tmp_fd = mkstemps(file_name, strlen(".pcapng"));
+ 	if (tmp_fd == -1) {
+@@ -625,7 +647,7 @@ test_write_before_open(void)
+ 	/* Small delay so the capture start is measurably after the copies */
+ 	rte_delay_us_block(100);
  
-+RTE_EXPORT_SYMBOL(rte_pcapng_copy)
-+struct rte_mbuf *
-+rte_pcapng_copy(uint16_t port_id, uint32_t queue,
-+		const struct rte_mbuf *md,
-+		struct rte_mempool *mp,
-+		uint32_t length,
-+		enum rte_pcapng_direction direction,
-+		const char *comment)
-+{
-+	return rte_pcapng_copy_ts(port_id, queue, md, mp, length,
-+				  direction, comment,
-+				  rte_tsc_to_ns(rte_get_tsc_cycles()));
-+}
-+
- /* Write pre-formatted packets to file. */
- RTE_EXPORT_SYMBOL(rte_pcapng_write_packets)
- ssize_t
-diff --git a/lib/pcapng/rte_pcapng.h b/lib/pcapng/rte_pcapng.h
-index d8d328f710..647c9d6c2b 100644
---- a/lib/pcapng/rte_pcapng.h
-+++ b/lib/pcapng/rte_pcapng.h
-@@ -133,12 +133,60 @@ enum rte_pcapng_direction {
-  * @return
-  *   - The pointer to the new mbuf formatted for pcapng_write
-  *   - NULL on error such as invalid port or out of memory.
-+ *
-+ * The packet is timestamped with the TSC at the time of the copy,
-+ * converted to epoch time.
-+ * Use rte_pcapng_copy_ts() to give the time of the packet directly.
-  */
- struct rte_mbuf *
- rte_pcapng_copy(uint16_t port_id, uint32_t queue,
- 		const struct rte_mbuf *m, struct rte_mempool *mp,
- 		uint32_t length,
--		enum rte_pcapng_direction direction, const char *comment);
-+		enum rte_pcapng_direction direction,
-+		const char *comment);
-+
-+/**
-+ * @warning
-+ * @b EXPERIMENTAL: this API may change without prior notice.
-+ *
-+ * Format an mbuf for writing to file, with the time of the packet.
-+ *
-+ * Same as rte_pcapng_copy(), except that the caller gives the time of
-+ * the packet instead of it being taken from the TSC at copy time.
-+ *
-+ * @param port_id
-+ *   The Ethernet port on which packet was received
-+ *   or is going to be transmitted.
-+ * @param queue
-+ *   The queue on the Ethernet port where packet was received
-+ *   or is going to be transmitted.
-+ * @param mp
-+ *   The mempool from which the "clone" mbufs are allocated.
-+ * @param m
-+ *   The mbuf to copy
-+ * @param length
-+ *   The upper limit on bytes to copy.  Passing UINT32_MAX
-+ *   means all data (after offset).
-+ * @param direction
-+ *   The direction of the packet: receive, transmit or unknown.
-+ * @param comment
-+ *   Optional per packet comment.
-+ *   Truncated to UINT16_MAX characters.
-+ * @param timestamp
-+ *   Time of the packet in nanoseconds since the Unix epoch,
-+ *   for example a hardware timestamp.
-+ *
-+ * @return
-+ *   - The pointer to the new mbuf formatted for pcapng_write
-+ *   - NULL on error such as invalid port or out of memory.
-+ */
-+__rte_experimental
-+struct rte_mbuf *
-+rte_pcapng_copy_ts(uint16_t port_id, uint32_t queue,
-+		   const struct rte_mbuf *m, struct rte_mempool *mp,
-+		   uint32_t length,
-+		   enum rte_pcapng_direction direction,
-+		   const char *comment, uint64_t timestamp);
+-	now = current_timestamp();
++	now = rte_tsc_to_ns(rte_get_tsc_cycles());
  
- 
- /**
+ 	tmp_fd = mkstemps(file_name, strlen(".pcapng"));
+ 	if (tmp_fd == -1) {
 -- 
 2.53.0
 
