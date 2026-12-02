@@ -2,51 +2,50 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BA78606A329
-	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 12:58:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D9C4606A31A
+	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 12:59:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MZTPrQVy
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JKWwwKK4
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 6D0A640647;
-	Wed,  2 Dec 2026 13:58:49 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id 823D640682;
+	Wed,  2 Dec 2026 13:58:50 +0100 (CET)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
- by mails.dpdk.org (Postfix) with ESMTPS id 0601A40647
- for <dev@dpdk.org>; Wed,  2 Dec 2026 13:58:46 +0100 (CET)
+ by mails.dpdk.org (Postfix) with ESMTPS id E5E90402D5
+ for <dev@dpdk.org>; Wed,  2 Dec 2026 13:58:47 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796216328; x=1827752328;
+ t=1796216329; x=1827752329;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=izrFoTkhRBfeDySxzHYqolVPud7F2mBT/s/tn1OM2FI=;
- b=MZTPrQVyN2ClxzU2qVrweVT4mTYHzHEtRwGiEhRis2W3zpyFKE+YZ1OB
- S0PL7sF5GkLEx1Nkbxx+EumK48B6l8MTojsVkTzevXSuofXaCX0C4TkPS
- el2PShxHncu21vOwDtWT4mfh6Q6Fub7yByVB7UYkqlQzsygUenzBq+l/5
- aoslniaUaQsc4B8HQKzudbVPszaQIMdn03MbU76HUJ0IzjfhmOoEfZaJp
- PyIhL0enTH0AExeuXRuz6V2bOSUOHrS5lztG2EtQKFYnCnyXXDjNVbSSP
- 7RjfxIOSW91ZOUkLbWb4gVdSis1Ki/SlhluRem4+x5aet0m18lOUEIVFu A==;
-X-CSE-ConnectionGUID: 8sJsS+g3RgOGJSvcWUJgjg==
-X-CSE-MsgGUID: 4VWt3K45R6uHC7FpYlLkIw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5103314"
+ bh=Tr6tmrBMPQLhvSFsUUEUZ3P/M1710/fvmsEcDSk4JQM=;
+ b=JKWwwKK4PxRns6v+8BSaW5HHcVU5qTNbtSJCTBpdD0424mQDL1N5Wmt8
+ BLQ0d/4R3mxHGyVF4HA09TPRp8+nyrSQum+K7pgGAZCm/IkIxhT5GCzZh
+ Sz36dNH8RievGwsi3NBD23mK/UBq0b0zo6b9FY2Am9vOHQew9YXx9rKuu
+ hLxleoXzMhy7zrCZpGy3p55Zhg14HBJiK7OLk1eTiz70PYrdg15uUbDrD
+ t6QfJL4T7Mh1e41y56h+nFsFsLjWT1q6r8aj4rcnFYxY57Teyj1fet5Vw
+ NVTHN//0kSWl4rurkSIsVQEsoF/6ebw6rtXO5nHWiMoyk0P0N6O4JYoDe A==;
+X-CSE-ConnectionGUID: iqDLJuUAQxm2NlrZOC+54Q==
+X-CSE-MsgGUID: MZCxUu//TUilvd7Z5A+S8Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5103326"
 X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5103314"
+   d="scan'208";a="5103326"
 Received: from fmviesa006.fm.intel.com ([10.60.135.146])
  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 04:58:38 -0800
-X-CSE-ConnectionGUID: YUneN18DTN2S3GvazfN5fw==
-X-CSE-MsgGUID: pFJazs2ORl6qHX2GZ8L5Rw==
+ 02 Dec 2026 04:58:40 -0800
+X-CSE-ConnectionGUID: DgCNUvF7QQaTmczAl5Xz6Q==
+X-CSE-MsgGUID: rMKYHOxUQNKLtq+G1CaDyw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="13816001"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="13816006"
 Received: from gnrd03.iind.intel.com ([10.190.213.135])
- by fmviesa006.fm.intel.com with ESMTP; 02 Dec 2026 04:58:36 -0800
+ by fmviesa006.fm.intel.com with ESMTP; 02 Dec 2026 04:58:38 -0800
 From: Soumyadeep Hore <soumyadeep.hore@intel.com>
 To: dev@dpdk.org, bruce.richardson@intel.com, rajesh3.kumar@intel.com,
  aman.deep.singh@intel.com
 Cc: dawid.wesierski@intel.com, manoj.kumar.subbarao@intel.com,
  thomas@monjalon.net
-Subject: [RFC PATCH v1 1/2] examples/txpp: add Tx packet pacing precision
- tester
-Date: Wed,  2 Dec 2026 18:28:28 +0530
-Message-ID: <20261202125829.3662865-2-soumyadeep.hore@intel.com>
+Subject: [RFC PATCH v1 2/2] doc: add Tx packet pacing sample app guide
+Date: Wed,  2 Dec 2026 18:28:29 +0530
+Message-ID: <20261202125829.3662865-3-soumyadeep.hore@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202125829.3662865-1-soumyadeep.hore@intel.com>
 References: <20261202125829.3662865-1-soumyadeep.hore@intel.com>
@@ -69,889 +68,226 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a sample application to measure the precision of the send-on-timestamp
-offload (Tx packet pacing, also known as Earliest TxTime First).
-
-A generator paces packets on a Tx port. Each packet gets a launch time
-that tracks the device clock, read with rte_eth_read_clock() and
-extrapolated with the TSC, and is handed to the driver a fixed lead time
-before it. The clock is read on its own lcore when one is available, as
-a read may be slow, for example a request to the PF on a VF.
-
-Packets are either evenly spaced or sent in groups of closely spaced
-packets, and may be spread over several Tx queues, as a Tx queue fetches
-a packet only when its launch time expires.
-
-The receiver either runs on a second port, comparing the hardware Rx
-timestamp of every packet with the launch time carried in the payload,
-or on another host, identifying the frames by their EtherType. The
-generator reports late, held back and stalled transmissions.
+Document the txpp sample application, which measures the precision of the
+send-on-timestamp (Tx packet pacing) offload, and add a release note entry.
 
 Signed-off-by: Soumyadeep Hore <soumyadeep.hore@intel.com>
 ---
- MAINTAINERS               |   4 +
- examples/meson.build      |   1 +
- examples/txpp/main.c      | 800 ++++++++++++++++++++++++++++++++++++++
- examples/txpp/meson.build |  16 +
- 4 files changed, 821 insertions(+)
- create mode 100644 examples/txpp/main.c
- create mode 100644 examples/txpp/meson.build
+ MAINTAINERS                            |   1 +
+ doc/guides/rel_notes/release_27_03.rst |   5 +
+ doc/guides/sample_app_ug/index.rst     |   1 +
+ doc/guides/sample_app_ug/txpp.rst      | 162 +++++++++++++++++++++++++
+ 4 files changed, 169 insertions(+)
+ create mode 100644 doc/guides/sample_app_ug/txpp.rst
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 096232e5d3..d8c4353e6a 100644
+index d8c4353e6a..ec99569c84 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -2119,6 +2119,10 @@ M: John McNamara <john.mcnamara@intel.com>
- F: examples/skeleton/
- F: doc/guides/sample_app_ug/skeleton.rst
+@@ -2122,6 +2122,7 @@ F: doc/guides/sample_app_ug/skeleton.rst
+ Tx packet pacing example
+ M: Soumyadeep Hore <soumyadeep.hore@intel.com>
+ F: examples/txpp/
++F: doc/guides/sample_app_ug/txpp.rst
  
-+Tx packet pacing example
-+M: Soumyadeep Hore <soumyadeep.hore@intel.com>
-+F: examples/txpp/
-+
  VMDq examples
  F: examples/vmdq/
- F: doc/guides/sample_app_ug/vmdq_forwarding.rst
-diff --git a/examples/meson.build b/examples/meson.build
-index 40c92cbd1a..fa2e2e8218 100644
---- a/examples/meson.build
-+++ b/examples/meson.build
-@@ -50,6 +50,7 @@ all_examples = [
-         'service_cores',
-         'skeleton',
-         'timer',
-+        'txpp',
-         'vdpa',
-         'vhost',
-         'vhost_blk',
-diff --git a/examples/txpp/main.c b/examples/txpp/main.c
+diff --git a/doc/guides/rel_notes/release_27_03.rst b/doc/guides/rel_notes/release_27_03.rst
+index a91813faca..561b3a535f 100644
+--- a/doc/guides/rel_notes/release_27_03.rst
++++ b/doc/guides/rel_notes/release_27_03.rst
+@@ -55,6 +55,11 @@ New Features
+      Also, make sure to start the actual text at the margin.
+      =======================================================
+ 
++* **Added Tx packet pacing sample application.**
++
++  Added the ``txpp`` sample application to measure the precision
++  of the send-on-timestamp (Tx packet pacing) offload.
++
+ 
+ Removed Items
+ -------------
+diff --git a/doc/guides/sample_app_ug/index.rst b/doc/guides/sample_app_ug/index.rst
+index 4cb3115f2b..2893aae714 100644
+--- a/doc/guides/sample_app_ug/index.rst
++++ b/doc/guides/sample_app_ug/index.rst
+@@ -50,6 +50,7 @@ Sample Applications User Guides
+     vm_power_management
+     ptpclient
+     ptp_tap_relay_sw
++    txpp
+     ipsec_secgw
+     bbdev_app
+     ntb
+diff --git a/doc/guides/sample_app_ug/txpp.rst b/doc/guides/sample_app_ug/txpp.rst
 new file mode 100644
-index 0000000000..68a66f05df
+index 0000000000..298319cb1c
 --- /dev/null
-+++ b/examples/txpp/main.c
-@@ -0,0 +1,800 @@
-+/* SPDX-License-Identifier: BSD-3-Clause
-+ * Copyright(c) 2026 Intel Corporation
-+ */
-+
-+/*
-+ * Tx Packet Pacing (Earliest TxTime First / SO_TXTIME) precision tester.
-+ *
-+ * A generator paces packets on a Tx port using the send-on-timestamp offload:
-+ * each packet is given a hardware launch time that tracks the device PHC, and
-+ * is handed to hardware only a fixed lead time before that launch time so the
-+ * schedule never races ahead of real time.
-+ *
-+ * A receiver on a separate Rx port reads the hardware Rx timestamp of every
-+ * packet and compares it with the scheduled launch time carried in the
-+ * payload, reporting the launch error (bias and jitter) and the inter-arrival
-+ * accuracy.
-+ *
-+ * When both ports are on the same adapter (shared PHC) the error is absolute;
-+ * on different adapters it carries a constant PHC offset, so the jitter and the
-+ * inter-arrival interval are the meaningful precision metrics.
-+ */
-+
-+#include <inttypes.h>
-+#include <getopt.h>
-+#include <signal.h>
-+#include <stdbool.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <math.h>
-+
-+#include <rte_eal.h>
-+#include <rte_ethdev.h>
-+#include <rte_ether.h>
-+#include <rte_cycles.h>
-+#include <rte_lcore.h>
-+#include <rte_mbuf.h>
-+#include <rte_mbuf_dyn.h>
-+#include <rte_seqlock.h>
-+
-+#define RX_RING_SIZE 1024
-+#define TX_RING_SIZE 1024
-+#define NUM_MBUFS 16383
-+#define MBUF_CACHE_SIZE 256
-+#define BURST_SIZE 32
-+#define TX_BURST_MAX 256
-+#define TX_QUEUES_MAX 16
-+#define NS_PER_SEC 1000000000ULL
-+#define LINK_WAIT_MS 10000
-+#define LINK_SETTLE_MS 1000
-+#define CLOCK_SYNC_MS 100
-+#define CLOCK_READ_SLACK_US 10
-+
-+#define TXPP_MAGIC 0x54585050u /* "TXPP" */
-+#define TXPP_ETHERTYPE 0x88B5  /* local experimental EtherType 1 */
-+
-+/* Hardware launch-time granularity (128 ns) used only for the histogram. */
-+#define TXPP_RES_NS 128
-+#define HIST_BINS 16
-+
-+struct txpp_payload {
-+	uint32_t magic;
-+	uint32_t seq;
-+	uint64_t sched_ns; /* scheduled launch time, device PHC nanoseconds */
-+};
-+
-+struct txpp_cfg {
-+	uint16_t tx_port;
-+	uint16_t rx_port;
-+	uint64_t interval_ns; /* requested inter-packet spacing */
-+	uint64_t period_ns;   /* start-to-start spacing of packet groups */
-+	uint32_t group;       /* packets per group, sent interval_ns apart */
-+	uint64_t lead_ns;     /* how early a packet is given to hardware */
-+	uint64_t offset_ns;   /* initial lead of the first launch time */
-+	uint64_t count;       /* number of packets, 0 means run until stopped */
-+	uint64_t cal_ns;      /* fixed latency subtracted from the error */
-+	uint16_t pkt_size;
-+	uint16_t tx_desc;     /* Tx ring size, bounds lead / interval */
-+	uint16_t tx_rs;       /* Tx RS and free threshold, 0 = PMD default */
-+	uint16_t min_burst;   /* packets handed to the driver at once */
-+	uint16_t tx_queues;   /* consecutive packets use consecutive queues */
-+	bool tx_only;         /* receiver runs on another host */
-+};
-+
-+struct rx_stats {
-+	uint64_t rx_pkts;
-+	uint64_t matched;
-+	uint64_t no_ts;
-+	uint64_t seq_gaps;
-+	/* launch error (ns) running stats via Welford */
-+	uint64_t n;
-+	double mean;
-+	double m2;
-+	int64_t err_min;
-+	int64_t err_max;
-+	/* inter-arrival interval error (ns) */
-+	uint64_t iv_n;
-+	double iv_mean;
-+	double iv_m2;
-+	uint64_t hist[HIST_BINS]; /* |error| in TXPP_RES_NS buckets */
-+};
-+
-+static struct txpp_cfg cfg = {
-+	.tx_port = 0,
-+	.rx_port = 1,
-+	.interval_ns = 10000,   /* 10 us */
-+	.group = 1,
-+	.lead_ns = 50000,       /* 50 us */
-+	.offset_ns = 1000000,   /* 1 ms */
-+	.count = 0,
-+	.cal_ns = 0,
-+	.pkt_size = 64,
-+	.tx_desc = TX_RING_SIZE,
-+	.min_burst = 1,
-+	.tx_queues = 1,
-+};
-+
-+static volatile bool force_quit;
-+static int tx_ts_offset = -1;
-+static uint64_t tx_ts_flag;
-+static int rx_ts_offset = -1;
-+static uint64_t rx_ts_flag;
-+static uint64_t tx_sent;
-+static uint64_t tx_late; /* handed to the driver after its launch time */
-+static uint64_t tx_ring_full; /* bursts not fully accepted at once */
-+static uint64_t tx_stalls;    /* Tx loop iterations further apart than 100 us */
-+static uint64_t tx_max_stall; /* longest gap between Tx loop iterations, TSC */
-+static struct rx_stats stats;
-+static struct rte_ether_addr tx_mac;
-+static struct rte_ether_addr rx_mac = {
-+	.addr_bytes = { 0xff, 0xff, 0xff, 0xff, 0xff, 0xff },
-+};
-+static bool rx_mac_set;
-+
-+static void
-+signal_handler(int signum)
-+{
-+	if (signum == SIGINT || signum == SIGTERM)
-+		force_quit = true;
-+}
-+
-+static int
-+port_init(uint16_t port, struct rte_mempool *mbuf_pool, bool is_tx)
-+{
-+	struct rte_eth_conf port_conf;
-+	struct rte_eth_dev_info dev_info;
-+	struct rte_eth_txconf txconf;
-+	uint16_t nb_rxd = RX_RING_SIZE;
-+	uint16_t nb_txd = cfg.tx_desc;
-+	uint16_t nb_txq = is_tx ? cfg.tx_queues : 1;
-+	uint16_t q;
-+	int retval;
-+
-+	if (!rte_eth_dev_is_valid_port(port))
-+		return -1;
-+
-+	memset(&port_conf, 0, sizeof(port_conf));
-+	retval = rte_eth_dev_info_get(port, &dev_info);
-+	if (retval != 0)
-+		return retval;
-+
-+	if (nb_txq > dev_info.max_tx_queues) {
-+		printf("Port %u: only %u Tx queues\n", port,
-+		       dev_info.max_tx_queues);
-+		return -1;
-+	}
-+	if (is_tx) {
-+		if (!(dev_info.tx_offload_capa &
-+		    RTE_ETH_TX_OFFLOAD_SEND_ON_TIMESTAMP)) {
-+			printf("Port %u: no SEND_ON_TIMESTAMP offload\n", port);
-+			return -1;
-+		}
-+		port_conf.txmode.offloads |=
-+			RTE_ETH_TX_OFFLOAD_SEND_ON_TIMESTAMP;
-+	} else {
-+		if (!(dev_info.rx_offload_capa & RTE_ETH_RX_OFFLOAD_TIMESTAMP)) {
-+			printf("Port %u: no Rx TIMESTAMP offload\n", port);
-+			return -1;
-+		}
-+		port_conf.rxmode.offloads |= RTE_ETH_RX_OFFLOAD_TIMESTAMP;
-+	}
-+
-+	retval = rte_eth_dev_configure(port, 1, nb_txq, &port_conf);
-+	if (retval != 0)
-+		return retval;
-+
-+	retval = rte_eth_dev_adjust_nb_rx_tx_desc(port, &nb_rxd, &nb_txd);
-+	if (retval != 0)
-+		return retval;
-+
-+	retval = rte_eth_rx_queue_setup(port, 0, nb_rxd,
-+			rte_eth_dev_socket_id(port), NULL, mbuf_pool);
-+	if (retval < 0)
-+		return retval;
-+
-+	txconf = dev_info.default_txconf;
-+	txconf.offloads = port_conf.txmode.offloads;
-+	if (cfg.tx_rs != 0) {
-+		txconf.tx_rs_thresh = cfg.tx_rs;
-+		txconf.tx_free_thresh = cfg.tx_rs;
-+	}
-+	for (q = 0; q < nb_txq; q++) {
-+		retval = rte_eth_tx_queue_setup(port, q, nb_txd,
-+				rte_eth_dev_socket_id(port), &txconf);
-+		if (retval < 0)
-+			return retval;
-+	}
-+
-+	retval = rte_eth_dev_start(port);
-+	if (retval < 0)
-+		return retval;
-+
-+	if (!is_tx)
-+		rte_eth_promiscuous_enable(port);
-+
-+	return 0;
-+}
-+
-+/* Packets sent before the link is up on both ends are lost on the wire. */
-+static int
-+wait_link_up(uint16_t port)
-+{
-+	struct rte_eth_link link;
-+	int i;
-+
-+	for (i = 0; i < LINK_WAIT_MS / 100 && !force_quit; i++) {
-+		if (rte_eth_link_get_nowait(port, &link) == 0 &&
-+		    link.link_status == RTE_ETH_LINK_UP) {
-+			printf("Port %u link up, %u Mbps\n", port, link.link_speed);
-+			/* give the link partner time to finish its own link up */
-+			rte_delay_ms(LINK_SETTLE_MS);
-+			return 0;
-+		}
-+		rte_delay_ms(100);
-+	}
-+	printf("Port %u link is down\n", port);
-+	return -1;
-+}
-+
-+/* Device PHC paired with the TSC at the middle of the clock read. */
-+static struct {
-+	rte_seqlock_t lock;
-+	uint64_t phc;
-+	uint64_t tsc;
-+} clk;
-+static uint64_t clk_reads;
-+static uint64_t clk_rejected;
-+static uint64_t clk_min_read; /* fastest clock read, TSC cycles */
-+static bool clk_lcore; /* the clock is refreshed by its own lcore */
-+
-+/*
-+ * Read the device PHC and anchor it to the TSC for cheap extrapolation.
-+ * A clock read may be a slow request (e.g. to the PF on a VF), so the
-+ * anchor is the middle of the read, and reads much slower than the
-+ * fastest one are too far from their middle to be used.
-+ */
-+static int
-+clock_sync(void)
-+{
-+	uint64_t phc, t0, rd;
-+	int ret;
-+
-+	/* ordered TSC reads, so the device read is inside [t0, t0 + rd] */
-+	t0 = rte_rdtsc_precise();
-+	ret = rte_eth_read_clock(cfg.tx_port, &phc);
-+	rd = rte_rdtsc_precise() - t0;
-+	if (ret != 0)
-+		return ret;
-+
-+	clk_reads++;
-+	if (clk_min_read == 0 || rd < clk_min_read)
-+		clk_min_read = rd;
-+	if (clk.tsc != 0 &&
-+	    rd > 2 * clk_min_read + rte_get_tsc_hz() / US_PER_S * CLOCK_READ_SLACK_US) {
-+		clk_rejected++;
-+		return 0;
-+	}
-+
-+	rte_seqlock_write_lock(&clk.lock);
-+	clk.phc = phc;
-+	clk.tsc = t0 + rd / 2;
-+	rte_seqlock_write_unlock(&clk.lock);
-+	return 0;
-+}
-+
-+static inline uint64_t
-+phc_now(uint64_t tsc_hz)
-+{
-+	uint64_t phc, tsc;
-+	uint32_t sn;
-+
-+	do {
-+		sn = rte_seqlock_read_begin(&clk.lock);
-+		phc = clk.phc;
-+		tsc = clk.tsc;
-+	} while (rte_seqlock_read_retry(&clk.lock, sn));
-+
-+	return phc + (rte_rdtsc() - tsc) * NS_PER_SEC / tsc_hz;
-+}
-+
-+/* Refresh the clock anchor so the Tx loop never waits for a clock read. */
-+static void
-+clock_loop(void)
-+{
-+	while (!force_quit) {
-+		clock_sync();
-+		rte_delay_us_sleep(CLOCK_SYNC_MS * 1000);
-+	}
-+}
-+
-+static void
-+build_packet(struct rte_mbuf *m, uint32_t seq, uint64_t launch)
-+{
-+	struct rte_ether_hdr *eth;
-+	struct txpp_payload *pl;
-+	char *data;
-+
-+	m->data_len = cfg.pkt_size;
-+	m->pkt_len = cfg.pkt_size;
-+
-+	data = rte_pktmbuf_mtod(m, char *);
-+	memset(data, 0, cfg.pkt_size);
-+
-+	eth = (struct rte_ether_hdr *)data;
-+	rte_ether_addr_copy(&rx_mac, &eth->dst_addr);
-+	rte_ether_addr_copy(&tx_mac, &eth->src_addr);
-+	eth->ether_type = rte_cpu_to_be_16(TXPP_ETHERTYPE);
-+
-+	pl = (struct txpp_payload *)(data + sizeof(*eth));
-+	pl->magic = TXPP_MAGIC;
-+	pl->seq = seq;
-+	pl->sched_ns = launch;
-+
-+	/* program the hardware launch time */
-+	*RTE_MBUF_DYNFIELD(m, tx_ts_offset, uint64_t *) = launch;
-+	m->ol_flags |= tx_ts_flag;
-+}
-+
-+static inline uint64_t
-+launch_time(uint64_t start, uint64_t seq)
-+{
-+	return start + seq / cfg.group * cfg.period_ns +
-+		seq % cfg.group * cfg.interval_ns;
-+}
-+
-+static uint16_t
-+tx_queue_burst(uint16_t queue, struct rte_mbuf **pkts, uint16_t nb)
-+{
-+	uint16_t sent;
-+
-+	sent = rte_eth_tx_burst(cfg.tx_port, queue, pkts, nb);
-+	if (sent < nb)
-+		tx_ring_full++;
-+	/* the rest was never given to hardware: finish the hand-off */
-+	while (sent < nb) {
-+		sent += rte_eth_tx_burst(cfg.tx_port, queue, pkts + sent,
-+					 nb - sent);
-+		if (force_quit && sent < nb) {
-+			rte_pktmbuf_free_bulk(pkts + sent, nb - sent);
-+			break;
-+		}
-+	}
-+	return sent;
-+}
-+
-+static int
-+tx_loop(void *arg)
-+{
-+	struct rte_mempool *pool = arg;
-+	uint64_t tsc_hz = rte_get_tsc_hz();
-+	uint64_t resync = rte_rdtsc();
-+	uint64_t last = resync;
-+	uint64_t start;
-+	uint32_t seq = 0;
-+
-+	start = phc_now(tsc_hz) + cfg.offset_ns;
-+
-+	while (!force_quit && (cfg.count == 0 || seq < cfg.count)) {
-+		struct rte_mbuf *pkts[TX_BURST_MAX];
-+		uint16_t nb, sent;
-+		uint64_t now, tsc;
-+
-+		/* a stalled loop hands packets over late */
-+		tsc = rte_rdtsc();
-+		if (tsc - last > tx_max_stall)
-+			tx_max_stall = tsc - last;
-+		if (tsc - last > tsc_hz / 10000)
-+			tx_stalls++;
-+		last = tsc;
-+
-+		/* without a clock lcore, keep the anchor fresh from here */
-+		if (!clk_lcore && rte_rdtsc() - resync >
-+		    tsc_hz / 1000 * CLOCK_SYNC_MS) {
-+			clock_sync();
-+			resync = rte_rdtsc();
-+		}
-+
-+		now = phc_now(tsc_hz);
-+
-+		/* hand over every packet due within the lead time in one burst */
-+		for (nb = 0; nb < RTE_MAX(cfg.min_burst, BURST_SIZE) &&
-+		     (cfg.count == 0 || seq + nb < cfg.count); nb++) {
-+			uint64_t t = launch_time(start, seq + nb);
-+
-+			if ((int64_t)(t - cfg.lead_ns - now) > 0)
-+				break;
-+		}
-+		/* fewer, larger bursts mean fewer doorbells and descriptor fetches */
-+		if (nb < cfg.min_burst &&
-+		    (cfg.count == 0 || seq + nb < cfg.count))
-+			nb = 0;
-+		if (nb == 0) {
-+			rte_pause();
-+			continue;
-+		}
-+		if (rte_pktmbuf_alloc_bulk(pool, pkts, nb) != 0)
-+			continue;
-+
-+		for (sent = 0; sent < nb; sent++) {
-+			uint64_t t = launch_time(start, seq + sent);
-+
-+			if ((int64_t)(t - now) <= 0)
-+				tx_late++;
-+			build_packet(pkts[sent], seq + sent, t);
-+		}
-+
-+		if (cfg.tx_queues == 1) {
-+			tx_sent += tx_queue_burst(0, pkts, nb);
-+		} else {
-+			static struct rte_mbuf *qpkts[TX_QUEUES_MAX][TX_BURST_MAX];
-+			uint16_t qn[TX_QUEUES_MAX] = { 0 };
-+			uint16_t q;
-+
-+			for (sent = 0; sent < nb; sent++) {
-+				q = (seq + sent) % cfg.tx_queues;
-+				qpkts[q][qn[q]++] = pkts[sent];
-+			}
-+			for (q = 0; q < cfg.tx_queues; q++)
-+				if (qn[q] != 0)
-+					tx_sent += tx_queue_burst(q, qpkts[q],
-+								  qn[q]);
-+		}
-+		seq += nb;
-+	}
-+	force_quit = true;
-+	return 0;
-+}
-+
-+static void
-+account(int64_t err, uint64_t rx_ts, uint32_t seq, uint64_t sched)
-+{
-+	static uint64_t prev_rx;
-+	static uint64_t prev_sched;
-+	static uint32_t prev_seq;
-+	static bool have_prev;
-+	double d;
-+	uint64_t bin;
-+
-+	/* Welford update of the launch error */
-+	stats.n++;
-+	d = (double)err - stats.mean;
-+	stats.mean += d / stats.n;
-+	stats.m2 += d * ((double)err - stats.mean);
-+	if (stats.n == 1 || err < stats.err_min)
-+		stats.err_min = err;
-+	if (stats.n == 1 || err > stats.err_max)
-+		stats.err_max = err;
-+
-+	bin = (uint64_t)llabs(err) / TXPP_RES_NS;
-+	if (bin >= HIST_BINS)
-+		bin = HIST_BINS - 1;
-+	stats.hist[bin]++;
-+
-+	if (have_prev) {
-+		int64_t iv = (int64_t)(rx_ts - prev_rx) -
-+			(int64_t)(sched - prev_sched);
-+
-+		stats.iv_n++;
-+		d = (double)iv - stats.iv_mean;
-+		stats.iv_mean += d / stats.iv_n;
-+		stats.iv_m2 += d * ((double)iv - stats.iv_mean);
-+
-+		if (seq != prev_seq + 1)
-+			stats.seq_gaps++;
-+	}
-+	prev_rx = rx_ts;
-+	prev_sched = sched;
-+	prev_seq = seq;
-+	have_prev = true;
-+}
-+
-+static int
-+rx_loop(void *arg __rte_unused)
-+{
-+	while (!force_quit) {
-+		struct rte_mbuf *pkts[BURST_SIZE];
-+		uint16_t nb, i;
-+
-+		nb = rte_eth_rx_burst(cfg.rx_port, 0, pkts, BURST_SIZE);
-+		for (i = 0; i < nb; i++) {
-+			struct rte_mbuf *m = pkts[i];
-+			struct rte_ether_hdr *eth;
-+			struct txpp_payload *pl;
-+			uint64_t rx_ts;
-+			int64_t err;
-+
-+			stats.rx_pkts++;
-+			eth = rte_pktmbuf_mtod(m, struct rte_ether_hdr *);
-+			pl = (struct txpp_payload *)(eth + 1);
-+
-+			if (rte_pktmbuf_data_len(m) < sizeof(*eth) + sizeof(*pl) ||
-+			    pl->magic != TXPP_MAGIC) {
-+				rte_pktmbuf_free(m);
-+				continue;
-+			}
-+			stats.matched++;
-+
-+			if (!(m->ol_flags & rx_ts_flag)) {
-+				stats.no_ts++;
-+				rte_pktmbuf_free(m);
-+				continue;
-+			}
-+
-+			rx_ts = *RTE_MBUF_DYNFIELD(m, rx_ts_offset, uint64_t *);
-+			err = (int64_t)(rx_ts - pl->sched_ns) -
-+				(int64_t)cfg.cal_ns;
-+			account(err, rx_ts, pl->seq, pl->sched_ns);
-+			rte_pktmbuf_free(m);
-+		}
-+	}
-+	return 0;
-+}
-+
-+static void
-+print_stats(void)
-+{
-+	double jitter = stats.n > 1 ? sqrt(stats.m2 / (stats.n - 1)) : 0;
-+	double iv_jit = stats.iv_n > 1 ?
-+		sqrt(stats.iv_m2 / (stats.iv_n - 1)) : 0;
-+	struct rte_eth_stats st;
-+	int i;
-+
-+	printf("\n==== Tx Packet Pacing results ====\n");
-+	printf("Tx sent           : %" PRIu64 "\n", tx_sent);
-+	if (rte_eth_stats_get(cfg.tx_port, &st) == 0)
-+		printf("NIC Tx packets    : %" PRIu64 " (errors %" PRIu64 ")\n",
-+		       st.opackets, st.oerrors);
-+	printf("Tx late           : %" PRIu64
-+	       " (handed to the driver after the launch time)\n", tx_late);
-+	printf("Tx ring full      : %" PRIu64
-+	       " (bursts that waited for Tx ring room)\n", tx_ring_full);
-+	printf("Tx loop stalls    : %" PRIu64 " over 100 us, longest %.1f us\n",
-+	       tx_stalls, (double)tx_max_stall * 1e6 / rte_get_tsc_hz());
-+	printf("Clock reads       : %" PRIu64 " (%" PRIu64
-+	       " slow ones ignored, fastest %.1f us, %s)\n", clk_reads,
-+	       clk_rejected, (double)clk_min_read * 1e6 / rte_get_tsc_hz(),
-+	       clk_lcore ? "own lcore" : "Tx lcore");
-+	if (cfg.tx_only)
-+		return;
-+	printf("Rx received       : %" PRIu64 " (matched %" PRIu64
-+	       ", no-timestamp %" PRIu64 ")\n",
-+	       stats.rx_pkts, stats.matched, stats.no_ts);
-+	printf("Lost (sent-match) : %" PRId64 "\n",
-+	       (int64_t)tx_sent - (int64_t)stats.matched);
-+	if (stats.n == 0) {
-+		printf("No timestamped samples collected.\n");
-+		return;
-+	}
-+	printf("Launch error (ns) : bias %.1f  jitter %.1f  min %" PRId64
-+	       "  max %" PRId64 "\n",
-+	       stats.mean, jitter, stats.err_min, stats.err_max);
-+	printf("Interval error(ns): bias %.1f  jitter %.1f\n",
-+	       stats.iv_mean, iv_jit);
-+	printf("Sequence gaps     : %" PRIu64 "\n", stats.seq_gaps);
-+	printf("|error| histogram (%d ns buckets):\n", TXPP_RES_NS);
-+	for (i = 0; i < HIST_BINS; i++) {
-+		if (stats.hist[i] == 0)
-+			continue;
-+		printf("  [%4d-%4d) ns : %" PRIu64 "\n",
-+		       i * TXPP_RES_NS, (i + 1) * TXPP_RES_NS, stats.hist[i]);
-+	}
-+	if (cfg.tx_port != cfg.rx_port)
-+		printf("Note: Tx and Rx are different ports; if they are on "
-+		       "different adapters the bias includes a constant PHC "
-+		       "offset - use jitter and interval error as the precision "
-+		       "metric.\n");
-+}
-+
-+static void
-+usage(const char *prog)
-+{
-+	printf("Usage: %s [EAL args] -- [options]\n"
-+	       "  -t PORT   Tx port id (default 0)\n"
-+	       "  -r PORT   Rx port id (default 1)\n"
-+	       "  -i NS     inter-packet interval in ns (default 10000)\n"
-+	       "  -g N      packets per group, sent -i apart (default 1)\n"
-+	       "  -p NS     start-to-start group period in ns "
-+	       "(default N * interval)\n"
-+	       "  -l NS     lead time packet is given to HW before launch "
-+	       "(default 50000)\n"
-+	       "  -o NS     initial lead of first launch time (default 1000000)\n"
-+	       "  -n COUNT  packets to send, 0 = until stopped (default 0)\n"
-+	       "  -s BYTES  packet size (default 64)\n"
-+	       "  -q DESC   Tx ring size, must hold lead / interval packets "
-+	       "(default 1024)\n"
-+	       "  -R N      Tx RS and free threshold (default PMD default)\n"
-+	       "  -b N      minimum packets per burst, up to 256 (default 1)\n"
-+	       "  -Q N      Tx queues, packet n uses queue n %% N, up to 16 "
-+	       "(default 1)\n"
-+	       "  -c NS     fixed latency subtracted from error (default 0)\n"
-+	       "  -T        Tx only, the receiver runs on another host\n"
-+	       "  -d MAC    destination MAC in Tx only mode (default broadcast)\n"
-+	       "  -h        show this help\n", prog);
-+}
-+
-+static int
-+parse_args(int argc, char **argv)
-+{
-+	int opt;
-+
-+	while ((opt = getopt(argc, argv, "t:r:i:g:p:l:o:n:s:q:R:b:Q:c:Td:h")) != -1) {
-+		switch (opt) {
-+		case 't':
-+			cfg.tx_port = (uint16_t)strtoul(optarg, NULL, 0);
-+			break;
-+		case 'r':
-+			cfg.rx_port = (uint16_t)strtoul(optarg, NULL, 0);
-+			break;
-+		case 'i':
-+			cfg.interval_ns = strtoull(optarg, NULL, 0);
-+			break;
-+		case 'g':
-+			cfg.group = (uint32_t)strtoul(optarg, NULL, 0);
-+			break;
-+		case 'p':
-+			cfg.period_ns = strtoull(optarg, NULL, 0);
-+			break;
-+		case 'l':
-+			cfg.lead_ns = strtoull(optarg, NULL, 0);
-+			break;
-+		case 'o':
-+			cfg.offset_ns = strtoull(optarg, NULL, 0);
-+			break;
-+		case 'n':
-+			cfg.count = strtoull(optarg, NULL, 0);
-+			break;
-+		case 's':
-+			cfg.pkt_size = (uint16_t)strtoul(optarg, NULL, 0);
-+			break;
-+		case 'q':
-+			cfg.tx_desc = (uint16_t)strtoul(optarg, NULL, 0);
-+			break;
-+		case 'R':
-+			cfg.tx_rs = (uint16_t)strtoul(optarg, NULL, 0);
-+			break;
-+		case 'b':
-+			cfg.min_burst = RTE_MIN((uint16_t)strtoul(optarg, NULL, 0),
-+						 TX_BURST_MAX);
-+			break;
-+		case 'Q':
-+			cfg.tx_queues = (uint16_t)strtoul(optarg, NULL, 0);
-+			if (cfg.tx_queues == 0 || cfg.tx_queues > TX_QUEUES_MAX) {
-+				printf("Tx queues must be 1-%d\n", TX_QUEUES_MAX);
-+				return -1;
-+			}
-+			break;
-+		case 'c':
-+			cfg.cal_ns = strtoull(optarg, NULL, 0);
-+			break;
-+		case 'T':
-+			cfg.tx_only = true;
-+			break;
-+		case 'd':
-+			if (rte_ether_unformat_addr(optarg, &rx_mac) != 0) {
-+				printf("invalid MAC address %s\n", optarg);
-+				return -1;
-+			}
-+			rx_mac_set = true;
-+			break;
-+		case 'h':
-+		default:
-+			usage(argv[0]);
-+			return -1;
-+		}
-+	}
-+
-+	if (cfg.pkt_size < sizeof(struct rte_ether_hdr) +
-+	    sizeof(struct txpp_payload))
-+		cfg.pkt_size = sizeof(struct rte_ether_hdr) +
-+			sizeof(struct txpp_payload);
-+	if (cfg.group == 0)
-+		cfg.group = 1;
-+	if (cfg.period_ns == 0)
-+		cfg.period_ns = cfg.group * cfg.interval_ns;
-+	if (cfg.period_ns < cfg.group * cfg.interval_ns) {
-+		printf("group period must be at least packets * interval\n");
-+		return -1;
-+	}
-+	return 0;
-+}
-+
-+int
-+main(int argc, char **argv)
-+{
-+	struct rte_mempool *pool;
-+	unsigned int lcore;
-+	int ret;
-+
-+	ret = rte_eal_init(argc, argv);
-+	if (ret < 0)
-+		rte_exit(EXIT_FAILURE, "EAL init failed\n");
-+	argc -= ret;
-+	argv += ret;
-+
-+	if (parse_args(argc, argv) != 0)
-+		return 1;
-+
-+	if (rte_eth_dev_count_avail() < 1)
-+		rte_exit(EXIT_FAILURE, "No Ethernet ports available\n");
-+	if (!cfg.tx_only && rte_lcore_count() < 2)
-+		rte_exit(EXIT_FAILURE, "Need at least 2 lcores (Tx and Rx)\n");
-+
-+	force_quit = false;
-+	signal(SIGINT, signal_handler);
-+	signal(SIGTERM, signal_handler);
-+
-+	/* every Tx ring may hold a full ring of mbufs */
-+	pool = rte_pktmbuf_pool_create("TXPP_POOL",
-+			RTE_MAX(NUM_MBUFS, cfg.tx_queues * cfg.tx_desc +
-+				RX_RING_SIZE + 4 * TX_BURST_MAX),
-+			MBUF_CACHE_SIZE, 0, RTE_MBUF_DEFAULT_BUF_SIZE,
-+			rte_socket_id());
-+	if (pool == NULL)
-+		rte_exit(EXIT_FAILURE, "mbuf pool create failed\n");
-+
-+	/* The send-on-timestamp and Rx timestamp share the same mbuf field. */
-+	if (rte_mbuf_dyn_tx_timestamp_register(&tx_ts_offset, &tx_ts_flag) != 0)
-+		rte_exit(EXIT_FAILURE, "Tx timestamp dynfield register failed\n");
-+	if (rte_mbuf_dyn_rx_timestamp_register(&rx_ts_offset, &rx_ts_flag) != 0)
-+		rte_exit(EXIT_FAILURE, "Rx timestamp dynfield register failed\n");
-+
-+	if (port_init(cfg.tx_port, pool, true) != 0)
-+		rte_exit(EXIT_FAILURE, "Tx port %u init failed\n", cfg.tx_port);
-+	rte_eth_macaddr_get(cfg.tx_port, &tx_mac);
-+
-+	if (cfg.tx_only) {
-+		if (wait_link_up(cfg.tx_port) != 0)
-+			rte_exit(EXIT_FAILURE, "Tx port %u link down\n",
-+				 cfg.tx_port);
-+		printf("Tx port %u -> " RTE_ETHER_ADDR_PRT_FMT
-+		       ", interval %" PRIu64 " ns, group %u every %" PRIu64
-+		       " ns, lead %" PRIu64 " ns, %u Tx queues\n",
-+		       cfg.tx_port, RTE_ETHER_ADDR_BYTES(&rx_mac),
-+		       cfg.interval_ns, cfg.group, cfg.period_ns, cfg.lead_ns,
-+		       cfg.tx_queues);
-+		lcore = rte_get_next_lcore(-1, 1, 0);
-+	} else {
-+		if (port_init(cfg.rx_port, pool, false) != 0)
-+			rte_exit(EXIT_FAILURE, "Rx port %u init failed\n",
-+				 cfg.rx_port);
-+		if (!rx_mac_set)
-+			rte_eth_macaddr_get(cfg.rx_port, &rx_mac);
-+		if (wait_link_up(cfg.tx_port) != 0 ||
-+		    wait_link_up(cfg.rx_port) != 0)
-+			rte_exit(EXIT_FAILURE, "link down\n");
-+
-+		printf("Tx port %u -> Rx port %u, interval %" PRIu64
-+		       " ns, lead %" PRIu64 " ns\n",
-+		       cfg.tx_port, cfg.rx_port, cfg.interval_ns, cfg.lead_ns);
-+
-+		lcore = rte_get_next_lcore(-1, 1, 0);
-+		rte_eal_remote_launch(rx_loop, NULL, lcore);
-+		lcore = rte_get_next_lcore(lcore, 1, 0);
-+	}
-+
-+	rte_seqlock_init(&clk.lock);
-+	if (clock_sync() != 0)
-+		rte_exit(EXIT_FAILURE, "failed to read the device clock\n");
-+
-+	if (lcore < RTE_MAX_LCORE) {
-+		clk_lcore = true;
-+		rte_eal_remote_launch(tx_loop, pool, lcore);
-+		clock_loop();
-+	} else {
-+		tx_loop(pool);
-+	}
-+
-+	rte_eal_mp_wait_lcore();
-+
-+	print_stats();
-+
-+	rte_eth_dev_stop(cfg.tx_port);
-+	rte_eth_dev_close(cfg.tx_port);
-+	if (!cfg.tx_only) {
-+		rte_eth_dev_stop(cfg.rx_port);
-+		rte_eth_dev_close(cfg.rx_port);
-+	}
-+	rte_eal_cleanup();
-+	return 0;
-+}
-diff --git a/examples/txpp/meson.build b/examples/txpp/meson.build
-new file mode 100644
-index 0000000000..dc453539cb
---- /dev/null
-+++ b/examples/txpp/meson.build
-@@ -0,0 +1,16 @@
-+# SPDX-License-Identifier: BSD-3-Clause
-+# Copyright(c) 2026 Intel Corporation
-+
-+# meson file, for building this example as part of a main DPDK build.
-+#
-+# To build this example as a standalone application with an already-installed
-+# DPDK instance, use 'make'
-+
-+# rte_eth_read_clock is experimental
-+allow_experimental_apis = true
-+
-+deps += ['ethdev']
-+
-+sources = files(
-+        'main.c',
-+)
++++ b/doc/guides/sample_app_ug/txpp.rst
+@@ -0,0 +1,162 @@
++..  SPDX-License-Identifier: BSD-3-Clause
++    Copyright(c) 2026 Intel Corporation.
++
++Tx Packet Pacing Sample Application
++===================================
++
++The Tx Packet Pacing sample application measures the precision of the
++Earliest TxTime First (ETF) offload, also known as send-on-timestamp
++(``RTE_ETH_TX_OFFLOAD_SEND_ON_TIMESTAMP``).
++
++Overview
++--------
++
++The application runs a paced generator on a Tx port and a receiver on a
++separate Rx port.
++
++The generator gives every packet a hardware launch time that tracks the
++device PHC. The PHC is read with ``rte_eth_read_clock()`` and extrapolated
++with the TSC, and packets are handed to hardware in bursts, each packet only
++a fixed lead time before its launch time. As a result the schedule always
++tracks real time and never runs ahead of the hardware scheduling window,
++which is what makes precise, non-dropping pacing possible. The scheduled
++launch time and a sequence number are also written into the packet payload.
++Pacing starts once the Tx link is up, so no packet is lost on the wire.
++
++The generator reports the packets handed to the driver after their launch
++time, which cannot be paced, the bursts that had to wait for Tx ring room,
++and the stalls of its own loop, during which no packet is handed over.
++The first two are zero when the lead time and the Tx ring size fit the
++requested interval and the lead time is longer than the longest stall.
++The packets sent by the NIC are reported from the port statistics.
++
++The receiver enables Rx hardware timestamping
++(``RTE_ETH_RX_OFFLOAD_TIMESTAMP``) and, for every packet, compares the
++hardware Rx timestamp with the scheduled launch time carried in the
++payload. It reports the launch error (bias and jitter), the inter-arrival
++interval accuracy, sequence gaps and an error histogram.
++
++When both ports are on the same adapter they share a PHC and the launch
++error is absolute. When they are on different adapters the bias carries a
++constant PHC offset, so the jitter and the inter-arrival interval are the
++meaningful precision metrics.
++
++Compiling the Application
++-------------------------
++
++To compile the sample application, see :doc:`compiling`.
++
++The application is located in the ``txpp`` sub-directory.
++
++Running the Application
++-----------------------
++
++The Tx port must support ``RTE_ETH_TX_OFFLOAD_SEND_ON_TIMESTAMP`` and the
++Rx port must support ``RTE_ETH_RX_OFFLOAD_TIMESTAMP``. At least two lcores
++are required (one for the generator and one for the receiver).
++
++To run the example in a ``linux`` environment, with the Tx port cabled to
++the Rx port:
++
++.. code-block:: console
++
++    ./<build_dir>/examples/dpdk-txpp -l 0-2 -a <tx_pci> -a <rx_pci> -- \
++        -t 0 -r 1 -i 10000 -l 50000 -o 1000000 -n 100000
++
++The application parameters are:
++
++*   ``-t PORT``: Tx (generator) port id (default 0).
++
++*   ``-r PORT``: Rx (receiver) port id (default 1).
++
++*   ``-i NS``: requested inter-packet interval in nanoseconds (default 10000).
++
++*   ``-g N``: packets per group, sent ``-i`` apart (default 1).
++
++*   ``-p NS``: start-to-start period of the groups in nanoseconds
++    (default group size times interval, that is evenly spaced packets).
++
++*   ``-l NS``: lead time a packet is given to hardware before its launch
++    time (default 50000).
++
++*   ``-o NS``: initial lead of the first launch time (default 1000000).
++
++*   ``-n COUNT``: number of packets to send, 0 means run until stopped
++    (default 0).
++
++*   ``-s BYTES``: packet size (default 64).
++
++*   ``-q DESC``: Tx ring size (default 1024). The ring must hold the packets
++    of one lead time, that is lead time divided by interval.
++
++*   ``-R N``: Tx RS and free threshold (default the PMD default).
++
++*   ``-b N``: minimum number of packets handed to the driver at once,
++    up to 256 (default 1).
++
++*   ``-Q N``: number of Tx queues, packet *n* is sent on queue *n* modulo
++    *N*, up to 16 (default 1).
++
++*   ``-c NS``: fixed latency subtracted from the measured error, for
++    example the cable and PHY delay (default 0).
++
++*   ``-T``: Tx only, no Rx port is used. The receiver runs on another host
++    and identifies the frames by their EtherType (0x88B5), magic, sequence
++    number and scheduled launch time.
++
++*   ``-d MAC``: destination MAC address of the frames
++    (default the Rx port MAC address, or broadcast with ``-T``).
++
++To pace packets for a receiver on another host, only one lcore is needed:
++
++.. code-block:: console
++
++    ./<build_dir>/examples/dpdk-txpp -l 1 -a <tx_pci> -- -T -i 10000 -n 100000
++
++A longer lead time gives the hardware more time to fetch the packet and
++improves the precision, small intervals then need a larger Tx ring:
++
++.. code-block:: console
++
++    ./<build_dir>/examples/dpdk-txpp -l 1 -a <tx_pci> -- -T -i 1024 \
++        -l 500000 -q 4096 -n 1000000
++
++When an extra lcore is given, the device clock is read on it, so the
++generator never waits for a clock read. This is needed when reading the
++clock is slow, as on a VF where every read is a request to the PF, and the
++lead time must then also cover the clock read time:
++
++.. code-block:: console
++
++    ./<build_dir>/examples/dpdk-txpp -l 1,2 -a <vf_pci> -- -T -i 1024 \
++        -l 2000000 -q 4096 -n 1000000
++
++At high packet rates every Tx doorbell and every descriptor write-back
++disturbs the packet being launched at that time. Handing packets over in
++large bursts with a matching Tx RS threshold reduces both and improves
++the precision:
++
++.. code-block:: console
++
++    ./<build_dir>/examples/dpdk-txpp -l 1,2 -a <tx_pci> -- -T -i 1024 \
++        -l 2000000 -q 4096 -b 256 -R 256 -n 1000000
++
++Short groups of closely spaced packets, as sent by media senders,
++are paced with ``-g`` and ``-p``. For example groups of 8 packets
++128 ns apart, starting every 8192 ns:
++
++.. code-block:: console
++
++    ./<build_dir>/examples/dpdk-txpp -l 1,2 -a <tx_pci> -- -T -i 128 \
++        -g 8 -p 8192 -l 2000000 -q 4096 -b 256 -R 256 -n 1000000
++
++A Tx queue fetches a packet only when its launch time expires, so packets
++of one queue that are closer than this fetch time leave together.
++Spreading them over several queues lets each one be fetched on time:
++
++.. code-block:: console
++
++    ./<build_dir>/examples/dpdk-txpp -l 1,2 -a <tx_pci> -- -T -i 128 \
++        -g 8 -p 8192 -Q 8 -l 2000000 -q 4096 -b 256 -R 256 -n 1000000
++
++Press ``Ctrl-C`` to stop; the measured statistics are printed on exit.
 -- 
 2.43.0
 
