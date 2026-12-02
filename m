@@ -2,75 +2,76 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DE08606A322
-	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 17:32:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C765606A322
+	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 17:50:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GHG5NpgN
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=c4T+4sol
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 492EF402DD;
-	Wed,  2 Dec 2026 18:32:13 +0100 (CET)
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com
- [74.125.82.171])
- by mails.dpdk.org (Postfix) with ESMTPS id 3F85A402DD
- for <dev@dpdk.org>; Wed,  2 Dec 2026 18:32:11 +0100 (CET)
-Received: by mail-dy1-f171.google.com with SMTP id
- 5a478bee46e88-38644aedba1so22472306eec.0
- for <dev@dpdk.org>; Wed, 02 Dec 2026 09:32:11 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id C436F402E7;
+	Wed,  2 Dec 2026 18:50:33 +0100 (CET)
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com
+ [209.85.216.50])
+ by mails.dpdk.org (Postfix) with ESMTPS id 9D11F402D5
+ for <dev@dpdk.org>; Wed,  2 Dec 2026 18:50:32 +0100 (CET)
+Received: by mail-pj1-f50.google.com with SMTP id
+ 98e67ed59e1d1-3b564fe29cfso2396058a91.3
+ for <dev@dpdk.org>; Wed, 02 Dec 2026 09:50:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796232729; x=1796837529; darn=dpdk.org;
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796233831;
+ x=1796838631; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=5Ss/GMaGpdV4oZa45vxd8gBxa15mKdvdCW9jHJiihRg=;
- b=GHG5NpgNXJUd7/xvdFTLUDxct9zeOmjGXvcgAWZ3S/5aXRCQvDfL7EmI/Kj+5rFfAz
- ejUTE0CR80jth9h1DbEVJiNL3IzF7mfFwgAOHE5XPC5YczTWC4RiS84ncRFhcLXqkT0I
- Zta5MS3F89AKo44fEq5dL7EAZNDNqmkSbxzFCcvSbclud+tsaa6NEa8uILrqFTzS0H0x
- 4qdiCpv8nYUk02IAzbUxOV/OmvYG2RxbphQhFLgLkKtMgXTfVP/KoHvUVQcRr/fW1t/b
- fltmj5opg41Jr3nHK4YyMyBvUlM2Xlp+PJHLHhQ2gevLkXMFmIbc8mzed9KrrxQ1sQpu
- j/pw==
+ bh=6f6oFVYGuEodqWsWEzNLAm8sQaEWZiTsgxOGM0Jh3h8=;
+ b=c4T+4solNA7Hlw7gtjfwV6WbGqAJqRqXkvfpOhOkOYJxPTypcExfRLVprzik1rIbwz
+ cdbNjc0SNprnqF03Vhli5aFBmQ7d340Vu2ZeJ/peWlsvcBzK6BLDSJWzQ6PjOk3l28lG
+ dPZTdAw7Q/vmgqYetJITWpUqSCN3aJpTKbol96J2ePtNFwMa4HU1qK4K5XyhoPj2F7Qc
+ 3lhqWTXx9rV0mplGdgBcizidghnj36m7dvDxgj7IP5bNTntrfZfI68mqP8JZmIJ0EDYa
+ TKVKd2ubI9KNHL5pnR0zBNbc9Sb4edrXMiKYhCHDw9k94QAncTCaZUMgrDQ4YAalti35
+ ZbJw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796232729; x=1796837529;
+ d=1e100.net; s=20260707; t=1796233831; x=1796838631;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=5Ss/GMaGpdV4oZa45vxd8gBxa15mKdvdCW9jHJiihRg=;
- b=dmLSbId/gw3jxiMkoqtcCCJdfcPHXBWFj/z6S+xkb8rhLK+7R/QjJICsPDFR+7I7Oj
- +tt8l/ea/xHsOR0cdoNjQ3ANSVB9UvM6NZFwIl7mWH2jdfnimqSjdVN78I7pYPUrK/AI
- eR7Uqp8RKvZe6WWUFSHLWThfyI+lgkghJIfp51PLZN952Q6iZQ635ILF0HkCpzdTZwpb
- M/Yb8jvsAvjZuO8JPMCfiQHFFSPp+btw6hN0Q+VxXrIMx3CtLMUQCMx8ew7cgEwK0o8M
- HsAjH3PNs+OjiD4c2c1gel8/HPrbdRqZo4sRfi2rMulcIDkZvFjVhBOjjJC4bFWKGL+B
- oauQ==
-X-Gm-Message-State: APuU4Z/peQUAxNNUdW0opD9gJRDlzpoMGZ6OGkQOO3y82vUj6HdB/K4K
- Hp+LKU3+MbkoJD7yCjQ+4A3jdoPsx19m+o9tYJyMsv38teEneIbuI7I7MseH+Q==
-X-Gm-Gg: AZFdTZcj4K4khk+ERHt0UPbQNKwK+kcVCguLPKorwnF7Zuz7wISMtPrHGp68byGyujL
- I2omSzCVp45LyvsAE/AgGboamA9EIUB7C5PIn/yMHex6RfTvUpxruguTVWyTIDB93TUYftFZ/kT
- E7QU1dAWoWYTXb75eB8YlWVQEmI8eXldTeE5MaMBpJhmbGS4kaDJgPsV8uQPdzwqwtaOgzy+638
- 10cv797exaPtYpDIVSDOyfWsclEW+EgSjrJFgQMHB9aBJ3DMXEWj/dkHU9pV7cm5usDmg9Qm3tK
- XIn76TTAIcH609oqFREUPPg9ltemf+d2jTH+L0iNnqsIy/iv2bdWMuwCfBD7iL11TqdN3201NF1
- OtbDaBAnxLYHVy2WZfNhgcOucxC8jqd/QFNNbDNq/glILFKvsALH3ToPMiXIs9W1Vfcwv6/Mkob
- ThKr2rlXJ5Ry/Rxf/vLW6MkkL84S17OqcZh7bAp1NkO5jG6jbsjOKT75TN/+FxTkPg26+xq22CF
- L/F0t1u6zVO0Ir3wZLHogQw/rskRVmajHpIB/YzBpxewVjSrk39iD9otr8bra8tDP8qOTbjxAq6
- KtUopn7Pc1hyLCaATqH1zFqm3pnZGtkKaJI1k0A89XaKTev1R7fAN4tn6UR6TX0zQFw1rfgnyQ=
- =
-X-Received: by 2002:a05:7301:1402:b0:375:ed63:5f12 with SMTP id
- 5a478bee46e88-3856fe564admr45326309eec.22.1796232729463; 
- Wed, 02 Dec 2026 09:32:09 -0800 (PST)
-Received: from mr41p01nt-relayp02.apple.com ([17.199.97.123])
+ bh=6f6oFVYGuEodqWsWEzNLAm8sQaEWZiTsgxOGM0Jh3h8=;
+ b=oxAAEouoyaJ9GafgLac5QtQK7zCyuT6eYM4gzkJfODPhNhnmC3jcHti244SfESImC8
+ FJMfUUhCtHHC4CVRf7pxm/LvvW+rL8VdphXNLEIpIEF3/BM2TzeEll4N5+DkkJfFe4ei
+ cyK+l87RL25nIDZfd2EKDNwY3olkkBtr33/Si76EP8G5oPRivQiL4a9TA0+91W7BMFnT
+ ax9rtB4kDjZenwB7QdfnTq2PPdNv7ODL3NsGxAAAHOM/TeEdd9Pv8bcgVojxQ7ItPdpO
+ uRDXB01PcSDf0zYsNaBHzfnprcXTefZDRgjDki9euvNGV+0qUvJu4N5Ixpy8fQnYg9R+
+ 5cAw==
+X-Gm-Message-State: APuU4Z8MarJHf/qu3tQ3dt7vi4Haa5r+R14hvsApj90kyOx3IoOwzpcJ
+ FdXlRllzhcnVo16kAgk49gXCBen4dT9gQ/ElhhabfgvcomoQDOOVcHd4MbEarl5Hu2CPC7zxtjp
+ 1hWoP0xU=
+X-Gm-Gg: AZFdTZdJqMzZ/bUnIvk0gITqYgko/yPzq5huxzdmxSbMuoh0vJWt3sb6fGsCgyngu3t
+ dmbLCm0If+5aUY/rXHTaWuL476YxLFA9/4vbe9qpfwj96G9WjlwxD2hR2jpcSLwi0nqsAiXRaVm
+ 1cfXIjOdQSbzgM9VuyLC2H7YwJ0U/loiyGz5y0fNBcIggDmMo8OrLwAervW1TKVfXFqS8xP9vm1
+ tPwvKKteADh+RgJ+RRmF0K75pL7orfLMyv7cLEiWRmXZuQ/wofx7N/zjzusk1Jh3x+Yx2Wswd9W
+ kK4VpUgzsC9gr8qQq14AQ0A6m3grQ2wvUsiwoNMStuaRPWu7OZS8773xRY8zZ+IyVbVKkAollx8
+ B7ypWFXCMxYvUgLnBukV/9f3F9ljli9XpcXLK4mpElLOJ6ht4DQHsJQMV5uDmhl5rlytnpmF6B5
+ t3sxEJU7QH76q3zO7cOKuq91X7IPeGKrmelIzVo7Sv7bryCkLYndGBayanIdvF9wJmN2HhB/axY
+ TGOIMytYclp03mkQ6G+7SsD/vFCROO8WwPfaDZdOFcwwjMkjhPdiEzU4j+CSSZTCICx5T3FzUQs
+ AC3492eG+GNNP4INW52nffPCfn7XnA01j2pSdH0QmDCgS4fOWl5f/Ztr6o1REkv/aqE4
+X-Received: by 2002:a17:90a:e70f:b0:3b3:c8dc:a109 with SMTP id
+ 98e67ed59e1d1-3b41c7abf75mr38776457a91.6.1796233830956; 
+ Wed, 02 Dec 2026 09:50:30 -0800 (PST)
+Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38566fdce48sm127974242eec.14.2026.12.02.09.32.08
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Wed, 02 Dec 2026 09:32:08 -0800 (PST)
-From: Scott Mitchell <scott.k.mitch1@gmail.com>
+ 98e67ed59e1d1-3b5c784e74esm211314a91.6.2026.12.02.09.50.30
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 02 Dec 2026 09:50:30 -0800 (PST)
+From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
-Cc: mb@smartsharesystems.com, david.marchand@redhat.com, thomas@monjalon.net,
- stephen@networkplumber.org, Scott Mitchell <scott.k.mitch1@gmail.com>,
- Cyril Chemparathy <cchemparathy@ezchip.com>, stable@dpdk.org
-Subject: [PATCH v21] eal: add may_alias to unaligned typedefs
-Date: Wed,  2 Dec 2026 09:30:51 -0800
-Message-ID: <20261202173051.59927-1-scott.k.mitch1@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261201201801.23189-1-scott.k.mitch1@gmail.com>
-References: <20261201201801.23189-1-scott.k.mitch1@gmail.com>
+Cc: Stephen Hemminger <stephen@networkplumber.org>,
+	stable@dpdk.org
+Subject: [PATCH v2 1/7] graph: fix double close of pcapng file
+Date: Wed,  2 Dec 2026 09:49:39 -0800
+Message-ID: <20261202175028.4071813-2-stephen@networkplumber.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261202175028.4071813-1-stephen@networkplumber.org>
+References: <20261201224258.1962108-1-stephen@networkplumber.org>
+ <20261202175028.4071813-1-stephen@networkplumber.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -83,94 +84,46 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The unaligned_uint{16,32,64}_t types may be used to read memory that was
-written through other types, e.g. checksumming a packet header that was
-just filled in field by field. Without may_alias, type-based alias
-analysis may assume those reads do not alias the preceding stores and
-move them ahead of the stores. clang 22 does this to a raw checksum
-loop reading through unaligned_uint16_t, producing TCP checksums over
-stale header bytes.
+If adding an interface to the capture file failed, the error path
+called rte_pcapng_close(), which closes the file descriptor,
+and then closed the same descriptor again.
 
-Add __rte_may_alias to the non-MSVC typedefs as a leading attribute,
-so the existing __rte_aligned(1) declarations are unchanged, and move
-its definition above them. MSVC keeps __unaligned and has no type-based
-alias analysis to disable.
+Only close the descriptor directly if rte_pcapng_fdopen() failed.
 
-Fixes: 7621d6a8d0bd ("eal: add and use unaligned integer types")
-Cc: Cyril Chemparathy <cchemparathy@ezchip.com>
+Fixes: df5908c98abc ("graph: fix pcapng file support")
 Cc: stable@dpdk.org
 
-Signed-off-by: Scott Mitchell <scott.k.mitch1@gmail.com>
+Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
-v21:
-* Commit message says "may be used to". (Morten)
-* Use __rte_may_alias, with its definition moved above __rte_aligned(),
-  instead of spelling out the attribute. (Morten)
-* Keep it as a leading attribute so the __rte_aligned(1) typedef lines
-  are unchanged. v19 changed those lines, which checkpatch flags in
-  check_aligned_attributes:
-  https://patches.dpdk.org/project/dpdk/patch/20260202044841.90945-2-scott.k.mitch1@gmail.com/
-  The leading form takes effect with gcc 11 and clang 21 and 23.
+ lib/graph/graph_pcap.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
- lib/eal/include/rte_common.h | 22 +++++++++++++---------
- 1 file changed, 13 insertions(+), 9 deletions(-)
-
-diff --git a/lib/eal/include/rte_common.h b/lib/eal/include/rte_common.h
-index fed373f412..b25db73862 100644
---- a/lib/eal/include/rte_common.h
-+++ b/lib/eal/include/rte_common.h
-@@ -132,4 +132,13 @@ extern "C" {
- #endif
+diff --git a/lib/graph/graph_pcap.c b/lib/graph/graph_pcap.c
+index 78859ec2d4..07678d967d 100644
+--- a/lib/graph/graph_pcap.c
++++ b/lib/graph/graph_pcap.c
+@@ -128,11 +128,13 @@ graph_pcap_file_open(const char *filename)
+ done:
+ 	return 0;
+ error:
++	/* once rte_pcapng_fdopen() succeeds, the fd is closed by rte_pcapng_close() */
+ 	if (pcapng_fd != NULL) {
+ 		rte_pcapng_close(pcapng_fd);
+ 		pcapng_fd = NULL;
++	} else {
++		close(fd);
+ 	}
+-	close(fd);
+ 	return -1;
+ }
  
-+/**
-+ * Macro to mark a type that is not subject to type-based aliasing rules
-+ */
-+#ifdef RTE_TOOLCHAIN_MSVC
-+#define __rte_may_alias
-+#else
-+#define __rte_may_alias __attribute__((__may_alias__))
-+#endif
-+
- /**
-  * Force type alignment
-@@ -152,4 +161,5 @@ extern "C" {
- /**
-  * Integer types with no alignment requirement.
-+ * They may alias other types, e.g. to read a header written field by field.
-  */
- #ifdef RTE_TOOLCHAIN_MSVC
-@@ -158,6 +168,9 @@ typedef __unaligned uint32_t unaligned_uint32_t;
- typedef __unaligned uint16_t unaligned_uint16_t;
- #else
-+__rte_may_alias
- typedef uint64_t unaligned_uint64_t __rte_aligned(1);
-+__rte_may_alias
- typedef uint32_t unaligned_uint32_t __rte_aligned(1);
-+__rte_may_alias
- typedef uint16_t unaligned_uint16_t __rte_aligned(1);
- #endif
-@@ -178,13 +191,4 @@ typedef uint16_t unaligned_uint16_t __rte_aligned(1);
- #endif
- 
--/**
-- * Macro to mark a type that is not subject to type-based aliasing rules
-- */
--#ifdef RTE_TOOLCHAIN_MSVC
--#define __rte_may_alias
--#else
--#define __rte_may_alias __attribute__((__may_alias__))
--#endif
--
- /******* Macro to mark functions and fields scheduled for removal *****/
- #ifdef RTE_TOOLCHAIN_MSVC
 -- 
-2.54.0 (Apple Git-157)
+2.53.0
 
