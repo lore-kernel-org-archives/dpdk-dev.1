@@ -2,70 +2,70 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25EF4606A325
-	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 17:19:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 897B3606A31A
+	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 17:20:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HK/fM+x3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kv1/LeBe
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 1F6EC40695;
+	by mails.dpdk.org (Postfix) with ESMTP id E312D4069F;
 	Wed,  2 Dec 2026 18:19:31 +0100 (CET)
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
- by mails.dpdk.org (Postfix) with ESMTPS id 8903740664
- for <dev@dpdk.org>; Wed,  2 Dec 2026 18:19:28 +0100 (CET)
-Received: by mail-dl1-f48.google.com with SMTP id
- a92af1059eb24-15dd124bbe7so3596152c88.1
- for <dev@dpdk.org>; Wed, 02 Dec 2026 09:19:28 -0800 (PST)
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+ by mails.dpdk.org (Postfix) with ESMTPS id 2BEE54067C
+ for <dev@dpdk.org>; Wed,  2 Dec 2026 18:19:29 +0100 (CET)
+Received: by mail-dl1-f45.google.com with SMTP id
+ a92af1059eb24-170135e43c7so7327459c88.0
+ for <dev@dpdk.org>; Wed, 02 Dec 2026 09:19:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=gmail.com; s=20260707; t=1796231967; x=1796836767; darn=dpdk.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=ulPLgehu2/3U1sVnQOaJM3BJNLECu6OkAD0ADLpKdjY=;
- b=HK/fM+x3yXkqjtxNYRAtWpYiZqq5JFHX83nWN6/opApkUjXck6ArTPg/JCPgizaDEw
- wuAoyvtQumO6xfH8E3JejZfg6WVv5TNs2Q+q6J9V4kBIQPFny835TjWh5NzUXaYrI5yH
- 29MsEe8QQqkq5sCwUrAhuAWwNqKemwR9OPClymumgz9mWc6/OKRleJB4NEZPrsJu+vew
- +hSwz89kQhIrPXkAoimV3SAz4jxGCGwVq6vrNK7m5Ij9DBsW1a9Rg6iMRZcW9Gp5GZNj
- SnV9meCDgxSkti25mN/1rjhCvIuVc703xSzhHz5H8RDbN1kc26d7jVSLJSJsryX5Ex9o
- yxMw==
+ bh=kT4fWFdpu0XAIHVnzoYoS6qYjFf58/9lyE2LXOcdSJ8=;
+ b=Kv1/LeBezjw9O+wdsnVXT4mJcsFOzxymvwqa5qbA6NF7ulsCbMmTvOpjCoQxLQ1IWC
+ 5HFRV52YnNdIshwh7fOA5l9DCkOopt73uPr4eprtBQF09S7F8geui/js7n2wIHvTds4l
+ gy5VRWu9c2FPz5AyJ2tkWLSuZLRaUChu6DmChd8ezLj88/Uq9lUOGzxrj2E1OjmDThQN
+ 10YMpc4P/RdNb4Zci0pXOZ8Z3EAT1o2WVcEGy1cG7J6DrnCG46jj53psIisMmCQPaJON
+ IUULvTwYF9fbR3XnCL2EnCveJU+ZCprhuVuJPsxBJc5R53POj6dw6rqz7o1sPTbwsqzt
+ 0miw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20260707; t=1796231967; x=1796836767;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=ulPLgehu2/3U1sVnQOaJM3BJNLECu6OkAD0ADLpKdjY=;
- b=1XlQScfW767PN4N9FL7EOIGM6K/jbGDiQCSuEAEBifiG1JfzyH8HIEqralsGvI3v0j
- +r0gX1pTF4wqXVKXyJB3kJyl9GJXPwwEe6tViJ2Dw+Tyj7UON4Alj0xYU+ym+wNd7Oqf
- LsFKxC2nwEPhqecu22TWB5I63wmavpTFxKqB8xkFqaanzGBNH6aNpHwKOMz8Usjf1JJt
- 4qktRSpy8vUtABxHJsLFczmxw9aS8Hi4rtIFxHDucEJqMrq28b+k9HyTM5szrN2oY0Qf
- LDimNUcVQ4O/ccm8LA4jVSu3mkeZU3YO8HBQ4K74IzaKaxPhE2241sSh+vGBPV1R1wHz
- 8b3g==
-X-Gm-Message-State: APuU4Z+qe9yvM3aUntX/9wMg7RkDoSB7flzdFTNMDehKTROtAcdwI462
- vsIeYVbIMnGAcrVP8Lotnij8xvYfyx7m0aMIiXCEDKWR/pkQoTVPve2mdfot3g==
-X-Gm-Gg: AZFdTZeGr/jetgLmdenrgZsZ49l7k4/qWRj7EtLDRgwgohuBSJ+HxKE25LZRB6PmapP
- xcjVTzo99xmjclvCW3joXejpLeJ8oTzv4MEYBTAf95Fho+IEjNMVWhJDsUmDelL3qpWW6rJsWjI
- 7TdGjpLlEoFWdhIhhusrSNl2+l97rAYT9p1ixzdYcJXPzAtIlh0d1pZzBhvd3qkuxCwFVl2V+cY
- VBdGDaU42hzXfFeSO6mxfVEsvn8CB1xKFYcSsRMoRz3kjI81177Jan4tLNRCJroSs7WYS0m0Iyq
- B2LMrZ1590GoJLvUUkvatILoIjPZ+7Xvm07fb0JCZWlzvYnpWjB3INgtEeBavpT+RoackjQWMR7
- JSfsrc9Bqg6pcBDzLtQVddnzVwAwPU1VmArXq9kKriiIfIF+F8t7TfDvnEQzZzjN5rIf3faGh8Q
- 1V8xSTRneSNCdoHf9pVQOK3B+MbUyL9Kj4m2xSFSjbEas5wpx4p/XGe60PTd3e1QRpN2Dg+i3sT
- LkwvR4dmDdFPobwtq1PfiWOCVnF1XFI7cb5R6mWr8rb99Gna25Q00DuuukgKfzQ1fENP7N7eve0
- WdeUx4d9BuH4vrU65r+aUdBRSqShcULQw5iqvUOdPdhqcu4SCUlkApHb+gEOuS8y3TqILqoWUA=
- =
-X-Received: by 2002:a05:7022:321:b0:145:287:ce91 with SMTP id
- a92af1059eb24-1b5568cb6b6mr60451950c88.14.1796231966330; 
- Wed, 02 Dec 2026 09:19:26 -0800 (PST)
+ bh=kT4fWFdpu0XAIHVnzoYoS6qYjFf58/9lyE2LXOcdSJ8=;
+ b=2bjFAqlq6819hQvyYR/QQ2rkGD7c+GRFOHpxRuL8ZjlzcsdbkPf3xE0SUTrdsIf69r
+ ecroPnzkLDq0EzE9h7lbkai8xfMYtGUl+Ug+ZvN9CY2HgIe1lmQDei4n9TR+Ghlp7O9c
+ d/DLnFlX8tsO81wNawTYxpQXEKmUKGy/lMAHN0m+Owm1vm2UaAXu77y12zpZBPwp4mdF
+ LsHMjc3HZ8dG/YvbS2s3yH3CK7eMtmVroDRA8lunG4Itso5hFAT7lDEc1we0+glHile2
+ TUa7GSyZLSfZvBHoCeG/V4G6T0T6Q9hjSlOPt2HCJNOYY5cdqE6X0KndDk82tSIZJG+R
+ WgLw==
+X-Gm-Message-State: APuU4Z8vPGrI8uAAyBdVuluXhHO6ZbYG907M4EFwfrg5CAqW3vNSsqmD
+ KAWTd+pezovRLcNkcSYlBpSkVU18+kQYh4jfz0dx+aLhYVzT7o2knqaHN+9/Uw==
+X-Gm-Gg: AZFdTZdbmvnqo1LQqEqgbZ4gVAdadsZ2rf4ZYJILL/uu3uShUu9tRA/EwfajJBx7Fts
+ gwSJSh13YW4PVHhoKPaOw1Kk0rCQgbJbO58kbGX6zgjqlUFlkgJd8DrY70OOqbAjfCyL3/12Lbe
+ spRwB55qWtf6FUSikYna0yOMXRwyvhR0gDp8zB8hJXJ0CjX1xHEbwxZPzwv8qtZfkWN49BzbOzH
+ G0+SZXI/hm37txEiMKzQ5lWcLDe92Klga9o+RPiW/gH9bQeO77UWfJzwwnjmqa+dEWOTz+UTtcd
+ jhFC2YIj4MsbIpi6v7YUxSVa251Hy4sqDkW78CnQ0QLhC9xcnO/RmWiJ1a9OOvHOqAIW3QYp0Ya
+ Smm4IiG1TYKPckJ+J9UUogdGgiqoBcwFlVREMLZL82+k6sdk1aLc8pJ84lnrJp5Tz3GSFY6qYg7
+ 3lMo3HeGV1HOz8q1IvB+uzEYNasFe6mUQWl7+3Psnc8UZsjVaDVveFJKDqVNWwSg0UFQhEEskxc
+ Y/1cUsuZXjj2mhNjKrl5fHMCZJs9jat0PIkVjEpBohqV/uDsnWIfZtHfKGPbv2eh8TV6dfrPnUF
+ qiChiJ8e9YXM6wkrJAzWtmnF462JPUQ9ieQ9YUc4hfu6cNjqb2MBcSt24oUtcj93wdW02B+I0+j
+ Wf9KYdLOnhTpWeF7QNjQ=
+X-Received: by 2002:a05:701b:2412:b0:1b5:c3a5:3e6 with SMTP id
+ a92af1059eb24-1b5c3a507a8mr4090456c88.0.1796231967429; 
+ Wed, 02 Dec 2026 09:19:27 -0800 (PST)
 Received: from mr41p01nt-relayp04.apple.com ([17.199.97.123])
  by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b55682d301sm97449533c88.10.2026.12.02.09.19.25
+ a92af1059eb24-1b55682d301sm97449533c88.10.2026.12.02.09.19.26
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Wed, 02 Dec 2026 09:19:25 -0800 (PST)
+ Wed, 02 Dec 2026 09:19:26 -0800 (PST)
 From: Scott Mitchell <scott.k.mitch1@gmail.com>
 To: dev@dpdk.org
 Cc: stephen@networkplumber.org, thomas@monjalon.net, david.marchand@redhat.com,
  mb@smartsharesystems.com, Scott Mitchell <scott.k.mitch1@gmail.com>
-Subject: [PATCH v8 4/8] test/af_packet: add frame layout tests
-Date: Wed,  2 Dec 2026 09:18:00 -0800
-Message-ID: <20261202171804.50287-5-scott.k.mitch1@gmail.com>
+Subject: [PATCH v8 5/8] net/af_packet: reject invalid ring parameters at probe
+Date: Wed,  2 Dec 2026 09:18:01 -0800
+Message-ID: <20261202171804.50287-6-scott.k.mitch1@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261202171804.50287-1-scott.k.mitch1@gmail.com>
 References: <20261201222405.88922-1-scott.k.mitch1@gmail.com>
@@ -90,448 +90,135 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Check that frames cross the ring intact in both directions when the
-block size is not a multiple of the frame size, that the largest frame
-that fits a ring slot is sent while one byte more is dropped, and that
-a packet of the maximum Rx length is received intact.
+The kernel rejects a ring whose block size is not a multiple of the
+page size or exceeds INT_MAX, whose frame size is smaller than
+TPACKET2_HDRLEN or not a multiple of TPACKET_ALIGNMENT, or whose frame
+count is not a multiple of frames per block. Probe accepted these and
+failed later in setsockopt(PACKET_RX_RING) with only EINVAL.
+
+Check them at probe next to the existing frame size test, and document
+the constraints.
 
 Signed-off-by: Scott Mitchell <scott.k.mitch1@gmail.com>
 ---
- app/test/test_pmd_af_packet.c | 388 ++++++++++++++++++++++++++++++++++
- 1 file changed, 388 insertions(+)
+ app/test/test_pmd_af_packet.c             | 41 +++++++++++++++++++++++
+ doc/guides/nics/af_packet.rst             |  8 +++--
+ drivers/net/af_packet/rte_eth_af_packet.c | 13 +++++--
+ 3 files changed, 56 insertions(+), 6 deletions(-)
 
 diff --git a/app/test/test_pmd_af_packet.c b/app/test/test_pmd_af_packet.c
-index 81ab19031e..6a4806acc7 100644
+index 6a4806acc7..6a72829b6a 100644
 --- a/app/test/test_pmd_af_packet.c
 +++ b/app/test/test_pmd_af_packet.c
-@@ -8,11 +8,13 @@
- #include <sys/ioctl.h>
- #include <sys/socket.h>
- #include <linux/if.h>
-+#include <linux/if_packet.h>
- #include <linux/if_tun.h>
- #include <linux/sockios.h>
- #include <pthread.h>
- #include <stdbool.h>
- #include <stdio.h>
-+#include <stdlib.h>
- #include <string.h>
- #include <time.h>
- #include <unistd.h>
-@@ -77,6 +79,18 @@ struct tag_count {
- #define AF_PACKET_DEV_NAME "net_af_packet_test"
- #define TAP_DEV_NAME "dpdkafptest"
- 
-+/* Frames built by fill_seq_frame(), with an IEEE local experimental EtherType */
-+#define TEST_ETHER_TYPE 0x88B5
-+#define TAP_READ_TIMEOUT_US 200000    /* 200ms to read frames from the TAP */
-+#define SEQ_TX_BURST 8
-+
-+/* Frame layout tests: page-sized blocks leave an unused tail after the last frame */
-+#define LAYOUT_FRAMESZ 1536
-+#define LAYOUT_MIN_FRAMECNT 32
-+#define LAYOUT_FRAME_LEN 1400
-+/* Largest packet a LAYOUT_FRAMESZ frame holds on Tx */
-+#define LAYOUT_TX_MAX_LEN (LAYOUT_FRAMESZ - (TPACKET2_HDRLEN - sizeof(struct sockaddr_ll)))
-+
- static struct rte_mempool *mp;
- static uint16_t port_id = RTE_MAX_ETHPORTS;
- static int tap_fd = -1;
-@@ -382,6 +396,269 @@ wait_for_stats_update(uint16_t pid, uint64_t expected_opackets,
- 	return -1;
+@@ -1256,6 +1256,46 @@ test_af_packet_frame_config(void)
+ 	return TEST_SUCCESS;
  }
  
-+/* Helper: Stop, close and remove a port made by create_test_port(). */
-+static void
-+destroy_test_port(const char *name, uint16_t pid)
-+{
-+	rte_eth_dev_stop(pid);
-+	rte_eth_dev_close(pid);
-+	rte_vdev_uninit(name);
-+}
-+
 +/*
-+ * Helper: Format devargs for a ring of LAYOUT_FRAMESZ frames in page-sized
-+ * blocks, with at least two blocks. Returns the frame count.
++ * Test: Ring geometry the kernel would reject is refused at probe
 + */
-+static unsigned int
-+layout_devargs(char *buf, size_t size, const char *extra)
++static int
++test_af_packet_invalid_frame_config(void)
 +{
 +	const unsigned int pagesize = getpagesize();
-+	const unsigned int fpb = pagesize / LAYOUT_FRAMESZ;
-+	const unsigned int framecnt = fpb * RTE_MAX(2u, LAYOUT_MIN_FRAMECNT / fpb);
-+
-+	snprintf(buf, size, "iface=%s,blocksz=%u,framesz=%d,framecnt=%u%s",
-+		 TAP_DEV_NAME, pagesize, LAYOUT_FRAMESZ, framecnt, extra);
-+	return framecnt;
-+}
-+
-+/* Helper: Create, configure and start an extra af_packet port on the TAP. */
-+static int
-+create_test_port(const char *name, const char *args, uint64_t tx_offloads,
-+		 uint16_t *pid)
-+{
-+	struct rte_eth_conf conf = { .txmode.offloads = tx_offloads };
++	/* framecnt 0 means one block, so only the named constraint is broken */
++	const struct {
++		unsigned int blocksz, framesz, framecnt;
++	} bad[] = {
++		{ pagesize + 2048, 2048, 0 },	/* blocksz not a multiple of the page size */
++		{ 1u << 31, 2048, 0 },		/* blocksz above INT_MAX */
++		{ pagesize, 48, 0 },		/* framesz below TPACKET2_HDRLEN */
++		{ pagesize, 2040, 0 },		/* framesz not a multiple of TPACKET_ALIGNMENT */
++		{ pagesize, 2048, pagesize / 2048 + 1 }, /* framecnt not a block multiple */
++	};
++	char devargs[128];
++	unsigned int i, framecnt;
 +	int ret;
 +
-+	ret = create_af_packet_port(name, args, pid);
-+	if (ret != 0)
-+		return ret;
-+
-+	ret = rte_eth_dev_configure(*pid, 1, 1, &conf);
-+	if (ret == 0)
-+		ret = rte_eth_rx_queue_setup(*pid, 0, RING_SIZE,
-+					     rte_eth_dev_socket_id(*pid), NULL, mp);
-+	if (ret == 0)
-+		ret = rte_eth_tx_queue_setup(*pid, 0, RING_SIZE,
-+					     rte_eth_dev_socket_id(*pid), NULL);
-+	if (ret == 0)
-+		ret = rte_eth_dev_start(*pid);
-+	if (ret != 0) {
-+		printf("Failed to set up port '%s': %d\n", name, ret);
-+		destroy_test_port(name, *pid);
-+	}
-+	return ret;
-+}
-+
-+/*
-+ * Helper: Build a TEST_ETHER_TYPE frame of len bytes carrying seq and a
-+ * payload pattern derived from it.
-+ */
-+static void
-+fill_seq_frame(uint8_t *frame, size_t len, const struct rte_ether_addr *src,
-+	       uint32_t seq)
-+{
-+	struct rte_ether_hdr *eth = (struct rte_ether_hdr *)frame;
-+	size_t i;
-+
-+	memset(&eth->dst_addr, 0xFF, RTE_ETHER_ADDR_LEN);
-+	rte_ether_addr_copy(src, &eth->src_addr);
-+	eth->ether_type = rte_cpu_to_be_16(TEST_ETHER_TYPE);
-+	memcpy(frame + sizeof(*eth), &seq, sizeof(seq));
-+	for (i = sizeof(*eth) + sizeof(seq); i < len; i++)
-+		frame[i] = (uint8_t)(seq * 31 + i);
-+}
-+
-+/*
-+ * Helper: Check a frame built by fill_seq_frame().
-+ * Returns its seq, -1 if it is some other frame, -2 if it is corrupt.
-+ */
-+static int64_t
-+check_seq_frame(const uint8_t *frame, size_t len,
-+		const struct rte_ether_addr *src, size_t expect_len)
-+{
-+	const struct rte_ether_hdr *eth = (const struct rte_ether_hdr *)frame;
-+	uint32_t seq;
-+	size_t i;
-+
-+	if (len < sizeof(*eth) + sizeof(seq) ||
-+	    eth->ether_type != rte_cpu_to_be_16(TEST_ETHER_TYPE) ||
-+	    !rte_is_same_ether_addr(&eth->src_addr, src))
-+		return -1;
-+
-+	memcpy(&seq, frame + sizeof(*eth), sizeof(seq));
-+	if (len != expect_len)
-+		return -2;
-+	for (i = sizeof(*eth) + sizeof(seq); i < len; i++)
-+		if (frame[i] != (uint8_t)(seq * 31 + i))
-+			return -2;
-+	return seq;
-+}
-+
-+/*
-+ * Helper: Record a checked frame in seen[]. Returns false if it was corrupt.
-+ */
-+static bool
-+record_seq(int64_t seq, bool *seen, unsigned int n, unsigned int *nb_seen)
-+{
-+	if (seq == -1)
-+		return true;
-+	if (seq < 0 || seq >= n) {
-+		printf("Corrupt frame (seq %" PRId64 ")\n", seq);
-+		return false;
-+	}
-+	if (!seen[seq]) {
-+		seen[seq] = true;
-+		(*nb_seen)++;
-+	}
-+	return true;
-+}
-+
-+/* Helper: Discard frames queued on the (non-blocking) TAP fd. */
-+static void
-+tap_drain(void)
-+{
-+	uint8_t buf[RTE_MBUF_DEFAULT_BUF_SIZE];
-+
-+	while (read(tap_fd, buf, sizeof(buf)) > 0)
-+		;
-+}
-+
-+/*
-+ * Helper: Read frames from the (non-blocking) TAP fd until want frames
-+ * built by fill_seq_frame() have been seen, or timeout.
-+ * Returns the number seen, -1 on a corrupt frame.
-+ */
-+static int
-+tap_collect_seq(bool *seen, unsigned int n, unsigned int *nb_seen,
-+		unsigned int want, size_t frame_len, uint64_t timeout_us)
-+{
-+	uint8_t buf[RTE_MBUF_DEFAULT_BUF_SIZE];
-+	uint64_t elapsed = 0;
-+	ssize_t len;
-+
-+	while (*nb_seen < want && elapsed < timeout_us) {
-+		len = read(tap_fd, buf, sizeof(buf));
-+		if (len > 0) {
-+			if (!record_seq(check_seq_frame(buf, len, &DEV_MAC_TAG,
-+							frame_len),
-+					seen, n, nb_seen))
-+				return -1;
-+			continue;
-+		}
-+		rte_delay_us_block(STATS_POLL_INTERVAL_US);
-+		elapsed += STATS_POLL_INTERVAL_US;
-+	}
-+	return *nb_seen;
-+}
-+
-+/*
-+ * Helper: Transmit n frames of frame_len bytes in small bursts and verify
-+ * each one arrives intact on the TAP fd.
-+ */
-+static int
-+check_tx_seq(uint16_t pid, unsigned int n, size_t frame_len)
-+{
-+	struct rte_mbuf *bufs[SEQ_TX_BURST];
-+	unsigned int seq, i, burst, nb_seen = 0;
-+	bool *seen;
-+	int ret = TEST_FAILED;
-+
-+	seen = calloc(n, sizeof(*seen));
-+	if (seen == NULL)
-+		return TEST_FAILED;
-+
-+	for (seq = 0; seq < n; seq += burst) {
-+		burst = RTE_MIN(n - seq, (unsigned int)SEQ_TX_BURST);
-+		if (rte_pktmbuf_alloc_bulk(mp, bufs, burst) != 0) {
-+			printf("Could not allocate mbufs\n");
-+			goto out;
-+		}
-+		for (i = 0; i < burst; i++) {
-+			uint8_t *data = (uint8_t *)rte_pktmbuf_append(bufs[i], frame_len);
-+
-+			if (data == NULL) {
-+				rte_pktmbuf_free_bulk(bufs, burst);
-+				goto out;
-+			}
-+			fill_seq_frame(data, frame_len, &DEV_MAC_TAG, seq + i);
-+		}
-+
-+		if (do_tx_burst(pid, 0, bufs, burst) != burst) {
-+			printf("TX burst at seq %u was short\n", seq);
-+			goto out;
-+		}
-+		if (tap_collect_seq(seen, n, &nb_seen, seq + burst, frame_len,
-+				    TAP_READ_TIMEOUT_US) != (int)(seq + burst)) {
-+			printf("TX: %u of %u frames arrived intact\n", nb_seen, seq + burst);
-+			goto out;
-+		}
-+	}
-+	ret = TEST_SUCCESS;
-+out:
-+	free(seen);
-+	return ret;
-+}
-+
-+/*
-+ * Helper: Write n frames of frame_len bytes to the TAP fd and verify each one
-+ * is received intact on pid.
-+ */
-+static int
-+check_rx_seq(uint16_t pid, unsigned int n, size_t frame_len)
-+{
-+	struct rte_mbuf *bufs[BURST_SIZE];
-+	uint8_t frame[RTE_MBUF_DEFAULT_BUF_SIZE];
-+	unsigned int seq, nb_seen = 0;
-+	uint64_t elapsed;
-+	uint16_t i, nb_rx;
-+	bool *seen, ok = true;
-+	int ret = TEST_FAILED;
-+
-+	if (frame_len > sizeof(frame))
-+		return TEST_FAILED;
-+	seen = calloc(n, sizeof(*seen));
-+	if (seen == NULL)
-+		return TEST_FAILED;
-+
-+	for (seq = 0; seq < n; seq++) {
-+		fill_seq_frame(frame, frame_len, &FD_MAC_TAG, seq);
-+		if (write(tap_fd, frame, frame_len) != (ssize_t)frame_len) {
-+			printf("TAP write failed: %s\n", strerror(errno));
-+			goto out;
-+		}
-+		if ((seq + 1) % SEQ_TX_BURST != 0 && seq + 1 != n)
-+			continue;
-+
-+		for (elapsed = 0; ok && nb_seen < seq + 1 &&
-+		     elapsed < TAP_READ_TIMEOUT_US;
-+		     elapsed += STATS_POLL_INTERVAL_US) {
-+			nb_rx = rte_eth_rx_burst(pid, 0, bufs, BURST_SIZE);
-+			for (i = 0; i < nb_rx; i++) {
-+				const uint8_t *data;
-+
-+				data = rte_pktmbuf_read(bufs[i], 0,
-+					rte_pktmbuf_pkt_len(bufs[i]), frame);
-+				ok = ok && data != NULL &&
-+					record_seq(check_seq_frame(data,
-+						rte_pktmbuf_pkt_len(bufs[i]),
-+						&FD_MAC_TAG, frame_len),
-+						seen, n, &nb_seen);
-+			}
-+			rte_pktmbuf_free_bulk(bufs, nb_rx);
-+			if (nb_rx == 0)
-+				rte_delay_us_block(STATS_POLL_INTERVAL_US);
-+		}
-+		if (!ok || nb_seen < seq + 1) {
-+			printf("RX: %u of %u frames arrived intact\n", nb_seen, seq + 1);
-+			goto out;
-+		}
-+	}
-+	ret = TEST_SUCCESS;
-+out:
-+	free(seen);
-+	return ret;
-+}
-+
- static int
- test_af_packet_setup(void)
- {
-@@ -1382,6 +1659,115 @@ test_af_packet_ignore_outgoing_multi_queue(void)
- 	return test_af_packet_ignore_outgoing(2, false);
- }
- 
-+/*
-+ * Test: Frame addresses follow the kernel's block layout
-+ *
-+ * framesz=1536 in page-sized blocks leaves 1024 bytes unused after the last
-+ * frame of each block, so sequential addressing (i * framesz) diverges from
-+ * the kernel's layout from the second block on. Each frame must cross the
-+ * ring intact.
-+ */
-+static int
-+test_af_packet_frame_layout(void)
-+{
-+	const char *name = "net_af_packet_layout";
-+	char devargs[256];
-+	unsigned int framecnt;
-+	uint16_t pid;
-+	int flags, ret;
-+
 +	if (!tap_created) {
 +		printf("SKIPPED: TAP interface not available (need root)\n");
 +		return TEST_SKIPPED;
 +	}
 +
-+	framecnt = layout_devargs(devargs, sizeof(devargs), "");
-+	ret = create_test_port(name, devargs, 0, &pid);
-+	TEST_ASSERT(ret == 0, "Failed to create port");
++	for (i = 0; i < RTE_DIM(bad); i++) {
++		framecnt = bad[i].framecnt != 0 ? bad[i].framecnt :
++			   bad[i].blocksz / bad[i].framesz;
++		snprintf(devargs, sizeof(devargs), "iface=%s,blocksz=%u,framesz=%u,framecnt=%u",
++			 TAP_DEV_NAME, bad[i].blocksz, bad[i].framesz, framecnt);
++		ret = rte_vdev_init("net_af_packet_bad_frame", devargs);
++		if (ret == 0)
++			rte_vdev_uninit("net_af_packet_bad_frame");
++		TEST_ASSERT(ret != 0, "Expected failure with %s", devargs);
++	}
 +
-+	flags = fcntl(tap_fd, F_GETFL, 0);
-+	fcntl(tap_fd, F_SETFL, flags | O_NONBLOCK);
-+	tap_drain();
-+
-+	/* wrap around the ring three times */
-+	ret = check_tx_seq(pid, 3 * framecnt, LAYOUT_FRAME_LEN);
-+	if (ret == TEST_SUCCESS)
-+		ret = check_rx_seq(pid, 3 * framecnt, LAYOUT_FRAME_LEN);
-+
-+	fcntl(tap_fd, F_SETFL, flags);
-+	destroy_test_port(name, pid);
-+	return ret;
++	return TEST_SUCCESS;
 +}
 +
-+/*
-+ * Test: The largest frame that fits a ring slot is sent intact and one byte
-+ * more is dropped and counted as an error. A frame of max_rx_pktlen is
-+ * received intact.
-+ */
-+static int
-+test_af_packet_frame_max_size(void)
-+{
-+	const char *name = "net_af_packet_maxsize";
-+	struct rte_eth_dev_info dev_info;
-+	struct rte_eth_stats stats;
-+	struct rte_mbuf *m;
-+	char devargs[256];
-+	uint8_t *data;
-+	const uint32_t max_len = LAYOUT_TX_MAX_LEN;
-+	uint16_t pid;
-+	int flags, ret;
-+
-+	if (!tap_created) {
-+		printf("SKIPPED: TAP interface not available (need root)\n");
-+		return TEST_SKIPPED;
-+	}
-+
-+	/* Keep the slot below the TAP MTU so the kernel accepts the largest frame */
-+	layout_devargs(devargs, sizeof(devargs), "");
-+	ret = create_test_port(name, devargs, 0, &pid);
-+	TEST_ASSERT(ret == 0, "Failed to create port");
-+
-+	flags = fcntl(tap_fd, F_GETFL, 0);
-+	fcntl(tap_fd, F_SETFL, flags | O_NONBLOCK);
-+	tap_drain();
-+
-+	ret = TEST_FAILED;
-+	if (rte_eth_dev_info_get(pid, &dev_info) != 0)
-+		goto out;
-+	printf("framesz=%d max frame length: Tx %u Rx %u\n", LAYOUT_FRAMESZ, max_len,
-+	       dev_info.max_rx_pktlen);
-+
-+	if (check_tx_seq(pid, 1, max_len) != TEST_SUCCESS ||
-+	    check_rx_seq(pid, 1, dev_info.max_rx_pktlen) != TEST_SUCCESS)
-+		goto out;
-+
-+	rte_eth_stats_reset(pid);
-+	m = rte_pktmbuf_alloc(mp);
-+	if (m == NULL)
-+		goto out;
-+	data = (uint8_t *)rte_pktmbuf_append(m, max_len + 1);
-+	if (data == NULL) {
-+		rte_pktmbuf_free(m);
-+		goto out;
-+	}
-+	fill_seq_frame(data, max_len + 1, &DEV_MAC_TAG, 1);
-+	if (do_tx_burst(pid, 0, &m, 1) != 1) {
-+		printf("Oversized frame was not consumed\n");
-+		goto out;
-+	}
-+	if (rte_eth_stats_get(pid, &stats) != 0 || stats.oerrors != 1 ||
-+	    stats.opackets != 0) {
-+		printf("Oversized frame: opackets=%" PRIu64 " oerrors=%" PRIu64 "\n",
-+		       stats.opackets, stats.oerrors);
-+		goto out;
-+	}
-+	ret = TEST_SUCCESS;
-+out:
-+	fcntl(tap_fd, F_SETFL, flags);
-+	destroy_test_port(name, pid);
-+	return ret;
-+}
-+
- static struct unit_test_suite af_packet_test_suite = {
- 	.suite_name = "AF_PACKET PMD Unit Test Suite",
- 	.setup = test_af_packet_setup,
-@@ -1405,6 +1791,8 @@ static struct unit_test_suite af_packet_test_suite = {
+ /*
+  * Test: Qdisc bypass configuration
+  */
+@@ -1791,6 +1831,7 @@ static struct unit_test_suite af_packet_test_suite = {
  		TEST_CASE(test_af_packet_invalid_bad_iface),
  		TEST_CASE(test_af_packet_invalid_qpairs),
  		TEST_CASE(test_af_packet_frame_config),
-+		TEST_CASE(test_af_packet_frame_layout),
-+		TEST_CASE(test_af_packet_frame_max_size),
++		TEST_CASE(test_af_packet_invalid_frame_config),
+ 		TEST_CASE(test_af_packet_frame_layout),
+ 		TEST_CASE(test_af_packet_frame_max_size),
  		TEST_CASE(test_af_packet_qdisc_bypass),
- 		TEST_CASE(test_af_packet_multi_queue),
- 		TEST_CASE(test_af_packet_fanout_modes),
+diff --git a/doc/guides/nics/af_packet.rst b/doc/guides/nics/af_packet.rst
+index d7fb4162fd..93c307175a 100644
+--- a/doc/guides/nics/af_packet.rst
++++ b/doc/guides/nics/af_packet.rst
+@@ -27,10 +27,12 @@ Some of these, in turn, will be used to configure the PACKET_MMAP settings.
+     Possible choices: hash, lb, cpu, rollover, rnd, qm (optional, default hash);
+ *   ``ignore_outgoing`` - ``rte_eth_rx_burst()`` returns only incoming packets
+     (optional, disabled by default);
+-*   ``blocksz`` - PACKET_MMAP block size (optional, default 4096);
++*   ``blocksz`` - PACKET_MMAP block size (optional, default page size; Note:
++    multiple of page size);
+ *   ``framesz`` - PACKET_MMAP frame size (optional, default 2048B; Note: multiple
+-    of 16B);
+-*   ``framecnt`` - PACKET_MMAP frame count (optional, default 512).
++    of 16B, at least 64B);
++*   ``framecnt`` - PACKET_MMAP frame count (optional, default 512; Note: multiple
++    of ``blocksz`` / ``framesz``).
+ 
+ For details regarding ``fanout_mode`` argument, you can consult the
+ `PACKET_FANOUT documentation <https://www.man7.org/linux/man-pages/man7/packet.7.html>`_.
+diff --git a/drivers/net/af_packet/rte_eth_af_packet.c b/drivers/net/af_packet/rte_eth_af_packet.c
+index 4b60a9b0ba..9f7f50d20f 100644
+--- a/drivers/net/af_packet/rte_eth_af_packet.c
++++ b/drivers/net/af_packet/rte_eth_af_packet.c
+@@ -1285,6 +1285,7 @@ rte_eth_from_packet(struct rte_vdev_device *dev,
+ 	unsigned k_idx;
+ 	unsigned int blockcount;
+ 	unsigned int blocksize;
++	unsigned int frames_per_block;
+ 	unsigned int framesize = DFLT_FRAME_SIZE;
+ 	unsigned int framecount = DFLT_FRAME_COUNT;
+ 	unsigned int qpairs = 1;
+@@ -1371,12 +1372,18 @@ rte_eth_from_packet(struct rte_vdev_device *dev,
+ 		return -1;
+ 	}
+ 
+-	blockcount = framecount / (blocksize / framesize);
+-	if (!blockcount) {
++	/* Constraints the kernel enforces in packet_set_ring() */
++	frames_per_block = blocksize / framesize;
++	if (blocksize % getpagesize() != 0 || blocksize > (unsigned int)INT_MAX ||
++	    framesize < TPACKET2_HDRLEN || framesize % TPACKET_ALIGNMENT != 0 ||
++	    framecount % frames_per_block != 0) {
+ 		PMD_LOG(ERR,
+-			"%s: invalid AF_PACKET MMAP parameters", name);
++			"%s: invalid AF_PACKET MMAP parameters: blocksz must be a multiple of the page size up to INT_MAX, "
++			"framesz a multiple of %d and at least %zu, and framecnt a multiple of blocksz/framesz",
++			name, TPACKET_ALIGNMENT, TPACKET2_HDRLEN);
+ 		return -1;
+ 	}
++	blockcount = framecount / frames_per_block;
+ 
+ 	PMD_LOG(DEBUG, "%s: AF_PACKET MMAP parameters:", name);
+ 	PMD_LOG(DEBUG, "%s:\tblock size %d", name, blocksize);
 -- 
 2.54.0 (Apple Git-157)
 
