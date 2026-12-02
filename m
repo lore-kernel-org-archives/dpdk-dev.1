@@ -2,49 +2,98 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 991DC606A31A
-	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 13:10:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4C73606A31A
+	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 14:08:37 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kaspersky.com header.i=@kaspersky.com header.a=rsa-sha256 header.s=mail202505 header.b=S5b+LJNi
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 74331402DD;
-	Wed,  2 Dec 2026 14:10:07 +0100 (CET)
-Received: from inbox.dpdk.org (inbox.dpdk.org [95.142.172.178])
- by mails.dpdk.org (Postfix) with ESMTPS id A8F33402D5
- for <dev@dpdk.org>; Wed,  2 Dec 2026 14:10:05 +0100 (CET)
-Received: by inbox.dpdk.org (Postfix, from userid 33)
- id 833914D040; Wed,  2 Dec 2026 14:10:05 +0100 (CET)
-From: bugzilla@dpdk.org
-To: dev@dpdk.org
-Subject: [DPDK/cryptodev Bug 2166] A reproducible throughput regression was
- observed in the DPDK crypto_aesni_mb PMD with DPDK 26.11.0-rc3 built against
- Intel IPsec Multi-Buffer 3.0, and the issue was confirmed on both AMD EPYC
- and Intel Xeon platforms, indicating it is not processor-vendo
-Date: Wed, 02 Dec 2026 13:10:05 +0000
-X-Bugzilla-Reason: AssignedTo
-X-Bugzilla-Type: new
-X-Bugzilla-Watch-Reason: None
-X-Bugzilla-Product: DPDK
-X-Bugzilla-Component: cryptodev
-X-Bugzilla-Version: 26.11
-X-Bugzilla-Keywords: 
-X-Bugzilla-Severity: critical
-X-Bugzilla-Who: Bala.MuraliKrishna@amd.com
-X-Bugzilla-Status: UNCONFIRMED
-X-Bugzilla-Resolution: 
-X-Bugzilla-Priority: Normal
-X-Bugzilla-Assigned-To: dev@dpdk.org
-X-Bugzilla-Target-Milestone: ---
-X-Bugzilla-Flags: 
-X-Bugzilla-Changed-Fields: bug_id short_desc product version rep_platform
- op_sys bug_status bug_severity priority component assigned_to reporter
- target_milestone
-Message-ID: <bug-2166-3@https.bugs.dpdk.org/>
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-X-Bugzilla-URL: https://bugs.dpdk.org/
-Auto-Submitted: auto-generated
-X-Auto-Response-Suppress: All
+	by mails.dpdk.org (Postfix) with ESMTP id ADF06402DD;
+	Wed,  2 Dec 2026 15:08:35 +0100 (CET)
+Received: from mx16.kaspersky-labs.com (mx16.kaspersky-labs.com [5.79.125.27])
+ by mails.dpdk.org (Postfix) with ESMTPS id A0974402D5;
+ Wed,  2 Dec 2026 15:08:34 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kaspersky.com;
+ s=mail202505; t=1796220514;
+ bh=zu7GCSo96iZNhb9isBIzAef/wBbie46sZ70eZ+ywQrg=;
+ h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+ b=S5b+LJNiUrxIhFpup1p2WQpMxVe34d/TAlPjn1RhS2e//spQZDn45yG6qsMx81RJT
+ v97J0AIhNcosceLIdt+E5NQrgmF787nZY1q9W7VNNsgaSpM3tV7664LFOvV2zfYtG6
+ PGGlple5LPce/9ocKH3LaRn+R8sMP8h8sHCdKJRHZ8igqofJENcyLShFXEli/BDFaL
+ 754FTbdRLDwO0lQ3BvV+EpPUQ77VQu9N2nee03cGLus9bXgMnVSZ8fT9c5sYXKKE7G
+ VeBFt38VhlFtzFSkrjJI8sGFS5QDH4zEIEN9/vGbE+/gL7KhgBvPFO4y09iH5UXaTH
+ 50yPBnOUYnn1g==
+Received: from relay16.kaspersky-labs.com (localhost [127.0.0.1])
+ by relay16.kaspersky-labs.com (Postfix) with ESMTP id 1DD02C027B7;
+ Wed,  2 Dec 2026 17:08:34 +0300 (MSK)
+Received: from mail-hq2.kaspersky.com (unknown [91.103.66.202])
+ (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+ (Client CN "mail-hq2.kaspersky.com",
+ Issuer "Kaspersky MailRelays CA G3" (verified OK))
+ by mailhub16.kaspersky-labs.com (Postfix) with ESMTPS id 75333C01DE7;
+ Wed,  2 Dec 2026 17:08:33 +0300 (MSK)
+Received: from kotkov-o.avp.ru (10.16.105.25) by HQMAILSRV4.avp.ru
+ (10.64.57.54) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
+ 2026 17:08:32 +0300
+From: Oleg Kotkov <Oleg.Kotkov@kaspersky.com>
+To: <gakhil@marvell.com>
+CC: <dev@dpdk.org>, Oleg Kotkov <Oleg.Kotkov@kaspersky.com>, <stable@dpdk.org>
+Subject: [PATCH] app/compress-perf: fix late null check in verify loop
+Date: Wed, 2 Dec 2026 17:08:05 +0300
+Message-ID: <20261202140805.3069105-1-Oleg.Kotkov@kaspersky.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: HQMAILSRV1.avp.ru (10.64.57.51) To HQMAILSRV4.avp.ru
+ (10.64.57.54)
+X-KSE-ServerInfo: HQMAILSRV4.avp.ru, 9
+X-KSE-AntiSpam-Interceptor-Info: scan successful
+X-KSE-AntiSpam-Version: 6.1.1, Database issued on: 12/02/2026 13:57:27
+X-KSE-AntiSpam-Status: KAS_STATUS_NOT_DETECTED
+X-KSE-AntiSpam-Method: none
+X-KSE-AntiSpam-Rate: 0
+X-KSE-AntiSpam-Info: Lua profiles 208061 [Dec 02 2026]
+X-KSE-AntiSpam-Info: Version: 6.1.1.27
+X-KSE-AntiSpam-Info: Envelope from: Oleg.Kotkov@kaspersky.com
+X-KSE-AntiSpam-Info: LuaCore: 137 0.3.137
+ b38bf689564ab3736c649271a1585df5cebd87d6
+X-KSE-AntiSpam-Info: {diag_burst_silent}
+X-KSE-AntiSpam-Info: {date_rfc_vio_soft_silent}
+X-KSE-AntiSpam-Info: {Tracking_cluster_exceptions}
+X-KSE-AntiSpam-Info: {Tracking_real_kaspersky_domains}
+X-KSE-AntiSpam-Info: {Tracking_black_eng_exceptions}
+X-KSE-AntiSpam-Info: {Tracking_from_domain_doesnt_match_to}
+X-KSE-AntiSpam-Info: 127.0.0.199:7.1.2; kaspersky.com:7.1.1,5.0.1;
+ d41d8cd98f00b204e9800998ecf8427e.com:7.1.1; kotkov-o.avp.ru:7.1.1,5.0.1
+X-KSE-AntiSpam-Info: {Tracking_white_helo}
+X-KSE-AntiSpam-Info: {Tracking_black_eng_exceptions_lk}
+X-KSE-AntiSpam-Info: FromAlignment: s
+X-KSE-AntiSpam-Info: Rate: 0
+X-KSE-AntiSpam-Info: Status: not_detected
+X-KSE-AntiSpam-Info: Method: none
+X-KSE-Antiphishing-Info: Clean
+X-KSE-Antiphishing-ScanningType: Deterministic
+X-KSE-Antiphishing-Method: None
+X-KSE-Antiphishing-Bases: 12/02/2026 14:00:00
+X-KSE-AttachmentFiltering-Interceptor-Info: no applicable attachment filtering
+ rules found
+X-KSE-Antivirus-Interceptor-Info: scan successful
+X-KSE-Antivirus-Info: Clean, bases: 12/2/2026 1:16:00 PM
+X-KSE-BulkMessagesFiltering-Scan-Result: InTheLimit
+X-KSE-AttachmentFiltering-Interceptor-Info: no applicable attachment filtering
+ rules found
+X-KSE-BulkMessagesFiltering-Scan-Result: InTheLimit
+X-KSMG-AntiPhishing: NotDetected
+X-KSMG-AntiSpam-Interceptor-Info: not scanned
+X-KSMG-AntiSpam-Status: not scanned, disabled by settings
+X-KSMG-AntiVirus: Kaspersky Secure Mail Gateway, version 3.1.0.9599,
+ bases: 2026/12/02 05:45:00 #29019544
+X-KSMG-AntiVirus-Status: NotDetected, skipped
+X-KSMG-LinksScanning: NotDetected
+X-KSMG-Message-Action: skipped
+X-KSMG-Rule-ID: 52
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -54,190 +103,46 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-https://bugs.dpdk.org/show_bug.cgi?id=3D2166
+main_loop() reads test_data->window_sz before checking whether test_data
+is NULL. Move the window size calculation after the check.
 
-            Bug ID: 2166
-           Summary: A reproducible throughput regression was observed in
-                    the DPDK crypto_aesni_mb PMD with DPDK 26.11.0-rc3
-                    built against Intel IPsec Multi-Buffer 3.0, and the
-                    issue was confirmed on both AMD EPYC and Intel Xeon
-                    platforms, indicating it is not processor-vendo
-           Product: DPDK
-           Version: 26.11
-          Hardware: All
-                OS: Linux
-            Status: UNCONFIRMED
-          Severity: critical
-          Priority: Normal
-         Component: cryptodev
-          Assignee: dev@dpdk.org
-          Reporter: Bala.MuraliKrishna@amd.com
-  Target Milestone: ---
+Fixes: 568815516e88 ("app/compress-perf: support dictionaries and PDCP checksum")
+Cc: stable@dpdk.org
 
-2. Environment and Configuration
-DPDK
-- Version: v26.11.0-rc3
-- Commit: e75a66edd20d1cf1f22984c53bfd2bce8c883953
-Intel IPsec Multi-Buffer
-Configuration   Version Commit
-Regressing version      3.0     75c6991063d8c4726c6a95ca84987b1ec88d11f8
-Reference version       2.0     4f808234a91e87147a4f26167df40f3fd7c7f0c6
-Reference version       2.0.1   adf6f6c8f90eea7df5ca9a88fa48c1ef44688af9
+Signed-off-by: Oleg Kotkov <Oleg.Kotkov@kaspersky.com>
+---
+ app/test-compress-perf/comp_perf_test_verify.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Build Configuration
-- Compiler: GCC 14.2
-- OS: Ubuntu 24.04 LTS
-- Kernel: 6.8.0-146-generic
-- PMD: crypto_aesni_mb
-Platform        Processor       Compiler flags
-Intel   Xeon 6767P (GNR)        -march=3Dgraniterapids -Ofast
-AMD     EPYC 8534P (znver4)     -march=3Dznver4 -Ofast
-AMD     EPYC 8635P (znver5)     -march=3Dznver5 -Ofast
+diff --git a/app/test-compress-perf/comp_perf_test_verify.c b/app/test-compress-perf/comp_perf_test_verify.c
+index 66425d7e3c..353743d145 100644
+--- a/app/test-compress-perf/comp_perf_test_verify.c
++++ b/app/test-compress-perf/comp_perf_test_verify.c
+@@ -65,7 +65,7 @@ main_loop(struct cperf_verify_ctx *ctx, enum rte_comp_xform_type type)
+ 	int allocated = 0;
+ 	uint32_t out_seg_sz;
+ 	uint8_t dict[MAX_DICT_SIZE] = {0};
+-	uint16_t window_size = (1ULL << test_data->window_sz);
++	uint16_t window_size;
+ 	uint8_t *udc_header = NULL;
+ 
+ 	if (test_data == NULL || !test_data->burst_sz) {
+@@ -74,6 +74,8 @@ main_loop(struct cperf_verify_ctx *ctx, enum rte_comp_xform_type type)
+ 		return -1;
+ 	}
+ 
++	window_size = (1ULL << test_data->window_sz);
++
+ 	if (test_data->dictionary_data) {
+ 		if (test_data->dictionary_data_sz >= window_size) {
+ 			memcpy(dict,
+-- 
+2.43.0
 
-3. Observed Behavior
-With the DPDK source and test configuration held constant, changing IPsec-MB
-from version 2.0/2.0.1 to 3.0 results in lower crypto throughput.
-
-The regression is most pronounced with small buffer sizes. Representative
-64-byte workloads show approximately 4%=E2=80=938% lower throughput, depend=
-ing on the
-processor and workload. Some configurations in the broader test matrix exhi=
-bit
-larger deviations.
-
-The regression has been reproduced across multiple runs and observed in both
-AES-CBC and AES-CTR workloads. The relative performance impact decreases as=
- the
-buffer size increases.
-
-No functional failures, failed enqueues, or failed dequeues were observed
-during testing.
-4. Performance Comparison
-The following results compare IPsec-MB 2.0 against IPsec-MB 3.0 using DPDK
-26.11.0-rc3.
-
-Common test configuration:
-- PMD: crypto_aesni_mb
-- Algorithm: AES-128 cipher-only
-- Burst size: 32
-- Worker configuration: 1C1T
-- Total operations: 100 million
-- Compiler: GCC 14.2
-4.1 Intel Performance Results
-Metric  IPsec-MB 2.0    IPsec-MB 3.0    Performance change
-64 B =E2=80=93 CTR decrypt (MOps/s)     33.08   30.94   -6.5%
-64 B =E2=80=93 CBC decrypt (MOps/s)     36.57   33.67   -7.9%
-64 B =E2=80=93 CTR encrypt (MOps/s)     32.96   30.77   -6.7%
-2048 B =E2=80=93 CTR decrypt (MOps/s)   8.81    8.63    -2.0%
-2048 B =E2=80=93 CBC decrypt (MOps/s)   9.08    8.94    -1.5%
-2048 B =E2=80=93 CTR encrypt (MOps/s)   8.80    8.62    -2.0%
-
-4.2 Intel Profiling Results
-Metric  IPsec-MB 2.0    IPsec-MB 3.0
-DPDK binary (cycles/op) 66.1    75.0
-Dequeue + job setup (cycles/op) 46.6    54.1=E2=80=9356.5
-IPsec-MB library (cycles/op)    Baseline        Flat (-1.5 to +0.5)
-
-An additional observation is that set_mb_job_params() is inlined into
-aesni_mb_dequeue_burst() with IPsec-MB 2.0, whereas with IPsec-MB 3.0 it
-becomes a separate function called once per operation.
-
-The separate function call accounts for approximately 40.7=E2=80=9343.2 cyc=
-les per
-operation on Intel.
-4.3 AMD Performance Results
-Workload        IPsec-MB 2.0 (seconds)  IPsec-MB 3.0 (seconds)  Throughput
-change
-CTR decrypt     6.978   7.268   -4.0%
-CBC decrypt     6.638   6.936   -4.3%
-CTR encrypt     7.079   7.336   -3.5%
-
-On AMD, set_mb_job_params() accounts for approximately 27.5=E2=80=9333.6% o=
-f worker
-execution time.
-
-Reproduction=20
-
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=20
-1. Build IPsec-MB 2.0/2.0.1.=20
-2. Build DPDK 26.11 against that installation.=20
-3. Run the following crypto-perf command at least three times:=20
-
-  dpdk-test-crypto-perf \
-  --no-pci --in-memory --file-prefix ipsecmb -l 15,16 --main-lcore 15 \
-  --force-max-simd-bitwidth=3D512 --vdev crypto_aesni_mb \
-  -- --devtype crypto_aesni_mb --ptest throughput --optype cipher-only \
-  --cipher-algo aes-cbc --cipher-op decrypt --cipher-key-sz 16 --cipher-iv-=
-sz
-16 \
-  --buffer-sz 2048 --burst-sz 32 --total-ops 100000000 --csv-friendly
-4. Build IPsec-MB 3.0.=20
-5. Rebuild the same DPDK source using identical Meson and compiler=20
-options.=20
-6. Execute the same command on the same isolated CPU and NUMA node.=20
-7. Compare the median throughput.=20
-
-The following settings were held constant:=20
-- DPDK source revision=20
-- compiler and compiler flags=20
-- crypto-perf command=20
-- worker CPU and NUMA placement=20
-- CPU frequency and Boost/Turbo configuration=20
-- operation count and number of repetitions=20
-
-
-Initial analysis \
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-Initial profiling indicates that most of the additional cost is in=20
-the DPDK PMD dequeue job-setup path:=20
-aesni_mb_dequeue_burst()=20
-
--> set_mb_job_params()=20
-
-
-
-The IPsec-MB crypto execution itself contributes a smaller portion of=20
-the measured increase in the representative case.=20
-This is an initial localization only. We have not yet determined=20
-whether the appropriate correction belongs in the DPDK PMD, the=20
-IPsec-MB 3.0 integration, compiler-sensitive code organization, or a=20
-combination of these.=20
-
-
-
-Expected behavior=20
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=20
-Building crypto_aesni_mb against IPsec-MB 3.0 should not introduce a=20
-material throughput regression for existing AES workloads compared=20
-with IPsec-MB 2.0/2.0.1.=20
-
-
-Impact=20
-=3D=3D=3D=3D=3D=3D=20
-Performance-sensitive crypto_aesni_mb users, particularly those=20
-processing small buffers, may observe reduced throughput after moving=20
-to IPsec-MB 3.0.=20
-
-
-
-Temporary workaround=20
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=20
-Where newly introduced IPsec-MB 3.0 functionality is not required,=20
-continue using IPsec-MB 2.0/2.0.1 while this issue is investigated.=20
-
-
-
-Additional information=20
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D =E2=80=
-=AF=20
-The regression has been independently reproduced on AMD EPYC and=20
-Intel Xeon systems.
-
---=20
-You are receiving this mail because:
-You are the assignee for the bug.=
