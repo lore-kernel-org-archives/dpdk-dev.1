@@ -2,77 +2,80 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C00BB606A322
-	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 23:01:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 106EB606A322
+	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 23:43:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=iol.unh.edu header.i=@iol.unh.edu header.a=rsa-sha256 header.s=unh-iol header.b=T1yaWM19
+	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=fbcUij4P
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 0FA6A402A7;
-	Thu,  3 Dec 2026 00:01:42 +0100 (CET)
-Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com
- [209.85.222.179])
- by mails.dpdk.org (Postfix) with ESMTPS id 7590B4028B
- for <dev@dpdk.org>; Thu,  3 Dec 2026 00:01:40 +0100 (CET)
-Received: by mail-qk1-f179.google.com with SMTP id
- af79cd13be357-93f269e335eso1546380385a.3
- for <dev@dpdk.org>; Wed, 02 Dec 2026 15:01:40 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id EED00402A7;
+	Thu,  3 Dec 2026 00:43:46 +0100 (CET)
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com
+ [209.85.214.175])
+ by mails.dpdk.org (Postfix) with ESMTPS id CA1E14028B
+ for <dev@dpdk.org>; Thu,  3 Dec 2026 00:43:44 +0100 (CET)
+Received: by mail-pl1-f175.google.com with SMTP id
+ d9443c01a7336-2f06ff94acfso67826965ad.0
+ for <dev@dpdk.org>; Wed, 02 Dec 2026 15:43:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=iol.unh.edu; s=unh-iol; t=1796252499; x=1796857299; darn=dpdk.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=hRZ2aw39oe4nuL34YAraZD7Fmv9z90u65mt7rQoQ6ms=;
- b=T1yaWM19zaIIGZigAZzMocqI4Fkb5hNqrVtZQKChBqIFYFgbQyohlsRRH8SFJrdfez
- lyjr34MBdvSq9biovW8/6jlfXrif2Pra7XkjGjXds4bpfk8pnXsv3pTKGrKKJHiHkQcm
- Y9V77wsUw0bBUZRnK10eY3YSDGQH0MAr59pTY=
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796255023;
+ x=1796859823; darn=dpdk.org; 
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=d1pE6IBQBy1/KBU9FOiz4DDK1znKFC874HJcLDJyugc=;
+ b=fbcUij4PSX5mesT0X7sfeKyxiQxx8Wmf9RiS9fP3KQK1dSqen7oJmSx8eEYLQQWKVu
+ Nmu5eCHbvEi+X+My3Vsi5rWD2Gwv8bhkZ+Mn4a0j68LPaHeibk2caHqtZ9kqU7FVTKba
+ sg58xYSM8AScAKv8B3nTi176NRcs2DcQLF7BbYDAtRjkAD/ly+tuHVmZFQfIbrG63cil
+ d7VngPY1sV3vQZLbfbkQ05kpEoSu5AcVyOlTGjkkIUjXCnyxBJxC/zU9Zn+59qR5f6wl
+ PfiyXp09Mq/W38gY3/LI37m+XKcOHWH0JyLyokikxLpdHt00UlZZXG4afuqzKbTcqfku
+ mkKA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796252499; x=1796857299;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=hRZ2aw39oe4nuL34YAraZD7Fmv9z90u65mt7rQoQ6ms=;
- b=HYGKvlTphyWZL4S2edTgl5VbrfHGhipdAnC58D0z7KNUMv3yUHeC978CpIMtyoO5FL
- g3rLrfG25qEiUlIE1VJ+G6W/vGIwcA7XHsSOLu1PRAoB0IvW3/2pNwi9hxQ+61C9s2Ng
- M1NXI8KOXG1SwSwDR2z5pyFKSS0+J1h4RQixI6pDFEUtvqyM4olbH50/APgFOoUfAlMp
- JpURSWqvF/dODwWdtVWIVS13sw6T0Kl9mfSk1e6XUJJrqUxc8hs8GqE0Pb3bBHk6pQkB
- oEWhSF0KQn67bjDJh//95zNLEqniJeA495wY/kIbChk6AcF4eCMX7gpPoMRKbqXsi1d4
- blVw==
-X-Gm-Message-State: APuU4Z+vPlgTWzxODN84kr8J+U5CWiY3xzCiGLSSpwkcaXeJsQYIMwQ8
- 8fs+sJyGDp8uvREUx4RyI5apwpquZEUazopRNFMSoE/jf6KPuLjuaE+MraTRHMH3MzK1HehvXTV
- sQNYUhSEOikx/nTG7c9GddpXanDSp0vgNQmdpgXeekbcy6BEvqtDh//0d57sV3ebfBnhJyoznpG
- MNaPex99cXE6tp+q/PBEDBtzH309Y=
-X-Gm-Gg: AZFdTZe848SPWh3RhAhO7IedqjeMxtWFQSz9DHcFHKh3XT1K/UAru3SfnF99e5qFDaz
- J487eHsWNa5ZAhueaEp3xQity0nvaPNcVkT6130osPpWbh4J3X7wN1bl1TGRXGJEKTx8gb0s+t4
- Tbq6HYmBgAolIgkdXmJBBs3mpHG9Z//h246EmORsURpUK1vCyg7DCHl6uj3dPUSuJ84uPiFZ5dN
- IUMwboevEWzlF4OtwBoTqILLegYiTH836m0Pa0lG/G3biwhgPN89YlJgv38o8YSD1luWCOSHRHq
- 1b1Cs88/6F1w3073NgXJbUBQ95M0OSTFoEK82VCD+epWBdQeh81LUqBwezf+QtuSAd2A5+H23kG
- +ZNIuQPKlKvy/efVxHi+wG8qMBXuP/4iWzB0yVMAZOZF9mTZzkN+e+r0GZ0wylc64tZ6cT+E6bc
- i3D2v89UCLgoemP9KZofUZhA3Rr3wei651dtb2h87YLpUzuAYO3u0WgAxIt2WhVY+XRVjxUuhZc
- DhRPlNmAmC9VfZbCO089+Ej635EPw82krntmBDUWnoQs8fc/8Si7HWj5NqxqeE2TJ9GGmQ6Dq2J
- ZpAdSEpoRLXHemkejYdlaym4pG0/5eTDTXXgaG6R4pUi5GC4MamDKSzDjy21EyAiGiIZKYFNz/A
- Qxi4t
-X-Received: by 2002:a05:620a:f0e:b0:949:a03c:a6fe with SMTP id
- af79cd13be357-949bab1a6f2mr7900102985a.61.1796252499121; 
- Wed, 02 Dec 2026 15:01:39 -0800 (PST)
-Received: from syn-2603-7083-bf01-19bf-0000-0000-0000-1a64.res6.spectrum.com
- ([2606:4100:3880:1257::1039]) by smtp.gmail.com with ESMTPSA id
- af79cd13be357-949bb3f5c31sm3216990485a.30.2026.12.02.15.01.37
+ d=1e100.net; s=20260707; t=1796255023; x=1796859823;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=d1pE6IBQBy1/KBU9FOiz4DDK1znKFC874HJcLDJyugc=;
+ b=Botc5IUgPepMkjxo4JKIQhnwYlaKGz0ClvEZdkRFN7v1KfmVWFw+iUB2H8kyj4QiMs
+ HXN1Py9f1BxraYv/lYRYog6AZPDYTy20POoL3FepLaGKflpBO+vhCLVqt9+/gDP39y22
+ SzO90/+RLKS/w960zdvn4OE7MW/IPRWJZ02a8wte9nLQRfUDeoeMhZj+i2mh3S0xfJXj
+ E8SrJBQFyg9Bov0Yo5/xX6+xqmdfNig015OsciGKCdq5b3FOWcyz9XnLUAbbD1LtS4yc
+ u9PuZ9bp1qkFLkvC5mQrG/fZ+xmZxiWXKItpp5YIuj2lDGNxBCmRMEjn8wK0ApWCzoEb
+ hgAQ==
+X-Gm-Message-State: APuU4Z/6UDU5iKzUCI348wOYEzQ7OM9D1ZUEiPDomBCbNDZCIOLVds6h
+ 6CxAKBPctWhFPdg9q7TUt2qcXfMEr4f/gX6eoPboczV5hn0i9SWFlefp0yDAy12Clt4=
+X-Gm-Gg: AZFdTZePpN60Sz6s5BqRHlms/Ay74kcrET4hz9fKTJQ4oJztJgTX78Bg5Yr6Mh5eCVy
+ dGlSIs+LdPgJSezRfW0MTE7XOEfC4HPzLZAOFthh5yErN4FutnNfSypVcYAK9QC8JLAGidae97t
+ 41YzqpmEgeDkALCaicFGtR+e8lgu7SfTKLd30cELP+WcptMbPaPQs8lWzZOgbH/QsRM0eau4Jhn
+ 8gT6LBTCVC5krFHLAurX0I/aNtOewDS1YI/pBNIXO+MSc08Bz/CyOGWIBfuPg5/p4eryylQhava
+ YQ4sL6Gxrxg82i0wBLfOztAFLUsBPFIQ1Jw9b2ddm77mOGmSGRppUqn45PxPzwxxaQksEBiGtAy
+ GuQ4s4w7TMtdF0VjYXnyGo3JBFhdCQVb66J65bWelv2omx/XqtiVc/UPQE7MAS7MJeZ7Nw2OStj
+ nEBy1i8BP3ac6nxetvdK7EtuVM53o0UXAksKgofS9g9yfzST8zneFDx4NxwdhPLsGzNqVQ2cxT9
+ xDAcXUDArw1OBTNkW/m76FRE5b85UqUfwXRRsA13uZgnxlKr5F/hIlzzzAvQf8q84owYcBRiXgy
+ spVSjLwVehrdjDLPS97RqFgeZRSvXDNLJRj3kStlX7mYwDI2qo/ANtgTXmqJLYc4Df42Ba8=
+X-Received: by 2002:a17:90b:4d86:b0:3ad:4a8b:c6fd with SMTP id
+ 98e67ed59e1d1-3b41c93b159mr35871795a91.28.1796255022824; 
+ Wed, 02 Dec 2026 15:43:42 -0800 (PST)
+Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
+ by smtp.gmail.com with ESMTPSA id
+ 41be03b00d2f7-ce103a1ce7asm3067614a12.0.2026.12.02.15.43.41
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 15:01:38 -0800 (PST)
-From: Andrew Bailey <abailey@iol.unh.edu>
-To: dev@dpdk.org,
-	luca.vizzarro@arm.com,
-	patrickrobb1997@gmail.com
-Cc: knimoji@iol.unh.edu, dladd@iol.unh.edu, Andrew Bailey <abailey@iol.unh.edu>
-Subject: [PATCH v2] dts: add missing rss offload flag
-Date: Wed,  2 Dec 2026 18:01:27 -0500
-Message-ID: <20261202230127.78137-1-abailey@iol.unh.edu>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261201185153.27801-1-abailey@iol.unh.edu>
-References: <20261201185153.27801-1-abailey@iol.unh.edu>
+ Wed, 02 Dec 2026 15:43:42 -0800 (PST)
+Date: Wed, 2 Dec 2026 15:43:40 -0800
+From: Stephen Hemminger <stephen@networkplumber.org>
+To: Scott Mitchell <scott.k.mitch1@gmail.com>
+Cc: dev@dpdk.org, thomas@monjalon.net, david.marchand@redhat.com,
+ mb@smartsharesystems.com
+Subject: Re: [PATCH v3 2/2] net/af_packet: add iouring Tx acceleration
+Message-ID: <20261202154340.187472ba@phoenix.local>
+In-Reply-To: <20261202185420.17858-3-scott.k.mitch1@gmail.com>
+References: <20261201223626.97745-1-scott.k.mitch1@gmail.com>
+ <20261202185420.17858-1-scott.k.mitch1@gmail.com>
+ <20261202185420.17858-3-scott.k.mitch1@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -82,40 +85,44 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Currently, running DTS can crash when testpmd reports ib-bth offload
-flag. This commit adds this flag to prevent this crash.
+On Wed,  2 Dec 2026 10:54:20 -0800
+Scott Mitchell <scott.k.mitch1@gmail.com> wrote:
 
-Bugzilla-ID: 2165
-Fixes: 3c6f2b5f8dff ("dts: add RSS functions to testpmd shell")
-Signed-off-by: Andrew Bailey <abailey@iol.unh.edu>
----
+> +/* Helper: Count this process's io_uring SQPOLL threads (comm "iou-sqp-<pid>"), or -1. */
+> +static int
+> +count_sqpoll_threads(void)
+> +{
+> +	char path[PATH_MAX], comm[32];
+> +	struct dirent *de;
+> +	DIR *dir;
+> +	FILE *f;
+> +	int n = 0;
+> +
+> +	dir = opendir("/proc/self/task");
+> +	if (dir == NULL)
+> +		return -1;
+> +	while ((de = readdir(dir)) != NULL) {
+> +		if (de->d_name[0] == '.')
+> +			continue;
+> +		snprintf(path, sizeof(path), "/proc/self/task/%s/comm", de->d_name);
+> +		f = fopen(path, "r");
+> +		if (f == NULL)
+> +			continue;
+> +		if (fgets(comm, sizeof(comm), f) != NULL && strncmp(comm, "iou-sqp-", 8) == 0)
+> +			n++;
+> +		fclose(f);
+> +	}
+> +	closedir(dir);
+> +	return n;
+> +}
 
-v2:
- * added fixes tag for the commit this change addresses.
----
- dts/api/testpmd/types.py | 2 ++
- 1 file changed, 2 insertions(+)
+NAK
+Depending on internals like this is recipe for future disaster.
 
-diff --git a/dts/api/testpmd/types.py b/dts/api/testpmd/types.py
-index 7f8f449941..7e9d540b66 100644
---- a/dts/api/testpmd/types.py
-+++ b/dts/api/testpmd/types.py
-@@ -166,6 +166,8 @@ class RSSOffloadTypesFlag(Flag):
-     #:
-     esp = auto()
-     #:
-+    ib_bth = auto()
-+    #:
-     ah = auto()
-     #:
-     l2tpv3 = auto()
---
-2.56.0
-
+The test should not be looking at how ring is implemented.
