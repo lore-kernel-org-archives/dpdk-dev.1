@@ -2,80 +2,76 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F7E3606A31A
-	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 17:16:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC809606A31A
+	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 17:19:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=lkRmyu65
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m0aOOTp6
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id C994640609;
-	Wed,  2 Dec 2026 18:16:34 +0100 (CET)
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com
- [209.85.215.170])
- by mails.dpdk.org (Postfix) with ESMTPS id 0E4C9402D5
- for <dev@dpdk.org>; Wed,  2 Dec 2026 18:16:33 +0100 (CET)
-Received: by mail-pg1-f170.google.com with SMTP id
- 41be03b00d2f7-ccca948203aso9240215a12.3
- for <dev@dpdk.org>; Wed, 02 Dec 2026 09:16:32 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id CE44340609;
+	Wed,  2 Dec 2026 18:19:24 +0100 (CET)
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+ by mails.dpdk.org (Postfix) with ESMTPS id C9685402D5
+ for <dev@dpdk.org>; Wed,  2 Dec 2026 18:19:23 +0100 (CET)
+Received: by mail-dl1-f46.google.com with SMTP id
+ a92af1059eb24-1b546061d58so6329576c88.1
+ for <dev@dpdk.org>; Wed, 02 Dec 2026 09:19:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796231791;
- x=1796836591; darn=dpdk.org; 
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=nCBE8JKlHLSqqulIthbRl0jOkbZcWsFBtDrMxBZ8hmY=;
- b=lkRmyu65WGPdsUEZWaV00Zd3KCrmQZJq6dxasGODtXb1753ucfMB0KJvsO+Xf6qqBF
- d9x5tm2pg5Ds4UEmVO2KljJxRjSfScOGTrZt6/R/IRZqK9FiGaC5d8V7I+bVh9LsQGOv
- H2bs37UK7bwIyWgLLpqeLmn8jWnfx/vLWjrTEbV4ZpZLWJP5f2XjSTekysIxG3n6w4Cg
- TXCie8f2UWOCApweynmndnXu8jcloS7A51Tw0KxLbfIooBirJvdjtgf1zTtUsUjPblBQ
- ARGfLJtnSw45XcA+wqlbc2+epguOmjapifD+6vyvvrCzlTiEOq4Lw1za73RokEt47lSh
- jv+Q==
+ d=gmail.com; s=20260707; t=1796231962; x=1796836762; darn=dpdk.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=rlEqhcoBK0eQxPFVN3smU60oFffvgrzpyKSLZBiV2Bs=;
+ b=m0aOOTp6C+cg2+orGqIWiDLW3NPpHStGpUZD4SxvmwWo4PM1fIr9bAYCelJzHKYijd
+ mgQ2Re76js25mKvbnO1ZdelW1Lppins5DK+IksX5nT4zQEvr0/0Qgog2yCdbfgOq312U
+ lyEBPMpnoTypmpjdHPITnH8SGZmsMYs6FVODElaHlHgjMaXmlUfrhtJdGW0540AG+FOr
+ 5G0VAzE0lxHAMyix/Wc/u4QBptCIMAmM2JF11op8N9KibWESa+TassY4h41K61yuMPKO
+ K7OqgZ0SfN47WTtvRov7yrBG7KPXf1zl4snoq7pt1HU2Hcg7zqLPsYLw1k6FRLpoKbNk
+ KPJA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796231791; x=1796836591;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=nCBE8JKlHLSqqulIthbRl0jOkbZcWsFBtDrMxBZ8hmY=;
- b=jUHXwAguTT0FKaWUi6quonU0tfxAztanMM/VREHIxoMLHFfJTry5a+wqbG/edtqVZz
- BmnjHk95QvwHEW+OgnNDA+lX+GJyKpev3+Uh/y7FRttMRKpenQpL/uIhdFXjX97MUn3x
- yWW5zytz190QfzkK4hFHN8Pp7XsfgoojAcnieLmCDKc+lPEo4oNNqIgYtLyXSVCKEAy0
- eub+lvq16sIHnO8saBPbdkYdh725UIDIikCBpYAmky7SOK6dDkhY8VkSaIIli5JqebFl
- zop7hYlqA7cZeem8GRlLluhEMzBN8Xb+ivMjj+ZrVDUoSNZscpuk/LtRv2f6O8ncpQdw
- AeEQ==
-X-Gm-Message-State: APuU4Z/yMJBuhpV9v8QAWM5ZwpFNXTUha5uGMqqf5y2bPYcl6NNqDERG
- +oe/qC/u/eVZIhHYio89PU4dKMwYn8DvbmGpTLN6C727FKBIlREM0bdKwzHOItLDykk=
-X-Gm-Gg: AZFdTZeLG8X8UAht4trTnv3VAIJGwdyfB7buYv00p7TLjJ39KVpLeB3u1K9QiuUIXG+
- s+xFYWsPI+eE0ulm17MMoikP2ThN5l4x1XnaJJEHYTbiamN4+Qd23AAfAfdLIXFVIe88ZFDhUXm
- LkCtqqrZshMIdSygyWIa5Hr707hAogmEwvU5WhHAjtixF62YzivWPC97z3Yf3oHUavsMI1fGsqB
- vLVJuCGtbg0oIkihEiWjVI9xNkJLCA1WhT1RS+qRi3Xk0y0vRSS0H6JLOx06UwYnbb2eqL2Jd0T
- ou8Xr/nprdvhVrXgP9gkRDg88d9aqsFpfmUz7Q1gjhEJsjlGlaXIt5nPz7UoSR6MCQwy4kVYmt3
- FGJ0uMUi88renZdm45P6HLY/3ow1P1WnFsPCPu3SYohNOySjREKCwST+LjeHRj635sk/WAl56AA
- WuEbDYSY1EedNcLnf6nN8uoN/3UHNH7wn4IN19O373GJDycWv1PT0jME8ohW+oxSl6rVcmM6AW4
- dgvRqCejSwN0VKHR+0hcw0xmcGfZpbgmFO83c9STSHG1gfkTQlfbOZCOxF+3VTPmeOVi9cRdlNx
- 3hgFRPPziMpUiyv88IVxNGuMdgkvMDae1/f5/FdIXfmmih7XBrRju+saXtR/Cwyp0KaooYXa/RC
- DVLo/gy8r9Y2L6GY=
-X-Received: by 2002:a05:6a21:a0c:b0:40a:4b8e:b7c6 with SMTP id
- adf61e73a8af0-40a4b8ec31dmr22224418637.27.1796231791378; 
- Wed, 02 Dec 2026 09:16:31 -0800 (PST)
-Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
+ d=1e100.net; s=20260707; t=1796231962; x=1796836762;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=rlEqhcoBK0eQxPFVN3smU60oFffvgrzpyKSLZBiV2Bs=;
+ b=GuOjdpG80uaC15SQ0EjPIBoZ26YBBwtlTu/L9pOmlucYjd2ObZCb7U7oNwqLnbb+f9
+ otm9LOIWrxQQHHCdiMWZBHh6KQu7bwg0ldbae2dXGPqzJkod3lDON0KNdNF3kPL8gN2k
+ Z4J2EAuwZMqNKE/SyuZSqP2KseE/KSuTDL2SPnecbS+9/GD6sFHnDSXYU9w1QlzcDEzI
+ Zvxm2HcqgwAqn0LkcgG6VtKXMmNwt59U+jzdHQeA8veiIeRYJS7RZt5VudF7l6dvh2aE
+ HmbyFEDJOds4YfWB0mjO2oJzngRnV6nNVTVoHwDCX4LgtFP2q0/oOAFcVdGM4a/UQqPD
+ t0jA==
+X-Gm-Message-State: APuU4Z/lMb/klOBZbdwnuL0x2AOCFnF28E4qsEcaw0VMtyeeqJ4o6Wm1
+ SOlOBck3lcN/CZeYFzp8f6REWp9y8paGENir4FU7WHr7Ucx1w77hlcL6fDf0Cw==
+X-Gm-Gg: AZFdTZeW4D2u1lgYZ38VISae/QBqPHD4R56ZpCAJX3KlKXzbptYI9M7M2l7H37DP3M+
+ adeheeH6TWfizv9blHcl7yl51K8QMC4JFta4xeXt9KNL9u3rug9wyDApUOuobzeM0yp3Fakatpu
+ zK0p0q0JWag1xfvX2kQBHdWCf11zCFz4ZuchLpQATg820vX+ngqb+AxNvOH6NCtmjMlokeeaheC
+ ZAPNj6P0KVUWhQq92z8ceHI3qoXHJGbz4fOcaWjX5AdHol0K9zJrV2Im7zx2Pv00C2AmBAp4MTH
+ ez3sBgRYUbbrKqv/hE8weoA688gU6nRbnkviZzoS/MBwrj02UO+QaFtjoKEj9ceiTBF9WxMC8IN
+ gt2gAOTyOLKL7rk8FBGPilACxglnmpU882o29016Iq00Taw/OvKTUZcGvZytSpzN9xQ68hpUpMn
+ 3kzTq/KOFUDPIA9eeQh6X6rEiLB2D9XGnUZ96j0piEfmJMpNDokudSiU3vqKsm14Try7u2ErJS9
+ Zeykkc79kuRnNO9o7yhPLLEeGP0I9UCQjt08eZPx3cKtbE7ZCK0pfg2AOUU9r4nwADoGpNyti7n
+ aSMFLqekb/c7SSmILY1DH4+VWCv2pgDwustrrvsT8Rw8mKf9PLiggV34AnRTRgyV9uuSvn+crQ=
+ =
+X-Received: by 2002:a05:7022:e80a:b0:1b3:b8a2:825d with SMTP id
+ a92af1059eb24-1b5567f681emr46547575c88.3.1796231961756; 
+ Wed, 02 Dec 2026 09:19:21 -0800 (PST)
+Received: from mr41p01nt-relayp04.apple.com ([17.199.97.123])
  by smtp.gmail.com with ESMTPSA id
- 41be03b00d2f7-cde6d026d6fsm22402257a12.19.2026.12.02.09.16.30
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 09:16:31 -0800 (PST)
-Date: Wed, 2 Dec 2026 09:16:29 -0800
-From: Stephen Hemminger <stephen@networkplumber.org>
-To: Scott Mitchell <scott.k.mitch1@gmail.com>
-Cc: dev@dpdk.org
-Subject: Re: [RFC PATCH v2] net/af_packet: add io_uring TX acceleration
-Message-ID: <20261202091629.493ffee6@phoenix.local>
-In-Reply-To: <CAFn2buBpt+XQoVLxDb1eo_jO0-=rdrjUTzGO2sYx0UMJEOZizA@mail.gmail.com>
-References: <20260204161202.36805-1-scott.k.mitch1@gmail.com>
- <20261201223626.97745-1-scott.k.mitch1@gmail.com>
- <CAFn2buBpt+XQoVLxDb1eo_jO0-=rdrjUTzGO2sYx0UMJEOZizA@mail.gmail.com>
+ a92af1059eb24-1b55682d301sm97449533c88.10.2026.12.02.09.19.20
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Wed, 02 Dec 2026 09:19:21 -0800 (PST)
+From: Scott Mitchell <scott.k.mitch1@gmail.com>
+To: dev@dpdk.org
+Cc: stephen@networkplumber.org, thomas@monjalon.net, david.marchand@redhat.com,
+ mb@smartsharesystems.com, Scott Mitchell <scott.k.mitch1@gmail.com>
+Subject: [PATCH v8 0/8] net/af_packet fixes and Tx features
+Date: Wed,  2 Dec 2026 09:17:56 -0800
+Message-ID: <20261202171804.50287-1-scott.k.mitch1@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261201222405.88922-1-scott.k.mitch1@gmail.com>
+References: <20261201222405.88922-1-scott.k.mitch1@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -85,63 +81,64 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 1 Dec 2026 14:44:56 -0800
-Scott Mitchell <scott.k.mitch1@gmail.com> wrote:
+Fixes for af_packet ring handling, then Tx features: non-blocking Tx
+and software checksum offload.
 
-> Hi Stephen,
-> 
-> RFCv2 is a rebase with tests and fixes. Before going further I'd
-> like to settle where this belongs, since the v1 feedback was
-> "I would rather it be a different driver than af_packet".
-> 
-> As far as I can tell the io_uring driver RFC wasn't merged, so I want
-> to understand what you'd like to see. The two solve different problems:
-> 
-> - A TAP-style io_uring driver replaces per-packet read()/write() with
->   io_uring ops.
-> - af_packet has no per-packet syscalls; PACKET_MMAP rings carry the
->   data. The only syscall is the sendto() TX notify, and that is all
->   this patch replaces, so the kernel's TX processing runs on an SQPOLL
->   thread instead of the PMD lcore.
-> 
-> A separate driver would duplicate the PACKET_MMAP ring handling to
-> change that one call. The feature is opt-in (tx_io_uring_enabled=0 by
-> default) and compiled out without liburing.
-> 
-> Would you accept it in af_packet in this form? If not, what would you
-> want changed, or is there a driver it should be built on instead?
+Patches 1-3 are fixes for stable, and 4 tests them. 5-8 are not for
+stable.
 
-Several items here:
-  - yes af_packet and tap are solving different things. So both need to
-    stay in DPDK and be as efficient as possible.
-  - I never went farther with rtap because it only had small gains over tap
-    and virtio was better. Virtio with ring buffer is going to win over syscalls.
-  - Testing using liburing for pcapng write path and probably other places will
-    need it over time.
+v8:
+* Split as suggested: the memory ordering and frame address fixes are
+  separate stable patches; the test, ring parameter validation and Tx
+  cleanup are their own patches. Dropped unrelated changes from the
+  fixes (counter types, loop form).
+* tp_status uses rte_atomic_load/store_explicit with acquire/release
+  instead of fences, as libpcap and memif do. (Stephen)
+* New fix: the maximum Rx packet length and MTU used the Tx frame
+  offset, so packets up to 34 bytes over the real limit were silently
+  truncated.
+* Invalid ring parameters are rejected at probe, matching what
+  packet_set_ring() rejects, instead of logged as warnings; the hint
+  warnings are gone, so configurations the kernel accepts still work.
+  (Stephen)
+* The Tx kick runs on every burst, so a full ring drains on later
+  bursts once the kernel can send again. The ring full test now checks
+  this. (Stephen)
+* Removed poll() from Tx instead of adding the txpollnotrdy devarg. A
+  full ring returns a short count, so Tx no longer blocks. (Stephen)
+* Checksums are computed in the ring frame after the copy, so the
+  checksum code does not modify the mbuf. Dropped
+  rte_net_ip_udptcp_cksum_mbuf() and the tap conversion, and with them
+  the dependency on "test/cksum: fix EtherType of IPv6 TCP packet".
+  (Stephen, Morten) IPv6 extension headers are supported; packets with
+  tunnel offload flags are dropped.
+* Tests use ring geometry derived from the page size.
 
-Put detection in common place:
+Scott Mitchell (8):
+  net/af_packet: fix frame status memory ordering
+  net/af_packet: fix frame address with unused block tail
+  net/af_packet: fix maximum Rx packet length
+  test/af_packet: add frame layout tests
+  net/af_packet: reject invalid ring parameters at probe
+  net/af_packet: clean up Tx and bulk free mbufs
+  net/af_packet: do not block in Tx when the ring is full
+  net/af_packet: add Tx checksum offload
 
-diff --git a/config/meson.build b/config/meson.build
-index bfac1cd93d..8212cb2cb2 100644
---- a/config/meson.build
-+++ b/config/meson.build
-@@ -301,6 +301,12 @@ if (pcap_dep.found() and cc.has_header('pcap.h', dependencies: pcap_dep)
-     dpdk_extra_ldflags += '-l@0@'.format(pcap_lib)
- endif
- 
-+# check for liburing
-+iouring_dep = dependency('liburing', required: false, method: 'pkg-config')
-+if iouring_dep.found()
-+    dpdk_conf.set('RTE_HAS_LIBURING', 1)
-+endif
-+
- # for clang 32-bit compiles we need libatomic for 64-bit atomic ops
- if cc.get_id() == 'clang' and dpdk_conf.get('RTE_ARCH_64') == false
-     atomic_dep = cc.find_library('atomic', required: true)
+ app/test/test_pmd_af_packet.c             | 1029 +++++++++++++++++++++
+ doc/guides/nics/af_packet.rst             |    8 +-
+ doc/guides/nics/features/af_packet.ini    |    2 +
+ doc/guides/rel_notes/release_27_03.rst    |    4 +
+ drivers/net/af_packet/rte_eth_af_packet.c |  245 +++--
+ 5 files changed, 1212 insertions(+), 76 deletions(-)
+
+-- 
+2.54.0 (Apple Git-157)
+
