@@ -2,42 +2,42 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CA75606A31A
-	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 12:26:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74E20606A322
+	for <dpdk-dev@archiver.kernel.org>; Wed,  2 Dec 2026 12:26:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=h-partners.com header.i=@h-partners.com header.a=rsa-sha256 header.s=dkim header.b=WJSlFtpE
+	dkim=pass (1024-bit key) header.d=h-partners.com header.i=@h-partners.com header.a=rsa-sha256 header.s=dkim header.b=M9xyoZC+
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 9D56A402E1;
-	Wed,  2 Dec 2026 13:26:43 +0100 (CET)
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com
- [113.46.200.217])
- by mails.dpdk.org (Postfix) with ESMTPS id E6C5B402D5
- for <dev@dpdk.org>; Wed,  2 Dec 2026 13:26:40 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id 6382040431;
+	Wed,  2 Dec 2026 13:26:44 +0100 (CET)
+Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com
+ [113.46.200.221])
+ by mails.dpdk.org (Postfix) with ESMTPS id 72EFD402D9
+ for <dev@dpdk.org>; Wed,  2 Dec 2026 13:26:41 +0100 (CET)
 dkim-signature: v=1; a=rsa-sha256; d=h-partners.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=hFjkrV8Mv/IbRZcjrYGamufbRiddiHpUQ+g+djql2x4=;
- b=WJSlFtpEYJpTRC1VzZ4pYbVWjK0MNycmuHtTdTzOzPb7Va9xTCk+Wdk6W8tQPT5SYRYA932nE
- OCZabzctGFM0XAgLTfLhlRusMmrUcp1SiMj72RNCXj8f47CpLYtdAOTtrnDRRC2/zemmouVYxum
- GGGvReIaOWitzRPsvr2UoV0=
-Received: from mail.maildlp.com (unknown [172.19.162.140])
- by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jfcR3213pzcb0f;
- Wed,  2 Dec 2026 20:25:19 +0800 (CST)
+ bh=kA7M3Rg2aeNvekX7J0UsdpAXCP3gaRwZ/dy6m9eRkw0=;
+ b=M9xyoZC+cDO5P8z8ewhIhEjtdxhxycuY7mpvKXlAMIW6Mq+DZ2KdHSm909OqOZExyZZpkneYq
+ Kb6IHOqU2Rav9PVGRNPSrs1d5YdiqUZON5YUJjLHzlyNW96rOt8w6qG4eNr+zaDqWqgWYXRS8iU
+ 2bcnLlIeHmooAta2zodx7ag=
+Received: from mail.maildlp.com (unknown [172.19.163.0])
+ by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jfcS54CfPzRhQV;
+ Wed,  2 Dec 2026 20:26:13 +0800 (CST)
 Received: from dggpemr100003.china.huawei.com (unknown [7.185.36.150])
- by mail.maildlp.com (Postfix) with ESMTPS id DFC62202E6;
- Wed,  2 Dec 2026 20:26:37 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id 80E8140537;
+ Wed,  2 Dec 2026 20:26:36 +0800 (CST)
 Received: from localhost.localdomain (10.50.163.32) by
  dggpemr100003.china.huawei.com (7.185.36.150) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 2 Dec 2026 20:26:37 +0800
+ 15.2.2562.56; Wed, 2 Dec 2026 20:26:35 +0800
 From: Shuaisong Yang <yangshuaisong@h-partners.com>
 To: Anatoly Burakov <anatoly.burakov@intel.com>, Sivaprasad Tummala
  <sivaprasad.tummala@amd.com>
 CC: <dev@dpdk.org>, <yangshuaisong@h-partners.com>,
  <tangchengchang@huawei.com>, <liuyonglong@huawei.com>,
  <fengchengwen@huawei.com>, Huisong Li <lihuisong@huawei.com>
-Subject: [PATCH v2 3/9] examples/l3fwd-power: extract functions for power QoS
-Date: Wed, 2 Dec 2026 20:26:23 +0800
-Message-ID: <20261202122629.3631041-4-yangshuaisong@h-partners.com>
+Subject: [PATCH v2 1/9] examples/l3fwd-power: extract function to deinit uncore
+Date: Wed, 2 Dec 2026 20:26:21 +0800
+Message-ID: <20261202122629.3631041-2-yangshuaisong@h-partners.com>
 X-Mailer: git-send-email 2.33.0
 In-Reply-To: <20261202122629.3631041-1-yangshuaisong@h-partners.com>
 References: <20261202122629.3631041-1-yangshuaisong@h-partners.com>
@@ -65,165 +65,90 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Huisong Li <lihuisong@huawei.com>
 
-Extract the power QoS initialization and deinitialization from
-init_power_library() and deinit_power_library() into dedicated
-power_qos_init() and power_qos_uninit() helpers.
+Extract the uncore deinitialization from deinit_power_library()
+into a dedicated power_uncore_uninit() helper.
 
-power_qos_init() also gains a rollback path which restores the CPU
-resume latency of the cores that were already configured when a
-later step fails.
+The per-die exit loop is made best-effort: a failure is logged and
+the loop continues instead of aborting, so all initialized packages
+and dies are cleaned up.
 
 Signed-off-by: Huisong Li <lihuisong@huawei.com>
 Signed-off-by: Shuaisong Yang <yangshuaisong@h-partners.com>
 ---
- examples/l3fwd-power/main.c | 109 ++++++++++++++++++++++++------------
- 1 file changed, 72 insertions(+), 37 deletions(-)
+ examples/l3fwd-power/main.c | 53 ++++++++++++++++++++++++-------------
+ 1 file changed, 35 insertions(+), 18 deletions(-)
 
 diff --git a/examples/l3fwd-power/main.c b/examples/l3fwd-power/main.c
-index dc0002982a..03d8b3f5e1 100644
+index 5b4cb9f210..8f1a398c96 100644
 --- a/examples/l3fwd-power/main.c
 +++ b/examples/l3fwd-power/main.c
-@@ -2369,11 +2369,77 @@ static int power_cpufreq_uninit(void)
+@@ -2261,6 +2261,36 @@ power_uncore_init(void)
+ 	return 0;
  }
  
- static int
--init_power_library(void)
-+power_qos_init(void)
- {
-+	int lcore_init[RTE_MAX_LCORE] = {0};
- 	unsigned int lcore_id;
- 	int ret;
- 
-+	if (cpu_resume_latency == -1)
++static int
++power_uncore_uninit(void)
++{
++	unsigned int max_pkg, max_die, die, pkg;
++	int ret, res = 0;
++
++	if (enabled_uncore == -1)
 +		return 0;
 +
-+	RTE_LCORE_FOREACH(lcore_id) {
-+		/* Back old CPU resume latency. */
-+		ret = rte_power_qos_get_cpu_resume_latency(lcore_id);
-+		if (ret < 0) {
-+			RTE_LOG(ERR, L3FWD_POWER,
-+				"Failed to get cpu resume latency on lcore-%u, ret=%d.\n",
-+				lcore_id, ret);
-+			goto uninit_qos;
++	max_pkg = rte_power_uncore_get_num_pkgs();
++	if (max_pkg == 0)
++		return -1;
++	for (pkg = 0; pkg < max_pkg; pkg++) {
++		max_die = rte_power_uncore_get_num_dies(pkg);
++		if (max_die == 0)
++			return -1;
++		for (die = 0; die < max_die; die++) {
++			ret = rte_power_uncore_exit(pkg, die);
++			if (ret < 0) {
++				RTE_LOG(ERR, L3FWD_POWER,
++					"Failed to exit uncore for pkg %02u die %02u, ret = %d.\n",
++					pkg, die, ret);
++				res = -1;
++			}
 +		}
-+		resume_latency_bk[lcore_id] = ret;
-+
-+		/*
-+		 * Set the cpu resume latency of the worker lcore based
-+		 * on user's request. If set strict latency (0), just
-+		 * allow the CPU to enter the shallowest idle state to
-+		 * improve performance.
-+		 */
-+		ret = rte_power_qos_set_cpu_resume_latency(lcore_id, cpu_resume_latency);
-+		if (ret != 0) {
-+			RTE_LOG(ERR, L3FWD_POWER,
-+				"Failed to set cpu resume latency on lcore-%u, ret=%d.\n",
-+				lcore_id, ret);
-+			goto uninit_qos;
-+		}
-+		lcore_init[lcore_id] = 1;
 +	}
 +
-+	return 0;
-+
-+uninit_qos:
-+	RTE_LCORE_FOREACH(lcore_id) {
-+		if (lcore_init[lcore_id] == 0)
-+			break;
-+
-+		/* Restore the original value. */
-+		rte_power_qos_set_cpu_resume_latency(lcore_id,
-+						     resume_latency_bk[lcore_id]);
-+	}
-+
-+	return ret;
++	return res;
 +}
 +
-+static void
-+power_qos_uninit(void)
-+{
-+	unsigned int lcore_id;
-+
-+	if (cpu_resume_latency == -1)
-+		return;
-+
-+	RTE_LCORE_FOREACH(lcore_id) {
-+		/* Restore the original value. */
-+		rte_power_qos_set_cpu_resume_latency(lcore_id,
-+						     resume_latency_bk[lcore_id]);
-+	}
-+}
-+
-+static int
-+init_power_library(void)
-+{
-+	int ret;
-+
- 	ret = power_cpufreq_init();
- 	if (ret != 0) {
- 		RTE_LOG(ERR, L3FWD_POWER,
-@@ -2385,34 +2451,10 @@ init_power_library(void)
- 	if (ret != 0)
- 		return ret;
- 
--	if (cpu_resume_latency != -1) {
--		RTE_LCORE_FOREACH(lcore_id) {
--			/* Back old CPU resume latency. */
--			ret = rte_power_qos_get_cpu_resume_latency(lcore_id);
--			if (ret < 0) {
--				RTE_LOG(ERR, L3FWD_POWER,
--					"Failed to get cpu resume latency on lcore-%u, ret=%d.\n",
--					lcore_id, ret);
--				return ret;
--			}
--			resume_latency_bk[lcore_id] = ret;
--
--			/*
--			 * Set the cpu resume latency of the worker lcore based
--			 * on user's request. If set strict latency (0), just
--			 * allow the CPU to enter the shallowest idle state to
--			 * improve performance.
--			 */
--			ret = rte_power_qos_set_cpu_resume_latency(lcore_id,
--							cpu_resume_latency);
--			if (ret != 0) {
--				RTE_LOG(ERR, L3FWD_POWER,
--					"Failed to set cpu resume latency on lcore-%u, ret=%d.\n",
--					lcore_id, ret);
--				return ret;
--			}
--		}
--	}
-+	ret = power_qos_init();
-+	if (ret != 0)
-+		RTE_LOG(ERR, L3FWD_POWER,
-+			"Initialize power QoS lib failed, ret = %d.\n", ret);
- 
- 	return ret;
- }
-@@ -2420,7 +2462,6 @@ init_power_library(void)
  static int
- deinit_power_library(void)
+ init_power_library(void)
  {
--	unsigned int lcore_id, max_pkg, max_die, die, pkg;
- 	int ret = 0;
- 
- 	ret = power_cpufreq_uninit();
-@@ -2437,13 +2478,7 @@ deinit_power_library(void)
- 		return ret;
+@@ -2347,24 +2377,11 @@ deinit_power_library(void)
+ 		}
  	}
  
--	if (cpu_resume_latency != -1) {
--		RTE_LCORE_FOREACH(lcore_id) {
--			/* Restore the original value. */
--			rte_power_qos_set_cpu_resume_latency(lcore_id,
--						resume_latency_bk[lcore_id]);
+-	/* if uncore option was set */
+-	if (enabled_uncore == 0) {
+-		max_pkg = rte_power_uncore_get_num_pkgs();
+-		if (max_pkg == 0)
+-			return -1;
+-		for (pkg = 0; pkg < max_pkg; pkg++) {
+-			max_die = rte_power_uncore_get_num_dies(pkg);
+-			if (max_die == 0)
+-				return -1;
+-			for (die = 0; die < max_die; die++) {
+-				ret = rte_power_uncore_exit(pkg, die);
+-				if (ret < 0) {
+-					RTE_LOG(ERR, L3FWD_POWER, "Failed to exit uncore deinit successfully for pkg %02u die %02u\n"
+-						, pkg, die);
+-					return -1;
+-				}
+-			}
 -		}
--	}
-+	power_qos_uninit();
++	ret = power_uncore_uninit();
++	if (ret != 0) {
++		RTE_LOG(ERR, L3FWD_POWER, "Uninit power uncore failed, ret = %d.\n",
++			ret);
++		return ret;
+ 	}
  
- 	return ret;
- }
+ 	if (cpu_resume_latency != -1) {
 -- 
 2.33.0
 
