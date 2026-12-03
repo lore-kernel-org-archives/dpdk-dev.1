@@ -2,62 +2,62 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11048606A322
-	for <dpdk-dev@archiver.kernel.org>; Thu,  3 Dec 2026 23:26:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13BE5606A322
+	for <dpdk-dev@archiver.kernel.org>; Thu,  3 Dec 2026 23:27:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fWlZoO7f
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gKmP+Wxt
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 5107640698;
-	Fri,  4 Dec 2026 00:26:45 +0100 (CET)
-Received: from mail-oa1-f71.google.com (mail-oa1-f71.google.com
- [209.85.160.71])
- by mails.dpdk.org (Postfix) with ESMTPS id 9FFAF40697
- for <dev@dpdk.org>; Fri,  4 Dec 2026 00:26:43 +0100 (CET)
-Received: by mail-oa1-f71.google.com with SMTP id
- 586e51a60fabf-49dd26d6f07so377757fac.0
- for <dev@dpdk.org>; Thu, 03 Dec 2026 15:26:43 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 3D005409FA;
+	Fri,  4 Dec 2026 00:26:47 +0100 (CET)
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com
+ [209.85.210.70])
+ by mails.dpdk.org (Postfix) with ESMTPS id D77B8406BB
+ for <dev@dpdk.org>; Fri,  4 Dec 2026 00:26:45 +0100 (CET)
+Received: by mail-ot1-f70.google.com with SMTP id
+ 46e09a7af769-83edc5c5ae9so462297a34.1
+ for <dev@dpdk.org>; Thu, 03 Dec 2026 15:26:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796340402; x=1796945202; darn=dpdk.org;
+ d=google.com; s=20260707; t=1796340404; x=1796945204; darn=dpdk.org;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=vtHylVd8ZWPj5zn4jf5563dieMenHcXAwtbYwwypDXY=;
- b=fWlZoO7fssA2Jghq2evG4Iae2cmXVuAi8Dj95piGU+sG9IMZfGagltYiLGrxHfA+Cz
- hvC4tmCC8BCk50uhQwOPfT0BbZTQtIIweHvrC0deTkShIiDf4+nddZ5X9hqjYov/J/oN
- KlPoYJ6bmO83t7Xe9OfGJnfurEcfOXGWPh5YitSySLAKiDuo2YGokpLjvFv1zyqZnK6Y
- cvjgWNiHaYS+oAy3v6bqlpPQ733EUJibfJvZgt5lN2tU0ySZtNFO5F9omov3EZWI8MdI
- Tl1Jd7xsANU3vZkzDh3ogZp9MwRn+Yy4OgzY8Dir1vX2ZGv+rafL9p61LZ2p0OQV7Hp1
- iNNQ==
+ :content-type; bh=2LcQEYFycHJxUuaUG+eSynf67CWcF487gG6/lia7Wqc=;
+ b=gKmP+WxtjHEfghvVByI5iu6XOQUYe8jTElJFAq/pemY94UnkIPNEyq+DdbTSb3+gXQ
+ zMlFp6Kx47p9GRaPilVuYzStBk5x8TFkFgYEUQHHxAQlw2cYFWMRbhk3+p4scIsI/UHC
+ ag5+Bvqlwpfs3qDQFXdshF2mRScBndbQUTm/pC6BKTSyX3wrZ890OQ2+dzCJ6RcMn1k6
+ FYEZ/pZE92hGEX6umKhJP3oMCgmp35GbTctyzTAj0+FzelwjJ4AjRZraALaXH2ZFOvLd
+ NQMwonUpzY6oQP4Bf6NGYzhlxqGIrG1+bp0iBjtOr/Uq1HCZCkXEYIZKHLECPwjq/7oA
+ 0RJg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796340402; x=1796945202;
+ d=1e100.net; s=20260707; t=1796340404; x=1796945204;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=vtHylVd8ZWPj5zn4jf5563dieMenHcXAwtbYwwypDXY=;
- b=q6QOvy3oy/HpImIyU8YWutsIqITdZHMN+fqdfwIfWmPa0KUdDzFjYOqQa8BwqZdFkT
- WkaClbv1yrvJkMuQ3bW4Hc/l9NL0n7+eMQ2KhF7ggue2n3YrGc7m6kZGWzRDBu8SkLtg
- MOc2A/SqlNqnsU2Jqwa/cbrkS/gfTV8gt1ElZX2vM2C+yWOStrhlJTmWt2OpJ67lBwm9
- W0mpo3sHlj6sieNymanDN8W3ZdDpxIasKslfOUYuM9XIMdEpYR+HcONw0tQvekuGF24s
- +hhrb5+l2cV1qRazm0omJ5Vv2n889WU2rZDEoLX/aXfaFo8R/M8bLDATmIujfe7IXk3W
- rlHg==
-X-Gm-Message-State: APuU4Z9g6MWFI4cXOo621eswKVsQHafs2rAF6uFcXLfcaXMhBIszztUB
- 5QR0quT5VcjC6pfT2eQ+qEYYY/ABWQtZR9RMHt7NA/I9xCE2HByFI8vo3k+3CvelfxkGr6o/NuL
- wsy6R+dmmRx/M/g==
-X-Received: from oacm11-n2.prod.google.com
- ([2002:a05:6870:f08b:20b0:4b0:1fc9:4b6])
+ bh=2LcQEYFycHJxUuaUG+eSynf67CWcF487gG6/lia7Wqc=;
+ b=dNJWwCdRseipK3AbI9i9+F3SwG5dJtvi7fTHjk/zK1CmucBzVP7iwu6QhgbZuFR72v
+ 2l6fKyoK0qXoIDgLqbCR9MhBZd2DYaSg3Xpp6JG0plQFNDN5cedlTjjrtmtmKeWujY4L
+ EmoKGMvu9HmkysWCbXCXEbEXai6/ElMwM+D60mn9AZxsnY+fqJsUlmQRvnT8oGVVibe4
+ xbdH8bKQoLm3XQugNbtGpbBUZxmUcdEMzJgsww3xxlYVFSNKHyu5eh/Ju5bwYxTAsbDJ
+ xCguIMCXYpl9f2WsGNjmTU92XPB7AbHAcHUJ5kL94D6oyXaXBwQEg72LAD3odDUiSB3W
+ 67zw==
+X-Gm-Message-State: APuU4Z+oaQKZ5TfrApM+f9AFqFnugaPJ8OqbsLsp4hPJqoxOoiCOiny5
+ C966utu7sx0KTksMZFFI4Ypgw7lkn4xQa3tfLXjbi7l9RfAD6Jv2TVdDY8PZntDvrmvazRQ0a2Z
+ jVHmDNtIStJ9jdQ==
+X-Received: from iotw5.prod.google.com ([2002:a05:6602:1c5:b0:9c4:b80b:7605])
  (user=joshwash job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6870:670c:b0:493:d7c8:c71f with SMTP id
- 586e51a60fabf-4e3d66140b3mr92293fac.27.1796340402089; 
- Thu, 03 Dec 2026 15:26:42 -0800 (PST)
-Date: Thu,  3 Dec 2026 15:26:24 -0800
+ 2002:a05:6820:1c8f:b0:71b:8658:f0a9 with SMTP id
+ 006d021491bc7-71bf2087d6cmr181959eaf.64.1796340404373; 
+ Thu, 03 Dec 2026 15:26:44 -0800 (PST)
+Date: Thu,  3 Dec 2026 15:26:25 -0800
 In-Reply-To: <20261203232637.1044501-1-joshwash@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261203232637.1044501-1-joshwash@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261203232637.1044501-2-joshwash@google.com>
-Subject: [PATCH 01/12] net/gve: disable queue start and stop
+Message-ID: <20261203232637.1044501-3-joshwash@google.com>
+Subject: [PATCH 02/12] net/gve: free partially received GQI Rx packet
 From: Joshua Washington <joshwash@google.com>
-To: Joshua Washington <joshwash@google.com>, Junfeng Guo <junfengg@nvidia.com>
+To: Joshua Washington <joshwash@google.com>, Junfeng Guo <junfengg@nvidia.com>,
+ Jeroen de Borst <jeroendb@google.com>, Rushil Gupta <rushilg@google.com>
 Cc: dev@dpdk.org, Mark Blasko <blasko@google.com>, stable@dpdk.org
 Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: dev@dpdk.org
@@ -79,69 +79,44 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Mark Blasko <blasko@google.com>
 
-Stopping a single Rx or Tx queue only resets the software state of the
-queue. The queue is never destroyed on the device, and starting it again
-does not create it on the device either, so the device keeps its stale
-position in the ring and may keep using buffers that have already been
-released. Afterwards, the device and driver no longer agree on which
-descriptors are valid. On DQO Tx queues, this makes the device process
-zeroed descriptors, which it treats as malicious driver behavior,
-disabling the queue.
+A GQI Rx burst can return while a packet spanning multiple descriptors
+is only partially received. The fragments received so far are detached
+from the software ring and kept in the queue's reassembly context
+until the last fragment arrives.
 
-Fixing this requires creating and destroying individual queues on the
-device. Until that is supported, remove the queue start and stop ops,
-so that applications get -ENOTSUP instead of a broken queue. All queues
-are still started and stopped along with the device.
+Releasing the queue's mbufs, as done when the device is stopped,
+only freed the mbufs still in the software ring. The partial
+packet was leaked, and the reassembly context was left populated, so
+the first packet received after a restart was treated as a continuation
+of the stale packet: it was appended to it, or dropped if the stale
+packet had an error.
 
-Fixes: b044845bb015 ("net/gve: support queue start/stop")
+Free the partial packet and clear the reassembly context when releasing
+the queue's mbufs.
+
+Fixes: 496d4d2c8b54 ("net/gve: support jumbo frame for GQI")
 Cc: stable@dpdk.org
 
-Suggested-by: Joshua Washington <joshwash@google.com>
 Signed-off-by: Mark Blasko <blasko@google.com>
 Signed-off-by: Joshua Washington <joshwash@google.com>
 ---
- doc/guides/nics/features/gve.ini | 1 -
- drivers/net/gve/gve_ethdev.c     | 8 --------
- 2 files changed, 9 deletions(-)
+ drivers/net/gve/gve_rx.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/doc/guides/nics/features/gve.ini b/doc/guides/nics/features/gve.ini
-index 5566511b6b..909858d8f0 100644
---- a/doc/guides/nics/features/gve.ini
-+++ b/doc/guides/nics/features/gve.ini
-@@ -5,7 +5,6 @@
- ;
- [Features]
- Speed capabilities   = Y
--Queue start/stop     = Y
- MTU update           = Y
- Scattered Rx         = P
- TSO                  = Y
-diff --git a/drivers/net/gve/gve_ethdev.c b/drivers/net/gve/gve_ethdev.c
-index 8ee52fdd47..e71f97646f 100644
---- a/drivers/net/gve/gve_ethdev.c
-+++ b/drivers/net/gve/gve_ethdev.c
-@@ -1477,10 +1477,6 @@ static const struct eth_dev_ops gve_eth_dev_ops = {
- 	.tx_queue_setup       = gve_tx_queue_setup,
- 	.rx_queue_release     = gve_rx_queue_release,
- 	.tx_queue_release     = gve_tx_queue_release,
--	.rx_queue_start       = gve_rx_queue_start,
--	.tx_queue_start       = gve_tx_queue_start,
--	.rx_queue_stop        = gve_rx_queue_stop,
--	.tx_queue_stop        = gve_tx_queue_stop,
- 	.flow_ops_get         = gve_flow_ops_get,
- 	.link_update          = gve_link_update,
- 	.stats_get            = gve_dev_stats_get,
-@@ -1505,10 +1501,6 @@ static const struct eth_dev_ops gve_eth_dev_ops_dqo = {
- 	.tx_queue_setup       = gve_tx_queue_setup_dqo,
- 	.rx_queue_release     = gve_rx_queue_release_dqo,
- 	.tx_queue_release     = gve_tx_queue_release_dqo,
--	.rx_queue_start       = gve_rx_queue_start_dqo,
--	.tx_queue_start       = gve_tx_queue_start_dqo,
--	.rx_queue_stop        = gve_rx_queue_stop_dqo,
--	.tx_queue_stop        = gve_tx_queue_stop_dqo,
- 	.flow_ops_get         = gve_flow_ops_get,
- 	.link_update          = gve_link_update,
- 	.stats_get            = gve_dev_stats_get,
+diff --git a/drivers/net/gve/gve_rx.c b/drivers/net/gve/gve_rx.c
+index 31c187ca83..8e7557e774 100644
+--- a/drivers/net/gve/gve_rx.c
++++ b/drivers/net/gve/gve_rx.c
+@@ -278,6 +278,9 @@ gve_release_rxq_mbufs(struct gve_rx_queue *rxq)
+ {
+ 	uint16_t i;
+ 
++	rte_pktmbuf_free(rxq->ctx.mbuf_head);
++	gve_rx_ctx_clear(&rxq->ctx);
++
+ 	for (i = 0; i < rxq->nb_rx_desc; i++) {
+ 		if (rxq->sw_ring[i]) {
+ 			rte_pktmbuf_free_seg(rxq->sw_ring[i]);
 -- 
 2.56.1.915.g69d5ec7298-goog
 
