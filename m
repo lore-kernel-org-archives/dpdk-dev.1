@@ -2,70 +2,71 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33CFC606A322
-	for <dpdk-dev@archiver.kernel.org>; Thu,  3 Dec 2026 16:44:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FB88606A32C
+	for <dpdk-dev@archiver.kernel.org>; Thu,  3 Dec 2026 16:44:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iOs43U+p
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cLTJjTw5
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 26CDB427C6;
+	by mails.dpdk.org (Postfix) with ESMTP id DB8DB427CC;
 	Thu,  3 Dec 2026 17:43:41 +0100 (CET)
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
- by mails.dpdk.org (Postfix) with ESMTPS id CB6FC4113D
- for <dev@dpdk.org>; Thu,  3 Dec 2026 17:43:38 +0100 (CET)
-Received: by mail-dl1-f50.google.com with SMTP id
- a92af1059eb24-1b5ade5e0c1so10895709c88.1
- for <dev@dpdk.org>; Thu, 03 Dec 2026 08:43:38 -0800 (PST)
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com
+ [74.125.82.169])
+ by mails.dpdk.org (Postfix) with ESMTPS id D1F5A427AD
+ for <dev@dpdk.org>; Thu,  3 Dec 2026 17:43:39 +0100 (CET)
+Received: by mail-dy1-f169.google.com with SMTP id
+ 5a478bee46e88-33fb4680717so3254566eec.1
+ for <dev@dpdk.org>; Thu, 03 Dec 2026 08:43:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796316217; x=1796921017; darn=dpdk.org;
+ d=gmail.com; s=20260707; t=1796316218; x=1796921018; darn=dpdk.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=OOvWiIkz3zWoQ+bkapEopwoRIgYto4AKN2Fz4FoDaRE=;
- b=iOs43U+p1EYNm+or7bBstbI+lgTxWcDzuCayb6e8OS0yySdAlJEcH4rXdwReLxwVQB
- tr0bHnIjrDwHqCunx/JkV/0vZYNeAc5fTl2bnPeHhyVFgoanYR0XFbxsrnq/ReoR0MmO
- 7Ogzv9XVnELmqm/BIPGQmPtR1jozmYcvE5C4Ig7/ECaV67bMI1ubcnK7ehk1cujHBjYg
- FkVVgNyEzxqOTEc/oo9L1HYr9qizh38E32cBP+RlNz69CMZS9tQ57TYuI88Mklhrnkmg
- 3D9Eihx2RtbeyhaUotzyjZ68lesOFBGvzJlKC7fZQFikH/uosAMC2sQQjXOar7TyHZLz
- 6y1g==
+ bh=wPhz7ZigGrpTFsVz8vhNOZT0UjTzTXHTENkm97VnVjE=;
+ b=cLTJjTw57P0sfSBeC7VEPl/Ot+E+opRK2pQWINDkmm2cvade8NvjvxgXBduTytrZiL
+ su1BBaZcMI9JHTm2vzym4hH9tqUMrhK5sZfG22CfV19PrrpiPuHK2OUf3YjugJFYNZ5b
+ +RRDFvAiRAh3RXB7IbT/3FTgrPb3k3jasKTsTyYsUbASiedo4ZKHxkyRQ7B0oaY8b9Ra
+ UMYHvIxgxS9s8DcAMFECX+AWm4f+2UfPtSc1TEg4HbZMRgcFnpS2HEIlE+nIVWmKYByf
+ BNH6ChUr1IekKFfcffhNLjfejf8uUfQxtdoToaSxMVHlQZ9XU9ZNZ+/kuo1epH4j6juz
+ V0Ww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796316217; x=1796921017;
+ d=1e100.net; s=20260707; t=1796316218; x=1796921018;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=OOvWiIkz3zWoQ+bkapEopwoRIgYto4AKN2Fz4FoDaRE=;
- b=bkyeJgCd48tRAqpbVSyo/NXFxtoqy2y7jbA20Q1ONRBAAu7n0seRzfU0yRC4ElKp6j
- M5ceYcPf7AEms4YxBfDH85sDSEo7432czylVaj0eZYdfd9f7nIoE+SVYgD+t7rJ876iI
- 0e3hqpjZWGwSdfb8SwCNGh/7Um8vOJwW1dTHBegLcmQ0hWL5PX6U4Rultu4oYusdUe2U
- IhXs5u635j8VVB9N/Q+K+2DyE2s6ZMwZmajgiSs3WEBa92PeOld+jSvml5nSbXYRvZ0+
- e42cz0hk7nDEBwDjlrUtzmxOXNjND4rOgL4e+d5A9qsZyGSBzoyXbAezLpBd/j6U5AHN
- 5wXw==
-X-Gm-Message-State: APuU4Z9V1ibKfDED4p/8WWqNlxkE6bE5c0cyrcx0PLZB2w3zfKq2jJpF
- 5ehKuDmoqZfvwpxmEv8pKUF6crvyUIHDHf+NDJH9l2lV4Uw4yVDNBI/rQJN1og==
-X-Gm-Gg: AZFdTZdmOnFl1sgUl+naw7oheFeAT4QHXwsqq9lVdNdP/KXQ5JcYtY2OiOckokr4Q1W
- s/sQFrIfeALR3LLZ7lA7aDbeLiKPfiEguGCahZvRb24J2i8MIDmLugmFM07zIbO/Tip0Ywaetrh
- 1h3aCMJrpLBwDmdGSJuytNaggYdnB221tiTR0+OSjMUo+ObfYyj4b2FTksF/DszSo/dUfMoapM+
- Ddn664IdhM2HQp2fRQUB3kk95lWFMgad5bwJy8QIrLnLSJ4/FXXZPe2BwoYV5eZZ/JwyeA30NPO
- +FChXN4twipxxtMR4takvoRbOQEyD9Tg2v0/czvuow+dnnMtPRB3vHDV43OtlwEiaOtU/xxc4rB
- EKzqYbU+4jzfapOvbyiTl4d+kyQBFH+63lM03upN4aP5oz3YBQgjiHSH9MLi4J2hlhGKhJws869
- B4dqlj3kelkCKKrzi6pWc2NPlrJTAoxWqusDB8pdQ4+blSuZ0hp6uhNN6XeGwcQL/teBB1XlRQm
- ORTkzQjzWk7IaxJrEUdoT3WlW6TC94YStugBPAEPmYqtlRQs7iUquu/M70dGF6f2D19u0Mokfe8
- mmAfwaPtuYNanl96Q7i8VnR9qc81kMrZr3pqkEPkQt9yzaBfLaK9Qd9xHVs5PDbRveCnkSXA4Y/
- SkQ5zfAHN7ILomstQ3t2KDhxRKPe5DzbiAcC1wC6FJ0B8ov+0Mlchb28w6aG4
-X-Received: by 2002:a05:7300:1c1b:b0:386:9d31:2d18 with SMTP id
- 5a478bee46e88-3869d313208mr35507474eec.0.1796316216957; 
- Thu, 03 Dec 2026 08:43:36 -0800 (PST)
+ bh=wPhz7ZigGrpTFsVz8vhNOZT0UjTzTXHTENkm97VnVjE=;
+ b=nHdMd6Wtqowkj5mVN/PagdsLGO2nMkvHm+gzZZgvI1kuClcG8McE+Xj5wz4jAaAtga
+ jVr4xbc6o5hDCiSrM2zRBwC8BXTE+BnDUbJlsDpCjEOU7aWnwY6SkA1JUQbA7iy4JwCn
+ +Itiv8u0PsyypCSgCEjdP6mmFmVNL35v8jduHEJ0yityOUB528PzlTyYGBKrxuPlXrFy
+ I+kI5erb66eHSzexQNNniH0uNCqsTK73PAqH0FPMPxGKumExQao6VUXOnOcuUIoBntgz
+ ZmaY0xSm9xhnyrQ6VsjKn4kMZ3zOocb46MLJhD/5g1ZdMPd6U1EJfXsFu1r7O5c9t3wy
+ bgGw==
+X-Gm-Message-State: APuU4Z81ky6eTKWQu8h/8IDmXwMGabQI04Km/DPYCMEcVqucvThtRWeV
+ fdXXEZA7Csn0UGtlSs3ZsZQKqN2lrJSIu+jidZBjHxL5igSpSi4Te3L/oZBgVA==
+X-Gm-Gg: AZFdTZelr682UDa+1p0uo4xi32eL8ULOxo1j66ueWnzP2Hjaq+mVAgZuzov1RA9/4ck
+ 03uQ8f+NxEE/6M6Ml2EPYr9WBQ3bovGhHubaoVtVBr05BMZ4EU0p1FXyw2V2ePxoFMvGAIvNyty
+ MEdq8EIJPW/tikkXDnDPmV24OAsXtkessL+AxMqkv/4IjhtUQCXENUQIriW73tZ1b2w+ytPDwpM
+ 8GvMZ5T7x2OI3uDGG9/BSlLTsLeXA/ka8FKNOYAwEmmVSFqa3s4Gkb7Vo9j0mPR7j8FOCcYAArR
+ TcCURpQ5h2USDvPcT57TFwY8W+J9OZnLtmdrfRqx9XmlgrQgTdu0samPzENCFj0JU2BuxUopje/
+ zNi7U+2HEqOTV7POVpIHE04w0ro5+YRdst05Z5UxEB9bfb3iNoBwZPbQFM9ewABYs0qmQuEGowa
+ nGujjGd+Lv1rI5r2vk7ZgsYbt9se/yTq72wakj5JWdUel2PEBB+VlIjKhBWWSl04ocgSlM33kzV
+ +yVwd1LBHE4F5v12GKQP275CMxAMwXKFttPjJUxOP2WBAsnqyswS6jqPXgaNUfk/FFbcOuIw1QB
+ Fy6LQzuisOd9fVxwC6njdK6PO/9LXa+66ffs+tN8gQxYJF5NEmXO7NuzlDQEq+5V8/9QPJSsNw2
+ KAMLhJJJ1Mlkp4KL4vPmLh6IdabBM5b58lFv5UJoL9VgYcnuVAQqECsNvUIY=
+X-Received: by 2002:a05:7300:c38f:b0:386:e4ce:7524 with SMTP id
+ 5a478bee46e88-386e4ce7546mr23227092eec.36.1796316218128; 
+ Thu, 03 Dec 2026 08:43:38 -0800 (PST)
 Received: from mr55p01nt-relayp03.apple.com ([17.199.97.123])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-385677c0c1dsm146280665eec.21.2026.12.03.08.43.35
+ 5a478bee46e88-385677c0c1dsm146280665eec.21.2026.12.03.08.43.37
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Thu, 03 Dec 2026 08:43:36 -0800 (PST)
+ Thu, 03 Dec 2026 08:43:37 -0800 (PST)
 From: Scott Mitchell <scott.k.mitch1@gmail.com>
 To: dev@dpdk.org
 Cc: stephen@networkplumber.org, thomas@monjalon.net, david.marchand@redhat.com,
  mb@smartsharesystems.com, Scott Mitchell <scott.k.mitch1@gmail.com>
-Subject: [PATCH v9 6/8] net/af_packet: clean up Tx and bulk free mbufs
-Date: Thu,  3 Dec 2026 08:42:09 -0800
-Message-ID: <20261203164211.48531-7-scott.k.mitch1@gmail.com>
+Subject: [PATCH v9 7/8] net/af_packet: do not block in Tx when the ring is full
+Date: Thu,  3 Dec 2026 08:42:10 -0800
+Message-ID: <20261203164211.48531-8-scott.k.mitch1@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261203164211.48531-1-scott.k.mitch1@gmail.com>
 References: <20261202171804.50287-1-scott.k.mitch1@gmail.com>
@@ -90,148 +91,91 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Free sent and dropped TX mbufs with one rte_pktmbuf_free_bulk() call,
-mark the drop and ring full paths unlikely, add a macro for the Tx frame
-overhead, and drop the redundant nb_pkts == 0 check in RX.
+When the TX ring was full, tx_burst called poll() with no timeout and
+could block the lcore indefinitely. Return the number of packets queued
+instead, as other ethdev drivers do, and let the caller retry the rest.
+
+The kick on every non-empty burst keeps the kernel processing frames
+left in SEND_REQUEST, so a full ring drains on later bursts once the
+kernel can send again.
 
 Signed-off-by: Scott Mitchell <scott.k.mitch1@gmail.com>
 ---
- app/test/test_pmd_af_packet.c             | 162 ++++++++++++++++++++++
- drivers/net/af_packet/rte_eth_af_packet.c |  47 +++----
- 2 files changed, 181 insertions(+), 28 deletions(-)
+ app/test/test_pmd_af_packet.c             | 108 ++++++++++++++++++++++
+ drivers/net/af_packet/rte_eth_af_packet.c |  32 +------
+ 2 files changed, 109 insertions(+), 31 deletions(-)
 
 diff --git a/app/test/test_pmd_af_packet.c b/app/test/test_pmd_af_packet.c
-index 6a72829b6a..bddc61b074 100644
+index bddc61b074..e2c1eb1161 100644
 --- a/app/test/test_pmd_af_packet.c
 +++ b/app/test/test_pmd_af_packet.c
-@@ -1808,6 +1808,166 @@ test_af_packet_frame_max_size(void)
+@@ -91,6 +91,10 @@ struct tag_count {
+ /* Largest packet a LAYOUT_FRAMESZ frame holds on Tx */
+ #define LAYOUT_TX_MAX_LEN (LAYOUT_FRAMESZ - (TPACKET2_HDRLEN - sizeof(struct sockaddr_ll)))
+ 
++/* Tx ring size for the ring full test: at least this, and at least one page */
++#define TX_FULL_MIN_FRAMECNT 16u
++#define TX_FULL_MAX_FRAMECNT 64u
++
+ static struct rte_mempool *mp;
+ static uint16_t port_id = RTE_MAX_ETHPORTS;
+ static int tap_fd = -1;
+@@ -1968,6 +1972,109 @@ test_af_packet_tx_mbuf_accounting(void)
  	return ret;
  }
  
-+/*
-+ * Test: VLAN insertion happens before the size check. A frame that only
-+ * exceeds the slot after its tag is inserted is dropped; one that fits is
-+ * sent with the tag.
-+ */
++/* Helper: Set or clear IFF_UP on the TAP interface. */
 +static int
-+test_af_packet_tx_vlan_oversize(void)
++set_tap_link(bool up)
 +{
-+	const char *name = "net_af_packet_vlan";
-+	struct rte_eth_stats stats;
-+	struct rte_mbuf *m[2];
-+	uint8_t buf[RTE_MBUF_DEFAULT_BUF_SIZE];
-+	const uint16_t tci = 0x123;
-+	const size_t fit_len = LAYOUT_FRAME_LEN;
-+	char devargs[256];
-+	const uint32_t max_len = LAYOUT_TX_MAX_LEN;
-+	uint64_t elapsed;
-+	uint16_t pid;
-+	ssize_t len;
-+	int flags, ret;
-+	unsigned int i;
++	struct ifreq ifr;
++	int sock, ret = -1;
 +
-+	if (!tap_created) {
-+		printf("SKIPPED: TAP interface not available (need root)\n");
-+		return TEST_SKIPPED;
++	sock = socket(AF_INET, SOCK_DGRAM, 0);
++	if (sock < 0)
++		return -1;
++	memset(&ifr, 0, sizeof(ifr));
++	snprintf(ifr.ifr_name, IFNAMSIZ, "%s", TAP_DEV_NAME);
++	if (ioctl(sock, SIOCGIFFLAGS, &ifr) == 0) {
++		if (up)
++			ifr.ifr_flags |= IFF_UP;
++		else
++			ifr.ifr_flags &= ~IFF_UP;
++		ret = ioctl(sock, SIOCSIFFLAGS, &ifr);
 +	}
-+
-+	layout_devargs(devargs, sizeof(devargs), "");
-+	ret = create_test_port(name, devargs, RTE_ETH_TX_OFFLOAD_VLAN_INSERT, &pid);
-+	TEST_ASSERT(ret == 0, "Failed to create port");
-+
-+	flags = fcntl(tap_fd, F_GETFL, 0);
-+	fcntl(tap_fd, F_SETFL, flags | O_NONBLOCK);
-+	tap_drain();
-+
-+	ret = TEST_FAILED;
-+	if (rte_pktmbuf_alloc_bulk(mp, m, 2) != 0)
-+		goto out;
-+
-+	/* m[0] fits only without the 4-byte tag; m[1] fits with it */
-+	for (i = 0; i < 2; i++) {
-+		size_t flen = i == 0 ? max_len - 2 : fit_len;
-+		uint8_t *data = (uint8_t *)rte_pktmbuf_append(m[i], flen);
-+
-+		if (data == NULL) {
-+			rte_pktmbuf_free_bulk(m, 2);
-+			goto out;
-+		}
-+		fill_seq_frame(data, flen, &DEV_MAC_TAG, i);
-+		m[i]->ol_flags |= RTE_MBUF_F_TX_VLAN;
-+		m[i]->vlan_tci = tci;
-+	}
-+
-+	rte_eth_stats_reset(pid);
-+	if (do_tx_burst(pid, 0, m, 2) != 2) {
-+		printf("TX burst was short\n");
-+		goto out;
-+	}
-+	if (rte_eth_stats_get(pid, &stats) != 0 || stats.opackets != 1 ||
-+	    stats.oerrors != 1) {
-+		printf("opackets=%" PRIu64 " oerrors=%" PRIu64 ", expected 1/1\n",
-+		       stats.opackets, stats.oerrors);
-+		goto out;
-+	}
-+
-+	/* The fitting frame arrives tagged: strip the tag and check the rest */
-+	for (elapsed = 0; elapsed < TAP_READ_TIMEOUT_US;
-+	     elapsed += STATS_POLL_INTERVAL_US) {
-+		struct rte_vlan_hdr *vh;
-+
-+		len = read(tap_fd, buf, sizeof(buf));
-+		if (len <= 0) {
-+			rte_delay_us_block(STATS_POLL_INTERVAL_US);
-+			continue;
-+		}
-+		if (len < (ssize_t)(sizeof(struct rte_ether_hdr) + sizeof(*vh)) ||
-+		    ((struct rte_ether_hdr *)buf)->ether_type !=
-+				rte_cpu_to_be_16(RTE_ETHER_TYPE_VLAN))
-+			continue;
-+
-+		vh = (struct rte_vlan_hdr *)(buf + sizeof(struct rte_ether_hdr));
-+		if (rte_be_to_cpu_16(vh->vlan_tci) != tci) {
-+			printf("VLAN TCI 0x%x, expected 0x%x\n",
-+			       rte_be_to_cpu_16(vh->vlan_tci), tci);
-+			goto out;
-+		}
-+		memmove(buf + 2 * RTE_ETHER_ADDR_LEN,
-+			buf + 2 * RTE_ETHER_ADDR_LEN + sizeof(*vh),
-+			len - 2 * RTE_ETHER_ADDR_LEN - sizeof(*vh));
-+		if (check_seq_frame(buf, len - sizeof(*vh), &DEV_MAC_TAG, fit_len) != 1) {
-+			printf("Tagged frame is corrupt\n");
-+			goto out;
-+		}
-+		ret = TEST_SUCCESS;
-+		break;
-+	}
-+	if (ret != TEST_SUCCESS)
-+		printf("Tagged frame did not arrive\n");
-+out:
-+	fcntl(tap_fd, F_SETFL, flags);
-+	destroy_test_port(name, pid);
++	close(sock);
 +	return ret;
 +}
 +
 +/*
-+ * Test: Every mbuf passed to TX is freed exactly once, whether it is sent
-+ * or dropped.
++ * Test: TX never blocks. With the link down the kernel leaves frames in
++ * SEND_REQUEST, so the ring fills and TX returns short. Once the link is
++ * back, bursts into the full ring must still kick the kernel to drain it.
 + */
 +static int
-+test_af_packet_tx_mbuf_accounting(void)
++test_af_packet_tx_ring_full(void)
 +{
-+	const char *name = "net_af_packet_mbufs";
-+	struct rte_mbuf *bufs[BURST_SIZE];
-+	unsigned int in_use, i, n = 0;
++	const char *name = "net_af_packet_txfull";
++	const unsigned int pagesize = getpagesize();
++	const unsigned int framecnt = RTE_MAX(TX_FULL_MIN_FRAMECNT, pagesize / 2048);
++	const unsigned int n = 2 * framecnt;
++	struct rte_mbuf *bufs[2 * TX_FULL_MAX_FRAMECNT];
 +	char devargs[256];
-+	uint16_t pid;
++	uint64_t start, elapsed_ms, elapsed;
++	uint16_t pid, nb_tx, nb_tx2, nb_tx3 = 0;
 +	int flags, ret;
 +
 +	if (!tap_created) {
 +		printf("SKIPPED: TAP interface not available (need root)\n");
 +		return TEST_SKIPPED;
 +	}
++	if (framecnt > TX_FULL_MAX_FRAMECNT) {
++		printf("SKIPPED: page size %u too large\n", pagesize);
++		return TEST_SKIPPED;
++	}
 +
-+	layout_devargs(devargs, sizeof(devargs), "");
++	snprintf(devargs, sizeof(devargs), "iface=%s,blocksz=%u,framesz=2048,framecnt=%u",
++		 TAP_DEV_NAME, pagesize, framecnt);
 +	ret = create_test_port(name, devargs, 0, &pid);
 +	TEST_ASSERT(ret == 0, "Failed to create port");
 +
@@ -239,30 +183,45 @@ index 6a72829b6a..bddc61b074 100644
 +	fcntl(tap_fd, F_SETFL, flags | O_NONBLOCK);
 +
 +	ret = TEST_FAILED;
-+	in_use = rte_mempool_in_use_count(mp);
-+	if (rte_pktmbuf_alloc_bulk(mp, bufs, 16) != 0)
++	if (set_tap_link(false) != 0) {
++		printf("Could not take %s down\n", TAP_DEV_NAME);
 +		goto out;
-+	/* 12 frames that fit and 4 that are one byte too long */
-+	for (i = 0; i < 16; i++) {
-+		size_t flen = i < 12 ? TEST_FRAME_LEN : LAYOUT_TX_MAX_LEN + 1;
-+		uint8_t *data = (uint8_t *)rte_pktmbuf_append(bufs[i], flen);
++	}
 +
-+		if (data == NULL) {
-+			rte_pktmbuf_free_bulk(bufs, 16);
++	start = rte_get_timer_cycles();
++	if (alloc_tx_mbufs(bufs, n) == 0)
++		goto out;
++	nb_tx = do_tx_burst(pid, 0, bufs, n);
++	if (alloc_tx_mbufs(bufs, n) == 0)
++		goto out;
++	nb_tx2 = do_tx_burst(pid, 0, bufs, n);
++	elapsed_ms = (rte_get_timer_cycles() - start) * MS_PER_S / rte_get_timer_hz();
++
++	printf("Link down: TX %u then %u of %u in %" PRIu64 " ms\n",
++	       nb_tx, nb_tx2, n, elapsed_ms);
++	if (nb_tx > framecnt || nb_tx2 != 0 || elapsed_ms > 1000)
++		goto out;
++
++	if (set_tap_link(true) != 0) {
++		printf("Could not bring %s up\n", TAP_DEV_NAME);
++		goto out;
++	}
++	for (elapsed = 0; nb_tx3 == 0 && elapsed < TAP_READ_TIMEOUT_US;
++	     elapsed += STATS_POLL_INTERVAL_US) {
++		if (alloc_tx_mbufs(bufs, 1) == 0)
 +			goto out;
-+		}
-+		fill_seq_frame(data, flen, &DEV_MAC_TAG, i);
++		nb_tx3 = do_tx_burst(pid, 0, bufs, 1);
++		tap_drain();
++		if (nb_tx3 == 0)
++			rte_delay_us_block(STATS_POLL_INTERVAL_US);
 +	}
-+	n = do_tx_burst(pid, 0, bufs, 16);
-+	tap_drain();
-+
-+	if (n != 16 || rte_mempool_in_use_count(mp) != in_use) {
-+		printf("TX consumed %u of 16, mbufs in use %u -> %u\n",
-+		       n, in_use, rte_mempool_in_use_count(mp));
++	printf("Link up: TX %u after the ring was full\n", nb_tx3);
++	if (nb_tx3 == 0)
 +		goto out;
-+	}
 +	ret = TEST_SUCCESS;
 +out:
++	set_tap_link(true);
++	tap_drain();
 +	fcntl(tap_fd, F_SETFL, flags);
 +	destroy_test_port(name, pid);
 +	return ret;
@@ -271,119 +230,77 @@ index 6a72829b6a..bddc61b074 100644
  static struct unit_test_suite af_packet_test_suite = {
  	.suite_name = "AF_PACKET PMD Unit Test Suite",
  	.setup = test_af_packet_setup,
-@@ -1834,6 +1994,8 @@ static struct unit_test_suite af_packet_test_suite = {
- 		TEST_CASE(test_af_packet_invalid_frame_config),
- 		TEST_CASE(test_af_packet_frame_layout),
+@@ -1996,6 +2103,7 @@ static struct unit_test_suite af_packet_test_suite = {
  		TEST_CASE(test_af_packet_frame_max_size),
-+		TEST_CASE(test_af_packet_tx_vlan_oversize),
-+		TEST_CASE(test_af_packet_tx_mbuf_accounting),
+ 		TEST_CASE(test_af_packet_tx_vlan_oversize),
+ 		TEST_CASE(test_af_packet_tx_mbuf_accounting),
++		TEST_CASE(test_af_packet_tx_ring_full),
  		TEST_CASE(test_af_packet_qdisc_bypass),
  		TEST_CASE(test_af_packet_multi_queue),
  		TEST_CASE(test_af_packet_fanout_modes),
 diff --git a/drivers/net/af_packet/rte_eth_af_packet.c b/drivers/net/af_packet/rte_eth_af_packet.c
-index 5ca8b6b81c..68bc722af4 100644
+index 68bc722af4..b7555646de 100644
 --- a/drivers/net/af_packet/rte_eth_af_packet.c
 +++ b/drivers/net/af_packet/rte_eth_af_packet.c
-@@ -55,10 +55,13 @@
- #define DFLT_FRAME_SIZE		(1 << 11)
- #define DFLT_FRAME_COUNT	(1 << 9)
+@@ -31,7 +31,6 @@
+ #include <string.h>
+ #include <sys/mman.h>
+ #include <unistd.h>
+-#include <poll.h>
  
--/* RX data starts at tp_mac, past the header aligned as in the kernel's tpacket_rcv() */
-+/* Rx data starts at tp_mac, past the header aligned as in the kernel's tpacket_rcv() */
- #define ETH_AF_PACKET_RX_FRAME_OVERHEAD \
- 	(TPACKET_ALIGN(TPACKET2_HDRLEN + 16) - RTE_ETHER_HDR_LEN)
+ /* Added in Linux 4.20. Older kernels reject it with ENOPROTOOPT. */
+ #ifndef PACKET_IGNORE_OUTGOING
+@@ -342,7 +341,6 @@ eth_af_packet_tx(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts)
+ 	struct rte_mbuf *mbuf;
+ 	uint8_t *pbuf;
+ 	unsigned int framecount, framenum;
+-	struct pollfd pfd;
+ 	struct pkt_tx_queue *pkt_q = queue;
+ 	uint16_t num_tx = 0;
+ 	unsigned long num_tx_bytes = 0;
+@@ -351,11 +349,6 @@ eth_af_packet_tx(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts)
+ 	if (unlikely(nb_pkts == 0))
+ 		return 0;
  
-+/* Tx packet data starts right after the frame header */
-+#define ETH_AF_PACKET_TX_FRAME_OVERHEAD (TPACKET2_HDRLEN - sizeof(struct sockaddr_ll))
-+
- static uint64_t timestamp_dynflag;
- static int timestamp_dynfield_offset = -1;
- 
-@@ -209,9 +212,6 @@ eth_af_packet_rx(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts)
- 	uint32_t pkt_len;
- 	uint32_t tp_status;
- 
--	if (unlikely(nb_pkts == 0))
--		return 0;
+-	memset(&pfd, 0, sizeof(pfd));
+-	pfd.fd = pkt_q->sockfd;
+-	pfd.events = POLLOUT;
+-	pfd.revents = 0;
 -
- 	/*
- 	 * Reads the given number of packets from the AF_PACKET socket one by
- 	 * one and copies the packet data into a newly allocated mbuf.
-@@ -360,24 +360,16 @@ eth_af_packet_tx(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts)
+ 	framecount = pkt_q->framecount;
  	framenum = pkt_q->framenum;
  	ppd = (struct tpacket2_hdr *) pkt_q->rd[framenum].iov_base;
- 	for (i = 0; i < nb_pkts; i++) {
--		mbuf = *bufs++;
-+		mbuf = bufs[i];
+@@ -368,30 +361,7 @@ eth_af_packet_tx(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts)
+ 			     mbuf->pkt_len > pkt_q->frame_data_size))
+ 			continue;
  
--		/* insert vlan info if necessary */
--		if (mbuf->ol_flags & RTE_MBUF_F_TX_VLAN) {
--			if (rte_vlan_insert(&mbuf)) {
--				rte_pktmbuf_free(mbuf);
--				continue;
--			}
+-		/* point at the next incoming frame */
+-		if (unlikely(!tx_ring_status_available(tpacket_read_status(ppd)))) {
+-			if (poll(&pfd, 1, -1) < 0)
+-				break;
+-
+-			/* poll() can return POLLERR if the interface is down */
+-			if (pfd.revents & POLLERR)
+-				break;
 -		}
 -
--		/* drop oversized packets */
--		if (mbuf->pkt_len > pkt_q->frame_data_size) {
--			rte_pktmbuf_free(mbuf);
-+		/* insert vlan info if necessary, drop oversized packets */
-+		if (unlikely(((mbuf->ol_flags & RTE_MBUF_F_TX_VLAN) != 0 &&
-+			      rte_vlan_insert(&mbuf) != 0) ||
-+			     mbuf->pkt_len > pkt_q->frame_data_size))
- 			continue;
--		}
- 
- 		/* point at the next incoming frame */
--		if (!tx_ring_status_available(tpacket_read_status(ppd))) {
-+		if (unlikely(!tx_ring_status_available(tpacket_read_status(ppd)))) {
- 			if (poll(&pfd, 1, -1) < 0)
- 				break;
- 
-@@ -400,12 +392,11 @@ eth_af_packet_tx(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts)
- 		 *
- 		 * This results in poll() returning POLLOUT.
- 		 */
--		if (!tx_ring_status_available(tpacket_read_status(ppd)))
-+		if (unlikely(!tx_ring_status_available(tpacket_read_status(ppd))))
+-		/*
+-		 * poll() will almost always return POLLOUT, even if there
+-		 * are no extra buffers available
+-		 *
+-		 * This happens, because packet_poll() calls datagram_poll()
+-		 * which checks the space left in the socket buffer and,
+-		 * in the case of packet_mmap, the default socket buffer length
+-		 * doesn't match the requested size for the tx_ring.
+-		 * As such, there is almost always space left in socket buffer,
+-		 * which doesn't seem to be correlated to the requested size
+-		 * for the tx_ring in packet_mmap.
+-		 *
+-		 * This results in poll() returning POLLOUT.
+-		 */
++		/* ring full: return short, the caller retries the rest */
+ 		if (unlikely(!tx_ring_status_available(tpacket_read_status(ppd))))
  			break;
- 
- 		/* copy the tx frame data */
--		pbuf = (uint8_t *) ppd + TPACKET2_HDRLEN -
--			sizeof(struct sockaddr_ll);
-+		pbuf = (uint8_t *)ppd + ETH_AF_PACKET_TX_FRAME_OVERHEAD;
- 
- 		struct rte_mbuf *tmp_mbuf = mbuf;
- 		while (tmp_mbuf) {
-@@ -426,12 +417,14 @@ eth_af_packet_tx(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts)
- 
- 		num_tx++;
- 		num_tx_bytes += mbuf->pkt_len;
--		rte_pktmbuf_free(mbuf);
- 	}
- 
--	/* kick-off transmits */
--	if (sendto(pkt_q->sockfd, NULL, 0, MSG_DONTWAIT, NULL, 0) == -1 &&
--			errno != ENOBUFS && errno != EAGAIN) {
-+	/* sent and dropped mbufs; bufs[i] onward stay with the caller */
-+	rte_pktmbuf_free_bulk(bufs, i);
-+
-+	/* kick-off transmits, even if nothing new was queued */
-+	if (unlikely(sendto(pkt_q->sockfd, NULL, 0, MSG_DONTWAIT, NULL, 0) == -1 &&
-+		     errno != ENOBUFS && errno != EAGAIN)) {
- 		/*
- 		 * In case of a ENOBUFS/EAGAIN error all of the enqueued
- 		 * packets will be considered successful even though only some
-@@ -1152,9 +1145,7 @@ rte_pmd_init_internals(struct rte_vdev_device *dev,
- 
- 		tx_queue = &((*internals)->tx_queue[q]);
- 		tx_queue->framecount = req->tp_frame_nr;
--		tx_queue->frame_data_size = req->tp_frame_size;
--		tx_queue->frame_data_size -= TPACKET2_HDRLEN -
--			sizeof(struct sockaddr_ll);
-+		tx_queue->frame_data_size = req->tp_frame_size - ETH_AF_PACKET_TX_FRAME_OVERHEAD;
- 
- 		tx_queue->map = rx_queue->map + req->tp_block_size * req->tp_block_nr;
  
 -- 
 2.54.0 (Apple Git-157)
