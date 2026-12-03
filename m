@@ -2,63 +2,63 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1974606A322
-	for <dpdk-dev@archiver.kernel.org>; Thu,  3 Dec 2026 23:27:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A8FE606A32D
+	for <dpdk-dev@archiver.kernel.org>; Thu,  3 Dec 2026 23:27:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gKk4yleq
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pr16ZBML
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 1799940A6D;
-	Fri,  4 Dec 2026 00:26:49 +0100 (CET)
-Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com
- [209.85.210.71])
- by mails.dpdk.org (Postfix) with ESMTPS id 31E3D40276
- for <dev@dpdk.org>; Fri,  4 Dec 2026 00:26:48 +0100 (CET)
-Received: by mail-ot1-f71.google.com with SMTP id
- 46e09a7af769-862ad1e3959so295100a34.2
- for <dev@dpdk.org>; Thu, 03 Dec 2026 15:26:48 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 454CE40A82;
+	Fri,  4 Dec 2026 00:26:52 +0100 (CET)
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com
+ [209.85.167.198])
+ by mails.dpdk.org (Postfix) with ESMTPS id 96E9B40A79
+ for <dev@dpdk.org>; Fri,  4 Dec 2026 00:26:50 +0100 (CET)
+Received: by mail-oi1-f198.google.com with SMTP id
+ 5614622812f47-4dab94dc3e7so580925b6e.0
+ for <dev@dpdk.org>; Thu, 03 Dec 2026 15:26:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796340407; x=1796945207; darn=dpdk.org;
+ d=google.com; s=20260707; t=1796340409; x=1796945209; darn=dpdk.org;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=6GkBRh4lymxxVp9RI8Yw6Z41ralHul/5NKBfyHS/8gU=;
- b=gKk4yleq9wlaKQdh02QlwSR6WFPI2MA/Uytp0ufsAG4s3LZEvYX2amhe2xswql/+4x
- XWd/qurz7hUkd0fP5pQoKh/HVdZkpsiQjgszxt5JMRWPrMfg77YDTtS4+1G2Y90ZyG4G
- cmParOXAwgE8cE/XNgTm3a1M4Obh1eJtkUmMc1imn1veeBkRZOY0EXx9QAYH0ZwDR7P+
- yo0Nm5RZjycvQSz4Uqg1FltslED9vZAe4O6Y+F6oDQ3lKdYFyY01KZXNm1dxqJ9mBi6d
- 9suAPjl+DVpVLrHS8eChnBz4cXQDtldnc+qH+b61x1vxLVZHtEEB5fnmRKijO3sw8UAQ
- VDpQ==
+ :content-type; bh=CxHejfw1OgGoC7rprazRLwD+/TXxriMZmvx4AOmbaqA=;
+ b=pr16ZBMLLPGnjPi7hy3MPf/L58eqvmHG+7t4fFavP1nhdQwBLErJfChaOFcj4eAu3Y
+ 3VOZdUmVFQdCykmaf3BqEt7mI/UaYfAddp10DEif6Y8sfF3kHEKZlmJ/mOlxCND6BOyb
+ cW8BNrwTX8L35fCaEm9KwsHXGwoESWm36E6TtZ+g6+JKmUb0nePIBxD8vt/2zBK1Go1n
+ Is5wSwFiTt430qPH00bJUn+QSifQ3aYjQSDK8JumjGz3e+kd5deiDM5SNdIpo91N0PzQ
+ h8gWKDV83XsleLD+MESfTvnLcY3KAfr83wlpx6pwsJ9YxSV6+0qPtuGfWuXGXMEjqaZf
+ KOUQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796340407; x=1796945207;
+ d=1e100.net; s=20260707; t=1796340409; x=1796945209;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=6GkBRh4lymxxVp9RI8Yw6Z41ralHul/5NKBfyHS/8gU=;
- b=gtCuNH4kpVC33oq65+mdBFyz/exCfvMUxCPKZEjUPnw/w0m77L/gaVbR3nZLgoPWaA
- jJfqrl+OQ9REutqVGxTDdARgqVdku1JxVrC0VjzNPSCJkDLtpeVX5OtZUFaU9EawJgT3
- kusSs+U70JjDMKhuZjmloEPh5IoQR0+0APVORF91ZGkEbnCB5+raLDsKarTeng04LleH
- ngheiMZcYKKkqWr61zNT8lnTWRn3j9LPvoFuy+NkrHl/Bt4yZstHdhHgKw2kY7bbOTyu
- 6k2MFMnB53r4UlLXMYh0/w4jZv2KGS13KqP1ZN5jtyWDxhxAa56thqsuqeNAE4e9Rbfb
- Wy5g==
-X-Gm-Message-State: APuU4Z9v7aCf8Om87xvVATFlpR056d9vosc3X5pluxM2nCCYxK9l+A6B
- BNjLLfm7FarBAkqxITg6ooyHrhoJ9B3d54WbdDKaav527IIb9MMBDsVSx8RkX+p9jwcyR/KrS5+
- 6Hkt+Eg1fEbVCBA==
-X-Received: from ilej11-n1.prod.google.com
- ([2002:a05:6e02:620b:10b0:53c:4ee7:975a])
+ bh=CxHejfw1OgGoC7rprazRLwD+/TXxriMZmvx4AOmbaqA=;
+ b=y5F6NvRZLmDLxmIp9WhjJLk26bvJv9u3k3174ldU1+3mnRZyq8uh/IO8bBh6RpPxpb
+ ucc0p9X3+vqhbZZRCYKFe7Mo/aT/yDkpfr1jt05eoGQgvzr0eXjP39QaSTG9M4CmhEJ+
+ YDx3rNRSlZ+wqE76YFZfeUjRoPbU5rYiQs/W45m7fsVLrOSS39YomXFJCsmm5MX60iFi
+ BJsgIvbYzN+YoseQQ1Ov5tHDqcpbfGpwUPM9jOxD32i8ztRPDf11tgkIHxvLpnUwC8r/
+ i79MDfhzZ0BM3ecbkBemq/MiR/kXMebqCC7Tr6Thm3VMQMQEEzNTL92eUfjKcmt10ifB
+ T/4w==
+X-Gm-Message-State: APuU4Z87Iyzn3yeUOZNlKkl73mYAPuYC03X+a2HzmGnyjDDlk/z36lo3
+ dtAQfwR4wS9V/PzDYEvFrr2jVguKPWI4CXdBDJAKP9c3vyaHzNzcKOpkiHpwl86dYlaai4cirSD
+ 6GIpKWuCzfHks1g==
+X-Received: from ioit14-n1.prod.google.com
+ ([2002:a05:6602:89ce:10b0:9e9:db36:fd4])
  (user=joshwash job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:81e:b0:71b:7e60:c346 with SMTP id
- 006d021491bc7-71bf22c8332mr174836eaf.70.1796340406718; 
- Thu, 03 Dec 2026 15:26:46 -0800 (PST)
-Date: Thu,  3 Dec 2026 15:26:26 -0800
+ 2002:a05:6820:859a:20b0:71a:f259:6359 with SMTP id
+ 006d021491bc7-71bf22e325cmr117276eaf.90.1796340409142; 
+ Thu, 03 Dec 2026 15:26:49 -0800 (PST)
+Date: Thu,  3 Dec 2026 15:26:27 -0800
 In-Reply-To: <20261203232637.1044501-1-joshwash@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261203232637.1044501-1-joshwash@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261203232637.1044501-4-joshwash@google.com>
-Subject: [PATCH 03/12] net/gve: fix integer underflow in GQI Rx path
+Message-ID: <20261203232637.1044501-5-joshwash@google.com>
+Subject: [PATCH 04/12] net/gve: fix integer truncation in GQI QPL Tx path
 From: Joshua Washington <joshwash@google.com>
-To: Joshua Washington <joshwash@google.com>, Junfeng Guo <junfengg@nvidia.com>,
- Xiaoyun Li <xiaoyun.li@intel.com>
+To: Joshua Washington <joshwash@google.com>, Xiaoyun Li <xiaoyun.li@intel.com>,
+ Junfeng Guo <junfengg@nvidia.com>
 Cc: dev@dpdk.org, stable@dpdk.org, 
  "Jasper Tran O'Leary" <jtranoleary@google.com>
 Content-Type: text/plain; charset="UTF-8"
@@ -79,15 +79,22 @@ X-Spam-Status: No, score=-26.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In gve_rx(), GVE_RX_PAD is unconditionally subtracted from frag_size on
-the first fragment of a packet without verifying that frag_size is at
-least GVE_RX_PAD. If the descriptor reports a length smaller than
-GVE_RX_PAD, the uint16_t subtraction underflows, causing an
-out-of-bounds copy in gve_rx_mbuf() when operating in QPL mode.
+In the GQ QPL Tx path, header length and payload length are computed as
+uint32_t, but gve_tx_alloc_from_fifo() takes a uint16_t length. A
+packet or TSO payload of 65536 bytes or greater truncates the higher
+order bits, causing the FIFO to allocate a smaller size before copying
+the full 32-bit length and overflowing the FIFO.
 
-Check that frag_size >= GVE_RX_PAD on the first fragment before
-subtracting. If it is smaller, log an error, mark the packet to be
-dropped, increment rxq->stats.errors, and jump to drop_frag.
+Additionally, GQI Tx descriptors only support 16-bit packet and segment
+lengths, and packets exceeding sw_ring or FIFO capacity previously
+stalled the queue indefinitely on backpressure checks.
+
+Widen the length parameter of gve_tx_alloc_from_fifo() from uint16_t to
+uint32_t, and validate each packet up front before consuming ring or
+FIFO resources. Drop, free, and count in invalid_pkts and errors any
+packet that is empty, exceeds UINT16_MAX bytes, lacks TSO headers or
+payload (hlen == 0 || pkt_len <= hlen), exceeds sw_ring capacity
+(nb_segs > nb_tx_desc - 1), or requires more FIFO space than fifo_size.
 
 Fixes: a46583cf43c8 ("net/gve: support Rx/Tx")
 Cc: stable@dpdk.org
@@ -95,31 +102,106 @@ Cc: stable@dpdk.org
 Signed-off-by: Joshua Washington <joshwash@google.com>
 Reviewed-by: Jasper Tran O'Leary <jtranoleary@google.com>
 ---
- drivers/net/gve/gve_rx.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ drivers/net/gve/gve_tx.c | 59 ++++++++++++++++++++++++++++++----------
+ 1 file changed, 45 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/net/gve/gve_rx.c b/drivers/net/gve/gve_rx.c
-index 8e7557e774..1985e9ad02 100644
---- a/drivers/net/gve/gve_rx.c
-+++ b/drivers/net/gve/gve_rx.c
-@@ -156,8 +156,16 @@ gve_rx(struct gve_rx_queue *rxq, volatile struct gve_rx_desc *rxd, uint16_t rx_i
- 		goto drop_frag;
- 	}
+diff --git a/drivers/net/gve/gve_tx.c b/drivers/net/gve/gve_tx.c
+index bf778a86e6..aa4fba07fd 100644
+--- a/drivers/net/gve/gve_tx.c
++++ b/drivers/net/gve/gve_tx.c
+@@ -233,7 +233,7 @@ gve_tx_reclaim_fifo_qpl(struct gve_tx_queue *txq, uint32_t tx_tail,
+ }
  
--	if (is_first_frag)
-+	if (is_first_frag) {
-+		if (unlikely(frag_size < GVE_RX_PAD)) {
-+			PMD_DRV_DP_LOG(ERR, "Rx fragment size (%u) smaller than padding (%u)",
-+				       frag_size, GVE_RX_PAD);
-+			ctx->drop_pkt = true;
-+			rxq->stats.errors++;
-+			goto drop_frag;
-+		}
- 		frag_size -= GVE_RX_PAD;
+ static inline uint64_t
+-gve_tx_alloc_from_fifo(struct gve_tx_queue *txq, uint16_t tx_id, uint16_t len)
++gve_tx_alloc_from_fifo(struct gve_tx_queue *txq, uint16_t tx_id, uint32_t len)
+ {
+ 	uint32_t head = txq->fifo_head;
+ 	uint32_t size = txq->fifo_size;
+@@ -268,6 +268,34 @@ gve_tx_alloc_from_fifo(struct gve_tx_queue *txq, uint16_t tx_id, uint16_t len)
+ 	return fifo_addr;
+ }
+ 
++static inline bool
++gve_tx_validate_pkt_limits_qpl(const struct gve_tx_queue *txq,
++			       const struct rte_mbuf *tx_pkt,
++			       uint64_t ol_flags, uint32_t hlen)
++{
++	uint32_t fifo_needed;
++
++	if (unlikely(tx_pkt->pkt_len == 0 || tx_pkt->pkt_len > UINT16_MAX))
++		return false;
++
++	if (unlikely(tx_pkt->nb_segs > txq->nb_tx_desc - 1))
++		return false;
++
++	if (ol_flags & RTE_MBUF_F_TX_TCP_SEG) {
++		if (unlikely(hlen == 0 || tx_pkt->pkt_len <= hlen))
++			return false;
++		fifo_needed = RTE_ALIGN(hlen, RTE_CACHE_LINE_SIZE) +
++			RTE_ALIGN(tx_pkt->pkt_len - hlen, RTE_CACHE_LINE_SIZE);
++	} else {
++		fifo_needed = RTE_ALIGN(tx_pkt->pkt_len, RTE_CACHE_LINE_SIZE);
 +	}
++
++	if (unlikely(fifo_needed > txq->fifo_size))
++		return false;
++
++	return true;
++}
++
+ static inline uint16_t
+ gve_tx_burst_qpl(void *tx_queue, struct rte_mbuf **tx_pkts, uint16_t nb_pkts)
+ {
+@@ -303,6 +331,22 @@ gve_tx_burst_qpl(void *tx_queue, struct rte_mbuf **tx_pkts, uint16_t nb_pkts)
+ 		tx_pkt = *tx_pkts++;
+ 		ol_flags = tx_pkt->ol_flags;
  
- 	rxe = rxq->sw_ring[rx_id];
- 	gve_rx_mbuf(rxq, rxe, frag_size, rx_id);
++		tx_offload.l2_len = tx_pkt->l2_len;
++		tx_offload.l3_len = tx_pkt->l3_len;
++		tx_offload.l4_len = tx_pkt->l4_len;
++		tx_offload.tso_segsz = tx_pkt->tso_segsz;
++
++		hlen = ol_flags & RTE_MBUF_F_TX_TCP_SEG ?
++			(uint32_t)(tx_offload.l2_len + tx_offload.l3_len + tx_offload.l4_len) :
++			tx_pkt->pkt_len;
++
++		if (unlikely(!gve_tx_validate_pkt_limits_qpl(txq, tx_pkt, ol_flags, hlen))) {
++			txq->stats.invalid_pkts++;
++			txq->stats.errors++;
++			rte_pktmbuf_free(tx_pkt);
++			continue;
++		}
++
+ 		if (txq->sw_nb_free < tx_pkt->nb_segs) {
+ 			gve_tx_clean_swr_qpl(txq);
+ 			if (txq->sw_nb_free < tx_pkt->nb_segs)
+@@ -317,25 +361,12 @@ gve_tx_burst_qpl(void *tx_queue, struct rte_mbuf **tx_pkts, uint16_t nb_pkts)
+ 		if (txq->nb_free < nb_used)
+ 			goto end_of_tx;
+ 
+-		tx_offload.l2_len = tx_pkt->l2_len;
+-		tx_offload.l3_len = tx_pkt->l3_len;
+-		tx_offload.l4_len = tx_pkt->l4_len;
+-		tx_offload.tso_segsz = tx_pkt->tso_segsz;
+-
+ 		first = tx_pkt;
+ 		txd = &txr[tx_id];
+-		hlen = ol_flags & RTE_MBUF_F_TX_TCP_SEG ?
+-			(uint32_t)(tx_offload.l2_len + tx_offload.l3_len + tx_offload.l4_len) :
+-			tx_pkt->pkt_len;
+ 
+ 		if (ol_flags & RTE_MBUF_F_TX_TCP_SEG) {
+ 			uint32_t data_len, need;
+ 
+-			if (unlikely(tx_pkt->pkt_len <= hlen)) {
+-				rte_pktmbuf_free(tx_pkt);
+-				txq->stats.errors++;
+-				continue;
+-			}
+ 			data_len = tx_pkt->pkt_len - hlen;
+ 			need = RTE_ALIGN(hlen, RTE_CACHE_LINE_SIZE) +
+ 			       RTE_ALIGN(data_len, RTE_CACHE_LINE_SIZE);
 -- 
 2.56.1.915.g69d5ec7298-goog
 
