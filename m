@@ -2,78 +2,60 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30473606A32C
-	for <dpdk-dev@archiver.kernel.org>; Thu,  3 Dec 2026 01:30:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2FF6606A338
+	for <dpdk-dev@archiver.kernel.org>; Thu,  3 Dec 2026 07:15:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=V19mzMoP
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=nGtYi8re
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 43582402A7;
-	Thu,  3 Dec 2026 02:30:19 +0100 (CET)
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com
- [209.85.214.169])
- by mails.dpdk.org (Postfix) with ESMTPS id 141AF4028B
- for <dev@dpdk.org>; Thu,  3 Dec 2026 02:30:17 +0100 (CET)
-Received: by mail-pl1-f169.google.com with SMTP id
- d9443c01a7336-2f06ff94acfso68229165ad.0
- for <dev@dpdk.org>; Wed, 02 Dec 2026 17:30:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796261415;
- x=1796866215; darn=dpdk.org; 
- h=content-type:mime-version:references:in-reply-to:message-id:subject
- :cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=QY3J8X6tOuuaNEbY6bMuWPw3TIhsXGo4vTkUmscz0Ew=;
- b=V19mzMoPY/0CeqQdKqkj44mMh6oMPa+C93CYuH0A6AIGqkuKA779Eh1taGnFqW+38V
- T1FmaUxN4ytgWwOxqQZ9ntSt+7BCHPWgAmEVu3I5Ev1YAlnkkvGUj5YVzyHgVzB86ZE4
- vjyQQCQ9kI7bTAGWc16rpP630EonuJK26ZTwBFOmnxa36EVKSJHcdGN74TDDI3dxM7+Q
- dtz9U9cZd8u8xfa0oKsZSNGy2SRkoxMDPj73Ek4chpF/0zWt1PQ946Bwk4PX8S2KdBkb
- go6xKigylkzqUKJNJwn58fEN+Rb2LdyudMnKMdrqif5A6Cjs9IDi/ij1pVXkEh/potP9
- gC2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796261415; x=1796866215;
- h=content-type:mime-version:references:in-reply-to:message-id:subject
- :cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=QY3J8X6tOuuaNEbY6bMuWPw3TIhsXGo4vTkUmscz0Ew=;
- b=GqtjZwpo3piRx5nsjsSzFg5YIm2NS/gnzlEJQ1g7SSxjaQtBV0UltlmDTyTOR12GrG
- llRPQRGaXduQ9FuGYOPg9+9X+XoTQunB+wTDrXwHGmexodFdQ5mDpxKmprGK6GHi8A7g
- 1XRolCktmRvpqDFk3TPV2eK/DtPkemwPoX7wFBIXD9WfpX228qX7MjL4/plCeAXR9m1o
- ovzCyWCsgaLcx0LPp6IRnKNyI0FtG3wpKASPLmOnLs4pcRMTDFGCjkyXpd1iaZg7Fvch
- 4iowVs8nbOX8kFmlaO6lLGydDFmGvsbw/Jk4Ktzi+/GAEbVP95aeyz+E/QiMcq7OLqSj
- nS8g==
-X-Forwarded-Encrypted: i=1;
- AL+hErGhhRgF5zdsRSYSmuovU/BFlOUs0I505DWtCNTvlSbTuQP/aR61Yy9S6QfdJZhScPGgpns=@dpdk.org
-X-Gm-Message-State: APuU4Z/hHVRJWV5i8bnogonskKNfgywB/Okf52BsUyNRArXjcdpktyN3
- Yk4JeaOcSFy/2MSeuPj8qpz0BQQNfDIYroKCXLeycEX2OEA6aepjbMYzLevsZcyNcqE=
-X-Gm-Gg: AZFdTZfdmzQO7bKsETGbVssi8gi94e6eIvlTqzXCFFzuYk/WY/AO/ToIvX3J21LMOX2
- I57Fn7O+snOJ+ha4c+whFDoFMwdE2cF09jY739nLqdaf5MD+VBgWBiK+FYFMjyf6lccvWk+6yKB
- 6OVpGarhfA49gs9Mi/eskcjrwpLEnuui89sF9D6Tsd8kvzYyPWHKLmyeSv0cWM1jyA//4LqKbgM
- 98zs+GNQum49y5tuiEVRxeFoEEQzdsPzKekOig8t2lgenVHwKRN+lvH4z6+IlqZm0oTy/2Gw/rE
- efn/NqFk0ZyH4atY+5w14k8bCuLvsoF4WWWeXdG01RwDK30pjPs8bYnf9l9LrsBF1uaRfCYF4cn
- t4A3NkIb+9igrILTaPqSPs2tfRR5YKTa4yubZgce57ywYKGdmvwNzMVQBDQ/ySya3ieh63+PIvh
- JK54DTdDqL5PVRY8zbLXAMmtADl2A/ttBNwOG0hgwjdgNz+8dKWul19GDm+J42bT8qoYLROFAWs
- ROCI1OkQq112BOK8hsF5LnJlasBWS4lDgQ0WMGP5usDu+C4GyVaMiBI7zuDwr+nEnByG33VoTzX
- HRhCu5c6qef/O3A584zOWcWVhjTGLb5htTAX99IU4RnuM5fympWRBhwZA63FQluZPzN4XA==
-X-Received: by 2002:a17:90b:4b05:b0:3a0:516d:9f88 with SMTP id
- 98e67ed59e1d1-3b41c911c9emr39181379a91.26.1796261415322; 
- Wed, 02 Dec 2026 17:30:15 -0800 (PST)
-Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b5c764a033sm1680626a91.1.2026.12.02.17.30.14
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 17:30:15 -0800 (PST)
-Date: Wed, 2 Dec 2026 17:30:12 -0800
-From: Stephen Hemminger <stephen@networkplumber.org>
-To: Morten =?UTF-8?B?QnLDuHJ1cA==?= <mb@smartsharesystems.com>
-Cc: "Maxime Coquelin" <maxime.coquelin@redhat.com>, "Chenbo Xia"
- <chenbox@nvidia.com>, <dev@dpdk.org>, "Robin Jarry" <rjarry@redhat.com>,
- "David Marchand" <david.marchand@redhat.com>
-Subject: Re: [RFC] virtio: VirtualBox GSO workaround
-Message-ID: <20261202173012.55d5cac0@phoenix.local>
-In-Reply-To: <98CBD80474FA8B44BF855DF32C47DC35F65B61@smartserver.smartshare.dk>
-References: <98CBD80474FA8B44BF855DF32C47DC35F65B61@smartserver.smartshare.dk>
+	by mails.dpdk.org (Postfix) with ESMTP id 10FBF402A7;
+	Thu,  3 Dec 2026 08:15:31 +0100 (CET)
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
+ by mails.dpdk.org (Postfix) with ESMTPS id B43964028B
+ for <dev@dpdk.org>; Thu,  3 Dec 2026 08:15:29 +0100 (CET)
+Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jg5W05lPKz5B0yy
+ for <dev@dpdk.org>; Thu, 03 Dec 2026 15:15:24 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+ s=z202610; t=1796282124;
+ bh=DGRLQUSQI6ykHTChb2xMNKMAz7KokmbfBGC8pdkyBmk=;
+ h=From:To:Cc:Subject:Date;
+ b=nGtYi8reAXlwHrzDeX0cB6OkFbUMCISgjY/Dl0x2Qk0h8GrvOub+DIZTgdZ38aS1Y
+ x3wJ1mI+CeFgSpTXvrgjFgfSBHFzgg5pN7SpW8S2ejFFIivHcjciithAw6m4/VBfTX
+ XHkPWr4PgMaekgbwV1QYJPvzR9lz1Rd8fADAxr7K4ESRqlX0tf+6+IKCdwZ8n1JsA2
+ ful+jXMaBtXDSUg2yRGxDtCLJCEVkWptoLW0Gxq4yd1AsAs7G0SR+NUwtF7DNUxQWu
+ T6+FUccRBuP7i3zng79/eE8dTJwVnP/oXE8QO1mSl5g/uZlPgmbm9BxrtiihxSxpF/
+ cEsPWCDKXs5Sw==
+Received: from szxl2zmapp05.zte.com.cn ([10.1.32.37])
+ by mse-fl1.zte.com.cn with SMTP id 6B37F6WU013194
+ for <dev@dpdk.org>; Thu, 3 Dec 2026 15:15:06 +0800 (+08)
+ (envelope-from yang.hua17@zte.com.cn)
+Received: from localhost.localdomain (unknown [192.168.6.15])
+ by smtp (Zmail) with SMTP; Thu, 3 Dec 2026 15:15:08 +0800
+X-Zmail-TransId: 3e816b1116f4034-62198
+X-Zmail-LocalSMTP: 1
+X-Zmail-RealSender: yang.hua17@zte.com.cn
+From: Hua Yang <yang.hua17@zte.com.cn>
+To: dev@dpdk.org
+Cc: wang.junlong1@zte.com.cn, Hua Yang <yang.hua17@zte.com.cn>
+Subject: [PATCH v1] net/zxdh: support E310S/E312SD/E316L/E318 devices
+Date: Thu,  3 Dec 2026 15:02:07 +0800
+Message-ID: <20261203070207.35808-1-yang.hua17@zte.com.cn>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="MP_/KFii/1BB.nUndJ/6LJNlmDb"
+Content-Transfer-Encoding: 8bit
+Content-Type: multipart/mixed;
+	boundary="=====_001_next====="
+X-MAIL: mse-fl1.zte.com.cn 6B37F6WU013194
+X-TLS: YES
+X-ENVELOPE-SENDER: yang.hua17@zte.com.cn
+X-SOURCE-IP: 10.5.228.132 unknown Thu, 03 Dec 2026 15:15:24 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B11170C.000/4jg5W05lPKz5B0yy
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -83,419 +65,247 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---MP_/KFii/1BB.nUndJ/6LJNlmDb
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
-
-On Wed, 2 Dec 2026 21:10:42 +0100
-Morten Br=C3=B8rup <mb@smartsharesystems.com> wrote:
-
-> VirtIO PMD maintainers,
->=20
-> VirtualBox has a well known issue:
-> When a packet is received in a VirtualBox host by a physical interface us=
-ing GSO, VirtualBox bridges that packet as-is (i.e. with VIRTIO_NET_HDR_F_N=
-EEDS_CSUM and invalid TCP checksum field value) into the guest, even when t=
-he guest's virtio port is configured without any RX offload.
-> When the application has configured the port without RX offload, the appl=
-ication doesn't consider RTE_MBUF_F_RX_L4_CKSUM_NONE (because it expects th=
-e hardware/driver has not checked the TCP checksum), and when it checks the=
- TCP checksum, it discards the packet as being invalid. (Or if the applicat=
-ion forwards the packet with an incremental TCP checksum update, the packet=
- will remain invalid, and will be discarded by an on-path router with TCP c=
-hecksum validation or when reaching its ultimate destination.)
-> The virtio driver doesn't do any RX offload if RX offload is disabled.
->=20
-> As a workaround, I propose that the virtio driver calculates the TCP chec=
-ksum and sets the TCP checksum field for GSO packets when RX offload is dis=
-abled. The host should have done that, but VirtualBox doesn't.
-> What do you think about such a workaround?
->=20
-> Note: The workaround has only been applied to virtio_recv_mergeable_pkts(=
-), which is used for VirtualBox virtio.
->=20
-> Diff for DPDK 25.11.2 below. Work in progress, code not yet tested.
->=20
-> Venlig hilsen / Kind regards,
-> -Morten Br=C3=B8rup
-
-AI review with Fable says this is wrong and incomplete:
-
-On the RFC itself, I would NAK it as posted:
-
- * Checksum is only half the problem. With LRO off, the app still gets a 64=
-K GSO packet it never asked for. A forwarder will then exceed the egress MT=
-U. A real driver workaround has to segment (rte_gso), not just checksum.
- * seg_num > 1 is the wrong test. A small GSO packet fits in one mbuf, and =
-a jumbo frame is multi-seg without GSO. Test hdr->flags and hdr->gso_type i=
-nstead.
- * It sets RTE_MBUF_F_RX_LRO with LRO not configured, which breaks the ethd=
-ev contract.
- * The else if condition is backwards. With has_rx_offload =3D=3D 0 it skip=
-s the software checksum in exactly the unknown-proto/tunnel case the origin=
-al else existed for.
- * Only one of five RX paths is covered.
-
-It proposes the two attached instead:
-
---MP_/KFii/1BB.nUndJ/6LJNlmDb
-Content-Type: text/x-patch
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
- filename=0001-net-virtio-fix-drop-of-multi-buffer-packet-on-offloa.patch
-
-From 7f7fbf9188700d01f1d00c049b48afa74e2ce36c Mon Sep 17 00:00:00 2001
-From: Stephen Hemminger <stephen@networkplumber.org>
-Date: Wed, 2 Dec 2026 17:25:38 -0800
-Subject: [PATCH 1/2] net/virtio: fix drop of multi-buffer packet on offload
- error
-
-When virtio_rx_offload() fails in the mergeable and in-order receive
-paths, only the first buffer of the packet is discarded. The remaining
-num_buffers - 1 buffers are still in the used ring and get parsed as
-new packets, with packet payload interpreted as virtio_net_hdr.
-
-This happens for any GSO packet the driver rejects: ECN bit set,
-gso_size of zero, or a gso_type other than TCPv4/TCPv6 (for example
-UFO from a device that sends it without GUEST_UFO being negotiated).
-
-Collect all the buffers of the packet first, then free the chain and
-count one error.
-
-Cc: stable@dpdk.org
-
-Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01F2mfDETH9cBBVF3tcqkwcH
----
- drivers/net/virtio/virtio_rxtx.c | 87 +++++++++++++++++---------------
- 1 file changed, 45 insertions(+), 42 deletions(-)
-
-diff --git a/drivers/net/virtio/virtio_rxtx.c b/drivers/net/virtio/virtio_rxtx.c
-index 1afb68b..7cdab4b 100644
---- a/drivers/net/virtio/virtio_rxtx.c
-+++ b/drivers/net/virtio/virtio_rxtx.c
-@@ -987,6 +987,24 @@ virtio_rx_offload(struct rte_mbuf *m, struct virtio_net_hdr *hdr)
- 	return 0;
- }
- 
-+/*
-+ * A mergeable packet is complete: pass it up or drop it.
-+ * The drop has to wait until here, the remaining buffers of the
-+ * packet must be consumed first or they get parsed as new packets.
-+ */
-+static inline uint16_t
-+virtio_rx_mergeable_done(struct virtnet_rx *rxvq, struct rte_mbuf *m, bool drop)
-+{
-+	if (unlikely(drop)) {
-+		rte_pktmbuf_free(m);
-+		rxvq->stats.errors++;
-+		return 0;
-+	}
-+
-+	virtio_rx_stats_updated(rxvq, m);
-+	return 1;
-+}
-+
- #define DESC_PER_CACHELINE (RTE_CACHE_LINE_SIZE / sizeof(struct vring_desc))
- uint16_t
- virtio_recv_pkts(void *rx_queue, struct rte_mbuf **rx_pkts, uint16_t nb_pkts)
-@@ -1207,6 +1225,7 @@ virtio_recv_pkts_inorder(void *rx_queue,
- 	struct virtio_hw *hw = vq->hw;
- 	struct rte_mbuf *rxm;
- 	struct rte_mbuf *prev = NULL;
-+	bool drop = false;
- 	uint16_t nb_used, num, nb_rx;
- 	uint32_t len[VIRTIO_MBUF_BURST_SZ];
- 	struct rte_mbuf *rcv_pkts[VIRTIO_MBUF_BURST_SZ];
-@@ -1274,12 +1293,8 @@ virtio_recv_pkts_inorder(void *rx_queue,
- 		rx_pkts[nb_rx] = rxm;
- 		prev = rxm;
- 
--		if (vq->hw->has_rx_offload &&
--				virtio_rx_offload(rxm, &header->hdr) < 0) {
--			virtio_discard_rxbuf_inorder(vq, rxm);
--			rxvq->stats.errors++;
--			continue;
--		}
-+		drop = hw->has_rx_offload &&
-+			virtio_rx_offload(rxm, &header->hdr) < 0;
- 
- 		if (hw->vlan_strip)
- 			rte_vlan_strip(rx_pkts[nb_rx]);
-@@ -1302,10 +1317,9 @@ virtio_recv_pkts_inorder(void *rx_queue,
- 			seg_res -= 1;
- 		}
- 
--		if (!seg_res) {
--			virtio_rx_stats_updated(rxvq, rx_pkts[nb_rx]);
--			nb_rx++;
--		}
-+		if (!seg_res)
-+			nb_rx += virtio_rx_mergeable_done(rxvq,
-+					rx_pkts[nb_rx], drop);
- 	}
- 
- 	/* Last packet still need merge segments */
-@@ -1332,10 +1346,9 @@ virtio_recv_pkts_inorder(void *rx_queue,
- 			};
- 			seg_res -= rcv_cnt;
- 
--			if (!seg_res) {
--				virtio_rx_stats_updated(rxvq, rx_pkts[nb_rx]);
--				nb_rx++;
--			}
-+			if (!seg_res)
-+				nb_rx += virtio_rx_mergeable_done(rxvq,
-+						rx_pkts[nb_rx], drop);
- 		} else {
- 			PMD_RX_LOG(ERR,
- 					"No enough segments for packet.");
-@@ -1390,6 +1403,7 @@ virtio_recv_mergeable_pkts(void *rx_queue,
- 	struct virtio_hw *hw = vq->hw;
- 	struct rte_mbuf *rxm;
- 	struct rte_mbuf *prev = NULL;
-+	bool drop = false;
- 	uint16_t nb_used, num, nb_rx = 0;
- 	uint32_t len[VIRTIO_MBUF_BURST_SZ];
- 	struct rte_mbuf *rcv_pkts[VIRTIO_MBUF_BURST_SZ];
-@@ -1452,12 +1466,8 @@ virtio_recv_mergeable_pkts(void *rx_queue,
- 		rx_pkts[nb_rx] = rxm;
- 		prev = rxm;
- 
--		if (hw->has_rx_offload &&
--				virtio_rx_offload(rxm, &header->hdr) < 0) {
--			virtio_discard_rxbuf(vq, rxm);
--			rxvq->stats.errors++;
--			continue;
--		}
-+		drop = hw->has_rx_offload &&
-+			virtio_rx_offload(rxm, &header->hdr) < 0;
- 
- 		if (hw->vlan_strip)
- 			rte_vlan_strip(rx_pkts[nb_rx]);
-@@ -1480,10 +1490,9 @@ virtio_recv_mergeable_pkts(void *rx_queue,
- 			seg_res -= 1;
- 		}
- 
--		if (!seg_res) {
--			virtio_rx_stats_updated(rxvq, rx_pkts[nb_rx]);
--			nb_rx++;
--		}
-+		if (!seg_res)
-+			nb_rx += virtio_rx_mergeable_done(rxvq,
-+					rx_pkts[nb_rx], drop);
- 	}
- 
- 	/* Last packet still need merge segments */
-@@ -1510,10 +1519,9 @@ virtio_recv_mergeable_pkts(void *rx_queue,
- 			};
- 			seg_res -= rcv_cnt;
- 
--			if (!seg_res) {
--				virtio_rx_stats_updated(rxvq, rx_pkts[nb_rx]);
--				nb_rx++;
--			}
-+			if (!seg_res)
-+				nb_rx += virtio_rx_mergeable_done(rxvq,
-+						rx_pkts[nb_rx], drop);
- 		} else {
- 			PMD_RX_LOG(ERR,
- 					"No enough segments for packet.");
-@@ -1567,6 +1575,7 @@ virtio_recv_mergeable_pkts_packed(void *rx_queue,
- 	struct virtio_hw *hw = vq->hw;
- 	struct rte_mbuf *rxm;
- 	struct rte_mbuf *prev = NULL;
-+	bool drop = false;
- 	uint16_t num, nb_rx = 0;
- 	uint32_t len[VIRTIO_MBUF_BURST_SZ];
- 	struct rte_mbuf *rcv_pkts[VIRTIO_MBUF_BURST_SZ];
-@@ -1623,12 +1632,8 @@ virtio_recv_mergeable_pkts_packed(void *rx_queue,
- 		rx_pkts[nb_rx] = rxm;
- 		prev = rxm;
- 
--		if (hw->has_rx_offload &&
--				virtio_rx_offload(rxm, &header->hdr) < 0) {
--			virtio_discard_rxbuf(vq, rxm);
--			rxvq->stats.errors++;
--			continue;
--		}
-+		drop = hw->has_rx_offload &&
-+			virtio_rx_offload(rxm, &header->hdr) < 0;
- 
- 		if (hw->vlan_strip)
- 			rte_vlan_strip(rx_pkts[nb_rx]);
-@@ -1655,10 +1660,9 @@ virtio_recv_mergeable_pkts_packed(void *rx_queue,
- 			seg_res -= 1;
- 		}
- 
--		if (!seg_res) {
--			virtio_rx_stats_updated(rxvq, rx_pkts[nb_rx]);
--			nb_rx++;
--		}
-+		if (!seg_res)
-+			nb_rx += virtio_rx_mergeable_done(rxvq,
-+					rx_pkts[nb_rx], drop);
- 	}
- 
- 	/* Last packet still need merge segments */
-@@ -1689,10 +1693,9 @@ virtio_recv_mergeable_pkts_packed(void *rx_queue,
- 			extra_idx += 1;
- 		}
- 		seg_res -= rcv_cnt;
--		if (!seg_res) {
--			virtio_rx_stats_updated(rxvq, rx_pkts[nb_rx]);
--			nb_rx++;
--		}
-+		if (!seg_res)
-+			nb_rx += virtio_rx_mergeable_done(rxvq,
-+					rx_pkts[nb_rx], drop);
- 	}
- 
- 	rxvq->stats.packets += nb_rx;
--- 
-2.43.0
 
 
---MP_/KFii/1BB.nUndJ/6LJNlmDb
-Content-Type: text/x-patch
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
- filename=0002-net-virtio-drop-offload-packets-sent-without-negotia.patch
-
-From c4c0f0a489045622360fffab0fdb06067209c01f Mon Sep 17 00:00:00 2001
-From: Stephen Hemminger <stephen@networkplumber.org>
-Date: Wed, 2 Dec 2026 17:27:31 -0800
-Subject: [PATCH 2/2] net/virtio: drop offload packets sent without negotiation
-
-If GUEST_CSUM and GUEST_TSO4/6 are not negotiated, the device must not
-set VIRTIO_NET_HDR_F_NEEDS_CSUM or a gso_type in the receive header.
-VirtualBox does it anyway when the host interface uses GRO.
-
-The driver ignores the header when no receive offload is enabled, so
-the application gets a packet with a partial checksum and larger than
-the MTU, with nothing in the mbuf to say so. It then fails checksum
-validation, or gets forwarded and dropped further down the path.
-
-Check the header in the non-vector receive paths. If the device
-violates the negotiation, drop the packet, count it in the error
-statistics and log the reason once. A compliant device never triggers
-this, so no hypervisor detection is needed.
-
-Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01F2mfDETH9cBBVF3tcqkwcH
----
- drivers/net/virtio/virtio_rxtx.c | 53 +++++++++++++++++++++++++++-----
- 1 file changed, 45 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/net/virtio/virtio_rxtx.c b/drivers/net/virtio/virtio_rxtx.c
-index 7cdab4b..4ce9162 100644
---- a/drivers/net/virtio/virtio_rxtx.c
-+++ b/drivers/net/virtio/virtio_rxtx.c
-@@ -987,6 +987,46 @@ virtio_rx_offload(struct rte_mbuf *m, struct virtio_net_hdr *hdr)
- 	return 0;
- }
- 
-+/* Report once that the device ignores feature negotiation */
-+static __rte_cold __rte_noinline void
-+virtio_rx_hdr_unexpected(const struct virtio_hw *hw,
-+			 const struct virtio_net_hdr *hdr)
-+{
-+	static bool warned;
-+
-+	if (warned)
-+		return;
-+	warned = true;
-+
-+	PMD_DRV_LOG(ERR,
-+		"port %u: device sent flags %#x gso_type %#x without GUEST_CSUM/GUEST_TSO negotiated, dropping such packets",
-+		hw->port_id, hdr->flags, hdr->gso_type);
-+}
-+
-+/*
-+ * Process the receive header.
-+ *
-+ * If no receive offload feature was negotiated, the device is required
-+ * to set neither NEEDS_CSUM nor a gso_type. Some devices do it anyway.
-+ * The application did not ask for packets with a partial checksum or
-+ * larger than MTU, so do not pass them up.
-+ */
-+static inline int
-+virtio_rx_hdr(const struct virtio_hw *hw, struct rte_mbuf *m,
-+	      struct virtio_net_hdr *hdr)
-+{
-+	if (hw->has_rx_offload)
-+		return virtio_rx_offload(m, hdr);
-+
-+	if (unlikely((hdr->flags & VIRTIO_NET_HDR_F_NEEDS_CSUM) ||
-+		     hdr->gso_type != VIRTIO_NET_HDR_GSO_NONE)) {
-+		virtio_rx_hdr_unexpected(hw, hdr);
-+		return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+
- /*
-  * A mergeable packet is complete: pass it up or drop it.
-  * The drop has to wait until here, the remaining buffers of the
-@@ -1066,7 +1106,7 @@ virtio_recv_pkts(void *rx_queue, struct rte_mbuf **rx_pkts, uint16_t nb_pkts)
- 		if (hw->vlan_strip)
- 			rte_vlan_strip(rxm);
- 
--		if (hw->has_rx_offload && virtio_rx_offload(rxm, hdr) < 0) {
-+		if (virtio_rx_hdr(hw, rxm, hdr) < 0) {
- 			virtio_discard_rxbuf(vq, rxm);
- 			rxvq->stats.errors++;
- 			continue;
-@@ -1171,7 +1211,7 @@ virtio_recv_pkts_packed(void *rx_queue, struct rte_mbuf **rx_pkts,
- 		if (hw->vlan_strip)
- 			rte_vlan_strip(rxm);
- 
--		if (hw->has_rx_offload && virtio_rx_offload(rxm, hdr) < 0) {
-+		if (virtio_rx_hdr(hw, rxm, hdr) < 0) {
- 			virtio_discard_rxbuf(vq, rxm);
- 			rxvq->stats.errors++;
- 			continue;
-@@ -1293,8 +1333,7 @@ virtio_recv_pkts_inorder(void *rx_queue,
- 		rx_pkts[nb_rx] = rxm;
- 		prev = rxm;
- 
--		drop = hw->has_rx_offload &&
--			virtio_rx_offload(rxm, &header->hdr) < 0;
-+		drop = virtio_rx_hdr(hw, rxm, &header->hdr) < 0;
- 
- 		if (hw->vlan_strip)
- 			rte_vlan_strip(rx_pkts[nb_rx]);
-@@ -1466,8 +1505,7 @@ virtio_recv_mergeable_pkts(void *rx_queue,
- 		rx_pkts[nb_rx] = rxm;
- 		prev = rxm;
- 
--		drop = hw->has_rx_offload &&
--			virtio_rx_offload(rxm, &header->hdr) < 0;
-+		drop = virtio_rx_hdr(hw, rxm, &header->hdr) < 0;
- 
- 		if (hw->vlan_strip)
- 			rte_vlan_strip(rx_pkts[nb_rx]);
-@@ -1632,8 +1670,7 @@ virtio_recv_mergeable_pkts_packed(void *rx_queue,
- 		rx_pkts[nb_rx] = rxm;
- 		prev = rxm;
- 
--		drop = hw->has_rx_offload &&
--			virtio_rx_offload(rxm, &header->hdr) < 0;
-+		drop = virtio_rx_hdr(hw, rxm, &header->hdr) < 0;
- 
- 		if (hw->vlan_strip)
- 			rte_vlan_strip(rx_pkts[nb_rx]);
--- 
-2.43.0
+--=====_001_next=====
+Content-Type: multipart/related;
+	boundary="=====_002_next====="
 
 
---MP_/KFii/1BB.nUndJ/6LJNlmDb--
+--=====_002_next=====
+Content-Type: multipart/alternative;
+	boundary="=====_003_next====="
+
+
+--=====_003_next=====
+Content-Type: text/plain;
+	charset="UTF-8"
+Content-Transfer-Encoding: base64
+
+QWRkIFBDSSBkZXZpY2UgSURzIGZvciB0aGUgRTMxMFMsIEUzMTJTRCwgRTMxNkwgYW5kIEUzMTgN
+CmV0aGVybmV0IGNvbnRyb2xsZXJzLCBjb3ZlcmluZyBQRiBhbmQgVkYuDQoNClNpZ25lZC1vZmYt
+Ynk6IEh1YSBZYW5nIDx5YW5nLmh1YTE3QHp0ZS5jb20uY24+DQotLS0NCiBkb2MvZ3VpZGVzL25p
+Y3MvenhkaC5yc3QgICAgICAgICAgICAgICB8ICA0ICsrKysNCiBkb2MvZ3VpZGVzL3JlbF9ub3Rl
+cy9yZWxlYXNlXzI3XzAzLnJzdCB8ICA1ICsrKysrDQogZHJpdmVycy9uZXQvenhkaC96eGRoX2V0
+aGRldi5jICAgICAgICAgfCAxNCArKysrKysrKysrKysrLQ0KIGRyaXZlcnMvbmV0L3p4ZGgvenhk
+aF9ldGhkZXYuaCAgICAgICAgIHwgIDggKysrKysrKysNCiA0IGZpbGVzIGNoYW5nZWQsIDMwIGlu
+c2VydGlvbnMoKyksIDEgZGVsZXRpb24oLSkNCg0KZGlmZiAtLWdpdCBhL2RvYy9ndWlkZXMvbmlj
+cy96eGRoLnJzdCBiL2RvYy9ndWlkZXMvbmljcy96eGRoLnJzdA0KaW5kZXggYWNhYjljMTEyMi4u
+MmI4Y2Q5MzQ3ZiAxMDA2NDQNCi0tLSBhL2RvYy9ndWlkZXMvbmljcy96eGRoLnJzdA0KKysrIGIv
+ZG9jL2d1aWRlcy9uaWNzL3p4ZGgucnN0DQpAQCAtMTksNiArMTksMTAgQEAgU3VwcG9ydGVkIE5J
+Q3MNCiAtIFpYREggRTMxMiAxMDAgR2lnYWJpdCBFdGhlcm5ldCBDb250cm9sbGVyDQogLSBaWERI
+IEUzMTJTIDEwMCBHaWdhYml0IEV0aGVybmV0IENvbnRyb2xsZXINCiAtIFpYREggRTMxNiAyMDAg
+R2lnYWJpdCBFdGhlcm5ldCBDb250cm9sbGVyDQorLSBaWERIIEUzMTBTIDI1IEdpZ2FiaXQgRXRo
+ZXJuZXQgQ29udHJvbGxlcg0KKy0gWlhESCBFMzEyU0QgMjUgR2lnYWJpdCBFdGhlcm5ldCBDb250
+cm9sbGVyDQorLSBaWERIIEUzMTZMIDIwMCBHaWdhYml0IEV0aGVybmV0IENvbnRyb2xsZXINCist
+IFpYREggRTMxOCA0MDAgR2lnYWJpdCBFdGhlcm5ldCBDb250cm9sbGVyDQogDQogDQogRmVhdHVy
+ZXMNCmRpZmYgLS1naXQgYS9kb2MvZ3VpZGVzL3JlbF9ub3Rlcy9yZWxlYXNlXzI3XzAzLnJzdCBi
+L2RvYy9ndWlkZXMvcmVsX25vdGVzL3JlbGVhc2VfMjdfMDMucnN0DQppbmRleCAxMTRhNzFmMWVj
+Li4zMDgzZWE3OTRjIDEwMDY0NA0KLS0tIGEvZG9jL2d1aWRlcy9yZWxfbm90ZXMvcmVsZWFzZV8y
+N18wMy5yc3QNCisrKyBiL2RvYy9ndWlkZXMvcmVsX25vdGVzL3JlbGVhc2VfMjdfMDMucnN0DQpA
+QCAtOTAsNiArOTAsMTEgQEAgTmV3IEZlYXR1cmVzDQogICBBZGRlZCBhIGxpYnJhcnkgZm9yIGRl
+Y29kaW5nIG1vZHVsZSBFRVBST00gZGF0YSB3aXRoDQogICBgYHJ0ZV90cmFuc2NlaXZlcl9kZWNv
+ZGUoKWBgLiBUaGUgU0ZGIGRlY29kZXJzIG1vdmVkIGZyb20gZXRoZGV2Lg0KIA0KKyogKipVcGRh
+dGVkIFpURSB6eGRoIGV0aGVybmV0IGRyaXZlci4qKg0KKw0KKyAgKiBBZGRlZCBQQ0kgZGV2aWNl
+IElEcyBmb3IgdGhlIEUzMTBTLCBFMzEyU0QsIEUzMTZMIGFuZCBFMzE4DQorICAgIEV0aGVybmV0
+IGNvbnRyb2xsZXJzLCBjb3ZlcmluZyBQRiBhbmQgVkYgZnVuY3Rpb25zLg0KKw0KIA0KIFJlbW92
+ZWQgSXRlbXMNCiAtLS0tLS0tLS0tLS0tDQpkaWZmIC0tZ2l0IGEvZHJpdmVycy9uZXQvenhkaC96
+eGRoX2V0aGRldi5jIGIvZHJpdmVycy9uZXQvenhkaC96eGRoX2V0aGRldi5jDQppbmRleCBmM2Vm
+YzkyN2IyLi44NzA0MDU0ZjFlIDEwMDY0NA0KLS0tIGEvZHJpdmVycy9uZXQvenhkaC96eGRoX2V0
+aGRldi5jDQorKysgYi9kcml2ZXJzL25ldC96eGRoL3p4ZGhfZXRoZGV2LmMNCkBAIC0yMTc0LDcg
+KzIxNzQsMTEgQEAgaXNfcGYodWludDE2X3QgZGV2aWNlX2lkKQ0KIAkJCWRldmljZV9pZCA9PSBa
+WERIX0k1MTBfT1ZTX1BGX0RFVklDRUlEIHx8DQogCQkJZGV2aWNlX2lkID09IFpYREhfSTUxMF9C
+T05EX1BGX0RFVklDRUlEIHx8DQogCQkJZGV2aWNlX2lkID09IFpYREhfSTUxMV9PVlNfUEZfREVW
+SUNFSUQgfHwNCi0JCQlkZXZpY2VfaWQgPT0gWlhESF9JNTExX0JPTkRfUEZfREVWSUNFSUQpOw0K
+KwkJCWRldmljZV9pZCA9PSBaWERIX0k1MTFfQk9ORF9QRl9ERVZJQ0VJRCB8fA0KKwkJCWRldmlj
+ZV9pZCA9PSBaWERIX0UzMTBTX1BGX0RFVklDRUlEIHx8DQorCQkJZGV2aWNlX2lkID09IFpYREhf
+RTMxMlNEX1BGX0RFVklDRUlEIHx8DQorCQkJZGV2aWNlX2lkID09IFpYREhfRTMxNkxfUEZfREVW
+SUNFSUQgfHwNCisJCQlkZXZpY2VfaWQgPT0gWlhESF9FMzE4X1BGX0RFVklDRUlEKTsNCiB9DQog
+DQogc3RhdGljIHVpbnQ4X3QNCkBAIC0yMzM4LDYgKzIzNDIsMTQgQEAgc3RhdGljIGNvbnN0IHN0
+cnVjdCBydGVfcGNpX2lkIHBjaV9pZF96eGRoX21hcFtdID0gew0KIAl7UlRFX1BDSV9ERVZJQ0Uo
+WlhESF9QQ0lfVkVORE9SX0lELCBaWERIX0k1MTBfQk9ORF9QRl9ERVZJQ0VJRCl9LA0KIAl7UlRF
+X1BDSV9ERVZJQ0UoWlhESF9QQ0lfVkVORE9SX0lELCBaWERIX0k1MTFfT1ZTX1BGX0RFVklDRUlE
+KX0sDQogCXtSVEVfUENJX0RFVklDRShaWERIX1BDSV9WRU5ET1JfSUQsIFpYREhfSTUxMV9CT05E
+X1BGX0RFVklDRUlEKX0sDQorCXtSVEVfUENJX0RFVklDRShaWERIX1BDSV9WRU5ET1JfSUQsIFpY
+REhfRTMxMFNfUEZfREVWSUNFSUQpfSwNCisJe1JURV9QQ0lfREVWSUNFKFpYREhfUENJX1ZFTkRP
+Ul9JRCwgWlhESF9FMzEwU19WRl9ERVZJQ0VJRCl9LA0KKwl7UlRFX1BDSV9ERVZJQ0UoWlhESF9Q
+Q0lfVkVORE9SX0lELCBaWERIX0UzMTJTRF9QRl9ERVZJQ0VJRCl9LA0KKwl7UlRFX1BDSV9ERVZJ
+Q0UoWlhESF9QQ0lfVkVORE9SX0lELCBaWERIX0UzMTJTRF9WRl9ERVZJQ0VJRCl9LA0KKwl7UlRF
+X1BDSV9ERVZJQ0UoWlhESF9QQ0lfVkVORE9SX0lELCBaWERIX0UzMTZMX1BGX0RFVklDRUlEKX0s
+DQorCXtSVEVfUENJX0RFVklDRShaWERIX1BDSV9WRU5ET1JfSUQsIFpYREhfRTMxNkxfVkZfREVW
+SUNFSUQpfSwNCisJe1JURV9QQ0lfREVWSUNFKFpYREhfUENJX1ZFTkRPUl9JRCwgWlhESF9FMzE4
+X1BGX0RFVklDRUlEKX0sDQorCXtSVEVfUENJX0RFVklDRShaWERIX1BDSV9WRU5ET1JfSUQsIFpY
+REhfRTMxOF9WRl9ERVZJQ0VJRCl9LA0KIAl7LnZlbmRvcl9pZCA9IDAsIC8qIHNlbnRpbmVsICov
+IH0sDQogfTsNCiBzdGF0aWMgc3RydWN0IHJ0ZV9wY2lfZHJpdmVyIHp4ZGhfcG1kID0gew0KZGlm
+ZiAtLWdpdCBhL2RyaXZlcnMvbmV0L3p4ZGgvenhkaF9ldGhkZXYuaCBiL2RyaXZlcnMvbmV0L3p4
+ZGgvenhkaF9ldGhkZXYuaA0KaW5kZXggNDFmYTg5ZDIwYy4uM2IwMmQyZjEwNCAxMDA2NDQNCi0t
+LSBhL2RyaXZlcnMvbmV0L3p4ZGgvenhkaF9ldGhkZXYuaA0KKysrIGIvZHJpdmVycy9uZXQvenhk
+aC96eGRoX2V0aGRldi5oDQpAQCAtMTgsMTIgKzE4LDIwIEBADQogDQogI2RlZmluZSBaWERIX0Uz
+MTBfUEZfREVWSUNFSUQgICAgIDB4ODA2MQ0KICNkZWZpbmUgWlhESF9FMzEwX1ZGX0RFVklDRUlE
+ICAgICAweDgwNjINCisjZGVmaW5lIFpYREhfRTMxMFNfUEZfREVWSUNFSUQgICAgMHg4MGI2DQor
+I2RlZmluZSBaWERIX0UzMTBTX1ZGX0RFVklDRUlEICAgIDB4ODBiNw0KICNkZWZpbmUgWlhESF9F
+MzEyX1BGX0RFVklDRUlEICAgICAweDgwYTANCiAjZGVmaW5lIFpYREhfRTMxMl9WRl9ERVZJQ0VJ
+RCAgICAgMHg4MGExDQogI2RlZmluZSBaWERIX0UzMTJTX1BGX0RFVklDRUlEICAgIDB4ODA3ZA0K
+ICNkZWZpbmUgWlhESF9FMzEyU19WRl9ERVZJQ0VJRCAgICAweDgwODgNCisjZGVmaW5lIFpYREhf
+RTMxMlNEX1BGX0RFVklDRUlEICAgIDB4ODBhMg0KKyNkZWZpbmUgWlhESF9FMzEyU0RfVkZfREVW
+SUNFSUQgICAgMHg4MGEzDQogI2RlZmluZSBaWERIX0UzMTZfUEZfREVWSUNFSUQgICAgIDB4ODA3
+ZQ0KICNkZWZpbmUgWlhESF9FMzE2X1ZGX0RFVklDRUlEICAgICAweDgwN2YNCisjZGVmaW5lIFpY
+REhfRTMxNkxfUEZfREVWSUNFSUQgICAgMHg4MGJkDQorI2RlZmluZSBaWERIX0UzMTZMX1ZGX0RF
+VklDRUlEICAgIDB4ODBiZQ0KKyNkZWZpbmUgWlhESF9FMzE4X1BGX0RFVklDRUlEICAgICAweDgw
+YWINCisjZGVmaW5lIFpYREhfRTMxOF9WRl9ERVZJQ0VJRCAgICAgMHg4MGFjDQogDQogI2RlZmlu
+ZSBaWERIX0UzMTBfUkRNQV9QRl9ERVZJQ0VJRCAgICAgMHg4MDg0DQogI2RlZmluZSBaWERIX0Uz
+MTBfUkRNQV9WRl9ERVZJQ0VJRCAgICAgMHg4MDg1DQotLSANCjIuNDMuNQ==
+
+
+--=====_003_next=====
+Content-Type: text/html ;
+	charset="UTF-8"
+Content-Transfer-Encoding: base64
+
+QWRkJm5ic3A7UENJJm5ic3A7ZGV2aWNlJm5ic3A7SURzJm5ic3A7Zm9yJm5ic3A7dGhlJm5ic3A7
+RTMxMFMsJm5ic3A7RTMxMlNELCZuYnNwO0UzMTZMJm5ic3A7YW5kJm5ic3A7RTMxODxiciAvPmV0
+aGVybmV0Jm5ic3A7Y29udHJvbGxlcnMsJm5ic3A7Y292ZXJpbmcmbmJzcDtQRiZuYnNwO2FuZCZu
+YnNwO1ZGLjxiciAvPg08YnIgLz5TaWduZWQtb2ZmLWJ5OiZuYnNwO0h1YSZuYnNwO1lhbmcmbmJz
+cDsmbHQ7eWFuZy5odWExN0B6dGUuY29tLmNuJmd0Ow08YnIgLz4tLS08YnIgLz4mbmJzcDtkb2Mv
+Z3VpZGVzL25pY3MvenhkaC5yc3QmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsm
+bmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDt8Jm5i
+c3A7Jm5ic3A7NCZuYnNwOysrKys8YnIgLz4mbmJzcDtkb2MvZ3VpZGVzL3JlbF9ub3Rlcy9yZWxl
+YXNlXzI3XzAzLnJzdCZuYnNwO3wmbmJzcDsmbmJzcDs1Jm5ic3A7KysrKys8YnIgLz4mbmJzcDtk
+cml2ZXJzL25ldC96eGRoL3p4ZGhfZXRoZGV2LmMmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJz
+cDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDt8Jm5ic3A7MTQmbmJzcDsrKysrKysrKysrKysrLTxi
+ciAvPiZuYnNwO2RyaXZlcnMvbmV0L3p4ZGgvenhkaF9ldGhkZXYuaCZuYnNwOyZuYnNwOyZuYnNw
+OyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwO3wmbmJzcDsmbmJzcDs4Jm5ic3A7
+KysrKysrKys8YnIgLz4mbmJzcDs0Jm5ic3A7ZmlsZXMmbmJzcDtjaGFuZ2VkLCZuYnNwOzMwJm5i
+c3A7aW5zZXJ0aW9ucygrKSwmbmJzcDsxJm5ic3A7ZGVsZXRpb24oLSk8YnIgLz4NPGJyIC8+ZGlm
+ZiZuYnNwOy0tZ2l0Jm5ic3A7YS9kb2MvZ3VpZGVzL25pY3MvenhkaC5yc3QmbmJzcDtiL2RvYy9n
+dWlkZXMvbmljcy96eGRoLnJzdDxiciAvPmluZGV4Jm5ic3A7YWNhYjljMTEyMi4uMmI4Y2Q5MzQ3
+ZiZuYnNwOzEwMDY0NDxiciAvPi0tLSZuYnNwO2EvZG9jL2d1aWRlcy9uaWNzL3p4ZGgucnN0PGJy
+IC8+KysrJm5ic3A7Yi9kb2MvZ3VpZGVzL25pY3MvenhkaC5yc3Q8YnIgLz5AQCZuYnNwOy0xOSw2
+Jm5ic3A7KzE5LDEwJm5ic3A7QEAmbmJzcDtTdXBwb3J0ZWQmbmJzcDtOSUNzPGJyIC8+Jm5ic3A7
+LSZuYnNwO1pYREgmbmJzcDtFMzEyJm5ic3A7MTAwJm5ic3A7R2lnYWJpdCZuYnNwO0V0aGVybmV0
+Jm5ic3A7Q29udHJvbGxlcjxiciAvPiZuYnNwOy0mbmJzcDtaWERIJm5ic3A7RTMxMlMmbmJzcDsx
+MDAmbmJzcDtHaWdhYml0Jm5ic3A7RXRoZXJuZXQmbmJzcDtDb250cm9sbGVyPGJyIC8+Jm5ic3A7
+LSZuYnNwO1pYREgmbmJzcDtFMzE2Jm5ic3A7MjAwJm5ic3A7R2lnYWJpdCZuYnNwO0V0aGVybmV0
+Jm5ic3A7Q29udHJvbGxlcjxiciAvPistJm5ic3A7WlhESCZuYnNwO0UzMTBTJm5ic3A7MjUmbmJz
+cDtHaWdhYml0Jm5ic3A7RXRoZXJuZXQmbmJzcDtDb250cm9sbGVyPGJyIC8+Ky0mbmJzcDtaWERI
+Jm5ic3A7RTMxMlNEJm5ic3A7MjUmbmJzcDtHaWdhYml0Jm5ic3A7RXRoZXJuZXQmbmJzcDtDb250
+cm9sbGVyPGJyIC8+Ky0mbmJzcDtaWERIJm5ic3A7RTMxNkwmbmJzcDsyMDAmbmJzcDtHaWdhYml0
+Jm5ic3A7RXRoZXJuZXQmbmJzcDtDb250cm9sbGVyPGJyIC8+Ky0mbmJzcDtaWERIJm5ic3A7RTMx
+OCZuYnNwOzQwMCZuYnNwO0dpZ2FiaXQmbmJzcDtFdGhlcm5ldCZuYnNwO0NvbnRyb2xsZXI8YnIg
+Lz4mbmJzcDsNPGJyIC8+Jm5ic3A7DTxiciAvPiZuYnNwO0ZlYXR1cmVzPGJyIC8+ZGlmZiZuYnNw
+Oy0tZ2l0Jm5ic3A7YS9kb2MvZ3VpZGVzL3JlbF9ub3Rlcy9yZWxlYXNlXzI3XzAzLnJzdCZuYnNw
+O2IvZG9jL2d1aWRlcy9yZWxfbm90ZXMvcmVsZWFzZV8yN18wMy5yc3Q8YnIgLz5pbmRleCZuYnNw
+OzExNGE3MWYxZWMuLjMwODNlYTc5NGMmbmJzcDsxMDA2NDQ8YnIgLz4tLS0mbmJzcDthL2RvYy9n
+dWlkZXMvcmVsX25vdGVzL3JlbGVhc2VfMjdfMDMucnN0PGJyIC8+KysrJm5ic3A7Yi9kb2MvZ3Vp
+ZGVzL3JlbF9ub3Rlcy9yZWxlYXNlXzI3XzAzLnJzdDxiciAvPkBAJm5ic3A7LTkwLDYmbmJzcDsr
+OTAsMTEmbmJzcDtAQCZuYnNwO05ldyZuYnNwO0ZlYXR1cmVzPGJyIC8+Jm5ic3A7Jm5ic3A7Jm5i
+c3A7QWRkZWQmbmJzcDthJm5ic3A7bGlicmFyeSZuYnNwO2ZvciZuYnNwO2RlY29kaW5nJm5ic3A7
+bW9kdWxlJm5ic3A7RUVQUk9NJm5ic3A7ZGF0YSZuYnNwO3dpdGg8YnIgLz4mbmJzcDsmbmJzcDsm
+bmJzcDtgYHJ0ZV90cmFuc2NlaXZlcl9kZWNvZGUoKWBgLiZuYnNwO1RoZSZuYnNwO1NGRiZuYnNw
+O2RlY29kZXJzJm5ic3A7bW92ZWQmbmJzcDtmcm9tJm5ic3A7ZXRoZGV2LjxiciAvPiZuYnNwOw08
+YnIgLz4rKiZuYnNwOyoqVXBkYXRlZCZuYnNwO1pURSZuYnNwO3p4ZGgmbmJzcDtldGhlcm5ldCZu
+YnNwO2RyaXZlci4qKjxiciAvPis8YnIgLz4rJm5ic3A7Jm5ic3A7KiZuYnNwO0FkZGVkJm5ic3A7
+UENJJm5ic3A7ZGV2aWNlJm5ic3A7SURzJm5ic3A7Zm9yJm5ic3A7dGhlJm5ic3A7RTMxMFMsJm5i
+c3A7RTMxMlNELCZuYnNwO0UzMTZMJm5ic3A7YW5kJm5ic3A7RTMxODxiciAvPismbmJzcDsmbmJz
+cDsmbmJzcDsmbmJzcDtFdGhlcm5ldCZuYnNwO2NvbnRyb2xsZXJzLCZuYnNwO2NvdmVyaW5nJm5i
+c3A7UEYmbmJzcDthbmQmbmJzcDtWRiZuYnNwO2Z1bmN0aW9ucy48YnIgLz4rPGJyIC8+Jm5ic3A7
+DTxiciAvPiZuYnNwO1JlbW92ZWQmbmJzcDtJdGVtczxiciAvPiZuYnNwOy0tLS0tLS0tLS0tLS08
+YnIgLz5kaWZmJm5ic3A7LS1naXQmbmJzcDthL2RyaXZlcnMvbmV0L3p4ZGgvenhkaF9ldGhkZXYu
+YyZuYnNwO2IvZHJpdmVycy9uZXQvenhkaC96eGRoX2V0aGRldi5jPGJyIC8+aW5kZXgmbmJzcDtm
+M2VmYzkyN2IyLi44NzA0MDU0ZjFlJm5ic3A7MTAwNjQ0PGJyIC8+LS0tJm5ic3A7YS9kcml2ZXJz
+L25ldC96eGRoL3p4ZGhfZXRoZGV2LmM8YnIgLz4rKysmbmJzcDtiL2RyaXZlcnMvbmV0L3p4ZGgv
+enhkaF9ldGhkZXYuYzxiciAvPkBAJm5ic3A7LTIxNzQsNyZuYnNwOysyMTc0LDExJm5ic3A7QEAm
+bmJzcDtpc19wZih1aW50MTZfdCZuYnNwO2RldmljZV9pZCk8YnIgLz4mbmJzcDsmbmJzcDsmbmJz
+cDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsm
+bmJzcDtkZXZpY2VfaWQmbmJzcDs9PSZuYnNwO1pYREhfSTUxMF9PVlNfUEZfREVWSUNFSUQmbmJz
+cDt8fDxiciAvPiZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNw
+OyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwO2RldmljZV9pZCZuYnNwOz09Jm5ic3A7WlhE
+SF9JNTEwX0JPTkRfUEZfREVWSUNFSUQmbmJzcDt8fDxiciAvPiZuYnNwOyZuYnNwOyZuYnNwOyZu
+YnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNw
+O2RldmljZV9pZCZuYnNwOz09Jm5ic3A7WlhESF9JNTExX09WU19QRl9ERVZJQ0VJRCZuYnNwO3x8
+PGJyIC8+LSZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZu
+YnNwOyZuYnNwOyZuYnNwOyZuYnNwO2RldmljZV9pZCZuYnNwOz09Jm5ic3A7WlhESF9JNTExX0JP
+TkRfUEZfREVWSUNFSUQpOzxiciAvPismbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJz
+cDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDtkZXZpY2VfaWQmbmJzcDs9PSZu
+YnNwO1pYREhfSTUxMV9CT05EX1BGX0RFVklDRUlEJm5ic3A7fHw8YnIgLz4rJm5ic3A7Jm5ic3A7
+Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5i
+c3A7ZGV2aWNlX2lkJm5ic3A7PT0mbmJzcDtaWERIX0UzMTBTX1BGX0RFVklDRUlEJm5ic3A7fHw8
+YnIgLz4rJm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5i
+c3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7ZGV2aWNlX2lkJm5ic3A7PT0mbmJzcDtaWERIX0UzMTJTRF9Q
+Rl9ERVZJQ0VJRCZuYnNwO3x8PGJyIC8+KyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZu
+YnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwO2RldmljZV9pZCZuYnNwOz09
+Jm5ic3A7WlhESF9FMzE2TF9QRl9ERVZJQ0VJRCZuYnNwO3x8PGJyIC8+KyZuYnNwOyZuYnNwOyZu
+YnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNw
+O2RldmljZV9pZCZuYnNwOz09Jm5ic3A7WlhESF9FMzE4X1BGX0RFVklDRUlEKTs8YnIgLz4mbmJz
+cDt9PGJyIC8+Jm5ic3A7DTxiciAvPiZuYnNwO3N0YXRpYyZuYnNwO3VpbnQ4X3Q8YnIgLz5AQCZu
+YnNwOy0yMzM4LDYmbmJzcDsrMjM0MiwxNCZuYnNwO0BAJm5ic3A7c3RhdGljJm5ic3A7Y29uc3Qm
+bmJzcDtzdHJ1Y3QmbmJzcDtydGVfcGNpX2lkJm5ic3A7cGNpX2lkX3p4ZGhfbWFwW10mbmJzcDs9
+Jm5ic3A7ezxiciAvPiZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwO3tSVEVfUENJX0RFVklD
+RShaWERIX1BDSV9WRU5ET1JfSUQsJm5ic3A7WlhESF9JNTEwX0JPTkRfUEZfREVWSUNFSUQpfSw8
+YnIgLz4mbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDt7UlRFX1BDSV9ERVZJQ0UoWlhESF9Q
+Q0lfVkVORE9SX0lELCZuYnNwO1pYREhfSTUxMV9PVlNfUEZfREVWSUNFSUQpfSw8YnIgLz4mbmJz
+cDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDt7UlRFX1BDSV9ERVZJQ0UoWlhESF9QQ0lfVkVORE9S
+X0lELCZuYnNwO1pYREhfSTUxMV9CT05EX1BGX0RFVklDRUlEKX0sPGJyIC8+KyZuYnNwOyZuYnNw
+OyZuYnNwOyZuYnNwO3tSVEVfUENJX0RFVklDRShaWERIX1BDSV9WRU5ET1JfSUQsJm5ic3A7WlhE
+SF9FMzEwU19QRl9ERVZJQ0VJRCl9LDxiciAvPismbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDt7UlRF
+X1BDSV9ERVZJQ0UoWlhESF9QQ0lfVkVORE9SX0lELCZuYnNwO1pYREhfRTMxMFNfVkZfREVWSUNF
+SUQpfSw8YnIgLz4rJm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7e1JURV9QQ0lfREVWSUNFKFpYREhf
+UENJX1ZFTkRPUl9JRCwmbmJzcDtaWERIX0UzMTJTRF9QRl9ERVZJQ0VJRCl9LDxiciAvPismbmJz
+cDsmbmJzcDsmbmJzcDsmbmJzcDt7UlRFX1BDSV9ERVZJQ0UoWlhESF9QQ0lfVkVORE9SX0lELCZu
+YnNwO1pYREhfRTMxMlNEX1ZGX0RFVklDRUlEKX0sPGJyIC8+KyZuYnNwOyZuYnNwOyZuYnNwOyZu
+YnNwO3tSVEVfUENJX0RFVklDRShaWERIX1BDSV9WRU5ET1JfSUQsJm5ic3A7WlhESF9FMzE2TF9Q
+Rl9ERVZJQ0VJRCl9LDxiciAvPismbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDt7UlRFX1BDSV9ERVZJ
+Q0UoWlhESF9QQ0lfVkVORE9SX0lELCZuYnNwO1pYREhfRTMxNkxfVkZfREVWSUNFSUQpfSw8YnIg
+Lz4rJm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7e1JURV9QQ0lfREVWSUNFKFpYREhfUENJX1ZFTkRP
+Ul9JRCwmbmJzcDtaWERIX0UzMThfUEZfREVWSUNFSUQpfSw8YnIgLz4rJm5ic3A7Jm5ic3A7Jm5i
+c3A7Jm5ic3A7e1JURV9QQ0lfREVWSUNFKFpYREhfUENJX1ZFTkRPUl9JRCwmbmJzcDtaWERIX0Uz
+MThfVkZfREVWSUNFSUQpfSw8YnIgLz4mbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDt7LnZl
+bmRvcl9pZCZuYnNwOz0mbmJzcDswLCZuYnNwOy8qJm5ic3A7c2VudGluZWwmbmJzcDsqLyZuYnNw
+O30sPGJyIC8+Jm5ic3A7fTs8YnIgLz4mbmJzcDtzdGF0aWMmbmJzcDtzdHJ1Y3QmbmJzcDtydGVf
+cGNpX2RyaXZlciZuYnNwO3p4ZGhfcG1kJm5ic3A7PSZuYnNwO3s8YnIgLz5kaWZmJm5ic3A7LS1n
+aXQmbmJzcDthL2RyaXZlcnMvbmV0L3p4ZGgvenhkaF9ldGhkZXYuaCZuYnNwO2IvZHJpdmVycy9u
+ZXQvenhkaC96eGRoX2V0aGRldi5oPGJyIC8+aW5kZXgmbmJzcDs0MWZhODlkMjBjLi4zYjAyZDJm
+MTA0Jm5ic3A7MTAwNjQ0PGJyIC8+LS0tJm5ic3A7YS9kcml2ZXJzL25ldC96eGRoL3p4ZGhfZXRo
+ZGV2Lmg8YnIgLz4rKysmbmJzcDtiL2RyaXZlcnMvbmV0L3p4ZGgvenhkaF9ldGhkZXYuaDxiciAv
+PkBAJm5ic3A7LTE4LDEyJm5ic3A7KzE4LDIwJm5ic3A7QEA8YnIgLz4mbmJzcDsNPGJyIC8+Jm5i
+c3A7I2RlZmluZSZuYnNwO1pYREhfRTMxMF9QRl9ERVZJQ0VJRCZuYnNwOyZuYnNwOyZuYnNwOyZu
+YnNwOyZuYnNwOzB4ODA2MTxiciAvPiZuYnNwOyNkZWZpbmUmbmJzcDtaWERIX0UzMTBfVkZfREVW
+SUNFSUQmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsweDgwNjI8YnIgLz4rI2RlZmluZSZu
+YnNwO1pYREhfRTMxMFNfUEZfREVWSUNFSUQmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsweDgwYjY8
+YnIgLz4rI2RlZmluZSZuYnNwO1pYREhfRTMxMFNfVkZfREVWSUNFSUQmbmJzcDsmbmJzcDsmbmJz
+cDsmbmJzcDsweDgwYjc8YnIgLz4mbmJzcDsjZGVmaW5lJm5ic3A7WlhESF9FMzEyX1BGX0RFVklD
+RUlEJm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7MHg4MGEwPGJyIC8+Jm5ic3A7I2RlZmlu
+ZSZuYnNwO1pYREhfRTMxMl9WRl9ERVZJQ0VJRCZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNw
+OzB4ODBhMTxiciAvPiZuYnNwOyNkZWZpbmUmbmJzcDtaWERIX0UzMTJTX1BGX0RFVklDRUlEJm5i
+c3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7MHg4MDdkPGJyIC8+Jm5ic3A7I2RlZmluZSZuYnNwO1pYREhf
+RTMxMlNfVkZfREVWSUNFSUQmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsweDgwODg8YnIgLz4rI2Rl
+ZmluZSZuYnNwO1pYREhfRTMxMlNEX1BGX0RFVklDRUlEJm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7
+MHg4MGEyPGJyIC8+KyNkZWZpbmUmbmJzcDtaWERIX0UzMTJTRF9WRl9ERVZJQ0VJRCZuYnNwOyZu
+YnNwOyZuYnNwOyZuYnNwOzB4ODBhMzxiciAvPiZuYnNwOyNkZWZpbmUmbmJzcDtaWERIX0UzMTZf
+UEZfREVWSUNFSUQmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsweDgwN2U8YnIgLz4mbmJz
+cDsjZGVmaW5lJm5ic3A7WlhESF9FMzE2X1ZGX0RFVklDRUlEJm5ic3A7Jm5ic3A7Jm5ic3A7Jm5i
+c3A7Jm5ic3A7MHg4MDdmPGJyIC8+KyNkZWZpbmUmbmJzcDtaWERIX0UzMTZMX1BGX0RFVklDRUlE
+Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7MHg4MGJkPGJyIC8+KyNkZWZpbmUmbmJzcDtaWERIX0Uz
+MTZMX1ZGX0RFVklDRUlEJm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7MHg4MGJlPGJyIC8+KyNkZWZp
+bmUmbmJzcDtaWERIX0UzMThfUEZfREVWSUNFSUQmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJz
+cDsweDgwYWI8YnIgLz4rI2RlZmluZSZuYnNwO1pYREhfRTMxOF9WRl9ERVZJQ0VJRCZuYnNwOyZu
+YnNwOyZuYnNwOyZuYnNwOyZuYnNwOzB4ODBhYzxiciAvPiZuYnNwOw08YnIgLz4mbmJzcDsjZGVm
+aW5lJm5ic3A7WlhESF9FMzEwX1JETUFfUEZfREVWSUNFSUQmbmJzcDsmbmJzcDsmbmJzcDsmbmJz
+cDsmbmJzcDsweDgwODQ8YnIgLz4mbmJzcDsjZGVmaW5lJm5ic3A7WlhESF9FMzEwX1JETUFfVkZf
+REVWSUNFSUQmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsweDgwODU8YnIgLz4tLSZuYnNw
+Ow08YnIgLz4yLjQzLjU8YnIgLz4=
+
+
+--=====_003_next=====--
+
+--=====_002_next=====--
+
+--=====_001_next=====--
+
