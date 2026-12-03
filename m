@@ -2,76 +2,76 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97A02606A32C
-	for <dpdk-dev@archiver.kernel.org>; Thu,  3 Dec 2026 20:25:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1378606A322
+	for <dpdk-dev@archiver.kernel.org>; Thu,  3 Dec 2026 20:26:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TZrrjymo
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=BLfvDbrt
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id CE037402E5;
-	Thu,  3 Dec 2026 21:25:53 +0100 (CET)
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com
- [209.85.215.171])
- by mails.dpdk.org (Postfix) with ESMTPS id 5370040292
- for <dev@dpdk.org>; Thu,  3 Dec 2026 21:25:53 +0100 (CET)
-Received: by mail-pg1-f171.google.com with SMTP id
- 41be03b00d2f7-ce103a1cf0eso170339a12.0
- for <dev@dpdk.org>; Thu, 03 Dec 2026 12:25:53 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id AA06B40687;
+	Thu,  3 Dec 2026 21:26:04 +0100 (CET)
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com
+ [209.85.215.179])
+ by mails.dpdk.org (Postfix) with ESMTPS id 6EF6340292
+ for <dev@dpdk.org>; Thu,  3 Dec 2026 21:26:03 +0100 (CET)
+Received: by mail-pg1-f179.google.com with SMTP id
+ 41be03b00d2f7-cdb684859cbso158065a12.1
+ for <dev@dpdk.org>; Thu, 03 Dec 2026 12:26:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796329551;
- x=1796934351; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796329562;
+ x=1796934362; darn=dpdk.org; 
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=5ZznnpcGPQMaReoSALp/mEK8FQHZWeuJYritpxmrc7Y=;
- b=TZrrjymokKSPRaKoIAjjJ8YYkfR+Jr7wwKtRFm4VLPEHBu+qKzegIzMIOJTTmfc+TG
- DqK8d1jnJ/UuqJx+mSS0ej40Q0XTivfviy4/jartUiB0F7PbaPKh/aEOxOmtooqoQn81
- yIN3z87Jl1fEACdH/8jDB4S+w2kYRpZW6zxMXad7tE5tB0uaaduNAmsyc9GCaWMXpT/n
- XBTeWozb2/IybpBhuFamXtYlY6VLQXsJ3k5XnMttI9CQ9q8blCCMuAtY/vBuPrrm3iaa
- iwwbBMLGq1kAnQtorUnJ6AzyLvPQXh2ViooGDB4mUMPRHYMfrRogArgI8Jy7S1chfJmJ
- 19ng==
+ bh=ovKI4T5Y75nDZ6tGUOzZAmgqqVKQvJeQJUlOqOILyxU=;
+ b=BLfvDbrtqyFMgTlFE1JsFljTUTi5Kzul3oCY6Yvl+BXcM5FaxieolDtt6F5MeV9Rhb
+ lucRMsubtJdJ/pSaeqpdQfYE4/qC6RRUWQsAbHc64eiYw43OAxDBynYGAJw8rLeFId6u
+ z2mmwMrl+6Ulz0N9Ply2PzCzA5sUzkC7XTRuUiBAP/3saWViHaJRdxo8iDLjUlVuEvnm
+ jDUwDCPRbwUPW31zCyjnPhNsD4lWC/raAz91+M7bJj0yEH1xdRcNX50SeN/uIK/aRiT8
+ jX75XUVNcagbi2KpB32YPryDY/IstCs89jgjDnXgNhDQoHOdS6SLPR/RoplqSykahkXQ
+ R/Fg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796329551; x=1796934351;
+ d=1e100.net; s=20260707; t=1796329562; x=1796934362;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=5ZznnpcGPQMaReoSALp/mEK8FQHZWeuJYritpxmrc7Y=;
- b=Q4aHSRbYewYEQ1SsElfJsmL1W243kdk2qc5cGUY0P3yatu+FaK8L2w/nZG8QX5kklE
- NbLThW0VkDdf8rDgvFGRmhD5wZC+j5sk7JUZkyv3aIv5wa+HWmBHV9sMj+Jtbtg7pe7R
- bzIm9u+FC9FJd4ifO1ZFLS8HoRgtX+qPSvO0PdjEefmbqnx1bLorhvfD781aKlQvp40N
- CVoPZ8r5kYx8ZKTgDa//drxMGBT+HujhmbdSk3Ke6No5jrDlfwggQUE473Zd0/t+eEHh
- HvpCKQxpPTcMMWz+GzsYO8Vg671oYkIjI6qSFsUMSWLlvgOq41Kd72UpTr6m98Frb2PA
- pVbQ==
-X-Gm-Message-State: APuU4Z+VaFLH4C3MXnJs/WswgT6Wejc0k+e7+2oYZmHhYrIM1z6TZ7uZ
- gHp1LgArNAwA1kVg2hwlZskuL/DhHd+FBZLEv4bmX5n7tUPc1TN5Yu2YOXCUOv/iox5NFVgBhCi
- D+38LxRY=
-X-Gm-Gg: AZFdTZcRn9t6ZQ74rBW3tcBBchAdI+XdclWXdfwV1V7CML48cDWNdvhGv+7dl0qqo4P
- al1FeO5U3diazlD9hsuPmwLDhXQJ5vVeoZ1FeOxAz0Xp0I3GaTac1OnhvQNxoGSc1G7AgvQ4+5X
- nErvJr+h76hCgGUvYr2jOeE6VJgnaEVzKqndAG/f7OSiabGswrxVzGOh/I3JZCu2NfdD2cUcMkV
- T7dQflnu1+/hgrAkNfza0g5daohDClgxAEirtYaWuLB7th4qR4Q1xMLLw/vhxbBr0tNRJ+OVzik
- Hkidp4xdHE2BglqCkzJy7byj7vOamnhHULhd+Owkwe+s0t25G3Zg+PTH2M9lxsCPJ41rHpTVPCp
- ThhCefNNmchx1DhWYjhMB+oHSy8kXEsLfZ1T/KLHAJF2iKJuFaE24nIQ9oFO1ew3U6mn/932dIA
- Hpx9pvlQF1Uq8lSYQ36EKL1Ir5eSIfhbgVi7UxCuusazE1gpCyJ1zxY/cXRXYQt6G87rlg7ef/+
- Q+8YdGQWKyETgPc3CdxDTyqEh9yEfci7+650NwLWXwVaC8il+alyCewWDD54iBIthmrN8OrHxrU
- qomr98/nesx4/vr+ql3+gMqyEU3zwRPZP9lsIYBZvHJNi8+l5zb97VHCqNOUX3l1++YJNA==
-X-Received: by 2002:a05:6a21:3b8e:b0:3de:4c08:174 with SMTP id
- adf61e73a8af0-4014d457f6emr51019512637.33.1796329551432; 
- Thu, 03 Dec 2026 12:25:51 -0800 (PST)
+ bh=ovKI4T5Y75nDZ6tGUOzZAmgqqVKQvJeQJUlOqOILyxU=;
+ b=OVcvjQAEnZDuMiAAJM0+3DnT39UC8s95ZrxW3QBNG2KPQuXiYmuqf9WylQIGmO8FbB
+ lls+qLRU6/LuOR08Aj9mSQ3O3w62ls+vU0mhs4WpGH9+yLZQIjNy26rmoeChnmZ9KOMh
+ SnxmKAQh6apfRYqg+dJ0j4nq78nFct3XkLSD1ubp4BQefCUS/6mwox47NP+zXL6IxhbQ
+ VTyXILwnlcYXQcYMa8ebS174k9j9d2/Jlc2SMhSS39Liy4wp3JyaFYLLqfMRzsxP114+
+ 8Y0SAl944BRIhWvQl/N8P/qmHkQjDBuJR+s56Alu0ryRGV0aemLDPpivnjTl4RfHO8Wc
+ wtSQ==
+X-Gm-Message-State: APuU4Z+pvsnD7o8K/CX3KRgywaUABKioDrg/VKSO1dDtGFHYnug/CgNK
+ I4l5oGWbYypLYbDdDEExkRt5qqaGqnJT3S8q3YL0r0SqMjGfbtgp+zQuqjEOIemZv0qa+GbaD1j
+ EQm9I2sY=
+X-Gm-Gg: AZFdTZc77OwWGPN2//VG8C4cpDvenHsZV4GBOuOneLtTaOAIQ5YJFu+esaIC2M+3B6F
+ S6MZpy1mclN3XiumfLudx7RbVXWc+RzDLb7ujwa1lj9vFCNkohhPc/TOQXseV9gnF4bIlXOC353
+ sFwmCVLuSTndLmcnDju/t1mo/4mxiKlzd23JJeF6bij0/oxqX0fYnNRlld9dVkNWpYSjqXqIPLs
+ LkU5epZlcb1cw/Qs5bCnj+qlDQ3DvBJeDfEkWUpbGYkCPL0I30ayf841q/iwSMYNgOGDYPBxYEM
+ HkcgaSL62pEMbTy/ur60OfXmSYL8KvXOoH6ZJDAOMojoGrsz7jUxOs4l7q0CK7n4ljLfIJvFzsH
+ q+VG0Jh0r4NmRs7MAf0GXmkl8wQHgL55j/AFCoULUKaJV5G4GQJk3jErOYv4ugXvNyavKstbp2L
+ kSZmRWUUdcpXis19TvDRo3KGoltPv7ZlNsOSYNirWDn3Mt8Qd79/cM1+0ciiwfRsE8FtDNW1yxN
+ JmVk5HGQD6wl2rYy8E0tXsS1hbvpvGb7VxR8mHiZuGS4yR5gYDIreli0LZWQQpNu/kq196qXWoo
+ mexKxkZ8DE7U7X/SMJ3/zKTkNbnFVdXTAYUC8YhTUbkvAMXtDR8SJY6ZhWAAYthwZcUVCA==
+X-Received: by 2002:a05:6a20:734f:b0:3e2:6f90:b54c with SMTP id
+ adf61e73a8af0-4014c350660mr51755663637.47.1796329561828; 
+ Thu, 03 Dec 2026 12:26:01 -0800 (PST)
 Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8de120fed01sm155258b3a.19.2026.12.03.12.25.50
+ 41be03b00d2f7-ce12355f3f4sm69308a12.7.2026.12.03.12.26.00
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 12:25:51 -0800 (PST)
-Date: Thu, 3 Dec 2026 12:25:48 -0800
+ Thu, 03 Dec 2026 12:26:01 -0800 (PST)
+Date: Thu, 3 Dec 2026 12:25:59 -0800
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: Dimon Zhao <dimon.zhao@nebula-matrix.com>
 Cc: dev@dpdk.org, stable@dpdk.org, Leon Yu <leon.yu@nebula-matrix.com>, Sam
  Chen <sam.chen@nebula-matrix.com>
-Subject: Re: [PATCH v1 1/1] net/nbl: fix Leonis resource ops cleanup
-Message-ID: <20261203122548.196a22f3@phoenix.local>
-In-Reply-To: <20261202030850.3752252-2-dimon.zhao@nebula-matrix.com>
-References: <20261202030850.3752252-1-dimon.zhao@nebula-matrix.com>
- <20261202030850.3752252-2-dimon.zhao@nebula-matrix.com>
+Subject: Re: [PATCH v1 1/1] net/nbl: fix Tx VLAN fallback header overlap
+Message-ID: <20261203122559.5928981d@phoenix.local>
+In-Reply-To: <20261202025050.3738018-2-dimon.zhao@nebula-matrix.com>
+References: <20261202025050.3738018-1-dimon.zhao@nebula-matrix.com>
+ <20261202025050.3738018-2-dimon.zhao@nebula-matrix.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
@@ -92,18 +92,21 @@ X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed,  2 Dec 2026 11:08:50 +0800
+On Wed,  2 Dec 2026 10:50:50 +0800
 Dimon Zhao <dimon.zhao@nebula-matrix.com> wrote:
 
-> The Leonis resource ops table is allocated with calloc(). If Tx/Rx ops
-> setup fails, the error path releases the table with rte_free().
+> The Tx fallback uses the extended header size as the slot stride.
+> On Leonis this is 12 bytes, but the VLAN fallback writes a 30-byte
+> header. A single-segment fallback packet consumes two descriptors,
+> so consecutive headers start 24 bytes apart. The second header
+> overwrites the first packet's EtherType and VLAN fields.
 > 
-> Free the table with free() and clear the pointer on setup failure.
+> Use the reserved 32-byte NBL_TX_HEADER_LEN stride for both the
+> software header pointer and the descriptor DMA address.
 > 
-> Fixes: c2d6a1b7a491 ("net/nbl: add resource layer")
+> Fixes: 9d7757dce874 ("net/nbl: simulate VLAN offload")
 > Cc: stable@dpdk.org
 > Signed-off-by: Dimon Zhao <dimon.zhao@nebula-matrix.com>
 > ---
- 
 
-Applied to next-net
+Reviewed clean, applied to next-net
