@@ -2,42 +2,42 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F2D1606A32D
-	for <dpdk-dev@archiver.kernel.org>; Thu,  3 Dec 2026 12:48:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0E9A606A330
+	for <dpdk-dev@archiver.kernel.org>; Thu,  3 Dec 2026 12:48:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=h-partners.com header.i=@h-partners.com header.a=rsa-sha256 header.s=dkim header.b=eEXPvb+v
+	dkim=pass (1024-bit key) header.d=h-partners.com header.i=@h-partners.com header.a=rsa-sha256 header.s=dkim header.b=bAJzuIBO
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id B94C340685;
-	Thu,  3 Dec 2026 13:47:36 +0100 (CET)
-Received: from canpmsgout09.his.huawei.com (canpmsgout09.his.huawei.com
- [113.46.200.224])
- by mails.dpdk.org (Postfix) with ESMTPS id 7202340613
- for <dev@dpdk.org>; Thu,  3 Dec 2026 13:47:32 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id 8483E4068E;
+	Thu,  3 Dec 2026 13:47:37 +0100 (CET)
+Received: from canpmsgout05.his.huawei.com (canpmsgout05.his.huawei.com
+ [113.46.200.220])
+ by mails.dpdk.org (Postfix) with ESMTPS id 4777740613
+ for <dev@dpdk.org>; Thu,  3 Dec 2026 13:47:33 +0100 (CET)
 dkim-signature: v=1; a=rsa-sha256; d=h-partners.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=EMzCQQB2Y5Jcul2Adh4LQbwiNiBeWheYigMal+GnhjY=;
- b=eEXPvb+vd3QqLsdzcUMM/x0rPNnOWHFkA6yl01+1DZa6kre/MCBV6mmy7o9mG/OckfjefhusH
- 22+CUaz5UcSz5tyrlnhXAEGPb8mi8yhQTfkrEh2G7nygEUbtzsbPKcYPiwn+CIBS4BdPzW0F2C9
- 3BDRU8l44WRinIrsZ9sjaxA=
-Received: from mail.maildlp.com (unknown [172.19.163.163])
- by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jgDsZ6Xhhz1cyps;
- Thu,  3 Dec 2026 20:46:58 +0800 (CST)
+ bh=wm5WG7VavWH6psgnBBRQM7v96Iiko05ukyOcDE7cesY=;
+ b=bAJzuIBOcwc4Vxe0/oSJlnNwgXHCticzA2WC+GMwofetkS55zOWjRcoH96g/a1ou5iCxQ0Il0
+ 4Y48/+M0kHze0vrHSOvmtvKP8M+tjyKQ7J0/uzLYMnnrAKHyRxK1lGlu5GiPrl9q/9q1rL3z+jN
+ jhkaV62w/+G8aVmVoLhPWQ4=
+Received: from mail.maildlp.com (unknown [172.19.163.0])
+ by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jgDsL59KPz12LCZ;
+ Thu,  3 Dec 2026 20:46:46 +0800 (CST)
 Received: from dggpemr100003.china.huawei.com (unknown [7.185.36.150])
- by mail.maildlp.com (Postfix) with ESMTPS id 2F6D340563;
- Thu,  3 Dec 2026 20:47:28 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id 2D9EB40588;
+ Thu,  3 Dec 2026 20:47:30 +0800 (CST)
 Received: from localhost.localdomain (10.50.163.32) by
  dggpemr100003.china.huawei.com (7.185.36.150) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 3 Dec 2026 20:47:27 +0800
+ 15.2.2562.56; Thu, 3 Dec 2026 20:47:29 +0800
 From: Shuaisong Yang <yangshuaisong@h-partners.com>
 To: <dev@dpdk.org>, Anatoly Burakov <anatoly.burakov@intel.com>, Sivaprasad
  Tummala <sivaprasad.tummala@amd.com>
 CC: <liuyonglong@huawei.com>, <fengchengwen@huawei.com>,
  <tangchengchang@huawei.com>, <yangshuaisong@h-partners.com>, Huisong Li
  <lihuisong@huawei.com>
-Subject: [PATCH v3 4/9] examples/l3fwd-power: add rollback in uncore init
-Date: Thu, 3 Dec 2026 20:47:16 +0800
-Message-ID: <20261203124721.2988238-5-yangshuaisong@h-partners.com>
+Subject: [PATCH v3 7/9] power: add detect callback for uncore driver
+Date: Thu, 3 Dec 2026 20:47:19 +0800
+Message-ID: <20261203124721.2988238-8-yangshuaisong@h-partners.com>
 X-Mailer: git-send-email 2.33.0
 In-Reply-To: <20261203124721.2988238-1-yangshuaisong@h-partners.com>
 References: <20261202122629.3631041-1-yangshuaisong@h-partners.com>
@@ -66,119 +66,80 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Huisong Li <lihuisong@huawei.com>
 
-Make power_uncore_init() roll back the packages and dies that were
-already initialized when a later step fails, instead of leaving
-them configured after an error return.
+The automatic uncore driver detection currently probes drivers by
+calling their init() and exit() callbacks on package 0 and die 0,
+which may have side effects on the system.
+
+Add an optional detect() callback to struct rte_power_uncore_ops so
+a driver can check platform support, e.g. sysfs entries or device
+nodes, without a full initialization. power_uncore_probe_driver()
+uses detect() when available and falls back to the existing
+init/exit probing for drivers without one.
 
 Signed-off-by: Huisong Li <lihuisong@huawei.com>
 Signed-off-by: Shuaisong Yang <yangshuaisong@h-partners.com>
 ---
- examples/l3fwd-power/main.c | 44 ++++++++++++++++++++++++++++++-------
- 1 file changed, 36 insertions(+), 8 deletions(-)
+ lib/power/power_uncore_ops.h | 17 +++++++++++++++++
+ lib/power/rte_power_uncore.c | 11 ++++++++---
+ 2 files changed, 25 insertions(+), 3 deletions(-)
 
-diff --git a/examples/l3fwd-power/main.c b/examples/l3fwd-power/main.c
-index 03d8b3f5e1..857b885f43 100644
---- a/examples/l3fwd-power/main.c
-+++ b/examples/l3fwd-power/main.c
-@@ -2193,6 +2193,8 @@ static int
- power_uncore_init(void)
- {
- 	unsigned int die, pkg, max_pkg, max_die;
-+	unsigned int init_pkg = 0, init_die = 0;
-+	bool init_done = false;
+diff --git a/lib/power/power_uncore_ops.h b/lib/power/power_uncore_ops.h
+index 025a55cb97..e3c8f0b741 100644
+--- a/lib/power/power_uncore_ops.h
++++ b/lib/power/power_uncore_ops.h
+@@ -183,11 +183,28 @@ typedef unsigned int (*rte_power_uncore_get_num_pkgs_t)(void);
+ typedef unsigned int (*rte_power_uncore_get_num_dies_t)(unsigned int pkg);
+ typedef void (*rte_power_uncore_driver_cb_t)(void);
+ 
++/**
++ * Detect if the current platform supports this uncore frequency management driver.
++ *
++ * This callback is used during automatic driver detection to check whether
++ * the platform has the necessary hardware/software support (e.g., sysfs
++ * entries, device nodes) without performing a full initialization that may
++ * have side effects.
++ *
++ * This function should NOT be called in the fast path.
++ *
++ * @return
++ *  - 0 on success, the platform supports this driver.
++ *  - Negative on error, the platform does not support this driver.
++ */
++typedef int (*rte_power_uncore_detect_t)(void);
++
+ /** Structure defining uncore power operations structure */
+ struct rte_power_uncore_ops {
+ 	RTE_TAILQ_ENTRY(rte_power_uncore_ops) next;     /**< Next in list. */
+ 	char name[RTE_POWER_UNCORE_DRIVER_NAMESZ];      /**< power mgmt driver. */
+ 	rte_power_uncore_driver_cb_t cb;                /**< Driver specific callbacks. */
++	rte_power_uncore_detect_t detect;               /**< Detect platform support. */
+ 	rte_power_uncore_init_t init;                   /**< Initialize power management. */
+ 	rte_power_uncore_exit_t exit;                   /**< Exit power management. */
+ 	rte_power_uncore_get_num_pkgs_t get_num_pkgs;
+diff --git a/lib/power/rte_power_uncore.c b/lib/power/rte_power_uncore.c
+index cd2b2a51d5..1ec029702b 100644
+--- a/lib/power/rte_power_uncore.c
++++ b/lib/power/rte_power_uncore.c
+@@ -66,11 +66,16 @@ power_uncore_probe_driver(void)
  	int ret;
  
- 	if (enabled_uncore == -1)
-@@ -2210,22 +2212,28 @@ power_uncore_init(void)
- 
- 	for (pkg = 0; pkg < max_pkg; pkg++) {
- 		max_die = rte_power_uncore_get_num_dies(pkg);
--		if (max_die == 0)
--			return -1;
-+		if (max_die == 0) {
-+			ret = -1;
-+			goto uninit_uncore;
+ 	global_uncore_ops = NULL;
+-	/* Use package-0 and die-0 to probe uncore driver. */
+ 	RTE_TAILQ_FOREACH(ops, &uncore_ops_list, next) {
+-		ret = ops->init(0, 0);
++		if (ops->detect) {
++			ret = ops->detect();
++		} else {
++			/* Use package-0 and die-0 to probe uncore driver. */
++			ret = ops->init(0, 0);
++			if (ret == 0)
++				ops->exit(0, 0);
 +		}
- 		for (die = 0; die < max_die; die++) {
- 			ret = rte_power_uncore_init(pkg, die);
- 			if (ret == -1) {
- 				RTE_LOG(INFO, L3FWD_POWER, "Unable to initialize uncore for pkg %02u die %02u\n"
- 				, pkg, die);
--				return ret;
-+				goto uninit_uncore;
- 			}
-+			init_pkg = pkg;
-+			init_die = die;
-+			init_done = true;
-+
- 			if (uncore_cfg.uncore_choice == UNCORE_MIN) {
- 				ret = rte_power_uncore_freq_min(pkg, die);
- 				if (ret == -1) {
- 					RTE_LOG(INFO, L3FWD_POWER,
- 					"Unable to set the uncore frequency to minimum value for pkg %02u die %02u\n"
- 					, pkg, die);
--					return ret;
-+					goto uninit_uncore;
- 				}
- 			} else if (uncore_cfg.uncore_choice == UNCORE_MAX) {
- 				ret = rte_power_uncore_freq_max(pkg, die);
-@@ -2233,32 +2241,52 @@ power_uncore_init(void)
- 					RTE_LOG(INFO, L3FWD_POWER,
- 					"Unable to set uncore frequency to maximum value for pkg %02u die %02u\n"
- 					, pkg, die);
--					return ret;
-+					goto uninit_uncore;
- 				}
- 			} else if (uncore_cfg.uncore_choice == UNCORE_IDX) {
- 				int freq_array_len = rte_power_uncore_get_num_freqs(pkg, die);
- 				if (freq_array_len <= 0) {
- 					RTE_LOG(INFO, L3FWD_POWER, "Get uncore frequency number failed.\n");
--					return -1;
-+					ret = -1;
-+					goto uninit_uncore;
- 				}
- 				if (uncore_cfg.freq_idx > (uint32_t)(freq_array_len - 1)) {
- 					RTE_LOG(INFO, L3FWD_POWER,
- 					"Frequency index given out of range, please choose a value from 0 to %d.\n",
- 					freq_array_len - 1);
--					return -1;
-+					ret = -1;
-+					goto uninit_uncore;
- 				}
- 				ret = rte_power_set_uncore_freq(pkg, die, uncore_cfg.freq_idx);
- 				if (ret == -1) {
- 					RTE_LOG(INFO, L3FWD_POWER,
- 					"Unable to set specified frequency index for pkg %02u die %02u\n",
- 					pkg, die);
--					return ret;
-+					goto uninit_uncore;
- 				}
- 			}
- 		}
- 	}
- 
- 	return 0;
-+
-+uninit_uncore:
-+	/* Roll back the pkg/die that were initialized before the failure. */
-+	if (init_done) {
-+		for (pkg = 0; pkg <= init_pkg; pkg++) {
-+			if (pkg == init_pkg)
-+				max_die = init_die + 1;
-+			else {
-+				max_die = rte_power_uncore_get_num_dies(pkg);
-+				if (max_die == 0)
-+					break;
-+			}
-+			for (die = 0; die < max_die; die++)
-+				rte_power_uncore_exit(pkg, die);
-+		}
-+	}
-+
-+	return ret;
- }
- 
- static int
+ 		if (ret == 0) {
+-			ops->exit(0, 0);
+ 			env = power_uncore_driver_name2env(ops->name);
+ 			if (env == UINT32_MAX)
+ 				continue;
 -- 
 2.33.0
 
