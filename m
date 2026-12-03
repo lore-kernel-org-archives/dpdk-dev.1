@@ -2,89 +2,88 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02BDA606A32F
-	for <dpdk-dev@archiver.kernel.org>; Thu,  3 Dec 2026 19:20:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEA80606A68A
+	for <dpdk-dev@archiver.kernel.org>; Thu,  3 Dec 2026 19:58:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n+kLYXFe
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bHeaRnd9
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 6A9AC402E5;
-	Thu,  3 Dec 2026 20:20:37 +0100 (CET)
-Received: from mail-ua1-f41.google.com (mail-ua1-f41.google.com
- [209.85.222.41])
- by mails.dpdk.org (Postfix) with ESMTPS id 1E3C940292
- for <dev@dpdk.org>; Thu,  3 Dec 2026 20:20:36 +0100 (CET)
-Received: by mail-ua1-f41.google.com with SMTP id
- a1e0cc1a2514c-990703f817fso16717241.1
- for <dev@dpdk.org>; Thu, 03 Dec 2026 11:20:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796325635; cv=none;
+	by mails.dpdk.org (Postfix) with ESMTP id 0460B402E5;
+	Thu,  3 Dec 2026 20:58:55 +0100 (CET)
+Received: from mail-vk1-f181.google.com (mail-vk1-f181.google.com
+ [209.85.221.181])
+ by mails.dpdk.org (Postfix) with ESMTPS id E07A940292
+ for <dev@dpdk.org>; Thu,  3 Dec 2026 20:58:53 +0100 (CET)
+Received: by mail-vk1-f181.google.com with SMTP id
+ 71dfb90a1353d-5ece3ab2e91so39549e0c.2
+ for <dev@dpdk.org>; Thu, 03 Dec 2026 11:58:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796327932; cv=none;
  d=google.com; s=arc-20260327;
- b=fuFXHyc/NC7oZz+gPLhrDF6sbNIZ0i5bbA1uhLP5i2beM1bnP93ojmFE5kOR4GmE/h
- jNfgEkRMKob/s/8fFSUPl6IFF0fndw5ZL7bwyxTgb2tp9y03+xsckdCrdIhMqAA5alKa
- A0s7yW0287FGYVHxamUVXkAcDjiOFe6UIR+V6p8hOHeFJF6GcD5G7hH0y6ehyjaXsrO9
- hkuAZ2nm99YBtXEH1O6DEqr/IVKwH6AfLeyaEe4rr7XWTLZDlpPvZupuYPFSNlc2uhJ/
- grxrWjfjeucj484w6LH4HSdBLhPFfGLlQQDupVVoLTbzj+BFaO+7jWxBUS0Tw8nQRUw2
- ikEg==
+ b=FnC6IqA/0sRsA+WNGE9hx/mUMkqevS9BGAlOhgtGrSCuTaIPdIPdRI9+AmRUefg8wW
+ jjLRVH+nxguhUMpREnYOdFv9+FbE65WBVyNz0J675kHkyzKqBTdixnz+iu4CmSq1yuXR
+ EuOfyXCa0utOXGbiX2tFw9guclSJxOp8E9UvVpLUT9kZP3dLn0u3jzkeCAk0WFzaEapQ
+ zLXDt+XZNGGrA85SgGBFJWsPe12x9jSFe3o0/t/EVuXkD98U9daQLcjytsNHYUxEzUK/
+ xkVSPtNTItOLscDdSToV2Z63jecy40x2i7C4GdGqb7xLC+gKSpRb8aIB0zVYyY3MFb7q
+ pdXQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=cc:to:subject:message-id:date:from:in-reply-to:references
  :mime-version:dkim-signature;
- bh=17z/WaGZ5eyvnarFZ3NYO9bjHiVDjIOfA8ZaPFcGJwY=;
+ bh=I6KVSU/F27VaMqVMVd67qaRKKtOGEmd9zGPePyK4Vso=;
  fh=2WjViije9L75ewcOOVpsLfAZ6FrYuF9HjLaIm6fTOd8=;
- b=KPQY4HvV+i2Ttfmk/srcSCKxaz3BLFLeWLT444EUMjf6N2L3+KV+SGHHyuTf8FxFwN
- LJL1Zd3dmN42eOtLFYsUhFOlm/K37Q1UQsNjfi8iSfZHRrvNb/O0Flr1akcdyA7HUJ+K
- qGfjq+vs++JiJXBYg9t2LXveP68QfrrDjcce4LD6qulk6h5iNKPg1jJpykB0Z9v5p/d0
- U7Gs6ihnTN3pnbs3uPaHhQiLDj0fRQEU7DmwADCvkWnEOe3b4QQK+M9IuWQ0mCOa+aKy
- DUHmc+uMTechgHrScbYRjR1C/WW7Ou8yFwRUecsn98/l0GAsogLBB12va/P7dbeZpNjG
- Ajrg==; darn=dpdk.org
+ b=JpRILrrsWheGF66c8s8kpBz2ZaAaXJFZvONr7UbLK83tG7XvodeTDUEmPPOMNHfUm/
+ fmNMa9s1m9u2ImFLRRBAKEklsxgMPQ3L/wgvsb5k5kQAXimR0od9EuDYVYj5Pyfbpmt4
+ iNA9altPlQ4p0aY5o/7xlKmySIYewWuklxeI5iuBRchFP2CI/FiCdvaAu7HOW13iomVP
+ AkLY3kboZqCVHRs/khmJdoSL17eC+KCm3aXLfEC3Vruc9XC//3Q3DhG6yuk+xsS6TFJf
+ 3UaPyj2YrtytvhfK51svpLzVldXNqJKJPlMjouMfcKWts69MZmGefowz2Q0MVXWJielX
+ bMvQ==; darn=dpdk.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796325635; x=1796930435; darn=dpdk.org;
+ d=gmail.com; s=20260707; t=1796327932; x=1796932732; darn=dpdk.org;
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=17z/WaGZ5eyvnarFZ3NYO9bjHiVDjIOfA8ZaPFcGJwY=;
- b=n+kLYXFebHhhiIWSh0gmhsIcAauQth+QU0lPuIwxO5dev0uNgcvkloaOWjeeETLhKT
- 5Ly4ljnJkYdE7rHV8fluI7UmdV+DWRaqzcCHr7HpbOrFnBtzcmaSsR4+DlY26N9qrh/8
- HdvzGpk+Sp/rGlptAYSttGwiM+KV/PZ9TSM+XRElmr+QVzNsNoMT18DIF6DCcCSl8go3
- tN38P4mH5epOEUbBhqWcoY8xfrfEXTqf6lSuX3T7BGlj7/eMndQL0WvwToNXbQ6rx0oZ
- shgQ0XO6MUs0FxQLVy0Cd1rGePVVcxcBOYNBt1S7+0TBZdLBU/sUoGscMBdzKfwcrfgk
- /FNg==
+ :content-type; bh=I6KVSU/F27VaMqVMVd67qaRKKtOGEmd9zGPePyK4Vso=;
+ b=bHeaRnd9zYgjQI6D3kgAwWVNq20TbVTMMkFJ1cr1vj7meRYq9kLUVQGYHLLhZ0yNYb
+ iqKl95dNSl5Jvyyh55pB/df0rSASMcLfOkNTWrAWr6ZRCw7jFonYnfd2uxUPWUGOWefQ
+ KNDU02MZbDnNxAUV9vIAnXsXDJRUo1b0T+obtjAEKnGKmJTcH1wg9hhu2axirX7B5LTG
+ nr5jlcC7DXuqPxE39qOHkfZt47cKS5uH8FHmpRHKevzalWkp8O9D/Rp/t1NPNh8ESiZV
+ JaBvVUsj+krCd+di9txnhQJv6SqjMky+G46gnRuIBw4uyuz7ovY5V8TpKssy2JtIJMDQ
+ afzQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796325635; x=1796930435;
+ d=1e100.net; s=20260707; t=1796327932; x=1796932732;
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=17z/WaGZ5eyvnarFZ3NYO9bjHiVDjIOfA8ZaPFcGJwY=;
- b=NH3NlXnFPYcdSS5GEAZkUcz2TH8KIEsQ5jOnh0lAmcChVEQADco1t9VekUugra2V6n
- zRsIRFK1RbhBOyqsTSFAr8O/6rRRfPDY/hp+LBBNBmyo8NC0CAHMaaMpYQ2tklsbtBAe
- vHU2Wv6+3C/G6zFZsdL6MkMAsPkYMFSmLyQGQU7mnlCxqLtKGiQlBSfZcvakz8U3cBUl
- 0YXnjWn5aFsU8pxnHfZ31D1WRJekz3vZfBTXvQiWIqy+UTuGMdYYcJkRuWeM+JCPnba5
- S96iIdVHA0DqldDK0AxxuTPCgZ4IqUyRg+CDIAWaAoL330WGWnP9j51GCbx1L3eZ0z2M
- nbwA==
-X-Gm-Message-State: APuU4Z8S4cXy75FpP1pKcSzFsJoGFim35ubJE62aKoqKLwlBZkID1VU/
- Cg2vBz5DdW/g2TNyL/AlWaRwHqyPIqnxuo7OX5nYZLxOhK2k1Pga61zTekptOPktblbfheJBeVO
- ArXFriW5+jCW6HmdjrzRCjnaGbIj07+U=
-X-Gm-Gg: AZFdTZcYNqorpDyigzC6pqX3awee64z/F55/Uv825g/WZtFuceYgG9jGDo9+/B+jFgy
- tBJ21uYj1GxN7TwzTOvDIF/WJA7uOn62VCHECVTq0etDNmVchHLHWot1kDg26xn4apI37VA2iYZ
- 2uUHViJdQxodCWLwzoR4t/lOGokkbQG89INNxUjP0eXqFfiNS09AxgQ+1dD2bfnZ2+RSqa88nTv
- 0lbKE5fLhAbhpwoFEEBKp8S2ad06K4jCCYLrwLWPWlpKTye8L58nkDM91bP2nj91nW7jpv/rpOF
- 5fdzVeKUh7YBjprFq3JNhNL6rWD5EJHCWREeuvlLM4ipVxtoxWAiiMNqOgBrYh7Bd5D+aVY2wYy
- ugwGf+MAwF2Nf0sudfn7P2ovu4bbJeqLf/Na43Q34mAZ63FLxCqDN+Kn7BIzUtp7GjQyX9Q0jkq
- WWy034EBKlqkOo9d+p7yDLE2SiGev/3H7bjUe1E5hkZ5Q8vVGuVg==
-X-Received: by 2002:a05:6102:f0a:b0:7d0:3eca:a872 with SMTP id
- ada2fe7eead31-7d7395725f1mr31470972137.27.1796325634908; Thu, 03 Dec 2026
- 11:20:34 -0800 (PST)
+ bh=I6KVSU/F27VaMqVMVd67qaRKKtOGEmd9zGPePyK4Vso=;
+ b=CO+4M93mds3dVgXo4LolxJwAypled3k2xRsjy4w3926hV8N0kXcnV7T/BSzFvBXgsZ
+ ScU1a80pbXA1Ce+qDG0i6nk4O5Tmw1KWP2F479IABfI/ZC1ursTqgbGEQXxhHaq8MxlL
+ /Xzzt6NHU+GOjmpIrVidvkY+uHZ2weDqdNagIzbGVXixEy4ydPt8OdOqgJ76dEF0Vy0w
+ Fz/AC2lQTvl4lomFm7LxptCvJzbEeBxEd/jprI8F64LIlS1oD5UYbQYYnnoIITHU3GdL
+ JseXcumFmGEcGtCDaAt9Hon0fMIyKyJddRB3tD2NjVFXPywzCYgC6Z48dSS7Ldb5E5sy
+ L6QQ==
+X-Gm-Message-State: APuU4Z/3/txhjQwik0TnwaphcA96Z0HkEILBTnk14UghuMbb5bZPYxjW
+ eCtu9e6n5EJXFxfsp7lk+zfv05JbcHEcwGi9GVtg9GZ0kyfjaxSSVKX8lcYzZFUTmZjK7daz9EV
+ 3rKsRQhdrZVLaSP+/UxVbthxNtMDBXaA=
+X-Gm-Gg: AZFdTZc1csDINgy7hZjJoEhYd944EtL/3n3TkIi+zIoXOMCkG++mmvefW/kU5JBVicK
+ yMVpueV0DrklMuYl5wcd9iNb8LcUOE0DslkF0jeT0BoW39vEKvgt52O31T2pUe1SZmipcfO6jqE
+ kO7AnHgrYaeKnBOZMCDOkFNvnaCNyx9RoR0aA4U7l56FTGfTCEeR946YVmyS7TVPDHPpqTOlyiD
+ YSofRJyW1EAGaSJ2Z/kK20PJmCKBVn7lTY4ZX6q7mE0s9C8iR2co7imM0pLrZFxXRnech3Klq0P
+ DVRbgDMNj4Ue3G1jIvjPBF1VTfljmmiQyoDIDuXmL3yjjHDaMp9VkmvILqjoUDf5wlVGNKebnZP
+ xjMhu8G0NGKwvCr+M7ADjS5jU9wCt8T/APKsjdRDLURERq1InyRTrjdGwyZ0qhOTboBWlGgz7uc
+ f5wbjPdzmS/pNv4Ra0VAP6QP3kAlRqaGLD2ms4s9D3KYx0eO54hw==
+X-Received: by 2002:a05:6122:e44b:b0:5ec:b4ec:e93f with SMTP id
+ 71dfb90a1353d-5ee8aef5b41mr28416221e0c.10.1796327932455; Thu, 03 Dec 2026
+ 11:58:52 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261202185420.17858-1-scott.k.mitch1@gmail.com>
- <20261203174302.1418-1-scott.k.mitch1@gmail.com>
- <20261203174302.1418-3-scott.k.mitch1@gmail.com>
- <20261203101031.009e68eb@phoenix.local>
-In-Reply-To: <20261203101031.009e68eb@phoenix.local>
+References: <20261202171804.50287-1-scott.k.mitch1@gmail.com>
+ <20261203164211.48531-1-scott.k.mitch1@gmail.com>
+ <20261203103118.22c14304@phoenix.local>
+In-Reply-To: <20261203103118.22c14304@phoenix.local>
 From: Scott Mitchell <scott.k.mitch1@gmail.com>
-Date: Thu, 3 Dec 2026 11:20:23 -0800
-X-Gm-Features: Aa3M54rg8bzmTMDHlT5vKZdyQz9QABdVb0dShyXiGou8en7dbxhtgW-qyrqufFs
-Message-ID: <CAFn2buA1S36cmZATpoGpG1b+SopjgW1arLq+6=J5GcdGxM5YtA@mail.gmail.com>
-Subject: Re: [PATCH v4 2/3] net/af_packet: add io_uring Tx acceleration
+Date: Thu, 3 Dec 2026 11:58:40 -0800
+X-Gm-Features: Aa3M54r82lu1sEuo6faFb525l6zW1nK0nRa9dYk_rOLzzi-B8DaPKKQSMl8AWk0
+Message-ID: <CAFn2buDU_tDKSyW4b8JUv_01c_uswaOgU4uDPT8DC93qOFuSDw@mail.gmail.com>
+Subject: Re: [PATCH v9 0/8] net/af_packet fixes and Tx features
 To: Stephen Hemminger <stephen@networkplumber.org>
 Cc: dev@dpdk.org, thomas@monjalon.net, david.marchand@redhat.com, 
  mb@smartsharesystems.com
@@ -105,32 +104,7 @@ X-Spam-Status: No, score=-2.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thanks Stephen.
-
-Threads and completions: with sendto(), each Tx burst makes a system
-call, and the kernel's packet processing (tpacket_snd() and the stack
-below it) runs on the lcore that called it (synchronously, in kernel
-context on the DPDK application's thread). SQPOLL removes those system
-calls and moves that processing to a kernel thread, which brings
-af_packet closer to a hardware PMD: there the NIC does the transmit
-work outside the lcore and tx_burst picks up the results
-asynchronously. The difference from hardware is that the "NIC" here is
-a kernel thread that the kernel creates for the ring, outside EAL, so
-DPDK can't place it on an lcore. The kernel thread(s) are the benefit,
-and also the reason the proposal is to keep the feature opt-in rather
-than enable it automatically: the application has to plan for their
-extra busy CPU(s).
-
-Configuration: the SQPOLL thread(s) are why some options stay. Only
-tx_io_uring_enabled=1 is needed; the rest are tuning with working
-defaults:
-- tx_io_uring_q_cpu: keep the thread off the lcores' CPUs. With
-real-time lcores, an unpinned SQPOLL thread can be starved and Tx
-stalls.
-- tx_io_uring_threads: cap how many CPUs the threads take, by sharing
-them across queues.
-- tx_io_uring_sq_thread_idle: trade wakeup latency for idle CPU.
-
-v5 removes tx_io_uring_sq_size and uses a fixed size: a kick only
-tells the kernel to scan the ring, so the SQ just has to absorb short
-SQPOLL thread stalls.
+Thanks Stephen, all addressed in v10 except VLAN insertion. Your
+suggestion is right, but I'd propose deferring that fix to a follow-up
+series: this patch doesn't change the behavior, and it keeps this
+series' scope focused.
