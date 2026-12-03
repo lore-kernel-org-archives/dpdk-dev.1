@@ -2,35 +2,36 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0A0A606A332
-	for <dpdk-dev@archiver.kernel.org>; Fri,  4 Dec 2026 14:48:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC063606A322
+	for <dpdk-dev@archiver.kernel.org>; Fri,  4 Dec 2026 14:48:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=amicon.ru header.i=@amicon.ru header.a=rsa-sha256 header.s=mail header.b=O6oORm6S
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=amicon.ru header.i=@amicon.ru header.a=rsa-sha256 header.s=mail header.b=ffT5I+Sc
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id C420C40B8C;
-	Fri,  4 Dec 2026 15:47:50 +0100 (CET)
-Received: from pmg.amicon.ru (mail.amicon.ru [77.108.111.100])
- by mails.dpdk.org (Postfix) with ESMTPS id B335340291;
- Thu,  3 Dec 2026 15:59:08 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id 9480340B9A;
+	Fri,  4 Dec 2026 15:47:51 +0100 (CET)
+Received: from pmg.amicon.ru (unknown [77.108.111.100])
+ by mails.dpdk.org (Postfix) with ESMTPS id 918B940291;
+ Thu,  3 Dec 2026 16:15:04 +0100 (CET)
 Received: from pmg.amicon.ru (localhost.localdomain [127.0.0.1])
- by pmg.amicon.ru (Proxmox) with ESMTP id ACD9E1019B9;
- Thu, 03 Dec 2026 17:59:05 +0300 (MSK)
+ by pmg.amicon.ru (Proxmox) with ESMTP id 875EB101A36;
+ Thu, 03 Dec 2026 18:15:03 +0300 (MSK)
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 DKIM-Signature: v=1; a=rsa-sha256; d=amicon.ru; s=mail; c=simple/simple;
- t=1796309945; h=from:subject:to:date:message-id;
- bh=PxmK5ZaxtopRIk/LBgk08d2mV+mGAUcnEEH8bdUIuT8=;
- b=O6oORm6SKYneXlcjTg9vvaRiBU4z13dwTfIVdhmz//12ba1J8pI7TBDmC9cfhaBtxnbToxHT11k
- shL9aKOzxsQ+tLrGcSmPkizgOmXN1BNaGW792ev27aJ/gWc+M7y8dFm8KvoTtTCs6kdR94iD1CA2E
- tIwgWgIpzuC60q1+0Uz0CjeDSiw5w+PFwQzyzzkonuofSOvxfvDrNJntHDwMK1wxaec/DvhSk5+O3
- xsLWkZSkaf/qGuJwwThwhVJCM7yNCjYWojKk/3X2+3yF4B48PmOCr659cqEVKXALE6iO7KvObaxmc
- vrQghek2MACdhJhG4qAvRJNf5GcV/EzORoWQ==
+ t=1796310903; h=from:subject:to:date:message-id;
+ bh=7fLuq0VjDooyUEmxm3njWxEv2gbSxMJsVVS8yLiIiyU=;
+ b=ffT5I+Scz3cxQ4jnPXtqHpi2ShUcTQ9l5Xqc7M5ZC7V5iWJGy58X83bXFEf9GbxI5Ni+s0vwRuu
+ KXf+0CBKVJzou4SUwISJ9VyrbJYhji2e4t9+Q1f3O7Q6ZQ5j5S/ehV2hTYF4jx2JwjSWAKx4VSWs5
+ hRzVbDBm1PLxLlFszEwHSAD2p3RNO6KkppXvFG0yRSC7hKjKypEhiQ2rUbEAAZeLS5DeiKlrHiQgI
+ jDzoCZFAXVohwaG5B8uXxaio98i45pxhzBlzUdBIEENBTgRyOfVCrT6mvUI+edP5BW9THtYK94Lki
+ Y9XOLsGUclFkcCa0qGxBvIByvsUJScxA09LA==
 From: Artem Novikov <naa@amicon.ru>
 To: Bruce Richardson <bruce.richardson@intel.com>
-CC: <dev@dpdk.org>, Beilei Xing <beilei.xing@intel.com>, <stable@dpdk.org>
-Subject: [PATCH] net/i40e: fix buffer underflow in PCTYPE name handling
-Date: Thu, 3 Dec 2026 17:58:20 +0300
-Message-ID: <20261203145821.1741271-1-naa@amicon.ru>
+CC: <dev@dpdk.org>, Wenzhuo Lu <wenzhuo.lu@intel.com>, <stable@dpdk.org>,
+ <rrv@amicon.ru>
+Subject: [PATCH] net/i40e: remove dead code in TM node parameter check
+Date: Thu, 3 Dec 2026 18:14:56 +0300
+Message-ID: <20261203151456.1857389-1-naa@amicon.ru>
 X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
@@ -51,34 +52,43 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A PCTYPE entry with no matching protocols leaves its name empty.
-Removing the trailing separator then writes outside the name buffer.
+The non-leaf node parameter validation rejects any non-NULL
+wfq_weight_mode pointer because WFQ is not supported.
 
-Skip entries with an empty name before removing the separator. An
-entry without a name cannot match any customized PCTYPE.
+A later branch checks the same pointer again before dereferencing it.
+This branch cannot be reached because every non-NULL pointer has
+already caused the function to return.
 
-Fixes: e163c18a15b0 ("net/i40e: update ptype and pctype info")
+Remove the unreachable check. This does not change the accepted input
+or error handling.
+
+Found by Linux Verification Center (linuxtesting.org) with SVACE.
+
+Fixes: 03a249b62bbd ("net/i40e: support adding TM node")
 Cc: stable@dpdk.org
-
 Signed-off-by: Artem Novikov <naa@amicon.ru>
 ---
- drivers/net/intel/i40e/i40e_ethdev.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/net/intel/i40e/i40e_tm.c | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/drivers/net/intel/i40e/i40e_ethdev.c b/drivers/net/intel/i40e/i40e_ethdev.c
-index 498c5c7ec4..ef2fc8c876 100644
---- a/drivers/net/intel/i40e/i40e_ethdev.c
-+++ b/drivers/net/intel/i40e/i40e_ethdev.c
-@@ -10815,6 +10815,8 @@ i40e_update_customized_pctype(struct rte_eth_dev *dev, uint8_t *pkg,
- 				break;
- 			}
+diff --git a/drivers/net/intel/i40e/i40e_tm.c b/drivers/net/intel/i40e/i40e_tm.c
+index 6f7e8cc801..1d7355aa41 100644
+--- a/drivers/net/intel/i40e/i40e_tm.c
++++ b/drivers/net/intel/i40e/i40e_tm.c
+@@ -401,12 +401,6 @@ i40e_node_param_check(struct rte_eth_dev *dev, uint32_t node_id,
+ 				RTE_TM_ERROR_TYPE_NODE_PARAMS_N_SP_PRIORITIES;
+ 			error->message = "SP priority not supported";
+ 			return -EINVAL;
+-		} else if (params->nonleaf.wfq_weight_mode &&
+-			   !(*params->nonleaf.wfq_weight_mode)) {
+-			error->type =
+-				RTE_TM_ERROR_TYPE_NODE_PARAMS_WFQ_WEIGHT_MODE;
+-			error->message = "WFP should be byte mode";
+-			return -EINVAL;
  		}
-+		if (!name[0])
-+			continue;
- 		name[strlen(name) - 1] = '\0';
- 		PMD_DRV_LOG(INFO, "name = %s", name);
- 		if (!strcmp(name, "GTPC"))
+ 
+ 		return 0;
 -- 
-2.56.0
+2.43.0
 
 
