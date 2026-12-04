@@ -2,35 +2,32 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01A19606A322
-	for <dpdk-dev@archiver.kernel.org>; Fri,  4 Dec 2026 08:10:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DDA4606A322
+	for <dpdk-dev@archiver.kernel.org>; Fri,  4 Dec 2026 08:10:50 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 4F27840A82;
-	Fri,  4 Dec 2026 09:10:14 +0100 (CET)
-Received: from out28-172.mail.aliyun.com (out28-172.mail.aliyun.com
- [115.124.28.172])
- by mails.dpdk.org (Postfix) with ESMTPS id 2ACAD40A70
- for <dev@dpdk.org>; Fri,  4 Dec 2026 09:10:10 +0100 (CET)
-X-Alimail-AntiSpam: AC=CONTINUE; BC=0.07436259|-1; CH=green;
- DM=|CONTINUE|false|; DS=CONTINUE|ham_alarm|0.0174741-0.000864677-0.981661;
- FP=15805943754041102266|2|2|2|0|-1|-1|-1;
- HT=maildocker-contentspam033032056217; MF=dimon.zhao@nebula-matrix.com; NM=1;
- PH=DS; RN=4; RT=4; SR=0; TI=SMTPD_---.kGSbpsU_1796371807; 
+	by mails.dpdk.org (Postfix) with ESMTP id 4C21240BA2;
+	Fri,  4 Dec 2026 09:10:15 +0100 (CET)
+Received: from out28-4.mail.aliyun.com (out28-4.mail.aliyun.com [115.124.28.4])
+ by mails.dpdk.org (Postfix) with ESMTPS id BA0A240A67
+ for <dev@dpdk.org>; Fri,  4 Dec 2026 09:10:11 +0100 (CET)
+X-Alimail-AntiSpam: AC=CONTINUE; BC=0.08132932|-1; CH=green;
+ DM=|CONTINUE|false|; DS=CONTINUE|ham_alarm|0.0838676-0.00374569-0.912387;
+ FP=16308051139388683956|0|0|0|0|-1|-1|-1;
+ HT=maildocker-contentspam033037026024; MF=dimon.zhao@nebula-matrix.com; NM=1;
+ PH=DS; RN=2; RT=2; SR=0; TI=SMTPD_---.kGSbphk_1796371798; 
 Received: from
  dimonzhao-1.NEBULA-MATRIX.COM(mailfrom:dimon.zhao@nebula-matrix.com
- fp:SMTPD_---.kGSbpsU_1796371807 cluster:ay29) by smtp.aliyun-inc.com;
- Fri, 04 Dec 2026 16:10:07 +0800
+ fp:SMTPD_---.kGSbphk_1796371798 cluster:ay29) by smtp.aliyun-inc.com;
+ Fri, 04 Dec 2026 16:10:05 +0800
 From: Dimon Zhao <dimon.zhao@nebula-matrix.com>
 To: dev@dpdk.org
-Cc: Dimon Zhao <dimon.zhao@nebula-matrix.com>,
- Leon Yu <leon.yu@nebula-matrix.com>, Sam Chen <sam.chen@nebula-matrix.com>
-Subject: [PATCH v3 05/11] net/nbl: add draco dispatch layer
-Date: Fri,  4 Dec 2026 16:09:49 +0800
-Message-ID: <20261204080956.923866-6-dimon.zhao@nebula-matrix.com>
+Cc: Dimon Zhao <dimon.zhao@nebula-matrix.com>
+Subject: [PATCH v3 00/11] net/nbl: add Draco support
+Date: Fri,  4 Dec 2026 16:09:44 +0800
+Message-ID: <20261204080956.923866-1-dimon.zhao@nebula-matrix.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204080956.923866-1-dimon.zhao@nebula-matrix.com>
+In-Reply-To: <20261126073430.3168813-1-dimon.zhao@nebula-matrix.com>
 References: <20261126073430.3168813-1-dimon.zhao@nebula-matrix.com>
- <20261204080956.923866-1-dimon.zhao@nebula-matrix.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -43,436 +40,76 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	UNWANTED_LANGUAGE_BODY,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Select the NET control level for coexisting draco PFs and VFs,
-and the MGT control level for non-coexisting PFs.
+This series adds support for Nebulamatrix Draco adapters to the NBL PMD.
 
-Use mgt_pf as the destination for mailbox requests. Draco PFs
-address their own kernel PF and VFs address their owning PF.
-Keep the leonis destination at function ID zero.
+Changes in v3:
+- Fold the Leonis Tx VLAN fallback stride fix and its size check into
+  the Tx/Rx burst patch so the series applies directly to dpdk-next-net.
 
-Include the source function ID field in the GET_VSI_ID request
-and response buffers to match the current kernel mailbox layout.
+Changes in v2:
+- Defer Draco PCI matching until the Tx and Rx burst paths are available.
+- Use the same coexistence check in the PF and channel paths. Keep the
+  product type in the channel manager and align the GET_VSI_ID mailbox
+  response with the kernel driver.
+- Use the 16-byte Draco Rx extension header from datapath enablement and
+  apply the configured Rx VLAN strip state at port start.
+- Extend narrow Draco hardware counters to 64 bits across samples.
+- Keep the Leonis Tx fallback stride fix in its standalone patch and
+  check the Leonis VLAN fallback header size at compile time.
+- Add the Draco entry to the DPDK 27.03 release notes.
 
-Signed-off-by: Dimon Zhao <dimon.zhao@nebula-matrix.com>
----
- drivers/net/nbl/nbl_dispatch.c                | 127 +++++++++++++-----
+Dimon Zhao (11):
+  net/nbl: prepare common interfaces for draco
+  net/nbl: add draco HW layer
+  net/nbl: add draco channel layer
+  net/nbl: add draco resource layer
+  net/nbl: add draco dispatch layer
+  net/nbl: add draco device layer
+  net/nbl: support draco queue setup and release
+  net/nbl: support draco Tx and Rx burst
+  net/nbl: support draco stats and xstats
+  net/nbl: support draco hardware VLAN offload
+  doc: update nbl driver guide for draco
+
+ doc/guides/nics/nbl.rst                       |   8 +
+ doc/guides/rel_notes/release_27_03.rst        |   6 +
+ drivers/net/nbl/meson.build                   |   2 +
+ drivers/net/nbl/nbl_core.c                    |  19 +-
+ drivers/net/nbl/nbl_core.h                    |  10 +
+ drivers/net/nbl/nbl_dev/nbl_dev.c             | 288 ++++++++++++++----
+ drivers/net/nbl/nbl_dev/nbl_dev.h             |  12 +-
+ drivers/net/nbl/nbl_dispatch.c                | 187 +++++++++---
  drivers/net/nbl/nbl_dispatch.h                |   1 +
- drivers/net/nbl/nbl_include/nbl_def_channel.h |   1 +
- 3 files changed, 95 insertions(+), 34 deletions(-)
+ drivers/net/nbl/nbl_ethdev.c                  |   9 +
+ drivers/net/nbl/nbl_hw/nbl_channel.c          | 139 +++++----
+ drivers/net/nbl/nbl_hw/nbl_channel.h          |  90 ++++--
+ drivers/net/nbl/nbl_hw/nbl_hw.h               |   4 +
+ .../nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.c   | 244 +++++++++++++++
+ .../nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.h   |  62 ++++
+ .../nbl/nbl_hw/nbl_hw_draco/nbl_res_draco.c   | 279 +++++++++++++++++
+ .../nbl/nbl_hw/nbl_hw_draco/nbl_res_draco.h   |  10 +
+ drivers/net/nbl/nbl_hw/nbl_resource.h         |  75 +++++
+ drivers/net/nbl/nbl_hw/nbl_txrx.c             |  79 ++++-
+ drivers/net/nbl/nbl_include/nbl_def_channel.h |  17 +-
+ .../net/nbl/nbl_include/nbl_def_dispatch.h    |   5 +-
+ drivers/net/nbl/nbl_include/nbl_def_hw.h      |   5 +
+ .../net/nbl/nbl_include/nbl_def_resource.h    |   4 +
+ drivers/net/nbl/nbl_include/nbl_include.h     |  11 +
+ 24 files changed, 1352 insertions(+), 214 deletions(-)
+ create mode 100644 drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.c
+ create mode 100644 drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.h
+ create mode 100644 drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_res_draco.c
+ create mode 100644 drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_res_draco.h
 
-diff --git a/drivers/net/nbl/nbl_dispatch.c b/drivers/net/nbl/nbl_dispatch.c
-index ac70146170..eb871b3b74 100644
---- a/drivers/net/nbl/nbl_dispatch.c
-+++ b/drivers/net/nbl/nbl_dispatch.c
-@@ -29,7 +29,8 @@ static int nbl_disp_chan_configure_msix_map_req(void *priv, u16 num_net_msix, u1
- 	param.num_others_msix = num_others_msix;
- 	param.msix_mask_en = net_msix_mask_en;
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_CONFIGURE_MSIX_MAP,
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_CONFIGURE_MSIX_MAP,
- 		      &param, sizeof(param), NULL, 0, 1);
- 	return chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
- }
-@@ -50,7 +51,8 @@ static int nbl_disp_chan_destroy_msix_map_req(void *priv)
- 	const struct nbl_channel_ops *chan_ops = NBL_DISP_MGT_TO_CHAN_OPS(disp_mgt);
- 	struct nbl_chan_send_info chan_send;
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_DESTROY_MSIX_MAP, NULL, 0, NULL, 0, 1);
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_DESTROY_MSIX_MAP, NULL, 0, NULL, 0, 1);
- 	return chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
- }
- 
-@@ -75,7 +77,8 @@ static int nbl_disp_chan_enable_mailbox_irq_req(void *priv, u16 vector_id, bool
- 	param.vector_id = vector_id;
- 	param.enable_msix = enable_msix;
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_MAILBOX_ENABLE_IRQ,
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_MAILBOX_ENABLE_IRQ,
- 		      &param, sizeof(param), NULL, 0, 1);
- 	return chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
- }
-@@ -101,7 +104,8 @@ static int nbl_disp_chan_alloc_txrx_queues_req(void *priv, u16 vsi_id,
- 	param.vsi_id = vsi_id;
- 	param.queue_num = queue_num;
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_ALLOC_TXRX_QUEUES, &param,
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_ALLOC_TXRX_QUEUES, &param,
- 		      sizeof(param), &result, sizeof(result), 1);
- 	chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
- 
-@@ -125,7 +129,8 @@ static void nbl_disp_chan_free_txrx_queues_req(void *priv, u16 vsi_id)
- 
- 	param.vsi_id = vsi_id;
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_FREE_TXRX_QUEUES, &param,
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_FREE_TXRX_QUEUES, &param,
- 		      sizeof(param), NULL, 0, 1);
- 	chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
- }
-@@ -144,7 +149,8 @@ static void nbl_disp_chan_clear_queues_req(void *priv, u16 vsi_id)
- 	const struct nbl_channel_ops *chan_ops = NBL_DISP_MGT_TO_CHAN_OPS(disp_mgt);
- 	struct nbl_chan_send_info chan_send = {0};
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_CLEAR_QUEUE, &vsi_id, sizeof(vsi_id),
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_CLEAR_QUEUE, &vsi_id, sizeof(vsi_id),
- 		      NULL, 0, 1);
- 	chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
- }
-@@ -262,7 +268,8 @@ nbl_disp_chan_setup_queue_req(void *priv,
- 	memcpy(&param.queue_param, queue_param, sizeof(param.queue_param));
- 	param.is_tx = is_tx;
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_SETUP_QUEUE, &param,
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_SETUP_QUEUE, &param,
- 		      sizeof(param), NULL, 0, 1);
- 	return chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
- }
-@@ -284,7 +291,8 @@ static void nbl_disp_chan_remove_all_queues_req(void *priv, u16 vsi_id)
- 
- 	param.vsi_id = vsi_id;
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_REMOVE_ALL_QUEUES,
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_REMOVE_ALL_QUEUES,
- 		      &param, sizeof(param), NULL, 0, 1);
- 	chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
- }
-@@ -345,7 +353,8 @@ static int nbl_disp_chan_register_net_req(void *priv,
- 	param.offset = register_param->offset;
- 	param.stride = register_param->stride;
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_REGISTER_NET,
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_REGISTER_NET,
- 		      &param, sizeof(param),
- 		      (void *)register_result, sizeof(*register_result), 1);
- 
-@@ -367,7 +376,8 @@ static int nbl_disp_chan_unregister_net_req(void *priv)
- 	const struct nbl_channel_ops *chan_ops = NBL_DISP_MGT_TO_CHAN_OPS(disp_mgt);
- 	struct nbl_chan_send_info chan_send;
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_UNREGISTER_NET, NULL,
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_UNREGISTER_NET, NULL,
- 		      0, NULL, 0, 1);
- 
- 	return chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt),
-@@ -390,7 +400,8 @@ static u16 nbl_disp_chan_get_vsi_id_req(void *priv)
- 	struct nbl_chan_param_get_vsi_id result = {0};
- 	struct nbl_chan_send_info chan_send;
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_GET_VSI_ID, &param,
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_GET_VSI_ID, &param,
- 		      sizeof(param), &result, sizeof(result), 1);
- 	chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
- 
-@@ -416,7 +427,8 @@ static void nbl_disp_chan_get_eth_id_req(void *priv, u16 vsi_id, u8 *eth_mode, u
- 
- 	param.vsi_id = vsi_id;
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_GET_ETH_ID,  &param, sizeof(param),
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_GET_ETH_ID,  &param, sizeof(param),
- 		      &result, sizeof(result), 1);
- 	chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
- 
-@@ -444,7 +456,8 @@ nbl_disp_chan_get_vsi_global_qid_req(void *priv, u16 vsi_id, u16 local_qid)
- 	param.vsi_id = vsi_id;
- 	param.local_qid = local_qid;
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_GET_VSI_GLOBAL_QUEUE_ID,
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_GET_VSI_GLOBAL_QUEUE_ID,
- 		      &param, sizeof(param), NULL, 0, 1);
- 	return chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
- }
-@@ -467,7 +480,8 @@ static int nbl_disp_chan_setup_q2vsi_req(void *priv, u16 vsi_id)
- 
- 	param.vsi_id = vsi_id;
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_SETUP_Q2VSI, &param,
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_SETUP_Q2VSI, &param,
- 		      sizeof(param), NULL, 0, 1);
- 	return chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
- }
-@@ -490,7 +504,8 @@ static void nbl_disp_chan_remove_q2vsi_req(void *priv, u16 vsi_id)
- 
- 	param.vsi_id = vsi_id;
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_REMOVE_Q2VSI, &param,
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_REMOVE_Q2VSI, &param,
- 		      sizeof(param), NULL, 0, 1);
- 	chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
- }
-@@ -519,7 +534,8 @@ static int nbl_disp_chan_register_vsi2q_req(void *priv, u16 vsi_index, u16 vsi_i
- 	param.queue_offset = queue_offset;
- 	param.queue_num = queue_num;
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_REGISTER_VSI2Q, &param, sizeof(param),
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_REGISTER_VSI2Q, &param, sizeof(param),
- 		      NULL, 0, 1);
- 
- 	return chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
-@@ -543,7 +559,8 @@ static int nbl_disp_chan_setup_rss_req(void *priv, u16 vsi_id)
- 
- 	param.vsi_id = vsi_id;
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_SETUP_RSS, &param,
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_SETUP_RSS, &param,
- 		      sizeof(param), NULL, 0, 1);
- 	return chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
- }
-@@ -566,7 +583,8 @@ static void nbl_disp_chan_remove_rss_req(void *priv, u16 vsi_id)
- 
- 	param.vsi_id = vsi_id;
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_REMOVE_RSS, &param,
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_REMOVE_RSS, &param,
- 		      sizeof(param), NULL, 0, 1);
- 	chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
- }
-@@ -583,7 +601,8 @@ static void nbl_disp_chan_get_board_info_req(void *priv, struct nbl_board_port_i
- 	const struct nbl_channel_ops *chan_ops = NBL_DISP_MGT_TO_CHAN_OPS(disp_mgt);
- 	struct nbl_chan_send_info chan_send;
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_GET_BOARD_INFO, NULL,
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_GET_BOARD_INFO, NULL,
- 		      0, board_info, sizeof(*board_info), 1);
- 	chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
- }
-@@ -602,7 +621,8 @@ static void nbl_disp_chan_clear_flow_req(void *priv, u16 vsi_id)
- 	const struct nbl_channel_ops *chan_ops = NBL_DISP_MGT_TO_CHAN_OPS(disp_mgt);
- 	struct nbl_chan_send_info chan_send = {0};
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_CLEAR_FLOW, &vsi_id, sizeof(vsi_id), NULL, 0, 1);
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_CLEAR_FLOW, &vsi_id, sizeof(vsi_id), NULL, 0, 1);
- 	chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
- }
- 
-@@ -627,7 +647,8 @@ nbl_disp_chan_add_macvlan_req(void *priv, u8 *mac, u16 vlan_id, u16 vsi_id)
- 	param.vlan = vlan_id;
- 	param.vsi = vsi_id;
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_ADD_MACVLAN, &param, sizeof(param), NULL, 0, 1);
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_ADD_MACVLAN, &param, sizeof(param), NULL, 0, 1);
- 	return chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
- }
- 
-@@ -652,7 +673,8 @@ nbl_disp_chan_del_macvlan_req(void *priv, u8 *mac, u16 vlan_id, u16 vsi_id)
- 	param.vlan = vlan_id;
- 	param.vsi = vsi_id;
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_DEL_MACVLAN, &param, sizeof(param), NULL, 0, 1);
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_DEL_MACVLAN, &param, sizeof(param), NULL, 0, 1);
- 	chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
- }
- 
-@@ -673,7 +695,8 @@ static int nbl_disp_chan_add_multi_rule_req(void *priv, u16 vsi_id)
- 
- 	param.vsi = vsi_id;
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_ADD_MULTI_RULE, &param, sizeof(param), NULL, 0, 1);
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_ADD_MULTI_RULE, &param, sizeof(param), NULL, 0, 1);
- 	return chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
- }
- 
-@@ -694,7 +717,8 @@ static void nbl_disp_chan_del_multi_rule_req(void *priv, u16 vsi)
- 
- 	param.vsi = vsi;
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_DEL_MULTI_RULE, &param, sizeof(param), NULL, 0, 1);
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_DEL_MULTI_RULE, &param, sizeof(param), NULL, 0, 1);
- 	chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
- }
- 
-@@ -734,7 +758,8 @@ static int nbl_disp_chan_cfg_multi_mcast_req(void *priv, u16 vsi, u16 enable)
- 
- 	param.vsi = vsi;
- 	param.enable = enable;
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_CFG_MULTI_MCAST_RULE,
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_CFG_MULTI_MCAST_RULE,
- 		      &param, sizeof(param), NULL, 0, 1);
- 	return chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
- }
-@@ -757,7 +782,8 @@ static int nbl_disp_chan_cfg_dsch_req(void *priv, u16 vsi_id, bool vld)
- 	param.vsi_id = vsi_id;
- 	param.vld = vld;
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_CFG_DSCH, &param, sizeof(param), NULL, 0, 1);
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_CFG_DSCH, &param, sizeof(param), NULL, 0, 1);
- 	return chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
- }
- 
-@@ -781,7 +807,8 @@ static int nbl_disp_chan_setup_cqs_req(void *priv, u16 vsi_id, u16 real_qps, boo
- 	param.real_qps = real_qps;
- 	param.rss_indir_set = rss_indir_set;
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_SETUP_CQS, &param, sizeof(param), NULL, 0, 1);
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_SETUP_CQS, &param, sizeof(param), NULL, 0, 1);
- 	return chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
- }
- 
-@@ -802,7 +829,8 @@ static void nbl_disp_chan_remove_cqs_req(void *priv, u16 vsi_id)
- 
- 	param.vsi_id = vsi_id;
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_REMOVE_CQS, &param, sizeof(param), NULL, 0, 1);
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_REMOVE_CQS, &param, sizeof(param), NULL, 0, 1);
- 	chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
- }
- 
-@@ -843,7 +871,8 @@ static void nbl_disp_chan_get_link_state_req(void *priv, u8 eth_id,
- 
- 	param.eth_id = eth_id;
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_GET_LINK_STATE, &param, sizeof(param),
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_GET_LINK_STATE, &param, sizeof(param),
- 		      eth_link_info, sizeof(*eth_link_info), 1);
- 	chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
- }
-@@ -881,7 +910,8 @@ static int nbl_disp_chan_get_uvn_pkt_drop_stats_req(void *priv, u16 vsi_id,
- 	param.vsi_id = vsi_id;
- 	param.num_queues = num_queues;
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_GET_UVN_PKT_DROP_STATS,
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_GET_UVN_PKT_DROP_STATS,
- 		      &param, sizeof(param),
- 		      uvn_stat_pkt_drop, num_queues * sizeof(*uvn_stat_pkt_drop), 1);
- 	return chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
-@@ -906,7 +936,8 @@ static int nbl_disp_chan_get_ustore_total_pkt_drop_stats_req(void *priv, u8 eth_
- 	const struct nbl_channel_ops *chan_ops = NBL_DISP_MGT_TO_CHAN_OPS(disp_mgt);
- 	struct nbl_chan_send_info chan_send = {0};
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_GET_USTORE_TOTAL_PKT_DROP_STATS,
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_GET_USTORE_TOTAL_PKT_DROP_STATS,
- 		      &eth_id, sizeof(eth_id), ustore_stats, sizeof(*ustore_stats), 1);
- 	return chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
- }
-@@ -990,7 +1021,8 @@ static void nbl_disp_get_private_stat_data_req(void *priv, u32 eth_id, u64 *data
- 
- 	param.eth_id = eth_id;
- 	param.data_len = data_len;
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_GET_ETH_STATS, &param,
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_GET_ETH_STATS, &param,
- 		      sizeof(param), data, data_len, 1);
- 	chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
- }
-@@ -1016,7 +1048,8 @@ static int nbl_disp_chan_set_mtu_req(void *priv, u16 vsi_id, u16 mtu)
- 	param.mtu = mtu;
- 	param.vsi_id = vsi_id;
- 
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_MTU_SET,
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_MTU_SET,
- 		      &param, sizeof(param), NULL, 0, 1);
- 	return chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt),
- 				  &chan_send);
-@@ -1056,7 +1089,8 @@ static int nbl_disp_chan_set_promisc_mode_req(void *priv, u16 vsi_id, u16 mode)
- 
- 	param.vsi_id = vsi_id;
- 	param.mode = mode;
--	NBL_CHAN_SEND(chan_send, 0, NBL_CHAN_MSG_SET_PROSISC_MODE,
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_SET_PROSISC_MODE,
- 		      &param, sizeof(param), NULL, 0, 1);
- 	return chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt),
- 				  &chan_send);
-@@ -1429,11 +1463,36 @@ static int nbl_disp_leonis_uninit(void *p)
- 	return 0;
- }
- 
-+static int nbl_disp_draco_init(void *p)
-+{
-+	struct nbl_dispatch_mgt *disp_mgt = (struct nbl_dispatch_mgt *)p;
-+	struct nbl_common_info *common = disp_mgt->common;
-+	int ret;
-+
-+	if (NBL_IS_NOT_COEXISTENCE(common) && !common->is_vf)
-+		nbl_disp_setup_ctrl_lvl(disp_mgt, NBL_DISP_CTRL_LVL_MGT);
-+	else
-+		nbl_disp_setup_ctrl_lvl(disp_mgt, NBL_DISP_CTRL_LVL_NET);
-+	ret = nbl_disp_setup_msg(disp_mgt);
-+
-+	return ret;
-+}
-+
-+static int nbl_disp_draco_uninit(void *p)
-+{
-+	RTE_SET_USED(p);
-+	return 0;
-+}
-+
- static struct nbl_product_dispatch_ops nbl_product_dispatch_ops[NBL_PRODUCT_MAX] = {
- 	[NBL_LEONIS_TYPE] = {
- 		.dispatch_init		= nbl_disp_leonis_init,
- 		.dispatch_uninit	= nbl_disp_leonis_uninit,
- 	},
-+	[NBL_DRACO_TYPE] = {
-+		.dispatch_init		= nbl_disp_draco_init,
-+		.dispatch_uninit	= nbl_disp_draco_uninit,
-+	},
- };
- 
- struct nbl_product_dispatch_ops *nbl_dispatch_get_product_ops(enum nbl_product_type product_type)
-diff --git a/drivers/net/nbl/nbl_dispatch.h b/drivers/net/nbl/nbl_dispatch.h
-index d1572769fe..f1675dd94e 100644
---- a/drivers/net/nbl/nbl_dispatch.h
-+++ b/drivers/net/nbl/nbl_dispatch.h
-@@ -17,6 +17,7 @@
- #define NBL_DISP_MGT_TO_DISP_OPS(disp_mgt)	(NBL_DISP_MGT_TO_DISP_OPS_TBL(disp_mgt)->ops)
- #define NBL_DISP_MGT_TO_DISP_PRIV(disp_mgt)	(NBL_DISP_MGT_TO_DISP_OPS_TBL(disp_mgt)->priv)
- #define NBL_DISP_MGT_TO_COMMON(disp_mgt)	((disp_mgt)->common)
-+#define NBL_DISP_MGT_GET_DST_ID(disp_mgt)	((disp_mgt)->common->mgt_pf)
- 
- struct nbl_dispatch_mgt {
- 	struct nbl_resource_ops_tbl *res_ops_tbl;
-diff --git a/drivers/net/nbl/nbl_include/nbl_def_channel.h b/drivers/net/nbl/nbl_include/nbl_def_channel.h
-index 9e36dfabdd..a559e07220 100644
---- a/drivers/net/nbl/nbl_include/nbl_def_channel.h
-+++ b/drivers/net/nbl/nbl_include/nbl_def_channel.h
-@@ -328,6 +328,7 @@ struct nbl_chan_param_register_net_info {
- struct nbl_chan_param_get_vsi_id {
- 	u16 vsi_id;
- 	u16 type;
-+	u16 sfid;
- };
- 
- struct nbl_chan_param_get_eth_id {
+
+base-commit: baff659fce98bdabe904c4061970a03fdc0f9b6f
 -- 
 2.53.0
 
