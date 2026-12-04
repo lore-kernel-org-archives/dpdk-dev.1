@@ -2,75 +2,76 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38EC3606A322
-	for <dpdk-dev@archiver.kernel.org>; Fri,  4 Dec 2026 19:13:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AF8A606A322
+	for <dpdk-dev@archiver.kernel.org>; Fri,  4 Dec 2026 19:21:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=LAj11IxM
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Zb8rMjkW
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 7869940A6B;
-	Fri,  4 Dec 2026 20:13:23 +0100 (CET)
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com
- [209.85.210.180])
- by mails.dpdk.org (Postfix) with ESMTPS id 6966A40693
- for <dev@dpdk.org>; Fri,  4 Dec 2026 20:13:21 +0100 (CET)
-Received: by mail-pf1-f180.google.com with SMTP id
- d2e1a72fcca58-8b67f25e6e1so731966b3a.0
- for <dev@dpdk.org>; Fri, 04 Dec 2026 11:13:21 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 2891240A6B;
+	Fri,  4 Dec 2026 20:21:44 +0100 (CET)
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com
+ [209.85.216.47])
+ by mails.dpdk.org (Postfix) with ESMTPS id 6930E40693
+ for <dev@dpdk.org>; Fri,  4 Dec 2026 20:21:42 +0100 (CET)
+Received: by mail-pj1-f47.google.com with SMTP id
+ 98e67ed59e1d1-3b4a93d0814so691584a91.1
+ for <dev@dpdk.org>; Fri, 04 Dec 2026 11:21:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796411599;
- x=1797016399; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796412101;
+ x=1797016901; darn=dpdk.org; 
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=NwH39gdseo6MpJgW7STmiLzJQbg4PqxtSsURQjUtNgw=;
- b=LAj11IxMTn0DDt3JDPlVDYohGv3aOmx/aaXaYWETjbhiHFrX5cbuGYGNXQnkHWII6n
- MeEfHicp2fRHELClsXlWsZ0Xw/8w8VfXdE7r8ay+L1yVvk6SdJqOEl8O+j0SKzGz+al2
- QFqTIDubRDeWxtefw45Ogaz4f96aJvElGVRLAgHEKeobjwAPmnUl+hLJm3MZsXRE1BvM
- MPJ5SlQE6SrDMnn7Oy1dYXb6OskajFTgJu8JlolUhe8ZzCsOorPrJEI/4SIh/5lN2wyz
- e9cLwvY6XRFV/1gm9mGXIesK2HakEqChb/Jm0ohOoyihPgm0wqOwt+bB5UX3KynKm81v
- OTpA==
+ bh=lR9zhGBpu91fnNa4hNYW2QXn1oXtf2fQGS8BLFaZg64=;
+ b=Zb8rMjkWGiLZZWzBmbNZl1aNflJweRR6qH8OsHzzh7OGzH627nIsBi4oRIaZatmSdo
+ cS4rEaPJcva5sxnI/mo5r0Z96DwcfP45RLUPdYoBiC+Eqdyqea381O3B1nRInAK+g4j+
+ oOVIyjH8e9Qc89NevHRVV2jcXHmyKl2+pXCYyWd4njB4NAOxZDWf99AHcDrj+Y0p+jtH
+ KWL60ANA5rGf8/nyghIJB+dzkyxs0J2gJ7fDlAA5GHLye5pmqllBdKS+bM1MW1ZnXU/Y
+ thMJShD2B0pWdP5RHXjnSP++7RWwE9RJL9IrVSzSHemtkHL+HW4FkrvEjnSCytJw4ycF
+ SArQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796411599; x=1797016399;
+ d=1e100.net; s=20260707; t=1796412101; x=1797016901;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=NwH39gdseo6MpJgW7STmiLzJQbg4PqxtSsURQjUtNgw=;
- b=BUArilwVR6TpiiGnLgFSaERQQ94aBZy2RAATj5hDVgJFotH5CWGqwoHjql5qOJctRj
- FjBE3OsgunJ3caVtWvoCXNuZ6CeBKC3MOWkT0imK33U/xXUlUhsUXVRPAdmFOR3GD+V5
- ULYuddahGNcOGq/UWvKN6CwlKfxu3fS64/TGGsDqJp6IvZ3FVdWFBXFzHxf9p1Xw1kd/
- FYR2kjAFvSQANYqvcU79GA5I6a9MB78f1zTvdxALVhS3AzXSe9z6ptT2Qi2jSL+PajzY
- eTWbsKrEom8Ffw36pnt0RhNgP3QJSciwZasm58aMZPXAYaDa+Ipq52LFpVJIXxPMW8gx
- FD+A==
-X-Gm-Message-State: AB4q+uFIjS5cwsw3oeiuA02ntNSIpxIvnvcQrHnsVQisBUKyDKVmV8E3
- gZiSdHX6O3fF44JwQ9eBUmipYBI60QQsMFPYwyQUmiPdarHgZv2sawFa5JHSUNddpO6TSq++meZ
- HGP8G
-X-Gm-Gg: AZFdTZcZkvFq0AKiMKEjbvmGvSAixsizmINSHaUM4KlSyX6REki+uTus0HbMZ76b0T7
- rky8JviTihgn7TF9fczyhuW2jz0LitbY+OtN1A1auWptwGeTGEV6wppgTs6UXG6/yAYfGpntP4g
- TH0BZiIaFT5WIUG9t1NJUK9bVCwbmvC56kgDaxVbjSwpwashh0JUHk/DzeaTWsyVoDlwOLCLeW7
- RoZwrHa43gwSUj1vt6to1FXaGYc//NaSS/wEleSzMEBQFBwYgkr0hRDlwut1J+imrKLEH7VzoS0
- Z5uKmlZTkpygxSI4utMS0P+4pcTGd7rsgCn+WJDS+SSzu8gySmGAc5j0EaXrwSqaL45S5HeYBBJ
- P2daJtXOeabybWhJG3GnP98Kp04cVE14dP2kT2Ht9AzA93Jb3hu5ddtAa5JVMh5eZR8KcMtMs6I
- PYL+/LAUdtvKtsg22Rp0Z00yCP7/mlhCO7qtln9hxq40bsuOymhebwTlmKx6pVrqUxaXP2TL/r2
- 9Yu/oEDvgcEJG1oBEJsbfD8ykuaRmXpCTZrXDB7PrM9kw+vcXL0dbvKnGFjDMmffbaO3PczwAHa
- S9OXG7jpU+g3oVlwufp5uA6EvrR6VfR0VTKOGd6+qbksNaEJFmk2/83x8raelDtHQTF8nQ==
-X-Received: by 2002:a17:90b:3901:b0:3b4:52b:4dd with SMTP id
- 98e67ed59e1d1-3b5e06c6053mr2601022a91.65.1796411599292; 
- Fri, 04 Dec 2026 11:13:19 -0800 (PST)
+ bh=lR9zhGBpu91fnNa4hNYW2QXn1oXtf2fQGS8BLFaZg64=;
+ b=FaemH2BU4L4J6WMNI5aVf5vnJE6LGRKoPxq6CWWO4819UusBEfiawU70VWivBbETAP
+ iSyfdKov+v2V6V7Pk5LYb72EAxH0stILu6aB2YvVaMBg6VTf04v6HOLrCVDedOsVAPWN
+ LY69ArZ+WYf9UKVNgESbtAdTefweQxhAadBBGrXa6vAVPRzGgynmz6kTFAg0/vGF+JAO
+ bpc3t5ghByUszy5276BNCHp3dzvBV4Tv19RNpOWckcAqVvcZkUd/Qmfdp7KEH7tdWmRz
+ BPBSJiWL2q0iEVOpfFLhnQBxnhlEaiaTMw91CydgwUv/Dd6lHYR6KGQe+/TjLbsZIc/x
+ sbyQ==
+X-Gm-Message-State: AB4q+uHRN6tBj3npqjkwv8653yRTwyPwJZiUbv0goJrt47QG5Hw/cV3o
+ uT2FoMStbCRNfu23VAtw57jem2cHNjc0RSRKjepFqIjVwytRN0h+ElTrYkDKOso8o3OKVKmyPUR
+ qDbdwZGE=
+X-Gm-Gg: AZFdTZcDpuzJVBZUUwhMLirpJJFI+/bqfxkb9ZkRt1Rva9xSRScSG0QF1OT2PFyC22I
+ m+ZT2w42LF/Hpl7MIm4lwaNB9pt8mZWMreWB9kDEfieO9Cf0p4uaBt8hIlAIgDjFO45oVI2rGyb
+ c/hUd/QEmseXNSYc8yFhN+M/AVKf7jdA2L4brHfLNajOcNmDd0iZ2b53ihgvG10TcCKCzH4WvvG
+ G+9Y+ZSzLQK03tntsgCfDm9ySzUzyrnzwuH9PFfj7ZPgU4zIXuA2tGrdrsFL9lLZyrksfQqSPUp
+ WBi11W7iVU+gcrknHyEeLjKqVvk0JGJHkXMK+zDWnMuhqWM68YOfpxxTGBXWtDWTCspbw5A2tCS
+ 0/wA8x1JKiF3Ys+lvE0gbMF7DvZVfRgFCUvLjPmSyaJVm/qPgzbsuM4rmBj5xHR+47Yn/xvBjPg
+ t7376JPAoLy2noQx8zHe9dGFAvQPLfLm+b+TPR4LFg++NjwL/PQ41XRMpHLeUMv5cH5Vck4+bkJ
+ iLXh15XQuyTJpjmFM9pbw3qtipZyN8tSW8Bao7yikiIBfN7e6QQiSrppVlKfPFXGJQTReG4K7O6
+ 8Qp/DWcGwISuLCDdxL8YXIpEwwWNnxlAUI9tZefrIi+uid6BJyv0kLFVIvGihwS7gDoKzk9wVcI
+ eYODjoANjTnPkpTw=
+X-Received: by 2002:a17:90b:4a8b:b0:3b3:7759:d2da with SMTP id
+ 98e67ed59e1d1-3b5e055042cmr2556922a91.5.1796412100418; 
+ Fri, 04 Dec 2026 11:21:40 -0800 (PST)
 Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b61a8c4972sm123182a91.0.2026.12.04.11.13.18
+ 98e67ed59e1d1-3b5ddb881bfsm5290414a91.1.2026.12.04.11.21.39
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 11:13:19 -0800 (PST)
-Date: Fri, 4 Dec 2026 11:13:16 -0800
+ Fri, 04 Dec 2026 11:21:40 -0800 (PST)
+Date: Fri, 4 Dec 2026 11:21:38 -0800
 From: Stephen Hemminger <stephen@networkplumber.org>
-To: Joshua Washington <joshwash@google.com>
+To: Dimon Zhao <dimon.zhao@nebula-matrix.com>
 Cc: dev@dpdk.org
-Subject: Re: [PATCH 00/12] net/gve: stability fixes and DQO scattered Rx
- support
-Message-ID: <20261204111316.53553b15@phoenix.local>
-In-Reply-To: <20261203232637.1044501-1-joshwash@google.com>
-References: <20261203232637.1044501-1-joshwash@google.com>
+Subject: Re: [PATCH v3 00/11] net/nbl: add Draco support
+Message-ID: <20261204112138.19198d0a@phoenix.local>
+In-Reply-To: <20261204080956.923866-1-dimon.zhao@nebula-matrix.com>
+References: <20261126073430.3168813-1-dimon.zhao@nebula-matrix.com>
+ <20261204080956.923866-1-dimon.zhao@nebula-matrix.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
@@ -90,219 +91,236 @@ X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu,  3 Dec 2026 15:26:23 -0800
-Joshua Washington <joshwash@google.com> wrote:
+On Fri,  4 Dec 2026 16:09:44 +0800
+Dimon Zhao <dimon.zhao@nebula-matrix.com> wrote:
 
-> This patch series collects 11 bug fixes followed by DQO scattered Rx
-> support for the GVE PMD:
+> This series adds support for Nebulamatrix Draco adapters to the NBL PMD.
 > 
-> Fixes (patches 01-11):
-> - Disable per-queue start/stop ops until individual queue lifecycle
->   commands are supported, preventing device/driver ring desync.
-> - Free partially received GQI Rx chains on queue teardown and avoid
->   allocating an extra unposted mbuf in GQI Rx queue setup.
-> - Guard against integer underflow in GQI Rx when frag_size < GVE_RX_PAD
->   and against integer truncation / descriptor bounds violations in GQI
->   QPL Tx.
-> - Stop counting normal ring-exhaustion backpressure as oerrors in DQO
->   Tx.
-> - Disable unsupported TCP LRO/RSC offload and drop multi-segment Rx
->   packets when scatter is disabled in DQO.
-> - Reject non-power-of-2 ring sizes in DQO Rx/Tx setup.
-> - Handle RSS allocation failures cleanly without corrupting cached state.
-> - Reject unsupported flow attributes and item masks.
-> 
-> Feature (patch 12):
-> - Add scattered Rx offload support for the DQO descriptor format.
+> Changes in v3:
+> - Fold the Leonis Tx VLAN fallback stride fix and its size check into
+>   the Tx/Rx burst patch so the series applies directly to dpdk-next-net.
 
-Lots of feedback from AI review pass.
+Still several things in AI review that need addressing.
 
-Review of "net/gve" series (12 patches), applied on top of 27.03-rc0.
-Patches 04, 07, 08 and 12 need next-net context; hunks were adjusted
-to apply here.  All 12 commits build with -Dwerror=true.
+Review: net/nbl draco support v3 (11 patches, bundle 2299)
+
+Applied to main at ddb3b0c47 ("version: 27.03-rc0"); patch 11 applied
+with the release notes excluded.  All 11 commits build with
+-Dwerror=true -Denable_drivers=net/nbl, so no bisect breakage.
+
+Descriptor layouts verified by compiling offsetof/sizeof: both arms of
+union nbl_chan_tx_desc are 64 bytes and both arms of
+union nbl_chan_rx_desc are 16, so the ring allocations do not change
+for leonis.
+
 
 Errors
-======
+------
 
-Patch 07/12, 12/12: rxq->scatter is stale after reconfigure
+09/11: xstats init error path double-frees, and destroys a mutex that
+was never initialized
 
-rxq->scatter is latched at Rx queue setup:
+nbl_dev_hw_xstats_init() frees four pointers without clearing them:
 
-  gve_rx.c:
-	rxq->scatter = !!(offloads & RTE_ETH_RX_OFFLOAD_SCATTER);
-  gve_rx_dqo.c:
-	rxq->scatter = !!(offloads & RTE_ETH_RX_OFFLOAD_SCATTER);
+  free_xstats:
+      free(net_dev->hw_xstats_bits);
+      free(net_dev->hw_xstats_total);
+      free(net_dev->hw_xstats);
+      rte_free(net_dev->hw_xstats_offset);
+      return ret;
 
-rte_eth_dev_configure() may run again on a stopped port with
-different Rx offloads, and eth_dev_rx_queue_config() only releases
-queues above the new count, so queues set up earlier survive with
-the old flag.  gve_dev_configure() updates dev->data->scattered_rx
-from the new port offloads, but nothing updates rxq->scatter.
+nbl_dev_common_start() propagates that failure out through
+nbl_dev_snic_start(), so rte_eth_dev_start() fails.  nbl_dev_close()
+then calls nbl_dev_release_pf() -> nbl_core_stop() -> nbl_dev_stop()
+-> nbl_dev_snic_stop() unconditionally, and that frees the same four
+pointers a second time:
 
-configure(no SCATTER), rx_queue_setup, configure(SCATTER), start:
-the port has scatter on, rxq->scatter is false, and every chained
-frame is dropped and counted as an Rx error:
+      if (net_dev->hw_xstats_total)
+              pthread_mutex_destroy(&net_dev->hw_xstats_lock);
+      free(net_dev->hw_xstats_bits);
+      free(net_dev->hw_xstats_total);
+      free(net_dev->hw_xstats);
+      rte_free(net_dev->hw_xstats_offset);
 
-  gve_rx_dqo.c, gve_rx_seg_invalid_dqo():
-	bool unexpected_multiseg = is_first_seg && !is_eop && !rxq->scatter;
-  gve_rx.c, gve_rx():
-	if (unlikely(is_first_frag && !is_last_frag && !rxq->scatter)) {
+When the failure is the hw_xstats_bits calloc or get_hw_xstats_bits,
+hw_xstats_total is non-NULL, so pthread_mutex_destroy() also runs on a
+mutex that pthread_mutex_init() never reached.
 
-gve_rx_check_scatter() returns 0 at its first test in this case, so
-the mismatch is never noticed.  In the other order the flag stays
-true and GQI hands multi-segment mbufs to an application that
-disabled the offload, since that function only re-validates the
-buffer size.
+hw_xstats_cnt is already set by then as well, so nbl_xstats_reset()
+and nbl_dev_update_hw_stats() both pass their
+"if (net_dev->hw_xstats_total)" test, lock the uninitialized mutex and
+write into the freed arrays.
 
-The comment 12/12 adds to gve_dev_start() already describes this
-sequence ("keeps Rx queues already set up, so check them again"), so
-refresh the flag there as well:
+Set each pointer to NULL after freeing, in both functions, and track
+whether the mutex was initialized.  While you are there,
+hw_xstats_offset is the only one of the four allocated with
+rte_zmalloc; it is CPU-only bookkeeping, so calloc fits and the free
+path becomes uniform.
 
-	for (i = 0; i < dev->data->nb_rx_queues; i++) {
-		struct gve_rx_queue *rxq = dev->data->rx_queues[i];
+09/11: pthread mutex in rte_zmalloc memory with default attributes
 
-		if (rxq != NULL)
-			rxq->scatter = !!(dev->data->dev_conf.rxmode.offloads &
-					  RTE_ETH_RX_OFFLOAD_SCATTER);
-	}
+  pthread_mutex_t hw_xstats_lock;
+
+is added to struct nbl_dev_net_mgt, which comes from the DPDK heap:
+
+  net_dev = rte_zmalloc("nbl_dev_net",
+                        sizeof(struct nbl_dev_net_mgt), 0);
+
+and is initialized process-private:
+
+  ret = pthread_mutex_init(&net_dev->hw_xstats_lock, NULL);
+
+That memory is mapped into secondary processes, so the mutex needs
+PTHREAD_PROCESS_SHARED or it must not live there.  rte_spinlock_t is
+not a drop-in substitute while the lock covers a mailbox round trip,
+see the next item; narrowing the critical section first makes either
+primitive correct.
+
 
 Warnings
-========
+--------
 
-Patch 07/12: rxm dereferenced without the NULL check added alongside
+08/11: changes the leonis Tx doorbell and adds a leonis Rx doorbell
 
-	if (unlikely(rxq->ctx.drop_pkt)) {
-		if (rxm != NULL)
-			rte_pktmbuf_free(rxm);
-	...
-	frag_len = rte_le_to_cpu_16(rx_desc->packet_len);
-	rxm->data_len = frag_len;
+Two datapath changes land on leonis, not only draco.
 
-sw_ring[rx_buf_id] is cleared as soon as a completion consumes it and
-is only repopulated by gve_rx_refill_dqo() at the end of the burst, so
-a buf_id repeated within one burst yields rxm == NULL with drop_pkt
-false.  gve_completed_buf_list_push() also runs twice for that id,
-leaving completed_buf_list[id] == id, which makes
-gve_completed_buf_list_pop() hand out the same id indefinitely.  Make
-the two paths agree:
+Tx was a bare queue id:
 
-	} else {
-		rxm = rxq->sw_ring[rx_buf_id];
-		if (unlikely(rxm == NULL)) {
-			PMD_DRV_DP_LOG(ERR, "Duplicate rx_buf_id %u on queue %u",
-				       rx_buf_id, rxq->queue_id);
-			if (!rxq->ctx.drop_pkt) {
-				rxq->stats.errors++;
-				rxq->ctx.drop_pkt = true;
-			}
-		} else {
-			...
-		}
-	}
+  rte_write32(txq->notify_qid, txq->notify);
 
-Patch 07/12: duplicate cleanup in gve_release_rxq_mbufs()
+and now carries a tail pointer and wrap flag:
 
-02/12 already adds the free and clear at the top of the function.
-07/12 adds the same pair again after the loop, so the series ends with:
+  notify_val = nbl_res_txrx_notify_value(txq->notify_qid,
+                                         txq->next_to_use,
+                                         txq->avail_used_flags);
+  rte_write32(notify_val, txq->notify);
 
-	rte_pktmbuf_free(rxq->ctx.mbuf_head);
-	gve_rx_ctx_clear(&rxq->ctx);
+On Rx, nbl_fill_rx_ring() gains
 
-	for (i = 0; i < rxq->nb_rx_desc; i++) {
-	...
-	}
+  rte_write32(nbl_res_txrx_notify_value(rxq->notify_qid,
+                                        desc_index,
+                                        rxq->avail_used_flags),
+              rxq->notify);
 
-	if (rxq->ctx.mbuf_head != NULL)
-		rte_pktmbuf_free(rxq->ctx.mbuf_head);
-	gve_rx_ctx_clear(&rxq->ctx);
+Before this series the Rx doorbell was written once per queue at start
+and never again: nbl_res_txrx_update_rx_ring() has exactly one caller,
+disp_ops->update_rx_ring() in nbl_dev_txrx_start().  So leonis now
+takes an extra MMIO write per NBL_RXQ_REARM_THRESH packets, and its Tx
+doorbell carries a value it never carried before.
 
-The first clear NULLs mbuf_head, so the second pair is dead rather
-than a double free.  Drop the hunk from 07/12.
+The commit offers only "A software test with mocked MMIO verified the
+Leonis tail encoding and refill notifications".  A mock confirms the
+value computed, not that leonis hardware accepts it.  Either confirm
+on leonis hardware and say so in the commit message, or gate both
+writes on product == NBL_DRACO_TYPE and leave leonis alone.
 
-Patch 10/12: documented full-match restriction is still unenforced
+09/11: xstats lock held across a mailbox round trip
 
-gve_flow_mask_is_supported() only rejects bits outside the item's
-default mask:
+Every caller takes hw_xstats_lock and then calls
+nbl_dev_sample_hw_xstats(), whose first statement is
 
-		if ((m[i] & ~s[i]) != 0)
-			return false;
+  ret = disp_ops->get_private_stat_data(
+            NBL_DEV_MGT_TO_DISP_PRIV(dev_mgt),
+            common->eth_id, net_dev->hw_xstats, size);
 
-A partial mask on a field gve does support passes.  Both port bytes of
-rte_flow_item_udp_mask are set, so mask->hdr.src_port = 0x00ff is
-accepted, and
+For draco that resolves to nbl_disp_get_private_stat_data_req(), which
+sends with ack set and waits in nbl_chan_send_msg(): rte_delay_us(50)
+per iteration, up to NBL_CHAN_RETRY_TIMES (20000), so about a second
+worst case.  nbl_dev_update_hw_stats() reaches this from the
+rte_eal_alarm handler, that is, the EAL interrupt thread.
 
-		rule->mask.src_port = mask->hdr.src_port;
+Read into a local buffer with the lock dropped and take the lock only
+to fold the deltas into hw_xstats_offset and hw_xstats_total.  That
+also removes the constraint noted in the second Error above.
 
-is copied verbatim into the AdminQ command by
-gve_adminq_add_flow_rule().
-gve.rst states "Masking is limited to full matches i.e. 0x00...0 or
-0xFF...F" and the commit message says masks are validated against
-each protocol's supported fields.  Either check each
-supported field, e.g.
+05/11: sfid is added to the mailbox request but never populated
 
-	if ((mask->hdr.src_port != 0 && mask->hdr.src_port != UINT16_MAX) ||
-	    (mask->hdr.dst_port != 0 && mask->hdr.dst_port != UINT16_MAX))
-		return reject;
+  u16 sfid;
 
-or drop the claim from the documentation.
+in struct nbl_chan_param_get_vsi_id is the only occurrence of sfid in
+the tree, and nbl_disp_chan_get_vsi_id_req() sends
+
+  struct nbl_chan_param_get_vsi_id param = {0};
+
+so the PF always receives zero there.  Meanwhile 04/11 captures the
+function id and discards it:
+
+  ret = hw_ops->capture_bdf(NBL_RES_MGT_TO_HW_PRIV(res_mgt),
+                            &func_id, &mgt_pf);
+  if (ret)
+          return ret;
+  common->mgt_pf = mgt_pf;
+
+These look like two halves of one change.  If the PF reads the source
+function id out of the request, keep func_id alongside mgt_pf and set
+param.sfid from it.  If the field is response-only padding, call it
+rsv and say so in the commit message.
+
+10/11: draco Rx reports VLAN_STRIPPED from the descriptor alone
+
+  if (rx_ext_hdr->draco.vlan) {
+          rx_mbuf->vlan_tci = rx_ext_hdr->draco.vlan;
+          rx_mbuf->ol_flags = RTE_MBUF_F_RX_VLAN |
+                  RTE_MBUF_F_RX_VLAN_STRIPPED;
+  }
+
+Nothing here consults RTE_ETH_RX_OFFLOAD_VLAN_STRIP, so correctness
+rests entirely on the parse-mode request having taken effect.  That
+request is sent without an ACK:
+
+  NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
+                NBL_CHAN_MSG_CFG_RX_VLAN_PARSE, &param,
+                sizeof(param), NULL, 0, 0);
+
+A PF-side rejection is therefore invisible, and the driver would then
+report a stripped tag on every tagged frame while the application has
+strip disabled.  The leonis path a few lines below does check the
+offload:
+
+  if (rxq->product == NBL_LEONIS_TYPE &&
+      (rxq->eth_dev->data->dev_conf.rxmode.offloads &
+       RTE_ETH_RX_OFFLOAD_VLAN_STRIP))
+
+Check the offload in the draco branch too, or request the ACK so a
+failed parse-mode change is visible.
+
 
 Info
-====
+----
 
-Patch 07/12: DQO Rx queue setup is unusable on a jumbo VPC until 12/12
+03/11: DESC_R and DESC_W are unprefixed, and broader than needed
 
-	if (gve_rx_dqo_needs_scatter(hw->max_mtu, rx_buf_len)) {
-		return -EINVAL;
+Every other macro in nbl_channel.h carries the NBL_ prefix
+(NBL_CHAN_TX_DESC, NBL_CHAN_RX_DESC); these two do not.
 
-With a 2 KB mbuf pool rx_buf_len is 1920, so any max_mtu above 1906
-fails setup unconditionally.  12/12 makes the test conditional on the
-scatter offload.  Both commits build, so bisect is safe, but a bisect
-landing in 07..11 has no working DQO configuration on such a VPC.
-Folding the condition into 07/12 avoids that.
+They also put a runtime product_type branch on roughly fifteen field
+accesses when only four fields move.  From the offsets I compiled: tx
+buf_addr is at 10 for leonis and 8 for draco, tx buf_len at 8 and 16,
+rx buf_len at 2 and 4, rx buf_id at 6 and 2.  flags, srcid, dstid,
+data_len, msg_type, data, msgid and rx buf_addr sit at identical
+offsets in both arms.  Suffixing only the fields that move would
+leave the common ones as plain accesses.
 
-Patch 12/12: RTE_MAX() is dead for DQO
+02/11: the mailbox write flush reads the doorbell register
 
-	check_mtu = gve_is_gqi(priv) ? mtu : RTE_MAX(mtu, priv->max_mtu);
+  rte_write32(rte_cpu_to_le_32(value),
+              ((hw_mgt)->mailbox_bar_hw_addr + (reg)));
+  /* Flush the posted mailbox write. */
+  rte_read32(hw_mgt->mailbox_bar_hw_addr);
 
-rte_eth_dev_configure() and gve_dev_mtu_set() both reject an MTU above
-priv->max_mtu, so the DQO arm always yields priv->max_mtu and the mtu
-argument is unused there.  Using priv->max_mtu directly also makes the
-log line read as the device maximum rather than the requested MTU.
+Offset 0 of that BAR is NBL_MAILBOX_NOTIFY_ADDR, the mailbox
+doorbell.  Reading back the register just written flushes equally well
+without touching the doorbell:
 
-Patch 12/12: frag_len is not checked against rx_buf_len
+  rte_read32(hw_mgt->mailbox_bar_hw_addr + reg);
 
-	frag_len = rte_le_to_cpu_16(rx_desc->packet_len);
-	rxm->data_len = frag_len;
+Replacing the leonis rte_delay_us() with a readback is otherwise a
+good change.
 
-packet_len is a 14-bit field, so it can exceed rx_buf_len, giving a
-segment whose data_len is larger than its buffer; the head's pkt_len
-then accumulates that across the chain.  Pre-existing for the single
-segment case, but 12/12 extends it to chains.  Folding the test into
-gve_rx_seg_invalid_dqo() would cover both.
+08/11: the doorbell encoding has an unrecorded ring-size limit
 
-Patch 07/12: DQO drop state needs an end-of-packet to clear
-
-	if (is_eop)
-		gve_rx_ctx_clear(&rxq->ctx);
-
-drop_pkt now persists across bursts and is cleared only on an
-end-of-packet completion, so a chain that never carries one leaves the
-queue dropping every later completion until it is stopped and started.
-Bounding it on the number of fragments dropped, rather than on EOP
-alone, would make it self-recovering.
-
-Patch 09/12: gve_init_rss_config() error path leaves a dangling key
-
-	if (!gve_rss_conf->indir) {
-		err = -ENOMEM;
-		goto err_with_key;
-	}
-	...
-  err_with_key:
-	rte_free(gve_rss_conf->key);
-	return err;
-
-key is freed but not NULLed, and key_size and indir_size keep the
-values assigned above.  Every current caller lets the local struct die
-on that path, so nothing dereferences it; pre-existing, not introduced
-here, but it is the remaining hole in the area this patch tightens.
+nbl_res_txrx_notify_value() puts the wrap flag in bit 31 and the tail
+in bits 16 to 31, so the tail has to stay inside 15 bits.  That holds
+only because dev_info->{rx,tx}_desc_lim.nb_max is 32768.  Nothing ties
+the two together; a static_assert or a comment at the encoder would
+keep a later nb_max bump from silently corrupting the tail.
