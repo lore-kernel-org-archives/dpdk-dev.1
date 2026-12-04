@@ -2,31 +2,31 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2835606A32C
-	for <dpdk-dev@archiver.kernel.org>; Fri,  4 Dec 2026 08:11:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62537606A322
+	for <dpdk-dev@archiver.kernel.org>; Fri,  4 Dec 2026 08:11:38 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 641B640E13;
-	Fri,  4 Dec 2026 09:10:19 +0100 (CET)
-Received: from out28-170.mail.aliyun.com (out28-170.mail.aliyun.com
- [115.124.28.170])
- by mails.dpdk.org (Postfix) with ESMTPS id B485B40B90
- for <dev@dpdk.org>; Fri,  4 Dec 2026 09:10:12 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id 184A840E1B;
+	Fri,  4 Dec 2026 09:10:20 +0100 (CET)
+Received: from out28-193.mail.aliyun.com (out28-193.mail.aliyun.com
+ [115.124.28.193])
+ by mails.dpdk.org (Postfix) with ESMTPS id 1AC0740B94
+ for <dev@dpdk.org>; Fri,  4 Dec 2026 09:10:13 +0100 (CET)
 X-Alimail-AntiSpam: AC=CONTINUE; BC=0.07436259|-1; CH=green;
- DM=|CONTINUE|false|; DS=CONTINUE|ham_alarm|0.00371323-0.000506075-0.995781;
- FP=4685766837459553391|0|0|0|0|-1|-1|-1; HT=maildocker-contentspam033037028158;
+ DM=|CONTINUE|false|; DS=CONTINUE|ham_alarm|0.00176241-4.6283e-05-0.998191;
+ FP=9401243539846202588|2|2|2|0|-1|-1|-1; HT=maildocker-contentspam033071069091;
  MF=dimon.zhao@nebula-matrix.com; NM=1; PH=DS; RN=4; RT=4; SR=0;
- TI=SMTPD_---.kGSbpuE_1796371808; 
+ TI=SMTPD_---.kGSbpvO_1796371809; 
 Received: from
  dimonzhao-1.NEBULA-MATRIX.COM(mailfrom:dimon.zhao@nebula-matrix.com
- fp:SMTPD_---.kGSbpuE_1796371808 cluster:ay29) by smtp.aliyun-inc.com;
- Fri, 04 Dec 2026 16:10:08 +0800
+ fp:SMTPD_---.kGSbpvO_1796371809 cluster:ay29) by smtp.aliyun-inc.com;
+ Fri, 04 Dec 2026 16:10:09 +0800
 From: Dimon Zhao <dimon.zhao@nebula-matrix.com>
 To: dev@dpdk.org
 Cc: Dimon Zhao <dimon.zhao@nebula-matrix.com>,
  Leon Yu <leon.yu@nebula-matrix.com>, Sam Chen <sam.chen@nebula-matrix.com>
-Subject: [PATCH v3 08/11] net/nbl: support draco Tx and Rx burst
-Date: Fri,  4 Dec 2026 16:09:52 +0800
-Message-ID: <20261204080956.923866-9-dimon.zhao@nebula-matrix.com>
+Subject: [PATCH v3 10/11] net/nbl: support draco hardware VLAN offload
+Date: Fri,  4 Dec 2026 16:09:54 +0800
+Message-ID: <20261204080956.923866-11-dimon.zhao@nebula-matrix.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261204080956.923866-1-dimon.zhao@nebula-matrix.com>
 References: <20261126073430.3168813-1-dimon.zhao@nebula-matrix.com>
@@ -50,230 +50,269 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Register the Draco PCI IDs now that the common Tx and Rx burst
-paths handle the Draco extended headers.
+Advertise VLAN insertion and stripping capabilities for Draco PFs.
+Fill the Tx extension header for hardware VLAN insertion and report
+stripped VLAN metadata from the Rx extension header.
 
-Enable half-offload on Draco Rx queues so the hardware writes the
-16-byte extension header expected by the Rx burst path.
+The hardware supplies a TCI without a separate stripped flag. Check
+the full TCI to preserve priority tags with VID 0 and a nonzero PCP
+or DEI.
 
-Keep single-segment and multi-segment packet handling in the
-existing unified burst functions.
+Configure Rx VLAN parsing by sending a channel request to the
+managing PF without waiting for an ACK. Propagate send errors.
+Update the VLAN offload callback declaration to match its
+implementation.
 
-Restrict software VLAN insertion and stripping to Leonis and
-leave Draco VLAN offload capabilities disabled until hardware
-VLAN support is implemented.
-
-Fix Rx tail encoding by putting the wrap flag in bit 15 of the
-16-bit tail value (bit 31 of the doorbell). ORing the flag into
-bit 0 could change an even producer index into an odd one.
-
-Use the same doorbell format for Leonis and Draco. In addition to
-the initial Rx notification, issue one MMIO doorbell write after
-each refill batch on both products.
-
-A software test with mocked MMIO verified the Leonis tail encoding
-and refill notifications, including when the ring wraps.
-
-Use the reserved 32-byte Tx header slot stride for the software
-header pointer and the descriptor DMA address to avoid overlapping
-Leonis VLAN fallback headers. Check at compile time that the Leonis
-fallback header fits in the slot.
+Initialize the Draco Rx extension header with RSS hash reporting
+disabled so stripped VLAN tags appear in the expected field.
+Apply the configured Rx VLAN strip state before starting the queues.
 
 Signed-off-by: Dimon Zhao <dimon.zhao@nebula-matrix.com>
 ---
- drivers/net/nbl/nbl_dev/nbl_dev.c |  5 ++--
- drivers/net/nbl/nbl_ethdev.c      |  9 ++++++
- drivers/net/nbl/nbl_hw/nbl_txrx.c | 47 +++++++++++++++++++++++--------
- 3 files changed, 47 insertions(+), 14 deletions(-)
+ drivers/net/nbl/nbl_dev/nbl_dev.c             | 45 ++++++++++++++++---
+ drivers/net/nbl/nbl_dev/nbl_dev.h             |  2 +-
+ drivers/net/nbl/nbl_dispatch.c                | 36 +++++++++++++++
+ drivers/net/nbl/nbl_hw/nbl_txrx.c             | 16 ++++++-
+ drivers/net/nbl/nbl_include/nbl_def_channel.h | 12 +++++
+ .../net/nbl/nbl_include/nbl_def_dispatch.h    |  2 +
+ drivers/net/nbl/nbl_include/nbl_include.h     |  9 ++++
+ 7 files changed, 113 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/net/nbl/nbl_dev/nbl_dev.c b/drivers/net/nbl/nbl_dev/nbl_dev.c
-index 965da0ad4e..49b0c2b3a1 100644
+index df20e973df..5b08524bc7 100644
 --- a/drivers/net/nbl/nbl_dev/nbl_dev.c
 +++ b/drivers/net/nbl/nbl_dev/nbl_dev.c
-@@ -81,7 +81,8 @@ static int nbl_dev_txrx_start(struct rte_eth_dev *eth_dev)
- 		param.local_queue_id = i + ring_mgt->queue_offset;
- 		param.intr_en = 0;
- 		param.intr_mask = 0;
--		param.half_offload_en = 0;
-+		/* Enable the 16-byte Rx extension header on Draco. */
-+		param.half_offload_en = adapter->caps.product_type == NBL_DRACO_TYPE;
- 		param.extend_header = 1;
- 		param.split = 0;
- 		param.rxcsum = 1;
-@@ -465,7 +466,7 @@ int nbl_dev_infos_get(struct rte_eth_dev *eth_dev, struct rte_eth_dev_info *dev_
+@@ -301,6 +301,25 @@ int nbl_dev_port_start(struct rte_eth_dev *eth_dev)
+ 	if (ret)
+ 		return ret;
+ 
++	if (adapter->caps.product_type == NBL_DRACO_TYPE && !common->is_vf) {
++		struct nbl_dev_mgt *dev_mgt = NBL_ADAPTER_TO_DEV_MGT(adapter);
++		struct nbl_dispatch_ops *disp_ops = NBL_DEV_MGT_TO_DISP_OPS(dev_mgt);
++
++		/* Initialize UDF0 so the VLAN TCI is written to DW2. */
++		ret = disp_ops->cfg_rss_hash(NBL_DEV_MGT_TO_DISP_PRIV(dev_mgt),
++					     dev_mgt->net_dev->vsi_id, NBL_RX_RSS_HASH_OFF);
++		if (ret) {
++			NBL_LOG(ERR, "Rx extension header config failed %d", ret);
++			return ret;
++		}
++
++		ret = nbl_vlan_offload_set(eth_dev, RTE_ETH_VLAN_STRIP_MASK);
++		if (ret) {
++			NBL_LOG(ERR, "vlan strip config failed %d", ret);
++			return ret;
++		}
++	}
++
+ 	ret = nbl_dev_txrx_start(eth_dev);
+ 	if (ret) {
+ 		NBL_LOG(ERR, "dev_txrx_start failed %d", ret);
+@@ -510,7 +529,7 @@ int nbl_dev_infos_get(struct rte_eth_dev *eth_dev, struct rte_eth_dev_info *dev_
  	dev_info->default_txportconf.nb_queues = ring_mgt->tx_ring_num;
  	dev_info->tx_offload_capa = RTE_ETH_TX_OFFLOAD_MULTI_SEGS;
  	dev_info->rx_offload_capa = RTE_ETH_RX_OFFLOAD_SCATTER;
--	if (!common->is_vf) {
-+	if (adapter->caps.product_type == NBL_LEONIS_TYPE && !common->is_vf) {
+-	if (adapter->caps.product_type == NBL_LEONIS_TYPE && !common->is_vf) {
++	if (!common->is_vf) {
  		dev_info->tx_offload_capa |= RTE_ETH_TX_OFFLOAD_VLAN_INSERT;
  		dev_info->rx_offload_capa |= RTE_ETH_RX_OFFLOAD_VLAN_STRIP;
  	}
-diff --git a/drivers/net/nbl/nbl_ethdev.c b/drivers/net/nbl/nbl_ethdev.c
-index 5a7d8266a4..f714fdccbe 100644
---- a/drivers/net/nbl/nbl_ethdev.c
-+++ b/drivers/net/nbl/nbl_ethdev.c
-@@ -133,6 +133,15 @@ static const struct rte_pci_id pci_id_nbl_map[] = {
- 	{ RTE_PCI_DEVICE(NBL_VENDOR_ID, NBL_DEVICE_ID_M18120_BASE_T_OCP) },
- 	{ RTE_PCI_DEVICE(NBL_VENDOR_ID, NBL_DEVICE_ID_M18120_LX_BASE_T_OCP) },
- 	{ RTE_PCI_DEVICE(NBL_VENDOR_ID, NBL_DEVICE_ID_M18100_VF) },
-+	{ RTE_PCI_DEVICE(NBL_VENDOR_ID, NBL_DEVICE_ID_M18305) },
-+	{ RTE_PCI_DEVICE(NBL_VENDOR_ID, NBL_DEVICE_ID_M18305_LX) },
-+	{ RTE_PCI_DEVICE(NBL_VENDOR_ID, NBL_DEVICE_ID_M18305_BASE_T) },
-+	{ RTE_PCI_DEVICE(NBL_VENDOR_ID, NBL_DEVICE_ID_M18305_LX_BASE_T) },
-+	{ RTE_PCI_DEVICE(NBL_VENDOR_ID, NBL_DEVICE_ID_M18305_OCP) },
-+	{ RTE_PCI_DEVICE(NBL_VENDOR_ID, NBL_DEVICE_ID_M18305_LX_OCP) },
-+	{ RTE_PCI_DEVICE(NBL_VENDOR_ID, NBL_DEVICE_ID_M18305_BASE_T_OCP) },
-+	{ RTE_PCI_DEVICE(NBL_VENDOR_ID, NBL_DEVICE_ID_M18305_LX_BASE_T_OCP) },
-+	{ RTE_PCI_DEVICE(NBL_VENDOR_ID, NBL_DEVICE_ID_M18305_VF) },
- 	{ .vendor_id = 0, /* sentinel */ },
- };
+@@ -883,12 +902,26 @@ int nbl_promiscuous_disable(struct rte_eth_dev *eth_dev)
+ 	return 0;
+ }
  
-diff --git a/drivers/net/nbl/nbl_hw/nbl_txrx.c b/drivers/net/nbl/nbl_hw/nbl_txrx.c
-index 3c30364e60..7cc9231bb6 100644
---- a/drivers/net/nbl/nbl_hw/nbl_txrx.c
-+++ b/drivers/net/nbl/nbl_hw/nbl_txrx.c
-@@ -6,6 +6,12 @@
- #include "nbl_include.h"
- #include "nbl_txrx_ops.h"
+-int nbl_vlan_offload_set(__rte_unused struct rte_eth_dev *dev, __rte_unused int mask)
++int nbl_vlan_offload_set(struct rte_eth_dev *dev, int mask)
+ {
+-	/*
+-	 * No hardware or state change needed since
+-	 * receive does VLAN in software based on rxmode.offload
+-	 */
++	struct rte_eth_conf *dev_conf = &dev->data->dev_conf;
++	struct nbl_adapter *adapter = ETH_DEV_TO_NBL_DEV_PF_PRIV(dev);
++	struct nbl_dev_mgt *dev_mgt = NBL_ADAPTER_TO_DEV_MGT(adapter);
++	struct nbl_dispatch_ops *disp_ops = NBL_DEV_MGT_TO_DISP_OPS(dev_mgt);
++	uint64_t offloads = dev_conf->rxmode.offloads;
++	void *disp_priv = NBL_DEV_MGT_TO_DISP_PRIV(dev_mgt);
++	u16 vsi_id = dev_mgt->net_dev->vsi_id;
++
++	if (mask & RTE_ETH_VLAN_STRIP_MASK) {
++		if (adapter->caps.product_type == NBL_DRACO_TYPE) {
++			if (offloads & RTE_ETH_RX_OFFLOAD_VLAN_STRIP)
++				return disp_ops->cfg_rx_vlan_parse(disp_priv, vsi_id,
++								   NBL_RX_VLAN_PARSE_CVLAN);
++			else
++				return disp_ops->cfg_rx_vlan_parse(disp_priv, vsi_id,
++								   NBL_RX_VLAN_PARSE_OFF);
++		}
++	}
+ 	return 0;
+ }
  
-+static inline u32 nbl_res_txrx_notify_value(u16 qid, u16 next_to_use, u16 flags)
+diff --git a/drivers/net/nbl/nbl_dev/nbl_dev.h b/drivers/net/nbl/nbl_dev/nbl_dev.h
+index d02160d8de..3b4d608caf 100644
+--- a/drivers/net/nbl/nbl_dev/nbl_dev.h
++++ b/drivers/net/nbl/nbl_dev/nbl_dev.h
+@@ -103,6 +103,6 @@ int nbl_xstats_reset(struct rte_eth_dev *eth_dev);
+ int nbl_mtu_set(struct rte_eth_dev *eth_dev, uint16_t mtu);
+ int nbl_promiscuous_enable(struct rte_eth_dev *eth_dev);
+ int nbl_promiscuous_disable(struct rte_eth_dev *eth_dev);
+-int nbl_vlan_offload_set(__rte_unused struct rte_eth_dev *dev, __rte_unused int mask);
++int nbl_vlan_offload_set(struct rte_eth_dev *dev, int mask);
+ 
+ #endif
+diff --git a/drivers/net/nbl/nbl_dispatch.c b/drivers/net/nbl/nbl_dispatch.c
+index 2205c1fc71..f7c296ecab 100644
+--- a/drivers/net/nbl/nbl_dispatch.c
++++ b/drivers/net/nbl/nbl_dispatch.c
+@@ -1049,6 +1049,34 @@ static int nbl_disp_set_mtu(void *priv, u16 vsi_id, u16 mtu)
+ 	return ret;
+ }
+ 
++static int nbl_disp_chan_cfg_rx_vlan_parse_req(void *priv, u16 vsi_id, u16 rx_vlan_mode)
 +{
-+	return qid | ((u32)next_to_use << 16) |
-+		((u32)!!(flags & NBL_PACKED_DESC_F_AVAIL_BIT) << 31);
++	struct nbl_dispatch_mgt *disp_mgt = priv;
++	const struct nbl_channel_ops *chan_ops = NBL_DISP_MGT_TO_CHAN_OPS(disp_mgt);
++	struct nbl_chan_param_cfg_rx_vlan_parse param = {0};
++	struct nbl_chan_send_info chan_send = {0};
++
++	param.vsi_id = vsi_id;
++	param.rx_vlan_mode = rx_vlan_mode;
++	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
++		      NBL_CHAN_MSG_CFG_RX_VLAN_PARSE, &param, sizeof(param), NULL, 0, 0);
++	return chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
 +}
 +
- static int nbl_res_txrx_alloc_rings(void *priv, u16 tx_num, u16 rx_num, u16 queue_offset)
- {
- 	struct nbl_resource_mgt *res_mgt = (struct nbl_resource_mgt *)priv;
-@@ -465,11 +471,13 @@ static void nbl_res_txrx_update_rx_ring(void *priv, u16 index)
- 	struct nbl_resource_mgt *res_mgt = (struct nbl_resource_mgt *)priv;
- 	const struct nbl_hw_ops *hw_ops = NBL_RES_MGT_TO_HW_OPS(res_mgt);
- 	struct nbl_res_rx_ring *rx_ring = NBL_RES_MGT_TO_RX_RING(res_mgt, index);
-+	u16 tail_ptr;
++static int nbl_disp_chan_cfg_rss_hash_req(void *priv, u16 vsi_id, u16 rss_hash_mode)
++{
++	struct nbl_dispatch_mgt *disp_mgt = priv;
++	const struct nbl_channel_ops *chan_ops = NBL_DISP_MGT_TO_CHAN_OPS(disp_mgt);
++	struct nbl_chan_param_cfg_rss_hash param = {0};
++	struct nbl_chan_send_info chan_send = {0};
 +
-+	tail_ptr = rx_ring->next_to_use |
-+		   ((u16)!!(rx_ring->avail_used_flags & NBL_PACKED_DESC_F_AVAIL_BIT) << 15);
++	param.vsi_id = vsi_id;
++	param.rss_hash_mode = rss_hash_mode;
++	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
++		      NBL_CHAN_MSG_CFG_RSS_HASH, &param, sizeof(param), NULL, 0, 1);
++	return chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
++}
++
+ static int nbl_disp_chan_set_mtu_req(void *priv, u16 vsi_id, u16 mtu)
+ {
+ 	struct nbl_dispatch_mgt *disp_mgt = (struct nbl_dispatch_mgt *)priv;
+@@ -1299,6 +1327,14 @@ do {									\
+ 			 NBL_DISP_CTRL_LVL_MGT,				\
+ 			 NBL_CHAN_MSG_SET_PROSISC_MODE,			\
+ 			 nbl_disp_chan_set_promisc_mode_req, NULL);	\
++	NBL_DISP_SET_OPS(cfg_rx_vlan_parse, NULL,			\
++			 NBL_DISP_CTRL_LVL_NEVER,			\
++			 NBL_CHAN_MSG_CFG_RX_VLAN_PARSE,		\
++			 nbl_disp_chan_cfg_rx_vlan_parse_req, NULL);	\
++	NBL_DISP_SET_OPS(cfg_rss_hash, NULL,			\
++			 NBL_DISP_CTRL_LVL_NEVER,			\
++			 NBL_CHAN_MSG_CFG_RSS_HASH,			\
++			 nbl_disp_chan_cfg_rss_hash_req, NULL);		\
+ 	NBL_DISP_SET_OPS(set_mtu, nbl_disp_set_mtu,			\
+ 			 NBL_DISP_CTRL_LVL_MGT,	NBL_CHAN_MSG_MTU_SET,	\
+ 			 nbl_disp_chan_set_mtu_req,			\
+diff --git a/drivers/net/nbl/nbl_hw/nbl_txrx.c b/drivers/net/nbl/nbl_hw/nbl_txrx.c
+index 7cc9231bb6..5a36e5b986 100644
+--- a/drivers/net/nbl/nbl_hw/nbl_txrx.c
++++ b/drivers/net/nbl/nbl_hw/nbl_txrx.c
+@@ -119,8 +119,11 @@ static inline u16 nbl_prep_tx_ehdr_leonis(union nbl_tx_extend_head *head, struct
  
- 	hw_ops->update_tail_ptr(NBL_RES_MGT_TO_HW_PRIV(res_mgt),
--				 rx_ring->notify_qid,
--				 ((!!(rx_ring->avail_used_flags & NBL_PACKED_DESC_F_AVAIL_BIT)) |
--				 rx_ring->next_to_use));
-+				 rx_ring->notify_qid, tail_ptr);
+ static inline u16 nbl_prep_tx_ehdr_draco(union nbl_tx_extend_head *head, struct rte_mbuf *mbuf)
+ {
+-	RTE_SET_USED(head);
+-	RTE_SET_USED(mbuf);
++	if (mbuf->ol_flags & RTE_MBUF_F_TX_VLAN) {
++		head->draco.vlan_tag = mbuf->vlan_tci;
++		head->draco.vlan_etype = NBL_TX_VLAN_ETYPE_0X8100;
++		head->draco.vlan_vld = 1;
++	}
+ 	return 0;
  }
  
- static inline void nbl_fill_rx_ring(struct nbl_res_rx_ring *rxq,
-@@ -507,10 +515,17 @@ static inline void nbl_fill_rx_ring(struct nbl_res_rx_ring *rxq,
- 		rx_desc->flags = flags;
- 	}
- 
-+	rte_write32(nbl_res_txrx_notify_value(rxq->notify_qid, desc_index,
-+					    rxq->avail_used_flags), rxq->notify);
-+
- 	rxq->vq_free_cnt -= fill_num;
- 	rxq->next_to_use = desc_index;
- }
- 
-+static_assert(sizeof(struct nbl_tx_ehdr_leonis) + sizeof(struct rte_ether_hdr) +
-+	      sizeof(struct rte_vlan_hdr) <= NBL_TX_HEADER_LEN,
-+	      "VLAN fallback header exceeds Tx header slot size");
-+
- static inline void nbl_res_txrx_vlan_insert_out_mbuf(struct rte_mbuf *tx_pkt,
- 						     union nbl_tx_extend_head *u,
- 						     u16 vlan_proto, u16 vlan_tci)
-@@ -532,7 +547,7 @@ static u16
- nbl_res_txrx_xmit_pkts(void *tx_queue, struct rte_mbuf **tx_pkts, u16 nb_pkts, u16 extend_set)
- {
- 	struct nbl_res_tx_ring *txq;
--	union nbl_tx_extend_head *tx_region;
-+	void *tx_region;
- 	volatile struct nbl_packed_desc *tx_ring;
- 	struct nbl_tx_entry *sw_ring;
- 	volatile struct nbl_packed_desc *tx_desc, *head_desc;
-@@ -540,6 +555,7 @@ nbl_res_txrx_xmit_pkts(void *tx_queue, struct rte_mbuf **tx_pkts, u16 nb_pkts, u
- 	struct rte_mbuf *tx_pkt;
- 	union nbl_tx_extend_head *u;
- 	rte_iova_t net_hdr_mem;
-+	size_t hdr_offset;
- 	uint64_t dma_addr;
- 	u16 nb_xmit_pkts;
- 	u16 desc_index, head_index, head_flags;
-@@ -549,6 +565,7 @@ nbl_res_txrx_xmit_pkts(void *tx_queue, struct rte_mbuf **tx_pkts, u16 nb_pkts, u
- 	u16 required_headroom;
- 	u16 tx_extend_len;
- 	u16 addr_offset;
-+	u32 notify_val;
- 
- 	txq = tx_queue;
- 	tx_ring = txq->desc;
-@@ -562,13 +579,16 @@ nbl_res_txrx_xmit_pkts(void *tx_queue, struct rte_mbuf **tx_pkts, u16 nb_pkts, u
- 		nbl_tx_free_bufs(txq);
- 
- 	for (nb_xmit_pkts = 0; nb_xmit_pkts < nb_pkts; nb_xmit_pkts++) {
-+		hdr_offset = (size_t)desc_index * NBL_TX_HEADER_LEN;
-+
- 		required_headroom = txq->exthdr_len;
- 		tx_extend_len = txq->exthdr_len;
- 		addr_offset = 0;
- 
- 		tx_pkt = *tx_pkts++;
- 
--		if (tx_pkt->ol_flags & RTE_MBUF_F_TX_VLAN) {
-+		if (txq->product == NBL_LEONIS_TYPE &&
-+		    (tx_pkt->ol_flags & RTE_MBUF_F_TX_VLAN)) {
- 			required_headroom += sizeof(struct rte_vlan_hdr);
- 			/* extend_hdr + ether_hdr + vlan_hdr */
- 			tx_extend_len = required_headroom + sizeof(struct rte_ether_hdr);
-@@ -583,14 +603,15 @@ nbl_res_txrx_xmit_pkts(void *tx_queue, struct rte_mbuf **tx_pkts, u16 nb_pkts, u
- 						    -required_headroom);
+@@ -754,6 +757,15 @@ nbl_res_txrx_recv_pkts(void *rx_queue, struct rte_mbuf **rx_pkts, u16 nb_pkts)
+ 			rx_mbuf->data_len = rx_desc->len - rxq->exthdr_len;
+ 			rx_mbuf->pkt_len = rx_desc->len - rxq->exthdr_len;
+ 			rx_mbuf->port = rxq->port_id;
++			if (rxq->product == NBL_DRACO_TYPE) {
++				rx_mbuf->ol_flags = 0;
++				rx_mbuf->vlan_tci = 0;
++				if (rx_ext_hdr->draco.vlan) {
++					rx_mbuf->vlan_tci = rx_ext_hdr->draco.vlan;
++					rx_mbuf->ol_flags = RTE_MBUF_F_RX_VLAN |
++						RTE_MBUF_F_RX_VLAN_STRIPPED;
++				}
++			}
+ 			rx_mbuf->data_off = RTE_PKTMBUF_HEADROOM + rxq->exthdr_len;
  		} else {
- 			can_push = 0;
--			u = (union nbl_tx_extend_head *)(&tx_region[desc_index]);
-+			u = RTE_PTR_ADD(tx_region, hdr_offset);
- 		}
+ 			last_mbuf->next = rx_entry->mbuf;
+diff --git a/drivers/net/nbl/nbl_include/nbl_def_channel.h b/drivers/net/nbl/nbl_include/nbl_def_channel.h
+index a559e07220..922c24be16 100644
+--- a/drivers/net/nbl/nbl_include/nbl_def_channel.h
++++ b/drivers/net/nbl/nbl_include/nbl_def_channel.h
+@@ -258,7 +258,9 @@ enum nbl_chan_msg_type {
+ 	NBL_CHAN_GET_USTORE_PKT_DROP_STATS,
+ 	NBL_CHAN_GET_USTORE_TOTAL_PKT_DROP_STATS,
  
--		if (tx_pkt->ol_flags & RTE_MBUF_F_TX_VLAN) {
-+		if (txq->product == NBL_LEONIS_TYPE &&
-+		    (tx_pkt->ol_flags & RTE_MBUF_F_TX_VLAN)) {
- 			if (likely(can_push)) {
- 				if (rte_vlan_insert(&tx_pkt)) {
- 					can_push = 0;
--					u = (union nbl_tx_extend_head *)(&tx_region[desc_index]);
-+					u = RTE_PTR_ADD(tx_region, hdr_offset);
- 				}
- 			}
- 			if (unlikely(!can_push)) {
-@@ -627,8 +648,7 @@ nbl_res_txrx_xmit_pkts(void *tx_queue, struct rte_mbuf **tx_pkts, u16 nb_pkts, u
- 			head_flags |= NBL_VRING_DESC_F_NEXT;
- 			txe->mbuf = NULL;
- 			/* padding */
--			head_desc->addr = net_hdr_mem +
--					RTE_PTR_DIFF(&tx_region[desc_index], tx_region);
-+			head_desc->addr = net_hdr_mem + hdr_offset;
- 			head_desc->len = tx_extend_len;
- 			txe->first_id = head_index;
- 			desc_index++;
-@@ -677,7 +697,9 @@ nbl_res_txrx_xmit_pkts(void *tx_queue, struct rte_mbuf **tx_pkts, u16 nb_pkts, u
++	NBL_CHAN_MSG_CFG_RX_VLAN_PARSE = 500,
+ 	NBL_CHAN_MSG_MTU_SET = 501,
++	NBL_CHAN_MSG_CFG_RSS_HASH = 502,
+ 	NBL_CHAN_MSG_SET_RXFH_INDIR = 506,
  
- exit:
- 	/* kick hw_notify_addr */
--	rte_write32(txq->notify_qid, txq->notify);
-+	notify_val = nbl_res_txrx_notify_value(txq->notify_qid, txq->next_to_use,
-+					      txq->avail_used_flags);
-+	rte_write32(notify_val, txq->notify);
- 	txq->txq_stats.tx_packets += nb_xmit_pkts;
- 	return nb_xmit_pkts;
- }
-@@ -754,7 +776,8 @@ nbl_res_txrx_recv_pkts(void *rx_queue, struct rte_mbuf **rx_pkts, u16 nb_pkts)
- 		if (--num_sg)
- 			continue;
+ 	/* mailbox msg end */
+@@ -444,6 +446,16 @@ struct nbl_chan_param_set_promisc_mode {
+ 	u16 mode;
+ };
  
--		if (rxq->eth_dev->data->dev_conf.rxmode.offloads & RTE_ETH_RX_OFFLOAD_VLAN_STRIP)
-+		if (rxq->product == NBL_LEONIS_TYPE &&
-+		    (rxq->eth_dev->data->dev_conf.rxmode.offloads & RTE_ETH_RX_OFFLOAD_VLAN_STRIP))
- 			rte_vlan_strip(rx_mbuf);
++struct nbl_chan_param_cfg_rx_vlan_parse {
++	u16 vsi_id;
++	u16 rx_vlan_mode;
++};
++
++struct nbl_chan_param_cfg_rss_hash {
++	u16 vsi_id;
++	u16 rss_hash_mode;
++};
++
+ struct nbl_chan_param_set_mtu {
+ 	u16 vsi_id;
+ 	u16 mtu;
+diff --git a/drivers/net/nbl/nbl_include/nbl_def_dispatch.h b/drivers/net/nbl/nbl_include/nbl_def_dispatch.h
+index b888f18445..1b590ff50d 100644
+--- a/drivers/net/nbl/nbl_include/nbl_def_dispatch.h
++++ b/drivers/net/nbl/nbl_include/nbl_def_dispatch.h
+@@ -19,6 +19,8 @@ enum {
+ };
  
- 		if (drop) {
+ struct nbl_dispatch_ops {
++	int (*cfg_rx_vlan_parse)(void *priv, u16 vsi_id, u16 rx_vlan_mode);
++	int (*cfg_rss_hash)(void *priv, u16 vsi_id, u16 rss_hash_mode);
+ 	int (*configure_msix_map)(void *priv, u16 num_net_msix, u16 num_others_msix,
+ 				  bool net_msix_mask_en);
+ 	int (*destroy_msix_map)(void *priv);
+diff --git a/drivers/net/nbl/nbl_include/nbl_include.h b/drivers/net/nbl/nbl_include/nbl_include.h
+index 0203e435e4..aa8360820b 100644
+--- a/drivers/net/nbl/nbl_include/nbl_include.h
++++ b/drivers/net/nbl/nbl_include/nbl_include.h
+@@ -80,6 +80,15 @@ struct nbl_func_caps {
+ 	u32 rsv:31;
+ };
+ 
++enum nbl_rx_vlan_parse_mode {
++	NBL_RX_VLAN_PARSE_OFF = 1,
++	NBL_RX_VLAN_PARSE_CVLAN,
++	NBL_RX_VLAN_PARSE_SVLAN,
++	NBL_RX_VLAN_PARSE_CVLAN_OR_SVLAN,
++};
++
++#define NBL_RX_RSS_HASH_OFF 1
++
+ struct nbl_start_rx_ring_param {
+ 	u16 queue_idx;
+ 	u16 nb_desc;
 -- 
 2.53.0
 
