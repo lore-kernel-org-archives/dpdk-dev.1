@@ -2,38 +2,160 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1096F606A322
-	for <dpdk-dev@archiver.kernel.org>; Fri,  4 Dec 2026 06:51:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DE72606A322
+	for <dpdk-dev@archiver.kernel.org>; Fri,  4 Dec 2026 08:07:32 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aoMMRc1a
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 7C3A040DD1;
-	Fri,  4 Dec 2026 07:50:49 +0100 (CET)
-Received: from out28-1.mail.aliyun.com (out28-1.mail.aliyun.com [115.124.28.1])
- by mails.dpdk.org (Postfix) with ESMTPS id 502CF4068E
- for <dev@dpdk.org>; Fri,  4 Dec 2026 07:50:41 +0100 (CET)
-X-Alimail-AntiSpam: AC=CONTINUE; BC=0.07436259|-1; CH=green;
- DM=|CONTINUE|false|;
- DS=CONTINUE|ham_system_inform|0.0308746-0.000694278-0.968431;
- FP=15006675902689447594|0|0|0|0|-1|-1|-1;
- HT=maildocker-contentspam033037006180; MF=dimon.zhao@nebula-matrix.com; NM=1;
- PH=DS; RN=4; RT=4; SR=0; TI=SMTPD_---.kGTgbA4_1796367033; 
-Received: from
- dimonzhao-1.NEBULA-MATRIX.COM(mailfrom:dimon.zhao@nebula-matrix.com
- fp:SMTPD_---.kGTgbA4_1796367033 cluster:ay29) by smtp.aliyun-inc.com;
- Fri, 04 Dec 2026 14:50:33 +0800
-From: Dimon Zhao <dimon.zhao@nebula-matrix.com>
-To: dev@dpdk.org
-Cc: Dimon Zhao <dimon.zhao@nebula-matrix.com>,
- Leon Yu <leon.yu@nebula-matrix.com>, Sam Chen <sam.chen@nebula-matrix.com>
-Subject: [PATCH v2 02/11] net/nbl: add draco HW layer
-Date: Fri,  4 Dec 2026 14:50:10 +0800
-Message-ID: <20261204065020.872815-3-dimon.zhao@nebula-matrix.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204065020.872815-1-dimon.zhao@nebula-matrix.com>
-References: <20261126073430.3168813-1-dimon.zhao@nebula-matrix.com>
- <20261204065020.872815-1-dimon.zhao@nebula-matrix.com>
+	by mails.dpdk.org (Postfix) with ESMTP id B8379402DF;
+	Fri,  4 Dec 2026 09:07:30 +0100 (CET)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+ by mails.dpdk.org (Postfix) with ESMTPS id EF877402AD
+ for <dev@dpdk.org>; Fri,  4 Dec 2026 09:07:27 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796371649; x=1827907649;
+ h=message-id:date:subject:to:cc:references:from:
+ in-reply-to:content-transfer-encoding:mime-version;
+ bh=UUY8h03qN/Q3lMWxZv5w31KrLB2/ea0hJT9FEK90o+w=;
+ b=aoMMRc1asjLYD6zLkROf3cKRigPWZ8H5dtUSDEeDsyfgbL5seI5hAjN+
+ LPEKQLrLKiDDMXt2hew3bn7n9RJvBBtlKhQLUlNxoYZwbNKqedhBJM8Lr
+ 30vooxapcvSydZEkkY7Of8ZxrkEF8eogzRGiFJwe67rZuw+0U95g+d9Ia
+ sjbTg4fxlolieVAM5bGKsoJcpPEa/fH8qC4orkfPkgH+XdSn9oeG7IwaL
+ vPGebiveAl1OjlUKoZPWOMlJ44ed55ft9Gu5Y3xRDODekjfdOvT35OUdp
+ 6K3/zwHgz28Rpy0hf2E0k4UtHdupTt0YTJLgS5/OfBD2HsmBFZU/Y4E3b A==;
+X-CSE-ConnectionGUID: UQILsAwsSMmcwU1ZpEBqZQ==
+X-CSE-MsgGUID: 2Q/ozp5dTxiuaKEnydsnUQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5265195"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5265195"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+ by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 00:07:26 -0800
+X-CSE-ConnectionGUID: jwpP84bxTCSSiY4rMfp7TA==
+X-CSE-MsgGUID: zGCBNdA9Qg+zXBs4DVZ/tQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14593179"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+ by fmviesa010.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 00:07:26 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 00:07:25 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Fri, 4 Dec 2026 00:07:25 -0800
+Received: from BN1PR04CU002.outbound.protection.outlook.com (52.101.56.35) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 00:07:24 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ehrY0pJw5GvtMXDkf1uAb1UxDXLzR82SXn+seNlXcZOqJjPsu07wN2i6GwYn2DNiCVHIgL8d8ygNvxodgZTGKBixQaZk1XfUTJauL/S4YIpU9DNWI8y5pC6P3eP+gPL+AxLdcVz1bgC7id4HBlG62Wmq78K1wWM+ALz7ZaeEAY8h7WcYDpDTNrNGT0ymkP/yXhhdsNpJsDPxwM1NeIi3vtNVH61jf2dcvEM6S6fPDXcKB9biqbu8m84gcTtfk1F5TijuJt6qhJA1QXD4+QoEySerGigXBf5hKAOVS1TYHgM4BZpHHuYF0behmroquBiOdF19Ojwod5Rlcrmq3E20tQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=UUY8h03qN/Q3lMWxZv5w31KrLB2/ea0hJT9FEK90o+w=;
+ b=sZeiC4P/5us3N9g416c8jlvBC3J/lef6Ms6WkFtgko6a++HpHBZLsr8tJvZhUQlvIHWCPsnelokXSuRdc6abXIOdne2ZclVedae3gF1NSjT7PL8fykDAESY3ykGh/mrMv93pxeodL4ECkD0TtPxFf9NTjHzUGEXCPgA/QlmRGYNaO16lbDWCiBlrMnFtmTgqKwJLMNNg4IL1obaAJ2znXa+ARb0IWFJyqllwOYdl4devc9BtPlJChpGDpFJ/QXM+o3AOoI1b2fG+dBVBq2yrGaGw+YAtMwW9WvsXL1eibdHndoFSWRdcfwtkWLTfjs2MqtOBoxzLGjOQjwkCePKNUQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from PH0PR11MB7563.namprd11.prod.outlook.com (2603:10b6:510:286::11)
+ by DS0PR11MB7310.namprd11.prod.outlook.com (2603:10b6:8:11d::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
+ 2026 08:07:22 +0000
+Received: from PH0PR11MB7563.namprd11.prod.outlook.com
+ ([fe80::b1d9:cd5f:9d12:e954]) by PH0PR11MB7563.namprd11.prod.outlook.com
+ ([fe80::b1d9:cd5f:9d12:e954%4]) with mapi id 15.21.0662.001; Fri, 4 Dec 2026
+ 08:07:22 +0000
+Message-ID: <91baf15d-1faf-49cf-aafa-a6a69e23af30@intel.com>
+Date: Fri, 4 Dec 2026 13:37:14 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 6/6] doc: add iavf Earliest TxTime First offload
+To: Soumyadeep Hore <soumyadeep.hore@intel.com>, <dev@dpdk.org>,
+ <bruce.richardson@intel.com>, <aman.deep.singh@intel.com>
+CC: <dawid.wesierski@intel.com>, <manoj.kumar.subbarao@intel.com>,
+ <vladimir.medvedkin@intel.com>
+References: <20261202125739.3662552-1-soumyadeep.hore@intel.com>
+ <20261202125739.3662552-7-soumyadeep.hore@intel.com>
+Content-Language: en-US
+From: "Kumar, Rajesh" <rajesh3.kumar@intel.com>
+In-Reply-To: <20261202125739.3662552-7-soumyadeep.hore@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MA5P287CA0265.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:1f1::10) To PH0PR11MB7563.namprd11.prod.outlook.com
+ (2603:10b6:510:286::11)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH0PR11MB7563:EE_|DS0PR11MB7310:EE_
+X-MS-Office365-Filtering-Correlation-Id: c904bbb4-af79-4b53-4b7c-08df51dd9fc5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|1800799024|366016|23010399003|4143699003|11063799006|261009223027099003|22082099003|18002099003|261021135927099003|10067099003|261028144727099003|261022075727099003|261021121427099003|261102123227099003|261026121527099003|261026140227099003|261021123027099003|261022105027099003|56012099006;
+X-Microsoft-Antispam-Message-Info: 9xK39TkMUb3rki+ucj+XNg97kMNqihptKdht8xVOWGXiDOkB11OVNV/cIsAzbd8Gr82g6zcfFOtxmvPT0yHzwzK3ygXs/yn3iGH2BkRw4Uf5Qt/z8+Xvp++xEkSJ6BwfSIii/6Dj64eyYlgvxijKR3huEilZO83R4Xo9VqadAMqtRq9epVy+4j9BtUrf/MT4IMJ444/JqMPXGyhnYjNILe7lYIhsoHljwq0mJhgs6PfLlerUhNo3QeFUy60+yETGj96Qr4uqzYqDSQzU/Fv6Q/6aGDFVYoS6qUz6si7uP3QHleVfIc8GPibFKMlfLePG4ZdFW5DDMZIVULjxHMd2KzZmV2E5xjw783b9h0ie1nZuP1WaNxNCKeWOSSZUYlY/9ENYSLwjMC2eTeh4WfWsLO3rSfI/DpbVcrDkOMsJpKhQdv4Yn1UraXxRrmC9BFEn6ytdp5KsJxeRvslRO/Q1woSb6ND8lvAjoiVrGrrxi68fzPzyt9jUGuI2yNVft+oP190w/ZBi8koqtK6qz/U0tFAzU4rSd9CIaxavZRWBMOMJDzeMcSMjvvsRj/T0b+3k0Eo+OjFQXQtfdcrQv7oG1nuKW848TjodfJJLTTf8KHs1R5FOAyZ4NvLJ6iiiowgTbCXtx7qtPJ9J1Z/cBFA5E3AnSqf1uuQu+RaHknkGdcY=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PH0PR11MB7563.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(4143699003)(11063799006)(261009223027099003)(22082099003)(18002099003)(261021135927099003)(10067099003)(261028144727099003)(261022075727099003)(261021121427099003)(261102123227099003)(261026121527099003)(261026140227099003)(261021123027099003)(261022105027099003)(56012099006);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?SFZaaW9aVzlUODdablE5MDBhWFRwSzFQRExDb1V4SFhZaWs1eEVJTUJXMSsv?=
+ =?utf-8?B?T0ZYSXRWZEc2bEtaZnpNUzg5ano3Z2JCNHl0bFVSNkJCcWVEeXMwTjYyTFdD?=
+ =?utf-8?B?K0pKb3JaSDlxVHZ5YnpFTzZIL1RHM3QveHpGcDhkRzRYajlSUmlnTk5WOFIv?=
+ =?utf-8?B?ZTJ6L3dCVFZvd0h3T2F3QmFmREtQc3gydmhGMEtmUXd0Z2lEOHlsUlM3NCs1?=
+ =?utf-8?B?Q2tHY3hKYjRTM0ZoNkFwNWdmQkc3TXpKa04xR0RqQUY2Q3lnZUhyVlhKeTc0?=
+ =?utf-8?B?elloWUlNbmZtZS9TT292bU92b1BoaVFMVWVub09WeFA2UXF6eDJSVld0d05x?=
+ =?utf-8?B?Q2ZoRTVnTFN4dGNsRVp3eWJtUGpGc2Fpa2xXOUdLemk3ZFdDVHBSUUx3eE4x?=
+ =?utf-8?B?cmNadzExTFcrZEJmQW9sR2JyYWszSTdic1ZoS2NsY3NGU3NsOWVxSG9XZ3Fn?=
+ =?utf-8?B?aVBGcFo5RndrRWV5L1lsODNsMXdNOFBaeU1OdXB2S1lqWmkydkF3Wno1bmFm?=
+ =?utf-8?B?S1VrZ1l6amUrWHNKSUJhR1IzMkU2bWJTRm1uVU1ZWU9ZQVdmcjgxZmZoUDdQ?=
+ =?utf-8?B?SEJSVjBUKzMxaS9Ma2lHbjBuVnBzSzR0eXNOOVQvNFFDdjhYays4UTdOZEJZ?=
+ =?utf-8?B?bXkyYjUxYmNncUg4TURoOEZLWnVzZWdQSWV0MmdIQUJjYlkyWk9sdjBPaTFL?=
+ =?utf-8?B?RHNjQ1NhcGw4dWZ5WitocTdWQnNpMUVvZXg2R3FpWHdxZ0Z6b25xR3Y0QVM4?=
+ =?utf-8?B?aHZFMzZoWERid3gzYzJtb05qSmRSZlVCTUxDb2RQTnhHalQxV2g1ZWdOaUFN?=
+ =?utf-8?B?aXdYNmdmNDhoVTBLMExGMXlhZnM1Sm9uQjhFamhWMEdJZDhDcWUxK1hlOURr?=
+ =?utf-8?B?dG5wTElCc3JMOFd6SlpGZmlma1p0MDFYcm1Mblh3R2h3MEJHeDUxdWVFWmd5?=
+ =?utf-8?B?azk4eUVjOEc5bU4yMHk4RDRTeWVpSFl0cFR6ZjdtczVBYXcxaFV4NFRFaHBj?=
+ =?utf-8?B?VFAzUW9HaEg0NzgrUDRrM2ZZcDI4TmdJcnFJblJpRzNXdy94ajE3V1hLbGVP?=
+ =?utf-8?B?NXBPSEVzcUx0bWlVTkZMQlhBYXJjT3M3NEQwWFB2bDhZUkhyVzY3UzFtdnRX?=
+ =?utf-8?B?Y2FaUC9jaXFmb1pMcXpQMnNQS3kyNDZCSGgvY21mRkIrZXdYWlovcW9QS290?=
+ =?utf-8?B?bDcwVm1oMzhzY0FaTnRodkZjaWJKejI0YitHbEQ2WjI4LzVGbk1LcWlMMXI2?=
+ =?utf-8?B?VDY4ZE5VMlVkcHZHeVltTlp0T0NlYzJzcXhlR2l2S0pIcWE3QmFrby9wdWhh?=
+ =?utf-8?B?TnY5N3ZzUE5BVUVvREw2MDA3UnJ3UkVHcW5oSVJaMm5tMU9zeEUxR3NKODlI?=
+ =?utf-8?B?ZEh1UEZURHMyOHZIYXBsRkt0M0lzYkprejhjU1N0bmRZN1ErVHMzTkNQTk03?=
+ =?utf-8?B?bHEyTjJyNXFFLzJPQWV6U3Uxa2UxQ0VycVM5Ui9NcjdYQWpKb0N5bGZGVzFa?=
+ =?utf-8?B?SS84VVZVZksvRDBScnlYMmNzTXFlcFQwbWp4WGpablVtRFh5UkNOaWZTcFNN?=
+ =?utf-8?B?MUVlTVNkN3ZCMlFFZEUzTEN2R3AwbmVKaitENUI2U3E0M0w0dENvQjZUR0sx?=
+ =?utf-8?B?L3pTM1VQcmViU01kRDFocjB3WFpZbUdaN00xeDhRUVo2SDBNK1MzKzArRXZi?=
+ =?utf-8?B?WnpZQkdDcFVtT3ArRE5kMU9LWThzMmUvYkxGTm4zc3Q2NkpldXZHaEloUG1L?=
+ =?utf-8?B?aE1QR25VS3pEZ3gwZWd0ZFlyelg1RlVjeWJJR1JmUmRqT1hnTm10M2xZQUQv?=
+ =?utf-8?B?RERSa20vMnZlWWNRcXZPZXY3K1VCNnhOUllBNHRkVEp4bGN5dm5SNkQ0R0tm?=
+ =?utf-8?B?TWFrSVJFV0JueE9xcVdNb093VDNaRHhwdTlFZ1FWeHd2SlhadllxWkI0c3dP?=
+ =?utf-8?B?a2VoYitNSW1zRzZQQ09sNjEwa1BsTjR3YVcxVmR1VlN4b1Nialo1Uzl4M1RY?=
+ =?utf-8?B?RUpQL3RaaTlUUkM4ZXFCeWRTd1VlTFl0WSs2cFNwYTNrWXNYNUhWNVdkeGhH?=
+ =?utf-8?B?Q0I0bi9Fa2hPNU13N1Z3c3ZQNlRwS1dYaVp1bHFWMER0Y3NTTE5SQkd4WHZy?=
+ =?utf-8?B?ZnRmVzdKRWxVNGxWTXQ1Uy9JMHBzMFJON25rNDRqaUVYUHBzVlZvYStrZUky?=
+ =?utf-8?B?emlLN0RSUjZFK01WYTkrR1JRL2FWVm94TVVOUUpkdjZZWVdUTjQ4UUNVUm50?=
+ =?utf-8?B?bmJIRzY1b2MzUENGbnhUTUtGNTQ5WUNDc05lZThURTc0OGt4UWVEQlhWdEdj?=
+ =?utf-8?B?R0ZJSVN0ZCttdEZHTlhkaEF0UmVJSFBIbEtmSlpSRkFsWXk1K0FZZz09?=
+X-Exchange-RoutingPolicyChecked: hT0t8W9NpB/6ehvHoT1Fd9RSuOtejFFGgtULYwcFeWZbPLI+QS/nOdIYfh2P7jmkQup8qzLHUmfJzrHBIqqvajbdJ3Gth/hvqtNRz2nMTs91uPVNV4l8QwUDBIF5Q7fcBGZTCkJGkRqxakc//Gp+XUdo3vJtIiR1qgMPmAVduiOIFP9qfSy4ugN5LI3pSaoBGZFxXshcConYd1wGUaf0voXmSIDTqNzhyTM9KApc+iFW+GSm08iUXhLXTBPhLaUN7XEYEXwklmOlhbVDxALPk8Sx/24EcOQA33SZr/4dd+Scw3OwkBLuxJoOfnfbxBoVBr24Phx/JJkszYDywaoq4w==
+X-MS-Exchange-CrossTenant-Network-Message-Id: c904bbb4-af79-4b53-4b7c-08df51dd9fc5
+X-MS-Exchange-CrossTenant-AuthSource: PH0PR11MB7563.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 08:07:22.3518 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 736BB5t5qxQl46tD/6qB4LCwHXjQa0SG4wdndwIEzRYlHStAXCz4gnVX0Bqz3B3u8Fq1HLbmykNK70Y1S/gr0g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR11MB7310
+X-OriginatorOrg: intel.com
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -43,410 +165,86 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Implement draco queue doorbell and mailbox register operations,
-including mailbox queue configuration, stop and tail pointer access.
-Flush posted mailbox writes with a register readback.
+Acked-By: Rajesh Kumar <rajesh3.kumar@intel.com>
 
-Add capture_bdf to read the function ID and managing PF from hardware.
-Provide HW management, device mapping and cleanup for draco.
-
-Signed-off-by: Dimon Zhao <dimon.zhao@nebula-matrix.com>
----
- drivers/net/nbl/meson.build                   |   1 +
- drivers/net/nbl/nbl_core.c                    |   4 +
- drivers/net/nbl/nbl_hw/nbl_hw.h               |   4 +
- .../nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.c   | 244 ++++++++++++++++++
- .../nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.h   |  62 +++++
- drivers/net/nbl/nbl_include/nbl_def_hw.h      |   5 +
- 6 files changed, 320 insertions(+)
- create mode 100644 drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.c
- create mode 100644 drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.h
-
-diff --git a/drivers/net/nbl/meson.build b/drivers/net/nbl/meson.build
-index 58fb844e50..e2b1487606 100644
---- a/drivers/net/nbl/meson.build
-+++ b/drivers/net/nbl/meson.build
-@@ -22,5 +22,6 @@ sources = files(
-         'nbl_hw/nbl_resource.c',
-         'nbl_hw/nbl_txrx.c',
-         'nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.c',
-+        'nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.c',
-         'nbl_hw/nbl_hw_leonis/nbl_res_leonis.c',
- )
-diff --git a/drivers/net/nbl/nbl_core.c b/drivers/net/nbl/nbl_core.c
-index 12db4990ff..7f4d694444 100644
---- a/drivers/net/nbl/nbl_core.c
-+++ b/drivers/net/nbl/nbl_core.c
-@@ -13,6 +13,10 @@ const struct nbl_product_core_ops nbl_product_core_ops[NBL_PRODUCT_MAX] = {
- 		.chan_init	= nbl_chan_init_leonis,
- 		.chan_remove	= nbl_chan_remove_leonis,
- 	},
-+	[NBL_DRACO_TYPE] = {
-+		.hw_init	= nbl_hw_init_draco_snic,
-+		.hw_remove	= nbl_hw_remove_draco_snic,
-+	},
- };
- 
- static const struct nbl_product_core_ops *
-diff --git a/drivers/net/nbl/nbl_hw/nbl_hw.h b/drivers/net/nbl/nbl_hw/nbl_hw.h
-index 03500a0d07..d4bcde046e 100644
---- a/drivers/net/nbl/nbl_hw/nbl_hw.h
-+++ b/drivers/net/nbl/nbl_hw/nbl_hw.h
-@@ -25,4 +25,8 @@ struct nbl_hw_mgt_leonis_snic {
- 	struct nbl_hw_mgt hw_mgt;
- };
- 
-+struct nbl_hw_mgt_draco_snic {
-+	struct nbl_hw_mgt hw_mgt;
-+};
-+
- #endif
-diff --git a/drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.c b/drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.c
-new file mode 100644
-index 0000000000..c1137a68d6
---- /dev/null
-+++ b/drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.c
-@@ -0,0 +1,244 @@
-+/* SPDX-License-Identifier: BSD-3-Clause
-+ * Copyright 2026 Nebulamatrix Technology Co., Ltd.
-+ */
-+
-+#include "nbl_hw_draco_snic.h"
-+
-+static inline void nbl_wr32(void *priv, u64 reg, u32 value)
-+{
-+	struct nbl_hw_mgt *hw_mgt = (struct nbl_hw_mgt *)priv;
-+
-+	rte_write32(rte_cpu_to_le_32(value), ((hw_mgt)->hw_addr + (reg)));
-+}
-+
-+static inline u32 nbl_mbx_rd32(struct nbl_hw_mgt *hw_mgt, u64 reg)
-+{
-+	return rte_le_to_cpu_32(rte_read32(hw_mgt->mailbox_bar_hw_addr + reg));
-+}
-+
-+static inline void nbl_mbx_wr32(void *priv, u64 reg, u32 value)
-+{
-+	struct nbl_hw_mgt *hw_mgt = (struct nbl_hw_mgt *)priv;
-+
-+	rte_write32(rte_cpu_to_le_32(value), ((hw_mgt)->mailbox_bar_hw_addr + (reg)));
-+	/* Flush the posted mailbox write. */
-+	rte_read32(hw_mgt->mailbox_bar_hw_addr);
-+}
-+
-+static void nbl_hw_read_mbx_regs(struct nbl_hw_mgt *hw_mgt, u64 reg,
-+				 u8 *data, u32 len)
-+{
-+	u32 i = 0;
-+
-+	if (len % 4)
-+		return;
-+
-+	for (i = 0; i < len / 4; i++)
-+		*(u32 *)(data + i * sizeof(u32)) = nbl_mbx_rd32(hw_mgt, reg + i * sizeof(u32));
-+}
-+
-+static void nbl_hw_write_mbx_regs(struct nbl_hw_mgt *hw_mgt, u64 reg,
-+				  u8 *data, u32 len)
-+{
-+	u32 i = 0;
-+
-+	if (len % 4)
-+		return;
-+
-+	for (i = 0; i < len / 4; i++)
-+		nbl_mbx_wr32(hw_mgt, reg + i * sizeof(u32), *(u32 *)(data + i * sizeof(u32)));
-+}
-+
-+static int nbl_hw_capture_bdf(void *priv, u16 *func_id, u16 *mgt_pf)
-+{
-+	struct nbl_hw_mgt *hw_mgt = (struct nbl_hw_mgt *)priv;
-+	u32 value;
-+
-+	value = rte_le_to_cpu_32(rte_read32(hw_mgt->hw_addr +
-+					 NBL_PCOMPLETER_BDF_CAPTURE_OFFSET));
-+	*func_id = (value >> NBL_PCOMPLETER_FID_SHIFT) & NBL_PCOMPLETER_FID_MASK;
-+	*mgt_pf = value >> NBL_PCOMPLETER_PF_SHIFT;
-+	return 0;
-+}
-+
-+static void nbl_hw_update_tail_ptr(void *priv, u16 notify_qid, u16 tail_ptr)
-+{
-+	nbl_wr32(priv, NBL_NOTIFY_ADDR, ((u32)tail_ptr << NBL_TAIL_PTR_OFT | (u32)notify_qid));
-+}
-+
-+static u8 *nbl_hw_get_tail_ptr(void *priv)
-+{
-+	struct nbl_hw_mgt *hw_mgt = (struct nbl_hw_mgt *)priv;
-+
-+	return hw_mgt->hw_addr;
-+}
-+
-+static void nbl_hw_config_mailbox_rxq(void *priv, u64 dma_addr, int size_bwid)
-+{
-+	struct nbl_mailbox_qinfo_cfg_rx_table qinfo_cfg_rx_table = { 0 };
-+
-+	qinfo_cfg_rx_table.rx_queue_rst = 1;
-+	nbl_hw_write_mbx_regs(priv, NBL_MAILBOX_QINFO_CFG_RX_TABLE_ADDR,
-+			      (u8 *)&qinfo_cfg_rx_table,
-+			      sizeof(qinfo_cfg_rx_table));
-+
-+	qinfo_cfg_rx_table.rx_queue_base_addr_l = NBL_LO_DWORD(dma_addr);
-+	qinfo_cfg_rx_table.rx_queue_base_addr_h = NBL_HI_DWORD(dma_addr);
-+	qinfo_cfg_rx_table.rx_queue_size_bwind = (u32)size_bwid;
-+	qinfo_cfg_rx_table.rx_queue_rst = 0;
-+	qinfo_cfg_rx_table.rx_queue_en = 1;
-+	nbl_hw_write_mbx_regs(priv, NBL_MAILBOX_QINFO_CFG_RX_TABLE_ADDR,
-+			      (u8 *)&qinfo_cfg_rx_table,
-+			      sizeof(qinfo_cfg_rx_table));
-+}
-+
-+static void nbl_hw_config_mailbox_txq(void *priv, u64 dma_addr, int size_bwid)
-+{
-+	struct nbl_mailbox_qinfo_cfg_tx_table qinfo_cfg_tx_table = { 0 };
-+
-+	qinfo_cfg_tx_table.tx_queue_rst = 1;
-+	nbl_hw_write_mbx_regs(priv, NBL_MAILBOX_QINFO_CFG_TX_TABLE_ADDR,
-+			      (u8 *)&qinfo_cfg_tx_table,
-+			      sizeof(qinfo_cfg_tx_table));
-+
-+	qinfo_cfg_tx_table.tx_queue_base_addr_l = NBL_LO_DWORD(dma_addr);
-+	qinfo_cfg_tx_table.tx_queue_base_addr_h = NBL_HI_DWORD(dma_addr);
-+	qinfo_cfg_tx_table.tx_queue_size_bwind = (u32)size_bwid;
-+	qinfo_cfg_tx_table.tx_queue_rst = 0;
-+	qinfo_cfg_tx_table.tx_queue_en = 1;
-+	nbl_hw_write_mbx_regs(priv, NBL_MAILBOX_QINFO_CFG_TX_TABLE_ADDR,
-+			      (u8 *)&qinfo_cfg_tx_table,
-+			      sizeof(qinfo_cfg_tx_table));
-+}
-+
-+static void nbl_hw_stop_mailbox_rxq(void *priv)
-+{
-+	struct nbl_mailbox_qinfo_cfg_rx_table qinfo_cfg_rx_table = { 0 };
-+
-+	nbl_hw_write_mbx_regs(priv, NBL_MAILBOX_QINFO_CFG_RX_TABLE_ADDR,
-+			      (u8 *)&qinfo_cfg_rx_table,
-+			      sizeof(qinfo_cfg_rx_table));
-+}
-+
-+static void nbl_hw_stop_mailbox_txq(void *priv)
-+{
-+	struct nbl_mailbox_qinfo_cfg_tx_table qinfo_cfg_tx_table = { 0 };
-+
-+	nbl_hw_write_mbx_regs(priv, NBL_MAILBOX_QINFO_CFG_TX_TABLE_ADDR,
-+			      (u8 *)&qinfo_cfg_tx_table,
-+			      sizeof(qinfo_cfg_tx_table));
-+}
-+
-+static u16 nbl_hw_get_mailbox_rx_tail_ptr(void *priv)
-+{
-+	struct nbl_mailbox_qinfo_cfg_dbg_tbl cfg_dbg_tbl = { 0 };
-+
-+	nbl_hw_read_mbx_regs(priv, NBL_MAILBOX_QINFO_CFG_DBG_TABLE_ADDR,
-+			     (u8 *)&cfg_dbg_tbl, sizeof(cfg_dbg_tbl));
-+	return cfg_dbg_tbl.rx_tail_ptr;
-+}
-+
-+static void nbl_hw_update_mailbox_queue_tail_ptr(void *priv, u16 tail_ptr, u8 txrx)
-+{
-+	struct nbl_hw_mgt *hw_mgt = (struct nbl_hw_mgt *)priv;
-+
-+	/* local_qid 0 and 1 denote rx and tx queue respectively */
-+	u32 local_qid = txrx;
-+	u32 value = ((u32)tail_ptr << NBL_TAIL_PTR_OFT) | local_qid;
-+
-+	rte_wmb();
-+	nbl_mbx_wr32(hw_mgt, NBL_MAILBOX_NOTIFY_ADDR, value);
-+	rte_delay_us(NBL_NOTIFY_DELAY_MIN_TIME_FOR_REGS);
-+}
-+
-+static const struct nbl_hw_ops nbl_hw_draco_ops = {
-+	.capture_bdf			= nbl_hw_capture_bdf,
-+	.update_tail_ptr		= nbl_hw_update_tail_ptr,
-+	.get_tail_ptr			= nbl_hw_get_tail_ptr,
-+
-+	/* mailbox */
-+	.config_mailbox_rxq		= nbl_hw_config_mailbox_rxq,
-+	.config_mailbox_txq		= nbl_hw_config_mailbox_txq,
-+	.stop_mailbox_rxq		= nbl_hw_stop_mailbox_rxq,
-+	.stop_mailbox_txq		= nbl_hw_stop_mailbox_txq,
-+	.get_mailbox_rx_tail_ptr	= nbl_hw_get_mailbox_rx_tail_ptr,
-+	.update_mailbox_queue_tail_ptr	= nbl_hw_update_mailbox_queue_tail_ptr,
-+};
-+
-+static int nbl_hw_setup_ops(struct nbl_hw_ops_tbl **hw_ops_tbl,
-+			    struct nbl_hw_mgt_draco_snic *hw_mgt_draco_snic)
-+{
-+	*hw_ops_tbl = calloc(1, sizeof(**hw_ops_tbl));
-+	if (!*hw_ops_tbl)
-+		return -ENOMEM;
-+
-+	NBL_HW_OPS_TBL_TO_OPS(*hw_ops_tbl) = &nbl_hw_draco_ops;
-+	NBL_HW_OPS_TBL_TO_PRIV(*hw_ops_tbl) = hw_mgt_draco_snic;
-+
-+	return 0;
-+}
-+
-+static void nbl_hw_remove_ops(struct nbl_hw_ops_tbl **hw_ops_tbl)
-+{
-+	free(*hw_ops_tbl);
-+	*hw_ops_tbl = NULL;
-+}
-+
-+int nbl_hw_init_draco_snic(void *p)
-+{
-+	struct nbl_hw_mgt_draco_snic **hw_mgt_draco_snic;
-+	struct nbl_hw_mgt *hw_mgt;
-+	struct nbl_hw_ops_tbl **hw_ops_tbl;
-+	struct nbl_adapter *adapter = (struct nbl_adapter *)p;
-+	struct rte_pci_device *pci_dev = adapter->pci_dev;
-+	int ret = 0;
-+
-+	hw_mgt_draco_snic = (struct nbl_hw_mgt_draco_snic **)&NBL_ADAPTER_TO_HW_MGT(adapter);
-+	hw_ops_tbl = &NBL_ADAPTER_TO_HW_OPS_TBL(adapter);
-+
-+	/* map device */
-+	ret = nbl_pci_map_device(adapter);
-+	if (ret)
-+		return ret;
-+
-+	*hw_mgt_draco_snic = rte_zmalloc("nbl_hw_mgt", sizeof(**hw_mgt_draco_snic), 0);
-+	if (!*hw_mgt_draco_snic) {
-+		ret = -ENOMEM;
-+		goto alloc_hw_mgt_failed;
-+	}
-+
-+	hw_mgt = &(*hw_mgt_draco_snic)->hw_mgt;
-+
-+	hw_mgt->hw_addr = (u8 *)pci_dev->mem_resource[0].addr;
-+	hw_mgt->memory_bar_pa = pci_dev->mem_resource[0].phys_addr;
-+	hw_mgt->mailbox_bar_hw_addr = (u8 *)pci_dev->mem_resource[2].addr;
-+
-+	ret = nbl_hw_setup_ops(hw_ops_tbl, *hw_mgt_draco_snic);
-+	if (ret)
-+		goto setup_ops_failed;
-+
-+	return ret;
-+
-+setup_ops_failed:
-+	rte_free(*hw_mgt_draco_snic);
-+	*hw_mgt_draco_snic = NULL;
-+alloc_hw_mgt_failed:
-+	nbl_pci_unmap_device(adapter);
-+	return ret;
-+}
-+
-+void nbl_hw_remove_draco_snic(void *p)
-+{
-+	struct nbl_hw_mgt_draco_snic **hw_mgt_draco_snic;
-+	struct nbl_hw_ops_tbl **hw_ops_tbl;
-+	struct nbl_adapter *adapter = (struct nbl_adapter *)p;
-+
-+	hw_mgt_draco_snic = (struct nbl_hw_mgt_draco_snic **)&adapter->core.hw_mgt;
-+	hw_ops_tbl = &NBL_ADAPTER_TO_HW_OPS_TBL(adapter);
-+
-+	rte_free(*hw_mgt_draco_snic);
-+	*hw_mgt_draco_snic = NULL;
-+
-+	nbl_hw_remove_ops(hw_ops_tbl);
-+	nbl_pci_unmap_device(adapter);
-+}
-diff --git a/drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.h b/drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.h
-new file mode 100644
-index 0000000000..584d8c954f
---- /dev/null
-+++ b/drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.h
-@@ -0,0 +1,62 @@
-+/* SPDX-License-Identifier: BSD-3-Clause
-+ * Copyright 2026 Nebulamatrix Technology Co., Ltd.
-+ */
-+
-+#ifndef _NBL_HW_DRACO_SNIC_H_
-+#define _NBL_HW_DRACO_SNIC_H_
-+
-+#include "../nbl_hw.h"
-+
-+/* Function BAR0 BDF capture register. */
-+#define NBL_PCOMPLETER_BDF_CAPTURE_OFFSET		(0x1010)
-+#define NBL_PCOMPLETER_FID_SHIFT			(16)
-+#define NBL_PCOMPLETER_FID_MASK			(0xfff)
-+#define NBL_PCOMPLETER_PF_SHIFT			(28)
-+
-+/* MAILBOX BAR2 */
-+#define NBL_MAILBOX_NOTIFY_ADDR			(0x00000000)
-+#define NBL_MAILBOX_QINFO_CFG_RX_TABLE_ADDR	(0x10)
-+#define NBL_MAILBOX_QINFO_CFG_TX_TABLE_ADDR	(0x20)
-+#define NBL_MAILBOX_QINFO_CFG_DBG_TABLE_ADDR	(0x30)
-+
-+#define NBL_NOTIFY_DELAY_MIN_TIME_FOR_REGS	200
-+
-+/* mailbox BAR qinfo_cfg_rx_table */
-+struct nbl_mailbox_qinfo_cfg_rx_table {
-+	u32 rx_queue_base_addr_l;
-+	u32 rx_queue_base_addr_h;
-+	u32 rx_queue_size_bwind:4;
-+	u32 rsv1:28;
-+	u32 rx_queue_rst:1;
-+	u32 rx_queue_en:1;
-+	u32 rx_rdif_err:1;
-+	u32 rx_ptr_err:1;
-+	u32 rsv2:28;
-+};
-+
-+/* mailbox BAR qinfo_cfg_tx_table */
-+struct nbl_mailbox_qinfo_cfg_tx_table {
-+	u32 tx_queue_base_addr_l;
-+	u32 tx_queue_base_addr_h;
-+	u32 tx_queue_size_bwind:4;
-+	u32 rsv1:28;
-+	u32 tx_queue_rst:1;
-+	u32 tx_queue_en:1;
-+	u32 tx_rdif_err:1;
-+	u32 tx_ptr_err:1;
-+	u32 rsv2:28;
-+};
-+
-+/* mailbox BAR qinfo_cfg_dbg_table */
-+struct nbl_mailbox_qinfo_cfg_dbg_tbl {
-+	u16 rx_drop;
-+	u16 rx_get;
-+	u16 tx_drop;
-+	u16 tx_out;
-+	u16 rx_hd_ptr;
-+	u16 tx_hd_ptr;
-+	u16 rx_tail_ptr;
-+	u16 tx_tail_ptr;
-+};
-+
-+#endif
-diff --git a/drivers/net/nbl/nbl_include/nbl_def_hw.h b/drivers/net/nbl/nbl_include/nbl_def_hw.h
-index 285ca98570..4fd35f0d2f 100644
---- a/drivers/net/nbl/nbl_include/nbl_def_hw.h
-+++ b/drivers/net/nbl/nbl_include/nbl_def_hw.h
-@@ -11,6 +11,8 @@
- #define NBL_HW_OPS_TBL_TO_PRIV(hw_ops_tbl)	((hw_ops_tbl)->priv)
- 
- struct nbl_hw_ops {
-+	int (*capture_bdf)(void *priv, u16 *func_id, u16 *mgt_pf);
-+
- 	/* queue */
- 	void (*update_tail_ptr)(void *priv, u16 notify_qid, u16 tail_ptr);
- 	u8 *(*get_tail_ptr)(void *priv);
-@@ -32,4 +34,7 @@ struct nbl_hw_ops_tbl {
- int nbl_hw_init_leonis_snic(void *adapter);
- void nbl_hw_remove_leonis_snic(void *adapter);
- 
-+int nbl_hw_init_draco_snic(void *adapter);
-+void nbl_hw_remove_draco_snic(void *adapter);
-+
- #endif
--- 
-2.53.0
-
+On 02-12-2026 06:27 pm, Soumyadeep Hore wrote:
+> Document the Earliest TxTime First (ETF) offload, also known as Tx packet
+> pacing, in the Intel VF guide and add a release note entry.
+>
+> Signed-off-by: Soumyadeep Hore <soumyadeep.hore@intel.com>
+> ---
+>   doc/guides/nics/intel_vf.rst           | 35 ++++++++++++++++++++++++++
+>   doc/guides/rel_notes/release_27_03.rst |  6 +++++
+>   2 files changed, 41 insertions(+)
+>
+> diff --git a/doc/guides/nics/intel_vf.rst b/doc/guides/nics/intel_vf.rst
+> index 51e1f49607..f3946becc8 100644
+> --- a/doc/guides/nics/intel_vf.rst
+> +++ b/doc/guides/nics/intel_vf.rst
+> @@ -681,6 +681,41 @@ Inline IPsec Support
+>       documentation.
+>   
+>   
+> +Tx Packet Pacing
+> +----------------
+> +
+> +Earliest TxTime First (ETF), also known as Tx packet pacing, allows the
+> +application to request a per-packet transmit time, with hardware enforcing
+> +the scheduled transmit time. This feature is currently supported only on
+> +E830 adapters, and the PF must advertise the ``VIRTCHNL_VF_OFFLOAD_TXTIME``
+> +capability.
+> +
+> +The offload is enabled per Tx queue through the
+> +``RTE_ETH_TX_OFFLOAD_SEND_ON_TIMESTAMP`` offload flag. When enabled, a
+> +timestamp ring is allocated alongside the Tx descriptor ring, and the
+> +per-packet transmit time is taken from the dynamic mbuf Tx timestamp field
+> +(registered with ``rte_mbuf_dyn_tx_timestamp_register()``). The DPDK library
+> +must be built with PTP support enabled.
+> +
+> +For example, to deliver timestamps internally in ``testpmd`` the initial
+> +time is fetched using ``rte_eth_read_clock()`` and the ``set txtimes``
+> +command provides the inter-burst and intra-burst time intervals in
+> +nanoseconds::
+> +
+> +    dpdk-testpmd -a 0000:xx:xx.x -- -i --tx-offloads=0x200000
+> +    set fwd txonly
+> +    set txtimes <inter_burst>,<intra_burst>
+> +    start
+> +
+> +The hardware can schedule a packet at most about 33 ms ahead.
+> +Packets with a launch time more than 30 ms in the future
+> +are sent 30 ms after they are queued,
+> +and packets without a launch time are sent immediately.
+> +The VF estimates the device time from the last PHC read,
+> +so applications should read the clock with ``rte_eth_read_clock()``
+> +before scheduling packets.
+> +
+> +
+>   Diagnostic Utilities
+>   --------------------
+>   
+> diff --git a/doc/guides/rel_notes/release_27_03.rst b/doc/guides/rel_notes/release_27_03.rst
+> index a91813faca..d933fcea9f 100644
+> --- a/doc/guides/rel_notes/release_27_03.rst
+> +++ b/doc/guides/rel_notes/release_27_03.rst
+> @@ -55,6 +55,12 @@ New Features
+>        Also, make sure to start the actual text at the margin.
+>        =======================================================
+>   
+> +* **Updated Intel iavf driver.**
+> +
+> +  * Added Earliest TxTime First (ETF) offload, also known as Tx packet pacing,
+> +    advertised as ``RTE_ETH_TX_OFFLOAD_SEND_ON_TIMESTAMP`` and available on
+> +    E830 adapters.
+> +
+>   
+>   Removed Items
+>   -------------
