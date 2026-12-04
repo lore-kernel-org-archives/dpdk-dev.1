@@ -2,69 +2,69 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 663AA606A33D
-	for <dpdk-dev@archiver.kernel.org>; Fri,  4 Dec 2026 16:02:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9700E606A33B
+	for <dpdk-dev@archiver.kernel.org>; Fri,  4 Dec 2026 16:02:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HmAWCUeW
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KAhJXZjI
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 1F13640E03;
-	Fri,  4 Dec 2026 17:01:43 +0100 (CET)
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
- by mails.dpdk.org (Postfix) with ESMTPS id BEF1840A71
- for <dev@dpdk.org>; Fri,  4 Dec 2026 17:01:40 +0100 (CET)
-Received: by mail-dl1-f54.google.com with SMTP id
- a92af1059eb24-1b5d5df1f13so893375c88.0
- for <dev@dpdk.org>; Fri, 04 Dec 2026 08:01:40 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 31A0640E1C;
+	Fri,  4 Dec 2026 17:01:44 +0100 (CET)
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+ by mails.dpdk.org (Postfix) with ESMTPS id 8305F40E01
+ for <dev@dpdk.org>; Fri,  4 Dec 2026 17:01:42 +0100 (CET)
+Received: by mail-dl1-f52.google.com with SMTP id
+ a92af1059eb24-1b589050416so1243382c88.0
+ for <dev@dpdk.org>; Fri, 04 Dec 2026 08:01:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796400099; x=1797004899; darn=dpdk.org;
+ d=gmail.com; s=20260707; t=1796400101; x=1797004901; darn=dpdk.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=ulPLgehu2/3U1sVnQOaJM3BJNLECu6OkAD0ADLpKdjY=;
- b=HmAWCUeWx5P/oU2nOK90vsJ6ShDri68W+FKVG7lCH8EBew297pPxOFh5ZlBwf87T/H
- z5S/hlCb98zWbbL/Cmlrr34Br09qAhAfskoe3/WZbf/5afYCc4OeLsmA7zMBZ68dQmXS
- KqpQHkqu7qiomLXUc3cEW7DrZZ2EoQzVGQMlbsv4rtWeSa8re7tijK0yCiNgIZ2N/I/V
- ms7k9tJ50UhvD67bLbo6Km5gfaoc0V4OTLg80pxsCkfx+JxR7EsiB2uc2MKJATIPkPxi
- 6E3e0oc0HMAx40pym5ct56JkNF0fqr//9F1W28P8BGydD4xBbZydQO2mG6gkMdIG84R3
- fpGA==
+ bh=+sFvs2t8/78uKwQU8RdyrTDmfclGW5sqLynCS7o+tp8=;
+ b=KAhJXZjIiBbei2yXUlhEQJ6b/PIWZkEnQZpNbcR3mafACqRNjxLIe4CGmyuVoRsd1j
+ 8ZwSMyCkurtuv7958mwAu0K+oEW//LKo2IQY1fI1OG0Yo1bzWQ6b6iR+S9s8i4JaNfRH
+ Rue2PuCzwfBFgOakDFzLHZ4X9S/lFQYBP2TWK9f2mckKSgoPcTzW5I+ZpFoPvnLokJB3
+ iKPzrq7p/VVHLwqV1cCs1eDE9tSwYZHNqLbMzvBdCnWTqVnhrGm3D81X2ZYpHcUvyCfg
+ um7j435dfmy12r+blyaDZ5tEEXC7PNVs81KEN8Nkja6cSFy6qpOBWUCFRDpjJ0rPqQmK
+ 6iHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796400099; x=1797004899;
+ d=1e100.net; s=20260707; t=1796400101; x=1797004901;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=ulPLgehu2/3U1sVnQOaJM3BJNLECu6OkAD0ADLpKdjY=;
- b=cuSCBPoTCjNBMKyZbpikjT1gbe5EeG7xI8ItWAB5XiYukCunSw3SyCnC7cpl7e+w6W
- HPsJhQox0bFXzrqPhENx+Grg1wgiAOf3Xj39pjOdplgbwFGr1ais3Nhwpdc8ZRzRsiRX
- Hh4tOLaaKOjOuEYpZBXYPwmaq/pM9Lf5wF9sO4t0MIG2JvRyAIA9ebYTAUeYnytr2nNP
- TQ1C2GFmtfVEWelXpIWNSujjxqLdXGjfCphVnNipcr8qgQNZ3N4b5s1oDXBtEUxPg0Sc
- 5UhX6LAz/OAd9J4IU3sa0QloPmnnhEs3yVwU2RHtyuPCmAJgA8wUZA76pFaR71J2Pp1N
- 6N9A==
-X-Gm-Message-State: APuU4Z90o2w5FErz/WGimYv2Qno8cCt2G3PryPdyMTgxckjw3/i3e61c
- 3gFTALvh0bOtP27C2CQfXWoHhyWcYxfmo0De/IKvsmvM5ky/SnkVAf+LvXYbbw==
-X-Gm-Gg: AZFdTZdm+UOegiHi9KkhEkno8GtjFrCMIoDrreTpbroiHVR3d4AGB6wQaLaChR6pNVv
- zZ68+VANsckkOnhUk5GTBd3SUSWHjV00n541G6FfG01O4uGWGGvgbLbonfBM5G1gdcQnhIuF9as
- t8BIw+Ls1bLt1HOw+9yUVT224J0FRmeP6kAlV1Q5kxXWolk1MmfrlyxTi2QMXvzoBjrKtmYay24
- 1Jrp+xwrjSTfT6DnyJyI4w8CplBFmnb38kUf9Dwyh3e4wCSUm7JVvZ8motSzyt0aUjc0U6k7zQG
- uq8QgMTw4ov3+aj+herhHowO0U1rQY7Ol22UU0maHe/XGbv4niR7W3puNE0CtFasi9+dzW/26Ik
- 5RpWuEBl25wIKgIbdR2FpIfReURsMkXfb7pmAEjvM6KbmXdW1LOA1ENSfQMcol1QIsNUdw548cQ
- 1RQhIHMSOCpG40A3/hsl85dFwJEy6XF6Q4Opvu7Yn4mNESDY+buFCBB/m5WiEjsQTlpPjFwQqa+
- 4VuFlRNFmcYiUuBj7y0e6uGb2hEJx8g8QXQETYgLK5Z1BvP+cF8SqSmqFC4kEA/8IJUOdVWnrTI
- vpzdXgWFajAnlbPro/w4ekTXL8JIqe7KxHX55bUA5OldkN2QfeZhbGjzLfUIYTRVbZpJ0wRhHB3
- xVMSOhzgWeDPDjnjIS7TFv3d8enaNGEg=
-X-Received: by 2002:a05:7022:b18c:20b0:1b5:1c22:6fea with SMTP id
- a92af1059eb24-1b5d6fd6067mr2194323c88.0.1796400095754; 
- Fri, 04 Dec 2026 08:01:35 -0800 (PST)
+ bh=+sFvs2t8/78uKwQU8RdyrTDmfclGW5sqLynCS7o+tp8=;
+ b=lNj6hbnbShQMUrgVe6yNCvc+Bw2KWNggn0ZzYsYi7KfzgIk1y1VUpAvN95bVCoct8T
+ o5QFl150J6yi6a5dIiVY1Mp/HAjTQCrR7dpIDLjbZsFm1BLVE0kQrV9cCuSkvSDiKSEg
+ YUwuDSxfDWzZc3IHMPOZwU4vd8NfU9/sIZ25Sa8E0njykDGNTnbIEhPqcA5paBgDhriY
+ Ujsm7jhaZlDGKc2z/o73R2yjUVuYMETfVBFYVWFXeRfHHSpA1+MFlb1thVXWJOL+VqQM
+ ILz/g5A19Uw9Cc8U46ayQ0QYRHbU0emDWX6F1Ne3gyXYFNIjb+7baUFchRO0zBbbjDiv
+ eY8w==
+X-Gm-Message-State: APuU4Z/EbSzQDrozCoAsCZXbzMDvsqK5t2x5qQTdpyjveTcvnjJNbn6A
+ 7FiuACHewkOVzh0nalCk33JRIar69eKZ3Yzh76F8S8awwDHD2mBCCrBFEdjuJQ==
+X-Gm-Gg: AZFdTZeqGN3s+ejy9AaNwi5RbHV2QjaL5WmMYotgHNEmDUnYTdQMu9cJxmtrPnVA+In
+ hFmR+irziCnULJNVj7UaOnlAbDm7N/2V7cfbllyXX0gTGU9KcWsQnI0IJE7WLkEdgLgBRE3Q1eH
+ jbDvcunwjyK78zvvAYP0C9KDHFJm2WI8y89ICxlpvretou0ykysq6eHzceJVt5MToZdh8NjHSxV
+ xUArkGX8YLJOFUlu1TEEd1QF5Mal2z5/3+QDqoPWWIDTH0k8x/t1CIlmaAKA58wBtPMuI6XoEb/
+ m4wit7Rzyr2JQzsH5UxfYbhAlxR5ip8C+zlcnIolMcKCtiQ7Q1uBbZDDQBYDGXXnqKpBDAVBOQJ
+ Jm0V1YORYwtM2lL1HC0hSrtwN/4H1FblMHpnwUNX94ENTUpMlIK1sIHSZ9kFjeJXcL/AelCcLgi
+ YvYPG9bdXnNYT6ZR3LkZcB4Y9XBnzWV0tvebGhHXxWLaqNnki8rTVsh8NrqtEQFR8f0R1sI7Ozt
+ 879rkJUTZAFsggJfWjsSCj85qtouu8LlHdQSn8Vgm4yLR88i6ULA3gwJpPJ+3dPW+Z2eCGNhtEg
+ 4KzxB2lpGKg/HSq4Kw8wD3q2UHK3JnL2/h60Q7y5CZIA0s8/GOObBHBCb0eRQzck7F+0RpEE5CQ
+ 2VNAgErRYDgib0DsCfWLpweJWGOQTgrc=
+X-Received: by 2002:a05:7022:ea8d:b0:144:fb42:52 with SMTP id
+ a92af1059eb24-1b5d7106369mr2006535c88.28.1796400099420; 
+ Fri, 04 Dec 2026 08:01:39 -0800 (PST)
 Received: from mac.com ([136.24.82.250]) by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b5d642de41sm7687604c88.3.2026.12.04.08.01.35
+ a92af1059eb24-1b5d642de41sm7687604c88.3.2026.12.04.08.01.38
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Fri, 04 Dec 2026 08:01:35 -0800 (PST)
+ Fri, 04 Dec 2026 08:01:39 -0800 (PST)
 From: Scott Mitchell <scott.k.mitch1@gmail.com>
 To: dev@dpdk.org
 Cc: stephen@networkplumber.org, thomas@monjalon.net, david.marchand@redhat.com,
  mb@smartsharesystems.com, Scott Mitchell <scott.k.mitch1@gmail.com>
-Subject: [PATCH v10 4/8] test/af_packet: add frame layout tests
-Date: Fri,  4 Dec 2026 08:01:24 -0800
-Message-ID: <20261204160128.17277-5-scott.k.mitch1@gmail.com>
+Subject: [PATCH v10 8/8] net/af_packet: add Tx checksum offload
+Date: Fri,  4 Dec 2026 08:01:28 -0800
+Message-ID: <20261204160128.17277-9-scott.k.mitch1@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261204160128.17277-1-scott.k.mitch1@gmail.com>
 References: <20261203164211.48531-1-scott.k.mitch1@gmail.com>
@@ -89,393 +89,286 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Check that frames cross the ring intact in both directions when the
-block size is not a multiple of the frame size, that the largest frame
-that fits a ring slot is sent while one byte more is dropped, and that
-a packet of the maximum Rx length is received intact.
+Add software IPv4, UDP and TCP Tx checksum offload. Every packet is
+already copied into its ring frame, so compute the checksums in the
+frame after the copy. The checksum code does not modify the mbuf, so
+shared, indirect and multi-segment mbufs need no special handling.
+
+IPv6 extension headers are supported. Packets with tunnel offload flags
+are dropped, since their header lengths describe the inner packet.
 
 Signed-off-by: Scott Mitchell <scott.k.mitch1@gmail.com>
 ---
- app/test/test_pmd_af_packet.c | 388 ++++++++++++++++++++++++++++++++++
- 1 file changed, 388 insertions(+)
+ app/test/test_pmd_af_packet.c             | 330 ++++++++++++++++++++++
+ doc/guides/nics/features/af_packet.ini    |   2 +
+ doc/guides/rel_notes/release_27_03.rst    |   4 +
+ drivers/net/af_packet/rte_eth_af_packet.c | 106 ++++++-
+ 4 files changed, 439 insertions(+), 3 deletions(-)
 
 diff --git a/app/test/test_pmd_af_packet.c b/app/test/test_pmd_af_packet.c
-index 81ab19031e..6a4806acc7 100644
+index defbca3313..7226f176f3 100644
 --- a/app/test/test_pmd_af_packet.c
 +++ b/app/test/test_pmd_af_packet.c
-@@ -8,11 +8,13 @@
- #include <sys/ioctl.h>
- #include <sys/socket.h>
- #include <linux/if.h>
-+#include <linux/if_packet.h>
- #include <linux/if_tun.h>
- #include <linux/sockios.h>
- #include <pthread.h>
- #include <stdbool.h>
- #include <stdio.h>
-+#include <stdlib.h>
- #include <string.h>
- #include <time.h>
- #include <unistd.h>
-@@ -77,6 +79,18 @@ struct tag_count {
- #define AF_PACKET_DEV_NAME "net_af_packet_test"
- #define TAP_DEV_NAME "dpdkafptest"
+@@ -24,10 +24,13 @@
+ #include <rte_cycles.h>
+ #include <rte_ethdev.h>
+ #include <rte_ether.h>
++#include <rte_ip.h>
+ #include <rte_lcore.h>
+ #include <rte_mbuf.h>
+ #include <rte_mempool.h>
+ #include <rte_stdatomic.h>
++#include <rte_tcp.h>
++#include <rte_udp.h>
  
-+/* Frames built by fill_seq_frame(), with an IEEE local experimental EtherType */
-+#define TEST_ETHER_TYPE 0x88B5
-+#define TAP_READ_TIMEOUT_US 200000    /* 200ms to read frames from the TAP */
-+#define SEQ_TX_BURST 8
-+
-+/* Frame layout tests: page-sized blocks leave an unused tail after the last frame */
-+#define LAYOUT_FRAMESZ 1536
-+#define LAYOUT_MIN_FRAMECNT 32
-+#define LAYOUT_FRAME_LEN 1400
-+/* Largest packet a LAYOUT_FRAMESZ frame holds on Tx */
-+#define LAYOUT_TX_MAX_LEN (LAYOUT_FRAMESZ - (TPACKET2_HDRLEN - sizeof(struct sockaddr_ll)))
+ #include "test.h"
+ 
+@@ -95,6 +98,12 @@ struct tag_count {
+ #define TX_FULL_MIN_FRAMECNT 16u
+ #define TX_FULL_MAX_FRAMECNT 64u
+ 
++/* Frames built by build_cksum_frame() */
++#define CKSUM_DST_PORT 0x5678
++#define CKSUM_PAYLOAD_LEN 32
++#define CKSUM_BAD 0xdead
++#define CKSUM_TCI 0x123
 +
  static struct rte_mempool *mp;
  static uint16_t port_id = RTE_MAX_ETHPORTS;
  static int tap_fd = -1;
-@@ -382,6 +396,269 @@ wait_for_stats_update(uint16_t pid, uint64_t expected_opackets,
- 	return -1;
+@@ -2075,6 +2084,326 @@ test_af_packet_tx_ring_full(void)
+ 	return ret;
  }
  
-+/* Helper: Stop, close and remove a port made by create_test_port(). */
-+static void
-+destroy_test_port(const char *name, uint16_t pid)
-+{
-+	rte_eth_dev_stop(pid);
-+	rte_eth_dev_close(pid);
-+	rte_vdev_uninit(name);
-+}
-+
 +/*
-+ * Helper: Format devargs for a ring of LAYOUT_FRAMESZ frames in page-sized
-+ * blocks, with at least two blocks. Returns the frame count.
++ * Helper: Build an IPv4 or IPv6 UDP/TCP frame that asks for software
++ * checksums, with garbage in the checksum fields and id as L4 source port.
 + */
-+static unsigned int
-+layout_devargs(char *buf, size_t size, const char *extra)
++static struct rte_mbuf *
++build_cksum_frame(uint8_t proto, bool ipv6, uint16_t id)
 +{
-+	const unsigned int pagesize = getpagesize();
-+	const unsigned int fpb = pagesize / LAYOUT_FRAMESZ;
-+	const unsigned int framecnt = fpb * RTE_MAX(2u, LAYOUT_MIN_FRAMECNT / fpb);
++	const size_t l3_len = ipv6 ? sizeof(struct rte_ipv6_hdr) :
++			      sizeof(struct rte_ipv4_hdr);
++	const size_t l4_len = proto == IPPROTO_UDP ? sizeof(struct rte_udp_hdr) :
++			      sizeof(struct rte_tcp_hdr);
++	const size_t len = sizeof(struct rte_ether_hdr) + l3_len + l4_len +
++			   CKSUM_PAYLOAD_LEN;
++	struct rte_ether_hdr *eth;
++	struct rte_mbuf *m;
++	uint8_t *l3, *l4;
 +
-+	snprintf(buf, size, "iface=%s,blocksz=%u,framesz=%d,framecnt=%u%s",
-+		 TAP_DEV_NAME, pagesize, LAYOUT_FRAMESZ, framecnt, extra);
-+	return framecnt;
-+}
-+
-+/* Helper: Create, configure and start an extra af_packet port on the TAP. */
-+static int
-+create_test_port(const char *name, const char *args, uint64_t tx_offloads,
-+		 uint16_t *pid)
-+{
-+	struct rte_eth_conf conf = { .txmode.offloads = tx_offloads };
-+	int ret;
-+
-+	ret = create_af_packet_port(name, args, pid);
-+	if (ret != 0)
-+		return ret;
-+
-+	ret = rte_eth_dev_configure(*pid, 1, 1, &conf);
-+	if (ret == 0)
-+		ret = rte_eth_rx_queue_setup(*pid, 0, RING_SIZE,
-+					     rte_eth_dev_socket_id(*pid), NULL, mp);
-+	if (ret == 0)
-+		ret = rte_eth_tx_queue_setup(*pid, 0, RING_SIZE,
-+					     rte_eth_dev_socket_id(*pid), NULL);
-+	if (ret == 0)
-+		ret = rte_eth_dev_start(*pid);
-+	if (ret != 0) {
-+		printf("Failed to set up port '%s': %d\n", name, ret);
-+		destroy_test_port(name, *pid);
++	m = rte_pktmbuf_alloc(mp);
++	if (m == NULL)
++		return NULL;
++	eth = (struct rte_ether_hdr *)rte_pktmbuf_append(m, len);
++	if (eth == NULL) {
++		rte_pktmbuf_free(m);
++		return NULL;
 +	}
-+	return ret;
-+}
-+
-+/*
-+ * Helper: Build a TEST_ETHER_TYPE frame of len bytes carrying seq and a
-+ * payload pattern derived from it.
-+ */
-+static void
-+fill_seq_frame(uint8_t *frame, size_t len, const struct rte_ether_addr *src,
-+	       uint32_t seq)
-+{
-+	struct rte_ether_hdr *eth = (struct rte_ether_hdr *)frame;
-+	size_t i;
-+
++	memset(eth, 0xa5, len);
 +	memset(&eth->dst_addr, 0xFF, RTE_ETHER_ADDR_LEN);
-+	rte_ether_addr_copy(src, &eth->src_addr);
-+	eth->ether_type = rte_cpu_to_be_16(TEST_ETHER_TYPE);
-+	memcpy(frame + sizeof(*eth), &seq, sizeof(seq));
-+	for (i = sizeof(*eth) + sizeof(seq); i < len; i++)
-+		frame[i] = (uint8_t)(seq * 31 + i);
++	rte_ether_addr_copy(&DEV_MAC_TAG, &eth->src_addr);
++	l3 = (uint8_t *)(eth + 1);
++	l4 = l3 + l3_len;
++
++	if (ipv6) {
++		struct rte_ipv6_hdr *ip6 = (struct rte_ipv6_hdr *)l3;
++
++		eth->ether_type = rte_cpu_to_be_16(RTE_ETHER_TYPE_IPV6);
++		memset(ip6, 0, sizeof(*ip6));
++		ip6->vtc_flow = rte_cpu_to_be_32(6u << 28);
++		ip6->payload_len = rte_cpu_to_be_16(l4_len + CKSUM_PAYLOAD_LEN);
++		ip6->proto = proto;
++		ip6->hop_limits = 64;
++		ip6->src_addr = (struct rte_ipv6_addr)RTE_IPV6(0xfd00, 0, 0, 0, 0, 0, 0, 1);
++		ip6->dst_addr = (struct rte_ipv6_addr)RTE_IPV6(0xfd00, 0, 0, 0, 0, 0, 0, 2);
++		m->ol_flags = RTE_MBUF_F_TX_IPV6;
++	} else {
++		struct rte_ipv4_hdr *ip = (struct rte_ipv4_hdr *)l3;
++
++		eth->ether_type = rte_cpu_to_be_16(RTE_ETHER_TYPE_IPV4);
++		memset(ip, 0, sizeof(*ip));
++		ip->version_ihl = RTE_IPV4_VHL_DEF;
++		ip->total_length = rte_cpu_to_be_16(l3_len + l4_len + CKSUM_PAYLOAD_LEN);
++		ip->time_to_live = 64;
++		ip->next_proto_id = proto;
++		ip->hdr_checksum = CKSUM_BAD;
++		ip->src_addr = rte_cpu_to_be_32(RTE_IPV4(10, 0, 0, 1));
++		ip->dst_addr = rte_cpu_to_be_32(RTE_IPV4(10, 0, 0, 2));
++		m->ol_flags = RTE_MBUF_F_TX_IPV4 | RTE_MBUF_F_TX_IP_CKSUM;
++	}
++
++	if (proto == IPPROTO_UDP) {
++		struct rte_udp_hdr *udp = (struct rte_udp_hdr *)l4;
++
++		udp->src_port = rte_cpu_to_be_16(id);
++		udp->dst_port = rte_cpu_to_be_16(CKSUM_DST_PORT);
++		udp->dgram_len = rte_cpu_to_be_16(l4_len + CKSUM_PAYLOAD_LEN);
++		udp->dgram_cksum = CKSUM_BAD;
++		m->ol_flags |= RTE_MBUF_F_TX_UDP_CKSUM;
++	} else {
++		struct rte_tcp_hdr *tcp = (struct rte_tcp_hdr *)l4;
++
++		memset(tcp, 0, sizeof(*tcp));
++		tcp->src_port = rte_cpu_to_be_16(id);
++		tcp->dst_port = rte_cpu_to_be_16(CKSUM_DST_PORT);
++		tcp->data_off = (sizeof(*tcp) / 4) << 4;
++		tcp->tcp_flags = RTE_TCP_ACK_FLAG;
++		tcp->cksum = CKSUM_BAD;
++		m->ol_flags |= RTE_MBUF_F_TX_TCP_CKSUM;
++	}
++	m->l2_len = sizeof(*eth);
++	m->l3_len = l3_len;
++	return m;
++}
++
++/* Helper: Move the bytes of single-segment m from offset at into a second segment. */
++static int
++split_mbuf(struct rte_mbuf *m, uint16_t at)
++{
++	uint16_t n = rte_pktmbuf_data_len(m) - at;
++	struct rte_mbuf *tail;
++	void *dst;
++
++	tail = rte_pktmbuf_alloc(mp);
++	if (tail == NULL)
++		return -1;
++	dst = rte_pktmbuf_append(tail, n);
++	if (dst == NULL) {
++		rte_pktmbuf_free(tail);
++		return -1;
++	}
++	memcpy(dst, rte_pktmbuf_mtod_offset(m, void *, at), n);
++	rte_pktmbuf_trim(m, n);
++	if (rte_pktmbuf_chain(m, tail) != 0) {
++		rte_pktmbuf_free(tail);
++		return -1;
++	}
++	return 0;
++}
++
++/* Helper: Insert an 8-byte Hop-by-Hop header after the IPv6 header of single-segment m. */
++static int
++add_ipv6_hopopts(struct rte_mbuf *m)
++{
++	const uint16_t l4_len = rte_pktmbuf_data_len(m) - m->l2_len - m->l3_len;
++	struct rte_ipv6_hdr *ip6;
++	uint8_t *ext;
++
++	if (rte_pktmbuf_append(m, 8) == NULL)
++		return -1;
++	ip6 = rte_pktmbuf_mtod_offset(m, struct rte_ipv6_hdr *, m->l2_len);
++	ext = (uint8_t *)(ip6 + 1);
++	memmove(ext + 8, ext, l4_len);
++	/* next header, length 0 (8 bytes), then a 4-byte PadN option */
++	ext[0] = ip6->proto;
++	ext[1] = 0;
++	ext[2] = 1;
++	ext[3] = 4;
++	memset(ext + 4, 0, 4);
++	ip6->proto = IPPROTO_HOPOPTS;
++	ip6->payload_len = rte_cpu_to_be_16(rte_be_to_cpu_16(ip6->payload_len) + 8);
++	m->l3_len += 8;
++	return 0;
 +}
 +
 +/*
-+ * Helper: Check a frame built by fill_seq_frame().
-+ * Returns its seq, -1 if it is some other frame, -2 if it is corrupt.
++ * Helper: Check a frame from build_cksum_frame(), which may carry a VLAN tag.
++ * Returns its id, -1 if it is some other frame, -2 if a checksum is wrong.
 + */
-+static int64_t
-+check_seq_frame(const uint8_t *frame, size_t len,
-+		const struct rte_ether_addr *src, size_t expect_len)
++static int
++check_cksum_frame(const uint8_t *frame, size_t len)
 +{
 +	const struct rte_ether_hdr *eth = (const struct rte_ether_hdr *)frame;
-+	uint32_t seq;
-+	size_t i;
++	size_t off = sizeof(*eth);
++	uint16_t type = eth->ether_type;
++	const struct rte_udp_hdr *l4;
++	const void *l3;
++	int bad;
 +
-+	if (len < sizeof(*eth) + sizeof(seq) ||
-+	    eth->ether_type != rte_cpu_to_be_16(TEST_ETHER_TYPE) ||
-+	    !rte_is_same_ether_addr(&eth->src_addr, src))
++	if (len < off || !rte_is_same_ether_addr(&eth->src_addr, &DEV_MAC_TAG))
++		return -1;
++	if (type == rte_cpu_to_be_16(RTE_ETHER_TYPE_VLAN)) {
++		const struct rte_vlan_hdr *vh = (const struct rte_vlan_hdr *)(frame + off);
++
++		off += sizeof(*vh);
++		if (len < off || rte_be_to_cpu_16(vh->vlan_tci) != CKSUM_TCI)
++			return -1;
++		type = vh->eth_proto;
++	}
++	l3 = frame + off;
++	if (type == rte_cpu_to_be_16(RTE_ETHER_TYPE_IPV4)) {
++		off += sizeof(struct rte_ipv4_hdr);
++	} else if (type == rte_cpu_to_be_16(RTE_ETHER_TYPE_IPV6)) {
++		off += sizeof(struct rte_ipv6_hdr);
++		if (len < off + 2)
++			return -1;
++		/* Hop-by-Hop header from add_ipv6_hopopts() */
++		if (((const struct rte_ipv6_hdr *)l3)->proto == IPPROTO_HOPOPTS)
++			off += 8 * (frame[off + 1] + 1);
++	} else {
++		return -1;
++	}
++	l4 = (const struct rte_udp_hdr *)(frame + off);
++	if (len < off + sizeof(*l4) || l4->dst_port != rte_cpu_to_be_16(CKSUM_DST_PORT))
 +		return -1;
 +
-+	memcpy(&seq, frame + sizeof(*eth), sizeof(seq));
-+	if (len != expect_len)
++	if (type == rte_cpu_to_be_16(RTE_ETHER_TYPE_IPV4)) {
++		bad = rte_ipv4_cksum(l3) != 0 || rte_ipv4_udptcp_cksum_verify(l3, l4) != 0;
++	} else {
++		/* verify with the L4 length and protocol, past any extension header */
++		struct rte_ipv6_hdr ph = *(const struct rte_ipv6_hdr *)l3;
++		const size_t ext_len = (const uint8_t *)l4 - (const uint8_t *)l3 - sizeof(ph);
++
++		if (ext_len != 0)
++			ph.proto = ((const uint8_t *)l3)[sizeof(ph)];
++		ph.payload_len = rte_cpu_to_be_16(rte_be_to_cpu_16(ph.payload_len) - ext_len);
++		bad = rte_ipv6_udptcp_cksum_verify(&ph, l4) != 0;
++	}
++	if (bad) {
++		printf("Bad checksum in frame %u\n", rte_be_to_cpu_16(l4->src_port));
 +		return -2;
-+	for (i = sizeof(*eth) + sizeof(seq); i < len; i++)
-+		if (frame[i] != (uint8_t)(seq * 31 + i))
-+			return -2;
-+	return seq;
++	}
++	return rte_be_to_cpu_16(l4->src_port);
 +}
 +
 +/*
-+ * Helper: Record a checked frame in seen[]. Returns false if it was corrupt.
-+ */
-+static bool
-+record_seq(int64_t seq, bool *seen, unsigned int n, unsigned int *nb_seen)
-+{
-+	if (seq == -1)
-+		return true;
-+	if (seq < 0 || seq >= n) {
-+		printf("Corrupt frame (seq %" PRId64 ")\n", seq);
-+		return false;
-+	}
-+	if (!seen[seq]) {
-+		seen[seq] = true;
-+		(*nb_seen)++;
-+	}
-+	return true;
-+}
-+
-+/* Helper: Discard frames queued on the (non-blocking) TAP fd. */
-+static void
-+tap_drain(void)
-+{
-+	uint8_t buf[RTE_MBUF_DEFAULT_BUF_SIZE];
-+
-+	while (read(tap_fd, buf, sizeof(buf)) > 0)
-+		;
-+}
-+
-+/*
-+ * Helper: Read frames from the (non-blocking) TAP fd until want frames
-+ * built by fill_seq_frame() have been seen, or timeout.
-+ * Returns the number seen, -1 on a corrupt frame.
++ * Test: Software TX checksum offload. Checksums are filled in for IPv4 and
++ * IPv6, UDP and TCP, with an IPv6 extension header, with a VLAN inserted,
++ * with headers split across segments and for a clone whose data must not
++ * change. Frames whose IP length doesn't fit the packet, or with tunnel
++ * offload flags, are dropped.
 + */
 +static int
-+tap_collect_seq(bool *seen, unsigned int n, unsigned int *nb_seen,
-+		unsigned int want, size_t frame_len, uint64_t timeout_us)
++test_af_packet_tx_cksum(void)
 +{
-+	uint8_t buf[RTE_MBUF_DEFAULT_BUF_SIZE];
-+	uint64_t elapsed = 0;
-+	ssize_t len;
-+
-+	while (*nb_seen < want && elapsed < timeout_us) {
-+		len = read(tap_fd, buf, sizeof(buf));
-+		if (len > 0) {
-+			if (!record_seq(check_seq_frame(buf, len, &DEV_MAC_TAG,
-+							frame_len),
-+					seen, n, nb_seen))
-+				return -1;
-+			continue;
-+		}
-+		rte_delay_us_block(STATS_POLL_INTERVAL_US);
-+		elapsed += STATS_POLL_INTERVAL_US;
-+	}
-+	return *nb_seen;
-+}
-+
-+/*
-+ * Helper: Transmit n frames of frame_len bytes in small bursts and verify
-+ * each one arrives intact on the TAP fd.
-+ */
-+static int
-+check_tx_seq(uint16_t pid, unsigned int n, size_t frame_len)
-+{
-+	struct rte_mbuf *bufs[SEQ_TX_BURST];
-+	unsigned int seq, i, burst, nb_seen = 0;
-+	bool *seen;
-+	int ret = TEST_FAILED;
-+
-+	seen = calloc(n, sizeof(*seen));
-+	if (seen == NULL)
-+		return TEST_FAILED;
-+
-+	for (seq = 0; seq < n; seq += burst) {
-+		burst = RTE_MIN(n - seq, (unsigned int)SEQ_TX_BURST);
-+		if (rte_pktmbuf_alloc_bulk(mp, bufs, burst) != 0) {
-+			printf("Could not allocate mbufs\n");
-+			goto out;
-+		}
-+		for (i = 0; i < burst; i++) {
-+			uint8_t *data = (uint8_t *)rte_pktmbuf_append(bufs[i], frame_len);
-+
-+			if (data == NULL) {
-+				rte_pktmbuf_free_bulk(bufs, burst);
-+				goto out;
-+			}
-+			fill_seq_frame(data, frame_len, &DEV_MAC_TAG, seq + i);
-+		}
-+
-+		if (do_tx_burst(pid, 0, bufs, burst) != burst) {
-+			printf("TX burst at seq %u was short\n", seq);
-+			goto out;
-+		}
-+		if (tap_collect_seq(seen, n, &nb_seen, seq + burst, frame_len,
-+				    TAP_READ_TIMEOUT_US) != (int)(seq + burst)) {
-+			printf("TX: %u of %u frames arrived intact\n", nb_seen, seq + burst);
-+			goto out;
-+		}
-+	}
-+	ret = TEST_SUCCESS;
-+out:
-+	free(seen);
-+	return ret;
-+}
-+
-+/*
-+ * Helper: Write n frames of frame_len bytes to the TAP fd and verify each one
-+ * is received intact on pid.
-+ */
-+static int
-+check_rx_seq(uint16_t pid, unsigned int n, size_t frame_len)
-+{
-+	struct rte_mbuf *bufs[BURST_SIZE];
-+	uint8_t frame[RTE_MBUF_DEFAULT_BUF_SIZE];
-+	unsigned int seq, nb_seen = 0;
-+	uint64_t elapsed;
-+	uint16_t i, nb_rx;
-+	bool *seen, ok = true;
-+	int ret = TEST_FAILED;
-+
-+	if (frame_len > sizeof(frame))
-+		return TEST_FAILED;
-+	seen = calloc(n, sizeof(*seen));
-+	if (seen == NULL)
-+		return TEST_FAILED;
-+
-+	for (seq = 0; seq < n; seq++) {
-+		fill_seq_frame(frame, frame_len, &FD_MAC_TAG, seq);
-+		if (write(tap_fd, frame, frame_len) != (ssize_t)frame_len) {
-+			printf("TAP write failed: %s\n", strerror(errno));
-+			goto out;
-+		}
-+		if ((seq + 1) % SEQ_TX_BURST != 0 && seq + 1 != n)
-+			continue;
-+
-+		for (elapsed = 0; ok && nb_seen < seq + 1 &&
-+		     elapsed < TAP_READ_TIMEOUT_US;
-+		     elapsed += STATS_POLL_INTERVAL_US) {
-+			nb_rx = rte_eth_rx_burst(pid, 0, bufs, BURST_SIZE);
-+			for (i = 0; i < nb_rx; i++) {
-+				const uint8_t *data;
-+
-+				data = rte_pktmbuf_read(bufs[i], 0,
-+					rte_pktmbuf_pkt_len(bufs[i]), frame);
-+				ok = ok && data != NULL &&
-+					record_seq(check_seq_frame(data,
-+						rte_pktmbuf_pkt_len(bufs[i]),
-+						&FD_MAC_TAG, frame_len),
-+						seen, n, &nb_seen);
-+			}
-+			rte_pktmbuf_free_bulk(bufs, nb_rx);
-+			if (nb_rx == 0)
-+				rte_delay_us_block(STATS_POLL_INTERVAL_US);
-+		}
-+		if (!ok || nb_seen < seq + 1) {
-+			printf("RX: %u of %u frames arrived intact\n", nb_seen, seq + 1);
-+			goto out;
-+		}
-+	}
-+	ret = TEST_SUCCESS;
-+out:
-+	free(seen);
-+	return ret;
-+}
-+
- static int
- test_af_packet_setup(void)
- {
-@@ -1382,6 +1659,115 @@ test_af_packet_ignore_outgoing_multi_queue(void)
- 	return test_af_packet_ignore_outgoing(2, false);
- }
- 
-+/*
-+ * Test: Frame addresses follow the kernel's block layout
-+ *
-+ * framesz=1536 in page-sized blocks leaves 1024 bytes unused after the last
-+ * frame of each block, so sequential addressing (i * framesz) diverges from
-+ * the kernel's layout from the second block on. Each frame must cross the
-+ * ring intact.
-+ */
-+static int
-+test_af_packet_frame_layout(void)
-+{
-+	const char *name = "net_af_packet_layout";
-+	char devargs[256];
-+	unsigned int framecnt;
-+	uint16_t pid;
-+	int flags, ret;
-+
-+	if (!tap_created) {
-+		printf("SKIPPED: TAP interface not available (need root)\n");
-+		return TEST_SKIPPED;
-+	}
-+
-+	framecnt = layout_devargs(devargs, sizeof(devargs), "");
-+	ret = create_test_port(name, devargs, 0, &pid);
-+	TEST_ASSERT(ret == 0, "Failed to create port");
-+
-+	flags = fcntl(tap_fd, F_GETFL, 0);
-+	fcntl(tap_fd, F_SETFL, flags | O_NONBLOCK);
-+	tap_drain();
-+
-+	/* wrap around the ring three times */
-+	ret = check_tx_seq(pid, 3 * framecnt, LAYOUT_FRAME_LEN);
-+	if (ret == TEST_SUCCESS)
-+		ret = check_rx_seq(pid, 3 * framecnt, LAYOUT_FRAME_LEN);
-+
-+	fcntl(tap_fd, F_SETFL, flags);
-+	destroy_test_port(name, pid);
-+	return ret;
-+}
-+
-+/*
-+ * Test: The largest frame that fits a ring slot is sent intact and one byte
-+ * more is dropped and counted as an error. A frame of max_rx_pktlen is
-+ * received intact.
-+ */
-+static int
-+test_af_packet_frame_max_size(void)
-+{
-+	const char *name = "net_af_packet_maxsize";
++	const uint64_t offloads = RTE_ETH_TX_OFFLOAD_IPV4_CKSUM |
++		RTE_ETH_TX_OFFLOAD_UDP_CKSUM | RTE_ETH_TX_OFFLOAD_TCP_CKSUM |
++		RTE_ETH_TX_OFFLOAD_VLAN_INSERT | RTE_ETH_TX_OFFLOAD_MULTI_SEGS;
++	enum {
++		V4_UDP, V4_TCP, V6_UDP, V6_TCP, V6_EXT, V4_VLAN, V4_SPLIT, V6_CLONE,
++		V4_BAD, V4_TUNNEL, NB_CASES /* frames from V4_BAD on are dropped */
++	};
++	const char *name = "net_af_packet_cksum";
 +	struct rte_eth_dev_info dev_info;
 +	struct rte_eth_stats stats;
-+	struct rte_mbuf *m;
-+	char devargs[256];
-+	uint8_t *data;
-+	const uint32_t max_len = LAYOUT_TX_MAX_LEN;
++	struct rte_mbuf *m[NB_CASES] = { NULL };
++	struct rte_mbuf *orig = NULL;
++	const struct rte_tcp_hdr *orig_tcp;
++	uint8_t buf[RTE_MBUF_DEFAULT_BUF_SIZE];
++	unsigned int seen = 0, i;
++	const unsigned int want = (1u << V4_BAD) - 1;
++	uint64_t elapsed;
 +	uint16_t pid;
-+	int flags, ret;
++	ssize_t len;
++	int flags, ret, id;
 +
 +	if (!tap_created) {
 +		printf("SKIPPED: TAP interface not available (need root)\n");
 +		return TEST_SKIPPED;
 +	}
 +
-+	/* Keep the slot below the TAP MTU so the kernel accepts the largest frame */
-+	layout_devargs(devargs, sizeof(devargs), "");
-+	ret = create_test_port(name, devargs, 0, &pid);
++	ret = create_test_port(name, "iface=" TAP_DEV_NAME, offloads, &pid);
 +	TEST_ASSERT(ret == 0, "Failed to create port");
 +
 +	flags = fcntl(tap_fd, F_GETFL, 0);
@@ -483,37 +376,85 @@ index 81ab19031e..6a4806acc7 100644
 +	tap_drain();
 +
 +	ret = TEST_FAILED;
-+	if (rte_eth_dev_info_get(pid, &dev_info) != 0)
++	if (rte_eth_dev_info_get(pid, &dev_info) != 0 ||
++	    (dev_info.tx_offload_capa & offloads) != offloads) {
++		printf("Checksum offloads not advertised\n");
 +		goto out;
-+	printf("framesz=%d max frame length: Tx %u Rx %u\n", LAYOUT_FRAMESZ, max_len,
-+	       dev_info.max_rx_pktlen);
++	}
 +
-+	if (check_tx_seq(pid, 1, max_len) != TEST_SUCCESS ||
-+	    check_rx_seq(pid, 1, dev_info.max_rx_pktlen) != TEST_SUCCESS)
++	m[V4_UDP] = build_cksum_frame(IPPROTO_UDP, false, V4_UDP);
++	m[V4_TCP] = build_cksum_frame(IPPROTO_TCP, false, V4_TCP);
++	m[V6_UDP] = build_cksum_frame(IPPROTO_UDP, true, V6_UDP);
++	m[V6_TCP] = build_cksum_frame(IPPROTO_TCP, true, V6_TCP);
++	m[V6_EXT] = build_cksum_frame(IPPROTO_UDP, true, V6_EXT);
++	m[V4_VLAN] = build_cksum_frame(IPPROTO_TCP, false, V4_VLAN);
++	m[V4_SPLIT] = build_cksum_frame(IPPROTO_UDP, false, V4_SPLIT);
++	orig = build_cksum_frame(IPPROTO_TCP, true, V6_CLONE);
++	m[V4_BAD] = build_cksum_frame(IPPROTO_UDP, false, V4_BAD);
++	m[V4_TUNNEL] = build_cksum_frame(IPPROTO_UDP, false, V4_TUNNEL);
++	if (orig != NULL)
++		m[V6_CLONE] = rte_pktmbuf_clone(orig, mp);
++	for (i = 0; i < NB_CASES; i++)
++		if (m[i] == NULL)
++			break;
++	if (i < NB_CASES) {
++		rte_pktmbuf_free_bulk(m, NB_CASES);
 +		goto out;
++	}
++
++	m[V4_VLAN]->ol_flags |= RTE_MBUF_F_TX_VLAN;
++	m[V4_VLAN]->vlan_tci = CKSUM_TCI;
++	m[V4_TUNNEL]->ol_flags |= RTE_MBUF_F_TX_TUNNEL_VXLAN;
++	/* V4_SPLIT is split inside the IPv4 header */
++	if (add_ipv6_hopopts(m[V6_EXT]) != 0 ||
++	    split_mbuf(m[V4_SPLIT], m[V4_SPLIT]->l2_len + 10) != 0) {
++		rte_pktmbuf_free_bulk(m, NB_CASES);
++		goto out;
++	}
++	rte_pktmbuf_mtod_offset(m[V4_BAD], struct rte_ipv4_hdr *,
++				m[V4_BAD]->l2_len)->total_length = rte_cpu_to_be_16(1500);
 +
 +	rte_eth_stats_reset(pid);
-+	m = rte_pktmbuf_alloc(mp);
-+	if (m == NULL)
-+		goto out;
-+	data = (uint8_t *)rte_pktmbuf_append(m, max_len + 1);
-+	if (data == NULL) {
-+		rte_pktmbuf_free(m);
++	if (do_tx_burst(pid, 0, m, NB_CASES) != NB_CASES) {
++		printf("TX burst was short\n");
 +		goto out;
 +	}
-+	fill_seq_frame(data, max_len + 1, &DEV_MAC_TAG, 1);
-+	if (do_tx_burst(pid, 0, &m, 1) != 1) {
-+		printf("Oversized frame was not consumed\n");
++
++	orig_tcp = rte_pktmbuf_mtod_offset(orig, const struct rte_tcp_hdr *,
++					   orig->l2_len + orig->l3_len);
++	if (orig_tcp->cksum != CKSUM_BAD) {
++		printf("TX modified the data of a cloned mbuf\n");
 +		goto out;
 +	}
-+	if (rte_eth_stats_get(pid, &stats) != 0 || stats.oerrors != 1 ||
-+	    stats.opackets != 0) {
-+		printf("Oversized frame: opackets=%" PRIu64 " oerrors=%" PRIu64 "\n",
-+		       stats.opackets, stats.oerrors);
++
++	for (elapsed = 0; seen != want && elapsed < TAP_READ_TIMEOUT_US;) {
++		len = read(tap_fd, buf, sizeof(buf));
++		if (len <= 0) {
++			rte_delay_us_block(STATS_POLL_INTERVAL_US);
++			elapsed += STATS_POLL_INTERVAL_US;
++			continue;
++		}
++		id = check_cksum_frame(buf, len);
++		if (id == -2 || id >= V4_BAD) {
++			if (id >= V4_BAD)
++				printf("Frame %d should have been dropped\n", id);
++			goto out;
++		}
++		if (id >= 0 && id < NB_CASES)
++			seen |= 1u << id;
++	}
++	if (seen != want) {
++		printf("Missing frames: seen 0x%x, want 0x%x\n", seen, want);
++		goto out;
++	}
++	if (rte_eth_stats_get(pid, &stats) != 0 || stats.oerrors != NB_CASES - V4_BAD) {
++		printf("oerrors=%" PRIu64 ", expected %d\n", stats.oerrors, NB_CASES - V4_BAD);
 +		goto out;
 +	}
 +	ret = TEST_SUCCESS;
 +out:
++	rte_pktmbuf_free(orig);
++	tap_drain();
 +	fcntl(tap_fd, F_SETFL, flags);
 +	destroy_test_port(name, pid);
 +	return ret;
@@ -522,15 +463,192 @@ index 81ab19031e..6a4806acc7 100644
  static struct unit_test_suite af_packet_test_suite = {
  	.suite_name = "AF_PACKET PMD Unit Test Suite",
  	.setup = test_af_packet_setup,
-@@ -1405,6 +1791,8 @@ static struct unit_test_suite af_packet_test_suite = {
- 		TEST_CASE(test_af_packet_invalid_bad_iface),
- 		TEST_CASE(test_af_packet_invalid_qpairs),
- 		TEST_CASE(test_af_packet_frame_config),
-+		TEST_CASE(test_af_packet_frame_layout),
-+		TEST_CASE(test_af_packet_frame_max_size),
+@@ -2104,6 +2433,7 @@ static struct unit_test_suite af_packet_test_suite = {
+ 		TEST_CASE(test_af_packet_tx_vlan_oversize),
+ 		TEST_CASE(test_af_packet_tx_mbuf_accounting),
+ 		TEST_CASE(test_af_packet_tx_ring_full),
++		TEST_CASE(test_af_packet_tx_cksum),
  		TEST_CASE(test_af_packet_qdisc_bypass),
  		TEST_CASE(test_af_packet_multi_queue),
  		TEST_CASE(test_af_packet_fanout_modes),
+diff --git a/doc/guides/nics/features/af_packet.ini b/doc/guides/nics/features/af_packet.ini
+index b1cbc54aca..275a120f0f 100644
+--- a/doc/guides/nics/features/af_packet.ini
++++ b/doc/guides/nics/features/af_packet.ini
+@@ -6,4 +6,6 @@
+ [Features]
+ Promiscuous mode     = Y
+ MTU update           = Y
++L3 checksum offload  = Y
++L4 checksum offload  = Y
+ Stats per queue      = Y
+diff --git a/doc/guides/rel_notes/release_27_03.rst b/doc/guides/rel_notes/release_27_03.rst
+index a91813faca..dd9e8a57bb 100644
+--- a/doc/guides/rel_notes/release_27_03.rst
++++ b/doc/guides/rel_notes/release_27_03.rst
+@@ -55,6 +55,10 @@ New Features
+      Also, make sure to start the actual text at the margin.
+      =======================================================
+ 
++* **Updated af_packet net driver.**
++
++  * Added software TX checksum offload for IPv4, UDP and TCP.
++
+ 
+ Removed Items
+ -------------
+diff --git a/drivers/net/af_packet/rte_eth_af_packet.c b/drivers/net/af_packet/rte_eth_af_packet.c
+index 89864751a0..ce2ec6fa4e 100644
+--- a/drivers/net/af_packet/rte_eth_af_packet.c
++++ b/drivers/net/af_packet/rte_eth_af_packet.c
+@@ -9,6 +9,9 @@
+ #include <rte_common.h>
+ #include <rte_string_fns.h>
+ #include <rte_mbuf.h>
++#include <rte_ip.h>
++#include <rte_tcp.h>
++#include <rte_udp.h>
+ #include <rte_stdatomic.h>
+ #include <ethdev_driver.h>
+ #include <ethdev_vdev.h>
+@@ -331,6 +334,94 @@ tx_ring_status_available(uint32_t tp_status)
+ 	return tp_status == TP_STATUS_AVAILABLE;
+ }
+ 
++#define AF_PACKET_TX_CKSUM_FLAGS (RTE_MBUF_F_TX_IP_CKSUM | RTE_MBUF_F_TX_L4_MASK)
++
++/*
++ * Fill in the checksums m asks for in its copy at data; the mbuf is not
++ * written. Returns false if m's offload fields don't match the packet.
++ */
++static inline bool
++af_packet_tx_cksum(uint8_t *data, const struct rte_mbuf *m)
++{
++	const uint64_t ol_flags = m->ol_flags;
++	const uint32_t l4_off = m->l2_len + m->l3_len;
++	void *l3 = data + m->l2_len;
++	uint8_t *l4 = data + l4_off;
++	unaligned_uint16_t *l4_cksum;
++	uint32_t l4_hdr_len, l4_end;
++	uint8_t l4_proto;
++
++	/* l2_len/l3_len describe inner headers for tunnels, which aren't supported */
++	if (unlikely(ol_flags & RTE_MBUF_F_TX_TUNNEL_MASK))
++		return false;
++
++	switch (ol_flags & RTE_MBUF_F_TX_L4_MASK) {
++	case RTE_MBUF_F_TX_UDP_CKSUM:
++		l4_cksum = (unaligned_uint16_t *)(l4 + offsetof(struct rte_udp_hdr, dgram_cksum));
++		l4_hdr_len = sizeof(struct rte_udp_hdr);
++		l4_proto = IPPROTO_UDP;
++		break;
++	case RTE_MBUF_F_TX_TCP_CKSUM:
++		l4_cksum = (unaligned_uint16_t *)(l4 + offsetof(struct rte_tcp_hdr, cksum));
++		l4_hdr_len = sizeof(struct rte_tcp_hdr);
++		l4_proto = IPPROTO_TCP;
++		break;
++	case RTE_MBUF_F_TX_L4_NO_CKSUM:
++		l4_cksum = NULL;
++		l4_hdr_len = 0;
++		l4_proto = 0;
++		break;
++	default:
++		return false;
++	}
++
++	/* lib/net takes the L4 length from the IP header; keep it in the packet */
++	if (ol_flags & RTE_MBUF_F_TX_IPV4) {
++		struct rte_ipv4_hdr *ip = l3;
++
++		if (unlikely(m->l3_len < sizeof(*ip) || l4_off + l4_hdr_len > m->pkt_len ||
++			     rte_ipv4_hdr_len(ip) != m->l3_len))
++			return false;
++		l4_end = m->l2_len + rte_be_to_cpu_16(ip->total_length);
++		if (ol_flags & RTE_MBUF_F_TX_IP_CKSUM) {
++			ip->hdr_checksum = 0;
++			ip->hdr_checksum = rte_ipv4_cksum(ip);
++		}
++	} else if ((ol_flags & (RTE_MBUF_F_TX_IPV6 | RTE_MBUF_F_TX_IP_CKSUM)) ==
++		   RTE_MBUF_F_TX_IPV6) {
++		const struct rte_ipv6_hdr *ip6 = l3;
++
++		/* l3_len includes any extension headers */
++		if (unlikely(m->l3_len < sizeof(*ip6) || l4_off + l4_hdr_len > m->pkt_len))
++			return false;
++		l4_end = m->l2_len + sizeof(*ip6) + rte_be_to_cpu_16(ip6->payload_len);
++	} else {
++		return false;
++	}
++
++	if (l4_cksum != NULL) {
++		if (unlikely(l4_end < l4_off + l4_hdr_len || l4_end > m->pkt_len))
++			return false;
++		*l4_cksum = 0;
++		if (ol_flags & RTE_MBUF_F_TX_IPV4) {
++			*l4_cksum = rte_ipv4_udptcp_cksum(l3, l4);
++		} else {
++			const struct rte_ipv6_hdr *ip6 = l3;
++			struct rte_ipv6_hdr ph;
++
++			/* after extension headers: pseudo-header of the L4 length and protocol */
++			if (unlikely(m->l3_len != sizeof(ph))) {
++				ph = *ip6;
++				ph.payload_len = rte_cpu_to_be_16(l4_end - l4_off);
++				ph.proto = l4_proto;
++				ip6 = &ph;
++			}
++			*l4_cksum = rte_ipv6_udptcp_cksum(ip6, l4);
++		}
++	}
++	return true;
++}
++
+ /*
+  * Callback to handle sending packets through a real NIC.
+  */
+@@ -339,7 +430,7 @@ eth_af_packet_tx(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts)
+ {
+ 	struct tpacket2_hdr *ppd;
+ 	struct rte_mbuf *mbuf;
+-	uint8_t *pbuf;
++	uint8_t *data, *pbuf;
+ 	unsigned int framecount, framenum;
+ 	struct pkt_tx_queue *pkt_q = queue;
+ 	uint16_t num_tx = 0;
+@@ -366,7 +457,8 @@ eth_af_packet_tx(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts)
+ 			break;
+ 
+ 		/* copy the tx frame data */
+-		pbuf = (uint8_t *)ppd + ETH_AF_PACKET_TX_FRAME_OVERHEAD;
++		data = (uint8_t *)ppd + ETH_AF_PACKET_TX_FRAME_OVERHEAD;
++		pbuf = data;
+ 
+ 		struct rte_mbuf *tmp_mbuf = mbuf;
+ 		while (tmp_mbuf) {
+@@ -376,6 +468,11 @@ eth_af_packet_tx(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts)
+ 			tmp_mbuf = tmp_mbuf->next;
+ 		}
+ 
++		/* drop if checksums can't be done; the frame is reused */
++		if ((mbuf->ol_flags & AF_PACKET_TX_CKSUM_FLAGS) != 0 &&
++		    unlikely(!af_packet_tx_cksum(data, mbuf)))
++			continue;
++
+ 		ppd->tp_len = mbuf->pkt_len;
+ 		ppd->tp_snaplen = mbuf->pkt_len;
+ 
+@@ -480,7 +577,10 @@ eth_dev_info(struct rte_eth_dev *dev, struct rte_eth_dev_info *dev_info)
+ 	dev_info->max_tx_queues = (uint16_t)internals->nb_queues;
+ 	dev_info->min_rx_bufsize = 0;
+ 	dev_info->tx_offload_capa = RTE_ETH_TX_OFFLOAD_MULTI_SEGS |
+-		RTE_ETH_TX_OFFLOAD_VLAN_INSERT;
++		RTE_ETH_TX_OFFLOAD_VLAN_INSERT |
++		RTE_ETH_TX_OFFLOAD_IPV4_CKSUM |
++		RTE_ETH_TX_OFFLOAD_UDP_CKSUM |
++		RTE_ETH_TX_OFFLOAD_TCP_CKSUM;
+ 	dev_info->rx_offload_capa = RTE_ETH_RX_OFFLOAD_VLAN_STRIP |
+ 		RTE_ETH_RX_OFFLOAD_TIMESTAMP |
+ 		RTE_ETH_RX_OFFLOAD_SCATTER;
 -- 
 2.54.0 (Apple Git-157)
 
