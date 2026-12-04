@@ -2,33 +2,35 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C299606A334
-	for <dpdk-dev@archiver.kernel.org>; Fri,  4 Dec 2026 06:50:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99345606A334
+	for <dpdk-dev@archiver.kernel.org>; Fri,  4 Dec 2026 06:50:45 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 6C67A402AD;
-	Fri,  4 Dec 2026 07:50:37 +0100 (CET)
-Received: from out28-197.mail.aliyun.com (out28-197.mail.aliyun.com
- [115.124.28.197])
- by mails.dpdk.org (Postfix) with ESMTPS id 3EF024013F
- for <dev@dpdk.org>; Fri,  4 Dec 2026 07:50:35 +0100 (CET)
-X-Alimail-AntiSpam: AC=CONTINUE; BC=0.08602761|-1; CH=green;
- DM=|CONTINUE|false|; DS=CONTINUE|ham_alarm|0.0511232-0.00341338-0.945463;
- FP=16596281513392911984|0|0|0|0|-1|-1|-1;
- HT=maildocker-contentspam033045023102; MF=dimon.zhao@nebula-matrix.com; NM=1;
- PH=DS; RN=2; RT=2; SR=0; TI=SMTPD_---.kGTgb6I_1796367030; 
+	by mails.dpdk.org (Postfix) with ESMTP id 247D140693;
+	Fri,  4 Dec 2026 07:50:40 +0100 (CET)
+Received: from out28-122.mail.aliyun.com (out28-122.mail.aliyun.com
+ [115.124.28.122])
+ by mails.dpdk.org (Postfix) with ESMTPS id EAC5540685
+ for <dev@dpdk.org>; Fri,  4 Dec 2026 07:50:37 +0100 (CET)
+X-Alimail-AntiSpam: AC=CONTINUE; BC=0.1241046|-1; CH=green; DM=|CONTINUE|false|;
+ DS=CONTINUE|ham_alarm|0.0124426-0.00103736-0.98652;
+ FP=6072952539111818999|0|0|0|0|-1|-1|-1; HT=maildocker-contentspam033037032112;
+ MF=dimon.zhao@nebula-matrix.com; NM=1; PH=DS; RN=4; RT=4; SR=0;
+ TI=SMTPD_---.kGTgb9X_1796367033; 
 Received: from
  dimonzhao-1.NEBULA-MATRIX.COM(mailfrom:dimon.zhao@nebula-matrix.com
- fp:SMTPD_---.kGTgb6I_1796367030 cluster:ay29) by smtp.aliyun-inc.com;
- Fri, 04 Dec 2026 14:50:32 +0800
+ fp:SMTPD_---.kGTgb9X_1796367033 cluster:ay29) by smtp.aliyun-inc.com;
+ Fri, 04 Dec 2026 14:50:33 +0800
 From: Dimon Zhao <dimon.zhao@nebula-matrix.com>
 To: dev@dpdk.org
-Cc: Dimon Zhao <dimon.zhao@nebula-matrix.com>
-Subject: [PATCH v2 00/11] net/nbl: add Draco support
-Date: Fri,  4 Dec 2026 14:50:08 +0800
-Message-ID: <20261204065020.872815-1-dimon.zhao@nebula-matrix.com>
+Cc: Dimon Zhao <dimon.zhao@nebula-matrix.com>,
+ Leon Yu <leon.yu@nebula-matrix.com>, Sam Chen <sam.chen@nebula-matrix.com>
+Subject: [PATCH v2 01/11] net/nbl: prepare common interfaces for draco
+Date: Fri,  4 Dec 2026 14:50:09 +0800
+Message-ID: <20261204065020.872815-2-dimon.zhao@nebula-matrix.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261126073430.3168813-1-dimon.zhao@nebula-matrix.com>
+In-Reply-To: <20261204065020.872815-1-dimon.zhao@nebula-matrix.com>
 References: <20261126073430.3168813-1-dimon.zhao@nebula-matrix.com>
+ <20261204065020.872815-1-dimon.zhao@nebula-matrix.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -41,75 +43,81 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds support for Nebulamatrix Draco adapters to the NBL PMD.
+Define the Draco PCI IDs and use them for product and PF/VF
+identification. Defer PCI matching for Draco until the Tx and
+Rx burst paths are available.
 
-Depends-on: patch-173529 ("net/nbl: fix Tx VLAN fallback header overlap")
+Signed-off-by: Dimon Zhao <dimon.zhao@nebula-matrix.com>
+---
+ drivers/net/nbl/nbl_core.c                |  6 +++++-
+ drivers/net/nbl/nbl_core.h                | 10 ++++++++++
+ drivers/net/nbl/nbl_include/nbl_include.h |  1 +
+ 3 files changed, 16 insertions(+), 1 deletion(-)
 
-Changes in v2:
-- Defer Draco PCI matching until the Tx and Rx burst paths are available.
-- Use the same coexistence check in the PF and channel paths. Keep the
-  product type in the channel manager and align the GET_VSI_ID mailbox
-  response with the kernel driver.
-- Use the 16-byte Draco Rx extension header from datapath enablement and
-  apply the configured Rx VLAN strip state at port start.
-- Extend narrow Draco hardware counters to 64 bits across samples.
-- Keep the Leonis Tx fallback stride fix in its standalone patch and
-  check the Leonis VLAN fallback header size at compile time.
-- Add the Draco entry to the DPDK 27.03 release notes.
-
-Dimon Zhao (11):
-  net/nbl: prepare common interfaces for draco
-  net/nbl: add draco HW layer
-  net/nbl: add draco channel layer
-  net/nbl: add draco resource layer
-  net/nbl: add draco dispatch layer
-  net/nbl: add draco device layer
-  net/nbl: support draco queue setup and release
-  net/nbl: support draco Tx and Rx burst
-  net/nbl: support draco stats and xstats
-  net/nbl: support draco hardware VLAN offload
-  doc: update nbl driver guide for draco
-
- doc/guides/nics/nbl.rst                       |   8 +
- doc/guides/rel_notes/release_27_03.rst        |   6 +
- drivers/net/nbl/meson.build                   |   2 +
- drivers/net/nbl/nbl_core.c                    |  19 +-
- drivers/net/nbl/nbl_core.h                    |  10 +
- drivers/net/nbl/nbl_dev/nbl_dev.c             | 288 ++++++++++++++----
- drivers/net/nbl/nbl_dev/nbl_dev.h             |  12 +-
- drivers/net/nbl/nbl_dispatch.c                | 187 +++++++++---
- drivers/net/nbl/nbl_dispatch.h                |   1 +
- drivers/net/nbl/nbl_ethdev.c                  |   9 +
- drivers/net/nbl/nbl_hw/nbl_channel.c          | 139 +++++----
- drivers/net/nbl/nbl_hw/nbl_channel.h          |  90 ++++--
- drivers/net/nbl/nbl_hw/nbl_hw.h               |   4 +
- .../nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.c   | 244 +++++++++++++++
- .../nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.h   |  62 ++++
- .../nbl/nbl_hw/nbl_hw_draco/nbl_res_draco.c   | 279 +++++++++++++++++
- .../nbl/nbl_hw/nbl_hw_draco/nbl_res_draco.h   |  10 +
- drivers/net/nbl/nbl_hw/nbl_resource.h         |  75 +++++
- drivers/net/nbl/nbl_hw/nbl_txrx.c             |  67 +++-
- drivers/net/nbl/nbl_include/nbl_def_channel.h |  17 +-
- .../net/nbl/nbl_include/nbl_def_dispatch.h    |   5 +-
- drivers/net/nbl/nbl_include/nbl_def_hw.h      |   5 +
- .../net/nbl/nbl_include/nbl_def_resource.h    |   4 +
- drivers/net/nbl/nbl_include/nbl_include.h     |  11 +
- 24 files changed, 1345 insertions(+), 209 deletions(-)
- create mode 100644 drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.c
- create mode 100644 drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.h
- create mode 100644 drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_res_draco.c
- create mode 100644 drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_res_draco.h
-
-
-base-commit: baff659fce98bdabe904c4061970a03fdc0f9b6f
-prerequisite-patch-id: 8bf2582776cb16f1e9f41fcb7ff02cbf12ed7dcd
+diff --git a/drivers/net/nbl/nbl_core.c b/drivers/net/nbl/nbl_core.c
+index 6a823e9bfb..12db4990ff 100644
+--- a/drivers/net/nbl/nbl_core.c
++++ b/drivers/net/nbl/nbl_core.c
+@@ -28,6 +28,9 @@ static void nbl_init_func_caps(const struct rte_pci_device *pci_dev, struct nbl_
+ 	if (pci_dev->id.device_id >= NBL_DEVICE_ID_M18110 &&
+ 	    pci_dev->id.device_id <= NBL_DEVICE_ID_M18100_VF)
+ 		caps->product_type = NBL_LEONIS_TYPE;
++	else if (pci_dev->id.device_id >= NBL_DEVICE_ID_M18305 &&
++		 pci_dev->id.device_id <= NBL_DEVICE_ID_M18305_VF)
++		caps->product_type = NBL_DRACO_TYPE;
+ }
+ 
+ int nbl_core_init(struct nbl_adapter *adapter, struct rte_eth_dev *eth_dev)
+@@ -41,7 +44,8 @@ int nbl_core_init(struct nbl_adapter *adapter, struct rte_eth_dev *eth_dev)
+ 	common->eth_dev = eth_dev;
+ 	nbl_init_func_caps(pci_dev, &adapter->caps);
+ 
+-	common->is_vf = (pci_dev->id.device_id == NBL_DEVICE_ID_M18100_VF);
++	common->is_vf = (pci_dev->id.device_id == NBL_DEVICE_ID_M18100_VF ||
++			 pci_dev->id.device_id == NBL_DEVICE_ID_M18305_VF);
+ 
+ 	product_base_ops = nbl_core_get_product_ops(adapter->caps.product_type);
+ 
+diff --git a/drivers/net/nbl/nbl_core.h b/drivers/net/nbl/nbl_core.h
+index 0c58b4cc05..3eceda2b92 100644
+--- a/drivers/net/nbl/nbl_core.h
++++ b/drivers/net/nbl/nbl_core.h
+@@ -32,6 +32,16 @@
+ #define NBL_DEVICE_ID_M18120_LX_BASE_T_OCP	(0x3412)
+ #define NBL_DEVICE_ID_M18100_VF			(0x3413)
+ 
++#define NBL_DEVICE_ID_M18305			(0x3502)
++#define NBL_DEVICE_ID_M18305_LX			(0x3503)
++#define NBL_DEVICE_ID_M18305_BASE_T		(0x3504)
++#define NBL_DEVICE_ID_M18305_LX_BASE_T		(0x3505)
++#define NBL_DEVICE_ID_M18305_OCP		(0x3506)
++#define NBL_DEVICE_ID_M18305_LX_OCP		(0x3507)
++#define NBL_DEVICE_ID_M18305_BASE_T_OCP		(0x3508)
++#define NBL_DEVICE_ID_M18305_LX_BASE_T_OCP	(0x3509)
++#define NBL_DEVICE_ID_M18305_VF			(0x350a)
++
+ #define NBL_MAX_INSTANCE_CNT 516
+ 
+ #define NBL_ADAPTER_TO_HW_MGT(adapter)		((adapter)->core.hw_mgt)
+diff --git a/drivers/net/nbl/nbl_include/nbl_include.h b/drivers/net/nbl/nbl_include/nbl_include.h
+index ba99b9f8e7..08566ca32e 100644
+--- a/drivers/net/nbl/nbl_include/nbl_include.h
++++ b/drivers/net/nbl/nbl_include/nbl_include.h
+@@ -70,6 +70,7 @@ enum {
+ 
+ enum nbl_product_type {
+ 	NBL_LEONIS_TYPE,
++	NBL_DRACO_TYPE,
+ 	NBL_PRODUCT_MAX,
+ };
+ 
 -- 
 2.53.0
 
