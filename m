@@ -2,72 +2,72 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC599606A32F
-	for <dpdk-dev@archiver.kernel.org>; Fri,  4 Dec 2026 19:50:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0243606A322
+	for <dpdk-dev@archiver.kernel.org>; Fri,  4 Dec 2026 19:50:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=mnfwUSe+
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tOcZ/OuH
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id B10DA40B8D;
-	Fri,  4 Dec 2026 20:50:02 +0100 (CET)
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com
- [209.85.214.178])
- by mails.dpdk.org (Postfix) with ESMTPS id 6BD4F40693
- for <dev@dpdk.org>; Fri,  4 Dec 2026 20:50:01 +0100 (CET)
-Received: by mail-pl1-f178.google.com with SMTP id
- d9443c01a7336-2e9ae391a05so10169505ad.1
- for <dev@dpdk.org>; Fri, 04 Dec 2026 11:50:01 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id AB26740DD0;
+	Fri,  4 Dec 2026 20:50:03 +0100 (CET)
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com
+ [209.85.214.177])
+ by mails.dpdk.org (Postfix) with ESMTPS id 7438B40B8D
+ for <dev@dpdk.org>; Fri,  4 Dec 2026 20:50:02 +0100 (CET)
+Received: by mail-pl1-f177.google.com with SMTP id
+ d9443c01a7336-2f052ae3c86so9115415ad.1
+ for <dev@dpdk.org>; Fri, 04 Dec 2026 11:50:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796413800;
- x=1797018600; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796413801;
+ x=1797018601; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=s1KBAUjwxBZFE648qVuian4va7BAGQK3TB2S5ER0XHE=;
- b=mnfwUSe+XSqe9a3z16HlBn1odrTM0SjHWxzetanglUO6vJCxlw4iJOH3Xy9Pj9Of7+
- 4J59h7vpVQZmwHIMCpyJ3xonyofU7VPRiqM+fTgP9L+PvywcSd1mUY0pffpiTbxp6f2+
- 0C3BUEHGBkySZ6ucAwKQxdVb+PWwVhyGo1s7dsLfAr3XbpOyCmHldi/lroS3xO0gMYRp
- Zx3yoAHIKQpDs3NDoedNQ42Jsdeo/E/V5ixPOmJBPXp9QgdHTPf2XvP0RwcMmirrCggl
- Pl+q0cyvCPN42sG+ZxZHEx34aF3zDIIBwnGeiPuOMCGSKVmxPVFtlujSq16b0+BqIYCP
- 444A==
+ bh=SW6I59imZmcFPtVnUk9bHrb1LEnZwi6QUx/aRdoY1GA=;
+ b=tOcZ/OuHmqqyK1jNRd0zmrCDP7nxEgzD92HJQsl7iPDaI7XnA5W0FrlUG3kf/CWf9r
+ uf2UaGwy9ggG/3kuqz6XNOfjuzQHGxYelP7iTj3R8GYlMD5wMFYNgLJGh+zZe1okZRLy
+ Kqopcy2/DCDufUxHzAAwCJYNsA0Warbq/HhprSYqPAiUEHvIHkbUvJyijfnnbawHWFCc
+ NFb66ZohWDpmNOzmCdY3rRleBVijYTeW/pJbo6T3gitR7izkqoToZIV14kau8c3bD+Ze
+ Me7jSuvzQsG64IEo15gv+/hTwv4hAvaR9gw2oTdWdbDsgUvSFvO/DzmdyJcZC2g+3dNb
+ PRpQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796413800; x=1797018600;
+ d=1e100.net; s=20260707; t=1796413801; x=1797018601;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=s1KBAUjwxBZFE648qVuian4va7BAGQK3TB2S5ER0XHE=;
- b=YuSV/wf75SpjCB1cK+w6+SMArktrKO6/pIcKkfTR3Gas1w8iqAMGEWBaXIu2+nIfpe
- 4s8qq2YvXDVNPPo0YNMRHfTnUsqAZGi8wn0Efz3/OTwJ6Z5895AIZXuI+6vogpbnjLBN
- GZqfD4r09Uxaw+fnStA4+eUmV/WGP4fpdaI6WkZKVAjC1KE6EFk9aHQwyRTtEoRSvq8C
- lruU9kcqfD7J/7UT+J2Krddglu04b48qrs06WC7QKITMSEL1q62nZ54g6yzARtAmYQQ6
- UKyvSmO0zGybTL0/oprVpqsTu5KUIWvN3BrcsveGafgbrTN1YQcoN5RxoTrPtUSmLZVB
- ZzUA==
-X-Gm-Message-State: AB4q+uE2u7B4ZrMZKiM2lEZ+y3Fm+jWSGg2fEct+jWvc5nnodd9D3F0g
- MZwqbJATBWUXg2isNnPgXYcnlILeU+9m8Fks0uoIJ4XU9bwcyyhjd0kaSMdK+wf69/uZmMo7dGx
- YOaVsMtc=
-X-Gm-Gg: AZFdTZcQ1I2Q/SFN9P/lFIoC3tFq620A44q0eSxUnfZjLQGwLnxDvTBcKKODGW8gZbk
- FGnHrGc99eY1WVnorQSF/mOl9jiAR5o71O7Oojq211+NczvqWQDxCASdadJMUZ+Y+qx6rB8VnLL
- hCMbq1nqjuAFmvfVztmyYyQv9wWI4A2zfWn7knSadlF9iDeaFxmLyd7f9N2hIefUN2Try9d6cx1
- kYGYTKWNTdwh6TKAMY09fwxqZmwg2ZPZDQJ7RSVri8Fs9l0W5qilIJM9lBvhZA5UsRFvrHCDECg
- eZrD4pYq2JjQSZ4/l1B6V7FUlz05cNa6arD9FZViZyShOPlxOWB7GjBtDZzQ4qsMEdjKTx8ljez
- Elxsuc8mt84hFafIgRum8M9o6L1/hkbh84enKeQpS8CYoxkmRJkCnas5r1EebJpN/q0R+QkxeZv
- pVDKfTNZ6/ER3ojZ2N46QRvw4C4O0B/lGCrA8/GzuKwgoCN2NDE1vpWlFDsLiReppRHGWg3UFdd
- XAEpN97rQLvSZrRKxq/bnwXAryTn/7FK03GyMt+9qvHC0rOaVVl69hytBDdOgzD3iwZvP1uVA85
- JI/oekqZYInXl4UmsDV/pXArLBhw5IK1mPk+dq5sGwwbZJQmKYuEUJYmyPK5DVGdJflExQ==
-X-Received: by 2002:a17:903:4b30:b0:2f0:eea8:bc05 with SMTP id
- d9443c01a7336-2f1971ba255mr39624955ad.41.1796413799831; 
- Fri, 04 Dec 2026 11:49:59 -0800 (PST)
+ bh=SW6I59imZmcFPtVnUk9bHrb1LEnZwi6QUx/aRdoY1GA=;
+ b=G2SltWRdF+MsuDFWyDo0C2ed6RkZSZ8ONbD3DwWwkP1ppsXde2bWCi0DxTjEcMGpUm
+ +BN0CHZ64U9npgC1/ftyBzx4zBLvy9+A8RotdGDr/hnzwJiCRgIF0OlFxLItZwt8s8CM
+ 1X8tMNncOAbVatM3nAfuNN8xA+nslmRQuQ0Je3Igxva27JyTLEgbBP9DLJ1rU2qYZ7Og
+ UfdnaE8Aiphy83xj5UQk0ZFwHtE8OjYSYkhF81x8r9fXLkDa+WykdkPOJ0p6CSZvW7Nd
+ 12jCzIEujK/QCXcncGmvYGS5ndnoqpmhtv3eo18FEwdGoi/kBbiMpX1uqMZsP4i9DGoZ
+ HR3g==
+X-Gm-Message-State: AB4q+uEewxbpDnRz9WAxtEFc1zSRlo6EhgHfKIhvJXzopY1NomxUVEOP
+ W/GelPseqOBkh2VrryD7Ru7FeImpNBESMXJTMHJt8d46U9A+nYBew76Uz7QWA6q0C+CuFyxzmg7
+ tshvCZEM=
+X-Gm-Gg: AZFdTZe7JvVD4RRdtPAA3Drn+lipG51cetMEH0KZJx4xEcwXQJ8uN9zNX2bBkhgztL5
+ waqrxuwc2UgjXYpu/QLnozlcOcQmmPIW8ratDk8l37sqnri8pEuT/UZf4VScNsxFUfDqlhL4M2i
+ XDVHBEAzdb9tzCXAisJAMPfMwqy4uGcFN5zCJIDchnaQKrc3da1Si29t9J7iqo9i5IgjfjjTeJ4
+ xR4Gw20IeI4vHOdrdOGAO2/bUrQA6fdbEo5TwyYnjYpFG7QVWItcznj7qHPogHojmo+zpOzzamV
+ Cg2qTiY53sY36DQpIP0cR1bugkXZdqi4IlrP91I0VPeY16CX2FynwPUJIn0drviEL0W19DhEAVD
+ TVM8kZ2FSxiJW976hlg1gpHQPwEbSgDlf3H82iRNvkCmXw8DODJvr8jGUx8WRKwW9DAhoRLg6vY
+ PAE5dLqHP0fqpiutFIFaAqVxJFJz2V/MqhqoTp0MW/OXbOFbt90XxQMeIrN/ochTcY3EG+ZDBBw
+ EiKXzSqpCgjWy964t5ZnGDq39G6PKx0Q/4/BCEFBid9Pf96IAZSkJTlIZb11G8fEZJuq6H0SLyk
+ PJC0xJfYgWe7szkV+q7Zyc6oedHpMyr31kDUTx/ES66PcbaW7Fc3CPMRP6kNYPPYf7mW
+X-Received: by 2002:a17:902:d504:b0:2df:4dc5:e12e with SMTP id
+ d9443c01a7336-2f1ba173275mr26684655ad.27.1796413800826; 
+ Fri, 04 Dec 2026 11:50:00 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f1b791c186sm17627455ad.31.2026.12.04.11.49.59
+ d9443c01a7336-2f1b791c186sm17627455ad.31.2026.12.04.11.50.00
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 11:49:59 -0800 (PST)
+ Fri, 04 Dec 2026 11:50:00 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Dmitry Kozlyuk <dmitry.kozliuk@gmail.com>
-Subject: [PATCH v2 1/3] eal/windows: add sleep() shim
-Date: Fri,  4 Dec 2026 11:43:57 -0800
-Message-ID: <20261204194956.803171-2-stephen@networkplumber.org>
+ Aman Singh <aman.deep.singh@intel.com>
+Subject: [PATCH v2 2/3] app/testpmd: add option to set flow control mode
+Date: Fri,  4 Dec 2026 11:43:58 -0800
+Message-ID: <20261204194956.803171-3-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261204194956.803171-1-stephen@networkplumber.org>
 References: <20261017194856.2950241-1-stephen@networkplumber.org>
@@ -91,61 +91,169 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Microsoft libc does not provide sleep(), so code that wants to
-wait a few seconds has to be wrapped in RTE_EXEC_ENV_WINDOWS
-conditionals or use rte_delay_us_sleep() instead.
+When doing benchmarking it is important to disable NIC
+flow control. Testpmd can do this only from the interactive
+command line, there was no option to do this from a script.
 
-Add a sleep() to the Windows unistd.h shim, implemented with
-rte_delay_us_sleep().  Nothing on Windows interrupts the wait so
-it always returns 0, not the number of seconds remaining.
+Add --flow-ctrl=none|rx|tx|full, applied each time a port
+is started. Devices without flow control support are skipped.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- lib/eal/windows/include/unistd.h | 22 +++++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
+ app/test-pmd/parameters.c              | 18 +++++++++++++++++
+ app/test-pmd/testpmd.c                 | 28 ++++++++++++++++++++++++++
+ app/test-pmd/testpmd.h                 |  1 +
+ doc/guides/rel_notes/release_27_03.rst |  5 +++++
+ doc/guides/testpmd_app_ug/run_app.rst  |  5 +++++
+ 5 files changed, 57 insertions(+)
 
-diff --git a/lib/eal/windows/include/unistd.h b/lib/eal/windows/include/unistd.h
-index f95888f4e1..456eb19718 100644
---- a/lib/eal/windows/include/unistd.h
-+++ b/lib/eal/windows/include/unistd.h
-@@ -5,13 +5,14 @@
- #ifndef _UNISTD_H_
- #define _UNISTD_H_
- /**
-- * This file is added to support common code in eal_common_lcore.c
-- * as Microsoft libc does not contain unistd.h. This may be removed
-- * in future releases.
-+ * This file provides the parts of unistd.h that are used by DPDK
-+ * but missing from Microsoft libc.
+diff --git a/app/test-pmd/parameters.c b/app/test-pmd/parameters.c
+index 9967e49881..34c9ce16b7 100644
+--- a/app/test-pmd/parameters.c
++++ b/app/test-pmd/parameters.c
+@@ -207,6 +207,8 @@ enum {
+ 	TESTPMD_OPT_NO_LSC_INTERRUPT_NUM,
+ #define TESTPMD_OPT_NO_RMV_INTERRUPT "no-rmv-interrupt"
+ 	TESTPMD_OPT_NO_RMV_INTERRUPT_NUM,
++#define TESTPMD_OPT_FLOW_CTRL "flow-ctrl"
++	TESTPMD_OPT_FLOW_CTRL_NUM,
+ #define TESTPMD_OPT_PRINT_EVENT "print-event"
+ 	TESTPMD_OPT_PRINT_EVENT_NUM,
+ #define TESTPMD_OPT_MASK_EVENT "mask-event"
+@@ -357,6 +359,7 @@ static const struct option long_options[] = {
+ 	NO_ARG(TESTPMD_OPT_DISABLE_DEVICE_START),
+ 	NO_ARG(TESTPMD_OPT_NO_LSC_INTERRUPT),
+ 	NO_ARG(TESTPMD_OPT_NO_RMV_INTERRUPT),
++	REQUIRED_ARG(TESTPMD_OPT_FLOW_CTRL),
+ 	REQUIRED_ARG(TESTPMD_OPT_PRINT_EVENT),
+ 	REQUIRED_ARG(TESTPMD_OPT_MASK_EVENT),
+ 	REQUIRED_ARG(TESTPMD_OPT_TX_OFFLOADS),
+@@ -515,6 +518,8 @@ usage(char* progname)
+ 	printf("  --disable-device-start: do not automatically start port\n");
+ 	printf("  --no-lsc-interrupt: disable link status change interrupt.\n");
+ 	printf("  --no-rmv-interrupt: disable device removal interrupt.\n");
++	printf("  --flow-ctrl=none|rx|tx|full: set Ethernet flow control"
++	       " mode when ports are started.\n");
+ #ifdef RTE_LIB_BITRATESTATS
+ 	printf("  --bitrate-stats=N: set the logical core N to perform "
+ 		"bit-rate calculation.\n");
+@@ -1637,6 +1642,19 @@ launch_args_parse(int argc, char** argv)
+ 		case TESTPMD_OPT_NO_RMV_INTERRUPT_NUM:
+ 			rmv_interrupt = 0;
+ 			break;
++		case TESTPMD_OPT_FLOW_CTRL_NUM:
++			if (!strcmp(optarg, "none"))
++				flow_ctrl_mode = RTE_ETH_FC_NONE;
++			else if (!strcmp(optarg, "rx"))
++				flow_ctrl_mode = RTE_ETH_FC_RX_PAUSE;
++			else if (!strcmp(optarg, "tx"))
++				flow_ctrl_mode = RTE_ETH_FC_TX_PAUSE;
++			else if (!strcmp(optarg, "full"))
++				flow_ctrl_mode = RTE_ETH_FC_FULL;
++			else
++				rte_exit(EXIT_FAILURE,
++					 "flow-ctrl must be none, rx, tx or full\n");
++			break;
+ 		case TESTPMD_OPT_FLOW_ISOLATE_ALL_NUM:
+ 			flow_isolate_all = 1;
+ 			break;
+diff --git a/app/test-pmd/testpmd.c b/app/test-pmd/testpmd.c
+index d6211a9a8a..e1766eec72 100644
+--- a/app/test-pmd/testpmd.c
++++ b/app/test-pmd/testpmd.c
+@@ -446,6 +446,12 @@ uint8_t lsc_interrupt = 1; /* enabled by default */
   */
- 
- #include <io.h>
- 
-+#include <rte_cycles.h>
-+
- /*
-  * Windows appears to be missing STD*_FILENO macros, so define here.
-  * For simplicity, assume that if STDIN_FILENO is missing, all are,
-@@ -30,4 +31,19 @@
- #define	R_OK		0x04	/* test for read permission */
- #endif
+ uint8_t rmv_interrupt = 1; /* enabled by default */
  
 +/*
-+ * Microsoft libc has no sleep().  Nothing on Windows interrupts the
-+ * wait, so unlike POSIX this always sleeps the full time and returns 0
-+ * rather than the number of seconds left.  Loop a second at a time to
-+ * avoid overflowing the microsecond argument.
++ * Ethernet flow control mode applied on port start.
++ * Negative means leave the device default.
 + */
-+static inline unsigned int
-+sleep(unsigned int seconds)
-+{
-+	while (seconds-- > 0)
-+		rte_delay_us_sleep(US_PER_S);
++int flow_ctrl_mode = -1;
 +
-+	return 0;
+ uint8_t hot_plug = 0; /**< hotplug disabled by default. */
+ 
+ /* After attach, port setup is called on event or by iterator */
+@@ -2973,6 +2979,26 @@ update_bonding_port_dev_conf(portid_t bond_pid)
+ #endif
+ }
+ 
++static void
++port_flow_ctrl_apply(portid_t pi)
++{
++	struct rte_eth_fc_conf fc_conf;
++	int ret;
++
++	if (flow_ctrl_mode < 0 || !is_proc_primary())
++		return;
++
++	memset(&fc_conf, 0, sizeof(fc_conf));
++	ret = rte_eth_dev_flow_ctrl_get(pi, &fc_conf);
++	if (ret == 0) {
++		fc_conf.mode = flow_ctrl_mode;
++		ret = rte_eth_dev_flow_ctrl_set(pi, &fc_conf);
++	}
++	if (ret != 0 && ret != -ENOTSUP)
++		fprintf(stderr, "Port %u: failed to set flow control: %s\n",
++			pi, rte_strerror(-ret));
 +}
 +
- #endif /* _UNISTD_H_ */
+ int
+ start_port(portid_t pid)
+ {
+@@ -3229,6 +3255,8 @@ start_port(portid_t pid)
+ 			fprintf(stderr, "Port %d can not be set into started\n",
+ 				pi);
+ 
++		port_flow_ctrl_apply(pi);
++
+ 		if (eth_macaddr_get_print_err(pi, &port->eth_addr) == 0)
+ 			printf("Port %d: " RTE_ETHER_ADDR_PRT_FMT "\n", pi,
+ 					RTE_ETHER_ADDR_BYTES(&port->eth_addr));
+diff --git a/app/test-pmd/testpmd.h b/app/test-pmd/testpmd.h
+index 2ca4aaf086..6d4c3e8f84 100644
+--- a/app/test-pmd/testpmd.h
++++ b/app/test-pmd/testpmd.h
+@@ -541,6 +541,7 @@ extern uint8_t no_device_start; /**<set by "--disable-device-start" parameter */
+ extern volatile int test_done; /* stop packet forwarding when set to 1. */
+ extern uint8_t lsc_interrupt; /**< disabled by "--no-lsc-interrupt" parameter */
+ extern uint8_t rmv_interrupt; /**< disabled by "--no-rmv-interrupt" parameter */
++extern int flow_ctrl_mode; /**< set by "--flow-ctrl" parameter */
+ extern uint32_t event_print_mask;
+ /**< set by "--print-event xxxx" and "--mask-event xxxx parameters */
+ extern bool setup_on_probe_event; /**< disabled by port setup-on iterator */
+diff --git a/doc/guides/rel_notes/release_27_03.rst b/doc/guides/rel_notes/release_27_03.rst
+index a91813faca..bd772f3c03 100644
+--- a/doc/guides/rel_notes/release_27_03.rst
++++ b/doc/guides/rel_notes/release_27_03.rst
+@@ -55,6 +55,11 @@ New Features
+      Also, make sure to start the actual text at the margin.
+      =======================================================
+ 
++* **Added option to set flow control in testpmd.**
++
++  Added an option ``flow-ctrl none|rx|tx|full`` to configure Ethernet link
++  flow control.
++
+ 
+ Removed Items
+ -------------
+diff --git a/doc/guides/testpmd_app_ug/run_app.rst b/doc/guides/testpmd_app_ug/run_app.rst
+index 7931d8082d..83a0482078 100644
+--- a/doc/guides/testpmd_app_ug/run_app.rst
++++ b/doc/guides/testpmd_app_ug/run_app.rst
+@@ -224,6 +224,11 @@ The command line options are:
+ 
+     Disable RSS (Receive Side Scaling).
+ 
++*   ``--flow-ctrl=mode``
++
++    Set the Ethernet flow control mode of all ports each time they are started.
++    The possible values are ``none``, ``rx``, ``tx`` and ``full``.
++
+ *   ``--port-topology=mode``
+ 
+     Set port topology, where mode is ``paired`` (the default), ``chained`` or ``loop``.
 -- 
 2.53.0
 
