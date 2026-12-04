@@ -2,47 +2,36 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D34A606A32C
-	for <dpdk-dev@archiver.kernel.org>; Fri,  4 Dec 2026 02:42:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C299606A334
+	for <dpdk-dev@archiver.kernel.org>; Fri,  4 Dec 2026 06:50:39 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id CF3D5402AD;
-	Fri,  4 Dec 2026 03:42:38 +0100 (CET)
-Received: from inbox.dpdk.org (inbox.dpdk.org [95.142.172.178])
- by mails.dpdk.org (Postfix) with ESMTPS id BCC9140262
- for <dev@dpdk.org>; Fri,  4 Dec 2026 03:42:37 +0100 (CET)
-Received: by inbox.dpdk.org (Postfix, from userid 33)
- id A693A4D4A3; Fri,  4 Dec 2026 03:42:37 +0100 (CET)
-From: bugzilla@dpdk.org
+	by mails.dpdk.org (Postfix) with ESMTP id 6C67A402AD;
+	Fri,  4 Dec 2026 07:50:37 +0100 (CET)
+Received: from out28-197.mail.aliyun.com (out28-197.mail.aliyun.com
+ [115.124.28.197])
+ by mails.dpdk.org (Postfix) with ESMTPS id 3EF024013F
+ for <dev@dpdk.org>; Fri,  4 Dec 2026 07:50:35 +0100 (CET)
+X-Alimail-AntiSpam: AC=CONTINUE; BC=0.08602761|-1; CH=green;
+ DM=|CONTINUE|false|; DS=CONTINUE|ham_alarm|0.0511232-0.00341338-0.945463;
+ FP=16596281513392911984|0|0|0|0|-1|-1|-1;
+ HT=maildocker-contentspam033045023102; MF=dimon.zhao@nebula-matrix.com; NM=1;
+ PH=DS; RN=2; RT=2; SR=0; TI=SMTPD_---.kGTgb6I_1796367030; 
+Received: from
+ dimonzhao-1.NEBULA-MATRIX.COM(mailfrom:dimon.zhao@nebula-matrix.com
+ fp:SMTPD_---.kGTgb6I_1796367030 cluster:ay29) by smtp.aliyun-inc.com;
+ Fri, 04 Dec 2026 14:50:32 +0800
+From: Dimon Zhao <dimon.zhao@nebula-matrix.com>
 To: dev@dpdk.org
-Subject: [DPDK/core Bug 2168] [lts_dpdk24.11.9-rc1] power_intel_uncore: start
- dpdk-l3fwd-power failed on Ubuntu26.04
-Date: Fri, 04 Dec 2026 02:42:37 +0000
-X-Bugzilla-Reason: AssignedTo
-X-Bugzilla-Type: new
-X-Bugzilla-Watch-Reason: None
-X-Bugzilla-Product: DPDK
-X-Bugzilla-Component: core
-X-Bugzilla-Version: 24.11
-X-Bugzilla-Keywords: 
-X-Bugzilla-Severity: normal
-X-Bugzilla-Who: daxuex.gao@intel.com
-X-Bugzilla-Status: UNCONFIRMED
-X-Bugzilla-Resolution: 
-X-Bugzilla-Priority: Normal
-X-Bugzilla-Assigned-To: dev@dpdk.org
-X-Bugzilla-Target-Milestone: ---
-X-Bugzilla-Flags: 
-X-Bugzilla-Changed-Fields: bug_id short_desc product version rep_platform
- op_sys bug_status bug_severity priority component assigned_to reporter
- target_milestone
-Message-ID: <bug-2168-3@https.bugs.dpdk.org/>
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-X-Bugzilla-URL: https://bugs.dpdk.org/
-Auto-Submitted: auto-generated
-X-Auto-Response-Suppress: All
+Cc: Dimon Zhao <dimon.zhao@nebula-matrix.com>
+Subject: [PATCH v2 00/11] net/nbl: add Draco support
+Date: Fri,  4 Dec 2026 14:50:08 +0800
+Message-ID: <20261204065020.872815-1-dimon.zhao@nebula-matrix.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261126073430.3168813-1-dimon.zhao@nebula-matrix.com>
+References: <20261126073430.3168813-1-dimon.zhao@nebula-matrix.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,115 +41,75 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-https://bugs.dpdk.org/show_bug.cgi?id=3D2168
+This series adds support for Nebulamatrix Draco adapters to the NBL PMD.
 
-            Bug ID: 2168
-           Summary: [lts_dpdk24.11.9-rc1] power_intel_uncore: start
-                    dpdk-l3fwd-power failed on Ubuntu26.04
-           Product: DPDK
-           Version: 24.11
-          Hardware: All
-                OS: All
-            Status: UNCONFIRMED
-          Severity: normal
-          Priority: Normal
-         Component: core
-          Assignee: dev@dpdk.org
-          Reporter: daxuex.gao@intel.com
-  Target Milestone: ---
+Depends-on: patch-173529 ("net/nbl: fix Tx VLAN fallback header overlap")
 
-Environment
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-DPDK version: lts 24.11.9-rc1:(18d017e0840d8bbbe798)
-OS: Ubuntu 26.04 LTS/Linux 7.0.0-14-generic
-Compiler: gcc version 15.2.0 (Ubuntu 15.2.0-16ubuntu1)
-NIC hardware: Ethernet Controller E810-C for SFP 1593 [8086:1593 (rev 01)]
-NIC firmware:=20
- driver: vfio-pci
- kdriver: ice-2.7.6
- fw: 5.10 0x80022602 1.4113.0
- ddp: ICE OS Package version 1.3.59.0
+Changes in v2:
+- Defer Draco PCI matching until the Tx and Rx burst paths are available.
+- Use the same coexistence check in the PF and channel paths. Keep the
+  product type in the channel manager and align the GET_VSI_ID mailbox
+  response with the kernel driver.
+- Use the 16-byte Draco Rx extension header from datapath enablement and
+  apply the configured Rx VLAN strip state at port start.
+- Extend narrow Draco hardware counters to 64 bits across samples.
+- Keep the Leonis Tx fallback stride fix in its standalone patch and
+  check the Leonis VLAN fallback header size at compile time.
+- Add the Draco entry to the DPDK 27.03 release notes.
 
-Test Setup
-Steps to reproduce
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-1.Build dpdk=20
-CC=3Dgcc meson -Dlibdir=3Dlib  --default-library=3Dstatic x86_64-native-lin=
-uxapp-gcc
-ninja -C x86_64-native-linuxapp-gcc
-meson configure -Dexamples=3Dl3fwd-power x86_64-native-linuxapp-gcc
-ninja -C x86_64-native-linuxapp-gcc
+Dimon Zhao (11):
+  net/nbl: prepare common interfaces for draco
+  net/nbl: add draco HW layer
+  net/nbl: add draco channel layer
+  net/nbl: add draco resource layer
+  net/nbl: add draco dispatch layer
+  net/nbl: add draco device layer
+  net/nbl: support draco queue setup and release
+  net/nbl: support draco Tx and Rx burst
+  net/nbl: support draco stats and xstats
+  net/nbl: support draco hardware VLAN offload
+  doc: update nbl driver guide for draco
 
-2.Start dpdk-l3fwd-power
-usertools/dpdk-devbind.py --force --bind=3Dvfio-pci 0000:38:00.0 0000:38:00=
-.1
-x86_64-native-linuxapp-gcc/examples/dpdk-l3fwd-power  -l 1-2 -n 1 -- -p 0x1=
- -P
---config=3D"(0,0,2)" -u
-
-Results:=20
-=3D=3D=3D=3D=3D=3D=3D=3D
-# x86_64-native-linuxapp-gcc/examples/dpdk-l3fwd-power  -l 1-2 -n 1 -- -p 0=
-x1
--P --config=3D"(0,0,2)" -u
-EAL: Detected CPU lcores: 112
-EAL: Detected NUMA nodes: 8
-EAL: Detected static linkage of DPDK
-EAL: Multi-process socket /var/run/dpdk/rte/mp_socket
-EAL: Selected IOVA mode 'VA'
-EAL: VFIO support initialized
-Promiscuous mode selected
-x86_64-native-linuxapp-gcc/examples/dpdk-l3fwd-power [EAL options] -- -p
-PORTMASK -P  [--config (port,queue,lcore)[,(port,queue,lcore]]=20
-[--high-perf-cores CORELIST  [--perf-config
-(port,queue,hi_perf,lcore_index)[,(port,queue,hi_perf,lcore_index]]=20
-[--max-pkt-len PKTLEN]
-  -p PORTMASK: hexadecimal bitmask of ports to configure
-  -P: enable promiscuous mode
-  -u: set min/max frequency for uncore to minimum value
-  -U: set min/max frequency for uncore to maximum value
-  -i (frequency index): set target frequency for uncore by specified freque=
-ncy
-index
-  --config (port,queue,lcore): rx queues configuration
-  --cpu-resume-latency LATENCY: set CPU resume latency to control C-state
-selection, 0 : just allow to enter C0-state
-  --high-perf-cores CORELIST: list of high performance cores
-  --perf-config: similar as config, cores specified as indices for bins
-containing high or regular performance cores
-  --no-numa: optional, disable numa awareness
-  --max-pkt-len PKTLEN: maximum packet length in decimal (64-9600)
-  --parse-ptype: parse packet type by software
-  --legacy: use legacy interrupt-based scaling
- --telemetry: enable telemetry mode, to update empty polls, full polls, and
-core busyness to telemetry
- --interrupt-only: enable interrupt-only mode
- --pmd-mgmt MODE: enable PMD power management mode. Currently supported mod=
-es:
-baseline, monitor, pause, scale
-  --max-empty-polls MAX_EMPTY_POLLS: number of empty polls to wait before
-entering sleep state
-  --pause-duration DURATION: set the duration, in microseconds, of the pause
-callback
-  --scale-freq-min FREQ_MIN: set minimum frequency for scaling mode for all
-application lcores (FREQ_MIN must be in kHz, in increments of 100MHz)
-  --scale-freq-max FREQ_MAX: set maximum frequency for scaling mode for all
-application lcores (FREQ_MAX must be in kHz, in increments of 100MHz)
-EAL: Error - exiting with code: 1
-Invalid L3FWD parameters
+ doc/guides/nics/nbl.rst                       |   8 +
+ doc/guides/rel_notes/release_27_03.rst        |   6 +
+ drivers/net/nbl/meson.build                   |   2 +
+ drivers/net/nbl/nbl_core.c                    |  19 +-
+ drivers/net/nbl/nbl_core.h                    |  10 +
+ drivers/net/nbl/nbl_dev/nbl_dev.c             | 288 ++++++++++++++----
+ drivers/net/nbl/nbl_dev/nbl_dev.h             |  12 +-
+ drivers/net/nbl/nbl_dispatch.c                | 187 +++++++++---
+ drivers/net/nbl/nbl_dispatch.h                |   1 +
+ drivers/net/nbl/nbl_ethdev.c                  |   9 +
+ drivers/net/nbl/nbl_hw/nbl_channel.c          | 139 +++++----
+ drivers/net/nbl/nbl_hw/nbl_channel.h          |  90 ++++--
+ drivers/net/nbl/nbl_hw/nbl_hw.h               |   4 +
+ .../nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.c   | 244 +++++++++++++++
+ .../nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.h   |  62 ++++
+ .../nbl/nbl_hw/nbl_hw_draco/nbl_res_draco.c   | 279 +++++++++++++++++
+ .../nbl/nbl_hw/nbl_hw_draco/nbl_res_draco.h   |  10 +
+ drivers/net/nbl/nbl_hw/nbl_resource.h         |  75 +++++
+ drivers/net/nbl/nbl_hw/nbl_txrx.c             |  67 +++-
+ drivers/net/nbl/nbl_include/nbl_def_channel.h |  17 +-
+ .../net/nbl/nbl_include/nbl_def_dispatch.h    |   5 +-
+ drivers/net/nbl/nbl_include/nbl_def_hw.h      |   5 +
+ .../net/nbl/nbl_include/nbl_def_resource.h    |   4 +
+ drivers/net/nbl/nbl_include/nbl_include.h     |  11 +
+ 24 files changed, 1345 insertions(+), 209 deletions(-)
+ create mode 100644 drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.c
+ create mode 100644 drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.h
+ create mode 100644 drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_res_draco.c
+ create mode 100644 drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_res_draco.h
 
 
-Expected Result:
-Startup successful=20
+base-commit: baff659fce98bdabe904c4061970a03fdc0f9b6f
+prerequisite-patch-id: 8bf2582776cb16f1e9f41fcb7ff02cbf12ed7dcd
+-- 
+2.53.0
 
-Regression
-Is this issue a regression: N
-
---=20
-You are receiving this mail because:
-You are the assignee for the bug.=
