@@ -2,32 +2,32 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44CB8606A6BC
-	for <dpdk-dev@archiver.kernel.org>; Fri,  4 Dec 2026 08:11:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F1D9606A322
+	for <dpdk-dev@archiver.kernel.org>; Fri,  4 Dec 2026 08:11:19 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 6F98640DD7;
-	Fri,  4 Dec 2026 09:10:17 +0100 (CET)
-Received: from out28-217.mail.aliyun.com (out28-217.mail.aliyun.com
- [115.124.28.217])
- by mails.dpdk.org (Postfix) with ESMTPS id 443AD40A82
+	by mails.dpdk.org (Postfix) with ESMTP id 2596440DDB;
+	Fri,  4 Dec 2026 09:10:18 +0100 (CET)
+Received: from out28-97.mail.aliyun.com (out28-97.mail.aliyun.com
+ [115.124.28.97])
+ by mails.dpdk.org (Postfix) with ESMTPS id 6521840A84
  for <dev@dpdk.org>; Fri,  4 Dec 2026 09:10:13 +0100 (CET)
 X-Alimail-AntiSpam: AC=CONTINUE; BC=0.07436259|-1; CH=green;
  DM=|CONTINUE|false|;
- DS=CONTINUE|ham_system_inform|0.0545697-0.00412932-0.941301;
- FP=15730791351390438910|2|2|2|0|-1|-1|-1;
- HT=maildocker-contentspam033037026024; MF=dimon.zhao@nebula-matrix.com; NM=1;
- PH=DS; RN=4; RT=4; SR=0; TI=SMTPD_---.kGSbpuq_1796371809; 
+ DS=CONTINUE|ham_system_inform|0.0308746-0.000694278-0.968431;
+ FP=15006957394846027434|2|2|2|0|-1|-1|-1;
+ HT=maildocker-contentspam033037034020; MF=dimon.zhao@nebula-matrix.com; NM=1;
+ PH=DS; RN=4; RT=4; SR=0; TI=SMTPD_---.kGSbpq5_1796371805; 
 Received: from
  dimonzhao-1.NEBULA-MATRIX.COM(mailfrom:dimon.zhao@nebula-matrix.com
- fp:SMTPD_---.kGSbpuq_1796371809 cluster:ay29) by smtp.aliyun-inc.com;
- Fri, 04 Dec 2026 16:10:09 +0800
+ fp:SMTPD_---.kGSbpq5_1796371805 cluster:ay29) by smtp.aliyun-inc.com;
+ Fri, 04 Dec 2026 16:10:06 +0800
 From: Dimon Zhao <dimon.zhao@nebula-matrix.com>
 To: dev@dpdk.org
 Cc: Dimon Zhao <dimon.zhao@nebula-matrix.com>,
  Leon Yu <leon.yu@nebula-matrix.com>, Sam Chen <sam.chen@nebula-matrix.com>
-Subject: [PATCH v3 09/11] net/nbl: support draco stats and xstats
-Date: Fri,  4 Dec 2026 16:09:53 +0800
-Message-ID: <20261204080956.923866-10-dimon.zhao@nebula-matrix.com>
+Subject: [PATCH v3 02/11] net/nbl: add draco HW layer
+Date: Fri,  4 Dec 2026 16:09:46 +0800
+Message-ID: <20261204080956.923866-3-dimon.zhao@nebula-matrix.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261204080956.923866-1-dimon.zhao@nebula-matrix.com>
 References: <20261126073430.3168813-1-dimon.zhao@nebula-matrix.com>
@@ -51,673 +51,403 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Draco priority packet counters are 32 bits wide and byte counters
-are 48 bits wide. Calculating a masked delta from a fixed baseline
-makes the reported counter wrap at the hardware counter width.
+Implement draco queue doorbell and mailbox register operations,
+including mailbox queue configuration, stop and tail pointer access.
+Flush posted mailbox writes with a register readback.
 
-Record the widths in the Draco statistics table and expose them
-through the resource and dispatch ops. Accumulate deltas between
-successive samples in 64-bit totals for narrow counters. Keep
-subtracting the reset baseline for 64-bit counters on both products.
-
-Sample Draco from the hardware statistics worker while the port is
-running so narrow counters can be extended even if applications poll
-xstats infrequently. Serialize Draco sampling and reset, and retain the
-previous sample and totals if the hardware read fails.
+Add capture_bdf to read the function ID and managing PF from hardware.
+Provide HW management, device mapping and cleanup for draco.
 
 Signed-off-by: Dimon Zhao <dimon.zhao@nebula-matrix.com>
 ---
- drivers/net/nbl/nbl_dev/nbl_dev.c             | 209 ++++++++++++++----
- drivers/net/nbl/nbl_dev/nbl_dev.h             |  10 +-
- drivers/net/nbl/nbl_dispatch.c                |  22 +-
- .../nbl/nbl_hw/nbl_hw_draco/nbl_res_draco.c   | 190 ++++++++--------
- .../net/nbl/nbl_include/nbl_def_dispatch.h    |   3 +-
- .../net/nbl/nbl_include/nbl_def_resource.h    |   1 +
- 6 files changed, 297 insertions(+), 138 deletions(-)
+ drivers/net/nbl/meson.build                   |   1 +
+ drivers/net/nbl/nbl_core.c                    |   4 +
+ drivers/net/nbl/nbl_hw/nbl_hw.h               |   4 +
+ .../nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.c   | 244 ++++++++++++++++++
+ .../nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.h   |  62 +++++
+ drivers/net/nbl/nbl_include/nbl_def_hw.h      |   5 +
+ 6 files changed, 320 insertions(+)
+ create mode 100644 drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.c
+ create mode 100644 drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.h
 
-diff --git a/drivers/net/nbl/nbl_dev/nbl_dev.c b/drivers/net/nbl/nbl_dev/nbl_dev.c
-index 49b0c2b3a1..df20e973df 100644
---- a/drivers/net/nbl/nbl_dev/nbl_dev.c
-+++ b/drivers/net/nbl/nbl_dev/nbl_dev.c
-@@ -127,6 +127,44 @@ static int nbl_dev_txrx_start(struct rte_eth_dev *eth_dev)
- 	return ret;
- }
+diff --git a/drivers/net/nbl/meson.build b/drivers/net/nbl/meson.build
+index 58fb844e50..e2b1487606 100644
+--- a/drivers/net/nbl/meson.build
++++ b/drivers/net/nbl/meson.build
+@@ -22,5 +22,6 @@ sources = files(
+         'nbl_hw/nbl_resource.c',
+         'nbl_hw/nbl_txrx.c',
+         'nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.c',
++        'nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.c',
+         'nbl_hw/nbl_hw_leonis/nbl_res_leonis.c',
+ )
+diff --git a/drivers/net/nbl/nbl_core.c b/drivers/net/nbl/nbl_core.c
+index 12db4990ff..7f4d694444 100644
+--- a/drivers/net/nbl/nbl_core.c
++++ b/drivers/net/nbl/nbl_core.c
+@@ -13,6 +13,10 @@ const struct nbl_product_core_ops nbl_product_core_ops[NBL_PRODUCT_MAX] = {
+ 		.chan_init	= nbl_chan_init_leonis,
+ 		.chan_remove	= nbl_chan_remove_leonis,
+ 	},
++	[NBL_DRACO_TYPE] = {
++		.hw_init	= nbl_hw_init_draco_snic,
++		.hw_remove	= nbl_hw_remove_draco_snic,
++	},
+ };
  
-+/* The caller holds hw_xstats_lock once the device is available. */
-+static int nbl_dev_sample_hw_xstats(struct nbl_dev_mgt *dev_mgt, bool reset)
+ static const struct nbl_product_core_ops *
+diff --git a/drivers/net/nbl/nbl_hw/nbl_hw.h b/drivers/net/nbl/nbl_hw/nbl_hw.h
+index 03500a0d07..d4bcde046e 100644
+--- a/drivers/net/nbl/nbl_hw/nbl_hw.h
++++ b/drivers/net/nbl/nbl_hw/nbl_hw.h
+@@ -25,4 +25,8 @@ struct nbl_hw_mgt_leonis_snic {
+ 	struct nbl_hw_mgt hw_mgt;
+ };
+ 
++struct nbl_hw_mgt_draco_snic {
++	struct nbl_hw_mgt hw_mgt;
++};
++
+ #endif
+diff --git a/drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.c b/drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.c
+new file mode 100644
+index 0000000000..c1137a68d6
+--- /dev/null
++++ b/drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.c
+@@ -0,0 +1,244 @@
++/* SPDX-License-Identifier: BSD-3-Clause
++ * Copyright 2026 Nebulamatrix Technology Co., Ltd.
++ */
++
++#include "nbl_hw_draco_snic.h"
++
++static inline void nbl_wr32(void *priv, u64 reg, u32 value)
 +{
-+	struct nbl_dev_net_mgt *net_dev = NBL_DEV_MGT_TO_NET_DEV(dev_mgt);
-+	struct nbl_common_info *common = NBL_DEV_MGT_TO_COMMON(dev_mgt);
-+	struct nbl_dispatch_ops *disp_ops = NBL_DEV_MGT_TO_DISP_OPS(dev_mgt);
-+	size_t size = net_dev->hw_xstats_cnt * sizeof(*net_dev->hw_xstats);
-+	u8 bits;
-+	u64 delta;
-+	u16 i;
-+	int ret;
++	struct nbl_hw_mgt *hw_mgt = (struct nbl_hw_mgt *)priv;
 +
-+	ret = disp_ops->get_private_stat_data(NBL_DEV_MGT_TO_DISP_PRIV(dev_mgt),
-+					      common->eth_id, net_dev->hw_xstats, size);
-+	if (ret)
-+		return ret;
++	rte_write32(rte_cpu_to_le_32(value), ((hw_mgt)->hw_addr + (reg)));
++}
 +
-+	if (reset || !net_dev->hw_xstats_inited) {
-+		memcpy(net_dev->hw_xstats_offset, net_dev->hw_xstats, size);
-+		memset(net_dev->hw_xstats_total, 0, size);
-+		net_dev->hw_xstats_inited = true;
-+		return 0;
-+	}
++static inline u32 nbl_mbx_rd32(struct nbl_hw_mgt *hw_mgt, u64 reg)
++{
++	return rte_le_to_cpu_32(rte_read32(hw_mgt->mailbox_bar_hw_addr + reg));
++}
 +
-+	/* Narrow counters reuse the reset baseline as the previous sample. */
-+	for (i = 0; i < net_dev->hw_xstats_cnt; i++) {
-+		bits = net_dev->hw_xstats_bits[i];
++static inline void nbl_mbx_wr32(void *priv, u64 reg, u32 value)
++{
++	struct nbl_hw_mgt *hw_mgt = (struct nbl_hw_mgt *)priv;
 +
-+		if (bits == 64)
-+			continue;
++	rte_write32(rte_cpu_to_le_32(value), ((hw_mgt)->mailbox_bar_hw_addr + (reg)));
++	/* Flush the posted mailbox write. */
++	rte_read32(hw_mgt->mailbox_bar_hw_addr);
++}
 +
-+		delta = net_dev->hw_xstats[i] - net_dev->hw_xstats_offset[i];
-+		net_dev->hw_xstats_total[i] += delta & ((UINT64_C(1) << bits) - 1);
-+		net_dev->hw_xstats_offset[i] = net_dev->hw_xstats[i];
-+	}
++static void nbl_hw_read_mbx_regs(struct nbl_hw_mgt *hw_mgt, u64 reg,
++				 u8 *data, u32 len)
++{
++	u32 i = 0;
++
++	if (len % 4)
++		return;
++
++	for (i = 0; i < len / 4; i++)
++		*(u32 *)(data + i * sizeof(u32)) = nbl_mbx_rd32(hw_mgt, reg + i * sizeof(u32));
++}
++
++static void nbl_hw_write_mbx_regs(struct nbl_hw_mgt *hw_mgt, u64 reg,
++				  u8 *data, u32 len)
++{
++	u32 i = 0;
++
++	if (len % 4)
++		return;
++
++	for (i = 0; i < len / 4; i++)
++		nbl_mbx_wr32(hw_mgt, reg + i * sizeof(u32), *(u32 *)(data + i * sizeof(u32)));
++}
++
++static int nbl_hw_capture_bdf(void *priv, u16 *func_id, u16 *mgt_pf)
++{
++	struct nbl_hw_mgt *hw_mgt = (struct nbl_hw_mgt *)priv;
++	u32 value;
++
++	value = rte_le_to_cpu_32(rte_read32(hw_mgt->hw_addr +
++					 NBL_PCOMPLETER_BDF_CAPTURE_OFFSET));
++	*func_id = (value >> NBL_PCOMPLETER_FID_SHIFT) & NBL_PCOMPLETER_FID_MASK;
++	*mgt_pf = value >> NBL_PCOMPLETER_PF_SHIFT;
 +	return 0;
 +}
 +
- static int nbl_dev_update_hw_stats(struct rte_eth_dev *eth_dev)
- {
- 	struct nbl_adapter *adapter = ETH_DEV_TO_NBL_DEV_PF_PRIV(eth_dev);
-@@ -137,6 +175,12 @@ static int nbl_dev_update_hw_stats(struct rte_eth_dev *eth_dev)
- 	int i = 0;
- 	int ret = 0;
- 
-+	if (net_dev->hw_xstats_total) {
-+		pthread_mutex_lock(&net_dev->hw_xstats_lock);
-+		nbl_dev_sample_hw_xstats(dev_mgt, false);
-+		pthread_mutex_unlock(&net_dev->hw_xstats_lock);
-+	}
++static void nbl_hw_update_tail_ptr(void *priv, u16 notify_qid, u16 tail_ptr)
++{
++	nbl_wr32(priv, NBL_NOTIFY_ADDR, ((u32)tail_ptr << NBL_TAIL_PTR_OFT | (u32)notify_qid));
++}
 +
- 	if (!net_dev->hw_stats_inited)
- 		return 0;
- 	uvn_stat_pkt_drop = calloc(eth_dev->data->nb_rx_queues, sizeof(*uvn_stat_pkt_drop));
-@@ -572,6 +616,11 @@ int nbl_stats_reset(struct rte_eth_dev *eth_dev)
- 		return ret;
- 
- 	rte_eal_alarm_cancel(nbl_dev_update_hw_stats_handler, eth_dev);
-+	if (net_dev->hw_xstats_total) {
-+		pthread_mutex_lock(&net_dev->hw_xstats_lock);
-+		nbl_dev_sample_hw_xstats(dev_mgt, false);
-+		pthread_mutex_unlock(&net_dev->hw_xstats_lock);
-+	}
- 
- 	uvn_stat_pkt_drop = calloc(eth_dev->data->nb_rx_queues, sizeof(*uvn_stat_pkt_drop));
- 	if (!uvn_stat_pkt_drop) {
-@@ -617,20 +666,36 @@ static int nbl_dev_update_hw_xstats(struct nbl_dev_mgt *dev_mgt, struct rte_eth_
- 	struct nbl_dev_net_mgt *net_dev = dev_mgt->net_dev;
- 	struct nbl_common_info *common = NBL_DEV_MGT_TO_COMMON(dev_mgt);
- 	struct nbl_dispatch_ops *disp_ops = NBL_DEV_MGT_TO_DISP_OPS(dev_mgt);
--	int i;
-+	bool accumulate = net_dev->hw_xstats_total != NULL;
- 	u16 count = *xstats_cnt;
-+	u16 i;
++static u8 *nbl_hw_get_tail_ptr(void *priv)
++{
++	struct nbl_hw_mgt *hw_mgt = (struct nbl_hw_mgt *)priv;
++
++	return hw_mgt->hw_addr;
++}
++
++static void nbl_hw_config_mailbox_rxq(void *priv, u64 dma_addr, int size_bwid)
++{
++	struct nbl_mailbox_qinfo_cfg_rx_table qinfo_cfg_rx_table = { 0 };
++
++	qinfo_cfg_rx_table.rx_queue_rst = 1;
++	nbl_hw_write_mbx_regs(priv, NBL_MAILBOX_QINFO_CFG_RX_TABLE_ADDR,
++			      (u8 *)&qinfo_cfg_rx_table,
++			      sizeof(qinfo_cfg_rx_table));
++
++	qinfo_cfg_rx_table.rx_queue_base_addr_l = NBL_LO_DWORD(dma_addr);
++	qinfo_cfg_rx_table.rx_queue_base_addr_h = NBL_HI_DWORD(dma_addr);
++	qinfo_cfg_rx_table.rx_queue_size_bwind = (u32)size_bwid;
++	qinfo_cfg_rx_table.rx_queue_rst = 0;
++	qinfo_cfg_rx_table.rx_queue_en = 1;
++	nbl_hw_write_mbx_regs(priv, NBL_MAILBOX_QINFO_CFG_RX_TABLE_ADDR,
++			      (u8 *)&qinfo_cfg_rx_table,
++			      sizeof(qinfo_cfg_rx_table));
++}
++
++static void nbl_hw_config_mailbox_txq(void *priv, u64 dma_addr, int size_bwid)
++{
++	struct nbl_mailbox_qinfo_cfg_tx_table qinfo_cfg_tx_table = { 0 };
++
++	qinfo_cfg_tx_table.tx_queue_rst = 1;
++	nbl_hw_write_mbx_regs(priv, NBL_MAILBOX_QINFO_CFG_TX_TABLE_ADDR,
++			      (u8 *)&qinfo_cfg_tx_table,
++			      sizeof(qinfo_cfg_tx_table));
++
++	qinfo_cfg_tx_table.tx_queue_base_addr_l = NBL_LO_DWORD(dma_addr);
++	qinfo_cfg_tx_table.tx_queue_base_addr_h = NBL_HI_DWORD(dma_addr);
++	qinfo_cfg_tx_table.tx_queue_size_bwind = (u32)size_bwid;
++	qinfo_cfg_tx_table.tx_queue_rst = 0;
++	qinfo_cfg_tx_table.tx_queue_en = 1;
++	nbl_hw_write_mbx_regs(priv, NBL_MAILBOX_QINFO_CFG_TX_TABLE_ADDR,
++			      (u8 *)&qinfo_cfg_tx_table,
++			      sizeof(qinfo_cfg_tx_table));
++}
++
++static void nbl_hw_stop_mailbox_rxq(void *priv)
++{
++	struct nbl_mailbox_qinfo_cfg_rx_table qinfo_cfg_rx_table = { 0 };
++
++	nbl_hw_write_mbx_regs(priv, NBL_MAILBOX_QINFO_CFG_RX_TABLE_ADDR,
++			      (u8 *)&qinfo_cfg_rx_table,
++			      sizeof(qinfo_cfg_rx_table));
++}
++
++static void nbl_hw_stop_mailbox_txq(void *priv)
++{
++	struct nbl_mailbox_qinfo_cfg_tx_table qinfo_cfg_tx_table = { 0 };
++
++	nbl_hw_write_mbx_regs(priv, NBL_MAILBOX_QINFO_CFG_TX_TABLE_ADDR,
++			      (u8 *)&qinfo_cfg_tx_table,
++			      sizeof(qinfo_cfg_tx_table));
++}
++
++static u16 nbl_hw_get_mailbox_rx_tail_ptr(void *priv)
++{
++	struct nbl_mailbox_qinfo_cfg_dbg_tbl cfg_dbg_tbl = { 0 };
++
++	nbl_hw_read_mbx_regs(priv, NBL_MAILBOX_QINFO_CFG_DBG_TABLE_ADDR,
++			     (u8 *)&cfg_dbg_tbl, sizeof(cfg_dbg_tbl));
++	return cfg_dbg_tbl.rx_tail_ptr;
++}
++
++static void nbl_hw_update_mailbox_queue_tail_ptr(void *priv, u16 tail_ptr, u8 txrx)
++{
++	struct nbl_hw_mgt *hw_mgt = (struct nbl_hw_mgt *)priv;
++
++	/* local_qid 0 and 1 denote rx and tx queue respectively */
++	u32 local_qid = txrx;
++	u32 value = ((u32)tail_ptr << NBL_TAIL_PTR_OFT) | local_qid;
++
++	rte_wmb();
++	nbl_mbx_wr32(hw_mgt, NBL_MAILBOX_NOTIFY_ADDR, value);
++	rte_delay_us(NBL_NOTIFY_DELAY_MIN_TIME_FOR_REGS);
++}
++
++static const struct nbl_hw_ops nbl_hw_draco_ops = {
++	.capture_bdf			= nbl_hw_capture_bdf,
++	.update_tail_ptr		= nbl_hw_update_tail_ptr,
++	.get_tail_ptr			= nbl_hw_get_tail_ptr,
++
++	/* mailbox */
++	.config_mailbox_rxq		= nbl_hw_config_mailbox_rxq,
++	.config_mailbox_txq		= nbl_hw_config_mailbox_txq,
++	.stop_mailbox_rxq		= nbl_hw_stop_mailbox_rxq,
++	.stop_mailbox_txq		= nbl_hw_stop_mailbox_txq,
++	.get_mailbox_rx_tail_ptr	= nbl_hw_get_mailbox_rx_tail_ptr,
++	.update_mailbox_queue_tail_ptr	= nbl_hw_update_mailbox_queue_tail_ptr,
++};
++
++static int nbl_hw_setup_ops(struct nbl_hw_ops_tbl **hw_ops_tbl,
++			    struct nbl_hw_mgt_draco_snic *hw_mgt_draco_snic)
++{
++	*hw_ops_tbl = calloc(1, sizeof(**hw_ops_tbl));
++	if (!*hw_ops_tbl)
++		return -ENOMEM;
++
++	NBL_HW_OPS_TBL_TO_OPS(*hw_ops_tbl) = &nbl_hw_draco_ops;
++	NBL_HW_OPS_TBL_TO_PRIV(*hw_ops_tbl) = hw_mgt_draco_snic;
++
++	return 0;
++}
++
++static void nbl_hw_remove_ops(struct nbl_hw_ops_tbl **hw_ops_tbl)
++{
++	free(*hw_ops_tbl);
++	*hw_ops_tbl = NULL;
++}
++
++int nbl_hw_init_draco_snic(void *p)
++{
++	struct nbl_hw_mgt_draco_snic **hw_mgt_draco_snic;
++	struct nbl_hw_mgt *hw_mgt;
++	struct nbl_hw_ops_tbl **hw_ops_tbl;
++	struct nbl_adapter *adapter = (struct nbl_adapter *)p;
++	struct rte_pci_device *pci_dev = adapter->pci_dev;
 +	int ret = 0;
 +
-+	if (accumulate) {
-+		pthread_mutex_lock(&net_dev->hw_xstats_lock);
-+		ret = nbl_dev_sample_hw_xstats(dev_mgt, false);
-+	} else {
-+		size_t size = net_dev->hw_xstats_cnt * sizeof(*net_dev->hw_xstats);
- 
--	disp_ops->get_private_stat_data(NBL_DEV_MGT_TO_DISP_PRIV(dev_mgt),
--					common->eth_id, net_dev->hw_xstats,
--					net_dev->hw_xstats_size);
--	for (i = 0; i < need_xstats_cnt; i++) {
--		xstats[count].value = net_dev->hw_xstats[i] - dev_mgt->net_dev->hw_xstats_offset[i];
--		xstats[count].id = count;
--		count++;
-+		disp_ops->get_private_stat_data(NBL_DEV_MGT_TO_DISP_PRIV(dev_mgt),
-+					       common->eth_id, net_dev->hw_xstats, size);
-+	}
-+	if (!ret) {
-+		for (i = 0; i < need_xstats_cnt; i++) {
-+			if (accumulate && net_dev->hw_xstats_bits[i] < 64)
-+				xstats[count].value = net_dev->hw_xstats_total[i];
-+			else
-+				xstats[count].value =
-+					net_dev->hw_xstats[i] - net_dev->hw_xstats_offset[i];
-+			xstats[count].id = count;
-+			count++;
-+		}
- 	}
-+	if (accumulate)
-+		pthread_mutex_unlock(&net_dev->hw_xstats_lock);
- 
- 	*xstats_cnt = count;
--	return 0;
-+	return ret;
- }
- 
- int nbl_xstats_get(struct rte_eth_dev *eth_dev, struct rte_eth_xstat *xstats, unsigned int limit)
-@@ -732,18 +797,29 @@ int nbl_xstats_reset(struct rte_eth_dev *eth_dev)
- {
- 	struct nbl_adapter *adapter = ETH_DEV_TO_NBL_DEV_PF_PRIV(eth_dev);
- 	struct nbl_dev_mgt *dev_mgt = NBL_ADAPTER_TO_DEV_MGT(adapter);
-+	struct nbl_dev_net_mgt *net_dev = dev_mgt->net_dev;
- 	struct nbl_common_info *common = NBL_DEV_MGT_TO_COMMON(dev_mgt);
- 	struct nbl_dispatch_ops *disp_ops = NBL_DEV_MGT_TO_DISP_OPS(dev_mgt);
--	struct nbl_dev_net_mgt *net_dev = dev_mgt->net_dev;
-+	int ret;
- 
--	if (!common->is_vf) {
--		disp_ops->get_private_stat_data(NBL_DEV_MGT_TO_DISP_PRIV(dev_mgt),
--						dev_mgt->common->eth_id,
--						net_dev->hw_xstats_offset, net_dev->hw_xstats_size);
-+	if (!net_dev->hw_xstats_total) {
-+		if (net_dev->hw_xstats_cnt) {
-+			size_t size = net_dev->hw_xstats_cnt * sizeof(*net_dev->hw_xstats_offset);
++	hw_mgt_draco_snic = (struct nbl_hw_mgt_draco_snic **)&NBL_ADAPTER_TO_HW_MGT(adapter);
++	hw_ops_tbl = &NBL_ADAPTER_TO_HW_OPS_TBL(adapter);
 +
-+			disp_ops->get_private_stat_data(NBL_DEV_MGT_TO_DISP_PRIV(dev_mgt),
-+						       common->eth_id, net_dev->hw_xstats_offset,
-+						       size);
-+		}
-+		return nbl_stats_reset(eth_dev);
- 	}
- 
--	nbl_stats_reset(eth_dev);
--	return 0;
-+	pthread_mutex_lock(&net_dev->hw_xstats_lock);
-+	ret = nbl_dev_sample_hw_xstats(dev_mgt, true);
-+	pthread_mutex_unlock(&net_dev->hw_xstats_lock);
++	/* map device */
++	ret = nbl_pci_map_device(adapter);
 +	if (ret)
-+		return -EIO;
-+
-+	return nbl_stats_reset(eth_dev);
- }
- 
- int nbl_mtu_set(struct rte_eth_dev *eth_dev, uint16_t mtu)
-@@ -865,8 +941,70 @@ static void nbl_dev_mailbox_interrupt_handler(void *cn_arg)
- 	chan_ops->notify_interrupt(NBL_DEV_MGT_TO_CHAN_PRIV(dev_mgt));
- }
- 
--static int nbl_dev_common_start(struct nbl_dev_mgt *dev_mgt)
-+static int nbl_dev_hw_xstats_init(struct nbl_dev_mgt *dev_mgt, bool accumulate)
- {
-+	struct nbl_dev_net_mgt *net_dev = NBL_DEV_MGT_TO_NET_DEV(dev_mgt);
-+	struct nbl_common_info *common = NBL_DEV_MGT_TO_COMMON(dev_mgt);
-+	struct nbl_dispatch_ops *disp_ops = NBL_DEV_MGT_TO_DISP_OPS(dev_mgt);
-+	u16 count = 0;
-+	int ret;
-+
-+	if (common->is_vf)
-+		return 0;
-+
-+	ret = disp_ops->get_hw_xstats_cnt(NBL_DEV_MGT_TO_DISP_PRIV(dev_mgt), &count);
-+	if (ret || !count)
 +		return ret;
 +
-+	net_dev->hw_xstats_offset = rte_zmalloc("nbl_xstats_cnt",
-+					       count * sizeof(*net_dev->hw_xstats_offset), 0);
-+	net_dev->hw_xstats = calloc(count, sizeof(*net_dev->hw_xstats));
-+	if (!net_dev->hw_xstats_offset || !net_dev->hw_xstats) {
++	*hw_mgt_draco_snic = rte_zmalloc("nbl_hw_mgt", sizeof(**hw_mgt_draco_snic), 0);
++	if (!*hw_mgt_draco_snic) {
 +		ret = -ENOMEM;
-+		goto free_xstats;
++		goto alloc_hw_mgt_failed;
 +	}
 +
-+	net_dev->hw_xstats_cnt = count;
-+	if (!accumulate) {
-+		disp_ops->get_private_stat_data(NBL_DEV_MGT_TO_DISP_PRIV(dev_mgt),
-+					       common->eth_id, net_dev->hw_xstats_offset,
-+					       count * sizeof(*net_dev->hw_xstats_offset));
-+		return 0;
-+	}
++	hw_mgt = &(*hw_mgt_draco_snic)->hw_mgt;
 +
-+	net_dev->hw_xstats_total = calloc(count, sizeof(*net_dev->hw_xstats_total));
-+	net_dev->hw_xstats_bits = calloc(count, sizeof(*net_dev->hw_xstats_bits));
-+	if (!net_dev->hw_xstats_total || !net_dev->hw_xstats_bits) {
-+		ret = -ENOMEM;
-+		goto free_xstats;
-+	}
++	hw_mgt->hw_addr = (u8 *)pci_dev->mem_resource[0].addr;
++	hw_mgt->memory_bar_pa = pci_dev->mem_resource[0].phys_addr;
++	hw_mgt->mailbox_bar_hw_addr = (u8 *)pci_dev->mem_resource[2].addr;
 +
-+	ret = disp_ops->get_hw_xstats_bits(NBL_DEV_MGT_TO_DISP_PRIV(dev_mgt),
-+					 net_dev->hw_xstats_bits, count);
++	ret = nbl_hw_setup_ops(hw_ops_tbl, *hw_mgt_draco_snic);
 +	if (ret)
-+		goto free_xstats;
++		goto setup_ops_failed;
 +
-+	ret = pthread_mutex_init(&net_dev->hw_xstats_lock, NULL);
-+	if (ret) {
-+		ret = -ret;
-+		goto free_xstats;
-+	}
++	return ret;
 +
-+	/* If this read fails, the first successful sample establishes the baseline. */
-+	nbl_dev_sample_hw_xstats(dev_mgt, true);
-+	return 0;
-+
-+free_xstats:
-+	free(net_dev->hw_xstats_bits);
-+	free(net_dev->hw_xstats_total);
-+	free(net_dev->hw_xstats);
-+	rte_free(net_dev->hw_xstats_offset);
++setup_ops_failed:
++	rte_free(*hw_mgt_draco_snic);
++	*hw_mgt_draco_snic = NULL;
++alloc_hw_mgt_failed:
++	nbl_pci_unmap_device(adapter);
 +	return ret;
 +}
 +
-+static int nbl_dev_common_start(struct nbl_adapter *adapter)
++void nbl_hw_remove_draco_snic(void *p)
 +{
-+	struct nbl_dev_mgt *dev_mgt = NBL_ADAPTER_TO_DEV_MGT(adapter);
- 	struct nbl_dispatch_ops *disp_ops = NBL_DEV_MGT_TO_DISP_OPS(dev_mgt);
- 	const struct nbl_channel_ops *chan_ops = NBL_DEV_MGT_TO_CHAN_OPS(dev_mgt);
- 	struct nbl_dev_net_mgt *net_dev = NBL_DEV_MGT_TO_NET_DEV(dev_mgt);
-@@ -876,7 +1014,6 @@ static int nbl_dev_common_start(struct nbl_dev_mgt *dev_mgt)
- 	struct rte_intr_handle *intr_handle = pci_dev->intr_handle;
- 	u8 *mac;
- 	int ret;
--	u16 priv_cnt = 0;
- 
- 	board_info = &common->board_info;
- 	disp_ops->get_board_info(NBL_DEV_MGT_TO_DISP_PRIV(dev_mgt), board_info);
-@@ -919,33 +1056,15 @@ static int nbl_dev_common_start(struct nbl_dev_mgt *dev_mgt)
- 			goto add_multi_rule_failed;
- 	}
- 
--	net_dev->hw_xstats_offset = NULL;
--	if (!dev_mgt->common->is_vf)
--		disp_ops->get_hw_xstats_cnt(NBL_DEV_MGT_TO_DISP_PRIV(dev_mgt), &priv_cnt);
--	if (priv_cnt) {
--		net_dev->hw_xstats_offset = rte_zmalloc("nbl_xstats_cnt",
--							priv_cnt * sizeof(u64), 0);
--		net_dev->hw_xstats_size = priv_cnt * sizeof(u64);
--		if (!net_dev->hw_xstats_offset) {
--			ret = -ENOMEM;
--			goto alloc_xstats_offset_failed;
--		}
--		disp_ops->get_private_stat_data(NBL_DEV_MGT_TO_DISP_PRIV(dev_mgt),
--						dev_mgt->common->eth_id,
--						net_dev->hw_xstats_offset, net_dev->hw_xstats_size);
--
--		net_dev->hw_xstats = calloc(1, net_dev->hw_xstats_size);
--		if (!net_dev->hw_xstats) {
--			ret = -ENOMEM;
--			goto alloc_hw_xstats_failed;
--		}
--	}
-+	ret = nbl_dev_hw_xstats_init(dev_mgt, adapter->caps.product_type == NBL_DRACO_TYPE);
-+	if (ret)
-+		goto hw_xstats_init_failed;
- 
- 	return 0;
- 
--alloc_hw_xstats_failed:
--	rte_free(net_dev->hw_xstats_offset);
--alloc_xstats_offset_failed:
-+hw_xstats_init_failed:
-+	if (NBL_IS_NOT_COEXISTENCE(common))
-+		disp_ops->del_multi_rule(NBL_DEV_MGT_TO_DISP_PRIV(dev_mgt), net_dev->vsi_id);
- add_multi_rule_failed:
- 	if (NBL_IS_NOT_COEXISTENCE(common))
- 		disp_ops->del_macvlan(NBL_DEV_MGT_TO_DISP_PRIV(dev_mgt), mac, 0, net_dev->vsi_id);
-@@ -977,7 +1096,7 @@ static int nbl_dev_snic_start(void *p)
- 	int ret = 0;
- 
- 	dev_mgt->common = NBL_ADAPTER_TO_COMMON(adapter);
--	ret = nbl_dev_common_start(dev_mgt);
-+	ret = nbl_dev_common_start(adapter);
- 	if (ret)
- 		return ret;
- 
-@@ -999,6 +1118,10 @@ static void nbl_dev_snic_stop(void *p)
- 	struct rte_intr_handle *intr_handle = pci_dev->intr_handle;
- 	u8 *mac;
- 
-+	if (net_dev->hw_xstats_total)
-+		pthread_mutex_destroy(&net_dev->hw_xstats_lock);
-+	free(net_dev->hw_xstats_bits);
-+	free(net_dev->hw_xstats_total);
- 	free(net_dev->hw_xstats);
- 	rte_free(net_dev->hw_xstats_offset);
- 
-diff --git a/drivers/net/nbl/nbl_dev/nbl_dev.h b/drivers/net/nbl/nbl_dev/nbl_dev.h
-index bfe2b06deb..d02160d8de 100644
---- a/drivers/net/nbl/nbl_dev/nbl_dev.h
-+++ b/drivers/net/nbl/nbl_dev/nbl_dev.h
-@@ -5,6 +5,8 @@
- #ifndef _NBL_DEV_H_
- #define _NBL_DEV_H_
- 
-+#include <pthread.h>
++	struct nbl_hw_mgt_draco_snic **hw_mgt_draco_snic;
++	struct nbl_hw_ops_tbl **hw_ops_tbl;
++	struct nbl_adapter *adapter = (struct nbl_adapter *)p;
 +
- #include "nbl_common.h"
- 
- #define NBL_DEV_MGT_TO_DISP_OPS_TBL(dev_mgt)	((dev_mgt)->disp_ops_tbl)
-@@ -50,7 +52,11 @@ struct nbl_dev_net_mgt {
- 	struct nbl_eth_link_info eth_link_info;
- 	u64 *hw_xstats;
- 	u64 *hw_xstats_offset;
--	u32 hw_xstats_size;
-+	u64 *hw_xstats_total;
-+	u8 *hw_xstats_bits;
-+	pthread_mutex_t hw_xstats_lock;
-+	u16 hw_xstats_cnt;
-+	bool hw_xstats_inited;
- 	u16 vsi_id;
- 	u8 eth_mode;
- 	u8 eth_id;
-@@ -92,7 +98,7 @@ int nbl_stats_reset(struct rte_eth_dev *eth_dev);
- int nbl_xstats_get(struct rte_eth_dev *eth_dev, struct rte_eth_xstat *xstats, unsigned int n);
- int nbl_xstats_get_names(struct rte_eth_dev *eth_dev,
- 			 struct rte_eth_xstat_name *xstats_names,
--			 __rte_unused unsigned int limit);
-+			 unsigned int limit);
- int nbl_xstats_reset(struct rte_eth_dev *eth_dev);
- int nbl_mtu_set(struct rte_eth_dev *eth_dev, uint16_t mtu);
- int nbl_promiscuous_enable(struct rte_eth_dev *eth_dev);
-diff --git a/drivers/net/nbl/nbl_dispatch.c b/drivers/net/nbl/nbl_dispatch.c
-index eb871b3b74..2205c1fc71 100644
---- a/drivers/net/nbl/nbl_dispatch.c
-+++ b/drivers/net/nbl/nbl_dispatch.c
-@@ -990,6 +990,16 @@ static int nbl_disp_get_hw_xstats_cnt(void *priv, u16 *xstats_cnt)
- 	return res_ops->get_hw_xstats_cnt(NBL_DISP_MGT_TO_RES_PRIV(disp_mgt), xstats_cnt);
- }
- 
-+static int nbl_disp_get_hw_xstats_bits(void *priv, u8 *bits, u16 count)
-+{
-+	struct nbl_dispatch_mgt *disp_mgt = priv;
-+	struct nbl_resource_ops *res_ops = NBL_DISP_MGT_TO_RES_OPS(disp_mgt);
++	hw_mgt_draco_snic = (struct nbl_hw_mgt_draco_snic **)&adapter->core.hw_mgt;
++	hw_ops_tbl = &NBL_ADAPTER_TO_HW_OPS_TBL(adapter);
 +
-+	if (!res_ops->get_hw_xstats_bits)
-+		return -ENOTSUP;
-+	return res_ops->get_hw_xstats_bits(NBL_DISP_MGT_TO_RES_PRIV(disp_mgt), bits, count);
++	rte_free(*hw_mgt_draco_snic);
++	*hw_mgt_draco_snic = NULL;
++
++	nbl_hw_remove_ops(hw_ops_tbl);
++	nbl_pci_unmap_device(adapter);
 +}
+diff --git a/drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.h b/drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.h
+new file mode 100644
+index 0000000000..584d8c954f
+--- /dev/null
++++ b/drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.h
+@@ -0,0 +1,62 @@
++/* SPDX-License-Identifier: BSD-3-Clause
++ * Copyright 2026 Nebulamatrix Technology Co., Ltd.
++ */
 +
- static int nbl_disp_get_hw_xstats_names(void *priv, struct rte_eth_xstat_name *xstats_names,
- 					u16 need_xstats_cnt, u16 *xstats_cnt)
- {
-@@ -1001,8 +1011,8 @@ static int nbl_disp_get_hw_xstats_names(void *priv, struct rte_eth_xstat_name *x
- 					    xstats_names, need_xstats_cnt, xstats_cnt);
- }
- 
--static void nbl_disp_get_private_stat_data(void *priv, u32 eth_id, u64 *data,
--					   __rte_unused u32 data_len)
-+static int nbl_disp_get_private_stat_data(void *priv, u32 eth_id, u64 *data,
-+					 __rte_unused u32 data_len)
- {
- 	struct nbl_dispatch_mgt *disp_mgt = (struct nbl_dispatch_mgt *)priv;
- 	struct nbl_resource_ops *res_ops;
-@@ -1010,9 +1020,10 @@ static void nbl_disp_get_private_stat_data(void *priv, u32 eth_id, u64 *data,
- 	res_ops = NBL_DISP_MGT_TO_RES_OPS(disp_mgt);
- 	NBL_OPS_CALL(res_ops->get_private_stat_data,
- 		     (NBL_DISP_MGT_TO_RES_PRIV(disp_mgt), eth_id, data));
-+	return 0;
- }
- 
--static void nbl_disp_get_private_stat_data_req(void *priv, u32 eth_id, u64 *data, u32 data_len)
-+static int nbl_disp_get_private_stat_data_req(void *priv, u32 eth_id, u64 *data, u32 data_len)
- {
- 	struct nbl_dispatch_mgt *disp_mgt = (struct nbl_dispatch_mgt *)priv;
- 	const struct nbl_channel_ops *chan_ops = NBL_DISP_MGT_TO_CHAN_OPS(disp_mgt);
-@@ -1024,7 +1035,7 @@ static void nbl_disp_get_private_stat_data_req(void *priv, u32 eth_id, u64 *data
- 	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
- 		      NBL_CHAN_MSG_GET_ETH_STATS, &param,
- 		      sizeof(param), data, data_len, 1);
--	chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
-+	return chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
- }
- 
- static int nbl_disp_set_mtu(void *priv, u16 vsi_id, u16 mtu)
-@@ -1272,6 +1283,9 @@ do {									\
- 	NBL_DISP_SET_OPS(get_hw_xstats_cnt, nbl_disp_get_hw_xstats_cnt,	\
- 			 NBL_DISP_CTRL_LVL_ALWAYS, -1,			\
- 			 NULL, NULL);					\
-+	NBL_DISP_SET_OPS(get_hw_xstats_bits, nbl_disp_get_hw_xstats_bits,	\
-+			 NBL_DISP_CTRL_LVL_ALWAYS, -1,			\
-+			 NULL, NULL);					\
- 	NBL_DISP_SET_OPS(get_hw_xstats_names,				\
- 			 nbl_disp_get_hw_xstats_names,			\
- 			 NBL_DISP_CTRL_LVL_ALWAYS, -1,			\
-diff --git a/drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_res_draco.c b/drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_res_draco.c
-index 9e50657ed9..98a450577e 100644
---- a/drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_res_draco.c
-+++ b/drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_res_draco.c
-@@ -4,99 +4,99 @@
- 
- #include "nbl_res_draco.h"
- 
--/* store statistics names */
- struct nbl_xstats_name {
- 	char name[RTE_ETH_XSTATS_NAME_SIZE];
-+	u8 bits;
- };
- 
- static const struct nbl_xstats_name nbl_stats_strings[] = {
--	{"eth_rx_prio0_packets"},
--	{"eth_rx_prio0_bytes"},
--	{"eth_rx_prio0_drop_packets"},
--	{"eth_tx_prio0_packets"},
--	{"eth_tx_prio0_bytes"},
--	{"eth_tx_prio0_drop_packets"},
--	{"eth_rx_prio1_packets"},
--	{"eth_rx_prio1_bytes"},
--	{"eth_rx_prio1_drop_packets"},
--	{"eth_tx_prio1_packets"},
--	{"eth_tx_prio1_bytes"},
--	{"eth_tx_prio1_drop_packets"},
--	{"eth_rx_prio2_packets"},
--	{"eth_rx_prio2_bytes"},
--	{"eth_rx_prio2_drop_packets"},
--	{"eth_tx_prio2_packets"},
--	{"eth_tx_prio2_bytes"},
--	{"eth_tx_prio2_drop_packets"},
--	{"eth_rx_prio3_packets"},
--	{"eth_rx_prio3_bytes"},
--	{"eth_rx_prio3_drop_packets"},
--	{"eth_tx_prio3_packets"},
--	{"eth_tx_prio3_bytes"},
--	{"eth_tx_prio3_drop_packets"},
--	{"eth_rx_prio4_packets"},
--	{"eth_rx_prio4_bytes"},
--	{"eth_rx_prio4_drop_packets"},
--	{"eth_tx_prio4_packets"},
--	{"eth_tx_prio4_bytes"},
--	{"eth_tx_prio4_drop_packets"},
--	{"eth_rx_prio5_packets"},
--	{"eth_rx_prio5_bytes"},
--	{"eth_rx_prio5_drop_packets"},
--	{"eth_tx_prio5_packets"},
--	{"eth_tx_prio5_bytes"},
--	{"eth_tx_prio5_drop_packets"},
--	{"eth_rx_prio6_packets"},
--	{"eth_rx_prio6_bytes"},
--	{"eth_rx_prio6_drop_packets"},
--	{"eth_tx_prio6_packets"},
--	{"eth_tx_prio6_bytes"},
--	{"eth_tx_prio6_drop_packets"},
--	{"eth_rx_prio7_packets"},
--	{"eth_rx_prio7_bytes"},
--	{"eth_rx_prio7_drop_packets"},
--	{"eth_tx_prio7_packets"},
--	{"eth_tx_prio7_bytes"},
--	{"eth_tx_prio7_drop_packets"},
--	{"eth_frames_txd"},
--	{"eth_frames_txd_ok"},
--	{"eth_unicast_frames_txd"},
--	{"eth_multicast_frames_txd"},
--	{"eth_multicast_frames_txd_ok"},
--	{"eth_broadcast_frames_txd"},
--	{"eth_broadcast_frames_txd_ok"},
--	{"eth_underflow_error_frames_txd"},
--	{"eth_pause_frames_txd"},
--	{"eth_vlan_frames_txd"},
--	{"eth_frames_txd_64B"},
--	{"eth_frames_txd_65_to_127B"},
--	{"eth_frames_txd_128_to_255B"},
--	{"eth_frames_txd_256_to_511B"},
--	{"eth_frames_txd_512_to_1023B"},
--	{"eth_frames_txd_1024_to_MAXB"},
--	{"eth_octets_txd"},
--	{"eth_frames_rxd"},
--	{"eth_undersize_frames_rxd_good"},
--	{"eth_oversize_frames_rxd_good"},
--	{"eth_unicast_frames_rxd_ok"},
--	{"eth_multicast_frames_rxd_ok"},
--	{"eth_broadcast_frames_rxd_ok"},
--	{"eth_crc_error_frames_rxd"},
--	{"eth_runt_error_frames_rxd"},
--	{"eth_jabber_error_frames_rxd"},
--	{"eth_length_error_frames_rxd"},
--	{"eth_out_of_range_type_frames_rxd"},
--	{"eth_pause_frames_rxd"},
--	{"eth_vlan_frames_rxd"},
--	{"eth_watchdog_error_frames_rxd"},
--	{"eth_frames_rxd_64B"},
--	{"eth_frames_rxd_65_to_127B"},
--	{"eth_frames_rxd_128_to_255B"},
--	{"eth_frames_rxd_256_to_511B"},
--	{"eth_frames_rxd_512_to_1023B"},
--	{"eth_frames_rxd_1024_to_MAXB"},
--	{"eth_octets_rxd"},
--	{"eth_octets_rxd_ok"},
-+	{"eth_rx_prio0_packets", 32},
-+	{"eth_rx_prio0_bytes", 48},
-+	{"eth_rx_prio0_drop_packets", 32},
-+	{"eth_tx_prio0_packets", 32},
-+	{"eth_tx_prio0_bytes", 48},
-+	{"eth_tx_prio0_drop_packets", 32},
-+	{"eth_rx_prio1_packets", 32},
-+	{"eth_rx_prio1_bytes", 48},
-+	{"eth_rx_prio1_drop_packets", 32},
-+	{"eth_tx_prio1_packets", 32},
-+	{"eth_tx_prio1_bytes", 48},
-+	{"eth_tx_prio1_drop_packets", 32},
-+	{"eth_rx_prio2_packets", 32},
-+	{"eth_rx_prio2_bytes", 48},
-+	{"eth_rx_prio2_drop_packets", 32},
-+	{"eth_tx_prio2_packets", 32},
-+	{"eth_tx_prio2_bytes", 48},
-+	{"eth_tx_prio2_drop_packets", 32},
-+	{"eth_rx_prio3_packets", 32},
-+	{"eth_rx_prio3_bytes", 48},
-+	{"eth_rx_prio3_drop_packets", 32},
-+	{"eth_tx_prio3_packets", 32},
-+	{"eth_tx_prio3_bytes", 48},
-+	{"eth_tx_prio3_drop_packets", 32},
-+	{"eth_rx_prio4_packets", 32},
-+	{"eth_rx_prio4_bytes", 48},
-+	{"eth_rx_prio4_drop_packets", 32},
-+	{"eth_tx_prio4_packets", 32},
-+	{"eth_tx_prio4_bytes", 48},
-+	{"eth_tx_prio4_drop_packets", 32},
-+	{"eth_rx_prio5_packets", 32},
-+	{"eth_rx_prio5_bytes", 48},
-+	{"eth_rx_prio5_drop_packets", 32},
-+	{"eth_tx_prio5_packets", 32},
-+	{"eth_tx_prio5_bytes", 48},
-+	{"eth_tx_prio5_drop_packets", 32},
-+	{"eth_rx_prio6_packets", 32},
-+	{"eth_rx_prio6_bytes", 48},
-+	{"eth_rx_prio6_drop_packets", 32},
-+	{"eth_tx_prio6_packets", 32},
-+	{"eth_tx_prio6_bytes", 48},
-+	{"eth_tx_prio6_drop_packets", 32},
-+	{"eth_rx_prio7_packets", 32},
-+	{"eth_rx_prio7_bytes", 48},
-+	{"eth_rx_prio7_drop_packets", 32},
-+	{"eth_tx_prio7_packets", 32},
-+	{"eth_tx_prio7_bytes", 48},
-+	{"eth_tx_prio7_drop_packets", 32},
-+	{"eth_frames_txd", 64},
-+	{"eth_frames_txd_ok", 64},
-+	{"eth_unicast_frames_txd", 64},
-+	{"eth_multicast_frames_txd", 64},
-+	{"eth_multicast_frames_txd_ok", 64},
-+	{"eth_broadcast_frames_txd", 64},
-+	{"eth_broadcast_frames_txd_ok", 64},
-+	{"eth_underflow_error_frames_txd", 64},
-+	{"eth_pause_frames_txd", 64},
-+	{"eth_vlan_frames_txd", 64},
-+	{"eth_frames_txd_64B", 64},
-+	{"eth_frames_txd_65_to_127B", 64},
-+	{"eth_frames_txd_128_to_255B", 64},
-+	{"eth_frames_txd_256_to_511B", 64},
-+	{"eth_frames_txd_512_to_1023B", 64},
-+	{"eth_frames_txd_1024_to_MAXB", 64},
-+	{"eth_octets_txd", 64},
-+	{"eth_frames_rxd", 64},
-+	{"eth_undersize_frames_rxd_good", 64},
-+	{"eth_oversize_frames_rxd_good", 64},
-+	{"eth_unicast_frames_rxd_ok", 64},
-+	{"eth_multicast_frames_rxd_ok", 64},
-+	{"eth_broadcast_frames_rxd_ok", 64},
-+	{"eth_crc_error_frames_rxd", 64},
-+	{"eth_runt_error_frames_rxd", 64},
-+	{"eth_jabber_error_frames_rxd", 64},
-+	{"eth_length_error_frames_rxd", 64},
-+	{"eth_out_of_range_type_frames_rxd", 64},
-+	{"eth_pause_frames_rxd", 64},
-+	{"eth_vlan_frames_rxd", 64},
-+	{"eth_watchdog_error_frames_rxd", 64},
-+	{"eth_frames_rxd_64B", 64},
-+	{"eth_frames_rxd_65_to_127B", 64},
-+	{"eth_frames_rxd_128_to_255B", 64},
-+	{"eth_frames_rxd_256_to_511B", 64},
-+	{"eth_frames_rxd_512_to_1023B", 64},
-+	{"eth_frames_rxd_1024_to_MAXB", 64},
-+	{"eth_octets_rxd", 64},
-+	{"eth_octets_rxd_ok", 64},
- };
- 
- static int nbl_get_xstats_cnt(void *priv, u16 *xstats_cnt)
-@@ -106,6 +106,19 @@ static int nbl_get_xstats_cnt(void *priv, u16 *xstats_cnt)
- 	return 0;
- }
- 
-+static int nbl_get_xstats_bits(void *priv, u8 *bits, u16 count)
-+{
-+	u16 i;
++#ifndef _NBL_HW_DRACO_SNIC_H_
++#define _NBL_HW_DRACO_SNIC_H_
 +
-+	RTE_SET_USED(priv);
-+	if (count > ARRAY_SIZE(nbl_stats_strings))
-+		return -EINVAL;
++#include "../nbl_hw.h"
 +
-+	for (i = 0; i < count; i++)
-+		bits[i] = nbl_stats_strings[i].bits;
-+	return 0;
-+}
++/* Function BAR0 BDF capture register. */
++#define NBL_PCOMPLETER_BDF_CAPTURE_OFFSET		(0x1010)
++#define NBL_PCOMPLETER_FID_SHIFT			(16)
++#define NBL_PCOMPLETER_FID_MASK			(0xfff)
++#define NBL_PCOMPLETER_PF_SHIFT			(28)
 +
- static int nbl_get_xstats_names(void *priv,
- 				struct rte_eth_xstat_name *xstats_names,
- 				u16 need_xstats_cnt, u16 *xstats_cnt)
-@@ -129,6 +142,7 @@ static int nbl_get_xstats_names(void *priv,
++/* MAILBOX BAR2 */
++#define NBL_MAILBOX_NOTIFY_ADDR			(0x00000000)
++#define NBL_MAILBOX_QINFO_CFG_RX_TABLE_ADDR	(0x10)
++#define NBL_MAILBOX_QINFO_CFG_TX_TABLE_ADDR	(0x20)
++#define NBL_MAILBOX_QINFO_CFG_DBG_TABLE_ADDR	(0x30)
++
++#define NBL_NOTIFY_DELAY_MIN_TIME_FOR_REGS	200
++
++/* mailbox BAR qinfo_cfg_rx_table */
++struct nbl_mailbox_qinfo_cfg_rx_table {
++	u32 rx_queue_base_addr_l;
++	u32 rx_queue_base_addr_h;
++	u32 rx_queue_size_bwind:4;
++	u32 rsv1:28;
++	u32 rx_queue_rst:1;
++	u32 rx_queue_en:1;
++	u32 rx_rdif_err:1;
++	u32 rx_ptr_err:1;
++	u32 rsv2:28;
++};
++
++/* mailbox BAR qinfo_cfg_tx_table */
++struct nbl_mailbox_qinfo_cfg_tx_table {
++	u32 tx_queue_base_addr_l;
++	u32 tx_queue_base_addr_h;
++	u32 tx_queue_size_bwind:4;
++	u32 rsv1:28;
++	u32 tx_queue_rst:1;
++	u32 tx_queue_en:1;
++	u32 tx_rdif_err:1;
++	u32 tx_ptr_err:1;
++	u32 rsv2:28;
++};
++
++/* mailbox BAR qinfo_cfg_dbg_table */
++struct nbl_mailbox_qinfo_cfg_dbg_tbl {
++	u16 rx_drop;
++	u16 rx_get;
++	u16 tx_drop;
++	u16 tx_out;
++	u16 rx_hd_ptr;
++	u16 tx_hd_ptr;
++	u16 rx_tail_ptr;
++	u16 tx_tail_ptr;
++};
++
++#endif
+diff --git a/drivers/net/nbl/nbl_include/nbl_def_hw.h b/drivers/net/nbl/nbl_include/nbl_def_hw.h
+index 285ca98570..4fd35f0d2f 100644
+--- a/drivers/net/nbl/nbl_include/nbl_def_hw.h
++++ b/drivers/net/nbl/nbl_include/nbl_def_hw.h
+@@ -11,6 +11,8 @@
+ #define NBL_HW_OPS_TBL_TO_PRIV(hw_ops_tbl)	((hw_ops_tbl)->priv)
  
- static struct nbl_resource_ops nbl_res_ops = {
- 	.get_hw_xstats_cnt = nbl_get_xstats_cnt,
-+	.get_hw_xstats_bits = nbl_get_xstats_bits,
- 	.get_hw_xstats_names = nbl_get_xstats_names,
- };
+ struct nbl_hw_ops {
++	int (*capture_bdf)(void *priv, u16 *func_id, u16 *mgt_pf);
++
+ 	/* queue */
+ 	void (*update_tail_ptr)(void *priv, u16 notify_qid, u16 tail_ptr);
+ 	u8 *(*get_tail_ptr)(void *priv);
+@@ -32,4 +34,7 @@ struct nbl_hw_ops_tbl {
+ int nbl_hw_init_leonis_snic(void *adapter);
+ void nbl_hw_remove_leonis_snic(void *adapter);
  
-diff --git a/drivers/net/nbl/nbl_include/nbl_def_dispatch.h b/drivers/net/nbl/nbl_include/nbl_def_dispatch.h
-index 45e7504a07..b888f18445 100644
---- a/drivers/net/nbl/nbl_include/nbl_def_dispatch.h
-+++ b/drivers/net/nbl/nbl_include/nbl_def_dispatch.h
-@@ -87,9 +87,10 @@ struct nbl_dispatch_ops {
- 	int (*get_txrx_xstats_names)(void *priv, struct rte_eth_xstat_name *xstats_names,
- 				     u16 need_xstats_cnt, u16 *xstats_cnt);
- 	int (*get_hw_xstats_cnt)(void *priv, u16 *xstats_cnt);
-+	int (*get_hw_xstats_bits)(void *priv, u8 *bits, u16 count);
- 	int (*get_hw_xstats_names)(void *priv, struct rte_eth_xstat_name *xstats_names,
- 				   u16 need_xstats_cnt, u16 *xstats_cnt);
--	void (*get_private_stat_data)(void *priv, u32 eth_id, u64 *data, u32 data_len);
-+	int (*get_private_stat_data)(void *priv, u32 eth_id, u64 *data, u32 data_len);
- 
- 	void (*dummy_func)(void *priv);
- };
-diff --git a/drivers/net/nbl/nbl_include/nbl_def_resource.h b/drivers/net/nbl/nbl_include/nbl_def_resource.h
-index 604b6d05bd..fd33bff779 100644
---- a/drivers/net/nbl/nbl_include/nbl_def_resource.h
-+++ b/drivers/net/nbl/nbl_include/nbl_def_resource.h
-@@ -57,6 +57,7 @@ struct nbl_resource_ops {
- 	int (*get_txrx_xstats_names)(void *priv, struct rte_eth_xstat_name *xstats_names,
- 				     u16 need_xstats_cnt, u16 *xstats_cnt);
- 	int (*get_hw_xstats_cnt)(void *priv, u16 *xstats_cnt);
-+	int (*get_hw_xstats_bits)(void *priv, u8 *bits, u16 count);
- 	int (*get_hw_xstats_names)(void *priv, struct rte_eth_xstat_name *xstats_names,
- 				   u16 need_xstats_cnt, u16 *xstats_cnt);
- 	void (*get_private_stat_data)(void *priv, u32 eth_id, u64 *data);
++int nbl_hw_init_draco_snic(void *adapter);
++void nbl_hw_remove_draco_snic(void *adapter);
++
+ #endif
 -- 
 2.53.0
 
