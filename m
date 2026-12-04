@@ -2,31 +2,31 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99345606A334
-	for <dpdk-dev@archiver.kernel.org>; Fri,  4 Dec 2026 06:50:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84494606A322
+	for <dpdk-dev@archiver.kernel.org>; Fri,  4 Dec 2026 06:50:53 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 247D140693;
-	Fri,  4 Dec 2026 07:50:40 +0100 (CET)
-Received: from out28-122.mail.aliyun.com (out28-122.mail.aliyun.com
- [115.124.28.122])
- by mails.dpdk.org (Postfix) with ESMTPS id EAC5540685
- for <dev@dpdk.org>; Fri,  4 Dec 2026 07:50:37 +0100 (CET)
-X-Alimail-AntiSpam: AC=CONTINUE; BC=0.1241046|-1; CH=green; DM=|CONTINUE|false|;
- DS=CONTINUE|ham_alarm|0.0124426-0.00103736-0.98652;
- FP=6072952539111818999|0|0|0|0|-1|-1|-1; HT=maildocker-contentspam033037032112;
- MF=dimon.zhao@nebula-matrix.com; NM=1; PH=DS; RN=4; RT=4; SR=0;
- TI=SMTPD_---.kGTgb9X_1796367033; 
+	by mails.dpdk.org (Postfix) with ESMTP id E6BAE40696;
+	Fri,  4 Dec 2026 07:50:41 +0100 (CET)
+Received: from out28-193.mail.aliyun.com (out28-193.mail.aliyun.com
+ [115.124.28.193])
+ by mails.dpdk.org (Postfix) with ESMTPS id 414C640697
+ for <dev@dpdk.org>; Fri,  4 Dec 2026 07:50:38 +0100 (CET)
+X-Alimail-AntiSpam: AC=CONTINUE; BC=0.07436407|-1; CH=green;
+ DM=|CONTINUE|false|; DS=CONTINUE|ham_system_inform|0.018013-0.0142711-0.967716;
+ FP=14877074070650653376|0|0|0|0|-1|-1|-1;
+ HT=maildocker-contentspam033037071049; MF=dimon.zhao@nebula-matrix.com; NM=1;
+ PH=DS; RN=4; RT=4; SR=0; TI=SMTPD_---.kGTgbCO_1796367035; 
 Received: from
  dimonzhao-1.NEBULA-MATRIX.COM(mailfrom:dimon.zhao@nebula-matrix.com
- fp:SMTPD_---.kGTgb9X_1796367033 cluster:ay29) by smtp.aliyun-inc.com;
- Fri, 04 Dec 2026 14:50:33 +0800
+ fp:SMTPD_---.kGTgbCO_1796367035 cluster:ay29) by smtp.aliyun-inc.com;
+ Fri, 04 Dec 2026 14:50:35 +0800
 From: Dimon Zhao <dimon.zhao@nebula-matrix.com>
 To: dev@dpdk.org
 Cc: Dimon Zhao <dimon.zhao@nebula-matrix.com>,
  Leon Yu <leon.yu@nebula-matrix.com>, Sam Chen <sam.chen@nebula-matrix.com>
-Subject: [PATCH v2 01/11] net/nbl: prepare common interfaces for draco
-Date: Fri,  4 Dec 2026 14:50:09 +0800
-Message-ID: <20261204065020.872815-2-dimon.zhao@nebula-matrix.com>
+Subject: [PATCH v2 06/11] net/nbl: add draco device layer
+Date: Fri,  4 Dec 2026 14:50:14 +0800
+Message-ID: <20261204065020.872815-7-dimon.zhao@nebula-matrix.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261204065020.872815-1-dimon.zhao@nebula-matrix.com>
 References: <20261126073430.3168813-1-dimon.zhao@nebula-matrix.com>
@@ -50,72 +50,83 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Define the Draco PCI IDs and use them for product and PF/VF
-identification. Defer PCI matching for Draco until the Tx and
-Rx burst paths are available.
+Use common SNIC device lifecycle callbacks for leonis and draco.
+Connect draco channel setup and teardown, mailbox interrupts,
+MAC and multicast rules, statistics and link state initialization.
+
+Reject draco PFs operating without kernel coexistence.
 
 Signed-off-by: Dimon Zhao <dimon.zhao@nebula-matrix.com>
 ---
- drivers/net/nbl/nbl_core.c                |  6 +++++-
- drivers/net/nbl/nbl_core.h                | 10 ++++++++++
- drivers/net/nbl/nbl_include/nbl_include.h |  1 +
- 3 files changed, 16 insertions(+), 1 deletion(-)
+ drivers/net/nbl/nbl_dev/nbl_dev.c | 33 ++++++++++++++++++++++---------
+ 1 file changed, 24 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/net/nbl/nbl_core.c b/drivers/net/nbl/nbl_core.c
-index 6a823e9bfb..12db4990ff 100644
---- a/drivers/net/nbl/nbl_core.c
-+++ b/drivers/net/nbl/nbl_core.c
-@@ -28,6 +28,9 @@ static void nbl_init_func_caps(const struct rte_pci_device *pci_dev, struct nbl_
- 	if (pci_dev->id.device_id >= NBL_DEVICE_ID_M18110 &&
- 	    pci_dev->id.device_id <= NBL_DEVICE_ID_M18100_VF)
- 		caps->product_type = NBL_LEONIS_TYPE;
-+	else if (pci_dev->id.device_id >= NBL_DEVICE_ID_M18305 &&
-+		 pci_dev->id.device_id <= NBL_DEVICE_ID_M18305_VF)
-+		caps->product_type = NBL_DRACO_TYPE;
+diff --git a/drivers/net/nbl/nbl_dev/nbl_dev.c b/drivers/net/nbl/nbl_dev/nbl_dev.c
+index d28eea082f..965da0ad4e 100644
+--- a/drivers/net/nbl/nbl_dev/nbl_dev.c
++++ b/drivers/net/nbl/nbl_dev/nbl_dev.c
+@@ -837,12 +837,21 @@ static int nbl_dev_teardown_chan_queue(struct nbl_adapter *adapter)
+ 	return ret;
  }
  
- int nbl_core_init(struct nbl_adapter *adapter, struct rte_eth_dev *eth_dev)
-@@ -41,7 +44,8 @@ int nbl_core_init(struct nbl_adapter *adapter, struct rte_eth_dev *eth_dev)
- 	common->eth_dev = eth_dev;
- 	nbl_init_func_caps(pci_dev, &adapter->caps);
- 
--	common->is_vf = (pci_dev->id.device_id == NBL_DEVICE_ID_M18100_VF);
-+	common->is_vf = (pci_dev->id.device_id == NBL_DEVICE_ID_M18100_VF ||
-+			 pci_dev->id.device_id == NBL_DEVICE_ID_M18305_VF);
- 
- 	product_base_ops = nbl_core_get_product_ops(adapter->caps.product_type);
- 
-diff --git a/drivers/net/nbl/nbl_core.h b/drivers/net/nbl/nbl_core.h
-index 0c58b4cc05..3eceda2b92 100644
---- a/drivers/net/nbl/nbl_core.h
-+++ b/drivers/net/nbl/nbl_core.h
-@@ -32,6 +32,16 @@
- #define NBL_DEVICE_ID_M18120_LX_BASE_T_OCP	(0x3412)
- #define NBL_DEVICE_ID_M18100_VF			(0x3413)
- 
-+#define NBL_DEVICE_ID_M18305			(0x3502)
-+#define NBL_DEVICE_ID_M18305_LX			(0x3503)
-+#define NBL_DEVICE_ID_M18305_BASE_T		(0x3504)
-+#define NBL_DEVICE_ID_M18305_LX_BASE_T		(0x3505)
-+#define NBL_DEVICE_ID_M18305_OCP		(0x3506)
-+#define NBL_DEVICE_ID_M18305_LX_OCP		(0x3507)
-+#define NBL_DEVICE_ID_M18305_BASE_T_OCP		(0x3508)
-+#define NBL_DEVICE_ID_M18305_LX_BASE_T_OCP	(0x3509)
-+#define NBL_DEVICE_ID_M18305_VF			(0x350a)
+-static int nbl_dev_leonis_init(void *adapter)
++static int nbl_dev_snic_init(void *p)
+ {
+-	return nbl_dev_setup_chan_queue((struct nbl_adapter *)adapter);
++	struct nbl_adapter *adapter = (struct nbl_adapter *)p;
++	struct nbl_common_info *common = NBL_ADAPTER_TO_COMMON(adapter);
 +
- #define NBL_MAX_INSTANCE_CNT 516
++	if (adapter->caps.product_type == NBL_DRACO_TYPE &&
++	    NBL_IS_NOT_COEXISTENCE(common) && !common->is_vf) {
++		NBL_LOG(ERR, "draco PF only supports coexistence");
++		return -ENOTSUP;
++	}
++
++	return nbl_dev_setup_chan_queue(adapter);
+ }
  
- #define NBL_ADAPTER_TO_HW_MGT(adapter)		((adapter)->core.hw_mgt)
-diff --git a/drivers/net/nbl/nbl_include/nbl_include.h b/drivers/net/nbl/nbl_include/nbl_include.h
-index ba99b9f8e7..08566ca32e 100644
---- a/drivers/net/nbl/nbl_include/nbl_include.h
-+++ b/drivers/net/nbl/nbl_include/nbl_include.h
-@@ -70,6 +70,7 @@ enum {
+-static void nbl_dev_leonis_uninit(void *adapter)
++static void nbl_dev_snic_uninit(void *adapter)
+ {
+ 	nbl_dev_teardown_chan_queue((struct nbl_adapter *)adapter);
+ }
+@@ -959,7 +968,7 @@ static int nbl_dev_common_start(struct nbl_dev_mgt *dev_mgt)
+ 	return ret;
+ }
  
- enum nbl_product_type {
- 	NBL_LEONIS_TYPE,
-+	NBL_DRACO_TYPE,
- 	NBL_PRODUCT_MAX,
+-static int nbl_dev_leonis_start(void *p)
++static int nbl_dev_snic_start(void *p)
+ {
+ 	struct nbl_adapter *adapter = (struct nbl_adapter *)p;
+ 	struct nbl_dev_mgt *dev_mgt = NBL_ADAPTER_TO_DEV_MGT(adapter);
+@@ -977,7 +986,7 @@ static int nbl_dev_leonis_start(void *p)
+ 	return 0;
+ }
+ 
+-static void nbl_dev_leonis_stop(void *p)
++static void nbl_dev_snic_stop(void *p)
+ {
+ 	struct nbl_adapter *adapter = (struct nbl_adapter *)p;
+ 	struct nbl_dev_mgt *dev_mgt = NBL_ADAPTER_TO_DEV_MGT(adapter);
+@@ -1328,10 +1337,16 @@ int nbl_dev_start(void *p)
+ 
+ const struct nbl_product_dev_ops nbl_product_dev_ops[NBL_PRODUCT_MAX] = {
+ 	[NBL_LEONIS_TYPE] = {
+-		.dev_init	= nbl_dev_leonis_init,
+-		.dev_uninit	= nbl_dev_leonis_uninit,
+-		.dev_start	= nbl_dev_leonis_start,
+-		.dev_stop	= nbl_dev_leonis_stop,
++		.dev_init	= nbl_dev_snic_init,
++		.dev_uninit	= nbl_dev_snic_uninit,
++		.dev_start	= nbl_dev_snic_start,
++		.dev_stop	= nbl_dev_snic_stop,
++	},
++	[NBL_DRACO_TYPE] = {
++		.dev_init	= nbl_dev_snic_init,
++		.dev_uninit	= nbl_dev_snic_uninit,
++		.dev_start	= nbl_dev_snic_start,
++		.dev_stop	= nbl_dev_snic_stop,
+ 	},
  };
  
 -- 
