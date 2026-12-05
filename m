@@ -2,72 +2,71 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B6B6606A31F
-	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 20:55:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73D04606A31F
+	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 20:55:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=IHTnZ9Nw
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=AiINXU/R
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 149BF4111B;
+	by mails.dpdk.org (Postfix) with ESMTP id CCDFA42789;
 	Sat,  5 Dec 2026 21:52:53 +0100 (CET)
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com
- [209.85.216.52])
- by mails.dpdk.org (Postfix) with ESMTPS id EEF2441157
- for <dev@dpdk.org>; Sat,  5 Dec 2026 21:52:49 +0100 (CET)
-Received: by mail-pj1-f52.google.com with SMTP id
- 98e67ed59e1d1-3b567ae3d54so1165602a91.0
- for <dev@dpdk.org>; Sat, 05 Dec 2026 12:52:49 -0800 (PST)
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com
+ [209.85.215.172])
+ by mails.dpdk.org (Postfix) with ESMTPS id 3192F42708
+ for <dev@dpdk.org>; Sat,  5 Dec 2026 21:52:51 +0100 (CET)
+Received: by mail-pg1-f172.google.com with SMTP id
+ 41be03b00d2f7-cdab938dc83so821213a12.3
+ for <dev@dpdk.org>; Sat, 05 Dec 2026 12:52:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796503968;
- x=1797108768; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796503970;
+ x=1797108770; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=CqAPMSgYqr+0a0IqrflyYXAid6FyYUU1vEtsBi5ICsQ=;
- b=IHTnZ9NwzSqabl30YFSw7UAFGB98DIMvlRUfWajsW7mAi0tXYVY1KQphNkVKRiRxbk
- v5UnNAysVclQfGpAa3jE5oL8WEpTIOBUXxgbe/ZzU7+eaUgPrFyBWDV816ZBg2ey1pfV
- PD3B3GwQKaIEWIYXzrIJbx6Rz8bSn7MI1C6aBj7y9hgS4uvv61uSbUdweEN3tGcTK01M
- kq+8Q+O/q+Z1DfIZDh5hWHKNnvzjkFqh1WddWEBI4JBqSG+VxkkRGfcjZS7RdXwXgeJe
- rUHKa3dCj1CnvLf8/jCmS49HWOuL/Gfai/jT3zRUAvtMbI1Ly01s4U9T3x4SAh2CNAt+
- 5zIA==
+ bh=saoWy2gukwRgNYXxMBQTv64z7Yf6Vh/rK2qT+fvpGUE=;
+ b=AiINXU/RshN+LHqCtqlNVHr9N/qYaiCP6Gwex5AsC4ZxDKaA850c9+XHLxu1V8yPLk
+ ovy1Oin8YQhq4p5g7w20stwVSgDyfPk6tBwCBkQortd9EWpFwJwSiSDGaHqk+SEulMOy
+ pYfxDTnlt/FEN8eKhleqYyc0Krl9TjfVYxKariusV5Rh9adxUnSYHLMU0yPLc7cVjMvX
+ zBVh9/0SuGhQdodWXjrrd3vOr48+b65ej7pU1LddFOggo/sMc4/3QA8EJFehM170Ip+p
+ NeppwTLU3MPqdOYlt/MeXUpXOl363PbIZnQe6CTEEm2h9zPlujTJSrbDxI+NbJlDO7pu
+ DO1Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796503968; x=1797108768;
+ d=1e100.net; s=20260707; t=1796503970; x=1797108770;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=CqAPMSgYqr+0a0IqrflyYXAid6FyYUU1vEtsBi5ICsQ=;
- b=MPA6Rfea8t1axMbWdIluq9pUye21FHXl6Q35/CdVslUHvcpKGnkJzUgcHDNxNPDgKO
- z1/naNtbxBnpdaoIYTMux+jILHqNo0Bc5js85+sddppoL+IeR3vsfjYxPVfXGvlEhTiH
- KH6WT2abI6RsNvCyI/M6CJC/hZ+uiXe33lANq1wG1/2GcaKk5VpUB/sqQNQfTarKGFus
- 4m3V9HyXnr1khr/wogoAcL99eeaRkmBNyiKXDw8Sf5eI3HN+2p6uD36hybQZWa0ep81y
- zFZg578Z1fQd/Wv2SfFa82u/zs2hj4kkk0pULrAaK4R4No4hhlvTXuJNwHBNZ8JyJMoC
- CeIQ==
-X-Gm-Message-State: AB4q+uENv8VwOrWzqdM9KFIopeXKk5oPjhpNa8hj2O1DzJIOYCur1kpU
- S1dMbP9VxJIKPbuYQxKg1ZIoiG/Pp5TXqs55LJF6pMX56tFIbdhn2FyvxddMnZEA2s1CXCEatr3
- sb6PbqoM=
-X-Gm-Gg: AZFdTZcwYTVvebbOUL2jJ55N4KyD0DU0XjwM8T1FCSdkFAOP/28oekno417x8RS7mxo
- KaGuEUclUtKSJhJ9uIKMLKeZhNcFepKGQ0zIAbRJRQAFETGachMtLAPt1LGybiZOyfuv9JfmLqL
- 0X63CB4f0JYU18IPeycu6F+YlD06zBw24COuMTMvMZYo1NmFRMNaXDnCZoeBe32MvZutB5cIYtI
- C4lo2p5FSpC8FnGR8+rdUn5twX/vB2+ZHkwJLgqY1Lw1uD4mQ0D9RKNBsH7goC7jt92nxHFgvxi
- eRrndiKKxqe7/x82FTIYs0yKL+uvQmrPbcBvKLSagmSiDCq9meCT99cbZEpC2BJMdhrVVnaSCgv
- EdVA8F5JEnYTIW3muuxjmg7QObETOt+h8i78fOjYVyFzy6T1ixA0UaCcazl2k4Q4pkPj9YzQ7+q
- BhhRq8BiSyyuvB/9IELa60TIJ72jnmcfBShj1EzUB3AJBfhmr3VoVgr9HN11WD2upFRfWCPiOdS
- Act3tokvTeeQtVYp+KknmvrJNtvqjcIRQ8nan717u0pumg8zUsUNAF5fKfQssjMXy8Dr/Eh4ha8
- d43ckUvFfaUqs4ELgz5DFFCAJg+IPA9n3T6bCVBi+nTxY5f4/3ef0EOFrSBq48r/i0DfMqViz3P
- qjeOj4qG/dsf5uQ==
-X-Received: by 2002:a17:90b:5287:b0:3b5:32db:11c with SMTP id
- 98e67ed59e1d1-3b5e0692b4fmr5464796a91.12.1796503968407; 
- Sat, 05 Dec 2026 12:52:48 -0800 (PST)
+ bh=saoWy2gukwRgNYXxMBQTv64z7Yf6Vh/rK2qT+fvpGUE=;
+ b=uZcTYayuAPDwPn73qTM+UnCJtOH/t4vZDexxRoym5Dx7eMGXN981eiRFO7jGqgX1TV
+ ySeKXl3ge6rPr/7JiAWR9FrXNVmfdmUlfIotJT3Uukw70epGTveAKPCigvYCty+adXiX
+ mI+9+G2b04fx867KJ+wRbpuY/0uJPBCsqqUemB0px5P6KHydeBC+eJCSyQZyeKeee+NI
+ 45XiybZDyDuU55fjn8sIopQfzCFl6OxdfdlGvWPPpB9Jzw1tzRDbZgXFtWAYJVBLXVEY
+ 0KfFvvNn+aHyckJwyboISPG8GZf+h+lkqNw86aK4jYk7MGFhUMIk9Dj10zv75feQG0cN
+ 7U/w==
+X-Gm-Message-State: AB4q+uEAKm9V3R4sF3jr5r/jtbCb+o0rQ6lchAzRjzB6bmV04wJM4/xe
+ NNnkIIXQFhVbj4VPgeRB7odwBJoN3D/HdutRoOZddlgx/EeXPfdcjAIf/qUaq6um0ltbvEqmEB5
+ sSiYyC4k=
+X-Gm-Gg: AZFdTZemcH3AwRNvj2K7NcMJ0Ti0KYXmfwWv3HfHbxSeN9XHxwOFik9JEfZiLC27Qug
+ qPlOWTyLhNl/xO8lEb92drVu7atU+Z6+6SdYFvWFICMEOW3FBvDuxmP7VQzZeplDBetkgpmTT8y
+ RPahkvsfniuJrJza7Nept8zGAipJN5wbKRBl3tPdjWYk/GcmnIaoTey1kP9MtOYP3oE3coU2kAA
+ MMRJlqfvZk4YxMyfC0lJd82NLAIQF1F+lh6fbNP4lbSlSVjKkL1advnuqK0M0x/eaNt4/TVFbVH
+ 8/BUSEeBBl2CFQglv3iyqzTwf423HNBJMwmvKCHXo4F+x/afwzPy3RNDvwIAttW2j2enQsgA9Af
+ eUDUBM55ToQRU9Azf1EEu7lu/fihtjPCq1JSEWApty54NzCSHSrxsC3r9lNlYvrXngs+1uMtPSu
+ kc8M8K1uyz5CAZfBB1l9UN6bSM+0MQnMqpgdc1zv49t8HD5OTaSHNSAd4aaULfmV7JiECP8nZr/
+ gaDYT0cZycjbY5LV0fzTcl9Fz+wDZZBjtXJSDfHXNNteeo6fGNC6lhL/QPK64dyK1dS8DLHi3JP
+ wBzihJOg3XHEFCdZIiHfWzwTDjlHAIb7MF59XAY8O/e0RkNy/3S8s8e7+Eq8ccy729M8
+X-Received: by 2002:a17:90b:2ec8:b0:3ad:8a14:bc73 with SMTP id
+ 98e67ed59e1d1-3b5e0639e27mr5287394a91.50.1796503969631; 
+ Sat, 05 Dec 2026 12:52:49 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b6166c7c72sm2965998a91.3.2026.12.05.12.52.47
+ 98e67ed59e1d1-3b6166c7c72sm2965998a91.3.2026.12.05.12.52.48
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
  Sat, 05 Dec 2026 12:52:48 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH v5 21/68] net/af_packet: use kvargs numeric helpers
-Date: Sat,  5 Dec 2026 12:49:52 -0800
-Message-ID: <20261205205221.1131118-22-stephen@networkplumber.org>
+Subject: [PATCH v5 22/68] net/pcap: use kvargs numeric helpers
+Date: Sat,  5 Dec 2026 12:49:53 -0800
+Message-ID: <20261205205221.1131118-23-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261205205221.1131118-1-stephen@networkplumber.org>
 References: <20260914054912.755403-1-stephen@networkplumber.org>
@@ -91,188 +90,113 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The open coded parse_uint() is correct, but the same checks are now
-available from kvargs. Use them, and express the lower bound as part of
-the range rather than as a separate test after each call.
+The open coded conversion is correct, but the same checks are now
+available from kvargs.
 
-qdisc_bypass and ignore_outgoing are booleans, so parse them with
-rte_kvargs_handle_bool() into a bool. A bare "qdisc_bypass" with no
-value now enables it, which the manual pair loop here supports without
-any further change.
-
-Note that both parameters of rte_pmd_init_internals() stay an unsigned
-int: the address of each is passed to setsockopt(), which expects a
-four byte int.
+process_bool_flag() duplicated what rte_kvargs_handle_bool() does, so
+drop it and use the helper for phy_mac, infinite_rx and eof. The
+process_opt() form newly enables the bare "infinite_rx" spelling: the
+value == NULL branch of process_bool_flag() was dead, since
+rte_kvargs_process() rejects a missing value before the handler runs.
+The usual words such as "on" and "true" are now accepted as well,
+while an empty "infinite_rx=" is rejected rather than taken as true.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/af_packet/rte_eth_af_packet.c | 81 ++++++-----------------
- 1 file changed, 20 insertions(+), 61 deletions(-)
+ drivers/net/pcap/pcap_ethdev.c | 51 ++++++++--------------------------
+ 1 file changed, 12 insertions(+), 39 deletions(-)
 
-diff --git a/drivers/net/af_packet/rte_eth_af_packet.c b/drivers/net/af_packet/rte_eth_af_packet.c
-index fbaea57615..1c2da2d6da 100644
---- a/drivers/net/af_packet/rte_eth_af_packet.c
-+++ b/drivers/net/af_packet/rte_eth_af_packet.c
-@@ -15,7 +15,6 @@
- #include <rte_kvargs.h>
- #include <bus_vdev_driver.h>
+diff --git a/drivers/net/pcap/pcap_ethdev.c b/drivers/net/pcap/pcap_ethdev.c
+index 1e114e0008..4b23d74fa5 100644
+--- a/drivers/net/pcap/pcap_ethdev.c
++++ b/drivers/net/pcap/pcap_ethdev.c
+@@ -1584,46 +1584,19 @@ open_tx_iface(const char *key, const char *value, void *extra_args)
+ 	return open_iface(key, value, extra_args);
+ }
  
--#include <ctype.h>
- #include <errno.h>
- #include <limits.h>
- #include <linux/if_ether.h>
-@@ -70,7 +69,7 @@ struct __rte_cache_aligned pkt_rx_queue {
- 	uint8_t vlan_strip;
- 	uint8_t timestamp_offloading;
- 	uint8_t scatter_enabled;
--	uint8_t ignore_outgoing;
-+	bool ignore_outgoing;
- 
- 	volatile unsigned long rx_pkts;
- 	volatile unsigned long rx_bytes;
-@@ -204,7 +203,7 @@ eth_af_packet_rx(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts)
- 			break;
- 
- 		/* skip outgoing frames if ignore_outgoing is set */
--		if (pkt_q->ignore_outgoing != 0) {
-+		if (pkt_q->ignore_outgoing) {
- 			sll = (struct sockaddr_ll *)((uint8_t *)ppd +
- 					TPACKET_ALIGN(sizeof(*ppd)));
- 			if (sll->sll_pkttype == PACKET_OUTGOING)
-@@ -1209,36 +1208,17 @@ rte_pmd_init_internals(struct rte_vdev_device *dev,
- /* Parse an unsigned integer device argument. */
+-static int
+-process_bool_flag(const char *key, const char *value, void *extra_args)
+-{
+-	bool *flag = extra_args;
+-
+-	if (value == NULL || *value == '\0') {
+-		*flag = true; /* default with no additional argument */
+-	} else if (strcmp(value, "0") == 0) {
+-		*flag = false;
+-	} else if (strcmp(value, "1") == 0) {
+-		*flag = true;
+-	} else {
+-		PMD_LOG(ERR, "Invalid '%s' value '%s'", key, value);
+-		return -1;
+-	}
+-	return 0;
+-}
+-
  static int
- parse_uint(const char *key, const char *value,
--	   unsigned int *out, unsigned long limit)
-+	   unsigned int *out, unsigned long min, unsigned long max)
+ process_snapshot_len(const char *key, const char *value, void *extra_args)
  {
+-	uint32_t *snaplen = extra_args;
 -	unsigned long val;
 -	char *endptr;
+-
+-	if (value == NULL || *value == '\0') {
+-		PMD_LOG(ERR, "Argument '%s' requires a value", key);
+-		return -1;
+-	}
 +	uint64_t val;
  
--	if (value == NULL) {
--		PMD_LOG(ERR, "no value for argument \"%s\"", key);
--		return -1;
--	}
--
--	/* Skip leading whitespace so a leading sign can be detected. */
--	while (isspace((unsigned char)*value))
--		value++;
--
--	/* strtoul() silently accepts and negates a leading '-'. */
--	if (*value == '\0' || *value == '-') {
--		PMD_LOG(ERR, "invalid value \"%s\" for argument \"%s\"",
--			value, key);
--		return -1;
--	}
--
 -	errno = 0;
 -	val = strtoul(value, &endptr, 10);
--	if (errno != 0 || *endptr != '\0' || val > limit) {
-+	if (rte_kvargs_to_uint(value, min, max, &val) < 0) {
- 		PMD_LOG(ERR, "invalid value \"%s\" for argument \"%s\"",
--			value, key);
-+			value == NULL ? "" : value, key);
+-	if (errno != 0 || *endptr != '\0' ||
+-	    val < RTE_ETHER_HDR_LEN ||
+-	    val > ETH_PCAP_MAXIMUM_SNAPLEN) {
+-		PMD_LOG(ERR, "Invalid '%s' value '%s'", key, value);
++	if (rte_kvargs_to_uint(value, RTE_ETHER_HDR_LEN,
++			       ETH_PCAP_MAXIMUM_SNAPLEN, &val) < 0) {
++		PMD_LOG(ERR, "Invalid '%s' value '%s'", key,
++			value == NULL ? "" : value);
  		return -1;
  	}
  
--	*out = (unsigned int)val;
-+	*out = val;
+-	*snaplen = (uint32_t)val;
++	*(uint32_t *)extra_args = val;
  	return 0;
  }
  
-@@ -1257,9 +1237,9 @@ rte_eth_from_packet(struct rte_vdev_device *dev,
- 	unsigned int framesize = DFLT_FRAME_SIZE;
- 	unsigned int framecount = DFLT_FRAME_COUNT;
- 	unsigned int qpairs = 1;
--	unsigned int qdisc_bypass = 1;
-+	bool qdisc_bypass = true;
- 	const char *fanout_mode = NULL;
--	unsigned int ignore_outgoing = 0;
-+	bool ignore_outgoing = false;
+@@ -1932,8 +1905,8 @@ pmd_pcap_probe(struct rte_vdev_device *dev)
  
- 	/* do some parameter checking */
- 	if (*sockfd < 0)
-@@ -1273,52 +1253,31 @@ rte_eth_from_packet(struct rte_vdev_device *dev,
- 	for (k_idx = 0; k_idx < kvlist->count; k_idx++) {
- 		pair = &kvlist->pairs[k_idx];
- 		if (strstr(pair->key, ETH_AF_PACKET_NUM_Q_ARG) != NULL) {
--			if (parse_uint(pair->key, pair->value,
--				       &qpairs, RTE_MAX_QUEUES_PER_PORT) < 0)
--				return -1;
--			if (qpairs < 1) {
--				PMD_LOG(ERR,
--					"%s: invalid qpairs value",
--					name);
-+			if (parse_uint(pair->key, pair->value, &qpairs,
-+				       1, RTE_MAX_QUEUES_PER_PORT) < 0)
- 				return -1;
--			}
- 			continue;
- 		}
- 		if (strstr(pair->key, ETH_AF_PACKET_BLOCKSIZE_ARG) != NULL) {
--			if (parse_uint(pair->key, pair->value, &blocksize, UINT_MAX) < 0)
--				return -1;
--			if (!blocksize) {
--				PMD_LOG(ERR,
--					"%s: invalid blocksize value",
--					name);
-+			if (parse_uint(pair->key, pair->value, &blocksize,
-+				       1, UINT_MAX) < 0)
- 				return -1;
--			}
- 			continue;
- 		}
- 		if (strstr(pair->key, ETH_AF_PACKET_FRAMESIZE_ARG) != NULL) {
--			if (parse_uint(pair->key, pair->value, &framesize, UINT_MAX) < 0)
--				return -1;
--			if (!framesize) {
--				PMD_LOG(ERR,
--					"%s: invalid framesize value",
--					name);
-+			if (parse_uint(pair->key, pair->value, &framesize,
-+				       1, UINT_MAX) < 0)
- 				return -1;
--			}
- 			continue;
- 		}
- 		if (strstr(pair->key, ETH_AF_PACKET_FRAMECOUNT_ARG) != NULL) {
--			if (parse_uint(pair->key, pair->value, &framecount, UINT_MAX) < 0)
-+			if (parse_uint(pair->key, pair->value, &framecount,
-+				       1, UINT_MAX) < 0)
- 				return -1;
--			if (!framecount) {
--				PMD_LOG(ERR,
--					"%s: invalid framecount value",
--					name);
--				return -1;
--			}
- 			continue;
- 		}
- 		if (strstr(pair->key, ETH_AF_PACKET_QDISC_BYPASS_ARG) != NULL) {
--			if (parse_uint(pair->key, pair->value, &qdisc_bypass, 1) < 0)
-+			if (rte_kvargs_handle_bool(pair->key, pair->value, &qdisc_bypass) < 0)
- 				return -1;
- 			continue;
- 		}
-@@ -1327,7 +1286,7 @@ rte_eth_from_packet(struct rte_vdev_device *dev,
- 			continue;
- 		}
- 		if (strstr(pair->key, ETH_AF_PACKET_IGNORE_OUTGOING_ARG) != NULL) {
--			if (parse_uint(pair->key, pair->value, &ignore_outgoing, 1) < 0)
-+			if (rte_kvargs_handle_bool(pair->key, pair->value, &ignore_outgoing) < 0)
- 				return -1;
- 			continue;
- 		}
-@@ -1357,7 +1316,7 @@ rte_eth_from_packet(struct rte_vdev_device *dev,
- 		PMD_LOG(DEBUG, "%s:\tfanout mode %s", name, fanout_mode);
- 	else
- 		PMD_LOG(DEBUG, "%s:\tfanout mode %s", name, "default PACKET_FANOUT_HASH");
--	PMD_LOG(DEBUG, "%s:\tignore outgoing %u", name, ignore_outgoing);
-+	PMD_LOG(DEBUG, "%s:\tignore outgoing %d", name, ignore_outgoing);
+ 		dumpers.queue[0] = pcaps.queue[0];
  
- 	if (rte_pmd_init_internals(dev, *sockfd, qpairs,
- 				   blocksize, blockcount,
+-		ret = rte_kvargs_process(kvlist, ETH_PCAP_PHY_MAC_ARG,
+-					 &process_bool_flag, &pcaps.phy_mac);
++		ret = rte_kvargs_process_opt(kvlist, ETH_PCAP_PHY_MAC_ARG,
++					 rte_kvargs_handle_bool, &pcaps.phy_mac);
+ 		if (ret < 0)
+ 			goto free_kvlist;
+ 
+@@ -1971,9 +1944,9 @@ pmd_pcap_probe(struct rte_vdev_device *dev)
+ 				ETH_PCAP_INFINITE_RX_ARG);
+ 
+ 		if (infinite_rx_arg_cnt == 1) {
+-			ret = rte_kvargs_process(kvlist,
++			ret = rte_kvargs_process_opt(kvlist,
+ 					ETH_PCAP_INFINITE_RX_ARG,
+-					 &process_bool_flag,
++					 rte_kvargs_handle_bool,
+ 					 &devargs_all.infinite_rx);
+ 			if (ret < 0)
+ 				goto free_kvlist;
+@@ -1991,8 +1964,8 @@ pmd_pcap_probe(struct rte_vdev_device *dev)
+ 		 * Check whether to signal EOF via link status change.
+ 		 */
+ 		if (rte_kvargs_count(kvlist, ETH_PCAP_EOF_ARG) == 1) {
+-			ret = rte_kvargs_process(kvlist, ETH_PCAP_EOF_ARG,
+-						 &process_bool_flag,
++			ret = rte_kvargs_process_opt(kvlist, ETH_PCAP_EOF_ARG,
++						 rte_kvargs_handle_bool,
+ 						 &devargs_all.eof);
+ 			if (ret < 0)
+ 				goto free_kvlist;
 -- 
 2.53.0
 
