@@ -2,72 +2,75 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19AFF606A31F
-	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 21:01:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1491606A31F
+	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 21:01:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=R78uoGcZ
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=WILscq/I
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id AEC3642E84;
-	Sat,  5 Dec 2026 21:53:44 +0100 (CET)
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com
- [209.85.210.171])
- by mails.dpdk.org (Postfix) with ESMTPS id CFD1340E78
- for <dev@dpdk.org>; Sat,  5 Dec 2026 21:53:42 +0100 (CET)
-Received: by mail-pf1-f171.google.com with SMTP id
- d2e1a72fcca58-8ca6a12efd9so1167184b3a.1
- for <dev@dpdk.org>; Sat, 05 Dec 2026 12:53:42 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id D352342E8B;
+	Sat,  5 Dec 2026 21:53:45 +0100 (CET)
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com
+ [209.85.216.47])
+ by mails.dpdk.org (Postfix) with ESMTPS id CB54942E5D
+ for <dev@dpdk.org>; Sat,  5 Dec 2026 21:53:43 +0100 (CET)
+Received: by mail-pj1-f47.google.com with SMTP id
+ 98e67ed59e1d1-3b405d8f1cfso1165007a91.3
+ for <dev@dpdk.org>; Sat, 05 Dec 2026 12:53:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796504021;
- x=1797108821; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796504022;
+ x=1797108822; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=dY/H/BLkjalvyjW/vdhvoewLvrvCeqjr7dGbyN5ZMyE=;
- b=R78uoGcZ3DghvnSe+3uV39SCmaPtuZCNZxhf+QsllkRDtLwTP6FbthFYg7jnpLLfEK
- DPYQrHk9WrV9yTuBE5PdjFVKCpxTVu5SdYbwZ9PV1YzYxHA+Q/oTB70921h8dDsjSS6x
- iOpCz1pH1KX1k9vNhLTjtITzVdW5v1PXktF3FKO+b4ubLa3kt97unEwbPjvchOtqKsAQ
- rf933QAE4sGFV349/BDenJDrq9PaSDN6rWOeCM+DODi9871WCr5m1lZiuKu4v2wD8zRL
- QnYSXWOn3b7+pMuJDrVviZNl7CKd435NlTYzf5/U8Jg/AT/FFCQO7tBfGbW75llV+w6E
- VTuQ==
+ bh=muwbnt9yHJ8n5DKp3Zy9IbtMYQj5misNiZv+wDRArA0=;
+ b=WILscq/I4IEJauEwdDsHID+JXV3kFmAO60WyVIREehA8m7RUO9yfBIkvViwXgyDJqu
+ rzkYyTI6f3fA6or6vP0mhe8pnVyf1YMgiEfSbFHfyQgSdkIm2z8751zr+BlII30tUHLg
+ 4paMkHt8G6xJ8lXTABK8cFA449gJAss77X1x45b3aVEsxcSXZTgWhQb69uqNMvpCEkn3
+ VwzlGeprW8gK9R2ggT6dmLBUStSFqIeBK7Dl/tu3f8RmSOmQYd3jZ7u5WMJyIEAfPhyW
+ dsM0k5oGy4Zk/VWXYlACvu6/LGTQlTZvZjWME/viTctXCbSgo/LzPwt1My5KGYTd2qrK
+ G66Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796504021; x=1797108821;
+ d=1e100.net; s=20260707; t=1796504022; x=1797108822;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=dY/H/BLkjalvyjW/vdhvoewLvrvCeqjr7dGbyN5ZMyE=;
- b=uTciQTPbQ2dunieYJRyKQ3kfbRBGK1L5a6lYC5wKgt9LHoqI6uspxB6hIvfRM0njPw
- NnCqnGoU5bemft2hzCvXQkf2mbfNgUjHP9/rXZRNG1nEv9TJTyq5DVdpkd9ygAhheMFO
- 54wEHQ1iHcPJJSn1rzufZdyvvLLa/In3z40TBQURy65gziLH2LTk8UnF+MWFG5pEhOEX
- hO/fr1ddJiPt/YrTU3SPkSJ4vJn0npjVcsTMnfQSgenC7KvDNTxgPxCzzhaMwOYk2gn1
- nQtBHSsyzTexe9xSSRH+IQ+7mfhjrV3ZZim8WHGGR2EKdDphjLFlOaU9Eil6YY/TlDeA
- ZfqA==
-X-Gm-Message-State: AB4q+uFeBTDL86AxXqsgR7jwPkr50PS/Xfpseh/oFdn7lZVldmRoLBQe
- u2cBuYF5is1Stq+DlvGMHLmT/f8BFsNd4UFPFkuFvk9Hsc2/ZMKqW7eYQlRzdtS4RMGpSVagw4G
- JmCINwZI=
-X-Gm-Gg: AZFdTZdCO+mATM7dairnkyXE1O3jZyycsdrtpw8vrJ78C3NDnc6YaCbgxNuSv/HgBnw
- NyQjd2f3kwiNsgs8v2FqsTK8Ejw4czD/OYbY8ic9dGx6DjCus/qfwZcLkw3uVdUKT+FimkP54f/
- 74dO0qG4aMazUORLwGewRyUnD3OjVImQKYBl6qcMl6cojSLK+lvr2wcik9OVOgSGgkxekwtGUqq
- nz7Jh/6nP35ISMV4E3E5a4ZJ0WY9P8UVRHa/n1POuNA+Aiw9eDyf526eOjFfEjSPvSQx/kiSQXz
- xpVX2kx+Y1B6gqosKDElU898+gyPdWHVMMm931KLp9nTSPnb+0tY/vsH4Rv/UoUhapEibjt4sJq
- RDlsbsihL0FdaBrHCiP7zmWUfwLbPSFjHhTr9+2941ZWGn8BAr1p17HH5IS3XFYu9kPehcNppyi
- eXUwodJlMYKUZy115rh607rPWIk6conRKBNYN4Xnw57JEiWBuZMkhneEQjsbxeTSGzooWvS5YB7
- gMSi4Yh3fdAwxBLyEHq2MynM73a8eAvIARvgjsUOYFNrAw/IWKjpC2Pv/nqs/DGcYvn5kI8MFju
- nAlnnDMqxGwvSDiIESmLDMOrfSR7j1wsl1VxqDj14pSod1TEx3p9nbdB/ELOoVufJawaBX7F4Hj
- 4XZPE2SShek5NZg==
-X-Received: by 2002:a17:90b:4f8f:b0:3ac:aa8d:19eb with SMTP id
- 98e67ed59e1d1-3b5e0539962mr4934836a91.3.1796504021277; 
- Sat, 05 Dec 2026 12:53:41 -0800 (PST)
+ bh=muwbnt9yHJ8n5DKp3Zy9IbtMYQj5misNiZv+wDRArA0=;
+ b=znM8FbCe6IBPFt0BJ4jefAsx55k0Pa6CqoGQPEX1vtL6kFuXkT2rb4jtYQ0pdOSTsZ
+ guNfzvsjBEBsbmY0mxhfasERwBhDbmjzcLF5M5YFKD12z5s3hJa6F4H77gFQ/xoJZ24Z
+ l03S/3YoboyN8X784Np7AzLKmvqInwrBUnyHaH6q9yznAWWOqlbPHbyxDzuvHi8uC6Tx
+ BLfcnO4G5rakAH4trcv3ZChLXulKQVQTtLm8bHDy1M+oTwS30y8vTaC+r0+rgOfbak4b
+ 7ewENOFgHmm0oRYbLzt8gTXuEdczlqu9kPUk2djtZ3V29fUmzgTbv2vNph9fTV8P8Rwn
+ G8ng==
+X-Gm-Message-State: AB4q+uH04yDRJCnPM4347ZSiVk4HQAL+sSBOR8CtaGoPPuRp4WvnDNDs
+ 3q+DDEcbe5hidLUuaOwP7zspOIZeI+Tasi5nMrcJCxjoGN8ie2lkSHuEbuJRQfUjpovMp2btoTl
+ DE+kLHzs=
+X-Gm-Gg: AZFdTZdial+sykqCw3TMPglzzbEtIbffg2Bxn5FehAwlLUkdAh1NsWKMoto/XcJSCEM
+ OEWfbf1VqjCN9XkClw5t8zaaK4PYJ1f7DvCx3Bdkz9b291PR6uMgd23kQkyW0P/nQORq5u+LSRx
+ Atu4kic6VOVaKPbfIJUV3KEnI+672v/TowatB/y4TSJZigdkdoYHi4gw6Ht4qHS4ofYyzcYQCy0
+ +9loVbaPJ7bakWGz+1zIA5a1yo1pgbmO1VwOUuKMLflXuH1z2o3buV7PkhUGDybQ3ZaPAQRYhSa
+ qksNiGVM495E6NFoVlct2EMlpkbgeFQPPX0qBnqy5oQdwv9sybth7CPFnEHbMaYnsGYTkCJyv0X
+ HXdnUj7K1KGXGyxAgmr6v4rsEboEnh5mAJeleBjpcVKo28lojjhLai3SINuDdDm3mDIT9ZKKtNK
+ n01eG/2wmggiR4YkZ4e49+nLRTfsEy1WfPtzlyPiGlK+6MfJriqmO3kVxTmhTJI37p4bwLU0RRY
+ tN3v8b4etJ3dnjPH4Dih/snubWR6QH90+dHylPp/OKi3umVNmMUkVInzdNiPZp+T3FczmAHNPZ8
+ Oim0nsI1+kxIunVZu+6ZWLduaV5wJUFMb/cI3fJ1N/MFFg3g+CaiBpAsKIUYs5P3jonM
+X-Received: by 2002:a17:90a:da83:b0:3b0:9bfa:72b1 with SMTP id
+ 98e67ed59e1d1-3b5e06db497mr5587653a91.49.1796504022130; 
+ Sat, 05 Dec 2026 12:53:42 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b6166c7c72sm2965998a91.3.2026.12.05.12.53.40
+ 98e67ed59e1d1-3b6166c7c72sm2965998a91.3.2026.12.05.12.53.41
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 05 Dec 2026 12:53:40 -0800 (PST)
+ Sat, 05 Dec 2026 12:53:41 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
-Cc: Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH v5 67/68] event/sw: use kvargs range handlers
-Date: Sat,  5 Dec 2026 12:50:38 -0800
-Message-ID: <20261205205221.1131118-68-stephen@networkplumber.org>
+Cc: Stephen Hemminger <stephen@networkplumber.org>,
+ Nithin Dabilpuram <ndabilpuram@marvell.com>,
+ Kiran Kumar K <kirankumark@marvell.com>,
+ Sunil Kumar Kori <skori@marvell.com>, Satha Rao <skoteshwar@marvell.com>,
+ Harman Kalra <hkalra@marvell.com>
+Subject: [PATCH v5 68/68] net/cnxk: use kvargs range handlers
+Date: Sat,  5 Dec 2026 12:50:39 -0800
+Message-ID: <20261205205221.1131118-69-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261205205221.1131118-1-stephen@networkplumber.org>
 References: <20260914054912.755403-1-stephen@networkplumber.org>
@@ -91,168 +94,213 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The handlers for sched_quanta, credit_quanta, min_burst and deq_burst
-each applied a range and stored the result, and returned -1 without
-logging, so a value out of range was rejected with nothing to say what
-the range was.
+Five of the six handlers here applied a range and stored the result,
+and returned -EINVAL without logging, so a value out of range was
+rejected with nothing to say what the range was.
 
-Use rte_kvargs_handle_urange(), which reports it. The per key
-SW_LOG_ERR is kept since it names the device, which kvargs cannot.
+Use rte_kvargs_handle_urange() for those five. parse_reta_size() keeps
+its handler since it rounds the value up to a supported table size
+rather than rejecting it.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/event/sw/sw_evdev.c | 89 +++++++++----------------------------
- 1 file changed, 21 insertions(+), 68 deletions(-)
+ drivers/net/cnxk/cnxk_ethdev_devargs.c | 112 +++++--------------------
+ 1 file changed, 21 insertions(+), 91 deletions(-)
 
-diff --git a/drivers/event/sw/sw_evdev.c b/drivers/event/sw/sw_evdev.c
-index 5e905964ba..0e83a36f90 100644
---- a/drivers/event/sw/sw_evdev.c
-+++ b/drivers/event/sw/sw_evdev.c
-@@ -883,58 +883,6 @@ sw_close(struct rte_eventdev *dev)
+diff --git a/drivers/net/cnxk/cnxk_ethdev_devargs.c b/drivers/net/cnxk/cnxk_ethdev_devargs.c
+index 887349fe24..18472d54b8 100644
+--- a/drivers/net/cnxk/cnxk_ethdev_devargs.c
++++ b/drivers/net/cnxk/cnxk_ethdev_devargs.c
+@@ -21,67 +21,6 @@ struct flow_pre_l2_size_info {
+ 	uint8_t pre_l2_size_shift_dir;
+ };
+ 
+-static int
+-parse_outb_nb_crypto_qs(const char *key, const char *value, void *extra_args)
+-{
+-	uint64_t val;
+-
+-	RTE_SET_USED(key);
+-
+-	if (rte_kvargs_to_uint(value, 1, 64, &val) < 0)
+-		return -EINVAL;
+-
+-	*(uint16_t *)extra_args = val;
+-
+-	return 0;
+-}
+-
+-static int
+-parse_rxc_step(const char *key, const char *value, void *extra_args)
+-{
+-	uint64_t val;
+-
+-	RTE_SET_USED(key);
+-
+-	if (rte_kvargs_to_uint(value, 0, ROC_NIX_INL_REAS_STEP_MAX, &val) < 0)
+-		return -EINVAL;
+-
+-	*(uint32_t *)extra_args = val;
+-
+-	return 0;
+-}
+-
+-static int
+-parse_flow_max_priority(const char *key, const char *value, void *extra_args)
+-{
+-	uint64_t val;
+-
+-	RTE_SET_USED(key);
+-
+-	if (rte_kvargs_to_uint(value, 1, ROC_NPC_MAX_MCAM_PRIORITY, &val) < 0)
+-		return -EINVAL;
+-
+-	*(uint16_t *)extra_args = val;
+-
+-	return 0;
+-}
+-
+-static int
+-parse_flow_prealloc_size(const char *key, const char *value, void *extra_args)
+-{
+-	uint64_t val;
+-
+-	RTE_SET_USED(key);
+-
+-	/* Limit the prealloc size to 32 */
+-	if (rte_kvargs_to_uint(value, 1, 32, &val) < 0)
+-		return -EINVAL;
+-
+-	*(uint16_t *)extra_args = val;
+-
+-	return 0;
+-}
+-
+ static int
+ parse_reta_size(const char *key, const char *value, void *extra_args)
+ {
+@@ -158,21 +97,6 @@ parse_switch_header_type(const char *key, const char *value, void *extra_args)
  	return 0;
  }
  
 -static int
--set_sched_quanta(const char *key __rte_unused, const char *value, void *opaque)
+-parse_skip_size_info(const char *key, const char *value, void *extra_args)
 -{
--	int *quanta = opaque;
 -	uint64_t val;
 -
--	if (rte_kvargs_to_uint(value, 0, 4095, &val) < 0)
--		return -1;
+-	RTE_SET_USED(key);
 -
--	*quanta = val;
+-	if (rte_kvargs_to_uint(value, 0, 255, &val) < 0)
+-		return -EINVAL;
+-
+-	*(uint16_t *)extra_args = val;
+-
 -	return 0;
 -}
 -
--static int
--set_credit_quanta(const char *key __rte_unused, const char *value, void *opaque)
--{
--	int *credit = opaque;
--	uint64_t val;
--
--	if (rte_kvargs_to_uint(value, 0, 127, &val) < 0)
--		return -1;
--
--	*credit = val;
--	return 0;
--}
--
--static int
--set_deq_burst_sz(const char *key __rte_unused, const char *value, void *opaque)
--{
--	int *deq_burst_sz = opaque;
--	uint64_t val;
--
--	if (rte_kvargs_to_uint(value, 0, SCHED_DEQUEUE_MAX_BURST_SIZE, &val) < 0)
--		return -1;
--
--	*deq_burst_sz = val;
--	return 0;
--}
--
--static int
--set_min_burst_sz(const char *key __rte_unused, const char *value, void *opaque)
--{
--	int *min_burst_sz = opaque;
--	uint64_t val;
--
--	if (rte_kvargs_to_uint(value, 0, SCHED_DEQUEUE_MAX_BURST_SIZE, &val) < 0)
--		return -1;
--
--	*min_burst_sz = val;
--	return 0;
--}
--
- static int32_t sw_sched_service_func(void *args)
+ static int
+ parse_sdp_channel_mask(const char *key, const char *value, void *extra_args)
  {
- 	struct rte_eventdev *dev = args;
-@@ -990,10 +938,15 @@ sw_probe(struct rte_vdev_device *vdev)
- 	struct rte_eventdev *dev;
- 	struct sw_evdev *sw;
- 	int socket_id = rte_socket_id();
--	int sched_quanta  = SW_DEFAULT_SCHED_QUANTA;
--	int credit_quanta = SW_DEFAULT_CREDIT_QUANTA;
--	int min_burst_size = 1;
--	int deq_burst_size = SCHED_DEQUEUE_DEFAULT_BURST_SIZE;
-+	struct rte_kvargs_urange sched_quanta = {
-+		.min = 0, .max = 4095, .val = SW_DEFAULT_SCHED_QUANTA };
-+	struct rte_kvargs_urange credit_quanta = {
-+		.min = 0, .max = 127, .val = SW_DEFAULT_CREDIT_QUANTA };
-+	struct rte_kvargs_urange min_burst_size = {
-+		.min = 0, .max = SCHED_DEQUEUE_MAX_BURST_SIZE, .val = 1 };
-+	struct rte_kvargs_urange deq_burst_size = {
-+		.min = 0, .max = SCHED_DEQUEUE_MAX_BURST_SIZE,
-+		.val = SCHED_DEQUEUE_DEFAULT_BURST_SIZE };
- 	bool refill_once = false;
+@@ -234,11 +158,15 @@ cnxk_ethdev_parse_devargs(struct rte_devargs *devargs, struct cnxk_eth_dev *dev)
+ 	uint16_t sqb_slack = ROC_NIX_SQB_SLACK;
+ 	uint32_t ipsec_out_max_sa = BIT(12);
+ 	bool custom_meta_aura_dis = false;
+-	uint16_t flow_prealloc_size = 1;
++	struct rte_kvargs_urange flow_prealloc_size = {
++		.min = 1, .max = 32, .val = 1 };
+ 	uint16_t switch_header_type = 0;
+-	uint16_t skip_size_info = 0;
+-	uint16_t flow_max_priority = 3;
+-	uint16_t outb_nb_crypto_qs = 1;
++	struct rte_kvargs_urange skip_size_info = {
++		.min = 0, .max = 255, .val = 0 };
++	struct rte_kvargs_urange flow_max_priority = {
++		.min = 1, .max = ROC_NPC_MAX_MCAM_PRIORITY, .val = 3 };
++	struct rte_kvargs_urange outb_nb_crypto_qs = {
++		.min = 1, .max = 64, .val = 1 };
+ 	uint32_t ipsec_in_min_spi = 0;
+ 	uint16_t outb_nb_desc = 8200;
+ 	struct sdp_channel sdp_chan;
+@@ -254,7 +182,8 @@ cnxk_ethdev_parse_devargs(struct rte_devargs *devargs, struct cnxk_eth_dev *dev)
+ 	bool lock_rx_ctx = false;
+ 	bool rx_inj_ena = false;
+ 	bool no_inl_dev = false;
+-	uint32_t rxc_step = 0;
++	struct rte_kvargs_urange rxc_step = {
++		.min = 0, .max = ROC_NIX_INL_REAS_STEP_MAX, .val = 0 };
+ 	int ret;
  
- 	name = rte_vdev_device_name(vdev);
-@@ -1017,7 +970,7 @@ sw_probe(struct rte_vdev_device *vdev)
- 			}
+ 	memset(&sdp_chan, 0, sizeof(sdp_chan));
+@@ -277,9 +206,9 @@ cnxk_ethdev_parse_devargs(struct rte_devargs *devargs, struct cnxk_eth_dev *dev)
+ 	ret |= rte_kvargs_process(kvlist, CNXK_MAX_SQB_COUNT, rte_kvargs_handle_u16,
+ 				  &sqb_count);
+ 	ret |= rte_kvargs_process(kvlist, CNXK_FLOW_PREALLOC_SIZE,
+-				  &parse_flow_prealloc_size, &flow_prealloc_size);
++				  rte_kvargs_handle_urange, &flow_prealloc_size);
+ 	ret |= rte_kvargs_process(kvlist, CNXK_FLOW_MAX_PRIORITY,
+-				  &parse_flow_max_priority, &flow_max_priority);
++				  rte_kvargs_handle_urange, &flow_max_priority);
+ 	ret |= rte_kvargs_process(kvlist, CNXK_SWITCH_HEADER_TYPE,
+ 				  &parse_switch_header_type, &switch_header_type);
+ 	ret |= rte_kvargs_process_opt(kvlist, CNXK_RSS_TAG_AS_XOR, rte_kvargs_handle_bool,
+@@ -295,7 +224,7 @@ cnxk_ethdev_parse_devargs(struct rte_devargs *devargs, struct cnxk_eth_dev *dev)
+ 	ret |= rte_kvargs_process(kvlist, CNXK_OUTB_NB_DESC, rte_kvargs_handle_u16,
+ 				  &outb_nb_desc);
+ 	ret |= rte_kvargs_process(kvlist, CNXK_OUTB_NB_CRYPTO_QS,
+-				  &parse_outb_nb_crypto_qs, &outb_nb_crypto_qs);
++				  rte_kvargs_handle_urange, &outb_nb_crypto_qs);
+ 	ret |= rte_kvargs_process_opt(kvlist, CNXK_NO_INL_DEV, rte_kvargs_handle_bool,
+ 				  &no_inl_dev);
+ 	ret |= rte_kvargs_process(kvlist, CNXK_SDP_CHANNEL_MASK,
+@@ -320,8 +249,9 @@ cnxk_ethdev_parse_devargs(struct rte_devargs *devargs, struct cnxk_eth_dev *dev)
+ 				  &force_tail_drop);
+ 	ret |= rte_kvargs_process_opt(kvlist, CNXK_DIS_XQE_DROP, rte_kvargs_handle_bool,
+ 				  &dis_xqe_drop);
+-	ret |= rte_kvargs_process(kvlist, CNXK_RXC_STEP, &parse_rxc_step, &rxc_step);
+-	ret |= rte_kvargs_process(kvlist, CNXK_SKIP_SIZE_INFO, &parse_skip_size_info,
++	ret |= rte_kvargs_process(kvlist, CNXK_RXC_STEP, rte_kvargs_handle_urange,
++				  &rxc_step);
++	ret |= rte_kvargs_process(kvlist, CNXK_SKIP_SIZE_INFO, rte_kvargs_handle_urange,
+ 				  &skip_size_info);
+ 	rte_kvargs_free(kvlist);
  
- 			ret = rte_kvargs_process(kvlist, SCHED_QUANTA_ARG,
--					set_sched_quanta, &sched_quanta);
-+					rte_kvargs_handle_urange, &sched_quanta);
- 			if (ret != 0) {
- 				SW_LOG_ERR(
- 					"%s: Error parsing sched quanta parameter",
-@@ -1027,7 +980,7 @@ sw_probe(struct rte_vdev_device *vdev)
- 			}
+@@ -337,7 +267,7 @@ cnxk_ethdev_parse_devargs(struct rte_devargs *devargs, struct cnxk_eth_dev *dev)
+ 	dev->inb.custom_meta_aura_dis = custom_meta_aura_dis;
+ 	dev->outb.max_sa = ipsec_out_max_sa;
+ 	dev->outb.nb_desc = outb_nb_desc;
+-	dev->outb.nb_crypto_qs = outb_nb_crypto_qs;
++	dev->outb.nb_crypto_qs = outb_nb_crypto_qs.val;
+ 	dev->nix.ipsec_out_max_sa = ipsec_out_max_sa;
+ 	dev->nix.rss_tag_as_xor = rss_tag_as_xor;
+ 	dev->nix.max_sqb_count = sqb_count;
+@@ -350,15 +280,15 @@ cnxk_ethdev_parse_devargs(struct rte_devargs *devargs, struct cnxk_eth_dev *dev)
+ 	if (roc_feature_nix_has_own_meta_aura())
+ 		dev->nix.meta_buf_sz = meta_buf_sz;
  
- 			ret = rte_kvargs_process(kvlist, CREDIT_QUANTA_ARG,
--					set_credit_quanta, &credit_quanta);
-+					rte_kvargs_handle_urange, &credit_quanta);
- 			if (ret != 0) {
- 				SW_LOG_ERR(
- 					"%s: Error parsing credit quanta parameter",
-@@ -1037,7 +990,7 @@ sw_probe(struct rte_vdev_device *vdev)
- 			}
+-	dev->npc.flow_prealloc_size = flow_prealloc_size;
++	dev->npc.flow_prealloc_size = flow_prealloc_size.val;
  
- 			ret = rte_kvargs_process(kvlist, MIN_BURST_SIZE_ARG,
--					set_min_burst_sz, &min_burst_size);
-+					rte_kvargs_handle_urange, &min_burst_size);
- 			if (ret != 0) {
- 				SW_LOG_ERR(
- 					"%s: Error parsing minimum burst size parameter",
-@@ -1047,7 +1000,7 @@ sw_probe(struct rte_vdev_device *vdev)
- 			}
+ 	if (roc_model_is_cn20k())
+ 		dev->npc.flow_max_priority = ROC_NPC_MAX_MCAM_PRIORITY;
+ 	else
+-		dev->npc.flow_max_priority = flow_max_priority;
++		dev->npc.flow_max_priority = flow_max_priority.val;
  
- 			ret = rte_kvargs_process(kvlist, DEQ_BURST_SIZE_ARG,
--					set_deq_burst_sz, &deq_burst_size);
-+					rte_kvargs_handle_urange, &deq_burst_size);
- 			if (ret != 0) {
- 				SW_LOG_ERR(
- 					"%s: Error parsing dequeue burst size parameter",
-@@ -1072,10 +1025,10 @@ sw_probe(struct rte_vdev_device *vdev)
- 
- 	SW_LOG_INFO(
- 			"Creating eventdev sw device %s, numa_node=%d, "
--			"sched_quanta=%d, credit_quanta=%d "
--			"min_burst=%d, deq_burst=%d, refill_once=%d",
--			name, socket_id, sched_quanta, credit_quanta,
--			min_burst_size, deq_burst_size, refill_once);
-+			"sched_quanta=%"PRIu64", credit_quanta=%"PRIu64" "
-+			"min_burst=%"PRIu64", deq_burst=%"PRIu64", refill_once=%d",
-+			name, socket_id, sched_quanta.val, credit_quanta.val,
-+			min_burst_size.val, deq_burst_size.val, refill_once);
- 
- 	dev = rte_event_pmd_vdev_init(name,
- 			sizeof(struct sw_evdev), socket_id, vdev);
-@@ -1096,10 +1049,10 @@ sw_probe(struct rte_vdev_device *vdev)
- 	sw->data = dev->data;
- 
- 	/* copy values passed from vdev command line to instance */
--	sw->credit_update_quanta = credit_quanta;
--	sw->sched_quanta = sched_quanta;
--	sw->sched_min_burst_size = min_burst_size;
--	sw->sched_deq_burst_size = deq_burst_size;
-+	sw->credit_update_quanta = credit_quanta.val;
-+	sw->sched_quanta = sched_quanta.val;
-+	sw->sched_min_burst_size = min_burst_size.val;
-+	sw->sched_deq_burst_size = deq_burst_size.val;
- 	sw->refill_once_per_iter = refill_once;
- 
- 	/* register service with EAL */
+ 	dev->npc.switch_header_type = switch_header_type;
+-	dev->npc.skip_size = skip_size_info;
++	dev->npc.skip_size = skip_size_info.val;
+ 	dev->npc.sdp_channel = sdp_chan.channel;
+ 	dev->npc.sdp_channel_mask = sdp_chan.mask;
+ 	dev->npc.is_sdp_mask_set = sdp_chan.is_sdp_mask_set;
+@@ -370,7 +300,7 @@ cnxk_ethdev_parse_devargs(struct rte_devargs *devargs, struct cnxk_eth_dev *dev)
+ 		dev->nix.rx_inj_ena = rx_inj_ena;
+ 	dev->nix.force_tail_drop = force_tail_drop;
+ 	dev->nix.dis_xqe_drop = dis_xqe_drop;
+-	dev->nix.rxc_step = rxc_step;
++	dev->nix.rxc_step = rxc_step.val;
+ 	return 0;
+ exit:
+ 	return -EINVAL;
 -- 
 2.53.0
 
