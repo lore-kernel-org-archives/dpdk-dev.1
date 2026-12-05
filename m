@@ -2,72 +2,72 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F07606A322
-	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 06:32:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D8CF606A322
+	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 06:32:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Rd/AR9Yx
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CJHEYG2D
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id D776942D9F;
-	Sat,  5 Dec 2026 07:26:45 +0100 (CET)
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com
- [209.85.214.169])
- by mails.dpdk.org (Postfix) with ESMTPS id BDD7F4281D
- for <dev@dpdk.org>; Sat,  5 Dec 2026 07:26:39 +0100 (CET)
-Received: by mail-pl1-f169.google.com with SMTP id
- d9443c01a7336-2f03920c477so15477845ad.2
- for <dev@dpdk.org>; Fri, 04 Dec 2026 22:26:39 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 880BE42DAC;
+	Sat,  5 Dec 2026 07:26:46 +0100 (CET)
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com
+ [209.85.216.42])
+ by mails.dpdk.org (Postfix) with ESMTPS id CDFE340DD7
+ for <dev@dpdk.org>; Sat,  5 Dec 2026 07:26:40 +0100 (CET)
+Received: by mail-pj1-f42.google.com with SMTP id
+ 98e67ed59e1d1-3b41e5a1719so826061a91.3
+ for <dev@dpdk.org>; Fri, 04 Dec 2026 22:26:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796451998;
- x=1797056798; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796451999;
+ x=1797056799; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=zjQxHwWra9VECMTF5QrFVGN7ypRQxN+ubNghPHmRiqc=;
- b=Rd/AR9YxxcrULbFCKj6Amr5DNfo8bJfqkjFmRSs/4rIjucVAK91MDFdWVSnXFBuuaX
- Go3kfR4bLZEjhPqjUP687kNAqzXWOAV49wclnavVWbXnsAV52tYi/rP+FK9Z5t5pgn6z
- ya64aEDeGYh44TGDrbkdNmCFAXbtTPgQ/zstS0+YijYk671SFT5wb08PgygisCtj5XFU
- nUjwlXYb5VzshuYq2rn5e77JGuPk4Fmp2TwFUgAfEOHcn+MBoOzMY3sQr3unTr5kHqYM
- DGnl2j78HvZ7wYhxJYpSl+zx4BxVHZygJpXKwDr5lC17NhuqLtdDy7XA9rp6hX4kNC2x
- c8VA==
+ bh=EAb6zA6XhMrmVkhO2r2H1ap61ntsio7jHpKxWhSaCW4=;
+ b=CJHEYG2Dr19vOoijaXQL3QhPYV9y5gI+96kQcHBUQnmFtFLkJ7kRlvR6xHAyeB+Jt4
+ yYH+gMBRR+SDwhE+HM5S8ODlkSv4LUNwLuUJ+pckwuCdVedkASxF+NRYTcjPdBqTJ+MI
+ sDAM+Ew5UMv5dTqfjgl07NSC5+G4cYtIBhjPS/SNUhkimhD9zhoul4sDZdtgL1+BMBfD
+ PJwuWt50LmpZMfg6NNi5bH/KFtHFmec1fvRB+w1jFgBX9N9/lOeSqPw3QHjtamVQ8TK4
+ IsXClmKvLz3w03jGtLGy8b2YCvv7bw3W71RMYhUuHHyTKHiTlmQp+Trv8rNzPKgLy5Oz
+ pYbA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796451998; x=1797056798;
+ d=1e100.net; s=20260707; t=1796451999; x=1797056799;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=zjQxHwWra9VECMTF5QrFVGN7ypRQxN+ubNghPHmRiqc=;
- b=OCO5ywbt5LKuu/ILhNi0G7pemCmu3blcFa9VXkH2sFVir+5FKdIv7QT4dfXH4EYMk4
- 60GDUDF9MQM2FRxSi+zxhQ98d6d6gYopx/LVDPOn85skqLjlTVcruLEm78L2+ozDhj7k
- I8bdYSgfeaFjlTFN41x66WJe/9F44BfrYXctpxT+8QaPIHayMEBR0gCRVpDVerLnoh8S
- dcWPmak2iTeNTRoKhLB3mRFLEJMS5In3gEsRRk5KiQV18pCH7snSdh4PvSYbHC0QPNuy
- 89aakFfqvjG4UXKFoYdkfnxRX6X2v6hcGsWH41wr2nPt71oFyRgViHiXERAlZuGS3gxh
- 9qCQ==
-X-Gm-Message-State: AB4q+uGZioRoMeYuvGyY4Rra3jp05bAUlMXcpLO8vsMiNNLUaVupPmQC
- tjPyllv2vWezuFwjFtXaROE/D40Y519sCv4H2trG2dMdgIon/GC2DidikNh5h9UIvreajUWIGdC
- qk373ndg=
-X-Gm-Gg: AZFdTZeomptkK0Q2B8GMVrT66uif+6mkNzD2iXNU5eGSUje8gMp1fhzQ7RWAo348/FD
- T8LUjoox2nAauNmSrZOxA9N6FUCR/MTGBszy36OUXEUagHlw+UFxJHUPNX4xe5tb04WEP2nZelx
- L72n62VwT3stMasysrzX4Wo8pC6J0A20uI6nWNssdmDWtPNi7JGAemQCEE6ZT5dApfEFwZ8PkG3
- M2y10uE4+ZP/MEmpskA2WJGCtVHWuU5VGwqrogtCHbEPnobpW+mK/vPjPO4qtvww76dSFJFMFAW
- 5SfMxNZwth/0L6z6dpkeIJ3JWAphWC14KWy1qrPptQobKIj69eHWGSTlTudQx7fg71E6MQb6qSU
- SZT76GaG4pdEY7Gq57KDjzWwgvnLuSW1gna3UHBSUIKyNBHjLrv3qfJNTmGzjTMIeX4+6RLjVKG
- 7BlLPptoQRUBiICp7V6AH/NUfjz4aLYT9MmMSGSUx3nRLAcWuZYN8T36PgczhkpmtTRwqRlZ11i
- +r3uYI07KcoLqSzj6A99R7v+cyWHhxFEG3fiyTyJkbz0MP79/y/Rvx6o2yJl/eLFJVRnMBhE4Ki
- cJ6TEr4FZ1TNhDy8+0jwx7eQwsZk9g15Ic/+yWTSoNf4eJFm7TieBSxUnbtNN7IJGiGz
-X-Received: by 2002:a17:90b:2ec4:b0:3b4:fa58:73d4 with SMTP id
- 98e67ed59e1d1-3b5e069f22cmr3751057a91.50.1796451998280; 
- Fri, 04 Dec 2026 22:26:38 -0800 (PST)
+ bh=EAb6zA6XhMrmVkhO2r2H1ap61ntsio7jHpKxWhSaCW4=;
+ b=FpzpVo6WnC8hRSiRwV7XGBtMhtASeJHb6L3b/vSPdh5ix6nJIv0KpORDXVOS8R3+F9
+ itDlolW90b4jzFs7Nv1A9EfKmUFgwX9L6Hz4t+32JGLFhLMxT6Eb47Eqt+Kw0/hywpAK
+ geZ3zVAE5LQiQ/oZJ8657PNmse+r9RHM+DygX6jVKah/mDdBHPvnBJoHBuDHyqegWsbl
+ t1ugsot/h0KaPLPSA4Wadx7Jzv655lx+V+PnCLMnCQ+X0fx2ddTmTmnl0DhzjCoBJTDD
+ nTCOwOdUhYSMVYBo7HQbw6kHsK9g2dAdnS6PYqVWWq3IuH9jimVQOjP1Ex7coFd8iG4Q
+ PybQ==
+X-Gm-Message-State: AB4q+uEXQra1/naCJnsVvxXEiBrANTmS7XdhzV5A/6bjpxJLQcz52u30
+ rIUvrvuYXU8BG1muS8sdzjndFKKVD+9OyjBhuO75uJvR2XsawmjP78d0Lt7kMDtiu1RlvMl5CbJ
+ WqyyUREU=
+X-Gm-Gg: AZFdTZeVzAqm6MN3xTBNw7BlRRA2RTkAfsSB+fN8dwrdDMlDBrqvbpZ9Jecjxtn2UIp
+ ffdSWiJPXZi2G6QkkDkAXl4dr6Ej1KbRSJKGEcR/1jhGhYO/wGtIbITtFix4wUCOkqgdh3qwE3o
+ 9poiyWXIVb7rakX9LlvmX3uiJK1px/GYiHfg4HE/T6gJWZvrsOPxyEqr4BwR4CVWWv8m3k7bCAz
+ WosO68S06hj6jXa2DunOazRyoTW15EzOlTOIIA9i4/yAjet/6Q2n3vvwrC/pPm4NONWHZ+1qX1z
+ hVTuT1BZ0xjCXPgkHPyLRizkd09+OD7lIF7omszOtNJJGeFcr6IKT/PlPWzb6vgvtSfZaMO8REi
+ ZrDx53Iwk6I3H7vy5BKu7P95sW3lDkZi8UGUsBkjCcg/r/32NzjD4SDLLAJR29vVdcS9fZtic99
+ LR4zwl3+zKydlDSLGCsBVAplNqQZScEnhtecyXc/hUJ247JJNHvKJc+IP+tiwrZyR/XxmQt1wob
+ UY9lUrnQLaIhATXKgAUGhiOt04Ot90380QcHwMF35/oKITz3NtM2R5Ep5PwZClPnxdfN1ucQmE5
+ 7kF5QF4DPo+RG2CSsloir5RBaiQXwmvGSa0dH7SPKjN8AOZwbD7e8eXNKBrN26Cg6Um+BQ==
+X-Received: by 2002:a17:90a:d44d:b0:3b0:9183:23ef with SMTP id
+ 98e67ed59e1d1-3b5e054f7a9mr3925737a91.3.1796451999172; 
+ Fri, 04 Dec 2026 22:26:39 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b6168d3e2fsm1162797a91.2.2026.12.04.22.26.37
+ 98e67ed59e1d1-3b6168d3e2fsm1162797a91.2.2026.12.04.22.26.38
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 22:26:37 -0800 (PST)
+ Fri, 04 Dec 2026 22:26:38 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Michael Shamis <michaelsh@marvell.com>, Liron Himi <lironh@marvell.com>
-Subject: [PATCH v4 54/68] crypto/mvsam: use kvargs numeric helpers
-Date: Fri,  4 Dec 2026 22:20:31 -0800
-Message-ID: <20261205062551.19553-55-stephen@networkplumber.org>
+ Srikanth Yalavarthi <syalavarthi@marvell.com>
+Subject: [PATCH v4 55/68] ml/cnxk: use kvargs numeric helpers in cn10k
+Date: Fri,  4 Dec 2026 22:20:32 -0800
+Message-ID: <20261205062551.19553-56-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261205062551.19553-1-stephen@networkplumber.org>
 References: <20260914054912.755403-1-stephen@networkplumber.org>
@@ -95,64 +95,207 @@ parse_integer_arg() uses atoi(), which cannot report an error, so a
 malformed value such as "abc" becomes zero and the negative check never
 fires.
 
+enable_dpe_warnings, report_dpe_warnings, cache_model_data and
+hw_queue_lock are booleans, so make the fields bool and use
+rte_kvargs_handle_bool(). The "< 0 || > 1" checks which followed each
+of them are then dead and go away; the *_set flags stay, since they
+still distinguish an unset argument from one set to false. A bare key
+now enables the option, and the usual spellings are accepted.
+
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/crypto/mvsam/rte_mrvl_pmd.c | 22 +++-------------------
- 1 file changed, 3 insertions(+), 19 deletions(-)
+ drivers/ml/cnxk/cn10k_ml_dev.c | 74 +++++++---------------------------
+ drivers/ml/cnxk/cn10k_ml_dev.h |  8 ++--
+ drivers/ml/cnxk/cn10k_ml_ops.c |  2 +-
+ 3 files changed, 20 insertions(+), 64 deletions(-)
 
-diff --git a/drivers/crypto/mvsam/rte_mrvl_pmd.c b/drivers/crypto/mvsam/rte_mrvl_pmd.c
-index 65a63c9d62..4ac9e209df 100644
---- a/drivers/crypto/mvsam/rte_mrvl_pmd.c
-+++ b/drivers/crypto/mvsam/rte_mrvl_pmd.c
-@@ -1117,22 +1117,6 @@ cryptodev_mrvl_crypto_create(const char *name,
- 	return ret;
+diff --git a/drivers/ml/cnxk/cn10k_ml_dev.c b/drivers/ml/cnxk/cn10k_ml_dev.c
+index c35895dc14..ce96a408c4 100644
+--- a/drivers/ml/cnxk/cn10k_ml_dev.c
++++ b/drivers/ml/cnxk/cn10k_ml_dev.c
+@@ -80,20 +80,6 @@ parse_string_arg(const char *key __rte_unused, const char *value, void *extra_ar
+ 	return 0;
  }
  
--/** Parse integer from integer argument */
 -static int
--parse_integer_arg(const char *key __rte_unused,
--		const char *value, void *extra_args)
+-parse_integer_arg(const char *key __rte_unused, const char *value, void *extra_args)
 -{
--	int *i = (int *) extra_args;
+-	int *i = (int *)extra_args;
 -
 -	*i = atoi(value);
 -	if (*i < 0) {
--		MRVL_LOG(ERR, "Argument has to be positive!");
+-		plt_err("Argument has to be positive.");
 -		return -EINVAL;
 -	}
 -
 -	return 0;
 -}
 -
- /** Parse name */
  static int
- parse_name_arg(const char *key __rte_unused,
-@@ -1170,14 +1154,14 @@ mrvl_pmd_parse_input_args(struct mrvl_pmd_init_params *params,
- 		/* Common VDEV parameters */
- 		ret = rte_kvargs_process(kvlist,
- 					 RTE_CRYPTODEV_PMD_MAX_NB_QP_ARG,
--					 &parse_integer_arg,
-+					 rte_kvargs_handle_uint,
- 					 &params->common.max_nb_queue_pairs);
- 		if (ret < 0)
- 			goto free_kvlist;
+ cn10k_mldev_parse_devargs(struct rte_devargs *devargs, struct cn10k_ml_dev *cn10k_mldev)
+ {
+@@ -131,8 +117,9 @@ cn10k_mldev_parse_devargs(struct rte_devargs *devargs, struct cn10k_ml_dev *cn10
+ 	}
  
- 		ret = rte_kvargs_process(kvlist,
- 					 RTE_CRYPTODEV_PMD_SOCKET_ID_ARG,
--					 &parse_integer_arg,
-+					 rte_kvargs_handle_socket_id,
- 					 &params->common.socket_id);
- 		if (ret < 0)
- 			goto free_kvlist;
-@@ -1191,7 +1175,7 @@ mrvl_pmd_parse_input_args(struct mrvl_pmd_init_params *params,
+ 	if (rte_kvargs_count(kvlist, CN10K_ML_FW_ENABLE_DPE_WARNINGS) == 1) {
+-		ret = rte_kvargs_process(kvlist, CN10K_ML_FW_ENABLE_DPE_WARNINGS,
+-					 &parse_integer_arg, &cn10k_mldev->fw.enable_dpe_warnings);
++		ret = rte_kvargs_process_opt(kvlist, CN10K_ML_FW_ENABLE_DPE_WARNINGS,
++					 rte_kvargs_handle_bool,
++					 &cn10k_mldev->fw.enable_dpe_warnings);
+ 		if (ret < 0) {
+ 			plt_err("Error processing arguments, key = %s",
+ 				CN10K_ML_FW_ENABLE_DPE_WARNINGS);
+@@ -143,8 +130,9 @@ cn10k_mldev_parse_devargs(struct rte_devargs *devargs, struct cn10k_ml_dev *cn10
+ 	}
  
- 		ret = rte_kvargs_process(kvlist,
- 					 MRVL_PMD_MAX_NB_SESS_ARG,
--					 &parse_integer_arg,
-+					 rte_kvargs_handle_u32,
- 					 &params->max_nb_sessions);
- 		if (ret < 0)
- 			goto free_kvlist;
+ 	if (rte_kvargs_count(kvlist, CN10K_ML_FW_REPORT_DPE_WARNINGS) == 1) {
+-		ret = rte_kvargs_process(kvlist, CN10K_ML_FW_REPORT_DPE_WARNINGS,
+-					 &parse_integer_arg, &cn10k_mldev->fw.report_dpe_warnings);
++		ret = rte_kvargs_process_opt(kvlist, CN10K_ML_FW_REPORT_DPE_WARNINGS,
++					 rte_kvargs_handle_bool,
++					 &cn10k_mldev->fw.report_dpe_warnings);
+ 		if (ret < 0) {
+ 			plt_err("Error processing arguments, key = %s",
+ 				CN10K_ML_FW_REPORT_DPE_WARNINGS);
+@@ -155,7 +143,8 @@ cn10k_mldev_parse_devargs(struct rte_devargs *devargs, struct cn10k_ml_dev *cn10
+ 	}
+ 
+ 	if (rte_kvargs_count(kvlist, CN10K_ML_DEV_CACHE_MODEL_DATA) == 1) {
+-		ret = rte_kvargs_process(kvlist, CN10K_ML_DEV_CACHE_MODEL_DATA, &parse_integer_arg,
++		ret = rte_kvargs_process_opt(kvlist, CN10K_ML_DEV_CACHE_MODEL_DATA,
++					 rte_kvargs_handle_bool,
+ 					 &cn10k_mldev->cache_model_data);
+ 		if (ret < 0) {
+ 			plt_err("Error processing arguments, key = %s",
+@@ -178,7 +167,8 @@ cn10k_mldev_parse_devargs(struct rte_devargs *devargs, struct cn10k_ml_dev *cn10
+ 	}
+ 
+ 	if (rte_kvargs_count(kvlist, CN10K_ML_DEV_HW_QUEUE_LOCK) == 1) {
+-		ret = rte_kvargs_process(kvlist, CN10K_ML_DEV_HW_QUEUE_LOCK, &parse_integer_arg,
++		ret = rte_kvargs_process_opt(kvlist, CN10K_ML_DEV_HW_QUEUE_LOCK,
++					 rte_kvargs_handle_bool,
+ 					 &cn10k_mldev->hw_queue_lock);
+ 		if (ret < 0) {
+ 			plt_err("Error processing arguments, key = %s",
+@@ -190,7 +180,7 @@ cn10k_mldev_parse_devargs(struct rte_devargs *devargs, struct cn10k_ml_dev *cn10
+ 	}
+ 
+ 	if (rte_kvargs_count(kvlist, CN10K_ML_OCM_PAGE_SIZE) == 1) {
+-		ret = rte_kvargs_process(kvlist, CN10K_ML_OCM_PAGE_SIZE, &parse_integer_arg,
++		ret = rte_kvargs_process(kvlist, CN10K_ML_OCM_PAGE_SIZE, rte_kvargs_handle_int,
+ 					 &cn10k_mldev->ocm_page_size);
+ 		if (ret < 0) {
+ 			plt_err("Error processing arguments, key = %s", CN10K_ML_OCM_PAGE_SIZE);
+@@ -207,44 +197,18 @@ cn10k_mldev_parse_devargs(struct rte_devargs *devargs, struct cn10k_ml_dev *cn10
+ 		cn10k_mldev->fw.path = fw_path;
+ 	plt_info("ML: %s = %s", CN10K_ML_FW_PATH, cn10k_mldev->fw.path);
+ 
+-	if (!enable_dpe_warnings_set) {
++	if (!enable_dpe_warnings_set)
+ 		cn10k_mldev->fw.enable_dpe_warnings = CN10K_ML_FW_ENABLE_DPE_WARNINGS_DEFAULT;
+-	} else {
+-		if ((cn10k_mldev->fw.enable_dpe_warnings < 0) ||
+-		    (cn10k_mldev->fw.enable_dpe_warnings > 1)) {
+-			plt_err("Invalid argument, %s = %d", CN10K_ML_FW_ENABLE_DPE_WARNINGS,
+-				cn10k_mldev->fw.enable_dpe_warnings);
+-			ret = -EINVAL;
+-			goto exit;
+-		}
+-	}
+ 	plt_info("ML: %s = %d", CN10K_ML_FW_ENABLE_DPE_WARNINGS,
+ 		 cn10k_mldev->fw.enable_dpe_warnings);
+ 
+-	if (!report_dpe_warnings_set) {
++	if (!report_dpe_warnings_set)
+ 		cn10k_mldev->fw.report_dpe_warnings = CN10K_ML_FW_REPORT_DPE_WARNINGS_DEFAULT;
+-	} else {
+-		if ((cn10k_mldev->fw.report_dpe_warnings < 0) ||
+-		    (cn10k_mldev->fw.report_dpe_warnings > 1)) {
+-			plt_err("Invalid argument, %s = %d", CN10K_ML_FW_REPORT_DPE_WARNINGS,
+-				cn10k_mldev->fw.report_dpe_warnings);
+-			ret = -EINVAL;
+-			goto exit;
+-		}
+-	}
+ 	plt_info("ML: %s = %d", CN10K_ML_FW_REPORT_DPE_WARNINGS,
+ 		 cn10k_mldev->fw.report_dpe_warnings);
+ 
+-	if (!cache_model_data_set) {
++	if (!cache_model_data_set)
+ 		cn10k_mldev->cache_model_data = CN10K_ML_DEV_CACHE_MODEL_DATA_DEFAULT;
+-	} else {
+-		if ((cn10k_mldev->cache_model_data < 0) || (cn10k_mldev->cache_model_data > 1)) {
+-			plt_err("Invalid argument, %s = %d", CN10K_ML_DEV_CACHE_MODEL_DATA,
+-				cn10k_mldev->cache_model_data);
+-			ret = -EINVAL;
+-			goto exit;
+-		}
+-	}
+ 	plt_info("ML: %s = %d", CN10K_ML_DEV_CACHE_MODEL_DATA, cn10k_mldev->cache_model_data);
+ 
+ 	if (!ocm_alloc_mode_set) {
+@@ -261,16 +225,8 @@ cn10k_mldev_parse_devargs(struct rte_devargs *devargs, struct cn10k_ml_dev *cn10
+ 	}
+ 	plt_info("ML: %s = %s", CN10K_ML_OCM_ALLOC_MODE, cn10k_mldev->ocm.alloc_mode);
+ 
+-	if (!hw_queue_lock_set) {
++	if (!hw_queue_lock_set)
+ 		cn10k_mldev->hw_queue_lock = CN10K_ML_DEV_HW_QUEUE_LOCK_DEFAULT;
+-	} else {
+-		if ((cn10k_mldev->hw_queue_lock < 0) || (cn10k_mldev->hw_queue_lock > 1)) {
+-			plt_err("Invalid argument, %s = %d", CN10K_ML_DEV_HW_QUEUE_LOCK,
+-				cn10k_mldev->hw_queue_lock);
+-			ret = -EINVAL;
+-			goto exit;
+-		}
+-	}
+ 	plt_info("ML: %s = %d", CN10K_ML_DEV_HW_QUEUE_LOCK, cn10k_mldev->hw_queue_lock);
+ 
+ 	if (!ocm_page_size_set) {
+diff --git a/drivers/ml/cnxk/cn10k_ml_dev.h b/drivers/ml/cnxk/cn10k_ml_dev.h
+index dadb3b571b..4ca8dc63f4 100644
+--- a/drivers/ml/cnxk/cn10k_ml_dev.h
++++ b/drivers/ml/cnxk/cn10k_ml_dev.h
+@@ -108,10 +108,10 @@ struct cn10k_ml_fw {
+ 	const char *path;
+ 
+ 	/* Enable DPE warnings */
+-	int enable_dpe_warnings;
++	bool enable_dpe_warnings;
+ 
+ 	/* Report DPE warnings */
+-	int report_dpe_warnings;
++	bool report_dpe_warnings;
+ 
+ 	/* Data buffer */
+ 	uint8_t *data;
+@@ -132,10 +132,10 @@ struct cn10k_ml_dev {
+ 	struct cn10k_ml_ocm ocm;
+ 
+ 	/* Enable / disable model data caching */
+-	int cache_model_data;
++	bool cache_model_data;
+ 
+ 	/* Use spinlock version of ROC enqueue */
+-	int hw_queue_lock;
++	bool hw_queue_lock;
+ 
+ 	/* OCM page size */
+ 	int ocm_page_size;
+diff --git a/drivers/ml/cnxk/cn10k_ml_ops.c b/drivers/ml/cnxk/cn10k_ml_ops.c
+index 597806b787..732f9b62ae 100644
+--- a/drivers/ml/cnxk/cn10k_ml_ops.c
++++ b/drivers/ml/cnxk/cn10k_ml_ops.c
+@@ -377,7 +377,7 @@ cn10k_ml_dev_configure(struct cnxk_ml_dev *cnxk_mldev, const struct rte_ml_dev_c
+ 	rte_spinlock_init(&ocm->lock);
+ 
+ 	/* Set JCMDQ enqueue function */
+-	if (cn10k_mldev->hw_queue_lock == 1)
++	if (cn10k_mldev->hw_queue_lock)
+ 		cn10k_mldev->ml_jcmdq_enqueue = roc_ml_jcmdq_enqueue_sl;
+ 	else
+ 		cn10k_mldev->ml_jcmdq_enqueue = roc_ml_jcmdq_enqueue_lf;
 -- 
 2.53.0
 
