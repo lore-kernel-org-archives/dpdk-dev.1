@@ -2,75 +2,73 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A099C606A31F
-	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 20:52:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4482606A31F
+	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 20:52:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=U+KtpxRL
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ZGnuMG+O
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 0772440E01;
+	by mails.dpdk.org (Postfix) with ESMTP id DBFAF40E20;
 	Sat,  5 Dec 2026 21:52:32 +0100 (CET)
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com
- [209.85.214.169])
- by mails.dpdk.org (Postfix) with ESMTPS id C544940DF5
- for <dev@dpdk.org>; Sat,  5 Dec 2026 21:52:28 +0100 (CET)
-Received: by mail-pl1-f169.google.com with SMTP id
- d9443c01a7336-2f020d0169eso10776195ad.0
- for <dev@dpdk.org>; Sat, 05 Dec 2026 12:52:28 -0800 (PST)
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com
+ [209.85.214.181])
+ by mails.dpdk.org (Postfix) with ESMTPS id 709994025A
+ for <dev@dpdk.org>; Sat,  5 Dec 2026 21:52:30 +0100 (CET)
+Received: by mail-pl1-f181.google.com with SMTP id
+ d9443c01a7336-2f045b921caso14183565ad.3
+ for <dev@dpdk.org>; Sat, 05 Dec 2026 12:52:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796503947;
- x=1797108747; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796503949;
+ x=1797108749; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=J2FnJ0axfael9D5xI0wegUhxabe7Y1N58Klzej8bs7o=;
- b=U+KtpxRLd2JQyBLkKpiT1Zx9MluA2cLwQHnPG2fF7cFtAbuf8oKwcKdd1/ZPLWj9oD
- 7dVz9I4ISY2QFze+Wme67yBn21andHnb2Aq0dtmiM4rTL9WoasA/DnzvaDiZp6PUZnzk
- j9erYDid10FxXO0pJEr3FtAS4ymWfXosXJLkuFfHK8e6locR/5YbrlaC1vtEfTryRoK1
- sjSC8Ps8eCqvKz760sdwYdPbzTKK2ckOEBQvBa+5kOGR+TfajmbNHUC/+Rh7UE6cIUp8
- p9hmrWepFHq5cz10UDfzEB8x1g3/aauMhGrbIQomlSumHx/Fv4oBCZ+47MCw9+0RNbDH
- GT8g==
+ bh=BWS05Ams2dqJFRORyDYJUKc8Lb1cPKK5w0a2FAfsTTk=;
+ b=ZGnuMG+ON8ggwrS8rgYgui8FizoaJFmc5EYx1eqPqsm9s1K2yeLAFpwHOPgVEEskjQ
+ mD0F79/XqHVLhYvm08RzVny8kP1gR50w3X9SGvcMLyGgGf7lJzXGkPviCpmqDOojxOfD
+ eZ02zvFrE/ez0YiSVbQ4QLLOVH6PZ2GdsRlVRqZqr+TfbQRMSsrEHibgmkmGVqybLspq
+ Gue3Bb7IPD+a09b2Bxvu9Z6u5as8A/EYQf491WkPOZb7KG6zPM6UxFGy5LdhkZgprlGc
+ vW0QSFzgP06xYZ1+RXDpUE8zB2IiAOrIFCMc2nXNgeUA1LQRtQg5yw4ehs/cIF/hxEdW
+ s37Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796503947; x=1797108747;
+ d=1e100.net; s=20260707; t=1796503949; x=1797108749;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=J2FnJ0axfael9D5xI0wegUhxabe7Y1N58Klzej8bs7o=;
- b=syQSxxVlq8JeyOmKDdRLDcSOdW3m8W4XAMmL6iktEq+Ou6uZhzKF6PwxABA6ccuHGA
- kw0Gm8uz/FF9NBPDzYcHjvWR7MkNsYRemAXhUfCHjoPxCSr6Q2qEMpSxSlzA0wV5sFBA
- s9FGe4wtvUicW/5lQwTTQeVQqHZcN0nevsenTmEmodUNnURArDEFz+7SOo1W/Tr+EWLW
- 5NgzxtcW1WrZrIaaIDrV2zJlU3pAe+EVxfz75Rhx5jjJxZw+t/vPNu5WbToX12gDRR6a
- zqh5Um5a9PmIQTqDY+28jHHB6pdXvgvx7o7Z7Xd4Hhzcbbo5uagEYphz2tWaIhPaHRJJ
- oxOw==
-X-Gm-Message-State: AB4q+uFAX9nqK9eNBPu8POCdfXCCr1DudSsY6G/UAxuNek66zBtGUUtD
- iy+49SvaLzfzDujiWzF8DzPTt3u+szxE4zyGNe+0U/WaLqqXZ2QifzpEaw7h7rWPq/b9hw5deyF
- fHm2c8S4=
-X-Gm-Gg: AZFdTZfufE2YOEdDRNHzwwqHgdLYVsoqeSGPIQpEW3Cso0udQngn4iPWUQubQ9abXPJ
- DYtQW+NjjYHggKGtZM0HjPJg7WLOEmvfqOaFFnJAeF2NySCm5mSHfaFCdE+5ub2zi88kjM9cRgd
- /grdKNNNHOEqbsiY5s73eU/9atDNSP2o3xomFwfKElqzP7MbP/VDQxrdsWAoS1G5bnBJcoUEy2B
- pYCA1Y3HRpAawhgAEaSn5GvQTLqL6P6gYBLLB1LjKKXNZzoo7DK4ga4IscQlb815Qrz71oHpLDJ
- A5UrbIYJoFCjJWEA0u/NRbLLNbaqLZOc1FuSxa078BNfssoNUOZm2r65Dz1rgxxJ8QDeYo3ZZwx
- yGmOPvAzONvAz+l0yQ3UaxQGYiQcz9ihyz2FltWkv79mMXlAfYUbE3CeaPDIMpAnZJcNyORGZcN
- 0VA17p79+vgnxx1eYL3EPheSjUe2ZAuwjkj2pDtMxlo+ZfG0Yrwcttq8ZebL9Tl7Y1Ps/StD/jm
- +hyii2ngmmALLSosvI5UKpG626lSgxGz0ptm3uWZ9pBIF2l4nYUqhOi6dYzqF5qjRft9Z48MW3u
- uSsHs+8s+EcDSjzHGBXshVXPw8qVRuAKo3WGXZbnU18VfixYB2xtYMZA/lTRRomzrkPeW3yPlu2
- EE3TgWcB9zAQEYg==
-X-Received: by 2002:a17:90b:390a:b0:3b4:1bf1:9894 with SMTP id
- 98e67ed59e1d1-3b5e0639662mr5358411a91.33.1796503947498; 
- Sat, 05 Dec 2026 12:52:27 -0800 (PST)
+ bh=BWS05Ams2dqJFRORyDYJUKc8Lb1cPKK5w0a2FAfsTTk=;
+ b=eajhaZE3VqukFO7CoKeqGm+JzSAZ6HcrXmxwvB3/mpokInB+Q5YXyQSx09gutiWTmJ
+ s31b8CDqAnMWNkWDlujy/Whvq06C7kBi2JavznB+7HeBLKZE7m0J0dLHz3s6UqoCI1yj
+ FbQZe7qNm7wovGe64LB2Ya+ZO3fGLLJiRucKoSep2RWXmb9dHX82LmXynIeOZL8I68cJ
+ LIyCD7LOF1ycS/iKPSNuw8HvK1J9oH7KeD87BPV7EHxvhV9MGt5wxuOFkFr+iVeFnAOt
+ moJ29uGGgVQBaQKeZ104CNbyKlFzu9OP5dPv/76y3nLWVTaNsLV2pxs7yXcvIDz+HLeY
+ QJuA==
+X-Gm-Message-State: AB4q+uGKgTN2MkwzqwglOH9rmPSnW66CSE8tT+5yIK0wlPqmNFO5Wafw
+ KCFd0X4CCQ8xJSP2H2v8LMwvVkI3r+X2EQ6r4AJlwQqPT20H6pVKzjGpbUfetlr6P0fI+skZQ0N
+ bxemqZ+w=
+X-Gm-Gg: AZFdTZe/hhJfLXVX4IqYKFusMq1IfMe2P5Ghu40BP8uww6rBmAds4Nxw06BONL0McNh
+ Ojmj7wLXGdN9gsZzLToR76XBrYa/NmWVyyP8fA4sj7yIriyOJex2Nz2YeBEEODMr8Lvl4VMw1Vd
+ MKEoN32Lv5jTVh5R/ToQbCiNkoPK3bC06YOyPk9OQck6dAluNu9LDiXtURFhICpgbK0qr7M/FDI
+ tVpXppkvQDX53ivZ5GzsVk0OA5Mm4otFqiNvvVZYescnrwFlw9DVk1AXi05BR5YhIq3r3BTb2DJ
+ SDSD/L9nNmUD0TGtp9zTSSs70ULZP+jmJQezvct6+oBqwc4/dtP3/boGKwBkoudAflhjuO6wJZR
+ euK+LrYEyga/xmj8X89E0E2KI0b+/mcIHX4fE/RMgeW3y5oFlcsu99ZO/fUW92p4KPRowtC6bYg
+ u21xS1PPA3nPh2iTBEpXJb9HKy424IScYplW9nTqPFywrXwDiNfVS4TLvSw6nwL+3I1Q6e9Ptdp
+ CagMGO47NO4kZjHaE+MzjcqXwIMSHB7KJswxdP0p3CmE6nN6TBnoURuQSCBr7cJKX806RYerLHv
+ OIx38kuzcfUqjVCWrKNZIug5OZnAaC58T4hYyPJSF1uhAObtVPb7X/S0nbX499wmHYQB
+X-Received: by 2002:a17:90a:da8e:b0:3b5:834a:e1d6 with SMTP id
+ 98e67ed59e1d1-3b5e06c01c8mr5738311a91.63.1796503948853; 
+ Sat, 05 Dec 2026 12:52:28 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b6166c7c72sm2965998a91.3.2026.12.05.12.52.25
+ 98e67ed59e1d1-3b6166c7c72sm2965998a91.3.2026.12.05.12.52.27
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 05 Dec 2026 12:52:26 -0800 (PST)
+ Sat, 05 Dec 2026 12:52:28 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>, stable@dpdk.org,
- Kishore Padmanabha <kishore.padmanabha@broadcom.com>,
- Ajit Khaparde <ajit.khaparde@broadcom.com>,
- Lance Richardson <lance.richardson@broadcom.com>
-Subject: [PATCH v5 02/68] net/bnxt: propagate devargs parsing errors
-Date: Sat,  5 Dec 2026 12:49:33 -0800
-Message-ID: <20261205205221.1131118-3-stephen@networkplumber.org>
+ Maxime Coquelin <maxime.coquelin@redhat.com>,
+ Chenbo Xia <chenbox@nvidia.com>, Yuanhan Liu <yliu@fridaylinux.org>
+Subject: [PATCH v5 03/68] net/vhost: fix devargs parsing into wrong width
+Date: Sat,  5 Dec 2026 12:49:34 -0800
+Message-ID: <20261205205221.1131118-4-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261205205221.1131118-1-stephen@networkplumber.org>
 References: <20260914054912.755403-1-stephen@networkplumber.org>
@@ -94,123 +92,48 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-bnxt_parse_dev_args() placed the "err" label immediately after the last
-"goto err", in the middle of the fall-through path, so the jump skipped
-nothing. The seven handlers that follow it ran even when an earlier
-argument had already failed to parse, and their return values were
-discarded, so a bad value in any of them was ignored entirely.
+open_int() stores through a uint16_t pointer, but seven of its eight
+callers pass the address of an int. Only two bytes of a four byte
+object are written. It happens to work on little endian because each
+caller initializes its variable to zero first, but it is still a store
+of the wrong width, and on big endian it would set the high half.
 
-Move the label to just before the kvargs list is freed and check every
-handler, so that parsing stops at the first bad argument.
+Give those seven locals the uint16_t width that the handler actually
+writes. They are only ever tested against 0 and 1.
 
-Fixes: 29ce7059e8e7 ("net/bnxt: check kvargs parsing")
+Fixes: 39cac2adcad0 ("net/vhost: add client option")
 Cc: stable@dpdk.org
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/bnxt/bnxt_ethdev.c | 47 ++++++++++++++++++++++------------
- 1 file changed, 30 insertions(+), 17 deletions(-)
+ drivers/net/vhost/rte_eth_vhost.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/net/bnxt/bnxt_ethdev.c b/drivers/net/bnxt/bnxt_ethdev.c
-index 4ecd2effdf..fc417cda07 100644
---- a/drivers/net/bnxt/bnxt_ethdev.c
-+++ b/drivers/net/bnxt/bnxt_ethdev.c
-@@ -6379,65 +6379,78 @@ bnxt_parse_dev_args(struct bnxt *bp, struct rte_devargs *devargs)
- 	if (ret)
- 		goto err;
+diff --git a/drivers/net/vhost/rte_eth_vhost.c b/drivers/net/vhost/rte_eth_vhost.c
+index 41b77d8533..e4e90e7a5c 100644
+--- a/drivers/net/vhost/rte_eth_vhost.c
++++ b/drivers/net/vhost/rte_eth_vhost.c
+@@ -1668,13 +1668,13 @@ rte_pmd_vhost_probe(struct rte_vdev_device *dev)
+ 	uint16_t queues;
+ 	uint64_t flags = RTE_VHOST_USER_NET_STATS_ENABLE;
+ 	uint64_t disable_flags = 0;
+-	int client_mode = 0;
+-	int iommu_support = 0;
+-	int postcopy_support = 0;
+-	int tso = 0;
+-	int linear_buf = 0;
+-	int ext_buf = 0;
+-	int legacy_ol_flags = 0;
++	uint16_t client_mode = 0;
++	uint16_t iommu_support = 0;
++	uint16_t postcopy_support = 0;
++	uint16_t tso = 0;
++	uint16_t linear_buf = 0;
++	uint16_t ext_buf = 0;
++	uint16_t legacy_ol_flags = 0;
+ 	struct rte_eth_dev *eth_dev;
+ 	const char *name = rte_vdev_device_name(dev);
  
--err:
- 	/*
- 	 * Handler for "mpc" devarg.
- 	 * Invoked as for ex: "-a 000:00:0d.0,mpc=1"
- 	 */
--	rte_kvargs_process(kvlist, BNXT_DEVARG_MPC,
--			   bnxt_parse_devarg_mpc, bp);
-+	ret = rte_kvargs_process(kvlist, BNXT_DEVARG_MPC,
-+				 bnxt_parse_devarg_mpc, bp);
-+	if (ret)
-+		goto err;
- 
- 	/*
- 	 * Handler for "app-id" devarg.
- 	 * Invoked as for ex: "-a 000:00:0d.0,app-id=1"
- 	 */
--	rte_kvargs_process(kvlist, BNXT_DEVARG_APP_ID,
--			   bnxt_parse_devarg_app_id, bp);
-+	ret = rte_kvargs_process(kvlist, BNXT_DEVARG_APP_ID,
-+				 bnxt_parse_devarg_app_id, bp);
-+	if (ret)
-+		goto err;
- 
- 	/*
- 	 * Handler for "ieee-1588" devarg.
- 	 * Invoked as for ex: "-a 000:00:0d.0,ieee-1588=1"
- 	 */
--	rte_kvargs_process(kvlist, BNXT_DEVARG_IEEE_1588,
--			   bnxt_parse_devarg_ieee_1588, bp);
-+	ret = rte_kvargs_process(kvlist, BNXT_DEVARG_IEEE_1588,
-+				 bnxt_parse_devarg_ieee_1588, bp);
-+	if (ret)
-+		goto err;
- 
- 	/*
- 	 * Handler for "cqe-mode" devarg.
- 	 * Invoked as for ex: "-a 000:00:0d.0,cqe-mode=1"
- 	 */
--	rte_kvargs_process(kvlist, BNXT_DEVARG_CQE_MODE,
--			   bnxt_parse_devarg_cqe_mode, bp);
-+	ret = rte_kvargs_process(kvlist, BNXT_DEVARG_CQE_MODE,
-+				 bnxt_parse_devarg_cqe_mode, bp);
-+	if (ret)
-+		goto err;
- 
- 	/*
- 	 * Handler for "representor" devarg.
- 	 * Invoked as for ex: "-a 000:00:0d.0,representor=1"
- 	 */
--	rte_kvargs_process(kvlist, BNXT_DEVARG_REPRESENTOR,
--			   bnxt_parse_devarg_representor_mode, bp);
-+	ret = rte_kvargs_process(kvlist, BNXT_DEVARG_REPRESENTOR,
-+				 bnxt_parse_devarg_representor_mode, bp);
-+	if (ret)
-+		goto err;
- 
- 	/*
- 	 * Handler for "scalar-mode" devarg.
- 	 * Invoked as for ex: "-a 000:00:0d.0,scalar-mode=1"
- 	 */
--	rte_kvargs_process(kvlist, BNXT_DEVARG_SCALAR_MODE,
--			   bnxt_parse_devarg_scalar_mode, bp);
-+	ret = rte_kvargs_process(kvlist, BNXT_DEVARG_SCALAR_MODE,
-+				 bnxt_parse_devarg_scalar_mode, bp);
-+	if (ret)
-+		goto err;
- 
- 	/*
- 	 * Handler for "app-instance-id" devarg.
- 	 * Invoked as for ex: "-a 000:00:0d.0,app-instance-id=1"
- 	 * This argument is required for enabling truflow hot upgrade feature.
- 	 */
--	rte_kvargs_process(kvlist, BNXT_DEVARD_APP_INST_ID,
--			   bnxt_parse_devarg_app_instance_id, bp);
-+	ret = rte_kvargs_process(kvlist, BNXT_DEVARD_APP_INST_ID,
-+				 bnxt_parse_devarg_app_instance_id, bp);
-+	if (ret)
-+		goto err;
- 
- 	/*
- 	 * Handler for "func-error-support" devarg.
- 	 * Invoked as for ex: "-a 0000:00:0d.0,func-error-support=1"
- 	 * Opt-in only; default is off.
- 	 */
--	rte_kvargs_process(kvlist, BNXT_DEVARG_FUNC_ERROR_SUPPORT,
-+	ret = rte_kvargs_process(kvlist, BNXT_DEVARG_FUNC_ERROR_SUPPORT,
- 			   bnxt_parse_devarg_func_error_support, bp);
--
-+err:
- 	rte_kvargs_free(kvlist);
- 	return ret;
- }
 -- 
 2.53.0
 
