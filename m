@@ -2,74 +2,72 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FC85606A330
-	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 06:33:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F71A606A332
+	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 06:33:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=F/pAi0ET
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=LVMmi8VL
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id B2B5A42E3A;
-	Sat,  5 Dec 2026 07:26:53 +0100 (CET)
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com
- [209.85.216.51])
- by mails.dpdk.org (Postfix) with ESMTPS id 8E13B42D99
- for <dev@dpdk.org>; Sat,  5 Dec 2026 07:26:47 +0100 (CET)
-Received: by mail-pj1-f51.google.com with SMTP id
- 98e67ed59e1d1-3b3a42a4bcdso832759a91.0
- for <dev@dpdk.org>; Fri, 04 Dec 2026 22:26:47 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 8201942E47;
+	Sat,  5 Dec 2026 07:26:54 +0100 (CET)
+Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com
+ [209.85.215.176])
+ by mails.dpdk.org (Postfix) with ESMTPS id 6B95042DC5
+ for <dev@dpdk.org>; Sat,  5 Dec 2026 07:26:48 +0100 (CET)
+Received: by mail-pg1-f176.google.com with SMTP id
+ 41be03b00d2f7-ce12ecc2af9so383678a12.1
+ for <dev@dpdk.org>; Fri, 04 Dec 2026 22:26:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796452006;
- x=1797056806; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796452007;
+ x=1797056807; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=FMT+fCM/pyGbG0yo7tKdzW++aHGwiZlV2eiZef60Yg8=;
- b=F/pAi0ETbXHfSGjFRvsYZYGa05EVK4IS9M+kJvBbbTdIN7RjWIYlXP1lVnFaHh2GOx
- lXpQ2h5SBYo7MAt91Zqj7hs1rtC/o4UkFs5gop/tFWxn1W8zq83U10EWK24LEi2m4eSz
- QdeKQ3LcGX1u8gWvAqEb/mKDenqLG7vLfGmDSsJ+sydAsLpFJGWtCErc3aBxzn3s0tW7
- Ccn0P3iWZc8sN4m6dp5vyU5SgjNdGrEj55V/xoKexINJ5pyEuUhUcP5vpktKNAKTKbP5
- joly8HBWF5eDWK8G8gz832Sjsxu5IjNDxkrKOvz9KbxOGctuun1PiAkJzyzysFyheZwL
- 7k4g==
+ bh=fhqaWUIKA3AhEhSPUsrfyQ6IWVJ1+HADuCUlzMs9MsI=;
+ b=LVMmi8VLtbdm5zu3bgbHm/NOHDuO62IjCskPh8j9rPvtvu7pkN0L33kFy8hBJh7jch
+ DraGbwA2to/LqBlEZf7pWYnitk1uqTacIgTX8BKkKFk6uMr6cfRYYZ62F/Wcq4Y86/Eg
+ 3izj6H+poTNB3JOeHt9h+8gyA9xk7YeqyFnzBYb0R+68GFvGrg9WLOl/dSqNsI6ybekg
+ aCY/Z9fo+bTDlDPjZiaGx1xcFrfVgQg/AVbv6JV658XkoCocmgwoOefAgbHcAsfpmkc0
+ 6ervnTwGCSUdVzItPp09bIMvWz54ECVHTTb3icZm9n3EhAi09Q2fkfVlSizcj8Jfx2ny
+ XifQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796452006; x=1797056806;
+ d=1e100.net; s=20260707; t=1796452007; x=1797056807;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=FMT+fCM/pyGbG0yo7tKdzW++aHGwiZlV2eiZef60Yg8=;
- b=m6XX63tPfVYKpppLZDzor+USCbtotmGLOQewpTzBFJsH17rEIXGhemlyaFoAaLWBzn
- b3ipsrwUlaXwWaXkoTZlnmeJTyjossqDLRnHAzunhNkcsli0TKNDD/ztZSdyJavnjKUn
- oS9O+Rl1E8f3j5t9i9VsTCIvojRTc5oxgM2FyYheIJ5YB32tRK/7UF9ory8ofRSqnX7h
- DVl+F/45MzIa4Dmm+85G1d8MCsNpXWUnp1MRKPqeOqrnut60d2KN6o5M/hf01CmJdoz8
- W6f9gadI7xuk3cS6iDcy3XAvIQK9CUUaQsngy0btuXiHZR2NKKKT3UP+e+cdCV5gpjej
- u9CQ==
-X-Gm-Message-State: AB4q+uGfsFIPGxJi44XSXQvr0sNQo1+SFu0SEM+N8FSffBAToh65yfA2
- d7WeXzlPKSd1RQAvag1GM7qDMvs2llf14Z1ltEpT8JY431/AeKYI7npBfevuVhUGxozUyKliAlZ
- u/2tvysY=
-X-Gm-Gg: AZFdTZdoYEdSp2+PkEC3kciYHZMlOfoW3XzUBT88uqyuuKFL/iwx7/xthmTuNpHy5+n
- bnHBS0WcLz9b6pzsdLIrP2IuBRP4N5QdjGMLTmBWG7IffnNfGZgK+NBbkJOsDaoCQFk6vhR7akg
- TAQkiOV7s/5spL8ToGdniKu0mOZzxccXPcqc2d5t9vdumUelL6C3OEAuRJVGRfwbMgIqHtISTiD
- BBM5x/A88AyPPHGlog1RFel3NRrs3cDrRo2TZ5x+UxEqXE31AengbalmHx9lkmt6Gk/OO+CdB/J
- xAvWP5n+9Sy6KDRYgDUDfUq3j5rP+e2GKToJNcNfZ/Kr4g81M6SBJqm64WJWRUaUazcQjgTrHvY
- Mm48M449038t1CzAwbBPJQS/x+5N52vO8y2TxetkLRxxpbYPXxFLx5aQx6iKqX5Wy57N06JlVr5
- MmLvh+5XpeYHa+OOuNpMXBL4dU+mCtPmpLzfflhbjrI3tFC2yZoU0I67giZI9A3nmpcUFv/iJRr
- ZANFJ70N3mr3KHu9EEhoVH1BoRW7ZbILeoFIUhuKOZ1s8HbTf7KssRXo03nG989ihKONLTpFM47
- xzFge0HkiW7IRcueyGxRzwuCQUkFrOiBWhIAlQmcZ8ap7+Pc648XOIbW5TpEvUyfZglfIOxH5bf
- 5Wfb2HCSsVOo8lA==
-X-Received: by 2002:a17:90b:4c44:b0:3b5:8d10:28b2 with SMTP id
- 98e67ed59e1d1-3b5e0680e67mr3623442a91.44.1796452006004; 
+ bh=fhqaWUIKA3AhEhSPUsrfyQ6IWVJ1+HADuCUlzMs9MsI=;
+ b=a7useZuJHG11itnJFZ2F2QvsHsYEELH14aachrwx7W04zuHvV21lhga1zdm6cLTuPi
+ E9oUtRiEYV2W29gTZLgB5ZOcsqPqIg/rJptBKe/HbVh2vcKO8kCgB+bnyryRXKo3K9xZ
+ 777Uo7f5ApKf24QxNP8GI9eo5yi1VfbgVVF0LyubHvD3uwBa4orlhUZo+MqldZA4sy9d
+ KSdBAZIhCVz2y/hFKcoOl93M+tLqlxdeJ9qv70LMFHUzmqZSnNz4LoGycP+y2ePLkN+l
+ zFwOQk65j3mhnLvi5VIsH0paTP5fqqGkAZsjvQrRzH0GrkxHhcunXFIes9AZhSmu82gB
+ D6Lg==
+X-Gm-Message-State: AB4q+uGCMuG3xZhTFuCWDoAdzqx30c4La3MdYsAKJQ1AmzYWE0ZsJ+W9
+ /6zJ14iDDDeT1glX8sDtmuDn9RGp11MDD/ULiHdIVDbnmlTOB0Vq74uKSeAceiXSeA0KPuHSNF5
+ vpKjo
+X-Gm-Gg: AZFdTZfjmoekhFckMIUSx5TaOUfuEcsmUvaw593OFw5HrFtM1cIPQ4O+m4ZpEnHsbp2
+ j7HIwDFBcRQU5pAbTzPedJ95Z5D6w4+J+S7rEWzTXYLheWKnWXfNRZAa4IC6djzmE7/tt241+BM
+ emODXZayoTYkBeU6q0UySMxbXmAohhjn/AUHTDstgnLPU2okku+ePq5fxSob/pVFAl6KAs7HT70
+ kDF/hvtQffl47E2hdBIEKIbWvqrqif09XlLuZCqlwat6GYQZh8SoAcjyGWSHF222a59uxdxNNa3
+ ILHmw6wr2GAgIHSlTeHlcw13sI45KessOpn1/hl87IkAFqDakIhD9VbdrLAh8brsbDpYofi8rrV
+ xv9/l/9ldcPk0dqyQshoOYVC8HjNrXyZs9EcJtiORT2zXMmhlmsnYx5VkkjloWAEw0wdu2rNQi8
+ EVkADpIUrfforJAShvL48C3teh9ZTZooNEgZcNhIw8hn66MybBRlinvG+PWtYUrzQ8ocTJG99Kw
+ hH4bB9Bo3bHKKlP1pNno1SIvBbMUDc6H3JtdLTXYDE+YWKiYm1eUt7D0+BU2tnd6eGXLbYvye4z
+ RWEsLhiFq+hASdnvdZhCYKlx5ndPJgf9XPZjAiGj2Cz7ovaCsZPRwOQs5LYTwelZfeA9
+X-Received: by 2002:a17:90b:50ce:b0:3b5:35eb:5ea8 with SMTP id
+ 98e67ed59e1d1-3b5e0631c6bmr2873252a91.24.1796452006875; 
  Fri, 04 Dec 2026 22:26:46 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b6168d3e2fsm1162797a91.2.2026.12.04.22.26.45
+ 98e67ed59e1d1-3b6168d3e2fsm1162797a91.2.2026.12.04.22.26.46
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 22:26:45 -0800 (PST)
+ Fri, 04 Dec 2026 22:26:46 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Xingui Yang <yangxingui@huawei.com>,
- Chengwen Feng <fengchengwen@huawei.com>
-Subject: [PATCH v4 64/68] net/hns3: use kvargs hex helper for capability mask
-Date: Fri,  4 Dec 2026 22:20:41 -0800
-Message-ID: <20261205062551.19553-65-stephen@networkplumber.org>
+ Potnuri Bharat Teja <bharat@chelsio.com>
+Subject: [PATCH v4 65/68] net/cxgbe: use kvargs numeric helpers
+Date: Fri,  4 Dec 2026 22:20:42 -0800
+Message-ID: <20261205062551.19553-66-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261205062551.19553-1-stephen@networkplumber.org>
 References: <20260914054912.755403-1-stephen@networkplumber.org>
@@ -93,82 +91,116 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-hns3_parse_dev_caps_mask() does no validation whatsoever: strtoull() is
-called with neither errno cleared nor the end pointer checked, so
-"dev_caps_mask=junk" is silently taken as zero and "dev_caps_mask=-1"
-wraps around to enable every capability.
+check_devargs_handler() is a single handler shared by all five device
+arguments, which dispatches on the key to decide how to parse the value.
 
-The value is documented as a hexadecimal mask, so use
-rte_kvargs_handle_hex64(), which reads it as hexadecimal with or without
-a 0x prefix. The documented form "dev_caps_mask=0xF" is unchanged, and
-so is a bare "F".
+The dispatch is done with strncmp(key, NAME, strlen(key)), which compares
+only as many bytes as the key given by the user is long, so a short key
+matches a longer name by prefix. That is harmless today because
+rte_kvargs_process() has already selected the pairs by exact key, but it
+means the handler cannot tell which argument it was called for except by
+accident.
 
-Note that hns3_parse_devargs() discards the rte_kvargs_process() return
-value for every argument it parses, so a malformed mask is now reported
-but still leaves the default of zero in place rather than failing probe.
-Propagating those errors is a behaviour change per argument and is left
-for a separate patch.
+The filtermode and filtermask branch checks errno without clearing it
+first, so a stale ERANGE from unrelated earlier code rejects a valid
+mask. The boolean branch tests only for "1" and silently ignores
+anything else, so "keep_ovlan=yes" leaves the default in place without
+complaint.
 
-HNS3_CONVERT_TO_HEXADECIMAL loses its last user here, and
-HNS3_CONVERT_TO_DECIMAL lost its own earlier in this series, so remove
-both.
+Pass the handler to cxgbe_get_devargs() instead of having one handler
+work out what it was called for: rte_kvargs_handle_hex32() for the two
+masks, which are documented as hexadecimal, and rte_kvargs_handle_bool()
+for the three flags.
+
+The masks are still read as hexadecimal with or without a 0x prefix, so
+"filtermode=44" is unchanged. The flags now also accept "y", "yes",
+"on" and "true" as well as "1", and a value which is not a boolean at
+all is rejected rather than ignored. A bare "keep_ovlan" with no
+value now enables the flag, as elsewhere in the series, so the
+boolean keys go through rte_kvargs_process_opt().
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/hns3/hns3_common.c | 18 +-----------------
- drivers/net/hns3/hns3_common.h |  3 ---
- 2 files changed, 1 insertion(+), 20 deletions(-)
+ drivers/net/cxgbe/cxgbe_main.c | 44 ++++++++++------------------------
+ 1 file changed, 12 insertions(+), 32 deletions(-)
 
-diff --git a/drivers/net/hns3/hns3_common.c b/drivers/net/hns3/hns3_common.c
-index dd761fcef6..4ba440e57e 100644
---- a/drivers/net/hns3/hns3_common.c
-+++ b/drivers/net/hns3/hns3_common.c
-@@ -205,22 +205,6 @@ hns3_get_io_hint_func_name(uint32_t hint)
+diff --git a/drivers/net/cxgbe/cxgbe_main.c b/drivers/net/cxgbe/cxgbe_main.c
+index 2ed21f2d66..b99704ef5e 100644
+--- a/drivers/net/cxgbe/cxgbe_main.c
++++ b/drivers/net/cxgbe/cxgbe_main.c
+@@ -744,36 +744,11 @@ void cxgbe_print_port_info(struct adapter *adap)
  	}
  }
  
--static int
--hns3_parse_dev_caps_mask(const char *key, const char *value, void *extra_args)
+-static int check_devargs_handler(const char *key, const char *value, void *p)
 -{
--	uint64_t val;
+-	if (!strncmp(key, CXGBE_DEVARG_CMN_KEEP_OVLAN, strlen(key)) ||
+-	    !strncmp(key, CXGBE_DEVARG_CMN_TX_MODE_LATENCY, strlen(key)) ||
+-	    !strncmp(key, CXGBE_DEVARG_VF_FORCE_LINK_UP, strlen(key))) {
+-		if (!strncmp(value, "1", 1)) {
+-			bool *dst_val = (bool *)p;
 -
--	RTE_SET_USED(key);
+-			*dst_val = true;
+-		}
+-	}
 -
--	if (value == NULL || extra_args == NULL)
--		return 0;
+-	if (!strncmp(key, CXGBE_DEVARG_PF_FILTER_MODE, strlen(key)) ||
+-	    !strncmp(key, CXGBE_DEVARG_PF_FILTER_MASK, strlen(key))) {
+-		u32 *dst_val = (u32 *)p;
+-		char *endptr = NULL;
+-		u32 arg_val;
 -
--	val = strtoull(value, NULL, HNS3_CONVERT_TO_HEXADECIMAL);
--	*(uint64_t *)extra_args = val;
+-		arg_val = strtoul(value, &endptr, 16);
+-		if (errno || endptr == value)
+-			return -EINVAL;
+-
+-		*dst_val = arg_val;
+-	}
 -
 -	return 0;
 -}
 -
- static int
- hns3_parse_mbx_time_limit(const char *key, const char *value, void *extra_args)
++/* A boolean key may be given with no value, which rte_kvargs_process()
++ * rejects before the handler sees it, so those use the _opt variant.
++ */
+ static int cxgbe_get_devargs(struct rte_devargs *devargs, const char *key,
+-			     void *p)
++			     arg_handler_t handler, void *p, bool optional)
  {
-@@ -341,7 +325,7 @@ hns3_parse_devargs(struct rte_eth_dev *dev)
- 	(void)rte_kvargs_process(kvlist, HNS3_DEVARG_TX_FUNC_HINT,
- 			   &hns3_parse_io_hint_func, &tx_func_hint);
- 	(void)rte_kvargs_process(kvlist, HNS3_DEVARG_DEV_CAPS_MASK,
--			   &hns3_parse_dev_caps_mask, &dev_caps_mask);
-+			   rte_kvargs_handle_hex64, &dev_caps_mask);
- 	(void)rte_kvargs_process(kvlist, HNS3_DEVARG_MBX_TIME_LIMIT_MS,
- 			   &hns3_parse_mbx_time_limit, &mbx_time_limit_ms);
- 	if (!hns->is_vf) {
-diff --git a/drivers/net/hns3/hns3_common.h b/drivers/net/hns3/hns3_common.h
-index 7b3f96b01a..967cde9e39 100644
---- a/drivers/net/hns3/hns3_common.h
-+++ b/drivers/net/hns3/hns3_common.h
-@@ -9,9 +9,6 @@
+ 	struct rte_kvargs *kvlist;
+ 	int ret = 0;
+@@ -788,7 +763,10 @@ static int cxgbe_get_devargs(struct rte_devargs *devargs, const char *key,
+ 	if (!rte_kvargs_count(kvlist, key))
+ 		goto out;
  
- #include "hns3_ethdev.h"
+-	ret = rte_kvargs_process(kvlist, key, check_devargs_handler, p);
++	if (optional)
++		ret = rte_kvargs_process_opt(kvlist, key, handler, p);
++	else
++		ret = rte_kvargs_process(kvlist, key, handler, p);
  
--#define HNS3_CONVERT_TO_DECIMAL 10
--#define HNS3_CONVERT_TO_HEXADECIMAL 16
--
- enum {
- 	HNS3_IO_FUNC_HINT_NONE = 0,
- 	HNS3_IO_FUNC_HINT_VEC,
+ out:
+ 	rte_kvargs_free(kvlist);
+@@ -807,7 +785,8 @@ static void cxgbe_get_devargs_int(struct adapter *adap, bool *dst,
+ 	if (!pdev)
+ 		return;
+ 
+-	ret = cxgbe_get_devargs(pdev->device.devargs, key, &devarg_value);
++	ret = cxgbe_get_devargs(pdev->device.devargs, key,
++				rte_kvargs_handle_bool, &devarg_value, true);
+ 	if (ret)
+ 		return;
+ 
+@@ -825,7 +804,8 @@ static void cxgbe_get_devargs_u32(struct adapter *adap, u32 *dst,
+ 	if (!pdev)
+ 		return;
+ 
+-	ret = cxgbe_get_devargs(pdev->device.devargs, key, &devarg_value);
++	ret = cxgbe_get_devargs(pdev->device.devargs, key,
++				rte_kvargs_handle_hex32, &devarg_value, false);
+ 	if (ret)
+ 		return;
+ 
 -- 
 2.53.0
 
