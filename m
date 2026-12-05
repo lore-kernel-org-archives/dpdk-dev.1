@@ -2,73 +2,73 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09142606A31F
-	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 20:59:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12E33606A31F
+	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 20:59:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=phNfFgGw
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=G62Mpfud
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 0E06242DF0;
-	Sat,  5 Dec 2026 21:53:28 +0100 (CET)
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com
- [209.85.215.172])
- by mails.dpdk.org (Postfix) with ESMTPS id 59402410D3
- for <dev@dpdk.org>; Sat,  5 Dec 2026 21:53:25 +0100 (CET)
-Received: by mail-pg1-f172.google.com with SMTP id
- 41be03b00d2f7-cdb2dfcca94so984639a12.1
- for <dev@dpdk.org>; Sat, 05 Dec 2026 12:53:25 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 2BAD942E12;
+	Sat,  5 Dec 2026 21:53:29 +0100 (CET)
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com
+ [209.85.210.171])
+ by mails.dpdk.org (Postfix) with ESMTPS id 28ED242D90
+ for <dev@dpdk.org>; Sat,  5 Dec 2026 21:53:26 +0100 (CET)
+Received: by mail-pf1-f171.google.com with SMTP id
+ d2e1a72fcca58-8ddcf080ac9so1056356b3a.2
+ for <dev@dpdk.org>; Sat, 05 Dec 2026 12:53:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796504004;
- x=1797108804; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796504005;
+ x=1797108805; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=haFkOd+D52inmut0Rabd6NyIG91MMcR2FPxYvbIdtyw=;
- b=phNfFgGw8NuRFqurEGkoBStbVcerklfX2eTx+7Ry/te1R7GH6CQ8SACZejjme7/4Mu
- zWtTdf9I1v+QR5nQTl+WzIIA9VtzxivzI2nRMmtcWmvDt3X1ajXPOYJgvE6+IYcnFrZ4
- XIlKusE7vr9yfFiqsP50VojtParOS0SRMbzbTMnjMA0V4i/QlrFe4z3BLEgotr8Cjp1Q
- YfXqCjYeA3b0A3sXMpy72wp1NkFckFJ6h6VCzpiIskCwDg7fdtFORw0ur/8Q7dz22j39
- 2hjQOO8s2oYyWFlSZOSvM8rYw7GQSs4BJKhKpLHblFxRJtLaTeFQFn4gzRYyg9b4QDzW
- fncw==
+ bh=2d5I6RfGs4ozcuWRP0apnYYyVJP+5TNX2DKnH1VeMbU=;
+ b=G62MpfudYGcK0E/AP13V8Wo0s00MNwExbDDcEOPKbfD08ALSRrHmmJWY9I7FEEgr+1
+ GFMnQ5Glit0TKTmwMJbZKM20QoKtMq4cV+LO4ag3uaSZeqdzj57sIzBFul6ao8KjhjQp
+ QvVbyUZr5O5oCgWD+4PgHGhSm5gD644O89KNkwBb+JU3rbIC15qzNRwU6DygvankxE0/
+ OoKKzD9GaqdBOBZeri4zvVA2FcNQnCq5FzDNVNj9a89d0XlhNQAivCLJDCac/GMHVNHJ
+ h2bXGoY7K6nxhlZkuZ0aJKMg7Ya7Y7t3RulwY8ZkP5fnF8ddexvXvRnrh8SJmGUkfLhc
+ fLnw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796504004; x=1797108804;
+ d=1e100.net; s=20260707; t=1796504005; x=1797108805;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=haFkOd+D52inmut0Rabd6NyIG91MMcR2FPxYvbIdtyw=;
- b=lFVmgkTY9BfCJcOPOLjYOBvl97hKLqJLrbn+oq4zkRvkIFGY/K3D4iIUxLBa5FKnGs
- srTQzxWSXxExaC79odF+52vDxZxXBUOPtP2uyh/grU6WBiL8ktydgE0BLbgNRQGVCKeh
- 5BDQ2VBlOfHfR6zSWYWOxPrC4NRm/H2ffzOxyMtYXgbf4HE/oszk5vZAjcG/EANxTjng
- 8mbrLvcVMoJ5cF+1DNAk7q6z+eekR3R5dLrbHHzOFiLISdbf78eGhbKN5QsJQ5yEsvkF
- JbVXwFQwQ8vQhI8kuuPh1tmyn/kV+skjssJXT8BQuY/foi1E4bv9yh70mpT+vLM+27Mn
- iheQ==
-X-Gm-Message-State: AB4q+uFp4zwoZ+7KouZ2pLDxY++wXji/dM7FUKe+xmyhz1j3Pgn9+fD6
- gavfN3nri0vT9ovEQlgnXcCzduBdi3qe11wwJojnl0GaxqfTb1EmIjHkpGEI5Ks8908hXJGZzdZ
- gS9bVgFs=
-X-Gm-Gg: AZFdTZdUebhuKlujegVGSttE3n8/UsOtzLb8QwuVcPLLqs0qHxc2g/v2DurxxZvvr1K
- Arxo8wrdDcsByQOB2pk28t7RHDagiFCfGUKMq4VUk0Nvzt17x+9YOxbV7HuSRwJqooqX130ZpZ4
- Ok1Qc+LfwlUsnK6kEsrz1D/vvBmsQ8Ag/zP86D6vb/HUpao9o0uONmS5py7+wV34yn73KBFRAS+
- bn/WKsZM6BxcJlomsDJdpb3ZVUialPPR9hRmrctYT3XtVFuQFfOX/Y4DB/DJd2zhmoLxe/9AXKW
- AgQUHNaGffO6j7DET5cLq0rn5mw9WhX0sB/0fef4ubEPyjZO/NO8tf6cl+PJ8BCYg9350Kmq02g
- kAkJgKIgn/61YtdYLDQZGWhCBkhuKTlkWbd9R86yaVur79ixDq58kPYDSJ9Vsg0RdS5cGNDFbyJ
- 7C/TP/mPoR4fZYeKCMgqjzPVHYGmFuH/nOftlw6GT6TUMji5raoB1CGqI23+mnaRJAbvNCVaDXe
- bERcMJ4JaJMf0mfuP4EToRLgsR7NL9xnRx/YIMyyiUEY444GPezR4PpLX/xYxH3J4eIafdwYOUG
- Sm0PUWqRpwCN/lAVxEfPfLMth79jCs17HXPsfIVQ1IrkLgTs5Dn4jN2ZNkJdcH8vJhDe
-X-Received: by 2002:a17:90a:e7c6:b0:3b0:9782:8721 with SMTP id
- 98e67ed59e1d1-3b5e061c198mr5082055a91.36.1796504003836; 
- Sat, 05 Dec 2026 12:53:23 -0800 (PST)
+ bh=2d5I6RfGs4ozcuWRP0apnYYyVJP+5TNX2DKnH1VeMbU=;
+ b=2Li5xx65OoH9/1RPrPfbonmXEOTI+4iiJoeYrHoCh5aMOKDkILwcnlQ+tKAzkfEMWs
+ Yq+s2lZazU9JEGGrq3zn9p+g8u4QBImW3TR8dYU6tmrNK7uV32GtxUe4DnR7iSvHAP07
+ GYZBew+K6TJ7YeNZtJoLjLBXS2qQ9paAb82kMBA/TvkeaM0G6fChi5iXgBiNkBQrNXE9
+ wTB/gRXbKo8729PMypjItTlCkal5kOALeMy7aTOhuOBqAX7v/VR7SxpyLlk3HPTcFX3O
+ DcGcV5T6rGTW7qZv9je6uqUid9c0FAmIgihftQY4rpjYx1LXHycndBoeLYsbc/h83+Bv
+ AErg==
+X-Gm-Message-State: AB4q+uH6+7lBq+9mMYYCSnMfS1ezLcrMgO7kQs60r/rGuR3IobOji2ae
+ 4NTA6KXdKs9MKYQqYzG2UsTQYeiglO2NsFFGndaaRI+2vZMame7I676OCXoR8Q1P3VIXVnRxoZS
+ XgLTOVws=
+X-Gm-Gg: AZFdTZehAFS5cocWq2GzFKG3t0wUw5Dmnon7juJhLwqg1L2uIpuuqaE72s3IaLQfXTs
+ 5waS0a5yeTuDoXdbWimkCBowWT5QMtfZhMSTzG4PNEdQdfak24hf3+NemEXzRHcOblshsTvyDth
+ jFv6DfEmAzDWh0NtzRMaxsBOSzrdZdRuJ2n6jC0LdCUDDEqp8F2KqD8vWl86Ew/xjPHpUKGUj5S
+ pPbWUsGn58Okz70oVLR1rIjUx8zbE2z5aX+E7OdB78qNneFewnEjXArxBzykkcMuFH0Qh1pZZp+
+ rW4ixcHKTXZRcUSYYqAK/fOWAl8MNvCpR2GZvWJke8Deb6C+V9vftASjGtrMN4ZhsUcU8JMeZvG
+ QgFMe8wyyTZyqnx4mLRoTPvic6k3uczcaX1SRoKw2tey6JboKYPKLI2i3DclaeBZVoZlc5FEGIA
+ GqqCc+zDhjUuNzsuubsTlwCpLUZS1WPDqZWvwzfNr393xcpEDUNuGfsH/ugOJmdjC9nt2MQPxRR
+ Vf8g1QbUBQDYYp9b0F9/fdetXJVw8xcHS7Gp9v3gc7dSgD6TH2aOkVFfs3Urz+wF6+NolblxRz3
+ u93hHXAWqmzQzAuFBDeP8L/3nVUszT8jDh5uFQy/wxQypNMmMDsX+vQ+RciBD4aZCWqL
+X-Received: by 2002:a17:90b:5866:b0:3b0:9deb:d994 with SMTP id
+ 98e67ed59e1d1-3b5e06887b3mr5279822a91.64.1796504004597; 
+ Sat, 05 Dec 2026 12:53:24 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b6166c7c72sm2965998a91.3.2026.12.05.12.53.23
+ 98e67ed59e1d1-3b6166c7c72sm2965998a91.3.2026.12.05.12.53.24
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 05 Dec 2026 12:53:23 -0800 (PST)
+ Sat, 05 Dec 2026 12:53:24 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Kishore Padmanabha <kishore.padmanabha@broadcom.com>,
- Ajit Khaparde <ajit.khaparde@broadcom.com>
-Subject: [PATCH v5 51/68] net/bnxt: use kvargs numeric helpers
-Date: Sat,  5 Dec 2026 12:50:22 -0800
-Message-ID: <20261205205221.1131118-52-stephen@networkplumber.org>
+ Matan Azrad <matan@nvidia.com>,
+ Viacheslav Ovsiienko <viacheslavo@nvidia.com>
+Subject: [PATCH v5 52/68] net/mlx4: use kvargs numeric helpers
+Date: Sat,  5 Dec 2026 12:50:23 -0800
+Message-ID: <20261205205221.1131118-53-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261205205221.1131118-1-stephen@networkplumber.org>
 References: <20260914054912.755403-1-stephen@networkplumber.org>
@@ -92,346 +92,109 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-All fourteen handlers repeat the same open coded conversion, testing
-errno for ERANGE without ever clearing it first. A stale ERANGE left by
-earlier code therefore rejects a valid value, and the test only fires at
-all when the result happens to be ULONG_MAX.
+mlx4_arg_parse() checks errno without clearing it first, so a stale
+value left by earlier code rejects a valid argument, while a malformed
+value such as "abc" sets no errno at all and is silently taken as zero.
+The end pointer is never checked, so "1junk" is accepted.
 
-The per-argument range checks are left as they are, since they carry the
-documented limits for each devarg.
+Base 0 was used, so a leading zero silently selected octal.
+
+The PCI_SLOT_NAME parser is left alone: it reads sysfs rather than a
+device argument.
+
+mr_ext_memseg_en is a boolean, so make the mlx4_conf field bool and
+parse it with rte_kvargs_handle_bool(). mlx4_arg_parse() serves several
+keys through a cast function pointer, so the boolean gets a call of its
+own and the generic loop skips it. The one bit field it is later copied
+into stays as it is.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/bnxt/bnxt_ethdev.c | 106 ++++++++++-----------------------
- 1 file changed, 32 insertions(+), 74 deletions(-)
+ drivers/net/mlx4/mlx4.c | 33 +++++++++++++++++++++------------
+ 1 file changed, 21 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/net/bnxt/bnxt_ethdev.c b/drivers/net/bnxt/bnxt_ethdev.c
-index fc417cda07..696a5a9ab8 100644
---- a/drivers/net/bnxt/bnxt_ethdev.c
-+++ b/drivers/net/bnxt/bnxt_ethdev.c
-@@ -5850,8 +5850,7 @@ bnxt_parse_devarg_flow_xstat(__rte_unused const char *key,
- 			     const char *value, void *opaque_arg)
+diff --git a/drivers/net/mlx4/mlx4.c b/drivers/net/mlx4/mlx4.c
+index c5015bc03c..c3794cd798 100644
+--- a/drivers/net/mlx4/mlx4.c
++++ b/drivers/net/mlx4/mlx4.c
+@@ -70,7 +70,7 @@ struct mlx4_conf {
+ 		uint32_t present; /**< Bit-field for existing ports. */
+ 		uint32_t enabled; /**< Bit-field for user-enabled ports. */
+ 	} ports;
+-	int mr_ext_memseg_en;
++	bool mr_ext_memseg_en;
+ 	/** Whether memseg should be extended for MR creation. */
+ };
+ 
+@@ -532,12 +532,10 @@ mlx4_ibv_device_to_pci_addr(const struct ibv_device *device,
+ static int
+ mlx4_arg_parse(const char *key, const char *val, struct mlx4_conf *conf)
  {
- 	struct bnxt *bp = opaque_arg;
--	unsigned long flow_xstat;
--	char *end = NULL;
-+	uint64_t flow_xstat;
+-	unsigned long tmp;
++	uint64_t tmp;
  
- 	if (!value || !opaque_arg) {
- 		PMD_DRV_LOG_LINE(ERR,
-@@ -5859,9 +5858,7 @@ bnxt_parse_devarg_flow_xstat(__rte_unused const char *key,
- 		return -EINVAL;
+-	errno = 0;
+-	tmp = strtoul(val, NULL, 0);
+-	if (errno) {
+-		rte_errno = errno;
++	if (rte_kvargs_to_uint(val, 0, UINT32_MAX, &tmp) < 0) {
++		rte_errno = EINVAL;
+ 		WARN("%s: \"%s\" is not a valid integer", key, val);
+ 		return -rte_errno;
  	}
+@@ -545,18 +543,16 @@ mlx4_arg_parse(const char *key, const char *val, struct mlx4_conf *conf)
+ 		uint32_t ports = rte_log2_u32(conf->ports.present + 1);
  
--	flow_xstat = strtoul(value, &end, 10);
--	if (end == NULL || *end != '\0' ||
--	    (flow_xstat == ULONG_MAX && errno == ERANGE)) {
-+	if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &flow_xstat) < 0) {
- 		PMD_DRV_LOG_LINE(ERR,
- 			    "Invalid parameter passed to flow_xstat devarg.");
- 		return -EINVAL;
-@@ -5885,8 +5882,7 @@ bnxt_parse_devarg_max_num_kflows(__rte_unused const char *key,
- 					const char *value, void *opaque_arg)
- {
- 	struct bnxt *bp = opaque_arg;
--	unsigned long max_num_kflows;
--	char *end = NULL;
-+	uint64_t max_num_kflows;
- 
- 	if (!value || !opaque_arg) {
- 		PMD_DRV_LOG_LINE(ERR,
-@@ -5894,9 +5890,7 @@ bnxt_parse_devarg_max_num_kflows(__rte_unused const char *key,
- 		return -EINVAL;
+ 		if (tmp >= ports) {
+-			ERROR("port index %lu outside range [0,%" PRIu32 ")",
+-			      tmp, ports);
++			ERROR("port index %u outside range [0,%u)",
++			      (unsigned int)tmp, ports);
+ 			return -EINVAL;
+ 		}
+ 		if (!(conf->ports.present & (1 << tmp))) {
+ 			rte_errno = EINVAL;
+-			ERROR("invalid port index %lu", tmp);
++			ERROR("invalid port index %u", (unsigned int)tmp);
+ 			return -rte_errno;
+ 		}
+ 		conf->ports.enabled |= 1 << tmp;
+-	} else if (strcmp(MLX4_MR_EXT_MEMSEG_EN_KVARG, key) == 0) {
+-		conf->mr_ext_memseg_en = !!tmp;
+ 	} else {
+ 		rte_errno = EINVAL;
+ 		WARN("%s: unknown parameter", key);
+@@ -590,8 +586,21 @@ mlx4_args(struct rte_devargs *devargs, struct mlx4_conf *conf)
+ 		ERROR("failed to parse kvargs");
+ 		return -rte_errno;
  	}
- 
--	max_num_kflows = strtoul(value, &end, 10);
--	if (end == NULL || *end != '\0' ||
--		(max_num_kflows == ULONG_MAX && errno == ERANGE)) {
-+	if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &max_num_kflows) < 0) {
- 		PMD_DRV_LOG_LINE(ERR,
- 			"Invalid parameter passed to max_num_kflows devarg.");
- 		return -EINVAL;
-@@ -5910,8 +5904,8 @@ bnxt_parse_devarg_max_num_kflows(__rte_unused const char *key,
- 
- 	bp->max_num_kflows = max_num_kflows;
- 	if (bp->max_num_kflows)
--		PMD_DRV_LOG_LINE(INFO, "max_num_kflows set as %ldK.",
--				max_num_kflows);
-+		PMD_DRV_LOG_LINE(INFO, "max_num_kflows set as %uK.",
-+				(unsigned int)max_num_kflows);
- 
- 	return 0;
- }
-@@ -5921,8 +5915,7 @@ bnxt_parse_devarg_cqe_mode(__rte_unused const char *key,
- 			   const char *value, void *opaque_arg)
- {
- 	struct bnxt *bp = opaque_arg;
--	unsigned long cqe_mode;
--	char *end = NULL;
-+	uint64_t cqe_mode;
- 
- 	if (!value || !opaque_arg) {
- 		PMD_DRV_LOG_LINE(ERR,
-@@ -5931,9 +5924,7 @@ bnxt_parse_devarg_cqe_mode(__rte_unused const char *key,
- 		return -EINVAL;
- 	}
- 
--	cqe_mode = strtoul(value, &end, 10);
--	if (end == NULL || *end != '\0' ||
--	    (cqe_mode == ULONG_MAX && errno == ERANGE)) {
-+	if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &cqe_mode) < 0) {
- 		PMD_DRV_LOG_LINE(ERR,
- 			    "Invalid parameter passed to cqe-mode "
- 			    "devargs.");
-@@ -5958,8 +5949,7 @@ bnxt_parse_devarg_app_instance_id(__rte_unused const char *key,
- 				  const char *value, void *opaque_arg)
- {
- 	struct bnxt *bp = opaque_arg;
--	unsigned long app_instance_id;
--	char *end = NULL;
-+	uint64_t app_instance_id;
- 
- 	if (!opaque_arg) {
- 		PMD_DRV_LOG_LINE(ERR,
-@@ -5967,9 +5957,7 @@ bnxt_parse_devarg_app_instance_id(__rte_unused const char *key,
- 		return -EINVAL;
- 	}
- 
--	app_instance_id = strtoul(value, &end, 10);
--	if (end == NULL || *end != '\0' ||
--	    (app_instance_id == ULONG_MAX && errno == ERANGE)) {
-+	if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &app_instance_id) < 0) {
- 		PMD_DRV_LOG_LINE(ERR,
- 				 "Invalid parameter passed to instance devargs");
- 		return -EINVAL;
-@@ -5992,8 +5980,7 @@ bnxt_parse_devarg_app_id(__rte_unused const char *key,
- 				 const char *value, void *opaque_arg)
- {
- 	struct bnxt *bp = opaque_arg;
--	unsigned long app_id;
--	char *end = NULL;
-+	uint64_t app_id;
- 
- 	if (!value || !opaque_arg) {
- 		PMD_DRV_LOG_LINE(ERR,
-@@ -6002,9 +5989,7 @@ bnxt_parse_devarg_app_id(__rte_unused const char *key,
- 		return -EINVAL;
- 	}
- 
--	app_id = strtoul(value, &end, 10);
--	if (end == NULL || *end != '\0' ||
--	    (app_id == ULONG_MAX && errno == ERANGE)) {
-+	if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &app_id) < 0) {
- 		PMD_DRV_LOG_LINE(ERR,
- 			    "Invalid parameter passed to app_id "
- 			    "devargs.");
-@@ -6028,8 +6013,7 @@ bnxt_parse_devarg_ieee_1588(__rte_unused const char *key,
- 			    const char *value, void *opaque_arg)
- {
- 	struct bnxt *bp = opaque_arg;
--	unsigned long ieee_1588;
--	char *end = NULL;
-+	uint64_t ieee_1588;
- 
- 	if (!value || !opaque_arg) {
- 		PMD_DRV_LOG_LINE(ERR,
-@@ -6038,9 +6022,7 @@ bnxt_parse_devarg_ieee_1588(__rte_unused const char *key,
- 		return -EINVAL;
- 	}
- 
--	ieee_1588 = strtoul(value, &end, 10);
--	if (end == NULL || *end != '\0' ||
--	    (ieee_1588 == ULONG_MAX && errno == ERANGE)) {
-+	if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &ieee_1588) < 0) {
- 		PMD_DRV_LOG_LINE(ERR,
- 			    "Invalid parameter passed to ieee_1588 "
- 			    "devargs.");
-@@ -6072,8 +6054,7 @@ bnxt_parse_devarg_rep_is_pf(__rte_unused const char *key,
- 			    const char *value, void *opaque_arg)
- {
- 	struct bnxt_representor *vfr_bp = opaque_arg;
--	unsigned long rep_is_pf;
--	char *end = NULL;
-+	uint64_t rep_is_pf;
- 
- 	if (!value || !opaque_arg) {
- 		PMD_DRV_LOG_LINE(ERR,
-@@ -6081,9 +6062,7 @@ bnxt_parse_devarg_rep_is_pf(__rte_unused const char *key,
- 		return -EINVAL;
- 	}
- 
--	rep_is_pf = strtoul(value, &end, 10);
--	if (end == NULL || *end != '\0' ||
--	    (rep_is_pf == ULONG_MAX && errno == ERANGE)) {
-+	if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &rep_is_pf) < 0) {
- 		PMD_DRV_LOG_LINE(ERR,
- 			    "Invalid parameter passed to rep_is_pf devargs.");
- 		return -EINVAL;
-@@ -6109,8 +6088,7 @@ bnxt_parse_devarg_rep_based_pf(__rte_unused const char *key,
- 			       const char *value, void *opaque_arg)
- {
- 	struct bnxt_representor *vfr_bp = opaque_arg;
--	unsigned long rep_based_pf;
--	char *end = NULL;
-+	uint64_t rep_based_pf;
- 
- 	if (!value || !opaque_arg) {
- 		PMD_DRV_LOG_LINE(ERR,
-@@ -6119,9 +6097,7 @@ bnxt_parse_devarg_rep_based_pf(__rte_unused const char *key,
- 		return -EINVAL;
- 	}
- 
--	rep_based_pf = strtoul(value, &end, 10);
--	if (end == NULL || *end != '\0' ||
--	    (rep_based_pf == ULONG_MAX && errno == ERANGE)) {
-+	if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &rep_based_pf) < 0) {
- 		PMD_DRV_LOG_LINE(ERR,
- 			    "Invalid parameter passed to rep_based_pf "
- 			    "devargs.");
-@@ -6147,8 +6123,7 @@ bnxt_parse_devarg_rep_q_r2f(__rte_unused const char *key,
- 			    const char *value, void *opaque_arg)
- {
- 	struct bnxt_representor *vfr_bp = opaque_arg;
--	unsigned long rep_q_r2f;
--	char *end = NULL;
-+	uint64_t rep_q_r2f;
- 
- 	if (!value || !opaque_arg) {
- 		PMD_DRV_LOG_LINE(ERR,
-@@ -6157,9 +6132,7 @@ bnxt_parse_devarg_rep_q_r2f(__rte_unused const char *key,
- 		return -EINVAL;
- 	}
- 
--	rep_q_r2f = strtoul(value, &end, 10);
--	if (end == NULL || *end != '\0' ||
--	    (rep_q_r2f == ULONG_MAX && errno == ERANGE)) {
-+	if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &rep_q_r2f) < 0) {
- 		PMD_DRV_LOG_LINE(ERR,
- 			    "Invalid parameter passed to rep_q_r2f "
- 			    "devargs.");
-@@ -6184,8 +6157,7 @@ bnxt_parse_devarg_rep_q_f2r(__rte_unused const char *key,
- 			    const char *value, void *opaque_arg)
- {
- 	struct bnxt_representor *vfr_bp = opaque_arg;
--	unsigned long rep_q_f2r;
--	char *end = NULL;
-+	uint64_t rep_q_f2r;
- 
- 	if (!value || !opaque_arg) {
- 		PMD_DRV_LOG_LINE(ERR,
-@@ -6194,9 +6166,7 @@ bnxt_parse_devarg_rep_q_f2r(__rte_unused const char *key,
- 		return -EINVAL;
- 	}
- 
--	rep_q_f2r = strtoul(value, &end, 10);
--	if (end == NULL || *end != '\0' ||
--	    (rep_q_f2r == ULONG_MAX && errno == ERANGE)) {
-+	if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &rep_q_f2r) < 0) {
- 		PMD_DRV_LOG_LINE(ERR,
- 			    "Invalid parameter passed to rep_q_f2r "
- 			    "devargs.");
-@@ -6221,8 +6191,7 @@ bnxt_parse_devarg_rep_fc_r2f(__rte_unused const char *key,
- 			     const char *value, void *opaque_arg)
- {
- 	struct bnxt_representor *vfr_bp = opaque_arg;
--	unsigned long rep_fc_r2f;
--	char *end = NULL;
-+	uint64_t rep_fc_r2f;
- 
- 	if (!value || !opaque_arg) {
- 		PMD_DRV_LOG_LINE(ERR,
-@@ -6231,9 +6200,7 @@ bnxt_parse_devarg_rep_fc_r2f(__rte_unused const char *key,
- 		return -EINVAL;
- 	}
- 
--	rep_fc_r2f = strtoul(value, &end, 10);
--	if (end == NULL || *end != '\0' ||
--	    (rep_fc_r2f == ULONG_MAX && errno == ERANGE)) {
-+	if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &rep_fc_r2f) < 0) {
- 		PMD_DRV_LOG_LINE(ERR,
- 			    "Invalid parameter passed to rep_fc_r2f "
- 			    "devargs.");
-@@ -6248,7 +6215,7 @@ bnxt_parse_devarg_rep_fc_r2f(__rte_unused const char *key,
- 
- 	vfr_bp->flags |= BNXT_REP_FC_R2F_VALID;
- 	vfr_bp->rep_fc_r2f = rep_fc_r2f;
--	PMD_DRV_LOG_LINE(INFO, "rep-fc-r2f = %lu", rep_fc_r2f);
-+	PMD_DRV_LOG_LINE(INFO, "rep-fc-r2f = %u", (unsigned int)rep_fc_r2f);
- 
- 	return 0;
- }
-@@ -6258,8 +6225,7 @@ bnxt_parse_devarg_rep_fc_f2r(__rte_unused const char *key,
- 			     const char *value, void *opaque_arg)
- {
- 	struct bnxt_representor *vfr_bp = opaque_arg;
--	unsigned long rep_fc_f2r;
--	char *end = NULL;
-+	uint64_t rep_fc_f2r;
- 
- 	if (!value || !opaque_arg) {
- 		PMD_DRV_LOG_LINE(ERR,
-@@ -6268,9 +6234,7 @@ bnxt_parse_devarg_rep_fc_f2r(__rte_unused const char *key,
- 		return -EINVAL;
- 	}
- 
--	rep_fc_f2r = strtoul(value, &end, 10);
--	if (end == NULL || *end != '\0' ||
--	    (rep_fc_f2r == ULONG_MAX && errno == ERANGE)) {
-+	if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &rep_fc_f2r) < 0) {
- 		PMD_DRV_LOG_LINE(ERR,
- 			    "Invalid parameter passed to rep_fc_f2r "
- 			    "devargs.");
-@@ -6285,7 +6249,7 @@ bnxt_parse_devarg_rep_fc_f2r(__rte_unused const char *key,
- 
- 	vfr_bp->flags |= BNXT_REP_FC_F2R_VALID;
- 	vfr_bp->rep_fc_f2r = rep_fc_f2r;
--	PMD_DRV_LOG_LINE(INFO, "rep-fc-f2r = %lu", rep_fc_f2r);
-+	PMD_DRV_LOG_LINE(INFO, "rep-fc-f2r = %u", (unsigned int)rep_fc_f2r);
- 
- 	return 0;
- }
-@@ -6295,8 +6259,7 @@ bnxt_parse_devarg_representor_mode(__rte_unused const char *key,
- 				   const char *value, void *opaque_arg)
- {
- 	struct bnxt *bp = opaque_arg;
--	unsigned long rep;
--	char *end = NULL;
-+	uint64_t rep;
- 
- 	if (!value || !opaque_arg) {
- 		PMD_DRV_LOG_LINE(ERR,
-@@ -6304,9 +6267,7 @@ bnxt_parse_devarg_representor_mode(__rte_unused const char *key,
- 		return -EINVAL;
- 	}
- 
--	rep = strtoul(value, &end, 10);
--	if (end == NULL || *end != '\0' ||
--	    (rep == ULONG_MAX && errno == ERANGE)) {
-+	if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &rep) < 0) {
- 		PMD_DRV_LOG_LINE(ERR,
- 				 "Invalid param passed to rep mode in devargs");
- 		return -EINVAL;
-@@ -6324,8 +6285,7 @@ bnxt_parse_devarg_scalar_mode(__rte_unused const char *key,
- 			      const char *value, void *opaque_arg)
- {
- 	struct bnxt *bp = opaque_arg;
--	unsigned long rep;
--	char *end = NULL;
-+	uint64_t rep;
- 
- 	if (!value || !opaque_arg) {
- 		PMD_DRV_LOG_LINE(ERR,
-@@ -6333,9 +6293,7 @@ bnxt_parse_devarg_scalar_mode(__rte_unused const char *key,
- 		return -EINVAL;
- 	}
- 
--	rep = strtoul(value, &end, 10);
--	if (end == NULL || *end != '\0' ||
--	    (rep == ULONG_MAX && errno == ERANGE)) {
-+	if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &rep) < 0) {
- 		PMD_DRV_LOG_LINE(ERR,
- 				 "Invalid param passed to scalar mode in devargs");
- 		return -EINVAL;
++	/*
++	 * mr_ext_memseg_en is a boolean and has a handler of its own; the
++	 * loop below covers the arguments which mlx4_arg_parse() handles.
++	 */
++	ret = rte_kvargs_process_opt(kvlist, MLX4_MR_EXT_MEMSEG_EN_KVARG,
++				     rte_kvargs_handle_bool,
++				     &conf->mr_ext_memseg_en);
++	if (ret != 0)
++		goto free_kvlist;
++
+ 	/* Process parameters. */
+ 	for (i = 0; pmd_mlx4_init_params[i]; ++i) {
++		if (strcmp(pmd_mlx4_init_params[i],
++			   MLX4_MR_EXT_MEMSEG_EN_KVARG) == 0)
++			continue;
+ 		arg_count = rte_kvargs_count(kvlist, pmd_mlx4_init_params[i]);
+ 		while (arg_count-- > 0) {
+ 			ret = rte_kvargs_process(kvlist,
+@@ -783,7 +792,7 @@ mlx4_pci_probe(struct rte_pci_driver *pci_drv, struct rte_pci_device *pci_dev)
+ 	struct rte_eth_dev *prev_dev = NULL;
+ 	struct mlx4_conf conf = {
+ 		.ports.present = 0,
+-		.mr_ext_memseg_en = 1,
++		.mr_ext_memseg_en = true,
+ 	};
+ 	unsigned int vf;
+ 	int i;
 -- 
 2.53.0
 
