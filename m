@@ -2,73 +2,74 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C7E6606A322
-	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 06:26:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99E9E606A322
+	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 06:26:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=OvQ7ksF+
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Yztspt4b
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id E780A40E11;
-	Sat,  5 Dec 2026 07:26:00 +0100 (CET)
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com
- [209.85.216.52])
- by mails.dpdk.org (Postfix) with ESMTPS id 88D3A40BA3
- for <dev@dpdk.org>; Sat,  5 Dec 2026 07:25:57 +0100 (CET)
-Received: by mail-pj1-f52.google.com with SMTP id
- 98e67ed59e1d1-3b59bcb3301so1566717a91.0
- for <dev@dpdk.org>; Fri, 04 Dec 2026 22:25:57 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id D358C40E1D;
+	Sat,  5 Dec 2026 07:26:01 +0100 (CET)
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com
+ [209.85.216.41])
+ by mails.dpdk.org (Postfix) with ESMTPS id 2F00E40DCD
+ for <dev@dpdk.org>; Sat,  5 Dec 2026 07:25:58 +0100 (CET)
+Received: by mail-pj1-f41.google.com with SMTP id
+ 98e67ed59e1d1-3b4021b572dso982381a91.2
+ for <dev@dpdk.org>; Fri, 04 Dec 2026 22:25:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796451956;
- x=1797056756; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796451957;
+ x=1797056757; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=BWS05Ams2dqJFRORyDYJUKc8Lb1cPKK5w0a2FAfsTTk=;
- b=OvQ7ksF+wv1OPR6UMinAHIzWhBJtf1T12ktreA5d4RsXX0apCmOz0VRcgMT70blf1J
- uhNdIEltzxQDOV/13AsvAvxg7dKbRuQQaxW0XyaCT5mjm+QPCbkDDxGBYTE1LgIcOOG4
- pakXWWO07WZMgE0+bpdIx91h6AXdTVkinbGfskjpcMQCLjySIIWx+tozf63OJbDswvbC
- X7sifUxo6GvaCTiyuBv7PFtdPG8nj7doTewVOTysOJ3JOzRZoyolEn+z6cXOSVNy4V30
- pp98aBaPP+5VEFwNnZBjitXjrACvQwIQhvFyy2qydQu1IlbH7ge4q6CX9ATWvS2p5VHe
- 41VQ==
+ bh=M0aXevf/m053aCjnp2XF7NrRT3u4bVXDZIg/H4VPNZY=;
+ b=Yztspt4byMdnftMr5x5v0+XvyoDzcGahM/kfSEaN59Rm34Wg7cSiXmJqQChNHebDid
+ kuu1D0n/Z6r5poUZrWgr4B4p2MBahKWWg4VekZszRoTjmu3zJnp8FUfXMISmMsrsMuw5
+ vBNBfBT+kODmpEY4uRLstMNQS2KmERBnEllPhUySUHVlrSQpiguHi5vLUfDl18JdfqPg
+ wg6kjo6OLimKCehajvhdq0cA0xB2VCx7GsRqpT/Vv2Dlqs5QoJn/AdHPjhuj259TE0M/
+ Ph89k1Q4GwD7Fu+4NjvG+Kx1CE+PZF3hs1isSKYfhjDp1iyNMxvMXqMh2HN67Qgir9oH
+ zqfQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796451956; x=1797056756;
+ d=1e100.net; s=20260707; t=1796451957; x=1797056757;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=BWS05Ams2dqJFRORyDYJUKc8Lb1cPKK5w0a2FAfsTTk=;
- b=11mJvU9RdwuaV4xF2DV1JZzIowwaQcuR0ZWHjgdiWkTo3SMY3MJbq8h408W1/hNuqC
- 78U5jJpdVUzqCLmEb/ZYU067a6b1Z5ziVDLw14ZKnoBC1CnGIA9xvfC+89tXZ9EdjNoi
- Ac6dz6VuCKkJK1nf/EX6yNVNTBtLflxZorohoAgRa1rw/kQdseh8dmcLV27fxg0udWcI
- CiNt9bG0Wc8roqJG4JNWVqvo1PW4M4UXnOlXXHlQEmv7Rxg6aMhZUiMMlZ6AJ0wiDS3z
- B/luzL61Ca5dE1f5XwR0VqmFJ0WKSW7GYSApg0+Iom4rg93Bfp6Eav0v8VRXtVx+hBiS
- KWSQ==
-X-Gm-Message-State: AB4q+uFzSzuqqhoL/S9/mJqsC84u8csrdfhFUHkLzWUUprNsdjd2f32n
- xSwuqQo66C1OgyAyKDCvKEtn1g4O2343NIcTvzVZqtG0QrGGkDxYwgVwSJcsi5Jy1WFcHO8e9pr
- Lhxrqllw=
-X-Gm-Gg: AZFdTZc2GrNL54rpPoVjEnEFmE4nmg2QSlAgCrsGKClM7/8FO3IY1iTY6kqVWSIZNGE
- Tyq25vF0C4gpMRQR65zd+HM12o1O+N4CeM3VNtTjFdkiQq78TY0butCz2zJM2sEBKhPx5tx60Iu
- vEiYre+JxBdrNJ9Amti1zTmCJfYVeNOlKj0bt3gocsGE+SmL9OuC+4pWbP0ZZrLJL8sKm9MrH/T
- OeOjvs4hrXEJmb0gFxQ2VFMpK51bS7yKNLCvr6edEfdv0LMjYJx2VnQc3U7luzAztyrJS1YbyRm
- Js43nYkLAo6xOeG/9waXp/KMdTW4X3U+ZCTg//4gSqPwXuZOh/4k56WSyNab9JwZnQRfk1/C4M6
- /dKEEDhRIf7+hLavx/PjS4wtO5u+zTw9/9ye84zNndvuKLL/DkDq81VjHTkJTGB6NuTOFXp3ZHf
- fzg4amu5l7SHwuInA87yBCbzZJ/yPjPDoUoTehhY7Yl/PGAA1yNImMtDaIE+Njq67TB7NQcvFnQ
- n/wyqebjJzyswDyPjSTA/DW+cBlDJsJgiHnFBwGKIctKzu3UOgX3WYc+nk4u/nVD32QZFDI7tvY
- Y8lXppH423olybBXIypAOc/fzR9VnztTcPgHNdxBfYW9mGCtT1hfIkL3BwjhvJsEZync
-X-Received: by 2002:a17:90b:5306:b0:3a4:7195:ecba with SMTP id
- 98e67ed59e1d1-3b5e063169cmr2400695a91.20.1796451955850; 
- Fri, 04 Dec 2026 22:25:55 -0800 (PST)
+ bh=M0aXevf/m053aCjnp2XF7NrRT3u4bVXDZIg/H4VPNZY=;
+ b=h+G/7Ka3Xbdb4I1QtcMAaY5xCr50P7JDXLVMkZfCB72uPB/kxwHbD3wtfGbSsM6Gno
+ BTIDpUw6jc0shqPBwEzIYgq/x3UONNa+frpuvJ0/SEUliZpe51uHSF716hXD3xfnj0eP
+ Zu8M6Qd70AHiGQ7WTM4zt+S8WB+3lr/d+ydds2IVbdSjC0IZpkWygW1p/GCStH1NWWLQ
+ GiryBCDUoLd1F8y+xnK/QK3+hzV69oxa2XtTFM9QWqZHfJkuRqQok3rYzCohfajsIBr2
+ ZdjUB83ZI0jqxQbiYruxvbdow0SXhzetgl//0PcztgeMK9ZRMs4/M4VuW9UBAcookMdq
+ 4QAw==
+X-Gm-Message-State: AB4q+uGgdcxNW2m0BCa+gzrth5jqMWdU6AkjNNp0ZxAx7qYFXQSxK79P
+ T5uwwNqFIuOF9wRVe/13vh2RoTJtDEetzJ77wYn8uppve6obq3YB8vk/NfMccKlgKakNlkCh7dQ
+ DefRHnLM=
+X-Gm-Gg: AZFdTZdv48Gc9A4NAVbJwew5iYDaJas9rKbDOZqu1lKuS3A6yMNv979nsFYeeVc0V45
+ 52WR0DsVhnVjkohGZjeUatpmsIO2gTRexzwFQ2HcEDjo5eV2fgBLerKoTfC8uuDahmKCoVl08la
+ z8kYhAtv3JpdNhfowmhnFUny/6WwCNXJ2QiA51BvhFYkUR6Nu6LQVSmwPjH85LDSsV/Vbkbm2BL
+ g7sHg+cB8FPfVIy0iFY4o+zbOkP1mfiWOgG6ODqfBGgdSu5esg94/0y6evrLA/6yYEGLJ2PaQuP
+ VB6UHr98MHO49JEGWuKK3Wn4jnJ6Ve2BONGOwxK/CEH0MC+wWUICPi8MSTahXwPWKX/Lllq0jkw
+ 72dZWky8EEMWUeEs/BOBXcsB6puZzUq/oWH95LV52V6BK9uMtoxiwcjRIa7xnNcKLB7ximegeG2
+ zAHTihQegttonN26ptqx05a/LPXc8qX8lG4HjdLa0ALjhsPjyyrfvSp0DEVMg0VzsMiIGSb6taG
+ hYx3vL6edZE/cj1vQra8kRleBWXFwjYHxR27Sboaw1UBR9y1PZ2nwDavKzFsuxVs8igBY8kOHTV
+ 5Jnt/t1DEfyB3Y1v6Pmd5K/kOGSgV4HztI0SQBGpn0KrTXJATAg2RvuPJzG/fQgaXo8hpPH3udU
+ gav1DkYS2NwiY9Q==
+X-Received: by 2002:a17:90b:2f85:b0:3b4:aed:d423 with SMTP id
+ 98e67ed59e1d1-3b5e069996amr3556573a91.57.1796451956698; 
+ Fri, 04 Dec 2026 22:25:56 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b6168d3e2fsm1162797a91.2.2026.12.04.22.25.55
+ 98e67ed59e1d1-3b6168d3e2fsm1162797a91.2.2026.12.04.22.25.56
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 22:25:55 -0800 (PST)
+ Fri, 04 Dec 2026 22:25:56 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>, stable@dpdk.org,
- Maxime Coquelin <maxime.coquelin@redhat.com>,
- Chenbo Xia <chenbox@nvidia.com>, Yuanhan Liu <yliu@fridaylinux.org>
-Subject: [PATCH v4 03/68] net/vhost: fix devargs parsing into wrong width
-Date: Fri,  4 Dec 2026 22:19:40 -0800
-Message-ID: <20261205062551.19553-4-stephen@networkplumber.org>
+ Nicolas Chautru <nicolas.chautru@intel.com>,
+ Ferruh Yigit <ferruh.yigit@amd.com>, Amr Mokhtar <amr.mokhtar@intel.com>
+Subject: [PATCH v4 04/68] baseband/null: fix socket ID parsing into wrong width
+Date: Fri,  4 Dec 2026 22:19:41 -0800
+Message-ID: <20261205062551.19553-5-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261205062551.19553-1-stephen@networkplumber.org>
 References: <20260914054912.755403-1-stephen@networkplumber.org>
@@ -92,47 +93,64 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-open_int() stores through a uint16_t pointer, but seven of its eight
-callers pass the address of an int. Only two bytes of a four byte
-object are written. It happens to work on little endian because each
-caller initializes its variable to zero first, but it is still a store
-of the wrong width, and on big endian it would set the high half.
+parse_u16_arg() stores through a uint16_t pointer, but it is also used
+for socket_id, which is an int. Parsing that argument writes only two
+of the four bytes.
 
-Give those seven locals the uint16_t width that the handler actually
-writes. They are only ever tested against 0 and 1.
+The existing range check also only tests the upper bound, so a
+negative socket id is taken as valid.
 
-Fixes: 39cac2adcad0 ("net/vhost: add client option")
+Parse socket_id with a handler of its own which stores an int and
+rejects anything outside -1 (SOCKET_ID_ANY) to RTE_MAX_NUMA_NODES - 1.
+
+Fixes: 7dc2b1589440 ("bb/null: add null base band device driver")
 Cc: stable@dpdk.org
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/vhost/rte_eth_vhost.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ drivers/baseband/null/bbdev_null.c | 23 ++++++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/vhost/rte_eth_vhost.c b/drivers/net/vhost/rte_eth_vhost.c
-index 41b77d8533..e4e90e7a5c 100644
---- a/drivers/net/vhost/rte_eth_vhost.c
-+++ b/drivers/net/vhost/rte_eth_vhost.c
-@@ -1668,13 +1668,13 @@ rte_pmd_vhost_probe(struct rte_vdev_device *dev)
- 	uint16_t queues;
- 	uint64_t flags = RTE_VHOST_USER_NET_STATS_ENABLE;
- 	uint64_t disable_flags = 0;
--	int client_mode = 0;
--	int iommu_support = 0;
--	int postcopy_support = 0;
--	int tso = 0;
--	int linear_buf = 0;
--	int ext_buf = 0;
--	int legacy_ol_flags = 0;
-+	uint16_t client_mode = 0;
-+	uint16_t iommu_support = 0;
-+	uint16_t postcopy_support = 0;
-+	uint16_t tso = 0;
-+	uint16_t linear_buf = 0;
-+	uint16_t ext_buf = 0;
-+	uint16_t legacy_ol_flags = 0;
- 	struct rte_eth_dev *eth_dev;
- 	const char *name = rte_vdev_device_name(dev);
+diff --git a/drivers/baseband/null/bbdev_null.c b/drivers/baseband/null/bbdev_null.c
+index d359bdcb5e..ec93c2871b 100644
+--- a/drivers/baseband/null/bbdev_null.c
++++ b/drivers/baseband/null/bbdev_null.c
+@@ -221,6 +221,27 @@ parse_u16_arg(const char *key, const char *value, void *extra_args)
+ 	return 0;
+ }
+ 
++/* Parse the socket id, which is an int and may be SOCKET_ID_ANY. */
++static inline int
++parse_socket_id_arg(const char *key, const char *value, void *extra_args)
++{
++	int *i = extra_args;
++	long result;
++	char *end;
++
++	if ((value == NULL) || (extra_args == NULL))
++		return -EINVAL;
++	errno = 0;
++	result = strtol(value, &end, 0);
++	if (*end != '\0' || errno != 0 ||
++			result < -1 || result >= RTE_MAX_NUMA_NODES) {
++		rte_bbdev_log(ERR, "Invalid value %s for %s", value, key);
++		return -ERANGE;
++	}
++	*i = (int)result;
++	return 0;
++}
++
+ /* Parse parameters used to create device */
+ static int
+ parse_bbdev_null_params(struct bbdev_null_params *params,
+@@ -242,7 +263,7 @@ parse_bbdev_null_params(struct bbdev_null_params *params,
+ 			goto exit;
+ 
+ 		ret = rte_kvargs_process(kvlist, bbdev_null_valid_params[1],
+-					&parse_u16_arg, &params->socket_id);
++					&parse_socket_id_arg, &params->socket_id);
+ 		if (ret < 0)
+ 			goto exit;
  
 -- 
 2.53.0
