@@ -2,73 +2,71 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68960606A31F
-	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 20:56:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0212F606A31F
+	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 20:56:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=gwV3iOdM
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=l/yXW/XH
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id BB1C040E30;
-	Sat,  5 Dec 2026 21:53:02 +0100 (CET)
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com
- [209.85.216.50])
- by mails.dpdk.org (Postfix) with ESMTPS id 71D9842790
- for <dev@dpdk.org>; Sat,  5 Dec 2026 21:52:59 +0100 (CET)
-Received: by mail-pj1-f50.google.com with SMTP id
- 98e67ed59e1d1-3b564fe29cfso1222476a91.3
- for <dev@dpdk.org>; Sat, 05 Dec 2026 12:52:59 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 841DA42791;
+	Sat,  5 Dec 2026 21:53:03 +0100 (CET)
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com
+ [209.85.214.181])
+ by mails.dpdk.org (Postfix) with ESMTPS id AFE6B427A2
+ for <dev@dpdk.org>; Sat,  5 Dec 2026 21:53:00 +0100 (CET)
+Received: by mail-pl1-f181.google.com with SMTP id
+ d9443c01a7336-2f045b921caso14185115ad.3
+ for <dev@dpdk.org>; Sat, 05 Dec 2026 12:53:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796503978;
- x=1797108778; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796503979;
+ x=1797108779; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=0uqgomdasgjqGxvXbfZWfBsRGcTWezy/AZ8h6CXsxGg=;
- b=gwV3iOdMyPkpXfpEKSgojtg903vM9Xnt8PQHVNkClCN4NlFRYHqsmveFvNvWKCS3Gh
- gP4hrdZ3N7+amzH/u02YT++VgBhV7fEOPhwKN6ul453QSScUZnCoH9/rKzdFQ4LHpNa1
- 9/5udgsRyJNDVd92qIgqaWSm8gtdvk/Ob6PfD3dLZyDQyTbwUHwIp4/ryOMth/wdzzs6
- t7wVc5VhIhh/g8DbIFAsFQa1O1v7wtYvfGsfXXapvcYLtr0Cm/K14G20e9ZWHPG+Og5O
- pDzAo7bOQqD1iwl6bCsaNm0i25BcVI5qfv17v9KqUxvaAkyv9Om0r53Z3vYomhgYJhL4
- JkPg==
+ bh=qHRwcOkrgoDFMRH8QrMu4iAZ+O+U58pQ3ctSlTTakB0=;
+ b=l/yXW/XH08yszj7Pu85rhHzXB+OAzJC2YgnBUp/3ea7KrY5zWJAVarApzR65v5s3I5
+ MkWytOlSLABVdZ+mS8WqKCACR8+QS/hrxUUOd8vkoqNP4vRVyLCGM9DC2HvxBV758v04
+ SBYIJbxVt9xVG0O3hO6/M5vCEldXQmxEtqCYRSBBOmDVllQzAjRASOg/T5BuDY3g/FSs
+ 9VTOLx6bpmZEcZ19k2JUpe93yHDCf4xFQ2reX6nmTSSJ/Z9xapP7Qv+2P3nuADP1ZFAl
+ TxgINqeak+Agc9VMzPgybCu0KHFaGcebQrxPETsEt35PNPz7LDIwKJVYd2vp6SO2ybdD
+ 5d0Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796503978; x=1797108778;
+ d=1e100.net; s=20260707; t=1796503979; x=1797108779;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=0uqgomdasgjqGxvXbfZWfBsRGcTWezy/AZ8h6CXsxGg=;
- b=1kL3nIVIX6NXJq7XY5vS4by6UsA9qVlrzuOGF2fXUF8xIyNU0hB6iSifaOTkj9uO0t
- BWZ1AfnjZZafiDE1UhRwhHNih4eNMYxKmS8xM+GGU818l2k5+ypM1VsK7Je5DIRv9Y9P
- AVehgdpKf2WJJ467WYoN1OSYW+e47zcioH+vRFQL+X+pZFOm9UF7zH215k+9E3KAAJlN
- iNhYBmuvdWD+ecm+YH+3P6hEk+ec+ZJJt12y8262mD4RYzkV1sxa6Wb6ibddEUvJ+eWk
- +pYICSbHgR5zlK44uEVgsoQ0SykfJpC1xSptGQWUUbSnGcyCJDesdb+A11EON530Q2sd
- snsw==
-X-Gm-Message-State: AB4q+uGAZAIR7iBxc4sAZ3Kgq17iZIRCmSCkdTAX6vBhE9S7uBr8+xzV
- LeYkMpevQfqwjyE085n2aWWWKkmtYYNvhpialPQI7jVzhsA1jVZc86ddlM/WGUIs/lPPzC7Km3I
- cd9xiSpw=
-X-Gm-Gg: AZFdTZenu8wSiwxr17Ig6ni+BuqqWpGilTdOjojBgecu7WrgRPMMFTbgUCnd2P0nv6a
- 6qqro28jTx0oh8q9Vd6Pmz5oqEd/r6c1ydKN94mb4V3NjkTFV+dSOqxD4TnUhPHCdSm81E0ATo/
- jXRfdFif/J8TI6gApWfqdc+bmlDZBvBuhrE9jzXb8sKxd2Gj8gKdWVhntKXew9X1ieWgeDfSa21
- ZOSgahrDCF95Si8EU3iAQqs88ryjAVQm7VUqwT+gGK5/rGKlUMSXt3htLO3oeK4FQcjh0s+cOcA
- TNEE+wB0Grgslv/R/rEU6SuxbuU/IlMuptM9GoBztomiw2V0Iq2GDsHtJ+8X5yUccyD4sm9EXnI
- Pk/3DRxLLVHM51+vzHvIeqRI4P7frM1dfctpsOS0/3ON80EpS9fQ8MLSz0rFbOdL5BTRJ87Hzmc
- Sbp8Qc/qKyYlqzEwPkrbE6OwAFaTlWk4VkU/LJwAjj88xWlDumK//Cn+YREeuiTIbgWGcMXOcqe
- Edq8cJiHhZ4m8RGysO48OSvwNsQULnKVra1tgXlQLWywbLsD43jWCs3/sI4SEEwY5gxSnzzVFq2
- VpCqcVJ1P/yqPhGSu5SE/mDj5YOdBH56/PIhTmI+XnN01TdVwzadR7si2BQVV8Hu4Nhd
-X-Received: by 2002:a17:90b:4b81:b0:3b3:b5b4:e4a9 with SMTP id
- 98e67ed59e1d1-3b5e0537a4fmr5633444a91.3.1796503977969; 
- Sat, 05 Dec 2026 12:52:57 -0800 (PST)
+ bh=qHRwcOkrgoDFMRH8QrMu4iAZ+O+U58pQ3ctSlTTakB0=;
+ b=LwvpfPKXRt5QciaEQgbyDhOzHwakSx9kdp/N0DVrB2YiYT7WId+C536lu2vjjP8svW
+ /phpRSUPlAK1vlz9Bv6T6eA/3hz44/CWEq6J+8CZBA+8oS2M64ok/c2pJErMWoFYby6v
+ DNNa81EkdkptiHrIGcVLXbXlAShUxwIM+XP6jwohW0pfDNhuAyr1mxE76ubrCK+7Vmgt
+ OnZN791SJ5O8TbzjsX0iZo/kcVxl7vji1xoA98TrwxmKvVqBPGyqqwlhZm4ZizWXAbrN
+ nOb/zDfVM5sFhqSj5U2r29asvnvd+8BQYZJVc2FhV9Cy6DoSaqDAsBmaBzUEhOBVE2CA
+ Ns0g==
+X-Gm-Message-State: AB4q+uEFwOvOMS//HEChyn+6LC+3tkJiXsCPOm8zf+a+XUpBw1YXz2GP
+ TZ5Wi7QNLMofOZaqelDNqA1zHGEanZ9/RMBUExjnuYOJp/mWIrbvNgcoQ955x7ikWU8GW0Gu2Ai
+ V0tv5tsM=
+X-Gm-Gg: AZFdTZexPQ/OIfmoscpEAoVIbpbilhosFJ19rFYE8+BrX6d7klTe/OU+/Q3SqmHCbay
+ Uq+TpsV2+W1fF1iounSv6WXfSXs+sPg7cOLmW44w5bCmDHGJmR55njfY2rk/OMaNa7CXAnSNNYc
+ ruFSrObkoDbjC7d9OKNyN4flyOo1gy8ck07+jgkC7iVxCYNV8c3hfxmncV8ArgEwA51Xe7vXf8K
+ a0ptjdrEb1BjnNjUM6TSN9SB9Cxx+BGD6V6Mrecjb0oQo4XLLPdxHZrfOEbtbpPVkfODg3M28Oa
+ s9z65aqOOkrdA1/pzBB/UDii5svFR9yc/o7NbhmI91INmvs/OlVw8qde4xBrI3ZkZdaXNJ2pdLd
+ 6zR5H1tIR2N9gL6BTF0VY3sbjA+ZvixBu3BKfAcJvugDD4KXVuEaqAc0t3lN+1Q9qoUSPgRupu3
+ H80CMJdEJGx8dgHmFqa+r6AVWi1eO3wagaYMMBZuOaevT1CGLyc2UiP2ZJJ4GDQ6w2JSYkXOGXO
+ BqfA2y9ky9vOlruiIEL7X0ekmJC9KwmikwkIGyGZoBFuStCl9eK7HWQ547jZU+kgHmAXHgnJqS0
+ 0r5C15mn1042aTS4MmvlbFCuFRpMxWCSVJlvvwhaQn47Q1+/g9Fj/Dlu2bOH3jJu3TfX
+X-Received: by 2002:a17:90a:e7cb:b0:3b4:fcba:8c57 with SMTP id
+ 98e67ed59e1d1-3b5e065781emr5400237a91.20.1796503979191; 
+ Sat, 05 Dec 2026 12:52:59 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b6166c7c72sm2965998a91.3.2026.12.05.12.52.56
+ 98e67ed59e1d1-3b6166c7c72sm2965998a91.3.2026.12.05.12.52.58
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 05 Dec 2026 12:52:57 -0800 (PST)
+ Sat, 05 Dec 2026 12:52:58 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
-Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Shai Brandes <shaibran@amazon.com>, Evgeny Schemeilin <evgenys@amazon.com>,
- Amit Bernstein <amitbern@amazon.com>, Wajeeh Atrash <atrwajee@amazon.com>
-Subject: [PATCH v5 29/68] net/ena: use kvargs numeric helpers
-Date: Sat,  5 Dec 2026 12:50:00 -0800
-Message-ID: <20261205205221.1131118-30-stephen@networkplumber.org>
+Cc: Stephen Hemminger <stephen@networkplumber.org>, Wei Hu <weh@microsoft.com>
+Subject: [PATCH v5 30/68] net/netvsc: use kvargs numeric helpers
+Date: Sat,  5 Dec 2026 12:50:01 -0800
+Message-ID: <20261205205221.1131118-31-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261205205221.1131118-1-stephen@networkplumber.org>
 References: <20260914054912.755403-1-stephen@networkplumber.org>
@@ -92,123 +90,36 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ena_process_uint_devarg() only checks that strtoull() consumed at least
-one character, so trailing garbage such as "8junk" is accepted, and a
-negative value is silently wrapped to a huge unsigned value.
+hn_set_parameter() does not check errno, so an out of range value is
+accepted as ULONG_MAX, and the result is stored into 32-bit fields
+without any range check.
 
-ena_process_llq_policy_devarg() ignores the end pointer entirely, so any
-unparsable value becomes zero and disables the LLQ policy rather than
-being rejected.
-
-ena_process_bool_devarg() only served enable_frag_bypass, and did
-nothing beyond accepting "0" or "1" and storing into a bool, so drop it
-and point rte_kvargs_handle_bool() at the field. A bare
-"enable_frag_bypass" now enables it, along with the usual spellings.
+This also drops support for octal, which base 0 accepted; hexadecimal
+still works.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/ena/ena_ethdev.c | 45 +++++-------------------------------
- 1 file changed, 6 insertions(+), 39 deletions(-)
+ drivers/net/netvsc/hn_ethdev.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/ena/ena_ethdev.c b/drivers/net/ena/ena_ethdev.c
-index c2d0194e51..2a457eb663 100644
---- a/drivers/net/ena/ena_ethdev.c
-+++ b/drivers/net/ena/ena_ethdev.c
-@@ -48,8 +48,6 @@
- 
- #define BITS_PER_TYPE(type) (sizeof(type) * BITS_PER_BYTE)
- 
--#define DECIMAL_BASE 10
--
- #define MAX_WIDE_LLQ_DEPTH_UNSUPPORTED 0
- 
- #define ENA_TS_OFFSET_UNSET -1
-@@ -315,9 +313,6 @@ static int ena_xstats_get_by_id(struct rte_eth_dev *dev,
- static int ena_process_llq_policy_devarg(const char *key,
- 			const char *value,
- 			void *opaque);
--static int ena_process_bool_devarg(const char *key,
--				   const char *value,
--				   void *opaque);
- static int ena_parse_devargs(struct ena_adapter *adapter,
- 			     struct rte_devargs *devargs);
- static void ena_copy_customer_metrics(struct ena_adapter *adapter,
-@@ -3831,11 +3826,9 @@ static int ena_process_uint_devarg(const char *key,
- 				  void *opaque)
+diff --git a/drivers/net/netvsc/hn_ethdev.c b/drivers/net/netvsc/hn_ethdev.c
+index 5dc91f9503..f39a6f8ecb 100644
+--- a/drivers/net/netvsc/hn_ethdev.c
++++ b/drivers/net/netvsc/hn_ethdev.c
+@@ -202,11 +202,9 @@ eth_dev_vmbus_release(struct rte_eth_dev *eth_dev)
+ static int hn_set_parameter(const char *key, const char *value, void *opaque)
  {
- 	struct ena_adapter *adapter = opaque;
--	char *str_end;
- 	uint64_t uint64_value;
+ 	struct hn_data *hv = opaque;
+-	char *endp = NULL;
+-	unsigned long v;
++	uint64_t v;
  
--	uint64_value = strtoull(value, &str_end, DECIMAL_BASE);
--	if (value == str_end) {
-+	if (rte_kvargs_to_uint(value, 0, UINT64_MAX, &uint64_value) < 0) {
- 		PMD_INIT_LOG_LINE(ERR,
- 			"Invalid value for key '%s'. Only uint values are accepted.",
- 			key);
-@@ -3880,17 +3873,15 @@ static int ena_process_uint_devarg(const char *key,
- static int ena_process_llq_policy_devarg(const char *key, const char *value, void *opaque)
- {
- 	struct ena_adapter *adapter = opaque;
--	uint32_t policy;
-+	uint64_t policy;
- 
--	policy = strtoul(value, NULL, DECIMAL_BASE);
--	if (policy < ENA_LLQ_POLICY_LAST) {
--		adapter->llq_header_policy = policy;
--	} else {
-+	if (rte_kvargs_to_uint(value, 0, ENA_LLQ_POLICY_LAST - 1, &policy) < 0) {
- 		PMD_INIT_LOG_LINE(ERR,
- 			"Invalid value: '%s' for key '%s'. valid [0-3]",
- 			value, key);
+-	v = strtoul(value, &endp, 0);
+-	if (*value == '\0' || *endp != '\0') {
++	if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &v) < 0) {
+ 		PMD_DRV_LOG(ERR, "invalid parameter %s=%s", key, value);
  		return -EINVAL;
  	}
-+	adapter->llq_header_policy = policy;
- 	PMD_INIT_LOG_LINE(INFO,
- 		"LLQ policy is %u [0 - disabled, 1 - device recommended, 2 - normal, 3 - large]",
- 		adapter->llq_header_policy);
-@@ -3898,30 +3889,6 @@ static int ena_process_llq_policy_devarg(const char *key, const char *value, voi
- 	return 0;
- }
- 
--static int ena_process_bool_devarg(const char *key, const char *value, void *opaque)
--{
--	struct ena_adapter *adapter = opaque;
--	bool bool_value;
--
--	/* Parse the value. */
--	if (strcmp(value, "1") == 0) {
--		bool_value = true;
--	} else if (strcmp(value, "0") == 0) {
--		bool_value = false;
--	} else {
--		PMD_INIT_LOG_LINE(ERR,
--			"Invalid value: '%s' for key '%s'. Accepted: '0' or '1'",
--			value, key);
--		return -EINVAL;
--	}
--
--	/* Now, assign it to the proper adapter field. */
--	if (strcmp(key, ENA_DEVARG_ENABLE_FRAG_BYPASS) == 0)
--		adapter->enable_frag_bypass = bool_value;
--
--	return 0;
--}
--
- static int ena_parse_devargs(struct ena_adapter *adapter, struct rte_devargs *devargs)
- {
- 	static const char * const allowed_args[] = {
-@@ -3955,8 +3922,8 @@ static int ena_parse_devargs(struct ena_adapter *adapter, struct rte_devargs *de
- 		ena_process_uint_devarg, adapter);
- 	if (rc != 0)
- 		goto exit;
--	rc = rte_kvargs_process(kvlist, ENA_DEVARG_ENABLE_FRAG_BYPASS,
--		ena_process_bool_devarg, adapter);
-+	rc = rte_kvargs_process_opt(kvlist, ENA_DEVARG_ENABLE_FRAG_BYPASS,
-+		rte_kvargs_handle_bool, &adapter->enable_frag_bypass);
- 	if (rc != 0)
- 		goto exit;
- 
 -- 
 2.53.0
 
