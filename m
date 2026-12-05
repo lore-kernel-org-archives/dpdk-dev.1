@@ -2,72 +2,73 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76B24606A322
-	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 06:29:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1B72606A322
+	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 06:29:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=noo7YTSp
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=bi42toqn
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 3FAA240DDC;
-	Sat,  5 Dec 2026 07:26:23 +0100 (CET)
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com
- [209.85.216.42])
- by mails.dpdk.org (Postfix) with ESMTPS id 22F5C410D2
+	by mails.dpdk.org (Postfix) with ESMTP id 7642142793;
+	Sat,  5 Dec 2026 07:26:24 +0100 (CET)
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com
+ [209.85.216.47])
+ by mails.dpdk.org (Postfix) with ESMTPS id E09E6410E3
  for <dev@dpdk.org>; Sat,  5 Dec 2026 07:26:18 +0100 (CET)
-Received: by mail-pj1-f42.google.com with SMTP id
- 98e67ed59e1d1-3b51a9606e8so1257226a91.3
+Received: by mail-pj1-f47.google.com with SMTP id
+ 98e67ed59e1d1-3b4a93d0814so852807a91.1
  for <dev@dpdk.org>; Fri, 04 Dec 2026 22:26:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796451976;
- x=1797056776; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796451977;
+ x=1797056777; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=mY2HODJ1RXVzJC7jJwqV1YvBq9oQurFybCp8y4FOZM8=;
- b=noo7YTSpsUGpsMKxnkLxN1vOQm0YIBXRK3Ktk4/fVZPdB4Ei59CJ4tp1KSQ9RXkbWP
- 1SQ9ZrIl6ID8+StRn7W91TzlABJBxlz063hvLSdtd/xp5VRoQasY7y6lMI/zddXuvnVf
- hh8OmdfwCk46ack7j/9/NCI1pyICDreBUSYMTzNEgpL1ry8ns0TZ/TxnmkN0e+NGW05E
- mB11Px9BQuGCJx3gVxUgYep/GMXLCTQnucudY7xVQQz/vUla+kEAOSLKxNVUPG/Ob9v2
- iw2XdCD4OE6ydrAlrftI5iTNgXZC70bfA0c/I8pOOcSA+gUqAouBc24wfJNuqnH9cLow
- AzTA==
+ bh=0uqgomdasgjqGxvXbfZWfBsRGcTWezy/AZ8h6CXsxGg=;
+ b=bi42toqnyfBsMl6eVi6wSIIPPKU3+rkkx7p09kYzvrzq7PIetCD0GVCdiPXS07b32S
+ Znci50T+FPWj6oJd7GUJ2ctaVxyNRlxi8lLF3b66FtnC+bOxaTkjm8EIL7f1YSWfaHLi
+ ViOc32tYB+t9qmjVJ6U9ofGQDHGceVzF3sZ+BpKNiy9y4ULplth+OPFDJDeApd99pmHA
+ FrLpSDCJPI1YeWjN1h/CZwx08EIBOZjkosnHTqeVUs2edLmhzsx5CjKWQbNJU38o6LBR
+ t/6hJrNaI+3rK0GnEOblPbufjcOFA/ZbhOrGtVdgcDM+YKHIezlSoJ6W/Mg+Vz5jvcil
+ r2Aw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796451976; x=1797056776;
+ d=1e100.net; s=20260707; t=1796451977; x=1797056777;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=mY2HODJ1RXVzJC7jJwqV1YvBq9oQurFybCp8y4FOZM8=;
- b=O2VFwQpXISTYLkabzGxNY7VTo2zD6IQKVONW+q1FZ099Q0xm399VjhStv//Kf6zmvh
- 63m7T+S93WP9u/yzC1hoSHgKNqfjsD36Tso7tYwLRnEIOS7Kq7WhpsugL4YI/CXlmY1u
- uSM8UDgGT5UUSOBde0/LhphQOEpZ4Yw+7nFtXFcHah7Key0drNh+RJswZpw7QG6fTNUj
- YoGMFrhF0YBXePHPncXarGvY+BRB1vYRHdjfqCVWr7edztvHt2SXWpcjZEnRRpV6bIQw
- faObjuzep2kztvf7kvUWLMPp8+Oxb0jecCHtUhIfrkS5mgoT9hYDf5BFVK61TKJBApgL
- uClQ==
-X-Gm-Message-State: AB4q+uE6fQy0hvH3TFh4erQa14utywU1t3so6Spbg9Q+HYKRbzK/E3Fe
- LI7GfuUxsMLkLX1mqUS1dpw0MggmZuqK741a29f6HGIbz/LMKnBe9a4QWo63y0HEir/wMmWsn16
- 45uqEVmg=
-X-Gm-Gg: AZFdTZcericoYPJq1InzYsf0DqIZPRNVOdYoLB+kgm8G91kzNloXUB2PBHevqPP2ItW
- 0WLn6kmCWnxvxtijYvGSTBXRwQVA/GcQgr37n7nfUwkUyx7/XpamcNpgNmihBOkoM5WrD+DzulV
- pFSnQ21R9j8IoTFc427wR4tMCTIyEAVWHQaf5h39nHwRsKuArWEQowYo6Q9fkgA4O4de/uxwMvk
- FuWsrrOddV6VYUXeeXFEXYFpl7kC/cE6mGjKb9E5OWV25Gg+tafND5NuY7kMu6Nqwv1ynQvu+Os
- pawPn1ywxByGVb8WiGnnlb25g/N5PeqYfMI2Q6OtaLQQk+m7MTPq7zcdD9mTL0SuRRWe65rrb/Q
- uPZoNS3/SfIGVNSsJEsy05HdIHyQw93kIGOw0f2vSUXuzFIGT1jW+Y1D8gROaScJPUWCq80z5Be
- dZGi4jkDJIdBNNNKOGtEaNwQppfwXFnt4e/BgTQYvvy4VRpZcCa70Z1TD1+15HT5A5bdxrPBsj0
- 8RA7l9qcJBnZ/YnocUO9y35GRAETRqAxOdhB2WQImYHd5AdF+lorEBnLza0o2fJuw7FlYwZzi1o
- P8+r9k5rgHJEDrJqymjiQv+ndNEy7u418WJIvJxUhWi3db3aQ5E98nJpOAmdK7QOyKQX
-X-Received: by 2002:a17:90b:184d:b0:3ab:4f1:4f76 with SMTP id
- 98e67ed59e1d1-3b5e06628dcmr4140882a91.24.1796451976523; 
- Fri, 04 Dec 2026 22:26:16 -0800 (PST)
+ bh=0uqgomdasgjqGxvXbfZWfBsRGcTWezy/AZ8h6CXsxGg=;
+ b=pM2SGN2naiFBQq9FtEv+xyEiVecr40brPnach4fGekdmQvd3AsKI+utS3OwhgWPRDY
+ oGZWS+ow8xnB+seIpebsDmNh9dFnSLbRIHkpRFOx8vvV9CHZrMHNjFJgT6CvJIQnPMrh
+ TO4fLRe1QRLPp/eDqBcFSKG5FfX81K6AukQu1Cy122FiXLXbofLGUGgcn+yLkURBOGyP
+ fh947JxLJx4Gaza1UdeKzolYrglNFTvPJ5uErqmqm9yVzNCzMczJe8j74+dxkf8AziCs
+ Au8GKkfH/RDK++vUsizLuBYUUvmqGRxn0IvS3IIdYMc/uBSIix5R9nSQ2VYPaZEUNXf0
+ dEtA==
+X-Gm-Message-State: AB4q+uEpnuPjObpS93V9/CEtWDfbJ1EJV7qi57pN02M+RrLBg5tLcrbA
+ +qnAOQfILOdP7pClYAASNvS/azkfWt55I7Ns1BWTZ7A2Y33rXTUKhKsOm5kimi/7cfq496ai6dh
+ TRsp4Yks=
+X-Gm-Gg: AZFdTZdZywjOP4mMU4qGOTIMlhoumgaxO1wpoP/WNJwwPkvvoT4H1LFBlnG1q+ssMkr
+ JPk+YSLlrgfTbPuUsbMZquzFfE98d+rt5L62GNiPuu3WlHx9BMzitdJBah+fZkBoYOvssFCzBOz
+ ARxwhTjv8siAdem1SLLsyU7b5c+SWVXitXr7wUcWvxKgfePdAyRErt35GUqqcAxjMqsYuGI4lj9
+ WNKG2W8aQ7ABIeJC0ArwedSBPLs0O8zFjU6a8NKNdxKE0oGcf1f49kGtQQINhtTGmBdwOiDBI8C
+ X1PLiaB1oITRxJR1JNyUymrHovcUl1SBSB9aXNUYdnHts2Xtoz5nArQS+wWTE3TvcVI1LUJ2Wgn
+ 2O3KUJOhH32zja0oX+iFwlfmaU6XZz8qYs/fkxm/c/4IPuHDz8xAoZq609Sl8EoZj7ZyN0ipo7E
+ NqzsG2yAi9k+sW0kzUKbgyEcu7Z2LkWYecfFNCCq0QuKpkxhacWiijz0A+AnWV3nR2/soweYOvb
+ QdCJ90RRn9MotnXNKzgoaI+08P1bSYPbSyK2b+KChlAMTjHPTN6IMuoWRssH5tc6NhSM4Ft2I7R
+ wtOXL3nfrjQEWcAFYj/nUQXnQ/7gOUtWGvyA3xlzRmwqfAastAjFLDTd/pRKhDcnPfelLg==
+X-Received: by 2002:a17:90b:1809:b0:3a5:c08:4c41 with SMTP id
+ 98e67ed59e1d1-3b5e069790emr3618350a91.50.1796451977384; 
+ Fri, 04 Dec 2026 22:26:17 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b6168d3e2fsm1162797a91.2.2026.12.04.22.26.15
+ 98e67ed59e1d1-3b6168d3e2fsm1162797a91.2.2026.12.04.22.26.16
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 22:26:16 -0800 (PST)
+ Fri, 04 Dec 2026 22:26:17 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Chas Williams <3chas3@gmail.com>, "Min Hu (Connor)" <humin29@huawei.com>
-Subject: [PATCH v4 28/68] net/bonding: use kvargs numeric helpers
-Date: Fri,  4 Dec 2026 22:20:05 -0800
-Message-ID: <20261205062551.19553-29-stephen@networkplumber.org>
+ Shai Brandes <shaibran@amazon.com>, Evgeny Schemeilin <evgenys@amazon.com>,
+ Amit Bernstein <amitbern@amazon.com>, Wajeeh Atrash <atrwajee@amazon.com>
+Subject: [PATCH v4 29/68] net/ena: use kvargs numeric helpers
+Date: Fri,  4 Dec 2026 22:20:06 -0800
+Message-ID: <20261205062551.19553-30-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261205062551.19553-1-stephen@networkplumber.org>
 References: <20260914054912.755403-1-stephen@networkplumber.org>
@@ -91,209 +92,123 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The mode, socket id and time_ms parsers all assign the strtol() result
-before checking the end pointer and errno, and the mode parser truncates
-into a uint8_t so "mode=257" aliases onto mode 1.
+ena_process_uint_devarg() only checks that strtoull() consumed at least
+one character, so trailing garbage such as "8junk" is accepted, and a
+negative value is silently wrapped to a huge unsigned value.
 
-parse_port_id() has the same unchecked pattern, and did not bound the
-result before using it, relying on rte_eth_dev_is_valid_port() to catch
-out of range values.
+ena_process_llq_policy_devarg() ignores the end pointer entirely, so any
+unparsable value becomes zero and disables the LLQ policy rather than
+being rejected.
 
-The socket id parser cast to int8_t when testing for SOCKET_ID_ANY, so
-any value whose low byte is 0xff, such as 255 or -257, was accepted as
-SOCKET_ID_ANY.
-
-Drop the stray errno reset in the agg mode parser, which only does
-string comparisons.
+ena_process_bool_devarg() only served enable_frag_bypass, and did
+nothing beyond accepting "0" or "1" and storing into a bool, so drop it
+and point rte_kvargs_handle_bool() at the field. A bare
+"enable_frag_bypass" now enables it, along with the usual spellings.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/bonding/eth_bond_private.h  |  8 ---
- drivers/net/bonding/rte_eth_bond_args.c | 71 ++++---------------------
- drivers/net/bonding/rte_eth_bond_pmd.c  |  8 +--
- 3 files changed, 14 insertions(+), 73 deletions(-)
+ drivers/net/ena/ena_ethdev.c | 45 +++++-------------------------------
+ 1 file changed, 6 insertions(+), 39 deletions(-)
 
-diff --git a/drivers/net/bonding/eth_bond_private.h b/drivers/net/bonding/eth_bond_private.h
-index 378bbba4e6..9a2fb7167e 100644
---- a/drivers/net/bonding/eth_bond_private.h
-+++ b/drivers/net/bonding/eth_bond_private.h
-@@ -298,10 +298,6 @@ int
- bond_ethdev_parse_member_agg_mode_kvarg(const char *key __rte_unused,
- 		const char *value, void *extra_args);
+diff --git a/drivers/net/ena/ena_ethdev.c b/drivers/net/ena/ena_ethdev.c
+index c2d0194e51..2a457eb663 100644
+--- a/drivers/net/ena/ena_ethdev.c
++++ b/drivers/net/ena/ena_ethdev.c
+@@ -48,8 +48,6 @@
  
--int
--bond_ethdev_parse_socket_id_kvarg(const char *key,
--		const char *value, void *extra_args);
+ #define BITS_PER_TYPE(type) (sizeof(type) * BITS_PER_BYTE)
+ 
+-#define DECIMAL_BASE 10
 -
- int
- bond_ethdev_parse_primary_member_port_id_kvarg(const char *key,
- 		const char *value, void *extra_args);
-@@ -314,10 +310,6 @@ int
- bond_ethdev_parse_bond_mac_addr_kvarg(const char *key,
- 		const char *value, void *extra_args);
+ #define MAX_WIDE_LLQ_DEPTH_UNSUPPORTED 0
  
--int
--bond_ethdev_parse_time_ms_kvarg(const char *key,
--		const char *value, void *extra_args);
--
- void
- bond_tlb_disable(struct bond_dev_private *internals);
- 
-diff --git a/drivers/net/bonding/rte_eth_bond_args.c b/drivers/net/bonding/rte_eth_bond_args.c
-index 823ed80f07..25602b3b47 100644
---- a/drivers/net/bonding/rte_eth_bond_args.c
-+++ b/drivers/net/bonding/rte_eth_bond_args.c
-@@ -91,13 +91,13 @@ parse_port_id(const char *port_str)
- 		/* try parsing as device name, virtual devices */
- 		port_id = find_port_id_by_dev_name(port_str);
- 		if (port_id < 0) {
--			char *end;
--			errno = 0;
-+			uint64_t val;
- 
- 			/* try parsing as port id */
--			port_id = strtol(port_str, &end, 10);
--			if (*end != 0 || errno != 0)
-+			if (rte_kvargs_to_uint(port_str, 0, RTE_MAX_ETHPORTS - 1, &val) < 0)
- 				return -1;
-+
-+			port_id = val;
- 		}
- 	}
- 
-@@ -136,19 +136,17 @@ int
- bond_ethdev_parse_member_mode_kvarg(const char *key __rte_unused,
- 		const char *value, void *extra_args)
+ #define ENA_TS_OFFSET_UNSET -1
+@@ -315,9 +313,6 @@ static int ena_xstats_get_by_id(struct rte_eth_dev *dev,
+ static int ena_process_llq_policy_devarg(const char *key,
+ 			const char *value,
+ 			void *opaque);
+-static int ena_process_bool_devarg(const char *key,
+-				   const char *value,
+-				   void *opaque);
+ static int ena_parse_devargs(struct ena_adapter *adapter,
+ 			     struct rte_devargs *devargs);
+ static void ena_copy_customer_metrics(struct ena_adapter *adapter,
+@@ -3831,11 +3826,9 @@ static int ena_process_uint_devarg(const char *key,
+ 				  void *opaque)
  {
--	uint8_t *mode;
--	char *endptr;
-+	uint8_t *mode = extra_args;
-+	uint64_t val;
+ 	struct ena_adapter *adapter = opaque;
+-	char *str_end;
+ 	uint64_t uint64_value;
  
--	if (value == NULL || extra_args == NULL)
-+	if (extra_args == NULL)
- 		return -1;
+-	uint64_value = strtoull(value, &str_end, DECIMAL_BASE);
+-	if (value == str_end) {
++	if (rte_kvargs_to_uint(value, 0, UINT64_MAX, &uint64_value) < 0) {
+ 		PMD_INIT_LOG_LINE(ERR,
+ 			"Invalid value for key '%s'. Only uint values are accepted.",
+ 			key);
+@@ -3880,17 +3873,15 @@ static int ena_process_uint_devarg(const char *key,
+ static int ena_process_llq_policy_devarg(const char *key, const char *value, void *opaque)
+ {
+ 	struct ena_adapter *adapter = opaque;
+-	uint32_t policy;
++	uint64_t policy;
  
--	mode = extra_args;
--
--	errno = 0;
--	*mode = strtol(value, &endptr, 10);
--	if (*endptr != 0 || errno != 0)
-+	if (rte_kvargs_to_uint(value, 0, UINT8_MAX, &val) < 0)
- 		return -1;
- 
-+	*mode = val;
-+
- 	/* validate mode value */
- 	switch (*mode) {
- 	case BONDING_MODE_ROUND_ROBIN:
-@@ -176,7 +174,6 @@ bond_ethdev_parse_member_agg_mode_kvarg(const char *key __rte_unused,
- 
- 	agg_mode = extra_args;
- 
--	errno = 0;
- 	if (strncmp(value, "stable", 6) == 0)
- 		*agg_mode = AGG_STABLE;
- 
-@@ -197,35 +194,6 @@ bond_ethdev_parse_member_agg_mode_kvarg(const char *key __rte_unused,
+-	policy = strtoul(value, NULL, DECIMAL_BASE);
+-	if (policy < ENA_LLQ_POLICY_LAST) {
+-		adapter->llq_header_policy = policy;
+-	} else {
++	if (rte_kvargs_to_uint(value, 0, ENA_LLQ_POLICY_LAST - 1, &policy) < 0) {
+ 		PMD_INIT_LOG_LINE(ERR,
+ 			"Invalid value: '%s' for key '%s'. valid [0-3]",
+ 			value, key);
+ 		return -EINVAL;
  	}
++	adapter->llq_header_policy = policy;
+ 	PMD_INIT_LOG_LINE(INFO,
+ 		"LLQ policy is %u [0 - disabled, 1 - device recommended, 2 - normal, 3 - large]",
+ 		adapter->llq_header_policy);
+@@ -3898,30 +3889,6 @@ static int ena_process_llq_policy_devarg(const char *key, const char *value, voi
+ 	return 0;
  }
  
--int
--bond_ethdev_parse_socket_id_kvarg(const char *key __rte_unused,
--		const char *value, void *extra_args)
+-static int ena_process_bool_devarg(const char *key, const char *value, void *opaque)
 -{
--	long socket_id;
--	char *endptr;
+-	struct ena_adapter *adapter = opaque;
+-	bool bool_value;
 -
--	if (value == NULL || extra_args == NULL)
--		return -1;
--
--	errno = 0;
--	socket_id = strtol(value, &endptr, 10);
--	if (*endptr != 0 || errno != 0)
--		return -1;
--
--	/* SOCKET_ID_ANY also consider a valid socket id */
--	if ((int8_t)socket_id == SOCKET_ID_ANY) {
--		*(int *)extra_args = SOCKET_ID_ANY;
--		return 0;
+-	/* Parse the value. */
+-	if (strcmp(value, "1") == 0) {
+-		bool_value = true;
+-	} else if (strcmp(value, "0") == 0) {
+-		bool_value = false;
+-	} else {
+-		PMD_INIT_LOG_LINE(ERR,
+-			"Invalid value: '%s' for key '%s'. Accepted: '0' or '1'",
+-			value, key);
+-		return -EINVAL;
 -	}
 -
--	/* validate socket id value */
--	if (socket_id >= 0 && socket_id < RTE_MAX_NUMA_NODES) {
--		*(int *)extra_args = (int)socket_id;
--		return 0;
--	}
--	return -1;
--}
--
- int
- bond_ethdev_parse_primary_member_port_id_kvarg(const char *key __rte_unused,
- 		const char *value, void *extra_args)
-@@ -278,22 +246,3 @@ bond_ethdev_parse_bond_mac_addr_kvarg(const char *key __rte_unused,
- 	return rte_ether_unformat_addr(value, extra_args);
- }
- 
--int
--bond_ethdev_parse_time_ms_kvarg(const char *key __rte_unused,
--		const char *value, void *extra_args)
--{
--	uint32_t time_ms;
--	char *endptr;
--
--	if (value == NULL || extra_args == NULL)
--		return -1;
--
--	errno = 0;
--	time_ms = (uint32_t)strtol(value, &endptr, 10);
--	if (*endptr != 0 || errno != 0)
--		return -1;
--
--	*(uint32_t *)extra_args = time_ms;
+-	/* Now, assign it to the proper adapter field. */
+-	if (strcmp(key, ENA_DEVARG_ENABLE_FRAG_BYPASS) == 0)
+-		adapter->enable_frag_bypass = bool_value;
 -
 -	return 0;
 -}
-diff --git a/drivers/net/bonding/rte_eth_bond_pmd.c b/drivers/net/bonding/rte_eth_bond_pmd.c
-index 8a3410e215..c59b4e7d27 100644
---- a/drivers/net/bonding/rte_eth_bond_pmd.c
-+++ b/drivers/net/bonding/rte_eth_bond_pmd.c
-@@ -3874,7 +3874,7 @@ bond_probe(struct rte_vdev_device *dev)
- 	arg_count = rte_kvargs_count(kvlist, PMD_BOND_SOCKET_ID_KVARG);
- 	if (arg_count == 1) {
- 		if (rte_kvargs_process(kvlist, PMD_BOND_SOCKET_ID_KVARG,
--				&bond_ethdev_parse_socket_id_kvarg, &socket_id)
-+				rte_kvargs_handle_socket_id, &socket_id)
- 				!= 0) {
- 			RTE_BOND_LOG(ERR, "Invalid socket Id specified for "
- 					"bonding device %s", name);
-@@ -4212,7 +4212,7 @@ bond_ethdev_configure(struct rte_eth_dev *dev)
+-
+ static int ena_parse_devargs(struct ena_adapter *adapter, struct rte_devargs *devargs)
+ {
+ 	static const char * const allowed_args[] = {
+@@ -3955,8 +3922,8 @@ static int ena_parse_devargs(struct ena_adapter *adapter, struct rte_devargs *de
+ 		ena_process_uint_devarg, adapter);
+ 	if (rc != 0)
+ 		goto exit;
+-	rc = rte_kvargs_process(kvlist, ENA_DEVARG_ENABLE_FRAG_BYPASS,
+-		ena_process_bool_devarg, adapter);
++	rc = rte_kvargs_process_opt(kvlist, ENA_DEVARG_ENABLE_FRAG_BYPASS,
++		rte_kvargs_handle_bool, &adapter->enable_frag_bypass);
+ 	if (rc != 0)
+ 		goto exit;
  
- 		if (rte_kvargs_process(kvlist,
- 				       PMD_BOND_LSC_POLL_PERIOD_KVARG,
--				       &bond_ethdev_parse_time_ms_kvarg,
-+				       rte_kvargs_handle_u32,
- 				       &lsc_poll_interval_ms) < 0) {
- 			RTE_BOND_LOG(INFO,
- 				     "Invalid lsc polling interval value specified for bonding"
-@@ -4241,7 +4241,7 @@ bond_ethdev_configure(struct rte_eth_dev *dev)
- 
- 		if (rte_kvargs_process(kvlist,
- 				       PMD_BOND_LINK_UP_PROP_DELAY_KVARG,
--				       &bond_ethdev_parse_time_ms_kvarg,
-+				       rte_kvargs_handle_u32,
- 				       &link_up_delay_ms) < 0) {
- 			RTE_BOND_LOG(INFO,
- 				     "Invalid link up propagation delay value specified for"
-@@ -4271,7 +4271,7 @@ bond_ethdev_configure(struct rte_eth_dev *dev)
- 
- 		if (rte_kvargs_process(kvlist,
- 				       PMD_BOND_LINK_DOWN_PROP_DELAY_KVARG,
--				       &bond_ethdev_parse_time_ms_kvarg,
-+				       rte_kvargs_handle_u32,
- 				       &link_down_delay_ms) < 0) {
- 			RTE_BOND_LOG(INFO,
- 				     "Invalid link down propagation delay value specified for"
 -- 
 2.53.0
 
