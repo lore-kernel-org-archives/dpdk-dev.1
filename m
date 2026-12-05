@@ -2,74 +2,75 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29235606A322
-	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 06:26:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A2D9606A322
+	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 06:26:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Beex+wku
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Y8sF66Rx
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 9C3F640C35;
-	Sat,  5 Dec 2026 07:25:57 +0100 (CET)
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com
- [209.85.214.179])
- by mails.dpdk.org (Postfix) with ESMTPS id BD992400D6
- for <dev@dpdk.org>; Sat,  5 Dec 2026 07:25:55 +0100 (CET)
-Received: by mail-pl1-f179.google.com with SMTP id
- d9443c01a7336-2f01f296937so12713805ad.3
- for <dev@dpdk.org>; Fri, 04 Dec 2026 22:25:55 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id EEE5640E09;
+	Sat,  5 Dec 2026 07:25:59 +0100 (CET)
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com
+ [209.85.210.181])
+ by mails.dpdk.org (Postfix) with ESMTPS id ACF394025A
+ for <dev@dpdk.org>; Sat,  5 Dec 2026 07:25:56 +0100 (CET)
+Received: by mail-pf1-f181.google.com with SMTP id
+ d2e1a72fcca58-8dc85e3adb1so739758b3a.0
+ for <dev@dpdk.org>; Fri, 04 Dec 2026 22:25:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796451954;
- x=1797056754; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796451955;
+ x=1797056755; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=DPM6N75++6ASaUfMAkVhMY+nvYdkZ/hMM0iTG1OwYtk=;
- b=Beex+wku+aQ5c81Itjs6qorlSacDj4KZFUaUXtvuauL4v/GkjXIT027alF/9jxG+yt
- 7w4b5lFHis9mhPj6B1l+I7e4H3DeokUaETw34hArhzhZa/cw/8fRxDySnruk01ENobVu
- XVetT6Wq8dywQ+0tp2elLpqwllGEsj3xTweJphB8jXxfPZEgN1JB9xvX3CuAVZGjje7j
- UnwdGbf1M3wlMLcp73qnNclc83dLmoxCATijC5ffa03GMFPPIoL1536rJS0D8ubH6GER
- L5J7AGJG7LzivweFicK8HzRBcSjiJlM0o+hvavKbXDagpl/x04WCMOsiQJBC+33SqxEN
- 775Q==
+ bh=J2FnJ0axfael9D5xI0wegUhxabe7Y1N58Klzej8bs7o=;
+ b=Y8sF66RxtkD5IJHKZk+w/nytV6O+QD1PCElMZFOda9xcw2y7LjjRtNaFprC02pwIJp
+ zCGvvAcCHJfHUU+kmt3cjrfjN1ZePbBZkFGSp5ckvOd9cDCpAObebUCcooHu+riXFa3T
+ BDUaDwqtF6gaDJhVvZNsqyU9vXzgdIsN85+FajHHNRD4sBouHq+/3vU69SFntoOvb617
+ feFqVE4cuQ04AXUw+ghz+Fja3i6E6F8r/1p1RtaqzmpbsFicnMvWIJlDXa/9UrUXKtEc
+ EmWsz+qgl7qJ7cREAeRMk2XLtbO9MZRGfr+WgOHMTQo5WnNWtKCJA7qtYJoVl4vXsYzX
+ xgcg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796451954; x=1797056754;
+ d=1e100.net; s=20260707; t=1796451955; x=1797056755;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=DPM6N75++6ASaUfMAkVhMY+nvYdkZ/hMM0iTG1OwYtk=;
- b=AF+ilCY+ShGKaqNOScoymwLp8o0uCbS4TjejTTKFEdwHDwJYPpbd0gNerEZjyvbW/h
- Rbxngpf4KYAA2izKBalm6TxI/WjFAnT9F0XKv9KTEjjDgoMl4ZmT+HqAZ2bZ7dJU7zh7
- km3heXVyBGNDrFQA7p7Np6nO1IFEAuF0kUocpq+/lAaqedXHumWhPt55r3wpka/YWNir
- A6Y5MWE14aXt6nWJr3rtjkBvCDaGEAtzvrv4FrZ2PTm7HW/W6n+JSD2UZY5vh6McpLbQ
- 0Lj0GK/KfroFJrcTmdksVpNWB+RrIj1Y8yhAyQZc1ZBGz88+9wYNk4VzFXXGCMdfj3Nq
- XVAw==
-X-Gm-Message-State: AB4q+uESeW2aGdvSpbSNVzXj8YKKFf4HKemjlz817fTI/iNaZA7QCDzN
- esewpOKTq0g3u+ov1SrOxeCh1nLDnqAlN/kn7mY8sSR2LRmdEFeh1IVNHmoo0mUSw0790z+45dc
- qalJY2po=
-X-Gm-Gg: AZFdTZeN7A/FZPzDGS64zi2Ftrfy3uwK8TMgbJLzWittdXFucojH9LWIlot9+nGdl+Y
- NW9ptbICN18UiVVfCqPMvIFLOo8ce/01ermFo6z/vyXnGdqXsdV4FSKJ06YsxhRsDO/svyTaZ8a
- MRpKjYN1M1CrvqU2I5hyhCQz9f/2vjeKvsHnWEbbOnJHXg5B8SppMFkEa5yKhHUDWeboZouD8pX
- aeWHDIBlnH5skHbmM/C7NoELgbWl3jckqV0QluhN0J4fW+++jVP0jwSFaAIPJc0LiZFUAHCKezY
- RLHdGTV6uObXZeIppUarAWflQTROsETMZJF4/B/r/xYSHs+a1Yq9RrpUOtROwqF42d953YYYh2d
- dEnJ6KYV5TPJreAAwNDwXQdzlJfQr2XbGHxoTzu6byEL/oymsbkqkNaMHL1JblX0qef0RslWjKh
- AnAZ7WYSVHPBM15jjQSATKpPPPEp/pC2Dro5JYFqE9iXnI9dY7VuiPYQMpmPIFXONsrRRQYJcFr
- eMhAaMZqa1QK7cheNa6CrNiXmxTBUsAviNijUkMOu/f1hPCW76MNrMhT70RONPBwP9jV41Zydoz
- bVhl4BDn1XBPifaZEa360S4HzoSrH0lUM4qPFhtlXYj+WMnFaNJLpBqnAiBdfpqAFz8H
-X-Received: by 2002:a17:90a:e7ca:b0:3b5:c67f:1ab3 with SMTP id
- 98e67ed59e1d1-3b5e0648c9cmr3735164a91.12.1796451954244; 
- Fri, 04 Dec 2026 22:25:54 -0800 (PST)
+ bh=J2FnJ0axfael9D5xI0wegUhxabe7Y1N58Klzej8bs7o=;
+ b=R5cvyght4m4oHc+KpJBroZuBmyVwVqhOGdHo9KK8I7/nuu16sdE6mWJd4M3edNSrnG
+ V9fXObKwIc3wjcKFOmFMZjGIwnd2SqyLujEZRmfJh6GCn+7lpL84wvelGSv2dql4xaue
+ cI6irhuDavUaXMrafv+rhsbEMkW3kiSz00sRG1v1KIJMyRQqH0M5e/m6FA8Bswmcsr2g
+ 7PQIDbUwSfcgjXmNoVuywHDc1ooiHIw8kFLKyevxhC7cIx/F+eU2uhoR9MWUmZA1VBbM
+ LKvXJXwnF+aZnOAnF9hfXlByJhCg0x0rLQbeT9NvtZml8fVF6nng+qBn2KzAf1CvjZxf
+ wpLw==
+X-Gm-Message-State: AB4q+uHSfC8xqR+I/BUyg56C2x/EqnNLy3vbjqLTIiSEX0NSXVvv+5ZU
+ 637XJyObtJwOY6qDpteXr0iLwfVs/ivqcjhAykZFE1geynqvzAN19PqRYKuETKJLSpRwn56mNm5
+ gjdc9jow=
+X-Gm-Gg: AZFdTZfBhQuJw8k35DYCJxGm50CVMwC9+opHh8Td2PQRG8NNWOunqpVgd0+pSzuP4zZ
+ sFrfQEJk4ux0USQlDQeWxj0Ngz9jLYHbHPitxTlutx3qvqlKNHVY5OhpVw/kF/kpGNukheSPdrH
+ hpg/q4Gs5fb0NeMtpnsntxvO45tR94Sgc2EM1vp52k9yzrTWDViGW3N8BPB4iFP6VjWEGAEfd9i
+ 2Sby/oJ3pk6BhRnxUQy5cb57io3jqgXjlMYfTZT1tcf+vfp7XuDXOkTsKGTasS7teA8wJ18YkZv
+ /SXmHprZxl5cwilqOLzUXiRn78cbboi/UIJJcLWBoDjgmdoFYPz6eTPfHXnVRsqE3+SQ847oQzK
+ yWosdyG2B+BS7Vu7IG5Kj5s7Q3ONfV2ssZn1mg2rhcrGqRGMkvhI71TGwczVZj2b5/BgNejeUTW
+ 7mSUY6BDZR1lq66Ay5HYs1ICuStDNenwE4t7AhLNb1WblxqcvQhsJ+8dShgz1HX450VImFM3C33
+ fqBw8Un1bNYvGZ6eJqtBVHabSFV0iCuRm8tUeGZ2bamZKGIeJN5WhqPt+p+JmKOfTMppgeyp4zp
+ HHG9+LvpOV65KPlNHDOW08naAoxWYQJE9FMj69GtI4yxMPuxX7PhO+R9hYWGT8E4hFOvyx0BS0M
+ u0DhD7USUtbvZvA==
+X-Received: by 2002:a17:90b:55c8:b0:3b0:92b2:2e74 with SMTP id
+ 98e67ed59e1d1-3b5e064d8b5mr3394321a91.62.1796451955049; 
+ Fri, 04 Dec 2026 22:25:55 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b6168d3e2fsm1162797a91.2.2026.12.04.22.25.53
+ 98e67ed59e1d1-3b6168d3e2fsm1162797a91.2.2026.12.04.22.25.54
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 22:25:53 -0800 (PST)
+ Fri, 04 Dec 2026 22:25:54 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>, stable@dpdk.org,
- Bruce Richardson <bruce.richardson@intel.com>,
- Konstantin Ananyev <konstantin.ananyev@huawei.com>,
- Wei Dai <wei.dai@picocom.com>
-Subject: [PATCH v4 01/68] net/i40e: propagate VF queue number parse errors
-Date: Fri,  4 Dec 2026 22:19:38 -0800
-Message-ID: <20261205062551.19553-2-stephen@networkplumber.org>
+ Kishore Padmanabha <kishore.padmanabha@broadcom.com>,
+ Ajit Khaparde <ajit.khaparde@broadcom.com>,
+ Lance Richardson <lance.richardson@broadcom.com>
+Subject: [PATCH v4 02/68] net/bnxt: propagate devargs parsing errors
+Date: Fri,  4 Dec 2026 22:19:39 -0800
+Message-ID: <20261205062551.19553-3-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261205062551.19553-1-stephen@networkplumber.org>
 References: <20260914054912.755403-1-stephen@networkplumber.org>
@@ -93,74 +94,123 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-i40e_pf_config_vf_rxq_number() discarded the rte_kvargs_process() return
-value and unconditionally returned success, and its own return value was
-then discarded by i40e_pf_parameter_init(). A malformed or out of range
-queue-num-per-vf value was therefore silently ignored, leaving the
-default in place with no indication to the user.
+bnxt_parse_dev_args() placed the "err" label immediately after the last
+"goto err", in the middle of the fall-through path, so the jump skipped
+nothing. The seven handlers that follow it ran even when an earlier
+argument had already failed to parse, and their return values were
+discarded, so a bad value in any of them was ignored entirely.
 
-Every other rte_kvargs_process() call site in this driver already checks
-its return value. Do the same here, so that a bad value fails probe
-rather than being masked.
+Move the label to just before the kvargs list is freed and check every
+handler, so that parsing stops at the first bad argument.
 
-rte_kvargs_process() stops at the first failing pair, which preserves
-the "first invalid or last valid one is used" behaviour already
-documented in the warning above the call.
-
-Fixes: ee653bd80044 ("net/i40e: determine number of queues per VF at run time")
+Fixes: 29ce7059e8e7 ("net/bnxt: check kvargs parsing")
 Cc: stable@dpdk.org
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/intel/i40e/i40e_ethdev.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ drivers/net/bnxt/bnxt_ethdev.c | 47 ++++++++++++++++++++++------------
+ 1 file changed, 30 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/net/intel/i40e/i40e_ethdev.c b/drivers/net/intel/i40e/i40e_ethdev.c
-index 498c5c7ec4..73627e0739 100644
---- a/drivers/net/intel/i40e/i40e_ethdev.c
-+++ b/drivers/net/intel/i40e/i40e_ethdev.c
-@@ -4611,6 +4611,7 @@ static int i40e_pf_config_vf_rxq_number(struct rte_eth_dev *dev)
- 	struct i40e_pf *pf = I40E_DEV_PRIVATE_TO_PF(dev->data->dev_private);
- 	struct rte_kvargs *kvlist;
- 	int kvargs_count;
-+	int ret;
+diff --git a/drivers/net/bnxt/bnxt_ethdev.c b/drivers/net/bnxt/bnxt_ethdev.c
+index 4ecd2effdf..fc417cda07 100644
+--- a/drivers/net/bnxt/bnxt_ethdev.c
++++ b/drivers/net/bnxt/bnxt_ethdev.c
+@@ -6379,65 +6379,78 @@ bnxt_parse_dev_args(struct bnxt *bp, struct rte_devargs *devargs)
+ 	if (ret)
+ 		goto err;
  
- 	/* set default queue number per VF as 4 */
- 	pf->vf_nb_qp_max = RTE_LIBRTE_I40E_QUEUE_NUM_PER_VF;
-@@ -4633,12 +4634,12 @@ static int i40e_pf_config_vf_rxq_number(struct rte_eth_dev *dev)
- 			    "the first invalid or last valid one is used !",
- 			    ETH_I40E_QUEUE_NUM_PER_VF_ARG);
+-err:
+ 	/*
+ 	 * Handler for "mpc" devarg.
+ 	 * Invoked as for ex: "-a 000:00:0d.0,mpc=1"
+ 	 */
+-	rte_kvargs_process(kvlist, BNXT_DEVARG_MPC,
+-			   bnxt_parse_devarg_mpc, bp);
++	ret = rte_kvargs_process(kvlist, BNXT_DEVARG_MPC,
++				 bnxt_parse_devarg_mpc, bp);
++	if (ret)
++		goto err;
  
--	rte_kvargs_process(kvlist, ETH_I40E_QUEUE_NUM_PER_VF_ARG,
--			   i40e_pf_parse_vf_queue_number_handler, pf);
-+	ret = rte_kvargs_process(kvlist, ETH_I40E_QUEUE_NUM_PER_VF_ARG,
-+				 i40e_pf_parse_vf_queue_number_handler, pf);
+ 	/*
+ 	 * Handler for "app-id" devarg.
+ 	 * Invoked as for ex: "-a 000:00:0d.0,app-id=1"
+ 	 */
+-	rte_kvargs_process(kvlist, BNXT_DEVARG_APP_ID,
+-			   bnxt_parse_devarg_app_id, bp);
++	ret = rte_kvargs_process(kvlist, BNXT_DEVARG_APP_ID,
++				 bnxt_parse_devarg_app_id, bp);
++	if (ret)
++		goto err;
  
+ 	/*
+ 	 * Handler for "ieee-1588" devarg.
+ 	 * Invoked as for ex: "-a 000:00:0d.0,ieee-1588=1"
+ 	 */
+-	rte_kvargs_process(kvlist, BNXT_DEVARG_IEEE_1588,
+-			   bnxt_parse_devarg_ieee_1588, bp);
++	ret = rte_kvargs_process(kvlist, BNXT_DEVARG_IEEE_1588,
++				 bnxt_parse_devarg_ieee_1588, bp);
++	if (ret)
++		goto err;
+ 
+ 	/*
+ 	 * Handler for "cqe-mode" devarg.
+ 	 * Invoked as for ex: "-a 000:00:0d.0,cqe-mode=1"
+ 	 */
+-	rte_kvargs_process(kvlist, BNXT_DEVARG_CQE_MODE,
+-			   bnxt_parse_devarg_cqe_mode, bp);
++	ret = rte_kvargs_process(kvlist, BNXT_DEVARG_CQE_MODE,
++				 bnxt_parse_devarg_cqe_mode, bp);
++	if (ret)
++		goto err;
+ 
+ 	/*
+ 	 * Handler for "representor" devarg.
+ 	 * Invoked as for ex: "-a 000:00:0d.0,representor=1"
+ 	 */
+-	rte_kvargs_process(kvlist, BNXT_DEVARG_REPRESENTOR,
+-			   bnxt_parse_devarg_representor_mode, bp);
++	ret = rte_kvargs_process(kvlist, BNXT_DEVARG_REPRESENTOR,
++				 bnxt_parse_devarg_representor_mode, bp);
++	if (ret)
++		goto err;
+ 
+ 	/*
+ 	 * Handler for "scalar-mode" devarg.
+ 	 * Invoked as for ex: "-a 000:00:0d.0,scalar-mode=1"
+ 	 */
+-	rte_kvargs_process(kvlist, BNXT_DEVARG_SCALAR_MODE,
+-			   bnxt_parse_devarg_scalar_mode, bp);
++	ret = rte_kvargs_process(kvlist, BNXT_DEVARG_SCALAR_MODE,
++				 bnxt_parse_devarg_scalar_mode, bp);
++	if (ret)
++		goto err;
+ 
+ 	/*
+ 	 * Handler for "app-instance-id" devarg.
+ 	 * Invoked as for ex: "-a 000:00:0d.0,app-instance-id=1"
+ 	 * This argument is required for enabling truflow hot upgrade feature.
+ 	 */
+-	rte_kvargs_process(kvlist, BNXT_DEVARD_APP_INST_ID,
+-			   bnxt_parse_devarg_app_instance_id, bp);
++	ret = rte_kvargs_process(kvlist, BNXT_DEVARD_APP_INST_ID,
++				 bnxt_parse_devarg_app_instance_id, bp);
++	if (ret)
++		goto err;
+ 
+ 	/*
+ 	 * Handler for "func-error-support" devarg.
+ 	 * Invoked as for ex: "-a 0000:00:0d.0,func-error-support=1"
+ 	 * Opt-in only; default is off.
+ 	 */
+-	rte_kvargs_process(kvlist, BNXT_DEVARG_FUNC_ERROR_SUPPORT,
++	ret = rte_kvargs_process(kvlist, BNXT_DEVARG_FUNC_ERROR_SUPPORT,
+ 			   bnxt_parse_devarg_func_error_support, bp);
+-
++err:
  	rte_kvargs_free(kvlist);
- 
--	return 0;
-+	return ret;
+ 	return ret;
  }
- 
- static int
-@@ -4648,13 +4649,16 @@ i40e_pf_parameter_init(struct rte_eth_dev *dev)
- 	struct i40e_hw *hw = I40E_PF_TO_HW(pf);
- 	struct rte_pci_device *pci_dev = RTE_CLASS_TO_BUS_DEVICE(dev, *pci_dev);
- 	uint16_t qp_count = 0, vsi_count = 0;
-+	int ret;
- 
- 	if (pci_dev->max_vfs && !hw->func_caps.sr_iov_1_1) {
- 		PMD_INIT_LOG(ERR, "HW configuration doesn't support SRIOV");
- 		return -EINVAL;
- 	}
- 
--	i40e_pf_config_vf_rxq_number(dev);
-+	ret = i40e_pf_config_vf_rxq_number(dev);
-+	if (ret != 0)
-+		return ret;
- 
- 	/* Add the parameter init for LFC */
- 	pf->fc_conf.pause_time = I40E_DEFAULT_PAUSE_TIME;
 -- 
 2.53.0
 
