@@ -2,73 +2,72 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 999F1606A31F
-	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 20:57:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3632A606A31F
+	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 20:57:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JBNaDkCa
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=owv7RTS8
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id C75EC427E3;
-	Sat,  5 Dec 2026 21:53:10 +0100 (CET)
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com
- [209.85.214.178])
- by mails.dpdk.org (Postfix) with ESMTPS id B92E640E6E
- for <dev@dpdk.org>; Sat,  5 Dec 2026 21:53:07 +0100 (CET)
-Received: by mail-pl1-f178.google.com with SMTP id
- d9443c01a7336-2f045b921caso14185365ad.3
- for <dev@dpdk.org>; Sat, 05 Dec 2026 12:53:07 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id A747242D0B;
+	Sat,  5 Dec 2026 21:53:11 +0100 (CET)
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com
+ [209.85.216.52])
+ by mails.dpdk.org (Postfix) with ESMTPS id 8A0E1427D7
+ for <dev@dpdk.org>; Sat,  5 Dec 2026 21:53:09 +0100 (CET)
+Received: by mail-pj1-f52.google.com with SMTP id
+ 98e67ed59e1d1-3b59bcb3301so1728650a91.0
+ for <dev@dpdk.org>; Sat, 05 Dec 2026 12:53:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796503986;
- x=1797108786; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796503988;
+ x=1797108788; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=gZjdiO7H/LTukDfCIVOcbrb9TE5mkfo82QAo7QuPq/g=;
- b=JBNaDkCabCHlin3j7w9mUiH9IH+yxIqOJubVYIlN+Prs5co/24+E7KRDYd1eJae7hL
- 5/sDggrHlf8oj3AhAw3KIV8+dM5euXekvtiLHDafaZVIh9PEfWBcubL8b8c8uLd6kqD6
- qW9aIvB+G9JLSbdv8wljG5W4DWacvCeC8+Tsz4WEj5TDfR3G7b3iE8uyF+WHF33S9nee
- 2tWuiFyxEPeQ7MEw5OROvUNLff+PEykC63xe2HHQx8OtD6o4Y8O8ZW7oi+ZQbQzCI1rh
- fZX0nlaQh0FIRWk7i/jX0eI9nlAjlPhTsYWPd6ZwIDpH0uNI55QgrrlM4LwMXUMmkYu7
- tVCA==
+ bh=YicNK3MoI3mP+R1PzQd8xanfxTPXHk7MLVZtoQo4uZo=;
+ b=owv7RTS8KfLa2v9NTNDtRoIxDA4SQmjHUXmYaHUCLEgJ1KGCsmfbVvBIMjXfXsQGrb
+ Uhwi83lO6R2GDY8CePTKLQJv78u9WrCYyb0HKOJ0jkvMc7Z3hjy1yNkzvc9NwZ7q5Qad
+ g3dJ6RR5dTaKzFoetNP/zyTMZbFsBFN9Au/KJNFOdACPgCj2hzFQbU2kRPuVfsBecBI+
+ uxuLzAmBLjRzvkM8MOUzM23bfv7XycmHaRvnQwE/JuwoNhWi//Ruw+LHRGXJrO6EfEsH
+ RsD5nWRpwagq/pEtghQcYltnBKgl5D+yB/DG5dqmcQTlZv5HJERaM47PXK3nIy9nuqf1
+ jUIg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796503986; x=1797108786;
+ d=1e100.net; s=20260707; t=1796503988; x=1797108788;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=gZjdiO7H/LTukDfCIVOcbrb9TE5mkfo82QAo7QuPq/g=;
- b=MadeEWWsJS/FyA5vM8jAuS0E9/zAZAUW5n0kBz+bqdfpm2GeFnNgSk163GzP8TRoq9
- sdfFTyzNYjCSsKcOFIzaoz/6KEF90CEyXd2HGBpdGDkBd4Jip8QSMMP+l15X0zwRqxsE
- 1ivGOH6PmR5mnjK81qcyGL2GU17vOXuMALZcEIsMVsrjouVWvWa2K9VD/eW0TSjMwnhP
- QSph/2o33s60EOhPZW9JtqdPVvxVfNj1yF2YCY/nWtNR/uRm8CrLz2c3rMBVPObbDm6Z
- Kx0c2ZxmXzhrYYT+WgfnAZHPqhn/Z2N98+qvU2XayMIs1tWpd9qhlFsByWrZN5h5M/Xk
- E7mw==
-X-Gm-Message-State: AB4q+uGGN1fBwpVUw9zRrBb9jjStZknwhnfZsU4LlEloECcYndTaC+NA
- BnmU0rly4TmxOFkjgY8w7LoLM2bpnchHj+k5XGu+SMU9sOYbtkac5/kSKyqC+MW3fat6BETdte7
- ok/UQcz8=
-X-Gm-Gg: AZFdTZfnpPFE8WF8T2O/wQEg17KZCOszk2hAZQWZzampZQai9z9pYDQ4a94j+RFy8nz
- Ku5mpFc4WOVe//lQ5j0I2Xe2cB29F8lKy9GdbzrByAKti9Z9Kp6jKr0MMit1+rQ8+ZdMJOIoi4q
- exuL5qVFMmWuJzjE5zCyCl+inDXGP1Bp0wUldJDYt4Kd417UHD/Tw35dKDAoCmaXeDU0729I0kw
- dMcpIa5fJTawbe/WP863tPoGICPexGPkvcfpwZ5iyEBACHZvjqaCc9xBMCUKjnD4VY84vP4Wr9+
- vUbQ4+Qrye13vRkirfD2pFUkSB0oPAAkUL1lYm9BBpgnu2amES19hT/EtfKeg7E9nbAwSaSJ7bK
- tLPXPUCoXXW8SktHTs0CGu8yc0p4CkY7po6/GVSGRjh2Yqpq+p52WgNX7szggsmTtsvunDBJ4eY
- TCs/j767Hxyj7ZI6n2f4dzbOmq8YFlJwEP0wVAG+mpbky7zM2laW2hdQt+w22tYXqVGC7BN/YSO
- exA96dcWUUTuf88CzR77y1S8PasbCH+S+LmiLNyQ3EOb3o237XlBwPgHMtmjWTykcjgDryhdchy
- 9lYwNOiRmf9Y4Rxu6Daz8V7fmQ8taJpUbYbg4I10Yc4VHdRdb1TKQ8HsSxv3qLXab3iT
-X-Received: by 2002:a17:90b:4d8c:b0:3b3:be94:8ddc with SMTP id
- 98e67ed59e1d1-3b5e06579b2mr5575841a91.12.1796503986162; 
- Sat, 05 Dec 2026 12:53:06 -0800 (PST)
+ bh=YicNK3MoI3mP+R1PzQd8xanfxTPXHk7MLVZtoQo4uZo=;
+ b=1aNjI+psQiF7A/4MgEm4BeISqGFdLLmO5DhRV9n3QVeFpaqwqajFg3RU/j1eFqgiAP
+ TvO7G2o1Vz/HTVnmkmLzcch8Zg6F/U/fkRKaxdxhlpJLtXjHY6nJWBqNKH59g34aLgTn
+ GwH3B8B19SWEaz2/esVRgvaba4q4U6W3gjb2tbfwGNE8Ko+I7701uMNvYgeDRHp9HriX
+ t+8cv/sGTedFNhG2FjhJLHVubLIrg5ve6j1YDkbMzfubTXWayzx4O1A09ArV3BZXRaTV
+ 019WMX6WLxNNDBdAqxVY+6btGt/gCqhKpcuNt6QrdA+NtwdeIcsDSQ8NN5b4xzyqiM5x
+ EA2g==
+X-Gm-Message-State: AB4q+uHumzgCwQPcK45GNdtulf05YCCmg+A7PBCTUWFgN5WlLhpb86UT
+ A7McsvZrFa8+3UOxLcKyOSCIm/A5zurJ2fkqDSh8pIRhQdSKaBXO6kHrMiKYcJkoWAvLS41cJju
+ VuFirWZE=
+X-Gm-Gg: AZFdTZf9limT8DDCsPynQ8b4uAHYNZk2bJC/NVZtKALLb7HZq197Z3N7LWZUsTtiuRL
+ VtT6JVgnYdANJSRxkwlUzo6LP5TC/XdKDMJlc1EaClZ/j3lHlZZy6pe5u68tBp4gC+CP7cSOhi1
+ cTUH+wxyKRNCmkkM8NAuUja5JvHhZqqB1Mj3mplmeubzUAVaMnoAgQiMJE92EM6hAmyHe66pzsN
+ rU2bzw34DBwyOaLWfj3IztxhBisLdOSLTbvE1tY4mfYbVsFcR+sQdgXLKOrJABVnrgN3Hk3/H0k
+ q9qMmQWfkyG2CcjMJ4j8DyS1HB3ntpgHayB5BHD9WQ1tA8heJNLAxuRPrrY+kaFNzeFS7duRMR4
+ L5FTTdRFmyIHRhjZCTY8z5pCr3zO5qayxBehS44ZXai0rhoCQxBAi2VGbYsTlJ5XIvZwyrCuopw
+ N58+9PYBP7QSuv2FTVXJly7T0OTnxDZ0lLFDtdbl2A9yNUTdBsxuqZOlwuXbtwho+sZxKVPEZsH
+ PbnXceMEJmcYf4UsbzYa5aVefrJvduM/QCxc0ssBJazyb/o1Uep0IoAxg8bHetWTBKQvBzoSQQS
+ O6SjnDIqszAHIDuTpRi0wfLOiCiyXLb8K0sC8+/Vix5SGJa5zrI4DOXQDOf2UV4Mm1GU
+X-Received: by 2002:a17:90b:5550:b0:3a4:b509:88bd with SMTP id
+ 98e67ed59e1d1-3b5e0549161mr3863952a91.2.1796503988003; 
+ Sat, 05 Dec 2026 12:53:08 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b6166c7c72sm2965998a91.3.2026.12.05.12.53.05
+ 98e67ed59e1d1-3b6166c7c72sm2965998a91.3.2026.12.05.12.53.06
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 05 Dec 2026 12:53:05 -0800 (PST)
+ Sat, 05 Dec 2026 12:53:07 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Anatoly Burakov <anatoly.burakov@intel.com>,
- Vladimir Medvedkin <vladimir.medvedkin@intel.com>
-Subject: [PATCH v5 36/68] net/ixgbe: use kvargs numeric helpers
-Date: Sat,  5 Dec 2026 12:50:07 -0800
-Message-ID: <20261205205221.1131118-37-stephen@networkplumber.org>
+ Jiawen Wu <jiawenwu@trustnetic.com>, Zaiyu Wang <zaiyuwang@trustnetic.com>
+Subject: [PATCH v5 37/68] net/txgbe: use kvargs numeric helpers
+Date: Sat,  5 Dec 2026 12:50:08 -0800
+Message-ID: <20261205205221.1131118-38-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261205205221.1131118-1-stephen@networkplumber.org>
 References: <20260914054912.755403-1-stephen@networkplumber.org>
@@ -92,138 +91,187 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-devarg_handle_int() truncates the strtoul() result into a uint16_t and
+txgbe_handle_devarg() truncates the strtoul() result into a uint16_t and
 then infers overflow from the truncated value being USHRT_MAX, so a
 value such as "65536" is silently accepted as zero. It also never
 checked the end pointer, and read errno without clearing it first.
 
-fiber_sdp3_no_tx_disable and pflink_fullchk are booleans, so make the
-fields bool and parse them with rte_kvargs_handle_bool() straight into
-the adapter, which also removes the temporary and the "== 1" dance. A
-bare key now enables the option, and the usual spellings are accepted.
+All fifteen rte_kvargs_process() results were discarded, so a bad
+value was ignored and the default used instead. Collect them and fail
+the probe, which makes a malformed devarg visible rather than silently
+changing the configuration the user asked for.
 
-Both results stay cast to void, keeping the existing behaviour that a
-bad value is logged by kvargs and then ignored. Neither caller has a
-way to fail probe here: ixgbevf_parse_devargs() returns void, and
-making these fatal is a behaviour change for another patch.
+auto_neg, poll, present, sgmii, tx_headwb and rx_desc_merge are
+booleans, so parse them with rte_kvargs_handle_bool() into a bool. The
+struct txgbe_devargs fields stay u16, since they live in base code
+shared with the vendor tree; a bool assigned into them still yields 0
+or 1. A bare key now enables the option, and the usual spellings are
+accepted.
+
+txgbe_parse_devargs() keeps its position after txgbe_init_shared_code(),
+since it reads hw->mac.type to pick the AML FFE defaults and to range
+check per MAC type. It now returns an error rather than void, so a
+rejected value fails the probe.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/intel/ixgbe/ixgbe_ethdev.c | 40 ++++++--------------------
- drivers/net/intel/ixgbe/ixgbe_ethdev.h |  4 +--
- 2 files changed, 11 insertions(+), 33 deletions(-)
+ drivers/net/txgbe/txgbe_ethdev.c | 105 ++++++++++++++-----------------
+ 1 file changed, 46 insertions(+), 59 deletions(-)
 
-diff --git a/drivers/net/intel/ixgbe/ixgbe_ethdev.c b/drivers/net/intel/ixgbe/ixgbe_ethdev.c
-index a284dd485a..b268a5f945 100644
---- a/drivers/net/intel/ixgbe/ixgbe_ethdev.c
-+++ b/drivers/net/intel/ixgbe/ixgbe_ethdev.c
-@@ -346,8 +346,6 @@ static int ixgbe_dev_udp_tunnel_port_del(struct rte_eth_dev *dev,
- 					 struct rte_eth_udp_tunnel *udp_tunnel);
- static void ixgbe_l2_tunnel_conf(struct rte_eth_dev *dev);
- static int ixgbe_wait_for_link_up(struct ixgbe_hw *hw);
--static int devarg_handle_int(__rte_unused const char *key, const char *value,
--			     void *extra_args);
- 
- /*
-  * Define VF Stats MACRO for Non "cleared on read" register
-@@ -982,7 +980,6 @@ ixgbe_parse_devargs(struct ixgbe_adapter *adapter,
- 		      struct rte_devargs *devargs)
- {
- 	struct rte_kvargs *kvlist;
--	uint16_t sdp3_no_tx_disable;
- 	enum rte_eth_fdir_pballoc_type pballoc;
- 	int ret = 0;
- 
-@@ -993,11 +990,10 @@ ixgbe_parse_devargs(struct ixgbe_adapter *adapter,
- 	if (kvlist == NULL)
- 		return 0;
- 
--	if (rte_kvargs_count(kvlist, IXGBE_DEVARG_FIBER_SDP3_NOT_TX_DISABLE) == 1 &&
--	    rte_kvargs_process(kvlist, IXGBE_DEVARG_FIBER_SDP3_NOT_TX_DISABLE,
--			       devarg_handle_int, &sdp3_no_tx_disable) == 0 &&
--	    sdp3_no_tx_disable == 1)
--		adapter->sdp3_no_tx_disable = 1;
-+	if (rte_kvargs_count(kvlist, IXGBE_DEVARG_FIBER_SDP3_NOT_TX_DISABLE) == 1)
-+		(void)rte_kvargs_process_opt(kvlist, IXGBE_DEVARG_FIBER_SDP3_NOT_TX_DISABLE,
-+					     rte_kvargs_handle_bool,
-+					     &adapter->sdp3_no_tx_disable);
- 
- 	if (rte_kvargs_count(kvlist, IXGBE_DEVARG_FDIR_BUFFER_SIZE) != 0) {
- 		if (rte_kvargs_process(kvlist, IXGBE_DEVARG_FDIR_BUFFER_SIZE,
-@@ -1414,28 +1410,11 @@ generate_random_mac_addr(struct rte_ether_addr *mac_addr)
- 	memcpy(&mac_addr->addr_bytes[3], &random, 3);
+diff --git a/drivers/net/txgbe/txgbe_ethdev.c b/drivers/net/txgbe/txgbe_ethdev.c
+index 81f685722e..21f07023ef 100644
+--- a/drivers/net/txgbe/txgbe_ethdev.c
++++ b/drivers/net/txgbe/txgbe_ethdev.c
+@@ -447,28 +447,6 @@ txgbe_swfw_lock_reset(struct txgbe_hw *hw)
  }
  
--static int
--devarg_handle_int(__rte_unused const char *key, const char *value,
+ static int
+-txgbe_handle_devarg(__rte_unused const char *key, const char *value,
 -		  void *extra_args)
 -{
--	uint16_t *n = extra_args;
+-	uint16_t *arg = extra_args;
+-	char *endp;
+-	unsigned long num;
 -
 -	if (value == NULL || extra_args == NULL)
 -		return -EINVAL;
 -
--	*n = (uint16_t)strtoul(value, NULL, 0);
--	if (*n == USHRT_MAX && errno == ERANGE)
--		return -1;
+-	errno = 0;
+-	num = strtoul(value, &endp, 10);
+-	if (*value == '\0' || *endp != '\0')
+-		return -EINVAL;
 -
+-	if (num > UINT16_MAX || errno == ERANGE)
+-		return -ERANGE;
+-	*arg = (uint16_t)num;
 -	return 0;
 -}
 -
- static void
- ixgbevf_parse_devargs(struct ixgbe_adapter *adapter,
- 		      struct rte_devargs *devargs)
+-static void
+ txgbe_parse_devargs(struct rte_eth_dev *dev)
  {
+ 	struct rte_eth_fdir_conf *fdir_conf = TXGBE_DEV_FDIR_CONF(dev);
+@@ -476,10 +454,10 @@ txgbe_parse_devargs(struct rte_eth_dev *dev)
+ 	struct rte_devargs *devargs = pci_dev->device.devargs;
+ 	struct txgbe_hw *hw = TXGBE_DEV_HW(dev);
  	struct rte_kvargs *kvlist;
--	uint16_t pflink_fullchk;
+-	u16 auto_neg = 1;
+-	u16 poll = 0;
+-	u16 present = 0;
+-	u16 sgmii = 0;
++	bool auto_neg = true;
++	bool poll = false;
++	bool present = false;
++	bool sgmii = false;
+ 	u16 ffe_set = 0;
+ 	u16 ffe_main = 27;
+ 	u16 ffe_pre = 8;
+@@ -489,9 +467,10 @@ txgbe_parse_devargs(struct rte_eth_dev *dev)
+ 	u16 pballoc = 0;
+ 	u16 drop_queue = 127;
+ 	/* New devargs for amberlite config */
+-	u16 tx_headwb = 1;
++	bool tx_headwb = true;
+ 	u16 tx_headwb_size = 16;
+-	u16 rx_desc_merge = 1;
++	bool rx_desc_merge = true;
++	int ret;
+ 	u16 bp_capa = 0;
  
- 	if (devargs == NULL)
- 		return;
-@@ -1444,11 +1423,10 @@ ixgbevf_parse_devargs(struct ixgbe_adapter *adapter,
+ 	/* The E56 PHY has its own FFE defaults; the ones above are Sapphire. */
+@@ -519,38 +498,42 @@ txgbe_parse_devargs(struct rte_eth_dev *dev)
  	if (kvlist == NULL)
- 		return;
+ 		goto null;
  
--	if (rte_kvargs_count(kvlist, IXGBEVF_DEVARG_PFLINK_FULLCHK) == 1 &&
--	    rte_kvargs_process(kvlist, IXGBEVF_DEVARG_PFLINK_FULLCHK,
--			       devarg_handle_int, &pflink_fullchk) == 0 &&
--	    pflink_fullchk == 1)
--		adapter->pflink_fullchk = 1;
-+	if (rte_kvargs_count(kvlist, IXGBEVF_DEVARG_PFLINK_FULLCHK) == 1)
-+		(void)rte_kvargs_process_opt(kvlist, IXGBEVF_DEVARG_PFLINK_FULLCHK,
-+					     rte_kvargs_handle_bool,
-+					     &adapter->pflink_fullchk);
- 
+-	rte_kvargs_process(kvlist, TXGBE_DEVARG_BP_AUTO,
+-			   &txgbe_handle_devarg, &auto_neg);
+-	rte_kvargs_process(kvlist, TXGBE_DEVARG_KR_POLL,
+-			   &txgbe_handle_devarg, &poll);
+-	rte_kvargs_process(kvlist, TXGBE_DEVARG_KR_PRESENT,
+-			   &txgbe_handle_devarg, &present);
+-	rte_kvargs_process(kvlist, TXGBE_DEVARG_KX_SGMII,
+-			   &txgbe_handle_devarg, &sgmii);
+-	rte_kvargs_process(kvlist, TXGBE_DEVARG_FFE_SET,
+-			   &txgbe_handle_devarg, &ffe_set);
+-	rte_kvargs_process(kvlist, TXGBE_DEVARG_FFE_MAIN,
+-			   &txgbe_handle_devarg, &ffe_main);
+-	rte_kvargs_process(kvlist, TXGBE_DEVARG_FFE_PRE,
+-			   &txgbe_handle_devarg, &ffe_pre);
+-	rte_kvargs_process(kvlist, TXGBE_DEVARG_FFE_PRE2,
+-			   &txgbe_handle_devarg, &ffe_pre2);
+-	rte_kvargs_process(kvlist, TXGBE_DEVARG_FFE_POST,
+-			   &txgbe_handle_devarg, &ffe_post);
+-	rte_kvargs_process(kvlist, TXGBE_DEVARG_FDIR_PBALLOC,
+-			   &txgbe_handle_devarg, &pballoc);
+-	rte_kvargs_process(kvlist, TXGBE_DEVARG_FDIR_DROP_QUEUE,
+-			   &txgbe_handle_devarg, &drop_queue);
+-	rte_kvargs_process(kvlist, TXGBE_DEVARG_TX_HEAD_WB,
+-			   &txgbe_handle_devarg, &tx_headwb);
+-	rte_kvargs_process(kvlist, TXGBE_DEVARG_TX_HEAD_WB_SIZE,
+-			   &txgbe_handle_devarg, &tx_headwb_size);
+-	rte_kvargs_process(kvlist, TXGBE_DEVARG_RX_DESC_MERGE,
+-			   &txgbe_handle_devarg, &rx_desc_merge);
+-	rte_kvargs_process(kvlist, TXGBE_DEVARG_BP_CAPA,
+-			   &txgbe_handle_devarg, &bp_capa);
++	ret = rte_kvargs_process_opt(kvlist, TXGBE_DEVARG_BP_AUTO,
++				     rte_kvargs_handle_bool, &auto_neg);
++	ret |= rte_kvargs_process_opt(kvlist, TXGBE_DEVARG_KR_POLL,
++				      rte_kvargs_handle_bool, &poll);
++	ret |= rte_kvargs_process_opt(kvlist, TXGBE_DEVARG_KR_PRESENT,
++				      rte_kvargs_handle_bool, &present);
++	ret |= rte_kvargs_process_opt(kvlist, TXGBE_DEVARG_KX_SGMII,
++				      rte_kvargs_handle_bool, &sgmii);
++	ret |= rte_kvargs_process(kvlist, TXGBE_DEVARG_FFE_SET,
++				  rte_kvargs_handle_u16, &ffe_set);
++	ret |= rte_kvargs_process(kvlist, TXGBE_DEVARG_FFE_MAIN,
++				  rte_kvargs_handle_u16, &ffe_main);
++	ret |= rte_kvargs_process(kvlist, TXGBE_DEVARG_FFE_PRE,
++				  rte_kvargs_handle_u16, &ffe_pre);
++	ret |= rte_kvargs_process(kvlist, TXGBE_DEVARG_FFE_PRE2,
++				  rte_kvargs_handle_u16, &ffe_pre2);
++	ret |= rte_kvargs_process(kvlist, TXGBE_DEVARG_FFE_POST,
++				  rte_kvargs_handle_u16, &ffe_post);
++	ret |= rte_kvargs_process(kvlist, TXGBE_DEVARG_FDIR_PBALLOC,
++				  rte_kvargs_handle_u16, &pballoc);
++	ret |= rte_kvargs_process(kvlist, TXGBE_DEVARG_FDIR_DROP_QUEUE,
++				  rte_kvargs_handle_u16, &drop_queue);
++	ret |= rte_kvargs_process_opt(kvlist, TXGBE_DEVARG_TX_HEAD_WB,
++				      rte_kvargs_handle_bool, &tx_headwb);
++	ret |= rte_kvargs_process(kvlist, TXGBE_DEVARG_TX_HEAD_WB_SIZE,
++				  rte_kvargs_handle_u16, &tx_headwb_size);
++	ret |= rte_kvargs_process_opt(kvlist, TXGBE_DEVARG_RX_DESC_MERGE,
++				      rte_kvargs_handle_bool, &rx_desc_merge);
++	ret |= rte_kvargs_process(kvlist, TXGBE_DEVARG_BP_CAPA,
++				  rte_kvargs_handle_u16, &bp_capa);
++
  	rte_kvargs_free(kvlist);
+ 
++	if (ret != 0)
++		return -EINVAL;
++
+ null:
+ 	hw->devarg.auto_neg = auto_neg;
+ 	hw->devarg.poll = poll;
+@@ -626,6 +609,8 @@ txgbe_parse_devargs(struct rte_eth_dev *dev)
+ 
+ 	fdir_conf->pballoc = pballoc;
+ 	fdir_conf->drop_queue = drop_queue;
++
++	return 0;
  }
-@@ -4117,7 +4095,7 @@ ixgbevf_check_link(struct ixgbe_hw *hw, ixgbe_link_speed *speed,
- 		*speed = IXGBE_LINK_SPEED_UNKNOWN;
+ 
+ static void
+@@ -734,7 +719,9 @@ eth_txgbe_dev_init(struct rte_eth_dev *eth_dev, void *init_params __rte_unused)
  	}
  
--	if (wait_to_complete == 0 && adapter->pflink_fullchk == 0) {
-+	if (wait_to_complete == 0 && !adapter->pflink_fullchk) {
- 		if (*speed == IXGBE_LINK_SPEED_UNKNOWN)
- 			mac->get_link_status = true;
- 		else
-diff --git a/drivers/net/intel/ixgbe/ixgbe_ethdev.h b/drivers/net/intel/ixgbe/ixgbe_ethdev.h
-index 3b231f802f..f85b0308aa 100644
---- a/drivers/net/intel/ixgbe/ixgbe_ethdev.h
-+++ b/drivers/net/intel/ixgbe/ixgbe_ethdev.h
-@@ -464,13 +464,13 @@ struct ixgbe_adapter {
- 	uint8_t rss_reta_updated;
+ 	/* Parsing the devargs requires a known MAC type. */
+-	txgbe_parse_devargs(eth_dev);
++	err = txgbe_parse_devargs(eth_dev);
++	if (err != 0)
++		return err;
  
- 	/* Used for limiting SDP3 TX_DISABLE checks */
--	uint8_t sdp3_no_tx_disable;
-+	bool sdp3_no_tx_disable;
- 	uint16_t max_vfs;
- 
- 	/* Used for VF link sync with PF's physical and logical (by checking
- 	 * mailbox status) link status.
- 	 */
--	uint8_t pflink_fullchk;
-+	bool pflink_fullchk;
- 	uint8_t mac_ctrl_frame_fwd;
- 	RTE_ATOMIC(bool) link_thread_running;
- 	rte_thread_t link_thread_tid;
+ 	if (hw->mac.type == txgbe_mac_aml)
+ 		txgbe_override_mac_ops(hw);
 -- 
 2.53.0
 
