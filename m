@@ -2,72 +2,72 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07562606A31F
-	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 20:57:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52408606A31F
+	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 20:58:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=sr4Lo6UJ
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=kQeRkBii
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 1BBBE42D83;
-	Sat,  5 Dec 2026 21:53:15 +0100 (CET)
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com
- [209.85.216.47])
- by mails.dpdk.org (Postfix) with ESMTPS id 0168B42D66
+	by mails.dpdk.org (Postfix) with ESMTP id 0163342831;
+	Sat,  5 Dec 2026 21:53:16 +0100 (CET)
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com
+ [209.85.216.41])
+ by mails.dpdk.org (Postfix) with ESMTPS id B1F0842D7D
  for <dev@dpdk.org>; Sat,  5 Dec 2026 21:53:14 +0100 (CET)
-Received: by mail-pj1-f47.google.com with SMTP id
- 98e67ed59e1d1-3b542b4d7bcso917795a91.0
- for <dev@dpdk.org>; Sat, 05 Dec 2026 12:53:13 -0800 (PST)
+Received: by mail-pj1-f41.google.com with SMTP id
+ 98e67ed59e1d1-3b439e37813so1423444a91.3
+ for <dev@dpdk.org>; Sat, 05 Dec 2026 12:53:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796503992;
- x=1797108792; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796503993;
+ x=1797108793; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=cKZnu1rTr7c/Ijov9F9quRvUzuktu9AMTFQRsUw4NS4=;
- b=sr4Lo6UJilU/gnQV6fEWdrYiRK/tS+emfc8HlWIiTnU+84bOrrEn1GVeDfsaLjtZmK
- g4anVkNAxQusxi0L/+3gj3OXCdOCOeTFQB9qTRDviGG7cMYTXfhMWti/hl1gaV6Rq2BX
- 2m11HUNhEe24U40E8sZanbaYe5S1Vj3N3F+LGroXl0A79WpR5KPDmKr0ao9e4RinCeM5
- R87H0dRjndfhc5FxTe6DD4Fo7Y/vR5yDj2WkANLlJju+kShSYpP68lM/tmcsCzsgs8T6
- 0aQFDmwLulpYb+ZB7VsFq1/CltqgHtim+keC5640v2weJGj956FgdXoPeE5ZKy7iPpUp
- oQ7g==
+ bh=MzodxqHOJk/5OQn5ppVhdyUkq/OUmmGwkfCdWriP+Us=;
+ b=kQeRkBiivAB0YxQtebmAvJWaLzDZJSwLiKOnejSPfpXzgoGR5y+I+WbSVvpBMbBKg6
+ cN6xiPKdyiMwZ0BYZscXPGpp2DHcZ5X6v9RuUGwLn2iDpytqzV6LvZjmY2Ba9cXzYzvh
+ SNxFGycg7+k3jZLs8AtCFZ8gyRcaD+MyqOS/StTbz1YvnPzjXSXDIlyr2orUZLr9964R
+ K9BqxKEuxAk2koDq141t7m6lFBvUwIRoJEFfY/zTN2w2YIngpCsSQ8MSNgZauJRqRkGt
+ yS0AO86pf5J+k6piwCG2LekTQfpiLNxuGD+UTwsUCME7NFoRrp1Q+ZKCLC7jdZvhf52j
+ v8gg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796503992; x=1797108792;
+ d=1e100.net; s=20260707; t=1796503993; x=1797108793;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=cKZnu1rTr7c/Ijov9F9quRvUzuktu9AMTFQRsUw4NS4=;
- b=Z6sw/TaOTRnBaxzfkXI7y3ixVU3CEop/z2wzGLchmxzKQqz7D8xji+kll/76SKBiUg
- IFXnM5IY8PmPkPoE8oiKj6NESURch3XHwqMEQ96KNT1gTn0G4kep/80OSx5aPus5K25O
- B2l75bhytH3o6Go77AUk6BjEoEu8olToikwCnYdRmueaO+WyS7oCxr+vH4dyReggqb8A
- 1Pxav8yRTL7XoUnqYJTA8TlmSDcUu3yJPq5QLfFdD08t5gDX7ZPER3Wg04zWXJrJkBNi
- 0x/V/8Ds61cz3mvMxdIVVzeXN9iFrTsxSpQtL1RYlVVzS4JnUYRszPpgvmO2PH6SQx1D
- 8UKQ==
-X-Gm-Message-State: AB4q+uHcaE78U2aoPwKzLnK7j2HyxcLyJp2rCtRe3kSLFbqPoFT/Agfj
- zMG7/rINkvsd5GTlCdMdZWBpOGV6AjXA2Guv8XCsQemnDsLf0TM4QjPqhVjZMKvfclQXdUdPpON
- dpjZBRAo=
-X-Gm-Gg: AZFdTZdrdHCO5JDYSvnfILzC+XI/K0b/QCyiaaufeD4VJFFTGRBICzH3667d1GwVrB2
- HrQSB9v8t4yMK+G/01XgR7Fott5WOKMCeN95BmTxs7/4i7T51Twn+wQWxhYDo+7nXvhCz4lTlgE
- //pMxqo0/ksGQ5kZOSTQxVX/OKxKtDMaC3I1jCVGnABICz+l+ce56jVnMiKcUu2TaAE6zCwJlkV
- WPCXgbQ9lxFLH7dzSPuBeoEQeJ8NFm4ddJQtMS6ev8xY0s/By91NTBKNmNrUJGdaQef8Z8IP232
- qOjZgbjwgLWXV0gTid29+bBSApM22tqu8ZvUrc43IS7mixpM9g0zCYsYBGkAWd5Qz2LQraQsdEp
- J5pYg8P4hX9Bh/GyZTfu3bcdo99AmSJEd7dwxHFnal7cj+PRmfiLEJ4oaSof96YWOuhEyNhD879
- hBkzF+D1BAWxkXkt+sIGij7h49HSYKH4NTO5DtPSfT/YfNCOB6rqEKmOiFhBT5R/YLsD68Rcec/
- QiEYnD6gJWSaZYT9GMwlcDZjF2ebb/8Ae+Z4RXIG9qAN4QjWV3oUwEYrQEIJjEdjWb+ytNa+rP6
- lPMqOzzVV+kNyPLi387NpawOw9b7ylEI/TmWFDWlvBZcNPjLFK/YTNksE8Qx+jtM4YVm
-X-Received: by 2002:a17:90b:56cf:b0:3b1:7329:a121 with SMTP id
- 98e67ed59e1d1-3b5e061a0d4mr5412511a91.12.1796503992438; 
- Sat, 05 Dec 2026 12:53:12 -0800 (PST)
+ bh=MzodxqHOJk/5OQn5ppVhdyUkq/OUmmGwkfCdWriP+Us=;
+ b=LIlepM8pUzFURyZwS7JJlDE/r/9SrTi/cdIvNAEKonTCXOs+bnIflYyh7ZElpE4wCD
+ 1tfspVrP2lgOk3RqO7s6orastZghHLYKNiOyfWyi0uhzxqsQS2AxxfZHdFgoOfM2nabf
+ zt1t9+8Gr8MDhqu69TdaC8X9QdOdIssDPHDD4wkMIgA7OIEP6kk2qhoGNmWlxGD4T8oS
+ 4ZO2WEG+FGxzPPiS3AJTArft2MgeQicG8wb7AiJ5siJGLPe860ME+W2iOS0lPs4R4Ctz
+ xGYkr7Pk/vP6UMPtxCEAiehVSEpEBUKMTI8lkBv0wkCYUN2P5hAanuX+JiCe8e/wJynz
+ 3SAQ==
+X-Gm-Message-State: AB4q+uHmHcbjBnlUojJ+CV1fXo/CY4JiaxncvR0Id/7dspxQDNyJ5j8D
+ 8oy1RkEh08IcLKj5Xc/B4mPR+JF6yWcGInritW1UFXkh0P/E460z4vX5GpyPUSKrDjr6Ae+++uc
+ rUNx8
+X-Gm-Gg: AZFdTZeBBaPoIzPkIElVSXPg0pbAzlttbQF43kiZVrArCPicbE6eFW8vxbbS6wMHDkl
+ sSFm5OwUtBlJqvdC4EAT/QisuObqM/8OAMI1ZOO0PPO9mF5ar83nzo3eGoVTmfUMbPkdnaWCF4M
+ 5PTu6Q1radTBm4hZNIxo8cXnOcwBeiqBeuc/pcZ04V+DUxTzPdi9CVB0vnzIQotFQlgQEwl0aHM
+ y9e1N4hZlbOMfjEPtddtYwZfxuA2NbCgS1emNXdCfUTzo9mwoeEKzKke45TnuB7gPWk1194wTCu
+ stBJs4GAb3THpN24YJ+Vq1v5etQ4YCU8i1ZGLoQKOqgqQdO/AtvHV4YebSuhw2cE75ISrVHbPIJ
+ hYa9mhrrKnj7whCf9rHDgjeiTrKASI4NcjsPE7FAbl9750OJ/FLIlC3LVbkGmxElAefXHa1soa5
+ HpuL9huLs7MrGCEXt2tQWmvA+o6BDiN+AXi4ZwOL7T8CWmAmlqmnjvckR1f9PBGBunBy15+yBKC
+ /nTXNFp6kJ/3HuJgzybzhFKwgZMj50PIRyL8OYYNRcQBBhhQWMue6OSyGlDFhFK2q7PJgfVjVs8
+ Ha93H3Q+VrxghBEkW7i3oKKfmI+RXmSVsVujc26JUw/p6woR219Bniz91AxfIDrR1Jno
+X-Received: by 2002:a17:90b:2749:b0:3b4:c66d:262e with SMTP id
+ 98e67ed59e1d1-3b5e06723a4mr4739107a91.64.1796503993223; 
+ Sat, 05 Dec 2026 12:53:13 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b6166c7c72sm2965998a91.3.2026.12.05.12.53.11
+ 98e67ed59e1d1-3b6166c7c72sm2965998a91.3.2026.12.05.12.53.12
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
  Sat, 05 Dec 2026 12:53:12 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Martin Spinler <spinler@cesnet.cz>
-Subject: [PATCH v5 41/68] net/nfb: use kvargs numeric helpers
-Date: Sat,  5 Dec 2026 12:50:12 -0800
-Message-ID: <20261205205221.1131118-42-stephen@networkplumber.org>
+ Jerin Jacob <jerinj@marvell.com>, Maciej Czekaj <mczekaj@marvell.com>
+Subject: [PATCH v5 42/68] net/thunderx: use kvargs numeric helpers
+Date: Sat,  5 Dec 2026 12:50:13 -0800
+Message-ID: <20261205205221.1131118-43-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261205205221.1131118-1-stephen@networkplumber.org>
 References: <20260914054912.755403-1-stephen@networkplumber.org>
@@ -91,45 +91,47 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Replace the open coded isdigit(), errno and end pointer checks in
-nfb_eth_dev_create_for_ifc_by_port() with a range checked conversion.
-
-The "port >= LONG_MAX" test was redundant with the interface count
-check that follows it, since ifc_cnt is far below LONG_MAX.
+nicvf_parse_devargs() uses atoi() on the skip_data_bytes value, which
+cannot report an error, so a malformed value is silently taken as zero
+and the argument is quietly ignored rather than rejected.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/nfb/nfb_ethdev.c | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+ drivers/net/thunderx/nicvf_ethdev.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/nfb/nfb_ethdev.c b/drivers/net/nfb/nfb_ethdev.c
-index ba7c849a4b..f2ad831c08 100644
---- a/drivers/net/nfb/nfb_ethdev.c
-+++ b/drivers/net/nfb/nfb_ethdev.c
-@@ -965,19 +965,14 @@ static int nfb_eth_dev_create_for_ifc_by_port(const char *key __rte_unused,
- 		const char *value, void *opaque)
- {
- 	int ret = -EINVAL;
--	char *end;
--	unsigned long port;
-+	uint64_t port;
- 	struct nfb_ifc_create_params *ifc_params = opaque;
+diff --git a/drivers/net/thunderx/nicvf_ethdev.c b/drivers/net/thunderx/nicvf_ethdev.c
+index 2ed4390522..80b397a05e 100644
+--- a/drivers/net/thunderx/nicvf_ethdev.c
++++ b/drivers/net/thunderx/nicvf_ethdev.c
+@@ -3,6 +3,7 @@
+  */
  
--	if (value == NULL || strlen(value) == 0 || !isdigit(*value))
-+	if (ifc_params->map_info.ifc_cnt == 0)
- 		goto out;
+ #include <assert.h>
++#include <limits.h>
+ #include <stdio.h>
+ #include <stdbool.h>
+ #include <errno.h>
+@@ -2149,9 +2150,17 @@ nicvf_set_first_skip(struct rte_eth_dev *dev)
  
--	errno = 0;
--	port = strtoul(value, &end, 10);
--	if (errno != 0 || *end != '\0')
--		goto out;
--
--	if (port >= LONG_MAX || port >= (unsigned long)ifc_params->map_info.ifc_cnt)
-+	if (rte_kvargs_to_uint(value, 0, ifc_params->map_info.ifc_cnt - 1,
-+			       &port) < 0)
- 		goto out;
+ 	for (i = 0; i != kvlist->count; ++i) {
+ 		const struct rte_kvargs_pair *pair = &kvlist->pairs[i];
++		uint64_t val;
  
- 	ifc_params->ifc_info = &ifc_params->map_info.ifc[port];
+-		if (!strcmp(pair->key, SKIP_DATA_BYTES))
+-			bytes_to_skip = atoi(pair->value);
++		if (strcmp(pair->key, SKIP_DATA_BYTES))
++			continue;
++
++		if (rte_kvargs_to_uint(pair->value, 0, INT_MAX, &val) < 0) {
++			PMD_INIT_LOG(ERR, "skip_data_bytes is not a valid number");
++			ret = -EINVAL;
++			goto exit;
++		}
++		bytes_to_skip = val;
+ 	}
+ 
+ 	/*128 bytes amounts to one cache line*/
 -- 
 2.53.0
 
