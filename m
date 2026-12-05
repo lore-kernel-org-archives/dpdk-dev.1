@@ -2,74 +2,73 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A1DF606A31F
-	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 20:58:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFE1C606A31F
+	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 20:58:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=AQAm/16s
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TIBTWDVD
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 0CE4F42DB0;
+	by mails.dpdk.org (Postfix) with ESMTP id EF3AB427BD;
 	Sat,  5 Dec 2026 21:53:19 +0100 (CET)
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com
- [209.85.216.48])
- by mails.dpdk.org (Postfix) with ESMTPS id 7D3B0410D0
- for <dev@dpdk.org>; Sat,  5 Dec 2026 21:53:16 +0100 (CET)
-Received: by mail-pj1-f48.google.com with SMTP id
- 98e67ed59e1d1-3b09a83d12aso1352198a91.2
- for <dev@dpdk.org>; Sat, 05 Dec 2026 12:53:16 -0800 (PST)
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com
+ [209.85.216.43])
+ by mails.dpdk.org (Postfix) with ESMTPS id B5D3240E5E
+ for <dev@dpdk.org>; Sat,  5 Dec 2026 21:53:17 +0100 (CET)
+Received: by mail-pj1-f43.google.com with SMTP id
+ 98e67ed59e1d1-3b53db3d0a5so995761a91.0
+ for <dev@dpdk.org>; Sat, 05 Dec 2026 12:53:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796503995;
- x=1797108795; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796503996;
+ x=1797108796; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=xLPm7t7KMuBTVWw5952p6vaxvJ8B3+9NwoHqF8bnKJ4=;
- b=AQAm/16sLD4ULByffs3pRjP1giZWW+A3E3GoCI9JEBNPgNzF2MmmeuU+cL4Ib+xg5X
- VxcaDZTLal40xbG7tpoLYVE7KBLXQzjQMNiq/PkFj7q89Apglw4cnOpVd5VeNw81euok
- n3sThh7fl1q/tKpnwVRqQZuoTqvnr9QWB2FIglv7Krg/Iud1EaLqrB1Kag+QOUOufLaV
- AyexJqZL7hqTA8YKDTbMZjhJqCcj6srgMdjOanq53x/LVulk3I2W2Kc9Hw0zaRV/58Lu
- QiDgM0UmKfc03OS1Oc5z/OBL72Oq76Pq6JULt79ARvBqLWQR8dafiiojcJwxSwoHCLft
- CWaw==
+ bh=7o3KRBy55/NghK2JInpLdRht94jspptlDDmEjn93CiE=;
+ b=TIBTWDVDZjwc7NDqaZoQGxGPbgR3HmnBwvvLs0TnOfotqQo7glhbg7Fx64f9yesp6q
+ +3o0gXidlmnctqkOx7w+kjvVRhy8TZIqaU3aSLoP7zkRxDOeo7zG+Q/CZ04GGfCYQZU9
+ HeBouBJpeGhME7UUn1MjfMq0gUW/U7ZZE3E2whZIRzPfJta0UeEpOdYTWEiRkM6TZM96
+ HS7F9GgRQS+mulZh6esa0Tze/5bWwGpOZVuyccxlodcr1N+UskSR/7KD51LH8fvIbvSJ
+ 2xYt69OTS2izaagoUuuIINwnaLiF5Hp5S1kaE+o/GkFFg89LtXMeK9LJAIPvLY6nJHBJ
+ kQ8A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796503995; x=1797108795;
+ d=1e100.net; s=20260707; t=1796503996; x=1797108796;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=xLPm7t7KMuBTVWw5952p6vaxvJ8B3+9NwoHqF8bnKJ4=;
- b=ZF+6hnEyYVGPeUikvxdRo4HLtSctFS+NJ+YDbH1anQLAxK9G81Hr9ocFq8tIiE9ICM
- cfH+KQ07zYAMeg6SQQBIyt0hhFX7jj6jT/wX+bnYs7hrrmyvQO3t4S3K+NLhcm+sVjTo
- YpZSqgOUmeDRdk3+XEXzyL7ibr1zWukBs6uI19IsdiY1eBDVwp8i/TVALTm+JRD8FaDa
- A/nfyqRGmvby1K/u/tGRdglq3cQAJAi39l3BFhrAJF2h0Snnv40BCDcK/g768CKiBNzv
- AbjgibtYLxhc/RGDvdJXBA1MAYRkI4eFnthRWgwdRQ6Kd2KlAJFxZvd5NfSFHDoy7bNV
- LqRw==
-X-Gm-Message-State: AB4q+uHcK4Qb66PgMDdnEHHZbYVTyK2t44NwyKdgyjgH7CQNngOG1flk
- y/zTUi1VyuSRPPub5OkdaSSZEoTNTQxBVfXlv/WNbGmkOE/BFVIq6e+CBfCWkuQ+FMJqWawysjb
- /Cd4WPk4=
-X-Gm-Gg: AZFdTZfvnhZQyVVHjZjPXceOD/aePRn2iALwLycdt22uzpi6ZMhkSkb5Ukpk7CL9FAg
- RIQnSpl45vP157VnKdXiI4w+XolINKjxsMBC8PMeI23IQ07HlwcPFFtKEmtblkDDSojdenAJqSt
- 7c6j1aTX97QPvieyK3nByaoIEz0O6Kf545L/sHQ6k99p460Ng6kz1OWVcAtm0bVRdaCuwpGWiN7
- GBhpduQMW0WO0bvEwtevvlbYBDjkXdYLYmmmgU0H3spWQMHW8BaSdDZL1au8ed8Yo9tAepmJjhj
- uQZcdyk+YPcgEBjf3eRfrKfrpspvbi6bzQDskHIFvI1rMIQXKtva9cVWTMq3fyHUiNKbzWVrTh/
- o9bFLgYsA/meEdoOmnfdD83evVEhLCLvKZz0raEG2tr2Jx11Z25eIsAX5L0DdWJq3Koan5nufVW
- CBT4WetBrqYmdYGGrUd/bS/jx+kFETha2zkFnekTK5MgkPWR9nviQKC3bMrDcqNaSea9I9kPV5a
- qHj2i8HYlX8fu/I/pVIGuvKt/fu7FonB2gnLLoqCDwtL74A1ndmE3Lxfk6L3JzVueu/AXDv+6Rg
- yfShVCJK64FLN3PLpVptBZV2KKid0VyyAr+t11pnHgPPHRYwZMF8tjb8klAIwClbZXv3
-X-Received: by 2002:a17:90b:2cd0:b0:3b3:cfc5:60b3 with SMTP id
- 98e67ed59e1d1-3b5e06bff17mr6181377a91.63.1796503994981; 
- Sat, 05 Dec 2026 12:53:14 -0800 (PST)
+ bh=7o3KRBy55/NghK2JInpLdRht94jspptlDDmEjn93CiE=;
+ b=u6pyWkghdUwPdsFjtF/W6EDROuOEk/7k+v5x+EXwqRYRfRVSLvFFYr1NBn0cdO59jM
+ Z1RyifNcgWVHZ2OLuxnH6nSTwSg4+lhb4LrQo9SLVvPOkHtJRXsFhn014N3hCYKWTAC2
+ Q0HjQ1lR2jrC0iYWFdtVxYFJlACl1k5mK/z8ZNkKbIDyunYmoS7elGmcL9+zb6gIOmfm
+ FHRRbdmVE6ZPFOW99Z/5CPdYVDkVj084kdFPoWa6uSdoq226ISOIz9DiFMMB28YcF7fe
+ DSqoa3f2IAXF7djmsvULmZl1wxWYGgnsFX1PYIw2Md7Q4jnsIOSAby/x6kflsSHxq9Is
+ yf+Q==
+X-Gm-Message-State: AB4q+uEHUqbvkpZi023Jx0yi4Fc6fN5HdO2K8AqqBPcL1sabkViZ13aA
+ S6CH4+ZZsqZ842qhl4lQ5obXmY5F3SSueichdq3gge5wuyM/UGrZMY1b9fNxdvmzTYH0vYZi1JX
+ WYPA+oyc=
+X-Gm-Gg: AZFdTZfblN8nWR1j6WPzI4BgJ1UStY3gGdo6YLZDbAen1sdi4Pfcic4N+E1yGi2lYGR
+ E6ag4W/0uFnOV5YFZvfvCDLq8GvIMeuetawtPnrW9noBQPyahbeIou43FaNKnTZnaz6nez55qDV
+ gKGwKAdimpy5X2KDoNB0pkxR3Kfpel6eDoZTdlboe1t0XzvEwTSB8kUg8LTZxCYrymTrnJwRgx/
+ ZcwQJB0zu22mZmmCwYGFWS1LOj072uCKAdH5m7xjZCOz/j9gBQ03RBqfp3vX3AdIUqlSVl17ozc
+ lxsOEOY3uYbc3AAdQf6CPhiCMjPPptzIgRxdPow/kUYS1mdIeycJEYpzNBlsLguzcmBI4T04OEh
+ BK1F0WfJ1WpqwkQF5wuKeKg2iSq7joKlQkEdoJxbOcctK5WkibS6uox3n4rs2wvO607rGAABRKh
+ FUgo+iJScw/VeuaMx51NZbUpGaOLo1n4mJrCMjMICffpEozFF5tpFLNMK/t7tTueyPFrSlLTMeq
+ WBv6hsqNwg1JLwn7eFLNX2fZ17xmHTEJnFZ91DP6B4W3O7I92NxdGv2h3OT7pDzIxS1fFQnWB8a
+ auccENhEFNYzAaPZm27D6fZLqtGJ8ADDKaJuzn/PJraqlcJrcsTjEGsHiCU1A6WYgLS0
+X-Received: by 2002:a17:90b:2790:b0:3b0:a7b5:c046 with SMTP id
+ 98e67ed59e1d1-3b5e063eb42mr5594753a91.54.1796503996268; 
+ Sat, 05 Dec 2026 12:53:16 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b6166c7c72sm2965998a91.3.2026.12.05.12.53.14
+ 98e67ed59e1d1-3b6166c7c72sm2965998a91.3.2026.12.05.12.53.15
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 05 Dec 2026 12:53:14 -0800 (PST)
+ Sat, 05 Dec 2026 12:53:15 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Renyong Wan <wanry@yunsilicon.com>, Na Na <nana@yunsilicon.com>,
- Rong Qian <qianr@yunsilicon.com>, Xiaoxiong Zhang <zhangxx@yunsilicon.com>,
- Dongwei Xu <xudw@yunsilicon.com>
-Subject: [PATCH v5 44/68] net/xsc: use kvargs numeric helpers
-Date: Sat,  5 Dec 2026 12:50:15 -0800
-Message-ID: <20261205205221.1131118-45-stephen@networkplumber.org>
+ Xingui Yang <yangxingui@huawei.com>,
+ Chengwen Feng <fengchengwen@huawei.com>
+Subject: [PATCH v5 45/68] net/hns3: use kvargs numeric helpers
+Date: Sat,  5 Dec 2026 12:50:16 -0800
+Message-ID: <20261205205221.1131118-46-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261205205221.1131118-1-stephen@networkplumber.org>
 References: <20260914054912.755403-1-stephen@networkplumber.org>
@@ -93,91 +92,43 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-xsc_dev_args_parse() uses atoi() on each value, which cannot report an
-error, so a malformed argument is silently taken as zero. For pph_mode
-and nic_mode zero is a meaningful setting, so a typo quietly selects a
-mode rather than being rejected.
+hns3_parse_mbx_time_limit() checks neither errno nor the end pointer, so
+a malformed value such as "abc" is taken as zero and then silently
+ignored by the range test that follows.
 
-Fold the three copies of the lookup into a helper that range checks the
-value and leaves the default in place when it is rejected. The defaults
-are now assigned up front so they also apply on error.
+The range test is now part of the conversion, which keeps the existing
+behaviour of leaving the default in place when the value is out of
+range.
+
+The device capability mask parser is converted separately, later in this
+series, since it needs the hexadecimal handler rather than a decimal one.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/xsc/xsc_dev.c | 50 +++++++++++++++++++++++++--------------
- 1 file changed, 32 insertions(+), 18 deletions(-)
+ drivers/net/hns3/hns3_common.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/xsc/xsc_dev.c b/drivers/net/xsc/xsc_dev.c
-index 478f489516..78a0984295 100644
---- a/drivers/net/xsc/xsc_dev.c
-+++ b/drivers/net/xsc/xsc_dev.c
-@@ -199,34 +199,48 @@ xsc_dev_alloc_vfos_info(struct xsc_dev *xdev)
+diff --git a/drivers/net/hns3/hns3_common.c b/drivers/net/hns3/hns3_common.c
+index 4ce7a2c722..dd761fcef6 100644
+--- a/drivers/net/hns3/hns3_common.c
++++ b/drivers/net/hns3/hns3_common.c
+@@ -231,14 +231,13 @@ hns3_parse_mbx_time_limit(const char *key, const char *value, void *extra_args)
+ 	if (value == NULL || extra_args == NULL)
+ 		return 0;
+ 
+-	val = strtoul(value, NULL, HNS3_CONVERT_TO_DECIMAL);
+-
+ 	/*
+ 	 * 500ms is empirical value in process of mailbox communication. If
+ 	 * the delay value is set to one lower than the empirical value, mailbox
+ 	 * communication may fail.
+ 	 */
+-	if (val > HNS3_MBX_DEF_TIME_LIMIT_MS && val <= UINT16_MAX)
++	if (rte_kvargs_to_uint(value, HNS3_MBX_DEF_TIME_LIMIT_MS + 1,
++			       UINT16_MAX, &val) == 0)
+ 		*(uint16_t *)extra_args = val;
+ 
  	return 0;
- }
- 
-+/* Parse one optional numeric devarg, leaving the default in place if unset. */
-+static void
-+xsc_dev_arg_get(struct rte_kvargs *kvlist, const char *key, uint64_t max,
-+		int *result)
-+{
-+	const char *value;
-+	uint64_t val;
-+
-+	value = rte_kvargs_get(kvlist, key);
-+	if (value == NULL)
-+		return;
-+
-+	if (rte_kvargs_to_uint(value, 0, max, &val) < 0) {
-+		PMD_DRV_LOG(ERR, "Invalid %s \"%s\", using default %d",
-+			    key, value, *result);
-+		return;
-+	}
-+
-+	*result = val;
-+}
-+
- static void
- xsc_dev_args_parse(struct xsc_dev *xdev, struct rte_devargs *devargs)
- {
- 	struct rte_kvargs *kvlist;
- 	struct xsc_devargs *xdevargs = &xdev->devargs;
--	const char *tmp;
-+
-+	xdevargs->pph_mode = XSC_PPH_NONE;
-+	xdevargs->nic_mode = XSC_NIC_MODE_LEGACY;
-+	xdevargs->flow_mode = XSC_DEV_DEF_FLOW_MODE;
- 
- 	kvlist = rte_kvargs_parse(devargs->args, NULL);
- 	if (kvlist == NULL)
- 		return;
- 
--	tmp = rte_kvargs_get(kvlist, XSC_PPH_MODE_ARG);
--	if (tmp != NULL)
--		xdevargs->pph_mode = atoi(tmp);
--	else
--		xdevargs->pph_mode = XSC_PPH_NONE;
--
--	tmp = rte_kvargs_get(kvlist, XSC_NIC_MODE_ARG);
--	if (tmp != NULL)
--		xdevargs->nic_mode = atoi(tmp);
--	else
--		xdevargs->nic_mode = XSC_NIC_MODE_LEGACY;
--
--	tmp = rte_kvargs_get(kvlist, XSC_FLOW_MODE_ARG);
--	if (tmp != NULL)
--		xdevargs->flow_mode = atoi(tmp);
--	else
--		xdevargs->flow_mode = XSC_DEV_DEF_FLOW_MODE;
-+	xsc_dev_arg_get(kvlist, XSC_PPH_MODE_ARG,
-+			XSC_RX_PPH | XSC_TX_PPH | XSC_VFREP_PPH | XSC_UPLINK_PPH,
-+			&xdevargs->pph_mode);
-+	xsc_dev_arg_get(kvlist, XSC_NIC_MODE_ARG, XSC_NIC_MODE_SOC,
-+			&xdevargs->nic_mode);
-+	xsc_dev_arg_get(kvlist, XSC_FLOW_MODE_ARG, INT_MAX,
-+			&xdevargs->flow_mode);
- 
- 	rte_kvargs_free(kvlist);
- }
 -- 
 2.53.0
 
