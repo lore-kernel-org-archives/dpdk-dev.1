@@ -2,73 +2,72 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37D8C606A333
-	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 06:26:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC8D606A322
+	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 06:26:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KULW+f+/
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=dZxLKn5w
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id A28F840E26;
-	Sat,  5 Dec 2026 07:26:02 +0100 (CET)
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com
- [209.85.214.177])
- by mails.dpdk.org (Postfix) with ESMTPS id 000E340DF5
- for <dev@dpdk.org>; Sat,  5 Dec 2026 07:25:58 +0100 (CET)
-Received: by mail-pl1-f177.google.com with SMTP id
- d9443c01a7336-2f05b465cd1so12232735ad.3
- for <dev@dpdk.org>; Fri, 04 Dec 2026 22:25:58 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id C541F40E34;
+	Sat,  5 Dec 2026 07:26:03 +0100 (CET)
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com
+ [209.85.216.42])
+ by mails.dpdk.org (Postfix) with ESMTPS id CA38D40DFD
+ for <dev@dpdk.org>; Sat,  5 Dec 2026 07:25:59 +0100 (CET)
+Received: by mail-pj1-f42.google.com with SMTP id
+ 98e67ed59e1d1-3b602512f9aso489959a91.1
+ for <dev@dpdk.org>; Fri, 04 Dec 2026 22:25:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796451957;
- x=1797056757; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796451958;
+ x=1797056758; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=YdegCwJZe+8wV1ZkBZfClg126u7KdVJ2rIge1yrzoA0=;
- b=KULW+f+/+XTtWPi7nn70dPsvyRI7T9+YNrA5rdjbdBTKZgMBXvFDoBNhhIEFZaa/Qr
- 4BYqor+pSd0ndweesQur7/FC/17I/YhNtmjA3Us0j4JbV+TiHSaqrF0hTGtyRcG4QCa8
- pZpjkUEh8GBpAeiuVjxArZz1gr0JDFOjgmfg4BhRItNZzudHpS5ntXVEYP8D/fLVZgIb
- ehlkgEb/OmLjJTxf5RHfVHUvR8eg8BjHPjUtWMbszz/8juTyZU0Nk8Zv/FntQWA1CSZh
- F5VrmRrLaEJfC2LQ9ChSWNCzmPXxOoBXbmKxaKjVpxK2Hw+ibiwouBmASTyZooRB91Ve
- Yd5g==
+ bh=yg9PxI3oEujyLib2wzNYyo5PEnri3YUjoD+n3W3eHnw=;
+ b=dZxLKn5w4vfxYOs77lMrCVkuU/lnnXPWJR9HXJjHS2/RZ0Ci/tOCXwHeOTbIvix+6B
+ o29gsbytQ7MFYp97KhO3LpNMAwK513xX3FbvVzXO4FBFxzKmYs08uCCqNQ7S3413X1Rc
+ SCUAVUZ5evFVmdDuTyzhZ2zdHDdoi5NRyw8JgCJ6Wn91ooO1XG4lli5TIzhPZEMyX3Dn
+ hXUG6OnoP/pC8qJUv6nRyV4rYtElRlb8eFqO5QQUAC7wUcdwtIggUdIO8PYbxWksGCOm
+ HifSX8NmMq+DkjEnsA7H6Lb/fDDZ2WPQFIrUlhxgTniXDpf/jS05BvWQJRZKjO3S49SX
+ ptcg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796451957; x=1797056757;
+ d=1e100.net; s=20260707; t=1796451958; x=1797056758;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=YdegCwJZe+8wV1ZkBZfClg126u7KdVJ2rIge1yrzoA0=;
- b=A1xoVHaw9LXhQTdknCVcY9AAP9kPM1fFpAglX4L2ubEu5/RzLYfx4b0FVxFiSpLBXf
- bfwq68Wpib9r18UeOp2LwJBwHh9zDCm2glzmT+t6jAETMldc7P9Gyy/O6qJkM10O+9uc
- 6n3JSVnlAc+LMvAiPFZYQ8DoHYpCnHrGm68OF66soc0Soi/xN/agGntfH+TlRY1tRGkT
- +ayZWBq63vM6Nu991mRKC9wMJzWDHVbQceFGCWabhH8Begf4ZbYHO2I5fKNvGyWjB4kN
- 2W8Vp4waalRE/57uqf1a40jG6Qy04tNRAyHk9TW9KjKCkaG0o40or2I3benw5WBq6dGq
- mRqA==
-X-Gm-Message-State: AB4q+uFouXF4IBRzTUkYhdxYMRUKrB3LhaU5TIocOC6HkyyDropyeFsU
- d1ijGFByPoSjy2mxf3m3GTzvuopGvGWaYx11Uob7D+oETvmeLS4x0Ts4y+tuG8kGJdz3jiNQu1N
- 3y1SLcYU=
-X-Gm-Gg: AZFdTZdPqyPTMiVV1TAfnnTsvCCiMAPZNXwbmXSsXqw6U2ifXVHMEOCN6gl3Cfs20K3
- uoW1P5GCPBz0MCO+aqsvY7V6MqnfWdhk3CXBdnY9WJrh67xlYTG+nTPViNBQ/HVBs7sMSmPDWeQ
- SiC/HrZIarIv6oWO9YRBoH0unN4Ou/qrtqrHdpMXjqVNNeigm14LjgX7GausdRa62gjU42M0v9T
- 65XsXuEWe/ZlGxHRX0+zGUtiPuZdSyUClZT/u68K8NmnBCNT/khhwT+G98mFv6aDQMXKRJJAywq
- C2PLS8Br6VDjySUoYE8sTDSC6ECH5WpOSS9w5vkZUyDzOt72f8cdGXbyktXeXx+RV7WYQBZtd7B
- rZZWrmt4+wZjhCiJAhSvzUN8spEeJrqyD4+wBVOkl/ZUbC8gNzLAiNl5/OBqrKZUkcS/3WBE4bQ
- ZnjhgFWEOXx8MVF31miYMlexOGszhiKNjC6Bf1aYW8vWmQQAUASdu3EvMg5h4xbNYgwa1W/TjM2
- 9Kg6wTKAIz+Nf4MkzxC1ds3FtnXCMK9W/ZxZU+rPPmA93bxPpDVUPoP3Yw6xfghgW5aR+ruon8L
- pYp/MdKYUg9FPHsvsy3PNiyGkf0v+soQm9OeswHcXblLpHiK7u4//4dqVKDDIH/rzZY5
-X-Received: by 2002:a17:90a:d884:b0:3b4:c9f8:abce with SMTP id
- 98e67ed59e1d1-3b5e0653e1bmr3224807a91.35.1796451957491; 
- Fri, 04 Dec 2026 22:25:57 -0800 (PST)
+ bh=yg9PxI3oEujyLib2wzNYyo5PEnri3YUjoD+n3W3eHnw=;
+ b=0L2EC9nTL6bg4ON8UzzQJntJSNVn3U8clO0/uDgbA/bgtjNqnwYbk87WpRwkj4sa8R
+ DmpuyiwW4C5ggoTDTub8PtEU0w38Kz2xOX8qVzON6T3ygH4cX3X3TInGS1i7YjwmBvqt
+ QgUu5Vxky9inhwiMd3YP4cGaCs3g77F0ui4jmWOUSNQmVTc7wtZQsMlPfJhRh9taBE9n
+ qKyCUIy6zRnLLdny7T8lOd3IPSr9jVAM+vvIVYiUlI08J4JGEnG0yDRPccxoUo31lw/L
+ FPCIAXmQMlAFUeWJx7nnH3n82Mmnc0oWUWYqqgNSbwiAjayqvih6oMTeJO04vu+BtLHW
+ akwA==
+X-Gm-Message-State: AB4q+uGAZiH4KaO7zbd1VTYcyZs5tQaFeOpiJwxAdO6aK7gWrZwQAez4
+ W0r86S/F2P3jCStXYvo5pHfn3UcEW7DRkgjILCYeqjEgapyZ2MzwRe8bjEO/WJIEa1dKljjnwy1
+ PDgFh
+X-Gm-Gg: AZFdTZfGhVv5pWZlbBaYlkyZM0+VBQMDb9ys3F+nr2nccvPQkYXSDf9faKNgZ/5vCls
+ pP/R6Wr8/+m59ZNv0bkWjM1ba5ymQo8rWUS3ifqFgkdvdXVRMUzOJR7n+J04yrfKkBacNUg628Z
+ QFckfG/x4/NG0JAl2sKeM3nTtBu0qrCb1onHc1XnM/xYZPtg9biTQVhdhCmhGldRzHrlZwhXQwI
+ 2r6yo+swGPAIN9TKR6CgnYmabMMF8abOElb2Cwkzzf/uqjwo8R7XdJQIK81Vekq8nEZ6fvqFyGk
+ 3m06/fgk1/FMTHkNafjErh1PTPR3xE0QFrPPNj+S65qrF32/1zt6PzJzRJDsK1RUKpsOrPJjHaZ
+ E7j0Zaulit1GIqR7gB+siM3Q5dLoEETwoF41CoceqtgJ22q2FQ/BnGT2mvomX1u3iLXMTRVzU83
+ FQh8YljGw9/3yvXO0xKtJjmOcYbfx1cP239KQvty0MVyMRT6ckq/PcALwgunUTcsHQqA3qQDwCQ
+ gpH4P2SRMWGCpKm/fKbxEOG75bcdcAOay+jQcXvL8L0nBAxYZEznWoGHGsGn884FkQR/i9DeLvo
+ 8qn+boX+ot/USnfI5876XHNy7UklXMYBRawZ4Hi/IOHDxxDBD5wVDkwANm/C23V+gmvr
+X-Received: by 2002:a17:90b:1c86:b0:3b0:934c:5e41 with SMTP id
+ 98e67ed59e1d1-3b5e06a2337mr1106707a91.29.1796451958325; 
+ Fri, 04 Dec 2026 22:25:58 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b6168d3e2fsm1162797a91.2.2026.12.04.22.25.56
+ 98e67ed59e1d1-3b6168d3e2fsm1162797a91.2.2026.12.04.22.25.57
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
  Fri, 04 Dec 2026 22:25:57 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>, stable@dpdk.org,
- Harman Kalra <hkalra@marvell.com>, Jerin Jacob <jerinj@marvell.com>,
- Santosh Shukla <santosh.shukla@caviumnetworks.com>
-Subject: [PATCH v4 05/68] net/octeontx: fix port count parsing into wrong width
-Date: Fri,  4 Dec 2026 22:19:42 -0800
-Message-ID: <20261205062551.19553-6-stephen@networkplumber.org>
+ Srikanth Yalavarthi <syalavarthi@marvell.com>
+Subject: [PATCH v4 06/68] ml/cnxk: fix max queue pairs parsing into wrong width
+Date: Fri,  4 Dec 2026 22:19:43 -0800
+Message-ID: <20261205062551.19553-7-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261205062551.19553-1-stephen@networkplumber.org>
 References: <20260914054912.755403-1-stephen@networkplumber.org>
@@ -92,47 +91,38 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-parse_integer_arg() stores through an int pointer, but the caller
-passes &params->nr_port, which is a uint8_t and the only member of a
-struct octeontx_vdev_init_params on the stack. Parsing nr_port
-therefore writes three bytes past the field.
+parse_uint_arg() stores through a uint32_t pointer, but its only caller
+passes &mvtvm_mldev->max_nb_qpairs, which is a uint16_t followed by
+cache_model_data in the same structure. Parsing that argument writes
+past the field.
 
-Store a uint8_t and reject a value which does not fit one.
+Store a uint16_t and reject a value which does not fit one.
 
-Fixes: f7be70e5130e ("net/octeontx: add net device probe and remove")
+Fixes: 48c6081ab4b3 ("ml/cnxk: enable creation of MVTVM virtual device")
 Cc: stable@dpdk.org
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/octeontx/octeontx_ethdev.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ drivers/ml/cnxk/mvtvm_ml_dev.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/octeontx/octeontx_ethdev.c b/drivers/net/octeontx/octeontx_ethdev.c
-index bde4c2c615..17c40f5708 100644
---- a/drivers/net/octeontx/octeontx_ethdev.c
-+++ b/drivers/net/octeontx/octeontx_ethdev.c
-@@ -70,14 +70,17 @@ static int
- parse_integer_arg(const char *key __rte_unused,
- 		const char *value, void *extra_args)
- {
--	int *i = (int *)extra_args;
-+	uint8_t *u8 = extra_args;
-+	int i;
+diff --git a/drivers/ml/cnxk/mvtvm_ml_dev.c b/drivers/ml/cnxk/mvtvm_ml_dev.c
+index 74959a12fc..52394e0999 100644
+--- a/drivers/ml/cnxk/mvtvm_ml_dev.c
++++ b/drivers/ml/cnxk/mvtvm_ml_dev.c
+@@ -42,10 +42,10 @@ parse_uint_arg(const char *key __rte_unused, const char *value, void *extra_args
+ 	errno = 0;
  
--	*i = atoi(value);
--	if (*i < 0) {
--		octeontx_log_err("argument has to be positive.");
-+	i = atoi(value);
-+	if (i < 0 || i > UINT8_MAX) {
-+		octeontx_log_err("argument has to be positive and fit in a byte.");
- 		return -1;
- 	}
+ 	i = strtol(value, &end, 10);
+-	if (*end != 0 || errno != 0 || i < 0)
++	if (*end != 0 || errno != 0 || i < 0 || i > UINT16_MAX)
+ 		return -EINVAL;
  
-+	*u8 = (uint8_t)i;
-+
+-	*((uint32_t *)extra_args) = i;
++	*((uint16_t *)extra_args) = i;
+ 
  	return 0;
  }
- 
 -- 
 2.53.0
 
