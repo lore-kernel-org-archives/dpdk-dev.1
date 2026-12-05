@@ -2,71 +2,73 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73D04606A31F
-	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 20:55:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83FC2606A31F
+	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 20:55:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=AiINXU/R
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=b5v7R9B9
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id CCDFA42789;
-	Sat,  5 Dec 2026 21:52:53 +0100 (CET)
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com
- [209.85.215.172])
- by mails.dpdk.org (Postfix) with ESMTPS id 3192F42708
- for <dev@dpdk.org>; Sat,  5 Dec 2026 21:52:51 +0100 (CET)
-Received: by mail-pg1-f172.google.com with SMTP id
- 41be03b00d2f7-cdab938dc83so821213a12.3
- for <dev@dpdk.org>; Sat, 05 Dec 2026 12:52:51 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id E472242794;
+	Sat,  5 Dec 2026 21:52:54 +0100 (CET)
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com
+ [209.85.216.46])
+ by mails.dpdk.org (Postfix) with ESMTPS id 5A6B940EE6
+ for <dev@dpdk.org>; Sat,  5 Dec 2026 21:52:52 +0100 (CET)
+Received: by mail-pj1-f46.google.com with SMTP id
+ 98e67ed59e1d1-3b09a83d12aso1352126a91.2
+ for <dev@dpdk.org>; Sat, 05 Dec 2026 12:52:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796503970;
- x=1797108770; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796503971;
+ x=1797108771; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=saoWy2gukwRgNYXxMBQTv64z7Yf6Vh/rK2qT+fvpGUE=;
- b=AiINXU/RshN+LHqCtqlNVHr9N/qYaiCP6Gwex5AsC4ZxDKaA850c9+XHLxu1V8yPLk
- ovy1Oin8YQhq4p5g7w20stwVSgDyfPk6tBwCBkQortd9EWpFwJwSiSDGaHqk+SEulMOy
- pYfxDTnlt/FEN8eKhleqYyc0Krl9TjfVYxKariusV5Rh9adxUnSYHLMU0yPLc7cVjMvX
- zBVh9/0SuGhQdodWXjrrd3vOr48+b65ej7pU1LddFOggo/sMc4/3QA8EJFehM170Ip+p
- NeppwTLU3MPqdOYlt/MeXUpXOl363PbIZnQe6CTEEm2h9zPlujTJSrbDxI+NbJlDO7pu
- DO1Q==
+ bh=8wgtM622FVDAx+Z/+fdZY+r6BkHMhX85MFwLv3lu5WE=;
+ b=b5v7R9B9C6VpoAzfEqc0ITlPVCeryvogb9OBYry3HuadYLRpFRyq2iDiGqSKI1DpR2
+ Dxutmjn4dOmF04sXysfDqhJ9sNYXo4RpfZ2zYpCvBlbQuSbZG1LqD3wAtVI0vb6M2jZm
+ LhxFWZNlAusnF9PH4h4Lu7ZKrB0e5BAlvbG3NXOSKowk5hNFToBrrFRSgZX6m7+KVmHf
+ e7IhFuZqC0opp3gF9cqHwPIELOVdUoa3/k+CvCBtV+PZ3/225pkfE7O/LE0znl7X8PNb
+ U/9UprFOYjwzrqwYpwCLUVoykoTMbYCggJzOvSFirt33CFimntf3DbnpGyxAgbke1aD+
+ Lxbw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796503970; x=1797108770;
+ d=1e100.net; s=20260707; t=1796503971; x=1797108771;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=saoWy2gukwRgNYXxMBQTv64z7Yf6Vh/rK2qT+fvpGUE=;
- b=uZcTYayuAPDwPn73qTM+UnCJtOH/t4vZDexxRoym5Dx7eMGXN981eiRFO7jGqgX1TV
- ySeKXl3ge6rPr/7JiAWR9FrXNVmfdmUlfIotJT3Uukw70epGTveAKPCigvYCty+adXiX
- mI+9+G2b04fx867KJ+wRbpuY/0uJPBCsqqUemB0px5P6KHydeBC+eJCSyQZyeKeee+NI
- 45XiybZDyDuU55fjn8sIopQfzCFl6OxdfdlGvWPPpB9Jzw1tzRDbZgXFtWAYJVBLXVEY
- 0KfFvvNn+aHyckJwyboISPG8GZf+h+lkqNw86aK4jYk7MGFhUMIk9Dj10zv75feQG0cN
- 7U/w==
-X-Gm-Message-State: AB4q+uEAKm9V3R4sF3jr5r/jtbCb+o0rQ6lchAzRjzB6bmV04wJM4/xe
- NNnkIIXQFhVbj4VPgeRB7odwBJoN3D/HdutRoOZddlgx/EeXPfdcjAIf/qUaq6um0ltbvEqmEB5
- sSiYyC4k=
-X-Gm-Gg: AZFdTZemcH3AwRNvj2K7NcMJ0Ti0KYXmfwWv3HfHbxSeN9XHxwOFik9JEfZiLC27Qug
- qPlOWTyLhNl/xO8lEb92drVu7atU+Z6+6SdYFvWFICMEOW3FBvDuxmP7VQzZeplDBetkgpmTT8y
- RPahkvsfniuJrJza7Nept8zGAipJN5wbKRBl3tPdjWYk/GcmnIaoTey1kP9MtOYP3oE3coU2kAA
- MMRJlqfvZk4YxMyfC0lJd82NLAIQF1F+lh6fbNP4lbSlSVjKkL1advnuqK0M0x/eaNt4/TVFbVH
- 8/BUSEeBBl2CFQglv3iyqzTwf423HNBJMwmvKCHXo4F+x/afwzPy3RNDvwIAttW2j2enQsgA9Af
- eUDUBM55ToQRU9Azf1EEu7lu/fihtjPCq1JSEWApty54NzCSHSrxsC3r9lNlYvrXngs+1uMtPSu
- kc8M8K1uyz5CAZfBB1l9UN6bSM+0MQnMqpgdc1zv49t8HD5OTaSHNSAd4aaULfmV7JiECP8nZr/
- gaDYT0cZycjbY5LV0fzTcl9Fz+wDZZBjtXJSDfHXNNteeo6fGNC6lhL/QPK64dyK1dS8DLHi3JP
- wBzihJOg3XHEFCdZIiHfWzwTDjlHAIb7MF59XAY8O/e0RkNy/3S8s8e7+Eq8ccy729M8
-X-Received: by 2002:a17:90b:2ec8:b0:3ad:8a14:bc73 with SMTP id
- 98e67ed59e1d1-3b5e0639e27mr5287394a91.50.1796503969631; 
- Sat, 05 Dec 2026 12:52:49 -0800 (PST)
+ bh=8wgtM622FVDAx+Z/+fdZY+r6BkHMhX85MFwLv3lu5WE=;
+ b=HXbwLw3tk8kZ0pK1G0XF/5NxBpIBRRxNBv9iWeZvjOyGQhjxiBgeGj7FjR2dSgYFSP
+ N/BSyYJYhPGXGjPs+2tBffj/lLfhKxQ6izWX7x2JuvhkdfD86ucM8HEDJrzcKX5kr1om
+ BQEhnzvrGLH1wjPLbqu/tDxbWyHc6p5HG14kFK8WpvLFHBOjSPU2jNr9OJ0G8HXXUsD+
+ /ukhOpzM0yWP4ekfA9R43cmf9w+sNAIaazl23y3GOltIi8IxpVd+kRPwdfjPu9SovP3/
+ qUYXTHT7ubOOFdDfFKyWBSg7iEr3heB8KTC/lAifLksash+Ez9iP6X/CCvyuzVu0zbO1
+ giRA==
+X-Gm-Message-State: AB4q+uHBoaiAzFALxqtbM4MbI606o27MA+D++iDvNqP9bI0sRGIaWg73
+ LOajTbik/gG+nPdCgLbiokCz+89TNMpeiA1TUOh/b7HDznTisNAr8DRgEnmqlwhZqkjal3757RD
+ 6kLFBmCA=
+X-Gm-Gg: AZFdTZf89Cko4atzlWscLytgp3ytzmsGEvIUAyS0omVMiLAbi+lyqp7TW3oKVXAZj10
+ e7UkfSRlcmZQMv/Bh8xHnybmoQTzr9+3n1W3pvCQsXO979l+LlfwmsKIgNXpipjb/P+YSbvnYbK
+ iIBaE9BAOIu7NUVGn573ZHK+qa3wOWLHHRhdXJZnrSX542rwE+VHMfy0T0XiBpBLcbgSnQk4t+7
+ iLkvIKvqrC7o4CPcPX1YszU/GLf3uZWjTGL0e8qyaJj5/Z12kKBbOizqi2vma3wh+cOCYUzJxnK
+ 3AlCO+HpZJMO6ITB0y5Dzjnf3Vx8oilNajUd864RS6ew+sXSZX/oRsgiY7P6/rK8Y2ZZs8nM1qW
+ 4Cg7gIMritSauijgyTbKKbqa+WT+yd0HtydOeL9WtwerZLDBVfawW9tYjP+wSjK9TU6zrj+xV88
+ yRk6Rm22vNIWpswc1ub0uZ7dLF+RcMURsxv79+SzMiJV5NY7EoJbOTKWPlFSymytH6Vp7jnTnw3
+ ApIxkKneeV2zZ+7l1G+d6iIhTSki1lqHSHGoDpBpePLyiDuBl2hRUzCidADTbFqKNCVGESMGiuM
+ KzCDsAofoBluob5XBDpU28xorqd6SPwuXw2iKk+rk7/w6hVINme21a5Pkro+Ez/rDt5tUItl5Q/
+ 0QcSmzs7tk1KFug==
+X-Received: by 2002:a17:90b:4ac3:b0:3b3:bd07:6646 with SMTP id
+ 98e67ed59e1d1-3b5e06a46b0mr5986100a91.52.1796503970866; 
+ Sat, 05 Dec 2026 12:52:50 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b6166c7c72sm2965998a91.3.2026.12.05.12.52.48
+ 98e67ed59e1d1-3b6166c7c72sm2965998a91.3.2026.12.05.12.52.49
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 05 Dec 2026 12:52:48 -0800 (PST)
+ Sat, 05 Dec 2026 12:52:50 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
-Cc: Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH v5 22/68] net/pcap: use kvargs numeric helpers
-Date: Sat,  5 Dec 2026 12:49:53 -0800
-Message-ID: <20261205205221.1131118-23-stephen@networkplumber.org>
+Cc: Stephen Hemminger <stephen@networkplumber.org>,
+ Bruce Richardson <bruce.richardson@intel.com>
+Subject: [PATCH v5 23/68] net/ring: use kvargs numeric helpers
+Date: Sat,  5 Dec 2026 12:49:54 -0800
+Message-ID: <20261205205221.1131118-24-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261205205221.1131118-1-stephen@networkplumber.org>
 References: <20260914054912.755403-1-stephen@networkplumber.org>
@@ -90,113 +92,78 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The open coded conversion is correct, but the same checks are now
-available from kvargs.
+The node number was converted with strtol() and checked only for
+trailing garbage, so any value in range was taken. A socket id above
+RTE_MAX_NUMA_NODES was accepted and failed later in the allocation.
 
-process_bool_flag() duplicated what rte_kvargs_handle_bool() does, so
-drop it and use the helper for phy_mac, infinite_rx and eof. The
-process_opt() form newly enables the bare "infinite_rx" spelling: the
-value == NULL branch of process_bool_flag() was dead, since
-rte_kvargs_process() rejects a missing value before the handler runs.
-The usual words such as "on" and "true" are now accepted as well,
-while an empty "infinite_rx=" is rejected rather than taken as true.
+Convert with rte_kvargs_to_int() over the same range as
+rte_kvargs_handle_socket_id(), so -1 keeps meaning SOCKET_ID_ANY and
+anything above the last socket is rejected where it is parsed. The
+handler cannot be used directly since the value is one field of
+"name:node:action" rather than the whole devarg.
+
+Report a strdup() failure as -ENOMEM instead of reusing the empty
+parameter message.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/pcap/pcap_ethdev.c | 51 ++++++++--------------------------
- 1 file changed, 12 insertions(+), 39 deletions(-)
+ drivers/net/ring/rte_eth_ring.c | 23 +++++++++++++----------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/net/pcap/pcap_ethdev.c b/drivers/net/pcap/pcap_ethdev.c
-index 1e114e0008..4b23d74fa5 100644
---- a/drivers/net/pcap/pcap_ethdev.c
-+++ b/drivers/net/pcap/pcap_ethdev.c
-@@ -1584,46 +1584,19 @@ open_tx_iface(const char *key, const char *value, void *extra_args)
- 	return open_iface(key, value, extra_args);
- }
- 
--static int
--process_bool_flag(const char *key, const char *value, void *extra_args)
--{
--	bool *flag = extra_args;
--
--	if (value == NULL || *value == '\0') {
--		*flag = true; /* default with no additional argument */
--	} else if (strcmp(value, "0") == 0) {
--		*flag = false;
--	} else if (strcmp(value, "1") == 0) {
--		*flag = true;
--	} else {
--		PMD_LOG(ERR, "Invalid '%s' value '%s'", key, value);
--		return -1;
--	}
--	return 0;
--}
--
- static int
- process_snapshot_len(const char *key, const char *value, void *extra_args)
+diff --git a/drivers/net/ring/rte_eth_ring.c b/drivers/net/ring/rte_eth_ring.c
+index 4204e1d661..974c5f0f97 100644
+--- a/drivers/net/ring/rte_eth_ring.c
++++ b/drivers/net/ring/rte_eth_ring.c
+@@ -579,21 +579,25 @@ static int parse_kvlist(const char *key __rte_unused,
+ 			const char *value, void *data)
  {
--	uint32_t *snaplen = extra_args;
--	unsigned long val;
--	char *endptr;
+ 	struct node_action_list *info = data;
++	int64_t socket_val;
+ 	int ret;
+-	char *name;
++	char *name = NULL;
+ 	char *action;
+ 	char *node;
+-	char *end;
 -
--	if (value == NULL || *value == '\0') {
--		PMD_LOG(ERR, "Argument '%s' requires a value", key);
--		return -1;
--	}
-+	uint64_t val;
+-	name = strdup(value);
  
--	errno = 0;
--	val = strtoul(value, &endptr, 10);
--	if (errno != 0 || *endptr != '\0' ||
--	    val < RTE_ETHER_HDR_LEN ||
--	    val > ETH_PCAP_MAXIMUM_SNAPLEN) {
--		PMD_LOG(ERR, "Invalid '%s' value '%s'", key, value);
-+	if (rte_kvargs_to_uint(value, RTE_ETHER_HDR_LEN,
-+			       ETH_PCAP_MAXIMUM_SNAPLEN, &val) < 0) {
-+		PMD_LOG(ERR, "Invalid '%s' value '%s'", key,
-+			value == NULL ? "" : value);
- 		return -1;
+ 	ret = -EINVAL;
+ 
+-	if (!name) {
++	if (value == NULL) {
+ 		PMD_LOG(WARNING, "command line parameter is empty for ring pmd!");
+ 		goto out;
  	}
  
--	*snaplen = (uint32_t)val;
-+	*(uint32_t *)extra_args = val;
- 	return 0;
- }
++	name = strdup(value);
++	if (!name) {
++		ret = -ENOMEM;
++		goto out;
++	}
++
+ 	node = strchr(name, ':');
+ 	if (!node) {
+ 		PMD_LOG(WARNING, "could not parse node value from %s",
+@@ -625,14 +629,13 @@ static int parse_kvlist(const char *key __rte_unused,
+ 	else
+ 		goto out;
  
-@@ -1932,8 +1905,8 @@ pmd_pcap_probe(struct rte_vdev_device *dev)
+-	errno = 0;
+-	info->list[info->count].socket_id = strtol(node, &end, 10);
+-
+-	if ((errno != 0) || (*end != '\0')) {
++	/* -1 is SOCKET_ID_ANY, the range rte_kvargs_handle_socket_id() takes. */
++	if (rte_kvargs_to_int(node, -1, RTE_MAX_NUMA_NODES - 1, &socket_val) < 0) {
+ 		PMD_LOG(WARNING,
+-			"node value %s is unparseable as a number", node);
++			"node value %s is not a valid socket id", node);
+ 		goto out;
+ 	}
++	info->list[info->count].socket_id = socket_val;
  
- 		dumpers.queue[0] = pcaps.queue[0];
- 
--		ret = rte_kvargs_process(kvlist, ETH_PCAP_PHY_MAC_ARG,
--					 &process_bool_flag, &pcaps.phy_mac);
-+		ret = rte_kvargs_process_opt(kvlist, ETH_PCAP_PHY_MAC_ARG,
-+					 rte_kvargs_handle_bool, &pcaps.phy_mac);
- 		if (ret < 0)
- 			goto free_kvlist;
- 
-@@ -1971,9 +1944,9 @@ pmd_pcap_probe(struct rte_vdev_device *dev)
- 				ETH_PCAP_INFINITE_RX_ARG);
- 
- 		if (infinite_rx_arg_cnt == 1) {
--			ret = rte_kvargs_process(kvlist,
-+			ret = rte_kvargs_process_opt(kvlist,
- 					ETH_PCAP_INFINITE_RX_ARG,
--					 &process_bool_flag,
-+					 rte_kvargs_handle_bool,
- 					 &devargs_all.infinite_rx);
- 			if (ret < 0)
- 				goto free_kvlist;
-@@ -1991,8 +1964,8 @@ pmd_pcap_probe(struct rte_vdev_device *dev)
- 		 * Check whether to signal EOF via link status change.
- 		 */
- 		if (rte_kvargs_count(kvlist, ETH_PCAP_EOF_ARG) == 1) {
--			ret = rte_kvargs_process(kvlist, ETH_PCAP_EOF_ARG,
--						 &process_bool_flag,
-+			ret = rte_kvargs_process_opt(kvlist, ETH_PCAP_EOF_ARG,
-+						 rte_kvargs_handle_bool,
- 						 &devargs_all.eof);
- 			if (ret < 0)
- 				goto free_kvlist;
+ 	strlcpy(info->list[info->count].name, name,
+ 		sizeof(info->list[info->count].name));
 -- 
 2.53.0
 
