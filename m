@@ -2,73 +2,72 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35684606A322
-	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 06:27:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E182606A322
+	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 06:28:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=e+lc8wEn
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=QRxD3+1u
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id BBFCD40EE1;
-	Sat,  5 Dec 2026 07:26:10 +0100 (CET)
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com
- [209.85.216.47])
- by mails.dpdk.org (Postfix) with ESMTPS id 9C91940E49
- for <dev@dpdk.org>; Sat,  5 Dec 2026 07:26:06 +0100 (CET)
-Received: by mail-pj1-f47.google.com with SMTP id
- 98e67ed59e1d1-3b413d04c93so1108823a91.1
- for <dev@dpdk.org>; Fri, 04 Dec 2026 22:26:06 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 8289F40EE5;
+	Sat,  5 Dec 2026 07:26:11 +0100 (CET)
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com
+ [209.85.214.175])
+ by mails.dpdk.org (Postfix) with ESMTPS id 5CA1B40E4C
+ for <dev@dpdk.org>; Sat,  5 Dec 2026 07:26:07 +0100 (CET)
+Received: by mail-pl1-f175.google.com with SMTP id
+ d9443c01a7336-2f0464dd6b6so11606775ad.1
+ for <dev@dpdk.org>; Fri, 04 Dec 2026 22:26:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796451965;
- x=1797056765; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796451966;
+ x=1797056766; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=9YMyE1LpuO9TQ7SYhvNGSaO+0HBmOit0PxGpqWPWS5U=;
- b=e+lc8wEn/JZBALTcmA7/09mNMSp1x4mLm8KLGdTG1eLFY4DXc4JPuuDKEtY+6+Kc0o
- tAAHSk0Z+XQyU+O4yeko+LSgOt4fXZ+jeV4t2xXN9txS+WDsAcNGk2N6QbzMNDthVAwJ
- Uu8m5oGYwiflQq+xL76LFVXxpHE/Wl3QxcT6YFSBK/U2J8G5yJeQ81AbOLkhau4x/m+I
- 44sLw8fIlVGl2l1Dhnuwby1f8xh798BiYaOBwKW9dk28lk3ps+TFsYlgEJma/drohp3Y
- Y03K6jLRZJS+M5PamjyNSoyriadU9ZnsqybQz/ZouLWERvzta+em4q3goxTh9fEDjbCA
- +LkA==
+ bh=/CZPOMeZ04ENQbp+1Tk1ly+GnL98RbKuJ5itrALlEwk=;
+ b=QRxD3+1uqRQy1Ljg6xZsPTGJIxUE143xwef7R2n3IZuVSNgrwYhXNaSt6dvv2mLhL5
+ EUf4kmTsbfZ1E+7NokcMPNVLRgy7UDZO/vaSOXy0qgfuIljREzw07jTtzZ7EAYY6yU4F
+ TX1Vse71GUTe0YyfOU2kI8YFnvi7bJwiEWd9CaPVlQBgvo7UryZYv6pSOwzQTYEKl8Up
+ iGGAW7D1G9SHlmDpRDBqFloQ2PEy+4T8uDlJnbkPCWp7Fkme2D4SGByUXptBYS8eTnFB
+ xGxbvPcsrSN48n5mrwfnJhoJP5uhbC1B6QL3P4cEA0aNqNCPMSx0Ews5pKWN5tKcv7+j
+ v+Hw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796451965; x=1797056765;
+ d=1e100.net; s=20260707; t=1796451966; x=1797056766;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=9YMyE1LpuO9TQ7SYhvNGSaO+0HBmOit0PxGpqWPWS5U=;
- b=CirDFOii/aHw08yhSZK0ru9F7pOjx0jqRcHMnABf30SPbfxiCYW81FkwWEZyFoh/jQ
- 5rrhXaVtqM8CUmyw4l2emZvXG0HJV0yqcNQzwnluX3yQSfMsyAmUyc2rCerGOrL4BuXB
- CwjKyusouBvCBP9RuX5Ry2tbLDj7kiqseyT74bJmgmXxigDMqeXRKrI4sza6fPoKDInV
- VOAJ300HdKLt3KgK8EXpom4x/N4qVZvYAJP/q51E4sjwAYOSkRBztus0mbqnmnnLg3aj
- MdSSa5hPqcd/VE8MrSfCilUIq4hfVLgYUmlYIm7eJDNyd8xgYxZ5ugaMIajLXHq6nDS1
- +16Q==
-X-Gm-Message-State: AB4q+uE4yOUHAk4rO/PaWQIVOPnOvkBrsyVcf/qtKAyXtlwLYvHsDX21
- 0zpb+WozrLzVPlqJkPOZ7eUfwc1IPuZdgyvZHuf+osVrM3dkyoVO7aV77WqpK1Ur/rPM9Q+aiQo
- ZwZ8T77M=
-X-Gm-Gg: AZFdTZfBWx8PM+zwd64E66gIOM//1jkM8ePZZgnhj9d9URmLDwhc0Lmh75a3pfcb3jf
- 01CewDxGcX8wx0LDgq9/+PDhxHAiewNI+fMG6iRgtVYxmJ8fNAb3Ej0ZW9HqUask8JNUE4Kdis3
- lxm2h+hXyALX29wTQu/2sePBOyManflrp4NAiiTq04SSBJpXKc79dEOA++zmR6MC5i/dHeE3C+O
- /q0eeFqdbq7ixMz2aXY1v4fcR0dvgbhiXMcg8wFw13KYH/zuH/vkVSXlW3AW6ope34nbaqfDOcZ
- 6ZKfk5udo5oSqXIqf07/j3hKduNGqaQIQ/02bptseqMA89XEerfPwJfbKZbbSb7IEq+Pupf9Dkt
- RTa8wShSc7xDY2LbOu9+RnNpQTNLs6KuCsT/tjhv8PKi4Nb9X3Xj5rICTwmE9hvDOWSGxmkDdoM
- ln/Vj9W5aL4d/B2OkCM3J03GChbbPDFlox33H40dKnJPcaZWGv+BbQtnmw9+OfUn9H424tXhIDR
- aXf1Nkj0wNjRab5h84S+IL9YJz5MWlufGCZRh7iTXdgKQPBUk2jnH9qk9WrSHvxo6SAsHeu1GE6
- lH2/J5eG7H47OiVD6CHZ8FeBVORaYnzw5tiEjRQ4fsBB6jCBYpTr0xrgX2EpETjB9S6W
-X-Received: by 2002:a17:90b:3eca:b0:3b1:82fb:7e03 with SMTP id
- 98e67ed59e1d1-3b5e0653a1bmr4062706a91.11.1796451965070; 
+ bh=/CZPOMeZ04ENQbp+1Tk1ly+GnL98RbKuJ5itrALlEwk=;
+ b=JPXM4utAUZeAVX37GejEiflTA09uON2JMBe9I0i13095uW7JTRPY1vdxsP/5AN3RRM
+ hw0/DCVW0ILh3WElb7r8lAIjARJ5F0lSLmyfVJxRdPJrwev1MXrcllG0esWo1vbs/r6/
+ 7gTUEOAku9a8aMgsxpJNtEcYolKA5xXEns5++p8v+xyGxCIxsUHxBJs7aF6RA12tOgSF
+ qjV5HUrFQtjTSfnw5nSx6jhF593i3D0xr6avlr8e1y/Rp5fgwU8rmkl1hf+IEiABzVBW
+ 9oBPN5SULUmovToBbLeX4OpJT0GQ/Aae0yD8frkAD2Asqk4x5zaQLpMTJ7yscH447y6c
+ cx0Q==
+X-Gm-Message-State: AB4q+uFnPPzB6COm7kYu5NMg4k+lzdHeJlOxwCs8xtNvY0588v7C1WPD
+ //HY9PhTXR/Kk083C5sstRPUKQl4aR2lACReLyNxf8L7Mbp/Kb/htXE7yQvZAFlRdGvJtjyxBu/
+ b/1JZgOQ=
+X-Gm-Gg: AZFdTZem82Hwsd2f9P2gg63M/yFb8JLDQU+gN4hPbTIIBQ1x23smkTWpTZJc5cl6Xns
+ rLy4tpjS7Hb1xR4sWHEI+cH4l0NRZymgNlzGu5qncZKkYC6HaRRdtfelsOEHmbi+ccvTayHfeOK
+ 8uYXAAW2Zwz6aQ71PTpbOO5W2CLqUOIenwHvg5JMPZfK4M6f4c9WsrnrldpxDbPMMqys+vdWZ/c
+ 56LXACUBqS6UHLWdLFuMYrmlj6To/wWJu6zbgYioQUYibGQ70aYvg0wCReR5PxfmAEM0dPdm4yN
+ kk2ewi0G4JtFxGUPDs6mI9rjPLnZSMcwnxxTRjs6RLSJWj5rAf/8C0koX7ZgMYQw5og5dld7Ofh
+ g+wHbjjfAv0EhYqBbqYgeIlXMRZHe2PnOw/eJawj3tj6Zb6yZ8AHb3acS7TTUYyB7VQvzC1SBmK
+ T6k2iW+r1k+68BacIsEfSpPKQ2RUKDm62iQsDjKy18vmi6NDx5PFkouKjnwreIlZGclhMPEEr+H
+ KGWtjs2s5PqvOPtznSNQk9KQxj/LwS26v6zWmjkro2rzNxN091zDjcn5NFGehfhlEV5Vf//hZCW
+ NVQf+wBeepcqBUgXFLKN1NKq+XYd6MGQ8uJW0KLHthPmS8ol7AY9vvYPT8TKqxOnqdegvVwYvMY
+ MqRkyGnGoLE7vkw==
+X-Received: by 2002:a17:90b:3d4d:b0:3b5:48a4:de0c with SMTP id
+ 98e67ed59e1d1-3b5e06a4f22mr3737190a91.51.1796451965814; 
  Fri, 04 Dec 2026 22:26:05 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b6168d3e2fsm1162797a91.2.2026.12.04.22.26.04
+ 98e67ed59e1d1-3b6168d3e2fsm1162797a91.2.2026.12.04.22.26.05
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 22:26:04 -0800 (PST)
+ Fri, 04 Dec 2026 22:26:05 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
-Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Maxime Coquelin <maxime.coquelin@redhat.com>,
- Chenbo Xia <chenbox@nvidia.com>
-Subject: [PATCH v4 14/68] net/vhost: use kvargs numeric helpers
-Date: Fri,  4 Dec 2026 22:19:51 -0800
-Message-ID: <20261205062551.19553-15-stephen@networkplumber.org>
+Cc: Stephen Hemminger <stephen@networkplumber.org>
+Subject: [PATCH v4 15/68] vdpa/ifc: use kvargs numeric helpers
+Date: Fri,  4 Dec 2026 22:19:52 -0800
+Message-ID: <20261205062551.19553-16-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261205062551.19553-1-stephen@networkplumber.org>
 References: <20260914054912.755403-1-stephen@networkplumber.org>
@@ -92,180 +91,68 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-open_int() converts with strtoul() and checks errno without resetting
-it first, so an unrelated earlier failure makes a valid value fail,
-and an overflow which does not happen to produce USHRT_MAX is accepted.
-The end pointer is not checked at all, so "queues=foo" is silently
-taken as zero.
+parse_bool() checks errno without resetting it first, and rejects a
+value above one with -1 rather than a negative errno. Both arguments
+are booleans already stored in a bool, so the local handler adds
+nothing over rte_kvargs_handle_bool().
 
-The boolean arguments only ever get compared against 0 and 1, so make
-them bool and parse them with rte_kvargs_handle_bool(). A bare key now
-enables the option, and the usual spellings are accepted.
-
-queues keeps a handler of its own, since its range is 1..
-RTE_MAX_QUEUES_PER_PORT rather than the whole of uint16_t.
+Use rte_kvargs_process_opt(), so that a bare key with no value enables
+the option.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/vhost/rte_eth_vhost.c | 69 ++++++++++++++++---------------
- 1 file changed, 35 insertions(+), 34 deletions(-)
+ drivers/vdpa/ifc/ifcvf_vdpa.c | 24 ++++--------------------
+ 1 file changed, 4 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/net/vhost/rte_eth_vhost.c b/drivers/net/vhost/rte_eth_vhost.c
-index e4e90e7a5c..eabbb7833f 100644
---- a/drivers/net/vhost/rte_eth_vhost.c
-+++ b/drivers/net/vhost/rte_eth_vhost.c
-@@ -1644,17 +1644,18 @@ open_iface(const char *key __rte_unused, const char *value, void *extra_args)
- 	return 0;
- }
+diff --git a/drivers/vdpa/ifc/ifcvf_vdpa.c b/drivers/vdpa/ifc/ifcvf_vdpa.c
+index 508174ad39..8ba011dfed 100644
+--- a/drivers/vdpa/ifc/ifcvf_vdpa.c
++++ b/drivers/vdpa/ifc/ifcvf_vdpa.c
+@@ -1454,22 +1454,6 @@ static struct rte_vdpa_dev_ops ifcvf_net_ops = {
+ 	.get_dev_type = ifcvf_get_device_type,
+ };
  
--static inline int
--open_int(const char *key __rte_unused, const char *value, void *extra_args)
-+static int
-+open_queues(const char *key, const char *value, void *extra_args)
- {
--	uint16_t *n = extra_args;
-+	uint64_t queues;
- 
--	if (value == NULL || extra_args == NULL)
-+	if (rte_kvargs_to_uint(value, 1, RTE_MAX_QUEUES_PER_PORT, &queues) < 0) {
-+		VHOST_LOG_LINE(ERR, "invalid %s, must be 1..%u", key,
-+			       RTE_MAX_QUEUES_PER_PORT);
- 		return -EINVAL;
-+	}
- 
--	*n = (uint16_t)strtoul(value, NULL, 0);
--	if (*n == USHRT_MAX && errno == ERANGE)
+-static int
+-parse_bool(const char *key __rte_unused, const char *value, void *extra_args)
+-{
+-	char *endp = NULL;
+-
+-	if (value == NULL || extra_args == NULL || value[0] == '\0')
+-		return -EINVAL;
+-
+-	unsigned long n = strtoul(value, &endp, 0);
+-	if (*endp != '\0' || n > 1)
 -		return -1;
-+	*(uint16_t *)extra_args = queues;
+-
+-	*(bool *)extra_args = (n == 1);
+-	return 0;
+-}
+-
+ static int16_t
+ ifcvf_pci_get_device_type(struct rte_pci_device *pci_dev)
+ {
+@@ -1636,8 +1620,8 @@ ifcvf_pci_probe(struct rte_pci_driver *pci_drv __rte_unused,
+ 		return 1;
+ 	}
  
- 	return 0;
- }
-@@ -1668,13 +1669,13 @@ rte_pmd_vhost_probe(struct rte_vdev_device *dev)
- 	uint16_t queues;
- 	uint64_t flags = RTE_VHOST_USER_NET_STATS_ENABLE;
- 	uint64_t disable_flags = 0;
--	uint16_t client_mode = 0;
--	uint16_t iommu_support = 0;
--	uint16_t postcopy_support = 0;
--	uint16_t tso = 0;
--	uint16_t linear_buf = 0;
--	uint16_t ext_buf = 0;
--	uint16_t legacy_ol_flags = 0;
-+	bool client_mode = false;
-+	bool iommu_support = false;
-+	bool postcopy_support = false;
-+	bool tso = false;
-+	bool linear_buf = false;
-+	bool ext_buf = false;
-+	bool legacy_ol_flags = false;
- 	struct rte_eth_dev *eth_dev;
- 	const char *name = rte_vdev_device_name(dev);
+-	ret = rte_kvargs_process(kvlist, IFCVF_VDPA_MODE, &parse_bool,
+-			&vdpa_mode);
++	ret = rte_kvargs_process_opt(kvlist, IFCVF_VDPA_MODE,
++			rte_kvargs_handle_bool, &vdpa_mode);
+ 	if (ret < 0 || !vdpa_mode) {
+ 		rte_kvargs_free(kvlist);
+ 		return 1;
+@@ -1730,8 +1714,8 @@ ifcvf_pci_probe(struct rte_pci_driver *pci_drv __rte_unused,
+ 	list->internal = internal;
  
-@@ -1712,16 +1713,16 @@ rte_pmd_vhost_probe(struct rte_vdev_device *dev)
- 
- 	if (rte_kvargs_count(kvlist, ETH_VHOST_QUEUES_ARG) == 1) {
- 		ret = rte_kvargs_process(kvlist, ETH_VHOST_QUEUES_ARG,
--					 &open_int, &queues);
--		if (ret < 0 || queues > RTE_MAX_QUEUES_PER_PORT)
-+					 &open_queues, &queues);
-+		if (ret < 0)
- 			goto out_free;
- 
- 	} else
- 		queues = 1;
- 
- 	if (rte_kvargs_count(kvlist, ETH_VHOST_CLIENT_ARG) == 1) {
--		ret = rte_kvargs_process(kvlist, ETH_VHOST_CLIENT_ARG,
--					 &open_int, &client_mode);
-+		ret = rte_kvargs_process_opt(kvlist, ETH_VHOST_CLIENT_ARG,
-+					     rte_kvargs_handle_bool, &client_mode);
+ 	if (rte_kvargs_count(kvlist, IFCVF_SW_FALLBACK_LM)) {
+-		ret = rte_kvargs_process(kvlist, IFCVF_SW_FALLBACK_LM,
+-				&parse_bool, &sw_fallback_lm);
++		ret = rte_kvargs_process_opt(kvlist, IFCVF_SW_FALLBACK_LM,
++				rte_kvargs_handle_bool, &sw_fallback_lm);
  		if (ret < 0)
- 			goto out_free;
- 
-@@ -1730,8 +1731,8 @@ rte_pmd_vhost_probe(struct rte_vdev_device *dev)
+ 			goto error;
  	}
- 
- 	if (rte_kvargs_count(kvlist, ETH_VHOST_IOMMU_SUPPORT) == 1) {
--		ret = rte_kvargs_process(kvlist, ETH_VHOST_IOMMU_SUPPORT,
--					 &open_int, &iommu_support);
-+		ret = rte_kvargs_process_opt(kvlist, ETH_VHOST_IOMMU_SUPPORT,
-+					     rte_kvargs_handle_bool, &iommu_support);
- 		if (ret < 0)
- 			goto out_free;
- 
-@@ -1740,8 +1741,8 @@ rte_pmd_vhost_probe(struct rte_vdev_device *dev)
- 	}
- 
- 	if (rte_kvargs_count(kvlist, ETH_VHOST_POSTCOPY_SUPPORT) == 1) {
--		ret = rte_kvargs_process(kvlist, ETH_VHOST_POSTCOPY_SUPPORT,
--					 &open_int, &postcopy_support);
-+		ret = rte_kvargs_process_opt(kvlist, ETH_VHOST_POSTCOPY_SUPPORT,
-+					     rte_kvargs_handle_bool, &postcopy_support);
- 		if (ret < 0)
- 			goto out_free;
- 
-@@ -1750,49 +1751,49 @@ rte_pmd_vhost_probe(struct rte_vdev_device *dev)
- 	}
- 
- 	if (rte_kvargs_count(kvlist, ETH_VHOST_VIRTIO_NET_F_HOST_TSO) == 1) {
--		ret = rte_kvargs_process(kvlist,
-+		ret = rte_kvargs_process_opt(kvlist,
- 				ETH_VHOST_VIRTIO_NET_F_HOST_TSO,
--				&open_int, &tso);
-+				rte_kvargs_handle_bool, &tso);
- 		if (ret < 0)
- 			goto out_free;
- 	}
- 
--	if (tso == 0) {
-+	if (!tso) {
- 		disable_flags |= (1ULL << VIRTIO_NET_F_HOST_TSO4);
- 		disable_flags |= (1ULL << VIRTIO_NET_F_HOST_TSO6);
- 	}
- 
- 	if (rte_kvargs_count(kvlist, ETH_VHOST_LINEAR_BUF) == 1) {
--		ret = rte_kvargs_process(kvlist,
-+		ret = rte_kvargs_process_opt(kvlist,
- 				ETH_VHOST_LINEAR_BUF,
--				&open_int, &linear_buf);
-+				rte_kvargs_handle_bool, &linear_buf);
- 		if (ret < 0)
- 			goto out_free;
- 
--		if (linear_buf == 1)
-+		if (linear_buf)
- 			flags |= RTE_VHOST_USER_LINEARBUF_SUPPORT;
- 	}
- 
- 	if (rte_kvargs_count(kvlist, ETH_VHOST_EXT_BUF) == 1) {
--		ret = rte_kvargs_process(kvlist,
-+		ret = rte_kvargs_process_opt(kvlist,
- 				ETH_VHOST_EXT_BUF,
--				&open_int, &ext_buf);
-+				rte_kvargs_handle_bool, &ext_buf);
- 		if (ret < 0)
- 			goto out_free;
- 
--		if (ext_buf == 1)
-+		if (ext_buf)
- 			flags |= RTE_VHOST_USER_EXTBUF_SUPPORT;
- 	}
- 
- 	if (rte_kvargs_count(kvlist, ETH_VHOST_LEGACY_OL_FLAGS) == 1) {
--		ret = rte_kvargs_process(kvlist,
-+		ret = rte_kvargs_process_opt(kvlist,
- 				ETH_VHOST_LEGACY_OL_FLAGS,
--				&open_int, &legacy_ol_flags);
-+				rte_kvargs_handle_bool, &legacy_ol_flags);
- 		if (ret < 0)
- 			goto out_free;
- 	}
- 
--	if (legacy_ol_flags == 0)
-+	if (!legacy_ol_flags)
- 		flags |= RTE_VHOST_USER_NET_COMPLIANT_OL_FLAGS;
- 
- 	if (dev->device.numa_node == SOCKET_ID_ANY)
 -- 
 2.53.0
 
