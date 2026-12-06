@@ -2,46 +2,79 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0845F606A326
-	for <dpdk-dev@archiver.kernel.org>; Sun,  6 Dec 2026 14:34:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1BD5606A31F
+	for <dpdk-dev@archiver.kernel.org>; Sun,  6 Dec 2026 18:26:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=XTjCpJzJ
+	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FFZefV8l
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id A906A40299;
-	Sun,  6 Dec 2026 15:34:56 +0100 (CET)
-Received: from forward504d.mail.yandex.net (forward504d.mail.yandex.net
- [31.44.14.20]) by mails.dpdk.org (Postfix) with ESMTPS id 019C440296
- for <dev@dpdk.org>; Sun,  6 Dec 2026 15:34:54 +0100 (CET)
-Received: from mail-nwsmtp-smtp-production-main-65
- (mail-nwsmtp-smtp-production-main-65.yp-c.yandex.net)
- by forward504d.mail.yandex.net (postfix) with ESMTPS id 797B71003DF;
- Sun, 06 Dec 2026 17:34:50 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-65 with ESMTPSA id
- jYQUqIJfDqM0-UKRSIepA; Sun, 06 Dec 2026 17:34:49 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
- t=1796567690; bh=PAYVb6Cr3aCc/cHQInM+JnOA7UxpOm1aL5dqkg+Z4CI=;
- h=In-Reply-To:From:Date:References:To:Subject:Message-ID;
- b=XTjCpJzJdUmj7X1+da6yM/4Er0s0QTh+458H61hCo8iA0VdaTmvScRdbvHVmGW5vi
- Z1KLOn4SLUpOZ4nQosQdkUXpIB+yedVzHcxoeMkfJb3tzdNrDpEesy6Z+4SDwJJ3e7
- F4nbI9efpTsknTuLE+Agf7esDf3WqHmuuI1XTXdQ=
-Authentication-Results: mail-nwsmtp-smtp-production-main-65;
- dkim=pass header.i=@yandex.ru
-Message-ID: <c86210c2-139c-4116-873a-55b879f2ab4d@yandex.ru>
-Date: Sun, 6 Dec 2026 14:34:45 +0000
+	by mails.dpdk.org (Postfix) with ESMTP id BAE6340DF5;
+	Sun,  6 Dec 2026 19:26:16 +0100 (CET)
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com
+ [209.85.210.170])
+ by mails.dpdk.org (Postfix) with ESMTPS id 0BAB640296
+ for <dev@dpdk.org>; Sun,  6 Dec 2026 19:26:14 +0100 (CET)
+Received: by mail-pf1-f170.google.com with SMTP id
+ d2e1a72fcca58-8e060f22dc2so338512b3a.0
+ for <dev@dpdk.org>; Sun, 06 Dec 2026 10:26:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796581573;
+ x=1797186373; darn=dpdk.org; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=PmY0RnCBKeVFiCpObtD4NiD/gqCalEMm14qj0onQl44=;
+ b=FFZefV8lBHuZ06N4hkA4xImoTCReLGmOxM3tcLUYs1Io+lU42KOaSXIURGJHTWN1qk
+ +HcyYay6OcR4t9XwHyHiTCHiiTLH4GG90ciInrouuqWk9/htpn5oIymd6TYZCM80QwS9
+ h2uBJevnjyBEizdK5zhDjW802SBeTwtpbsnb5TBYSQ/YFv0/2TazNtcfTr8U8X0G9RIX
+ SABMsVpQJSd0LgVKgi3VROoSE9dV9www/vn0+mt0aaYCQ4EvO/eq3aJEHOyQlOELK9u/
+ GC9UNcpLJOA3wuL7r63nvlMzgscpa3h9RhO5GAJsmLTpAysHxdyIXzkWmtPZFSobiV1A
+ iVTA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796581573; x=1797186373;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=PmY0RnCBKeVFiCpObtD4NiD/gqCalEMm14qj0onQl44=;
+ b=pZpc21ebvuD8k1pC0dA/A2TypJrrS30rZRgq0air24YYh+zogyo6pCtzVUiZgaAvnZ
+ o7b2ajFzq8HBKC4aSc0mnJN5c9H7lrxmNuc9PqHRP8JdyWaYud/9BU/qw9/ZfLHi633F
+ D89mCHDWfmYdZ757ezaZ84KW56oEbT5kK6QMLdg6sBplm1FqNeEXhvs0SLewFaOpkYoM
+ 1Bjh7/t7xYTDieg75cEWEmunXHG98TOHxcNxG2TYBu4oYZ1xf5ooRqeoMlIqY4EDhNJd
+ yhU34k//gqE2PF5AMbjYeDIG+YiaqfLEaq/XTA6ffaVKpwE1E5+kbhE2qNSVaBxvN0R+
+ Vy6Q==
+X-Gm-Message-State: AB4q+uElIN/a/ddBtQVM41h2+hgB3a75y/qtEoeGj1XbS0B1ouXIlis7
+ 49wic+guOKuz+nvl0KGm97xM1qBvs4FQbCMjMUp6Z5yFFM6oRr5mFjCdBVny2ECRiijbE5iyHE8
+ Qug0Y
+X-Gm-Gg: AZFdTZfvPsu5BvQ3I9CWvkqx+nv1D/N8lxJDyF2zJBe+wIfCa/LcUSIkiliHyEU2Fik
+ cKg3NuMaNgtL31SZ8F19X0JC1EEVNMRtjayBJFDu4CFbvAxVkgHnwA/oIDXyysvhgkgEP+G88xa
+ RuBh7GtxYPApZd0u6urj2g/zg5kIPY6jQRGENWvq9Z6UUveAaIoxQwME7hlqmyCj2M5zFnJSeKm
+ 7zy2MHn+COXZDKFPp2uaZUENwTjbbh7wiVz9tV4uyfx8TPV68cLZQdwm2ZOOPZiZVjpe1dN9Tj3
+ OtAnAaDMCgmoTl272qpC2g+C1y9BDKLO+kQcg2+a/qal6G+VdYknpNctsX5jDEvVZaC+s6n/xNg
+ /kQbr1LtmPhc2z5TchnNFnb8lsIH0ZvHbdEybo9AnKWJ8Xz7JYC9ut/gdVcuNfuTai/a81pp7mm
+ FAbxgTCyoqY9JF2ZCZreArvZ1rUy5aw887vhJRk4+BiRh79O3CmWjB+DXmbhKJ46vJFTmOKn5RX
+ Vk+YKqe3wOoQ+USzABXj4LBcVdjsARTAsedu2GNoIwLypIuKOSSWow9hte6Y8FAJCiG7Ru3AT5U
+ TlW/ixM1GOcWFh+6VviYcrCXTXE8WGBfrb90J1wZBmq0eu62nW+hXNZN+qzjqSK5a5uB1PjPoB9
+ wAJU74wCiOtvIOw==
+X-Received: by 2002:a17:90b:39b0:b0:3b4:fea3:180 with SMTP id
+ 98e67ed59e1d1-3b5e06004bbmr7481669a91.11.1796581573243; 
+ Sun, 06 Dec 2026 10:26:13 -0800 (PST)
+Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b616aebc8csm4202327a91.3.2026.12.06.10.26.11
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 06 Dec 2026 10:26:12 -0800 (PST)
+From: Stephen Hemminger <stephen@networkplumber.org>
+To: dev@dpdk.org
+Cc: Stephen Hemminger <stephen@networkplumber.org>, stable@dpdk.org,
+ Dariusz Sosnowski <dsosnowski@nvidia.com>,
+ Viacheslav Ovsiienko <viacheslavo@nvidia.com>,
+ Bing Zhao <bingz@nvidia.com>, Ori Kam <orika@nvidia.com>,
+ Suanming Mou <suanmingm@nvidia.com>, Matan Azrad <matan@nvidia.com>,
+ Jiawei Wang <jiaweiw@nvidia.com>
+Subject: [PATCH] net/mlx5: reduce log level of sampler unavailable message
+Date: Sun,  6 Dec 2026 10:26:09 -0800
+Message-ID: <20261206182609.2659720-1-stephen@networkplumber.org>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 39/39] eal: provide hooks for init with externally
- supplied config
-To: Bruce Richardson <bruce.richardson@intel.com>, dev@dpdk.org
-References: <20260721094555.2188496-1-bruce.richardson@intel.com>
- <20261126181414.124094-1-bruce.richardson@intel.com>
- <20261126181414.124094-40-bruce.richardson@intel.com>
-Content-Language: en-US
-From: Konstantin Ananyev <konstantin.v.ananyev@yandex.ru>
-In-Reply-To: <20261126181414.124094-40-bruce.richardson@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
@@ -52,250 +85,45 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Noticed a odd warning message in test output that was unrelated
+to the problem I was investigating.
+The sampler is an optional feature and many devices (such as
+VF's in github/Azure) do not support it.
+Printing a warning at every startup is noise, and the message
+is misleading since the check is for the flow table sampler capability,
+not a register.
 
+Change it to DEBUG level and fix the wording.
 
-> Now that we have a split EAL init, where most work is done on a
-> configured eal_user_cfg structure, add in hooks to allow other libraries
-> to init EAL by passing in that structure pre-configured.
->
-> We export an internal function that wraps the second stage init, while
-> taking care of the run_once flag, before calling the main initialization
-> function with a prepopulated config.
->
-> Also, export internally the platform info function so that any callers
-> of this new function can do any necessary validation of parameters as
-> part of their setup.
->
-> Signed-off-by: Bruce Richardson <bruce.richardson@intel.com>
-> ---
->   lib/eal/common/eal_common_config.c  |  5 ++-
->   lib/eal/common/eal_common_lcore.c   |  6 +--
->   lib/eal/common/eal_common_thread.c  |  2 +-
->   lib/eal/common/eal_internal_cfg.h   |  8 +++-
->   lib/eal/freebsd/eal.c               | 57 ++++++++++++++++++++++++---
->   lib/eal/freebsd/eal_hugepage_info.c |  2 +-
->   lib/eal/freebsd/eal_memory.c        |  6 +--
->   lib/eal/linux/eal.c                 | 55 ++++++++++++++++++++++++--
->   lib/eal/linux/eal_hugepage_info.c   |  2 +-
->   lib/eal/windows/eal.c               | 60 ++++++++++++++++++++++++++++-
->   lib/eal/windows/eal_hugepages.c     |  2 +-
->   lib/eal/windows/eal_memalloc.c      |  2 +-
->   12 files changed, 183 insertions(+), 24 deletions(-)
->
-> diff --git a/lib/eal/common/eal_common_config.c b/lib/eal/common/eal_common_config.c
-> index 110921ae93..73074f2520 100644
-> --- a/lib/eal/common/eal_common_config.c
-> +++ b/lib/eal/common/eal_common_config.c
-> @@ -68,8 +68,9 @@ eal_get_user_configuration(void)
->   }
->   
->   /* Return a pointer to the platform state structure */
-> +RTE_EXPORT_INTERNAL_SYMBOL(rte_eal_get_platform_info)
->   const struct eal_platform_info *
-> -eal_get_platform_info(void)
-> +rte_eal_get_platform_info(void)
->   {
->   	/* platform-discovered and runtime EAL state */
->   	static struct eal_platform_info eal_platform_info;
-> @@ -305,7 +306,7 @@ int
->   eal_apply_hugepage_mem_sz_limits(void)
->   {
->   	const struct eal_user_cfg *user_cfg = eal_get_user_configuration();
-> -	const struct eal_platform_info *platform_info = eal_get_platform_info();
-> +	const struct eal_platform_info *platform_info = rte_eal_get_platform_info();
->   	struct eal_runtime_state *runtime_state = eal_get_runtime_state();
->   	unsigned int i;
->   
-> diff --git a/lib/eal/common/eal_common_lcore.c b/lib/eal/common/eal_common_lcore.c
-> index 842230e729..47a754a990 100644
-> --- a/lib/eal/common/eal_common_lcore.c
-> +++ b/lib/eal/common/eal_common_lcore.c
-> @@ -55,7 +55,7 @@ RTE_EXPORT_SYMBOL(rte_lcore_to_cpu_id)
->   int rte_lcore_to_cpu_id(int lcore_id)
->   {
->   	const struct eal_runtime_state *runtime_state = eal_get_runtime_state();
-> -	const struct eal_platform_info *platform_info = eal_get_platform_info();
-> +	const struct eal_platform_info *platform_info = rte_eal_get_platform_info();
->   	unsigned int cpu;
->   
->   	if (unlikely(lcore_id >= RTE_MAX_LCORE))
-> @@ -278,7 +278,7 @@ RTE_EXPORT_SYMBOL(rte_socket_count)
->   unsigned int
->   rte_socket_count(void)
->   {
-> -	const struct eal_platform_info *platform_info = eal_get_platform_info();
-> +	const struct eal_platform_info *platform_info = rte_eal_get_platform_info();
->   	return platform_info->numa_node_count;
->   }
->   
-> @@ -286,7 +286,7 @@ RTE_EXPORT_SYMBOL(rte_socket_id_by_idx)
->   int
->   rte_socket_id_by_idx(unsigned int idx)
->   {
-> -	const struct eal_platform_info *platform_info = eal_get_platform_info();
-> +	const struct eal_platform_info *platform_info = rte_eal_get_platform_info();
->   	if (idx >= platform_info->numa_node_count) {
->   		rte_errno = EINVAL;
->   		return -1;
-> diff --git a/lib/eal/common/eal_common_thread.c b/lib/eal/common/eal_common_thread.c
-> index a2e08242bd..b56dd4f2b6 100644
-> --- a/lib/eal/common/eal_common_thread.c
-> +++ b/lib/eal/common/eal_common_thread.c
-> @@ -40,7 +40,7 @@ unsigned rte_socket_id(void)
->   int
->   eal_cpuset_socket_id(const rte_cpuset_t *cpusetp)
->   {
-> -	const struct eal_platform_info *platform_info = eal_get_platform_info();
-> +	const struct eal_platform_info *platform_info = rte_eal_get_platform_info();
->   	int socket_id = SOCKET_ID_ANY;
->   
->   	if (cpusetp == NULL)
-> diff --git a/lib/eal/common/eal_internal_cfg.h b/lib/eal/common/eal_internal_cfg.h
-> index 935d322345..ecc17e94e1 100644
-> --- a/lib/eal/common/eal_internal_cfg.h
-> +++ b/lib/eal/common/eal_internal_cfg.h
-> @@ -25,6 +25,7 @@
->   #include <rte_bitset.h>
->   #include <rte_stdatomic.h>
->   #include "eal_thread.h"
-> +#include "rte_compat.h"
->   
->   /* Forward declaration — full definition is in eal_memcfg.h */
->   struct rte_mem_config;
-> @@ -390,8 +391,13 @@ struct eal_runtime_state {
->   	struct eal_solib_list loaded_plugins; /**< all plugins loaded by eal_plugins_init() */
->   };
->   
-> -const struct eal_platform_info *eal_get_platform_info(void);
-> +__rte_internal
-> +const struct eal_platform_info *rte_eal_get_platform_info(void);
->   struct eal_user_cfg *eal_get_user_configuration(void);
->   struct eal_runtime_state *eal_get_runtime_state(void);
->   
-> +__rte_internal
-> +int
-> +rte_eal_runtime_init(const char *progname, const struct eal_user_cfg *user_provided_cfg);
-> +
+Fixes: 96b1f0273c91 ("net/mlx5: validate sample action")
+Cc: stable@dpdk.org
 
-So rte_eal_runtime_init() and  'struct eal_user_cfg' are still internal, 
-correct?
+Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
+---
+ drivers/net/mlx5/linux/mlx5_os.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-I presume making them public would be next step, next patch series?
+diff --git a/drivers/net/mlx5/linux/mlx5_os.c b/drivers/net/mlx5/linux/mlx5_os.c
+index 65c21c0a6a..cde086961d 100644
+--- a/drivers/net/mlx5/linux/mlx5_os.c
++++ b/drivers/net/mlx5/linux/mlx5_os.c
+@@ -1664,8 +1664,7 @@ mlx5_dev_spawn(struct rte_device *dpdk_dev,
+ 		} else {
+ 			priv->sampler_en = 0;
+ 			if (!hca_attr->log_max_ft_sampler_num)
+-				DRV_LOG(WARNING,
+-					"No available register for sampler.");
++				DRV_LOG(DEBUG, "Sampler not supported by device");
+ 			else
+ 				DRV_LOG(DEBUG, "DV flow is not supported!");
+ 		}
+-- 
+2.53.0
 
-
->   #endif /* EAL_INTERNAL_CFG_H */
-> diff --git a/lib/eal/freebsd/eal.c b/lib/eal/freebsd/eal.c
-> index 365d22f209..92588aaf91 100644
-> --- a/lib/eal/freebsd/eal.c
-> +++ b/lib/eal/freebsd/eal.c
-> @@ -58,6 +58,9 @@
->   
->   #define MEMSIZE_IF_NO_HUGE_PAGE (64ULL * 1024ULL * 1024ULL)
->   
-> +/* flag to prevent double-init of EAL */
-> +static RTE_ATOMIC(uint32_t) init_has_run;
-> +
->   /* define fd variable here, because file needs to be kept open for the
->    * duration of the program, as we hold a write lock on it in the primary proc */
->   static int mem_cfg_fd = -1;
-> @@ -321,7 +324,7 @@ eal_get_hugepage_mem_size(void)
->   {
->   	uint64_t size = 0;
->   	unsigned i, j;
-> -	const struct eal_platform_info *platform_info = eal_get_platform_info();
-> +	const struct eal_platform_info *platform_info = rte_eal_get_platform_info();
->   	struct eal_runtime_state *runtime_state = eal_get_runtime_state();
->   
->   	for (i = 0; i < platform_info->num_hugepage_sizes; i++) {
-> @@ -395,7 +398,6 @@ RTE_EXPORT_SYMBOL(rte_eal_init)
->   int
->   rte_eal_init(int argc, char **argv)
->   {
-> -	static uint32_t run_once;
->   	struct eal_user_cfg user_cfg_from_args = EAL_USER_CFG_INITIALIZER(user_cfg_from_args);
->   	uint32_t has_run = 0;
->   
-> @@ -405,14 +407,14 @@ rte_eal_init(int argc, char **argv)
->   	 * everything below depends on a valid platform_info, so confirm it
->   	 * is available before doing anything else.
->   	 */
-> -	if (eal_get_platform_info() == NULL) {
-> +	if (rte_eal_get_platform_info() == NULL) {
->   		rte_eal_init_alert("Cannot get platform information.");
->   		rte_errno = ENOTSUP;
->   		return -1;
->   	}
->   
->   	/* first check if we have been run before */
-> -	if (!rte_atomic_compare_exchange_strong_explicit(&run_once, &has_run, 1,
-> +	if (!rte_atomic_compare_exchange_strong_explicit(&init_has_run, &has_run, 1,
->   					rte_memory_order_relaxed, rte_memory_order_relaxed)) {
->   		rte_eal_init_alert("already called initialization.");
->   		rte_errno = EALREADY;
-> @@ -451,7 +453,7 @@ rte_eal_init(int argc, char **argv)
->   	return fctret;
->   
->   err_out:
-> -	rte_atomic_store_explicit(&run_once, 0, rte_memory_order_relaxed);
-> +	rte_atomic_store_explicit(&init_has_run, 0, rte_memory_order_relaxed);
->   	eal_clean_saved_args();
->   	eal_user_cfg_cleanup(&user_cfg_from_args);
->   	return -1;
-> @@ -795,6 +797,51 @@ eal_runtime_init(const struct eal_user_cfg *user_provided_cfg)
->   	return -1;
->   }
->   
-> +/**
-> + * Initialize the DPDK runtime with a user-provided configuration.
-> + * This is an alternative to rte_eal_init() that allows the caller to provide
-> + * a configuration struct directly, instead of parsing command line arguments.
-> + * Both parameters to the function must be non-NULL,
-> + * and the user_provided_cfg must be fully initialized by the caller.
-> + */
-> +RTE_EXPORT_INTERNAL_SYMBOL(rte_eal_runtime_init)
-> +int
-> +rte_eal_runtime_init(const char *progname, const struct eal_user_cfg *user_provided_cfg)
-> +{
-> +	uint32_t has_run = 0;
-> +
-> +	rte_errno = 0;
-> +	if (progname == NULL || user_provided_cfg == NULL) {
-> +		rte_eal_init_alert("Invalid arguments to rte_eal_runtime_init.");
-> +		rte_errno = EINVAL;
-> +		return -1;
-> +	}
-> +
-> +	if (rte_eal_get_platform_info() == NULL) {
-> +		rte_eal_init_alert("Platform information is not available.");
-> +		/* Set an error if previous caller has not set one.*/
-> +		if (rte_errno == 0)
-> +			rte_errno = ENOTSUP;
-> +		return -1;
-> +	}
-> +
-> +	/* first check if we have been run before */
-> +	if (!rte_atomic_compare_exchange_strong_explicit(&init_has_run, &has_run, 1,
-> +					rte_memory_order_relaxed, rte_memory_order_relaxed)) {
-> +		rte_eal_init_alert("already called initialization.");
-> +		rte_errno = EALREADY;
-> +		return -1;
-> +	}
-> +
-> +	eal_log_init(progname);
-> +
-> +	if (eal_runtime_init(user_provided_cfg) < 0) {
-> +		rte_atomic_store_explicit(&init_has_run, 0, rte_memory_order_relaxed);
-> +		return -1;
-> +	}
-> +	return 0;
-> +}
-> +
->   
