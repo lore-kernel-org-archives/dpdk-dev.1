@@ -2,52 +2,47 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F381606A321
-	for <dpdk-dev@archiver.kernel.org>; Sun,  6 Dec 2026 13:58:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0845F606A326
+	for <dpdk-dev@archiver.kernel.org>; Sun,  6 Dec 2026 14:34:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=cIN/2BmX
+	dkim=pass (1024-bit key) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=XTjCpJzJ
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 1311940299;
-	Sun,  6 Dec 2026 14:58:07 +0100 (CET)
-Received: from forward501d.mail.yandex.net (forward501d.mail.yandex.net
- [31.44.14.17]) by mails.dpdk.org (Postfix) with ESMTPS id E605440296
- for <dev@dpdk.org>; Sun,  6 Dec 2026 14:58:04 +0100 (CET)
-Received: from mail-nwsmtp-smtp-production-main-83
- (mail-nwsmtp-smtp-production-main-83.yp-c.yandex.net)
- by forward501d.mail.yandex.net (postfix) with ESMTPS id 2C5E98011A;
- Sun, 06 Dec 2026 16:58:02 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-83 with ESMTPSA id
- rvPIZnoZp8c0-2608ZyJb; Sun, 06 Dec 2026 16:57:58 +0300
+	by mails.dpdk.org (Postfix) with ESMTP id A906A40299;
+	Sun,  6 Dec 2026 15:34:56 +0100 (CET)
+Received: from forward504d.mail.yandex.net (forward504d.mail.yandex.net
+ [31.44.14.20]) by mails.dpdk.org (Postfix) with ESMTPS id 019C440296
+ for <dev@dpdk.org>; Sun,  6 Dec 2026 15:34:54 +0100 (CET)
+Received: from mail-nwsmtp-smtp-production-main-65
+ (mail-nwsmtp-smtp-production-main-65.yp-c.yandex.net)
+ by forward504d.mail.yandex.net (postfix) with ESMTPS id 797B71003DF;
+ Sun, 06 Dec 2026 17:34:50 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-65 with ESMTPSA id
+ jYQUqIJfDqM0-UKRSIepA; Sun, 06 Dec 2026 17:34:49 +0300
 X-Yandex-Fwd: 1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
- t=1796565481; bh=AIywXKtVnkXmfROs3rrqZiTBZYMTks7lOKhySOB9+VQ=;
- h=In-Reply-To:Cc:Date:References:To:Subject:Message-ID:From;
- b=cIN/2BmX0QccvkHc4nxcDire7mhCgNsV3QFkUCiGiyTQr7kivrHXgmtqapCwYa6Wj
- DDXYINOVppS9YQOaRZqzx++aYeswVjb6Gp/EDo5KbdJca/0IvSVz2tjGNhKqdoJyh4
- bau2/lO6fxa9Wzt0OLp32aDqXwdk9ra3UNnuWYwE=
-Authentication-Results: mail-nwsmtp-smtp-production-main-83;
+ t=1796567690; bh=PAYVb6Cr3aCc/cHQInM+JnOA7UxpOm1aL5dqkg+Z4CI=;
+ h=In-Reply-To:From:Date:References:To:Subject:Message-ID;
+ b=XTjCpJzJdUmj7X1+da6yM/4Er0s0QTh+458H61hCo8iA0VdaTmvScRdbvHVmGW5vi
+ Z1KLOn4SLUpOZ4nQosQdkUXpIB+yedVzHcxoeMkfJb3tzdNrDpEesy6Z+4SDwJJ3e7
+ F4nbI9efpTsknTuLE+Agf7esDf3WqHmuuI1XTXdQ=
+Authentication-Results: mail-nwsmtp-smtp-production-main-65;
  dkim=pass header.i=@yandex.ru
-Content-Type: multipart/alternative;
- boundary="------------g0xA5fvIS8w9fqMSwhrwLfoY"
-Message-ID: <3d2148b9-39b7-455d-aa6e-f9062fd7d05e@yandex.ru>
-Date: Sun, 6 Dec 2026 13:57:53 +0000
+Message-ID: <c86210c2-139c-4116-873a-55b879f2ab4d@yandex.ru>
+Date: Sun, 6 Dec 2026 14:34:45 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] bpf/arm64: detect atomics at build time or runtime
-From: Konstantin Ananyev <konstantin.v.ananyev@yandex.ru>
-To: "Hudson, Nick" <nhudson@akamai.com>
-Cc: "dev@dpdk.org" <dev@dpdk.org>,
- Wathsala Vithanage <wathsala.vithanage@arm.com>,
- Konstantin Ananyev <konstantin.ananyev@huawei.com>,
- Marat Khalili <qm2k21@gmail.com>
-References: <20261130163306.11116-1-nhudson@akamai.com>
- <20261130163306.11116-4-nhudson@akamai.com>
- <65025e7b-e69f-4483-93dd-3e689fc03554@yandex.ru>
- <75CA7358-FCC8-4B4D-8140-DE41791AFDBF@akamai.com>
- <029ce379-5c9f-4419-ae13-52b3ce90e463@yandex.ru>
+Subject: Re: [PATCH v3 39/39] eal: provide hooks for init with externally
+ supplied config
+To: Bruce Richardson <bruce.richardson@intel.com>, dev@dpdk.org
+References: <20260721094555.2188496-1-bruce.richardson@intel.com>
+ <20261126181414.124094-1-bruce.richardson@intel.com>
+ <20261126181414.124094-40-bruce.richardson@intel.com>
 Content-Language: en-US
-In-Reply-To: <029ce379-5c9f-4419-ae13-52b3ce90e463@yandex.ru>
+From: Konstantin Ananyev <konstantin.v.ananyev@yandex.ru>
+In-Reply-To: <20261126181414.124094-40-bruce.richardson@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,168 +52,250 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-1.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is a multi-part message in MIME format.
---------------g0xA5fvIS8w9fqMSwhrwLfoY
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
 
 
->>
->>> On Dec 1, 2026, at 10:57 AM, Konstantin Ananyev 
->>> <konstantin.v.ananyev@yandex.ru> wrote:
->>>
->>> Just to understand: so we'll have all other dpdk binaries build 
->>> without RM_FEATURE_ATOMICS,
->>> i.e. not allowed to use stadd/swapl instructions, but we still want 
->>> to generate bpf binary code
->>> that would use these instructions, correct?
->>
->>
->> A generic build already uses LSE atomics at runtime for all <128-bit
->> operations: the compiler builds the __atomic_* builtins with outlined
->> helpers (-moutline-atomics, default since GCC 10), which select LSE or
->> LL/SC based on HWCAP at startup. __ARM_FEATURE_ATOMICS is only defined
->> when the target guarantees LSE (armv8.1-a and later, or armv8-a+lse),
->> so an armv8-a generic build never sets it - runtime detection is the
->> only way such a build can use LSE.
+> Now that we have a split EAL init, where most work is done on a
+> configured eal_user_cfg structure, add in hooks to allow other libraries
+> to init EAL by passing in that structure pre-configured.
 >
-> Interesting, didn't know that.
+> We export an internal function that wraps the second stage init, while
+> taking care of the run_once flag, before calling the main initialization
+> function with a prepopulated config.
 >
-> I wonder what would happen now if let say one part (let say native 
-> dpdk code)
+> Also, export internally the platform info function so that any callers
+> of this new function can do any necessary validation of parameters as
+> part of their setup.
 >
-> uses ldaddal, while bpf jit-ed code still uses old-fashioned 
-> (ldaxr/stlxr) loop?
+> Signed-off-by: Bruce Richardson <bruce.richardson@intel.com>
+> ---
+>   lib/eal/common/eal_common_config.c  |  5 ++-
+>   lib/eal/common/eal_common_lcore.c   |  6 +--
+>   lib/eal/common/eal_common_thread.c  |  2 +-
+>   lib/eal/common/eal_internal_cfg.h   |  8 +++-
+>   lib/eal/freebsd/eal.c               | 57 ++++++++++++++++++++++++---
+>   lib/eal/freebsd/eal_hugepage_info.c |  2 +-
+>   lib/eal/freebsd/eal_memory.c        |  6 +--
+>   lib/eal/linux/eal.c                 | 55 ++++++++++++++++++++++++--
+>   lib/eal/linux/eal_hugepage_info.c   |  2 +-
+>   lib/eal/windows/eal.c               | 60 ++++++++++++++++++++++++++++-
+>   lib/eal/windows/eal_hugepages.c     |  2 +-
+>   lib/eal/windows/eal_memalloc.c      |  2 +-
+>   12 files changed, 183 insertions(+), 24 deletions(-)
 >
-> Trying to understand how severe is the problem with current 
-> implementation -
->
-> would at least it still work correctly?
->
-I meant for the same variable.
+> diff --git a/lib/eal/common/eal_common_config.c b/lib/eal/common/eal_common_config.c
+> index 110921ae93..73074f2520 100644
+> --- a/lib/eal/common/eal_common_config.c
+> +++ b/lib/eal/common/eal_common_config.c
+> @@ -68,8 +68,9 @@ eal_get_user_configuration(void)
+>   }
+>   
+>   /* Return a pointer to the platform state structure */
+> +RTE_EXPORT_INTERNAL_SYMBOL(rte_eal_get_platform_info)
+>   const struct eal_platform_info *
+> -eal_get_platform_info(void)
+> +rte_eal_get_platform_info(void)
+>   {
+>   	/* platform-discovered and runtime EAL state */
+>   	static struct eal_platform_info eal_platform_info;
+> @@ -305,7 +306,7 @@ int
+>   eal_apply_hugepage_mem_sz_limits(void)
+>   {
+>   	const struct eal_user_cfg *user_cfg = eal_get_user_configuration();
+> -	const struct eal_platform_info *platform_info = eal_get_platform_info();
+> +	const struct eal_platform_info *platform_info = rte_eal_get_platform_info();
+>   	struct eal_runtime_state *runtime_state = eal_get_runtime_state();
+>   	unsigned int i;
+>   
+> diff --git a/lib/eal/common/eal_common_lcore.c b/lib/eal/common/eal_common_lcore.c
+> index 842230e729..47a754a990 100644
+> --- a/lib/eal/common/eal_common_lcore.c
+> +++ b/lib/eal/common/eal_common_lcore.c
+> @@ -55,7 +55,7 @@ RTE_EXPORT_SYMBOL(rte_lcore_to_cpu_id)
+>   int rte_lcore_to_cpu_id(int lcore_id)
+>   {
+>   	const struct eal_runtime_state *runtime_state = eal_get_runtime_state();
+> -	const struct eal_platform_info *platform_info = eal_get_platform_info();
+> +	const struct eal_platform_info *platform_info = rte_eal_get_platform_info();
+>   	unsigned int cpu;
+>   
+>   	if (unlikely(lcore_id >= RTE_MAX_LCORE))
+> @@ -278,7 +278,7 @@ RTE_EXPORT_SYMBOL(rte_socket_count)
+>   unsigned int
+>   rte_socket_count(void)
+>   {
+> -	const struct eal_platform_info *platform_info = eal_get_platform_info();
+> +	const struct eal_platform_info *platform_info = rte_eal_get_platform_info();
+>   	return platform_info->numa_node_count;
+>   }
+>   
+> @@ -286,7 +286,7 @@ RTE_EXPORT_SYMBOL(rte_socket_id_by_idx)
+>   int
+>   rte_socket_id_by_idx(unsigned int idx)
+>   {
+> -	const struct eal_platform_info *platform_info = eal_get_platform_info();
+> +	const struct eal_platform_info *platform_info = rte_eal_get_platform_info();
+>   	if (idx >= platform_info->numa_node_count) {
+>   		rte_errno = EINVAL;
+>   		return -1;
+> diff --git a/lib/eal/common/eal_common_thread.c b/lib/eal/common/eal_common_thread.c
+> index a2e08242bd..b56dd4f2b6 100644
+> --- a/lib/eal/common/eal_common_thread.c
+> +++ b/lib/eal/common/eal_common_thread.c
+> @@ -40,7 +40,7 @@ unsigned rte_socket_id(void)
+>   int
+>   eal_cpuset_socket_id(const rte_cpuset_t *cpusetp)
+>   {
+> -	const struct eal_platform_info *platform_info = eal_get_platform_info();
+> +	const struct eal_platform_info *platform_info = rte_eal_get_platform_info();
+>   	int socket_id = SOCKET_ID_ANY;
+>   
+>   	if (cpusetp == NULL)
+> diff --git a/lib/eal/common/eal_internal_cfg.h b/lib/eal/common/eal_internal_cfg.h
+> index 935d322345..ecc17e94e1 100644
+> --- a/lib/eal/common/eal_internal_cfg.h
+> +++ b/lib/eal/common/eal_internal_cfg.h
+> @@ -25,6 +25,7 @@
+>   #include <rte_bitset.h>
+>   #include <rte_stdatomic.h>
+>   #include "eal_thread.h"
+> +#include "rte_compat.h"
+>   
+>   /* Forward declaration — full definition is in eal_memcfg.h */
+>   struct rte_mem_config;
+> @@ -390,8 +391,13 @@ struct eal_runtime_state {
+>   	struct eal_solib_list loaded_plugins; /**< all plugins loaded by eal_plugins_init() */
+>   };
+>   
+> -const struct eal_platform_info *eal_get_platform_info(void);
+> +__rte_internal
+> +const struct eal_platform_info *rte_eal_get_platform_info(void);
+>   struct eal_user_cfg *eal_get_user_configuration(void);
+>   struct eal_runtime_state *eal_get_runtime_state(void);
+>   
+> +__rte_internal
+> +int
+> +rte_eal_runtime_init(const char *progname, const struct eal_user_cfg *user_provided_cfg);
+> +
 
-According to AI - yes, it is safe...
+So rte_eal_runtime_init() and  'struct eal_user_cfg' are still internal, 
+correct?
 
-So the only drawback with current code is possible not optimal bpf 
-jit-ed code for atomics, right?
+I presume making them public would be next step, next patch series?
 
->>
->> This series just extends that to the two places that bypass the
->> compiler: the hand-written 128-bit CAS in EAL (patch 2) and the
->> JIT-generated atomics here, same as the Linux kernel arm64 eBPF JIT
->> does.
->>
->> LL/SC loops have no forward-progress guarantee under contention,
->> which is one of the reasons -moutline-atomics became the default.
---------------g0xA5fvIS8w9fqMSwhrwLfoY
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  </head>
-  <body>
-    <p><br>
-    </p>
-    <blockquote type="cite"
-      cite="mid:029ce379-5c9f-4419-ae13-52b3ce90e463@yandex.ru">
-      <blockquote type="cite"
-        cite="mid:75CA7358-FCC8-4B4D-8140-DE41791AFDBF@akamai.com">
-        <div><br>
-          <blockquote type="cite">
-            <div>On Dec 1, 2026, at 10:57 AM, Konstantin Ananyev <a
-                class="moz-txt-link-rfc2396E"
-                href="mailto:konstantin.v.ananyev@yandex.ru"
-                moz-do-not-send="true">&lt;konstantin.v.ananyev@yandex.ru&gt;</a>
-              wrote:</div>
-            <br class="Apple-interchange-newline">
-            <div><span
-style="caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none; float: none; display: inline !important;">Just
-                to understand: so we'll have all other dpdk binaries
-                build without RM_FEATURE_ATOMICS,</span><br
-style="caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">
-              <span
-style="caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none; float: none; display: inline !important;">i.e.
-                not allowed to use stadd/swapl instructions, but we
-                still want to generate bpf binary code</span><br
-style="caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">
-              <span
-style="caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none; float: none; display: inline !important;">that
-                would use these instructions, correct?</span><br
-style="caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">
-            </div>
-          </blockquote>
-        </div>
-        <br>
-        <div>
-          <div><br>
-          </div>
-          <div>
-            <div>A generic build already uses LSE atomics at runtime for
-              all &lt;128-bit</div>
-            <div>operations: the compiler builds the __atomic_* builtins
-              with outlined</div>
-            <div>helpers (-moutline-atomics, default since GCC 10),
-              which select LSE or</div>
-            <div>LL/SC based on HWCAP at startup. __ARM_FEATURE_ATOMICS
-              is only defined</div>
-            <div>when the target guarantees LSE (armv8.1-a and later, or
-              armv8-a+lse),</div>
-            <div>so an armv8-a generic build never sets it - runtime
-              detection is the</div>
-            <div>only way such a build can use LSE.</div>
-          </div>
-        </div>
-      </blockquote>
-      <p>Interesting, didn't know that.</p>
-      <p>I wonder what would happen now if let say one part (let say
-        native dpdk code)</p>
-      <p>uses ldaddal, while bpf jit-ed code still uses old-fashioned
-        (ldaxr/stlxr) loop?</p>
-      <p>Trying to understand how severe is the problem with current
-        implementation -  </p>
-      <p>would at least it still work correctly?</p>
-    </blockquote>
-    <p>I meant for the same variable.</p>
-    <p>According to AI - yes, it is safe...</p>
-    <p>So the only drawback with current code is possible not optimal
-      bpf jit-ed code for atomics, right?</p>
-    <blockquote type="cite"
-      cite="mid:029ce379-5c9f-4419-ae13-52b3ce90e463@yandex.ru">
-      <blockquote type="cite"
-        cite="mid:75CA7358-FCC8-4B4D-8140-DE41791AFDBF@akamai.com">
-        <div>
-          <div>
-            <div><br>
-            </div>
-            <div>This series just extends that to the two places that
-              bypass the</div>
-            <div>compiler: the hand-written 128-bit CAS in EAL (patch 2)
-              and the</div>
-            <div>JIT-generated atomics here, same as the Linux kernel
-              arm64 eBPF JIT</div>
-            <div>does.</div>
-            <div><br>
-            </div>
-            <div>LL/SC loops have no forward-progress guarantee under
-              contention,</div>
-            <div>which is one of the reasons -moutline-atomics became
-              the default.</div>
-          </div>
-        </div>
-      </blockquote>
-    </blockquote>
-  </body>
-</html>
-
---------------g0xA5fvIS8w9fqMSwhrwLfoY--
+>   #endif /* EAL_INTERNAL_CFG_H */
+> diff --git a/lib/eal/freebsd/eal.c b/lib/eal/freebsd/eal.c
+> index 365d22f209..92588aaf91 100644
+> --- a/lib/eal/freebsd/eal.c
+> +++ b/lib/eal/freebsd/eal.c
+> @@ -58,6 +58,9 @@
+>   
+>   #define MEMSIZE_IF_NO_HUGE_PAGE (64ULL * 1024ULL * 1024ULL)
+>   
+> +/* flag to prevent double-init of EAL */
+> +static RTE_ATOMIC(uint32_t) init_has_run;
+> +
+>   /* define fd variable here, because file needs to be kept open for the
+>    * duration of the program, as we hold a write lock on it in the primary proc */
+>   static int mem_cfg_fd = -1;
+> @@ -321,7 +324,7 @@ eal_get_hugepage_mem_size(void)
+>   {
+>   	uint64_t size = 0;
+>   	unsigned i, j;
+> -	const struct eal_platform_info *platform_info = eal_get_platform_info();
+> +	const struct eal_platform_info *platform_info = rte_eal_get_platform_info();
+>   	struct eal_runtime_state *runtime_state = eal_get_runtime_state();
+>   
+>   	for (i = 0; i < platform_info->num_hugepage_sizes; i++) {
+> @@ -395,7 +398,6 @@ RTE_EXPORT_SYMBOL(rte_eal_init)
+>   int
+>   rte_eal_init(int argc, char **argv)
+>   {
+> -	static uint32_t run_once;
+>   	struct eal_user_cfg user_cfg_from_args = EAL_USER_CFG_INITIALIZER(user_cfg_from_args);
+>   	uint32_t has_run = 0;
+>   
+> @@ -405,14 +407,14 @@ rte_eal_init(int argc, char **argv)
+>   	 * everything below depends on a valid platform_info, so confirm it
+>   	 * is available before doing anything else.
+>   	 */
+> -	if (eal_get_platform_info() == NULL) {
+> +	if (rte_eal_get_platform_info() == NULL) {
+>   		rte_eal_init_alert("Cannot get platform information.");
+>   		rte_errno = ENOTSUP;
+>   		return -1;
+>   	}
+>   
+>   	/* first check if we have been run before */
+> -	if (!rte_atomic_compare_exchange_strong_explicit(&run_once, &has_run, 1,
+> +	if (!rte_atomic_compare_exchange_strong_explicit(&init_has_run, &has_run, 1,
+>   					rte_memory_order_relaxed, rte_memory_order_relaxed)) {
+>   		rte_eal_init_alert("already called initialization.");
+>   		rte_errno = EALREADY;
+> @@ -451,7 +453,7 @@ rte_eal_init(int argc, char **argv)
+>   	return fctret;
+>   
+>   err_out:
+> -	rte_atomic_store_explicit(&run_once, 0, rte_memory_order_relaxed);
+> +	rte_atomic_store_explicit(&init_has_run, 0, rte_memory_order_relaxed);
+>   	eal_clean_saved_args();
+>   	eal_user_cfg_cleanup(&user_cfg_from_args);
+>   	return -1;
+> @@ -795,6 +797,51 @@ eal_runtime_init(const struct eal_user_cfg *user_provided_cfg)
+>   	return -1;
+>   }
+>   
+> +/**
+> + * Initialize the DPDK runtime with a user-provided configuration.
+> + * This is an alternative to rte_eal_init() that allows the caller to provide
+> + * a configuration struct directly, instead of parsing command line arguments.
+> + * Both parameters to the function must be non-NULL,
+> + * and the user_provided_cfg must be fully initialized by the caller.
+> + */
+> +RTE_EXPORT_INTERNAL_SYMBOL(rte_eal_runtime_init)
+> +int
+> +rte_eal_runtime_init(const char *progname, const struct eal_user_cfg *user_provided_cfg)
+> +{
+> +	uint32_t has_run = 0;
+> +
+> +	rte_errno = 0;
+> +	if (progname == NULL || user_provided_cfg == NULL) {
+> +		rte_eal_init_alert("Invalid arguments to rte_eal_runtime_init.");
+> +		rte_errno = EINVAL;
+> +		return -1;
+> +	}
+> +
+> +	if (rte_eal_get_platform_info() == NULL) {
+> +		rte_eal_init_alert("Platform information is not available.");
+> +		/* Set an error if previous caller has not set one.*/
+> +		if (rte_errno == 0)
+> +			rte_errno = ENOTSUP;
+> +		return -1;
+> +	}
+> +
+> +	/* first check if we have been run before */
+> +	if (!rte_atomic_compare_exchange_strong_explicit(&init_has_run, &has_run, 1,
+> +					rte_memory_order_relaxed, rte_memory_order_relaxed)) {
+> +		rte_eal_init_alert("already called initialization.");
+> +		rte_errno = EALREADY;
+> +		return -1;
+> +	}
+> +
+> +	eal_log_init(progname);
+> +
+> +	if (eal_runtime_init(user_provided_cfg) < 0) {
+> +		rte_atomic_store_explicit(&init_has_run, 0, rte_memory_order_relaxed);
+> +		return -1;
+> +	}
+> +	return 0;
+> +}
+> +
+>   
