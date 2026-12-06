@@ -2,79 +2,53 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1491606A31F
-	for <dpdk-dev@archiver.kernel.org>; Sat,  5 Dec 2026 21:01:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32B1E606A31F
+	for <dpdk-dev@archiver.kernel.org>; Sun,  6 Dec 2026 01:15:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=WILscq/I
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NSdKUyAX
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id D352342E8B;
-	Sat,  5 Dec 2026 21:53:45 +0100 (CET)
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com
- [209.85.216.47])
- by mails.dpdk.org (Postfix) with ESMTPS id CB54942E5D
- for <dev@dpdk.org>; Sat,  5 Dec 2026 21:53:43 +0100 (CET)
-Received: by mail-pj1-f47.google.com with SMTP id
- 98e67ed59e1d1-3b405d8f1cfso1165007a91.3
- for <dev@dpdk.org>; Sat, 05 Dec 2026 12:53:43 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 49521402E0;
+	Sun,  6 Dec 2026 02:15:45 +0100 (CET)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+ by mails.dpdk.org (Postfix) with ESMTPS id BD50440296;
+ Sun,  6 Dec 2026 02:15:43 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796504022;
- x=1797108822; darn=dpdk.org; 
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=muwbnt9yHJ8n5DKp3Zy9IbtMYQj5misNiZv+wDRArA0=;
- b=WILscq/I4IEJauEwdDsHID+JXV3kFmAO60WyVIREehA8m7RUO9yfBIkvViwXgyDJqu
- rzkYyTI6f3fA6or6vP0mhe8pnVyf1YMgiEfSbFHfyQgSdkIm2z8751zr+BlII30tUHLg
- 4paMkHt8G6xJ8lXTABK8cFA449gJAss77X1x45b3aVEsxcSXZTgWhQb69uqNMvpCEkn3
- VwzlGeprW8gK9R2ggT6dmLBUStSFqIeBK7Dl/tu3f8RmSOmQYd3jZ7u5WMJyIEAfPhyW
- dsM0k5oGy4Zk/VWXYlACvu6/LGTQlTZvZjWME/viTctXCbSgo/LzPwt1My5KGYTd2qrK
- G66Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796504022; x=1797108822;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=muwbnt9yHJ8n5DKp3Zy9IbtMYQj5misNiZv+wDRArA0=;
- b=znM8FbCe6IBPFt0BJ4jefAsx55k0Pa6CqoGQPEX1vtL6kFuXkT2rb4jtYQ0pdOSTsZ
- guNfzvsjBEBsbmY0mxhfasERwBhDbmjzcLF5M5YFKD12z5s3hJa6F4H77gFQ/xoJZ24Z
- l03S/3YoboyN8X784Np7AzLKmvqInwrBUnyHaH6q9yznAWWOqlbPHbyxDzuvHi8uC6Tx
- BLfcnO4G5rakAH4trcv3ZChLXulKQVQTtLm8bHDy1M+oTwS30y8vTaC+r0+rgOfbak4b
- 7ewENOFgHmm0oRYbLzt8gTXuEdczlqu9kPUk2djtZ3V29fUmzgTbv2vNph9fTV8P8Rwn
- G8ng==
-X-Gm-Message-State: AB4q+uH04yDRJCnPM4347ZSiVk4HQAL+sSBOR8CtaGoPPuRp4WvnDNDs
- 3q+DDEcbe5hidLUuaOwP7zspOIZeI+Tasi5nMrcJCxjoGN8ie2lkSHuEbuJRQfUjpovMp2btoTl
- DE+kLHzs=
-X-Gm-Gg: AZFdTZdial+sykqCw3TMPglzzbEtIbffg2Bxn5FehAwlLUkdAh1NsWKMoto/XcJSCEM
- OEWfbf1VqjCN9XkClw5t8zaaK4PYJ1f7DvCx3Bdkz9b291PR6uMgd23kQkyW0P/nQORq5u+LSRx
- Atu4kic6VOVaKPbfIJUV3KEnI+672v/TowatB/y4TSJZigdkdoYHi4gw6Ht4qHS4ofYyzcYQCy0
- +9loVbaPJ7bakWGz+1zIA5a1yo1pgbmO1VwOUuKMLflXuH1z2o3buV7PkhUGDybQ3ZaPAQRYhSa
- qksNiGVM495E6NFoVlct2EMlpkbgeFQPPX0qBnqy5oQdwv9sybth7CPFnEHbMaYnsGYTkCJyv0X
- HXdnUj7K1KGXGyxAgmr6v4rsEboEnh5mAJeleBjpcVKo28lojjhLai3SINuDdDm3mDIT9ZKKtNK
- n01eG/2wmggiR4YkZ4e49+nLRTfsEy1WfPtzlyPiGlK+6MfJriqmO3kVxTmhTJI37p4bwLU0RRY
- tN3v8b4etJ3dnjPH4Dih/snubWR6QH90+dHylPp/OKi3umVNmMUkVInzdNiPZp+T3FczmAHNPZ8
- Oim0nsI1+kxIunVZu+6ZWLduaV5wJUFMb/cI3fJ1N/MFFg3g+CaiBpAsKIUYs5P3jonM
-X-Received: by 2002:a17:90a:da83:b0:3b0:9bfa:72b1 with SMTP id
- 98e67ed59e1d1-3b5e06db497mr5587653a91.49.1796504022130; 
- Sat, 05 Dec 2026 12:53:42 -0800 (PST)
-Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b6166c7c72sm2965998a91.3.2026.12.05.12.53.41
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 05 Dec 2026 12:53:41 -0800 (PST)
-From: Stephen Hemminger <stephen@networkplumber.org>
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796519745; x=1828055745;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=O4LSLeh+BQQeWTXiC1AHA1xzY5XbyaTtO0W5DVH/mEk=;
+ b=NSdKUyAXTb25l7+pObUN8yC8bmXQvwZS+0+2OQL+Dr6+cgUYBxPtDXy4
+ X+wmnSOy5OPShEDajJ8rtTlvXk+WxkbL4ExTCy6zNlb4KRlTr0YrksY1B
+ UXIVt9WsHb6U5S5o629fqdT5CJBvXpoyIdh8vseEDlLpdxazLMX25ZDUG
+ Ja6z6Ff5REsTKZBkHCPsXWYz7NyTczwZSbPUMaY+vGhYu8eSUm6XTQIBw
+ kvAJ0+h8VJGh5SaxW+hCPGAZy5yDms6n0DdqgUzruZT4uTeXKrMHub5Vv
+ E3fMkPnnTyHYLshFuVWG8IhMD7ScxhMkX6WRlgBBHzu3ErnlbKJlq4tQM Q==;
+X-CSE-ConnectionGUID: 3emCrSjGRAOsbYJi3+3pZg==
+X-CSE-MsgGUID: Wmvtqk4pQHSS+7e/3j0Lcg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5482298"
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="5482298"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+ by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 05 Dec 2026 17:15:42 -0800
+X-CSE-ConnectionGUID: tyCQ3C0sSrqsue94MkqqPQ==
+X-CSE-MsgGUID: 5xxd8ku5TsG//qa4hf4ikw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="5847072"
+Received: from pae.iind.intel.com (HELO PAE-35.iind.intel.com) ([10.49.105.82])
+ by orviesa010.jf.intel.com with ESMTP; 05 Dec 2026 17:15:41 -0800
+From: Anurag Mandal <anurag.mandal@intel.com>
 To: dev@dpdk.org
-Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Nithin Dabilpuram <ndabilpuram@marvell.com>,
- Kiran Kumar K <kirankumark@marvell.com>,
- Sunil Kumar Kori <skori@marvell.com>, Satha Rao <skoteshwar@marvell.com>,
- Harman Kalra <hkalra@marvell.com>
-Subject: [PATCH v5 68/68] net/cnxk: use kvargs range handlers
-Date: Sat,  5 Dec 2026 12:50:39 -0800
-Message-ID: <20261205205221.1131118-69-stephen@networkplumber.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261205205221.1131118-1-stephen@networkplumber.org>
-References: <20260914054912.755403-1-stephen@networkplumber.org>
- <20261205205221.1131118-1-stephen@networkplumber.org>
+Cc: bruce.richardson@intel.com, Anurag Mandal <anurag.mandal@intel.com>,
+ stable@dpdk.org
+Subject: [PATCH v2] net/e1000: fix VF multicast hashes never removed from MTA
+Date: Sun,  6 Dec 2026 01:10:14 +0000
+Message-Id: <20261206011014.1282458-1-anurag.mandal@intel.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261116101306.814093-1-anurag.mandal@intel.com>
+References: <20261116101306.814093-1-anurag.mandal@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -87,220 +61,226 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Five of the six handlers here applied a range and stored the result,
-and returned -EINVAL without logging, so a value out of range was
-rejected with nothing to say what the range was.
+The igb PF set each VF's multicast hash bits in the shared
+MTA but never cleared them, and saved the list in vfinfo[0]
+regardless of which VF sent it.
+Hashes a VF dropped therefore stayed set, even after an
+empty list or a VF reset.
+Conversely, setting the PF multicast list rewrote the MTA
+without the VF entries, so the VFs lost their multicast
+groups.
 
-Use rte_kvargs_handle_urange() for those five. parse_reta_size() keeps
-its handler since it rounds the value up to a supported table size
-rather than rejecting it.
+Store the list per VF and rebuild the MTA from the PF shadow
+list plus all VF lists on VF list update, VF reset and PF
+list update, similar to Linux kernel igb driver.
+VF messages are handled in the interrupt thread and PF list
+updates in the application thread, so serialize them with a
+per-port lock, and write the MTA once on PF list update so
+that unchanged VF entries are never cleared.
 
-Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
+Bugzilla ID: 2081
+Fixes: be2d648a2dd3 ("igb: add PF support")
+Cc: stable@dpdk.org
+
+Signed-off-by: Anurag Mandal <anurag.mandal@intel.com>
 ---
- drivers/net/cnxk/cnxk_ethdev_devargs.c | 112 +++++--------------------
- 1 file changed, 21 insertions(+), 91 deletions(-)
+ drivers/net/intel/e1000/e1000_ethdev.h |  6 ++
+ drivers/net/intel/e1000/igb_ethdev.c   |  6 +-
+ drivers/net/intel/e1000/igb_pf.c       | 77 +++++++++++++++++++++-----
+ 3 files changed, 74 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/net/cnxk/cnxk_ethdev_devargs.c b/drivers/net/cnxk/cnxk_ethdev_devargs.c
-index 887349fe24..18472d54b8 100644
---- a/drivers/net/cnxk/cnxk_ethdev_devargs.c
-+++ b/drivers/net/cnxk/cnxk_ethdev_devargs.c
-@@ -21,67 +21,6 @@ struct flow_pre_l2_size_info {
- 	uint8_t pre_l2_size_shift_dir;
- };
+diff --git a/drivers/net/intel/e1000/e1000_ethdev.h b/drivers/net/intel/e1000/e1000_ethdev.h
+index 0907c7c259..2c979f2efd 100644
+--- a/drivers/net/intel/e1000/e1000_ethdev.h
++++ b/drivers/net/intel/e1000/e1000_ethdev.h
+@@ -11,6 +11,7 @@
+ #include <rte_flow.h>
+ #include <rte_time.h>
+ #include <rte_pci.h>
++#include <rte_spinlock.h>
  
--static int
--parse_outb_nb_crypto_qs(const char *key, const char *value, void *extra_args)
--{
--	uint64_t val;
--
--	RTE_SET_USED(key);
--
--	if (rte_kvargs_to_uint(value, 1, 64, &val) < 0)
--		return -EINVAL;
--
--	*(uint16_t *)extra_args = val;
--
--	return 0;
--}
--
--static int
--parse_rxc_step(const char *key, const char *value, void *extra_args)
--{
--	uint64_t val;
--
--	RTE_SET_USED(key);
--
--	if (rte_kvargs_to_uint(value, 0, ROC_NIX_INL_REAS_STEP_MAX, &val) < 0)
--		return -EINVAL;
--
--	*(uint32_t *)extra_args = val;
--
--	return 0;
--}
--
--static int
--parse_flow_max_priority(const char *key, const char *value, void *extra_args)
--{
--	uint64_t val;
--
--	RTE_SET_USED(key);
--
--	if (rte_kvargs_to_uint(value, 1, ROC_NPC_MAX_MCAM_PRIORITY, &val) < 0)
--		return -EINVAL;
--
--	*(uint16_t *)extra_args = val;
--
--	return 0;
--}
--
--static int
--parse_flow_prealloc_size(const char *key, const char *value, void *extra_args)
--{
--	uint64_t val;
--
--	RTE_SET_USED(key);
--
--	/* Limit the prealloc size to 32 */
--	if (rte_kvargs_to_uint(value, 1, 32, &val) < 0)
--		return -EINVAL;
--
--	*(uint16_t *)extra_args = val;
--
--	return 0;
--}
--
- static int
- parse_reta_size(const char *key, const char *value, void *extra_args)
- {
-@@ -158,21 +97,6 @@ parse_switch_header_type(const char *key, const char *value, void *extra_args)
+ #define E1000_INTEL_VENDOR_ID 0x8086
+ 
+@@ -281,6 +282,8 @@ struct e1000_adapter {
+ 	struct e1000_interrupt  intr;
+ 	struct e1000_vfta       shadow_vfta;
+ 	struct e1000_vf_info    *vfdata;
++	/* protects the MTA, mta_shadow and VF multicast lists against the mailbox handler */
++	rte_spinlock_t          mta_lock;
+ 	struct e1000_filter_info filter;
+ 	bool stopped;
+ 	struct rte_timecounter  systime_tc;
+@@ -463,6 +466,9 @@ void igb_pf_mbx_process(struct rte_eth_dev *eth_dev);
+ 
+ int igb_pf_host_configure(struct rte_eth_dev *eth_dev);
+ 
++void igb_pf_set_mc_addr_list(struct rte_eth_dev *dev,
++	struct rte_ether_addr *mc_addr_set, uint32_t nb_mc_addr);
++
+ void igb_rxq_info_get(struct rte_eth_dev *dev, uint16_t queue_id,
+ 	struct rte_eth_rxq_info *qinfo);
+ 
+diff --git a/drivers/net/intel/e1000/igb_ethdev.c b/drivers/net/intel/e1000/igb_ethdev.c
+index c65a468b26..92ef9f2f7e 100644
+--- a/drivers/net/intel/e1000/igb_ethdev.c
++++ b/drivers/net/intel/e1000/igb_ethdev.c
+@@ -4809,7 +4809,11 @@ eth_igb_set_mc_addr_list(struct rte_eth_dev *dev,
+ 		return -E_RTE_SECONDARY;
+ 
+ 	hw = E1000_DEV_PRIVATE_TO_HW(dev->data->dev_private);
+-	e1000_update_mc_addr_list(hw, (u8 *)mc_addr_set, nb_mc_addr);
++	/* with VFs the MTA also holds their hashes, which the base code would drop */
++	if (RTE_ETH_DEV_SRIOV(dev).active)
++		igb_pf_set_mc_addr_list(dev, mc_addr_set, nb_mc_addr);
++	else
++		e1000_update_mc_addr_list(hw, (u8 *)mc_addr_set, nb_mc_addr);
  	return 0;
  }
  
--static int
--parse_skip_size_info(const char *key, const char *value, void *extra_args)
--{
--	uint64_t val;
--
--	RTE_SET_USED(key);
--
--	if (rte_kvargs_to_uint(value, 0, 255, &val) < 0)
--		return -EINVAL;
--
--	*(uint16_t *)extra_args = val;
--
--	return 0;
--}
--
- static int
- parse_sdp_channel_mask(const char *key, const char *value, void *extra_args)
+diff --git a/drivers/net/intel/e1000/igb_pf.c b/drivers/net/intel/e1000/igb_pf.c
+index e7f77e69da..0232a3718b 100644
+--- a/drivers/net/intel/e1000/igb_pf.c
++++ b/drivers/net/intel/e1000/igb_pf.c
+@@ -87,6 +87,8 @@ void igb_pf_host_init(struct rte_eth_dev *eth_dev)
+ 	if (*vfinfo == NULL)
+ 		rte_panic("Cannot allocate memory for private VF data\n");
+ 
++	rte_spinlock_init(&E1000_DEV_PRIVATE(eth_dev->data->dev_private)->mta_lock);
++
+ 	RTE_ETH_DEV_SRIOV(eth_dev).active = RTE_ETH_8_POOLS;
+ 	RTE_ETH_DEV_SRIOV(eth_dev).nb_q_per_pool = nb_queue;
+ 	RTE_ETH_DEV_SRIOV(eth_dev).def_vmdq_idx = vf_num;
+@@ -229,9 +231,57 @@ set_rx_mode(struct rte_eth_dev *dev)
+ 	E1000_WRITE_REG(hw, E1000_RCTL, fctrl);
+ }
+ 
++static inline void
++igb_mta_set_hash(uint32_t *mta, uint32_t hash)
++{
++	mta[(hash >> 5) & (MAX_MTA_REG - 1)] |= 1U << (hash & 0x1F);
++}
++
++/* Rebuild the MTA shared by the PF and all VFs from their lists; call with mta_lock held */
++static void
++igb_pf_restore_mta(struct rte_eth_dev *dev)
++{
++	struct e1000_hw *hw = E1000_DEV_PRIVATE_TO_HW(dev->data->dev_private);
++	struct e1000_vf_info *vfinfo =
++		*(E1000_DEV_PRIVATE_TO_P_VFDATA(dev->data->dev_private));
++	uint32_t mta[MAX_MTA_REG];
++	uint16_t vf;
++	int i;
++
++	memcpy(mta, hw->mac.mta_shadow, sizeof(mta));
++
++	for (vf = 0; vf < dev_num_vf(dev); vf++) {
++		for (i = 0; i < vfinfo[vf].num_vf_mc_hashes; i++)
++			igb_mta_set_hash(mta, vfinfo[vf].vf_mc_hashes[i]);
++	}
++
++	for (i = hw->mac.mta_reg_count - 1; i >= 0; i--)
++		E1000_WRITE_REG_ARRAY(hw, E1000_MTA, i, mta[i]);
++	E1000_WRITE_FLUSH(hw);
++}
++
++void
++igb_pf_set_mc_addr_list(struct rte_eth_dev *dev,
++			struct rte_ether_addr *mc_addr_set, uint32_t nb_mc_addr)
++{
++	struct e1000_adapter *adapter = E1000_DEV_PRIVATE(dev->data->dev_private);
++	struct e1000_hw *hw = &adapter->hw;
++	uint32_t i;
++
++	rte_spinlock_lock(&adapter->mta_lock);
++	/* as e1000_update_mc_addr_list(), but in one MTA write that keeps the VF hashes */
++	memset(hw->mac.mta_shadow, 0, sizeof(hw->mac.mta_shadow));
++	for (i = 0; i < nb_mc_addr; i++)
++		igb_mta_set_hash(hw->mac.mta_shadow,
++			e1000_hash_mc_addr_generic(hw, mc_addr_set[i].addr_bytes));
++	igb_pf_restore_mta(dev);
++	rte_spinlock_unlock(&adapter->mta_lock);
++}
++
+ static inline void
+ igb_vf_reset_event(struct rte_eth_dev *dev, uint16_t vf)
  {
-@@ -234,11 +158,15 @@ cnxk_ethdev_parse_devargs(struct rte_devargs *devargs, struct cnxk_eth_dev *dev)
- 	uint16_t sqb_slack = ROC_NIX_SQB_SLACK;
- 	uint32_t ipsec_out_max_sa = BIT(12);
- 	bool custom_meta_aura_dis = false;
--	uint16_t flow_prealloc_size = 1;
-+	struct rte_kvargs_urange flow_prealloc_size = {
-+		.min = 1, .max = 32, .val = 1 };
- 	uint16_t switch_header_type = 0;
--	uint16_t skip_size_info = 0;
--	uint16_t flow_max_priority = 3;
--	uint16_t outb_nb_crypto_qs = 1;
-+	struct rte_kvargs_urange skip_size_info = {
-+		.min = 0, .max = 255, .val = 0 };
-+	struct rte_kvargs_urange flow_max_priority = {
-+		.min = 1, .max = ROC_NPC_MAX_MCAM_PRIORITY, .val = 3 };
-+	struct rte_kvargs_urange outb_nb_crypto_qs = {
-+		.min = 1, .max = 64, .val = 1 };
- 	uint32_t ipsec_in_min_spi = 0;
- 	uint16_t outb_nb_desc = 8200;
- 	struct sdp_channel sdp_chan;
-@@ -254,7 +182,8 @@ cnxk_ethdev_parse_devargs(struct rte_devargs *devargs, struct cnxk_eth_dev *dev)
- 	bool lock_rx_ctx = false;
- 	bool rx_inj_ena = false;
- 	bool no_inl_dev = false;
--	uint32_t rxc_step = 0;
-+	struct rte_kvargs_urange rxc_step = {
-+		.min = 0, .max = ROC_NIX_INL_REAS_STEP_MAX, .val = 0 };
- 	int ret;
++	struct e1000_adapter *adapter = E1000_DEV_PRIVATE(dev->data->dev_private);
+ 	struct e1000_hw *hw =
+ 		E1000_DEV_PRIVATE_TO_HW(dev->data->dev_private);
+ 	struct e1000_vf_info *vfinfo =
+@@ -245,7 +295,10 @@ igb_vf_reset_event(struct rte_eth_dev *dev, uint16_t vf)
+ 	E1000_WRITE_REG(hw, E1000_VMVIR(vf), 0);
  
- 	memset(&sdp_chan, 0, sizeof(sdp_chan));
-@@ -277,9 +206,9 @@ cnxk_ethdev_parse_devargs(struct rte_devargs *devargs, struct cnxk_eth_dev *dev)
- 	ret |= rte_kvargs_process(kvlist, CNXK_MAX_SQB_COUNT, rte_kvargs_handle_u16,
- 				  &sqb_count);
- 	ret |= rte_kvargs_process(kvlist, CNXK_FLOW_PREALLOC_SIZE,
--				  &parse_flow_prealloc_size, &flow_prealloc_size);
-+				  rte_kvargs_handle_urange, &flow_prealloc_size);
- 	ret |= rte_kvargs_process(kvlist, CNXK_FLOW_MAX_PRIORITY,
--				  &parse_flow_max_priority, &flow_max_priority);
-+				  rte_kvargs_handle_urange, &flow_max_priority);
- 	ret |= rte_kvargs_process(kvlist, CNXK_SWITCH_HEADER_TYPE,
- 				  &parse_switch_header_type, &switch_header_type);
- 	ret |= rte_kvargs_process_opt(kvlist, CNXK_RSS_TAG_AS_XOR, rte_kvargs_handle_bool,
-@@ -295,7 +224,7 @@ cnxk_ethdev_parse_devargs(struct rte_devargs *devargs, struct cnxk_eth_dev *dev)
- 	ret |= rte_kvargs_process(kvlist, CNXK_OUTB_NB_DESC, rte_kvargs_handle_u16,
- 				  &outb_nb_desc);
- 	ret |= rte_kvargs_process(kvlist, CNXK_OUTB_NB_CRYPTO_QS,
--				  &parse_outb_nb_crypto_qs, &outb_nb_crypto_qs);
-+				  rte_kvargs_handle_urange, &outb_nb_crypto_qs);
- 	ret |= rte_kvargs_process_opt(kvlist, CNXK_NO_INL_DEV, rte_kvargs_handle_bool,
- 				  &no_inl_dev);
- 	ret |= rte_kvargs_process(kvlist, CNXK_SDP_CHANNEL_MASK,
-@@ -320,8 +249,9 @@ cnxk_ethdev_parse_devargs(struct rte_devargs *devargs, struct cnxk_eth_dev *dev)
- 				  &force_tail_drop);
- 	ret |= rte_kvargs_process_opt(kvlist, CNXK_DIS_XQE_DROP, rte_kvargs_handle_bool,
- 				  &dis_xqe_drop);
--	ret |= rte_kvargs_process(kvlist, CNXK_RXC_STEP, &parse_rxc_step, &rxc_step);
--	ret |= rte_kvargs_process(kvlist, CNXK_SKIP_SIZE_INFO, &parse_skip_size_info,
-+	ret |= rte_kvargs_process(kvlist, CNXK_RXC_STEP, rte_kvargs_handle_urange,
-+				  &rxc_step);
-+	ret |= rte_kvargs_process(kvlist, CNXK_SKIP_SIZE_INFO, rte_kvargs_handle_urange,
- 				  &skip_size_info);
- 	rte_kvargs_free(kvlist);
+ 	/* reset multicast table array for vf */
++	rte_spinlock_lock(&adapter->mta_lock);
+ 	vfinfo[vf].num_vf_mc_hashes = 0;
++	igb_pf_restore_mta(dev);
++	rte_spinlock_unlock(&adapter->mta_lock);
  
-@@ -337,7 +267,7 @@ cnxk_ethdev_parse_devargs(struct rte_devargs *devargs, struct cnxk_eth_dev *dev)
- 	dev->inb.custom_meta_aura_dis = custom_meta_aura_dis;
- 	dev->outb.max_sa = ipsec_out_max_sa;
- 	dev->outb.nb_desc = outb_nb_desc;
--	dev->outb.nb_crypto_qs = outb_nb_crypto_qs;
-+	dev->outb.nb_crypto_qs = outb_nb_crypto_qs.val;
- 	dev->nix.ipsec_out_max_sa = ipsec_out_max_sa;
- 	dev->nix.rss_tag_as_xor = rss_tag_as_xor;
- 	dev->nix.max_sqb_count = sqb_count;
-@@ -350,15 +280,15 @@ cnxk_ethdev_parse_devargs(struct rte_devargs *devargs, struct cnxk_eth_dev *dev)
- 	if (roc_feature_nix_has_own_meta_aura())
- 		dev->nix.meta_buf_sz = meta_buf_sz;
+ 	/* reset rx mode */
+ 	set_rx_mode(dev);
+@@ -319,44 +372,40 @@ igb_vf_set_mac_addr(struct rte_eth_dev *dev, uint32_t vf, uint32_t *msgbuf)
+ }
  
--	dev->npc.flow_prealloc_size = flow_prealloc_size;
-+	dev->npc.flow_prealloc_size = flow_prealloc_size.val;
+ static int
+-igb_vf_set_multicast(struct rte_eth_dev *dev, __rte_unused uint32_t vf, uint32_t *msgbuf)
++igb_vf_set_multicast(struct rte_eth_dev *dev, uint32_t vf, uint32_t *msgbuf)
+ {
++	struct e1000_adapter *adapter = E1000_DEV_PRIVATE(dev->data->dev_private);
+ 	int i;
+-	uint32_t vector_bit;
+-	uint32_t vector_reg;
+-	uint32_t mta_reg;
+ 	int entries = (msgbuf[0] & E1000_VT_MSGINFO_MASK) >>
+ 		E1000_VT_MSGINFO_SHIFT;
+ 	uint16_t *hash_list = (uint16_t *)&msgbuf[1];
+-	struct e1000_hw *hw = E1000_DEV_PRIVATE_TO_HW(dev->data->dev_private);
+ 	struct e1000_vf_info *vfinfo =
+ 		*(E1000_DEV_PRIVATE_TO_P_VFDATA(dev->data->dev_private));
  
- 	if (roc_model_is_cn20k())
- 		dev->npc.flow_max_priority = ROC_NPC_MAX_MCAM_PRIORITY;
- 	else
--		dev->npc.flow_max_priority = flow_max_priority;
-+		dev->npc.flow_max_priority = flow_max_priority.val;
+ 	/* only so many hash values supported */
+ 	entries = RTE_MIN(entries, E1000_MAX_VF_MC_ENTRIES);
  
- 	dev->npc.switch_header_type = switch_header_type;
--	dev->npc.skip_size = skip_size_info;
-+	dev->npc.skip_size = skip_size_info.val;
- 	dev->npc.sdp_channel = sdp_chan.channel;
- 	dev->npc.sdp_channel_mask = sdp_chan.mask;
- 	dev->npc.is_sdp_mask_set = sdp_chan.is_sdp_mask_set;
-@@ -370,7 +300,7 @@ cnxk_ethdev_parse_devargs(struct rte_devargs *devargs, struct cnxk_eth_dev *dev)
- 		dev->nix.rx_inj_ena = rx_inj_ena;
- 	dev->nix.force_tail_drop = force_tail_drop;
- 	dev->nix.dis_xqe_drop = dis_xqe_drop;
--	dev->nix.rxc_step = rxc_step;
-+	dev->nix.rxc_step = rxc_step.val;
++	rte_spinlock_lock(&adapter->mta_lock);
++
+ 	/*
+ 	 * salt away the number of multi cast addresses assigned
+ 	 * to this VF for later use to restore when the PF multi cast
+ 	 * list changes
+ 	 */
+-	vfinfo->num_vf_mc_hashes = (uint16_t)entries;
++	vfinfo[vf].num_vf_mc_hashes = (uint16_t)entries;
+ 
+ 	/*
+ 	 * VFs are limited to using the MTA hash table for their multicast
+ 	 * addresses
+ 	 */
+ 	for (i = 0; i < entries; i++) {
+-		vfinfo->vf_mc_hashes[i] = hash_list[i];
++		vfinfo[vf].vf_mc_hashes[i] = hash_list[i];
+ 	}
+ 
+-	for (i = 0; i < vfinfo->num_vf_mc_hashes; i++) {
+-		vector_reg = (vfinfo->vf_mc_hashes[i] >> 5) & 0x7F;
+-		vector_bit = vfinfo->vf_mc_hashes[i] & 0x1F;
+-		mta_reg = E1000_READ_REG_ARRAY(hw, E1000_MTA, vector_reg);
+-		mta_reg |= (1 << vector_bit);
+-		E1000_WRITE_REG_ARRAY(hw, E1000_MTA, vector_reg, mta_reg);
+-	}
++	/* the message carries the full list: replace what this VF had */
++	igb_pf_restore_mta(dev);
++
++	rte_spinlock_unlock(&adapter->mta_lock);
+ 
  	return 0;
- exit:
- 	return -EINVAL;
+ }
 -- 
-2.53.0
+2.25.1
 
