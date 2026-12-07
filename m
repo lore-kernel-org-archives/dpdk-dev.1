@@ -2,40 +2,57 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00D66606A31D
-	for <dpdk-dev@archiver.kernel.org>; Mon,  7 Dec 2026 08:35:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2CBC606A31D
+	for <dpdk-dev@archiver.kernel.org>; Mon,  7 Dec 2026 09:02:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=amicon.ru header.i=@amicon.ru header.a=rsa-sha256 header.s=mail header.b=hfChsHCk
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IT/OuASy
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 3D5D1402D6;
-	Mon,  7 Dec 2026 09:35:48 +0100 (CET)
-Received: from pmg.amicon.ru (unknown [77.108.111.100])
- by mails.dpdk.org (Postfix) with ESMTPS id 08BC040264;
- Mon,  7 Dec 2026 09:06:44 +0100 (CET)
-Received: from pmg.amicon.ru (localhost.localdomain [127.0.0.1])
- by pmg.amicon.ru (Proxmox) with ESMTP id 285EE10174B;
- Mon, 07 Dec 2026 11:06:42 +0300 (MSK)
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-DKIM-Signature: v=1; a=rsa-sha256; d=amicon.ru; s=mail; c=simple/simple;
- t=1796630801; h=from:subject:to:date:message-id;
- bh=dwXrVj/2qbnYFYQ8MA+wG6M/0KVd8habDlvQUZ2S/nM=;
- b=hfChsHCkAxzz36eMJP9tKODz0SjgYg3UpApkPD2opBlvdiCoMq+Om2I7owOIaaZgLvK9enDw9xg
- XWJMDLAlSLJXpON9XaxxtRb7hiPSTHBjknl2wBWiDSOyZFqgHO1yCVpf+JBG6m2idDEYVo+EBVoST
- 0v0qP/tTCNCJWvLickLrUTI8kAySF+inJ+9l06nfE8WlBdj/eB+J4L497scrF+7+51blws3TYUumx
- GThyCifBBVDAS7YPluxtURE2fmRjdcLXGCKnVuOkN7NRTavE0e78PTe80Q6XeOe4QyxB6Nvx7X6p7
- ieYb1lpKSfEajxIuQJddiWwze8NpRnHn6L/w==
-From: Artem Novikov <naa@amicon.ru>
-To: <dev@dpdk.org>
-CC: <anatoly.burakov@intel.com>, <bruce.richardson@intel.com>,
- <stable@dpdk.org>, <rrv@amicon.ru>, Artem Novikov <naa@amicon.ru>
-Subject: [PATCH] net/e1000/base: fix silent Shadow RAM write timeout
-Date: Mon, 7 Dec 2026 11:06:34 +0300
-Message-ID: <20261207080634.2677702-1-naa@amicon.ru>
-X-Mailer: git-send-email 2.43.0
+	by mails.dpdk.org (Postfix) with ESMTP id 56408402D6;
+	Mon,  7 Dec 2026 10:02:34 +0100 (CET)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+ by mails.dpdk.org (Postfix) with ESMTPS id 2FDCF40264
+ for <dev@dpdk.org>; Mon,  7 Dec 2026 10:02:32 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796634152; x=1828170152;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=AtyjKYBYTBDVzgLeUAn6fJTqZdk22wf0wdQ1bv7h2rE=;
+ b=IT/OuASyyFDhqbx+RNyVegNFWXBd49J7szP3dVFw/XyPHZgtPgGPU/WS
+ lafUgahcgKlX1LUjVewmpaelV3hVtPq+TAnsVBYmV+sxRkEFHNB6D0HKX
+ cUKNkAC3/VuPbNHeY5yCwzEJ6CCecd7KkA/pYfiN28/k+yu3mBJuiN7Em
+ 9HPexW1nRXA2TxChPNjwnUQ88n23V4I5m5SIkGRueB93Q3Dvmybp5vhuS
+ F0g0W6G9d8MSATWoW4eK2MXedS7XXbnnmYMcuIZvLfrficRRwqUUznIml
+ gcdNjHsXFZWBeWDekKENw4injHLpn7Yj+4JqxJLtBweKiEme1WiAC+asJ w==;
+X-CSE-ConnectionGUID: PHQSHtwJQAGBc0LPe2I8vQ==
+X-CSE-MsgGUID: jnWHHhMURgKfPdMMklypYg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5546005"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5546005"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+ by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 07 Dec 2026 01:02:30 -0800
+X-CSE-ConnectionGUID: EHwJIPV4RFqu3PvOKCWb5g==
+X-CSE-MsgGUID: 5kdlWBiKQ+GXVQ0Mc+PuGQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="15118202"
+Received: from icx008-fc43.iind.intel.com ([10.190.212.196])
+ by orviesa009.jf.intel.com with ESMTP; 07 Dec 2026 01:02:29 -0800
+From: Rajesh Kumar <rajesh3.kumar@intel.com>
+To: dev@dpdk.org
+Cc: bruce.richardson@intel.com,
+	aman.deep.singh@intel.com
+Subject: [PATCH v2 0/1] net/e1000: limit 2.5G inter-packet gap workaround to
+ I225
+Date: Mon,  7 Dec 2026 14:30:03 +0530
+Message-ID: <20261207090004.870018-1-rajesh3.kumar@intel.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261113084726.4059806-1-rajesh3.kumar@intel.com>
+References: <20261113084726.4059806-1-rajesh3.kumar@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Mailman-Approved-At: Mon, 07 Dec 2026 09:35:47 +0100
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -45,50 +62,36 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In __e1000_write_nvm_srwr(), ret_val is initialized to E1000_SUCCESS and
-is only ever assigned E1000_SUCCESS again, inside the EEWR completion
-poll loop, when the E1000_NVM_RW_REG_DONE bit is observed. If the write
-never completes and the poll loop exhausts all attempts, ret_val is left
-unchanged at E1000_SUCCESS.
+The igc link update path unconditionally widens the transmit
+inter-packet gap (TIPG.IPGT 0x08 -> 0x0b, 12 -> 15 byte times)
+whenever the link comes up at 2.5 Gb/s.
 
-As a result the timeout check "if (ret_val != E1000_SUCCESS)" is always
-false, the "Shadow RAM write EEWR timed out" message is dead code, and
-the function returns success to its caller even though the NVM write did
-not complete. The Shadow RAM is then left in an inconsistent state with
-no error reported.
+This is a workaround for an erratum in early I225 steppings, where
+a back-to-back I225 receiver can drop packets arriving with an IPG
+below 8 bytes. Applying it to every 2.5G-capable device costs about
+0.2% of small-frame transmit rate on I226 and fixed I225 steppings,
+which do not need it.
 
-Set ret_val to -E1000_ERR_NVM at the start of each word iteration, so
-that only an observed completion clears it, matching the equivalent
-kernel igc driver. The timeout is now reported to the caller.
+This patch gates the workaround on I225 device IDs with revision_id
+below E1000_REVISION_2, and restores the default gap at other speeds
+so a renegotiated link does not keep the widened value.
 
-Fixes: 7346f78b4f32 ("net/e1000/base: copy i225 code into e1000")
-Cc: stable@dpdk.org
+The igc driver has since been merged into net/e1000; this series is
+based on that layout and uses the shared e1000 base definitions.
 
-Signed-off-by: Artem Novikov <naa@amicon.ru>
----
- drivers/net/intel/e1000/base/e1000_i225.c | 1 +
- 1 file changed, 1 insertion(+)
+Rajesh Kumar (1):
+  net/e1000: limit 2.5G inter-packet gap workaround to I225
 
-diff --git a/drivers/net/intel/e1000/base/e1000_i225.c b/drivers/net/intel/e1000/base/e1000_i225.c
-index 0077696464..2d642de12e 100644
---- a/drivers/net/intel/e1000/base/e1000_i225.c
-+++ b/drivers/net/intel/e1000/base/e1000_i225.c
-@@ -614,6 +614,7 @@ static s32 __e1000_write_nvm_srwr(struct e1000_hw *hw, u16 offset, u16 words,
- 	}
- 
- 	for (i = 0; i < words; i++) {
-+		ret_val = -E1000_ERR_NVM;
- 		eewr = ((offset + i) << E1000_NVM_RW_ADDR_SHIFT) |
- 			(data[i] << E1000_NVM_RW_REG_DATA) |
- 			E1000_NVM_RW_REG_START;
+ drivers/net/intel/e1000/igc_ethdev.c | 46 ++++++++++++++++++++++++++--
+ 1 file changed, 43 insertions(+), 3 deletions(-)
+
 -- 
 2.43.0
-
 
