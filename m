@@ -2,72 +2,73 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25451606A31D
-	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 23:12:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41D5C606A31D
+	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 23:12:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XJZ4fvoS
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=MjE8q6rF
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 4228A42EF4;
-	Wed,  9 Dec 2026 00:05:21 +0100 (CET)
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com
- [209.85.214.176])
- by mails.dpdk.org (Postfix) with ESMTPS id DBE8042EF4
- for <dev@dpdk.org>; Wed,  9 Dec 2026 00:05:19 +0100 (CET)
-Received: by mail-pl1-f176.google.com with SMTP id
- d9443c01a7336-2f0621eec70so3007875ad.2
- for <dev@dpdk.org>; Tue, 08 Dec 2026 15:05:19 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id D92FE42EF9;
+	Wed,  9 Dec 2026 00:05:22 +0100 (CET)
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com
+ [209.85.214.170])
+ by mails.dpdk.org (Postfix) with ESMTPS id 0003E42EFA
+ for <dev@dpdk.org>; Wed,  9 Dec 2026 00:05:21 +0100 (CET)
+Received: by mail-pl1-f170.google.com with SMTP id
+ d9443c01a7336-2f11330e550so2466315ad.0
+ for <dev@dpdk.org>; Tue, 08 Dec 2026 15:05:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796771118;
- x=1797375918; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796771120;
+ x=1797375920; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=E7LdRaVIiOnMmTXoirBvKNaSBDsLcUf7FAS5HHnsk00=;
- b=XJZ4fvoS/I/eaue793ouUsEHQ5v/sbtvk9sYg0rkHXqNvS4kmUllDPnht+xElwNlb+
- YEyMs4OC64p2aHZx1n5s7BB4RIEJjJG0XYW3c/3SEHEJJcQBZvFgnflSLsNk1J/nWjAs
- AUwYcTHF49Hqa5XtCp/J1+cpIixtxaKYPVEKahK5w4SKrjTp0qE3a0wEIF5BBY52UC7W
- 9JL0R+CaDeoprEp0bF73MvE2X7lQOFxdpTOt8Z6YLwSS0F2gZR4b3kGmoQX/AHdNKadx
- 6tP8/aPL4+3kB3R0XugGy28pyipMAdIaOfPGPECpzLUMEpv3C5xLhvT2/71Lp/mp6uxG
- Znpw==
+ bh=FTjlrLJAPe2OUXG3zenaQx1R+2cVzCA/8CgkRRBz8i0=;
+ b=MjE8q6rF5j6wjgO5bkbNoRliOHYIYcsGOvCoLV702e9ZaBoo44pBhr21+HmKnvEq3D
+ GiPnLOILMnNaEAINJ9n/tkXAnb9UZKUx0eK6SjcTvWm2zv+7UfeeMspmtZIGvCNA3TgR
+ c/+LczHteytZbJEwLuJkKx1xuy9bO3bmQ5mbudiQRBM0mNZHKtMq2GkInTbTO0ihONVv
+ o+Zh/BbPNcbZy29tYWoXL2PGuGBpMWG4wbneO7jeCeApPDYDbw+PuLRhsPyWQrJKRD9q
+ 2ut7jk7HlYd2SIypDj1dU2KYmKE1ufyJP5xwmhaENEIIybNrbOuDSwj2qj1uI5erMaJO
+ cEnQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796771118; x=1797375918;
+ d=1e100.net; s=20260707; t=1796771120; x=1797375920;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=E7LdRaVIiOnMmTXoirBvKNaSBDsLcUf7FAS5HHnsk00=;
- b=joTQ9uCVayMZg/D49ozGWFRK5JjQ8Y9j/XZI6m4k+d0dqn8iPIX2usUOQEPHaj7uDo
- EH0KRJUtJW5LM5PijDD/e/rxH49R+kVjQC3oyRa7PqmIfEcjgYpsVCCo5KQOfTlLrDP/
- HfD8LvES8xvJDASmBYnWviPRDKQXdwiWHnvVMbAwHjvX20YB0xMvlXylQ66K00H8tYlA
- CRNnp66fxrbbbbx7lYE464DBuDsdJjZmepiz2KznOoO8XbaD+V/cnrACEDIm3MWFmmMt
- et1RWttuTL7yUilM5PDtqv89CWcS5D4vY1UUaeLK/e19kfa+KIORihbJ6owB8IWgeO0r
- SPlA==
-X-Gm-Message-State: AB4q+uHD2HwMmPUEjzpb6MrzloiZqQvzbGduOjyFlYiPv+qN4fesFV8W
- 0qo5hYhW+m+2xm1KwObEFETr2mJse9LfaNqmKp94akHMHmTgWfxs/hBQjZWioObjb14jTHoDgrb
- QyLNGrzo=
-X-Gm-Gg: AZFdTZdFyjgILTqkeMXkDwGbiDcn8GcyJ7jXlSCNFNASRZOU54JFvk3SBhFXhLrsi17
- iP1YANHpbFKRT1EKpldMK822lgGJYjiYGTvqPqAS1SrlNPBUcNuiVA7wENwRG9bt3JAzHuXf/br
- dfRuNhI4UNozDdY+L+rGbOYlRbk53EPb/aLKa/1JLKx6EpdhId/frOZYdSpbuxRGtET/DrIh3Vv
- U0SfoRxyeTynBvSCJ6YtMaLzs6Wanpi3rg0l5or8H+2vcuzOFx+lFqPlnddQOxO4Vcmw3ku/NqR
- Y18lcsHujLpyEeDFTBQcTtcQORnWWK2kBugnvWjJNqsE+ODsBPCk/h7JsY0WGRJh5ynJnu2sEb6
- t6FepKbhfWek7j8vb6kFI5YjUy3g7vUZUAbm1LLIjNZ/8tTlsU+q0HTS8APOXfX2wodO+vktcWs
- +h5U21CHFDyxGTF0V4y6+LBqrqQN+wtqcgsnkL4bq+Yx+L54qa3C994xI7/Ocf4L+eFLdN2oI47
- aSHYxZgLO35FfRqSDjfAOMZRLiQdYrUzNfud0VOg7JjdFFxdfQKgUofLa60s1Is8/Ug7Q1/3U+T
- xEJVa26CfGij2K9iCkKF5BRbPEi7DwcuI7CD6PeUBgGXnc0uViQc3Sbss0ZAMr0IiBBd
-X-Received: by 2002:a17:903:1a0d:b0:2f0:436d:bdce with SMTP id
- d9443c01a7336-2f42c56fd8bmr8585925ad.46.1796771118447; 
- Tue, 08 Dec 2026 15:05:18 -0800 (PST)
+ bh=FTjlrLJAPe2OUXG3zenaQx1R+2cVzCA/8CgkRRBz8i0=;
+ b=Z482cBIWKorSu17fCsYR+180grpL7jtUhHi3NZBzQs9Xfjanyq6iPp1TIj3bRThtGk
+ Y25eIFMtQV3ri8Ki+bC+NrikSvCmMmtixmXJNLTV73MvWzkspWvZT1LghOLt4MvlTbLl
+ A3umoAYlMdA3rgSvbGjgKD53Z2KiGBVDU85+K0/f7PSRMtS6RRsugfOIQUDvF+v8oxPe
+ /XY/PKhzRB4ZXaCYhuUOTD8amPvttlJ6PytGqbqwbDLR/JwUKpAZNHUYEK3+U3zIQwdX
+ CtjCY74H/LToHoX/rQuRKK0ImfcDX+q5G1wa4e2eOVbEX7UGf+ifeE/bB9m2rb9T0/h/
+ MHOQ==
+X-Gm-Message-State: AB4q+uHrTkqqLbBb1F3KWP91nhywnOEt8lXwChch3khN8DdZp1VUqllR
+ 7jiAbclT3CXIn5oEkpvWhiSIVgKpH00F1QXRVs3fMF9oIXyNswmb2pFcn+MyeHxR/Aha0XaS/Ft
+ 0iBdtIi4=
+X-Gm-Gg: AZFdTZfLchXn9dgUOhqNvkYBlKUKq6zlujbajaNPzz0c6NK52TxV6wLIOFOdf3Lp1/e
+ faM6IrrMET2N8Jb3t2YDCSO3GZGTpam7gM7TVSApMYn+d451lDx7ErjYKScMyNFWnDFQamnY+YN
+ c6CrK83bzgxoWpPQSPl5v42qz6Z/zT2HDrnQDHs87UV5V/ZdFgNN7s1WP3mxzTfExfaI2CzDCCq
+ jl24hyxD+dbqtH5JAY0nJmYafLOKb0fQYihvacXG/gtQbH60W6TKis70PScOWhQ8xT9DEBx9uGe
+ QCoy+JJbRi832B818U3IR+BG41qR20RY+U4JpldHBRo4/By/Q10VFhfVvdP+LJcRWHv2AttXUiY
+ tCN6yW1qk9p9JdW7S9sPgOTqXjPYGQCpXqkuc5O5yyBh3eRNEHWViw97olbALXlFk5eZ1jGNzxR
+ 8yPjlxV7OB/9j+wiw2qeEh8sL6atwL30IzqUd9t8VSROGBxYjMwskgfYWj4iJw9hNsct5rkjzTf
+ eqIu8Jlv5T2xCQqtOcCXleRrkygZCUWA0QNkjYfsOh+dt4wtKtaYilvQ7VjwjV/nuXRPLqgjsxG
+ tLgt9n3AGBL17icz3jU76NH9dj9a9cukSws7cQtqXEgH0F4mGTa7/Gzn2h34aQVIk75t
+X-Received: by 2002:a17:903:2446:b0:2e9:7ff5:5459 with SMTP id
+ d9443c01a7336-2f42c421e4amr8003715ad.15.1796771120372; 
+ Tue, 08 Dec 2026 15:05:20 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f42c3c58eesm3204685ad.34.2026.12.08.15.05.16
+ d9443c01a7336-2f42c3c58eesm3204685ad.34.2026.12.08.15.05.18
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 15:05:17 -0800 (PST)
+ Tue, 08 Dec 2026 15:05:19 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Jay Zhou <jianjay.zhou@huawei.com>
-Subject: [PATCH v6 63/68] crypto/virtio: use kvargs numeric helpers
-Date: Tue,  8 Dec 2026 15:02:47 -0800
-Message-ID: <20261208230338.1352062-64-stephen@networkplumber.org>
+ Chengwen Feng <fengchengwen@huawei.com>,
+ Xingui Yang <yangxingui@huawei.com>
+Subject: [PATCH v6 64/68] net/hns3: use kvargs hex helper for capability mask
+Date: Tue,  8 Dec 2026 15:02:48 -0800
+Message-ID: <20261208230338.1352062-65-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261208230338.1352062-1-stephen@networkplumber.org>
 References: <20261028141750.310963-1-stephen@networkplumber.org>
@@ -91,62 +92,83 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-get_integer_arg() never checks the end pointer and returns -errno, so a
-malformed value such as "abc" leaves errno untouched, converts to zero
-and is reported as success. It also used base 0, so a leading zero
-silently selected octal.
+hns3_parse_dev_caps_mask() does no validation whatsoever: strtoull() is
+called with neither errno cleared nor the end pointer checked, so
+"dev_caps_mask=junk" is silently taken as zero and "dev_caps_mask=-1"
+wraps around to enable every capability.
+
+The value is documented as a hexadecimal mask, so use
+rte_kvargs_handle_hex64(), which reads it as hexadecimal with or without
+a 0x prefix. The documented form "dev_caps_mask=0xF" is unchanged, and
+so is a bare "F".
+
+Note that hns3_parse_devargs() discards the rte_kvargs_process() return
+value for every argument it parses, so a malformed mask is now reported
+but still leaves the default of zero in place rather than failing probe.
+Propagating those errors is a behaviour change per argument and is left
+for a separate patch.
+
+HNS3_CONVERT_TO_HEXADECIMAL loses its last user here, and
+HNS3_CONVERT_TO_DECIMAL lost its own earlier in this series, so remove
+both.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
+Acked-by: Chengwen Feng <fengchengwen@huawei.com>
 ---
- drivers/crypto/virtio/virtio_user_cryptodev.c | 21 ++-----------------
- 1 file changed, 2 insertions(+), 19 deletions(-)
+ drivers/net/hns3/hns3_common.c | 18 +-----------------
+ drivers/net/hns3/hns3_common.h |  3 ---
+ 2 files changed, 1 insertion(+), 20 deletions(-)
 
-diff --git a/drivers/crypto/virtio/virtio_user_cryptodev.c b/drivers/crypto/virtio/virtio_user_cryptodev.c
-index 4daa188e1d..9844debeaf 100644
---- a/drivers/crypto/virtio/virtio_user_cryptodev.c
-+++ b/drivers/crypto/virtio/virtio_user_cryptodev.c
-@@ -345,23 +345,6 @@ get_string_arg(const char *key __rte_unused,
- 	return 0;
+diff --git a/drivers/net/hns3/hns3_common.c b/drivers/net/hns3/hns3_common.c
+index dd761fcef6..4ba440e57e 100644
+--- a/drivers/net/hns3/hns3_common.c
++++ b/drivers/net/hns3/hns3_common.c
+@@ -205,22 +205,6 @@ hns3_get_io_hint_func_name(uint32_t hint)
+ 	}
  }
  
 -static int
--get_integer_arg(const char *key __rte_unused,
--		const char *value, void *extra_args)
+-hns3_parse_dev_caps_mask(const char *key, const char *value, void *extra_args)
 -{
--	uint64_t integer = 0;
--	if (!value || !extra_args)
--		return -EINVAL;
--	errno = 0;
--	integer = strtoull(value, NULL, 0);
--	/* extra_args keeps default value, it should be replaced
--	 * only in case of successful parsing of the 'value' arg
--	 */
--	if (errno == 0)
--		*(uint64_t *)extra_args = integer;
--	return -errno;
+-	uint64_t val;
+-
+-	RTE_SET_USED(key);
+-
+-	if (value == NULL || extra_args == NULL)
+-		return 0;
+-
+-	val = strtoull(value, NULL, HNS3_CONVERT_TO_HEXADECIMAL);
+-	*(uint64_t *)extra_args = val;
+-
+-	return 0;
 -}
 -
- static struct rte_cryptodev *
- virtio_user_cryptodev_alloc(struct rte_vdev_device *vdev)
+ static int
+ hns3_parse_mbx_time_limit(const char *key, const char *value, void *extra_args)
  {
-@@ -432,7 +415,7 @@ virtio_user_pmd_probe(struct rte_vdev_device *vdev)
+@@ -341,7 +325,7 @@ hns3_parse_devargs(struct rte_eth_dev *dev)
+ 	(void)rte_kvargs_process(kvlist, HNS3_DEVARG_TX_FUNC_HINT,
+ 			   &hns3_parse_io_hint_func, &tx_func_hint);
+ 	(void)rte_kvargs_process(kvlist, HNS3_DEVARG_DEV_CAPS_MASK,
+-			   &hns3_parse_dev_caps_mask, &dev_caps_mask);
++			   rte_kvargs_handle_hex64, &dev_caps_mask);
+ 	(void)rte_kvargs_process(kvlist, HNS3_DEVARG_MBX_TIME_LIMIT_MS,
+ 			   &hns3_parse_mbx_time_limit, &mbx_time_limit_ms);
+ 	if (!hns->is_vf) {
+diff --git a/drivers/net/hns3/hns3_common.h b/drivers/net/hns3/hns3_common.h
+index 7b3f96b01a..967cde9e39 100644
+--- a/drivers/net/hns3/hns3_common.h
++++ b/drivers/net/hns3/hns3_common.h
+@@ -9,9 +9,6 @@
  
- 	if (rte_kvargs_count(kvlist, VIRTIO_USER_ARG_QUEUES_NUM) == 1) {
- 		if (rte_kvargs_process(kvlist, VIRTIO_USER_ARG_QUEUES_NUM,
--					&get_integer_arg, &queues) < 0) {
-+					rte_kvargs_handle_u64, &queues) < 0) {
- 			PMD_INIT_LOG(ERR, "error to parse %s",
- 					VIRTIO_USER_ARG_QUEUES_NUM);
- 			goto end;
-@@ -441,7 +424,7 @@ virtio_user_pmd_probe(struct rte_vdev_device *vdev)
+ #include "hns3_ethdev.h"
  
- 	if (rte_kvargs_count(kvlist, VIRTIO_USER_ARG_QUEUE_SIZE) == 1) {
- 		if (rte_kvargs_process(kvlist, VIRTIO_USER_ARG_QUEUE_SIZE,
--					&get_integer_arg, &queue_size) < 0) {
-+					rte_kvargs_handle_u64, &queue_size) < 0) {
- 			PMD_INIT_LOG(ERR, "error to parse %s",
- 					VIRTIO_USER_ARG_QUEUE_SIZE);
- 			goto end;
+-#define HNS3_CONVERT_TO_DECIMAL 10
+-#define HNS3_CONVERT_TO_HEXADECIMAL 16
+-
+ enum {
+ 	HNS3_IO_FUNC_HINT_NONE = 0,
+ 	HNS3_IO_FUNC_HINT_VEC,
 -- 
 2.53.0
 
