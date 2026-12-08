@@ -2,51 +2,52 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA75F606A339
-	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 08:08:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA12E606A336
+	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 08:08:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eWbULOp0
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=agPatDCY
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id B97224278C;
-	Tue,  8 Dec 2026 09:07:57 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id A53584279D;
+	Tue,  8 Dec 2026 09:07:58 +0100 (CET)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
- by mails.dpdk.org (Postfix) with ESMTPS id 473F3410E6;
+ by mails.dpdk.org (Postfix) with ESMTPS id 9EC4141141;
  Tue,  8 Dec 2026 09:07:54 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
  t=1796717275; x=1828253275;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=p1rIBqIBtR8Fqt7YSMeR4nY9ijRYRTznoQoNQDKb8oY=;
- b=eWbULOp0QtLyBC6L5hNsDVpddYFm1OkksRD+WgztBqXOBO6PlstwPZwS
- KRW1ELgHdMZNxaqskyUg/aY8MfGghi6bK8bb/pjMlin8Czi38IFkX2jcp
- YByltj6ZMXziYfQ3uplccUCss6sCnY5iYWPhQ1nEmDwyACr5HVW2PRxKv
- pBurHutTVL+KE4u4Dfgm08znwaukQ9WqnErQrVdaaar8yP7d4NYBTOxCY
- J7s5rwSJUZCgBkqWlKasrtjmZUtMrFwr6itrJn2qEldmb+Qih70Xznt+o
- Tu88792njMHFM/uD9rzGAGHcmcMFiD+uLkGemNJHXwbxLOHnOO8l83vg5 w==;
-X-CSE-ConnectionGUID: WTsLa2YHRDuHe68k8Wzoew==
-X-CSE-MsgGUID: 1NaOT70oSy66u2e+O0R/Kw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5553580"
+ bh=jvX1dSDk5wPQ9yQTTU7zNg8b3yaJHLvgOkgCUQtJtrg=;
+ b=agPatDCYu2gpLYn6nzBi6r0rmX/Pz4V9hOMNtP9jvp5k3gGMx353ZOyF
+ 1P2KFwEOfEazchWnph97pQ90JnWb19kdJ2azW93c24AP1bTcDMuJ9wogi
+ AQmN87W4PRx3WEXQE1Waqq0xnclne0WT7ID6kNwsRH00bop40B3rPPpVo
+ /Kz/ze1H2NWwS30D9wQGE5X3teDO1OAP4ZnLWIqN7AU1V/DxQdVmia/yt
+ UyGO0sZpBpkq2BQCA+QeOqFrUkFoSI2K5evvdZG8E2UXXx0nimwp27/cp
+ sBFUInDSpNxD/HnTZ02lSuJBiaIW4IyExelwiby4X1KyjCtpYSkrGuPM2 w==;
+X-CSE-ConnectionGUID: BZigM1T7QzW08rFuwl3aMw==
+X-CSE-MsgGUID: oyENSgDSQxaw5K/rAKRnrg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5553586"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5553580"
+   d="scan'208";a="5553586"
 Received: from orviesa003.jf.intel.com ([10.64.159.143])
  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 08 Dec 2026 00:07:42 -0800
-X-CSE-ConnectionGUID: bAZnFRQaSjWQGtf14miIYg==
-X-CSE-MsgGUID: rhNzyPR/R9i2bgjsZxZb0g==
+ 08 Dec 2026 00:07:44 -0800
+X-CSE-ConnectionGUID: vH0e6JNSTOOPYT1QAact2Q==
+X-CSE-MsgGUID: h6pfp/t0QWOY8M488s7tJA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14778822"
+   d="scan'208";a="14778825"
 Received: from pae.iind.intel.com (HELO PAE-35.iind.intel.com) ([10.49.105.82])
- by orviesa003.jf.intel.com with ESMTP; 08 Dec 2026 00:07:39 -0800
+ by orviesa003.jf.intel.com with ESMTP; 08 Dec 2026 00:07:42 -0800
 From: Anurag Mandal <anurag.mandal@intel.com>
 To: dev@dpdk.org
 Cc: bruce.richardson@intel.com, anatoly.burakov@intel.com,
  jingjing.wu@intel.com, praveen.shetty@intel.com, aman.deep.singh@intel.com,
  Anurag Mandal <anurag.mandal@intel.com>, stable@dpdk.org
-Subject: [PATCH 09/12] net/idpf: fix adapter leak on probe failure
-Date: Tue,  8 Dec 2026 08:01:44 +0000
-Message-Id: <4248348fe8e48931d9cd242a342425ad150f02be.1796712350.git.anurag.mandal@intel.com>
+Subject: [PATCH 10/12] net/idpf: fix unchecked allocation in queue group
+ deletion
+Date: Tue,  8 Dec 2026 08:01:45 +0000
+Message-Id: <e341ab796974467b851a077b249a808a95a5f483.1796712350.git.anurag.mandal@intel.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <cover.1796712350.git.anurag.mandal@intel.com>
 References: <cover.1796712350.git.anurag.mandal@intel.com>
@@ -69,35 +70,33 @@ X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-idpf_pci_probe() does not free the adapter
-structure when initializing the adapter
-fails on the first probe of a device.
+idpf_vc_queue_grps_del() fills the virtchnl message buffer
+without checking that its allocation succeeded.
 
-Free it on this error path.
-idpf_adapter_ext_init() already releases
-everything else it set up when it fails.
+Return -ENOMEM when the allocation fails.
 
 Bugzilla ID: 2114
-Fixes: 549343c25db8 ("net/idpf: support device initialization")
+Fixes: 78423e76bf70 ("common/idpf: add queue groups add/delete")
 Cc: stable@dpdk.org
 
 Signed-off-by: Anurag Mandal <anurag.mandal@intel.com>
 ---
- drivers/net/intel/idpf/idpf_ethdev.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/net/intel/idpf/idpf_common_virtchnl.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/net/intel/idpf/idpf_ethdev.c b/drivers/net/intel/idpf/idpf_ethdev.c
-index 6a874bfa08..c2f7aa9492 100644
---- a/drivers/net/intel/idpf/idpf_ethdev.c
-+++ b/drivers/net/intel/idpf/idpf_ethdev.c
-@@ -1673,6 +1673,7 @@ idpf_pci_probe(struct rte_pci_driver *pci_drv __rte_unused,
- 		retval = idpf_adapter_ext_init(pci_dev, adapter);
- 		if (retval != 0) {
- 			PMD_INIT_LOG(ERR, "Failed to init adapter.");
-+			rte_free(adapter);
- 			return retval;
- 		}
+diff --git a/drivers/net/intel/idpf/idpf_common_virtchnl.c b/drivers/net/intel/idpf/idpf_common_virtchnl.c
+index 4befd5fc83..19664ab1be 100644
+--- a/drivers/net/intel/idpf/idpf_common_virtchnl.c
++++ b/drivers/net/intel/idpf/idpf_common_virtchnl.c
+@@ -437,6 +437,8 @@ int idpf_vc_queue_grps_del(struct idpf_vport *vport,
+ 	size = sizeof(*vc_del_q_grps) +
+ 	       (num_q_grps - 1) * sizeof(struct virtchnl2_queue_group_id);
+ 	vc_del_q_grps = rte_zmalloc("vc_del_q_grps", size, 0);
++	if (vc_del_q_grps == NULL)
++		return -ENOMEM;
  
+ 	vc_del_q_grps->vport_id = vport->vport_id;
+ 	vc_del_q_grps->num_queue_groups = num_q_grps;
 -- 
 2.25.1
 
