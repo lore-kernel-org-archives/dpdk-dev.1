@@ -2,72 +2,71 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EE95606A680
-	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 08:25:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9841606A31D
+	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 08:25:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tEpjrr26
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jSl42Xx5
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id A2DFE410D2;
-	Tue,  8 Dec 2026 09:25:17 +0100 (CET)
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com
- [74.125.82.181])
- by mails.dpdk.org (Postfix) with ESMTPS id 181E841060
- for <dev@dpdk.org>; Tue,  8 Dec 2026 09:25:16 +0100 (CET)
-Received: by mail-dy1-f181.google.com with SMTP id
- 5a478bee46e88-33fb4680717so5327570eec.1
- for <dev@dpdk.org>; Tue, 08 Dec 2026 00:25:16 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id DF6F54113D;
+	Tue,  8 Dec 2026 09:25:21 +0100 (CET)
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com
+ [74.125.82.178])
+ by mails.dpdk.org (Postfix) with ESMTPS id 434E34111B
+ for <dev@dpdk.org>; Tue,  8 Dec 2026 09:25:20 +0100 (CET)
+Received: by mail-dy1-f178.google.com with SMTP id
+ 5a478bee46e88-38699cf08dfso6504170eec.1
+ for <dev@dpdk.org>; Tue, 08 Dec 2026 00:25:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796718314; x=1797323114; darn=dpdk.org;
+ d=gmail.com; s=20260707; t=1796718319; x=1797323119; darn=dpdk.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=GtieKLgSQn820R2uJyLcs9MtddUpF55QWIQW/4m7gxs=;
- b=tEpjrr26LX292GseJd4OJNxqiY2KD4697NbAwixSypseCiv7eP/MlUq7OGV6okWWZc
- M3jjaaLAY8SoFhTZz2kS+FbrV7ONPxx+ZMrRqgv85o4Gfuf3ZDEve/8uuC2Zny8bq5GJ
- MiqdyC60xLf0pp2x3hPTwuIQikkiSzhQNtqRQ6q8lneozG7L0b8QW+ZM95OvMQa6Fio5
- 9lAYTdILemh1DdLHdMPZ90SThWcdk3JaAyDTb2eEpG1HfGR+HO67/f/Y7oDJRThLtdel
- BlZKW3cQKBUB4V2sJvaVkYOuOXMfWob2qqxTHXHpaKZr+PiuOn5BxOchZ5Myo5YSnMrQ
- XgKQ==
+ bh=NYOOHVDKx6sd5f/4ZWbRBCmi/pLCmzZGNysD47FrOSY=;
+ b=jSl42Xx59+TU6JhofhCZsFXX4U7HfX6s52MszeEhzmpFWaKaMco27CnOf8Pc3RJyTi
+ SDQ3VZwyiQUBOg0uIouvEoPv0fXEuYsPYYzNLfnn9BLBQfu5mQd1IqqRkB4dn5FbVBHw
+ NfZvbiRCW1wHZBr7gD7y4Baqp9VR3JY9YrOcontiOHWqyzdv5BCcvbufMpBsh0y7KBMp
+ fKZvvaLHSGOMGfFkwM/W4EgF1T0/vyaGtz5OhdbHH3wPoqQSU5c0lhjA4Ue/JbG/1Cai
+ qzR8KnbQ68l14Vxq413Rxf4Rhs2kdFFR/qN3unwCiK7nqqb3p/j+vJrvcq04bED4r+jb
+ kTTQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796718314; x=1797323114;
+ d=1e100.net; s=20260707; t=1796718319; x=1797323119;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=GtieKLgSQn820R2uJyLcs9MtddUpF55QWIQW/4m7gxs=;
- b=ipDfu6KXzdpLWkPIwCZDUbrcf+M2YtQ/9RE0YDV+iXFyKLUGyKlGRBbA/5aLdymUe3
- zhpTuH1fJA0YWSmlmAhK8SlUk7szsMsUyupP7ys71TCeDcmE83xSeLlCVuyVwBh9TDjh
- 8fGLKayajhMQ4RiPncPixT/DotihQN8pNsXc4m7t69aRTjP8Cw5lmpLpzbxZH3r9lWgL
- uY9LxrobkDalXadp9L+/70ZkTUhK4Xtwmrbvj56bxH9w/c9Lgzz04tG1tx53vdymJU3a
- ZfeEsxrPBj2O3006Rrjs6p6TOC3pZg3jVSVwU68SQH8j5moevGf6ePhfOFd35AHsWzY3
- ScJw==
-X-Gm-Message-State: AB4q+uGmPrXj+24ZNFO+YGAHntqyXRSz6B6QvXO1RSWYs17mza2rc741
- 9vbIhIoJYwXR08B2usPVvImtdiXlkbKc4VTDKLWoqOoyUKFRTtSf6PGFZSItAQ==
-X-Gm-Gg: AZFdTZdtAzbM1HT023nDw7vDC3uXIAzv6mmSoRes23cDALg/E9ssorLZo5AQRZvspaa
- WvMlytXBXaUaLAB2iTdxtXJkWwhzBfO0JBSkmtuGE3rW/rM0B3gx3jzy1CFPznYBfGxhtsv0bhz
- i0r+sIlLYD4AkplaaPc+wzYH1X+m4ilc9oMO671TdpowPmtO/IFWn+BHce93PYwix0h0d+Uw98T
- mVnR/zU+bK8khK2WvZMo0lFLUYjX9LJ2XwfiEN10hy+aC5BRatxo/yD7FaCoMAsdOEL2GlUFtQf
- SFWBaL92AtN6iPpToN3fLglu9oAJdKXyojQ1MR89DivSdFiaMvsYm6rujQ0/APvfxnodwStd2sE
- iAWpV+HWN1dWume9EBlC+9dcK+cZP0Cm8w2KhF7QAHgPGD8dDJeOb5jS6PG15veG2PjMLYbUOZZ
- C+hcy++ylMa2Tr9ZSSwtySLQYCeHZ2xC9GKe19o98DJJKl8WFiRqzCw/M1b4wdvuQSwlAQwULpC
- UYegx3BID4rb+90d8h3wqaU5nSj4E0GWxkWrMqMJSggU6xdqCjpXWhpScZguzi1f4pAoyuCbVrS
- JsPh9uMDUneXy+94OUuTDtSGJ/zvhYsj4odoAkd2P3+fqWpCkJDSFviYWd0P2wu/ogYEKxyEhEo
- ZTVpjuQboccF4qTJUAkqyhLMEPPReetk=
-X-Received: by 2002:a05:7301:9f11:b0:386:9a67:3be with SMTP id
- 5a478bee46e88-38752144578mr17803152eec.23.1796718314338; 
- Tue, 08 Dec 2026 00:25:14 -0800 (PST)
+ bh=NYOOHVDKx6sd5f/4ZWbRBCmi/pLCmzZGNysD47FrOSY=;
+ b=Fti1eJF6WOw9FtheTVjUW2JanaVUIIMHipYP5wwtTxu5cLXZz7osscreUI1aIcyNQU
+ FMfLwqURfHvxWNYSZXoJd36zABcX/fNKDw1m39S6X+dconzf1jeRf/7/87oggb+fLcQd
+ 7DLN/eu79mipkyOqhCBPR0LuEugGtOE2KvqAHqEvzLGiObm/6o1VQ2I3EbdsholYSVb+
+ SdCP4HONAbKXsw/+/3Ma4ahcM1LWLsgqzgnlcwlhYzXTxCTtX41T1NUbt6Z2JF5dQd97
+ RRdzyJjdVj/5cgAwkMkxMiAkiw0p93lwaacKTVMS3TxFS/lAP6aPT6kPrhS+3BGKI5/S
+ duaA==
+X-Gm-Message-State: AB4q+uFIpnVQI+kIOEKmWa+7euW1dW9EYhSp1mEFA5t0wj0zZIan0+x6
+ EDv43zAZ6r3nOEN89AgvJ4epoSJ6CbKMY4iZVcI/k/0IUdcVfDXPkBxWC1SF1g==
+X-Gm-Gg: AZFdTZe03fI0nYNWx9mEe6bEmbURbkyBrXbyRxBvooZdt8pI+ZQWz7XwUicq1Pb1blr
+ dQUlx3U6l0ogwh5/cKtjxE7Tvoo2zxXLgbvhxAmIZraAoy3klaIBgzwvQQlN7jc0JNBlU+4Gbc9
+ 0kH5AbypCEnsDOSqJWD3oozKA+m9sd0YNQ5hKfhC8l4Re6WCA2NfqkLZnrJ4bltmJrxY914K0tm
+ mIWxpxVYVwI343eZxgm2L8IPhgy7b04hMIJDIdSZFOg2o2HQg+a01jKDvz24iWWEUUJ8sPNd6bj
+ eOkJ/2aowzWF/tHsow5+pI8szoVndfLIe+XqGOO49KQzonuPdk/VGTeIYm7ImhAdKf59YnyLurV
+ o6X/JUyJKX1sEgQ4xfhXVi+Q3yWz8ePqc1AFJgpqrMngV2ugsFMqqtC2rwCyaenrlRSt9M7BH3i
+ j9ayKGoZXc/n+AbNoRPZUuM1nroDLmSHFaVFRIwGuGK+o0eTS/pa7NS3sNufgQU0Ri9hDRjx4z9
+ /FaxBjY287BzLDhvpb/PhDHcJ9Yoceuj9vsZUM/VKMZ+932yW1htYvqSaqwcnKXOf+Dae/dc0uW
+ RG9BcVm9AGvKmYiUAlTL2KsNXI4rXYvPZu2CbjzAIbuSW97nFgtFchhBnlyzUny85ZHMSsGuB95
+ wO72u/PZgtNy64/XxISRjKGHKBarYvgDksvhSYckUsf73UkWceXom
+X-Received: by 2002:a05:7300:b089:b0:386:964d:45d2 with SMTP id
+ 5a478bee46e88-387520eb58cmr13133779eec.11.1796718318529; 
+ Tue, 08 Dec 2026 00:25:18 -0800 (PST)
 Received: from mac.com ([136.24.82.250]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-3875218c6a6sm51371395eec.5.2026.12.08.00.25.09
+ 5a478bee46e88-3875218c6a6sm51371395eec.5.2026.12.08.00.25.14
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Tue, 08 Dec 2026 00:25:13 -0800 (PST)
+ Tue, 08 Dec 2026 00:25:18 -0800 (PST)
 From: Scott Mitchell <scott.k.mitch1@gmail.com>
 To: dev@dpdk.org
 Cc: stephen@networkplumber.org, thomas@monjalon.net, david.marchand@redhat.com,
  mb@smartsharesystems.com, Scott Mitchell <scott.k.mitch1@gmail.com>,
  linville@tuxdriver.com, stable@dpdk.org
-Subject: [PATCH v11 2/8] net/af_packet: fix frame address with unused block
- tail
-Date: Tue,  8 Dec 2026 00:24:53 -0800
-Message-ID: <20261208082459.27417-3-scott.k.mitch1@gmail.com>
+Subject: [PATCH v11 3/8] net/af_packet: fix maximum Rx packet length
+Date: Tue,  8 Dec 2026 00:24:54 -0800
+Message-ID: <20261208082459.27417-4-scott.k.mitch1@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261208082459.27417-1-scott.k.mitch1@gmail.com>
 References: <20261204160128.17277-1-scott.k.mitch1@gmail.com>
@@ -92,62 +91,143 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The kernel lays out ring frames per block (packet_lookup_frame()), so
-when the block size is not a multiple of the frame size each block ends
-with unused space. The driver assumed frames were contiguous across the
-whole ring, so every frame after the first block was read and written
-at the wrong offset.
+The kernel writes a received packet at tp_mac, which tpacket_rcv()
+places past the frame header and aligns: 66 bytes into the frame for
+Ethernet. The driver used the Tx offset of 32 bytes, so it advertised
+a maximum Rx packet length and MTU 34 bytes too large, and the kernel
+silently truncated packets between the two sizes.
 
-Compute frame addresses the same way the kernel does.
+Use the Rx offset for the maximum Rx packet length, the MTU and the Rx
+scatter check. Reject frame sizes that can't hold a minimum Ethernet
+frame at that offset, which would make the maximum Rx length wrap.
+Drop frames the kernel still truncates (tp_snaplen < tp_len, e.g. GRO
+aggregates or a peer with a larger MTU) instead of passing them up.
+This includes the host's own outgoing GSO packets when ignore_outgoing
+is off; set ignore_outgoing=1 to skip them.
+Count datapath drops separately from the kernel drop count, which
+stats_get() adds to rx_dropped_pkts, so each counter has one writer.
 
-Fixes: 364e08f2bbc0 ("af_packet: add PMD for AF_PACKET-based virtual devices")
+For a given frame size the maximum MTU is now 34 bytes lower, so a port
+whose frame size only allowed an MTU of 1500 by counting the wrong
+offset gets a smaller MTU; such ports were truncating full-size frames.
+
+Fixes: b5a8868bde2f ("net/af_packet: guard against buffer overruns in Rx path")
+Fixes: 220a5c7b75c9 ("net/af_packet: support jumbo frames")
 Cc: linville@tuxdriver.com
 Cc: stable@dpdk.org
 
 Signed-off-by: Scott Mitchell <scott.k.mitch1@gmail.com>
 ---
- drivers/net/af_packet/rte_eth_af_packet.c | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ drivers/net/af_packet/rte_eth_af_packet.c | 33 ++++++++++++++++++-----
+ 1 file changed, 26 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/net/af_packet/rte_eth_af_packet.c b/drivers/net/af_packet/rte_eth_af_packet.c
-index 9b997478c6..2c7175adc5 100644
+index 2c7175adc5..23d28dd5c6 100644
 --- a/drivers/net/af_packet/rte_eth_af_packet.c
 +++ b/drivers/net/af_packet/rte_eth_af_packet.c
-@@ -909,6 +909,16 @@ get_fanout(const char *fanout_mode, int if_index)
- 		return PACKET_FANOUT_INVALID;
- }
+@@ -55,6 +55,10 @@
+ #define DFLT_FRAME_SIZE		(1 << 11)
+ #define DFLT_FRAME_COUNT	(1 << 9)
  
-+/* Address of ring frame i, as computed by the kernel's packet_lookup_frame() */
-+static uint8_t *
-+tpacket_frame_addr(uint8_t *map, const struct tpacket_req *req, unsigned int i)
-+{
-+	unsigned int frames_per_block = req->tp_block_size / req->tp_frame_size;
++/* RX data starts at tp_mac, past the header aligned as in the kernel's tpacket_rcv() */
++#define ETH_AF_PACKET_RX_FRAME_OVERHEAD \
++	(TPACKET_ALIGN(TPACKET2_HDRLEN + 16) - RTE_ETHER_HDR_LEN)
 +
-+	return map + (size_t)(i / frames_per_block) * req->tp_block_size +
-+		(size_t)(i % frames_per_block) * req->tp_frame_size;
-+}
+ static uint64_t timestamp_dynflag;
+ static int timestamp_dynfield_offset = -1;
+ 
+@@ -76,7 +80,8 @@ struct __rte_cache_aligned pkt_rx_queue {
+ 	volatile unsigned long rx_pkts;
+ 	volatile unsigned long rx_bytes;
+ 	volatile unsigned long rx_nombuf;
+-	volatile unsigned long rx_dropped_pkts;
++	volatile unsigned long rx_dropped_pkts;	/* kernel drops, updated by stats_get */
++	volatile unsigned long rx_dropped_dp;	/* drops on the datapath */
+ };
+ 
+ struct __rte_cache_aligned pkt_tx_queue {
+@@ -229,6 +234,12 @@ eth_af_packet_rx(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts)
+ 				goto release_frame;
+ 		}
+ 
++		/* the kernel cut a frame too large for the slot (GRO, larger peer MTU) */
++		if (unlikely(ppd->tp_snaplen < ppd->tp_len)) {
++			pkt_q->rx_dropped_dp++;
++			goto release_frame;
++		}
 +
- static int
- rte_pmd_init_internals(struct rte_vdev_device *dev,
- 		       const int sockfd,
-@@ -1132,7 +1142,7 @@ rte_pmd_init_internals(struct rte_vdev_device *dev,
- 		if (rx_queue->rd == NULL)
- 			goto error;
- 		for (i = 0; i < req->tp_frame_nr; ++i) {
--			rx_queue->rd[i].iov_base = rx_queue->map + (i * framesize);
-+			rx_queue->rd[i].iov_base = tpacket_frame_addr(rx_queue->map, req, i);
- 			rx_queue->rd[i].iov_len = req->tp_frame_size;
+ 		/* allocate the next mbuf */
+ 		mbuf = rte_pktmbuf_alloc(pkt_q->mb_pool);
+ 		if (unlikely(mbuf == NULL)) {
+@@ -254,7 +265,7 @@ eth_af_packet_rx(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts)
+ 		} else {
+ 			/* oversized and no scatter - drop */
+ 			rte_pktmbuf_free(mbuf);
+-			pkt_q->rx_dropped_pkts++;
++			pkt_q->rx_dropped_dp++;
+ 			goto release_frame;
  		}
- 		rx_queue->sockfd = qsockfd;
-@@ -1149,7 +1159,7 @@ rte_pmd_init_internals(struct rte_vdev_device *dev,
- 		if (tx_queue->rd == NULL)
- 			goto error;
- 		for (i = 0; i < req->tp_frame_nr; ++i) {
--			tx_queue->rd[i].iov_base = tx_queue->map + (i * framesize);
-+			tx_queue->rd[i].iov_base = tpacket_frame_addr(tx_queue->map, req, i);
- 			tx_queue->rd[i].iov_len = req->tp_frame_size;
- 		}
- 		tx_queue->sockfd = qsockfd;
+ 
+@@ -506,7 +517,7 @@ eth_dev_info(struct rte_eth_dev *dev, struct rte_eth_dev_info *dev_info)
+ 	dev_info->if_index = internals->if_index;
+ 	dev_info->max_mac_addrs = 1;
+ 	dev_info->max_rx_pktlen = internals->req.tp_frame_size -
+-		TPACKET2_HDRLEN + sizeof(struct sockaddr_ll);
++		ETH_AF_PACKET_RX_FRAME_OVERHEAD;
+ 	dev_info->max_mtu = dev_info->max_rx_pktlen -
+ 		RTE_ETHER_HDR_LEN - RTE_ETHER_CRC_LEN;
+ 	dev_info->max_rx_queues = (uint16_t)internals->nb_queues;
+@@ -558,7 +569,8 @@ eth_stats_get(struct rte_eth_dev *dev, struct rte_eth_stats *stats, struct eth_q
+ 
+ 		rx_total += internal->rx_queue[i].rx_pkts;
+ 		rx_bytes_total += internal->rx_queue[i].rx_bytes;
+-		rx_dropped_total += internal->rx_queue[i].rx_dropped_pkts;
++		rx_dropped_total += internal->rx_queue[i].rx_dropped_pkts +
++				    internal->rx_queue[i].rx_dropped_dp;
+ 		rx_nombuf_total += internal->rx_queue[i].rx_nombuf;
+ 
+ 		tx_total += internal->tx_queue[i].tx_pkts;
+@@ -601,6 +613,7 @@ eth_stats_reset(struct rte_eth_dev *dev)
+ 		internal->rx_queue[i].rx_bytes = 0;
+ 		internal->rx_queue[i].rx_nombuf = 0;
+ 		internal->rx_queue[i].rx_dropped_pkts = 0;
++		internal->rx_queue[i].rx_dropped_dp = 0;
+ 
+ 		internal->tx_queue[i].tx_pkts = 0;
+ 		internal->tx_queue[i].err_pkts = 0;
+@@ -692,8 +705,7 @@ eth_rx_queue_setup(struct rte_eth_dev *dev,
+ 
+ 	buf_size = rte_pktmbuf_data_room_size(pkt_q->mb_pool) -
+ 		RTE_PKTMBUF_HEADROOM;
+-	data_size = internals->req.tp_frame_size;
+-	data_size -= TPACKET2_HDRLEN - sizeof(struct sockaddr_ll);
++	data_size = internals->req.tp_frame_size - ETH_AF_PACKET_RX_FRAME_OVERHEAD;
+ 
+ 	scatter_enabled = !!(dev->data->dev_conf.rxmode.offloads & RTE_ETH_RX_OFFLOAD_SCATTER);
+ 
+@@ -735,7 +747,7 @@ eth_dev_mtu_set(struct rte_eth_dev *dev, uint16_t mtu)
+ 	int ret;
+ 	int s;
+ 	unsigned int data_size = internals->req.tp_frame_size -
+-				 TPACKET2_HDRLEN + sizeof(struct sockaddr_ll);
++				 ETH_AF_PACKET_RX_FRAME_OVERHEAD;
+ 
+ 	/* ethdev layer validates mtu <= max_mtu before calling this */
+ 	RTE_ASSERT(mtu <= data_size);
+@@ -1368,6 +1380,13 @@ rte_eth_from_packet(struct rte_vdev_device *dev,
+ 		return -1;
+ 	}
+ 
++	/* A frame must hold a minimum Ethernet frame after the Rx offset */
++	if (framesize < ETH_AF_PACKET_RX_FRAME_OVERHEAD + RTE_ETHER_MIN_LEN) {
++		PMD_LOG(ERR, "%s: framesz %u below minimum %zu", name, framesize,
++			ETH_AF_PACKET_RX_FRAME_OVERHEAD + RTE_ETHER_MIN_LEN);
++		return -1;
++	}
++
+ 	blockcount = framecount / (blocksize / framesize);
+ 	if (!blockcount) {
+ 		PMD_LOG(ERR,
 -- 
 2.54.0 (Apple Git-157)
 
