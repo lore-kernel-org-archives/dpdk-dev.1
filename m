@@ -2,52 +2,51 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97CAE606A31D
-	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 08:08:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA75F606A339
+	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 08:08:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NKLlN4L9
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eWbULOp0
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id D9D2D41148;
-	Tue,  8 Dec 2026 09:07:55 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id B97224278C;
+	Tue,  8 Dec 2026 09:07:57 +0100 (CET)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
- by mails.dpdk.org (Postfix) with ESMTPS id 6825540EE1;
- Tue,  8 Dec 2026 09:07:53 +0100 (CET)
+ by mails.dpdk.org (Postfix) with ESMTPS id 473F3410E6;
+ Tue,  8 Dec 2026 09:07:54 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796717274; x=1828253274;
+ t=1796717275; x=1828253275;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=G7njOyCZKxG/TMEm0rALmoQiY5T1ycdIH5Ce+yCdwXQ=;
- b=NKLlN4L9RcyYfcOSQB2YF4jSK6fUFjhBJcza6CnVfVoBJ+tLsDdGOSWf
- xzrCfXe19Bk4d/Q4kxK8dq6ixTAah2hIv10HLV3TuOrpaKRgCsra9mtj6
- jpDwzytYld7MOmyr8Sq4u+6geTKnKIN36jsojItJOQYo6dNaegzFR1cR6
- 45PMS8q0pc9jPQQPwriEeVn7C3i0fqvz2NPToaQp6n6Kk6qPdA6noxUI3
- RdLhPS5ELW/DWS1U1MvvLAeONlRoWssaCLE6bTIzE7dGkLI6vkZcsrj3V
- wrdeG2hMzew2/r/xV/DxWtvuyYKOR01mUV9/BiwgNYegDjR7ItvpbQEKp Q==;
-X-CSE-ConnectionGUID: 4GWPtoITTNGLrYICnwXRlA==
-X-CSE-MsgGUID: pzh+4MK5Q9GahWR+nhI2qQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5553579"
+ bh=p1rIBqIBtR8Fqt7YSMeR4nY9ijRYRTznoQoNQDKb8oY=;
+ b=eWbULOp0QtLyBC6L5hNsDVpddYFm1OkksRD+WgztBqXOBO6PlstwPZwS
+ KRW1ELgHdMZNxaqskyUg/aY8MfGghi6bK8bb/pjMlin8Czi38IFkX2jcp
+ YByltj6ZMXziYfQ3uplccUCss6sCnY5iYWPhQ1nEmDwyACr5HVW2PRxKv
+ pBurHutTVL+KE4u4Dfgm08znwaukQ9WqnErQrVdaaar8yP7d4NYBTOxCY
+ J7s5rwSJUZCgBkqWlKasrtjmZUtMrFwr6itrJn2qEldmb+Qih70Xznt+o
+ Tu88792njMHFM/uD9rzGAGHcmcMFiD+uLkGemNJHXwbxLOHnOO8l83vg5 w==;
+X-CSE-ConnectionGUID: WTsLa2YHRDuHe68k8Wzoew==
+X-CSE-MsgGUID: 1NaOT70oSy66u2e+O0R/Kw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5553580"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5553579"
+   d="scan'208";a="5553580"
 Received: from orviesa003.jf.intel.com ([10.64.159.143])
  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 08 Dec 2026 00:07:40 -0800
-X-CSE-ConnectionGUID: S7Zrgvx4RvCSfYvq8sN7HA==
-X-CSE-MsgGUID: +E4qe3HHSYiA8O3Xk+rk+w==
+ 08 Dec 2026 00:07:42 -0800
+X-CSE-ConnectionGUID: bAZnFRQaSjWQGtf14miIYg==
+X-CSE-MsgGUID: rhNzyPR/R9i2bgjsZxZb0g==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14778816"
+   d="scan'208";a="14778822"
 Received: from pae.iind.intel.com (HELO PAE-35.iind.intel.com) ([10.49.105.82])
- by orviesa003.jf.intel.com with ESMTP; 08 Dec 2026 00:07:37 -0800
+ by orviesa003.jf.intel.com with ESMTP; 08 Dec 2026 00:07:39 -0800
 From: Anurag Mandal <anurag.mandal@intel.com>
 To: dev@dpdk.org
 Cc: bruce.richardson@intel.com, anatoly.burakov@intel.com,
  jingjing.wu@intel.com, praveen.shetty@intel.com, aman.deep.singh@intel.com,
  Anurag Mandal <anurag.mandal@intel.com>, stable@dpdk.org
-Subject: [PATCH 08/12] net/cpfl: fix uninitialized return in representor
- creation
-Date: Tue,  8 Dec 2026 08:01:43 +0000
-Message-Id: <5bad688889d9983d80676d0fbbdd76750d11cf97.1796712350.git.anurag.mandal@intel.com>
+Subject: [PATCH 09/12] net/idpf: fix adapter leak on probe failure
+Date: Tue,  8 Dec 2026 08:01:44 +0000
+Message-Id: <4248348fe8e48931d9cd242a342425ad150f02be.1796712350.git.anurag.mandal@intel.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <cover.1796712350.git.anurag.mandal@intel.com>
 References: <cover.1796712350.git.anurag.mandal@intel.com>
@@ -70,37 +69,35 @@ X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-cpfl_repr_create() sets its return value only inside the
-loop over the representor allowlist.
-If the allowlist is empty, as when no representor devarg
-is given, or if all its representors already exist, the
-function returns an uninitialized value, which can fail
-the probe.
+idpf_pci_probe() does not free the adapter
+structure when initializing the adapter
+fails on the first probe of a device.
 
-Initialize the return value to 0.
+Free it on this error path.
+idpf_adapter_ext_init() already releases
+everything else it set up when it fails.
 
 Bugzilla ID: 2114
-Fixes: 72617df0b3f2 ("net/cpfl: create port representor")
+Fixes: 549343c25db8 ("net/idpf: support device initialization")
 Cc: stable@dpdk.org
 
 Signed-off-by: Anurag Mandal <anurag.mandal@intel.com>
 ---
- drivers/net/intel/cpfl/cpfl_representor.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/intel/idpf/idpf_ethdev.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/net/intel/cpfl/cpfl_representor.c b/drivers/net/intel/cpfl/cpfl_representor.c
-index bb28c0b989..e9edc7094f 100644
---- a/drivers/net/intel/cpfl/cpfl_representor.c
-+++ b/drivers/net/intel/cpfl/cpfl_representor.c
-@@ -560,7 +560,7 @@ cpfl_repr_create(struct rte_pci_device *pci_dev, struct cpfl_adapter_ext *adapte
- 	const struct cpfl_vport_id *vp_id;
- 	struct cpchnl2_get_vport_list_response *vlist_resp;
- 	struct cpchnl2_get_vport_info_response vinfo_resp;
--	int ret;
-+	int ret = 0;
+diff --git a/drivers/net/intel/idpf/idpf_ethdev.c b/drivers/net/intel/idpf/idpf_ethdev.c
+index 6a874bfa08..c2f7aa9492 100644
+--- a/drivers/net/intel/idpf/idpf_ethdev.c
++++ b/drivers/net/intel/idpf/idpf_ethdev.c
+@@ -1673,6 +1673,7 @@ idpf_pci_probe(struct rte_pci_driver *pci_drv __rte_unused,
+ 		retval = idpf_adapter_ext_init(pci_dev, adapter);
+ 		if (retval != 0) {
+ 			PMD_INIT_LOG(ERR, "Failed to init adapter.");
++			rte_free(adapter);
+ 			return retval;
+ 		}
  
- 	vlist_resp = rte_zmalloc(NULL, IDPF_DFLT_MBX_BUF_SIZE, 0);
- 	if (vlist_resp == NULL)
 -- 
 2.25.1
 
