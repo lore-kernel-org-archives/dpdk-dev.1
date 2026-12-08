@@ -2,52 +2,52 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA12E606A336
-	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 08:08:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A5FC606A31D
+	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 08:08:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=agPatDCY
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DtqxPYns
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id A53584279D;
-	Tue,  8 Dec 2026 09:07:58 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id 96525427A3;
+	Tue,  8 Dec 2026 09:07:59 +0100 (CET)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
- by mails.dpdk.org (Postfix) with ESMTPS id 9EC4141141;
- Tue,  8 Dec 2026 09:07:54 +0100 (CET)
+ by mails.dpdk.org (Postfix) with ESMTPS id 22F4040EF1;
+ Tue,  8 Dec 2026 09:07:55 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796717275; x=1828253275;
+ t=1796717276; x=1828253276;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=jvX1dSDk5wPQ9yQTTU7zNg8b3yaJHLvgOkgCUQtJtrg=;
- b=agPatDCYu2gpLYn6nzBi6r0rmX/Pz4V9hOMNtP9jvp5k3gGMx353ZOyF
- 1P2KFwEOfEazchWnph97pQ90JnWb19kdJ2azW93c24AP1bTcDMuJ9wogi
- AQmN87W4PRx3WEXQE1Waqq0xnclne0WT7ID6kNwsRH00bop40B3rPPpVo
- /Kz/ze1H2NWwS30D9wQGE5X3teDO1OAP4ZnLWIqN7AU1V/DxQdVmia/yt
- UyGO0sZpBpkq2BQCA+QeOqFrUkFoSI2K5evvdZG8E2UXXx0nimwp27/cp
- sBFUInDSpNxD/HnTZ02lSuJBiaIW4IyExelwiby4X1KyjCtpYSkrGuPM2 w==;
-X-CSE-ConnectionGUID: BZigM1T7QzW08rFuwl3aMw==
-X-CSE-MsgGUID: oyENSgDSQxaw5K/rAKRnrg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5553586"
+ bh=g3CYUrp9YV5Za2R7R8d0EYlGHxnLlQFt3TN0jlu4TYM=;
+ b=DtqxPYnsZeMlFuI/xt6vGBHFkNWr534p0r5TwbL8262toZN015g3j1QH
+ v7wq1Gpkr8CAXuQM9nwlYzz/HgKAkTb1Wza4A5W23JeyZR8WHUy4MrCJj
+ ghc1IQrWlWRArIljmNqkz5aSt00H2v94zIiMC89MQ55B/EiPZAuaOrL03
+ gdLoqkSimPvnJYhxrIdvsdFCcCKYPX9RdhGkxSTb22WAdOP3Lgp5KUHnt
+ gjk0+mHGJmezqin8uSY++WbHwXfBsTHYhASeYhDkPIflu4k9HRcr+lB8I
+ /P+faXsdAYJ2rYOM5AihsZfHGCaTZtzSSUnuvjqPDUvxUPPdTOrxWqTTR A==;
+X-CSE-ConnectionGUID: +L2SchnhRnGrplpY1s46Jw==
+X-CSE-MsgGUID: N7peMkOySmy1hoiZ3djvJQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5553593"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5553586"
+   d="scan'208";a="5553593"
 Received: from orviesa003.jf.intel.com ([10.64.159.143])
  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 08 Dec 2026 00:07:44 -0800
-X-CSE-ConnectionGUID: vH0e6JNSTOOPYT1QAact2Q==
-X-CSE-MsgGUID: h6pfp/t0QWOY8M488s7tJA==
+ 08 Dec 2026 00:07:49 -0800
+X-CSE-ConnectionGUID: gx8+6fIjR6O1WiaQ+Ip7tg==
+X-CSE-MsgGUID: XBCjwoOmRAGIbmQIGkZ/ww==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14778825"
+   d="scan'208";a="14778831"
 Received: from pae.iind.intel.com (HELO PAE-35.iind.intel.com) ([10.49.105.82])
- by orviesa003.jf.intel.com with ESMTP; 08 Dec 2026 00:07:42 -0800
+ by orviesa003.jf.intel.com with ESMTP; 08 Dec 2026 00:07:46 -0800
 From: Anurag Mandal <anurag.mandal@intel.com>
 To: dev@dpdk.org
 Cc: bruce.richardson@intel.com, anatoly.burakov@intel.com,
  jingjing.wu@intel.com, praveen.shetty@intel.com, aman.deep.singh@intel.com,
  Anurag Mandal <anurag.mandal@intel.com>, stable@dpdk.org
-Subject: [PATCH 10/12] net/idpf: fix unchecked allocation in queue group
- deletion
-Date: Tue,  8 Dec 2026 08:01:45 +0000
-Message-Id: <e341ab796974467b851a077b249a808a95a5f483.1796712350.git.anurag.mandal@intel.com>
+Subject: [PATCH 12/12] net/ice: fix null dereference in DCF representor VLAN
+ ops
+Date: Tue,  8 Dec 2026 08:01:47 +0000
+Message-Id: <b954333fd30e28f630889759d917b197f3e71cc6.1796712350.git.anurag.mandal@intel.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <cover.1796712350.git.anurag.mandal@intel.com>
 References: <cover.1796712350.git.anurag.mandal@intel.com>
@@ -70,33 +70,44 @@ X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-idpf_vc_queue_grps_del() fills the virtchnl message buffer
-without checking that its allocation succeeded.
+Once the DCF port is closed, ice_dcf_vf_repr_hw() returns
+NULL for its VF representors.
+The dev_infos_get callback checks for this, but the
+VLAN offload, PVID and TPID callbacks pass the result
+unchecked to ice_dcf_vlan_offload_ena(), which
+dereferences it.
+Setting the PVID or TPID of a representor after the
+DCF port is closed crashes.
 
-Return -ENOMEM when the allocation fails.
+Treat a released DCF as lacking VLAN offload support, so
+that these callbacks return -ENOTSUP instead.
 
 Bugzilla ID: 2114
-Fixes: 78423e76bf70 ("common/idpf: add queue groups add/delete")
+Fixes: c7e1a1a3bfeb ("net/ice: refactor DCF VLAN handling")
 Cc: stable@dpdk.org
 
 Signed-off-by: Anurag Mandal <anurag.mandal@intel.com>
 ---
- drivers/net/intel/idpf/idpf_common_virtchnl.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/net/intel/ice/ice_dcf_vf_representor.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/intel/idpf/idpf_common_virtchnl.c b/drivers/net/intel/idpf/idpf_common_virtchnl.c
-index 4befd5fc83..19664ab1be 100644
---- a/drivers/net/intel/idpf/idpf_common_virtchnl.c
-+++ b/drivers/net/intel/idpf/idpf_common_virtchnl.c
-@@ -437,6 +437,8 @@ int idpf_vc_queue_grps_del(struct idpf_vport *vport,
- 	size = sizeof(*vc_del_q_grps) +
- 	       (num_q_grps - 1) * sizeof(struct virtchnl2_queue_group_id);
- 	vc_del_q_grps = rte_zmalloc("vc_del_q_grps", size, 0);
-+	if (vc_del_q_grps == NULL)
-+		return -ENOMEM;
+diff --git a/drivers/net/intel/ice/ice_dcf_vf_representor.c b/drivers/net/intel/ice/ice_dcf_vf_representor.c
+index 564ff02fd8..b32f43ef1c 100644
+--- a/drivers/net/intel/ice/ice_dcf_vf_representor.c
++++ b/drivers/net/intel/ice/ice_dcf_vf_representor.c
+@@ -230,8 +230,10 @@ ice_dcf_vf_repr_dev_info_get(struct rte_eth_dev *dev,
+ static __rte_always_inline bool
+ ice_dcf_vlan_offload_ena(struct ice_dcf_vf_repr *repr)
+ {
+-	return !!(ice_dcf_vf_repr_hw(repr)->vf_res->vf_cap_flags &
+-		  VIRTCHNL_VF_OFFLOAD_VLAN_V2);
++	struct ice_dcf_hw *dcf_hw = ice_dcf_vf_repr_hw(repr);
++
++	return dcf_hw != NULL &&
++	       (dcf_hw->vf_res->vf_cap_flags & VIRTCHNL_VF_OFFLOAD_VLAN_V2);
+ }
  
- 	vc_del_q_grps->vport_id = vport->vport_id;
- 	vc_del_q_grps->num_queue_groups = num_q_grps;
+ static int
 -- 
 2.25.1
 
