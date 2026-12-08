@@ -2,73 +2,72 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D120606A31D
-	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 23:07:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFDC7606A31D
+	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 23:07:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=QkZ2aZrn
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=t8siV7x9
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 9160042E12;
-	Wed,  9 Dec 2026 00:04:32 +0100 (CET)
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com
- [209.85.214.169])
- by mails.dpdk.org (Postfix) with ESMTPS id 63B0B42DDF
- for <dev@dpdk.org>; Wed,  9 Dec 2026 00:04:30 +0100 (CET)
-Received: by mail-pl1-f169.google.com with SMTP id
- d9443c01a7336-2f11330e550so2462925ad.0
- for <dev@dpdk.org>; Tue, 08 Dec 2026 15:04:30 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 5D94442E36;
+	Wed,  9 Dec 2026 00:04:33 +0100 (CET)
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com
+ [209.85.214.177])
+ by mails.dpdk.org (Postfix) with ESMTPS id 2819542E0C
+ for <dev@dpdk.org>; Wed,  9 Dec 2026 00:04:32 +0100 (CET)
+Received: by mail-pl1-f177.google.com with SMTP id
+ d9443c01a7336-2f046b0adc0so2539725ad.1
+ for <dev@dpdk.org>; Tue, 08 Dec 2026 15:04:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796771069;
- x=1797375869; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796771071;
+ x=1797375871; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=tWI7o5JBSgXLd2ASgCXFqBXZsDuAtYmuK70ud3ijxNg=;
- b=QkZ2aZrnRbnpCvV+6wkMRLzf9s0kJKxuIMWf5T6v/QzIONS6nM5Yhh0X8yqelet+DT
- sqEjkc8onyw1uglyBKAWMnhPp3/GCh1ieuuT6z+XIkomjhJFFT+cfITdDgTzw2pRNEHx
- AM1/ziHrcd3mWwDtU00xNzNZRvkScXd7/Yr18ihDYkfcd+5kQyV9woiBJT5uKKeiCX0p
- GUk1B13UDdhjdnIgR1A5N39xs7OhdFV9XOvDrjmdygB2kguHnVsTZknqYASb5uX/IJ1I
- rI/9pttpHtu1tPg/6601c/G/7beVhnwJFKPWs/M7Uorphe/UVU/Jd7qcI1lpzKaDGmlv
- i9EA==
+ bh=mY2HODJ1RXVzJC7jJwqV1YvBq9oQurFybCp8y4FOZM8=;
+ b=t8siV7x9cRDCcVnwecrVcPBxDogLa3o+8TXyvKVOw3bjcne2pUjR3h02BtEs0HWHKH
+ hUrTvaO0AREc46B4rQYWsuEdnJri5+Z4zz4ciAnmTPpgG0FioqXLwXLnejdFdeOnR5Ci
+ vnhMdzT7Va9Z3QEbIBXSma4uAIbmrJw+4AgfnsObQsBo7QfzvxHJWTNWEmY97afbWlCH
+ YwX1N6U+oGvWakMLvjlQQ8JRzUNjbV7guVyj3JYXZ2WZaEt6VX/HkQ/TMGjUcz2E2lCS
+ TwmCfBtjLgiSTKqv/mnx5UayGBPoNOonQizqNd19xFmVwjhqVnJ3Qk+KBSX+WwT/6S1m
+ MiNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796771069; x=1797375869;
+ d=1e100.net; s=20260707; t=1796771071; x=1797375871;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=tWI7o5JBSgXLd2ASgCXFqBXZsDuAtYmuK70ud3ijxNg=;
- b=ES0Jj4I8oTy1F8I0ctfa2oic2DaxORlGtvO6yeCmME0PJxp2B66pK7SJt2etUUobbr
- VvYPBtXScIuFGYWjXruUQMvc9CCB9x6py6DPdzMpSC548SO5aqTEfDqw8A8a1/fOMx0e
- cdCwrNMASQzd0yFYRtuFMrziMoG5nIucdfz1omYBgCd/5L30PLf/r3nr6Ajh3rI/ZHVS
- ZCRrqD7VOHcvh+YnukyLYjZHa2cJtqQwfYcKPvQ7qrAwU11LZVeCNFq1eY3v9luPTGRq
- Xtzt7VwRgDqpcUnKUy8ol9v4qPDFM4KwLImdKK0ETSj05CUqjHARSNVk3UxHOFRnAtQc
- GySA==
-X-Gm-Message-State: AB4q+uHfaExsUX1JlcsY9q74HCzfXjTQhbBIR96VtlbsKOIpL6h3xnKn
- L1yl9LzrmW883VB37l8VeCd2AwKODMMN+GUaSC5QSkBJvJQv7spr9E7pGZJ0c1ioZNHiXdm+M2Q
- RNUvDGRk=
-X-Gm-Gg: AZFdTZdikTmLIM9kEeAJMvzC7ymDF90SuR3eBt73Z+NEUx2jOwVXHWGbOL/1WFxxjCm
- RusXbbQ3m0R+Lk6J/3SvWUAat73gtP6A6vAtqXYGzahOtOjdMq3pepWVzxBycymEgxGyS1LkaCu
- uo3rnxjvWp1XU5DE1PI5UGsn2gkBhUTyyD8XqpLIQeCrhghVmwO1urJFPebQmYExdiYHPcJmxIS
- qDPPM3ljwDRCcOt8jbLD4jQeGktE3DafH2eL7DUEgHR3Vlk55O4rEB10i09rTD8jpIh2sa7eezN
- LWfElPsFGb3kVRWnv78c4FVzYRI2Hk5Xn95pGi9FtpTxfSK9AN5UE/90TzGthB0kHyG3BEQYXf5
- niE559Jy1ewtfOcnSBbAaBFo6auAvTW082jN/zqaIadDQK5Uzv6Ycr3rZ3P3ynFU80FrcRLivr+
- v17tWK/msLSqK5Y6D6Lw4HKTDN1u/fEbQMmsixn31gunaiWTfeD0kGI2iUfbmKJbnFcCh5j//Ld
- RBsGYx+gSO1cRxMvFz1Udgls53yAzYiWIUIgobX1heoQ56nZ/1jCXiUVpvwlXQjz3FDY39WMBzV
- m/eLtM+SDy65HdLFwKdpAHI2xc3smTv6FM6rG5wBFFv+IrwNP3SCfSdQ8v3W+oEvB4tF
-X-Received: by 2002:a17:903:2446:b0:2e9:7ff5:5459 with SMTP id
- d9443c01a7336-2f42c421e4amr7968435ad.15.1796771068852; 
- Tue, 08 Dec 2026 15:04:28 -0800 (PST)
+ bh=mY2HODJ1RXVzJC7jJwqV1YvBq9oQurFybCp8y4FOZM8=;
+ b=1hykq5QYscq4AASkoi6dkKtBiLwEF9s65p4AyTb+N8Bed3mV2k8oDUWayrVuIki7Nb
+ r5ynDEYoQVfAahqqSR79WKePX/+DrZsLgzmYNHl3NyfFPTvtw2x2dVPbpdgXyjaWvzAF
+ fIem5Py0vFcYlTE8wjfd80dCeU1Zmd3BR/2M5NY/pjSJKnbySaIIAe7cXzyuj7LFZvdJ
+ iYjFxHrVZygZYVaHFTAgLyk8E0Rn5roxvhJMwAtRMcPt/rZqvXOAbQZaFNfzir/eqTdV
+ u2nZF1Frta3JiuqvVCHCkhHdpOaBQhrIh4IKFw3FU0yIK2VeAE9rVM3VifJBb1LVdAGf
+ sIjg==
+X-Gm-Message-State: AB4q+uGmOuQ5ioYNuKzmYfXy62Aajav69lqOpv9sUd1ZIDHBY+I4dXsS
+ 5mtg11MD0LCgv7uqnDovzDkDhDs4YXt1USYa5VbQYllcuWPqtgpPSA29G71DTmm2frKzNfpf8sU
+ O+iqkc4U=
+X-Gm-Gg: AZFdTZeqY14RaJkv9iy5lam1CiYEMcYpj9r78vYG80Gi5XIP+QacLKwkdKQkPLRu0BX
+ 3WcPCYkzFJ7pSxku+jcrqjM4x5lLWBhfgIM94VFt5L+gQJO8ppr1jKSknuimWEGGgeGDGOmUWNP
+ EIU95jgMVnSa6VrVFy3k5faDIL51+gZF+qe2+9VNZwSR3rwdcIKy3YnR3hLMoMdD7DBaUqFRkZ4
+ LB6FE6RYgeipxLR+imEmcdQWbdamGdUyDZ0dUjc/SnKVQECIkcmkW4V3JJ18sZ+OkXyB2curv2M
+ DBBp7M0zwlsvHNSeGB2w5u2xYD7/dYEagkJPrjGlpbeBJGdaoDPcnvZ7cVGwQ4R9D6UBI+kerhJ
+ RJc/k+7G2AgJBSf3HQQvWsVk4rHi97i1uVYmyLMf9/nJQS/wiLbEXTMj/juhOyIP6OeteOKxVD7
+ Bp+6CFw5PMCiS8GRoB3UW9zRrWICd2thzoBKcmYgH+m/0I4GML6rsDQ3fGbeIlPzQ8a+DXKR89H
+ 9cIINZefDbzArILU8GEyk/Sig3AyIxS6GObha69KT4H/xNzGfG/5umfKCe2E3RtNpHRp3XFNrKA
+ 1WW3pF/DofseGdVMmvq10TNvOjVAatTAbPpS3c1vcFg01K6WnkxUBT4F03cT2MpcP716
+X-Received: by 2002:a17:903:1b25:b0:2ef:e946:cdd with SMTP id
+ d9443c01a7336-2f42c5412d7mr7646805ad.53.1796771070659; 
+ Tue, 08 Dec 2026 15:04:30 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f42c3c58eesm3204685ad.34.2026.12.08.15.04.27
+ d9443c01a7336-2f42c3c58eesm3204685ad.34.2026.12.08.15.04.29
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 15:04:28 -0800 (PST)
+ Tue, 08 Dec 2026 15:04:29 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Maxime Coquelin <maxime.coquelin@redhat.com>,
- Chenbo Xia <chenbox@nvidia.com>
-Subject: [PATCH v6 27/68] net/virtio: use kvargs numeric helpers
-Date: Tue,  8 Dec 2026 15:02:11 -0800
-Message-ID: <20261208230338.1352062-28-stephen@networkplumber.org>
+ Chas Williams <3chas3@gmail.com>, "Min Hu (Connor)" <humin29@huawei.com>
+Subject: [PATCH v6 28/68] net/bonding: use kvargs numeric helpers
+Date: Tue,  8 Dec 2026 15:02:12 -0800
+Message-ID: <20261208230338.1352062-29-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261208230338.1352062-1-stephen@networkplumber.org>
 References: <20261028141750.310963-1-stephen@networkplumber.org>
@@ -92,258 +91,209 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-get_integer_arg() checks only errno, so "queues=foo" was silently taken
-as zero, and since the store is skipped on failure but zero is returned,
-the argument was accepted while leaving the default in place. It also
-uses base 0, so a leading zero selects octal.
+The mode, socket id and time_ms parsers all assign the strtol() result
+before checking the end pointer and errno, and the mode parser truncates
+into a uint8_t so "mode=257" aliases onto mode 1.
 
-link_speed_handler() checks neither errno nor the end pointer before
-validating the result against the speed capabilities.
+parse_port_id() has the same unchecked pattern, and did not bound the
+result before using it, relying on rte_eth_dev_is_valid_port() to catch
+out of range values.
 
-The boolean arguments become bool and use rte_kvargs_handle_bool():
-server, cq, packed_vq, vectorized, mrg_rxbuf and in_order for
-virtio_user, and vectorized for virtio. They are passed by value into
-virtio_user_dev_init(), whose parameters stay int.
+The socket id parser cast to int8_t when testing for SOCKET_ID_ANY, so
+any value whose low byte is 0xff, such as 255 or -257, was accepted as
+SOCKET_ID_ANY.
 
-vectorized_check_handler() treated anything other than "1" as false, so
-"vectorized=y" silently disabled it and a typo did the same. It is now
-a boolean like the rest: the usual spellings work, a bare key enables
-the option, and anything else is rejected instead of being read as
-false.
+Drop the stray errno reset in the agg mode parser, which only does
+string comparisons.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/virtio/virtio_ethdev.c      | 36 ++++++---------
- drivers/net/virtio/virtio_user_ethdev.c | 59 +++++++++----------------
- 2 files changed, 34 insertions(+), 61 deletions(-)
+ drivers/net/bonding/eth_bond_private.h  |  8 ---
+ drivers/net/bonding/rte_eth_bond_args.c | 71 ++++---------------------
+ drivers/net/bonding/rte_eth_bond_pmd.c  |  8 +--
+ 3 files changed, 14 insertions(+), 73 deletions(-)
 
-diff --git a/drivers/net/virtio/virtio_ethdev.c b/drivers/net/virtio/virtio_ethdev.c
-index f2302089ee..d58495560a 100644
---- a/drivers/net/virtio/virtio_ethdev.c
-+++ b/drivers/net/virtio/virtio_ethdev.c
-@@ -47,7 +47,7 @@ static int virtio_dev_allmulticast_disable(struct rte_eth_dev *dev);
- static uint32_t virtio_dev_speed_capa_get(uint32_t speed);
- static int virtio_dev_devargs_parse(struct rte_devargs *devargs,
- 	uint32_t *speed,
--	int *vectorized);
-+	bool *vectorized);
- static int virtio_dev_info_get(struct rte_eth_dev *dev,
- 				struct rte_eth_dev_info *dev_info);
- static int virtio_dev_link_update(struct rte_eth_dev *dev,
-@@ -2029,7 +2029,7 @@ eth_virtio_dev_init(struct rte_eth_dev *eth_dev)
- {
- 	struct virtio_hw *hw = eth_dev->data->dev_private;
- 	uint32_t speed = RTE_ETH_SPEED_NUM_UNKNOWN;
--	int vectorized = 0;
-+	bool vectorized = false;
- 	int ret;
+diff --git a/drivers/net/bonding/eth_bond_private.h b/drivers/net/bonding/eth_bond_private.h
+index 378bbba4e6..9a2fb7167e 100644
+--- a/drivers/net/bonding/eth_bond_private.h
++++ b/drivers/net/bonding/eth_bond_private.h
+@@ -298,10 +298,6 @@ int
+ bond_ethdev_parse_member_agg_mode_kvarg(const char *key __rte_unused,
+ 		const char *value, void *extra_args);
  
- 	if (sizeof(struct virtio_net_hdr_hash_report) > RTE_PKTMBUF_HEADROOM) {
-@@ -2130,20 +2130,6 @@ virtio_dev_speed_capa_get(uint32_t speed)
+-int
+-bond_ethdev_parse_socket_id_kvarg(const char *key,
+-		const char *value, void *extra_args);
+-
+ int
+ bond_ethdev_parse_primary_member_port_id_kvarg(const char *key,
+ 		const char *value, void *extra_args);
+@@ -314,10 +310,6 @@ int
+ bond_ethdev_parse_bond_mac_addr_kvarg(const char *key,
+ 		const char *value, void *extra_args);
+ 
+-int
+-bond_ethdev_parse_time_ms_kvarg(const char *key,
+-		const char *value, void *extra_args);
+-
+ void
+ bond_tlb_disable(struct bond_dev_private *internals);
+ 
+diff --git a/drivers/net/bonding/rte_eth_bond_args.c b/drivers/net/bonding/rte_eth_bond_args.c
+index 823ed80f07..25602b3b47 100644
+--- a/drivers/net/bonding/rte_eth_bond_args.c
++++ b/drivers/net/bonding/rte_eth_bond_args.c
+@@ -91,13 +91,13 @@ parse_port_id(const char *port_str)
+ 		/* try parsing as device name, virtual devices */
+ 		port_id = find_port_id_by_dev_name(port_str);
+ 		if (port_id < 0) {
+-			char *end;
+-			errno = 0;
++			uint64_t val;
+ 
+ 			/* try parsing as port id */
+-			port_id = strtol(port_str, &end, 10);
+-			if (*end != 0 || errno != 0)
++			if (rte_kvargs_to_uint(port_str, 0, RTE_MAX_ETHPORTS - 1, &val) < 0)
+ 				return -1;
++
++			port_id = val;
+ 		}
+ 	}
+ 
+@@ -136,19 +136,17 @@ int
+ bond_ethdev_parse_member_mode_kvarg(const char *key __rte_unused,
+ 		const char *value, void *extra_args)
+ {
+-	uint8_t *mode;
+-	char *endptr;
++	uint8_t *mode = extra_args;
++	uint64_t val;
+ 
+-	if (value == NULL || extra_args == NULL)
++	if (extra_args == NULL)
+ 		return -1;
+ 
+-	mode = extra_args;
+-
+-	errno = 0;
+-	*mode = strtol(value, &endptr, 10);
+-	if (*endptr != 0 || errno != 0)
++	if (rte_kvargs_to_uint(value, 0, UINT8_MAX, &val) < 0)
+ 		return -1;
+ 
++	*mode = val;
++
+ 	/* validate mode value */
+ 	switch (*mode) {
+ 	case BONDING_MODE_ROUND_ROBIN:
+@@ -176,7 +174,6 @@ bond_ethdev_parse_member_agg_mode_kvarg(const char *key __rte_unused,
+ 
+ 	agg_mode = extra_args;
+ 
+-	errno = 0;
+ 	if (strncmp(value, "stable", 6) == 0)
+ 		*agg_mode = AGG_STABLE;
+ 
+@@ -197,35 +194,6 @@ bond_ethdev_parse_member_agg_mode_kvarg(const char *key __rte_unused,
  	}
  }
  
--static int vectorized_check_handler(__rte_unused const char *key,
--		const char *value, void *ret_val)
+-int
+-bond_ethdev_parse_socket_id_kvarg(const char *key __rte_unused,
+-		const char *value, void *extra_args)
 -{
--	if (value == NULL || ret_val == NULL)
--		return -EINVAL;
+-	long socket_id;
+-	char *endptr;
 -
--	if (strcmp(value, "1") == 0)
--		*(int *)ret_val = 1;
--	else
--		*(int *)ret_val = 0;
+-	if (value == NULL || extra_args == NULL)
+-		return -1;
+-
+-	errno = 0;
+-	socket_id = strtol(value, &endptr, 10);
+-	if (*endptr != 0 || errno != 0)
+-		return -1;
+-
+-	/* SOCKET_ID_ANY also consider a valid socket id */
+-	if ((int8_t)socket_id == SOCKET_ID_ANY) {
+-		*(int *)extra_args = SOCKET_ID_ANY;
+-		return 0;
+-	}
+-
+-	/* validate socket id value */
+-	if (socket_id >= 0 && socket_id < RTE_MAX_NUMA_NODES) {
+-		*(int *)extra_args = (int)socket_id;
+-		return 0;
+-	}
+-	return -1;
+-}
+-
+ int
+ bond_ethdev_parse_primary_member_port_id_kvarg(const char *key __rte_unused,
+ 		const char *value, void *extra_args)
+@@ -278,22 +246,3 @@ bond_ethdev_parse_bond_mac_addr_kvarg(const char *key __rte_unused,
+ 	return rte_ether_unformat_addr(value, extra_args);
+ }
+ 
+-int
+-bond_ethdev_parse_time_ms_kvarg(const char *key __rte_unused,
+-		const char *value, void *extra_args)
+-{
+-	uint32_t time_ms;
+-	char *endptr;
+-
+-	if (value == NULL || extra_args == NULL)
+-		return -1;
+-
+-	errno = 0;
+-	time_ms = (uint32_t)strtol(value, &endptr, 10);
+-	if (*endptr != 0 || errno != 0)
+-		return -1;
+-
+-	*(uint32_t *)extra_args = time_ms;
 -
 -	return 0;
 -}
--
- #define VIRTIO_ARG_SPEED      "speed"
- #define VIRTIO_ARG_VECTORIZED "vectorized"
+diff --git a/drivers/net/bonding/rte_eth_bond_pmd.c b/drivers/net/bonding/rte_eth_bond_pmd.c
+index 8a3410e215..c59b4e7d27 100644
+--- a/drivers/net/bonding/rte_eth_bond_pmd.c
++++ b/drivers/net/bonding/rte_eth_bond_pmd.c
+@@ -3874,7 +3874,7 @@ bond_probe(struct rte_vdev_device *dev)
+ 	arg_count = rte_kvargs_count(kvlist, PMD_BOND_SOCKET_ID_KVARG);
+ 	if (arg_count == 1) {
+ 		if (rte_kvargs_process(kvlist, PMD_BOND_SOCKET_ID_KVARG,
+-				&bond_ethdev_parse_socket_id_kvarg, &socket_id)
++				rte_kvargs_handle_socket_id, &socket_id)
+ 				!= 0) {
+ 			RTE_BOND_LOG(ERR, "Invalid socket Id specified for "
+ 					"bonding device %s", name);
+@@ -4212,7 +4212,7 @@ bond_ethdev_configure(struct rte_eth_dev *dev)
  
-@@ -2151,21 +2137,25 @@ static int
- link_speed_handler(const char *key __rte_unused,
- 		const char *value, void *ret_val)
- {
--	uint32_t val;
--	if (!value || !ret_val)
-+	uint64_t val;
-+
-+	if (ret_val == NULL)
-+		return -EINVAL;
-+
-+	if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &val) < 0)
- 		return -EINVAL;
--	val = strtoul(value, NULL, 0);
-+
- 	/* validate input */
- 	if (virtio_dev_speed_capa_get(val) == 0)
- 		return -EINVAL;
--	*(uint32_t *)ret_val = val;
+ 		if (rte_kvargs_process(kvlist,
+ 				       PMD_BOND_LSC_POLL_PERIOD_KVARG,
+-				       &bond_ethdev_parse_time_ms_kvarg,
++				       rte_kvargs_handle_u32,
+ 				       &lsc_poll_interval_ms) < 0) {
+ 			RTE_BOND_LOG(INFO,
+ 				     "Invalid lsc polling interval value specified for bonding"
+@@ -4241,7 +4241,7 @@ bond_ethdev_configure(struct rte_eth_dev *dev)
  
-+	*(uint32_t *)ret_val = val;
- 	return 0;
- }
+ 		if (rte_kvargs_process(kvlist,
+ 				       PMD_BOND_LINK_UP_PROP_DELAY_KVARG,
+-				       &bond_ethdev_parse_time_ms_kvarg,
++				       rte_kvargs_handle_u32,
+ 				       &link_up_delay_ms) < 0) {
+ 			RTE_BOND_LOG(INFO,
+ 				     "Invalid link up propagation delay value specified for"
+@@ -4271,7 +4271,7 @@ bond_ethdev_configure(struct rte_eth_dev *dev)
  
- 
- static int
--virtio_dev_devargs_parse(struct rte_devargs *devargs, uint32_t *speed, int *vectorized)
-+virtio_dev_devargs_parse(struct rte_devargs *devargs, uint32_t *speed, bool *vectorized)
- {
- 	struct rte_kvargs *kvlist;
- 	int ret = 0;
-@@ -2192,9 +2182,9 @@ virtio_dev_devargs_parse(struct rte_devargs *devargs, uint32_t *speed, int *vect
- 
- 	if (vectorized &&
- 		rte_kvargs_count(kvlist, VIRTIO_ARG_VECTORIZED) == 1) {
--		ret = rte_kvargs_process(kvlist,
-+		ret = rte_kvargs_process_opt(kvlist,
- 				VIRTIO_ARG_VECTORIZED,
--				vectorized_check_handler, vectorized);
-+				rte_kvargs_handle_bool, vectorized);
- 		if (ret < 0) {
- 			PMD_INIT_LOG(ERR, "Failed to parse %s",
- 					VIRTIO_ARG_VECTORIZED);
-diff --git a/drivers/net/virtio/virtio_user_ethdev.c b/drivers/net/virtio/virtio_user_ethdev.c
-index 59db585e86..f4d1512792 100644
---- a/drivers/net/virtio/virtio_user_ethdev.c
-+++ b/drivers/net/virtio/virtio_user_ethdev.c
-@@ -446,23 +446,6 @@ get_string_arg(const char *key __rte_unused,
- 	return 0;
- }
- 
--static int
--get_integer_arg(const char *key __rte_unused,
--		const char *value, void *extra_args)
--{
--	uint64_t integer = 0;
--	if (!value || !extra_args)
--		return -EINVAL;
--	errno = 0;
--	integer = strtoull(value, NULL, 0);
--	/* extra_args keeps default value, it should be replaced
--	 * only in case of successful parsing of the 'value' arg
--	 */
--	if (errno == 0)
--		*(uint64_t *)extra_args = integer;
--	return -errno;
--}
--
- static uint32_t
- vdpa_dynamic_major_num(void)
- {
-@@ -727,13 +710,13 @@ virtio_user_pmd_probe(struct rte_vdev_device *vdev)
- 	struct virtio_user_dev *dev;
- 	enum virtio_user_backend_type backend_type = VIRTIO_USER_BACKEND_UNKNOWN;
- 	uint64_t queues = VIRTIO_USER_DEF_Q_NUM;
--	uint64_t cq = VIRTIO_USER_DEF_CQ_EN;
-+	bool cq = VIRTIO_USER_DEF_CQ_EN;
- 	uint64_t queue_size = VIRTIO_USER_DEF_Q_SZ;
--	uint64_t server_mode = VIRTIO_USER_DEF_SERVER_MODE;
--	uint64_t mrg_rxbuf = 1;
--	uint64_t in_order = 1;
--	uint64_t packed_vq = 0;
--	uint64_t vectorized = 0;
-+	bool server_mode = VIRTIO_USER_DEF_SERVER_MODE;
-+	bool mrg_rxbuf = true;
-+	bool in_order = true;
-+	bool packed_vq = false;
-+	bool vectorized = false;
- 	char *path = NULL;
- 	char *ifname = NULL;
- 	char *mac_addr = NULL;
-@@ -832,7 +815,7 @@ virtio_user_pmd_probe(struct rte_vdev_device *vdev)
- 
- 	if (rte_kvargs_count(kvlist, VIRTIO_USER_ARG_QUEUE_SIZE) == 1) {
- 		if (rte_kvargs_process(kvlist, VIRTIO_USER_ARG_QUEUE_SIZE,
--				       &get_integer_arg, &queue_size) < 0) {
-+				       rte_kvargs_handle_u64, &queue_size) < 0) {
- 			PMD_INIT_LOG(ERR, "error to parse %s",
- 				     VIRTIO_USER_ARG_QUEUE_SIZE);
- 			goto end;
-@@ -841,7 +824,7 @@ virtio_user_pmd_probe(struct rte_vdev_device *vdev)
- 
- 	if (rte_kvargs_count(kvlist, VIRTIO_USER_ARG_QUEUES_NUM) == 1) {
- 		if (rte_kvargs_process(kvlist, VIRTIO_USER_ARG_QUEUES_NUM,
--				       &get_integer_arg, &queues) < 0) {
-+				       rte_kvargs_handle_u64, &queues) < 0) {
- 			PMD_INIT_LOG(ERR, "error to parse %s",
- 				     VIRTIO_USER_ARG_QUEUES_NUM);
- 			goto end;
-@@ -849,8 +832,8 @@ virtio_user_pmd_probe(struct rte_vdev_device *vdev)
- 	}
- 
- 	if (rte_kvargs_count(kvlist, VIRTIO_USER_ARG_SERVER_MODE) == 1) {
--		if (rte_kvargs_process(kvlist, VIRTIO_USER_ARG_SERVER_MODE,
--				       &get_integer_arg, &server_mode) < 0) {
-+		if (rte_kvargs_process_opt(kvlist, VIRTIO_USER_ARG_SERVER_MODE,
-+				       rte_kvargs_handle_bool, &server_mode) < 0) {
- 			PMD_INIT_LOG(ERR, "error to parse %s",
- 				     VIRTIO_USER_ARG_SERVER_MODE);
- 			goto end;
-@@ -858,8 +841,8 @@ virtio_user_pmd_probe(struct rte_vdev_device *vdev)
- 	}
- 
- 	if (rte_kvargs_count(kvlist, VIRTIO_USER_ARG_CQ_NUM) == 1) {
--		if (rte_kvargs_process(kvlist, VIRTIO_USER_ARG_CQ_NUM,
--				       &get_integer_arg, &cq) < 0) {
-+		if (rte_kvargs_process_opt(kvlist, VIRTIO_USER_ARG_CQ_NUM,
-+				       rte_kvargs_handle_bool, &cq) < 0) {
- 			PMD_INIT_LOG(ERR, "error to parse %s",
- 				     VIRTIO_USER_ARG_CQ_NUM);
- 			goto end;
-@@ -867,8 +850,8 @@ virtio_user_pmd_probe(struct rte_vdev_device *vdev)
- 	}
- 
- 	if (rte_kvargs_count(kvlist, VIRTIO_USER_ARG_PACKED_VQ) == 1) {
--		if (rte_kvargs_process(kvlist, VIRTIO_USER_ARG_PACKED_VQ,
--				       &get_integer_arg, &packed_vq) < 0) {
-+		if (rte_kvargs_process_opt(kvlist, VIRTIO_USER_ARG_PACKED_VQ,
-+				       rte_kvargs_handle_bool, &packed_vq) < 0) {
- 			PMD_INIT_LOG(ERR, "error to parse %s",
- 				     VIRTIO_USER_ARG_PACKED_VQ);
- 			goto end;
-@@ -876,8 +859,8 @@ virtio_user_pmd_probe(struct rte_vdev_device *vdev)
- 	}
- 
- 	if (rte_kvargs_count(kvlist, VIRTIO_USER_ARG_VECTORIZED) == 1) {
--		if (rte_kvargs_process(kvlist, VIRTIO_USER_ARG_VECTORIZED,
--				       &get_integer_arg, &vectorized) < 0) {
-+		if (rte_kvargs_process_opt(kvlist, VIRTIO_USER_ARG_VECTORIZED,
-+				       rte_kvargs_handle_bool, &vectorized) < 0) {
- 			PMD_INIT_LOG(ERR, "error to parse %s",
- 				     VIRTIO_USER_ARG_VECTORIZED);
- 			goto end;
-@@ -885,8 +868,8 @@ virtio_user_pmd_probe(struct rte_vdev_device *vdev)
- 	}
- 
- 	if (rte_kvargs_count(kvlist, VIRTIO_USER_ARG_MRG_RXBUF) == 1) {
--		if (rte_kvargs_process(kvlist, VIRTIO_USER_ARG_MRG_RXBUF,
--				       &get_integer_arg, &mrg_rxbuf) < 0) {
-+		if (rte_kvargs_process_opt(kvlist, VIRTIO_USER_ARG_MRG_RXBUF,
-+				       rte_kvargs_handle_bool, &mrg_rxbuf) < 0) {
- 			PMD_INIT_LOG(ERR, "error to parse %s",
- 				     VIRTIO_USER_ARG_MRG_RXBUF);
- 			goto end;
-@@ -894,8 +877,8 @@ virtio_user_pmd_probe(struct rte_vdev_device *vdev)
- 	}
- 
- 	if (rte_kvargs_count(kvlist, VIRTIO_USER_ARG_IN_ORDER) == 1) {
--		if (rte_kvargs_process(kvlist, VIRTIO_USER_ARG_IN_ORDER,
--				       &get_integer_arg, &in_order) < 0) {
-+		if (rte_kvargs_process_opt(kvlist, VIRTIO_USER_ARG_IN_ORDER,
-+				       rte_kvargs_handle_bool, &in_order) < 0) {
- 			PMD_INIT_LOG(ERR, "error to parse %s",
- 				     VIRTIO_USER_ARG_IN_ORDER);
- 			goto end;
-@@ -1078,7 +1061,7 @@ RTE_PMD_REGISTER_VDEV(net_virtio_user, virtio_user_driver);
- RTE_PMD_REGISTER_PARAM_STRING(net_virtio_user,
- 	"path=<path> "
- 	"mac=<mac addr> "
--	"cq=<int> "
-+	"cq=<0|1> "
- 	"queue_size=<int> "
- 	"queues=<int> "
- 	"iface=<string> "
+ 		if (rte_kvargs_process(kvlist,
+ 				       PMD_BOND_LINK_DOWN_PROP_DELAY_KVARG,
+-				       &bond_ethdev_parse_time_ms_kvarg,
++				       rte_kvargs_handle_u32,
+ 				       &link_down_delay_ms) < 0) {
+ 			RTE_BOND_LOG(INFO,
+ 				     "Invalid link down propagation delay value specified for"
 -- 
 2.53.0
 
