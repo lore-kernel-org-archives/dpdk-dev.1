@@ -2,43 +2,161 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C140606A32D
-	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 09:09:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78CCC606A33C
+	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 09:13:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=Vahk7bPi
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lk+np0TS
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id CDAFC40EE5;
-	Tue,  8 Dec 2026 10:09:31 +0100 (CET)
-Received: from forward504e.mail.yandex.net (forward504e.mail.yandex.net
- [93.77.172.89]) by mails.dpdk.org (Postfix) with ESMTPS id 4711F40EE4
- for <dev@dpdk.org>; Tue,  8 Dec 2026 10:09:30 +0100 (CET)
-Received: from mail-nwsmtp-smtp-production-main-79
- (mail-nwsmtp-smtp-production-main-79.yp-c.yandex.net)
- by forward504e.mail.yandex.net (postfix) with ESMTPS id BD986C0185;
- Tue, 08 Dec 2026 12:09:27 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-79 with ESMTPSA id
- P9NEWb8a8Os0-OqsuByDE; Tue, 08 Dec 2026 12:09:27 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
- t=1796720967; bh=hUrenfy6p7ZbDfoUSbwHQsVEeo+cYtYHzHZtZfADCuY=;
- h=Message-ID:Date:In-Reply-To:Cc:Subject:References:To:From;
- b=Vahk7bPi1vrIKXKdNQHDMJyFbhji86dNSfKGeJpbOTiDyVUz0NGZpoGDOqGymDs0Q
- cPXznYytjdm04iB7mnuzd7kdFwfzwqDYTpjmD0iMT4qEe+HEie2eUMYqB/g9SLaOnc
- LMYAwg/T3d/94rEHfKlxi01jqMVa+4KN1UOXkros=
-Authentication-Results: mail-nwsmtp-smtp-production-main-79;
- dkim=pass header.i=@yandex.ru
-From: Roman Khromenok <roma55592@yandex.ru>
-To: dev@dpdk.org
-Cc: stephen@networkplumber.org
-Subject: [PATCH v2] transceiver: decode CMIS module EEPROM
-Date: Tue,  8 Dec 2026 11:09:24 +0200
-Message-ID: <20261208090925.3850504-1-roma55592@yandex.ru>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261201114906.3153711-1-roma55592@yandex.ru>
-References: <20261201114906.3153711-1-roma55592@yandex.ru>
+	by mails.dpdk.org (Postfix) with ESMTP id 3AE2940EE5;
+	Tue,  8 Dec 2026 10:13:07 +0100 (CET)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+ by mails.dpdk.org (Postfix) with ESMTPS id 7AA1B40EE4
+ for <dev@dpdk.org>; Tue,  8 Dec 2026 10:13:04 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796721185; x=1828257185;
+ h=date:from:to:cc:subject:message-id:references:
+ content-transfer-encoding:in-reply-to:mime-version;
+ bh=E/T8usoxpZFsAFk/eaabCbUAZ91jQvnE7bC2tWRtD8o=;
+ b=lk+np0TSOcBrRl5oeYLL50iJn29Hq3Y2Pi9dJ1R+snz5msTnQNWL6NwT
+ rF+vo260SAWNHINGY36YeYRuby54afa1M/v6+HG6j/E0Z8h8U4Hbdg9H5
+ XsKHP6eXaid8wzSiDgQt6GSgGqcARuzsuAbbpkPTMgXv5hZYdTvo7D+fZ
+ Cx521fctZ2skmiBlcl6VLgGdw5nY5aKRoRgLdTLJJovQo3Q5Yvc3bPNlB
+ GDoRfJylwUK8NMk4u4z4du0Nqvq5DVt403l2Ck3C5081hsVhXDYcbmulO
+ oKfhyzh+74TtWGt+twPD7mE6XHIs3yucxvsv7gauQcAMGnZNQPdXM7tfP w==;
+X-CSE-ConnectionGUID: ESdhBiKsS9SlcuxpP1Jpmg==
+X-CSE-MsgGUID: T8qWlumBTCu0U/nEjTZYBw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5555476"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5555476"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+ by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 08 Dec 2026 01:13:03 -0800
+X-CSE-ConnectionGUID: Vg01KYfJTIuVQpBBzU1yBw==
+X-CSE-MsgGUID: tdCPNjXHQVGGROMF5SY/iA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="14713999"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+ by orviesa008.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 08 Dec 2026 01:13:03 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 8 Dec 2026 01:13:02 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Tue, 8 Dec 2026 01:13:02 -0800
+Received: from MW6PR02CU001.outbound.protection.outlook.com (52.101.48.58) by
+ edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 8 Dec 2026 01:13:00 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=epZ/xPYosMknWWSi5WcYabcwEoQXRCb5N0QopqeVNpInSc+SXMRwrURXQLxnAtJHtwx97wxO+ko8hPaWxncWZo5RPSIDUrxT42x9C4pNahZxfpsjYLGCztAtX63WtqxqojfqHTIuTtlcere/nMAddR+srAnPM64L/cqCPIlRqf8Rn6IzZWZn8SWtrU6SXJZ/lN7Vtr9Pjd0f6pR+H3dy/oc75RvSRuh0pci+QDmYQ125VGm57D7AAeOu5cIm2aTQ5mSrWzJu1fCuryNgxgNQCTNJyEwH4NU43ztBmjylEeYAA1Gx/4usYiy+GPO6QW2Dg7HXU356LEAVWF5TODqm6A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=E/T8usoxpZFsAFk/eaabCbUAZ91jQvnE7bC2tWRtD8o=;
+ b=VYCKTSRcKDjrYDfzi8mcpBWS2+pAJn6eSGvITNTD5j+WgndAsBSSzoYYJ1/pePJdHma19PxMdpdSMYN4vjhQKc+SFSpXoZEELPreglvkUteZwitC2TPjk+MxYGvIisQ1iC0xamQzvxN7Z0gG3zrpQgJwe+eIRlSbtPpsMjwYDgV8app/SVhCx8L9Po+R+XjK7P5r0SIBdSfcZaA6r862Afkw8psaqi0cQI7Km3qhb/Pm34HdO3IT23YP9o2aafhlq+LyW9aZGSAE76hZh3e92GKm/jT62lnNpHlQDQ2bhNqRbdahfry7k3Nd4ZCopzJXANGSpjS7+qJzWgcKk/BilA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from SN7PR11MB8066.namprd11.prod.outlook.com (2603:10b6:806:2df::18)
+ by SA3PR11MB9510.namprd11.prod.outlook.com (2603:10b6:806:47e::15)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
+ 2026 09:12:59 +0000
+Received: from SN7PR11MB8066.namprd11.prod.outlook.com
+ ([fe80::983e:d43f:94ff:21f9]) by SN7PR11MB8066.namprd11.prod.outlook.com
+ ([fe80::983e:d43f:94ff:21f9%5]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 09:12:59 +0000
+Date: Tue, 8 Dec 2026 09:12:55 +0000
+From: Bruce Richardson <bruce.richardson@intel.com>
+To: Konstantin Ananyev <konstantin.v.ananyev@yandex.ru>
+CC: <dev@dpdk.org>
+Subject: Re: [PATCH v3 39/39] eal: provide hooks for init with externally
+ supplied config
+Message-ID: <axfKF_xIwEB7fcJP@bricha3-mobl1.ger.corp.intel.com>
+References: <20260721094555.2188496-1-bruce.richardson@intel.com>
+ <20261126181414.124094-1-bruce.richardson@intel.com>
+ <20261126181414.124094-40-bruce.richardson@intel.com>
+ <c86210c2-139c-4116-873a-55b879f2ab4d@yandex.ru>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <c86210c2-139c-4116-873a-55b879f2ab4d@yandex.ru>
+X-ClientProxiedBy: DU6P191CA0017.EURP191.PROD.OUTLOOK.COM
+ (2603:10a6:10:540::28) To SN7PR11MB8066.namprd11.prod.outlook.com
+ (2603:10b6:806:2df::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN7PR11MB8066:EE_|SA3PR11MB9510:EE_
+X-MS-Office365-Filtering-Correlation-Id: ed4b7d4a-7b2a-4196-efa6-08df550b7467
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|1800799024|376014|23010399003|366016|18002099003|22082099003|10067099003|261102123227099003|261102130727099003|56012099006|261022113327099003|261026130827099003|261026140227099003|261026121527099003|261022075727099003|261028144727099003|261022115727099003|261022105027099003|261021123027099003|261021130227099003|261021121427099003|261021135927099003|261009223027099003|11063799006|5023799004|4143699003|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: Msqn5p+qcE9qCIV3CPby8gp4Bipca+CpYFPEzTi3atXDJXAXpAvLuNm8cvuOqxbjRIMabUi1jOFll65Zqg47gK0ealjfX8lGqrmGGV/ZtqieInkwfZtb5WNJW9EByI+5PdtYOVKwNIAtpwwBaeKSUn27hOgqdTnJnJueuw73xbGiu8j/axV9Z0J6oqIOAT69J5evW8uTdehZyfIICqxaHwttjQiwErEwRgGYJv3WziW1HjW2JPgprmyhO4U8sw3jJb1zp1eX8ziS2sV5/Gq+N2l+uwQ85iDAKS4gPHL+D1WMkbC3/+2ohSl0aNQkPHcUY7tYca1hsjH0FhOAikCTE1+e0WpM9GALch9Vf4/kG2N0EEYZBj5TCzQILB2EOpZTSx2MdliFQms5KDelopJdbL52fE1LIg54Y6kb6F5VV+Mege9jMevgobAxvyQsdSMrRVupRQFqTf7z+Ld05RaHpRgTFkhlldjo3XUn46GS5X7tSeYd/kaIv8AFFqH+0dHNANRElUaWU5O2BC/IANy3ARNR0q/Qbw04plzoIFBn7Tw74XLhSn0gD9citaxehhBKDjyp9W99TKdWob/MgF5kHrsuniBehWMxNBfhlBpmxrC7YYawqC6yleZOYMEagGruNNuupxRbuoOQyYNjI/OcxJllLR+MuvxOqQ6WOLXaT5I=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:SN7PR11MB8066.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(18002099003)(22082099003)(10067099003)(261102123227099003)(261102130727099003)(56012099006)(261022113327099003)(261026130827099003)(261026140227099003)(261026121527099003)(261022075727099003)(261028144727099003)(261022115727099003)(261022105027099003)(261021123027099003)(261021130227099003)(261021121427099003)(261021135927099003)(261009223027099003)(11063799006)(5023799004)(4143699003)(6133799003)(3023799007);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?OFNJZEJpZFFkSk1ycFFyT1U4TVJ4OG41WVdPa05CbzlRS096MFk0UHhkVUZk?=
+ =?utf-8?B?ZTdOaTA4WndYa3h6WVMxd0JDZUR6RC9tc2llalVURGYyOVcrYkplVmVlMWJU?=
+ =?utf-8?B?UmNOU0doS1JDMnlWL0Nld0NwRG94K3I5MlpSbVJ4bmk5R2FMY0hldUVTY1NQ?=
+ =?utf-8?B?b1Vlb2VRdHB4c3hQL1VkZEwrNWVZa1pVMWlKNTJGN1hLeklwbzgxajh0Sm83?=
+ =?utf-8?B?VzJCMU9pNjJodFR1dy91bGZYU2RPRG40OWxKb2tkbkQ4RkV6bnpxT0VFNkVI?=
+ =?utf-8?B?c05EU3BteTFZT2t5ZkVMRjR1OGcwV0J3ekNzaEgyVzNHRy92RmpNWWhBdnQ0?=
+ =?utf-8?B?ckYzbllTTjhxL2dMY2RWSStIbjhtaWp5azNCc0JCRGRlM0d5eUJJbXYrbTRk?=
+ =?utf-8?B?bGV3OWpTWG5NbFpPaFNINTl2K2svYk14aHd2aDFHMWtDT2V4RzNGNHJpcExQ?=
+ =?utf-8?B?dDhmY1o4Y29zaHFuc1RVRW00ZGN1NkJHWTBMS2Z4MzFIdllnOXJvRXEzTjNC?=
+ =?utf-8?B?aDBRZnpXb280aDNQaCtMbEhoaklWMVA1RCtMQ3dZOUNHekJCaC9vMnhkbE9u?=
+ =?utf-8?B?VlhaVEpPb3RncUxFMkRVc0Z1Zk9zTzFIS1o3Y2xkb0tNQk1uQjJvcXFVdUhG?=
+ =?utf-8?B?Vzk5ZUw4WmMrZDhLSm1aQURSRDZJMTdONEdWWXd0dkovcHFWV1dZSGFWMGFm?=
+ =?utf-8?B?U2xWQzdHeUNuV0NsNUVidzJuQUtOM1FHRFphUUgxOW5QQjhGVE1HalFielZm?=
+ =?utf-8?B?TFNxSzB0cFpCNXVJaUQrTHUvVXd1ZkZkR20xLzd1Y2hwMExNOWNxNVBNV1Mx?=
+ =?utf-8?B?SkdNZWs3c0o2RTA0d1JSRDF3bktmL1NkazU0a2R1YWJROG9VQVlqYy9JYmlK?=
+ =?utf-8?B?RytKdmhOVzlJR1ovTGwwMllQd3VmeDZ1K2xHRVBDdi9GdGVjbm1BeURLUVps?=
+ =?utf-8?B?M0JqV2FWQWc5T0NBVzgvYU04bUcvK01aY1ZTY0QvNGVuVkZlZ21pU0VPVmFx?=
+ =?utf-8?B?cmR5QVRMRC80MlpJVG1VQkV1b0VFaURQditSUXM4KzJyTzBHRnRPTE13UGtE?=
+ =?utf-8?B?azhIb1BjanNPZEhOYzRGQ1BuY0dHWmFQdDFoRjQ5VERpa3F6WTF0c0ZUYkV4?=
+ =?utf-8?B?RkhSTU4vNHFTK00vQUlzWGJqV3gwNHhTVTRXK1llb2Z1aVpvR213N2RDMmVj?=
+ =?utf-8?B?aE5oblAySlBOeTZ1bEdvOFZzV0lTTEx0b2pMMFgrOGxyNjRUUFV6RmhreUt2?=
+ =?utf-8?B?ZmV2WW5FZm1tMXJ6bG5IRmVQWlA3c0FkcDNzcVE3VlhnMGVTRkZVdGVvM1hN?=
+ =?utf-8?B?UVhHOUJxVTU4Uk04MFlsUnJCek4wd2NMaGt6MlA3OGVya3AzZTRGYjh1eC8y?=
+ =?utf-8?B?TDl0cUZwMnA5NVFEVDlqLy93alZMWDhwYjd0ZFdxZ2hpemJPYlF2M1hxSGpz?=
+ =?utf-8?B?WWJoWkxCdFJKTE01dklmekFjTnNPSCtuTytFdHRPdnBBTVBNOXh5U094S1Fo?=
+ =?utf-8?B?U1JSNW4wSmY0ZkdjM0lzUkY0MU10bkR1aG5tNnMxZW1peUpRR3Q5OU9LbXEr?=
+ =?utf-8?B?clF0bWpwRVJjaWpReWgxeERWeG5jRHBJNWFZRXQvWU1oUnRuTWZDREc5aG92?=
+ =?utf-8?B?eC9VaFB3cTUvWG5DbFBzMEp1dExyQ2tDaGJXZFpjUGdkcmQ4NkNET05EcUYx?=
+ =?utf-8?B?UWNBenFUR1lmRVMwQ05RY2NTM3VPQlVxUnFnQmsyRVcvQnlIVDVPS0dZUXU5?=
+ =?utf-8?B?dXliSTdib3p4elExa0ZrOHpIbEtoKzZiWE1lV1ZhcHgxMXNyUjdjR1A2MVB1?=
+ =?utf-8?B?aDFZRG1tNUJJZUVsMkYxa2pSdGVwa1Z1aFp4RFZJWCtMR2pjWVpYS0t3bG5n?=
+ =?utf-8?B?QWhCblgxSkRwZzhVQmY1V1E4dE0wYjg4L2didmtwL3BLcmhRM3VVMUs5ME9P?=
+ =?utf-8?B?b0YxOHllWHBxMWlqb1N5V3k2akE4cXIrdzR5cU51STRROVJ2ZmUrcThDUjR4?=
+ =?utf-8?B?VXM2UFo4OStxL1lNczE4NFczbElOcUxpVS9PR3AwMGJKZkloTzlWejZUZS8v?=
+ =?utf-8?B?WUVqS1JyQSs1MmZoODFRM09oMXY0Z3hiUTFrY2Jkdi80dUFBODRnb0hybWVW?=
+ =?utf-8?B?OWdxVVc5R2t3b2prZ1pTUkFVWlFVdFhYc241aHE2amM0V05aKzJxU1JvbnF6?=
+ =?utf-8?B?cS9FbDJmZGwzTFZpY1BmUDIrRk4ycitwUkN3aVhYVmpiVlI2NUwrdzdlMWc1?=
+ =?utf-8?B?am95WnVaNnJxTFIxK3huNFhVVmU4VHZndVVDZ3lRaXN1RXlRcy9KZkR0aUpX?=
+ =?utf-8?B?bmw0azFmbzd2N3BuV052Z0E0WCtvazVNS1BFTFRjUlVBclpUWWhBSDk3WUs0?=
+ =?utf-8?Q?t7E/H5ss/par4Ds4=3D?=
+X-Exchange-RoutingPolicyChecked: iPHkN8diJO9Ubxf9ZiOL5/pzufTn7FGpnhV1FwxwQqpH9Qx6P/Nh5JO3vTEsu8OyAlAwZLZXIGLg2DmlZ13ae1JOPWVL7GnrMj2BzvcvFnxcmWjYdhOF9uwsjSRz9apTEZpSL28zzks1yq0HYjmS5BsDV2EGNRQDzAljmKPylDR0Hjq0A16uzD9q/uAY8JhlMllilysxEBSKMgdyU+9m0vqYv+P7rF7QesoXtl/tOFTzxk/Hl5CVkxf/pLEdIMF8EFVl5wK1buvp4F0mhthabwawmqjWRbShln9hMzh1PLMwGyd149ueIVFQT/i+eDDMthD5afA7ti7kseTHU5SrAg==
+X-MS-Exchange-CrossTenant-Network-Message-Id: ed4b7d4a-7b2a-4196-efa6-08df550b7467
+X-MS-Exchange-CrossTenant-AuthSource: SN7PR11MB8066.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 09:12:59.7234 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: s34cFAEUI5JCj/0FeCAPHtJwAdmIZc2L9lpIZaNPQDSw5rUkLbscr12VGdQqXj61lqwzbObKqYhnDxIRI9iNzi3Xf4QBEawomMAiRZ1ZCRc=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR11MB9510
+X-OriginatorOrg: intel.com
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,819 +166,164 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-QSFP-DD and OSFP modules use CMIS, which the SFF decoders do not
-understand. Decode the CMIS lower memory and page 00h in the
-transceiver library: identifier, revision, module state, monitors,
-vendor data and power.
+On Sun, Dec 06, 2026 at 02:34:45PM +0000, Konstantin Ananyev wrote:
+> 
+> 
+> > Now that we have a split EAL init, where most work is done on a
+> > configured eal_user_cfg structure, add in hooks to allow other libraries
+> > to init EAL by passing in that structure pre-configured.
+> > 
+> > We export an internal function that wraps the second stage init, while
+> > taking care of the run_once flag, before calling the main initialization
+> > function with a prepopulated config.
+> > 
+> > Also, export internally the platform info function so that any callers
+> > of this new function can do any necessary validation of parameters as
+> > part of their setup.
+> > 
+> > Signed-off-by: Bruce Richardson <bruce.richardson@intel.com>
+> > ---
+> >   lib/eal/common/eal_common_config.c  |  5 ++-
+> >   lib/eal/common/eal_common_lcore.c   |  6 +--
+> >   lib/eal/common/eal_common_thread.c  |  2 +-
+> >   lib/eal/common/eal_internal_cfg.h   |  8 +++-
+> >   lib/eal/freebsd/eal.c               | 57 ++++++++++++++++++++++++---
+> >   lib/eal/freebsd/eal_hugepage_info.c |  2 +-
+> >   lib/eal/freebsd/eal_memory.c        |  6 +--
+> >   lib/eal/linux/eal.c                 | 55 ++++++++++++++++++++++++--
+> >   lib/eal/linux/eal_hugepage_info.c   |  2 +-
+> >   lib/eal/windows/eal.c               | 60 ++++++++++++++++++++++++++++-
+> >   lib/eal/windows/eal_hugepages.c     |  2 +-
+> >   lib/eal/windows/eal_memalloc.c      |  2 +-
+> >   12 files changed, 183 insertions(+), 24 deletions(-)
+> > 
+> > diff --git a/lib/eal/common/eal_common_config.c b/lib/eal/common/eal_common_config.c
+> > index 110921ae93..73074f2520 100644
+> > --- a/lib/eal/common/eal_common_config.c
+> > +++ b/lib/eal/common/eal_common_config.c
+> > @@ -68,8 +68,9 @@ eal_get_user_configuration(void)
+> >   }
+> >   /* Return a pointer to the platform state structure */
+> > +RTE_EXPORT_INTERNAL_SYMBOL(rte_eal_get_platform_info)
+> >   const struct eal_platform_info *
+> > -eal_get_platform_info(void)
+> > +rte_eal_get_platform_info(void)
+> >   {
+> >   	/* platform-discovered and runtime EAL state */
+> >   	static struct eal_platform_info eal_platform_info;
+> > @@ -305,7 +306,7 @@ int
+> >   eal_apply_hugepage_mem_sz_limits(void)
+> >   {
+> >   	const struct eal_user_cfg *user_cfg = eal_get_user_configuration();
+> > -	const struct eal_platform_info *platform_info = eal_get_platform_info();
+> > +	const struct eal_platform_info *platform_info = rte_eal_get_platform_info();
+> >   	struct eal_runtime_state *runtime_state = eal_get_runtime_state();
+> >   	unsigned int i;
+> > diff --git a/lib/eal/common/eal_common_lcore.c b/lib/eal/common/eal_common_lcore.c
+> > index 842230e729..47a754a990 100644
+> > --- a/lib/eal/common/eal_common_lcore.c
+> > +++ b/lib/eal/common/eal_common_lcore.c
+> > @@ -55,7 +55,7 @@ RTE_EXPORT_SYMBOL(rte_lcore_to_cpu_id)
+> >   int rte_lcore_to_cpu_id(int lcore_id)
+> >   {
+> >   	const struct eal_runtime_state *runtime_state = eal_get_runtime_state();
+> > -	const struct eal_platform_info *platform_info = eal_get_platform_info();
+> > +	const struct eal_platform_info *platform_info = rte_eal_get_platform_info();
+> >   	unsigned int cpu;
+> >   	if (unlikely(lcore_id >= RTE_MAX_LCORE))
+> > @@ -278,7 +278,7 @@ RTE_EXPORT_SYMBOL(rte_socket_count)
+> >   unsigned int
+> >   rte_socket_count(void)
+> >   {
+> > -	const struct eal_platform_info *platform_info = eal_get_platform_info();
+> > +	const struct eal_platform_info *platform_info = rte_eal_get_platform_info();
+> >   	return platform_info->numa_node_count;
+> >   }
+> > @@ -286,7 +286,7 @@ RTE_EXPORT_SYMBOL(rte_socket_id_by_idx)
+> >   int
+> >   rte_socket_id_by_idx(unsigned int idx)
+> >   {
+> > -	const struct eal_platform_info *platform_info = eal_get_platform_info();
+> > +	const struct eal_platform_info *platform_info = rte_eal_get_platform_info();
+> >   	if (idx >= platform_info->numa_node_count) {
+> >   		rte_errno = EINVAL;
+> >   		return -1;
+> > diff --git a/lib/eal/common/eal_common_thread.c b/lib/eal/common/eal_common_thread.c
+> > index a2e08242bd..b56dd4f2b6 100644
+> > --- a/lib/eal/common/eal_common_thread.c
+> > +++ b/lib/eal/common/eal_common_thread.c
+> > @@ -40,7 +40,7 @@ unsigned rte_socket_id(void)
+> >   int
+> >   eal_cpuset_socket_id(const rte_cpuset_t *cpusetp)
+> >   {
+> > -	const struct eal_platform_info *platform_info = eal_get_platform_info();
+> > +	const struct eal_platform_info *platform_info = rte_eal_get_platform_info();
+> >   	int socket_id = SOCKET_ID_ANY;
+> >   	if (cpusetp == NULL)
+> > diff --git a/lib/eal/common/eal_internal_cfg.h b/lib/eal/common/eal_internal_cfg.h
+> > index 935d322345..ecc17e94e1 100644
+> > --- a/lib/eal/common/eal_internal_cfg.h
+> > +++ b/lib/eal/common/eal_internal_cfg.h
+> > @@ -25,6 +25,7 @@
+> >   #include <rte_bitset.h>
+> >   #include <rte_stdatomic.h>
+> >   #include "eal_thread.h"
+> > +#include "rte_compat.h"
+> >   /* Forward declaration — full definition is in eal_memcfg.h */
+> >   struct rte_mem_config;
+> > @@ -390,8 +391,13 @@ struct eal_runtime_state {
+> >   	struct eal_solib_list loaded_plugins; /**< all plugins loaded by eal_plugins_init() */
+> >   };
+> > -const struct eal_platform_info *eal_get_platform_info(void);
+> > +__rte_internal
+> > +const struct eal_platform_info *rte_eal_get_platform_info(void);
+> >   struct eal_user_cfg *eal_get_user_configuration(void);
+> >   struct eal_runtime_state *eal_get_runtime_state(void);
+> > +__rte_internal
+> > +int
+> > +rte_eal_runtime_init(const char *progname, const struct eal_user_cfg *user_provided_cfg);
+> > +
+> 
+> So rte_eal_runtime_init() and  'struct eal_user_cfg' are still internal,
+> correct?
+> 
+> I presume making them public would be next step, next patch series?
+> 
+> 
+That *could* be the next step, but I would not be in favour of that because
+it gives us a massive ABI-compatibility headache and would prevent us
+adding args to the structure. Instead, we should look at providing new ways
+of generating the eal_user_cfg struct via APIs, and then calling
+runtime_init using that, keeping both hidden.
 
-Lane monitors and page 01h are left out. They are not in this
-256-byte image, and ethdev cannot report the CMIS type yet.
+For example, a current prototype I'm looking at has functions including:
 
-Signed-off-by: Roman Khromenok <roma55592@yandex.ru>
----
-v2:
-- Rebased on next-net. The transceiver library series is applied there,
-  so the Depends-on tag is dropped.
+rte_eal_params_create(name)  // name used as file-prefix param
 
- app/test/test_transceiver.c               | 117 ++++++-
- doc/guides/prog_guide/transceiver_lib.rst |  12 +-
- doc/guides/rel_notes/release_27_03.rst    |   6 +
- lib/transceiver/cmis.c                    | 361 ++++++++++++++++++++++
- lib/transceiver/meson.build               |   1 +
- lib/transceiver/rte_transceiver.h         |  15 +-
- lib/transceiver/sff_common.c              |  62 ++++
- lib/transceiver/sff_common.h              |  26 +-
- 8 files changed, 589 insertions(+), 11 deletions(-)
- create mode 100644 lib/transceiver/cmis.c
+rte_eal_params_add_lcore(params, lcore_id, cpuset, is_main)
 
-diff --git a/app/test/test_transceiver.c b/app/test/test_transceiver.c
-index b7ec2b95e8..705316a675 100644
---- a/app/test/test_transceiver.c
-+++ b/app/test/test_transceiver.c
-@@ -595,6 +595,118 @@ test_module_eeprom_sfp_8472_cal_round(void)
- 	return TEST_SUCCESS;
- }
- 
-+static void
-+cmis_set_checksum(uint8_t *data)
-+{
-+	unsigned int sum = 0;
-+	unsigned int i;
-+
-+	for (i = 128; i <= 221; i++)
-+		sum += data[i];
-+	data[222] = sum & 0xff;
-+}
-+
-+/* QSFP-DD module, CMIS 5.4: lower memory then page 00h */
-+static void
-+fill_cmis(uint8_t *data)
-+{
-+	memset(data, 0, RTE_TRANSCEIVER_CMIS_LEN);
-+	data[0] = 0x18;			/* identifier: QSFP-DD */
-+	data[1] = 0x54;			/* CMIS revision 5.4 */
-+	data[3] = 0x06;			/* ModuleReady */
-+	data[9] = 0x01;			/* temperature high alarm */
-+	put_u16(data, 14, 0x2940);	/* temperature: 41.25 C */
-+	put_u16(data, 16, 33205);	/* voltage: 3.3205 V */
-+	data[39] = 2;
-+	data[40] = 3;			/* active firmware 2.3 */
-+	data[85] = 0x02;		/* media type: SMF */
-+	data[86] = 0x4b;		/* application 1 host interface */
-+	data[87] = 0x1c;		/* application 1 media interface */
-+	data[88] = 0x81;		/* 8 host lanes, 1 media lane */
-+	data[90] = 0xff;		/* application 2 unused */
-+	memcpy(&data[129], "ACME            ", 16);
-+	data[145] = 0x00;
-+	data[146] = 0x1b;
-+	data[147] = 0x21;
-+	memcpy(&data[148], "QDD-400G-DR4    ", 16);
-+	memcpy(&data[164], "B ", 2);
-+	memcpy(&data[166], "SN1234567890    ", 16);
-+	memcpy(&data[182], "240902  ", 8);
-+	data[200] = 0x80;		/* power class 5 */
-+	data[201] = 48;			/* 12.00 W */
-+	data[203] = 0x0c;		/* connector: MPO */
-+	data[212] = 0x04;		/* 1310 nm DFB laser */
-+	cmis_set_checksum(data);
-+}
-+
-+static int
-+test_module_eeprom_cmis(void)
-+{
-+	uint8_t data[RTE_TRANSCEIVER_CMIS_LEN];
-+
-+	fill_cmis(data);
-+	TEST_ASSERT_SUCCESS(parse(RTE_TRANSCEIVER_CMIS, data, sizeof(data)),
-+		"Failed to parse CMIS data");
-+	CHECK_FIELD("Identifier", "0x18 (QSFP-DD)");
-+	CHECK_FIELD("CMIS revision", "5.4");
-+	CHECK_FIELD("Memory model", "Paged");
-+	CHECK_FIELD("Module state", "ModuleReady");
-+	CHECK_FIELD("Module state changed", "Off");
-+	CHECK_FIELD("Module temperature high alarm", "On");
-+	CHECK_FIELD("Module temperature low alarm", "Off");
-+	CHECK_FIELD("Module voltage high warning", "Off");
-+	CHECK_FIELD("Module temperature", "41.25 degrees C / 106.25 degrees F");
-+	CHECK_FIELD("Module voltage", "3.3205 V");
-+	CHECK_FIELD("Active firmware version", "2.3");
-+	CHECK_NO_FIELD("Module fault cause");
-+	CHECK_FIELD("Media type", "0x02 (optical, SMF)");
-+	CHECK_FIELD("Application 1",
-+		"host 0x4b, media 0x1c, host lanes 8, media lanes 1");
-+	CHECK_NO_FIELD("Application 2");
-+	CHECK_FIELD("Vendor name", "ACME");
-+	CHECK_FIELD("Vendor OUI", "00:1b:21");
-+	CHECK_FIELD("Vendor PN", "QDD-400G-DR4");
-+	CHECK_FIELD("Vendor rev", "B");
-+	CHECK_FIELD("Vendor SN", "SN1234567890");
-+	CHECK_FIELD("Date code", "2024-09-02");
-+	CHECK_FIELD("Module power class", "5");
-+	CHECK_FIELD("Maximum power", "12.00 W");
-+	CHECK_NO_FIELD("Cable assembly length");
-+	CHECK_FIELD("Connector", "0x0c (MPO Parallel Optic)");
-+	CHECK_FIELD("Media interface technology", "0x04 (1310 nm DFB laser)");
-+	CHECK_FIELD("Page 00h checksum", "OK");
-+	return TEST_SUCCESS;
-+}
-+
-+static int
-+test_module_eeprom_cmis_flat(void)
-+{
-+	uint8_t data[RTE_TRANSCEIVER_CMIS_LEN];
-+
-+	fill_cmis(data);
-+	data[0] = 0x1e;			/* QSFP+ with CMIS */
-+	data[2] = 0x80;			/* flat memory */
-+	data[3] = 0x0a;			/* ModuleFault */
-+	data[39] = 0xff;
-+	data[40] = 0xff;		/* invalid firmware */
-+	data[41] = 1;			/* TEC runaway */
-+	data[202] = 0xff;		/* cable longer than 6300 m */
-+	data[203] = 0x25;		/* CS optical connector */
-+	data[222] ^= 0xff;		/* break the checksum */
-+
-+	TEST_ASSERT_SUCCESS(parse(RTE_TRANSCEIVER_CMIS, data, sizeof(data)),
-+		"Failed to parse flat CMIS data");
-+	CHECK_FIELD("Identifier", "0x1e (QSFP+ with CMIS)");
-+	CHECK_FIELD("Memory model", "Flat");
-+	CHECK_FIELD("Module state", "ModuleFault");
-+	CHECK_FIELD("Active firmware version", "invalid");
-+	CHECK_FIELD("Module fault cause", "TEC runaway");
-+	CHECK_FIELD("Cable assembly length", "> 6300 m");
-+	CHECK_FIELD("Connector", "0x25 (CS optical connector)");
-+	CHECK_FIELD("Page 00h checksum", "invalid");
-+	return TEST_SUCCESS;
-+}
-+
- static int
- test_module_eeprom_invalid(void)
- {
-@@ -604,6 +716,7 @@ test_module_eeprom_invalid(void)
- 		RTE_TRANSCEIVER_SFF_8472,
- 		RTE_TRANSCEIVER_SFF_8436,
- 		RTE_TRANSCEIVER_SFF_8636,
-+		RTE_TRANSCEIVER_CMIS,
- 	};
- 	unsigned int i;
- 	int ret;
-@@ -620,7 +733,7 @@ test_module_eeprom_invalid(void)
- 
- 	ret = parse(0, data, sizeof(data));
- 	TEST_ASSERT_EQUAL(ret, -ENOTSUP, "Type 0: expected %d, got %d", -ENOTSUP, ret);
--	ret = parse(RTE_TRANSCEIVER_SFF_8436 + 1, data, sizeof(data));
-+	ret = parse(RTE_TRANSCEIVER_CMIS + 1, data, sizeof(data));
- 	TEST_ASSERT_EQUAL(ret, -ENOTSUP, "Unknown type: expected %d, got %d", -ENOTSUP, ret);
- 	TEST_ASSERT_EQUAL(fields.count, 0, "Unknown type: callback called %u times",
- 		fields.count);
-@@ -655,6 +768,8 @@ static struct unit_test_suite module_eeprom_testsuite = {
- 		TEST_CASE(test_module_eeprom_qsfp_8636_thresholds),
- 		TEST_CASE(test_module_eeprom_qsfp_8636_signals_not_implemented),
- 		TEST_CASE(test_module_eeprom_qsfp_8636_signals),
-+		TEST_CASE(test_module_eeprom_cmis),
-+		TEST_CASE(test_module_eeprom_cmis_flat),
- 		TEST_CASE(test_module_eeprom_invalid),
- 		TEST_CASES_END()
- 	}
-diff --git a/doc/guides/prog_guide/transceiver_lib.rst b/doc/guides/prog_guide/transceiver_lib.rst
-index f146a0deef..5da74cb815 100644
---- a/doc/guides/prog_guide/transceiver_lib.rst
-+++ b/doc/guides/prog_guide/transceiver_lib.rst
-@@ -5,7 +5,7 @@ Transceiver Library
- ===================
- 
- The transceiver library decodes the EEPROM of pluggable transceiver modules
--(SFP, QSFP) according to the SFF specifications,
-+(SFP, QSFP, QSFP-DD, OSFP) according to the SFF and CMIS specifications,
- for example the vendor, the transceiver type and the digital diagnostics.
- 
- The decoding does not depend on any device or driver,
-@@ -27,8 +27,9 @@ Kernel ports
- Supported Specifications
- ------------------------
- 
--The module type is one of the ``RTE_TRANSCEIVER_SFF_*`` values,
--which are the same as the ``RTE_ETH_MODULE_SFF_*`` values of ethdev.
-+The module type is one of the ``RTE_TRANSCEIVER_*`` values.
-+The SFF values are the same as the ``RTE_ETH_MODULE_SFF_*`` values of ethdev.
-+``RTE_TRANSCEIVER_CMIS`` is not reported by ethdev yet.
- 
- ``RTE_TRANSCEIVER_SFF_8079``
-    SFP identification, page A0h (256 bytes).
-@@ -47,6 +48,11 @@ which are the same as the ``RTE_ETH_MODULE_SFF_*`` values of ethdev.
-    The channel status flags are latched and cleared on read by the module,
-    so they report the events since the previous read of the module.
- 
-+``RTE_TRANSCEIVER_CMIS``
-+   CMIS modules (QSFP-DD, OSFP and others), lower memory and page 00h (256 bytes):
-+   identifier, revision, module state, temperature, voltage, vendor data and power.
-+   Page 01h and the banked lane pages are not decoded.
-+
- 
- Usage
- -----
-diff --git a/doc/guides/rel_notes/release_27_03.rst b/doc/guides/rel_notes/release_27_03.rst
-index 3083ea794c..b45ba44670 100644
---- a/doc/guides/rel_notes/release_27_03.rst
-+++ b/doc/guides/rel_notes/release_27_03.rst
-@@ -90,6 +90,12 @@ New Features
-   Added a library for decoding module EEPROM data with
-   ``rte_transceiver_decode()``. The SFF decoders moved from ethdev.
- 
-+* **Added CMIS module EEPROM decoding.**
-+
-+  The transceiver library decodes the CMIS lower memory and page 00h
-+  (identifier, module state, monitors, vendor data and power)
-+  for ``RTE_TRANSCEIVER_CMIS``.
-+
- * **Updated ZTE zxdh ethernet driver.**
- 
-   * Added PCI device IDs for the E310S, E312SD, E316L and E318
-diff --git a/lib/transceiver/cmis.c b/lib/transceiver/cmis.c
-new file mode 100644
-index 0000000000..958ba4f5f1
---- /dev/null
-+++ b/lib/transceiver/cmis.c
-@@ -0,0 +1,361 @@
-+/* SPDX-License-Identifier: BSD-3-Clause
-+ * Copyright(c) 2026 Roman Khromenok
-+ *
-+ * Decode the CMIS lower memory and page 00h (OIF-CMIS-05.4).
-+ * Page 01h and the banked pages are not part of this 256-byte layout.
-+ */
-+
-+#include <stdbool.h>
-+#include <stdio.h>
-+#include <string.h>
-+
-+#include <rte_bitops.h>
-+
-+#include "sff_common.h"
-+
-+/* Lower memory, OIF-CMIS-05.4 Table 8-4 and Table 8-5 */
-+#define CMIS_ID				0
-+#define CMIS_REV			1
-+#define CMIS_MGMT			2
-+#define CMIS_STATE			3
-+#define CMIS_FLAGS			8
-+#define CMIS_MON_FLAGS			9
-+#define CMIS_TEMP			14
-+#define CMIS_VCC			16
-+#define CMIS_FW_MAJOR			39
-+#define CMIS_FW_MINOR			40
-+#define CMIS_FAULT			41
-+#define CMIS_MEDIA_TYPE			85
-+#define CMIS_APP			86
-+#define CMIS_APP_COUNT			8
-+#define CMIS_APP_LEN			4
-+
-+/* Page 00h, Table 8-27. Stored at offset 128 of the flat EEPROM image */
-+#define CMIS_VENDOR_NAME		129
-+#define CMIS_VENDOR_OUI			145
-+#define CMIS_VENDOR_PN			148
-+#define CMIS_VENDOR_REV			164
-+#define CMIS_VENDOR_SN			166
-+#define CMIS_DATE			182
-+#define CMIS_POWER_CLASS		200
-+#define CMIS_MAX_POWER			201
-+#define CMIS_CABLE_LEN			202
-+#define CMIS_CONNECTOR			203
-+#define CMIS_MEDIA_TECH			212
-+#define CMIS_CHKSUM_FIRST		128
-+#define CMIS_CHKSUM_LAST		221
-+#define CMIS_CHKSUM			222
-+
-+#define CMIS_MEMORY_MODEL		RTE_BIT32(7)
-+#define CMIS_STATE_MASK			0x0e
-+#define CMIS_STATE_SHIFT		1
-+
-+static uint16_t
-+cmis_be16(const uint8_t *data)
-+{
-+	return (uint16_t)((data[0] << 8) | data[1]);
-+}
-+
-+static bool
-+cmis_is_zero(const uint8_t *data, unsigned int first, unsigned int last)
-+{
-+	unsigned int i;
-+
-+	for (i = first; i <= last; i++)
-+		if (data[i] != 0)
-+			return false;
-+	return true;
-+}
-+
-+static void
-+cmis_show_text(const uint8_t *data, unsigned int first, unsigned int last,
-+		const char *name, struct sff_output *d)
-+{
-+	if (cmis_is_zero(data, first, last)) {
-+		sff_output_field(d, name, "unspecified");
-+		return;
-+	}
-+	sff_show_ascii(data, first, last, name, d);
-+}
-+
-+static void
-+cmis_show_flag(const char *name, uint8_t value, uint8_t mask,
-+		struct sff_output *d)
-+{
-+	sff_output_field(d, name, (value & mask) ? "On" : "Off");
-+}
-+
-+static void
-+cmis_show_state(uint8_t code, struct sff_output *d)
-+{
-+	static const char * const name[] = {
-+		"reserved",
-+		"ModuleLowPwr",
-+		"ModulePwrUp",
-+		"ModuleReady",
-+		"ModulePwrDn",
-+		"ModuleFault",
-+		"reserved",
-+		"reserved",
-+	};
-+
-+	sff_output_field(d, "Module state", name[code & 7]);
-+}
-+
-+static void
-+cmis_show_firmware(const uint8_t *data, struct sff_output *d)
-+{
-+	char value[SFF_ITEM_VAL_COMPOSE_SIZE];
-+	uint8_t major = data[CMIS_FW_MAJOR];
-+	uint8_t minor = data[CMIS_FW_MINOR];
-+
-+	if (major == 0 && minor == 0)
-+		strlcpy(value, "none", sizeof(value));
-+	else if (major == 0xff && minor == 0xff)
-+		strlcpy(value, "invalid", sizeof(value));
-+	else
-+		snprintf(value, sizeof(value), "%u.%u", major, minor);
-+	sff_output_field(d, "Active firmware version", value);
-+}
-+
-+static void
-+cmis_show_fault(uint8_t code, struct sff_output *d)
-+{
-+	static const char * const name[] = {
-+		[1] = "TEC runaway",
-+		[2] = "data memory corrupted",
-+		[3] = "program memory corrupted",
-+		[4] = "transmitter fault",
-+		[5] = "receiver fault",
-+		[6] = "temperature related fault",
-+	};
-+	const char *text = "reserved";
-+
-+	if (code == 0)
-+		return;
-+	if (code < RTE_DIM(name) && name[code] != NULL)
-+		text = name[code];
-+	sff_output_field(d, "Module fault cause", text);
-+}
-+
-+static void
-+cmis_show_media_type(uint8_t code, struct sff_output *d)
-+{
-+	static const char * const name[] = {
-+		[0x00] = "undefined",
-+		[0x01] = "optical, MMF",
-+		[0x02] = "optical, SMF",
-+		[0x03] = "passive or linear active copper",
-+		[0x04] = "active cable",
-+		[0x05] = "BASE-T",
-+	};
-+	char value[SFF_ITEM_VAL_COMPOSE_SIZE];
-+	const char *text = "reserved";
-+
-+	if (code >= 0x40 && code <= 0x8f)
-+		text = "custom";
-+	else if (code < RTE_DIM(name) && name[code] != NULL)
-+		text = name[code];
-+	snprintf(value, sizeof(value), "0x%02x (%s)", code, text);
-+	sff_output_field(d, "Media type", value);
-+}
-+
-+static void
-+cmis_show_lane_count(char *buf, size_t size, unsigned int lanes)
-+{
-+	if (lanes == 0)
-+		strlcpy(buf, "ID", size);
-+	else
-+		snprintf(buf, size, "%u", lanes);
-+}
-+
-+static void
-+cmis_show_apps(const uint8_t *data, struct sff_output *d)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < CMIS_APP_COUNT; i++) {
-+		const uint8_t *app = &data[CMIS_APP + i * CMIS_APP_LEN];
-+		char name[SFF_ITEM_VAL_COMPOSE_SIZE];
-+		char value[SFF_ITEM_VAL_COMPOSE_SIZE];
-+		char host_lanes[8];
-+		char media_lanes[8];
-+
-+		/* FFh marks an unused descriptor, Table 8-22 */
-+		if (app[0] == 0xff)
-+			continue;
-+
-+		cmis_show_lane_count(host_lanes, sizeof(host_lanes), app[2] >> 4);
-+		cmis_show_lane_count(media_lanes, sizeof(media_lanes), app[2] & 0xf);
-+		snprintf(name, sizeof(name), "Application %u", i + 1);
-+		snprintf(value, sizeof(value),
-+			"host 0x%02x, media 0x%02x, host lanes %s, media lanes %s",
-+			app[0], app[1], host_lanes, media_lanes);
-+		sff_output_field(d, name, value);
-+	}
-+}
-+
-+static void
-+cmis_show_date(const uint8_t *data, struct sff_output *d)
-+{
-+	const uint8_t *date = &data[CMIS_DATE];
-+	char value[SFF_ITEM_VAL_COMPOSE_SIZE];
-+	unsigned int i;
-+
-+	for (i = 0; i < 6; i++) {
-+		if (date[i] < '0' || date[i] > '9') {
-+			sff_show_ascii(data, CMIS_DATE, CMIS_DATE + 7, "Date code", d);
-+			return;
-+		}
-+	}
-+
-+	snprintf(value, sizeof(value), "20%c%c-%c%c-%c%c",
-+		date[0], date[1], date[2], date[3], date[4], date[5]);
-+	if (date[6] > ' ' && date[7] > ' ')
-+		snprintf(value + strlen(value), sizeof(value) - strlen(value),
-+			" %c%c", date[6], date[7]);
-+	sff_output_field(d, "Date code", value);
-+}
-+
-+static void
-+cmis_show_power(const uint8_t *data, struct sff_output *d)
-+{
-+	char value[SFF_ITEM_VAL_COMPOSE_SIZE];
-+	unsigned int power_class = (data[CMIS_POWER_CLASS] >> 5) + 1;
-+
-+	snprintf(value, sizeof(value), "%u", power_class);
-+	sff_output_field(d, "Module power class", value);
-+	snprintf(value, sizeof(value), "%.2f W", data[CMIS_MAX_POWER] * 0.25);
-+	sff_output_field(d, "Maximum power", value);
-+}
-+
-+static void
-+cmis_show_cable_length(uint8_t code, struct sff_output *d)
-+{
-+	char value[SFF_ITEM_VAL_COMPOSE_SIZE];
-+	unsigned int multiplier = code >> 6;
-+	unsigned int base = code & 0x3f;
-+	static const unsigned int scale[] = { 1, 10, 100 };
-+
-+	/* Base length 0 means the media can be disconnected, Table 8-33 */
-+	if (base == 0)
-+		return;
-+	if (code == 0xff) {
-+		sff_output_field(d, "Cable assembly length", "> 6300 m");
-+		return;
-+	}
-+	if (multiplier == 0)
-+		snprintf(value, sizeof(value), "%.1f m", base / 10.0);
-+	else
-+		snprintf(value, sizeof(value), "%u m", base * scale[multiplier - 1]);
-+	sff_output_field(d, "Cable assembly length", value);
-+}
-+
-+static void
-+cmis_show_media_tech(uint8_t code, struct sff_output *d)
-+{
-+	static const char * const name[] = {
-+		[0x00] = "850 nm VCSEL",
-+		[0x01] = "1310 nm VCSEL",
-+		[0x02] = "1550 nm VCSEL",
-+		[0x03] = "1310 nm FP laser",
-+		[0x04] = "1310 nm DFB laser",
-+		[0x05] = "1550 nm DFB laser",
-+		[0x06] = "1310 nm EML",
-+		[0x07] = "1550 nm EML",
-+		[0x08] = "others",
-+		[0x09] = "1490 nm DFB laser",
-+		[0x0a] = "copper cable, passive, unequalized",
-+		[0x0b] = "copper cable, passive, equalized",
-+		[0x0c] = "copper cable with near and far end limiting active equalizers",
-+		[0x0d] = "copper cable with far end limiting active equalizers",
-+		[0x0e] = "copper cable with near end limiting active equalizers",
-+		[0x0f] = "copper cable with linear active equalizers",
-+		[0x10] = "C-band tunable laser",
-+		[0x11] = "L-band tunable laser",
-+		[0x12] = "copper cable with near and far end linear active equalizers",
-+		[0x13] = "copper cable with far end linear active equalizers",
-+		[0x14] = "copper cable with near end linear active equalizers",
-+	};
-+	char value[96];
-+	const char *text = "reserved";
-+
-+	if (code < RTE_DIM(name) && name[code] != NULL)
-+		text = name[code];
-+	snprintf(value, sizeof(value), "0x%02x (%s)", code, text);
-+	sff_output_field(d, "Media interface technology", value);
-+}
-+
-+static void
-+cmis_show_checksum(const uint8_t *data, struct sff_output *d)
-+{
-+	unsigned int sum = 0;
-+	unsigned int i;
-+
-+	for (i = CMIS_CHKSUM_FIRST; i <= CMIS_CHKSUM_LAST; i++)
-+		sum += data[i];
-+	sff_output_field(d, "Page 00h checksum",
-+			((sum & 0xff) == data[CMIS_CHKSUM]) ? "OK" : "invalid");
-+}
-+
-+void
-+cmis_show_all(const uint8_t *data, struct sff_output *d)
-+{
-+	char value[SFF_ITEM_VAL_COMPOSE_SIZE];
-+
-+	sff_8024_show_identifier(data, CMIS_ID, d);
-+	snprintf(value, sizeof(value), "%u.%u",
-+		data[CMIS_REV] >> 4, data[CMIS_REV] & 0xf);
-+	sff_output_field(d, "CMIS revision", value);
-+	sff_output_field(d, "Memory model",
-+			(data[CMIS_MGMT] & CMIS_MEMORY_MODEL) ? "Flat" : "Paged");
-+	cmis_show_state(data[CMIS_STATE] >> CMIS_STATE_SHIFT, d);
-+
-+	cmis_show_flag("Module state changed", data[CMIS_FLAGS], RTE_BIT32(0), d);
-+	cmis_show_flag("Module firmware error", data[CMIS_FLAGS], RTE_BIT32(1), d);
-+	cmis_show_flag("Data path firmware error", data[CMIS_FLAGS], RTE_BIT32(2), d);
-+	cmis_show_flag("Abnormal firmware indication", data[CMIS_FLAGS],
-+			RTE_BIT32(3), d);
-+
-+	cmis_show_flag("Module temperature high alarm", data[CMIS_MON_FLAGS],
-+			RTE_BIT32(0), d);
-+	cmis_show_flag("Module temperature low alarm", data[CMIS_MON_FLAGS],
-+			RTE_BIT32(1), d);
-+	cmis_show_flag("Module temperature high warning", data[CMIS_MON_FLAGS],
-+			RTE_BIT32(2), d);
-+	cmis_show_flag("Module temperature low warning", data[CMIS_MON_FLAGS],
-+			RTE_BIT32(3), d);
-+	cmis_show_flag("Module voltage high alarm", data[CMIS_MON_FLAGS],
-+			RTE_BIT32(4), d);
-+	cmis_show_flag("Module voltage low alarm", data[CMIS_MON_FLAGS],
-+			RTE_BIT32(5), d);
-+	cmis_show_flag("Module voltage high warning", data[CMIS_MON_FLAGS],
-+			RTE_BIT32(6), d);
-+	cmis_show_flag("Module voltage low warning", data[CMIS_MON_FLAGS],
-+			RTE_BIT32(7), d);
-+
-+	SFF_SPRINT_TEMP(value, (int16_t)cmis_be16(&data[CMIS_TEMP]));
-+	sff_output_field(d, "Module temperature", value);
-+	SFF_SPRINT_VCC(value, cmis_be16(&data[CMIS_VCC]));
-+	sff_output_field(d, "Module voltage", value);
-+
-+	cmis_show_firmware(data, d);
-+	cmis_show_fault(data[CMIS_FAULT], d);
-+	cmis_show_media_type(data[CMIS_MEDIA_TYPE], d);
-+	cmis_show_apps(data, d);
-+
-+	cmis_show_text(data, CMIS_VENDOR_NAME, CMIS_VENDOR_NAME + 15, "Vendor name", d);
-+	if (cmis_is_zero(data, CMIS_VENDOR_OUI, CMIS_VENDOR_OUI + 2))
-+		sff_output_field(d, "Vendor OUI", "unspecified");
-+	else
-+		sff_8024_show_oui(data, CMIS_VENDOR_OUI, d);
-+	cmis_show_text(data, CMIS_VENDOR_PN, CMIS_VENDOR_PN + 15, "Vendor PN", d);
-+	cmis_show_text(data, CMIS_VENDOR_REV, CMIS_VENDOR_REV + 1, "Vendor rev", d);
-+	cmis_show_text(data, CMIS_VENDOR_SN, CMIS_VENDOR_SN + 15, "Vendor SN", d);
-+	cmis_show_date(data, d);
-+	cmis_show_power(data, d);
-+	cmis_show_cable_length(data[CMIS_CABLE_LEN], d);
-+	sff_8024_show_connector(data, CMIS_CONNECTOR, d);
-+	cmis_show_media_tech(data[CMIS_MEDIA_TECH], d);
-+	cmis_show_checksum(data, d);
-+}
-diff --git a/lib/transceiver/meson.build b/lib/transceiver/meson.build
-index 895f117909..c1c0cceff4 100644
---- a/lib/transceiver/meson.build
-+++ b/lib/transceiver/meson.build
-@@ -2,6 +2,7 @@
- # Copyright(c) 2026 Roman Khromenok
- 
- sources = files(
-+        'cmis.c',
-         'rte_transceiver.c',
-         'sff_8079.c',
-         'sff_8472.c',
-diff --git a/lib/transceiver/rte_transceiver.h b/lib/transceiver/rte_transceiver.h
-index cc112f3913..cf404a6dfa 100644
---- a/lib/transceiver/rte_transceiver.h
-+++ b/lib/transceiver/rte_transceiver.h
-@@ -10,8 +10,8 @@
-  *
-  * Pluggable transceiver module EEPROM decoding.
-  *
-- * Decode the EEPROM of pluggable transceiver modules (SFP, QSFP)
-- * according to the SFF specifications.
-+ * Decode the EEPROM of pluggable transceiver modules (SFP, QSFP, QSFP-DD, OSFP)
-+ * according to the SFF and CMIS specifications.
-  * The decoding does not depend on any device or driver:
-  * the EEPROM data may be read with rte_eth_dev_get_module_eeprom()
-  * or from any other source using the same layout,
-@@ -29,8 +29,9 @@ extern "C" {
- 
- /*
-  * Module EEPROM layouts.
-- * The values are the same as the RTE_ETH_MODULE_SFF_* values
-+ * The SFF values are the same as the RTE_ETH_MODULE_SFF_* values
-  * reported by rte_eth_dev_get_module_info().
-+ * RTE_TRANSCEIVER_CMIS is not reported by ethdev yet.
-  */
- #define RTE_TRANSCEIVER_SFF_8079		0x1 /**< SFF-8079 (SFP), page A0h */
- #define RTE_TRANSCEIVER_SFF_8079_LEN		256 /**< SFF-8079 EEPROM length */
-@@ -42,6 +43,8 @@ extern "C" {
- #define RTE_TRANSCEIVER_SFF_8436		0x4 /**< SFF-8436 (QSFP+) */
- #define RTE_TRANSCEIVER_SFF_8436_LEN		256 /**< SFF-8436 lower and page 00h length */
- #define RTE_TRANSCEIVER_SFF_8436_MAX_LEN	640 /**< SFF-8436 length with page 03h */
-+#define RTE_TRANSCEIVER_CMIS			0x5 /**< CMIS, lower memory and page 00h */
-+#define RTE_TRANSCEIVER_CMIS_LEN		256 /**< CMIS lower memory and page 00h length */
- 
- /**
-  * Callback invoked by rte_transceiver_decode() for each decoded field.
-@@ -66,13 +69,13 @@ typedef void (*rte_transceiver_field_cb)(const char *name, const char *value,
-  * @warning
-  * @b EXPERIMENTAL: this API may change without prior notice.
-  *
-- * Decode pluggable module EEPROM data according to the SFF specifications.
-+ * Decode pluggable module EEPROM data according to the SFF and CMIS specifications.
-  *
-  * The function does not access any device
-  * and can be called without EAL initialization.
-  *
-  * @param type
-- *   Module EEPROM layout, one of RTE_TRANSCEIVER_SFF_*.
-+ *   Module EEPROM layout, one of RTE_TRANSCEIVER_SFF_* or RTE_TRANSCEIVER_CMIS.
-  * @param data
-  *   Module EEPROM data starting at offset 0.
-  * @param length
-@@ -81,6 +84,8 @@ typedef void (*rte_transceiver_field_cb)(const char *name, const char *value,
-  *   RTE_TRANSCEIVER_SFF_8472_LEN bytes are provided.
-  *   SFF-8436 and SFF-8636 thresholds and alarm flags are decoded
-  *   only if at least RTE_TRANSCEIVER_SFF_8636_MAX_LEN bytes are provided.
-+ *   CMIS decoding requires RTE_TRANSCEIVER_CMIS_LEN bytes
-+ *   and covers the lower memory and page 00h.
-  * @param cb
-  *   Callback invoked for each decoded field.
-  * @param arg
-diff --git a/lib/transceiver/sff_common.c b/lib/transceiver/sff_common.c
-index 321fe63e05..d969f8d4ac 100644
---- a/lib/transceiver/sff_common.c
-+++ b/lib/transceiver/sff_common.c
-@@ -38,6 +38,11 @@ int sff_decode_module_eeprom(uint32_t type, const uint8_t *data, uint32_t length
- 			return -EINVAL;
- 		sff_8636_show_all(data, length, d);
- 		break;
-+	case RTE_TRANSCEIVER_CMIS:
-+		if (length < RTE_TRANSCEIVER_CMIS_LEN)
-+			return -EINVAL;
-+		cmis_show_all(data, d);
-+		break;
- 	default:
- 		return -ENOTSUP;
- 	}
-@@ -200,6 +205,51 @@ void sff_8024_show_identifier(const uint8_t *data, int id_offset, struct sff_out
- 	case SFF_8024_ID_MICRO_QSFP:
- 		strlcat(val_string, " (microQSFP)", sizeof(val_string));
- 		break;
-+	case SFF_8024_ID_QSFP_DD:
-+		strlcat(val_string, " (QSFP-DD)", sizeof(val_string));
-+		break;
-+	case SFF_8024_ID_OSFP:
-+		strlcat(val_string, " (OSFP)", sizeof(val_string));
-+		break;
-+	case SFF_8024_ID_SFP_DD:
-+		strlcat(val_string, " (SFP-DD)", sizeof(val_string));
-+		break;
-+	case SFF_8024_ID_DSFP:
-+		strlcat(val_string, " (DSFP)", sizeof(val_string));
-+		break;
-+	case SFF_8024_ID_MINILINK_4X:
-+		strlcat(val_string, " (x4 MiniLink/OcuLink)", sizeof(val_string));
-+		break;
-+	case SFF_8024_ID_MINILINK_8X:
-+		strlcat(val_string, " (x8 MiniLink)", sizeof(val_string));
-+		break;
-+	case SFF_8024_ID_QSFP_CMIS:
-+		strlcat(val_string, " (QSFP+ with CMIS)", sizeof(val_string));
-+		break;
-+	case SFF_8024_ID_SFP_DD_CMIS:
-+		strlcat(val_string, " (SFP-DD with CMIS)", sizeof(val_string));
-+		break;
-+	case SFF_8024_ID_SFP_CMIS:
-+		strlcat(val_string, " (SFP+ with CMIS)", sizeof(val_string));
-+		break;
-+	case SFF_8024_ID_OSFP_XD:
-+		strlcat(val_string, " (OSFP-XD)", sizeof(val_string));
-+		break;
-+	case SFF_8024_ID_OIF_ELSFP:
-+		strlcat(val_string, " (OIF-ELSFP)", sizeof(val_string));
-+		break;
-+	case SFF_8024_ID_CDFP_X4_PCIE:
-+		strlcat(val_string, " (CDFP x4 PCIe)", sizeof(val_string));
-+		break;
-+	case SFF_8024_ID_CDFP_X8_PCIE:
-+		strlcat(val_string, " (CDFP x8 PCIe)", sizeof(val_string));
-+		break;
-+	case SFF_8024_ID_CDFP_X16_PCIE:
-+		strlcat(val_string, " (CDFP x16 PCIe)", sizeof(val_string));
-+		break;
-+	case SFF_8024_ID_XPO:
-+		strlcat(val_string, " (XPO)", sizeof(val_string));
-+		break;
- 	default:
- 		strlcat(val_string, " (reserved or unknown)", sizeof(val_string));
- 		break;
-@@ -271,6 +321,18 @@ void sff_8024_show_connector(const uint8_t *data, int ctor_offset, struct sff_ou
- 	case SFF_8024_CTOR_MXC_2x16:
- 		strlcat(val_string, " (MXC 2x16)", sizeof(val_string));
- 		break;
-+	case SFF_8024_CTOR_CS:
-+		strlcat(val_string, " (CS optical connector)", sizeof(val_string));
-+		break;
-+	case SFF_8024_CTOR_SN:
-+		strlcat(val_string, " (SN optical connector)", sizeof(val_string));
-+		break;
-+	case SFF_8024_CTOR_MPO_2x12:
-+		strlcat(val_string, " (MPO 2x12)", sizeof(val_string));
-+		break;
-+	case SFF_8024_CTOR_MPO_1x16:
-+		strlcat(val_string, " (MPO 1x16)", sizeof(val_string));
-+		break;
- 	default:
- 		strlcat(val_string, " (reserved or unknown)", sizeof(val_string));
- 		break;
-diff --git a/lib/transceiver/sff_common.h b/lib/transceiver/sff_common.h
-index 015c59d261..caf2a129b3 100644
---- a/lib/transceiver/sff_common.h
-+++ b/lib/transceiver/sff_common.h
-@@ -38,6 +38,9 @@ void sff_8472_show_all(const uint8_t *data, struct sff_output *d);
- /* SFF-8636 Optics diagnostics */
- void sff_8636_show_all(const uint8_t *data, uint32_t eeprom_len, struct sff_output *d);
- 
-+/* CMIS lower memory and page 00h */
-+void cmis_show_all(const uint8_t *data, struct sff_output *d);
-+
- /*
-  * Decode module EEPROM of the given type (RTE_TRANSCEIVER_SFF_*).
-  * Returns 0 on success, -EINVAL if the data is too short for the type,
-@@ -71,7 +74,22 @@ int sff_decode_module_eeprom(uint32_t type, const uint8_t *data, uint32_t length
- #define SFF_8024_ID_HD8X_FANOUT			0x15
- #define SFF_8024_ID_CDFP_S3			0x16
- #define SFF_8024_ID_MICRO_QSFP			0x17
--#define SFF_8024_ID_LAST			SFF_8024_ID_MICRO_QSFP
-+#define SFF_8024_ID_QSFP_DD			0x18
-+#define SFF_8024_ID_OSFP			0x19
-+#define SFF_8024_ID_SFP_DD			0x1A
-+#define SFF_8024_ID_DSFP			0x1B
-+#define SFF_8024_ID_MINILINK_4X			0x1C
-+#define SFF_8024_ID_MINILINK_8X			0x1D
-+#define SFF_8024_ID_QSFP_CMIS			0x1E
-+#define SFF_8024_ID_SFP_DD_CMIS			0x1F
-+#define SFF_8024_ID_SFP_CMIS			0x20
-+#define SFF_8024_ID_OSFP_XD			0x21
-+#define SFF_8024_ID_OIF_ELSFP			0x22
-+#define SFF_8024_ID_CDFP_X4_PCIE		0x23
-+#define SFF_8024_ID_CDFP_X8_PCIE		0x24
-+#define SFF_8024_ID_CDFP_X16_PCIE		0x25
-+#define SFF_8024_ID_XPO				0x26
-+#define SFF_8024_ID_LAST			SFF_8024_ID_XPO
- #define SFF_8024_ID_UNALLOCATED_LAST		0x7F
- #define SFF_8024_ID_VENDOR_START		0x80
- #define SFF_8024_ID_VENDOR_LAST			0xFF
-@@ -96,7 +114,11 @@ int sff_decode_module_eeprom(uint32_t type, const uint8_t *data, uint32_t length
- #define SFF_8024_CTOR_RJ45			0x22
- #define SFF_8024_CTOR_NO_SEPARABLE		0x23
- #define SFF_8024_CTOR_MXC_2x16			0x24
--#define SFF_8024_CTOR_LAST			SFF_8024_CTOR_MXC_2x16
-+#define SFF_8024_CTOR_CS			0x25
-+#define SFF_8024_CTOR_SN			0x26
-+#define SFF_8024_CTOR_MPO_2x12			0x27
-+#define SFF_8024_CTOR_MPO_1x16			0x28
-+#define SFF_8024_CTOR_LAST			SFF_8024_CTOR_MPO_1x16
- #define SFF_8024_CTOR_UNALLOCATED_LAST		0x7F
- #define SFF_8024_CTOR_VENDOR_START		0x80
- #define SFF_8024_CTOR_VENDOR_LAST		0xFF
--- 
-2.47.3
+rte_eal_params_enable/disable_auto_probe(params)
 
+rte_eal_init_with_params(params)
+
+The advantage of this is that we keep all structures internal and hidden,
+and by providing parameter-specific APIs we can type-check parameters as
+they are added, giving meaningful error messages. For example, we can check
+the cpuset matches available CPUs on the system as the lcore is added, not
+later at init time. I'm also thinking - and this is a subject for
+discussion - that we can use the new API surface to try and simplify and
+rationalize the list of args (so long as its well-documented). For example,
+have "in-memory" mode on by default, and instead of giving a specific API
+for it, we have functions to enable/disable multi-process. Have the
+functions try and follow the intent of what the user might want, rather
+than exposing the exact details of all the flags used to achieve the
+result.
+
+/Bruce
