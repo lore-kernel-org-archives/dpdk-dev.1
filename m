@@ -2,70 +2,72 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BA5D606A32D
-	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 08:25:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F4F7606A31D
+	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 08:25:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PWdXfKBK
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bnbU64gI
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 15D6D4111C;
-	Tue,  8 Dec 2026 09:25:34 +0100 (CET)
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com
- [74.125.82.178])
- by mails.dpdk.org (Postfix) with ESMTPS id EEFD341133
- for <dev@dpdk.org>; Tue,  8 Dec 2026 09:25:31 +0100 (CET)
-Received: by mail-dy1-f178.google.com with SMTP id
- 5a478bee46e88-386d1859e1cso642241eec.0
- for <dev@dpdk.org>; Tue, 08 Dec 2026 00:25:31 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 0145A42686;
+	Tue,  8 Dec 2026 09:25:39 +0100 (CET)
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com
+ [74.125.82.177])
+ by mails.dpdk.org (Postfix) with ESMTPS id EB4B840EE4
+ for <dev@dpdk.org>; Tue,  8 Dec 2026 09:25:37 +0100 (CET)
+Received: by mail-dy1-f177.google.com with SMTP id
+ 5a478bee46e88-385c497bf94so4296335eec.1
+ for <dev@dpdk.org>; Tue, 08 Dec 2026 00:25:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796718330; x=1797323130; darn=dpdk.org;
+ d=gmail.com; s=20260707; t=1796718336; x=1797323136; darn=dpdk.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=PcTYs3s8lalnOY/bplTPNg3lM9hW6aKzolPG7758J+o=;
- b=PWdXfKBKhOZN3UoIELgr4YeSp7j3R8rV3ltQi8UOrmfL3sGlcigmLPAJEWyFXGE2s/
- TGG2uOUx87DuSeFZsm4UoZZPUceUIOXd4r3utTcRXEYO85MXfyoHWAk2KmlEeQqWEUKi
- 78w1gM3TLZfSu4PZNiF+SnCFTfv6yY2Rbz8bq8RMUBPeSLCjgvJ0fRX4SBD6nRTtTshU
- DW41lREP7qSLBMCil5dR7l517m020VeTxL82kOovPJ0vuet9KCp0uQMxDv38/oH7fR15
- fCmPGCQ8Leag5qdmAWlwqyWdm3BuJjeUC1DeI/zkLQx5wjJ+nFXM3weQj1wYVlkTsbv3
- wWhg==
+ bh=PvCRaGMKPoMSlhAYzaJH+EpO+jbRM/UfeEux7hPQA7s=;
+ b=bnbU64gID/tAd3ak9x5sbK/kXV1DER2uxZe7uO0iVQKCMVGi/kDWfhgWqDwl/SUZqP
+ mLZkwqfuqwcJtPMHgd4b5eu2wm0Z9+gMLwjb2fY4raAYYzfjVxVz/URVDQ1d1YhLzdGt
+ a9UzaywXvY+i0fpjB6OFd23d5q2tY9syNM+9wlG0TLA/nYqGE/s1i391KybXJZjVcmMh
+ lQ6Psz6M4+qCRN4ZMtYkP0TKqJHwIC+zCHYZr5SzL/9kPTw8gacnMc3erC1CWpVq7r50
+ fOb6e5Wgc8nalENq9M2MetaKo6Dbab0N9VAn4kgivNSlDAfNLcTOXQu3UKFKrzqpwyvg
+ 9oSQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796718330; x=1797323130;
+ d=1e100.net; s=20260707; t=1796718336; x=1797323136;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=PcTYs3s8lalnOY/bplTPNg3lM9hW6aKzolPG7758J+o=;
- b=B4pDaxNnMmu2ij2y9itonzcy0BOPMrTarzmEyaieyUD0z2NKRBotPFAj5YURwrEHz3
- UpNE7V7CkyZeyDcqtusiu8Ck6m3PvdGv5WvZ8G9tumR/gStSxZz+lKiC3VQwDTLtfbYm
- wnH6/vsgD3i4lywXDR4gm1ei2J75IkSVpBHsNdPetNO3nXla0HG4aoVeHcVlDCegoI+t
- 6YbLyDJ14/9N+psuOxrA0iYxD303CmO41jKtqZTm5rDDkOtGLuo1ZwqURfasyE3o0wy5
- j2jEuz2iwomD0SMpvxUlfN1+rIqx6g+9zPXmVazNS4biCdUSCimWFVfpt2MCAM8xIrz5
- ekIQ==
-X-Gm-Message-State: AB4q+uG1B7ipeueA0k0GHAAHtTOblAno7a6IVU84DZQwb5/waDHNuzYA
- iE157tpCgQgi+UuWFkRFhW0s3qVFgmw0tGmgbWAPc6aH+OLFpnrsgmOCyosVCw==
-X-Gm-Gg: AZFdTZdZ6rg2iDA7BewKrAQ9ZiwhukAibKutB460Y0VKGQFrJ0qg0i43oZlC4wJLvko
- 0EY8MAwqUkC4rX9GOPeywWqiLfp6dAB/waZtlOHhMmVMBQhfDXZG/3Z6ml/yztko2+lJLc1raNe
- OheTvAIvmX/2S5b0VjvId+yvkr2cfSUSOk8sJTsCtB62AQDsrBZcBBLrnpaJj/84S1KIds4UxX2
- MW748VYCVHEhzRgg4xo8yti6bGuW0Xhnfe7FT7lJDAQCyRhhqhc7HHduVHsj1OWWPoNESrd1QT/
- geAWopeU7S4b5WjCqbQpWQRlvElfT/LyB4838/+4yHt1KZ6LA8zXx7efxPU1n6FkNxqIyIpQ5Wq
- O4vEf13628ByEgkDoeT+5IFS2FZ5prqHjmJzX1XNuknQBGeJFghlR25qkNzVpmlduXIu2EP/oBe
- exyk0t1gYL3P3dxU1WnzHumrHgoPPHMQY8+ChnSgxbjYFLlp7Pm2jTI2bFjsYG5NKxafCphdYrM
- PxRleeUJm/4egmyhNJjCSfZQGfBl2DrSZaK0h47gsI6M9fXlUn6lKs//u+2icFnYSqBlD9KC2+Z
- 7Xvd1ET+CVJ1VduO+DAiQkVGocqga3+vo00hDzmrqcaNoCxMhR/GtFz4dVd2bNpja0NlGjn8HAD
- C9KtAlRvrd7aSwYaZ3Yin0k64mfvcPJY=
-X-Received: by 2002:a05:7300:c00f:20b0:386:9618:309c with SMTP id
- 5a478bee46e88-389ac064069mr2253589eec.22.1796718330182; 
- Tue, 08 Dec 2026 00:25:30 -0800 (PST)
+ bh=PvCRaGMKPoMSlhAYzaJH+EpO+jbRM/UfeEux7hPQA7s=;
+ b=zExsvwA0n0eC5UtmnTGf2F7X6MuMq/x/ncecq2OTTVABbYTDcNFXkp1pnxjMuS2fh8
+ KX6eab02Xgs4g4pl9Zfzj0ARGTlDyggsMOXP1x460OkkQHT79bimIkQ7d63PHdryp8q/
+ 2G/IGUDZ1X1kgHeQ3MwzjmyzC6qCAoHxh49ReuNg4lVlAngw4XGDpysM7UOKY9xLvbEW
+ FfDdS5g3Ae+5+BS/HuQcRQew4XeZisCqIQyMZBOkH+L6tvUoPuQ8DSA6pRO7Smtz1xZ7
+ X/YEVrBY629RCfPZ43P8hdL9E1AH1ITKi9H86SGhYkl4+ssSHsp53o8/QQ8mSOzdzaSn
+ UK3w==
+X-Gm-Message-State: AB4q+uG4a321LRKsgnuvR6Dm+gsfBQr374fpgVoAt4ILgegZE22Xc1Xi
+ cVJY9k6o4O+bN6UzYhx/oV+407drDti1aiaXJxutIbHoMq0IeSD75uCcK5wAGA==
+X-Gm-Gg: AZFdTZePOu3faCwFy1Q7X6EbOWePY5tRKb6NvvonpaAiLTHxeT4HZnVkdbMsr4sqEoY
+ KQlvvE6K0O6L5bbD9yUkda+JXeZHhzq6HRGiWY48/0VSnt/+Jmu00THuiVq04u5UbqhXTMiDadA
+ Zdd2ZSXAhnkdcljrhA0K4b6Q4vrSiST91JuBuHWkDWzThiII/faEYttpKKlCgvAELhMfx0R4iSw
+ PHxNyjMLhAIj23wnBIkKZxCHaqoGA9KtcgvOX9Bg2BpBApmNhAp8tkIx+aLyVHgYare2knk6U7B
+ IxT0zSytdgs3tgM0etsp7uSzn1y9zqzLR62xC8DThXVMs8pRffYDL9FM8EKiut9Uk4NM5YvPGoF
+ FYNWxPhiDsTmlAu7sSNBVboaPlgSFwMbRcd1ASY7/3b+zTfbA5TLPrsKb7Ciqz0yRGktsYiLGiA
+ WChzWLHyiG8s9C4obLf4YswVQao5kCQ5fXh9RrqPKhM8EA4WlE4j49jgnnwC9HsSqinRh8acv1v
+ TI9zKVMvIw+bsQhqTRCK6ptobyokhHVxAUVJiVo8XSXIBRvx7T5Kcs6fboWdLvp4zTrDAIX9IlH
+ WtHuuzQ/viOgiqdYAyJRaACaiCfBahHXRaB1ryKC/3fM7845xOqVGBcEqIdSnSEDyH58mTILmUR
+ 9yrmzCBZ1b2uBY+T2k7AIqknKaXzCbEM=
+X-Received: by 2002:a05:7301:4307:b0:386:c850:1f25 with SMTP id
+ 5a478bee46e88-387521ae7aamr13890050eec.21.1796718336070; 
+ Tue, 08 Dec 2026 00:25:36 -0800 (PST)
 Received: from mac.com ([136.24.82.250]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-3875218c6a6sm51371395eec.5.2026.12.08.00.25.26
+ 5a478bee46e88-3875218c6a6sm51371395eec.5.2026.12.08.00.25.30
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Tue, 08 Dec 2026 00:25:29 -0800 (PST)
+ Tue, 08 Dec 2026 00:25:35 -0800 (PST)
 From: Scott Mitchell <scott.k.mitch1@gmail.com>
 To: dev@dpdk.org
 Cc: stephen@networkplumber.org, thomas@monjalon.net, david.marchand@redhat.com,
- mb@smartsharesystems.com, Scott Mitchell <scott.k.mitch1@gmail.com>
-Subject: [PATCH v11 5/8] net/af_packet: reject invalid ring parameters at probe
-Date: Tue,  8 Dec 2026 00:24:56 -0800
-Message-ID: <20261208082459.27417-6-scott.k.mitch1@gmail.com>
+ mb@smartsharesystems.com, Scott Mitchell <scott.k.mitch1@gmail.com>,
+ linville@tuxdriver.com, stable@dpdk.org
+Subject: [PATCH v11 6/8] net/af_packet: do not block in Tx when the ring is
+ full
+Date: Tue,  8 Dec 2026 00:24:57 -0800
+Message-ID: <20261208082459.27417-7-scott.k.mitch1@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261208082459.27417-1-scott.k.mitch1@gmail.com>
 References: <20261204160128.17277-1-scott.k.mitch1@gmail.com>
@@ -90,171 +92,87 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The kernel rejects a ring whose block size is not a multiple of the
-page size or exceeds INT_MAX, whose frame size is smaller than
-TPACKET2_HDRLEN or not a multiple of TPACKET_ALIGNMENT, or whose frame
-count is not a multiple of frames per block. Probe accepted these and
-failed later in setsockopt(PACKET_RX_RING) with only EINVAL.
+When the TX ring was full, tx_burst called poll() with no timeout and
+could block the lcore indefinitely. Return the number of packets queued
+instead, as other ethdev drivers do, and let the caller retry the rest.
 
-Check them at probe next to the existing frame size test, together with
-the minimum frame size for Rx and a ring size limit of 2GB, above which
-the 32-bit mmap() length wraps, and document the constraints.
+The kick on every non-empty burst keeps the kernel processing frames
+left in SEND_REQUEST, so a full ring drains on later bursts once the
+kernel can send again.
+
+Fixes: 364e08f2bbc0 ("af_packet: add PMD for AF_PACKET-based virtual devices")
+Cc: linville@tuxdriver.com
+Cc: stable@dpdk.org
 
 Signed-off-by: Scott Mitchell <scott.k.mitch1@gmail.com>
 ---
- app/test/test_pmd_af_packet.c             | 41 +++++++++++++++++++++++
- doc/guides/nics/af_packet.rst             | 18 +++++-----
- drivers/net/af_packet/rte_eth_af_packet.c | 24 +++++++------
- 3 files changed, 65 insertions(+), 18 deletions(-)
+ drivers/net/af_packet/rte_eth_af_packet.c | 32 +----------------------
+ 1 file changed, 1 insertion(+), 31 deletions(-)
 
-diff --git a/app/test/test_pmd_af_packet.c b/app/test/test_pmd_af_packet.c
-index dbfd224e62..f03d904cb6 100644
---- a/app/test/test_pmd_af_packet.c
-+++ b/app/test/test_pmd_af_packet.c
-@@ -1256,6 +1256,46 @@ test_af_packet_frame_config(void)
- 	return TEST_SUCCESS;
- }
- 
-+/*
-+ * Test: Ring geometry the kernel would reject is refused at probe
-+ */
-+static int
-+test_af_packet_invalid_frame_config(void)
-+{
-+	const unsigned int pagesize = getpagesize();
-+	/* framecnt 0 means one block, so only the named constraint is broken */
-+	const struct {
-+		unsigned int blocksz, framesz, framecnt;
-+	} bad[] = {
-+		{ pagesize + 2048, 2048, 0 },	/* blocksz not a multiple of the page size */
-+		{ 1u << 31, 2048, 0 },		/* blocksz above INT_MAX */
-+		{ pagesize, 64, 0 },		/* framesz too small for a minimum Rx frame */
-+		{ pagesize, 2040, 0 },		/* framesz not a multiple of TPACKET_ALIGNMENT */
-+		{ pagesize, 2048, pagesize / 2048 + 1 }, /* framecnt not a block multiple */
-+	};
-+	char devargs[128];
-+	unsigned int i, framecnt;
-+	int ret;
-+
-+	if (!tap_created) {
-+		printf("SKIPPED: TAP interface not available (need root)\n");
-+		return TEST_SKIPPED;
-+	}
-+
-+	for (i = 0; i < RTE_DIM(bad); i++) {
-+		framecnt = bad[i].framecnt != 0 ? bad[i].framecnt :
-+			   bad[i].blocksz / bad[i].framesz;
-+		snprintf(devargs, sizeof(devargs), "iface=%s,blocksz=%u,framesz=%u,framecnt=%u",
-+			 TAP_DEV_NAME, bad[i].blocksz, bad[i].framesz, framecnt);
-+		ret = rte_vdev_init("net_af_packet_bad_frame", devargs);
-+		if (ret == 0)
-+			rte_vdev_uninit("net_af_packet_bad_frame");
-+		TEST_ASSERT(ret != 0, "Expected failure with %s", devargs);
-+	}
-+
-+	return TEST_SUCCESS;
-+}
-+
- /*
-  * Test: Qdisc bypass configuration
-  */
-@@ -1831,6 +1871,7 @@ static struct unit_test_suite af_packet_test_suite = {
- 		TEST_CASE(test_af_packet_invalid_bad_iface),
- 		TEST_CASE(test_af_packet_invalid_qpairs),
- 		TEST_CASE(test_af_packet_frame_config),
-+		TEST_CASE(test_af_packet_invalid_frame_config),
- 		TEST_CASE(test_af_packet_frame_layout),
- 		TEST_CASE(test_af_packet_frame_max_size),
- 		TEST_CASE(test_af_packet_qdisc_bypass),
-diff --git a/doc/guides/nics/af_packet.rst b/doc/guides/nics/af_packet.rst
-index d7fb4162fd..d46fd23b9a 100644
---- a/doc/guides/nics/af_packet.rst
-+++ b/doc/guides/nics/af_packet.rst
-@@ -27,10 +27,13 @@ Some of these, in turn, will be used to configure the PACKET_MMAP settings.
-     Possible choices: hash, lb, cpu, rollover, rnd, qm (optional, default hash);
- *   ``ignore_outgoing`` - ``rte_eth_rx_burst()`` returns only incoming packets
-     (optional, disabled by default);
--*   ``blocksz`` - PACKET_MMAP block size (optional, default 4096);
-+*   ``blocksz`` - PACKET_MMAP block size (optional, default page size; Note:
-+    multiple of page size, less than 2GB);
- *   ``framesz`` - PACKET_MMAP frame size (optional, default 2048B; Note: multiple
--    of 16B);
--*   ``framecnt`` - PACKET_MMAP frame count (optional, default 512).
-+    of 16B, at least 144B);
-+*   ``framecnt`` - PACKET_MMAP frame count (optional, default 512; Note: multiple
-+    of ``blocksz`` / ``framesz``, and each ring, ``blocksz`` times the number of
-+    blocks, must be less than 2GB).
- 
- For details regarding ``fanout_mode`` argument, you can consult the
- `PACKET_FANOUT documentation <https://www.man7.org/linux/man-pages/man7/packet.7.html>`_.
-@@ -55,9 +58,8 @@ own pre-requisites, it should be noted that the inner workings of PACKET_MMAP
- should be carefully considered before modifying some of these options (namely,
- ``blocksz``, ``framesz`` and ``framecnt`` above).
- 
--As an example, if one changes ``framesz`` to be 1024B, it is expected that
--``blocksz`` is set to at least 1024B as well (although 2048B in this case would
--allow two "frames" per "block").
-+As an example, ``blocksz`` must be a multiple of the page size, so with 4KB
-+pages a ``blocksz`` of 4096B holds two "frames" of 2048B in each "block".
- 
- This restriction happens because PACKET_MMAP expects each single "frame" to fit
- inside of a "block". And although multiple "frames" can fit inside of a single
-@@ -79,8 +81,8 @@ Set up an af_packet interface
- -----------------------------
- 
- The following example will set up an af_packet interface in DPDK with the
--default options described above (blocksz=4096B, framesz=2048B and
--framecnt=512):
-+default options described above, on a system with 4KB pages (blocksz=4096B,
-+framesz=2048B and framecnt=512):
- 
- .. code-block:: console
- 
 diff --git a/drivers/net/af_packet/rte_eth_af_packet.c b/drivers/net/af_packet/rte_eth_af_packet.c
-index 23d28dd5c6..3235588b74 100644
+index 3235588b74..00a71f59dd 100644
 --- a/drivers/net/af_packet/rte_eth_af_packet.c
 +++ b/drivers/net/af_packet/rte_eth_af_packet.c
-@@ -1294,6 +1294,7 @@ rte_eth_from_packet(struct rte_vdev_device *dev,
- 	unsigned k_idx;
- 	unsigned int blockcount;
- 	unsigned int blocksize;
-+	unsigned int frames_per_block;
- 	unsigned int framesize = DFLT_FRAME_SIZE;
- 	unsigned int framecount = DFLT_FRAME_COUNT;
- 	unsigned int qpairs = 1;
-@@ -1380,19 +1381,22 @@ rte_eth_from_packet(struct rte_vdev_device *dev,
- 		return -1;
- 	}
+@@ -31,7 +31,6 @@
+ #include <string.h>
+ #include <sys/mman.h>
+ #include <unistd.h>
+-#include <poll.h>
  
--	/* A frame must hold a minimum Ethernet frame after the Rx offset */
--	if (framesize < ETH_AF_PACKET_RX_FRAME_OVERHEAD + RTE_ETHER_MIN_LEN) {
--		PMD_LOG(ERR, "%s: framesz %u below minimum %zu", name, framesize,
--			ETH_AF_PACKET_RX_FRAME_OVERHEAD + RTE_ETHER_MIN_LEN);
--		return -1;
--	}
+ /* Added in Linux 4.20. Older kernels reject it with ENOPROTOOPT. */
+ #ifndef PACKET_IGNORE_OUTGOING
+@@ -349,7 +348,6 @@ eth_af_packet_tx(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts)
+ 	struct rte_mbuf *mbuf;
+ 	uint8_t *pbuf;
+ 	unsigned int framecount, framenum;
+-	struct pollfd pfd;
+ 	struct pkt_tx_queue *pkt_q = queue;
+ 	uint16_t num_tx = 0;
+ 	unsigned long num_tx_bytes = 0;
+@@ -358,11 +356,6 @@ eth_af_packet_tx(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts)
+ 	if (unlikely(nb_pkts == 0))
+ 		return 0;
+ 
+-	memset(&pfd, 0, sizeof(pfd));
+-	pfd.fd = pkt_q->sockfd;
+-	pfd.events = POLLOUT;
+-	pfd.revents = 0;
 -
--	blockcount = framecount / (blocksize / framesize);
--	if (!blockcount) {
-+	/*
-+	 * Constraints the kernel enforces in packet_set_ring(), room for a minimum
-+	 * Rx frame, and the Rx + Tx rings fitting the 32-bit mmap() length below.
-+	 */
-+	frames_per_block = blocksize / framesize;
-+	if (blocksize % getpagesize() != 0 || blocksize > (unsigned int)INT_MAX ||
-+	    framesize < ETH_AF_PACKET_RX_FRAME_OVERHEAD + RTE_ETHER_MIN_LEN ||
-+	    framesize % TPACKET_ALIGNMENT != 0 ||
-+	    framecount % frames_per_block != 0 ||
-+	    (uint64_t)blocksize * (framecount / frames_per_block) > UINT_MAX / 2) {
- 		PMD_LOG(ERR,
--			"%s: invalid AF_PACKET MMAP parameters", name);
-+			"%s: invalid AF_PACKET MMAP parameters: blocksz=%u framesz=%u framecnt=%u",
-+			name, blocksize, framesize, framecount);
- 		return -1;
- 	}
-+	blockcount = framecount / frames_per_block;
+ 	framecount = pkt_q->framecount;
+ 	framenum = pkt_q->framenum;
+ 	ppd = (struct tpacket2_hdr *) pkt_q->rd[framenum].iov_base;
+@@ -383,30 +376,7 @@ eth_af_packet_tx(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts)
+ 			continue;
+ 		}
  
- 	PMD_LOG(DEBUG, "%s: AF_PACKET MMAP parameters:", name);
- 	PMD_LOG(DEBUG, "%s:\tblock size %d", name, blocksize);
+-		/* point at the next incoming frame */
+-		if (!tx_ring_status_available(tpacket_read_status(ppd))) {
+-			if (poll(&pfd, 1, -1) < 0)
+-				break;
+-
+-			/* poll() can return POLLERR if the interface is down */
+-			if (pfd.revents & POLLERR)
+-				break;
+-		}
+-
+-		/*
+-		 * poll() will almost always return POLLOUT, even if there
+-		 * are no extra buffers available
+-		 *
+-		 * This happens, because packet_poll() calls datagram_poll()
+-		 * which checks the space left in the socket buffer and,
+-		 * in the case of packet_mmap, the default socket buffer length
+-		 * doesn't match the requested size for the tx_ring.
+-		 * As such, there is almost always space left in socket buffer,
+-		 * which doesn't seem to be correlated to the requested size
+-		 * for the tx_ring in packet_mmap.
+-		 *
+-		 * This results in poll() returning POLLOUT.
+-		 */
++		/* ring full: return short, the caller retries the rest */
+ 		if (!tx_ring_status_available(tpacket_read_status(ppd)))
+ 			break;
+ 
 -- 
 2.54.0 (Apple Git-157)
 
