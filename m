@@ -2,80 +2,74 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C697606A31D
-	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 20:40:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B893606A32F
+	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 21:22:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=bjH4M5rP
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XLbgIHB7
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 10A304028D;
-	Tue,  8 Dec 2026 21:40:08 +0100 (CET)
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com
- [209.85.214.176])
- by mails.dpdk.org (Postfix) with ESMTPS id A6ECF4028B
- for <dev@dpdk.org>; Tue,  8 Dec 2026 21:40:06 +0100 (CET)
-Received: by mail-pl1-f176.google.com with SMTP id
- d9443c01a7336-2f1d18fbb98so389765ad.3
- for <dev@dpdk.org>; Tue, 08 Dec 2026 12:40:06 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id C242E4028D;
+	Tue,  8 Dec 2026 22:22:51 +0100 (CET)
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com
+ [209.85.215.170])
+ by mails.dpdk.org (Postfix) with ESMTPS id B51C14028B
+ for <dev@dpdk.org>; Tue,  8 Dec 2026 22:22:50 +0100 (CET)
+Received: by mail-pg1-f170.google.com with SMTP id
+ 41be03b00d2f7-cdece95eca4so75748a12.1
+ for <dev@dpdk.org>; Tue, 08 Dec 2026 13:22:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796762405;
- x=1797367205; darn=dpdk.org; 
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=MAF4AlFU2fkGhWsuEo/YCPa7L31VnsdeGy20PeJt+ew=;
- b=bjH4M5rP0QLer+8AnckNg8W4hz7fQyH0I6+SiG70zuoEhd9lKtJ+3/9+GDgMlzTjmJ
- 4J2rLUEDpqZhxsteZ1vNlNBoKdz+an0wR/pp1hsfI9NDojw4JqZTaqHDXAMhMyStZXwU
- x/7IDbwCFRU0N85JaI2igJgdFqSg0H5iLUBLzrLZXjbiRgr/OXy4uSxNTPGsrnsI6K7N
- 4f451fuXLuYmSnWsfs+VpkaFTKHrEYGcGSJCmIJoUpygyAPJStAG5nG7s6AubtvgWS4k
- mHeKIW5yrOxx94q1LwWHam+qlxd31G4lIWr8JdF4CJwNh7SAmIij9Ayq1f9K62Y6WWJf
- YpGQ==
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796764969;
+ x=1797369769; darn=dpdk.org; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=wM3Q2npfOXg6+cKvQShLjv/6ybQMv8gsUE5geEFRCxc=;
+ b=XLbgIHB7ELtm7MXt/JEKFhyPu+dspmQE2WtrJSDo4BgcamINZEHzyfvVcgr8GJwp8B
+ v+qp3agH0pYSwFDIvO2+gvt8XoTF8H8KzMYXKbw+r+NrDd4R6MX3OgvbP0NlYfCI5vxw
+ 6gLKsHLSlNbcVHnkaQZRRo5P4rDxi68x5omZhAg+CZo6RHZrZlaF4LHW9K03diyP8n8Q
+ prXlsAGiAT+1NKBkpO5TOhsxKQGuq16oCJsPEQWDa5H4dbTcVNEkigvuWZEtZ7miYeKf
+ 1dCZ48oUS/DbouKBaXbfJ+463LYp/OGXaYE1nU1wgQvNtLB6JR+d5A+Rbf67WMg9mX32
+ nhyQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796762405; x=1797367205;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=MAF4AlFU2fkGhWsuEo/YCPa7L31VnsdeGy20PeJt+ew=;
- b=DRTApzJF4ay9htjQUemqC4SFOwzUtGXeH/k2/ITAAALRynecEamQvcN7r77L9xmzNj
- HobJCUDZEX9Vo7rraYOeJw63iIaIu05Y/CLHoFv+YkYwPCMYisurGkPYukqjtsbrEAix
- jEgQZ/jM9D0O09+8GFprVX4nab9jYzENMdjk5qbnOmojZTp6GOwOSwmoUQeT5JzSptJm
- Phn2RbL4fhiCtKMSA9ytTx/Kdn//uIUePPU7rKuuQ3zNY59eLPQs1dgMPsNu8vDyV6vp
- awE88VVFfmnY+qNNhVLgSPVjGW6XsjaqLl9H+SMMDqx4nuM/Z7ofq3dmhP0i/W3bfa9h
- Ybsw==
-X-Gm-Message-State: AB4q+uFOhrCUWKBJGwgdzUK526gVwgiPDOGRDek+tPkhnCyUMb4jmV40
- A+vTcmROZNhsn1Sf4bPfMm6ixxfBNg0O22cdMMIyjY+yYyo0qxrYfW9lH43Om4ADwUE=
-X-Gm-Gg: AZFdTZdNvufU/heC2Fnjk/83b9BLhUZSY18Uoz5K9PLoO2haYxjjNEW9hxWHpeKrfz7
- /K8ian621wVYfLwrI9JQbfJxnLUJTDJUPJG+yDwtr8yptRcGidHM77Ic3Au9ppIujXMk+H4crBq
- l8ZZUbIfLWB7MMyaLKC77KE9sRL8tbZaTMYy13NN4ZET/+ttws+XJ4IndtfXMsQI6SvdtcGpQK8
- 5NtRAcG/IF0FXG6U3RKG4Li0xQGJs+uJBHUrnnX3SiFh/avFEWvUvrHOJedC2yeMn6fvm/pn1Hm
- sU+Rfwzo13HSbvnB6aY1UUZoPp/vkyjwvmZN9y5gV1XvPbLi4UEO7NOtPtaWo4d0NXglA78wpGg
- GTIjCd8Oto3oIPmZK39MAoxppJQ3yoI4XIQzJQuQ3cIZzqEAuuu8xYJ1BdD2cSP3vIVpDPXnaff
- W9UqKfKE/M+EyQdhUuvWC+yy6yoPb5b/mXulqvCP6DdupJKYwPn6T48+6V0vS8anRsFfHUN4eoO
- TpmCKQMaEOFnrbHbNb2Z7lM0TaOO3CRSipQcwC25Q+QLhTLvLJgacGDRBcVf2tRkFT8xhXQp78B
- F6k38IuE35TqdH22oVDUJH79Px52wMTxhktXJhf79wTcaeHtWhecHcmxoJ0Xtvar1BbhGQ==
-X-Received: by 2002:a17:902:e745:b0:2f1:4efb:5636 with SMTP id
- d9443c01a7336-2f42c550e0cmr4200285ad.61.1796762404768; 
- Tue, 08 Dec 2026 12:40:04 -0800 (PST)
-Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
+ d=1e100.net; s=20260707; t=1796764969; x=1797369769;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=wM3Q2npfOXg6+cKvQShLjv/6ybQMv8gsUE5geEFRCxc=;
+ b=GVWDSUVSOv5XICFPjvixt6lvEixyg1R+bqwU3/SIFvmafBATaKRhXmI3/B021LSJR9
+ wNN/duWl6YUufdP+xcfYLpvCpn4zcKothKI0OyLC2CLgI36ybSqr1TFgshHtTGBrqz4O
+ b5IzTiHEJp+mQtCbc99Wj1IQnREfZFHhnHXrkXVnrFpdquSbROO+Hy4bwApILQ9LFOxG
+ PpNMj/uAWCfJ7MBKAqt21ZFThV8aPhBoFAbe10uuoDrayznleeQqohBzBC8CeoMjtwC0
+ rHyEWipGW9YwNu3ciJTZw4EA5irzhNOvsIzTmZiLxzy91emuQuz/C63uvCgnMQ40WaIZ
+ qnag==
+X-Gm-Message-State: AB4q+uERL/H//C5tmZ7G+e5yuCadNvk0aE14GZRrtgXKh5MxbXhgadpK
+ EZ93PcmGdcs5r9Zqs6Mn7HeLR1EjfelJBKmT5guB+PwajPZuRUgrZS6kabfYqJDUOTH9NjNqDtv
+ rt9SGsMs=
+X-Gm-Gg: AZFdTZeRgg7l0BhrgGAG99l7y3hwQVlAbgJZ2FIg/d3PSYG3+6aMkYf45FvWwsSwmgT
+ BPyspZsh2eRgZuzHuKByZaORILBRYecEYSqX6AVpM/wbTOziXLDe23/Q5bo7vNlEB05kCKKbtLR
+ EhiF78y/BoX1RPW2UnsoBjUiKq4QdAzI/ljgXmOkbaNsD9kcJgU74OpTwmjmf1qON7HPU04DTeW
+ 3crn3EVIrub12UgN7rr/qAXYK+QBxF9F2pSiuTSqrJ91vjaMO0KYgBxL/5MoeO2+/5X1cmr2FOa
+ UK4w4u9JW8RdJIFGfYRk4erkg8zAVOlq0EmuX42TNoBDYkUNJ1vPEoe8GEvMXaDtJH1YwnRLBX4
+ Tal9rMCNAz5uTl/uEf7Kj9AV43+zK+b+3h3SrbOh1S7Kvm5wWDb1TNHXiAnPjyFD8jD0GHRJdg+
+ 2HZuzT5a8tQXF2XD2i7czvlgqWyBqQjOBPCHv9mSzD/q72jWSS4hR1kSp9+6EeGu2mqQaeQVn42
+ VqFpTMUnWv8x67onWnqLuFwmvu+q2afivpvEci4Wsdr22fPyQbhhjGnXxztj0rE4r8f4F8vq7H8
+ I+PbnxWQWXpUWkazhGwROaYKqtBQUr7TDvlAeW6KdNc7Ryv10w3lz001zrRoI6LEDDmH
+X-Received: by 2002:a17:90b:51c3:b0:3b7:e613:3408 with SMTP id
+ 98e67ed59e1d1-3b86f386a52mr805634a91.4.1796764968931; 
+ Tue, 08 Dec 2026 13:22:48 -0800 (PST)
+Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f42c3de24fsm1828205ad.51.2026.12.08.12.40.03
+ 98e67ed59e1d1-3b84bdc7fd9sm5953864a91.12.2026.12.08.13.22.48
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 12:40:04 -0800 (PST)
-Date: Tue, 8 Dec 2026 12:40:01 -0800
+ Tue, 08 Dec 2026 13:22:48 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
-To: Konstantin Ananyev <konstantin.v.ananyev@yandex.ru>
-Cc: dev@dpdk.org
-Subject: Re: [PATCH v5 09/68] kvargs: add numeric conversion helpers
-Message-ID: <20261208124001.76ded484@phoenix.local>
-In-Reply-To: <d940a692-2088-4650-9cdf-a24e593c711f@yandex.ru>
-References: <20260914054912.755403-1-stephen@networkplumber.org>
- <20261205205221.1131118-1-stephen@networkplumber.org>
- <20261205205221.1131118-10-stephen@networkplumber.org>
- <d940a692-2088-4650-9cdf-a24e593c711f@yandex.ru>
+To: dev@dpdk.org
+Cc: Stephen Hemminger <stephen@networkplumber.org>
+Subject: [PATCH 0/6] argparse: fix numeric argument parsing
+Date: Tue,  8 Dec 2026 13:22:06 -0800
+Message-ID: <20261208212246.946406-1-stephen@networkplumber.org>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -85,76 +79,57 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 6 Dec 2026 10:03:57 +0000
-Konstantin Ananyev <konstantin.v.ananyev@yandex.ru> wrote:
+Bruce Richardson noticed that the argparse numeric parsers accept input
+they should reject. Looking closer, there were several problems, all from
+the strto*() return and errno not being checked the way the C library
+requires:
 
-> > +
-> > +	base = kvargs_get_base(&str);
-> > +	if (base == 0)
-> > +		return -EINVAL;	/* doubled 0x prefix */  
-> 
-> Stupid q: why just not use strtoul/strol() for base detection too?
-> 
-> I.E. start with base==10.
-> 
-> If *endptr == 'x' or 'X' (or 'b'/'B' if we also want to support binary 
-> numbers),
-> 
-> then give it another try with adjusted base?
-> 
-> Probably the same can be done for sign.
+  - "--count=" and "--count=   " were accepted as zero, because
+    strtol() leaves errno clear and returns zero when it finds no
+    digits at all.
 
-The longer answer from AI was:
+  - "--mask=-1" on an unsigned argument wrapped to the type maximum.
+    The uint8/16/32 range tests catch the wrapped value by accident,
+    but a u64 has no such test, so -1 became 18446744073709551615.
 
+  - A rejected int value was stored through val_saver anyway, so a
+    caller which seeds the variable with a default loses it. The
+    unsigned parsers already got this right.
 
-Not a stupid question, and the retry would work. The reason for doing it
-up front is that the obvious way to write the retry is to hand the string
-back to strtoul() with base 0, and base 0 means a leading zero selects
-octal:
+  - parse_arg_u64() held the result in an unsigned long, which
+    truncates above UINT32_MAX on LLP64 targets where the ERANGE
+    check cannot see it.
 
-	strtol("010", &end, 0)	== 8
+The octal patch is a behaviour change rather than a fix: base 0 means
+a leading zero selects octal, so "010" parsed as eight and "08" was
+rejected as an invalid digit. No argument in the tree is documented
+as taking octal, so the base is now chosen from the prefix, matching
+what the kvargs helpers do for devargs. That one is deliberately not
+marked for stable; the rest are.
 
-That has been a recurring surprise in devargs: no driver documents octal,
-and "010" meaning eight is not what anyone types. kvargs_get_base()
-returns 10 or 16 and never 0, so there is no code path where the C
-library can pick octal for us:
+The final patch adds test cases for each of the inputs above, plus
+checks that a negative on a signed type, a 0x prefix and a leading
+plus still work.
 
-	static int
-	kvargs_get_base(const char **str)
-	{
-		if (!kvargs_skip_hex_prefix(str))
-			return 10;
+Stephen Hemminger (6):
+  argparse: fix 64-bit argument truncation on LLP64
+  argparse: do not overwrite int argument on parse failure
+  argparse: reject empty numeric argument
+  argparse: reject negative value for unsigned argument
+  argparse: do not read leading zero as octal
+  test/argparse: add numeric parsing cases
 
-		return kvargs_has_hex_prefix(*str) ? 0 : 16;
-	}
+ app/test/test_argparse.c    | 71 +++++++++++++++++++++++++++++++
+ lib/argparse/rte_argparse.c | 83 +++++++++++++++++++++++++++++++------
+ 2 files changed, 142 insertions(+), 12 deletions(-)
 
-(the 0 there is an error signal for a doubled "0x0x" prefix, not a base).
+-- 
+2.53.0
 
-So "010" is ten:
-
-	rte_kvargs_to_uint("010")	= 10
-	rte_kvargs_to_uint("0x10")	= 16
-	rte_kvargs_to_uint("0X1F")	= 31
-	rte_kvargs_to_uint("0x0x1")	= -EINVAL
-
-On the sign, consuming it first is what lets the unsigned helpers reject
-a negative instead of wrapping it. strtoul() applies the minus sign to
-the unsigned result, so dev_caps_mask=-1 silently enables everything.
-Parsing the magnitude unsigned and applying the sign ourselves gives:
-
-	rte_kvargs_to_uint("-1")	= -EINVAL
-	rte_kvargs_to_int("-1")		= -1
-
-It also sidesteps INT64_MIN, whose magnitude is one past INT64_MAX, so
-strtoll() cannot represent it. There is a comment in rte_kvargs_to_int()
-about that.
-
-A retry would need the sign stripped before the prefix anyway, to handle
-"-0x10", so it ends up doing the same two steps in two passes rather
-than one.
