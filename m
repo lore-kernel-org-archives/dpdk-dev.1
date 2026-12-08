@@ -2,48 +2,47 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53D82606A32D
-	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 00:28:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0048606A31D
+	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 00:31:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=3c+omfVD
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=JN/ZhPRt
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id A6479402A3;
-	Tue,  8 Dec 2026 01:28:08 +0100 (CET)
-Received: from canpmsgout09.his.huawei.com (canpmsgout09.his.huawei.com
- [113.46.200.224])
- by mails.dpdk.org (Postfix) with ESMTPS id 3287D40278
- for <dev@dpdk.org>; Tue,  8 Dec 2026 01:28:06 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id AFAB1402A3;
+	Tue,  8 Dec 2026 01:31:11 +0100 (CET)
+Received: from canpmsgout12.his.huawei.com (canpmsgout12.his.huawei.com
+ [113.46.200.227])
+ by mails.dpdk.org (Postfix) with ESMTPS id 9502A40278
+ for <dev@dpdk.org>; Tue,  8 Dec 2026 01:31:10 +0100 (CET)
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=Z5Tu0HEbAiDmW3KJmSs3E3MljU3hmdPQ61Ijo9Z+j2k=;
- b=3c+omfVDEiT7N11q1GwfI3If6j8z/0ryHBSNmG43xS+EJYJ+vBU+n2seJMie5K2zVHOQJwYhG
- J7f3TmllvLEsQI8Z9I7bCLSv65CF9RU1q+9VzBHhw87zOjgi9/oC01k5zzZahAzjfPlCtFdSWWu
- G/Qft236/7a+xLzYdmgMZ7s=
-Received: from mail.maildlp.com (unknown [172.19.163.163])
- by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jk0Bh6vdmz1cyPF;
- Tue,  8 Dec 2026 08:26:20 +0800 (CST)
+ bh=V2HaLNFGYGkkwQyo/rbb7TlMhH+NvTqRZh21zrXTN7k=;
+ b=JN/ZhPRtftpwc9J3Ox0kgfYolZvYQZ5biWTV6deneAuwiqpMEqhem5v+sXEKlx0Zatrmy7PJJ
+ rJu5NL6w1hCVW0vPUescGqG01drwX8j1xb8J+nNBdEcmOsMlQKufOQh8zkOW3tWWQDfE7wLJk/v
+ CaBW0phUwTWIxbn1J9IHFuc=
+Received: from mail.maildlp.com (unknown [172.19.162.92])
+ by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jk0HP6RcMznTWL;
+ Tue,  8 Dec 2026 08:30:25 +0800 (CST)
 Received: from kwepemo500009.china.huawei.com (unknown [7.202.194.199])
- by mail.maildlp.com (Postfix) with ESMTPS id 8552140588;
- Tue,  8 Dec 2026 08:27:54 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id 9300E40565;
+ Tue,  8 Dec 2026 08:31:07 +0800 (CST)
 Received: from [10.67.121.161] (10.67.121.161) by
  kwepemo500009.china.huawei.com (7.202.194.199) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 8 Dec 2026 08:27:54 +0800
-Message-ID: <583a562a-5472-413f-917a-ea9a99769ff8@huawei.com>
-Date: Tue, 8 Dec 2026 08:27:53 +0800
+ 15.2.2562.56; Tue, 8 Dec 2026 08:31:07 +0800
+Message-ID: <c57242d6-e138-4370-b399-add749562ac4@huawei.com>
+Date: Tue, 8 Dec 2026 08:31:06 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 17/68] dma/skeleton: use kvargs numeric helpers
+Subject: Re: [PATCH v5 45/68] net/hns3: use kvargs numeric helpers
 To: Stephen Hemminger <stephen@networkplumber.org>, <dev@dpdk.org>
-CC: Kevin Laatz <kevin.laatz@intel.com>, Bruce Richardson
- <bruce.richardson@intel.com>
+CC: Xingui Yang <yangxingui@huawei.com>
 References: <20260914054912.755403-1-stephen@networkplumber.org>
  <20261205205221.1131118-1-stephen@networkplumber.org>
- <20261205205221.1131118-18-stephen@networkplumber.org>
+ <20261205205221.1131118-46-stephen@networkplumber.org>
 Content-Language: en-US
 From: fengchengwen <fengchengwen@huawei.com>
-In-Reply-To: <20261205205221.1131118-18-stephen@networkplumber.org>
+In-Reply-To: <20261205205221.1131118-46-stephen@networkplumber.org>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 7bit
 X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
@@ -66,19 +65,17 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Acked-by: Chengwen Feng <fengchengwen@huawei.com>
 
-On 12/6/2026 4:49 AM, Stephen Hemminger wrote:
-> The lcore argument is converted with atoi(), which validates nothing:
-> a malformed value such as "abc" becomes zero, and the range check that
-> follows only catches a value which happens to land outside it.
+On 12/6/2026 4:50 AM, Stephen Hemminger wrote:
+> hns3_parse_mbx_time_limit() checks neither errno nor the end pointer, so
+> a malformed value such as "abc" is taken as zero and then silently
+> ignored by the range test that follows.
 > 
-> Use rte_kvargs_to_int() with the lcore range, and log the key and the
-> range when it does not fit.
+> The range test is now part of the conversion, which keeps the existing
+> behaviour of leaving the default in place when the value is out of
+> range.
 > 
-> The parsing function returns void and probe does not fail on a bad
-> argument, which is left alone here: an unusable lcore still falls back
-> to the default. Only the "Parse lcore_id" message is now skipped when
-> the conversion failed, since it reported a value which had not been
-> parsed at all.
+> The device capability mask parser is converted separately, later in this
+> series, since it needs the hexadecimal handler rather than a decimal one.
 > 
 > Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 
