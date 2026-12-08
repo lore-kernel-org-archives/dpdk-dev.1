@@ -2,73 +2,72 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BA5A606A31D
-	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 23:11:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25451606A31D
+	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 23:12:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=VrTDO6g5
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XJZ4fvoS
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 74FE742EF1;
-	Wed,  9 Dec 2026 00:05:19 +0100 (CET)
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com
- [209.85.214.180])
- by mails.dpdk.org (Postfix) with ESMTPS id 13EB442EF1
- for <dev@dpdk.org>; Wed,  9 Dec 2026 00:05:18 +0100 (CET)
-Received: by mail-pl1-f180.google.com with SMTP id
- d9443c01a7336-2f037bc348dso2866595ad.0
- for <dev@dpdk.org>; Tue, 08 Dec 2026 15:05:18 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 4228A42EF4;
+	Wed,  9 Dec 2026 00:05:21 +0100 (CET)
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com
+ [209.85.214.176])
+ by mails.dpdk.org (Postfix) with ESMTPS id DBE8042EF4
+ for <dev@dpdk.org>; Wed,  9 Dec 2026 00:05:19 +0100 (CET)
+Received: by mail-pl1-f176.google.com with SMTP id
+ d9443c01a7336-2f0621eec70so3007875ad.2
+ for <dev@dpdk.org>; Tue, 08 Dec 2026 15:05:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796771116;
- x=1797375916; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796771118;
+ x=1797375918; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Lm7aADYFVgHQ887edQ0CjpiJw+vF9ZXPORHf8ANgbyE=;
- b=VrTDO6g5/GElsERUgeSGzgT6o1HRrGsImB7MysF7zSpv+aJYfw+Z4cKZfaBarJ2npB
- ep8oWbWzk13woVThOqxraS78vpw5v6KJfD9LYB2xmT5HUtauuuOEJOBDXl3YrCofM/lQ
- vLSxGwvq2gBOAHib7iAb2Yako5jqZXgzv9+Z+93H+X36UvnKfKp6pNaLQBEq2dXAEoee
- 9e9TAqvLOhqJiQHQPmjr4fNQ0Xkpq/o7Lk8ly8WwOSd2lEtSme6ESZsPD6YF2ZV6WNOK
- uNYgWl422POHeqjgRQtXBq24zfJPY+bAHKdT/7odfyW/ZeRtJyB1aok7O13qODLILS0c
- O62w==
+ bh=E7LdRaVIiOnMmTXoirBvKNaSBDsLcUf7FAS5HHnsk00=;
+ b=XJZ4fvoS/I/eaue793ouUsEHQ5v/sbtvk9sYg0rkHXqNvS4kmUllDPnht+xElwNlb+
+ YEyMs4OC64p2aHZx1n5s7BB4RIEJjJG0XYW3c/3SEHEJJcQBZvFgnflSLsNk1J/nWjAs
+ AUwYcTHF49Hqa5XtCp/J1+cpIixtxaKYPVEKahK5w4SKrjTp0qE3a0wEIF5BBY52UC7W
+ 9JL0R+CaDeoprEp0bF73MvE2X7lQOFxdpTOt8Z6YLwSS0F2gZR4b3kGmoQX/AHdNKadx
+ 6tP8/aPL4+3kB3R0XugGy28pyipMAdIaOfPGPECpzLUMEpv3C5xLhvT2/71Lp/mp6uxG
+ Znpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796771116; x=1797375916;
+ d=1e100.net; s=20260707; t=1796771118; x=1797375918;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=Lm7aADYFVgHQ887edQ0CjpiJw+vF9ZXPORHf8ANgbyE=;
- b=dG/rrircxk8CJ+kZnxQgy08GvH1aoXGrbtlNcJ18ISmHJCYyujv98ltXNf1dAkm1/y
- CtAcV0Mq8+gvMSK5MUZoyl9WDm7DuhoMiaF1EsXRZdLFHUjR/bwBGa+xq9ukLmP/o6M1
- z29+1GRoX0NzmwBQZxpqkCFhNYPlNZsUtPcDwbK3vcqaz7pUGsa5pAADX4yQkxATFruF
- TOJJ2NlwDEoDrFPOLzIksSVjdm/Bs8IQGMAVPDLtCll4i/RQiQZYFYab4R6CRmQ290Ap
- fX1Z4bqFi6LKAAoQe5Bk85Ar7zoA/lA3XBHl+HS9KujBSIDDsaz0ivOzIw63RJfyOUWb
- CzSQ==
-X-Gm-Message-State: AB4q+uES+Ay4xNxwN2MW+6UnPZy12UdzWptu/5Yis4Lnggi5KJwnfVZ9
- 6Jik5D1FyFR7oEIsk6SJkgEhMTxhCVkgKMC1xgQcbb5dBdj7LnmxC5msXR1yYSmUokIYD0xFZT7
- QHvjnTH8=
-X-Gm-Gg: AZFdTZdCltewqFj2uP11u53lLYzflt3OZ7DlHqmAz3c5MGKXG8/qUGkVDpINeXZwiHk
- 7ow8MXUJ6uI6gkLcJ9Bc4Kehobw6VPd87LL0r2OAV93Gv7b/xvlIwZBcFaMDiYVOcfiPYL5LT6e
- eINlj+Z8qOY3ubZ6lKtiNnX5Z9tqc4RHnuyfzmUS/RwTmg6oLUwvxAbRHTtJrk1e79Ig7nQr/Bx
- pDwaUU//dUEf4wfS7zZPpOPKFl34tx6xsv/uWfyci+DXs4Z7vDnHJP0WU1mOitPY65saf9VEtO2
- pJG1yv4uI9hXlgoJBkIbhvFHRvwPIWvzofAEgFJEXFpkNpRPiMWPVHRX2uozOCgprJJA/jqy4b1
- 67IvLAARUm26tpPGWU9DaYaUVm2WU2e+HcBEeqq+2VX3T3OVrvmwSMwUJZDCYTWdHa5MRvkdZg3
- ub3smK4a0iRGHI7Cgp3l+mxdpuzAXAKbcmvPorah3kp9KDAIxhplIp1S0mig047nT8cIh0vFN1F
- vVRzJY4roVfWB6Oj4ovT8Xl9uhL36X8rDFmv4+8+4XdJasFr/HfVOZi2uUdsbxYxHD08SepU5kN
- EBl+YhPCJxMQivWowXoU7n9DiiKZWKheAVTACah/n2JBAgDO5XSThmnq5kvljT1BVv+ITkyUyro
- t5sooAPmQgS8NXw==
-X-Received: by 2002:a17:902:d541:b0:2ef:f2b9:d1ea with SMTP id
- d9443c01a7336-2f42c55f57emr7712495ad.39.1796771116598; 
- Tue, 08 Dec 2026 15:05:16 -0800 (PST)
+ bh=E7LdRaVIiOnMmTXoirBvKNaSBDsLcUf7FAS5HHnsk00=;
+ b=joTQ9uCVayMZg/D49ozGWFRK5JjQ8Y9j/XZI6m4k+d0dqn8iPIX2usUOQEPHaj7uDo
+ EH0KRJUtJW5LM5PijDD/e/rxH49R+kVjQC3oyRa7PqmIfEcjgYpsVCCo5KQOfTlLrDP/
+ HfD8LvES8xvJDASmBYnWviPRDKQXdwiWHnvVMbAwHjvX20YB0xMvlXylQ66K00H8tYlA
+ CRNnp66fxrbbbbx7lYE464DBuDsdJjZmepiz2KznOoO8XbaD+V/cnrACEDIm3MWFmmMt
+ et1RWttuTL7yUilM5PDtqv89CWcS5D4vY1UUaeLK/e19kfa+KIORihbJ6owB8IWgeO0r
+ SPlA==
+X-Gm-Message-State: AB4q+uHD2HwMmPUEjzpb6MrzloiZqQvzbGduOjyFlYiPv+qN4fesFV8W
+ 0qo5hYhW+m+2xm1KwObEFETr2mJse9LfaNqmKp94akHMHmTgWfxs/hBQjZWioObjb14jTHoDgrb
+ QyLNGrzo=
+X-Gm-Gg: AZFdTZdFyjgILTqkeMXkDwGbiDcn8GcyJ7jXlSCNFNASRZOU54JFvk3SBhFXhLrsi17
+ iP1YANHpbFKRT1EKpldMK822lgGJYjiYGTvqPqAS1SrlNPBUcNuiVA7wENwRG9bt3JAzHuXf/br
+ dfRuNhI4UNozDdY+L+rGbOYlRbk53EPb/aLKa/1JLKx6EpdhId/frOZYdSpbuxRGtET/DrIh3Vv
+ U0SfoRxyeTynBvSCJ6YtMaLzs6Wanpi3rg0l5or8H+2vcuzOFx+lFqPlnddQOxO4Vcmw3ku/NqR
+ Y18lcsHujLpyEeDFTBQcTtcQORnWWK2kBugnvWjJNqsE+ODsBPCk/h7JsY0WGRJh5ynJnu2sEb6
+ t6FepKbhfWek7j8vb6kFI5YjUy3g7vUZUAbm1LLIjNZ/8tTlsU+q0HTS8APOXfX2wodO+vktcWs
+ +h5U21CHFDyxGTF0V4y6+LBqrqQN+wtqcgsnkL4bq+Yx+L54qa3C994xI7/Ocf4L+eFLdN2oI47
+ aSHYxZgLO35FfRqSDjfAOMZRLiQdYrUzNfud0VOg7JjdFFxdfQKgUofLa60s1Is8/Ug7Q1/3U+T
+ xEJVa26CfGij2K9iCkKF5BRbPEi7DwcuI7CD6PeUBgGXnc0uViQc3Sbss0ZAMr0IiBBd
+X-Received: by 2002:a17:903:1a0d:b0:2f0:436d:bdce with SMTP id
+ d9443c01a7336-2f42c56fd8bmr8585925ad.46.1796771118447; 
+ Tue, 08 Dec 2026 15:05:18 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f42c3c58eesm3204685ad.34.2026.12.08.15.05.14
+ d9443c01a7336-2f42c3c58eesm3204685ad.34.2026.12.08.15.05.16
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 15:05:15 -0800 (PST)
+ Tue, 08 Dec 2026 15:05:17 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Chengwen Feng <fengchengwen@huawei.com>
-Subject: [PATCH v6 62/68] dma/hisi_acc: use kvargs numeric helpers
-Date: Tue,  8 Dec 2026 15:02:46 -0800
-Message-ID: <20261208230338.1352062-63-stephen@networkplumber.org>
+ Jay Zhou <jianjay.zhou@huawei.com>
+Subject: [PATCH v6 63/68] crypto/virtio: use kvargs numeric helpers
+Date: Tue,  8 Dec 2026 15:02:47 -0800
+Message-ID: <20261208230338.1352062-64-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261208230338.1352062-1-stephen@networkplumber.org>
 References: <20261028141750.310963-1-stephen@networkplumber.org>
@@ -92,35 +91,62 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-hacc_dma_parse_queues() open codes the errno and end pointer checks the
-helper performs. A queue count of zero is rejected by making one the
-minimum of the accepted range, as before.
+get_integer_arg() never checks the end pointer and returns -errno, so a
+malformed value such as "abc" leaves errno untouched, converts to zero
+and is reported as success. It also used base 0, so a leading zero
+silently selected octal.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
-Acked-by: Chengwen Feng <fengchengwen@huawei.com>
 ---
- drivers/dma/hisi_acc/hisi_acc_dmadev.c | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ drivers/crypto/virtio/virtio_user_cryptodev.c | 21 ++-----------------
+ 1 file changed, 2 insertions(+), 19 deletions(-)
 
-diff --git a/drivers/dma/hisi_acc/hisi_acc_dmadev.c b/drivers/dma/hisi_acc/hisi_acc_dmadev.c
-index 196aaadc05..7db93852a3 100644
---- a/drivers/dma/hisi_acc/hisi_acc_dmadev.c
-+++ b/drivers/dma/hisi_acc/hisi_acc_dmadev.c
-@@ -660,13 +660,10 @@ hacc_dma_parse_queues(const char *key, const char *value, void *extra_args)
- {
- 	struct hacc_dma_config *config = extra_args;
- 	uint64_t val;
--	char *end;
+diff --git a/drivers/crypto/virtio/virtio_user_cryptodev.c b/drivers/crypto/virtio/virtio_user_cryptodev.c
+index 4daa188e1d..9844debeaf 100644
+--- a/drivers/crypto/virtio/virtio_user_cryptodev.c
++++ b/drivers/crypto/virtio/virtio_user_cryptodev.c
+@@ -345,23 +345,6 @@ get_string_arg(const char *key __rte_unused,
+ 	return 0;
+ }
  
- 	RTE_SET_USED(key);
- 
+-static int
+-get_integer_arg(const char *key __rte_unused,
+-		const char *value, void *extra_args)
+-{
+-	uint64_t integer = 0;
+-	if (!value || !extra_args)
+-		return -EINVAL;
 -	errno = 0;
--	val = strtoull(value, &end, 0);
--	if (errno == ERANGE || value == end || *end != '\0' || val == 0) {
-+	if (rte_kvargs_to_uint(value, 1, UINT64_MAX, &val) < 0) {
- 		HACC_DMA_LOG(ERR, "%s invalid queues! set to default one queue!",
- 			    config->dev->name);
- 		config->queues = HACC_DMA_DEFAULT_QUEUES;
+-	integer = strtoull(value, NULL, 0);
+-	/* extra_args keeps default value, it should be replaced
+-	 * only in case of successful parsing of the 'value' arg
+-	 */
+-	if (errno == 0)
+-		*(uint64_t *)extra_args = integer;
+-	return -errno;
+-}
+-
+ static struct rte_cryptodev *
+ virtio_user_cryptodev_alloc(struct rte_vdev_device *vdev)
+ {
+@@ -432,7 +415,7 @@ virtio_user_pmd_probe(struct rte_vdev_device *vdev)
+ 
+ 	if (rte_kvargs_count(kvlist, VIRTIO_USER_ARG_QUEUES_NUM) == 1) {
+ 		if (rte_kvargs_process(kvlist, VIRTIO_USER_ARG_QUEUES_NUM,
+-					&get_integer_arg, &queues) < 0) {
++					rte_kvargs_handle_u64, &queues) < 0) {
+ 			PMD_INIT_LOG(ERR, "error to parse %s",
+ 					VIRTIO_USER_ARG_QUEUES_NUM);
+ 			goto end;
+@@ -441,7 +424,7 @@ virtio_user_pmd_probe(struct rte_vdev_device *vdev)
+ 
+ 	if (rte_kvargs_count(kvlist, VIRTIO_USER_ARG_QUEUE_SIZE) == 1) {
+ 		if (rte_kvargs_process(kvlist, VIRTIO_USER_ARG_QUEUE_SIZE,
+-					&get_integer_arg, &queue_size) < 0) {
++					rte_kvargs_handle_u64, &queue_size) < 0) {
+ 			PMD_INIT_LOG(ERR, "error to parse %s",
+ 					VIRTIO_USER_ARG_QUEUE_SIZE);
+ 			goto end;
 -- 
 2.53.0
 
