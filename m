@@ -2,73 +2,73 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97997606A31D
-	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 23:09:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB7F0606A31D
+	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 23:09:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=q6xiX4N+
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=HR1hvwKg
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id C346942E82;
-	Wed,  9 Dec 2026 00:04:48 +0100 (CET)
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com
- [209.85.214.172])
- by mails.dpdk.org (Postfix) with ESMTPS id 500AA4069F
- for <dev@dpdk.org>; Wed,  9 Dec 2026 00:04:47 +0100 (CET)
-Received: by mail-pl1-f172.google.com with SMTP id
- d9443c01a7336-2f04ad2c46dso2331565ad.2
- for <dev@dpdk.org>; Tue, 08 Dec 2026 15:04:47 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 604EB42E83;
+	Wed,  9 Dec 2026 00:04:50 +0100 (CET)
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com
+ [209.85.214.171])
+ by mails.dpdk.org (Postfix) with ESMTPS id C595042E83
+ for <dev@dpdk.org>; Wed,  9 Dec 2026 00:04:48 +0100 (CET)
+Received: by mail-pl1-f171.google.com with SMTP id
+ d9443c01a7336-2f04bea9a93so3237175ad.3
+ for <dev@dpdk.org>; Tue, 08 Dec 2026 15:04:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796771086;
- x=1797375886; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796771087;
+ x=1797375887; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=L48OYv5qy9/oEI1ijPYg3XOd0PweHZNyR18g+Xm5vBA=;
- b=q6xiX4N+yaFTQzXDvn7LWn/Q4DJUW+VKxV7KAIM5E4KWGZx7ahN+jQxhoSjJNsaQZK
- GYgz449O0GQ1FZ2Em+N0W8QeXtM3yf8LDMP9L65TmUcINU8Xspk5I4k4Ilk1rT1PkojV
- 5wL8BwOBsfGc3Nt4eEAAcSXBLzeprx63+4CIVpSgwg8Y4CNVSD16OUOBv12oyUbkt6HW
- nAfZCL3+TbOLB5N5IUN6Iqb6Q4Knzt8GXqK2ajHJqQCWKYxEnH3eXV2K5XK9QIHyUvPw
- sb1RpXTC114ZzF9aM3/VJcyiXgNfBRXxj6i5tpWnANi9dhE1goTpDhua8X1C6USi6I7W
- g9Sg==
+ bh=qT4KPf6w+9OnwIF+8C6JST6kcSLSLKvsNz5UzEFanq4=;
+ b=HR1hvwKggEuxia+yNLTm5dr0ZP87OVARUXppgsLMbi5taIxvLlphNovreKS6sA9jC9
+ F5aq9UN3sTKxVZmmqRJDX8PRtJG3UoqqjcaMiwXohfi7IWkwWsTLgvi+ug9fiHqhx+fQ
+ qxNKbmBA2YgcDUXJmJJ5R07/HjiuTu4Cw2dDK04IY/47TJD2W3UzkKZIt+35b0b31Jnd
+ YB8E7OUZvtaZ60h9EIc+CRqZEehtn8AG8I8tqpS0XfRnl8aT13sRf/lxRveXqy4GhVAY
+ fR8kETZ6xUI5Pky1WqUk2mOle1381nsCAp7gUi8PrxxvLK0bjMbhBj+cmeyRJeuspfGO
+ sVTg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796771086; x=1797375886;
+ d=1e100.net; s=20260707; t=1796771087; x=1797375887;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=L48OYv5qy9/oEI1ijPYg3XOd0PweHZNyR18g+Xm5vBA=;
- b=KC9wdY5BFID0XuNxkp7aipuTdUc0K6ANWpCrYomt22KmN32q0lM677utiTuMAj/tkV
- FkHBprP5DBhtYKjv/RYMZvN/Uo4y2fhgHFRnYsb98w7Xt6LFSr0PpUe6NBcMtPuU+HA7
- ChyyGzpsqIfbBVZuaL9TIAw3iizLCnnGl4NNGgaunxB810pwpw/gyzHlrsYewLMXqkju
- WSlLxG/iUXFRa4bLPZ/1q+b/WVeZo6U1G3ukEDqTJQAJQfKoBmdyvK70jcIz4L9gLAGO
- MKTVODfibAWp/RXgLpK0Z3r8su+2ngppP/zMMTIM56SVdgktAnn9EyHf/9juSrlnOgVz
- //eA==
-X-Gm-Message-State: AB4q+uGUDV63NWJ+jKbn8DXY6DXDzsrEjtQq0XpYylGHqrq80O3YGreU
- 6pCkB+OWTU1kFfhONx7voi3YhgwjhIg/k5Za5LJ9wMHAdlXUurV3vxiNaDbIBBFcAbs4aZuEHKh
- W3O23Ze8=
-X-Gm-Gg: AZFdTZfXyd2iys024DsyuCf2f6Ez2RgNhVjJPCVa/rbd+ujon165QVfeEusjXjOYiBm
- Z3Hx6Oqm8VuPhMtcgyuXOG2c3gF9Ss+hBqA15hR/rhADNUQo53phNkQ922ZZIZDYM0g5b0elIsq
- oP/UWY1FBYBBunBZwTqbnkWHgKKlTe4wvsptWZ3lEdrWj6OGc2KAkuDfpKmHkjSUUB+0yxW8qgp
- mQ3CLEo9g49HsA7sRGOQF9BNgj63H63StM9jbMOWgWDOzBmTNM9UTLlk+a4LiV7FaDeEajRvWGM
- G3PTvAPlA0XYVTQtd6pEEXrknnoBz9X4i4oNbnWF0ocDuQyeB1vVHBTVyLUAu8Q0o8WNTAe2094
- yeEliQMPCq26szwIHESz34qZ7cnNWTJgUHSVXnJknOPqNJ8oCb+WRPIC6Y3LaUrjPM5VUtfBhSs
- UM4a7n8WySW4rlw8sTjsfpxmn/pb3aENEEhle62APl5jS+dD7qplfThLgkOyW8tdF2ZdI+EVR+x
- nGawgaxc0UXoJdXSCoU2KztRrOFYbLlRccDmOKiZR469RAHCmNdlj7J0Le1JdT+ZilmKYktpKEL
- LcnJ0FtGi0dtOsT+YmSZh+bfDOPBtOAQSOl7IgoC7Or0zAbVPk7WsmZye+3F8a5ZsUjYxYZ3UZS
- enQKPpfMJbA3TCw==
-X-Received: by 2002:a17:902:ecc6:b0:2ed:e22b:77a2 with SMTP id
- d9443c01a7336-2f42c5731e1mr7904105ad.55.1796771085831; 
- Tue, 08 Dec 2026 15:04:45 -0800 (PST)
+ bh=qT4KPf6w+9OnwIF+8C6JST6kcSLSLKvsNz5UzEFanq4=;
+ b=eHRIcPsU8x5lqT46AHpMVJ25H5BtSidTMIcsO0x/tQREcLuKHXKL2F0WE2cqTNCF+C
+ e17r+2ADM0xI5gJBsX4CJdo11svPtWyIdX02DvN6eTzR1V7gMuVXWjpzRBop3s7ZGg2n
+ h5QcsIc0oI3WCBH/7KvDdnxF4fP2AXNQw6XsKjbdSaNYNy2gMjOTSY7gmfqUbWA6UI6W
+ 3I+s7huH/JZRzckSTyJwAZsgnOCsRcp0fSAU2D42hDCvd5jtWERwQzPR4qOS4/OgiC0P
+ Usb81t3Y0nlSmS0rDOuc7eAcETOoqdjgUxa9pAH+7YfgyhojeQ0haG4/FiWu3lG6MUNM
+ AgfA==
+X-Gm-Message-State: AB4q+uGEYL3/6HHNQB1N2rZkGhRzYPLXoDom1lYO/TV7wXCn/g0kJ16l
+ 7dM4uthUZpCXqbT8xJXTH8bIPc5uBNNn67zCdayaTcTwpJ29FvVQ7QxCMZz6dpGNqJKqnO4r8iA
+ pRD4ZyAs=
+X-Gm-Gg: AZFdTZdvFW8iSGyNt6WDTRJEWAahZpcxGlLcgfX7bOsAnkWWQxjcuXj/S2Zz90gaCRs
+ 9rPB6Hef64DlL2PkXTlYghIIfS502K2wLnL5kEXMOWLm70DPM3Y8pgGBmkXEWcxjOUbgAZvvzUj
+ R349UEh5Nl2XtxdXQpjJMvQxOqBypHu1tRAB+6lp3SpEkOzn/xFjtm+FM1ddBD/4taoa9PVMVG+
+ lrs1jUbNjGJvliTC/mb71CA04hSJx/01yaAUQOL/nj8ovspQEUavjib1WOzIZh0RZhnjrsTze5c
+ MH/RPK+0QE8tDMlV2ahqyWQT/JlQ9gpE4MZTG5gdsqZmoV5JpEUCLPF0T2ej9xoKk/HFSMvag4J
+ SuR2YIO7QpPgZwvdBH/0irFBeJRoRlnrxGq19o06jPEuUUMstWmPTJW8lS0kM7u0zq+pc15NbOF
+ XwAaDKxqZHvy99o4zKsw9cxF1xfPtVYKZeBmW24lxB5sh1Qi/7lwvHBDJCZkLf+Rn345/4Kt5Ql
+ 1G+5QAYAYWOYmRsJTVLY7MOdYicgdwiT2SXsEEezL3GJ45/08n+NHdof4QvkA6A7cdnCuXfLnYd
+ LkpBY2rH2o/rrfkd1KpCy41qzaV4OEqpasgf/p7NGEmU8QvDME0DYvlNoG7Fz3of8ZIZ
+X-Received: by 2002:a17:903:245:b0:2ef:cf8a:622f with SMTP id
+ d9443c01a7336-2f42c3f8e8emr8521335ad.17.1796771087146; 
+ Tue, 08 Dec 2026 15:04:47 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f42c3c58eesm3204685ad.34.2026.12.08.15.04.44
+ d9443c01a7336-2f42c3c58eesm3204685ad.34.2026.12.08.15.04.46
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 15:04:44 -0800 (PST)
+ Tue, 08 Dec 2026 15:04:46 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Vamsi Attunuru <vattunuru@marvell.com>
-Subject: [PATCH v6 39/68] net/octeon_ep: use kvargs numeric helpers
-Date: Tue,  8 Dec 2026 15:02:23 -0800
-Message-ID: <20261208230338.1352062-40-stephen@networkplumber.org>
+ Devendra Singh Rawat <dsinghrawat@marvell.com>,
+ Alok Prasad <palok@marvell.com>
+Subject: [PATCH v6 40/68] net/qede: use kvargs numeric helpers
+Date: Tue,  8 Dec 2026 15:02:24 -0800
+Message-ID: <20261208230338.1352062-41-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261208230338.1352062-1-stephen@networkplumber.org>
 References: <20261028141750.310963-1-stephen@networkplumber.org>
@@ -92,78 +92,108 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-parse_flag() uses atoi(), which cannot report an error, so a malformed
-value is silently taken as zero. The result was only ever used as a
-boolean, so use rte_kvargs_handle_bool() and drop the local handler.
+qede_args_check() ignores the end pointer, so "1junk" is accepted, and
+uses base 0, so a leading zero silently selects octal.
 
-This also accepts the usual spellings such as "on" and "true" in
-addition to 0 and 1.
+On failure it returned errno, a positive value, where the kvargs
+handler contract expects a negative error code; return -EINVAL.
 
-The boolean uses rte_kvargs_process_opt(), so that a bare key with no
-value enables the option.
+Both arguments are booleans, so drop qede_args_check() and use
+rte_kvargs_handle_bool() on qdev->enable_tx_switching directly. The
+handler needed the device only to reach that field and to apply the
+VF argument on a VF alone, so the IS_VF() test moves to the caller and
+the loop over valid_args[] becomes two explicit calls.
 
-Add missing error checking for bad devargs strings.
+The old handler accepted any integer and reduced it with "!!", so
+"vf_txswitch=2" meant true. It is now rejected, along with the other
+values that are not booleans. A bare key enables tx-switching.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/octeon_ep/otx_ep_ethdev.c | 25 ++++++++-----------------
- 1 file changed, 8 insertions(+), 17 deletions(-)
+ drivers/net/qede/qede_ethdev.c | 55 ++++++++++------------------------
+ 1 file changed, 16 insertions(+), 39 deletions(-)
 
-diff --git a/drivers/net/octeon_ep/otx_ep_ethdev.c b/drivers/net/octeon_ep/otx_ep_ethdev.c
-index ddd3d092c3..959f872b24 100644
---- a/drivers/net/octeon_ep/otx_ep_ethdev.c
-+++ b/drivers/net/octeon_ep/otx_ep_ethdev.c
-@@ -32,42 +32,33 @@ static const struct rte_eth_desc_lim otx_ep_tx_desc_lim = {
- 	.nb_align	= OTX_EP_TXD_ALIGN,
+diff --git a/drivers/net/qede/qede_ethdev.c b/drivers/net/qede/qede_ethdev.c
+index 93fc75ad0a..62ab4320f2 100644
+--- a/drivers/net/qede/qede_ethdev.c
++++ b/drivers/net/qede/qede_ethdev.c
+@@ -1201,39 +1201,14 @@ static const char * const valid_args[] = {
+ 	NULL,
  };
  
--static int
--parse_flag(const char *key, const char *value, void *extra_args)
+-static int qede_args_check(const char *key, const char *val, void *opaque)
 -{
--	RTE_SET_USED(key);
+-	unsigned long tmp;
+-	int ret = 0;
+-	struct rte_eth_dev *eth_dev = opaque;
+-	struct qede_dev *qdev = QEDE_INIT_QDEV(eth_dev);
+-	struct ecore_dev *edev = QEDE_INIT_EDEV(qdev);
 -
--	*(uint8_t *)extra_args = atoi(value);
+-	errno = 0;
+-	tmp = strtoul(val, NULL, 0);
+-	if (errno) {
+-		DP_INFO(edev, "%s: \"%s\" is not a valid integer", key, val);
+-		return errno;
+-	}
 -
--	return 0;
+-	if ((strcmp(QEDE_NPAR_TX_SWITCHING, key) == 0) ||
+-	    ((strcmp(QEDE_VF_TX_SWITCHING, key) == 0) && IS_VF(edev))) {
+-		qdev->enable_tx_switching = !!tmp;
+-		DP_INFO(edev, "Disabling %s tx-switching\n",
+-			strcmp(QEDE_NPAR_TX_SWITCHING, key) ?
+-			"VF" : "NPAR");
+-	}
+-
+-	return ret;
 -}
 -
- static int
- otx_ethdev_parse_devargs(struct rte_devargs *devargs, struct otx_ep_device *otx_epvf)
+ static int qede_args(struct rte_eth_dev *eth_dev)
  {
- 	uint8_t max_rings = CN20K_MAX_RINGS_PER_VF;
+ 	struct rte_pci_device *pci_dev = RTE_CLASS_TO_BUS_DEVICE(eth_dev, *pci_dev);
++	struct qede_dev *qdev = QEDE_INIT_QDEV(eth_dev);
++	struct ecore_dev *edev = QEDE_INIT_EDEV(qdev);
  	struct rte_kvargs *kvlist;
--	uint8_t ism_enable = 0;
-+	bool ism_enable = false;
-+	int ret;
+ 	struct rte_devargs *devargs;
+ 	int ret;
+-	int i;
  
- 	if (devargs == NULL)
- 		goto null_devargs;
- 
- 	kvlist = rte_kvargs_parse(devargs->args, NULL);
+ 	devargs = pci_dev->device.devargs;
+ 	if (!devargs)
+@@ -1243,20 +1218,22 @@ static int qede_args(struct rte_eth_dev *eth_dev)
  	if (kvlist == NULL)
--		goto exit;
-+		return -EINVAL;
+ 		return -EINVAL;
  
--	rte_kvargs_process(kvlist, OTX_ISM_ENABLE, &parse_flag, &ism_enable);
--	rte_kvargs_process(kvlist, OTX_MAX_RINGS, &parse_flag, &max_rings);
-+	ret = rte_kvargs_process_opt(kvlist, OTX_ISM_ENABLE, rte_kvargs_handle_bool, &ism_enable);
-+	ret |= rte_kvargs_process(kvlist, OTX_MAX_RINGS, rte_kvargs_handle_u8, &max_rings);
+-	 /* Process parameters. */
+-	for (i = 0; (valid_args[i] != NULL); ++i) {
+-		if (rte_kvargs_count(kvlist, valid_args[i])) {
+-			ret = rte_kvargs_process(kvlist, valid_args[i],
+-						 qede_args_check, eth_dev);
+-			if (ret != ECORE_SUCCESS) {
+-				rte_kvargs_free(kvlist);
+-				return ret;
+-			}
+-		}
+-	}
++	/*
++	 * Both arguments select the same thing. The VF one is only honoured
++	 * on a VF, which is why the two are handled separately rather than
++	 * in a loop over valid_args[].
++	 */
++	ret = rte_kvargs_process_opt(kvlist, QEDE_NPAR_TX_SWITCHING,
++				     rte_kvargs_handle_bool,
++				     &qdev->enable_tx_switching);
++	if (ret == 0 && IS_VF(edev))
++		ret = rte_kvargs_process_opt(kvlist, QEDE_VF_TX_SWITCHING,
++					     rte_kvargs_handle_bool,
++					     &qdev->enable_tx_switching);
++
  	rte_kvargs_free(kvlist);
  
-+	if (ret != 0)
-+		return -EINVAL;
-+
- null_devargs:
- 	otx_epvf->ism_ena = !!ism_enable;
- 	otx_epvf->sriov_info.rings_per_vf = max_rings;
- 
- 	return 0;
--
--exit:
--	return -EINVAL;
+-	return 0;
++	return ret;
  }
  
- static void
+ static int qede_dev_configure(struct rte_eth_dev *eth_dev)
 -- 
 2.53.0
 
