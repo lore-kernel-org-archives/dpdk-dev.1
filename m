@@ -2,75 +2,72 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A07606A31D
-	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 23:07:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AC5F606A31D
+	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 23:07:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=SD1NleyV
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=nGpvW7lv
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id A625C42DA1;
-	Wed,  9 Dec 2026 00:04:29 +0100 (CET)
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com
- [209.85.214.171])
- by mails.dpdk.org (Postfix) with ESMTPS id A98AD4279D
- for <dev@dpdk.org>; Wed,  9 Dec 2026 00:04:27 +0100 (CET)
-Received: by mail-pl1-f171.google.com with SMTP id
- d9443c01a7336-2f3f8e00920so1798195ad.1
- for <dev@dpdk.org>; Tue, 08 Dec 2026 15:04:27 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id DDF2B42DD3;
+	Wed,  9 Dec 2026 00:04:31 +0100 (CET)
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com
+ [209.85.214.174])
+ by mails.dpdk.org (Postfix) with ESMTPS id E789D42D90
+ for <dev@dpdk.org>; Wed,  9 Dec 2026 00:04:28 +0100 (CET)
+Received: by mail-pl1-f174.google.com with SMTP id
+ d9443c01a7336-2f0621eec70so3003265ad.2
+ for <dev@dpdk.org>; Tue, 08 Dec 2026 15:04:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796771066;
- x=1797375866; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796771067;
+ x=1797375867; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=sKvyOzFTCnK5BpQp3U6iWp7DPcr5YGlrqACcXd1UO0U=;
- b=SD1NleyVR8N0Jy13tToqM09AtWEpjA18cavK6NIZacH0ORYUVMnvnxCnzZpv6UDUoq
- X7dViZDbmF+nxD6tdYCgidFIN+Ya8ZHh1SICX56+EQIwcidVGbWb/BboQYMeRO/1uQJj
- MBjkgQz68Jf4bkZtWs76b3MYbYb3iEiRe61wL6lSBicbSYu4z40ktvdQgwH3khkwNDwL
- tMsdnfL1mb9SgvpnntNORXGRnBizzhnPgYlUtVtzuOtoSmHhGxrP0p5rXfl3xoC9y78T
- D5qfVb8obWo2LA/LoViY20LE9Y5E+MwYKsA9qOuwx8VHuvLY8CsCefStmNPLoHT8n1rD
- p9xA==
+ bh=coOkkg8n6nLOJYvGlI695zgjM+lG21SWysfmcLhYbsI=;
+ b=nGpvW7lvV5mcNAknPEd4LcAnIug9Qurex8F1aQC0aLZ3wgDlrSjuXMoqbD/NxriGGx
+ H4Ia3o42qDqXQ1pkceiXwl5Wd5hC5wukQ/kKywokRS2NDuTWzTS/ftYLqYiMncsxLav+
+ b4YwAN005S67wy+UiVcotM+QHvy0NMePMg9weCOshRYv0Qb1hMP0DPXfaqtmPyv6SsRz
+ ZQCRLrpaP21xtcJ0zVKETN9UwN7CmRwoiGHZActW2XPA58gJGNFQqSu8WMvfqGY30KXr
+ sZ1CKjXLAby8kcRuFpujUux2oCis8vQ6eu1cFe4n2BaBmL25Uu/su0oBoXGI4xyR6d5r
+ 9sBw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796771066; x=1797375866;
+ d=1e100.net; s=20260707; t=1796771067; x=1797375867;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=sKvyOzFTCnK5BpQp3U6iWp7DPcr5YGlrqACcXd1UO0U=;
- b=XF4okzZpvKHkV9cGY4OwS8SeoPJN2I1t2umziUujRNmoJ9jNNpJg23qgv8gE6EjD/8
- 2tSLfditWXueYiFV+KA5WAKtHbJ/dHsGjnqHnQNy1sNrG04zZ2Gc69QnIGkLOQwp3CBX
- nHru5nTZ3pLClPBYAqsLjP5/ieIAHSyOMO7JlzbNrFzvfCPnyx75y7Zq7BVTGVLS4ODo
- LCSVe5pvDVS6h2iII0nOwGWgIbgFApA5K9ubFnu01lJGeVBJxtNSSnUI+UVdQ9H60Er+
- 0DdGLNKu4r13M4c8Mw5Sl8e65T0zSjtWoSYDYy0o7aHDoTQ95ov4TSFjB0oFIkudF+m1
- YMqQ==
-X-Gm-Message-State: AB4q+uEV0ijjdOneKAqP2ZFAlWkicMgwks9UdaV0wbK5l3IsNdQrfwXC
- tLiB7hUycGKHaqpMWbvtdIC2bfW8yeWU2yVHr5lz5k6EDwX69vBqx8oz5TKL8yIzQ3xg5QDG+sc
- bnhkxY90=
-X-Gm-Gg: AZFdTZclZ1NFd1ExAQLrXMTbd/qLHpR/rKUrc+ZuPvQY2hE2EjFTlfuV4MMI7yYvnl7
- sBsTInvEScB11Vtdw20vBDS6FA3Z7hYcWNDSBiJf+5VpEWSAEnhEDLgls2I9CMC4KaZ7aJCvwxJ
- 0JhaPXUsCXiK6f/JOxAcZ9eNQM1OgZ2XsKFpEAqPdtcamNwLYDkJxnF4m+aY9Qhr+PWze/AyOEX
- b4YyxH70DTmWte14PViFt3SgyyNYDsBc83cgBjlRV76AkQyNfCvf6nc/ct3TJOxmxdFnBssaEp8
- TV3UroiwDPtBMvIoyr7t6+SWBSEYdS5DUhQ5AGJeu1xbhpI0UcVezej22v8YM5C+JHSXS6hyIUQ
- AXYqCluVbacopuhZKeyQzsy7g6sbWsU2nu9HzP9uO9DFNoVyiImav+kQ9DvRh5Z2X10MUYvf+OL
- 6OYT8Oo1k2LOe88JVLa0r/dYwsBgGbYE3SHm91Z0gJkXb22pzelf9zbFsTklZ3vGKB0Oigx0t8l
- ZiydnPlUf6dx19IvxI2Fmbo431ChRaySzl7hHmWKMlJv5MdrsJyh51u/kLouo46QBFImZIzwDeV
- qvsDZc7qpOpdkIJKkwvXDMXaXamlsl/lIKmpBdbrCYg5A++2OpjBoZ/CI2PGNzG8CcrSVP7N8Qg
- EgPYFFNkOImhlMw==
-X-Received: by 2002:a17:902:ef4d:b0:2e5:457d:6c20 with SMTP id
- d9443c01a7336-2f3fe7f892amr32065715ad.23.1796771066204; 
- Tue, 08 Dec 2026 15:04:26 -0800 (PST)
+ bh=coOkkg8n6nLOJYvGlI695zgjM+lG21SWysfmcLhYbsI=;
+ b=tfEU6Y2xlNUtC5ZpEccDdzu4ffvLH1tVIkI5WqsTMM3IbZnW0wOjvuYRetsNypotEi
+ aLi5ma1/nG3hvMYx2EAdV9JxlEdYLZImBXE5ujTj9yY9kKaAq0g5Wc0r7CbJacmLmNIE
+ J7FnzHzjWcCP3IUCkvYKuldrNS97f7vDPscWht8SZxjsuzrgzxgBXBgcwf8Oc2WyKoYJ
+ GnGO7JFyANV+SnHCTCaxe63bkyj+tEZ+kP9nZEEZ/C8TL/YgQHDryhM2A9F6L6EaTz7H
+ mAdzJcGuekj+IbPnMcNb5NKRxlWYIeCe4xwRy+htgsnm/L3zwN3h3BtkRjZ8H9Ewt59N
+ 1kgA==
+X-Gm-Message-State: AB4q+uG4fLDP+kY5KbbzRDQEqfqSV8rORa8WDKpl83Hvc1F+t28mODtP
+ tUYX43DLJgqccQuiuOCAS2uPQEdmz4eg+mKpeOoEXZGq8WrUA8jATDm7051ZM/dF32kRUkk3yEb
+ BsUoTbPk=
+X-Gm-Gg: AZFdTZeZviXhqh0sKudNREt0m1UI9ftabNVLvvCng5AMxHifjkeUffRGVCRw5wAmuME
+ +C28/EfA3CKhiY/QI+spgcM6u/aFnUfpCRUITwybWbf9t3AVN8+3e80RBLVwzSCNl+aHFH35XQv
+ H2jPCB0Mncz/X+f0dmCg5h6thUZ2AHCQOziKO4SR/bgAo139GsxlSPbnKy3IUS/MeL+OBOOzJIW
+ uDcjWz0XW87IFTHEp9zop+Ckmt7mE4ZsRq4zhjpq8svyDKAMDxdfz4FsFSJJzpz/tEvXGLEX7or
+ yc5gOvN3fBnNxdOnzsVyWuyPHWSPqGSfcVEaF6SEfLaXZZkeryCDP9Du7Xn/yK6tm6tm0UHlCzR
+ FXIPL12ArDAimaK9ZCHo6c4NoPLYATcq0/YRSdafU9HXuXfYiIMLIODNMVnATcrqcwogf7UVavI
+ 9hWsJJFrbRGRbcwhSgeQuvL4UhF0JNRCP5gptVZFxV7Ree8jDF8heS0ibHFA8Zrd5fFjjp4MDOB
+ VWtckHr6DopkueWeclw3oR8oV6U5pTI75cNhMj30CqO33xu8cuO4Whe+rmX4OnxpiBVO4af6Kmx
+ +6cxcmHr+ejcEo0YcF3DXonW6/KTi2thQfPwua37bihjbEBrvoMjvkdd894kT5boQ0uV
+X-Received: by 2002:a17:902:da8d:b0:2dd:b795:9cb6 with SMTP id
+ d9443c01a7336-2f42c42f517mr8089465ad.21.1796771067469; 
+ Tue, 08 Dec 2026 15:04:27 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f42c3c58eesm3204685ad.34.2026.12.08.15.04.24
+ d9443c01a7336-2f42c3c58eesm3204685ad.34.2026.12.08.15.04.26
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 15:04:25 -0800 (PST)
+ Tue, 08 Dec 2026 15:04:26 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Shepard Siegel <shepard.siegel@atomicrules.com>,
- Ed Czeck <ed.czeck@atomicrules.com>,
- John Miller <john.miller@atomicrules.com>
-Subject: [PATCH v6 25/68] net/ark: use kvargs numeric helpers
-Date: Tue,  8 Dec 2026 15:02:09 -0800
-Message-ID: <20261208230338.1352062-26-stephen@networkplumber.org>
+ Gaetan Rivet <grive@u256.net>
+Subject: [PATCH v6 26/68] net/failsafe: use kvargs numeric helpers
+Date: Tue,  8 Dec 2026 15:02:10 -0800
+Message-ID: <20261208230338.1352062-27-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261208230338.1352062-1-stephen@networkplumber.org>
 References: <20261028141750.310963-1-stephen@networkplumber.org>
@@ -94,37 +91,54 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The packet director argument is stored in a uint32_t but converted with
-strtol() with no validation, so a malformed value is silently taken as
-zero and a negative one wraps around. It is also converted through a
-signed long, so on a 32-bit build a value above INT32_MAX saturates at
-LONG_MAX rather than being stored.
-
-It is documented as "Pkt_dir=0x00110F10" and read as base 16, so use
-rte_kvargs_handle_hex32(), which keeps hexadecimal with or without the
-0x prefix and validates the whole string. Both the documented form and a
-bare "00110F10" are unchanged.
+fs_get_u64_arg() returns -errno on failure, but errno is not reset
+before strtoull(), so an unrelated earlier failure is reported. It also
+accepts a value with trailing garbage, and base 0 means a leading zero
+selects octal.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/ark/ark_ethdev.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/net/failsafe/failsafe_args.c | 20 +-------------------
+ 1 file changed, 1 insertion(+), 19 deletions(-)
 
-diff --git a/drivers/net/ark/ark_ethdev.c b/drivers/net/ark/ark_ethdev.c
-index d6b1abf383..c6784b64a3 100644
---- a/drivers/net/ark/ark_ethdev.c
-+++ b/drivers/net/ark/ark_ethdev.c
-@@ -896,7 +896,9 @@ process_pktdir_arg(const char *key, const char *value,
- 	struct ark_adapter *ark =
- 		(struct ark_adapter *)extra_args;
- 
--	ark->pkt_dir_v = strtol(value, NULL, 16);
-+	if (rte_kvargs_handle_hex32(key, value, &ark->pkt_dir_v) < 0)
-+		return -EINVAL;
-+
- 	ARK_PMD_LOG(DEBUG, "pkt_dir_v = 0x%x\n", ark->pkt_dir_v);
+diff --git a/drivers/net/failsafe/failsafe_args.c b/drivers/net/failsafe/failsafe_args.c
+index 1b8f1d3050..f256a9f6a0 100644
+--- a/drivers/net/failsafe/failsafe_args.c
++++ b/drivers/net/failsafe/failsafe_args.c
+@@ -345,24 +345,6 @@ fs_remove_sub_devices_definition(char params[DEVARGS_MAXLEN])
  	return 0;
  }
+ 
+-static int
+-fs_get_u64_arg(const char *key __rte_unused,
+-		const char *value, void *out)
+-{
+-	uint64_t *u64 = out;
+-	char *endptr = NULL;
+-
+-	if ((value == NULL) || (out == NULL))
+-		return -EINVAL;
+-	errno = 0;
+-	*u64 = strtoull(value, &endptr, 0);
+-	if (errno != 0)
+-		return -errno;
+-	if (endptr == value)
+-		return -1;
+-	return 0;
+-}
+-
+ static int
+ fs_get_mac_addr_arg(const char *key __rte_unused,
+ 		const char *value, void *out)
+@@ -416,7 +398,7 @@ failsafe_args_parse(struct rte_eth_dev *dev, const char *params)
+ 		if (arg_count == 1) {
+ 			ret = rte_kvargs_process(kvlist,
+ 					PMD_FAILSAFE_HOTPLUG_POLL_KVARG,
+-					&fs_get_u64_arg, &failsafe_hotplug_poll);
++					rte_kvargs_handle_u64, &failsafe_hotplug_poll);
+ 			if (ret < 0)
+ 				goto free_kvlist;
+ 		}
 -- 
 2.53.0
 
