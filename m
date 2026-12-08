@@ -2,72 +2,72 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2317606A31D
-	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 23:11:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86714606A31D
+	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 23:11:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=rVhnJ5/u
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cH1VP46v
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 219FB42EE8;
+	by mails.dpdk.org (Postfix) with ESMTP id BD54B42EEE;
 	Wed,  9 Dec 2026 00:05:17 +0100 (CET)
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com
- [209.85.214.180])
- by mails.dpdk.org (Postfix) with ESMTPS id 4205D42EE3
- for <dev@dpdk.org>; Wed,  9 Dec 2026 00:05:15 +0100 (CET)
-Received: by mail-pl1-f180.google.com with SMTP id
- d9443c01a7336-2f04bea9a93so3239655ad.3
- for <dev@dpdk.org>; Tue, 08 Dec 2026 15:05:15 -0800 (PST)
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com
+ [209.85.214.169])
+ by mails.dpdk.org (Postfix) with ESMTPS id 4331D42EDD
+ for <dev@dpdk.org>; Wed,  9 Dec 2026 00:05:16 +0100 (CET)
+Received: by mail-pl1-f169.google.com with SMTP id
+ d9443c01a7336-2f04e3bf46dso3011595ad.2
+ for <dev@dpdk.org>; Tue, 08 Dec 2026 15:05:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796771114;
- x=1797375914; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796771115;
+ x=1797375915; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=x6QlUsZFb44i/B04rNbjo9glHV9XBXr2N10flb7B8mc=;
- b=rVhnJ5/um/2BVFT4Co66QivFzy+9uyWZIxfrBkSCiXoCLSGq1KCrZ4HzPpz4YCtx5e
- 3oy5hRX67Ylr/zBjT2kVn/sRb78zMIyc/8s+BpA/RHOhw8o026C9aeFEyTX03QKROK7G
- sNGj7Z5vFhAtJ1nV7REqPxdaOqlk+x/NoyEc8sFYU5FgFNlKnG4WViUQW75r2AJl3jCo
- 3ftM84SduYYzDsgcgxCjfexlwq5G2tEBBzsHnDhbf649L+8qnev+8MLgRUQ7CfYf/yqf
- +q27iRICr9EOyZ6a+9RvHvVVh7lWBCcHTZJHijioxxjAdMoRW9LH7VKTXOdY4Ln/7icN
- SPCQ==
+ bh=3YN3i92lx980UtfjNUzDriGVCxtZuNQeIDdtyKH3IeY=;
+ b=cH1VP46vhe2grPpPPwpNDR9HhKWPbhLFsaUK05M8YW6Z3tqdYE5qxo//WpB9Cs0EjL
+ 2WMR0FghS8enQ571SuIy67y26QohaT7rs5VZ4PCCsR76/vXjCM/itdsL5CGsWjpD2nE6
+ FRlIBxY6vA/4rKxAN8bGCjJuFlUHkBasFZqNr70/CE5r7EZ3uuoCzLXbkD6FV9f6BW4+
+ Z6TKcKZbhNYeMO8Wjt0K3eFKAg5HJwZyezhJ+9vanSujjV/sR/RpwGov7d0YKWenV5DS
+ pFLhyLoN+UToH7jwMfgMupWa3qOXtiUp0RgoP7QppzX4cEHT45oy+zmmoeW03gZK3snz
+ fksw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796771114; x=1797375914;
+ d=1e100.net; s=20260707; t=1796771115; x=1797375915;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=x6QlUsZFb44i/B04rNbjo9glHV9XBXr2N10flb7B8mc=;
- b=WL96qMDGmOj5kRM7N+CbyP6UXUb+H3ryrnC4c2LXzHgvLgAElnZ8zgQJreUmCOmZ7l
- FXjg3bO0WRMoUIfGrKUVTRgd3lp9U/q7B1B+qNL0/TRU7ijPpScOfJClfnfsA0nrmasz
- kryY+Rrctl99mfj25khB6O7xCMlvDu4JK8Yt/LL4Jtnmvf4dgYokm14ZBuwmBcgm9mZA
- 99fSCsr13LouyXVTZGDGRU903KngPy/WVFkpzpy3gvxFm/YUWPV4Pn0seeufklJQsOdh
- x/FXaP/jQLhunBakO2jcDuT0TAZR2zjkPKtKtwNG1BYiKSCimdgYJfBxM0CrlB1EUSKe
- GvnA==
-X-Gm-Message-State: AB4q+uFC9Tpry5g+DxodhjRre5FSIrKqXxnOkrJvQtNjz/An2wHZhcdy
- Vhuy8kUVtFhdgjDH/mwgqjov8VEdND4TIBnzeZ5+XUAWyZMRZDVHDkrcfradNI0oYLhCJCRUuwD
- HbEFm3m8=
-X-Gm-Gg: AZFdTZc1WxtVlZ6ih0q+BmO3qThy4XpPONau03r3UyHbWyghmFN5MiSNjQcpvPWXY7j
- hGeTD51yGIfhewnqaZ1LnV+OWjv+3mMZncVrRR9DrHvvOOXrAtIcRCfXxXW7blm52fG5uiH3O/8
- MnkHIfUZGRtIWKQ4SZWR7MviqP0QyR7r89S3HxNEQBDfHCOPFPNL7KY6bEs7jRWkwdw6Rcz5YNr
- YHyR8MFLjjjAVB8mwnuCktoGh5JlbcEpVzejzeTFIMbdTCy+Jv3QNGW5vfmHTLi+9RI9eRMcf6c
- 5J6bEV+Det8xFQnyJ8759fmoWk8j/lw6f/1w6HeE7leKbRnHHim/dqyySTDGgIi5DVbU+uijo19
- Y1fGygaFjJ8kvHcD8IwTYHo8vcPC6uKCJ0GxzYYm8uMiNjTNyYHd/c3DisgXWAjeGUsAXkzWrxp
- RkHU0fYzwuj4bpXrQki/TTFo56PFIbdoRWE9+HtgtLyEnqpcZ50vcWTmqMDDiNK0i39OTg+/0bH
- yIdW7tYDKOSw4jQCDd5sXTaomJrv658qrxx6uJ22/kfEmsRVNO0atFQ0HNfYKSFkCJHNU+XKvTA
- gwIz2LvMzaHVoV1CwSy3G1rR2bI0uv7iBapmnv6Rb9/TZHqHgUDcYTcZ1uSxpOs8uU4g
-X-Received: by 2002:a17:903:1b50:b0:2e9:b7ca:cd5e with SMTP id
- d9443c01a7336-2f42c55cd3cmr8597225ad.62.1796771113632; 
- Tue, 08 Dec 2026 15:05:13 -0800 (PST)
+ bh=3YN3i92lx980UtfjNUzDriGVCxtZuNQeIDdtyKH3IeY=;
+ b=DMjgPsBXriHvvrhjtzoQqb/KGJU3REmQ/Izw0KVh9iCtOMZXAPUjph7XR5thAt6IzC
+ sEmeo4S7MjO3jB78isybaUuUubIX4MdckGziH7eslnHJzT6qCPr8zcPBl99zwqmjfTc1
+ shr4DaWj9ytDn1cyZJHYzb4urt1SLeAWc9/2OPWmSJvrQowIy6ab7nhFyxp0HP0tBWfr
+ KUCMObWyuI8OwADOu4Y0+F+Z1gp2peXYPqm1raozdTQGWRwyoco3bKHXrcXF/ODkdo/g
+ VMzD7VKKiovp/196ffSLCbGBDr4OlXTGv+zFS5ncOazBimt/ueCbZzirWaupuwvy0K60
+ tAdA==
+X-Gm-Message-State: AB4q+uEH3K0sRBBk6spWg00Cm+2jaCDaC+ypkjWsL6h8ehPVocciJ+Tz
+ 3C6U4AvWj+zt3IuoRYlYTJvlReGSBhglReUGXUbP3EMqvc0qrGb2FMP5raVFLGpW+NsdAVwWndG
+ YRZ89byE=
+X-Gm-Gg: AZFdTZd5FjkdVoKVGO16ezBcYOO+5uR0TQdwMNQlBblkQql/8vlwp1nv7D7gso80sXG
+ ua1IKPU8GftdCmCZPxVogPzUyDVX+YVMZGThyKMceNdYXd4bTLvcOwRGUZyDoOmoCErHKKOIxd+
+ cd2snCEabhhq3zPU5YtRDSuI1htI7JMPsM++0oNVYtzGHSftayQ2F1Y9fIGasuZjnBjg4zbPxVT
+ CM1HZY5c9F02z5jGiXOctrtjt2gvPz34CWO9p3xIqTRbQCt8PuFuWkiGd6uLwOB3JR4s03iVPhQ
+ r2ae+U1YGXxfHZN+1E0W+QFCUJF5pVuIVV14wvWmESDOXutr1aVAj4FWn0DRxY7ckbfQR708Eom
+ nNgGa4UPo/MyIfWMAGymlHTMSnpkJPHyLS4V7D4idq3xZz039VCQJekj5e3kcS2B64BFdyCmUnP
+ 5947C2A/Nx7rFj1s1Jnn/Oiif95oNa+w8OlwEAPvNZjjX1gmuzAifawsF9ZigGyfveL0ZE1xKhx
+ A8XUtWNR8DVWox4JWSFHGR7y556cFjQRqg2YuieqqKyRJBFbfQvrhhZa9F1AB5/4XIX8o/VGOIb
+ i//LEdSaXkfyx1mBO2irDUazWtZ41I1m0/Gv5v9JzBbCIakc4bIHP4qccre8ELxf9oqK
+X-Received: by 2002:a17:903:988:b0:2e9:3dd0:c8d with SMTP id
+ d9443c01a7336-2f42c3f99bemr8282635ad.14.1796771114734; 
+ Tue, 08 Dec 2026 15:05:14 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
  d9443c01a7336-2f42c3c58eesm3204685ad.34.2026.12.08.15.05.13
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 15:05:13 -0800 (PST)
+ Tue, 08 Dec 2026 15:05:14 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Nicolas Chautru <nicolas.chautru@intel.com>
-Subject: [PATCH v6 60/68] baseband/turbo_sw: use kvargs numeric helpers
-Date: Tue,  8 Dec 2026 15:02:44 -0800
-Message-ID: <20261208230338.1352062-61-stephen@networkplumber.org>
+ Gagandeep Singh <g.singh@nxp.com>, Hemant Agrawal <hemant.agrawal@nxp.com>
+Subject: [PATCH v6 61/68] baseband/la12xx: use kvargs numeric helpers
+Date: Tue,  8 Dec 2026 15:02:45 -0800
+Message-ID: <20261208230338.1352062-62-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261208230338.1352062-1-stephen@networkplumber.org>
 References: <20261028141750.310963-1-stephen@networkplumber.org>
@@ -91,81 +91,128 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-parse_u16_arg() never checked the end pointer, so a value such as "8junk"
-was accepted, and it used base 0, so a leading zero silently selected
-octal.
+parse_u16_arg() did nothing beyond a range checked store, so drop it
+and pass rte_kvargs_handle_u8() directly, which also gives queues_num
+the width it actually has.
 
-It was also used for both device arguments, but only queues_num is a
-uint16_t; socket_id is an int, so parsing it wrote two bytes into a four
-byte object and left the rest uninitialised.
+modem_id keeps a handler of its own, since -1 is meaningful there: it
+leaves the id unset and la12xx_bbdev_create() derives it from the
+device id. Use rte_kvargs_to_int() with that range, which also replaces
+the open coded upper bound check in the caller.
 
-The handler did nothing beyond a range checked store, so drop it and pass
-rte_kvargs_handle_u16() and rte_kvargs_handle_socket_id() directly, each
-matching the width of the field it fills.
-
-The open coded range check only tested the upper bound, so a negative
-socket id such as -5 was accepted and used. The helper checks both ends,
-accepting -1, which is SOCKET_ID_ANY, through RTE_MAX_NUMA_NODES - 1, so
-the check is now redundant and is removed.
+Propagate the parse failure out of la12xx_bbdev_probe(), which
+discarded it.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- .../baseband/turbo_sw/bbdev_turbo_software.c  | 29 ++-----------------
- 1 file changed, 2 insertions(+), 27 deletions(-)
+ drivers/baseband/la12xx/bbdev_la12xx.c | 60 +++++++++-----------------
+ 1 file changed, 20 insertions(+), 40 deletions(-)
 
-diff --git a/drivers/baseband/turbo_sw/bbdev_turbo_software.c b/drivers/baseband/turbo_sw/bbdev_turbo_software.c
-index 9d5c505943..afe6e8828d 100644
---- a/drivers/baseband/turbo_sw/bbdev_turbo_software.c
-+++ b/drivers/baseband/turbo_sw/bbdev_turbo_software.c
-@@ -1835,25 +1835,6 @@ dequeue_enc_ops(struct rte_bbdev_queue_data *q_data,
- 	return nb_dequeued;
+diff --git a/drivers/baseband/la12xx/bbdev_la12xx.c b/drivers/baseband/la12xx/bbdev_la12xx.c
+index 56fd255591..b9199189e7 100644
+--- a/drivers/baseband/la12xx/bbdev_la12xx.c
++++ b/drivers/baseband/la12xx/bbdev_la12xx.c
+@@ -912,44 +912,25 @@ setup_la12xx_dev(struct rte_bbdev *dev)
+ 	return ret;
  }
  
--/* Parse 16bit integer from string argument */
 -static inline int
--parse_u16_arg(const char *key, const char *value, void *extra_args)
+-parse_u8_arg(const char *key, const char *value, void *extra_args)
 -{
--	uint16_t *u16 = extra_args;
--	unsigned int long result;
+-	uint8_t *u8 = extra_args;
 -
+-	uint64_t result;
 -	if ((value == NULL) || (extra_args == NULL))
 -		return -EINVAL;
 -	errno = 0;
 -	result = strtoul(value, NULL, 0);
--	if ((result >= (1 << 16)) || (errno != 0)) {
--		rte_bbdev_log(ERR, "Invalid value %lu for %s", result, key);
+-	if ((result > UINT8_MAX) || (errno != 0)) {
+-		rte_bbdev_log(ERR, "Invalid value %" PRIu64 " for %s",
+-			      result, key);
 -		return -ERANGE;
 -	}
--	*u16 = (uint16_t)result;
+-	*u8 = (uint8_t)result;
 -	return 0;
 -}
 -
- /* Parse parameters used to create device */
+-/* Parse integer from integer argument */
++/*
++ * Parse the modem id.
++ *
++ * A dedicated handler is needed because -1 is meaningful here: it leaves the
++ * modem id unset, and la12xx_bbdev_create() then derives it from the device
++ * id. rte_kvargs_handle_i8() alone would also accept anything down to -128.
++ */
  static int
- parse_turbo_sw_params(struct turbo_sw_params *params, const char *input_args)
-@@ -1869,20 +1850,14 @@ parse_turbo_sw_params(struct turbo_sw_params *params, const char *input_args)
+-parse_integer_arg(const char *key __rte_unused,
+-		const char *value, void *extra_args)
++parse_modem_id(const char *key, const char *value, void *extra_args)
+ {
+-	int i;
+-	char *end;
+-
+-	errno = 0;
++	int64_t modem_id;
+ 
+-	i = strtol(value, &end, 10);
+-	if (*end != 0 || errno != 0 || i < 0 || i > LA12XX_MAX_MODEM) {
+-		rte_bbdev_log(ERR, "Supported Port IDS are 0 to %d",
+-			LA12XX_MAX_MODEM - 1);
++	if (rte_kvargs_to_int(value, -1, LA12XX_MAX_MODEM - 1, &modem_id) < 0) {
++		rte_bbdev_log(ERR, "Invalid %s, must be -1..%u", key,
++				LA12XX_MAX_MODEM - 1);
+ 		return -EINVAL;
+ 	}
+ 
+-	*((int8_t *)extra_args) = i;
+-
++	*(int8_t *)extra_args = modem_id;
+ 	return 0;
+ }
+ 
+@@ -970,20 +951,16 @@ parse_bbdev_la12xx_params(struct bbdev_la12xx_params *params,
  			return -EFAULT;
  
- 		ret = rte_kvargs_process(kvlist, turbo_sw_valid_params[0],
--					&parse_u16_arg, &params->queues_num);
-+					rte_kvargs_handle_u16, &params->queues_num);
+ 		ret = rte_kvargs_process(kvlist, bbdev_la12xx_valid_params[0],
+-					&parse_u8_arg, &params->queues_num);
++					rte_kvargs_handle_u8, &params->queues_num);
  		if (ret < 0)
  			goto exit;
  
- 		ret = rte_kvargs_process(kvlist, turbo_sw_valid_params[1],
--					&parse_u16_arg, &params->socket_id);
-+					rte_kvargs_handle_socket_id, &params->socket_id);
- 		if (ret < 0)
- 			goto exit;
+ 		ret = rte_kvargs_process(kvlist,
+ 					bbdev_la12xx_valid_params[1],
+-					&parse_integer_arg,
++					parse_modem_id,
+ 					&params->modem_id);
 -
--		if (params->socket_id >= RTE_MAX_NUMA_NODES) {
--			rte_bbdev_log(ERR, "Invalid socket, must be < %u",
--					RTE_MAX_NUMA_NODES);
--			goto exit;
+-		if (params->modem_id >= LA12XX_MAX_MODEM) {
+-			rte_bbdev_log(ERR, "Invalid modem id, must be < %u",
+-					LA12XX_MAX_MODEM);
++		if (ret < 0)
+ 			goto exit;
 -		}
  	}
  
  exit:
+@@ -1062,6 +1039,7 @@ la12xx_bbdev_probe(struct rte_vdev_device *vdev)
+ 	};
+ 	const char *name;
+ 	const char *input_args;
++	int ret;
+ 
+ 	PMD_INIT_FUNC_TRACE();
+ 
+@@ -1073,7 +1051,9 @@ la12xx_bbdev_probe(struct rte_vdev_device *vdev)
+ 		return -EINVAL;
+ 
+ 	input_args = rte_vdev_device_args(vdev);
+-	parse_bbdev_la12xx_params(&init_params, input_args);
++	ret = parse_bbdev_la12xx_params(&init_params, input_args);
++	if (ret < 0)
++		return ret;
+ 
+ 	return la12xx_bbdev_create(vdev, &init_params);
+ }
 -- 
 2.53.0
 
