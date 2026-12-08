@@ -2,51 +2,51 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26BEE606A31D
-	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 06:30:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12943606A31D
+	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 06:30:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dgFRkiRK
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QGBwSutE
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 9F69A41060;
-	Tue,  8 Dec 2026 07:30:17 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id 80553410E7;
+	Tue,  8 Dec 2026 07:30:18 +0100 (CET)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
- by mails.dpdk.org (Postfix) with ESMTPS id B3BAF402A3;
- Tue,  8 Dec 2026 07:30:14 +0100 (CET)
+ by mails.dpdk.org (Postfix) with ESMTPS id CF6AF40ED4;
+ Tue,  8 Dec 2026 07:30:15 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796711416; x=1828247416;
+ t=1796711417; x=1828247417;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=0fQ4uTrunRkz97vZekZTm+o1N9w+5eLLMSfm7Kn3Evw=;
- b=dgFRkiRKnlPn1zsTx7x+uPjyTWrGcJMCKZEsMVnlaIuj9a4vwVU/R08z
- kWRhZMuziEvpiNm9KglEEsvhRUQ5z1fq+p9vX40qcmR2ZhvpYOxz7/639
- ycNR//x8EQhGY0HXvSGrrGsQP1NO49RYzEmx6wPtvWTleC0zAfW610YRy
- pO59p3vIxq5mqOKuiKmc7Ojxm7m+esGwJGIKG9IH6WSm/09VSjEdSw+kB
- HTlxcWKuwM8uJvRLZJNUm9Y3gY1dh2MBChLH15ioHdMx3znlFQ6yosjJR
- VvEAIuxQ5ZbZiY6dqpPBVyCnp+SaWEbq/AhcsaUs7V7VVmoJFeoncELPw w==;
-X-CSE-ConnectionGUID: XrLdvEsnR/uvi7o/710JCQ==
-X-CSE-MsgGUID: YMgp5s5qRii37C7OANenUQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5524899"
+ bh=/mESXNLf7SaSNxFArIzIrOFP1+kma7WI2ZNSBIq/lzY=;
+ b=QGBwSutEnCGsAbLFUuvbx2ZNQ4xGG6DFSibm12lzryJvIlDYEquGlTeN
+ e5q58kDvFTU8gXaJOsV8e356qVKc5YTVjcNUZTdJ3ZN7dPoJ6odPO1Ss4
+ yVuI6+Vj95ptznWR57hWoI8GWy1AIyUgfvNhtxNWYGYXMGobH9dTf2xDj
+ Fzo5gUNp11GrmlNea/0IciP+K8X2VU7OcHRtRfWAlBKwhwOs6DWksPxj9
+ ctwIrI8356HXXIQuRn4NPc9QaZj/WWXT4slbCL1jQJTYMvnfD2tHAsOWC
+ K18VtuiAJf+HupGp1GvdCmGon/AjhTlD3RQP7QHI7gMgt7hwzu1XOspP8 g==;
+X-CSE-ConnectionGUID: SVr35HJPQDiU2FtZgSTOQw==
+X-CSE-MsgGUID: 3btIRbOWSFqWuwNQseXItg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5524902"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5524899"
+   d="scan'208";a="5524902"
 Received: from fmviesa011.fm.intel.com ([10.60.135.151])
  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 22:30:15 -0800
-X-CSE-ConnectionGUID: 9bmzy18CRWWgwoQw01zgFA==
-X-CSE-MsgGUID: eBp49RbATAiK0dPAwJ7Pxw==
+ 07 Dec 2026 22:30:16 -0800
+X-CSE-ConnectionGUID: lRHDXvPLRoGZq7Via5mbKg==
+X-CSE-MsgGUID: t/UgeTkQR7iFNlMtWBqs0A==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="16636417"
+   d="scan'208";a="16636421"
 Received: from npg-npf-wlpr-srv19.iind.intel.com ([10.190.212.201])
- by fmviesa011.fm.intel.com with ESMTP; 07 Dec 2026 22:30:13 -0800
+ by fmviesa011.fm.intel.com with ESMTP; 07 Dec 2026 22:30:15 -0800
 From: Shaiq Wani <shaiq.wani@intel.com>
 To: dev@dpdk.org,
 	bruce.richardson@intel.com,
 	aman.deep.singh@intel.com
 Cc: stable@dpdk.org
-Subject: [PATCH v2 1/3] net/cpfl: fix VSI lookup on MMG devices
-Date: Tue,  8 Dec 2026 12:00:05 +0530
-Message-Id: <20261208063007.1388249-2-shaiq.wani@intel.com>
+Subject: [PATCH v2 2/3] net/cpfl: fix PF representor vport map key
+Date: Tue,  8 Dec 2026 12:00:06 +0530
+Message-Id: <20261208063007.1388249-3-shaiq.wani@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261208063007.1388249-1-shaiq.wani@intel.com>
 References: <20261119055253.3457200-1-shaiq.wani@intel.com>
@@ -70,69 +70,43 @@ X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The CPCHNL2 function type is encoded differently by the MEV and MMG
-control planes. MEV uses CPCHNL2_FTYPE_LAN_PF (2) and
-CPCHNL2_FTYPE_LAN_VF (0); MMG and vCPF use
-VCPF_CPCHNL2_FTYPE_LAN_PF (0) and VCPF_CPCHNL2_FTYPE_LAN_VF (1). The
-latter enum is named after the vCPF device it was first added for,
-but MMG uses the same encoding.
+cpfl_repr_vport_map_update() builds the vport-map hash key for a PF
+representor with the VF function type and never initializes vf_id.
+The key therefore does not match the one built from
+CPCHNL2_EVENT_VPORT_CREATED for the same vport: a later event adds a
+duplicate entry, and CPCHNL2_EVENT_VPORT_DESTROYED cannot find and
+remove the entry.
 
-cpfl_get_vsi_id() hardcodes CPCHNL2_FTYPE_LAN_PF when building the
-vport-map hash key for a PF vport. The entries in that map are
-created from CPCHNL2_EVENT_VPORT_CREATED events using the func_type
-sent by the control plane, so on MMG the key never matches, the
-lookup fails and flow validation cannot obtain the VSI needed to
-build flow metadata. Before the fixed commit MMG did not reach this
-path at all and silently returned VSI 0.
+Use the PF function type and clear vf_id so the key is fully
+initialized and matches the event path.
 
-Add a cpfl_func_type_pf() helper that returns the MEV constant for
-CPFL_DEV_ID_MEV and the VCPF constant for every other device, and use
-it in cpfl_get_vsi_id(). MEV is the only device using the legacy
-encoding, so keying on it keeps the helper correct for MMG and vCPF
-without a per-device list.
-
-Fixes: 5a329d2844a9 ("net/cpfl: make device checks more generic")
+Fixes: 7b9395cb7dfe ("net/cpfl: update CP channel API")
+Fixes: 72617df0b3f2 ("net/cpfl: create port representor")
 Cc: stable@dpdk.org
 
 Signed-off-by: Shaiq Wani <shaiq.wani@intel.com>
 ---
 v2:
-- Move the device check into a cpfl_func_type_pf() helper so patch 2
-  can reuse it.
-- Key on CPFL_DEV_ID_MEV instead of listing the newer devices.
-- Retitle as a fix, add Cc: stable.
+- New patch.
 
- drivers/net/intel/cpfl/cpfl_ethdev.h | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ drivers/net/intel/cpfl/cpfl_representor.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/intel/cpfl/cpfl_ethdev.h b/drivers/net/intel/cpfl/cpfl_ethdev.h
-index 49a0979f2c..6148780bbc 100644
---- a/drivers/net/intel/cpfl/cpfl_ethdev.h
-+++ b/drivers/net/intel/cpfl/cpfl_ethdev.h
-@@ -319,6 +319,14 @@ int vcpf_del_queues(struct cpfl_adapter_ext *adapter);
- #define CPFL_DEV_TO_ITF(dev)				\
- 	((struct cpfl_itf *)((dev)->data->dev_private))
- 
-+/* MEV encodes LAN PF/VF function types as 2/0; MMG and vCPF as 0/1 */
-+static inline uint8_t
-+cpfl_func_type_pf(const struct cpfl_adapter_ext *adapter)
-+{
-+	return adapter->base.hw.device_id == CPFL_DEV_ID_MEV ?
-+		CPCHNL2_FTYPE_LAN_PF : VCPF_CPCHNL2_FTYPE_LAN_PF;
-+}
-+
- static inline uint16_t
- cpfl_get_port_id(struct cpfl_itf *itf)
- {
-@@ -354,7 +362,7 @@ cpfl_get_vsi_id(struct cpfl_itf *itf)
- 		if (!idpf_is_vf_device(&itf->adapter->base.hw)) {
- 			vport_id = ((struct cpfl_vport *)itf)->base.vport_id;
- 
--			vport_identity.func_type = CPCHNL2_FTYPE_LAN_PF;
-+			vport_identity.func_type = cpfl_func_type_pf(itf->adapter);
- 			/* host: CPFL_HOST0_CPF_ID, acc: CPFL_ACC_CPF_ID */
- 			vport_identity.pf_id = (itf->adapter->host_id == CPFL_HOST_ID_ACC) ?
- 							CPFL_ACC_CPF_ID : CPFL_HOST0_CPF_ID;
+diff --git a/drivers/net/intel/cpfl/cpfl_representor.c b/drivers/net/intel/cpfl/cpfl_representor.c
+index bb28c0b989..b56acdbea0 100644
+--- a/drivers/net/intel/cpfl/cpfl_representor.c
++++ b/drivers/net/intel/cpfl/cpfl_representor.c
+@@ -533,8 +533,9 @@ cpfl_repr_vport_map_update(struct cpfl_adapter_ext *adapter,
+ 	vi.vport_id = vport_id;
+ 	if (repr_id->type == RTE_ETH_REPRESENTOR_PF) {
+ 		/* PF */
+-		vi.func_type = CPCHNL2_FTYPE_LAN_VF;
++		vi.func_type = CPCHNL2_FTYPE_LAN_PF;
+ 		vi.pf_id = cpfl_func_id_get(repr_id->host_id, repr_id->pf_id);
++		vi.vf_id = 0;
+ 	} else {
+ 		/* VF */
+ 		vi.func_type = CPCHNL2_FTYPE_LAN_VF;
 -- 
 2.34.1
 
