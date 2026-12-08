@@ -2,51 +2,52 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 590FE606A31D
-	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 08:07:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C85CF606A32D
+	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 08:07:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FjU/SA9d
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lQWsI64s
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id D6674410E7;
-	Tue,  8 Dec 2026 09:07:36 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id C624A410D9;
+	Tue,  8 Dec 2026 09:07:37 +0100 (CET)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
- by mails.dpdk.org (Postfix) with ESMTPS id 449A140EE5;
+ by mails.dpdk.org (Postfix) with ESMTPS id 2B30140ECF;
  Tue,  8 Dec 2026 09:07:35 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
  t=1796717256; x=1828253256;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=MJivMQPwbJbNbpzsnTIJIqgbJKd45WFlmZZwt05wOMc=;
- b=FjU/SA9d2wNi5FAoQEhqBJlOT/7YrJeG0UGHYtVq5li9Lh4GpOQoduhZ
- 8k4GG4EeLkhqeLQiyQJ3PxRbMmdIQHYe6CWl+gDV5wtO4l1wwleuNv+IN
- Zc8M/YLc76C/kARLYr78F39ojSQaQv1ARTdQe6P8zbH46fg7KHxMhvr/y
- lkLvUvubfpY1cFT8fkKJJByecbGaiOdiKSCAgJrF1sITw8Xnp5ANuVZAP
- fa6PmZ/7eeheLrdYXyJ4ZyHo1kP5ywBHQt07s+x9DE+fs59IZuBKWcJ0M
- W0EQLbktoQXvJpWZy1oFBAL3i1rGLA7ET9Q45C4YsHVKO1AyqXUo+EjR2 Q==;
-X-CSE-ConnectionGUID: FcRAqOPBSG2zeCvdSjL/lA==
-X-CSE-MsgGUID: KoPGmb+UTfCgMWmM60fKZQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5553569"
+ bh=AKWhk95Rwbb6EBCvbYapo+W25nHl/8lBaoXodWO5JBY=;
+ b=lQWsI64sbhYjnnOUam2fh7KyNLL50qtrYf1CEypYgr+y3J8JYujX78Cy
+ BVjrTcxvZw+5jKlS4qcH7GtTQYTsxHdbguEN7kkkLpCDoMxmxcttMPxyr
+ 7AfXycxqkoDyiZTfrfKGiBO/yBF/kbFR5cr8xEHRrX30GF1lHHX2Uo77v
+ sMSTFCqi5rN6jMvhI43iGEflZZrR3Pu8ie6EMaQAs8yH/1BT2GPhzL6kk
+ o4I0/ipBym/Y7iLB5Dw7wtSxuX70yrXgxLdZN6/C51o6Ao4ZmJ1JoM49o
+ W27wWTLXP0pZ0kQxAnLzmsdgQ307jn5zgRS37dcwxOOPWNrK3TexP8t0V w==;
+X-CSE-ConnectionGUID: 0oRS0zsYRK2+MKqAKXQSvw==
+X-CSE-MsgGUID: GBmPWG5/QuOUlmfrVu1gmA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5553568"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5553569"
+   d="scan'208";a="5553568"
 Received: from orviesa003.jf.intel.com ([10.64.159.143])
  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 08 Dec 2026 00:07:29 -0800
-X-CSE-ConnectionGUID: dr8DYnieSuSKBnj7yqKnNw==
-X-CSE-MsgGUID: VM2lqdzORG6DS3KOizN0jw==
+ 08 Dec 2026 00:07:26 -0800
+X-CSE-ConnectionGUID: WS1XQN0FTi2CTu2A2TADAQ==
+X-CSE-MsgGUID: 6PojI7qZROSAwN0N+njetA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14778796"
+   d="scan'208";a="14778791"
 Received: from pae.iind.intel.com (HELO PAE-35.iind.intel.com) ([10.49.105.82])
- by orviesa003.jf.intel.com with ESMTP; 08 Dec 2026 00:07:26 -0800
+ by orviesa003.jf.intel.com with ESMTP; 08 Dec 2026 00:07:24 -0800
 From: Anurag Mandal <anurag.mandal@intel.com>
 To: dev@dpdk.org
 Cc: bruce.richardson@intel.com, anatoly.burakov@intel.com,
  jingjing.wu@intel.com, praveen.shetty@intel.com, aman.deep.singh@intel.com,
  Anurag Mandal <anurag.mandal@intel.com>, stable@dpdk.org
-Subject: [PATCH 03/12] net/cpfl: fix double release of config queues
-Date: Tue,  8 Dec 2026 08:01:38 +0000
-Message-Id: <56124bae7ddae9b1e5d411074903ff88552a3726.1796712350.git.anurag.mandal@intel.com>
+Subject: [PATCH 02/12] net/cpfl: fix null dereference on PF control path
+ failure
+Date: Tue,  8 Dec 2026 08:01:37 +0000
+Message-Id: <5fc6484e2ae1f45f967e223edee72115b8270af9.1796712350.git.anurag.mandal@intel.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <cover.1796712350.git.anurag.mandal@intel.com>
 References: <cover.1796712350.git.anurag.mandal@intel.com>
@@ -69,52 +70,43 @@ X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When adding a config queue fails, cpfl_add_cfgqs()
-releases the config queues and returns an error,
-then cpfl_ctrl_path_open() releases them again.
-Initially, this removed the control queues added
-before the failure twice.
-Since the control queue array is allocated
-dynamically, the first release frees it, so the
-second one dereferences a null pointer.
-The same happens when the allocation of this
-array fails.
+When the control path setup fails on a PF,
+e.g. when the config queues cannot be allocated,
+the error path destroys the control vport and
+then falls through to vcpf_del_queues(), which is
+for vCPF only.
+On a PF, the add queues response that this
+function reads was never saved, so it dereferences
+a null pointer.
 
-Release the config queues only in the error path
-of cpfl_ctrl_path_open(), and skip removing the
-control queues when the array is not allocated.
+Return after destroying the control vport on a PF,
+as is done when closing the control path.
 
 Bugzilla ID: 2114
-Fixes: 9555c0e8b37a ("net/cpfl: set up control path")
 Fixes: fa3225fd0dd4 ("net/intel: add vCPF config queue")
 Cc: stable@dpdk.org
 
 Signed-off-by: Anurag Mandal <anurag.mandal@intel.com>
 ---
- drivers/net/intel/cpfl/cpfl_ethdev.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/net/intel/cpfl/cpfl_ethdev.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/net/intel/cpfl/cpfl_ethdev.c b/drivers/net/intel/cpfl/cpfl_ethdev.c
-index 2b6bd612d4..26f31d7aed 100644
+index 4fee29011d..2b6bd612d4 100644
 --- a/drivers/net/intel/cpfl/cpfl_ethdev.c
 +++ b/drivers/net/intel/cpfl/cpfl_ethdev.c
-@@ -2136,7 +2136,7 @@ cpfl_remove_cfgqs(struct cpfl_adapter_ext *adapter)
- 	create_cfgq_info = adapter->cfgq_info;
+@@ -2455,8 +2455,10 @@ cpfl_ctrl_path_open(struct cpfl_adapter_ext *adapter)
+ 	cpfl_remove_cfgqs(adapter);
+ err_cfgq_setup:
+ err_init_ctrl_vport:
+-	if (!idpf_is_vf_device(&adapter->base.hw))
++	if (!idpf_is_vf_device(&adapter->base.hw)) {
+ 		idpf_vc_vport_destroy(&adapter->ctrl_vport.base);
++		return ret;
++	}
+ err_del_cfg:
+ 	vcpf_del_queues(adapter);
  
- 	for (i = 0; i < adapter->num_cfgq; i++) {
--		if (adapter->ctlqp[i]) {
-+		if (adapter->ctlqp && adapter->ctlqp[i]) {
- 			cpfl_vport_ctlq_remove(hw, adapter->ctlqp[i]);
- 			adapter->ctlqp[i] = NULL;
- 		}
-@@ -2175,7 +2175,6 @@ cpfl_add_cfgqs(struct cpfl_adapter_ext *adapter)
- 		if (ret || !cfg_cq) {
- 			PMD_DRV_LOG(ERR, "ctlq add failed for queue id: %d",
- 				    adapter->cfgq_info[i].id);
--			cpfl_remove_cfgqs(adapter);
- 			return ret;
- 		}
- 		PMD_DRV_LOG(INFO, "added cfgq to hw. queue id: %d",
 -- 
 2.25.1
 
