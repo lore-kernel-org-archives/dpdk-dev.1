@@ -2,73 +2,73 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FFE7606A31D
-	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 23:08:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5724E606A31D
+	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 23:08:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Xi58d964
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JuLb/WB7
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 08E3542DBE;
-	Wed,  9 Dec 2026 00:04:38 +0100 (CET)
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com
- [209.85.214.171])
- by mails.dpdk.org (Postfix) with ESMTPS id B1A2242DFA
- for <dev@dpdk.org>; Wed,  9 Dec 2026 00:04:36 +0100 (CET)
-Received: by mail-pl1-f171.google.com with SMTP id
- d9443c01a7336-2f0426a65e0so2139915ad.3
- for <dev@dpdk.org>; Tue, 08 Dec 2026 15:04:36 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id A179A42E47;
+	Wed,  9 Dec 2026 00:04:39 +0100 (CET)
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com
+ [209.85.214.180])
+ by mails.dpdk.org (Postfix) with ESMTPS id EBD684069F
+ for <dev@dpdk.org>; Wed,  9 Dec 2026 00:04:37 +0100 (CET)
+Received: by mail-pl1-f180.google.com with SMTP id
+ d9443c01a7336-2f0458cc9easo3384805ad.3
+ for <dev@dpdk.org>; Tue, 08 Dec 2026 15:04:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796771075;
- x=1797375875; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796771076;
+ x=1797375876; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=YGQ9mj4gYN7eAZtNHAd8emCvy98YT4Nfor2EC2ZyA+E=;
- b=Xi58d964ncS096EbZciX1yOklHebOSVhAzMkaWZJYm50pdQVK4kucpLSU8LVmcK5Mg
- gxVxKfMZ4b515m1AQnUJkdOEyscoy8PY+g/gRfssZOW5IISe5EGl9lnBNbkW67uERdNi
- 4421lm5eVSD/bMhyF7w/6XWrOVJEKqIQyWnGvfaljE+jz5lWLAq5x7fhx81cSCozepCV
- CUpP3aCMGKsp1nw7ZDYtg0XJr/+iF05P1TSkorQFY8pbIzIkwI1CXBRCaDGX3+pIP5+3
- owiLGgkat5pHf779zuQAWTV/eaiNjVRk6BdMPxmMxAInR8r/WLuk0XnjWaX7crU+NjkQ
- pfSA==
+ bh=pCyhR1KjTx5metlmQohrrCjOm14YVD/tzHmzIIqVN7U=;
+ b=JuLb/WB7E1WvzKO+UE7WGiZimJFizmk3Q2MClr8hy4yLNTC8DjbUxmDIK5Fbnz80M+
+ /+3cLcpdrpu3k7QgtH6mDm0J6gRrwRtCqtS+n5ua232jWhrDl9rmV89jRPzE3K2lv+iS
+ Yt55S5OoORt4hs2p6Oty+VDe/P8avOEEl74AIFm5qCgfCv0qCKHOdSvmlLGWoWEVL4Fr
+ SZ+U8S5pY9cBJM4ZKT/1mbWlTdMEzenTmMlHYk8bdXsomzAhzl0FZHlXsqcKea9UE14/
+ sdBqpSGtlLObLfLNde6Fi12Uh6yZF7mjR4bfdgQhkOe5AEHBFmuVUfns+3+t+NfudAej
+ TcLQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796771075; x=1797375875;
+ d=1e100.net; s=20260707; t=1796771076; x=1797375876;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=YGQ9mj4gYN7eAZtNHAd8emCvy98YT4Nfor2EC2ZyA+E=;
- b=IWVu1/vkJ7FIAI/xqvBFqYKjE3eFWnmQK40poo/13ZJ9wQ/FUpsKjA4My6MAIURRNE
- KYW1VzvmaktXJ2Lc9rsgrzzOXDZYJs8Ey69a9KcR4LdkLahza4P2kJaUwhSXMtxmYTdk
- w7FbTUlEZzBXjEYEES9I2WLRke5Z/Hys/kplEJ+KVXOZ6Wm+hUV+CrqaO9CBwSZKLRnX
- vbQplMGB5j0o+WpKMlrFR6mNH6LO7JZ5rcFXrDKxpsZOJTgK2H/XmfjFBdttM00ja0tz
- 4RhyShgkRprVhuXDMSSDY+A+eL1eA4aoYElHHHoAY6YRiI/m7ERgbnBvA3V+tgDzRFhy
- afxA==
-X-Gm-Message-State: AB4q+uEYgS+ab4pKZHEcXPaQrwuUN+OYLYMuwAI+ys3GzRGJksCpIniv
- 5SEQZf0yUKkA62BI/2V9pbahoBOOBery/oqQ+KrFguHLFifL3U7z70TO3OCU8crs2F/gwCv7X8K
- nyqM9g6s=
-X-Gm-Gg: AZFdTZdE4bdAaGYg4cqSVThrPtWamRzq4pjWq5WyuCDwsREMnkMvuINiqyZLjrYtsk8
- bjPO5T1RDst1vQ5NTDhHVs2UQLcENGweANTGZwUAIJIXe6q9YfSa9GTHfFyNyoDQrNfhBXKeJiZ
- DS8Y0BRlA+Ud2JNrxVEN/6aPlfa4mi+AnCmmF2X5l9Far5HNIW9kovHwgf+lCJifLCmFkUNCoz/
- 1wfP1xnCPSh4P8xpzYbxwD8KG8qes/T2PfIC9W16VMYssXEojVDQ8PKSfs1OwWR0HGjZt9TEyd7
- MO3qxNBoQlcBGooF6RHViR1BB6aNMy9fsFaLNn3YJX08qdTW//2yrs0ccHd74O3wrRtAkYwFsr6
- VPaBXcawg/FAuKvf/LoxL9JJNWL4opRVWtcC8H5e1yFA9RxqC9wILRZHHKVVymNGSD3QPkJDT04
- j/3cIGUfjpZPLalCcfscxl78pL4KX56KRDdBwR1bHWViJWZpQNspvzwzznHVvrK/+rahPVzc+qB
- 9fb2+0p/9vdtG+DLavdHK+IuIIy7Yypt7feG9jJcTwRC/ojH8wPRzLwQRp6NjMFDQgsKyzxAoAp
- F7AlJ6guwEWRCs8UxxJc03YfUznS3A3Bx4W8iUyWAMkRphMA5kZd0EnIa2yMSKNaN2Vq
-X-Received: by 2002:a17:903:b0e:b0:2f0:313b:3f99 with SMTP id
- d9443c01a7336-2f42c550ab7mr7413545ad.46.1796771075075; 
- Tue, 08 Dec 2026 15:04:35 -0800 (PST)
+ bh=pCyhR1KjTx5metlmQohrrCjOm14YVD/tzHmzIIqVN7U=;
+ b=ckvthF4HHyDWEbaJUFbrfxzvrypEvTe/M3cYF+Ir8/J8V1cHjHflrjRE92BV9G3CQl
+ Oo5eY6GrCo1tPVI0gGDvzdiicrMwi1hOn24QJUbvwdmLBB74f3SK26hGjNsKuEyK68WN
+ 9uMjQBjcM18EGfalZgPmv8s5UKM4Zq1vg3mTqiIZKzVjofS3MWNAr48O9l/rpBiLN98X
+ 9UHrSFs3ZouNXYH6uMO1bBPpeNFNRpr9JbWyRwS7GUsuM+zAGVPy5W/Zc3oY/PcDrrew
+ Dem73g2MNr1CIFEwx9xbJeVU+QWALU+T9ak78cnWGv3PgeYK/HF2gXfyiF6JUIX24sfU
+ 4Obw==
+X-Gm-Message-State: AB4q+uFDtrStg1cpMqS9nWDD1QcDAxDR7gSjSS3+PN9ACLHY3WFJKWvv
+ ruDQ5SKV65xmTRQBVaKE+0yxPThJ7Lmrje/+l2trJuHUVsHp/eRax6KzHycHJYxM9bTNxTvpQXp
+ QiS42pnw=
+X-Gm-Gg: AZFdTZedoMST5eByFxDOJEFM66Fkfda8QFQlGXzQjU//NvAKYu8Cu6XWk9c5NBIygaI
+ 1HWEPxjhgarINkpc/oZ7kL0kyBbFxxXeTP0iV1pJZ+N4BfcUKFjii6QtDjMV5LRCxLoWUXV1OXe
+ rPOVrjBr1xrI8re6oBeWmGbYxk1b6GYrabOkJmc2b3z4bdRTq1Zn1mzyaChNaY7WsdI5NeAPtEf
+ 5604W1PH4RYCx5LwfPOW7ToXu7HfXf9OGnSBTbh1p44MeSss+KZp2tVGZ8FDCuect4pVD1LGbKA
+ GbTMA6sR3mahD+OXOSwwWj7vauZ3cP2i0yvsDzCgtWcEFnuK6/9JxMBHVjP0fFoNUu+GFuahUMb
+ 4OTKArUmzAiO1GrvzC6aZ+8qvhHCSiZxhHTNFNuhOfjvTJWEWcmc/c+FDOGFC1wPVgAA0u+RrpL
+ AVjdU0D8XspBIag6f5nnoJ7ofas99sBh4ifo5GsjByah5fPCVach889zc8PMJIn+jM1rSTpkoyA
+ VKlR5iIYcOI6LoUDfjjzYuh4yBFo1te1tvCzKCVWzERosOwWKVrVINze3fwn3dGZMqk2aB1jQmg
+ y1p4RnEXfqKykHtr2UxTmyBJW2cJgY6TBvyI8XCeIGhqyd5PDIAchxlQjxD9ZAcWvAm3KO81Ybx
+ ac0FAD7dl0CGx2w==
+X-Received: by 2002:a17:902:c405:b0:2e9:460e:ca57 with SMTP id
+ d9443c01a7336-2f42c41e86bmr7909635ad.15.1796771076385; 
+ Tue, 08 Dec 2026 15:04:36 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f42c3c58eesm3204685ad.34.2026.12.08.15.04.33
+ d9443c01a7336-2f42c3c58eesm3204685ad.34.2026.12.08.15.04.35
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 15:04:34 -0800 (PST)
+ Tue, 08 Dec 2026 15:04:36 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Bruce Richardson <bruce.richardson@intel.com>,
- Anatoly Burakov <anatoly.burakov@intel.com>
-Subject: [PATCH v6 31/68] net/ice: use kvargs numeric helpers
-Date: Tue,  8 Dec 2026 15:02:15 -0800
-Message-ID: <20261208230338.1352062-32-stephen@networkplumber.org>
+ Vladimir Medvedkin <vladimir.medvedkin@intel.com>
+Subject: [PATCH v6 32/68] net/iavf: use kvargs numeric helpers
+Date: Tue,  8 Dec 2026 15:02:16 -0800
+Message-ID: <20261208230338.1352062-33-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261208230338.1352062-1-stephen@networkplumber.org>
 References: <20261028141750.310963-1-stephen@networkplumber.org>
@@ -92,223 +92,168 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-parse_u32() open codes the errno, end pointer and range checks that the
-helper does.
+parse_u16() ignores the end pointer, so "8junk" is accepted, and assigns
+a u64 into a u16 without a range check, so "65536" wraps to zero. Zero
+is still rejected, as it is the unset marker for quanta_size.
 
-parse_tx_sched_levels() assigns before validating and uses base 0, so a
-leading zero silently selects octal.
+parse_bool() checks neither errno nor the end pointer.
 
-handle_field_offs_arg() converts with atoi(), which reports no error.
-Convert with rte_kvargs_to_int() instead. The range starts at zero,
-which keeps the old isdigit() rejection of a negative value: -1 is used
-internally to mean that no extraction field is configured.
+iavf_parse_watchdog_period() uses atoi(), which cannot report an error
+at all, so a malformed value becomes zero and the negative check never
+fires.
 
-hw_debug_mask is a bare hexadecimal mask, so use
-rte_kvargs_handle_hex64() for it rather than a decimal handler.
-
-The five boolean arguments each went through parse_bool(), which the
-typed handler replaces. A bare key such as "safe-mode-support" now
-enables the option, and the usual spellings are accepted.
+no-poll-on-link-down, auto_reset and enable_lldp are booleans, so make
+the fields bool and use rte_kvargs_handle_bool(). That is every caller
+of the local parse_bool(), so it goes away too. A bare key now enables
+the option, and the usual spellings are accepted.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/intel/ice/ice_ethdev.c | 112 +++++++----------------------
- 1 file changed, 26 insertions(+), 86 deletions(-)
+ drivers/net/intel/iavf/iavf.h        |  6 +--
+ drivers/net/intel/iavf/iavf_ethdev.c | 55 +++++++++-------------------
+ 2 files changed, 20 insertions(+), 41 deletions(-)
 
-diff --git a/drivers/net/intel/ice/ice_ethdev.c b/drivers/net/intel/ice/ice_ethdev.c
-index 3de9840e7c..8dc1483883 100644
---- a/drivers/net/intel/ice/ice_ethdev.c
-+++ b/drivers/net/intel/ice/ice_ethdev.c
-@@ -8,6 +8,7 @@
+diff --git a/drivers/net/intel/iavf/iavf.h b/drivers/net/intel/iavf/iavf.h
+index 0c98ae28e1..4650b5dd7e 100644
+--- a/drivers/net/intel/iavf/iavf.h
++++ b/drivers/net/intel/iavf/iavf.h
+@@ -324,10 +324,10 @@ struct iavf_devargs {
+ 	uint8_t proto_xtr[IAVF_MAX_QUEUE_NUM];
+ 	uint16_t quanta_size;
+ 	uint32_t watchdog_period;
+-	int auto_reset;
+-	int no_poll_on_link_down;
++	bool auto_reset;
++	bool no_poll_on_link_down;
+ 	uint64_t mbuf_check;
+-	int enable_lldp;
++	bool enable_lldp;
+ };
+ 
+ struct iavf_security_ctx;
+diff --git a/drivers/net/intel/iavf/iavf_ethdev.c b/drivers/net/intel/iavf/iavf_ethdev.c
+index 10069feae2..4a5ac0bc22 100644
+--- a/drivers/net/intel/iavf/iavf_ethdev.c
++++ b/drivers/net/intel/iavf/iavf_ethdev.c
+@@ -3,6 +3,7 @@
+  */
  
  #include <ctype.h>
- #include <fcntl.h>
 +#include <limits.h>
+ #include <sys/queue.h>
+ #include <stdalign.h>
  #include <stdio.h>
- #include <sys/types.h>
- #include <sys/stat.h>
-@@ -15,6 +16,7 @@
- #include <math.h>
- 
- #include <rte_tailq.h>
+@@ -13,6 +14,7 @@
+ #include <stdarg.h>
+ #include <inttypes.h>
+ #include <rte_byteorder.h>
 +#include <rte_kvargs.h>
+ #include <rte_common.h>
  #include <rte_os_shim.h>
  
- #include "eal_firmware.h"
-@@ -759,18 +761,20 @@ handle_proto_xtr_arg(__rte_unused const char *key, const char *value,
- }
- 
- static int
--handle_field_offs_arg(__rte_unused const char *key, const char *value,
--				void *offs_args)
-+handle_field_offs_arg(const char *key, const char *value, void *offs_args)
+@@ -2399,11 +2401,10 @@ static int
+ parse_u16(__rte_unused const char *key, const char *value, void *args)
  {
--	int *offset = offs_args;
-+	int64_t offset;
+ 	u16 *num = (u16 *)args;
+-	u16 tmp;
++	uint64_t tmp;
  
--	if (value == NULL || offs_args == NULL)
-+	if (offs_args == NULL)
- 		return -EINVAL;
- 
--	if (!isdigit(*value))
--		return -1;
-+	/* A negative offset is reserved: -1 means no field is configured. */
-+	if (rte_kvargs_to_int(value, 0, INT_MAX, &offset) < 0) {
-+		PMD_DRV_LOG(ERR, "Invalid %s, must be a non-negative offset", key);
-+		return -EINVAL;
-+	}
- 
--	*offset = atoi(value);
-+	*(int *)offs_args = offset;
- 
+-	errno = 0;
+-	tmp = strtoull(value, NULL, 10);
+-	if (errno || !tmp) {
++	/* zero is not accepted, it is the "unset" marker for this argument */
++	if (rte_kvargs_to_uint(value, 1, UINT16_MAX, &tmp) < 0) {
+ 		PMD_DRV_LOG(WARNING, "%s: \"%s\" is not a valid u16",
+ 			    key, value);
+ 		return -1;
+@@ -2414,35 +2415,13 @@ parse_u16(__rte_unused const char *key, const char *value, void *args)
  	return 0;
- }
-@@ -2169,83 +2173,19 @@ ice_base_queue_get(struct ice_pf *pf)
- 	}
  }
  
 -static int
 -parse_bool(const char *key, const char *value, void *args)
 -{
--	bool *i = args;
+-	int *i = (int *)args;
+-	char *end;
+-	int num;
 -
--	if (value == NULL || value[0] == '\0') {
--		PMD_DRV_LOG(WARNING, "key:\"%s\", requires a value, which must be 0 or 1", key);
--		return -1;
--	}
--	if (value[1] != '\0' || (value[0] != '0' && value[0] != '1')) {
--		PMD_DRV_LOG(WARNING, "invalid value:\"%s\" for key:\"%s\", value must be 0 or 1",
+-	num = strtoul(value, &end, 10);
+-
+-	if (num != 0 && num != 1) {
+-		PMD_DRV_LOG(WARNING, "invalid value:\"%s\" for key:\"%s\", "
+-			"value must be 0 or 1",
 -			value, key);
 -		return -1;
 -	}
 -
--	*i = (value[0] == '1');
--	return 0;
--}
--
--static int
--parse_u64(const char *key, const char *value, void *args)
--{
--	u64 *num = (u64 *)args;
--	u64 tmp;
--
--	errno = 0;
--	tmp = strtoull(value, NULL, 16);
--	if (errno) {
--		PMD_DRV_LOG(WARNING, "%s: \"%s\" is not a valid u64",
--			    key, value);
--		return -1;
--	}
--
--	*num = tmp;
--
--	return 0;
--}
--
--static int
--parse_u32(const char *key, const char *value, void *args)
--{
--	uint32_t *num = args;
--	unsigned long tmp;
--	char *endptr;
--
--	errno = 0;
--	tmp = strtoul(value, &endptr, 0);
--	if (errno != 0 || endptr == value || *endptr != '\0') {
--		PMD_DRV_LOG(WARNING, "%s: \"%s\" is not a valid u32", key, value);
--		return -1;
--	}
--	if (tmp > UINT32_MAX) {
--		PMD_DRV_LOG(WARNING, "%s: value \"%s\" is out of range", key, value);
--		return -1;
--	}
--
--	*num = (uint32_t)tmp;
--
+-	*i = num;
 -	return 0;
 -}
 -
  static int
- parse_tx_sched_levels(const char *key, const char *value, void *args)
+ iavf_parse_watchdog_period(__rte_unused const char *key, const char *value, void *args)
  {
- 	uint8_t *num = args;
--	long tmp;
--	char *endptr;
+ 	int *num = (int *)args;
+-	int tmp;
 +	uint64_t tmp;
  
 -	errno = 0;
--	tmp = strtol(value, &endptr, 0);
- 	/* the value needs two stage validation, since the actual number of available
- 	 * levels is not known at this point. Initially just validate that it is in
- 	 * the correct range, between 3 and 8. Later validation will check that the
- 	 * available layers on a particular port is higher than the value specified here.
- 	 */
--	if (errno || *endptr != '\0' ||
--			tmp < (ICE_VSI_LAYER_OFFSET - 1) || tmp >= ICE_TM_MAX_LAYERS) {
-+	if (rte_kvargs_to_uint(value, ICE_VSI_LAYER_OFFSET - 1,
-+			       ICE_TM_MAX_LAYERS - 1, &tmp) < 0) {
- 		PMD_DRV_LOG(WARNING, "%s: Invalid value \"%s\", should be in range [%d, %d]",
- 			    key, value, ICE_VSI_LAYER_OFFSET - 1, ICE_TM_MAX_LAYERS - 1);
+-	tmp = atoi(value);
+-	if (tmp < 0) {
++	if (rte_kvargs_to_uint(value, 0, INT_MAX, &tmp) < 0) {
+ 		PMD_DRV_LOG(WARNING, "%s: \"%s\" is not greater than or equal to zero",
+ 				key, value);
  		return -1;
-@@ -2486,18 +2426,18 @@ static int ice_parse_devargs(struct rte_eth_dev *dev)
+@@ -2513,8 +2492,8 @@ static int iavf_parse_devargs(struct rte_eth_dev *dev)
+ 	int ret;
+ 	int watchdog_period = -1;
+ 
+-	ad->devargs.auto_reset = 1;
+-	ad->devargs.no_poll_on_link_down = 1;
++	ad->devargs.auto_reset = true;
++	ad->devargs.no_poll_on_link_down = true;
+ 
+ 	if (!devargs)
+ 		return 0;
+@@ -2548,8 +2527,8 @@ static int iavf_parse_devargs(struct rte_eth_dev *dev)
+ 	else
+ 		ad->devargs.watchdog_period = watchdog_period;
+ 
+-	ret = rte_kvargs_process(kvlist, IAVF_NO_POLL_ON_LINK_DOWN_ARG,
+-				 &parse_bool, &ad->devargs.no_poll_on_link_down);
++	ret = rte_kvargs_process_opt(kvlist, IAVF_NO_POLL_ON_LINK_DOWN_ARG,
++				 rte_kvargs_handle_bool, &ad->devargs.no_poll_on_link_down);
  	if (ret)
  		goto bail;
  
--	ret = rte_kvargs_process(kvlist, ICE_SAFE_MODE_SUPPORT_ARG,
--				 &parse_bool, &ad->devargs.safe_mode_support);
-+	ret = rte_kvargs_process_opt(kvlist, ICE_SAFE_MODE_SUPPORT_ARG,
-+				 rte_kvargs_handle_bool, &ad->devargs.safe_mode_support);
+@@ -2566,15 +2545,15 @@ static int iavf_parse_devargs(struct rte_eth_dev *dev)
  	if (ret)
  		goto bail;
  
--	ret = rte_kvargs_process(kvlist, ICE_DEFAULT_MAC_DISABLE,
--				&parse_bool, &ad->devargs.default_mac_disable);
-+	ret = rte_kvargs_process_opt(kvlist, ICE_DEFAULT_MAC_DISABLE,
-+				rte_kvargs_handle_bool, &ad->devargs.default_mac_disable);
+-	ret = rte_kvargs_process(kvlist, IAVF_ENABLE_AUTO_RESET_ARG,
+-				 &parse_bool, &ad->devargs.auto_reset);
++	ret = rte_kvargs_process_opt(kvlist, IAVF_ENABLE_AUTO_RESET_ARG,
++				 rte_kvargs_handle_bool, &ad->devargs.auto_reset);
  	if (ret)
  		goto bail;
  
- 	ret = rte_kvargs_process(kvlist, ICE_HW_DEBUG_MASK_ARG,
--				 &parse_u64, &ad->hw.debug_mask);
-+				 rte_kvargs_handle_hex64, &ad->hw.debug_mask);
- 	if (ret)
- 		goto bail;
+-	if (ad->devargs.auto_reset != 0 && ad->devargs.no_poll_on_link_down == 0) {
++	if (ad->devargs.auto_reset && !ad->devargs.no_poll_on_link_down) {
+ 		PMD_INIT_LOG(WARNING,
+ 			"no-poll-on-link-down=0 is incompatible with auto_reset=1, ignoring");
+-		ad->devargs.no_poll_on_link_down = 1;
++		ad->devargs.no_poll_on_link_down = true;
+ 	}
  
-@@ -2511,8 +2451,8 @@ static int ice_parse_devargs(struct rte_eth_dev *dev)
- 	if (ret)
+ 	if (rte_kvargs_count(kvlist, IAVF_ENABLE_PTYPE_LLDP_ARG) > 0) {
+@@ -2584,8 +2563,8 @@ static int iavf_parse_devargs(struct rte_eth_dev *dev)
  		goto bail;
+ 	}
  
--	ret = rte_kvargs_process(kvlist, ICE_RX_LOW_LATENCY_ARG,
--				 &parse_bool, &ad->devargs.rx_low_latency);
-+	ret = rte_kvargs_process_opt(kvlist, ICE_RX_LOW_LATENCY_ARG,
-+				 rte_kvargs_handle_bool, &ad->devargs.rx_low_latency);
- 	if (ret)
- 		goto bail;
- 
-@@ -2521,8 +2461,8 @@ static int ice_parse_devargs(struct rte_eth_dev *dev)
- 	if (ret)
- 		goto bail;
- 
--	ret = rte_kvargs_process(kvlist, ICE_DDP_LOAD_SCHED_ARG,
--				 &parse_bool, &ad->devargs.ddp_load_sched);
-+	ret = rte_kvargs_process_opt(kvlist, ICE_DDP_LOAD_SCHED_ARG,
-+				 rte_kvargs_handle_bool, &ad->devargs.ddp_load_sched);
- 	if (ret)
- 		goto bail;
- 
-@@ -2532,12 +2472,12 @@ static int ice_parse_devargs(struct rte_eth_dev *dev)
- 		goto bail;
- 
- 	ret = rte_kvargs_process(kvlist, ICE_RL_BURST_SIZE_ARG,
--				 &parse_u32, &ad->devargs.rl_burst_size);
-+				 rte_kvargs_handle_u32, &ad->devargs.rl_burst_size);
- 	if (ret)
- 		goto bail;
- 
--	ret = rte_kvargs_process(kvlist, ICE_SOURCE_PRUNE_ARG,
--				 &parse_bool, &ad->devargs.source_prune);
-+	ret = rte_kvargs_process_opt(kvlist, ICE_SOURCE_PRUNE_ARG,
-+				 rte_kvargs_handle_bool, &ad->devargs.source_prune);
+-	ret = rte_kvargs_process(kvlist, IAVF_ENABLE_LLDP_ARG,
+-				 &parse_bool, &ad->devargs.enable_lldp);
++	ret = rte_kvargs_process_opt(kvlist, IAVF_ENABLE_LLDP_ARG,
++				 rte_kvargs_handle_bool, &ad->devargs.enable_lldp);
  	if (ret)
  		goto bail;
  
