@@ -2,74 +2,40 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20C3A606A336
-	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 08:26:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C140606A32D
+	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 09:09:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=endhCqTA
+	dkim=pass (1024-bit key, unprotected) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=Vahk7bPi
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 00C2E410D2;
-	Tue,  8 Dec 2026 09:25:55 +0100 (CET)
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com
- [74.125.82.179])
- by mails.dpdk.org (Postfix) with ESMTPS id 32E7540EE4
- for <dev@dpdk.org>; Tue,  8 Dec 2026 09:25:53 +0100 (CET)
-Received: by mail-dy1-f179.google.com with SMTP id
- 5a478bee46e88-3282db206d3so5362616eec.0
- for <dev@dpdk.org>; Tue, 08 Dec 2026 00:25:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796718351; x=1797323151; darn=dpdk.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=dw1U+KNPekrk03ALoWIn2HqQf/6YOefgBeE+jGSQ1v4=;
- b=endhCqTAQ/jXC27zDVPkc+J1ZhZ2KfZ95LnLESWRklpevW95tt0LlCpqXGuMpF6h9h
- nNeWD/bWJ/IOlo0hXXFMCfqc4rdezcJY2ON58ss28Yhcr1ThXqoC04PpryEtOCyzBNdp
- n7JqSUX2ox8TGhYIiuw33nrwCbDErlNcQpVHvqOJfWRTWCpLo4p368nOCPvNmyxp/XyO
- PjGLTmW0Lcov1fdU6oLxjzUcrGLZKti/jUDpQvrul3KPjBnKPJXE9NKGeA23OQsoSqJQ
- 03uKdpcplaTv7yeIlRM66dm2WjIQP/Rtn74g+pLX/IbFpvJ+QKuve81tUMgHOJKPtWSz
- ULdQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796718351; x=1797323151;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=dw1U+KNPekrk03ALoWIn2HqQf/6YOefgBeE+jGSQ1v4=;
- b=SSNIoVoJoSjmH0jOa75nosNCdESnVBGPSis15juken608OmVk/q7i5pVCdDK1cOJPl
- 32M+0+/3LZi5BoG3p4OoNOjM/l5LsBiQkPd+zjxn31piSIETl0/QVFQzgZMlPKYRXjZZ
- 17b5Sthff9/94TiTRRG9S8fT1kyOqX1GFAoGIkqXPGqPruBNhM1I/+QRKLWQdPnbYuLE
- gQsNngoxH0mO0CZUcZvgQIsPKiluTwBZXiXFMn3AmahVEj7ugCcAXiZnKVHn2tEEHTWe
- tjTp/4X7lWhPFxOHE41Z6GSd+Ei3oK6pTCcTCuf/UaMig4hXobJGz2mxMkmHH9Tr0EEU
- Vjyg==
-X-Gm-Message-State: AB4q+uHGanat0q6nEQ8TO2dZIyzZg57M5jgdureRmswjShQZJQ6g8rSQ
- ippvVmIEOjAp4F4/sg7oDa+SibJ0OVrDyC0axtar1o5yzUZrIKktcYQxR9ExLQ==
-X-Gm-Gg: AZFdTZexvKLgcXpdKCMVe/8jdkGO2bj/Dqfyrcdh7Ab5pp1FbktVClUW+Lr0sCPTrgj
- mYRTiOjk0XJs02XRJtYR1sxk/gaiF1w67A1Hnh3I6h4BawHvFqWivUziwXqkQYdTLabTYap180D
- 19BhVq+02u2DDaeIHGuY7oUnsespWVOFHF2VtXy0OEfiXG9bIXX8BK9lC8a/Q5QGklGzdeqXQWg
- dqz/yhil5jcCm6UWAHT2uWQK16yLcH93Lzfd02QHL4rJhkTYbVvhMNChf7EhDEMrgOWJFRZmbym
- PVS1BbzspM3sMSBK13ZoU+1fv4CLy2AskZ2iuYcH7AsgjTyxU7yuMDE1fnlWhu2PT/LsFmLYyz4
- 7ltigdCuez/121Lp+f4ACsuiv2F7xYKK2L1DySMu3FiqI32+bOt0OlefQCXaLPlrjgsaPkKUyYE
- vYMedPgkjCnOhj58yL/RnfU0ViA8A7pLctnuOn8BT2Jj1bRqC+7gD34R0uLW2hV7t3D9vvHPjBB
- 3l+/dFTnT2LhnuStGYpfOIG6cZqmeBZVb0BHBP/Kc6Yg0S24+Ssi1fgYd2pYbaNTRhhSIWNh4sv
- EqAOGjoTk3IcGFqbPaR4AklXgjsKLmd6ZDKoJo42tk6D3SJJBJBsljBa7FzENdhZ5hqoClhay8V
- u2XvJ83h3uFJoe2g8Rw50TXGNDCLbPKyLa5kO2Y6SnV5b/mf2fxO/
-X-Received: by 2002:a05:693c:885a:b0:385:b8f4:756a with SMTP id
- 5a478bee46e88-387520dbf61mr13026756eec.12.1796718351158; 
- Tue, 08 Dec 2026 00:25:51 -0800 (PST)
-Received: from mac.com ([136.24.82.250]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-3875218c6a6sm51371395eec.5.2026.12.08.00.25.42
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Tue, 08 Dec 2026 00:25:50 -0800 (PST)
-From: Scott Mitchell <scott.k.mitch1@gmail.com>
+	by mails.dpdk.org (Postfix) with ESMTP id CDAFC40EE5;
+	Tue,  8 Dec 2026 10:09:31 +0100 (CET)
+Received: from forward504e.mail.yandex.net (forward504e.mail.yandex.net
+ [93.77.172.89]) by mails.dpdk.org (Postfix) with ESMTPS id 4711F40EE4
+ for <dev@dpdk.org>; Tue,  8 Dec 2026 10:09:30 +0100 (CET)
+Received: from mail-nwsmtp-smtp-production-main-79
+ (mail-nwsmtp-smtp-production-main-79.yp-c.yandex.net)
+ by forward504e.mail.yandex.net (postfix) with ESMTPS id BD986C0185;
+ Tue, 08 Dec 2026 12:09:27 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-79 with ESMTPSA id
+ P9NEWb8a8Os0-OqsuByDE; Tue, 08 Dec 2026 12:09:27 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
+ t=1796720967; bh=hUrenfy6p7ZbDfoUSbwHQsVEeo+cYtYHzHZtZfADCuY=;
+ h=Message-ID:Date:In-Reply-To:Cc:Subject:References:To:From;
+ b=Vahk7bPi1vrIKXKdNQHDMJyFbhji86dNSfKGeJpbOTiDyVUz0NGZpoGDOqGymDs0Q
+ cPXznYytjdm04iB7mnuzd7kdFwfzwqDYTpjmD0iMT4qEe+HEie2eUMYqB/g9SLaOnc
+ LMYAwg/T3d/94rEHfKlxi01jqMVa+4KN1UOXkros=
+Authentication-Results: mail-nwsmtp-smtp-production-main-79;
+ dkim=pass header.i=@yandex.ru
+From: Roman Khromenok <roma55592@yandex.ru>
 To: dev@dpdk.org
-Cc: stephen@networkplumber.org, thomas@monjalon.net, david.marchand@redhat.com,
- mb@smartsharesystems.com, Scott Mitchell <scott.k.mitch1@gmail.com>
-Subject: [PATCH v11 8/8] net/af_packet: add Tx checksum offload
-Date: Tue,  8 Dec 2026 00:24:59 -0800
-Message-ID: <20261208082459.27417-9-scott.k.mitch1@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261208082459.27417-1-scott.k.mitch1@gmail.com>
-References: <20261204160128.17277-1-scott.k.mitch1@gmail.com>
- <20261208082459.27417-1-scott.k.mitch1@gmail.com>
+Cc: stephen@networkplumber.org
+Subject: [PATCH v2] transceiver: decode CMIS module EEPROM
+Date: Tue,  8 Dec 2026 11:09:24 +0200
+Message-ID: <20261208090925.3850504-1-roma55592@yandex.ru>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261201114906.3153711-1-roma55592@yandex.ru>
+References: <20261201114906.3153711-1-roma55592@yandex.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -85,573 +51,816 @@ List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add software IPv4, UDP and TCP Tx checksum offload. Every packet is
-already copied into its ring frame, so compute the checksums in the
-frame after the copy. The checksum code does not modify the mbuf, so
-shared, indirect and multi-segment mbufs need no special handling.
+QSFP-DD and OSFP modules use CMIS, which the SFF decoders do not
+understand. Decode the CMIS lower memory and page 00h in the
+transceiver library: identifier, revision, module state, monitors,
+vendor data and power.
 
-IPv6 Hop-by-Hop and Destination Options headers are supported; with a
-Routing header the pseudo-header would need the final destination, which
-lib/net does not handle either. Packets with tunnel offload flags are
-dropped, since their header lengths describe the inner packet.
+Lane monitors and page 01h are left out. They are not in this
+256-byte image, and ethdev cannot report the CMIS type yet.
 
-Signed-off-by: Scott Mitchell <scott.k.mitch1@gmail.com>
+Signed-off-by: Roman Khromenok <roma55592@yandex.ru>
 ---
- app/test/test_pmd_af_packet.c             | 330 ++++++++++++++++++++++
- doc/guides/nics/features/af_packet.ini    |   2 +
- doc/guides/rel_notes/release_27_03.rst    |   4 +
- drivers/net/af_packet/rte_eth_af_packet.c | 106 ++++++-
- 4 files changed, 439 insertions(+), 3 deletions(-)
+v2:
+- Rebased on next-net. The transceiver library series is applied there,
+  so the Depends-on tag is dropped.
 
-diff --git a/app/test/test_pmd_af_packet.c b/app/test/test_pmd_af_packet.c
-index 6eb241d217..625989cc6c 100644
---- a/app/test/test_pmd_af_packet.c
-+++ b/app/test/test_pmd_af_packet.c
-@@ -24,10 +24,13 @@
- #include <rte_cycles.h>
- #include <rte_ethdev.h>
- #include <rte_ether.h>
-+#include <rte_ip.h>
- #include <rte_lcore.h>
- #include <rte_mbuf.h>
- #include <rte_mempool.h>
- #include <rte_stdatomic.h>
-+#include <rte_tcp.h>
-+#include <rte_udp.h>
- 
- #include "test.h"
- 
-@@ -95,6 +98,12 @@ struct tag_count {
- #define TX_FULL_MIN_FRAMECNT 16u
- #define TX_FULL_MAX_FRAMECNT 64u
- 
-+/* Frames built by build_cksum_frame() */
-+#define CKSUM_DST_PORT 0x5678
-+#define CKSUM_PAYLOAD_LEN 32
-+#define CKSUM_BAD 0xdead
-+#define CKSUM_TCI 0x123
-+
- static struct rte_mempool *mp;
- static uint16_t port_id = RTE_MAX_ETHPORTS;
- static int tap_fd = -1;
-@@ -2117,6 +2126,326 @@ test_af_packet_tx_ring_full(void)
- 	return ret;
+ app/test/test_transceiver.c               | 117 ++++++-
+ doc/guides/prog_guide/transceiver_lib.rst |  12 +-
+ doc/guides/rel_notes/release_27_03.rst    |   6 +
+ lib/transceiver/cmis.c                    | 361 ++++++++++++++++++++++
+ lib/transceiver/meson.build               |   1 +
+ lib/transceiver/rte_transceiver.h         |  15 +-
+ lib/transceiver/sff_common.c              |  62 ++++
+ lib/transceiver/sff_common.h              |  26 +-
+ 8 files changed, 589 insertions(+), 11 deletions(-)
+ create mode 100644 lib/transceiver/cmis.c
+
+diff --git a/app/test/test_transceiver.c b/app/test/test_transceiver.c
+index b7ec2b95e8..705316a675 100644
+--- a/app/test/test_transceiver.c
++++ b/app/test/test_transceiver.c
+@@ -595,6 +595,118 @@ test_module_eeprom_sfp_8472_cal_round(void)
+ 	return TEST_SUCCESS;
  }
  
-+/*
-+ * Helper: Build an IPv4 or IPv6 UDP/TCP frame that asks for software
-+ * checksums, with garbage in the checksum fields and id as L4 source port.
-+ */
-+static struct rte_mbuf *
-+build_cksum_frame(uint8_t proto, bool ipv6, uint16_t id)
++static void
++cmis_set_checksum(uint8_t *data)
 +{
-+	const size_t l3_len = ipv6 ? sizeof(struct rte_ipv6_hdr) :
-+			      sizeof(struct rte_ipv4_hdr);
-+	const size_t l4_len = proto == IPPROTO_UDP ? sizeof(struct rte_udp_hdr) :
-+			      sizeof(struct rte_tcp_hdr);
-+	const size_t len = sizeof(struct rte_ether_hdr) + l3_len + l4_len +
-+			   CKSUM_PAYLOAD_LEN;
-+	struct rte_ether_hdr *eth;
-+	struct rte_mbuf *m;
-+	uint8_t *l3, *l4;
++	unsigned int sum = 0;
++	unsigned int i;
 +
-+	m = rte_pktmbuf_alloc(mp);
-+	if (m == NULL)
-+		return NULL;
-+	eth = (struct rte_ether_hdr *)rte_pktmbuf_append(m, len);
-+	if (eth == NULL) {
-+		rte_pktmbuf_free(m);
-+		return NULL;
-+	}
-+	memset(eth, 0xa5, len);
-+	memset(&eth->dst_addr, 0xFF, RTE_ETHER_ADDR_LEN);
-+	rte_ether_addr_copy(&DEV_MAC_TAG, &eth->src_addr);
-+	l3 = (uint8_t *)(eth + 1);
-+	l4 = l3 + l3_len;
-+
-+	if (ipv6) {
-+		struct rte_ipv6_hdr *ip6 = (struct rte_ipv6_hdr *)l3;
-+
-+		eth->ether_type = rte_cpu_to_be_16(RTE_ETHER_TYPE_IPV6);
-+		memset(ip6, 0, sizeof(*ip6));
-+		ip6->vtc_flow = rte_cpu_to_be_32(6u << 28);
-+		ip6->payload_len = rte_cpu_to_be_16(l4_len + CKSUM_PAYLOAD_LEN);
-+		ip6->proto = proto;
-+		ip6->hop_limits = 64;
-+		ip6->src_addr = (struct rte_ipv6_addr)RTE_IPV6(0xfd00, 0, 0, 0, 0, 0, 0, 1);
-+		ip6->dst_addr = (struct rte_ipv6_addr)RTE_IPV6(0xfd00, 0, 0, 0, 0, 0, 0, 2);
-+		m->ol_flags = RTE_MBUF_F_TX_IPV6;
-+	} else {
-+		struct rte_ipv4_hdr *ip = (struct rte_ipv4_hdr *)l3;
-+
-+		eth->ether_type = rte_cpu_to_be_16(RTE_ETHER_TYPE_IPV4);
-+		memset(ip, 0, sizeof(*ip));
-+		ip->version_ihl = RTE_IPV4_VHL_DEF;
-+		ip->total_length = rte_cpu_to_be_16(l3_len + l4_len + CKSUM_PAYLOAD_LEN);
-+		ip->time_to_live = 64;
-+		ip->next_proto_id = proto;
-+		ip->hdr_checksum = CKSUM_BAD;
-+		ip->src_addr = rte_cpu_to_be_32(RTE_IPV4(10, 0, 0, 1));
-+		ip->dst_addr = rte_cpu_to_be_32(RTE_IPV4(10, 0, 0, 2));
-+		m->ol_flags = RTE_MBUF_F_TX_IPV4 | RTE_MBUF_F_TX_IP_CKSUM;
-+	}
-+
-+	if (proto == IPPROTO_UDP) {
-+		struct rte_udp_hdr *udp = (struct rte_udp_hdr *)l4;
-+
-+		udp->src_port = rte_cpu_to_be_16(id);
-+		udp->dst_port = rte_cpu_to_be_16(CKSUM_DST_PORT);
-+		udp->dgram_len = rte_cpu_to_be_16(l4_len + CKSUM_PAYLOAD_LEN);
-+		udp->dgram_cksum = CKSUM_BAD;
-+		m->ol_flags |= RTE_MBUF_F_TX_UDP_CKSUM;
-+	} else {
-+		struct rte_tcp_hdr *tcp = (struct rte_tcp_hdr *)l4;
-+
-+		memset(tcp, 0, sizeof(*tcp));
-+		tcp->src_port = rte_cpu_to_be_16(id);
-+		tcp->dst_port = rte_cpu_to_be_16(CKSUM_DST_PORT);
-+		tcp->data_off = (sizeof(*tcp) / 4) << 4;
-+		tcp->tcp_flags = RTE_TCP_ACK_FLAG;
-+		tcp->cksum = CKSUM_BAD;
-+		m->ol_flags |= RTE_MBUF_F_TX_TCP_CKSUM;
-+	}
-+	m->l2_len = sizeof(*eth);
-+	m->l3_len = l3_len;
-+	return m;
++	for (i = 128; i <= 221; i++)
++		sum += data[i];
++	data[222] = sum & 0xff;
 +}
 +
-+/* Helper: Move the bytes of single-segment m from offset at into a second segment. */
++/* QSFP-DD module, CMIS 5.4: lower memory then page 00h */
++static void
++fill_cmis(uint8_t *data)
++{
++	memset(data, 0, RTE_TRANSCEIVER_CMIS_LEN);
++	data[0] = 0x18;			/* identifier: QSFP-DD */
++	data[1] = 0x54;			/* CMIS revision 5.4 */
++	data[3] = 0x06;			/* ModuleReady */
++	data[9] = 0x01;			/* temperature high alarm */
++	put_u16(data, 14, 0x2940);	/* temperature: 41.25 C */
++	put_u16(data, 16, 33205);	/* voltage: 3.3205 V */
++	data[39] = 2;
++	data[40] = 3;			/* active firmware 2.3 */
++	data[85] = 0x02;		/* media type: SMF */
++	data[86] = 0x4b;		/* application 1 host interface */
++	data[87] = 0x1c;		/* application 1 media interface */
++	data[88] = 0x81;		/* 8 host lanes, 1 media lane */
++	data[90] = 0xff;		/* application 2 unused */
++	memcpy(&data[129], "ACME            ", 16);
++	data[145] = 0x00;
++	data[146] = 0x1b;
++	data[147] = 0x21;
++	memcpy(&data[148], "QDD-400G-DR4    ", 16);
++	memcpy(&data[164], "B ", 2);
++	memcpy(&data[166], "SN1234567890    ", 16);
++	memcpy(&data[182], "240902  ", 8);
++	data[200] = 0x80;		/* power class 5 */
++	data[201] = 48;			/* 12.00 W */
++	data[203] = 0x0c;		/* connector: MPO */
++	data[212] = 0x04;		/* 1310 nm DFB laser */
++	cmis_set_checksum(data);
++}
++
 +static int
-+split_mbuf(struct rte_mbuf *m, uint16_t at)
++test_module_eeprom_cmis(void)
 +{
-+	uint16_t n = rte_pktmbuf_data_len(m) - at;
-+	struct rte_mbuf *tail;
-+	void *dst;
++	uint8_t data[RTE_TRANSCEIVER_CMIS_LEN];
 +
-+	tail = rte_pktmbuf_alloc(mp);
-+	if (tail == NULL)
-+		return -1;
-+	dst = rte_pktmbuf_append(tail, n);
-+	if (dst == NULL) {
-+		rte_pktmbuf_free(tail);
-+		return -1;
-+	}
-+	memcpy(dst, rte_pktmbuf_mtod_offset(m, void *, at), n);
-+	rte_pktmbuf_trim(m, n);
-+	if (rte_pktmbuf_chain(m, tail) != 0) {
-+		rte_pktmbuf_free(tail);
-+		return -1;
-+	}
-+	return 0;
++	fill_cmis(data);
++	TEST_ASSERT_SUCCESS(parse(RTE_TRANSCEIVER_CMIS, data, sizeof(data)),
++		"Failed to parse CMIS data");
++	CHECK_FIELD("Identifier", "0x18 (QSFP-DD)");
++	CHECK_FIELD("CMIS revision", "5.4");
++	CHECK_FIELD("Memory model", "Paged");
++	CHECK_FIELD("Module state", "ModuleReady");
++	CHECK_FIELD("Module state changed", "Off");
++	CHECK_FIELD("Module temperature high alarm", "On");
++	CHECK_FIELD("Module temperature low alarm", "Off");
++	CHECK_FIELD("Module voltage high warning", "Off");
++	CHECK_FIELD("Module temperature", "41.25 degrees C / 106.25 degrees F");
++	CHECK_FIELD("Module voltage", "3.3205 V");
++	CHECK_FIELD("Active firmware version", "2.3");
++	CHECK_NO_FIELD("Module fault cause");
++	CHECK_FIELD("Media type", "0x02 (optical, SMF)");
++	CHECK_FIELD("Application 1",
++		"host 0x4b, media 0x1c, host lanes 8, media lanes 1");
++	CHECK_NO_FIELD("Application 2");
++	CHECK_FIELD("Vendor name", "ACME");
++	CHECK_FIELD("Vendor OUI", "00:1b:21");
++	CHECK_FIELD("Vendor PN", "QDD-400G-DR4");
++	CHECK_FIELD("Vendor rev", "B");
++	CHECK_FIELD("Vendor SN", "SN1234567890");
++	CHECK_FIELD("Date code", "2024-09-02");
++	CHECK_FIELD("Module power class", "5");
++	CHECK_FIELD("Maximum power", "12.00 W");
++	CHECK_NO_FIELD("Cable assembly length");
++	CHECK_FIELD("Connector", "0x0c (MPO Parallel Optic)");
++	CHECK_FIELD("Media interface technology", "0x04 (1310 nm DFB laser)");
++	CHECK_FIELD("Page 00h checksum", "OK");
++	return TEST_SUCCESS;
 +}
 +
-+/* Helper: Insert an 8-byte Hop-by-Hop header after the IPv6 header of single-segment m. */
 +static int
-+add_ipv6_hopopts(struct rte_mbuf *m)
++test_module_eeprom_cmis_flat(void)
 +{
-+	const uint16_t l4_len = rte_pktmbuf_data_len(m) - m->l2_len - m->l3_len;
-+	struct rte_ipv6_hdr *ip6;
-+	uint8_t *ext;
++	uint8_t data[RTE_TRANSCEIVER_CMIS_LEN];
 +
-+	if (rte_pktmbuf_append(m, 8) == NULL)
-+		return -1;
-+	ip6 = rte_pktmbuf_mtod_offset(m, struct rte_ipv6_hdr *, m->l2_len);
-+	ext = (uint8_t *)(ip6 + 1);
-+	memmove(ext + 8, ext, l4_len);
-+	/* next header, length 0 (8 bytes), then a 4-byte PadN option */
-+	ext[0] = ip6->proto;
-+	ext[1] = 0;
-+	ext[2] = 1;
-+	ext[3] = 4;
-+	memset(ext + 4, 0, 4);
-+	ip6->proto = IPPROTO_HOPOPTS;
-+	ip6->payload_len = rte_cpu_to_be_16(rte_be_to_cpu_16(ip6->payload_len) + 8);
-+	m->l3_len += 8;
-+	return 0;
++	fill_cmis(data);
++	data[0] = 0x1e;			/* QSFP+ with CMIS */
++	data[2] = 0x80;			/* flat memory */
++	data[3] = 0x0a;			/* ModuleFault */
++	data[39] = 0xff;
++	data[40] = 0xff;		/* invalid firmware */
++	data[41] = 1;			/* TEC runaway */
++	data[202] = 0xff;		/* cable longer than 6300 m */
++	data[203] = 0x25;		/* CS optical connector */
++	data[222] ^= 0xff;		/* break the checksum */
++
++	TEST_ASSERT_SUCCESS(parse(RTE_TRANSCEIVER_CMIS, data, sizeof(data)),
++		"Failed to parse flat CMIS data");
++	CHECK_FIELD("Identifier", "0x1e (QSFP+ with CMIS)");
++	CHECK_FIELD("Memory model", "Flat");
++	CHECK_FIELD("Module state", "ModuleFault");
++	CHECK_FIELD("Active firmware version", "invalid");
++	CHECK_FIELD("Module fault cause", "TEC runaway");
++	CHECK_FIELD("Cable assembly length", "> 6300 m");
++	CHECK_FIELD("Connector", "0x25 (CS optical connector)");
++	CHECK_FIELD("Page 00h checksum", "invalid");
++	return TEST_SUCCESS;
 +}
 +
-+/*
-+ * Helper: Check a frame from build_cksum_frame(), which may carry a VLAN tag.
-+ * Returns its id, -1 if it is some other frame, -2 if a checksum is wrong.
-+ */
-+static int
-+check_cksum_frame(const uint8_t *frame, size_t len)
-+{
-+	const struct rte_ether_hdr *eth = (const struct rte_ether_hdr *)frame;
-+	size_t off = sizeof(*eth);
-+	uint16_t type = eth->ether_type;
-+	const struct rte_udp_hdr *l4;
-+	const void *l3;
-+	int bad;
+ static int
+ test_module_eeprom_invalid(void)
+ {
+@@ -604,6 +716,7 @@ test_module_eeprom_invalid(void)
+ 		RTE_TRANSCEIVER_SFF_8472,
+ 		RTE_TRANSCEIVER_SFF_8436,
+ 		RTE_TRANSCEIVER_SFF_8636,
++		RTE_TRANSCEIVER_CMIS,
+ 	};
+ 	unsigned int i;
+ 	int ret;
+@@ -620,7 +733,7 @@ test_module_eeprom_invalid(void)
+ 
+ 	ret = parse(0, data, sizeof(data));
+ 	TEST_ASSERT_EQUAL(ret, -ENOTSUP, "Type 0: expected %d, got %d", -ENOTSUP, ret);
+-	ret = parse(RTE_TRANSCEIVER_SFF_8436 + 1, data, sizeof(data));
++	ret = parse(RTE_TRANSCEIVER_CMIS + 1, data, sizeof(data));
+ 	TEST_ASSERT_EQUAL(ret, -ENOTSUP, "Unknown type: expected %d, got %d", -ENOTSUP, ret);
+ 	TEST_ASSERT_EQUAL(fields.count, 0, "Unknown type: callback called %u times",
+ 		fields.count);
+@@ -655,6 +768,8 @@ static struct unit_test_suite module_eeprom_testsuite = {
+ 		TEST_CASE(test_module_eeprom_qsfp_8636_thresholds),
+ 		TEST_CASE(test_module_eeprom_qsfp_8636_signals_not_implemented),
+ 		TEST_CASE(test_module_eeprom_qsfp_8636_signals),
++		TEST_CASE(test_module_eeprom_cmis),
++		TEST_CASE(test_module_eeprom_cmis_flat),
+ 		TEST_CASE(test_module_eeprom_invalid),
+ 		TEST_CASES_END()
+ 	}
+diff --git a/doc/guides/prog_guide/transceiver_lib.rst b/doc/guides/prog_guide/transceiver_lib.rst
+index f146a0deef..5da74cb815 100644
+--- a/doc/guides/prog_guide/transceiver_lib.rst
++++ b/doc/guides/prog_guide/transceiver_lib.rst
+@@ -5,7 +5,7 @@ Transceiver Library
+ ===================
+ 
+ The transceiver library decodes the EEPROM of pluggable transceiver modules
+-(SFP, QSFP) according to the SFF specifications,
++(SFP, QSFP, QSFP-DD, OSFP) according to the SFF and CMIS specifications,
+ for example the vendor, the transceiver type and the digital diagnostics.
+ 
+ The decoding does not depend on any device or driver,
+@@ -27,8 +27,9 @@ Kernel ports
+ Supported Specifications
+ ------------------------
+ 
+-The module type is one of the ``RTE_TRANSCEIVER_SFF_*`` values,
+-which are the same as the ``RTE_ETH_MODULE_SFF_*`` values of ethdev.
++The module type is one of the ``RTE_TRANSCEIVER_*`` values.
++The SFF values are the same as the ``RTE_ETH_MODULE_SFF_*`` values of ethdev.
++``RTE_TRANSCEIVER_CMIS`` is not reported by ethdev yet.
+ 
+ ``RTE_TRANSCEIVER_SFF_8079``
+    SFP identification, page A0h (256 bytes).
+@@ -47,6 +48,11 @@ which are the same as the ``RTE_ETH_MODULE_SFF_*`` values of ethdev.
+    The channel status flags are latched and cleared on read by the module,
+    so they report the events since the previous read of the module.
+ 
++``RTE_TRANSCEIVER_CMIS``
++   CMIS modules (QSFP-DD, OSFP and others), lower memory and page 00h (256 bytes):
++   identifier, revision, module state, temperature, voltage, vendor data and power.
++   Page 01h and the banked lane pages are not decoded.
 +
-+	if (len < off || !rte_is_same_ether_addr(&eth->src_addr, &DEV_MAC_TAG))
-+		return -1;
-+	if (type == rte_cpu_to_be_16(RTE_ETHER_TYPE_VLAN)) {
-+		const struct rte_vlan_hdr *vh = (const struct rte_vlan_hdr *)(frame + off);
-+
-+		off += sizeof(*vh);
-+		if (len < off || rte_be_to_cpu_16(vh->vlan_tci) != CKSUM_TCI)
-+			return -1;
-+		type = vh->eth_proto;
-+	}
-+	l3 = frame + off;
-+	if (type == rte_cpu_to_be_16(RTE_ETHER_TYPE_IPV4)) {
-+		off += sizeof(struct rte_ipv4_hdr);
-+	} else if (type == rte_cpu_to_be_16(RTE_ETHER_TYPE_IPV6)) {
-+		off += sizeof(struct rte_ipv6_hdr);
-+		if (len < off + 2)
-+			return -1;
-+		/* Hop-by-Hop header from add_ipv6_hopopts() */
-+		if (((const struct rte_ipv6_hdr *)l3)->proto == IPPROTO_HOPOPTS)
-+			off += 8 * (frame[off + 1] + 1);
-+	} else {
-+		return -1;
-+	}
-+	l4 = (const struct rte_udp_hdr *)(frame + off);
-+	if (len < off + sizeof(*l4) || l4->dst_port != rte_cpu_to_be_16(CKSUM_DST_PORT))
-+		return -1;
-+
-+	if (type == rte_cpu_to_be_16(RTE_ETHER_TYPE_IPV4)) {
-+		bad = rte_ipv4_cksum(l3) != 0 || rte_ipv4_udptcp_cksum_verify(l3, l4) != 0;
-+	} else {
-+		/* verify with the L4 length and protocol, past any extension header */
-+		struct rte_ipv6_hdr ph = *(const struct rte_ipv6_hdr *)l3;
-+		const size_t ext_len = (const uint8_t *)l4 - (const uint8_t *)l3 - sizeof(ph);
-+
-+		if (ext_len != 0)
-+			ph.proto = ((const uint8_t *)l3)[sizeof(ph)];
-+		ph.payload_len = rte_cpu_to_be_16(rte_be_to_cpu_16(ph.payload_len) - ext_len);
-+		bad = rte_ipv6_udptcp_cksum_verify(&ph, l4) != 0;
-+	}
-+	if (bad) {
-+		printf("Bad checksum in frame %u\n", rte_be_to_cpu_16(l4->src_port));
-+		return -2;
-+	}
-+	return rte_be_to_cpu_16(l4->src_port);
-+}
-+
-+/*
-+ * Test: Software TX checksum offload. Checksums are filled in for IPv4 and
-+ * IPv6, UDP and TCP, with an IPv6 extension header, with a VLAN inserted,
-+ * with headers split across segments and for a clone whose data must not
-+ * change. Frames whose IP length doesn't fit the packet, or with tunnel
-+ * offload flags, are dropped.
-+ */
-+static int
-+test_af_packet_tx_cksum(void)
-+{
-+	const uint64_t offloads = RTE_ETH_TX_OFFLOAD_IPV4_CKSUM |
-+		RTE_ETH_TX_OFFLOAD_UDP_CKSUM | RTE_ETH_TX_OFFLOAD_TCP_CKSUM |
-+		RTE_ETH_TX_OFFLOAD_VLAN_INSERT | RTE_ETH_TX_OFFLOAD_MULTI_SEGS;
-+	enum {
-+		V4_UDP, V4_TCP, V6_UDP, V6_TCP, V6_EXT, V4_VLAN, V4_SPLIT, V6_CLONE,
-+		V4_BAD, V4_TUNNEL, NB_CASES /* frames from V4_BAD on are dropped */
-+	};
-+	const char *name = "net_af_packet_cksum";
-+	struct rte_eth_dev_info dev_info;
-+	struct rte_eth_stats stats;
-+	struct rte_mbuf *m[NB_CASES] = { NULL };
-+	struct rte_mbuf *orig = NULL;
-+	const struct rte_tcp_hdr *orig_tcp;
-+	uint8_t buf[RTE_MBUF_DEFAULT_BUF_SIZE];
-+	unsigned int seen = 0, i;
-+	const unsigned int want = (1u << V4_BAD) - 1;
-+	uint64_t elapsed;
-+	uint16_t pid;
-+	ssize_t len;
-+	int flags, ret, id;
-+
-+	if (!tap_created) {
-+		printf("SKIPPED: TAP interface not available (need root)\n");
-+		return TEST_SKIPPED;
-+	}
-+
-+	ret = create_test_port(name, "iface=" TAP_DEV_NAME, offloads, &pid);
-+	TEST_ASSERT(ret == 0, "Failed to create port");
-+
-+	flags = fcntl(tap_fd, F_GETFL, 0);
-+	fcntl(tap_fd, F_SETFL, flags | O_NONBLOCK);
-+	tap_drain();
-+
-+	ret = TEST_FAILED;
-+	if (rte_eth_dev_info_get(pid, &dev_info) != 0 ||
-+	    (dev_info.tx_offload_capa & offloads) != offloads) {
-+		printf("Checksum offloads not advertised\n");
-+		goto out;
-+	}
-+
-+	m[V4_UDP] = build_cksum_frame(IPPROTO_UDP, false, V4_UDP);
-+	m[V4_TCP] = build_cksum_frame(IPPROTO_TCP, false, V4_TCP);
-+	m[V6_UDP] = build_cksum_frame(IPPROTO_UDP, true, V6_UDP);
-+	m[V6_TCP] = build_cksum_frame(IPPROTO_TCP, true, V6_TCP);
-+	m[V6_EXT] = build_cksum_frame(IPPROTO_UDP, true, V6_EXT);
-+	m[V4_VLAN] = build_cksum_frame(IPPROTO_TCP, false, V4_VLAN);
-+	m[V4_SPLIT] = build_cksum_frame(IPPROTO_UDP, false, V4_SPLIT);
-+	orig = build_cksum_frame(IPPROTO_TCP, true, V6_CLONE);
-+	m[V4_BAD] = build_cksum_frame(IPPROTO_UDP, false, V4_BAD);
-+	m[V4_TUNNEL] = build_cksum_frame(IPPROTO_UDP, false, V4_TUNNEL);
-+	if (orig != NULL)
-+		m[V6_CLONE] = rte_pktmbuf_clone(orig, mp);
-+	for (i = 0; i < NB_CASES; i++)
-+		if (m[i] == NULL)
-+			break;
-+	if (i < NB_CASES) {
-+		rte_pktmbuf_free_bulk(m, NB_CASES);
-+		goto out;
-+	}
-+
-+	m[V4_VLAN]->ol_flags |= RTE_MBUF_F_TX_VLAN;
-+	m[V4_VLAN]->vlan_tci = CKSUM_TCI;
-+	m[V4_TUNNEL]->ol_flags |= RTE_MBUF_F_TX_TUNNEL_VXLAN;
-+	/* V4_SPLIT is split inside the IPv4 header */
-+	if (add_ipv6_hopopts(m[V6_EXT]) != 0 ||
-+	    split_mbuf(m[V4_SPLIT], m[V4_SPLIT]->l2_len + 10) != 0) {
-+		rte_pktmbuf_free_bulk(m, NB_CASES);
-+		goto out;
-+	}
-+	rte_pktmbuf_mtod_offset(m[V4_BAD], struct rte_ipv4_hdr *,
-+				m[V4_BAD]->l2_len)->total_length = rte_cpu_to_be_16(1500);
-+
-+	rte_eth_stats_reset(pid);
-+	if (do_tx_burst(pid, 0, m, NB_CASES) != NB_CASES) {
-+		printf("TX burst was short\n");
-+		goto out;
-+	}
-+
-+	orig_tcp = rte_pktmbuf_mtod_offset(orig, const struct rte_tcp_hdr *,
-+					   orig->l2_len + orig->l3_len);
-+	if (orig_tcp->cksum != CKSUM_BAD) {
-+		printf("TX modified the data of a cloned mbuf\n");
-+		goto out;
-+	}
-+
-+	for (elapsed = 0; seen != want && elapsed < TAP_READ_TIMEOUT_US;) {
-+		len = read(tap_fd, buf, sizeof(buf));
-+		if (len <= 0) {
-+			rte_delay_us_block(STATS_POLL_INTERVAL_US);
-+			elapsed += STATS_POLL_INTERVAL_US;
-+			continue;
-+		}
-+		id = check_cksum_frame(buf, len);
-+		if (id == -2 || id >= V4_BAD) {
-+			if (id >= V4_BAD)
-+				printf("Frame %d should have been dropped\n", id);
-+			goto out;
-+		}
-+		if (id >= 0 && id < NB_CASES)
-+			seen |= 1u << id;
-+	}
-+	if (seen != want) {
-+		printf("Missing frames: seen 0x%x, want 0x%x\n", seen, want);
-+		goto out;
-+	}
-+	if (rte_eth_stats_get(pid, &stats) != 0 || stats.oerrors != NB_CASES - V4_BAD) {
-+		printf("oerrors=%" PRIu64 ", expected %d\n", stats.oerrors, NB_CASES - V4_BAD);
-+		goto out;
-+	}
-+	ret = TEST_SUCCESS;
-+out:
-+	rte_pktmbuf_free(orig);
-+	tap_drain();
-+	fcntl(tap_fd, F_SETFL, flags);
-+	destroy_test_port(name, pid);
-+	return ret;
-+}
-+
- static struct unit_test_suite af_packet_test_suite = {
- 	.suite_name = "AF_PACKET PMD Unit Test Suite",
- 	.setup = test_af_packet_setup,
-@@ -2146,6 +2475,7 @@ static struct unit_test_suite af_packet_test_suite = {
- 		TEST_CASE(test_af_packet_tx_vlan_oversize),
- 		TEST_CASE(test_af_packet_tx_mbuf_accounting),
- 		TEST_CASE(test_af_packet_tx_ring_full),
-+		TEST_CASE(test_af_packet_tx_cksum),
- 		TEST_CASE(test_af_packet_qdisc_bypass),
- 		TEST_CASE(test_af_packet_multi_queue),
- 		TEST_CASE(test_af_packet_fanout_modes),
-diff --git a/doc/guides/nics/features/af_packet.ini b/doc/guides/nics/features/af_packet.ini
-index b1cbc54aca..6e2a4b61f1 100644
---- a/doc/guides/nics/features/af_packet.ini
-+++ b/doc/guides/nics/features/af_packet.ini
-@@ -6,4 +6,6 @@
- [Features]
- Promiscuous mode     = Y
- MTU update           = Y
-+L3 checksum offload  = P
-+L4 checksum offload  = P
- Stats per queue      = Y
+ 
+ Usage
+ -----
 diff --git a/doc/guides/rel_notes/release_27_03.rst b/doc/guides/rel_notes/release_27_03.rst
-index a91813faca..dd9e8a57bb 100644
+index 3083ea794c..b45ba44670 100644
 --- a/doc/guides/rel_notes/release_27_03.rst
 +++ b/doc/guides/rel_notes/release_27_03.rst
-@@ -55,6 +55,10 @@ New Features
-      Also, make sure to start the actual text at the margin.
-      =======================================================
+@@ -90,6 +90,12 @@ New Features
+   Added a library for decoding module EEPROM data with
+   ``rte_transceiver_decode()``. The SFF decoders moved from ethdev.
  
-+* **Updated af_packet net driver.**
++* **Added CMIS module EEPROM decoding.**
 +
-+  * Added software TX checksum offload for IPv4, UDP and TCP.
++  The transceiver library decodes the CMIS lower memory and page 00h
++  (identifier, module state, monitors, vendor data and power)
++  for ``RTE_TRANSCEIVER_CMIS``.
 +
+ * **Updated ZTE zxdh ethernet driver.**
  
- Removed Items
- -------------
-diff --git a/drivers/net/af_packet/rte_eth_af_packet.c b/drivers/net/af_packet/rte_eth_af_packet.c
-index 256da5025b..9254dff90f 100644
---- a/drivers/net/af_packet/rte_eth_af_packet.c
-+++ b/drivers/net/af_packet/rte_eth_af_packet.c
-@@ -9,6 +9,9 @@
- #include <rte_common.h>
- #include <rte_string_fns.h>
- #include <rte_mbuf.h>
-+#include <rte_ip.h>
-+#include <rte_tcp.h>
-+#include <rte_udp.h>
- #include <rte_stdatomic.h>
- #include <ethdev_driver.h>
- #include <ethdev_vdev.h>
-@@ -338,6 +341,94 @@ tx_ring_status_available(uint32_t tp_status)
- 	return tp_status == TP_STATUS_AVAILABLE;
- }
- 
-+#define AF_PACKET_TX_CKSUM_FLAGS (RTE_MBUF_F_TX_IP_CKSUM | RTE_MBUF_F_TX_L4_MASK)
-+
-+/*
-+ * Fill in the checksums m asks for in its copy at data; the mbuf is not
-+ * written. Returns false if m's offload fields don't match the packet.
+   * Added PCI device IDs for the E310S, E312SD, E316L and E318
+diff --git a/lib/transceiver/cmis.c b/lib/transceiver/cmis.c
+new file mode 100644
+index 0000000000..958ba4f5f1
+--- /dev/null
++++ b/lib/transceiver/cmis.c
+@@ -0,0 +1,361 @@
++/* SPDX-License-Identifier: BSD-3-Clause
++ * Copyright(c) 2026 Roman Khromenok
++ *
++ * Decode the CMIS lower memory and page 00h (OIF-CMIS-05.4).
++ * Page 01h and the banked pages are not part of this 256-byte layout.
 + */
-+static inline bool
-+af_packet_tx_cksum(uint8_t *data, const struct rte_mbuf *m)
++
++#include <stdbool.h>
++#include <stdio.h>
++#include <string.h>
++
++#include <rte_bitops.h>
++
++#include "sff_common.h"
++
++/* Lower memory, OIF-CMIS-05.4 Table 8-4 and Table 8-5 */
++#define CMIS_ID				0
++#define CMIS_REV			1
++#define CMIS_MGMT			2
++#define CMIS_STATE			3
++#define CMIS_FLAGS			8
++#define CMIS_MON_FLAGS			9
++#define CMIS_TEMP			14
++#define CMIS_VCC			16
++#define CMIS_FW_MAJOR			39
++#define CMIS_FW_MINOR			40
++#define CMIS_FAULT			41
++#define CMIS_MEDIA_TYPE			85
++#define CMIS_APP			86
++#define CMIS_APP_COUNT			8
++#define CMIS_APP_LEN			4
++
++/* Page 00h, Table 8-27. Stored at offset 128 of the flat EEPROM image */
++#define CMIS_VENDOR_NAME		129
++#define CMIS_VENDOR_OUI			145
++#define CMIS_VENDOR_PN			148
++#define CMIS_VENDOR_REV			164
++#define CMIS_VENDOR_SN			166
++#define CMIS_DATE			182
++#define CMIS_POWER_CLASS		200
++#define CMIS_MAX_POWER			201
++#define CMIS_CABLE_LEN			202
++#define CMIS_CONNECTOR			203
++#define CMIS_MEDIA_TECH			212
++#define CMIS_CHKSUM_FIRST		128
++#define CMIS_CHKSUM_LAST		221
++#define CMIS_CHKSUM			222
++
++#define CMIS_MEMORY_MODEL		RTE_BIT32(7)
++#define CMIS_STATE_MASK			0x0e
++#define CMIS_STATE_SHIFT		1
++
++static uint16_t
++cmis_be16(const uint8_t *data)
 +{
-+	const uint64_t ol_flags = m->ol_flags;
-+	const uint32_t l4_off = m->l2_len + m->l3_len;
-+	void *l3 = data + m->l2_len;
-+	uint8_t *l4 = data + l4_off;
-+	unaligned_uint16_t *l4_cksum;
-+	uint32_t l4_hdr_len, l4_end;
-+	uint8_t l4_proto;
++	return (uint16_t)((data[0] << 8) | data[1]);
++}
 +
-+	/* l2_len/l3_len describe inner headers for tunnels, which aren't supported */
-+	if (unlikely(ol_flags & RTE_MBUF_F_TX_TUNNEL_MASK))
-+		return false;
++static bool
++cmis_is_zero(const uint8_t *data, unsigned int first, unsigned int last)
++{
++	unsigned int i;
 +
-+	switch (ol_flags & RTE_MBUF_F_TX_L4_MASK) {
-+	case RTE_MBUF_F_TX_UDP_CKSUM:
-+		l4_cksum = (unaligned_uint16_t *)(l4 + offsetof(struct rte_udp_hdr, dgram_cksum));
-+		l4_hdr_len = sizeof(struct rte_udp_hdr);
-+		l4_proto = IPPROTO_UDP;
-+		break;
-+	case RTE_MBUF_F_TX_TCP_CKSUM:
-+		l4_cksum = (unaligned_uint16_t *)(l4 + offsetof(struct rte_tcp_hdr, cksum));
-+		l4_hdr_len = sizeof(struct rte_tcp_hdr);
-+		l4_proto = IPPROTO_TCP;
-+		break;
-+	case RTE_MBUF_F_TX_L4_NO_CKSUM:
-+		l4_cksum = NULL;
-+		l4_hdr_len = 0;
-+		l4_proto = 0;
-+		break;
-+	default:
-+		return false;
-+	}
-+
-+	/* lib/net takes the L4 length from the IP header; keep it in the packet */
-+	if (ol_flags & RTE_MBUF_F_TX_IPV4) {
-+		struct rte_ipv4_hdr *ip = l3;
-+
-+		if (unlikely(m->l3_len < sizeof(*ip) || l4_off + l4_hdr_len > m->pkt_len ||
-+			     rte_ipv4_hdr_len(ip) != m->l3_len))
++	for (i = first; i <= last; i++)
++		if (data[i] != 0)
 +			return false;
-+		l4_end = m->l2_len + rte_be_to_cpu_16(ip->total_length);
-+		if (ol_flags & RTE_MBUF_F_TX_IP_CKSUM) {
-+			ip->hdr_checksum = 0;
-+			ip->hdr_checksum = rte_ipv4_cksum(ip);
-+		}
-+	} else if ((ol_flags & (RTE_MBUF_F_TX_IPV6 | RTE_MBUF_F_TX_IP_CKSUM)) ==
-+		   RTE_MBUF_F_TX_IPV6) {
-+		const struct rte_ipv6_hdr *ip6 = l3;
-+
-+		/* l3_len includes any extension headers */
-+		if (unlikely(m->l3_len < sizeof(*ip6) || l4_off + l4_hdr_len > m->pkt_len))
-+			return false;
-+		l4_end = m->l2_len + sizeof(*ip6) + rte_be_to_cpu_16(ip6->payload_len);
-+	} else {
-+		return false;
-+	}
-+
-+	if (l4_cksum != NULL) {
-+		if (unlikely(l4_end < l4_off + l4_hdr_len || l4_end > m->pkt_len))
-+			return false;
-+		*l4_cksum = 0;
-+		if (ol_flags & RTE_MBUF_F_TX_IPV4) {
-+			*l4_cksum = rte_ipv4_udptcp_cksum(l3, l4);
-+		} else {
-+			const struct rte_ipv6_hdr *ip6 = l3;
-+			struct rte_ipv6_hdr ph;
-+
-+			/* after extension headers: pseudo-header of the L4 length and protocol */
-+			if (unlikely(m->l3_len != sizeof(ph))) {
-+				ph = *ip6;
-+				ph.payload_len = rte_cpu_to_be_16(l4_end - l4_off);
-+				ph.proto = l4_proto;
-+				ip6 = &ph;
-+			}
-+			*l4_cksum = rte_ipv6_udptcp_cksum(ip6, l4);
-+		}
-+	}
 +	return true;
 +}
 +
- /*
-  * Callback to handle sending packets through a real NIC.
-  */
-@@ -346,7 +437,7 @@ eth_af_packet_tx(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts)
- {
- 	struct tpacket2_hdr *ppd;
- 	struct rte_mbuf *mbuf;
--	uint8_t *pbuf;
-+	uint8_t *data, *pbuf;
- 	unsigned int framecount, framenum;
- 	struct pkt_tx_queue *pkt_q = queue;
- 	uint16_t num_tx = 0;
-@@ -373,7 +464,8 @@ eth_af_packet_tx(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts)
- 			break;
- 
- 		/* copy the tx frame data */
--		pbuf = (uint8_t *)ppd + ETH_AF_PACKET_TX_FRAME_OVERHEAD;
-+		data = (uint8_t *)ppd + ETH_AF_PACKET_TX_FRAME_OVERHEAD;
-+		pbuf = data;
- 
- 		struct rte_mbuf *tmp_mbuf = mbuf;
- 		while (tmp_mbuf) {
-@@ -383,6 +475,11 @@ eth_af_packet_tx(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts)
- 			tmp_mbuf = tmp_mbuf->next;
- 		}
- 
-+		/* drop if checksums can't be done; the frame is reused */
-+		if ((mbuf->ol_flags & AF_PACKET_TX_CKSUM_FLAGS) != 0 &&
-+		    unlikely(!af_packet_tx_cksum(data, mbuf)))
++static void
++cmis_show_text(const uint8_t *data, unsigned int first, unsigned int last,
++		const char *name, struct sff_output *d)
++{
++	if (cmis_is_zero(data, first, last)) {
++		sff_output_field(d, name, "unspecified");
++		return;
++	}
++	sff_show_ascii(data, first, last, name, d);
++}
++
++static void
++cmis_show_flag(const char *name, uint8_t value, uint8_t mask,
++		struct sff_output *d)
++{
++	sff_output_field(d, name, (value & mask) ? "On" : "Off");
++}
++
++static void
++cmis_show_state(uint8_t code, struct sff_output *d)
++{
++	static const char * const name[] = {
++		"reserved",
++		"ModuleLowPwr",
++		"ModulePwrUp",
++		"ModuleReady",
++		"ModulePwrDn",
++		"ModuleFault",
++		"reserved",
++		"reserved",
++	};
++
++	sff_output_field(d, "Module state", name[code & 7]);
++}
++
++static void
++cmis_show_firmware(const uint8_t *data, struct sff_output *d)
++{
++	char value[SFF_ITEM_VAL_COMPOSE_SIZE];
++	uint8_t major = data[CMIS_FW_MAJOR];
++	uint8_t minor = data[CMIS_FW_MINOR];
++
++	if (major == 0 && minor == 0)
++		strlcpy(value, "none", sizeof(value));
++	else if (major == 0xff && minor == 0xff)
++		strlcpy(value, "invalid", sizeof(value));
++	else
++		snprintf(value, sizeof(value), "%u.%u", major, minor);
++	sff_output_field(d, "Active firmware version", value);
++}
++
++static void
++cmis_show_fault(uint8_t code, struct sff_output *d)
++{
++	static const char * const name[] = {
++		[1] = "TEC runaway",
++		[2] = "data memory corrupted",
++		[3] = "program memory corrupted",
++		[4] = "transmitter fault",
++		[5] = "receiver fault",
++		[6] = "temperature related fault",
++	};
++	const char *text = "reserved";
++
++	if (code == 0)
++		return;
++	if (code < RTE_DIM(name) && name[code] != NULL)
++		text = name[code];
++	sff_output_field(d, "Module fault cause", text);
++}
++
++static void
++cmis_show_media_type(uint8_t code, struct sff_output *d)
++{
++	static const char * const name[] = {
++		[0x00] = "undefined",
++		[0x01] = "optical, MMF",
++		[0x02] = "optical, SMF",
++		[0x03] = "passive or linear active copper",
++		[0x04] = "active cable",
++		[0x05] = "BASE-T",
++	};
++	char value[SFF_ITEM_VAL_COMPOSE_SIZE];
++	const char *text = "reserved";
++
++	if (code >= 0x40 && code <= 0x8f)
++		text = "custom";
++	else if (code < RTE_DIM(name) && name[code] != NULL)
++		text = name[code];
++	snprintf(value, sizeof(value), "0x%02x (%s)", code, text);
++	sff_output_field(d, "Media type", value);
++}
++
++static void
++cmis_show_lane_count(char *buf, size_t size, unsigned int lanes)
++{
++	if (lanes == 0)
++		strlcpy(buf, "ID", size);
++	else
++		snprintf(buf, size, "%u", lanes);
++}
++
++static void
++cmis_show_apps(const uint8_t *data, struct sff_output *d)
++{
++	unsigned int i;
++
++	for (i = 0; i < CMIS_APP_COUNT; i++) {
++		const uint8_t *app = &data[CMIS_APP + i * CMIS_APP_LEN];
++		char name[SFF_ITEM_VAL_COMPOSE_SIZE];
++		char value[SFF_ITEM_VAL_COMPOSE_SIZE];
++		char host_lanes[8];
++		char media_lanes[8];
++
++		/* FFh marks an unused descriptor, Table 8-22 */
++		if (app[0] == 0xff)
 +			continue;
 +
- 		ppd->tp_len = mbuf->pkt_len;
- 		ppd->tp_snaplen = mbuf->pkt_len;
++		cmis_show_lane_count(host_lanes, sizeof(host_lanes), app[2] >> 4);
++		cmis_show_lane_count(media_lanes, sizeof(media_lanes), app[2] & 0xf);
++		snprintf(name, sizeof(name), "Application %u", i + 1);
++		snprintf(value, sizeof(value),
++			"host 0x%02x, media 0x%02x, host lanes %s, media lanes %s",
++			app[0], app[1], host_lanes, media_lanes);
++		sff_output_field(d, name, value);
++	}
++}
++
++static void
++cmis_show_date(const uint8_t *data, struct sff_output *d)
++{
++	const uint8_t *date = &data[CMIS_DATE];
++	char value[SFF_ITEM_VAL_COMPOSE_SIZE];
++	unsigned int i;
++
++	for (i = 0; i < 6; i++) {
++		if (date[i] < '0' || date[i] > '9') {
++			sff_show_ascii(data, CMIS_DATE, CMIS_DATE + 7, "Date code", d);
++			return;
++		}
++	}
++
++	snprintf(value, sizeof(value), "20%c%c-%c%c-%c%c",
++		date[0], date[1], date[2], date[3], date[4], date[5]);
++	if (date[6] > ' ' && date[7] > ' ')
++		snprintf(value + strlen(value), sizeof(value) - strlen(value),
++			" %c%c", date[6], date[7]);
++	sff_output_field(d, "Date code", value);
++}
++
++static void
++cmis_show_power(const uint8_t *data, struct sff_output *d)
++{
++	char value[SFF_ITEM_VAL_COMPOSE_SIZE];
++	unsigned int power_class = (data[CMIS_POWER_CLASS] >> 5) + 1;
++
++	snprintf(value, sizeof(value), "%u", power_class);
++	sff_output_field(d, "Module power class", value);
++	snprintf(value, sizeof(value), "%.2f W", data[CMIS_MAX_POWER] * 0.25);
++	sff_output_field(d, "Maximum power", value);
++}
++
++static void
++cmis_show_cable_length(uint8_t code, struct sff_output *d)
++{
++	char value[SFF_ITEM_VAL_COMPOSE_SIZE];
++	unsigned int multiplier = code >> 6;
++	unsigned int base = code & 0x3f;
++	static const unsigned int scale[] = { 1, 10, 100 };
++
++	/* Base length 0 means the media can be disconnected, Table 8-33 */
++	if (base == 0)
++		return;
++	if (code == 0xff) {
++		sff_output_field(d, "Cable assembly length", "> 6300 m");
++		return;
++	}
++	if (multiplier == 0)
++		snprintf(value, sizeof(value), "%.1f m", base / 10.0);
++	else
++		snprintf(value, sizeof(value), "%u m", base * scale[multiplier - 1]);
++	sff_output_field(d, "Cable assembly length", value);
++}
++
++static void
++cmis_show_media_tech(uint8_t code, struct sff_output *d)
++{
++	static const char * const name[] = {
++		[0x00] = "850 nm VCSEL",
++		[0x01] = "1310 nm VCSEL",
++		[0x02] = "1550 nm VCSEL",
++		[0x03] = "1310 nm FP laser",
++		[0x04] = "1310 nm DFB laser",
++		[0x05] = "1550 nm DFB laser",
++		[0x06] = "1310 nm EML",
++		[0x07] = "1550 nm EML",
++		[0x08] = "others",
++		[0x09] = "1490 nm DFB laser",
++		[0x0a] = "copper cable, passive, unequalized",
++		[0x0b] = "copper cable, passive, equalized",
++		[0x0c] = "copper cable with near and far end limiting active equalizers",
++		[0x0d] = "copper cable with far end limiting active equalizers",
++		[0x0e] = "copper cable with near end limiting active equalizers",
++		[0x0f] = "copper cable with linear active equalizers",
++		[0x10] = "C-band tunable laser",
++		[0x11] = "L-band tunable laser",
++		[0x12] = "copper cable with near and far end linear active equalizers",
++		[0x13] = "copper cable with far end linear active equalizers",
++		[0x14] = "copper cable with near end linear active equalizers",
++	};
++	char value[96];
++	const char *text = "reserved";
++
++	if (code < RTE_DIM(name) && name[code] != NULL)
++		text = name[code];
++	snprintf(value, sizeof(value), "0x%02x (%s)", code, text);
++	sff_output_field(d, "Media interface technology", value);
++}
++
++static void
++cmis_show_checksum(const uint8_t *data, struct sff_output *d)
++{
++	unsigned int sum = 0;
++	unsigned int i;
++
++	for (i = CMIS_CHKSUM_FIRST; i <= CMIS_CHKSUM_LAST; i++)
++		sum += data[i];
++	sff_output_field(d, "Page 00h checksum",
++			((sum & 0xff) == data[CMIS_CHKSUM]) ? "OK" : "invalid");
++}
++
++void
++cmis_show_all(const uint8_t *data, struct sff_output *d)
++{
++	char value[SFF_ITEM_VAL_COMPOSE_SIZE];
++
++	sff_8024_show_identifier(data, CMIS_ID, d);
++	snprintf(value, sizeof(value), "%u.%u",
++		data[CMIS_REV] >> 4, data[CMIS_REV] & 0xf);
++	sff_output_field(d, "CMIS revision", value);
++	sff_output_field(d, "Memory model",
++			(data[CMIS_MGMT] & CMIS_MEMORY_MODEL) ? "Flat" : "Paged");
++	cmis_show_state(data[CMIS_STATE] >> CMIS_STATE_SHIFT, d);
++
++	cmis_show_flag("Module state changed", data[CMIS_FLAGS], RTE_BIT32(0), d);
++	cmis_show_flag("Module firmware error", data[CMIS_FLAGS], RTE_BIT32(1), d);
++	cmis_show_flag("Data path firmware error", data[CMIS_FLAGS], RTE_BIT32(2), d);
++	cmis_show_flag("Abnormal firmware indication", data[CMIS_FLAGS],
++			RTE_BIT32(3), d);
++
++	cmis_show_flag("Module temperature high alarm", data[CMIS_MON_FLAGS],
++			RTE_BIT32(0), d);
++	cmis_show_flag("Module temperature low alarm", data[CMIS_MON_FLAGS],
++			RTE_BIT32(1), d);
++	cmis_show_flag("Module temperature high warning", data[CMIS_MON_FLAGS],
++			RTE_BIT32(2), d);
++	cmis_show_flag("Module temperature low warning", data[CMIS_MON_FLAGS],
++			RTE_BIT32(3), d);
++	cmis_show_flag("Module voltage high alarm", data[CMIS_MON_FLAGS],
++			RTE_BIT32(4), d);
++	cmis_show_flag("Module voltage low alarm", data[CMIS_MON_FLAGS],
++			RTE_BIT32(5), d);
++	cmis_show_flag("Module voltage high warning", data[CMIS_MON_FLAGS],
++			RTE_BIT32(6), d);
++	cmis_show_flag("Module voltage low warning", data[CMIS_MON_FLAGS],
++			RTE_BIT32(7), d);
++
++	SFF_SPRINT_TEMP(value, (int16_t)cmis_be16(&data[CMIS_TEMP]));
++	sff_output_field(d, "Module temperature", value);
++	SFF_SPRINT_VCC(value, cmis_be16(&data[CMIS_VCC]));
++	sff_output_field(d, "Module voltage", value);
++
++	cmis_show_firmware(data, d);
++	cmis_show_fault(data[CMIS_FAULT], d);
++	cmis_show_media_type(data[CMIS_MEDIA_TYPE], d);
++	cmis_show_apps(data, d);
++
++	cmis_show_text(data, CMIS_VENDOR_NAME, CMIS_VENDOR_NAME + 15, "Vendor name", d);
++	if (cmis_is_zero(data, CMIS_VENDOR_OUI, CMIS_VENDOR_OUI + 2))
++		sff_output_field(d, "Vendor OUI", "unspecified");
++	else
++		sff_8024_show_oui(data, CMIS_VENDOR_OUI, d);
++	cmis_show_text(data, CMIS_VENDOR_PN, CMIS_VENDOR_PN + 15, "Vendor PN", d);
++	cmis_show_text(data, CMIS_VENDOR_REV, CMIS_VENDOR_REV + 1, "Vendor rev", d);
++	cmis_show_text(data, CMIS_VENDOR_SN, CMIS_VENDOR_SN + 15, "Vendor SN", d);
++	cmis_show_date(data, d);
++	cmis_show_power(data, d);
++	cmis_show_cable_length(data[CMIS_CABLE_LEN], d);
++	sff_8024_show_connector(data, CMIS_CONNECTOR, d);
++	cmis_show_media_tech(data[CMIS_MEDIA_TECH], d);
++	cmis_show_checksum(data, d);
++}
+diff --git a/lib/transceiver/meson.build b/lib/transceiver/meson.build
+index 895f117909..c1c0cceff4 100644
+--- a/lib/transceiver/meson.build
++++ b/lib/transceiver/meson.build
+@@ -2,6 +2,7 @@
+ # Copyright(c) 2026 Roman Khromenok
  
-@@ -487,7 +584,10 @@ eth_dev_info(struct rte_eth_dev *dev, struct rte_eth_dev_info *dev_info)
- 	dev_info->max_tx_queues = (uint16_t)internals->nb_queues;
- 	dev_info->min_rx_bufsize = 0;
- 	dev_info->tx_offload_capa = RTE_ETH_TX_OFFLOAD_MULTI_SEGS |
--		RTE_ETH_TX_OFFLOAD_VLAN_INSERT;
-+		RTE_ETH_TX_OFFLOAD_VLAN_INSERT |
-+		RTE_ETH_TX_OFFLOAD_IPV4_CKSUM |
-+		RTE_ETH_TX_OFFLOAD_UDP_CKSUM |
-+		RTE_ETH_TX_OFFLOAD_TCP_CKSUM;
- 	dev_info->rx_offload_capa = RTE_ETH_RX_OFFLOAD_VLAN_STRIP |
- 		RTE_ETH_RX_OFFLOAD_TIMESTAMP |
- 		RTE_ETH_RX_OFFLOAD_SCATTER;
+ sources = files(
++        'cmis.c',
+         'rte_transceiver.c',
+         'sff_8079.c',
+         'sff_8472.c',
+diff --git a/lib/transceiver/rte_transceiver.h b/lib/transceiver/rte_transceiver.h
+index cc112f3913..cf404a6dfa 100644
+--- a/lib/transceiver/rte_transceiver.h
++++ b/lib/transceiver/rte_transceiver.h
+@@ -10,8 +10,8 @@
+  *
+  * Pluggable transceiver module EEPROM decoding.
+  *
+- * Decode the EEPROM of pluggable transceiver modules (SFP, QSFP)
+- * according to the SFF specifications.
++ * Decode the EEPROM of pluggable transceiver modules (SFP, QSFP, QSFP-DD, OSFP)
++ * according to the SFF and CMIS specifications.
+  * The decoding does not depend on any device or driver:
+  * the EEPROM data may be read with rte_eth_dev_get_module_eeprom()
+  * or from any other source using the same layout,
+@@ -29,8 +29,9 @@ extern "C" {
+ 
+ /*
+  * Module EEPROM layouts.
+- * The values are the same as the RTE_ETH_MODULE_SFF_* values
++ * The SFF values are the same as the RTE_ETH_MODULE_SFF_* values
+  * reported by rte_eth_dev_get_module_info().
++ * RTE_TRANSCEIVER_CMIS is not reported by ethdev yet.
+  */
+ #define RTE_TRANSCEIVER_SFF_8079		0x1 /**< SFF-8079 (SFP), page A0h */
+ #define RTE_TRANSCEIVER_SFF_8079_LEN		256 /**< SFF-8079 EEPROM length */
+@@ -42,6 +43,8 @@ extern "C" {
+ #define RTE_TRANSCEIVER_SFF_8436		0x4 /**< SFF-8436 (QSFP+) */
+ #define RTE_TRANSCEIVER_SFF_8436_LEN		256 /**< SFF-8436 lower and page 00h length */
+ #define RTE_TRANSCEIVER_SFF_8436_MAX_LEN	640 /**< SFF-8436 length with page 03h */
++#define RTE_TRANSCEIVER_CMIS			0x5 /**< CMIS, lower memory and page 00h */
++#define RTE_TRANSCEIVER_CMIS_LEN		256 /**< CMIS lower memory and page 00h length */
+ 
+ /**
+  * Callback invoked by rte_transceiver_decode() for each decoded field.
+@@ -66,13 +69,13 @@ typedef void (*rte_transceiver_field_cb)(const char *name, const char *value,
+  * @warning
+  * @b EXPERIMENTAL: this API may change without prior notice.
+  *
+- * Decode pluggable module EEPROM data according to the SFF specifications.
++ * Decode pluggable module EEPROM data according to the SFF and CMIS specifications.
+  *
+  * The function does not access any device
+  * and can be called without EAL initialization.
+  *
+  * @param type
+- *   Module EEPROM layout, one of RTE_TRANSCEIVER_SFF_*.
++ *   Module EEPROM layout, one of RTE_TRANSCEIVER_SFF_* or RTE_TRANSCEIVER_CMIS.
+  * @param data
+  *   Module EEPROM data starting at offset 0.
+  * @param length
+@@ -81,6 +84,8 @@ typedef void (*rte_transceiver_field_cb)(const char *name, const char *value,
+  *   RTE_TRANSCEIVER_SFF_8472_LEN bytes are provided.
+  *   SFF-8436 and SFF-8636 thresholds and alarm flags are decoded
+  *   only if at least RTE_TRANSCEIVER_SFF_8636_MAX_LEN bytes are provided.
++ *   CMIS decoding requires RTE_TRANSCEIVER_CMIS_LEN bytes
++ *   and covers the lower memory and page 00h.
+  * @param cb
+  *   Callback invoked for each decoded field.
+  * @param arg
+diff --git a/lib/transceiver/sff_common.c b/lib/transceiver/sff_common.c
+index 321fe63e05..d969f8d4ac 100644
+--- a/lib/transceiver/sff_common.c
++++ b/lib/transceiver/sff_common.c
+@@ -38,6 +38,11 @@ int sff_decode_module_eeprom(uint32_t type, const uint8_t *data, uint32_t length
+ 			return -EINVAL;
+ 		sff_8636_show_all(data, length, d);
+ 		break;
++	case RTE_TRANSCEIVER_CMIS:
++		if (length < RTE_TRANSCEIVER_CMIS_LEN)
++			return -EINVAL;
++		cmis_show_all(data, d);
++		break;
+ 	default:
+ 		return -ENOTSUP;
+ 	}
+@@ -200,6 +205,51 @@ void sff_8024_show_identifier(const uint8_t *data, int id_offset, struct sff_out
+ 	case SFF_8024_ID_MICRO_QSFP:
+ 		strlcat(val_string, " (microQSFP)", sizeof(val_string));
+ 		break;
++	case SFF_8024_ID_QSFP_DD:
++		strlcat(val_string, " (QSFP-DD)", sizeof(val_string));
++		break;
++	case SFF_8024_ID_OSFP:
++		strlcat(val_string, " (OSFP)", sizeof(val_string));
++		break;
++	case SFF_8024_ID_SFP_DD:
++		strlcat(val_string, " (SFP-DD)", sizeof(val_string));
++		break;
++	case SFF_8024_ID_DSFP:
++		strlcat(val_string, " (DSFP)", sizeof(val_string));
++		break;
++	case SFF_8024_ID_MINILINK_4X:
++		strlcat(val_string, " (x4 MiniLink/OcuLink)", sizeof(val_string));
++		break;
++	case SFF_8024_ID_MINILINK_8X:
++		strlcat(val_string, " (x8 MiniLink)", sizeof(val_string));
++		break;
++	case SFF_8024_ID_QSFP_CMIS:
++		strlcat(val_string, " (QSFP+ with CMIS)", sizeof(val_string));
++		break;
++	case SFF_8024_ID_SFP_DD_CMIS:
++		strlcat(val_string, " (SFP-DD with CMIS)", sizeof(val_string));
++		break;
++	case SFF_8024_ID_SFP_CMIS:
++		strlcat(val_string, " (SFP+ with CMIS)", sizeof(val_string));
++		break;
++	case SFF_8024_ID_OSFP_XD:
++		strlcat(val_string, " (OSFP-XD)", sizeof(val_string));
++		break;
++	case SFF_8024_ID_OIF_ELSFP:
++		strlcat(val_string, " (OIF-ELSFP)", sizeof(val_string));
++		break;
++	case SFF_8024_ID_CDFP_X4_PCIE:
++		strlcat(val_string, " (CDFP x4 PCIe)", sizeof(val_string));
++		break;
++	case SFF_8024_ID_CDFP_X8_PCIE:
++		strlcat(val_string, " (CDFP x8 PCIe)", sizeof(val_string));
++		break;
++	case SFF_8024_ID_CDFP_X16_PCIE:
++		strlcat(val_string, " (CDFP x16 PCIe)", sizeof(val_string));
++		break;
++	case SFF_8024_ID_XPO:
++		strlcat(val_string, " (XPO)", sizeof(val_string));
++		break;
+ 	default:
+ 		strlcat(val_string, " (reserved or unknown)", sizeof(val_string));
+ 		break;
+@@ -271,6 +321,18 @@ void sff_8024_show_connector(const uint8_t *data, int ctor_offset, struct sff_ou
+ 	case SFF_8024_CTOR_MXC_2x16:
+ 		strlcat(val_string, " (MXC 2x16)", sizeof(val_string));
+ 		break;
++	case SFF_8024_CTOR_CS:
++		strlcat(val_string, " (CS optical connector)", sizeof(val_string));
++		break;
++	case SFF_8024_CTOR_SN:
++		strlcat(val_string, " (SN optical connector)", sizeof(val_string));
++		break;
++	case SFF_8024_CTOR_MPO_2x12:
++		strlcat(val_string, " (MPO 2x12)", sizeof(val_string));
++		break;
++	case SFF_8024_CTOR_MPO_1x16:
++		strlcat(val_string, " (MPO 1x16)", sizeof(val_string));
++		break;
+ 	default:
+ 		strlcat(val_string, " (reserved or unknown)", sizeof(val_string));
+ 		break;
+diff --git a/lib/transceiver/sff_common.h b/lib/transceiver/sff_common.h
+index 015c59d261..caf2a129b3 100644
+--- a/lib/transceiver/sff_common.h
++++ b/lib/transceiver/sff_common.h
+@@ -38,6 +38,9 @@ void sff_8472_show_all(const uint8_t *data, struct sff_output *d);
+ /* SFF-8636 Optics diagnostics */
+ void sff_8636_show_all(const uint8_t *data, uint32_t eeprom_len, struct sff_output *d);
+ 
++/* CMIS lower memory and page 00h */
++void cmis_show_all(const uint8_t *data, struct sff_output *d);
++
+ /*
+  * Decode module EEPROM of the given type (RTE_TRANSCEIVER_SFF_*).
+  * Returns 0 on success, -EINVAL if the data is too short for the type,
+@@ -71,7 +74,22 @@ int sff_decode_module_eeprom(uint32_t type, const uint8_t *data, uint32_t length
+ #define SFF_8024_ID_HD8X_FANOUT			0x15
+ #define SFF_8024_ID_CDFP_S3			0x16
+ #define SFF_8024_ID_MICRO_QSFP			0x17
+-#define SFF_8024_ID_LAST			SFF_8024_ID_MICRO_QSFP
++#define SFF_8024_ID_QSFP_DD			0x18
++#define SFF_8024_ID_OSFP			0x19
++#define SFF_8024_ID_SFP_DD			0x1A
++#define SFF_8024_ID_DSFP			0x1B
++#define SFF_8024_ID_MINILINK_4X			0x1C
++#define SFF_8024_ID_MINILINK_8X			0x1D
++#define SFF_8024_ID_QSFP_CMIS			0x1E
++#define SFF_8024_ID_SFP_DD_CMIS			0x1F
++#define SFF_8024_ID_SFP_CMIS			0x20
++#define SFF_8024_ID_OSFP_XD			0x21
++#define SFF_8024_ID_OIF_ELSFP			0x22
++#define SFF_8024_ID_CDFP_X4_PCIE		0x23
++#define SFF_8024_ID_CDFP_X8_PCIE		0x24
++#define SFF_8024_ID_CDFP_X16_PCIE		0x25
++#define SFF_8024_ID_XPO				0x26
++#define SFF_8024_ID_LAST			SFF_8024_ID_XPO
+ #define SFF_8024_ID_UNALLOCATED_LAST		0x7F
+ #define SFF_8024_ID_VENDOR_START		0x80
+ #define SFF_8024_ID_VENDOR_LAST			0xFF
+@@ -96,7 +114,11 @@ int sff_decode_module_eeprom(uint32_t type, const uint8_t *data, uint32_t length
+ #define SFF_8024_CTOR_RJ45			0x22
+ #define SFF_8024_CTOR_NO_SEPARABLE		0x23
+ #define SFF_8024_CTOR_MXC_2x16			0x24
+-#define SFF_8024_CTOR_LAST			SFF_8024_CTOR_MXC_2x16
++#define SFF_8024_CTOR_CS			0x25
++#define SFF_8024_CTOR_SN			0x26
++#define SFF_8024_CTOR_MPO_2x12			0x27
++#define SFF_8024_CTOR_MPO_1x16			0x28
++#define SFF_8024_CTOR_LAST			SFF_8024_CTOR_MPO_1x16
+ #define SFF_8024_CTOR_UNALLOCATED_LAST		0x7F
+ #define SFF_8024_CTOR_VENDOR_START		0x80
+ #define SFF_8024_CTOR_VENDOR_LAST		0xFF
 -- 
-2.54.0 (Apple Git-157)
+2.47.3
 
