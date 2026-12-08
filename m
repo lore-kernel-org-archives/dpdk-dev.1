@@ -2,63 +2,63 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3BC6606A32F
-	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 16:00:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D79DF606A31D
+	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 16:00:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nJJgGu14
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HYoFjn45
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 78AF9402ED;
-	Tue,  8 Dec 2026 17:00:23 +0100 (CET)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
- by mails.dpdk.org (Postfix) with ESMTPS id 9C16B4028B
- for <dev@dpdk.org>; Tue,  8 Dec 2026 17:00:21 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	by mails.dpdk.org (Postfix) with ESMTP id C8488406A2;
+	Tue,  8 Dec 2026 17:00:43 +0100 (CET)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+ by mails.dpdk.org (Postfix) with ESMTPS id 96E42402ED;
+ Tue,  8 Dec 2026 17:00:41 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796745622; x=1828281622;
+ t=1796745642; x=1828281642;
  h=date:from:to:cc:subject:message-id:references:
  in-reply-to:mime-version;
- bh=gaRaXrldPmar1FrmxYeewk0X/LMnqs36dMKXmkwTpfk=;
- b=nJJgGu14I5YqEPmKbJLwaUrzPtm72BFYy2s0ECwxTBs6zosKVsh3Mwph
- 8fDt88f0il29ROzam7YQrX5bH/qS5+TMyR2+X4RDrsLGmdMS5V2q2tlrp
- x4Ep/fxHLcaGJcyDhbdllof05mN2+fnFv98pPUHjDPaUEA81b+adNVEpc
- L7AIi5FRqJGZ82PG+McccneZmRT+um/PDNz6JX9rZYvrMxoPSvVw0XF/T
- LKtDOWgReDNkurMyxotlDHOVrJH1OCYZH4oa1+Db53sQCK7C+WPt8lLUk
- QhKk1D195e45bdGGMaRK6iehJbYisz1aUZa+nkRTmAssXBcJu63dyEBaU w==;
-X-CSE-ConnectionGUID: 710KQ7esTEOgIQDZo1Zb+A==
-X-CSE-MsgGUID: wupBHlrIS+KVEawn78ff9Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="65896"
+ bh=DdPGKZqhXzhw+tnhanRUqtLbeEg4Hec50SOEv36KzXA=;
+ b=HYoFjn45O/oVQ5LAw1pl/mydmK3UupGqkwTcfy7SXL+XGBv6E9JqiPbr
+ lhzy2pX2W8fVfrzHgiKeo/egjLojlq1Nb/Dj6e/d0ygo8YaXJVVxEwJGu
+ ppiT3Yfab8pDKbYXi59aQMP7GMxiDE9sysr3jBC2KA37XMJGztVP8yqy1
+ uNdZinH1F8oj68Q4QCasBNy6FxdD9hLWS9gPUESDmM2wKS3+ShlJLSbH1
+ WfohdIv7sCXUtse7Q/cLHhsAEAgYk/QoOEZf2CccMnk9yMwCEZx3hLwG9
+ OIKMFjQReQFXKz0oIPBdj3IsFGnSjM428iM6td0iyGlI/Y6nuuoU/AqAP g==;
+X-CSE-ConnectionGUID: q5TCAQznRwiztXMm1C/K+Q==
+X-CSE-MsgGUID: SkoC5S1uRD+NhL3LS5yhVA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5591939"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="65896"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
- by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 08 Dec 2026 08:00:20 -0800
-X-CSE-ConnectionGUID: eGISEjKzTbiyq3qimTXycQ==
-X-CSE-MsgGUID: cpF+MHPnSYm8rvMcCnuEfw==
+   d="scan'208";a="5591939"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+ by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 08 Dec 2026 08:00:39 -0800
+X-CSE-ConnectionGUID: CJZQVtA9Tf+jtEeAqwivjw==
+X-CSE-MsgGUID: sZddJGW/QKKCSC9khATheQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15021448"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
- by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 08 Dec 2026 08:00:19 -0800
+   d="scan'208";a="14895048"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+ by orviesa003.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 08 Dec 2026 08:00:38 -0800
 Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 8 Dec 2026 08:00:38 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
  ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 8 Dec 2026 08:00:18 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Tue, 8 Dec 2026 08:00:38 -0800
+Received: from BN8PR05CU002.outbound.protection.outlook.com (52.101.57.54) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 8 Dec 2026 08:00:18 -0800
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.50)
- by edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 8 Dec 2026 08:00:18 -0800
+ 15.2.2562.57; Tue, 8 Dec 2026 08:00:38 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FBNexrIdHlZqWF26xzSCcxSc8akrJAlrkpf7RMnznf33qOyPnAU5LOTDAAH5DhVWM/mYAdhK4V1SZsYtkk5CoKuFQMtugS0vZ73H5RG7Km9uPZQ8g2zpmttOvGxFoml2V8QVm39567ZNwVk5V1bvfG//Pd2bWMGEuWyrrx5Q4j9uzXB8gF0WSomZhMeWfQMMfPDfsdX8XUYBjcx3PU59+dSxAw0HmdIOw7Yn5MvBD79oepZjcX/XJKTdYmaNHLPKo3goBN0UDdNofgaqyIULgqXDT8yiPERrBTbaH6jFBO3jC7KEze5HrJv0KTA2w3ULxyv0DsARv4DaqwQRz5Uovw==
+ b=PyvP6g01Z9J/Fi0EjAgCVuBI1hCoes/RXfiIN0LE5UxNrfH5k1bcezwgXxWHjJYi0U92U4P9QIZJoFrR9zZAmizqsppL7T8Qs5Zhjy4gXFydupRe6OzWF2lee7n0nxwAK9nIRvrF5m4O/drgYjw8hFY25JjTjAS7kGgIOwsXdj9wMOL4FWjDHGdM1w6DzT/qnUeqR/iVu56/0f7LZ35vguNEaIHxZEANzF5CQ1zfQ4+BOwmBrvcjNSf7hNs+BXFCtdDabD5CQrMFqmGiqJoQF1EiTR25PR/i8pNEvpAXt344S8GLLJe1/OIl+zUayLCzxRyTpmY+4wmUZtSaWlzHTw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=eAx6FyQLk12bmT09wo1x4Wh2Ccr0wPv78rfI8xW0CGg=;
- b=f5W2GivzpaU32Pc5UGTqUoXKmFNn0E1krQgN7IdaBPlMCJhuNOi1KQzIvgZpzx9KuW/2sFHiFnaLLox3krIec6JbcFW0KGXySJE2PXu4cx48SX0m2V51GY8n7gdyYjm8SI8C/Vr5Yqii3G6aM3dI1v1JbJpiBZRqd7Q+z9rGgz3jqiGNiLeF4O1WFQKs8MiqqmYG33fJaChvbo/16MgcJKTAm+jDUOy/kuSeHXQ+c5jQl0Nk0ZEApO7Oy2JxZMm7mz0fkUPd9oMTOhVlTmA4kriRR8A0oOpMcc4xTqDCnpmT5Y9LH4IAd2NVTkWryJ2CGvm6lA5+lC0MGpOCh0tLLQ==
+ bh=DdPGKZqhXzhw+tnhanRUqtLbeEg4Hec50SOEv36KzXA=;
+ b=MOG5kFgkvx6nAHKMKxaIo0JipNlOM/5dBcN29p4iW0sMOfFUEEccsmA73FcxOoJ3R5wZblhgvv2k6xSvF+w9pL5IkVS4yVTV3XdoURSf89b0fCsvvYwE+2Vu6/LrUSNIiaNrLwHtVrpX02JZJMCjdali4O5wrsV4YEFYaYQjxfZdWVNZSK+2egMZR/0TIUE0Wcdw/VxCjXqFAUc4ZmQyPJtuRH1uf3QWl1Do3IBoy0bJguvgobvvQJRauGTaLYH6+XkFZ8b6qw2dyYVQkP8y9buEx27XG7tgkUwfz+XK5JI+BlolMV/8i1bcoXplY2I/oaqPomN6kQD1zyT11K3KbA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
@@ -68,79 +68,80 @@ Received: from SN7PR11MB8066.namprd11.prod.outlook.com (2603:10b6:806:2df::18)
  by DM4PR11MB6213.namprd11.prod.outlook.com (2603:10b6:8:ae::17) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 16:00:12 +0000
+ 2026 16:00:33 +0000
 Received: from SN7PR11MB8066.namprd11.prod.outlook.com
  ([fe80::983e:d43f:94ff:21f9]) by SN7PR11MB8066.namprd11.prod.outlook.com
  ([fe80::983e:d43f:94ff:21f9%5]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 16:00:12 +0000
-Date: Tue, 8 Dec 2026 16:00:06 +0000
+ 16:00:33 +0000
+Date: Tue, 8 Dec 2026 16:00:27 +0000
 From: Bruce Richardson <bruce.richardson@intel.com>
 To: Anurag Mandal <anurag.mandal@intel.com>
-CC: <dev@dpdk.org>, <vladimir.medvedkin@intel.com>, <anatoly.burakov@intel.com>
-Subject: Re: [PATCH v2 0/9] net/ixgbe: fix memory and resource leaks
-Message-ID: <axgphgY1WG--ez_E@bricha3-mobl1.ger.corp.intel.com>
-References: <cover.1795959867.git.anurag.mandal@intel.com>
- <cover.1796122038.git.anurag.mandal@intel.com>
+CC: <dev@dpdk.org>, <vladimir.medvedkin@intel.com>,
+ <anatoly.burakov@intel.com>, <stable@dpdk.org>
+Subject: Re: [PATCH v2 5/9] net/ixgbe: fix VF representor port leak
+Message-ID: <axgpmyfX1br-muLx@bricha3-mobl1.ger.corp.intel.com>
+References: <cover.1796122038.git.anurag.mandal@intel.com>
+ <355c52420650b6003c9c7a82b53664d231f2c75c.1796122038.git.anurag.mandal@intel.com>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <cover.1796122038.git.anurag.mandal@intel.com>
-X-ClientProxiedBy: DU7P189CA0012.EURP189.PROD.OUTLOOK.COM
- (2603:10a6:10:552::15) To SN7PR11MB8066.namprd11.prod.outlook.com
+In-Reply-To: <355c52420650b6003c9c7a82b53664d231f2c75c.1796122038.git.anurag.mandal@intel.com>
+X-ClientProxiedBy: DUZPR01CA0277.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:4b9::21) To SN7PR11MB8066.namprd11.prod.outlook.com
  (2603:10b6:806:2df::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: SN7PR11MB8066:EE_|DM4PR11MB6213:EE_
-X-MS-Office365-Filtering-Correlation-Id: 814de5d1-05ef-4a5e-342f-08df55445742
+X-MS-Office365-Filtering-Correlation-Id: d7d4d557-3d91-457e-1ca8-08df554463a1
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|1800799024|366016|376014|18002099003|22082099003|10067099003|56012099006|261022105027099003|261022113327099003|261026121527099003|261026140227099003|261022075727099003|261021121427099003|261028144727099003|261102123227099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info: 3JG9iFUaQX4JcblpSs9b9rbbI8DQmKidKuOo1Fiz+ZTL5d+b2zeTgT+Hc6ao9N4npeBPtIHax/BdBkDlfZFJci0D76HBceckFaYzPIlk47y3763Y7xIznu1uOl6hNwTizOso0tgqISGUZaUm2GE1fMBiELzNx5pfJhExO9TbhTsbhEfEOFk/GPZ1uPuROldCCxceDBG93G50u+/Swv0h+doQYeAk2uSLoseHflz/gtYu4/MCjXGMmMVbYOhxbBdi8SYGe/Z7hJWuq2SDavZKhCcbodkygx+76FZ5AsdDhf8rn6rq/BSb79kTLZSVvYlPnA5kBSlW0x1oYi6ckIUvzXCXfaeoib6qGr6ZJ4q4ZhmMkpLvfIxah3IV4jlR8OFUPTsjyWbI9nl0NxP8i7D0wF6dj/IykSmQsiJRDchKOXaCWo65v/KHsMLE5S/6kDBOffog/nwZSn90jJMc788W/eMQoOGKoRHS1N5dhtQC0yjL2fX4lnp8X5rD8oHIrs7KmqjYIfew9NVEuuLfyeEw7wzRpmHchm7jrmxA5T+t7forSXuC67c2gLGiQrPqGe41FdIv40IKjVMxG2W29xghr4qamEloWLU7j/joY+xOaeoxdhYXPqrpPSr4eSdqYQ1xTrdsyCQyQ6KBn7jSTLcQbgWq1OmI11B/jh6fizyRAk4=
+ ARA:13230040|23010399003|1800799024|366016|376014|18002099003|22082099003|10067099003|56012099006|261022105027099003|261021123027099003|261022113327099003|261026140227099003|261021121427099003|261028144727099003|261102123227099003|261009223027099003|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info: ONJl5ZceqCaV70IG4MZI3d6FpmpU/8hK8Sv0LNqvPcgr//xrvJmKV12q3iw7f2ckjR1SUJtapuogqt8GJL/DBDy6Mu4/0Q31doOcg2GXXdLcMgiZK36Knl6yXvS4KBQqkIQ5HRVUKalDKjTpGTUC9p2zhkZlIscltUEniaZ7TKpo3vMAJ5E8mJzznNY/sbwJ6wM1WeHaPw3kxfac96PKU42otgjecB+25NJR5YjqOTqMR+veBvqoqIQ2dvsLnsnQlAjboFbxAUTvXtwUXNEQHHytuaegvA4RPfEbUmFEEZxeht8PkLcaS0X4nUXUfzrgwLLcZgz4TmBPGnf2dLc1pM0t72LjZLAMR7qSLZ0h4LV9YKGKNmyBpIRLp80Fjzakjl7Nza2qLkOgEiTH7wLjGEJEbKaY7l7uUGWs17mx9gONPt17YYKX916ucnZw1FZjOhe9jdcmitHPo7Ty+3KJDQfBSXif8xp1THw3W/6H1yHNP7TwxJSKwJCgOeHTpWxfLpIPzZJkt+tUowi8q3EA+yv4ZWRG3eFrSPOuRS3+3z576W7txCNWWvD5E7ElN3ckOWPuFLqNz6x3INscElDb0ylxmRaU/JAlp6HzwmwCP/7DDPhDyXokcfObfgAIsbZ/GALjLHpkLcsOxkkEZWsXFS60Hq+WxP9Rvvv0RR+bRus=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:SN7PR11MB8066.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261022105027099003)(261022113327099003)(261026121527099003)(261026140227099003)(261022075727099003)(261021121427099003)(261028144727099003)(261102123227099003)(4143699003)(11063799006);
+ SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261022105027099003)(261021123027099003)(261022113327099003)(261026140227099003)(261021121427099003)(261028144727099003)(261102123227099003)(261009223027099003)(4143699003)(11063799006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?WQE9SEkhdP8LJggTnimJT1CB4z6b/tpAaZmiWwCerA9zpmJysGVG8QwlZzEh?=
- =?us-ascii?Q?ClKDrh7pDVQ+E8lwSVq1Qj1hyc1bHRTcTM3pqtg/ntMsiKZDuebgthfDimAT?=
- =?us-ascii?Q?pxWZyKwvwd9VYmcclrafpbctBBg5m2pZ9ycml9c11z9CY6yKueNQDcTAp9RL?=
- =?us-ascii?Q?6NjJ162yQ6MLwTzBWpHrvDZutqCNrzcd9CNAPK0JR1IYGVqU/82k40WhpGad?=
- =?us-ascii?Q?2zDlDt8WcQBx4fTX2Keh+ZJaagFQriQkRO9JoQl5AP4HyI3YPOl7SXUEQgDe?=
- =?us-ascii?Q?XXsiXv03ZH2DKyeIcWchah2GrD/MGqVTjhmwKiXQuRhUdoTWp3zN3Lj0X2Xo?=
- =?us-ascii?Q?dSNd+/OjhxHacbxMo/2LTGNJHMzn3NnC2/HNA2K6k6xNVQqIP/klqy2y3VGs?=
- =?us-ascii?Q?zUblblSb99pYOrY3BB22u1bLVXqOTt4+zx2+QtHjuxYjWsea/1KrPuIv00cE?=
- =?us-ascii?Q?w+r06+3bQuMVmAwiGtmnS/Fy6iNLQvSLumzc4l9WHuN0TEZWvo/12cjy54c1?=
- =?us-ascii?Q?09lK3a0StC9phVB+eTUZeLCQ5OziyOhAEzsr2//mPWAm+HJ0zz4QMNo/eBuV?=
- =?us-ascii?Q?XlrwKgIGrm5I+D6cBvF8HsUO2yri6McPW2ao0iD1DGJrk/bXvRmZRsvPgviG?=
- =?us-ascii?Q?rgUhucQpuJzEu6U1elNQRQn50C4/Lv/c2o2L3QLHDAZjVaYwW1uBXIzIojxf?=
- =?us-ascii?Q?33FLk9nAj/DgXlmDghKBN7Q2zTUZNpBQ1rWPB65/fwk1YVmCqN+h4l8gfKLw?=
- =?us-ascii?Q?vbvzK2NF0IT0rIgTx6jl91TN6MpSQsQp+/1Oj8XXQpTIGUgcU7NsluKoAs5m?=
- =?us-ascii?Q?fx0ziDWjqCikAGBwyxoRaD+ArvrhrCMM5uXoPJDz6mF9+QvUCHJ2s7mNm826?=
- =?us-ascii?Q?P5Kx4y09eLJOjLRQpsxjda4+Mop0BnjxbPdvPCnB01AyrYOKWRdbX3XcdXmK?=
- =?us-ascii?Q?NSdbHf4wGyyMCvPILUkkrKvmlycBIbY40qA5jmrFjJxgEwcqAsr7I9W41fEA?=
- =?us-ascii?Q?oH2g66m3h+Pkcn7mQ8uD/R/ju2QECND3sC0GN+IKrp02z6wR2rPo1kjJCb7b?=
- =?us-ascii?Q?xYCoU1VRyZpTLh8V4KXXT3FE+cju3x4j4bjomKqm3GEgR4tKs1LdgYYxYpDV?=
- =?us-ascii?Q?kGWwsOMAK2GIr+Bo/7bV2jMjYPWEKoQF4pSc7GrIA0lImIABH8CA5Hs8jmrx?=
- =?us-ascii?Q?l1mKP3iKgHnY1t9luDuGVzvtdBEzekMB1te0a8yS8BgI9YqE3vtdFVJOZi7Y?=
- =?us-ascii?Q?H8O+zs2HZKvyv7ZiEcsmioD3ClPKyx0TlVAiDgJRn8JCShAtel6vRQB+8ILP?=
- =?us-ascii?Q?+ytW5dRmj9Qb1k3DzOim1vj+aeJG5qSFtIP9gxLAf5xOjWV655RIfOP8mT/R?=
- =?us-ascii?Q?jbWJjkteEz3vL8HCOwscMHia7dYIi4BSctyNUDti6cWlYKNTf1p5rWHXtcTp?=
- =?us-ascii?Q?nBJJEfSIPw0OtKhGSDtz8lxx6tCTgmvEMRFExtsOO19GW+Dgm+UTARHVyPod?=
- =?us-ascii?Q?3yVWhaeJhk7nn2MxeSZJcuk2OYFPJ+Se8uYMzZ5WHDhCtG8E1znBea83PMzU?=
- =?us-ascii?Q?/eB8p7ZgznPHV1Qesx2sNpb7EnHrEXruL9VTVEbai5OBb5HI5K7xKpqGgEHG?=
- =?us-ascii?Q?BzHyM15wnG95S3LV1qEggh0dnLx8ta71VAkQmPmt9lKgR4/zb5wa7BmHqnBk?=
- =?us-ascii?Q?avP90KmK//T9tWoFszNZCntVo8m+JvjSegrB8cM4E2iFiM9SeeWMBizgm32b?=
- =?us-ascii?Q?U5HzcPsM6DRc5/8RhcEC4fA3mkr9zgY=3D?=
-X-Exchange-RoutingPolicyChecked: Ij9Flp7KswiQU47gs45CMiDT+4l+5qRlCKoVaYCp6/dAeLJIYNiMrP89e+GALMyBoM1dviwIsOMJSWpU72eT8VEcEFNiihDpGcd8nC408zDKQ71WuiOGfXbSef28R9RvEsJxErLSJ/MDUq4D63nNHirabD/UT8CBm3U2eYoJBNcEUTiIscKDA9diiYXtTaOVXxtNJFAqWD9XoLVH7hStT9L56g+FuOMAGwdINXRlWA/1zRVk+JpLq30QtG33zu+ZzYK7Cj8RydYziLUaY54fCdVdDDMqMUOvrsc0qw/Y9MqpsXNDgggrxE1nAeANuXnklh3TGttFUJ3m7fDfeFWEbQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 814de5d1-05ef-4a5e-342f-08df55445742
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?RohkoFq+AUM3qWex8Pepk1EswQTPKJbK9weIXbN4kn9Ga107AVP5yXXJZThb?=
+ =?us-ascii?Q?JbTgKv3EHiaoZHlSFpIeyzznUqYIVeVH2Mu3xGEc1hzxOmTsdYUxwrS95oMi?=
+ =?us-ascii?Q?6HQoUcvI51Byz3l364UYFzjjxZa2OnuEoVvEHgmCKVRkkisZNMo9MZsdmUGi?=
+ =?us-ascii?Q?vMSYEKVIXSfKrQ2v5bSDmXt88FfHAXWSuxNF1Wq00Wp8Efq6oHy8KlP4pXto?=
+ =?us-ascii?Q?xdYOi42T2+mvze0qjEw99p11KlgWfx1dpuszuTX7oOZZT5k7lUdoyCRG3YhV?=
+ =?us-ascii?Q?eg5ThfB6nOsLQwtqaBI9+2nHdc4/Mu9XN7MsZdV9IKYxSrWTjvjGOQcOk51a?=
+ =?us-ascii?Q?YbO65aW5wsKG+UbkmGfsEAxHiYzAlGYPSsuok/96zWYjgDGYorxC3wQtFzAx?=
+ =?us-ascii?Q?iotAD5o/0Lu4de6RxmMfeurt37GLogXvgIpvcU2VYDa8HlnB6xEW2NA0x+Jp?=
+ =?us-ascii?Q?rnBAhoq+FIvJHkWyR/MXNqotI1OTGRxGtSQ7+B3V/zQqs/ZOevQe+j6MSyW2?=
+ =?us-ascii?Q?GeON8IstP9VYR7DPQpvxKtR4EZoUnc2JvSZBy4Dq1PWlxEs7GqX8ywpLM6j1?=
+ =?us-ascii?Q?PreBxCO2eaYafWqyDd7ziaEyCRdEvRIyyie7t66Tm180/XrP2FkH8an1BYAc?=
+ =?us-ascii?Q?T7Bk4a5W+4hUL74ihdkATZm/mc1PqmQr8j0TqHhMvDAct7en2I+sg/swPVkA?=
+ =?us-ascii?Q?kN57XZq5opvFHmhdcxpbatqvcCNG5FgtP5M2MpMgZE/IaNf5wXIQN73W4HKX?=
+ =?us-ascii?Q?jy0ImF7SaZvXjJ6YFu6nxR4e+6KrXO9WMNZyvCBD7BH5bNV6udYk/65RgB33?=
+ =?us-ascii?Q?XJfLZUdEDLYq4Ke2UU47WS5o57b1u9S17WxJvkLNzxcANLPtY3IwB+7hckib?=
+ =?us-ascii?Q?zVBD3B07/2aLP9Wj/ai5doneOcPpaktiXYlg2GvW40iVugyfoNafhE+d3rGF?=
+ =?us-ascii?Q?qV96p20Ao1t33Idv0OPP4DAJJb1ELYv8PGaE/e2ev0aYmVakjvHMbrB/mzdP?=
+ =?us-ascii?Q?JiNn/7Ip95yshYaiD/Q0NB10CZbkYbAq9vlrO0PyLYu7bSYgx/eRL0LfWvAG?=
+ =?us-ascii?Q?dUuTXUMXUvEivUBr4LVfb6WGb7XQKYj7USJjS2By5i0MCBiLikBANNxyAB2I?=
+ =?us-ascii?Q?ywGAO5W9q7jCpdt5OCFbY8ncN6/1zHkvGBu/VATeN3fQO0QnCoDIKGbGNRLC?=
+ =?us-ascii?Q?rUuGt86RHdB//VZ50qHgwVhyZyzCzT0TWwJ5zR+pHnV1AJfliaX+huhzfNLY?=
+ =?us-ascii?Q?R780eT+rBOolu6+hnqucwidOKRAzq9bbJA/ouqy132JFuxlCaFjzqGQD+SXt?=
+ =?us-ascii?Q?NhsSnslgSJILRV1Agq7bVFkis77YeeE+1G6ioKSrJiMAoksGX14VQi3qz5ga?=
+ =?us-ascii?Q?bILfPK6zRPma4qc7sxrHyYXuyAh7PbITh72cu1xSmgqdOh+0LXSVLxKR6Rv7?=
+ =?us-ascii?Q?EOJVivKTV9wtPFAVjy4SmUpLlCgDYU+tWhofY0wQ+cPBxOIFigUtjVIgHy/b?=
+ =?us-ascii?Q?ZgD2NZumzDmcvo2h2WD0hdsqzYw2IefdlGDMF6zxgdDOLL8nkCl+2P7ePDWm?=
+ =?us-ascii?Q?mtRbDPfOJ2MAVwOEiLE71ggFwdRgetXeFyk1kSLOUrGArdPfu4x0MGa6Y629?=
+ =?us-ascii?Q?JJBdfM1PG/DIMc4ZYWqpl02mnOQMomffLjWhk9hJgtP0/9hNXUwM+Xhle5xv?=
+ =?us-ascii?Q?dgBApYhb5CijA0FRqZAFVosla/jWbm60l3JRt/xXhE/w4BlA8piCwvf0Ui1s?=
+ =?us-ascii?Q?f3TGTRgd7PiW4Izh8B9erir1HKV6UsY=3D?=
+X-Exchange-RoutingPolicyChecked: nWEY/QuWKdaNtQIvByPlD71gfOQhcZm4lflMi5wkTuRZpdHu6srkl9f0jHEJg7skHHQs/i5f8LkldD4aQGTIFJtoVzH+pQURxWnFaCULKdTAymso0mV/64sAQduy1owC8Xf0R49l+6396aU6uu8bFk96QiRA2Zw1PL9BTBs45KdVb4t/615JiswxeFbCNDxQVb9sTl38flqz1J8dbtG2gFNYD4cNvG8DXZwRLSypiKvjdzOpA4ud2JxeeuC/QLU0cewr2JnElSxZP/R7LZPe1mYdwICbZCs++kopj3HtKFiqQZjOT7We3E81Get8pBFltv2RyXH2aftTaYpEyboasA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: d7d4d557-3d91-457e-1ca8-08df554463a1
 X-MS-Exchange-CrossTenant-AuthSource: SN7PR11MB8066.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 16:00:12.3886 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 16:00:32.9676 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: JDkuxBAjJ2/jxdkCu4DCA5NFpMLEpngVmxFAX4MBknif78PDDWao6rhjK82MyudfXbbm+IJGOb5eO1Bdo4Ec/JS7ytszRG1u/AoDNRB9Ysw=
+X-MS-Exchange-CrossTenant-UserPrincipalName: 7FFJFys0R0iHGwHHZMnY2cdR5RKErLT7eGgK7lp4FmhNYz47vJ4OkEK2Ih4X+ICDoT+UXScTfMXU4EB19xNI87R8XBeHTMiDtDVpL3cGMFg=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR11MB6213
 X-OriginatorOrg: intel.com
 X-BeenThere: dev@dpdk.org
@@ -152,56 +153,40 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-6.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 10:55:11AM +0000, Anurag Mandal wrote:
-> V2-changes:
->  - patch 5: fail PCI removal if a representor cannot be released
->  - patch 8: new, report the VF reset event only once the interrupt
->    handler is done with the device
->  - patch 9 (patch 8 in v1): mention closing the port from the reset
->    callback in the commit message
+On Tue, Dec 01, 2026 at 10:55:16AM +0000, Anurag Mandal wrote:
+> VF representor ports are never released.
 > 
-> This patch series fixes memory and resource leaks in the ixgbe PMD.
+> They have no close callback, so rte_eth_dev_close()
+> returns -ENOTSUP before releasing the port.
+> On device removal, eth_ixgbe_pci_remove() looks up
+> the port by the PCI device name, which always finds
+> the PF, so the representor branch is dead code.
+> Each representor leaks its port and private data,
+> and its MAC address pointer is left pointing into the
+> per-VF data of the PF, which is freed when the PF is
+> closed.
 > 
-> 1. The first patch fixes a regression from 26.07: since the common Tx path
-> frees mbufs during descriptor cleanup, stopping an ixgbe Tx queue that
-> uses a scalar path (full-featured or simple) drops mbufs without
-> freeing them. Repeated port stop/start cycles exhaust the mempool.
+> Add a close callback for representors, and release
+> them before the PF on device removal, failing the
+> removal if one cannot be released so the PF is not
+> removed underneath it.
+> As close may also be called from a secondary process,
+> only clear the shared MAC address pointer in the primary.
 > 
-> 2. The other patches fix leaks on error paths and in device lifecycle
-> operations:
-> a. Tx queue structure when the descriptor ring cannot be reserved
-> b. Rx mbufs when a failed runtime queue start is retried
-> c. MAC address arrays on every PF and VF device reset
-> d. VF representor ports, which are never released
-> e. security context when the dynamic mbuf field registration fails
-> f. Rx interrupt eventfds when device start fails
-> g. Not a leak fix but it makes the VF interrupt handler stop using
-> the device once it has reported a PF reset, so that the port can be
-> closed from the event callback.
-> h. VF interrupt callback when it is running during close
+> Fixes: cf80ba6e2038 ("net/ixgbe: add support for representor ports")
+> Cc: stable@dpdk.org
 > 
-> Anurag Mandal (9):
->   net/ixgbe: fix Tx mbuf leak on queue stop
->   net/ixgbe: fix Tx queue leak on ring allocation failure
->   net/ixgbe: fix Rx mbuf leak on queue start failure
->   net/ixgbe: fix MAC address leak on device reset
->   net/ixgbe: fix VF representor port leak
->   net/ixgbe: fix security context leak on init failure
->   net/ixgbe: fix eventfd leak on start failure
->   net/ixgbe: fix VF use after free in interrupt handler
->   net/ixgbe: fix VF interrupt callback leak on close
+> Signed-off-by: Anurag Mandal <anurag.mandal@intel.com>
+> ---
+>  drivers/net/intel/ixgbe/ixgbe_ethdev.c        | 24 ++++++++++++-------
+>  .../net/intel/ixgbe/ixgbe_vf_representor.c    |  5 +++-
+>  2 files changed, 19 insertions(+), 10 deletions(-)
 > 
-
-Patches 1-7 applied to next-net-intel.
-Patches 8-9 still have some issues flagged by AI review. Please review that
-feedback and resubmit just those two patches as a new patchset.
-
-Thanks,
-/Bruce
+Acked-by: Bruce Richardson <bruce.richardson@intel.com>
