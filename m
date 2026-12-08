@@ -2,72 +2,73 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B04E4606A31D
-	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 23:08:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93194606A31D
+	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 23:08:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=OfUyka1n
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=IqfoloJn
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id AB6FF42E61;
-	Wed,  9 Dec 2026 00:04:41 +0100 (CET)
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com
- [209.85.214.170])
- by mails.dpdk.org (Postfix) with ESMTPS id 4E1C5406B7
- for <dev@dpdk.org>; Wed,  9 Dec 2026 00:04:39 +0100 (CET)
-Received: by mail-pl1-f170.google.com with SMTP id
- d9443c01a7336-2f04e3bf46dso3008045ad.2
- for <dev@dpdk.org>; Tue, 08 Dec 2026 15:04:39 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 5ADBD42E66;
+	Wed,  9 Dec 2026 00:04:42 +0100 (CET)
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com
+ [209.85.214.179])
+ by mails.dpdk.org (Postfix) with ESMTPS id 10EC84069F
+ for <dev@dpdk.org>; Wed,  9 Dec 2026 00:04:40 +0100 (CET)
+Received: by mail-pl1-f179.google.com with SMTP id
+ d9443c01a7336-2efddf749e5so7216365ad.1
+ for <dev@dpdk.org>; Tue, 08 Dec 2026 15:04:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796771078;
  x=1797375878; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=GSGGPPDy8NXLk7a0gdObyYNYVMxeoN8U1+tKDorUjNk=;
- b=OfUyka1nSTfmJrlgO/418FSIF9SUJ3VBN8EXY3clWPZfMOGvDFvb45aptqI6jVd1HD
- c/x2dIkvsBrLwwv+eX1dZk2pSWIzSa5jmgyd64r0jLltE6FizWEr2jv3HOBanJNkFJNR
- librBfB0c5nLZVmEa59dK16dtFuGaZuwUm+YNEZ1Wm4b4FX/LQLEcOv5fifcy6U47hAg
- dhb0KZSG+8BNWIjxtbgsWm+j306Wck4E8ku3NQjitBtS04vUXkoAqL9naoKYR1s4Nzyf
- eVvA1x6KiR0n2mtd9QdUvX5oHkDT5O6B5/C5rzCVWwqP9ydnVaobkJlK8PbTlerYGWl7
- iBmQ==
+ bh=43a7EYtpc24T4gkTQQrMnxztrVVGJQjBiz81tysFfcI=;
+ b=IqfoloJnA5SuqyXV+UKd6uuqDThq+0qzO2BAoEd7RdslWzil6YK/gyqbhuXsWoUbyX
+ THTR2znV6Zedep9a+UjuCvJykFiiI+1FKKxcyZrlWvZwseOxBdWNq6R84EaDldSn9pbq
+ zD7X5EvHZ73L7TzfzHc4R/m+m10Jxd9eL8YjQkR+M7/4yqkTNRUJ+ytykkNEsqauc/5s
+ eIEoBqKhxZdR/w7GqXhNvvQ9TXrQD6FZOJOYWi27trGwXKPyyZojF07rxD7A7H2KIRzG
+ NPOHoAy5vTcWeJa583z66d7Oc8J6mcFHS+LXYDvFncESJ2LCmx7jIUmBQuxXbYZx7/HI
+ JZzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20260707; t=1796771078; x=1797375878;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=GSGGPPDy8NXLk7a0gdObyYNYVMxeoN8U1+tKDorUjNk=;
- b=AXjDZDdvjw7kjkixnvdDzhghbRF9X+WDK5uroETUZar5xqU549m7MXKKrK62ZF+bRL
- DFfSgXkKYrtE9nV/M/Rar8OYfx9RAS3nvp0rXs0i2NWkZSRh+1r3NiSayq3K6u8c7pMO
- 8aop9KMOv/WYhIGBcRuMLrsYVzGH7/pYaBaP4AFauBeNpkboTfFtcHCOHoYNz4S4XkRw
- bYQvbT6e4YpZLoemaBM4QL2h9wokVoKEMxSqKo1LuMF1yX/09HA4jUKgmaSn/1opqm4X
- YREnGji0nXl7427Rh5mmmlGsjBohmyXIosYmx28NuOQhCF8ILuyw/v08JDZMsAKPvHIi
- g93A==
-X-Gm-Message-State: AB4q+uGDQFJbUWVKGpyBYyNakzz38nCIQzZWYFDzK4hUS+kTpSi4GFvA
- 6D6ZaTT9WYT54Dcj6jJk0Zd02PIaPJj1wupDOYGYbjLaAKT+oYf9snTyDkPgCIVcnhqUslKY27S
- qPmr1kt8=
-X-Gm-Gg: AZFdTZfnFMuooly1sgtZDeNUcrrbZu2OtRIGmlkkOsgWffMWIMmPjBB3gJNdAvMuX7r
- FFM9ItYZMdKDDvlIGdAbCNOh2XUXP1SbAEVN8WeGcpZB4McJ3eZACZADx2vSJ6wgUp8zEd2qSVk
- 3KIp4PGMvsKfIFT1lVgINbnRDdnFzDxkbCQfkUjR0+UuvTQrdqxdHKVgDxRBol1TnXsyzE2zRGk
- /PZCyjIKGzMXROdoBUTG2S+agWhI4xZcJLoKxcPDzFbtfBZ6FgQlycHpZyD4C31+Mn88ftcjwKs
- hAA3bjBIYMdkMz3hnoRRr5Pc3pLcSrdVjoFU10CDdvL2nKS6MrwXZRvs+pYQ2jzE0rPJG/5fna4
- kBXhuG5phqRPuyTWQcpVuXWnI4+W07uKidTBKlcwwxJsHoJg9E5gJkPm2CmiLcBm40Tg2LBl166
- 5wXvBz4y+tdjCDU/I64Q/ihaDwUGxcoAdeQplcwhPvCdJkKn6FAUuRtFICSSndMPx3a7vK2/mIE
- QzI62ZdW/TxxS9VI7VeP2OAPldPHMPMK8a4W3z2SqX/No2j23Vxpj9AiEivTd2vsH1Clc4pr0he
- 6y3HnQl9fYyv5UmJnPTYVP4h6qPwH3iBlAaXc7KVt6sPuczRi0nyiUqfinCpYlWSi8+p
-X-Received: by 2002:a17:902:e742:b0:2f3:fe85:1a2 with SMTP id
- d9443c01a7336-2f42c417407mr7870255ad.23.1796771077676; 
- Tue, 08 Dec 2026 15:04:37 -0800 (PST)
+ bh=43a7EYtpc24T4gkTQQrMnxztrVVGJQjBiz81tysFfcI=;
+ b=FtifUDOFLIHhwt/4E5WgXFA/RuvN41OMPxvf0rSJJwk2mDAmr93iw6U9LPudBORi42
+ jx/zOLlbBg9G8sF50EQkpBYAYZMTOJ3/IKPiOq8pZsT6KTpV951+C96XZoJci4e1WgGC
+ B84NBfedCGCVV4hnv9AIpW1IhgtM7yV4NC4quMDGRsyAr1GLuve20R5wXwGhS4Zcie4M
+ k7ASnjlgJKH647WAZAPqDmQZYp0ECZ84bmcrXgkcLFb2VuNROmFpbMlp1lIXMMbjV87I
+ 2USXE0+3LhMRT5dKRevL8LTeuldPigdVnsR/uf5fDtb4dCT4RB/lanOOZy8a8eDJX5gS
+ BpVg==
+X-Gm-Message-State: AB4q+uGVj/yvsC1j8qPb9VEw373G2d/8rYpB31Dzmm8P3N/65jIsBx2i
+ GpBhOtJB8zeF9S88ircbxx7CoB+dnlUDJD0T55emtcJS7shgKxjpwzQbgy7ukHkElKyMidCQFux
+ o438QWQs=
+X-Gm-Gg: AZFdTZe0NWOctS7cqrKv4sAe5JhS2vGBwCVPs5F2LtFcihxrTtGU12K8HOlQRQ53YP0
+ DN9QuJbGuLxT3Ofmd8c8LRV/w5SUPemlZTW7IqsBzCX9yDsSWIGEbBbN4s+H28XjGlKHuidzL5n
+ ICZaPnFXDYJE8BtL0+tRdAH8ll4PRovJp1hRkaeCF0cDZx+cxv+lhcuCUzqe+o14dEHuuf4A+az
+ x6g1DjrB4SrTTgirrBQStJ9cd/XzU+RK93zvCTm+9Yn8jqD4cc8K2fL1M6KfqZboVQSpMTiLEd3
+ C2zBglkCFjzZJWVvqx78dz/7udd3pDjSx02InW/FnpJTAVlXLoFch8/La7p2wxFOsnIV6EJdz8T
+ 5XujpyIFJjGMoK1JH2Z6QOClxA01d6GKN09cLQzZXUxob226d5CsiEUVI/PC977ffF04trCW5Qm
+ I9OLlBLC0JYxClplEw4MtI5bawmmjhsRmSAiphlakteM71mAIlQhuatSzTBx6o9ubl+QB4eBLjp
+ UhgsdTcYhC5ptpx18NzDqy68F+Txdn/ms3lAkCGPl1lTY8QBxT21a0kA7ayzlz0Sq59tcN63vft
+ UljRmVBv/PZCb3F6zwksv6xfld/ed9xViT5VVQ4yW/ew/XgKDHCMqyiopcPwLKJl3dvJ
+X-Received: by 2002:a17:903:2f8b:b0:2ed:fb0:bfd6 with SMTP id
+ d9443c01a7336-2f3fe7ac914mr32851165ad.11.1796771078411; 
+ Tue, 08 Dec 2026 15:04:38 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f42c3c58eesm3204685ad.34.2026.12.08.15.04.36
+ d9443c01a7336-2f42c3c58eesm3204685ad.34.2026.12.08.15.04.37
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 15:04:37 -0800 (PST)
+ Tue, 08 Dec 2026 15:04:38 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Bruce Richardson <bruce.richardson@intel.com>
-Subject: [PATCH v6 33/68] net/i40e: use kvargs numeric helpers
-Date: Tue,  8 Dec 2026 15:02:17 -0800
-Message-ID: <20261208230338.1352062-34-stephen@networkplumber.org>
+ Jingjing Wu <jingjing.wu@intel.com>,
+ Praveen Shetty <praveen.shetty@intel.com>
+Subject: [PATCH v6 34/68] net/idpf: use kvargs numeric helpers
+Date: Tue,  8 Dec 2026 15:02:18 -0800
+Message-ID: <20261208230338.1352062-35-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261208230338.1352062-1-stephen@networkplumber.org>
 References: <20261028141750.310963-1-stephen@networkplumber.org>
@@ -91,117 +92,76 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Replace the open coded errno and end pointer checks in the multi driver
-and VF queue number handlers.
+parse_bool() only tested errno for ERANGE and ignored the end pointer,
+so "1junk" was accepted.
 
-The VF queue number handler also used base 0, so a leading zero silently
-selected octal. It is now parsed as a uint16_t, which is the width of
-the field it feeds, so a value above 65535 is rejected outright rather
-than warned about; anything in range still warns and returns success, so
-that a later valid instance of the same argument takes effect.
+The handler did nothing else beyond a range checked store of a boolean,
+so drop it and pass rte_kvargs_handle_bool() directly, which also
+accepts the usual spellings such as "on" and "true".
 
-support-multi-driver is a boolean and the field behind it is already a
-bool, so drop i40e_parse_multi_drv_handler() and point
-rte_kvargs_handle_bool() at the field.
-
-Note that a value other than 0 or 1 used to log a warning and carry on
-with the default. It now fails the probe, like every other malformed
-devarg in this series.
+The booleans use rte_kvargs_process_opt(), so that a bare key with no
+value enables the option.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/intel/i40e/i40e_ethdev.c | 45 ++++++----------------------
- 1 file changed, 9 insertions(+), 36 deletions(-)
+ drivers/net/intel/idpf/idpf_ethdev.c | 26 +++-----------------------
+ 1 file changed, 3 insertions(+), 23 deletions(-)
 
-diff --git a/drivers/net/intel/i40e/i40e_ethdev.c b/drivers/net/intel/i40e/i40e_ethdev.c
-index 73627e0739..4f7367569b 100644
---- a/drivers/net/intel/i40e/i40e_ethdev.c
-+++ b/drivers/net/intel/i40e/i40e_ethdev.c
-@@ -14,6 +14,7 @@
- #include <assert.h>
+diff --git a/drivers/net/intel/idpf/idpf_ethdev.c b/drivers/net/intel/idpf/idpf_ethdev.c
+index 6a874bfa08..ebc986a04c 100644
+--- a/drivers/net/intel/idpf/idpf_ethdev.c
++++ b/drivers/net/intel/idpf/idpf_ethdev.c
+@@ -3,6 +3,7 @@
+  */
  
- #include <rte_common.h>
+ #include <rte_atomic.h>
 +#include <rte_kvargs.h>
  #include <rte_eal.h>
- #include <rte_string_fns.h>
- #include <rte_pci.h>
-@@ -1102,33 +1103,6 @@ i40e_init_queue_region_conf(struct rte_eth_dev *dev)
- 	memset(info, 0, sizeof(struct i40e_queue_regions));
+ #include <rte_ether.h>
+ #include <rte_malloc.h>
+@@ -1240,27 +1241,6 @@ parse_vport(const char *key, const char *value, void *args)
+ 	return 0;
  }
  
 -static int
--i40e_parse_multi_drv_handler(__rte_unused const char *key,
--			       const char *value,
--			       void *opaque)
+-parse_bool(const char *key, const char *value, void *args)
 -{
--	struct i40e_pf *pf;
--	unsigned long support_multi_driver;
+-	bool *i = args;
 -	char *end;
--
--	pf = (struct i40e_pf *)opaque;
+-	int num;
 -
 -	errno = 0;
--	support_multi_driver = strtoul(value, &end, 10);
--	if (errno != 0 || end == value || *end != 0) {
--		PMD_DRV_LOG(WARNING, "Wrong global configuration");
--		return -(EINVAL);
+-
+-	num = strtoul(value, &end, 10);
+-
+-	if (errno == ERANGE || (num != 0 && num != 1)) {
+-		PMD_INIT_LOG(ERR, "invalid value:\"%s\" for key:\"%s\", value must be 0 or 1",
+-			value, key);
+-		return -EINVAL;
 -	}
 -
--	if (support_multi_driver == 1 || support_multi_driver == 0)
--		pf->support_multi_driver = (bool)support_multi_driver;
--	else
--		PMD_DRV_LOG(WARNING, "%s must be 1 or 0,",
--			    "enable global configuration by default."
--			    ETH_I40E_SUPPORT_MULTI_DRIVER);
+-	*i = (num == 1);
 -	return 0;
 -}
 -
  static int
- i40e_support_multi_driver(struct rte_eth_dev *dev)
- {
-@@ -1157,8 +1131,9 @@ i40e_support_multi_driver(struct rte_eth_dev *dev)
- 			    "the first invalid or last valid one is used !",
- 			    ETH_I40E_SUPPORT_MULTI_DRIVER);
+ idpf_parse_devargs(struct rte_pci_device *pci_dev, struct idpf_adapter_ext *adapter,
+ 		   struct idpf_devargs *idpf_args)
+@@ -1303,12 +1283,12 @@ idpf_parse_devargs(struct rte_pci_device *pci_dev, struct idpf_adapter_ext *adap
+ 	if (ret != 0)
+ 		goto bail;
  
--	if (rte_kvargs_process(kvlist, ETH_I40E_SUPPORT_MULTI_DRIVER,
--			       i40e_parse_multi_drv_handler, pf) < 0) {
-+	if (rte_kvargs_process_opt(kvlist, ETH_I40E_SUPPORT_MULTI_DRIVER,
-+			       rte_kvargs_handle_bool,
-+			       &pf->support_multi_driver) < 0) {
- 		rte_kvargs_free(kvlist);
- 		return -EINVAL;
- 	}
-@@ -4581,15 +4556,12 @@ static int i40e_pf_parse_vf_queue_number_handler(const char *key,
- 		void *opaque)
- {
- 	struct i40e_pf *pf;
--	unsigned long num;
--	char *end;
-+	uint64_t num;
+-	ret = rte_kvargs_process(kvlist, IDPF_TX_SINGLE_Q, &parse_bool,
++	ret = rte_kvargs_process_opt(kvlist, IDPF_TX_SINGLE_Q, rte_kvargs_handle_bool,
+ 				 &adapter->base.is_tx_singleq);
+ 	if (ret != 0)
+ 		goto bail;
  
- 	pf = (struct i40e_pf *)opaque;
- 	RTE_SET_USED(key);
- 
--	errno = 0;
--	num = strtoul(value, &end, 0);
--	if (errno != 0 || end == value || *end != 0) {
-+	if (rte_kvargs_to_uint(value, 0, UINT16_MAX, &num) < 0) {
- 		PMD_DRV_LOG(WARNING, "Wrong VF queue number = %s, Now it is "
- 			    "kept the value = %hu", value, pf->vf_nb_qp_max);
- 		return -(EINVAL);
-@@ -4599,9 +4571,10 @@ static int i40e_pf_parse_vf_queue_number_handler(const char *key,
- 		pf->vf_nb_qp_max = (uint16_t)num;
- 	else
- 		/* here return 0 to make next valid same argument work */
--		PMD_DRV_LOG(WARNING, "Wrong VF queue number = %lu, it must be "
-+		PMD_DRV_LOG(WARNING, "Wrong VF queue number = %hu, it must be "
- 			    "power of 2 and equal or less than 16 !, Now it is "
--			    "kept the value = %hu", num, pf->vf_nb_qp_max);
-+			    "kept the value = %hu", (uint16_t)num,
-+			    pf->vf_nb_qp_max);
- 
- 	return 0;
- }
+-	ret = rte_kvargs_process(kvlist, IDPF_RX_SINGLE_Q, &parse_bool,
++	ret = rte_kvargs_process_opt(kvlist, IDPF_RX_SINGLE_Q, rte_kvargs_handle_bool,
+ 				 &adapter->base.is_rx_singleq);
+ 	if (ret != 0)
+ 		goto bail;
 -- 
 2.53.0
 
