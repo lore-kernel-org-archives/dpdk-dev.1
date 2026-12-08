@@ -2,71 +2,73 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDADC606A32D
-	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 23:08:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FFE7606A31D
+	for <dpdk-dev@archiver.kernel.org>; Tue,  8 Dec 2026 23:08:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JtQ3Ebdx
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Xi58d964
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 3AE4642E56;
-	Wed,  9 Dec 2026 00:04:36 +0100 (CET)
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com
- [209.85.214.174])
- by mails.dpdk.org (Postfix) with ESMTPS id 403FA42E4D
- for <dev@dpdk.org>; Wed,  9 Dec 2026 00:04:35 +0100 (CET)
-Received: by mail-pl1-f174.google.com with SMTP id
- d9443c01a7336-2f0458cc9easo3384545ad.3
- for <dev@dpdk.org>; Tue, 08 Dec 2026 15:04:35 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 08E3542DBE;
+	Wed,  9 Dec 2026 00:04:38 +0100 (CET)
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com
+ [209.85.214.171])
+ by mails.dpdk.org (Postfix) with ESMTPS id B1A2242DFA
+ for <dev@dpdk.org>; Wed,  9 Dec 2026 00:04:36 +0100 (CET)
+Received: by mail-pl1-f171.google.com with SMTP id
+ d9443c01a7336-2f0426a65e0so2139915ad.3
+ for <dev@dpdk.org>; Tue, 08 Dec 2026 15:04:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796771074;
- x=1797375874; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796771075;
+ x=1797375875; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=qHRwcOkrgoDFMRH8QrMu4iAZ+O+U58pQ3ctSlTTakB0=;
- b=JtQ3EbdxrDdXHfFJg7Zi/Tgaj4ZKSvQYf8WbHsatoXZ389gE2w7Xw41CIWzyC0zUe+
- HPW14FWnmM/Bg/l+9QuySXpHtxinMsC6bRrBit0H/1bmky32IHWj66ODWRJ1HxqRAtKs
- AA791s+HzN3qbqLeQdFZWDrfjEr0S6mEA6D8NCdlGFeQZTI2PsgEbGQEZkjjp0jgUIlf
- DMgCNDDXdKIxzI00X3e9OSpDwvYllBRLeOtWekdoH8LAWxtNUz3bu8xyN7z5gTZGTz1y
- dtcEbMa0Q4C3UnmFwQ61+X1Ndj9xleymjq7r7EYpjXP2oC4nruZWDgUUe+O3TdEj28eJ
- 3Hrg==
+ bh=YGQ9mj4gYN7eAZtNHAd8emCvy98YT4Nfor2EC2ZyA+E=;
+ b=Xi58d964ncS096EbZciX1yOklHebOSVhAzMkaWZJYm50pdQVK4kucpLSU8LVmcK5Mg
+ gxVxKfMZ4b515m1AQnUJkdOEyscoy8PY+g/gRfssZOW5IISe5EGl9lnBNbkW67uERdNi
+ 4421lm5eVSD/bMhyF7w/6XWrOVJEKqIQyWnGvfaljE+jz5lWLAq5x7fhx81cSCozepCV
+ CUpP3aCMGKsp1nw7ZDYtg0XJr/+iF05P1TSkorQFY8pbIzIkwI1CXBRCaDGX3+pIP5+3
+ owiLGgkat5pHf779zuQAWTV/eaiNjVRk6BdMPxmMxAInR8r/WLuk0XnjWaX7crU+NjkQ
+ pfSA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796771074; x=1797375874;
+ d=1e100.net; s=20260707; t=1796771075; x=1797375875;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=qHRwcOkrgoDFMRH8QrMu4iAZ+O+U58pQ3ctSlTTakB0=;
- b=vn+Sf3pAXfmXWFPaoek5PRvEy6SY+5+O4nE3ku5yoFqx7lvpp6AdFvb7zSj8fM3x4L
- Q68jF0sZQvoUJ4BzB5uO3Bsk4tcIiO0wGndJtAFisA3MWciNCXPKClj4XJn2/I+ZaFG/
- BO5hqTihG4Nrec5vs3Gq4aT1+/rw2tUHyXfdSBJoMtYKEjoCqy0xm/fB3I0w4UhZH9oK
- CQyYLFqOh3TCdYysXcEYdRBXNlpbVNu1QJKWNjVBILJBJ9WYR03A7fdZMgW3UXZi8UGN
- mdzIbIvqmF58jntob1C/h53nY69wkm8+N79yHomFbD5n6TBPD7UdACBSWRmALGltYU1j
- PKoQ==
-X-Gm-Message-State: AB4q+uEqMMGPjVG1Bc3yKcvhx0ZNulEua/g/pa21+3EI6VdHpheKET4L
- RdbWZA/5IY9OwnrycQiCC4/iFNDJYB7OXcw8095PfTEYS2zlpOAHk9B76jO2Fd8nvz73XjXOfJq
- nmJn3v7I=
-X-Gm-Gg: AZFdTZd7zJC1FOkdGimi6Ddj7Xmx1Vj45W0alkzt4du82xIyrVYpG26bBvMDGIYihIT
- NibPS+dwvx3Ma7DTIlm3hhW5sIAelyaPjmgJIxpRoPL2s63dyJFhmWKMdqEisNNLRQqRu+CcmAS
- Md8PTdhy4GBzWc5Tealq3jeWB7Yvlb+sHuW/eWNv/S5gPhVvgZZ2VG4T7va4VNdKkdovdk3DmuA
- GwKFu+1I05KMUejAzJ3Rl3wzev+l8s4letsCG4K8jH5N93U7aQW28GK6hUWbOeOO+H90l+f8/Ji
- VCl2qgSObBgecrI7ChWMEy8uBsMabV/N2T/z9UkYivX3rbQIm68YzmE/RpnEyufag5uVCCDY5HX
- gy3qVhOhM/mUYPD5bKN2VRBLoDc5HRuvEDA76sDtIDYUg4s1oB4viYFPUCf3vbEkbYFfGEJB5SI
- Io3Xq8BVWunBpSrSMJc1CgHwV+Phz0vekDp3OrydUNhy+/QYIHaPZNNJCQtCmgpoAGrsAyZsYmF
- fmIvrjJWQHGaIGPo8EVWXeouk1HgQmA3cNosjFvK/rouIzL0rLPVuEYMDM8lxZfmL9nZM/RLUXr
- Dj4LIzBfX2gNFaIwC0A6Obo5YSa/2KDNxt1iaUNVz1kAqXL1S+tzgik9aLaJUI+/BPT8
-X-Received: by 2002:a17:902:c403:b0:2e9:734c:5025 with SMTP id
- d9443c01a7336-2f42c41e964mr8492575ad.21.1796771073745; 
- Tue, 08 Dec 2026 15:04:33 -0800 (PST)
+ bh=YGQ9mj4gYN7eAZtNHAd8emCvy98YT4Nfor2EC2ZyA+E=;
+ b=IWVu1/vkJ7FIAI/xqvBFqYKjE3eFWnmQK40poo/13ZJ9wQ/FUpsKjA4My6MAIURRNE
+ KYW1VzvmaktXJ2Lc9rsgrzzOXDZYJs8Ey69a9KcR4LdkLahza4P2kJaUwhSXMtxmYTdk
+ w7FbTUlEZzBXjEYEES9I2WLRke5Z/Hys/kplEJ+KVXOZ6Wm+hUV+CrqaO9CBwSZKLRnX
+ vbQplMGB5j0o+WpKMlrFR6mNH6LO7JZ5rcFXrDKxpsZOJTgK2H/XmfjFBdttM00ja0tz
+ 4RhyShgkRprVhuXDMSSDY+A+eL1eA4aoYElHHHoAY6YRiI/m7ERgbnBvA3V+tgDzRFhy
+ afxA==
+X-Gm-Message-State: AB4q+uEYgS+ab4pKZHEcXPaQrwuUN+OYLYMuwAI+ys3GzRGJksCpIniv
+ 5SEQZf0yUKkA62BI/2V9pbahoBOOBery/oqQ+KrFguHLFifL3U7z70TO3OCU8crs2F/gwCv7X8K
+ nyqM9g6s=
+X-Gm-Gg: AZFdTZdE4bdAaGYg4cqSVThrPtWamRzq4pjWq5WyuCDwsREMnkMvuINiqyZLjrYtsk8
+ bjPO5T1RDst1vQ5NTDhHVs2UQLcENGweANTGZwUAIJIXe6q9YfSa9GTHfFyNyoDQrNfhBXKeJiZ
+ DS8Y0BRlA+Ud2JNrxVEN/6aPlfa4mi+AnCmmF2X5l9Far5HNIW9kovHwgf+lCJifLCmFkUNCoz/
+ 1wfP1xnCPSh4P8xpzYbxwD8KG8qes/T2PfIC9W16VMYssXEojVDQ8PKSfs1OwWR0HGjZt9TEyd7
+ MO3qxNBoQlcBGooF6RHViR1BB6aNMy9fsFaLNn3YJX08qdTW//2yrs0ccHd74O3wrRtAkYwFsr6
+ VPaBXcawg/FAuKvf/LoxL9JJNWL4opRVWtcC8H5e1yFA9RxqC9wILRZHHKVVymNGSD3QPkJDT04
+ j/3cIGUfjpZPLalCcfscxl78pL4KX56KRDdBwR1bHWViJWZpQNspvzwzznHVvrK/+rahPVzc+qB
+ 9fb2+0p/9vdtG+DLavdHK+IuIIy7Yypt7feG9jJcTwRC/ojH8wPRzLwQRp6NjMFDQgsKyzxAoAp
+ F7AlJ6guwEWRCs8UxxJc03YfUznS3A3Bx4W8iUyWAMkRphMA5kZd0EnIa2yMSKNaN2Vq
+X-Received: by 2002:a17:903:b0e:b0:2f0:313b:3f99 with SMTP id
+ d9443c01a7336-2f42c550ab7mr7413545ad.46.1796771075075; 
+ Tue, 08 Dec 2026 15:04:35 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f42c3c58eesm3204685ad.34.2026.12.08.15.04.32
+ d9443c01a7336-2f42c3c58eesm3204685ad.34.2026.12.08.15.04.33
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 15:04:32 -0800 (PST)
+ Tue, 08 Dec 2026 15:04:34 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
-Cc: Stephen Hemminger <stephen@networkplumber.org>, Wei Hu <weh@microsoft.com>
-Subject: [PATCH v6 30/68] net/netvsc: use kvargs numeric helpers
-Date: Tue,  8 Dec 2026 15:02:14 -0800
-Message-ID: <20261208230338.1352062-31-stephen@networkplumber.org>
+Cc: Stephen Hemminger <stephen@networkplumber.org>,
+ Bruce Richardson <bruce.richardson@intel.com>,
+ Anatoly Burakov <anatoly.burakov@intel.com>
+Subject: [PATCH v6 31/68] net/ice: use kvargs numeric helpers
+Date: Tue,  8 Dec 2026 15:02:15 -0800
+Message-ID: <20261208230338.1352062-32-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261208230338.1352062-1-stephen@networkplumber.org>
 References: <20261028141750.310963-1-stephen@networkplumber.org>
@@ -90,36 +92,226 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-hn_set_parameter() does not check errno, so an out of range value is
-accepted as ULONG_MAX, and the result is stored into 32-bit fields
-without any range check.
+parse_u32() open codes the errno, end pointer and range checks that the
+helper does.
 
-This also drops support for octal, which base 0 accepted; hexadecimal
-still works.
+parse_tx_sched_levels() assigns before validating and uses base 0, so a
+leading zero silently selects octal.
+
+handle_field_offs_arg() converts with atoi(), which reports no error.
+Convert with rte_kvargs_to_int() instead. The range starts at zero,
+which keeps the old isdigit() rejection of a negative value: -1 is used
+internally to mean that no extraction field is configured.
+
+hw_debug_mask is a bare hexadecimal mask, so use
+rte_kvargs_handle_hex64() for it rather than a decimal handler.
+
+The five boolean arguments each went through parse_bool(), which the
+typed handler replaces. A bare key such as "safe-mode-support" now
+enables the option, and the usual spellings are accepted.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/netvsc/hn_ethdev.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ drivers/net/intel/ice/ice_ethdev.c | 112 +++++++----------------------
+ 1 file changed, 26 insertions(+), 86 deletions(-)
 
-diff --git a/drivers/net/netvsc/hn_ethdev.c b/drivers/net/netvsc/hn_ethdev.c
-index 5dc91f9503..f39a6f8ecb 100644
---- a/drivers/net/netvsc/hn_ethdev.c
-+++ b/drivers/net/netvsc/hn_ethdev.c
-@@ -202,11 +202,9 @@ eth_dev_vmbus_release(struct rte_eth_dev *eth_dev)
- static int hn_set_parameter(const char *key, const char *value, void *opaque)
- {
- 	struct hn_data *hv = opaque;
--	char *endp = NULL;
--	unsigned long v;
-+	uint64_t v;
+diff --git a/drivers/net/intel/ice/ice_ethdev.c b/drivers/net/intel/ice/ice_ethdev.c
+index 3de9840e7c..8dc1483883 100644
+--- a/drivers/net/intel/ice/ice_ethdev.c
++++ b/drivers/net/intel/ice/ice_ethdev.c
+@@ -8,6 +8,7 @@
  
--	v = strtoul(value, &endp, 0);
--	if (*value == '\0' || *endp != '\0') {
-+	if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &v) < 0) {
- 		PMD_DRV_LOG(ERR, "invalid parameter %s=%s", key, value);
+ #include <ctype.h>
+ #include <fcntl.h>
++#include <limits.h>
+ #include <stdio.h>
+ #include <sys/types.h>
+ #include <sys/stat.h>
+@@ -15,6 +16,7 @@
+ #include <math.h>
+ 
+ #include <rte_tailq.h>
++#include <rte_kvargs.h>
+ #include <rte_os_shim.h>
+ 
+ #include "eal_firmware.h"
+@@ -759,18 +761,20 @@ handle_proto_xtr_arg(__rte_unused const char *key, const char *value,
+ }
+ 
+ static int
+-handle_field_offs_arg(__rte_unused const char *key, const char *value,
+-				void *offs_args)
++handle_field_offs_arg(const char *key, const char *value, void *offs_args)
+ {
+-	int *offset = offs_args;
++	int64_t offset;
+ 
+-	if (value == NULL || offs_args == NULL)
++	if (offs_args == NULL)
  		return -EINVAL;
+ 
+-	if (!isdigit(*value))
+-		return -1;
++	/* A negative offset is reserved: -1 means no field is configured. */
++	if (rte_kvargs_to_int(value, 0, INT_MAX, &offset) < 0) {
++		PMD_DRV_LOG(ERR, "Invalid %s, must be a non-negative offset", key);
++		return -EINVAL;
++	}
+ 
+-	*offset = atoi(value);
++	*(int *)offs_args = offset;
+ 
+ 	return 0;
+ }
+@@ -2169,83 +2173,19 @@ ice_base_queue_get(struct ice_pf *pf)
  	}
+ }
+ 
+-static int
+-parse_bool(const char *key, const char *value, void *args)
+-{
+-	bool *i = args;
+-
+-	if (value == NULL || value[0] == '\0') {
+-		PMD_DRV_LOG(WARNING, "key:\"%s\", requires a value, which must be 0 or 1", key);
+-		return -1;
+-	}
+-	if (value[1] != '\0' || (value[0] != '0' && value[0] != '1')) {
+-		PMD_DRV_LOG(WARNING, "invalid value:\"%s\" for key:\"%s\", value must be 0 or 1",
+-			value, key);
+-		return -1;
+-	}
+-
+-	*i = (value[0] == '1');
+-	return 0;
+-}
+-
+-static int
+-parse_u64(const char *key, const char *value, void *args)
+-{
+-	u64 *num = (u64 *)args;
+-	u64 tmp;
+-
+-	errno = 0;
+-	tmp = strtoull(value, NULL, 16);
+-	if (errno) {
+-		PMD_DRV_LOG(WARNING, "%s: \"%s\" is not a valid u64",
+-			    key, value);
+-		return -1;
+-	}
+-
+-	*num = tmp;
+-
+-	return 0;
+-}
+-
+-static int
+-parse_u32(const char *key, const char *value, void *args)
+-{
+-	uint32_t *num = args;
+-	unsigned long tmp;
+-	char *endptr;
+-
+-	errno = 0;
+-	tmp = strtoul(value, &endptr, 0);
+-	if (errno != 0 || endptr == value || *endptr != '\0') {
+-		PMD_DRV_LOG(WARNING, "%s: \"%s\" is not a valid u32", key, value);
+-		return -1;
+-	}
+-	if (tmp > UINT32_MAX) {
+-		PMD_DRV_LOG(WARNING, "%s: value \"%s\" is out of range", key, value);
+-		return -1;
+-	}
+-
+-	*num = (uint32_t)tmp;
+-
+-	return 0;
+-}
+-
+ static int
+ parse_tx_sched_levels(const char *key, const char *value, void *args)
+ {
+ 	uint8_t *num = args;
+-	long tmp;
+-	char *endptr;
++	uint64_t tmp;
+ 
+-	errno = 0;
+-	tmp = strtol(value, &endptr, 0);
+ 	/* the value needs two stage validation, since the actual number of available
+ 	 * levels is not known at this point. Initially just validate that it is in
+ 	 * the correct range, between 3 and 8. Later validation will check that the
+ 	 * available layers on a particular port is higher than the value specified here.
+ 	 */
+-	if (errno || *endptr != '\0' ||
+-			tmp < (ICE_VSI_LAYER_OFFSET - 1) || tmp >= ICE_TM_MAX_LAYERS) {
++	if (rte_kvargs_to_uint(value, ICE_VSI_LAYER_OFFSET - 1,
++			       ICE_TM_MAX_LAYERS - 1, &tmp) < 0) {
+ 		PMD_DRV_LOG(WARNING, "%s: Invalid value \"%s\", should be in range [%d, %d]",
+ 			    key, value, ICE_VSI_LAYER_OFFSET - 1, ICE_TM_MAX_LAYERS - 1);
+ 		return -1;
+@@ -2486,18 +2426,18 @@ static int ice_parse_devargs(struct rte_eth_dev *dev)
+ 	if (ret)
+ 		goto bail;
+ 
+-	ret = rte_kvargs_process(kvlist, ICE_SAFE_MODE_SUPPORT_ARG,
+-				 &parse_bool, &ad->devargs.safe_mode_support);
++	ret = rte_kvargs_process_opt(kvlist, ICE_SAFE_MODE_SUPPORT_ARG,
++				 rte_kvargs_handle_bool, &ad->devargs.safe_mode_support);
+ 	if (ret)
+ 		goto bail;
+ 
+-	ret = rte_kvargs_process(kvlist, ICE_DEFAULT_MAC_DISABLE,
+-				&parse_bool, &ad->devargs.default_mac_disable);
++	ret = rte_kvargs_process_opt(kvlist, ICE_DEFAULT_MAC_DISABLE,
++				rte_kvargs_handle_bool, &ad->devargs.default_mac_disable);
+ 	if (ret)
+ 		goto bail;
+ 
+ 	ret = rte_kvargs_process(kvlist, ICE_HW_DEBUG_MASK_ARG,
+-				 &parse_u64, &ad->hw.debug_mask);
++				 rte_kvargs_handle_hex64, &ad->hw.debug_mask);
+ 	if (ret)
+ 		goto bail;
+ 
+@@ -2511,8 +2451,8 @@ static int ice_parse_devargs(struct rte_eth_dev *dev)
+ 	if (ret)
+ 		goto bail;
+ 
+-	ret = rte_kvargs_process(kvlist, ICE_RX_LOW_LATENCY_ARG,
+-				 &parse_bool, &ad->devargs.rx_low_latency);
++	ret = rte_kvargs_process_opt(kvlist, ICE_RX_LOW_LATENCY_ARG,
++				 rte_kvargs_handle_bool, &ad->devargs.rx_low_latency);
+ 	if (ret)
+ 		goto bail;
+ 
+@@ -2521,8 +2461,8 @@ static int ice_parse_devargs(struct rte_eth_dev *dev)
+ 	if (ret)
+ 		goto bail;
+ 
+-	ret = rte_kvargs_process(kvlist, ICE_DDP_LOAD_SCHED_ARG,
+-				 &parse_bool, &ad->devargs.ddp_load_sched);
++	ret = rte_kvargs_process_opt(kvlist, ICE_DDP_LOAD_SCHED_ARG,
++				 rte_kvargs_handle_bool, &ad->devargs.ddp_load_sched);
+ 	if (ret)
+ 		goto bail;
+ 
+@@ -2532,12 +2472,12 @@ static int ice_parse_devargs(struct rte_eth_dev *dev)
+ 		goto bail;
+ 
+ 	ret = rte_kvargs_process(kvlist, ICE_RL_BURST_SIZE_ARG,
+-				 &parse_u32, &ad->devargs.rl_burst_size);
++				 rte_kvargs_handle_u32, &ad->devargs.rl_burst_size);
+ 	if (ret)
+ 		goto bail;
+ 
+-	ret = rte_kvargs_process(kvlist, ICE_SOURCE_PRUNE_ARG,
+-				 &parse_bool, &ad->devargs.source_prune);
++	ret = rte_kvargs_process_opt(kvlist, ICE_SOURCE_PRUNE_ARG,
++				 rte_kvargs_handle_bool, &ad->devargs.source_prune);
+ 	if (ret)
+ 		goto bail;
+ 
 -- 
 2.53.0
 
