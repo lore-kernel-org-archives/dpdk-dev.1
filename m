@@ -2,93 +2,77 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 262F9606A31D
-	for <dpdk-dev@archiver.kernel.org>; Wed,  9 Dec 2026 06:31:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6F70606A339
+	for <dpdk-dev@archiver.kernel.org>; Wed,  9 Dec 2026 06:33:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mKOi7eBg
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YeyCiCaA
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 9A8E84026D;
-	Wed,  9 Dec 2026 07:31:43 +0100 (CET)
-Received: from mail-vs1-f54.google.com (mail-vs1-f54.google.com
- [209.85.217.54])
- by mails.dpdk.org (Postfix) with ESMTPS id 2A6804021E
- for <dev@dpdk.org>; Wed,  9 Dec 2026 07:31:42 +0100 (CET)
-Received: by mail-vs1-f54.google.com with SMTP id
- ada2fe7eead31-7d2bf046d7fso265108137.3
- for <dev@dpdk.org>; Tue, 08 Dec 2026 22:31:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796797901; cv=none;
- d=google.com; s=arc-20260327;
- b=sK3hLpm83GdwLk0pmjBmlWj/m22tPA8Pl11ruAhl/cWd4f/HUvtq+Ez5smnMtm89Xi
- /8kyh8MC8H4vb4+qeS9AmnBIu9DxiZaBnYNAAZ4c+Pg9QkPvN0OAsB9UG9zsZ3ROrF2A
- 1VLA5bArNfv+Z21kl5oRAoveeQIMkZVzInZZQxQP9rezUqXcWKUnQ5CGLwQQZxyhX+JZ
- BxBQ9yaXX4aV1p6kiZDjOvQxcr9mlxZTjbAKExZDN+9sG6MS3Ul2hd37/firBYnS1hTT
- frWRsFUIBDm0crq7K4yIN8IowicCQFP8KogDUZrCE+y3Yb0HqDnJ/gMKcsm622kknUso
- NSYw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=L+7shr8nsQhqdqzj7Xd57I66gJhINvkAW8OKqPm6u9s=;
- fh=2WjViije9L75ewcOOVpsLfAZ6FrYuF9HjLaIm6fTOd8=;
- b=EDHh9aaO6y70MLDCquvSqryRnxmIniO3ng6julzo3Y8P3f39O+EEqLP0TY+/IeNpo0
- t/fwGZQRclkGpSOqzYRj5p9haXg1a7M8IjFS/WirOtp/1vBOsVycwapacERL99pA+Sdu
- vErRVsVKSgaiALwgE+oiJo/JFKIDAETx0wQ9M5Kh6TLtlrSCIbmU++b/czfrtNdIPf7y
- dlMIONHVNF4d4pvPNVnTp48qi0tyeOypc1XIj1M+AvXQYNiJK5nGL30KhZlkvZvIEJGF
- WrJFikeejE6WGP/+Xf59DJ2rX9RkgDb2RdyyIkkNf2bjYlE2r2b+WEg5KAqbkbROf4Wv
- KNmw==; darn=dpdk.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	by mails.dpdk.org (Postfix) with ESMTP id 7B3C64026D;
+	Wed,  9 Dec 2026 07:33:04 +0100 (CET)
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com
+ [209.85.214.171])
+ by mails.dpdk.org (Postfix) with ESMTPS id CFA174021E
+ for <dev@dpdk.org>; Wed,  9 Dec 2026 07:33:02 +0100 (CET)
+Received: by mail-pl1-f171.google.com with SMTP id
+ d9443c01a7336-2f0213202fdso3735465ad.3
+ for <dev@dpdk.org>; Tue, 08 Dec 2026 22:33:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796797901; x=1797402701; darn=dpdk.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=L+7shr8nsQhqdqzj7Xd57I66gJhINvkAW8OKqPm6u9s=;
- b=mKOi7eBgbSJUOCdcivQeco65wNdm2q9fR0am3YJ57W5ZXDH1LL+rnHKsr+l6Cul2Hb
- EL2QRxoLad6+idwGHR4DQui7f2By5ItZcl6NTzu9TyGXgyoiF2h2NweLRucpJoEi+1gZ
- VsWktGgoMgoAm23eM+imy13GUhLs6ul/MqCdQNoP4M0D8MoztyxI4+aDTF3msaGoe4Di
- gj1tZ/TmmnOYK4Mv/pBhUYBKhG3R969vCZORjlo26castOw3iq8eTIwyziJ8eh/+DmfG
- Ma4z0kvU/uaUTxZwAHlhe4Ab2M8R5FEd1fiYUjOODQDfcnVIkpl7SaRdtZtg5O74d/Bv
- S39w==
+ d=gmail.com; s=20260707; t=1796797981; x=1797402781; darn=dpdk.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=WZ0/OF+uPiSG/BcMkEPBQBaIEZnivaTU70L5sUA0dIY=;
+ b=YeyCiCaAZ4mPHyWZG1iJ4byUhzI/U7wG78nq4M1DCF49lOvjWOBNgU+VbGrwj/d9sx
+ gRDXwvaDdLgfuZZo538WTf4WHsDGWkWBUUZxnEUXw+XEUzR4kdTrIYTuYDJN3A4x1LTx
+ jjAZYzhkmToL/jxJOHPTBVuotRYYA3rq4ZgKIaXOCGJbD9Tm1zY4L3A2qxt/jHKMkxVw
+ 0CIt8mFhGDQ7RVY27HZ8cXAs4e+1VaOnRs7NJv1TcKEhtfatZe7CSQvRCG33Mbu82gUu
+ LYf3lCMwuu4Db1SAXc9OTWx2Jrq+aAXFP7aFScOGH/TX1xBXXh6ViYQ7bahFxUA1wwGD
+ Yi8g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796797901; x=1797402701;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=L+7shr8nsQhqdqzj7Xd57I66gJhINvkAW8OKqPm6u9s=;
- b=E75NmZKwbAC4Bkq7r8ZsJkZh5eDMRaVd89SqPlN9/uquRmVkp64m5fAB4+8DPn4BOd
- tNHTQYEP+GPYBlHvzUl7QSCV5839FZCJKQ6IGlbA1H3SP2Yi2KEXr4RqGfNUxbkYAqle
- 8XvQpy4j6TYRdv+NDo7fwVIy4+0qEQgIXroBLoXPG6zT/KtkapjsDH/bg5S0jnbj699z
- 2UY4uWzsG/YzXjugA91HGgCErftKnzn+hdIyYxwnZpsZ7hb7eqsmau6Jn6Pyocnzh4th
- KBvRmRaPm+2kWCkxZW7f2uzvW2ZrVanWsTDLVduLbU/KsGMWm1CZo9VCUB0pm9Gpiu+R
- 680w==
-X-Gm-Message-State: AB4q+uEHvA6yUdQQtqr99CVEujGKnK1vMXfXYZepdSJS/36FHMui0xfP
- puqQOc+KX5HGZjEIz6tk7dqjNvIDjgN/bX6mktLxedxTcG773R1i3HaTynN0CFIzXa4yaiIszNg
- m0Xr88Dk4q2zN42fsHcdv488Mb8+2VJo=
-X-Gm-Gg: AZFdTZcRKPLt5gZl38NzT5WciVC0GJnhwAE3uJzJe8mqXErxjuzbZjkN8lc2zCL3r49
- ruEbH+jG545ZRWwMnVNFsbyky88kU3WcgubyZcFKxPnBOQPU/ad6OD0nBCqcfEiq2RckXl5kEjp
- tlY4UpEtrYBke1gVQ5quWF8pLZ9W+5PgP//3kIi2HuS6bcvJheT1pPaWLTEJkVEupNl2X9Aljbp
- fQaTap99OJD4vOdqEbrvnrcNS5uB7fsSS5dChhnRjL6eNmjs7diuVdA8QG/r3azJBvh3BkjUdLF
- RVZNbdKHGEPZ6JBMwfNqzvqKDAS94Jl7OlOgeHNYnIkFI8wQd+mzdRkeNLiJP8ZBdPts82e3y+P
- 4N5kjKYehelWC9AkImaz/GllMQDmZrTuOry6gKgVJRMZazShxi5gN2JDuc8zNRX5euEUU9vjur/
- XA2CNqraTqxcNBPtzt0jdo3s76
-X-Received: by 2002:a05:6102:50ab:b0:7db:38fb:9f38 with SMTP id
- ada2fe7eead31-7db48f3fe26mr738967137.10.1796797900983; Tue, 08 Dec 2026
- 22:31:40 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796797981; x=1797402781;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=WZ0/OF+uPiSG/BcMkEPBQBaIEZnivaTU70L5sUA0dIY=;
+ b=VXUta+V0To7RhA0UC5fMGiXx5IwRAuR/ONToTP2jStQn2rOrgn1lqS1VW5OFGwT8wX
+ thCXqLKBWk4qKsLENz8Bem8MlXlaQ1IUdXd45BNy/xxQNiGOoDKwXG2XsxZJGYMSBBZP
+ dUSEm6WG4uQIfK639dGErHT2NVt5zTJ4oocdXiO0HcucXrkjxnS0wrvOp8Bp3ysrubSa
+ 82Y7gp48q+7MOnUpsQ7JnSbnvKYgqx3PRA+xCbtRppfrIIBRsV60YKJkBvsIwLoxlsxg
+ jN27lbIUNuwWDGcoy4eNlvYOuL99FaLGpsBYUfp+r7qxwY85VDpYra0LYrwPlmMDM8bn
+ JWcw==
+X-Gm-Message-State: AB4q+uGtNYafLLHAQghP7/3cmVZcBQpNCffWDF/qVo4B/+JWXcp7Zm3S
+ D3lM7ZCfQ2LFbQGcz3pOxAh0Iw/yn+TY5Zg9lffjNdu2b4PTdbM69NJ0P9lYzA==
+X-Gm-Gg: AZFdTZch6qC3VYAOMjGbhb45tUmyALeO9xA9jeaAqeW++cTjdkUDJ9dHMmKTOsljHSJ
+ PtfkX4vfVIdr0Sw2ZkKY6jkjJdZe5kvoEOS4dg3ooFW9dC+2QuXYt2vzeh75ZLgpZVsez1px+5h
+ GblvL5BszAzoFZ9iqhhJiuXabHVKi+hPSx2JCcoNDQsAKX9uzUZTvh6m1TjRLr+CIA9A+s1fj5Z
+ +HOKi6xXxU4sJqHjYxTg4lPZqTaK5viyGj7sOvkByDyFnlnIFMgxZOheHVw/FE8WNRC/LXFT4Sh
+ DIYp6u3AQc6Cv7NXxUGJ+AuAajbJfWEiVcYPKwSDkcdPtN1H5DbzM6AM0RKcsMZAt4Eem9VkGQp
+ 0/Pj2cQS53AgACbM8sqj4UFMZAuby8xmSyG+UXGM6BOsjVsycgDtn9Wv5eJNLtK91Blv4ud6/rH
+ bHZ+XTWTrEV90ZorLiPxTyBmeUqFI9rdyjojAa4xSSxLvfw4ZaRtJ5HOIWoiLmnNktGChoQ0GSz
+ ZqxuMshH6qYg26iWs0X4LE6yUZIuVJh5QJ7ecuOY9v//cuGzSW3hyjJkH7B0HWQqcYh+0EV3Ycw
+ 3nlKC8mj6wYhzMVp6WaKhIKUiwpWAfaznY/h7+UcZi453JppEo3ctF4ulIxoNAk6KxEloN03Ewl
+ cggsGDsn/ZpcNIb0dIXgLaJ3svzmMz/LzaH92CJeZEOvqk6BvJFpGXg40FMie
+X-Received: by 2002:a17:902:f712:b0:2ed:790:b8f8 with SMTP id
+ d9443c01a7336-2f42c348f5bmr18144295ad.2.1796797981110; 
+ Tue, 08 Dec 2026 22:33:01 -0800 (PST)
+Received: from mr41p01nt-relayp01.apple.com ([207.225.234.147])
+ by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f42c40effbsm8980455ad.72.2026.12.08.22.33.00
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Tue, 08 Dec 2026 22:33:00 -0800 (PST)
+From: Scott Mitchell <scott.k.mitch1@gmail.com>
+To: dev@dpdk.org
+Cc: stephen@networkplumber.org, thomas@monjalon.net, david.marchand@redhat.com,
+ mb@smartsharesystems.com, Scott Mitchell <scott.k.mitch1@gmail.com>
+Subject: [PATCH v12 0/7] net/af_packet ring and Tx fixes
+Date: Tue,  8 Dec 2026 22:32:51 -0800
+Message-ID: <20261209063258.56468-1-scott.k.mitch1@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261208082459.27417-1-scott.k.mitch1@gmail.com>
+References: <20261208082459.27417-1-scott.k.mitch1@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261204160128.17277-1-scott.k.mitch1@gmail.com>
- <20261208082459.27417-1-scott.k.mitch1@gmail.com>
- <20261208082459.27417-9-scott.k.mitch1@gmail.com>
- <20261208103059.4586bda4@phoenix.local>
-In-Reply-To: <20261208103059.4586bda4@phoenix.local>
-From: Scott Mitchell <scott.k.mitch1@gmail.com>
-Date: Tue, 8 Dec 2026 22:31:29 -0800
-X-Gm-Features: Aa3M54oDi0Rc5LzMlUzzx3YqVIszVL467efCZ0HeZaF5vc5TjuXpM4GcVBTeaY4
-Message-ID: <CAFn2buDv53ntFOFyKazh=fJJZ5JT+Xj=fMXvhDgW9CpNaLy=Rg@mail.gmail.com>
-Subject: Re: [PATCH v11 8/8] net/af_packet: add Tx checksum offload
-To: Stephen Hemminger <stephen@networkplumber.org>
-Cc: dev@dpdk.org, thomas@monjalon.net, david.marchand@redhat.com, 
- mb@smartsharesystems.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -98,41 +82,103 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Rather than checksum at DPDK level, it would be better to have the kernel
-> or hardware do it.
->
-> What is the use case beyond the unit test? An app that checks
-> tx_offload_capa already does these checksums itself, so this only
-> helps an app that demands the offload at configure time.
->
-> If that is the goal, PACKET_VNET_HDR is the right mechanism.
-> tpacket_snd() passes the virtio_net_hdr through
-> virtio_net_hdr_to_skb(), so NEEDS_CSUM with csum_start/csum_offset
-> gives CHECKSUM_PARTIAL and the real NIC does the checksum. It also
-> gets TSO, since size_max is not clamped to the MTU when a vnet
-> header is configured. csum_start/csum_offset come straight from
-> l2_len/l3_len, so it should be less code than this patch.
->
-> It is more work: the vnet header sits in every frame, Rx included,
-> so frame accounting and the Rx path change too. But it is a real
-> offload instead of a fourth open-coded software checksum in
-> drivers/net, and it gets Rx checksum flags for free.
+Fixes for af_packet ring handling and for a Tx burst that could block,
+then a Tx cleanup.
 
-Thanks Stephen. Agreed: PACKET_VNET_HDR gives both what I'm after (the
-PMD supports the offload, so applications don't need per-driver
-fallbacks) and what you're after (the state reaches the kernel, and
-the NIC computes the checksum where it can). v12 will drop 8/8 to
-unblock 1-7, and I'll rework my internal PACKET_VNET_HDR patch and
-send it as a separate series.
+Patches 1-3 and 6 are fixes for stable, and 4 tests them. 5 and 7 are
+not for stable.
 
-There are some trade-offs we can review on that series: af_packet
-doesn't let user space use the tunnel-capable virtio header, so tunnel
-protocols are still checksummed by the kernel in software, and when
-enabled the 10-byte header takes room in every Rx and Tx frame.
+v12:
+* "add Tx checksum offload" is dropped; Tx checksum offload will come
+  as a separate series using PACKET_VNET_HDR. (Stephen)
+* Datapath Rx drops are reported as ierrors; imissed keeps the kernel
+  ring drops. (Stephen)
+* Probe reports which ring parameter is invalid, one message per
+  parameter, and the af_packet.rst paragraph on frames and blocks is
+  reworded. (Stephen)
+
+v11:
+* Rx drops frames the kernel truncated (tp_snaplen < tp_len) and counts
+  them as missed, with a test; the commit message notes the lower
+  maximum MTU for a given frame size and that the host's own outgoing
+  GSO packets are dropped too unless ignore_outgoing is set. (Stephen)
+* Rings of 2GB or more are rejected at probe, since the mmap() length
+  is 32-bit; documented. (Stephen)
+* "do not block in Tx when the ring is full" is tagged as a stable fix
+  and moved ahead of the Tx cleanup, so it backports on its own; its
+  test moved to the cleanup patch. Patches 1-3 and 6 apply to main
+  without the rest. (Stephen)
+* Datapath Rx drops have their own counter, so the datapath and
+  stats_get() don't both update rx_dropped_pkts.
+* The Tx checksum commit message no longer claims support for IPv6
+  Routing headers, which need the final destination in the
+  pseudo-header; features/af_packet.ini marks checksum offload "P"
+  (Tx only).
+* af_packet.rst examples follow the page size rule for blocksz.
+
+v10:
+* Frame size must hold a minimum Ethernet frame after the 66 byte Rx
+  offset (minimum 144), so the maximum Rx length can't wrap; documented
+  and tested with framesz=64. (Stephen)
+* Fixes tags of "fix maximum Rx packet length" corrected. (Stephen)
+* "clean up Tx and bulk free mbufs" commit message mentions its tests.
+  (Stephen)
+
+v9:
+* tp_status helpers cast to (uint32_t __rte_atomic *). (Stephen)
+* The invalid ring parameter error prints blocksz, framesz and framecnt
+  instead of describing the constraints; af_packet.rst documents them,
+  including the 2GB blocksz limit. (Stephen)
+
+v8:
+* Split as suggested: the memory ordering and frame address fixes are
+  separate stable patches; the test, ring parameter validation and Tx
+  cleanup are their own patches. Dropped unrelated changes from the
+  fixes (counter types, loop form).
+* tp_status uses rte_atomic_load/store_explicit with acquire/release
+  instead of fences, as libpcap and memif do. (Stephen)
+* New fix: the maximum Rx packet length and MTU used the Tx frame
+  offset, so packets up to 34 bytes over the real limit were silently
+  truncated.
+* Invalid ring parameters are rejected at probe, matching what
+  packet_set_ring() rejects, instead of logged as warnings; the hint
+  warnings are gone, so configurations the kernel accepts still work.
+  (Stephen)
+* The Tx kick runs on every burst, so a full ring drains on later
+  bursts once the kernel can send again. The ring full test now checks
+  this. (Stephen)
+* Removed poll() from Tx instead of adding the txpollnotrdy devarg. A
+  full ring returns a short count, so Tx no longer blocks. (Stephen)
+* Checksums are computed in the ring frame after the copy, so the
+  checksum code does not modify the mbuf. Dropped
+  rte_net_ip_udptcp_cksum_mbuf() and the tap conversion, and with them
+  the dependency on "test/cksum: fix EtherType of IPv6 TCP packet".
+  (Stephen, Morten) IPv6 extension headers are supported; packets with
+  tunnel offload flags are dropped.
+* Tests use ring geometry derived from the page size.
+
+Scott Mitchell (7):
+  net/af_packet: fix frame status memory ordering
+  net/af_packet: fix frame address with unused block tail
+  net/af_packet: fix maximum Rx packet length
+  test/af_packet: add frame layout tests
+  net/af_packet: reject invalid ring parameters at probe
+  net/af_packet: do not block in Tx when the ring is full
+  net/af_packet: clean up Tx and bulk free mbufs
+
+ app/test/test_pmd_af_packet.c             | 741 ++++++++++++++++++++++
+ doc/guides/nics/af_packet.rst             |  23 +-
+ drivers/net/af_packet/rte_eth_af_packet.c | 171 ++---
+ 3 files changed, 849 insertions(+), 86 deletions(-)
+
+-- 
+2.54.0 (Apple Git-157)
+
