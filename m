@@ -2,92 +2,47 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6450D606A32D
-	for <dpdk-dev@archiver.kernel.org>; Wed,  9 Dec 2026 11:07:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iXAo/D1r
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B0A7606A31D
+	for <dpdk-dev@archiver.kernel.org>; Wed,  9 Dec 2026 11:53:34 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 7AFA74275B;
-	Wed,  9 Dec 2026 12:06:05 +0100 (CET)
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com
- [209.85.218.49])
- by mails.dpdk.org (Postfix) with ESMTPS id 81ACC4013F
- for <dev@dpdk.org>; Wed,  9 Dec 2026 09:50:18 +0100 (CET)
-Received: by mail-ej1-f49.google.com with SMTP id
- a640c23a62f3a-c5578d07096so264191866b.1
- for <dev@dpdk.org>; Wed, 09 Dec 2026 00:50:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796806218; cv=none;
- d=google.com; s=arc-20260327;
- b=UnBOAkGZFx2UORKP9SKY4SKVPwXWK15OI0zmSrZ71rEQmL3OFCV4PuUc8pihhJ6l0I
- TY5rGdttcNr7QW3xVFgWSFWPWjVZNdrTEv5Wo9C/Uq90cX3ViE3wclZjkZ5qDntFtMB+
- 4GHsClMdS8RgdNObW+b5SgNh7CBRIyTpaHD47hvKAQHxT0IOoy3A/tPlQA/ItcUWOFUN
- 7v1w5f4bcRlxiJNd1P/bKPYPjkAIDftDJKyuWcg8FkZQv6HbXtO5avq/ZFJr0nKqIlcg
- 25Ja9ruhueOCrzocYOR3vfqskenIj4cFQELGPGW852KFb1PpuQEDxPjitep0m70xHi1r
- YrxQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=T4pLAESHEiV5BjvsIalRqvh0Sna2frVcWiP7SdGSgKU=;
- fh=ux40VaV96m4ooFLzIHUOTxhfu1jlv85IySJI0m9Qs6U=;
- b=fJeJ5Caf7qmaBCxzjPvgMz+GYUQLAe/lguHF5JM974xi+CwprY7DXOmf8ivpDlts8z
- K91ZAaU4M2Ycq4q6bpRLIS9Zr2rd8hHqNWGhE7qZ0Ko4YHYkgctFDw7vKSrD0ocB+lFX
- Md2t5KSG9bqIXG+p2lr1yqYafIZql9AxNvm5Ay1DMWEi05CzCuzxT6Q7DL9vEZpc5cqw
- x6iAgmjhn8N4/Qorjfd/VOCfdnzCT7paI0v9RGz0lZJYgdL+WyG9rAIKyBxkKwKIX7Bf
- BVS0X9p+jid4G88GoosDWIsCAtrOwVoeeq841lRkfk6dt20myJM8BUJhWt5OqHzF6CgO
- vWmA==; darn=dpdk.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796806218; x=1797411018; darn=dpdk.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=T4pLAESHEiV5BjvsIalRqvh0Sna2frVcWiP7SdGSgKU=;
- b=iXAo/D1r/lFxuO9DQFGRD7sjz0G7RY6a3gzHHp5yJxX281smyGpX66E4K4QNWcnUb6
- jFGIcjfbPhNVLmmYJd9S6n9K0stFNQD5Oo4DgQ9O7O64Jn1n+eUPdnfSk2VjNAb8MBDY
- y8ga2cZkDx0Ezbo5+b2u0WNjJo9SwUh4ZL3ErZNnS1+yHuJuM2X1sr18HWBOpFgqpW6g
- 4OsTS1IHvCBmCeFtAdyZqwq4pmI67k5gNZczfYOsOuG7yGkDmfSD3m01lYpWpw7fza2b
- aja5Yfz0EVP0+HTrArT+QzQG4s7omXuJWjGk6nEt+8u3usaRmpndMXphiVnZF9+iTq3M
- 5ZYQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796806218; x=1797411018;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=T4pLAESHEiV5BjvsIalRqvh0Sna2frVcWiP7SdGSgKU=;
- b=xwfRN1+1t8TrVhoEEId0tB/97Aj19WxeykFJqknuGafDfgnHQgvcLBP9FwAOqV7rAi
- gQVws/2t7QVzlGPBaU4Tz90Axh//WFefzleLuvfeimfcEpK+UidAnyYIq/8M0mNj4zJr
- A3LHkCnXHGTPFb7gjLmUADUffDOs0yF3psITUThs3FzD5LmV7CNHXM0Hy5WfqcvZW+J+
- dhBiZp3M7Ukp26V45GUVnOIuOSBEOy9Rg0cZDtWIvG8mH3OHJqpGPqhbHGQS7NVSBGXd
- RX95bZkKFFujCmiPPPCs1HJGHtaITLl3NUA1e7Y6yiRZtNFS/MjV3z2oHkt57gU8rg3R
- rrRQ==
-X-Gm-Message-State: APuU4Z9XmNFUPxg9SNRCv/GP2UVWMR2FFnQo9CU2zP2DmJ2zg+sRySjO
- 4eoTPG05Paj7ZvZjf0q/S1wneZtkbpLfaSjqtCqCfs8BBTDmKnH5MLtBAxlZF2/eVVhgycISuK7
- 1RI0wnfZ4GtoiYMjFcvhMq8FzcH/zLfk=
-X-Gm-Gg: AZFdTZcSROwcrE/ImVcQugSF0pCevrdBi7RQ0YrVHwzP+Ec1XyiG+v77lUf6EGpER8J
- 1Ha9/4WhubXu4d1NQvkEUMaCA92dvtQywPm43eWwQmTJlak9w7j/6nwpQmcfQoMsqVmgxawUODV
- N6QRHV2sGkgjrcvVzZp1wiNtr0WjELuEeTjnswJM2/fJDAOoyx3yTCPHNj7UA0v/p/EjH8BYcME
- +XZQTMSE+kjTmpVQ7Vr+4UNS7YHuWRb+aFAHLkVF9nreXPf1DaS8XFDGjZ/UGEKO0R3HRMl1HTv
- jByLISRI9Gn51gE/txqnYfYIRsd9EYamy/rrTH/o9EUfEjWaBlHtnuGult1vEWAXaYZo/AGHVkY
- /z98yC54cj1JiqxsTDPTEkUbzFXwR/OrijOp2cGd+OxaaR6DzxqkULmbqehhz7IqSEso=
-X-Received: by 2002:a17:907:d40a:b0:c55:9230:bce3 with SMTP id
- a640c23a62f3a-c559230be59mr221352866b.12.1796806217757; Wed, 09 Dec 2026
- 00:50:17 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 395C940276;
+	Wed,  9 Dec 2026 12:53:33 +0100 (CET)
+Received: from inbox.dpdk.org (inbox.dpdk.org [95.142.172.178])
+ by mails.dpdk.org (Postfix) with ESMTPS id 6C44F4026D
+ for <dev@dpdk.org>; Wed,  9 Dec 2026 12:53:32 +0100 (CET)
+Received: by inbox.dpdk.org (Postfix, from userid 33)
+ id 498CE4D554; Wed,  9 Dec 2026 12:53:32 +0100 (CET)
+From: bugzilla@dpdk.org
+To: dev@dpdk.org
+Subject: [DPDK/ethdev Bug 2176] Race between rte_eth_dev_get_name_by_port()
+ and rte_eth_dev_close() causes a crash or silent empty-name result
+Date: Wed, 09 Dec 2026 11:53:31 +0000
+X-Bugzilla-Reason: AssignedTo
+X-Bugzilla-Type: new
+X-Bugzilla-Watch-Reason: None
+X-Bugzilla-Product: DPDK
+X-Bugzilla-Component: ethdev
+X-Bugzilla-Version: 27.03
+X-Bugzilla-Keywords: 
+X-Bugzilla-Severity: normal
+X-Bugzilla-Who: marcel@telka.sk
+X-Bugzilla-Status: UNCONFIRMED
+X-Bugzilla-Resolution: 
+X-Bugzilla-Priority: Normal
+X-Bugzilla-Assigned-To: dev@dpdk.org
+X-Bugzilla-Target-Milestone: ---
+X-Bugzilla-Flags: 
+X-Bugzilla-Changed-Fields: bug_id short_desc product version rep_platform
+ op_sys bug_status bug_severity priority component assigned_to reporter
+ target_milestone
+Message-ID: <bug-2176-3@https.bugs.dpdk.org/>
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+X-Bugzilla-URL: https://bugs.dpdk.org/
+Auto-Submitted: auto-generated
+X-Auto-Response-Suppress: All
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261113140051.4300-1-ms.bulatov7@gmail.com>
-In-Reply-To: <20261113140051.4300-1-ms.bulatov7@gmail.com>
-From: =?UTF-8?B?0JzQsNGA0Log0JHRg9C70LDRgtC+0LI=?= <ms.bulatov7@gmail.com>
-Date: Wed, 9 Dec 2026 11:50:06 +0300
-X-Gm-Features: Aa3M54quwqJPzB23IjKadDTpyZjn-wNVjsLee88cBLZCXZ5PDTakAPfWKwbVaTA
-Message-ID: <CAEyM3Y3tX1SnbkUxY7-B6SGXNx_Ud1ebmF8rmO_BrcSkVi20EA@mail.gmail.com>
-Subject: Re: [PATCH] net/qede: initialize ptt to prevent derefence
-To: Devendra Singh Rawat <dsinghrawat@marvell.com>,
- Alok Prasad <palok@marvell.com>, 
- Rasesh Mody <rmody@marvell.com>, Sony Chacko <sony.chacko@qlogic.com>, 
- Harish Patil <harish.patil@cavium.com>
-Cc: dev@dpdk.org, stable@dpdk.org, Alexey Simakov <bigalex934@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-X-Mailman-Approved-At: Wed, 09 Dec 2026 12:05:56 +0100
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -97,60 +52,92 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
-Gentle ping on this patch. Please let me know if any changes or further
-information are needed (I will fix the tags "Fixes" and the "From" field in
-version 2 of the patch. I see the feedback from the AI, and I can
-incorporate adjustments based on it in the second version of the patch).
-Thanks,
-Mark.
+https://bugs.dpdk.org/show_bug.cgi?id=3D2176
 
-On Fri, 13 Nov 2026 at 17:01, Bulatov Mark <ms.bulatov7@gmail.com> wrote:
->
-> From: Mark Bulatov <ms.bulatov7@gmail.com>
->
-> In the qed_fill_dev_info() function, ptt is passed as NULL into the else
-> block, which will lead to a null pointer dereference in
-> ecore_ptt_get_hw_addr().
->
-> Fix this by adding ptt initialization.
->
-> Found by Linux Verification Center (linuxtesting.org) with SVACE.
->
-> Fixes: 86a2265e59 ("qede: add SRIOV support")
-> Cc: stable@dpdk.org
->
-> Signed-off-by: Alexey Simakov <bigalex934@gmail.com>
-> Signed-off-by: Mark Bulatov <ms.bulatov7@gmail.com>
-> ---
->  drivers/net/qede/qede_main.c | 6 ++++--
->  1 file changed, 4 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/net/qede/qede_main.c b/drivers/net/qede/qede_main.c
-> index fd63262f3a..1aa30a0462 100644
-> --- a/drivers/net/qede/qede_main.c
-> +++ b/drivers/net/qede/qede_main.c
-> @@ -415,8 +415,10 @@ qed_fill_dev_info(struct ecore_dev *edev, struct qed_dev_info *dev_info)
->                         ecore_ptt_release(ECORE_LEADING_HWFN(edev), ptt);
->                 }
->         } else {
-> -               ecore_mcp_get_mfw_ver(ECORE_LEADING_HWFN(edev), ptt,
-> -                                     &dev_info->mfw_rev, NULL);
-> +               ptt = ecore_ptt_acquire(ECORE_LEADING_HWFN(edev));
-> +               if (ptt)
-> +                       ecore_mcp_get_mfw_ver(ECORE_LEADING_HWFN(edev), ptt,
-> +                                             &dev_info->mfw_rev, NULL);
->         }
->
->         return 0;
-> --
-> 2.39.5
->
+            Bug ID: 2176
+           Summary: Race between rte_eth_dev_get_name_by_port() and
+                    rte_eth_dev_close() causes a crash or silent
+                    empty-name result
+           Product: DPDK
+           Version: 27.03
+          Hardware: All
+                OS: All
+            Status: UNCONFIRMED
+          Severity: normal
+          Priority: Normal
+         Component: ethdev
+          Assignee: dev@dpdk.org
+          Reporter: marcel@telka.sk
+  Target Milestone: ---
+
+rte_eth_dev_get_name_by_port() (lib/ethdev/rte_ethdev.c) validates port_id
+*before* acquiring rte_mcfg_ethdev_get_lock():
+
+    int rte_eth_dev_get_name_by_port(uint16_t port_id, char *name, size_t s=
+ize)
+    {
+        RTE_ETH_VALID_PORTID_OR_ERR_RET(port_id, -ENODEV);   /* unsynchroni=
+zed
+*/
+        ...
+        rte_spinlock_lock(rte_mcfg_ethdev_get_lock());
+        size_t n =3D strlcpy(name, eth_dev_shared_data->data[port_id].name,
+size);
+        rte_spinlock_unlock(rte_mcfg_ethdev_get_lock());
+        ...
+    }
+
+RTE_ETH_VALID_PORTID_OR_ERR_RET reads rte_eth_devices[port_id].state without
+holding rte_mcfg_ethdev_get_lock() -- that lock isn't acquired until later,
+just before the strlcpy. Meanwhile, rte_eth_dev_close() ->
+rte_eth_dev_release_port() performs the following, all while holding that
+same rte_mcfg_ethdev_get_lock(), in order: sets .state =3D
+RTE_ETH_DEV_UNUSED, memset()s the port's rte_eth_dev_data to zero, and, if
+this was the last allocated port, calls eth_dev_shared_data_release(),
+which rte_memzone_free()s the whole shared memzone and sets the *global*
+eth_dev_shared_data pointer to NULL.
+
+If a reader's unsynchronized check passes (port still valid) an instant
+before a concurrent close completes, by the time the reader acquires the
+lock the data it's about to read has already changed underneath it -- with
+two different outcomes depending on whether the closing port was the
+*last* one allocated:
+
+1. Other ports remain allocated: only that port's own rte_eth_dev_data is
+   zeroed. The function returns 0 (success) with an EMPTY name, instead of
+   the -ENODEV it would have returned had the leading check caught the
+   close in time.
+2. It was the last allocated port: eth_dev_shared_data itself becomes
+   NULL. eth_dev_shared_data->data[port_id].name becomes
+   NULL->data[port_id].name -- a near-NULL pointer dereference, crashing
+   the process inside strlcpy.
+
+Steps to reproduce:
+
+Two threads:
+- Thread A: repeatedly rte_eal_hotplug_add("vdev", "net_null0", "") ->
+  rte_eth_dev_close() -> rte_eal_hotplug_remove("vdev", "net_null0"), in a
+  tight loop.
+- Thread B: repeatedly calls rte_eth_dev_get_name_by_port() on that
+  port_id, checking for ret =3D=3D 0 && name[0] =3D=3D '\0' (symptom 1) or a
+  SIGSEGV inside strlcpy (symptom 2, if thread A's port is the only one
+  open).
+
+Reproduced at these scales (net_null vdev, no real hardware needed,
+--no-huge EAL args):
+- null scenario (10s; symptom 1, a second port kept permanently open so
+  eth_dev_shared_data never goes NULL): 26 occurrences of ret=3D=3D0 with an
+  empty name across 376,072 open/close cycles / 161,072,291 reader calls.
+- crash scenario (10s configured, crashed well before the limit; symptom
+  2, single port only): a SIGSEGV (confirmed via gdb: __strlcpy <-
+  rte_eth_dev_get_name_by_port <- reader thread, dereferencing src=3D0x40)
+  within 1,309 open/close cycles / 360,117 reader calls.
+
+--=20
+You are receiving this mail because:
+You are the assignee for the bug.=
