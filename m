@@ -2,47 +2,41 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CB10606A31D
-	for <dpdk-dev@archiver.kernel.org>; Mon, 14 Dec 2026 12:00:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EF7E606A32C
+	for <dpdk-dev@archiver.kernel.org>; Mon, 14 Dec 2026 13:52:34 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=amicon.ru header.i=@amicon.ru header.a=rsa-sha256 header.s=mail header.b=nIYL713w
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 698AA400D8;
-	Mon, 14 Dec 2026 13:00:41 +0100 (CET)
-Received: from dkmailrelay1.smartsharesystems.com
- (smartserver.smartsharesystems.com [77.243.40.215])
- by mails.dpdk.org (Postfix) with ESMTPS id 2FF484007D
- for <dev@dpdk.org>; Mon, 14 Dec 2026 13:00:40 +0100 (CET)
-Received: from smartserver.smartsharesystems.com
- (smartserver.smartsharesys.local [192.168.4.10])
- by dkmailrelay1.smartsharesystems.com (Postfix) with ESMTP id AEB7420CAB;
- Mon, 14 Dec 2026 13:00:39 +0100 (CET)
-Subject: RE: [RFC] rte_mbuf_prefetch_part2() is a no-op on Kunpeng 920 with
- RTE_CACHE_LINE_SIZE=128
+	by mails.dpdk.org (Postfix) with ESMTP id DE090400D9;
+	Mon, 14 Dec 2026 14:52:32 +0100 (CET)
+Received: from pmg.amicon.ru (unknown [77.108.111.100])
+ by mails.dpdk.org (Postfix) with ESMTPS id 639A34026D;
+ Wed,  9 Dec 2026 12:38:54 +0100 (CET)
+Received: from pmg.amicon.ru (localhost.localdomain [127.0.0.1])
+ by pmg.amicon.ru (Proxmox) with ESMTP id 5FBF4101DBB;
+ Wed, 09 Dec 2026 14:38:51 +0300 (MSK)
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+DKIM-Signature: v=1; a=rsa-sha256; d=amicon.ru; s=mail; c=simple/simple;
+ t=1796816331; h=from:subject:to:date:message-id;
+ bh=KPxhCqUOiRXJbJeQD051R8a+2JzxPhU5jLLq6FLSkIg=;
+ b=nIYL713w3Ks8D71fjZeeg3VgHoIkMmvGg/1bTHbvTSCoCHu0BvRzB3aYRRcl8WUyqFO5cl/Sr9D
+ 5IqVmZnnMpzOQUQujHlSOmNNLW5LWS5NTEOLY5pWecIRc3SxCe6pb09Zlfnym4UfOtujLemFYN7Ka
+ tFejsnyjY0nYzplZ7zqWR9CyRELaKYa1dpkosTaC04uZfpkSRNGaO+6VGOxG5AUlZC8RAp1pM2uPF
+ DkvkHfcJMVHNW8U8FugiiEmkSRd04u3uoHgmFDEKVab5bGHecPjoqWnlW8epdjyD3jCKBFtfeCYIw
+ CvhNFh6F1yMUgrTEFHEUgf0AK+Sal4te1XEA==
+From: Artem Novikov <naa@amicon.ru>
+To: <bruce.richardson@intel.com>, <anatoly.burakov@intel.com>
+CC: <dev@dpdk.org>, <stable@dpdk.org>, <rrv@amicon.ru>,
+ <paul.m.stillwell.jr@intel.com>, <sdl.dpdk@linuxtesting.org>, Artem Novikov
+ <naa@amicon.ru>
+Subject: [PATCH] net/ice/base: fail when a new scheduler node is missing
+Date: Wed, 9 Dec 2026 14:38:44 +0300
+Message-ID: <20261209113844.34002-1-naa@amicon.ru>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="UTF-8"
-Content-Transfer-Encoding: base64
-Date: Mon, 14 Dec 2026 13:00:39 +0100
-Message-ID: <98CBD80474FA8B44BF855DF32C47DC35F65B97@smartserver.smartshare.dk>
-Content-class: urn:content-classes:message
-In-Reply-To: <CABXoRw_m9z=fzwQ=FfKPruqR1x0NvO7XX5xncd6SJJOfM+rWMQ@mail.gmail.com>
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-Thread-Topic: [RFC] rte_mbuf_prefetch_part2() is a no-op on Kunpeng 920 with
- RTE_CACHE_LINE_SIZE=128
-Thread-Index: Ad2Ls/+yEpTeq3nrTIiW9M5SQ4hizgACaVvw
-References: <CABXoRw_m9z=fzwQ=FfKPruqR1x0NvO7XX5xncd6SJJOfM+rWMQ@mail.gmail.com>
-From: =?UTF-8?B?TW9ydGVuIEJyw7hydXA=?= <mb@smartsharesystems.com>
-X-MimeOLE: Produced By Microsoft Exchange V6.5
-To: "sugarbliss" <sugarbliss1206@gmail.com>,
-	<dev@dpdk.org>
-Cc: "Wathsala Vithanage" <wathsala.vithanage@arm.com>,
- "Bruce Richardson" <bruce.richardson@intel.com>,
- "Thomas Monjalon" <thomas@monjalon.net>,
- "David Marchand" <david.marchand@redhat.com>,
- "Xingui Yang" <yangxingui@huawei.com>,
- "Chengwen Feng" <fengchengwen@huawei.com>,
- "Olivier Matz" <olivier.matz@6wind.com>
+X-Mailman-Approved-At: Mon, 14 Dec 2026 14:52:31 +0100
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,111 +46,42 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PiBGcm9tOiBzdWdhcmJsaXNzIFttYWlsdG86c3VnYXJibGlzczEyMDZAZ21haWwuY29tXQ0KPiBT
-ZW50OiBNb25kYXksIDE0IERlY2VtYmVyIDIwMjYgMTEuMTUNCj4gDQo+IEhlbGxvIERQREsgZGV2
-ZWxvcGVycywNCj4gDQo+IEkgd291bGQgbGlrZSB0byBjbGFyaWZ5IHRoZSBpbnRlbmRlZCBzZW1h
-bnRpY3Mgb2YNCj4gcnRlX21idWZfcHJlZmV0Y2hfcGFydDEoKSBhbmQgcnRlX21idWZfcHJlZmV0
-Y2hfcGFydDIoKSBvbiBwbGF0Zm9ybXMNCj4gd2hlcmUgY2FjaGUtbGluZSBzaXplcyBkaWZmZXIg
-YWNyb3NzIGNhY2hlIGxldmVscy4NCj4gDQo+IFBsYXRmb3JtIGFuZCBzb3VyY2UgdmVyc2lvbnMN
-Cj4gLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQ0KPiANCj4gLSBIYXJkd2FyZTogSGlTaWxp
-Y29uIEt1bnBlbmcgOTIwIDcyNzBaIChUU1YxMTA7IE1JRFIgaW1wbGVtZW50ZXINCj4gICAweDQ4
-LCBwYXJ0IG51bWJlciAweGQwMSkuDQo+IC0gQ2FjaGUtbGluZSBzaXplczogTDEgZGF0YSBjYWNo
-ZSA2NCBieXRlcywgTDIgNjQgYnl0ZXMsIGFuZCBMMw0KPiAgIDEyOCBieXRlcy4NCj4gLSBQcm9q
-ZWN0IHNvdXJjZSB1bmRlciByZXZpZXc6IERQREsgMjQuMC1iYXNlZCB0cmVlLiBGb3IgY29tcGFy
-aXNvbiwNCj4gICBJIGFsc28gY2hlY2tlZCB1cHN0cmVhbSB2MjQuMDMsIHYyNi4xMSwgYW5kIHRo
-ZSBjdXJyZW50IG1haW4gYnJhbmNoDQo+ICAgKDI3LjAzLjAtcmMwKTsgdGhlIGhlbHBlciBsb2dp
-YyBkZXNjcmliZWQgYmVsb3cgaXMgdW5jaGFuZ2VkLg0KPiAtIEJ1aWxkIGVudmlyb25tZW50OiBv
-cGVuRXVsZXIgMjIuMDMgTFRTIFNQMSwgR0NDIDEwLjMuMS4NCj4gLSBJIGhhdmUgbm90IHJ1biBh
-IHBlcmZvcm1hbmNlIGJlbmNobWFyayBmb3IgdGhpcyBjaGFuZ2UuIFRoaXMgaXMNCj4gICBjdXJy
-ZW50bHkgYSBzb3VyY2UvY29uZmlndXJhdGlvbi1sZXZlbCBvYnNlcnZhdGlvbjsgSSBjYW5ub3Qg
-Y2xhaW0NCj4gICBhIG1lYXN1cmVkIHRocm91Z2hwdXQgb3IgbGF0ZW5jeSBpbXByb3ZlbWVudCBv
-ciByZWdyZXNzaW9uLg0KPiANCj4gUmVsZXZhbnQgaGlzdG9yeQ0KPiAtLS0tLS0tLS0tLS0tLS0t
-DQo+IA0KPiBUaGUgbWJ1ZiBwcmVmZXRjaCBoZWxwZXJzIHdlcmUgaW50cm9kdWNlZCBpbiAyMDE2
-IGJ5IGNvbW1pdA0KPiBlODk4ODA5NTdmNDcgKCJtYnVmOiBhZGQgcHJlZmV0Y2ggaGVscGVycyIp
-LiBUaGUgY29tbWl0IG1lc3NhZ2UNCj4gc3BlY2lmaWNhbGx5IGNpdGVzIDEyOC1ieXRlIGNhY2hl
-LWxpbmUgYXJjaGl0ZWN0dXJlcyBzdWNoIGFzIFBvd2VyOA0KPiBhbmQgZXhwbGFpbnMgdGhhdCBk
-cml2ZXJzIHNob3VsZCBub3QgYXNzdW1lIHRoYXQgdGhlIHNlY29uZCA2NC1ieXRlDQo+IHBhcnQg
-bXVzdCBhbHdheXMgYmUgcHJlZmV0Y2hlZCBzZXBhcmF0ZWx5Lg0KPiANCj4gVGhlIEhpU2lsaWNv
-biBBUk0gY29uZmlndXJhdGlvbiBzZXR0aW5nIFJURV9DQUNIRV9MSU5FX1NJWkUgdG8gMTI4DQo+
-IHdhcyBhZGRlZCBpbiAyMDIxIGJ5IGNvbW1pdCA3Y2YzMmEyMmIyNDAgKCJjb25maWcvYXJtOiBh
-ZGQgSGlzaWxpY29uDQo+IGt1bnBlbmciKS4gVGhlIHNldHRpbmcgd2FzIGFkZGVkIGF0IGltcGxl
-bWVudGVyX2hpc2lsaWNvbiBzY29wZSwNCj4gY292ZXJpbmcgdGhlIEt1bnBlbmcgOTIwIGFuZCBL
-dW5wZW5nIDkzMCBjb25maWd1cmF0aW9ucyBpbiB0aGF0IHBhdGNoLg0KPiANCj4gVGhlcmUgd2Fz
-IGFsc28gYW4gZXhwbGljaXQgZGlzY3Vzc2lvbiBkdXJpbmcgdGhlIE1hcmNoIDIwMjEgcmV2aWV3
-Og0KPiBodHRwczovL21haWxzLmRwZGsub3JnL2FyY2hpdmVzL2Rldi8yMDIxLU1hcmNoLzIwMzA2
-NC5odG1sDQo+IA0KPiBJbiB0aGF0IGRpc2N1c3Npb24sIHRoZSBoYXJkd2FyZSB3YXMgZGVzY3Jp
-YmVkIGFzIGhhdmluZyA2NC1ieXRlDQo+IEwxL0wyIGNhY2hlIGxpbmVzIGFuZCBhIDEyOC1ieXRl
-IEwzIGNhY2hlIGxpbmUuIFRoZSBleHBsYW5hdGlvbiBnaXZlbg0KPiB3YXMgdGhhdCBSVEVfQ0FD
-SEVfTElORV9TSVpFIGlzIG5vdCBkZWZpbmVkIGZvciBhIHBhcnRpY3VsYXIgY2FjaGUNCj4gbGV2
-ZWwsIGFuZCBkYXRhIGNhbiBiZSBwcmVmZXRjaGVkIGludG8gZGlmZmVyZW50IGNhY2hlIGxldmVs
-cyB1c2luZw0KPiBkaWZmZXJlbnQgQVBJcy4gVGhlcmVmb3JlLCB0aGUgMTI4LWJ5dGUgc2V0dGlu
-ZyBzaG91bGQgbm90IGJlDQo+IGRlc2NyaWJlZCBhcyBhbiBleHBsaWNpdCBMMy1vbmx5IHNldHRp
-bmc7IGl0IGlzIHRoZSBEUERLIGNvbmZpZ3VyYXRpb24NCj4gdmFsdWUgc2VsZWN0ZWQgZm9yIHRo
-ZSBIaVNpbGljb24gaW1wbGVtZW50YXRpb24uDQo+IA0KPiBPYnNlcnZlZCBiZWhhdmlvcg0KPiAt
-LS0tLS0tLS0tLS0tLS0tLQ0KPiANCj4gT24gQVJNNjQsIHJ0ZV9wcmVmZXRjaDAoKSB1c2VzIHRo
-ZSBQUkZNIFBMREwxS0VFUCBoaW50LCB3aGljaCB0YXJnZXRzDQo+IHRoZSBMMSBkYXRhIGNhY2hl
-Og0KPiANCj4gICAgIHN0YXRpYyBpbmxpbmUgdm9pZCBydGVfcHJlZmV0Y2gwKGNvbnN0IHZvbGF0
-aWxlIHZvaWQgKnApDQo+ICAgICB7DQo+ICAgICAgICAgYXNtIHZvbGF0aWxlICgiUFJGTSBQTERM
-MUtFRVAsIFslMF0iIDogOiAiciIgKHApKTsNCj4gICAgIH0NCj4gDQo+IEhvd2V2ZXIsIHJ0ZV9t
-YnVmX3ByZWZldGNoX3BhcnQyKCkgaXMgY29tcGlsZWQgYXMgYSBuby1vcCB3aGVuZXZlcg0KPiBS
-VEVfQ0FDSEVfTElORV9TSVpFIGlzIG5vdCA2NDoNCj4gDQo+ICAgICBzdGF0aWMgaW5saW5lIHZv
-aWQNCj4gICAgIHJ0ZV9tYnVmX3ByZWZldGNoX3BhcnQyKHN0cnVjdCBydGVfbWJ1ZiAqbSkNCj4g
-ICAgIHsNCj4gICAgICNpZiBSVEVfQ0FDSEVfTElORV9TSVpFID09IDY0DQo+ICAgICAgICAgcnRl
-X3ByZWZldGNoMChSVEVfUFRSX0FERChtLCBSVEVfQ0FDSEVfTElORV9NSU5fU0laRSkpOw0KPiAg
-ICAgI2Vsc2UNCj4gICAgICAgICBSVEVfU0VUX1VTRUQobSk7DQo+ICAgICAjZW5kaWYNCj4gICAg
-IH0NCj4gDQo+IENvbnNlcXVlbnRseSwgd2l0aCB0aGUgSGlTaWxpY29uIGNvbmZpZ3VyYXRpb24N
-Cj4gKFJURV9DQUNIRV9MSU5FX1NJWkU9MTI4KSwgcGFydDIgaXNzdWVzIG5vIHNlY29uZCBleHBs
-aWNpdCBMMSBwcmVmZXRjaA0KPiBmb3IgdGhlIG5leHQgNjQtYnl0ZSBwb3J0aW9uIG9mIHRoZSBt
-YnVmLiBUaGUgcXVlc3Rpb24gaXMgd2hldGhlciB0aGUNCj4gc2luZ2xlIHByZWZldGNoIGluIHBh
-cnQxIGlzIGludGVuZGVkIHRvIGJlIHN1ZmZpY2llbnQgZm9yIGJvdGgNCj4gcG9ydGlvbnMgb24g
-dGhpcyBwbGF0Zm9ybSwgZ2l2ZW4gdGhhdCBpdHMgTDFEIGxpbmUgc2l6ZSBpcyA2NCBieXRlcy4N
-Cj4gDQo+IFF1ZXN0aW9ucw0KPiAtLS0tLS0tLS0NCj4gDQo+IDEuIElzIHRoZSBjdXJyZW50IGhl
-bHBlciBpbnRlbnRpb25hbGx5IGFzc3VtaW5nIHRoYXQNCj4gICAgUlRFX0NBQ0hFX0xJTkVfU0la
-RSBtYXRjaGVzIHRoZSBjYWNoZS1saW5lIHNpemUgb2YgdGhlIGNhY2hlIGxldmVsDQo+ICAgIHRh
-cmdldGVkIGJ5IHJ0ZV9wcmVmZXRjaDAoKT8gSWYgbm90LCB3aGF0IGlzIHRoZSBpbnRlbmRlZA0K
-PiAgICBpbnRlcnByZXRhdGlvbiBvZiB0aGUgcGFydDEvcGFydDIgY29tbWVudHMgYW5kIGJlaGF2
-aW9yPw0KPiANCj4gMi4gV2hhdCB3b3VsZCBiZSB0aGUgcHJlZmVycmVkIHdheSB0byBtYWtlIHRo
-ZXNlIGhlbHBlcnMgYWNjb3VudCBmb3INCj4gICAgdGhlIGNhY2hlIGxldmVsIHRoZXkgdGFyZ2V0
-LCB3aXRob3V0IGludHJvZHVjaW5nIGFuIGluYXBwcm9wcmlhdGUNCj4gICAgYXNzdW1wdGlvbiBm
-b3IgZ2VuZXJpYyBBUk02NCBidWlsZHM/IEZvciBleGFtcGxlLCBzaG91bGQgdGhlIGhlbHBlcg0K
-PiAgICB1c2UgYSBzZXBhcmF0ZSBMMUQgY2FjaGUtbGluZSBjb25maWd1cmF0aW9uLCBvciBzaG91
-bGQgYSBnZW5lcmljDQo+ICAgIGJ1aWxkIGNob29zZSBhIGNvbnNlcnZhdGl2ZSBwb2xpY3kgb3Ig
-c2VsZWN0IHRoZSBiZWhhdmlvciBvbmNlIGF0DQo+ICAgIGluaXRpYWxpemF0aW9uPyBBbiB1bmNv
-bmRpdGlvbmFsIHNlY29uZCA2NC1ieXRlIHByZWZldGNoIG1heSBiZQ0KPiAgICBsaWtlbHkgY2hl
-YXAgYnV0IGlzIG5vdCBmcmVlIG9uIHBsYXRmb3JtcyB3aXRoIGEgMTI4LWJ5dGUgTDFEIGxpbmUs
-DQo+ICAgIHNvIEkgd291bGQgYXBwcmVjaWF0ZSBndWlkYW5jZSBvbiB0aGUgcHJlZmVycmVkIHRy
-YWRlLW9mZi4NCj4gDQo+IEkgd291bGQgYXBwcmVjaWF0ZSB5b3VyIGZlZWRiYWNrIG9uIHRoZSBp
-bnRlbmRlZCBBUEkgc2VtYW50aWNzIGFuZA0KPiB0aGUgbW9zdCBhcHByb3ByaWF0ZSBkaXJlY3Rp
-b24gZm9yIGEgcG9ydGFibGUgaW1wbGVtZW50YXRpb24uDQoNCkkgcHJvcG9zZSB0aGUgZm9sbG93
-aW5nIGFwcHJvYWNoOg0KDQoxLiBJbiB0aGUgQ1BVIGltcGxlbWVudGF0aW9uIHNwZWNpZmljYXRp
-b25zLCBjb25maWcvJGFyY2gvbWVzb24uYnVpbGQsIGluIGFkZGl0aW9uIHRvICdSVEVfQ0FDSEVf
-TElORV9TSVpFJyAobGFzdCBsZXZlbCBjYWNoZSksIGFkZCBvcHRpb25hbCBsaW5lIHNpemUgZmxh
-Z3Mgc3BlY2lmaWMgdG8gdGhlIGNhY2hlIGxldmVsOg0KDQpSVEVfQ0FDSEUwX0xJTkVfU0laRSAv
-LyBMMUQgY2FjaGUgbGluZSBzaXplDQpSVEVfQ0FDSEUxX0xJTkVfU0laRSAvLyBMMkQgY2FjaGUg
-bGluZSBzaXplDQpSVEVfQ0FDSEUyX0xJTkVfU0laRSAvLyBMM0QgY2FjaGUgbGluZSBzaXplDQoN
-CjIuIEF1dG9tYXRpY2FsbHkgc2V0IHRoZXNlIHZhbHVlcyB0byBkZWZhdWx0IHZhbHVlcywgaWYg
-bm90IHNldCBpbiB0aGUgQ1BVIGltcGxlbWVudGF0aW9uIHNwZWNpZmljYXRpb25zLg0KDQovKiAy
-bmQgbGV2ZWwgY2FjaGUgKEwzRCkgbGluZSBzaXplICovDQojaWZuZGVmIFJURV9DQUNIRTJfTElO
-RV9TSVpFDQojZGVmaW5lIFJURV9DQUNIRTJfTElORV9TSVpFIFJURV9DQUNIRV9MSU5FX1NJWkUN
-CiNlbmRpZg0KDQovKiAxc3QgbGV2ZWwgY2FjaGUgKEwyRCkgbGluZSBzaXplICovDQojaWZuZGVm
-IFJURV9DQUNIRTFfTElORV9TSVpFDQojZGVmaW5lIFJURV9DQUNIRTFfTElORV9TSVpFIFJURV9D
-QUNIRTJfTElORV9TSVpFDQojZW5kaWYNCg0KLyogMHRoIGxldmVsIGNhY2hlIChMMUQpIGxpbmUg
-c2l6ZSAqLw0KI2lmbmRlZiBSVEVfQ0FDSEUwX0xJTkVfU0laRQ0KI2RlZmluZSBSVEVfQ0FDSEUw
-X0xJTkVfU0laRSBSVEVfQ0FDSEUxX0xJTkVfU0laRQ0KI2VuZGlmDQoNCjMuIFVwZGF0ZSBydGVf
-bWJ1Zl9wcmVmZXRjaF9wYXJ0MigpIHRvIGNvbnNpZGVyIHRoZSBjYWNoZSBsaW5lIHNpemUgb2Yg
-dGhlIGNhY2hlIGxldmVsIGJlaW5nIHByZWZldGNoZWQgaW50bzoNCg0KCXN0YXRpYyBpbmxpbmUg
-dm9pZA0KCXJ0ZV9tYnVmX3ByZWZldGNoX3BhcnQyKHN0cnVjdCBydGVfbWJ1ZiAqbSkNCgl7DQot
-CSNpZiBSVEVfQ0FDSEVfTElORV9TSVpFID09IDY0DQorCSNpZiBSVEVfQ0FDSEVfTElORTBfU0la
-RSA9PSA2NA0KCQlydGVfcHJlZmV0Y2gwKFJURV9QVFJfQUREKG0sIFJURV9DQUNIRV9MSU5FX01J
-Tl9TSVpFKSk7DQoJI2Vsc2UNCgkJUlRFX1NFVF9VU0VEKG0pOw0KCSNlbmRpZg0KCX0NCg0KNC4g
-SW4gdGhlIEt1bnBlbmcgOTIwIGRlZmluaXRpb24sIGFkZDoNCisJIyAxMjgtYnl0ZSBjYWNoZSBs
-aW5lcyBmb3IgbGFzdCBsZXZlbCBjYWNoZSAoTDNEKQ0KCVsnUlRFX0NBQ0hFX0xJTkVfU0laRScs
-IDEyOF0sDQorCSMgNjQtYnl0ZSBjYWNoZSBsaW5lcyBmb3IgMXN0IGxldmVsIGNhY2hlIChMMkQp
-IGFuZCBiZWxvdyAoTDFEKQ0KKwlbJ1JURV9DQUNIRV9MSU5FMV9TSVpFJywgNjRdLA0KDQotTW9y
-dGVuDQoNCg==
+If a scheduler node cannot be found after ice_sched_add_node() succeeds,
+ice_sched_add_elems() breaks out of its loop without changing the zero
+status. When the first node is missing, first_node_teid is also left
+unchanged. Callers such as create_sched_node_recursive() then use an
+uninitialized or stale TEID after the reported success.
+
+Return a configuration error when the new node is missing, so callers
+stop before using the output TEID.
+
+Fixes: 93e84b1bfc92 ("net/ice/base: add basic Tx scheduler")
+Cc: stable@dpdk.org
+Signed-off-by: Artem Novikov <naa@amicon.ru>
+---
+ drivers/net/intel/ice/base/ice_sched.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/net/intel/ice/base/ice_sched.c b/drivers/net/intel/ice/base/ice_sched.c
+index 7e1defa955..723f9c49b3 100644
+--- a/drivers/net/intel/ice/base/ice_sched.c
++++ b/drivers/net/intel/ice/base/ice_sched.c
+@@ -993,6 +993,7 @@ ice_sched_add_elems(struct ice_port_info *pi, struct ice_sched_node *tc_node,
+ 		new_node = ice_sched_find_node_by_teid(parent, teid);
+ 		if (!new_node) {
+ 			ice_debug(hw, ICE_DBG_SCHED, "Node is missing for teid =%d\n", teid);
++			status = ICE_ERR_CFG;
+ 			break;
+ 		}
+ 
+-- 
+2.56.0
+
+
