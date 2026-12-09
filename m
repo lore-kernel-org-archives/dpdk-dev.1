@@ -2,43 +2,43 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3439606A338
-	for <dpdk-dev@archiver.kernel.org>; Wed,  9 Dec 2026 12:31:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45E6A606A31D
+	for <dpdk-dev@archiver.kernel.org>; Wed,  9 Dec 2026 12:32:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=h-partners.com header.i=@h-partners.com header.a=rsa-sha256 header.s=dkim header.b=qOZIBygi
+	dkim=pass (1024-bit key) header.d=h-partners.com header.i=@h-partners.com header.a=rsa-sha256 header.s=dkim header.b=lJhrKN0t
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 9E84D427BF;
-	Wed,  9 Dec 2026 13:31:04 +0100 (CET)
-Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com
- [113.46.200.221])
- by mails.dpdk.org (Postfix) with ESMTPS id A9C2540B95
+	by mails.dpdk.org (Postfix) with ESMTP id 5DE58427C4;
+	Wed,  9 Dec 2026 13:31:05 +0100 (CET)
+Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com
+ [113.46.200.219])
+ by mails.dpdk.org (Postfix) with ESMTPS id E799840BA6
  for <dev@dpdk.org>; Wed,  9 Dec 2026 13:30:58 +0100 (CET)
 dkim-signature: v=1; a=rsa-sha256; d=h-partners.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=qZaQD74717gP90NCzKG6zByogHySlJTwlTMUAAJzzR0=;
- b=qOZIBygiE3WbaP1bUSTiXJk9mbfgAltJlHHrVrWPJ1WnhVgQ2joRuYdrrJwfAC2w6nxsU0ThG
- RgcrxL+1IG3xrMlqHh0ZDjty29kjb1K7i/rMRoLWLrwIXLxbhypqVy9mP/vlFZQBvag/pvGvzT7
- TC/ckaPW/w7kPdPY4Pfm0lQ=
-Received: from mail.maildlp.com (unknown [172.19.163.0])
- by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jkwBZ5f7tzRhQX;
- Wed,  9 Dec 2026 20:29:26 +0800 (CST)
+ bh=dpxAfPxQ/NyYhuL0fkU/YfbW6XzD7xYVCfhLmFg0GPY=;
+ b=lJhrKN0tKoVFWjj6d/aQswBkXVMvyjFMJegWB+zoRIgSSRdxEslGurC17KIb9AJ4bhmcWadWJ
+ MjYGcr33qFCaqq0GcO9ZMU6SfctCp/Kwa12ql56WYvEawJbitG1IJeOQdmK3/TgXUaXWq2jV2uI
+ uBN23p8Z6z/G3oGFOZK6Zyc=
+Received: from mail.maildlp.com (unknown [172.19.162.140])
+ by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jkwBY5p5rz1prLf;
+ Wed,  9 Dec 2026 20:29:25 +0800 (CST)
 Received: from dggpemr100003.china.huawei.com (unknown [7.185.36.150])
- by mail.maildlp.com (Postfix) with ESMTPS id CC62A40561;
- Wed,  9 Dec 2026 20:30:55 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id 1F5B02011D;
+ Wed,  9 Dec 2026 20:30:54 +0800 (CST)
 Received: from localhost.localdomain (10.50.163.32) by
  dggpemr100003.china.huawei.com (7.185.36.150) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 9 Dec 2026 20:30:55 +0800
+ 15.2.2562.56; Wed, 9 Dec 2026 20:30:53 +0800
 From: Shuaisong Yang <yangshuaisong@h-partners.com>
-To: Thomas Monjalon <thomas@monjalon.net>, Anatoly Burakov
- <anatoly.burakov@intel.com>, Sivaprasad Tummala <sivaprasad.tummala@amd.com>, 
- Shuaisong Yang <yangshuaisong@h-partners.com>
-CC: <dev@dpdk.org>, <stephen@networkplumber.org>, <tangchengchang@huawei.com>, 
+To: Anatoly Burakov <anatoly.burakov@intel.com>, Sivaprasad Tummala
+ <sivaprasad.tummala@amd.com>
+CC: <dev@dpdk.org>, <stephen@networkplumber.org>,
+ <yangshuaisong@h-partners.com>, <tangchengchang@huawei.com>,
  <liuyonglong@huawei.com>, <fengchengwen@huawei.com>, Huisong Li
  <lihuisong@huawei.com>
-Subject: [PATCH v4 8/9] power/hisi_uncore: support Hisilicon uncore driver
-Date: Wed, 9 Dec 2026 20:30:43 +0800
-Message-ID: <20261209123044.490276-9-yangshuaisong@h-partners.com>
+Subject: [PATCH v4 6/9] examples/l3fwd-power: set freq for specific uncore
+Date: Wed, 9 Dec 2026 20:30:41 +0800
+Message-ID: <20261209123044.490276-7-yangshuaisong@h-partners.com>
 X-Mailer: git-send-email 2.33.0
 In-Reply-To: <20261209123044.490276-1-yangshuaisong@h-partners.com>
 References: <20261203124721.2988238-0-yangshuaisong@h-partners.com>
@@ -67,900 +67,474 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Huisong Li <lihuisong@huawei.com>
 
-DPDK uncore power framework currently only supports Intel and AMD
-platforms. HiSilicon platforms lack an uncore frequency management
-driver, so applications cannot manage uncore frequency on these
-systems.
-
-This patch introduces a new hisi_uncore driver that manages uncore
-frequency via the Linux devfreq sysfs interface (device HID
-HISI04F1:), which depends on the kernel hisi_uncore_freq module.
-
-The driver is registered into the rte_power_uncore ops framework,
-supports package/die enumeration, available frequency query, and
-get/set/min/max frequency operations. It is restricted to Linux and
-aarch64.
+l3fwd-power only supports the -u/-U/-i options which apply the
+uncore frequency to all packages and dies. Add a new --uncore-freq
+option so users can set the uncore frequency for specific
+package/die pairs.
 
 Signed-off-by: Huisong Li <lihuisong@huawei.com>
 Signed-off-by: Shuaisong Yang <yangshuaisong@h-partners.com>
 ---
- MAINTAINERS                             |   4 +
- doc/guides/prog_guide/power_man.rst     |  15 +
- doc/guides/rel_notes/release_27_03.rst  |   4 +
- drivers/power/hisi_uncore/hisi_uncore.c | 693 ++++++++++++++++++++++++
- drivers/power/hisi_uncore/hisi_uncore.h |  39 ++
- drivers/power/hisi_uncore/meson.build   |  17 +
- drivers/power/meson.build               |   1 +
- lib/power/rte_power_uncore.c            |   3 +-
- lib/power/rte_power_uncore.h            |   3 +-
- 9 files changed, 777 insertions(+), 2 deletions(-)
- create mode 100644 drivers/power/hisi_uncore/hisi_uncore.c
- create mode 100644 drivers/power/hisi_uncore/hisi_uncore.h
- create mode 100644 drivers/power/hisi_uncore/meson.build
+ .../sample_app_ug/l3_forward_power_man.rst    |  13 +
+ examples/l3fwd-power/main.c                   | 309 ++++++++++++++----
+ 2 files changed, 253 insertions(+), 69 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 096232e5d3..3b02589882 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -1871,6 +1871,10 @@ F: doc/guides/sample_app_ug/l3_forward_power_man.rst
- F: examples/vm_power_manager/
- F: doc/guides/sample_app_ug/vm_power_management.rst
+diff --git a/doc/guides/sample_app_ug/l3_forward_power_man.rst b/doc/guides/sample_app_ug/l3_forward_power_man.rst
+index ef3f1f1519..442d8f0c8f 100644
+--- a/doc/guides/sample_app_ug/l3_forward_power_man.rst
++++ b/doc/guides/sample_app_ug/l3_forward_power_man.rst
+@@ -108,6 +108,8 @@ where,
  
-+Hisilicon uncore power
-+M: Shuaisong Yang <yangshuaisong@h-partners.com>
-+F: drivers/power/hisi_uncore/
-+
- Timers
- M: Erik Gabriel Carrillo <erik.g.carrillo@intel.com>
- F: lib/timer/
-diff --git a/doc/guides/prog_guide/power_man.rst b/doc/guides/prog_guide/power_man.rst
-index 72f6dc9ea5..40ba7850a7 100644
---- a/doc/guides/prog_guide/power_man.rst
-+++ b/doc/guides/prog_guide/power_man.rst
-@@ -249,6 +249,21 @@ Additionally, the EPYC System Management Interface In-band Library for Linux
- offers essential API, enabling user-space software
- to effectively manage system functions.
+ *   -i (frequency index): set target frequency for uncore by specified frequency index.
  
-+HiSilicon Uncore
-+~~~~~~~~~~~~~~~~
++*   --uncore-freq=(\\(package,\\domain,\\frequency\\))(\\(package,\\domain,\\frequency\\)): optional, set target frequency for the specified uncore. <frequency> is min, max or a frequency index. If not given, -u/-U/-i apply to all uncore. May be specified multiple times.
 +
-+On HiSilicon platforms, the uncore frequency is managed through the Linux
-+devfreq subsystem. The kernel ``hisi_uncore_freq`` module exposes the
-+uncore device (HID ``HISI04F1:``) under ``/sys/devices/platform/``,
-+providing devfreq sysfs entries for frequency control.
-+
-+Please ensure that the ``hisi_uncore_freq`` kernel module is loaded.
-+The driver switches the devfreq governor to ``userspace`` during
-+initialization to allow manual frequency setting, and restores the
-+original governor on exit.
-+
-+This driver is only supported on Linux and aarch64.
-+
- Uncore API Overview
- ~~~~~~~~~~~~~~~~~~~
+ *   --config (port,queue,lcore)[,(port,queue,lcore)]: determines which queues from which ports are mapped to which cores.
  
-diff --git a/doc/guides/rel_notes/release_27_03.rst b/doc/guides/rel_notes/release_27_03.rst
-index a91813faca..e124891cf0 100644
---- a/doc/guides/rel_notes/release_27_03.rst
-+++ b/doc/guides/rel_notes/release_27_03.rst
-@@ -55,6 +55,10 @@ New Features
-      Also, make sure to start the actual text at the margin.
-      =======================================================
+ *   --cpu-resume-latency LATENCY: set CPU resume latency to control C-state selection, 0 : just allow entering C0-state.
+@@ -333,6 +335,17 @@ Three options are available for setting uncore frequency:
+   Frequency index values are in descending order,
+   i.e., index 0 is maximum frequency index.
  
-+* **Added Hisilicon uncore power driver.**
++``--uncore-freq``
++  This will allow you to set the uncore frequency for specific packages and dies.
++  Each ``(package,domain,frequency)`` group targets one uncore, where ``frequency``
++  is ``min``, ``max`` or a frequency index. Multiple groups can be given in a single
++  option. The ``-u``, ``-U`` and ``-i`` options apply to all packages and dies and
++  cannot be used together with ``--uncore-freq``.
 +
-+  Added the ``hisi_uncore`` driver for managing uncore frequency on
-+  Hisilicon platforms via the Linux devfreq sysfs interface.
+ .. code-block:: console
  
- Removed Items
- -------------
-diff --git a/drivers/power/hisi_uncore/hisi_uncore.c b/drivers/power/hisi_uncore/hisi_uncore.c
-new file mode 100644
-index 0000000000..0f22182767
---- /dev/null
-+++ b/drivers/power/hisi_uncore/hisi_uncore.c
-@@ -0,0 +1,693 @@
-+/* SPDX-License-Identifier: BSD-3-Clause
-+ * Copyright (c) 2026 HiSilicon Technologies Co., Ltd. All rights reserved.
-+ */
-+#include <dirent.h>
-+#include <errno.h>
-+#include <linux/limits.h>
-+#include <rte_string_fns.h>
-+#include <rte_memcpy.h>
-+#include <rte_lcore.h>
-+#include <rte_stdatomic.h>
-+#include <stdlib.h>
-+#include <unistd.h>
+    dpdk-l3fwd-power -l 1-3 -- -p 0x0f --config="(0,0,2),(0,1,3)" -i 1
 +
-+#include "hisi_uncore.h"
-+#include "power_common.h"
-+#include "power_uncore_ops.h"
++.. code-block:: console
 +
-+#define HISI_UNCORE_DRIVER_NAME			"hisi-uncore"
-+#define HISI_UNCORE_DEVICE_HID			"HISI04F1:"
-+#define HISI_UNCORE_DEVICE_NAME_FMT		"HISI04F1:%02u"
-+
-+#define HISI_UNCORE_DEVFREQ_DEV_PATH		"/sys/devices/platform/"
-+#define HISI_UNCORE_DEPEND_MODULE		"hisi_uncore_freq"
-+#define HISI_UNCORE_DIE_NUM_PER_PKG		1
-+
-+#define HISI_UNCORE_DEVFREQ_GOVERNOR \
-+	"/sys/devices/platform/HISI04F1:%02u/devfreq/HISI04F1:%02u/governor"
-+#define HISI_UNCORE_USERSPACE_GOVERNOR "userspace"
-+
-+#define HISI_UNCORE_DEVFREQ_AVAILABLE_FREQ  \
-+	"/sys/devices/platform/HISI04F1:%02u/devfreq/HISI04F1:%02u/available_frequencies"
-+#define HISI_UNCORE_DEVFREQ_MIN_FREQ  \
-+	"/sys/devices/platform/HISI04F1:%02u/devfreq/HISI04F1:%02u/min_freq"
-+#define HISI_UNCORE_DEVFREQ_MAX_FREQ  \
-+	"/sys/devices/platform/HISI04F1:%02u/devfreq/HISI04F1:%02u/max_freq"
-+#define HISI_UNCORE_CUR_FREQ  \
-+	"/sys/devices/platform/HISI04F1:%02u/devfreq/HISI04F1:%02u/cur_freq"
-+#define HISI_UNCORE_SET_FREQ  \
-+		"/sys/devices/platform/HISI04F1:%02u/devfreq/HISI04F1:%02u/userspace/set_freq"
-+
-+#define POWER_CONVERT_TO_DECIMAL 10
-+
-+static struct hisi_uncore_info *hisi_uncore;
-+
-+enum hisi_uncore_sysfs_type {
-+	HISI_UNCORE_SYSFS_MIN_FREQ,
-+	HISI_UNCORE_SYSFS_MAX_FREQ,
-+	HISI_UNCORE_SYSFS_CUR_FREQ,
-+	HISI_UNCORE_SYSFS_GOVERNOR,
-+	HISI_UNCORE_SYSFS_AVAIL_FREQS,
-+};
-+
-+static int hisi_uncore_probe_device(void)
++   dpdk-l3fwd-power -l 1-3 -- -p 0x0f --config="(0,0,2),(0,1,3)" --uncore-freq="(0,0,max)(0,1,1)"
+diff --git a/examples/l3fwd-power/main.c b/examples/l3fwd-power/main.c
+index b6430f0c78..da44d74c0f 100644
+--- a/examples/l3fwd-power/main.c
++++ b/examples/l3fwd-power/main.c
+@@ -211,10 +211,15 @@ enum uncore_choice {
+ 
+ /* flag to check if uncore option enabled */
+ int enabled_uncore = -1;
++#define MAX_UNCORE_CFG 32
+ static struct uncore_cfg {
++	uint16_t pkg;
++	uint16_t die;
+ 	enum uncore_choice uncore_choice;
+ 	uint32_t freq_idx;
+-} uncore_cfg;
++} uncore_cfg[MAX_UNCORE_CFG];
++static uint32_t nb_uncore_cfg;
++static bool uncore_legacy;
+ 
+ struct __rte_cache_aligned lcore_rx_queue {
+ 	uint16_t port_id;
+@@ -1494,6 +1499,7 @@ print_usage(const char *prgname)
+ {
+ 	printf ("%s [EAL options] -- -p PORTMASK -P"
+ 		"  [--config (port,queue,lcore)[,(port,queue,lcore]]"
++		"  [--uncore-freq (pkg,die,freq)[,(pkg,die,freq]]"
+ 		"  [--high-perf-cores CORELIST"
+ 		"  [--perf-config (port,queue,hi_perf,lcore_index)[,(port,queue,hi_perf,lcore_index]]"
+ 		"  [--max-pkt-len PKTLEN]\n"
+@@ -1502,6 +1508,8 @@ print_usage(const char *prgname)
+ 		"  -u: set min/max frequency for uncore to minimum value\n"
+ 		"  -U: set min/max frequency for uncore to maximum value\n"
+ 		"  -i (frequency index): set target frequency for uncore by specified frequency index\n"
++		"  --uncore-freq (pkg,die,freq)[,(pkg,die,freq)]: set target frequency for the"
++		" specified uncore where freq is min, max or a frequency index\n"
+ 		"  --config (port,queue,lcore): rx queues configuration\n"
+ 		"  --eth-link-speed: force link speed\n"
+ 		"  --cpu-resume-latency LATENCY: set CPU resume latency to control C-state selection,"
+@@ -1569,6 +1577,66 @@ parse_portmask(const char *portmask)
+ 	return pm;
+ }
+ 
++static int
++parse_uncore_freq(const char *q_arg)
 +{
-+	char driver_path[PATH_MAX];
-+	bool access_ok = false;
-+	struct dirent *dir;
-+	DIR *d;
++	unsigned long  pkg, die, freq_idx = 0;
++	const char *p, *p0 = q_arg;
++	enum uncore_choice choice;
++	char s[64];
++	char *end;
++	int i;
 +
-+	d = opendir(HISI_UNCORE_DEVFREQ_DEV_PATH);
-+	if (d == NULL) {
-+		POWER_LOG(DEBUG, "Open %s path error", HISI_UNCORE_DEVFREQ_DEV_PATH);
-+		return -EINVAL;
++	while ((p = strchr(p0, '(')) != NULL) {
++		++p;
++		p0 = strchr(p, ')');
++		if (p0 == NULL)
++			return -1;
++
++		if ((uint32_t)(p0 - p) >= sizeof(s))
++			return -1;
++		snprintf(s, sizeof(s), "%.*s", (int)(p0 - p), p);
++
++		end = s;
++		pkg = strtoul(end, &end, 0);
++		if (*end != ',' || pkg > UINT16_MAX)
++			return -1;
++		die = strtoul(++end, &end, 0);
++		if (*end != ',' || die > UINT16_MAX)
++			return -1;
++		end++;
++		if (strncmp(end, "min", 3) == 0) {
++			choice = UNCORE_MIN;
++			end += 3;
++		} else if (strncmp(end, "max", 3) == 0) {
++			choice = UNCORE_MAX;
++			end += 3;
++		} else {
++			freq_idx = strtoul(end, &end, 0);
++			if (end == s || freq_idx > UINT32_MAX)
++				return -1;
++			choice = UNCORE_IDX;
++		}
++		if (*end != '\0')
++			return -1;
++
++		if (nb_uncore_cfg >= MAX_UNCORE_CFG) {
++			RTE_LOG(INFO, L3FWD_POWER, "Too many uncore freq options,"
++				" max is %d\n", MAX_UNCORE_CFG);
++			return -1;
++		}
++
++		i = nb_uncore_cfg;
++		uncore_cfg[i].pkg = pkg;
++		uncore_cfg[i].die = die;
++		uncore_cfg[i].uncore_choice = choice;
++		uncore_cfg[i].freq_idx = freq_idx;
++		nb_uncore_cfg++;
 +	}
-+	while ((dir = readdir(d)) != NULL) {
-+		if (!strncmp(dir->d_name, HISI_UNCORE_DEVICE_HID,
-+		    strlen(HISI_UNCORE_DEVICE_HID))) {
-+			snprintf(driver_path, sizeof(driver_path), "%s/%s/driver",
-+				 HISI_UNCORE_DEVFREQ_DEV_PATH, dir->d_name);
-+			if (access(driver_path, F_OK))
-+				POWER_LOG(DEBUG, "Please load %s module",
-+					  HISI_UNCORE_DEPEND_MODULE);
-+			else
-+				access_ok = true;
-+			break;
++
++	return 0;
++}
++
+ static int
+ parse_config(const char *q_arg)
+ {
+@@ -1671,6 +1739,7 @@ parse_pmd_mgmt_config(const char *name)
+ #define CMD_LINE_OPT_SCALE_FREQ_MIN "scale-freq-min"
+ #define CMD_LINE_OPT_SCALE_FREQ_MAX "scale-freq-max"
+ #define CMD_LINE_OPT_CPU_RESUME_LATENCY "cpu-resume-latency"
++#define CMD_LINE_OPT_UNCORE_FREQ "uncore-freq"
+ #define CMD_LINK_OPT_ETH_LINK_SPEED "eth-link-speed"
+ 
+ /* Parse the argument given in the command line of the application */
+@@ -1699,6 +1768,7 @@ parse_args(int argc, char **argv)
+ 		{CMD_LINE_OPT_SCALE_FREQ_MIN, 1, 0, 0},
+ 		{CMD_LINE_OPT_SCALE_FREQ_MAX, 1, 0, 0},
+ 		{CMD_LINK_OPT_ETH_LINK_SPEED, 1, 0, 0},
++		{CMD_LINE_OPT_UNCORE_FREQ, 1, 0, 0},
+ 		{NULL, 0, 0, 0}
+ 	};
+ 
+@@ -1722,21 +1792,42 @@ parse_args(int argc, char **argv)
+ 			promiscuous_on = 1;
+ 			break;
+ 		case 'u':
++			if (nb_uncore_cfg > 0) {
++				RTE_LOG(INFO, L3FWD_POWER,
++					"Option -u cannot be used together with --uncore-freq\n");
++				print_usage(prgname);
++				return -1;
++			}
+ 			enabled_uncore = 0;
+-			uncore_cfg.uncore_choice = UNCORE_MIN;
++			uncore_legacy = true;
++			uncore_cfg[0].uncore_choice = UNCORE_MIN;
+ 			break;
+ 		case 'U':
++			if (nb_uncore_cfg > 0) {
++				RTE_LOG(INFO, L3FWD_POWER,
++					"Option -U cannot be used together with --uncore-freq\n");
++				print_usage(prgname);
++				return -1;
++			}
+ 			enabled_uncore = 0;
+-			uncore_cfg.uncore_choice = UNCORE_MAX;
++			uncore_legacy = true;
++			uncore_cfg[0].uncore_choice = UNCORE_MAX;
+ 			break;
+ 		case 'i':
++			if (nb_uncore_cfg > 0) {
++				RTE_LOG(INFO, L3FWD_POWER,
++					"Option -i cannot be used together with --uncore-freq\n");
++				print_usage(prgname);
++				return -1;
++			}
+ 			enabled_uncore = 0;
+-			if (parse_uint(optarg, UINT32_MAX, &uncore_cfg.freq_idx) != 0) {
+-				RTE_LOG(INFO, L3FWD_POWER, "Index given is not a valid number.");
++			uncore_legacy = true;
++			if (parse_uint(optarg, UINT32_MAX, &uncore_cfg[0].freq_idx) != 0) {
++				RTE_LOG(INFO, L3FWD_POWER, "Invalid freq index");
+ 				print_usage(prgname);
+ 				return -1;
+ 			}
+-			uncore_cfg.uncore_choice = UNCORE_IDX;
++			uncore_cfg[0].uncore_choice = UNCORE_IDX;
+ 			break;
+ 		/* long options */
+ 		case 0:
+@@ -1893,6 +1984,26 @@ parse_args(int argc, char **argv)
+ 					port_conf.link_speeds = rte_eth_speed_bitflag(speed_num, 0);
+ 			}
+ 
++			if (!strncmp(lgopts[option_index].name,
++					CMD_LINE_OPT_UNCORE_FREQ,
++					sizeof(CMD_LINE_OPT_UNCORE_FREQ))) {
++				if (uncore_legacy) {
++					RTE_LOG(INFO, L3FWD_POWER,
++						"Option --uncore-freq cannot be used together"
++						" with -u/-U/-i\n");
++					print_usage(prgname);
++					return -1;
++				}
++				if (parse_uncore_freq(optarg) != 0) {
++					RTE_LOG(INFO, L3FWD_POWER,
++						"Invalid uncore freq, expected <package>,<domain>,<frequency>\n");
++					print_usage(prgname);
++					return -1;
++				}
++				enabled_uncore = 0;
++				uncore_legacy = false;
++			}
++
+ 			break;
+ 
+ 		default:
+@@ -2189,12 +2300,60 @@ static int check_ptype(uint16_t portid)
+ 
+ }
+ 
++static int
++set_uncore_freq(uint32_t pkg, uint32_t die, struct uncore_cfg *cfg)
++{
++	int freq_array_len;
++	int ret;
++
++	if (cfg->uncore_choice == UNCORE_MIN) {
++		ret = rte_power_uncore_freq_min(pkg, die);
++		if (ret == -1) {
++			RTE_LOG(INFO, L3FWD_POWER,
++			"Unable to set the uncore frequency to minimum value for pkg %u die %u\n"
++			, pkg, die);
++			return -1;
++		}
++	} else if (cfg->uncore_choice == UNCORE_MAX) {
++		ret = rte_power_uncore_freq_max(pkg, die);
++		if (ret == -1) {
++			RTE_LOG(INFO, L3FWD_POWER,
++			"Unable to set uncore frequency to maximum value for pkg %u die %u\n"
++			, pkg, die);
++			return -1;
++		}
++	} else if (cfg->uncore_choice == UNCORE_IDX) {
++		freq_array_len = rte_power_uncore_get_num_freqs(pkg, die);
++		if (freq_array_len <= 0) {
++			RTE_LOG(INFO, L3FWD_POWER, "Get uncore frequency number failed.\n");
++			return -1;
++		}
++		if (cfg->freq_idx > (uint32_t)(freq_array_len - 1)) {
++			RTE_LOG(INFO, L3FWD_POWER,
++			"Invalid freq index, please choose a value from 0 to %d.\n",
++			freq_array_len - 1);
++			return -1;
++		}
++		ret = rte_power_set_uncore_freq(pkg, die, cfg->freq_idx);
++		if (ret == -1) {
++			RTE_LOG(INFO, L3FWD_POWER,
++			"Unable to set specified frequency index for pkg %u die %u\n",
++			pkg, die);
++			return -1;
 +		}
 +	}
-+	closedir(d);
 +
-+	return access_ok ? 0 : -ENOENT;
++	return 0;
 +}
 +
-+static uint32_t hisi_uncore_get_pkg_num(void)
-+{
-+	struct dirent *dir;
-+	uint32_t num = 0;
-+	DIR *d;
-+
-+	d = opendir(HISI_UNCORE_DEVFREQ_DEV_PATH);
-+	if (d == NULL) {
-+		POWER_LOG(DEBUG, "Open %s path error", HISI_UNCORE_DEVFREQ_DEV_PATH);
-+		return 0;
-+	}
-+	while ((dir = readdir(d)) != NULL) {
-+		if (strncmp(dir->d_name, HISI_UNCORE_DEVICE_HID,
-+		    strlen(HISI_UNCORE_DEVICE_HID)) == 0)
-+			num++;
-+	}
-+	closedir(d);
-+
-+	return num;
-+}
-+
-+static void hisi_uncore_plat_data_uninit(void)
-+{
+ static int
+ power_uncore_init(void)
+ {
+-	unsigned int die, pkg, max_pkg, max_die;
+-	unsigned int init_pkg = 0, init_die = 0;
++	uint32_t max_pkg, max_die, die, pkg;
++	uint32_t init_pkg = 0, init_die = 0;
+ 	bool init_done = false;
++	uint32_t init_nb = 0;
 +	uint32_t i;
-+
-+	if (!hisi_uncore)
-+		return;
-+
-+	for (i = 0; i < hisi_uncore->pkg_num; i++)
-+		free(hisi_uncore->pkg_data[i].die_data);
-+	free(hisi_uncore->pkg_data);
-+	free(hisi_uncore);
-+	hisi_uncore = NULL;
-+}
-+
-+static int hisi_uncore_plat_data_init(void)
-+{
-+	struct hisi_uncore_die_data *die_data;
-+	uint32_t pkg_num, die_num;
-+	uint32_t i, j;
-+	int ret;
-+
-+	if (hisi_uncore)
-+		return 0;
-+
-+	ret = hisi_uncore_probe_device();
-+	if (ret) {
-+		POWER_LOG(DEBUG, "%s: Probe uncore device failed",
-+			  HISI_UNCORE_DRIVER_NAME);
-+		return ret;
-+	}
-+	hisi_uncore = calloc(1, sizeof(struct hisi_uncore_info));
-+	if (!hisi_uncore)
-+		return -ENOMEM;
-+
-+	pkg_num = hisi_uncore_get_pkg_num();
-+	hisi_uncore->pkg_data = calloc(pkg_num, sizeof(struct hisi_uncore_pkg_data));
-+	if (!hisi_uncore->pkg_data) {
-+		ret = -ENOMEM;
-+		goto uninit_plat_uncore;
-+	}
-+	hisi_uncore->pkg_num = pkg_num;
-+
-+	for (i = 0; i < hisi_uncore->pkg_num; i++) {
-+		die_num = HISI_UNCORE_DIE_NUM_PER_PKG;
-+		hisi_uncore->pkg_data[i].die_data =
-+			calloc(die_num, sizeof(struct hisi_uncore_die_data));
-+		if (!hisi_uncore->pkg_data[i].die_data) {
-+			ret = -ENOMEM;
-+			goto uninit_plat_uncore;
-+		}
-+		hisi_uncore->pkg_data[i].pkg_id = i;
-+		hisi_uncore->pkg_data[i].die_num = die_num;
-+		for (j = 0; j < die_num; j++) {
-+			die_data = &hisi_uncore->pkg_data[i].die_data[j];
-+			die_data->die_id = j;
-+		}
-+	}
-+
-+	return 0;
-+
-+uninit_plat_uncore:
-+	hisi_uncore_plat_data_uninit();
-+
-+	return ret;
-+}
-+
-+static int
-+hisi_uncore_pkg_die_valid(unsigned int pkg, unsigned int die)
-+{
-+	return hisi_uncore && (pkg < hisi_uncore->pkg_num) &&
-+	       (die < hisi_uncore->pkg_data[pkg].die_num);
-+}
-+
-+static int
-+hisi_uncore_read_sysfs_str(struct hisi_uncore_die_data *die_data,
-+			   enum hisi_uncore_sysfs_type type,
-+			   char *buf, size_t bufsz)
-+{
-+	const char *item_name;
-+	FILE *f = NULL;
-+	int ret;
-+
-+	switch (type) {
-+	case HISI_UNCORE_SYSFS_MIN_FREQ:
-+		item_name = "min_freq";
-+		ret = open_core_sysfs_file(&f, "r", HISI_UNCORE_DEVFREQ_MIN_FREQ,
-+					   die_data->uid, die_data->uid);
-+		break;
-+	case HISI_UNCORE_SYSFS_MAX_FREQ:
-+		item_name = "max_freq";
-+		ret = open_core_sysfs_file(&f, "r", HISI_UNCORE_DEVFREQ_MAX_FREQ,
-+					   die_data->uid, die_data->uid);
-+		break;
-+	case HISI_UNCORE_SYSFS_CUR_FREQ:
-+		item_name = "cur_freq";
-+		ret = open_core_sysfs_file(&f, "r", HISI_UNCORE_CUR_FREQ,
-+					   die_data->uid, die_data->uid);
-+		break;
-+	case HISI_UNCORE_SYSFS_GOVERNOR:
-+		item_name = "governor";
-+		ret = open_core_sysfs_file(&f, "r", HISI_UNCORE_DEVFREQ_GOVERNOR,
-+					   die_data->uid, die_data->uid);
-+		break;
-+	case HISI_UNCORE_SYSFS_AVAIL_FREQS:
-+		item_name = "available_frequencies";
-+		ret = open_core_sysfs_file(&f, "r", HISI_UNCORE_DEVFREQ_AVAILABLE_FREQ,
-+					   die_data->uid, die_data->uid);
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+	if (ret != 0) {
-+		POWER_LOG(ERR, "Failed to open %s under " HISI_UNCORE_DEVICE_NAME_FMT,
-+			  item_name, die_data->uid);
-+		goto err;
-+	}
-+
-+	ret = read_core_sysfs_s(f, buf, bufsz);
-+	if (ret != 0) {
-+		POWER_LOG(ERR, "Failed to read %s under " HISI_UNCORE_DEVICE_NAME_FMT,
-+			  item_name, die_data->uid);
-+		goto err;
-+	}
-+
-+err:
-+	if (f != NULL)
-+		fclose(f);
-+
-+	return ret;
-+}
-+
-+static int
-+hisi_uncore_read_freq_sysfs(struct hisi_uncore_die_data *die_data,
-+			    enum hisi_uncore_sysfs_type type, uint32_t *val)
-+{
-+	unsigned long tmp;
-+	char buf[BUFSIZ];
-+	int ret;
-+
-+	ret = hisi_uncore_read_sysfs_str(die_data, type, buf, sizeof(buf));
-+	if (ret != 0)
-+		return ret;
-+
-+	tmp = strtoul(buf, NULL, POWER_CONVERT_TO_DECIMAL);
-+	if (tmp > UINT32_MAX)
-+		return -EINVAL;
-+	*val = tmp;
-+
-+	return 0;
-+}
-+
-+static int
-+hisi_uncore_get_min_freq(struct hisi_uncore_die_data *die_data)
-+{
-+	return hisi_uncore_read_freq_sysfs(die_data,
-+					   HISI_UNCORE_SYSFS_MIN_FREQ,
-+					   &die_data->min_freq);
-+}
-+
-+static int
-+hisi_uncore_get_max_freq(struct hisi_uncore_die_data *die_data)
-+{
-+	return hisi_uncore_read_freq_sysfs(die_data,
-+					   HISI_UNCORE_SYSFS_MAX_FREQ,
-+					   &die_data->max_freq);
-+}
-+
-+static int
-+hisi_uncore_get_cur_freq_helper(struct hisi_uncore_die_data *die_data, uint32_t *freq)
-+{
-+	return hisi_uncore_read_freq_sysfs(die_data, HISI_UNCORE_SYSFS_CUR_FREQ, freq);
-+}
-+
-+static int
-+hisi_uncore_get_governor_ori(struct hisi_uncore_die_data *die_data)
-+{
-+	char buf[BUFSIZ];
-+	int ret;
-+
-+	ret = hisi_uncore_read_sysfs_str(die_data, HISI_UNCORE_SYSFS_GOVERNOR, buf, sizeof(buf));
-+	if (ret != 0)
-+		return ret;
-+
-+	rte_strscpy(die_data->governor_ori, buf, sizeof(die_data->governor_ori));
-+	return 0;
-+}
-+
-+static uint32_t
-+hisi_uncore_parse_available_freqs(char *buf, uint32_t *freqs, int max_num)
-+{
-+	unsigned long val;
-+	char *next = buf;
-+	int count = 0;
-+
-+	while (*next != '\0' && count < max_num) {
-+		char *endptr;
-+
-+		val = strtoul(next, &endptr, POWER_CONVERT_TO_DECIMAL);
-+		if (endptr == next) {
-+			next++;
-+			continue;
-+		}
-+		if (val > UINT32_MAX) {
-+			POWER_LOG(ERR, "Frequency value is more than %u", UINT32_MAX);
-+			break;
-+		}
-+
-+		freqs[count++] = val;
-+		next = endptr;
-+	}
-+
-+	if (count >= max_num)
-+		POWER_LOG(ERR, "Available frequency number exceeds the maximum capacity %u",
-+				max_num);
-+
-+	return count;
-+}
-+
-+static int
-+hisi_uncore_freq_cmp(const void *a, const void *b)
-+{
-+	uint32_t f1 = *(const uint32_t *)a;
-+	uint32_t f2 = *(const uint32_t *)b;
-+
-+	return (f1 > f2) - (f1 < f2);
-+}
-+
-+static int
-+hisi_uncore_get_avail_freqs_inner(struct hisi_uncore_die_data *die_data)
-+{
-+	char buf[BUFSIZ];
-+	int ret;
-+
-+	ret = hisi_uncore_read_sysfs_str(die_data, HISI_UNCORE_SYSFS_AVAIL_FREQS,
-+					 buf, sizeof(buf));
-+	if (ret != 0)
-+		return ret;
-+
-+	die_data->nb_freqs = hisi_uncore_parse_available_freqs(buf, die_data->freqs,
-+								RTE_MAX_UNCORE_FREQS);
-+	qsort(die_data->freqs, die_data->nb_freqs, sizeof(uint32_t), hisi_uncore_freq_cmp);
-+	return 0;
-+}
-+
-+static int
-+hisi_uncore_set_governor(struct hisi_uncore_die_data *die_data, const char *governor)
-+{
-+	FILE *f = NULL;
-+	int ret;
-+
-+	ret = open_core_sysfs_file(&f, "w", HISI_UNCORE_DEVFREQ_GOVERNOR,
-+				   die_data->uid, die_data->uid);
-+	if (ret != 0) {
-+		POWER_LOG(ERR, "Failed to open governor under " HISI_UNCORE_DEVICE_NAME_FMT,
-+			  die_data->uid);
-+		goto err;
-+	}
-+
-+	ret = write_core_sysfs_s(f, governor);
-+	if (ret != 0)
-+		POWER_LOG(ERR, "Failed to write governor (%s) under " HISI_UNCORE_DEVICE_NAME_FMT,
-+			  governor, die_data->uid);
-+
-+err:
-+	if (f != NULL)
-+		fclose(f);
-+
-+	return ret;
-+}
-+
-+static int
-+hisi_uncore_die_setup(struct hisi_uncore_die_data *die_data)
-+{
-+	int ret;
-+
-+	ret = hisi_uncore_get_min_freq(die_data);
-+	if (ret != 0) {
-+		POWER_LOG(ERR, "Get the min_freq of uncore die (uid-%u) failed",
-+			  die_data->uid);
-+		return ret;
-+	}
-+
-+	ret = hisi_uncore_get_max_freq(die_data);
-+	if (ret != 0) {
-+		POWER_LOG(ERR, "Get the max_freq of uncore die (uid-%u) failed",
-+			  die_data->uid);
-+		return ret;
-+	}
-+	ret = hisi_uncore_get_cur_freq_helper(die_data, &die_data->cur_freq_ori);
-+	if (ret != 0) {
-+		POWER_LOG(ERR, "Get the original cur_freq of uncore die (uid-%u) failed",
-+			  die_data->uid);
-+		return ret;
-+	}
-+
-+	ret = hisi_uncore_get_avail_freqs_inner(die_data);
-+	if (ret != 0) {
-+		POWER_LOG(ERR, "Get the available frequency of uncore die (uid-%u) failed",
-+			  die_data->uid);
-+		return ret;
-+	}
-+
-+	ret = hisi_uncore_get_governor_ori(die_data);
-+	if (ret != 0) {
-+		POWER_LOG(ERR, "Get the original governor of uncore die (uid-%u) failed",
-+			  die_data->uid);
-+		return ret;
-+	}
-+
-+	ret = hisi_uncore_set_governor(die_data, HISI_UNCORE_USERSPACE_GOVERNOR);
-+	if (ret != 0) {
-+		POWER_LOG(ERR, "Set %s governor for uncore die (uid-%u) failed",
-+			  HISI_UNCORE_USERSPACE_GOVERNOR, die_data->uid);
-+		return ret;
-+	}
-+
-+	ret = open_core_sysfs_file(&die_data->f_set_freq, "rw+", HISI_UNCORE_SET_FREQ,
-+				   die_data->uid, die_data->uid);
-+	if (ret != 0) {
-+		POWER_LOG(ERR, "Failed to open set_freq " HISI_UNCORE_DEVICE_NAME_FMT,
-+			  die_data->uid);
-+		(void)hisi_uncore_set_governor(die_data, die_data->governor_ori);
-+	}
-+
-+	return ret;
-+}
-+
-+static void
-+hisi_uncore_die_teardown(struct hisi_uncore_die_data *die_data)
-+{
-+	if (die_data == NULL)
-+		return;
-+	if (die_data->f_set_freq == NULL)
-+		return;
-+
-+	(void)fprintf(die_data->f_set_freq, "%u\n", die_data->cur_freq_ori);
-+	fclose(die_data->f_set_freq);
-+	die_data->f_set_freq = NULL;
-+	(void)hisi_uncore_set_governor(die_data, die_data->governor_ori);
-+}
-+
-+static int
-+hisi_uncore_init(unsigned int pkg, unsigned int die)
-+{
-+	struct hisi_uncore_die_data *die_data;
-+	int ret;
-+
-+	ret = hisi_uncore_plat_data_init();
-+	if (ret != 0) {
-+		POWER_LOG(DEBUG, "%s: Initialize platform uncore data failed",
-+			  HISI_UNCORE_DRIVER_NAME);
-+		return ret;
-+	}
-+
-+	if (!hisi_uncore_pkg_die_valid(pkg, die)) {
-+		POWER_LOG(ERR, "Invalid pkg-%u or die-%u for %s",
-+			  pkg, die, HISI_UNCORE_DRIVER_NAME);
-+		ret = -EINVAL;
-+		goto plat_data_uninit;
-+	}
-+
-+	die_data = &hisi_uncore->pkg_data[pkg].die_data[die];
-+	die_data->uid = pkg * HISI_UNCORE_DIE_NUM_PER_PKG + die;
-+	ret = hisi_uncore_die_setup(die_data);
-+	if (ret != 0) {
-+		POWER_LOG(ERR, "%s: Initialize die data (pkg-%u die-%u) failed",
-+			  HISI_UNCORE_DRIVER_NAME, pkg, die);
-+		goto plat_data_uninit;
-+	}
-+
-+	rte_atomic_fetch_add_explicit(&hisi_uncore->ref, 1,
-+				      rte_memory_order_relaxed);
-+
-+	return 0;
-+
-+plat_data_uninit:
-+	if (rte_atomic_load_explicit(&hisi_uncore->ref,
-+				     rte_memory_order_relaxed) == 0)
-+		hisi_uncore_plat_data_uninit();
-+
-+	return ret;
-+}
-+
-+static int
-+hisi_uncore_exit(unsigned int pkg, unsigned int die)
-+{
-+	struct hisi_uncore_die_data *die_data;
-+
-+	if (!hisi_uncore_pkg_die_valid(pkg, die)) {
-+		POWER_LOG(ERR, "Invalid pkg-%u or die-%u for %s",
-+			  pkg, die, HISI_UNCORE_DRIVER_NAME);
-+		return -EINVAL;
-+	}
-+
-+	die_data = &hisi_uncore->pkg_data[pkg].die_data[die];
-+	hisi_uncore_die_teardown(die_data);
-+
-+	rte_atomic_fetch_sub_explicit(&hisi_uncore->ref, 1,
-+				      rte_memory_order_relaxed);
-+	if (rte_atomic_load_explicit(&hisi_uncore->ref,
-+				     rte_memory_order_relaxed) == 0)
-+		hisi_uncore_plat_data_uninit();
-+
-+	return 0;
-+}
-+static uint32_t
-+hisi_uncore_get_cur_freq(unsigned int pkg, unsigned int die)
-+{
-+	struct hisi_uncore_die_data *die_data;
-+	uint32_t freq, idx;
-+	int ret;
-+
-+	if (!hisi_uncore_pkg_die_valid(pkg, die)) {
-+		POWER_LOG(ERR, "Invalid pkg-%u or die-%u for %s",
-+			  pkg, die, HISI_UNCORE_DRIVER_NAME);
-+		return RTE_POWER_INVALID_FREQ_INDEX;
-+	}
-+
-+	die_data = &hisi_uncore->pkg_data[pkg].die_data[die];
-+	ret = hisi_uncore_get_cur_freq_helper(die_data, &freq);
-+	if (ret != 0)
-+		return RTE_POWER_INVALID_FREQ_INDEX;
-+
-+	for (idx = 0; idx < die_data->nb_freqs; idx++) {
-+		if (die_data->freqs[idx] == freq)
-+			break;
-+	}
-+	if (idx == die_data->nb_freqs) {
-+		POWER_LOG(ERR, "Invalid cur_freq on die (pkg-%u die-%u)",
-+			  pkg, die);
-+		return RTE_POWER_INVALID_FREQ_INDEX;
-+	}
-+
-+	return idx;
-+}
-+
-+static int
-+hisi_uncore_set_freq(unsigned int pkg, unsigned int die, uint32_t index)
-+{
-+	struct hisi_uncore_die_data *die_data;
-+
-+	if (!hisi_uncore_pkg_die_valid(pkg, die)) {
-+		POWER_LOG(ERR, "Invalid pkg-%u or die-%u for %s",
-+			  pkg, die, HISI_UNCORE_DRIVER_NAME);
-+		return -EINVAL;
-+	}
-+
-+	die_data = &hisi_uncore->pkg_data[pkg].die_data[die];
-+	if (index >= RTE_MAX_UNCORE_FREQS || index >= die_data->nb_freqs) {
-+		POWER_LOG(ERR, "%s: Invalid frequency index-%u",
-+			  HISI_UNCORE_DRIVER_NAME, index);
-+		return -EINVAL;
-+	}
-+
-+	if (fprintf(die_data->f_set_freq, "%u\n", die_data->freqs[index]) < 0) {
-+		POWER_LOG(ERR, "%s: Set freq on uncore die (pkg-%u die-%u) failed",
-+			  HISI_UNCORE_DRIVER_NAME, pkg, die);
-+		return -errno;
-+	}
-+
-+	if (fflush(die_data->f_set_freq) < 0)
-+		return -errno;
-+
-+	return 0;
-+}
-+
-+static int
-+hisi_uncore_set_freq_max(unsigned int pkg, unsigned int die)
-+{
-+	struct hisi_uncore_die_data *die_data;
-+
-+	if (!hisi_uncore_pkg_die_valid(pkg, die)) {
-+		POWER_LOG(ERR, "Invalid pkg-%u or die-%u for %s",
-+			  pkg, die, HISI_UNCORE_DRIVER_NAME);
-+		return -EINVAL;
-+	}
-+
-+	die_data = &hisi_uncore->pkg_data[pkg].die_data[die];
-+	if (fprintf(die_data->f_set_freq, "%u\n", die_data->max_freq) < 0) {
-+		POWER_LOG(ERR, "%s: Set max freq on uncore die (pkg-%u die-%u) failed",
-+			  HISI_UNCORE_DRIVER_NAME, pkg, die);
-+		return -errno;
-+	}
-+
-+	if (fflush(die_data->f_set_freq) < 0)
-+		return -errno;
-+
-+	return 0;
-+}
-+
-+static int
-+hisi_uncore_set_freq_min(unsigned int pkg, unsigned int die)
-+{
-+	struct hisi_uncore_die_data *die_data;
-+
-+	if (!hisi_uncore_pkg_die_valid(pkg, die)) {
-+		POWER_LOG(ERR, "Invalid pkg-%u or die-%u for %s",
-+			  pkg, die, HISI_UNCORE_DRIVER_NAME);
-+		return -EINVAL;
-+	}
-+
-+	die_data = &hisi_uncore->pkg_data[pkg].die_data[die];
-+	if (fprintf(die_data->f_set_freq, "%u\n", die_data->min_freq) < 0) {
-+		POWER_LOG(ERR, "%s: Set min freq on uncore die (pkg-%u die-%u) failed",
-+			  HISI_UNCORE_DRIVER_NAME, pkg, die);
-+		return -errno;
-+	}
-+
-+	if (fflush(die_data->f_set_freq) < 0)
-+		return -errno;
-+
-+	return 0;
-+}
-+
-+static int
-+hisi_uncore_get_avail_freqs(unsigned int pkg, unsigned int die,
-+			    uint32_t *freqs, uint32_t num)
-+{
-+	struct hisi_uncore_die_data *die_data;
-+
-+	if (!hisi_uncore_pkg_die_valid(pkg, die)) {
-+		POWER_LOG(ERR, "Invalid pkg-%u or die-%u for %s",
-+			  pkg, die, HISI_UNCORE_DRIVER_NAME);
-+		return -EINVAL;
-+	}
-+
-+	if (freqs == NULL || num == 0) {
-+		POWER_LOG(ERR, "NULL buffer supplied");
-+		return -EINVAL;
-+	}
-+
-+	die_data = &hisi_uncore->pkg_data[pkg].die_data[die];
-+	if (num < die_data->nb_freqs) {
-+		POWER_LOG(ERR, "Buffer size is not enough");
-+		return -EINVAL;
-+	}
-+	rte_memcpy(freqs, die_data->freqs, die_data->nb_freqs * sizeof(uint32_t));
-+
-+	return die_data->nb_freqs;
-+}
-+
-+static int
-+hisi_uncore_get_num_freqs(unsigned int pkg, unsigned int die)
-+{
-+	struct hisi_uncore_die_data *die_data;
-+
-+	if (!hisi_uncore_pkg_die_valid(pkg, die)) {
-+		POWER_LOG(ERR, "Invalid pkg-%u or die-%u for %s",
-+			  pkg, die, HISI_UNCORE_DRIVER_NAME);
-+		return -EINVAL;
-+	}
-+
-+	die_data = &hisi_uncore->pkg_data[pkg].die_data[die];
-+	return die_data->nb_freqs;
-+}
-+
-+static unsigned int
-+hisi_uncore_get_num_pkgs(void)
-+{
-+	return hisi_uncore_get_pkg_num();
-+}
-+
-+static unsigned int
-+hisi_uncore_get_num_dies(__rte_unused unsigned int pkg)
-+{
-+	return HISI_UNCORE_DIE_NUM_PER_PKG;
-+}
-+
-+static int
-+hisi_uncore_detect(void)
-+{
-+	return hisi_uncore_probe_device();
-+}
-+
-+static struct rte_power_uncore_ops hisi_uncore_ops = {
-+	.name = HISI_UNCORE_DRIVER_NAME,
-+	.detect = hisi_uncore_detect,
-+	.init = hisi_uncore_init,
-+	.exit = hisi_uncore_exit,
-+	.get_avail_freqs = hisi_uncore_get_avail_freqs,
-+	.get_num_pkgs = hisi_uncore_get_num_pkgs,
-+	.get_num_dies = hisi_uncore_get_num_dies,
-+	.get_num_freqs = hisi_uncore_get_num_freqs,
-+	.get_freq = hisi_uncore_get_cur_freq,
-+	.set_freq = hisi_uncore_set_freq,
-+	.freq_max = hisi_uncore_set_freq_max,
-+	.freq_min = hisi_uncore_set_freq_min,
-+};
-+
-+RTE_POWER_REGISTER_UNCORE_OPS(hisi_uncore_ops);
-diff --git a/drivers/power/hisi_uncore/hisi_uncore.h b/drivers/power/hisi_uncore/hisi_uncore.h
-new file mode 100644
-index 0000000000..a4ff7bc74b
---- /dev/null
-+++ b/drivers/power/hisi_uncore/hisi_uncore.h
-@@ -0,0 +1,39 @@
-+/* SPDX-License-Identifier: BSD-3-Clause
-+ * Copyright (c) 2026 HiSilicon Technologies Co., Ltd. All rights reserved.
-+ */
-+#ifndef HISI_UNCORE_H
-+#define HISI_UNCORE_H
-+
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <string.h>
-+
-+#include <rte_stdatomic.h>
-+
-+#define HISI_UNCORE_GOV_NAME_LEN	32
-+struct hisi_uncore_die_data {
-+	uint32_t die_id;
-+	uint32_t uid;
-+	uint32_t freqs[RTE_MAX_UNCORE_FREQS];
-+	uint32_t nb_freqs;
-+	uint32_t max_freq;
-+	uint32_t min_freq;
-+	uint32_t cur_freq_ori;
-+	uint32_t curr_idx;
-+	char governor_ori[HISI_UNCORE_GOV_NAME_LEN];
-+	FILE *f_set_freq;
-+};
-+
-+struct hisi_uncore_pkg_data {
-+	uint32_t pkg_id;
-+	uint32_t die_num;
-+	struct hisi_uncore_die_data *die_data;
-+};
-+
-+struct hisi_uncore_info {
-+	RTE_ATOMIC(uint32_t) ref;
-+	uint32_t pkg_num;
-+	struct hisi_uncore_pkg_data *pkg_data;
-+};
-+
-+#endif
-diff --git a/drivers/power/hisi_uncore/meson.build b/drivers/power/hisi_uncore/meson.build
-new file mode 100644
-index 0000000000..13ba6ab100
---- /dev/null
-+++ b/drivers/power/hisi_uncore/meson.build
-@@ -0,0 +1,17 @@
-+# SPDX-License-Identifier: BSD-3-Clause
-+# Copyright (c) 2026 HiSilicon Technologies Co., Ltd. All rights reserved.
-+
-+if not is_linux
-+    build = false
-+    reason = 'only supported on Linux'
-+    subdir_done()
-+endif
-+
-+if (arch_subdir != 'arm') or (not dpdk_conf.get('RTE_ARCH_64'))
-+    build = false
-+    reason = 'only supported on aarch64'
-+    subdir_done()
-+endif
-+
-+deps += ['power']
-+sources = files('hisi_uncore.c')
-diff --git a/drivers/power/meson.build b/drivers/power/meson.build
-index 0a703bce38..b02259918f 100644
---- a/drivers/power/meson.build
-+++ b/drivers/power/meson.build
-@@ -6,6 +6,7 @@ drivers = [
-         'amd_pstate',
-         'amd_uncore',
-         'cppc',
-+        'hisi_uncore',
-         'intel_pstate',
-         'intel_uncore',
-         'kvm_vm',
-diff --git a/lib/power/rte_power_uncore.c b/lib/power/rte_power_uncore.c
-index 1ec029702b..698f0f36f3 100644
---- a/lib/power/rte_power_uncore.c
-+++ b/lib/power/rte_power_uncore.c
-@@ -22,7 +22,8 @@ const char *uncore_env_str[] = {
- 	"not set",
- 	"auto-detect",
- 	"intel-uncore",
--	"amd-hsmp"
-+	"amd-hsmp",
-+	"hisi-uncore"
- };
+ 	int ret;
  
- /* register the ops struct in rte_power_uncore_ops, return 0 on success. */
-diff --git a/lib/power/rte_power_uncore.h b/lib/power/rte_power_uncore.h
-index 66aea1b37f..9375e65766 100644
---- a/lib/power/rte_power_uncore.h
-+++ b/lib/power/rte_power_uncore.h
-@@ -23,7 +23,8 @@ enum rte_uncore_power_mgmt_env {
- 	RTE_UNCORE_PM_ENV_NOT_SET,
- 	RTE_UNCORE_PM_ENV_AUTO_DETECT,
- 	RTE_UNCORE_PM_ENV_INTEL_UNCORE,
--	RTE_UNCORE_PM_ENV_AMD_HSMP
-+	RTE_UNCORE_PM_ENV_AMD_HSMP,
-+	RTE_UNCORE_PM_ENV_HISI_UNCORE
- };
+ 	if (enabled_uncore == -1)
+@@ -2206,84 +2365,96 @@ power_uncore_init(void)
+ 		return ret;
+ 	}
  
- /**
+-	max_pkg = rte_power_uncore_get_num_pkgs();
+-	if (max_pkg == 0)
+-		return -1;
++	if (uncore_legacy) {
++		/* No specific uncore targeted, apply to all pkg/die. */
++		max_pkg = rte_power_uncore_get_num_pkgs();
++		if (max_pkg == 0)
++			return -1;
+ 
+-	for (pkg = 0; pkg < max_pkg; pkg++) {
+-		max_die = rte_power_uncore_get_num_dies(pkg);
+-		if (max_die == 0) {
+-			ret = -1;
+-			goto uninit_uncore;
+-		}
+-		for (die = 0; die < max_die; die++) {
+-			ret = rte_power_uncore_init(pkg, die);
+-			if (ret == -1) {
+-				RTE_LOG(INFO, L3FWD_POWER, "Unable to initialize uncore for pkg %02u die %02u\n"
+-				, pkg, die);
++		for (pkg = 0; pkg < max_pkg; pkg++) {
++			max_die = rte_power_uncore_get_num_dies(pkg);
++			if (max_die == 0) {
++				ret = -1;
+ 				goto uninit_uncore;
+ 			}
+-			init_pkg = pkg;
+-			init_die = die;
+-			init_done = true;
+-
+-			if (uncore_cfg.uncore_choice == UNCORE_MIN) {
+-				ret = rte_power_uncore_freq_min(pkg, die);
+-				if (ret == -1) {
+-					RTE_LOG(INFO, L3FWD_POWER,
+-					"Unable to set the uncore frequency to minimum value for pkg %02u die %02u\n"
+-					, pkg, die);
+-					goto uninit_uncore;
+-				}
+-			} else if (uncore_cfg.uncore_choice == UNCORE_MAX) {
+-				ret = rte_power_uncore_freq_max(pkg, die);
++			for (die = 0; die < max_die; die++) {
++				ret = rte_power_uncore_init(pkg, die);
+ 				if (ret == -1) {
+-					RTE_LOG(INFO, L3FWD_POWER,
+-					"Unable to set uncore frequency to maximum value for pkg %02u die %02u\n"
++					RTE_LOG(INFO, L3FWD_POWER, "Unable to initialize uncore for pkg %u die %u\n"
+ 					, pkg, die);
+ 					goto uninit_uncore;
+ 				}
+-			} else if (uncore_cfg.uncore_choice == UNCORE_IDX) {
+-				int freq_array_len = rte_power_uncore_get_num_freqs(pkg, die);
+-				if (freq_array_len <= 0) {
+-					RTE_LOG(INFO, L3FWD_POWER, "Get uncore frequency number failed.\n");
+-					ret = -1;
+-					goto uninit_uncore;
+-				}
+-				if (uncore_cfg.freq_idx > (uint32_t)(freq_array_len - 1)) {
+-					RTE_LOG(INFO, L3FWD_POWER,
+-					"Frequency index given out of range, please choose a value from 0 to %d.\n",
+-					freq_array_len - 1);
+-					ret = -1;
+-					goto uninit_uncore;
+-				}
+-				ret = rte_power_set_uncore_freq(pkg, die, uncore_cfg.freq_idx);
+-				if (ret == -1) {
+-					RTE_LOG(INFO, L3FWD_POWER,
+-					"Unable to set specified frequency index for pkg %02u die %02u\n",
+-					pkg, die);
++				init_pkg = pkg;
++				init_die = die;
++				init_done = true;
++
++				ret = set_uncore_freq(pkg, die, &uncore_cfg[0]);
++				if (ret == -1)
+ 					goto uninit_uncore;
+-				}
+ 			}
+ 		}
++	} else {
++		max_pkg = rte_power_uncore_get_num_pkgs();
++		if (max_pkg == 0)
++			return -1;
++
++		for (i = 0; i < nb_uncore_cfg; i++) {
++			pkg = uncore_cfg[i].pkg;
++			die = uncore_cfg[i].die;
++
++			if (pkg >= max_pkg) {
++				RTE_LOG(INFO, L3FWD_POWER,
++					"Invalid package id %u, must be less than %u\n",
++					pkg, max_pkg);
++				ret = -1;
++				goto uninit_uncore;
++			}
++			max_die = rte_power_uncore_get_num_dies(pkg);
++			if (die >= max_die) {
++				RTE_LOG(INFO, L3FWD_POWER,
++					"Invalid die id %u for pkg %u, must be less than %u\n",
++					die, pkg, max_die);
++				ret = -1;
++				goto uninit_uncore;
++			}
++
++			ret = rte_power_uncore_init(pkg, die);
++			if (ret == -1) {
++				RTE_LOG(INFO, L3FWD_POWER, "Unable to initialize uncore for pkg %u die %u\n"
++				, pkg, die);
++				goto uninit_uncore;
++			}
++			init_nb = i + 1;
++
++			ret = set_uncore_freq(pkg, die, &uncore_cfg[i]);
++			if (ret == -1)
++				goto uninit_uncore;
++		}
+ 	}
+ 
+ 	return 0;
+ 
+ uninit_uncore:
+ 	/* Roll back the pkg/die that were initialized before the failure. */
+-	if (init_done) {
+-		for (pkg = 0; pkg <= init_pkg; pkg++) {
+-			if (pkg == init_pkg)
+-				max_die = init_die + 1;
+-			else {
+-				max_die = rte_power_uncore_get_num_dies(pkg);
+-				if (max_die == 0)
+-					break;
++	if (uncore_legacy) {
++		if (init_done) {
++			for (pkg = 0; pkg <= init_pkg; pkg++) {
++				if (pkg == init_pkg)
++					max_die = init_die + 1;
++				else {
++					max_die = rte_power_uncore_get_num_dies(pkg);
++					if (max_die == 0)
++						break;
++				}
++				for (die = 0; die < max_die; die++)
++					rte_power_uncore_exit(pkg, die);
+ 			}
+-			for (die = 0; die < max_die; die++)
+-				rte_power_uncore_exit(pkg, die);
+ 		}
++	} else {
++		/* Only uninit the targeted uncore that were initialized. */
++		for (i = 0; i < init_nb; i++)
++			rte_power_uncore_exit(uncore_cfg[i].pkg,
++				uncore_cfg[i].die);
+ 	}
+ 
+ 	return ret;
+@@ -2305,7 +2476,7 @@ power_uncore_uninit(void)
+ 			ret = rte_power_uncore_exit(pkg, die);
+ 			if (ret < 0)
+ 				RTE_LOG(ERR, L3FWD_POWER,
+-					"Failed to exit uncore for pkg %02u die %02u, ret = %d.\n",
++					"Failed to exit uncore for pkg %u die %u, ret = %d.\n",
+ 					pkg, die, ret);
+ 		}
+ 	}
 -- 
 2.45.1.windows.1
 
