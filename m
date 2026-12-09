@@ -2,89 +2,88 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4E90606A325
-	for <dpdk-dev@archiver.kernel.org>; Wed,  9 Dec 2026 21:33:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AA05606A31A
+	for <dpdk-dev@archiver.kernel.org>; Wed,  9 Dec 2026 21:34:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=YsdgCj9T
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=VvDR0K3+
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id F2AA3402DF;
-	Wed,  9 Dec 2026 22:33:30 +0100 (CET)
-Received: from mail-pl1-f228.google.com (mail-pl1-f228.google.com
- [209.85.214.228])
- by mails.dpdk.org (Postfix) with ESMTPS id 225944028E
- for <dev@dpdk.org>; Wed,  9 Dec 2026 22:33:29 +0100 (CET)
-Received: by mail-pl1-f228.google.com with SMTP id
- d9443c01a7336-2f041f88577so9571275ad.1
- for <dev@dpdk.org>; Wed, 09 Dec 2026 13:33:29 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 16888402DF;
+	Wed,  9 Dec 2026 22:34:28 +0100 (CET)
+Received: from mail-yx1-f99.google.com (mail-yx1-f99.google.com
+ [74.125.224.99])
+ by mails.dpdk.org (Postfix) with ESMTPS id 942D3402DF
+ for <dev@dpdk.org>; Wed,  9 Dec 2026 22:34:26 +0100 (CET)
+Received: by mail-yx1-f99.google.com with SMTP id
+ 956f58d0204a3-67c0bd676eeso1191145d50.3
+ for <dev@dpdk.org>; Wed, 09 Dec 2026 13:34:26 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796852007; x=1797456807;
+ d=1e100.net; s=20260707; t=1796852065; x=1797456865;
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
  :from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=dgkiOQtlhyJXMWcfO7FTmBAJVp+aqDK9lo0hNxXg9IA=;
- b=CylXN6fmbADUf+l70GzwRfGuqkv6KoxEjHeAyGOAkPCoZPIBxvBjljI1+YjgMCjIg9
- Joy59HUhK6P8symdX8Nj9XSdo/5PwXYNnZ9D/PfnzJNYml/Kuy2UFYj4es3m7jpgiIaT
- 1vFH289UPeDI74PfRebBBX/YuSI/jNQn7qE1JbNlzSr0ChEUqcS4Yq8OsuX4v9n6IuXY
- 3EJY/bpLcqSvbdqWFh1VSutxryGBaNLnsh9MlCB4/p8STLJZ6ThtYxcmi8DkI1OmoBUo
- XUGaB8NDBbSweL/pPdNf5mTduhJaHt4r2IInUnC+8DWi6LOZvS5OeGt4yrGFH6jdGFRH
- kxwQ==
-X-Gm-Message-State: AB4q+uEmJfXijRs3hOkqWNaE11iUgSqTwl9YMToKE0wTHYC1dFq04hZe
- bjYpkag8bd34sAMkDO3yBmRhxChK7lz5RPHkcpmC+f7/dMChRDPsPefNgV1NKncmDitlZrdMaue
- Hu/MZ2YCaKnWTiYpaRRWzRwL9J4tOlNWi4F2ldYDVfUTd261P4RK70HQ4HUPpjKzjRqxZFEcUe8
- JwK2Mt/xo5VoMpQJ7QxXJ87nwWstw2sC6lEnHSrTpRAsTFkZLIhcyyBP6AW+fCgB0SVkuVKeUbY
- ysS6Q==
-X-Gm-Gg: AZFdTZdeTYzkARiNfEMRDvba5oaP7W9t5NivoSkfo0axgjwBHCYKyVRG81cqI9foZ3F
- 7mgfWVZljHI4MmhxqGLi93dkeMGl4oWC5C6LhvR3VVYa/G2FrqBFIvWpz/8Jcq4TjXe8HJ86KEn
- NgGCqoQY7yDckn91Eid9Gyz+gHsXDHt+aTMJZz0ux1XosJolACID4iYKEEZvy9oPzkeGqcLiRrp
- E/g9p2TwzW7hx1YoCrAkSFaymdnhoh5apcbo/CuCnVrTixpmWn6Xow6GKzPcY2u/sDzzHly13b+
- zzQxYDOjkVnJuvhz+9P2VuN0QcG5+ZMHYX3dYHFlrW11PngbSmRR2qz0zkEvwph2vAeW7w2bgF+
- GzA/CG54+Qwuf3Np5V1gaYrI/NB1CCXkWMyZyPrVGww0eKMDRZ8+NFluiZ1k31uNe/CpM0LYP6S
- F7eqm0HreTqBAoPoDGRYj/0KBZNnpaEfPFFtCkllZtlBTd6Q==
-X-Received: by 2002:a17:90b:270e:b0:3b0:aaa3:ce8c with SMTP id
- 98e67ed59e1d1-3b86f2f2377mr4165534a91.14.1796852007120; 
- Wed, 09 Dec 2026 13:33:27 -0800 (PST)
+ bh=gGgpPXi7pY91ODoC/3srqPNWywAl1oCinmYl9M329uY=;
+ b=tAV2Br/JwFjNoxhIUAb7NAjx88MLox31KHqjAUVmXnXXsi3gLtbBTHge68POt0W9ra
+ JW2T3j6EkPW5nKDhxIy8H4m9pEO/L0BNbUBxtirZtJZogNwU7i/ZCc4xAgaU7sBKkjsF
+ busKrCEBOW2IQ/Df/4EJA15uA8Wqm5Y3ZZ7jKO/lXFR8XeAujyiQB32HoxxnGL4XkDck
+ mjYVBN6qN6EIFbB2WqeWRoL3eFzD2lS9jqjuEjTtN8pMKDm1rVjEZ9wUiEswEk0dVPdK
+ J7O+6jXqj1siEonsoq3ZorvzhukyBQzeyRwM4KcqOFJwkUqx6u1LTN2ba/ilCmGiej4m
+ iq6g==
+X-Gm-Message-State: APuU4Z8ZcvxobtPSg77edUB5LeJJbveViM9CPKrw7PUm1ibrk5a0o7XA
+ W+IMeFTRqvWBVGE44eMYqWdkPijXPnJxLrPLBJeAfHA0vmshYEJSfIanjAGpNbW74RvDIyo2RQR
+ XPy1ZDa4Ru+k6dHmw+Ui/eUQF4MILTZIszqqD/J9sAKcq0SaarDjaEO+5ATzrH9g/eCMK1ICCfy
+ +aCf11xujuffrKheLXOATaZGtwsIVL6Pz20q50nWfYXLaycioBBUHhaa9xtGbHyfES8eo9IIKFp
+ Yblqw==
+X-Gm-Gg: AZFdTZeTD3HH/+qi/a309xQWrJ2V31+nupJxrHTYJsZxewkLVhR84IlaIUAog8BSMdH
+ oHGNvwaZRawWa0RA+cqqqJMrMxIorD8D1RxLRVfzkp7UWr2w8Td5wbIXQ8E0krVr2yiuH+4AFbq
+ 22NsCDz9Z3lKRGDC6rl26hrtcDoAs7ls0tnTNy+XkydvygJYECG79TO/TIBKnElVQLSYT/c3+Dq
+ UmZL03ybv1gMMgiUe1YZnZytCzy7N2Jp+wwYaD85Mmlal792nuriDZwZVoEmDuU5yVN26B6yYW2
+ GYv7mPx+YL02hCH9YhNSlOJw9UqORMr6DrJo2l/82wsr/GC/CQbGJMrDHsTZ0SoNW/ek43Fmp7G
+ N7F2vtF2KILGiVHLW5fo/okWcV/H976W3Nm5aS0eD5WiIZiHR8yhKSYbk7F+HPWVuXwY=
+X-Received: by 2002:a05:690e:1488:b0:67d:e75f:123e with SMTP id
+ 956f58d0204a3-6802db2be03mr2261784d50.62.1796852065136; 
+ Wed, 09 Dec 2026 13:34:25 -0800 (PST)
 Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com
- (address-144-49-247-125.dlp.protect.broadcom.com. [144.49.247.125])
- by smtp-relay.gmail.com with ESMTPS id
- 98e67ed59e1d1-3b89f745461sm85107a91.1.2026.12.09.13.33.26
+ ([144.49.247.127]) by smtp-relay.gmail.com with ESMTPS id
+ 956f58d0204a3-6802caef827sm78719d50.23.2026.12.09.13.34.24
  for <dev@dpdk.org>
  (version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
- Wed, 09 Dec 2026 13:33:27 -0800 (PST)
+ Wed, 09 Dec 2026 13:34:25 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-ej1-f72.google.com with SMTP id
- a640c23a62f3a-c50c9af44d6so27340666b.1
- for <dev@dpdk.org>; Wed, 09 Dec 2026 13:33:25 -0800 (PST)
+Received: by mail-ej1-f70.google.com with SMTP id
+ a640c23a62f3a-c5572868505so136972066b.1
+ for <dev@dpdk.org>; Wed, 09 Dec 2026 13:34:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=broadcom.com; s=google; t=1796852005; x=1797456805; darn=dpdk.org;
+ d=broadcom.com; s=google; t=1796852063; x=1797456863; darn=dpdk.org;
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=dgkiOQtlhyJXMWcfO7FTmBAJVp+aqDK9lo0hNxXg9IA=;
- b=YsdgCj9T7IybQt4StA6kmjJXUygJNFFfxKllLEZwJxMkfsonduUFK2XKjl6QU0KMLM
- Z9BnbzFoE/7sY+Bdm/YcuXCbi6MMato7Vg27aHsCx8e+7qIYpqy4YWeJkMaEpnSdJ45J
- Wibpy8gTaAL6DDeCByVNBYKjD6a1bZEuMQfz0=
-X-Received: by 2002:a17:907:7295:b0:c48:a838:c17e with SMTP id
- a640c23a62f3a-c55ac760232mr43435066b.14.1796852004762; 
- Wed, 09 Dec 2026 13:33:24 -0800 (PST)
-X-Received: by 2002:a17:907:7295:b0:c48:a838:c17e with SMTP id
- a640c23a62f3a-c55ac760232mr43433766b.14.1796852004137; Wed, 09 Dec 2026
- 13:33:24 -0800 (PST)
+ :content-type; bh=gGgpPXi7pY91ODoC/3srqPNWywAl1oCinmYl9M329uY=;
+ b=VvDR0K3+PHvM9P+MgqPBb1HIZ2oCKjgOuuFFo910HlpX3VwmsqtvAMtmzpAOjLZmWE
+ BkUMO67szmf6W9KUrIlpB00MMAddpguHAGM8OpE4QFEUWs5d4cbrkZI72Fs8pHc6lJjd
+ YtSNi/OrcO9gprN52tVEwWlhK2mmrPo9gSSTU=
+X-Received: by 2002:a17:906:4fc7:b0:c51:f967:649c with SMTP id
+ a640c23a62f3a-c559644baddmr317367566b.8.1796852062860; 
+ Wed, 09 Dec 2026 13:34:22 -0800 (PST)
+X-Received: by 2002:a17:906:4fc7:b0:c51:f967:649c with SMTP id
+ a640c23a62f3a-c559644baddmr317366666b.8.1796852062488; Wed, 09 Dec 2026
+ 13:34:22 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 References: <20261028141750.310963-1-stephen@networkplumber.org>
  <20261208230338.1352062-1-stephen@networkplumber.org>
- <20261208230338.1352062-52-stephen@networkplumber.org>
-In-Reply-To: <20261208230338.1352062-52-stephen@networkplumber.org>
+ <20261208230338.1352062-3-stephen@networkplumber.org>
+In-Reply-To: <20261208230338.1352062-3-stephen@networkplumber.org>
 From: Kishore Padmanabha <kishore.padmanabha@broadcom.com>
-Date: Wed, 9 Dec 2026 16:33:06 -0500
-X-Gm-Features: Aa3M54oCYYMM-obq_Adg9vh90oQaGonW3XGI-gMFz0xb6EvtfxQuyfSoinZYdOM
-Message-ID: <CA+BST0n18-xsCKNku_K=ttk=TzBk+E2hoNbDm3nCASBXU7R8CQ@mail.gmail.com>
-Subject: Re: [PATCH v6 51/68] net/bnxt: use kvargs numeric helpers
+Date: Wed, 9 Dec 2026 16:34:06 -0500
+X-Gm-Features: Aa3M54r3cmCodbamhzp_gPuqsOspJfO0WKzOaRyx2HftsbSEw3v1yJgMpFiR2zg
+Message-ID: <CA+BST0=8Cd7S8XER2s11+jG6isWYBsjDrS=2zN86ci70HQr-Qg@mail.gmail.com>
+Subject: Re: [PATCH v6 02/68] net/bnxt: propagate devargs parsing errors
 To: Stephen Hemminger <stephen@networkplumber.org>
-Cc: dev@dpdk.org, Ajit Khaparde <ajit.khaparde@broadcom.com>
+Cc: dev@dpdk.org, stable@dpdk.org, Ajit Khaparde <ajit.khaparde@broadcom.com>, 
+ Lance Richardson <lance.richardson@broadcom.com>
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 Content-Type: multipart/signed; protocol="application/pkcs7-signature";
- micalg=sha-256; boundary="0000000000007a5a3106623a3525"
+ micalg=sha-256; boundary="000000000000ef522c06623a38c8"
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -101,441 +100,169 @@ X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---0000000000007a5a3106623a3525
-Content-Type: multipart/alternative; boundary="0000000000006bcbc906623a35be"
+--000000000000ef522c06623a38c8
+Content-Type: multipart/alternative; boundary="000000000000e6314606623a38c7"
 
---0000000000006bcbc906623a35be
+--000000000000e6314606623a38c7
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 8, 2026 at 6:05=E2=80=AFPM Stephen Hemminger <stephen@networkpl=
+On Tue, Dec 8, 2026 at 6:03=E2=80=AFPM Stephen Hemminger <stephen@networkpl=
 umber.org>
 wrote:
 
-> All fourteen handlers repeat the same open coded conversion, testing
-> errno for ERANGE without ever clearing it first. A stale ERANGE left by
-> earlier code therefore rejects a valid value, and the test only fires at
-> all when the result happens to be ULONG_MAX.
+> bnxt_parse_dev_args() placed the "err" label immediately after the last
+> "goto err", in the middle of the fall-through path, so the jump skipped
+> nothing. The seven handlers that follow it ran even when an earlier
+> argument had already failed to parse, and their return values were
+> discarded, so a bad value in any of them was ignored entirely.
 >
-> The per-argument range checks are left as they are, since they carry the
-> documented limits for each devarg.
+> Move the label to just before the kvargs list is freed and check every
+> handler, so that parsing stops at the first bad argument.
+>
+> Fixes: 29ce7059e8e7 ("net/bnxt: check kvargs parsing")
+> Cc: stable@dpdk.org
 >
 > Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 >
 Acked-by: Kishore Padmanabha <kishore.padmanabha@broadcom.com>
 
 > ---
->  drivers/net/bnxt/bnxt_ethdev.c | 106 ++++++++++-----------------------
->  1 file changed, 32 insertions(+), 74 deletions(-)
+>  drivers/net/bnxt/bnxt_ethdev.c | 47 ++++++++++++++++++++++------------
+>  1 file changed, 30 insertions(+), 17 deletions(-)
 >
 > diff --git a/drivers/net/bnxt/bnxt_ethdev.c
 > b/drivers/net/bnxt/bnxt_ethdev.c
-> index fc417cda07..696a5a9ab8 100644
+> index 4ecd2effdf..fc417cda07 100644
 > --- a/drivers/net/bnxt/bnxt_ethdev.c
 > +++ b/drivers/net/bnxt/bnxt_ethdev.c
-> @@ -5850,8 +5850,7 @@ bnxt_parse_devarg_flow_xstat(__rte_unused const cha=
-r
-> *key,
->                              const char *value, void *opaque_arg)
->  {
->         struct bnxt *bp =3D opaque_arg;
-> -       unsigned long flow_xstat;
-> -       char *end =3D NULL;
-> +       uint64_t flow_xstat;
+> @@ -6379,65 +6379,78 @@ bnxt_parse_dev_args(struct bnxt *bp, struct
+> rte_devargs *devargs)
+>         if (ret)
+>                 goto err;
 >
->         if (!value || !opaque_arg) {
->                 PMD_DRV_LOG_LINE(ERR,
-> @@ -5859,9 +5858,7 @@ bnxt_parse_devarg_flow_xstat(__rte_unused const cha=
-r
-> *key,
->                 return -EINVAL;
->         }
+> -err:
+>         /*
+>          * Handler for "mpc" devarg.
+>          * Invoked as for ex: "-a 000:00:0d.0,mpc=3D1"
+>          */
+> -       rte_kvargs_process(kvlist, BNXT_DEVARG_MPC,
+> -                          bnxt_parse_devarg_mpc, bp);
+> +       ret =3D rte_kvargs_process(kvlist, BNXT_DEVARG_MPC,
+> +                                bnxt_parse_devarg_mpc, bp);
+> +       if (ret)
+> +               goto err;
 >
-> -       flow_xstat =3D strtoul(value, &end, 10);
-> -       if (end =3D=3D NULL || *end !=3D '\0' ||
-> -           (flow_xstat =3D=3D ULONG_MAX && errno =3D=3D ERANGE)) {
-> +       if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &flow_xstat) < 0) {
->                 PMD_DRV_LOG_LINE(ERR,
->                             "Invalid parameter passed to flow_xstat
-> devarg.");
->                 return -EINVAL;
-> @@ -5885,8 +5882,7 @@ bnxt_parse_devarg_max_num_kflows(__rte_unused const
-> char *key,
->                                         const char *value, void
-> *opaque_arg)
->  {
->         struct bnxt *bp =3D opaque_arg;
-> -       unsigned long max_num_kflows;
-> -       char *end =3D NULL;
-> +       uint64_t max_num_kflows;
+>         /*
+>          * Handler for "app-id" devarg.
+>          * Invoked as for ex: "-a 000:00:0d.0,app-id=3D1"
+>          */
+> -       rte_kvargs_process(kvlist, BNXT_DEVARG_APP_ID,
+> -                          bnxt_parse_devarg_app_id, bp);
+> +       ret =3D rte_kvargs_process(kvlist, BNXT_DEVARG_APP_ID,
+> +                                bnxt_parse_devarg_app_id, bp);
+> +       if (ret)
+> +               goto err;
 >
->         if (!value || !opaque_arg) {
->                 PMD_DRV_LOG_LINE(ERR,
-> @@ -5894,9 +5890,7 @@ bnxt_parse_devarg_max_num_kflows(__rte_unused const
-> char *key,
->                 return -EINVAL;
->         }
+>         /*
+>          * Handler for "ieee-1588" devarg.
+>          * Invoked as for ex: "-a 000:00:0d.0,ieee-1588=3D1"
+>          */
+> -       rte_kvargs_process(kvlist, BNXT_DEVARG_IEEE_1588,
+> -                          bnxt_parse_devarg_ieee_1588, bp);
+> +       ret =3D rte_kvargs_process(kvlist, BNXT_DEVARG_IEEE_1588,
+> +                                bnxt_parse_devarg_ieee_1588, bp);
+> +       if (ret)
+> +               goto err;
 >
-> -       max_num_kflows =3D strtoul(value, &end, 10);
-> -       if (end =3D=3D NULL || *end !=3D '\0' ||
-> -               (max_num_kflows =3D=3D ULONG_MAX && errno =3D=3D ERANGE))=
- {
-> +       if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &max_num_kflows) < 0=
-)
-> {
->                 PMD_DRV_LOG_LINE(ERR,
->                         "Invalid parameter passed to max_num_kflows
-> devarg.");
->                 return -EINVAL;
-> @@ -5910,8 +5904,8 @@ bnxt_parse_devarg_max_num_kflows(__rte_unused const
-> char *key,
+>         /*
+>          * Handler for "cqe-mode" devarg.
+>          * Invoked as for ex: "-a 000:00:0d.0,cqe-mode=3D1"
+>          */
+> -       rte_kvargs_process(kvlist, BNXT_DEVARG_CQE_MODE,
+> -                          bnxt_parse_devarg_cqe_mode, bp);
+> +       ret =3D rte_kvargs_process(kvlist, BNXT_DEVARG_CQE_MODE,
+> +                                bnxt_parse_devarg_cqe_mode, bp);
+> +       if (ret)
+> +               goto err;
 >
->         bp->max_num_kflows =3D max_num_kflows;
->         if (bp->max_num_kflows)
-> -               PMD_DRV_LOG_LINE(INFO, "max_num_kflows set as %ldK.",
-> -                               max_num_kflows);
-> +               PMD_DRV_LOG_LINE(INFO, "max_num_kflows set as %uK.",
-> +                               (unsigned int)max_num_kflows);
+>         /*
+>          * Handler for "representor" devarg.
+>          * Invoked as for ex: "-a 000:00:0d.0,representor=3D1"
+>          */
+> -       rte_kvargs_process(kvlist, BNXT_DEVARG_REPRESENTOR,
+> -                          bnxt_parse_devarg_representor_mode, bp);
+> +       ret =3D rte_kvargs_process(kvlist, BNXT_DEVARG_REPRESENTOR,
+> +                                bnxt_parse_devarg_representor_mode, bp);
+> +       if (ret)
+> +               goto err;
 >
->         return 0;
+>         /*
+>          * Handler for "scalar-mode" devarg.
+>          * Invoked as for ex: "-a 000:00:0d.0,scalar-mode=3D1"
+>          */
+> -       rte_kvargs_process(kvlist, BNXT_DEVARG_SCALAR_MODE,
+> -                          bnxt_parse_devarg_scalar_mode, bp);
+> +       ret =3D rte_kvargs_process(kvlist, BNXT_DEVARG_SCALAR_MODE,
+> +                                bnxt_parse_devarg_scalar_mode, bp);
+> +       if (ret)
+> +               goto err;
+>
+>         /*
+>          * Handler for "app-instance-id" devarg.
+>          * Invoked as for ex: "-a 000:00:0d.0,app-instance-id=3D1"
+>          * This argument is required for enabling truflow hot upgrade
+> feature.
+>          */
+> -       rte_kvargs_process(kvlist, BNXT_DEVARD_APP_INST_ID,
+> -                          bnxt_parse_devarg_app_instance_id, bp);
+> +       ret =3D rte_kvargs_process(kvlist, BNXT_DEVARD_APP_INST_ID,
+> +                                bnxt_parse_devarg_app_instance_id, bp);
+> +       if (ret)
+> +               goto err;
+>
+>         /*
+>          * Handler for "func-error-support" devarg.
+>          * Invoked as for ex: "-a 0000:00:0d.0,func-error-support=3D1"
+>          * Opt-in only; default is off.
+>          */
+> -       rte_kvargs_process(kvlist, BNXT_DEVARG_FUNC_ERROR_SUPPORT,
+> +       ret =3D rte_kvargs_process(kvlist, BNXT_DEVARG_FUNC_ERROR_SUPPORT=
+,
+>                            bnxt_parse_devarg_func_error_support, bp);
+> -
+> +err:
+>         rte_kvargs_free(kvlist);
+>         return ret;
 >  }
-> @@ -5921,8 +5915,7 @@ bnxt_parse_devarg_cqe_mode(__rte_unused const char
-> *key,
->                            const char *value, void *opaque_arg)
->  {
->         struct bnxt *bp =3D opaque_arg;
-> -       unsigned long cqe_mode;
-> -       char *end =3D NULL;
-> +       uint64_t cqe_mode;
->
->         if (!value || !opaque_arg) {
->                 PMD_DRV_LOG_LINE(ERR,
-> @@ -5931,9 +5924,7 @@ bnxt_parse_devarg_cqe_mode(__rte_unused const char
-> *key,
->                 return -EINVAL;
->         }
->
-> -       cqe_mode =3D strtoul(value, &end, 10);
-> -       if (end =3D=3D NULL || *end !=3D '\0' ||
-> -           (cqe_mode =3D=3D ULONG_MAX && errno =3D=3D ERANGE)) {
-> +       if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &cqe_mode) < 0) {
->                 PMD_DRV_LOG_LINE(ERR,
->                             "Invalid parameter passed to cqe-mode "
->                             "devargs.");
-> @@ -5958,8 +5949,7 @@ bnxt_parse_devarg_app_instance_id(__rte_unused cons=
-t
-> char *key,
->                                   const char *value, void *opaque_arg)
->  {
->         struct bnxt *bp =3D opaque_arg;
-> -       unsigned long app_instance_id;
-> -       char *end =3D NULL;
-> +       uint64_t app_instance_id;
->
->         if (!opaque_arg) {
->                 PMD_DRV_LOG_LINE(ERR,
-> @@ -5967,9 +5957,7 @@ bnxt_parse_devarg_app_instance_id(__rte_unused cons=
-t
-> char *key,
->                 return -EINVAL;
->         }
->
-> -       app_instance_id =3D strtoul(value, &end, 10);
-> -       if (end =3D=3D NULL || *end !=3D '\0' ||
-> -           (app_instance_id =3D=3D ULONG_MAX && errno =3D=3D ERANGE)) {
-> +       if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &app_instance_id) <
-> 0) {
->                 PMD_DRV_LOG_LINE(ERR,
->                                  "Invalid parameter passed to instance
-> devargs");
->                 return -EINVAL;
-> @@ -5992,8 +5980,7 @@ bnxt_parse_devarg_app_id(__rte_unused const char
-> *key,
->                                  const char *value, void *opaque_arg)
->  {
->         struct bnxt *bp =3D opaque_arg;
-> -       unsigned long app_id;
-> -       char *end =3D NULL;
-> +       uint64_t app_id;
->
->         if (!value || !opaque_arg) {
->                 PMD_DRV_LOG_LINE(ERR,
-> @@ -6002,9 +5989,7 @@ bnxt_parse_devarg_app_id(__rte_unused const char
-> *key,
->                 return -EINVAL;
->         }
->
-> -       app_id =3D strtoul(value, &end, 10);
-> -       if (end =3D=3D NULL || *end !=3D '\0' ||
-> -           (app_id =3D=3D ULONG_MAX && errno =3D=3D ERANGE)) {
-> +       if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &app_id) < 0) {
->                 PMD_DRV_LOG_LINE(ERR,
->                             "Invalid parameter passed to app_id "
->                             "devargs.");
-> @@ -6028,8 +6013,7 @@ bnxt_parse_devarg_ieee_1588(__rte_unused const char
-> *key,
->                             const char *value, void *opaque_arg)
->  {
->         struct bnxt *bp =3D opaque_arg;
-> -       unsigned long ieee_1588;
-> -       char *end =3D NULL;
-> +       uint64_t ieee_1588;
->
->         if (!value || !opaque_arg) {
->                 PMD_DRV_LOG_LINE(ERR,
-> @@ -6038,9 +6022,7 @@ bnxt_parse_devarg_ieee_1588(__rte_unused const char
-> *key,
->                 return -EINVAL;
->         }
->
-> -       ieee_1588 =3D strtoul(value, &end, 10);
-> -       if (end =3D=3D NULL || *end !=3D '\0' ||
-> -           (ieee_1588 =3D=3D ULONG_MAX && errno =3D=3D ERANGE)) {
-> +       if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &ieee_1588) < 0) {
->                 PMD_DRV_LOG_LINE(ERR,
->                             "Invalid parameter passed to ieee_1588 "
->                             "devargs.");
-> @@ -6072,8 +6054,7 @@ bnxt_parse_devarg_rep_is_pf(__rte_unused const char
-> *key,
->                             const char *value, void *opaque_arg)
->  {
->         struct bnxt_representor *vfr_bp =3D opaque_arg;
-> -       unsigned long rep_is_pf;
-> -       char *end =3D NULL;
-> +       uint64_t rep_is_pf;
->
->         if (!value || !opaque_arg) {
->                 PMD_DRV_LOG_LINE(ERR,
-> @@ -6081,9 +6062,7 @@ bnxt_parse_devarg_rep_is_pf(__rte_unused const char
-> *key,
->                 return -EINVAL;
->         }
->
-> -       rep_is_pf =3D strtoul(value, &end, 10);
-> -       if (end =3D=3D NULL || *end !=3D '\0' ||
-> -           (rep_is_pf =3D=3D ULONG_MAX && errno =3D=3D ERANGE)) {
-> +       if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &rep_is_pf) < 0) {
->                 PMD_DRV_LOG_LINE(ERR,
->                             "Invalid parameter passed to rep_is_pf
-> devargs.");
->                 return -EINVAL;
-> @@ -6109,8 +6088,7 @@ bnxt_parse_devarg_rep_based_pf(__rte_unused const
-> char *key,
->                                const char *value, void *opaque_arg)
->  {
->         struct bnxt_representor *vfr_bp =3D opaque_arg;
-> -       unsigned long rep_based_pf;
-> -       char *end =3D NULL;
-> +       uint64_t rep_based_pf;
->
->         if (!value || !opaque_arg) {
->                 PMD_DRV_LOG_LINE(ERR,
-> @@ -6119,9 +6097,7 @@ bnxt_parse_devarg_rep_based_pf(__rte_unused const
-> char *key,
->                 return -EINVAL;
->         }
->
-> -       rep_based_pf =3D strtoul(value, &end, 10);
-> -       if (end =3D=3D NULL || *end !=3D '\0' ||
-> -           (rep_based_pf =3D=3D ULONG_MAX && errno =3D=3D ERANGE)) {
-> +       if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &rep_based_pf) < 0) =
-{
->                 PMD_DRV_LOG_LINE(ERR,
->                             "Invalid parameter passed to rep_based_pf "
->                             "devargs.");
-> @@ -6147,8 +6123,7 @@ bnxt_parse_devarg_rep_q_r2f(__rte_unused const char
-> *key,
->                             const char *value, void *opaque_arg)
->  {
->         struct bnxt_representor *vfr_bp =3D opaque_arg;
-> -       unsigned long rep_q_r2f;
-> -       char *end =3D NULL;
-> +       uint64_t rep_q_r2f;
->
->         if (!value || !opaque_arg) {
->                 PMD_DRV_LOG_LINE(ERR,
-> @@ -6157,9 +6132,7 @@ bnxt_parse_devarg_rep_q_r2f(__rte_unused const char
-> *key,
->                 return -EINVAL;
->         }
->
-> -       rep_q_r2f =3D strtoul(value, &end, 10);
-> -       if (end =3D=3D NULL || *end !=3D '\0' ||
-> -           (rep_q_r2f =3D=3D ULONG_MAX && errno =3D=3D ERANGE)) {
-> +       if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &rep_q_r2f) < 0) {
->                 PMD_DRV_LOG_LINE(ERR,
->                             "Invalid parameter passed to rep_q_r2f "
->                             "devargs.");
-> @@ -6184,8 +6157,7 @@ bnxt_parse_devarg_rep_q_f2r(__rte_unused const char
-> *key,
->                             const char *value, void *opaque_arg)
->  {
->         struct bnxt_representor *vfr_bp =3D opaque_arg;
-> -       unsigned long rep_q_f2r;
-> -       char *end =3D NULL;
-> +       uint64_t rep_q_f2r;
->
->         if (!value || !opaque_arg) {
->                 PMD_DRV_LOG_LINE(ERR,
-> @@ -6194,9 +6166,7 @@ bnxt_parse_devarg_rep_q_f2r(__rte_unused const char
-> *key,
->                 return -EINVAL;
->         }
->
-> -       rep_q_f2r =3D strtoul(value, &end, 10);
-> -       if (end =3D=3D NULL || *end !=3D '\0' ||
-> -           (rep_q_f2r =3D=3D ULONG_MAX && errno =3D=3D ERANGE)) {
-> +       if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &rep_q_f2r) < 0) {
->                 PMD_DRV_LOG_LINE(ERR,
->                             "Invalid parameter passed to rep_q_f2r "
->                             "devargs.");
-> @@ -6221,8 +6191,7 @@ bnxt_parse_devarg_rep_fc_r2f(__rte_unused const cha=
-r
-> *key,
->                              const char *value, void *opaque_arg)
->  {
->         struct bnxt_representor *vfr_bp =3D opaque_arg;
-> -       unsigned long rep_fc_r2f;
-> -       char *end =3D NULL;
-> +       uint64_t rep_fc_r2f;
->
->         if (!value || !opaque_arg) {
->                 PMD_DRV_LOG_LINE(ERR,
-> @@ -6231,9 +6200,7 @@ bnxt_parse_devarg_rep_fc_r2f(__rte_unused const cha=
-r
-> *key,
->                 return -EINVAL;
->         }
->
-> -       rep_fc_r2f =3D strtoul(value, &end, 10);
-> -       if (end =3D=3D NULL || *end !=3D '\0' ||
-> -           (rep_fc_r2f =3D=3D ULONG_MAX && errno =3D=3D ERANGE)) {
-> +       if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &rep_fc_r2f) < 0) {
->                 PMD_DRV_LOG_LINE(ERR,
->                             "Invalid parameter passed to rep_fc_r2f "
->                             "devargs.");
-> @@ -6248,7 +6215,7 @@ bnxt_parse_devarg_rep_fc_r2f(__rte_unused const cha=
-r
-> *key,
->
->         vfr_bp->flags |=3D BNXT_REP_FC_R2F_VALID;
->         vfr_bp->rep_fc_r2f =3D rep_fc_r2f;
-> -       PMD_DRV_LOG_LINE(INFO, "rep-fc-r2f =3D %lu", rep_fc_r2f);
-> +       PMD_DRV_LOG_LINE(INFO, "rep-fc-r2f =3D %u", (unsigned
-> int)rep_fc_r2f);
->
->         return 0;
->  }
-> @@ -6258,8 +6225,7 @@ bnxt_parse_devarg_rep_fc_f2r(__rte_unused const cha=
-r
-> *key,
->                              const char *value, void *opaque_arg)
->  {
->         struct bnxt_representor *vfr_bp =3D opaque_arg;
-> -       unsigned long rep_fc_f2r;
-> -       char *end =3D NULL;
-> +       uint64_t rep_fc_f2r;
->
->         if (!value || !opaque_arg) {
->                 PMD_DRV_LOG_LINE(ERR,
-> @@ -6268,9 +6234,7 @@ bnxt_parse_devarg_rep_fc_f2r(__rte_unused const cha=
-r
-> *key,
->                 return -EINVAL;
->         }
->
-> -       rep_fc_f2r =3D strtoul(value, &end, 10);
-> -       if (end =3D=3D NULL || *end !=3D '\0' ||
-> -           (rep_fc_f2r =3D=3D ULONG_MAX && errno =3D=3D ERANGE)) {
-> +       if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &rep_fc_f2r) < 0) {
->                 PMD_DRV_LOG_LINE(ERR,
->                             "Invalid parameter passed to rep_fc_f2r "
->                             "devargs.");
-> @@ -6285,7 +6249,7 @@ bnxt_parse_devarg_rep_fc_f2r(__rte_unused const cha=
-r
-> *key,
->
->         vfr_bp->flags |=3D BNXT_REP_FC_F2R_VALID;
->         vfr_bp->rep_fc_f2r =3D rep_fc_f2r;
-> -       PMD_DRV_LOG_LINE(INFO, "rep-fc-f2r =3D %lu", rep_fc_f2r);
-> +       PMD_DRV_LOG_LINE(INFO, "rep-fc-f2r =3D %u", (unsigned
-> int)rep_fc_f2r);
->
->         return 0;
->  }
-> @@ -6295,8 +6259,7 @@ bnxt_parse_devarg_representor_mode(__rte_unused
-> const char *key,
->                                    const char *value, void *opaque_arg)
->  {
->         struct bnxt *bp =3D opaque_arg;
-> -       unsigned long rep;
-> -       char *end =3D NULL;
-> +       uint64_t rep;
->
->         if (!value || !opaque_arg) {
->                 PMD_DRV_LOG_LINE(ERR,
-> @@ -6304,9 +6267,7 @@ bnxt_parse_devarg_representor_mode(__rte_unused
-> const char *key,
->                 return -EINVAL;
->         }
->
-> -       rep =3D strtoul(value, &end, 10);
-> -       if (end =3D=3D NULL || *end !=3D '\0' ||
-> -           (rep =3D=3D ULONG_MAX && errno =3D=3D ERANGE)) {
-> +       if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &rep) < 0) {
->                 PMD_DRV_LOG_LINE(ERR,
->                                  "Invalid param passed to rep mode in
-> devargs");
->                 return -EINVAL;
-> @@ -6324,8 +6285,7 @@ bnxt_parse_devarg_scalar_mode(__rte_unused const
-> char *key,
->                               const char *value, void *opaque_arg)
->  {
->         struct bnxt *bp =3D opaque_arg;
-> -       unsigned long rep;
-> -       char *end =3D NULL;
-> +       uint64_t rep;
->
->         if (!value || !opaque_arg) {
->                 PMD_DRV_LOG_LINE(ERR,
-> @@ -6333,9 +6293,7 @@ bnxt_parse_devarg_scalar_mode(__rte_unused const
-> char *key,
->                 return -EINVAL;
->         }
->
-> -       rep =3D strtoul(value, &end, 10);
-> -       if (end =3D=3D NULL || *end !=3D '\0' ||
-> -           (rep =3D=3D ULONG_MAX && errno =3D=3D ERANGE)) {
-> +       if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &rep) < 0) {
->                 PMD_DRV_LOG_LINE(ERR,
->                                  "Invalid param passed to scalar mode in
-> devargs");
->                 return -EINVAL;
 > --
 > 2.53.0
 >
 >
 
---0000000000006bcbc906623a35be
+--000000000000e6314606623a38c7
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr"><div dir=3D"ltr"><br></div><div dir=3D"ltr"><div dir=3D"lt=
-r"><br></div><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail=
-_attr">On Tue, Dec 8, 2026 at 6:05=E2=80=AFPM Stephen Hemminger &lt;<a href=
-=3D"mailto:stephen@networkplumber.org" target=3D"_blank">stephen@networkplu=
-mber.org</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D=
-"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-le=
-ft:1ex">All fourteen handlers repeat the same open coded conversion, testin=
-g<br>
-errno for ERANGE without ever clearing it first. A stale ERANGE left by<br>
-earlier code therefore rejects a valid value, and the test only fires at<br=
->
-all when the result happens to be ULONG_MAX.<br>
+<div dir=3D"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail_quote g=
+mail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Tue, Dec 8, =
+2026 at 6:03=E2=80=AFPM Stephen Hemminger &lt;<a href=3D"mailto:stephen@net=
+workplumber.org">stephen@networkplumber.org</a>&gt; wrote:<br></div><blockq=
+uote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1p=
+x solid rgb(204,204,204);padding-left:1ex">bnxt_parse_dev_args() placed the=
+ &quot;err&quot; label immediately after the last<br>
+&quot;goto err&quot;, in the middle of the fall-through path, so the jump s=
+kipped<br>
+nothing. The seven handlers that follow it ran even when an earlier<br>
+argument had already failed to parse, and their return values were<br>
+discarded, so a bad value in any of them was ignored entirely.<br>
 <br>
-The per-argument range checks are left as they are, since they carry the<br=
->
-documented limits for each devarg.<br>
+Move the label to just before the kvargs list is freed and check every<br>
+handler, so that parsing stops at the first bad argument.<br>
+<br>
+Fixes: 29ce7059e8e7 (&quot;net/bnxt: check kvargs parsing&quot;)<br>
+Cc: <a href=3D"mailto:stable@dpdk.org" target=3D"_blank">stable@dpdk.org</a=
+><br>
 <br>
 Signed-off-by: Stephen Hemminger &lt;<a href=3D"mailto:stephen@networkplumb=
 er.org" target=3D"_blank">stephen@networkplumber.org</a>&gt;<br></blockquot=
@@ -546,525 +273,170 @@ admanabha@broadcom.com</a>&gt;</span>=C2=A0</div><blockquote class=3D"gmail=
 _quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204=
 ,204);padding-left:1ex">
 ---<br>
-=C2=A0drivers/net/bnxt/bnxt_ethdev.c | 106 ++++++++++----------------------=
+=C2=A0drivers/net/bnxt/bnxt_ethdev.c | 47 ++++++++++++++++++++++-----------=
 -<br>
-=C2=A01 file changed, 32 insertions(+), 74 deletions(-)<br>
+=C2=A01 file changed, 30 insertions(+), 17 deletions(-)<br>
 <br>
 diff --git a/drivers/net/bnxt/bnxt_ethdev.c b/drivers/net/bnxt/bnxt_ethdev.=
 c<br>
-index fc417cda07..696a5a9ab8 100644<br>
+index 4ecd2effdf..fc417cda07 100644<br>
 --- a/drivers/net/bnxt/bnxt_ethdev.c<br>
 +++ b/drivers/net/bnxt/bnxt_ethdev.c<br>
-@@ -5850,8 +5850,7 @@ bnxt_parse_devarg_flow_xstat(__rte_unused const char =
-*key,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0const char *value, void *opaque_arg)<br>
-=C2=A0{<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 struct bnxt *bp =3D opaque_arg;<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0unsigned long flow_xstat;<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0char *end =3D NULL;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0uint64_t flow_xstat;<br>
+@@ -6379,65 +6379,78 @@ bnxt_parse_dev_args(struct bnxt *bp, struct rte_dev=
+args *devargs)<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (ret)<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 goto err;<br>
 <br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (!value || !opaque_arg) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 PMD_DRV_LOG_LINE(ER=
-R,<br>
-@@ -5859,9 +5858,7 @@ bnxt_parse_devarg_flow_xstat(__rte_unused const char =
-*key,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return -EINVAL;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0flow_xstat =3D strtoul(value, &amp;end, 10);<br=
->
--=C2=A0 =C2=A0 =C2=A0 =C2=A0if (end =3D=3D NULL || *end !=3D &#39;\0&#39; |=
-|<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(flow_xstat =3D=3D ULONG_MAX &amp=
-;&amp; errno =3D=3D ERANGE)) {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &a=
-mp;flow_xstat) &lt; 0) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 PMD_DRV_LOG_LINE(ER=
-R,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 &quot;Invalid parameter passed to flow_xstat devar=
-g.&quot;);<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return -EINVAL;<br>
-@@ -5885,8 +5882,7 @@ bnxt_parse_devarg_max_num_kflows(__rte_unused const c=
-har *key,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 const ch=
-ar *value, void *opaque_arg)<br>
-=C2=A0{<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 struct bnxt *bp =3D opaque_arg;<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0unsigned long max_num_kflows;<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0char *end =3D NULL;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0uint64_t max_num_kflows;<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (!value || !opaque_arg) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 PMD_DRV_LOG_LINE(ER=
-R,<br>
-@@ -5894,9 +5890,7 @@ bnxt_parse_devarg_max_num_kflows(__rte_unused const c=
-har *key,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return -EINVAL;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0max_num_kflows =3D strtoul(value, &amp;end, 10)=
-;<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0if (end =3D=3D NULL || *end !=3D &#39;\0&#39; |=
-|<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(max_num_kflows =3D=
-=3D ULONG_MAX &amp;&amp; errno =3D=3D ERANGE)) {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &a=
-mp;max_num_kflows) &lt; 0) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 PMD_DRV_LOG_LINE(ER=
-R,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 &quot;Invalid parameter passed to max_num_kflows devarg.&quot;);=
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return -EINVAL;<br>
-@@ -5910,8 +5904,8 @@ bnxt_parse_devarg_max_num_kflows(__rte_unused const c=
-har *key,<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 bp-&gt;max_num_kflows =3D max_num_kflows;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (bp-&gt;max_num_kflows)<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0PMD_DRV_LOG_LINE(IN=
-FO, &quot;max_num_kflows set as %ldK.&quot;,<br>
+-err:<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 /*<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* Handler for &quot;mpc&quot; devarg.<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* Invoked as for ex: &quot;-a 000:00:0d.0=
+,mpc=3D1&quot;<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0*/<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0rte_kvargs_process(kvlist, BNXT_DEVARG_MPC,<br>
 -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0max_num_kflows);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0PMD_DRV_LOG_LINE(IN=
-FO, &quot;max_num_kflows set as %uK.&quot;,<br>
+=A0 =C2=A0 =C2=A0 bnxt_parse_devarg_mpc, bp);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0ret =3D rte_kvargs_process(kvlist, BNXT_DEVARG_=
+MPC,<br>
 +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(unsigned int)max_num_kflows);<br>
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 bnxt_parse_devarg_mpc, bp);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0if (ret)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0goto err;<br>
 <br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 return 0;<br>
-=C2=A0}<br>
-@@ -5921,8 +5915,7 @@ bnxt_parse_devarg_cqe_mode(__rte_unused const char *k=
-ey,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0const char *value, void *opaque_arg)<br>
-=C2=A0{<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 struct bnxt *bp =3D opaque_arg;<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0unsigned long cqe_mode;<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0char *end =3D NULL;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0uint64_t cqe_mode;<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (!value || !opaque_arg) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 PMD_DRV_LOG_LINE(ER=
-R,<br>
-@@ -5931,9 +5924,7 @@ bnxt_parse_devarg_cqe_mode(__rte_unused const char *k=
-ey,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return -EINVAL;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0cqe_mode =3D strtoul(value, &amp;end, 10);<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0if (end =3D=3D NULL || *end !=3D &#39;\0&#39; |=
-|<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(cqe_mode =3D=3D ULONG_MAX &amp;&=
-amp; errno =3D=3D ERANGE)) {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &a=
-mp;cqe_mode) &lt; 0) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 PMD_DRV_LOG_LINE(ER=
-R,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 &quot;Invalid parameter passed to cqe-mode &quot;<=
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 /*<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* Handler for &quot;app-id&quot; devarg.<=
 br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 &quot;devargs.&quot;);<br>
-@@ -5958,8 +5949,7 @@ bnxt_parse_devarg_app_instance_id(__rte_unused const =
-char *key,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 const char *value, void *opaq=
-ue_arg)<br>
-=C2=A0{<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 struct bnxt *bp =3D opaque_arg;<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0unsigned long app_instance_id;<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0char *end =3D NULL;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0uint64_t app_instance_id;<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* Invoked as for ex: &quot;-a 000:00:0d.0=
+,app-id=3D1&quot;<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0*/<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0rte_kvargs_process(kvlist, BNXT_DEVARG_APP_ID,<=
+br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 bnxt_parse_devarg_app_id, bp);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0ret =3D rte_kvargs_process(kvlist, BNXT_DEVARG_=
+APP_ID,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 bnxt_parse_devarg_app_id, bp);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0if (ret)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0goto err;<br>
 <br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (!opaque_arg) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 PMD_DRV_LOG_LINE(ER=
-R,<br>
-@@ -5967,9 +5957,7 @@ bnxt_parse_devarg_app_instance_id(__rte_unused const =
-char *key,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return -EINVAL;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 /*<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* Handler for &quot;ieee-1588&quot; devar=
+g.<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* Invoked as for ex: &quot;-a 000:00:0d.0=
+,ieee-1588=3D1&quot;<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0*/<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0rte_kvargs_process(kvlist, BNXT_DEVARG_IEEE_158=
+8,<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 bnxt_parse_devarg_ieee_1588, bp);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0ret =3D rte_kvargs_process(kvlist, BNXT_DEVARG_=
+IEEE_1588,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 bnxt_parse_devarg_ieee_1588, bp);<br=
+>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0if (ret)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0goto err;<br>
 <br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0app_instance_id =3D strtoul(value, &amp;end, 10=
-);<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0if (end =3D=3D NULL || *end !=3D &#39;\0&#39; |=
-|<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(app_instance_id =3D=3D ULONG_MAX=
- &amp;&amp; errno =3D=3D ERANGE)) {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &a=
-mp;app_instance_id) &lt; 0) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 PMD_DRV_LOG_LINE(ER=
-R,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&quot;Invalid parameter passed=
- to instance devargs&quot;);<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return -EINVAL;<br>
-@@ -5992,8 +5980,7 @@ bnxt_parse_devarg_app_id(__rte_unused const char *key=
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 /*<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* Handler for &quot;cqe-mode&quot; devarg=
+.<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* Invoked as for ex: &quot;-a 000:00:0d.0=
+,cqe-mode=3D1&quot;<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0*/<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0rte_kvargs_process(kvlist, BNXT_DEVARG_CQE_MODE=
 ,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0const char *value, void *opaqu=
-e_arg)<br>
-=C2=A0{<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 struct bnxt *bp =3D opaque_arg;<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0unsigned long app_id;<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0char *end =3D NULL;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0uint64_t app_id;<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 bnxt_parse_devarg_cqe_mode, bp);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0ret =3D rte_kvargs_process(kvlist, BNXT_DEVARG_=
+CQE_MODE,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 bnxt_parse_devarg_cqe_mode, bp);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0if (ret)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0goto err;<br>
 <br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (!value || !opaque_arg) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 PMD_DRV_LOG_LINE(ER=
-R,<br>
-@@ -6002,9 +5989,7 @@ bnxt_parse_devarg_app_id(__rte_unused const char *key=
-,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return -EINVAL;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 /*<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* Handler for &quot;representor&quot; dev=
+arg.<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* Invoked as for ex: &quot;-a 000:00:0d.0=
+,representor=3D1&quot;<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0*/<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0rte_kvargs_process(kvlist, BNXT_DEVARG_REPRESEN=
+TOR,<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 bnxt_parse_devarg_representor_mode, bp);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0ret =3D rte_kvargs_process(kvlist, BNXT_DEVARG_=
+REPRESENTOR,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 bnxt_parse_devarg_representor_mode, =
+bp);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0if (ret)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0goto err;<br>
 <br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0app_id =3D strtoul(value, &amp;end, 10);<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0if (end =3D=3D NULL || *end !=3D &#39;\0&#39; |=
-|<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(app_id =3D=3D ULONG_MAX &amp;&am=
-p; errno =3D=3D ERANGE)) {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &a=
-mp;app_id) &lt; 0) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 PMD_DRV_LOG_LINE(ER=
-R,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 &quot;Invalid parameter passed to app_id &quot;<br=
->
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 &quot;devargs.&quot;);<br>
-@@ -6028,8 +6013,7 @@ bnxt_parse_devarg_ieee_1588(__rte_unused const char *=
-key,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 const char *value, void *opaque_arg)<br>
-=C2=A0{<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 struct bnxt *bp =3D opaque_arg;<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0unsigned long ieee_1588;<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0char *end =3D NULL;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0uint64_t ieee_1588;<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (!value || !opaque_arg) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 PMD_DRV_LOG_LINE(ER=
-R,<br>
-@@ -6038,9 +6022,7 @@ bnxt_parse_devarg_ieee_1588(__rte_unused const char *=
-key,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return -EINVAL;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0ieee_1588 =3D strtoul(value, &amp;end, 10);<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0if (end =3D=3D NULL || *end !=3D &#39;\0&#39; |=
-|<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(ieee_1588 =3D=3D ULONG_MAX &amp;=
-&amp; errno =3D=3D ERANGE)) {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &a=
-mp;ieee_1588) &lt; 0) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 PMD_DRV_LOG_LINE(ER=
-R,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 &quot;Invalid parameter passed to ieee_1588 &quot;=
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 &quot;devargs.&quot;);<br>
-@@ -6072,8 +6054,7 @@ bnxt_parse_devarg_rep_is_pf(__rte_unused const char *=
-key,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 const char *value, void *opaque_arg)<br>
-=C2=A0{<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 struct bnxt_representor *vfr_bp =3D opaque_arg;=
-<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0unsigned long rep_is_pf;<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0char *end =3D NULL;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0uint64_t rep_is_pf;<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (!value || !opaque_arg) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 PMD_DRV_LOG_LINE(ER=
-R,<br>
-@@ -6081,9 +6062,7 @@ bnxt_parse_devarg_rep_is_pf(__rte_unused const char *=
-key,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return -EINVAL;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0rep_is_pf =3D strtoul(value, &amp;end, 10);<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0if (end =3D=3D NULL || *end !=3D &#39;\0&#39; |=
-|<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(rep_is_pf =3D=3D ULONG_MAX &amp;=
-&amp; errno =3D=3D ERANGE)) {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &a=
-mp;rep_is_pf) &lt; 0) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 PMD_DRV_LOG_LINE(ER=
-R,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 &quot;Invalid parameter passed to rep_is_pf devarg=
-s.&quot;);<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return -EINVAL;<br>
-@@ -6109,8 +6088,7 @@ bnxt_parse_devarg_rep_based_pf(__rte_unused const cha=
-r *key,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0const char *value, void *opaque_arg)<=
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 /*<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* Handler for &quot;scalar-mode&quot; dev=
+arg.<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* Invoked as for ex: &quot;-a 000:00:0d.0=
+,scalar-mode=3D1&quot;<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0*/<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0rte_kvargs_process(kvlist, BNXT_DEVARG_SCALAR_M=
+ODE,<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 bnxt_parse_devarg_scalar_mode, bp);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0ret =3D rte_kvargs_process(kvlist, BNXT_DEVARG_=
+SCALAR_MODE,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 bnxt_parse_devarg_scalar_mode, bp);<=
 br>
-=C2=A0{<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 struct bnxt_representor *vfr_bp =3D opaque_arg;=
++=C2=A0 =C2=A0 =C2=A0 =C2=A0if (ret)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0goto err;<br>
 <br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0unsigned long rep_based_pf;<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0char *end =3D NULL;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0uint64_t rep_based_pf;<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 /*<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* Handler for &quot;app-instance-id&quot;=
+ devarg.<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* Invoked as for ex: &quot;-a 000:00:0d.0=
+,app-instance-id=3D1&quot;<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* This argument is required for enabling =
+truflow hot upgrade feature.<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0*/<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0rte_kvargs_process(kvlist, BNXT_DEVARD_APP_INST=
+_ID,<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 bnxt_parse_devarg_app_instance_id, bp);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0ret =3D rte_kvargs_process(kvlist, BNXT_DEVARD_=
+APP_INST_ID,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 bnxt_parse_devarg_app_instance_id, b=
+p);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0if (ret)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0goto err;<br>
 <br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (!value || !opaque_arg) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 PMD_DRV_LOG_LINE(ER=
-R,<br>
-@@ -6119,9 +6097,7 @@ bnxt_parse_devarg_rep_based_pf(__rte_unused const cha=
-r *key,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return -EINVAL;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0rep_based_pf =3D strtoul(value, &amp;end, 10);<=
-br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0if (end =3D=3D NULL || *end !=3D &#39;\0&#39; |=
-|<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(rep_based_pf =3D=3D ULONG_MAX &a=
-mp;&amp; errno =3D=3D ERANGE)) {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &a=
-mp;rep_based_pf) &lt; 0) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 PMD_DRV_LOG_LINE(ER=
-R,<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 /*<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* Handler for &quot;func-error-support&qu=
+ot; devarg.<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* Invoked as for ex: &quot;-a 0000:00:0d.=
+0,func-error-support=3D1&quot;<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* Opt-in only; default is off.<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0*/<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0rte_kvargs_process(kvlist, BNXT_DEVARG_FUNC_ERR=
+OR_SUPPORT,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0ret =3D rte_kvargs_process(kvlist, BNXT_DEVARG_=
+FUNC_ERROR_SUPPORT,<br>
 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 &quot;Invalid parameter passed to rep_based_pf &qu=
-ot;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 &quot;devargs.&quot;);<br>
-@@ -6147,8 +6123,7 @@ bnxt_parse_devarg_rep_q_r2f(__rte_unused const char *=
-key,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 const char *value, void *opaque_arg)<br>
-=C2=A0{<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 struct bnxt_representor *vfr_bp =3D opaque_arg;=
-<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0unsigned long rep_q_r2f;<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0char *end =3D NULL;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0uint64_t rep_q_r2f;<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (!value || !opaque_arg) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 PMD_DRV_LOG_LINE(ER=
-R,<br>
-@@ -6157,9 +6132,7 @@ bnxt_parse_devarg_rep_q_r2f(__rte_unused const char *=
-key,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return -EINVAL;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0rep_q_r2f =3D strtoul(value, &amp;end, 10);<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0if (end =3D=3D NULL || *end !=3D &#39;\0&#39; |=
-|<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(rep_q_r2f =3D=3D ULONG_MAX &amp;=
-&amp; errno =3D=3D ERANGE)) {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &a=
-mp;rep_q_r2f) &lt; 0) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 PMD_DRV_LOG_LINE(ER=
-R,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 &quot;Invalid parameter passed to rep_q_r2f &quot;=
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 &quot;devargs.&quot;);<br>
-@@ -6184,8 +6157,7 @@ bnxt_parse_devarg_rep_q_f2r(__rte_unused const char *=
-key,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 const char *value, void *opaque_arg)<br>
-=C2=A0{<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 struct bnxt_representor *vfr_bp =3D opaque_arg;=
-<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0unsigned long rep_q_f2r;<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0char *end =3D NULL;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0uint64_t rep_q_f2r;<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (!value || !opaque_arg) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 PMD_DRV_LOG_LINE(ER=
-R,<br>
-@@ -6194,9 +6166,7 @@ bnxt_parse_devarg_rep_q_f2r(__rte_unused const char *=
-key,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return -EINVAL;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0rep_q_f2r =3D strtoul(value, &amp;end, 10);<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0if (end =3D=3D NULL || *end !=3D &#39;\0&#39; |=
-|<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(rep_q_f2r =3D=3D ULONG_MAX &amp;=
-&amp; errno =3D=3D ERANGE)) {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &a=
-mp;rep_q_f2r) &lt; 0) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 PMD_DRV_LOG_LINE(ER=
-R,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 &quot;Invalid parameter passed to rep_q_f2r &quot;=
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 &quot;devargs.&quot;);<br>
-@@ -6221,8 +6191,7 @@ bnxt_parse_devarg_rep_fc_r2f(__rte_unused const char =
-*key,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0const char *value, void *opaque_arg)<br>
-=C2=A0{<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 struct bnxt_representor *vfr_bp =3D opaque_arg;=
-<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0unsigned long rep_fc_r2f;<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0char *end =3D NULL;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0uint64_t rep_fc_r2f;<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (!value || !opaque_arg) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 PMD_DRV_LOG_LINE(ER=
-R,<br>
-@@ -6231,9 +6200,7 @@ bnxt_parse_devarg_rep_fc_r2f(__rte_unused const char =
-*key,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return -EINVAL;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0rep_fc_r2f =3D strtoul(value, &amp;end, 10);<br=
->
--=C2=A0 =C2=A0 =C2=A0 =C2=A0if (end =3D=3D NULL || *end !=3D &#39;\0&#39; |=
-|<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(rep_fc_r2f =3D=3D ULONG_MAX &amp=
-;&amp; errno =3D=3D ERANGE)) {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &a=
-mp;rep_fc_r2f) &lt; 0) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 PMD_DRV_LOG_LINE(ER=
-R,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 &quot;Invalid parameter passed to rep_fc_r2f &quot=
-;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 &quot;devargs.&quot;);<br>
-@@ -6248,7 +6215,7 @@ bnxt_parse_devarg_rep_fc_r2f(__rte_unused const char =
-*key,<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 vfr_bp-&gt;flags |=3D BNXT_REP_FC_R2F_VALID;<br=
->
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 vfr_bp-&gt;rep_fc_r2f =3D rep_fc_r2f;<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0PMD_DRV_LOG_LINE(INFO, &quot;rep-fc-r2f =3D %lu=
-&quot;, rep_fc_r2f);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0PMD_DRV_LOG_LINE(INFO, &quot;rep-fc-r2f =3D %u&=
-quot;, (unsigned int)rep_fc_r2f);<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 return 0;<br>
+=A0 =C2=A0 =C2=A0 =C2=A0bnxt_parse_devarg_func_error_support, bp);<br>
+-<br>
++err:<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 rte_kvargs_free(kvlist);<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 return ret;<br>
 =C2=A0}<br>
-@@ -6258,8 +6225,7 @@ bnxt_parse_devarg_rep_fc_f2r(__rte_unused const char =
-*key,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0const char *value, void *opaque_arg)<br>
-=C2=A0{<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 struct bnxt_representor *vfr_bp =3D opaque_arg;=
-<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0unsigned long rep_fc_f2r;<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0char *end =3D NULL;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0uint64_t rep_fc_f2r;<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (!value || !opaque_arg) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 PMD_DRV_LOG_LINE(ER=
-R,<br>
-@@ -6268,9 +6234,7 @@ bnxt_parse_devarg_rep_fc_f2r(__rte_unused const char =
-*key,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return -EINVAL;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0rep_fc_f2r =3D strtoul(value, &amp;end, 10);<br=
->
--=C2=A0 =C2=A0 =C2=A0 =C2=A0if (end =3D=3D NULL || *end !=3D &#39;\0&#39; |=
-|<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(rep_fc_f2r =3D=3D ULONG_MAX &amp=
-;&amp; errno =3D=3D ERANGE)) {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &a=
-mp;rep_fc_f2r) &lt; 0) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 PMD_DRV_LOG_LINE(ER=
-R,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 &quot;Invalid parameter passed to rep_fc_f2r &quot=
-;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 &quot;devargs.&quot;);<br>
-@@ -6285,7 +6249,7 @@ bnxt_parse_devarg_rep_fc_f2r(__rte_unused const char =
-*key,<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 vfr_bp-&gt;flags |=3D BNXT_REP_FC_F2R_VALID;<br=
->
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 vfr_bp-&gt;rep_fc_f2r =3D rep_fc_f2r;<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0PMD_DRV_LOG_LINE(INFO, &quot;rep-fc-f2r =3D %lu=
-&quot;, rep_fc_f2r);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0PMD_DRV_LOG_LINE(INFO, &quot;rep-fc-f2r =3D %u&=
-quot;, (unsigned int)rep_fc_f2r);<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 return 0;<br>
-=C2=A0}<br>
-@@ -6295,8 +6259,7 @@ bnxt_parse_devarg_representor_mode(__rte_unused const=
- char *key,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0const char *value, void=
- *opaque_arg)<br>
-=C2=A0{<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 struct bnxt *bp =3D opaque_arg;<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0unsigned long rep;<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0char *end =3D NULL;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0uint64_t rep;<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (!value || !opaque_arg) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 PMD_DRV_LOG_LINE(ER=
-R,<br>
-@@ -6304,9 +6267,7 @@ bnxt_parse_devarg_representor_mode(__rte_unused const=
- char *key,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return -EINVAL;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0rep =3D strtoul(value, &amp;end, 10);<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0if (end =3D=3D NULL || *end !=3D &#39;\0&#39; |=
-|<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(rep =3D=3D ULONG_MAX &amp;&amp; =
-errno =3D=3D ERANGE)) {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &a=
-mp;rep) &lt; 0) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 PMD_DRV_LOG_LINE(ER=
-R,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&quot;Invalid param passed to =
-rep mode in devargs&quot;);<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return -EINVAL;<br>
-@@ -6324,8 +6285,7 @@ bnxt_parse_devarg_scalar_mode(__rte_unused const char=
- *key,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 const char *value, void *opaque_arg)<br>
-=C2=A0{<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 struct bnxt *bp =3D opaque_arg;<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0unsigned long rep;<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0char *end =3D NULL;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0uint64_t rep;<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (!value || !opaque_arg) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 PMD_DRV_LOG_LINE(ER=
-R,<br>
-@@ -6333,9 +6293,7 @@ bnxt_parse_devarg_scalar_mode(__rte_unused const char=
- *key,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return -EINVAL;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0rep =3D strtoul(value, &amp;end, 10);<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0if (end =3D=3D NULL || *end !=3D &#39;\0&#39; |=
-|<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(rep =3D=3D ULONG_MAX &amp;&amp; =
-errno =3D=3D ERANGE)) {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0if (rte_kvargs_to_uint(value, 0, UINT32_MAX, &a=
-mp;rep) &lt; 0) {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 PMD_DRV_LOG_LINE(ER=
-R,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&quot;Invalid param passed to =
-scalar mode in devargs&quot;);<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return -EINVAL;<br>
 -- <br>
 2.53.0<br>
 <br>
 </blockquote></div></div>
-</div>
 
---0000000000006bcbc906623a35be--
+--000000000000e6314606623a38c7--
 
---0000000000007a5a3106623a3525
+--000000000000ef522c06623a38c8
 Content-Type: application/pkcs7-signature; name="smime.p7s"
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment; filename="smime.p7s"
@@ -1158,13 +530,13 @@ W8uDQvdvRdxXg4lkBLyifOudYTP3fULjpD6RWQPFlUPlh8F5QQEdKlfKW94rGD+O0u4sWi/msZw0
 6VTvZ6C2BbUMJAo7coFff48NkW2xfICC8Kn1eU1eiWCrPSAls8STm9q25wOQMYICVzCCAlMCAQEw
 YjBSMQswCQYDVQQGEwJCRTEZMBcGA1UEChMQR2xvYmFsU2lnbiBudi1zYTEoMCYGA1UEAxMfR2xv
 YmFsU2lnbiBHQ0MgUjYgU01JTUUgQ0EgMjAyMwIMTxuM8PbwRQIs9uJeMA0GCWCGSAFlAwQCAQUA
-oIHHMC8GCSqGSIb3DQEJBDEiBCDh03PrG2cDtqzON+2zrf8xcXq+bvy6P8RZZfbyaIOMIDAYBgkq
-hkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwGCSqGSIb3DQEJBTEPFw0yNjEyMDkyMTMzMjVaMFwGCSqG
+oIHHMC8GCSqGSIb3DQEJBDEiBCDGAlu8WJGjWTK3kDtd1iEocOhuXMpXFHWik3mIh5sGYTAYBgkq
+hkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwGCSqGSIb3DQEJBTEPFw0yNjEyMDkyMTM0MjNaMFwGCSqG
 SIb3DQEJDzFPME0wCwYJYIZIAWUDBAEqMAsGCWCGSAFlAwQBFjALBglghkgBZQMEAQIwCgYIKoZI
-hvcNAwcwCwYJKoZIhvcNAQEHMAsGCWCGSAFlAwQCATANBgkqhkiG9w0BAQEFAASCAQAPEzYObyPH
-ReSYyYKK2KamLN/EN4wg7/OLeyHlZ5eVpe11RZdvQY7W3vLlrviubnbiu9cpsz0eIL/azv38+5ux
-bUYJSkuIT0Ilbf2yTer8HCWWGu5/SdS1LG1IOJAK/XBykh04/ZrSEv2uDFAZOIQXbsO4+OqeMbM1
-nyao17Q9aQKbRTFxx2geWwZbLXgHFR18VZ/A+E2m+Jopa/UJ2nXpmaQLggvQ8s1p+hspp49yAxUA
-LiKhgvvE2D19UQbu6zNDeJRJMQAE5zJYB5O7VF5/6AqSniO22LTCoh5DL2+NWXDHnbqyhYRFm0Y2
-MmNINBCzKngbTkTaO1zy4sK8OtUK
---0000000000007a5a3106623a3525--
+hvcNAwcwCwYJKoZIhvcNAQEHMAsGCWCGSAFlAwQCATANBgkqhkiG9w0BAQEFAASCAQA131IRJD0O
+5Lm/gj/gprMIbEXgN6A0LHZr2piGjYYqsX/UwYwaMWD9QE3AWumkdG/YcPkSe5Oss/hJ6wQoXqll
+dEaUYOfagjEDIvS2VkzKa0eAoiFvBcLMn39dvQzSfL9vs8jOpNF0nfgLiAlEx43LcY9WEc0tLreN
+iI4C5sxJv7oCnVy/FeHnpbR/KXOOmebckeXxDoJUQxDT0o7rRJa4+3NdnHZbhd2DpmzIBlwdAwOG
+Rv2BSOAs5oNHRJfMYfyqMeQNRfcS5DBllv9OlZX1l3O01+WbBKLIleO2cmcugS8yheT7DkSeVAHN
+ccChwoEbfMia8a0BW55ZzT7Bj0gF
+--000000000000ef522c06623a38c8--
