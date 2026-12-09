@@ -2,86 +2,89 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06EEF606A32D
-	for <dpdk-dev@archiver.kernel.org>; Wed,  9 Dec 2026 11:07:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D65C606A32D
+	for <dpdk-dev@archiver.kernel.org>; Wed,  9 Dec 2026 11:07:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c7W0QJht
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H3NI2U4o
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id D4829410E8;
-	Wed,  9 Dec 2026 12:06:03 +0100 (CET)
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com
- [209.85.208.48])
- by mails.dpdk.org (Postfix) with ESMTPS id 77BE44013F
- for <dev@dpdk.org>; Wed,  9 Dec 2026 09:41:06 +0100 (CET)
-Received: by mail-ed1-f48.google.com with SMTP id
- 4fb4d7f45d1cf-6b87a1a2babso3125118a12.0
- for <dev@dpdk.org>; Wed, 09 Dec 2026 00:41:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796805666; cv=none;
+	by mails.dpdk.org (Postfix) with ESMTP id ABA0B42793;
+	Wed,  9 Dec 2026 12:06:04 +0100 (CET)
+Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com
+ [209.85.218.44])
+ by mails.dpdk.org (Postfix) with ESMTPS id B441A4026D
+ for <dev@dpdk.org>; Wed,  9 Dec 2026 09:45:32 +0100 (CET)
+Received: by mail-ej1-f44.google.com with SMTP id
+ a640c23a62f3a-c54f99933e8so98384166b.0
+ for <dev@dpdk.org>; Wed, 09 Dec 2026 00:45:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796805932; cv=none;
  d=google.com; s=arc-20260327;
- b=HxO1mrY0nzhUcK3OXdXOLuMK4iyF2iy5QCBAuVzOow0JYF42iFHZXondi4/VR8VVtB
- JrpEV3qK+yLRa/0F3JHSXn0UTiNq/5Jz0JzouKib4Jjy6NfN6u8K4V4btks5vUzD6FkY
- Y5Oreqt7Uu+Ob6PHY26hjSYQRJJ+EtyB2bqXbWGEPjstnBDg3P5O9eY6hZ3iFMpuBhyc
- SVBEH+nA+CMCyGadCqvVRBT6r5OwLkaBvC6u8KyFhYnWqPsqq5U1QpmG/6QZUODKBNTU
- u3KxIn0ZSPbQP4TmN5x3ZsIkgV8ppkgDB7tTjt7UAK7w3oYPH0FguE0yIX35b2wxfT4d
- tZZg==
+ b=cWVWUT+hdxRezJA2iOhG3AdC4CtOLKxhWkEKFI160DsMTeIry0QWhLrN6hai6HRQ/7
+ meS6ZW/fskoRB4VIzri47Ejmdo5hUkv0hKIvGpTZOJ4QJb9p+cx3DFtxAqzU5Qcbtr2r
+ j59+iXJoSna/IsUJ2JUilmeeRtu0JLP5cbSXpgBWsJRz7LCCpBJW2SDTBBrd1ts3znPK
+ 0qvo9wJHwhA3+BmvCdVSudsmjzZ4m4swt8trZBTQWbkfy/6XP2G1/SehG1cVar2jBP0e
+ nRq/GESWz7eGMzIHcBFq4Adf2V9RYaUtVwk0usFCMORnqpk6VorJUxlg1m8Asg9R/Wb6
+ gBWQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=cc:to:subject:message-id:date:from:in-reply-to:references
  :mime-version:dkim-signature;
- bh=1DhsTC6/mFhbqYYMG4n9ZUDMxZoP15Ff2Yb6pjUHY+I=;
- fh=Lk5o1jZX3XgcPVe3N9PbR3Q77YBhp97JBYumOXLlMKA=;
- b=PLtona3TvzRHyuWJpUdGP5XR5DaJAjEU2KShh12e+96deLr7b5d8LPA6uERdZGuNnb
- bPiAT4k2/54h35g/F+aUPqv/gDR8IfAdqxd9eEvy3UU11V7L1dSY8yPxkqElL/LVc/YO
- v+I9oF8JrqR5zq0sJos2HExmbribg2ZcxWCH6FaXSAKSO7yCtIP3qfuLvrcyQmAubEE4
- 3aTUS/aONROLYhxU6IxwQs3HqnfOl2W9eQeaQcaU8zoExLFLVHvoJs28k3PH8JN9EFZ8
- bUWSEIx5l0CKEi6hfSdWVY8y8jvjZZFTHmFpGg00Uy4To4W6oXpAEC4PdO6t5tcK0xdc
- TzdA==; darn=dpdk.org
+ bh=T+v8G1p8p/MgQtdQ3J0SJqs56V5J0Lfi82Arz+JiCnw=;
+ fh=N8MGc3dAkj93CoBDZPra/cnoz5fjrZpKHSVZc1EDRMU=;
+ b=HlcLrg9veS6MmHILGsLTvs4dNfh73EV8EFVQK8w/ZW3mBhR28bAeECijYg1a6Lh2iq
+ IC4adhwSjNMmDEmD8+NDpLAJ2O1khYdbqz+RQ32CayeZJZzgactMdBjAvWLwNlOTFt4J
+ OjVUGfRrMJpB9ZfM1KsLlI2uSAbHTO6CCVAgkLn1v/sXY2BdatgQIkCZX4khy6wda9dN
+ xAT0rMhWgf+QFzBHDURe7/LZ19ENU7EEEckM3r3gq5GHsEQ2FHN8PCmewuDZke4WMFTW
+ nhtVc5sqok5jw1YHwiyjLWlhSUjdO0h+4uaYv4bNxCU0xaYHUVZCPHvsGvBLoRW1pQaS
+ fNSg==; darn=dpdk.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796805666; x=1797410466; darn=dpdk.org;
+ d=gmail.com; s=20260707; t=1796805932; x=1797410732; darn=dpdk.org;
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=1DhsTC6/mFhbqYYMG4n9ZUDMxZoP15Ff2Yb6pjUHY+I=;
- b=c7W0QJht/E2oHojZbp36R0dT89dno98aZqApJWgvD/CDaDKUvANi+ISBOKgUIxOGIR
- Q70LeADFr55JvzaFOEc7tDMAub86ZYneKoDYm9nKt6Mk+63g5PBGZzuR65RA1omp0ewS
- p2U7MxiVJqWHtQu8ydW0NiUKOAoD5BRkYys5/95LiI0s/zp/r9PMFkue7ZK8PUmacKV2
- 9aGU3BKzrgSL6NTBoml5mdLWiLMd8nFdM/W2dFc00hxJbT6JaKbeS8HIiJkvr90HGIwv
- 92PbBzL2yPTqonfoaKRo81t1sXaEUzw3l0NzfPNqT+tOYP2XBCzyyhdrhJe6G+4CdDGJ
- GyCQ==
+ :content-type; bh=T+v8G1p8p/MgQtdQ3J0SJqs56V5J0Lfi82Arz+JiCnw=;
+ b=H3NI2U4oFqsgbCKLh2JToTaD66LernMSlegtwawOt6ZJKTqzZHByGb9/zKBVHbU9n8
+ csdfR6/7oKD99xceo3nLMt0szo6PW4zzwvAEe7A/wMjWRneVW2S9wPoOpbFR718RG3WV
+ G23uERPqJTGqpc81ykGVevabLiuZZG/wt4LIqtNI5WQ32pHF2+U0lC+xC3EqSFxj6Hpa
+ c1VoNcjqqFnDnQW+ngforHRvckSEjb7ccYHk9hroyxg0G51aUFNNAyEhf8SA63I/VjK8
+ ad85YTivSQ0KlQd9FQVrMRIzMUMmzCbXH3pd9IelTSYuQ7kCUNizbVwZIU8QbMSRH6FW
+ xvuA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796805666; x=1797410466;
+ d=1e100.net; s=20260707; t=1796805932; x=1797410732;
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=1DhsTC6/mFhbqYYMG4n9ZUDMxZoP15Ff2Yb6pjUHY+I=;
- b=JicBLhrU98ZAvFIv12R9aAUA92EYIUEHZ2w3hvuRWw6GvGdB2LDnhlmyX4YPsqcyr1
- YZYs8j50SgPXIXKdQWVkUnl2tyMazRR8HYUS4hA+obZ6Bt5tr/9tBtYBDUWNhlbK0Kt5
- UJTXWdTyHnDFg6HO5YveZvMvyIWT0aKzGjrolM1ojssrqeakQDVGtAZxIlLK2TqUnNV3
- zAollTLq3FeTju8REvac/YFHVNqDrn1h4nQy7qwKclMqqbslJBT3F8RJEKa/kg8k/2rd
- yUA/0bACiakcwLhp0NZEXlnenkfB2sVRaPXGx5+AmW3cVakM+IgjsmD51lV4pU1UGXSv
- TmHA==
-X-Gm-Message-State: AB4q+uGB7ULcPVNQbnO4p7XxFnY8geP7fLXjJTG9BoYBtmksVBwhuKyA
- ezTPBcoG9GqtaqbRfuy2nPM4vWiC1e/uKr0t6Gun7nZPxP78abaMTg0iKUU6CEyGvbbuvHAoA8q
- D5L0AxKXtduoEmMAa9efRP4k1jl8HG74=
-X-Gm-Gg: AZFdTZcEu5XgPz6H21F0wSv637fzm44WqJQEOubwg0jaSyHXksjnUJ90VJNAAYldqlF
- A4EiPNkaKn8xSBgxryiS56Zcfrs2ZbO5GHAmFPIilHBq5KZ+YQYEx0hck8B441IAMBwzTW4ICqO
- 1UNB6p32I5DXW8tN2K/qbWc6IxN4COFF26N9YbO6Q0g2005uj0O/F8xSu2J0VvA9iSyiEiBnPUd
- 62kD7nv8dkEM80l2p/gUFVZV0J18DS7Bwy5yKFVoMhQE3Tp6zhu6QeCoO7+nutV5Y5R+ikI65gx
- iumQuQ9FQgleCovFliV5MI6USXLOYcu7ILf0pmt3ADgnSIUE71VZXTUZXZ6qs2GWCIDTw8W3QyR
- eNnaEPlieV/+JsCenurVflqSDmeyVo8CTGad8F7BrS9xKP7YNPWozquWkt5PTw4KbPjk=
-X-Received: by 2002:a17:906:e088:b0:c2e:62af:b6fe with SMTP id
- a640c23a62f3a-c5595f82f0fmr124218966b.8.1796805665804; Wed, 09 Dec 2026
- 00:41:05 -0800 (PST)
+ bh=T+v8G1p8p/MgQtdQ3J0SJqs56V5J0Lfi82Arz+JiCnw=;
+ b=SabEV5kcPPyhGRTfMXrKJW/xnLQH+9lbWPKW8or7ZC5x5U5xnbtFlpB21Us5s2oMXQ
+ ulqtSCcFvpYnwR/f+TIHMH9XaNiGPrh7FXXHMmNHnKknLhHAQ0mJblMc0k0Pt5TdRA7l
+ mwvX+jZ78w/gn3qu7tV7eapWpZbVVO/g0EfhUT8YjHS0hm5VOEPnoU5Tb+xpKeuj9qoo
+ ezsDacXem71kNehkwV/w6gVQ5qqh0E7YmjxwULFDyzN20IW9txlYPlcNZMBHpBcXqBKB
+ itO3PtzqtCuPXcvJd1StYwAha7Qte1hor98P1TuUYJPQlOcq0CYVqM5M4m3wl4gvpa15
+ kFOw==
+X-Gm-Message-State: APuU4Z96BeL5US8fSFDmkhrtBzT852gA0/IWmWRtD4wdBpTlAlah7hv8
+ bxeo38Pm3O5QqGh/b1eBegrQQZQEHQYS/nA8aNMS6k2oLjcs8oU+rOQZe9XmPqHQrrmhPukT15v
+ v44/IuuZARSwJDvi0cZrowgTWVpfrbjM=
+X-Gm-Gg: AZFdTZcDGAWSoSmBzetb4SAoRYSk0NDZhBH70B1SkZzl8s7x3THYl1xvcDXZnQh8rrv
+ h1+l4KASaMjnPCfUpUwdwt3lF9+tfaX7SFiNCLjWpFcxGnjAtxVr13qyK0gD/ShMpqfkgVfk3fD
+ myQYzoDKeWthWWJwM0cQ2D8TxRdSsxprig/se5ECw2UXsxIw0o5aQoPXztCGNl61oErJ7celJUs
+ gS+bhPru+GjXW7wJaeCSyxH5BhZjj0gR3lO7GYLBoYeoiJw4iLC4rsljlZPORptYja0ACahqEf+
+ OryzCXMObw3rkH7ni/5JeIeEFrxB+Q2QXYj4x8RC+vWsVxn75EI5qTCHyXtc2jc6Ctj3pV2x5D5
+ xrq2P534MBDrLnsXShevqTYR05zSmjUl7KZhSSZ0/7ApIKwEJi1lSa7c1zOS/RygCMjo=
+X-Received: by 2002:a17:906:298c:b0:c52:5452:10c9 with SMTP id
+ a640c23a62f3a-c55961eeb7dmr134964866b.31.1796805932055; Wed, 09 Dec 2026
+ 00:45:32 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261113142559.5730-1-ms.bulatov7@gmail.com>
-In-Reply-To: <20261113142559.5730-1-ms.bulatov7@gmail.com>
+References: <20261113140702.4485-1-ms.bulatov7@gmail.com>
+In-Reply-To: <20261113140702.4485-1-ms.bulatov7@gmail.com>
 From: =?UTF-8?B?0JzQsNGA0Log0JHRg9C70LDRgtC+0LI=?= <ms.bulatov7@gmail.com>
-Date: Wed, 9 Dec 2026 11:40:54 +0300
-X-Gm-Features: Aa3M54rgRpWJ1lNvw4dAkgLG9vAMOP7t6l--7IxwUAHPuOIIPlbarAOHk5iT4Nk
-Message-ID: <CAEyM3Y2fnjLq+y9KRJXM8v4=frt6hk63uTZyjvW_-PPgdKZ6EA@mail.gmail.com>
-Subject: Re: [PATCH] table: fix overflow in rte_swx_table_selector_create
-To: Cristian Dumitrescu <cristian.dumitrescu@intel.com>
+Date: Wed, 9 Dec 2026 11:45:20 +0300
+X-Gm-Features: Aa3M54o7JziyMO8nIu7Ms4TRnYJneuu635zSL1q2mhp-mz_2nbNhuHumviNI80c
+Message-ID: <CAEyM3Y0tcXjcVYw14UWy47e1PTGGNUutfyOMWJATVP2C7TZE9Q@mail.gmail.com>
+Subject: Re: [PATCH] net/qede/base: fix division by zero
+To: Devendra Singh Rawat <dsinghrawat@marvell.com>,
+ Alok Prasad <palok@marvell.com>, 
+ Sony Chacko <sony.chacko@qlogic.com>, Rasesh Mody <rmody@marvell.com>, 
+ Harish Patil <harish.patil@cavium.com>
 Cc: dev@dpdk.org, stable@dpdk.org, Alexey Simakov <bigalex934@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 X-Mailman-Approved-At: Wed, 09 Dec 2026 12:05:56 +0100
@@ -104,42 +107,50 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi,
 Gentle ping on this patch. Please let me know if any changes or further
-information are needed (I will fix the tag "Fixes" in version 2 of the patch).
+information are needed (I will fix the tag "Fixes" and the "From" field in
+version 2 of the patch).
 Thanks,
 Mark.
 
-On Fri, 13 Nov 2026 at 17:26, Bulatov Mark <ms.bulatov7@gmail.com> wrote:
+On Fri, 13 Nov 2026 at 17:07, Bulatov Mark <ms.bulatov7@gmail.com> wrote:
 >
-> table_create_check() checks the bounds of params->n_groups_max and
-> group_size individually. However, this does not guarantee that their
-> product will not cause an overflow.
+> From: Mark Bulatov <ms.bulatov7@gmail.com>
 >
-> Fix this by using type casting.
+> In the ecore_init_wfq_param() function, calculating left_rate_per_vp will
+> result in a division by zero if num_vports and req_count are configured
+> to have equal values.
+>
+> Fix this by adding an extra check.
 >
 > Found by Linux Verification Center (linuxtesting.org) with SVACE.
 >
-> Fixes: f7598a62d1 ("table: support selector table")
+> Fixes: ec94dbc573 ("qede: add base driver")
 > Cc: stable@dpdk.org
 >
 > Signed-off-by: Alexey Simakov <bigalex934@gmail.com>
 > Signed-off-by: Mark Bulatov <ms.bulatov7@gmail.com>
 > ---
->  lib/table/rte_swx_table_selector.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>  drivers/net/qede/base/ecore_dev.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
 >
-> diff --git a/lib/table/rte_swx_table_selector.c b/lib/table/rte_swx_table_selector.c
-> index d42f67f157..d976904b7d 100644
-> --- a/lib/table/rte_swx_table_selector.c
-> +++ b/lib/table/rte_swx_table_selector.c
-> @@ -289,7 +289,7 @@ rte_swx_table_selector_create(struct rte_swx_table_selector_params *params,
+> diff --git a/drivers/net/qede/base/ecore_dev.c b/drivers/net/qede/base/ecore_dev.c
+> index e895dee405..2082971b0b 100644
+> --- a/drivers/net/qede/base/ecore_dev.c
+> +++ b/drivers/net/qede/base/ecore_dev.c
+> @@ -6481,6 +6481,13 @@ static enum _ecore_status_t ecore_init_wfq_param(struct ecore_hwfn *p_hwfn,
+>                 return ECORE_INVAL;
+>         }
 >
->         /* Group. */
->         group_size = params->n_members_per_group_max * sizeof(uint32_t);
-> -       t->group_table_size = params->n_groups_max * group_size;
-> +       t->group_table_size = (uint64_t)params->n_groups_max * group_size;
->
->         t->group_table = env_calloc(t->group_table_size, RTE_CACHE_LINE_SIZE, numa_node);
->         if (!t->group_table)
+> +       /* Validate non_requested_count is non-zero */
+> +       if (non_requested_count == 0) {
+> +               DP_VERBOSE(p_hwfn, ECORE_MSG_LINK,
+> +                          "The number of vports is equal to the number of requests\n");
+> +               return ECORE_INVAL;
+> +       }
+> +
+>         /* Data left for non requested vports */
+>         total_left_rate = min_pf_rate - total_req_min_rate;
+>         left_rate_per_vp = total_left_rate / non_requested_count;
 > --
 > 2.39.5
 >
