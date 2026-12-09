@@ -2,68 +2,80 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52AFA606A32D
-	for <dpdk-dev@archiver.kernel.org>; Wed,  9 Dec 2026 16:10:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81DBA606A687
+	for <dpdk-dev@archiver.kernel.org>; Wed,  9 Dec 2026 16:44:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Ni8BqbBk
+	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qbPDdj60
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 3E961427B3;
-	Wed,  9 Dec 2026 17:10:33 +0100 (CET)
-Received: from us-smtp-delivery-124.mimecast.com
- (us-smtp-delivery-124.mimecast.com [170.10.133.124])
- by mails.dpdk.org (Postfix) with ESMTPS id 449284278D
- for <dev@dpdk.org>; Wed,  9 Dec 2026 17:10:32 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796832632;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=QeKcRUP/x28tNst5Yw1qrxNs9WhI1o22XRSrFmfZTl4=;
- b=Ni8BqbBkYem/NJeoVTmWaAtt+ZLc2fIVZDJJAOTNwA2h2sVSHLOKYFMT92kZYMuQoDYSJ1
- ofbXsjqU1KCdeByR6y7C6kLvOqXtqd+/PS+2L7dTT9jtuboI5Za1+MhlhCHg7soWNsL5gE
- AMJ0FtmcpzMDEV8A7FPxQdGE86cy4Rg=
-X-MC-Rep: binary re single
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-262-vj-HqX6jMJCBSQg4lt6-Qg-1; Wed,
- 9 Dec 2026 16:10:25 +0000
-X-MC-Unique: vj-HqX6jMJCBSQg4lt6-Qg-1
-X-Mimecast-MFC-AGG-ID: vj-HqX6jMJCBSQg4lt6-Qg_1796832623
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 4F67318CA276; Wed,  9 Dec 2026 16:10:23 +0000 (UTC)
-Received: from ringo.home (headnet03.pony-001.prod.rdu2.dc.redhat.com
- [10.4.224.30])
- by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id C4944195606E; Wed,  9 Dec 2026 16:10:20 +0000 (UTC)
-From: Robin Jarry <rjarry@redhat.com>
-To: dev@dpdk.org, Yipeng Wang <yipeng1.wang@intel.com>,
- Sameh Gobriel <sameh.gobriel@intel.com>,
- Bruce Richardson <bruce.richardson@intel.com>,
- Vladimir Medvedkin <vladimir.medvedkin@intel.com>,
- Dharmik Thakkar <dharmikjayesh.thakkar@arm.com>,
- Ray Kinsella <mdr@ashroe.eu>, Ruifeng Wang <ruifeng.wang@arm.com>
-Cc: stable@dpdk.org
-Subject: [PATCH dpdk v2 5/5] hash: fix double free on delete with RCU
-Date: Wed,  9 Dec 2026 17:09:57 +0100
-Message-ID: <20261209160951.504224-12-rjarry@redhat.com>
-In-Reply-To: <20261209160951.504224-7-rjarry@redhat.com>
-References: <20261209140808.476751-8-rjarry@redhat.com>
- <20261209160951.504224-7-rjarry@redhat.com>
+	by mails.dpdk.org (Postfix) with ESMTP id 4AC64406BB;
+	Wed,  9 Dec 2026 17:44:04 +0100 (CET)
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com
+ [209.85.216.48])
+ by mails.dpdk.org (Postfix) with ESMTPS id 36FEE4028E
+ for <dev@dpdk.org>; Wed,  9 Dec 2026 17:44:02 +0100 (CET)
+Received: by mail-pj1-f48.google.com with SMTP id
+ 98e67ed59e1d1-3b44bdcea8aso10135a91.1
+ for <dev@dpdk.org>; Wed, 09 Dec 2026 08:44:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796834640;
+ x=1797439440; darn=dpdk.org; 
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=UYCTa2+p/jzgOPwtLB2Qa3U4rMsOC3oF/p9Qxd5wRSo=;
+ b=qbPDdj60RXAGn873wk8uF6aqJ/CVYqG88kAw9vOic1CLmdLoh99zjr1ASMr6CwmWB2
+ D2cwPGSU04SwKcFrNcTXvXdX7k9Evp4e7OGOsDxkIj6rMgBoG5Oe0yZeU/kCtNhmjmuV
+ H+Q8ug7BA0PgRZnedGOSzMPqeBcEJkQY5X9OxONEcWwLxI/8TsX/tZO71D37A9Eox7g7
+ cMWO2pnXPfDm7oCCqDF6Pyg9/kebL9swsPTb8HCGdqKCkB7N5JTSBb3pfUUT6ngDpru6
+ yCiFp7bbX+Jju6m6uK7bUMfVMdZHcWOk2jqd0z9xusez3BfRha2phDtJj1YJha1hPWFs
+ 3bxg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796834640; x=1797439440;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=UYCTa2+p/jzgOPwtLB2Qa3U4rMsOC3oF/p9Qxd5wRSo=;
+ b=hOkF3m5Oxjl13HyHq5o7OXIGI1++r9WQ+72vrmJ/yJj80aDe4myyrlDr23m5S+yqVT
+ KJehhsi3XskMuxN0oPMwol6hrLrxdT/BxfI0FRsN10RPx+j7uV0rpThf9OPCSNolyAO2
+ 9++nPDbQQyTaNM3lgDDzMJdI2PgcYAmU5fyyRK5SLulFcxrvtgfQBoTsIEbpb7RakUtQ
+ 5dITnqer9ZTy4LFWWeY0gu668nfm52LJaBvsOxjCm+qHqpvZVCzgtgWo7yZO9Y+cwHDL
+ 3nUhZe8XTgW6MzgF4QHOG88DUnaWp9QF+8/yjWq3k9hMhM/AHokPdyY9YT3YVGWpkeSm
+ G++A==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFoSj+LumVcXiyXNZpADbSK3746o2GYDNZqnvq9Y7EA92gGNP8Xso8N6PhONgUN/GBW/Bs=@dpdk.org
+X-Gm-Message-State: AB4q+uGqKWJskQuZt9cHfGwcM4UIhZY3hnpYgRzr1r/sMTJzAMvAXJVn
+ l1iS9Lt8p95sBPJuZ3M8XeaDOPk6TpS17ZJVBByiD5NMIFl31r299cMZe/Oz0VNH3ug=
+X-Gm-Gg: AZFdTZeHx3OfBImcBZIkoFGrU0EclhmW3/VU4b5kHssjh/oPruuXkxMSJth/F8ljzo6
+ cBo4Cf28QxRBfyz5zdFzsD4BvCNbB8mckiRaZDrspbGuwcDui6RkX+cigjagjvNGC8bzaXYQIfH
+ Y2kiz8xAJVGiG+kDH2oPhSr892FbxPl1KHxx+UcL8oDYcG86NvsNGREvifxjVPCOofX4+BNahKm
+ sj276RwSEfTD/y15k04ccrCOXIQCQxJWq9+6PT3fj9jNz2CiE8YD1qYk3AG1W5eyxW7Ghbyo6rq
+ d1yc7QI+anVqG0wT/sYQPpqg+OhcsoxevFCIyxFbP9ft45DHTEgGlLxPBz+x7zntj788JPfvICS
+ WbQmXt1KTNGzfPZlYzO5wfQK7QojV7qBbFdd1XpqWON4JeqViORq05h3VHUmTF+eiHt30XvwyhZ
+ wfrsrPgl0UH4NQm+fsdjIg+xSrnmvE6Pw2l95O96kiAN279MraCk0t6zGwbznCiGE1+4OFuJDWl
+ NnVa6hH058DUqH3GPaQ3PGW1xJrdbjWt5XTXAmDTLUZTUPWmmLgBJRT9/hkY4JWU5tE2vFrZTVo
+ wGq72elfApzCVWzI7xdrPh2keoJFROXGKfx3GyZVlXSOKZTkScIPvQD9Uk9pEt7gRAsbXw==
+X-Received: by 2002:a17:90b:3d4e:b0:3b0:a757:e370 with SMTP id
+ 98e67ed59e1d1-3b89d162276mr11558a91.42.1796834640352; 
+ Wed, 09 Dec 2026 08:44:00 -0800 (PST)
+Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b89d2104bbsm12990a91.1.2026.12.09.08.43.59
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 09 Dec 2026 08:44:00 -0800 (PST)
+Date: Wed, 9 Dec 2026 08:43:52 -0800
+From: Stephen Hemminger <stephen@networkplumber.org>
+To: marcel@telka.sk
+Cc: thomas@monjalon.net, andrew.rybchenko@oktetlabs.ru, dev@dpdk.org,
+ stable@dpdk.org
+Subject: Re: [PATCH] ethdev: fix race in rte_eth_dev_get_name_by_port()
+Message-ID: <20261209084352.67d1273d@phoenix.local>
+In-Reply-To: <20261209145337.663357-1-marcel@telka.sk>
+References: <20261209145337.663357-1-marcel@telka.sk>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 8fCr-dn71jvqd5zueV0j_0ZP8dltsyzTJwF_29q4MyM_1796832623
-X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-content-type: text/plain; charset="US-ASCII"; x-default=true
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -73,147 +85,45 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When integrated RCU is enabled on a table without lock free read/write
-concurrency nor RTE_HASH_EXTRA_FLAGS_NO_FREE_ON_DEL, deleting a key
-frees its index and the emptied ext bucket immediately. Both are also
-put in the RCU defer queue and freed again on reclaim. The same index is
-then given to two different keys and an ext bucket in use can be linked
-twice.
+On Wed,  9 Dec 2026 15:53:36 +0100
+marcel@telka.sk wrote:
 
-With integrated RCU, only free deleted key indexes and ext buckets on
-reclaim, like it is done with lock free concurrency.
+> From: Marcel Telka <marcel@telka.sk>
+> 
+> RTE_ETH_VALID_PORTID_OR_ERR_RET() checks port_id before
+> rte_mcfg_ethdev_get_lock() is acquired, so it races with a concurrent
+> rte_eth_dev_close() -> rte_eth_dev_release_port(), which performs the
+> following under that same lock: sets state to RTE_ETH_DEV_UNUSED,
+> zeroes the port's rte_eth_dev_data, and, if it was the last allocated
+> port, frees the whole shared memzone and sets eth_dev_shared_data
+> itself to NULL.
+> 
+> If the unsynchronized check passes an instant before such a close
+> completes, the subsequent read under the lock observes data that has
+> already changed: either this port's own name has been zeroed (the
+> function wrongly returns success with an empty name instead of
+> -ENODEV), or, when it was the last port, eth_dev_shared_data is NULL
+> and the read crashes.
+> 
+> Re-check port validity inside the lock, right before the read, since
+> the state write and the later data invalidation both happen within
+> rte_eth_dev_release_port()'s single locked section: a lock holder that
+> observes one is guaranteed to also observe the other.
+> 
+> Bugzilla ID: 2176
+> Fixes: 5fa337858df6 ("ethdev: protect shared memory accesses under one lock")
+> Cc: stable@dpdk.org
+> 
+> Signed-off-by: Marcel Telka <marcel@telka.sk>
+> ---
 
-Fixes: 769b2de7fb52 ("hash: implement RCU resources reclamation")
-Cc: stable@dpdk.org
-
-Signed-off-by: Robin Jarry <rjarry@redhat.com>
----
- app/test/test_hash.c       | 84 ++++++++++++++++++++++++++++++++++++++
- lib/hash/rte_cuckoo_hash.c |  2 +
- 2 files changed, 86 insertions(+)
-
-diff --git a/app/test/test_hash.c b/app/test/test_hash.c
-index a4db64324e50..840d81f69455 100644
---- a/app/test/test_hash.c
-+++ b/app/test/test_hash.c
-@@ -2940,6 +2940,89 @@ test_hash_rcu_qsbr_sync_no_lock(void)
- 	return ret;
- }
- 
-+/* Matches RTE_HASH_BUCKET_ENTRIES in rte_cuckoo_hash.h. */
-+#define HASH_BUCKET_ENTRIES 8
-+
-+static uint32_t
-+test_hash_same_hash(const void *key __rte_unused, uint32_t len __rte_unused,
-+	uint32_t init_val __rte_unused)
-+{
-+	return 0;
-+}
-+
-+/*
-+ * Without lock free concurrency, delete must not free the key index and the
-+ * empty extendable bucket both immediately and on RCU reclaim.
-+ */
-+static int
-+test_hash_rcu_qsbr_del_free_once(void)
-+{
-+	struct rte_hash_rcu_config rcu = {
-+		.mode = RTE_HASH_QSBR_MODE_DQ,
-+	};
-+	struct rte_hash_parameters params = {
-+		.name = "test_del_free_once",
-+		.entries = 64,
-+		.key_len = sizeof(uint32_t),
-+		.hash_func = test_hash_same_hash,
-+		.socket_id = SOCKET_ID_ANY,
-+		.extra_flag = RTE_HASH_EXTRA_FLAGS_EXT_TABLE,
-+	};
-+	int32_t pos[64];
-+	struct rte_hash *hash;
-+	uint32_t key, n, i;
-+	int ret = -1;
-+
-+	hash = rte_hash_create(&params);
-+	if (hash == NULL)
-+		goto end;
-+	rcu.v = rte_zmalloc(NULL, rte_rcu_qsbr_get_memsize(RTE_MAX_LCORE), RTE_CACHE_LINE_SIZE);
-+	if (rcu.v == NULL || rte_rcu_qsbr_init(rcu.v, RTE_MAX_LCORE) != 0)
-+		goto end;
-+	if (rte_hash_rcu_qsbr_add(hash, &rcu) != 0)
-+		goto end;
-+
-+	/* All keys go in the same bucket, then in ext buckets. The last key
-+	 * is alone in the second ext bucket.
-+	 */
-+	for (key = 0; key < 2 * HASH_BUCKET_ENTRIES + 1; key++) {
-+		if (rte_hash_add_key(hash, &key) < 0)
-+			goto end;
-+	}
-+	key--;
-+	if (rte_hash_del_key(hash, &key) < 0 ||
-+			rte_hash_rcu_qsbr_dq_reclaim(hash, NULL, NULL, NULL) != 0)
-+		goto end;
-+
-+	/* Fill the table: every key needs a distinct index. */
-+	for (n = 0, key = 100; n < RTE_DIM(pos); n++, key++) {
-+		pos[n] = rte_hash_add_key(hash, &key);
-+		if (pos[n] == -ENOSPC)
-+			break;
-+		if (pos[n] < 0) {
-+			printf("add %u failed: %d\n", n, pos[n]);
-+			goto end;
-+		}
-+		for (i = 0; i < n; i++) {
-+			if (pos[i] == pos[n]) {
-+				printf("keys %u and %u share index %d\n", i, n, pos[n]);
-+				goto end;
-+			}
-+		}
-+	}
-+	if (rte_hash_count(hash) != (int32_t)params.entries) {
-+		printf("count %d, expected %u\n", rte_hash_count(hash), params.entries);
-+		goto end;
-+	}
-+
-+	ret = 0;
-+end:
-+	rte_hash_free(hash);
-+	rte_free(rcu.v);
-+
-+	return ret;
-+}
-+
- /*
-  * Wrapper functions for tests that take parameters.
-  */
-@@ -3040,6 +3123,7 @@ static struct unit_test_suite hash_test_suite = {
- 		TEST_CASE(test_hash_rcu_qsbr_replace_auto_free),
- 		TEST_CASE(test_hash_rcu_qsbr_replace_no_block),
- 		TEST_CASE(test_hash_rcu_qsbr_sync_no_lock),
-+		TEST_CASE(test_hash_rcu_qsbr_del_free_once),
- 		TEST_CASES_END()
- 	}
- };
-diff --git a/lib/hash/rte_cuckoo_hash.c b/lib/hash/rte_cuckoo_hash.c
-index 7d7455b5d42f..69ef2c1920ff 100644
---- a/lib/hash/rte_cuckoo_hash.c
-+++ b/lib/hash/rte_cuckoo_hash.c
-@@ -1972,6 +1972,8 @@ rte_hash_rcu_qsbr_add(struct rte_hash *h, struct rte_hash_rcu_config *cfg)
- 	hash_rcu_cfg->free_key_data_func = cfg->free_key_data_func;
- 	hash_rcu_cfg->key_data_ptr = cfg->key_data_ptr;
- 
-+	/* Deleted key indexes and ext buckets are freed by RCU only. */
-+	h->no_free_on_del = 1;
- 	h->hash_rcu_cfg = hash_rcu_cfg;
- 
- 	return 0;
--- 
-2.56.1
-
+I would go ahead remove the earlier port_id check as well.
+This is not fast path code and the overhead of getting the lock is
+trivial here.
