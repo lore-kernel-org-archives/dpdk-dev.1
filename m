@@ -2,87 +2,87 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9E2D606A32D
-	for <dpdk-dev@archiver.kernel.org>; Wed,  9 Dec 2026 11:06:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06EEF606A32D
+	for <dpdk-dev@archiver.kernel.org>; Wed,  9 Dec 2026 11:07:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iZ+aeWJ0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c7W0QJht
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 0DBA340698;
+	by mails.dpdk.org (Postfix) with ESMTP id D4829410E8;
 	Wed,  9 Dec 2026 12:06:03 +0100 (CET)
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com
- [209.85.218.46])
- by mails.dpdk.org (Postfix) with ESMTPS id 5AB874026D
- for <dev@dpdk.org>; Wed,  9 Dec 2026 09:36:39 +0100 (CET)
-Received: by mail-ej1-f46.google.com with SMTP id
- a640c23a62f3a-c5552e47aaaso79468366b.0
- for <dev@dpdk.org>; Wed, 09 Dec 2026 00:36:39 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796805399; cv=none;
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com
+ [209.85.208.48])
+ by mails.dpdk.org (Postfix) with ESMTPS id 77BE44013F
+ for <dev@dpdk.org>; Wed,  9 Dec 2026 09:41:06 +0100 (CET)
+Received: by mail-ed1-f48.google.com with SMTP id
+ 4fb4d7f45d1cf-6b87a1a2babso3125118a12.0
+ for <dev@dpdk.org>; Wed, 09 Dec 2026 00:41:06 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796805666; cv=none;
  d=google.com; s=arc-20260327;
- b=EMLxkTbOl2ZuwFGz/uh51H6Ama/gRYiCC0LD9/5lFI4sfIdUYNyvlwBD7a8AWB53v5
- nEcs9My5UUqUTw+Wev9QjpUw/fmjaqSiUYlXpglqfVb5G/jxXydAtNVrBD/pbRB8mWNq
- kDnwvtuGsZ8HaG5Drl09GQjXKpvHzAUEPlvT1IxrmYhKpMDCaw6awXUv88zsDdjrnuyi
- Tv8ZnqolSfzuhQaoW4xuI+e8wzyC3lIPAOMpmJgx8h/tiz9e4G7RjQ2nfUkPBgC2AM+c
- qVHqGP3fULOO7a+1vMpNRrEb5NBK5PXVMnjDLuCHLj51IVYqetpkaCgMHqRzB5EaUMvr
- HXuQ==
+ b=HxO1mrY0nzhUcK3OXdXOLuMK4iyF2iy5QCBAuVzOow0JYF42iFHZXondi4/VR8VVtB
+ JrpEV3qK+yLRa/0F3JHSXn0UTiNq/5Jz0JzouKib4Jjy6NfN6u8K4V4btks5vUzD6FkY
+ Y5Oreqt7Uu+Ob6PHY26hjSYQRJJ+EtyB2bqXbWGEPjstnBDg3P5O9eY6hZ3iFMpuBhyc
+ SVBEH+nA+CMCyGadCqvVRBT6r5OwLkaBvC6u8KyFhYnWqPsqq5U1QpmG/6QZUODKBNTU
+ u3KxIn0ZSPbQP4TmN5x3ZsIkgV8ppkgDB7tTjt7UAK7w3oYPH0FguE0yIX35b2wxfT4d
+ tZZg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=cc:to:subject:message-id:date:from:in-reply-to:references
  :mime-version:dkim-signature;
- bh=3YEUutbPZkah8+xlU289BbwWlpp/WqY+z/Shjf7EBqk=;
- fh=p7v9B5daEvMo7L8idpnfeYFywFSZBtbiTWRZ2Edk+Z8=;
- b=n3DEgsEhKSEfMHMY7U4wvUgn/IMt1hngqBghzdcpHXGEs2B3Q7/h37PgTsja5qOfJZ
- l+CMNL1Es1xRCq2lqpArEBrpZOo0++c79Qo7Q+rMHhpGEPSHf0nbphmdu3IyEzEH6ik3
- tmTvVUDoAqM7NCOdWm/tF6PN47co8RfLPdoT04LlwdCa7ttRHWpNLd9uiA70Cf5QlHfe
- CBMgYTQy9XNXj6lV5pJPXiaUQ0hBmSEwgqvby4y1rI1aow2BBnHaNib+yXl6Mn+ceKjk
- btGlip5FpPdbTMEB1D+K3bj5a/jeVQ4ixsXea8i2QqDX4L0g5+O3Kp8oSqCTrFh2EiC9
- DgqQ==; darn=dpdk.org
+ bh=1DhsTC6/mFhbqYYMG4n9ZUDMxZoP15Ff2Yb6pjUHY+I=;
+ fh=Lk5o1jZX3XgcPVe3N9PbR3Q77YBhp97JBYumOXLlMKA=;
+ b=PLtona3TvzRHyuWJpUdGP5XR5DaJAjEU2KShh12e+96deLr7b5d8LPA6uERdZGuNnb
+ bPiAT4k2/54h35g/F+aUPqv/gDR8IfAdqxd9eEvy3UU11V7L1dSY8yPxkqElL/LVc/YO
+ v+I9oF8JrqR5zq0sJos2HExmbribg2ZcxWCH6FaXSAKSO7yCtIP3qfuLvrcyQmAubEE4
+ 3aTUS/aONROLYhxU6IxwQs3HqnfOl2W9eQeaQcaU8zoExLFLVHvoJs28k3PH8JN9EFZ8
+ bUWSEIx5l0CKEi6hfSdWVY8y8jvjZZFTHmFpGg00Uy4To4W6oXpAEC4PdO6t5tcK0xdc
+ TzdA==; darn=dpdk.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796805399; x=1797410199; darn=dpdk.org;
+ d=gmail.com; s=20260707; t=1796805666; x=1797410466; darn=dpdk.org;
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=3YEUutbPZkah8+xlU289BbwWlpp/WqY+z/Shjf7EBqk=;
- b=iZ+aeWJ0Gra9lIuOZezJ+zkfwxEEBS8JDZLQUTQxcA1uERnQ4abZyAGU9IjQz4CuXI
- PIoBVXkvuvj+l8Phd5ZH/x2st4c/Grjg9w9z9jGNXwJhwn8M3itgxLSuN601zqHh+Yl8
- 1L3ke2MZrdvbsP4FFjvCKco1AoCCtBfZhSwi8jShX0zlpd6guHyQVU4HnD8ML1BZruyY
- GG962xW1prYjSiufrZiBNvysDR/0phMAVnZe6ZueMGM+WPU4UB9fSRpXiq81I3u03HwB
- uhnCJPFDFmh3tsGOXBT/9ZKnd/USToq4/q7TfnizVW3wEzk2AwKCr99n87ppEnGhruh9
- KD2A==
+ :content-type; bh=1DhsTC6/mFhbqYYMG4n9ZUDMxZoP15Ff2Yb6pjUHY+I=;
+ b=c7W0QJht/E2oHojZbp36R0dT89dno98aZqApJWgvD/CDaDKUvANi+ISBOKgUIxOGIR
+ Q70LeADFr55JvzaFOEc7tDMAub86ZYneKoDYm9nKt6Mk+63g5PBGZzuR65RA1omp0ewS
+ p2U7MxiVJqWHtQu8ydW0NiUKOAoD5BRkYys5/95LiI0s/zp/r9PMFkue7ZK8PUmacKV2
+ 9aGU3BKzrgSL6NTBoml5mdLWiLMd8nFdM/W2dFc00hxJbT6JaKbeS8HIiJkvr90HGIwv
+ 92PbBzL2yPTqonfoaKRo81t1sXaEUzw3l0NzfPNqT+tOYP2XBCzyyhdrhJe6G+4CdDGJ
+ GyCQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796805399; x=1797410199;
+ d=1e100.net; s=20260707; t=1796805666; x=1797410466;
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=3YEUutbPZkah8+xlU289BbwWlpp/WqY+z/Shjf7EBqk=;
- b=vojuL0E1EMOqCXZz9lPkwdVbnGNoqLWLQt7s7vllvUICvX0rwZonYmXIuDgx/nFq/w
- e6j50RVvlc0K4Dq9eGTj4HHnfUDWwYJDTbodnoYykX1KGyk1UDZw5GyccKRiet665SA1
- xOoDfjnMlZRm95bHQlDOOWI+3Qw42oCTjyLqjdshIP0bOaIfENkArDJGqHfXVeBYVUG7
- FnkTYlx4PVEQFUq8hxuBel31Tlz4HvmUJipphfK94uAtA3Bj3nib+ZYI9paOlP2HNB01
- s/V6CFzNbxuF/hWZphS+FsQ7vSoAS05FCaxNX3MuFRpO+C35ahW13KkjOH6gSFxJwRgF
- qGOA==
-X-Gm-Message-State: APuU4Z/H9ppplSlD6tFHnmv3fePym6bJEI6pikKhcMw+0KCvSysmrZ6B
- p/EtOaxxWv5jeL4oaE9YRpgX+rNTAdE4jGCMkmbLMyOwayh+Q6DMZ0K6BGK5S9tHpQLJP7NT6OO
- w6wwuUzModor/voQYgEfr1mVlSR6RcXE=
-X-Gm-Gg: AZFdTZfsP5mpu39alJB/CoOv+Kgar4iuvpqidXei4UAuQX3PJevc45VcjlLCkcuOSpT
- b0uwho7eCE+s/Smj+iOtkH1D9bsvlib/XfZFHBl1/XPZZa9/yIUn3eRToiPJuQuoH1yC+mv/ddO
- vfS47qjg9DJtnYSrj1BWXDgjVNVM1idTK48Q01+HW0pgqy8hrzfy6YojpS5RePcVsycH7ga4Qxo
- kVG33K89CjO0xjlfj7d1JEYbLANDQgFsX4qjW8W0BTWsTCjCZE6LhCnsjON0TKjvjZKkePWvQ0W
- 3IoRjjwXxGBz5ZLQN2vafqcNzSC7W0q6tVYvEl2mc0P5UjROi5ljmYxHvEnK8dMQT1SZlkzP8BE
- QgBIZWXd2iwqLadtw4uLasM3Ufx00as9o6iGMxLq9QEfB3dG+4txhgkr1OMC4jOwfYBo=
-X-Received: by 2002:a17:906:c304:b0:c51:2583:78b9 with SMTP id
- a640c23a62f3a-c55961d2d4cmr102700066b.34.1796805398461; Wed, 09 Dec 2026
- 00:36:38 -0800 (PST)
+ bh=1DhsTC6/mFhbqYYMG4n9ZUDMxZoP15Ff2Yb6pjUHY+I=;
+ b=JicBLhrU98ZAvFIv12R9aAUA92EYIUEHZ2w3hvuRWw6GvGdB2LDnhlmyX4YPsqcyr1
+ YZYs8j50SgPXIXKdQWVkUnl2tyMazRR8HYUS4hA+obZ6Bt5tr/9tBtYBDUWNhlbK0Kt5
+ UJTXWdTyHnDFg6HO5YveZvMvyIWT0aKzGjrolM1ojssrqeakQDVGtAZxIlLK2TqUnNV3
+ zAollTLq3FeTju8REvac/YFHVNqDrn1h4nQy7qwKclMqqbslJBT3F8RJEKa/kg8k/2rd
+ yUA/0bACiakcwLhp0NZEXlnenkfB2sVRaPXGx5+AmW3cVakM+IgjsmD51lV4pU1UGXSv
+ TmHA==
+X-Gm-Message-State: AB4q+uGB7ULcPVNQbnO4p7XxFnY8geP7fLXjJTG9BoYBtmksVBwhuKyA
+ ezTPBcoG9GqtaqbRfuy2nPM4vWiC1e/uKr0t6Gun7nZPxP78abaMTg0iKUU6CEyGvbbuvHAoA8q
+ D5L0AxKXtduoEmMAa9efRP4k1jl8HG74=
+X-Gm-Gg: AZFdTZcEu5XgPz6H21F0wSv637fzm44WqJQEOubwg0jaSyHXksjnUJ90VJNAAYldqlF
+ A4EiPNkaKn8xSBgxryiS56Zcfrs2ZbO5GHAmFPIilHBq5KZ+YQYEx0hck8B441IAMBwzTW4ICqO
+ 1UNB6p32I5DXW8tN2K/qbWc6IxN4COFF26N9YbO6Q0g2005uj0O/F8xSu2J0VvA9iSyiEiBnPUd
+ 62kD7nv8dkEM80l2p/gUFVZV0J18DS7Bwy5yKFVoMhQE3Tp6zhu6QeCoO7+nutV5Y5R+ikI65gx
+ iumQuQ9FQgleCovFliV5MI6USXLOYcu7ILf0pmt3ADgnSIUE71VZXTUZXZ6qs2GWCIDTw8W3QyR
+ eNnaEPlieV/+JsCenurVflqSDmeyVo8CTGad8F7BrS9xKP7YNPWozquWkt5PTw4KbPjk=
+X-Received: by 2002:a17:906:e088:b0:c2e:62af:b6fe with SMTP id
+ a640c23a62f3a-c5595f82f0fmr124218966b.8.1796805665804; Wed, 09 Dec 2026
+ 00:41:05 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261113143429.6366-1-ms.bulatov7@gmail.com>
-In-Reply-To: <20261113143429.6366-1-ms.bulatov7@gmail.com>
+References: <20261113142559.5730-1-ms.bulatov7@gmail.com>
+In-Reply-To: <20261113142559.5730-1-ms.bulatov7@gmail.com>
 From: =?UTF-8?B?0JzQsNGA0Log0JHRg9C70LDRgtC+0LI=?= <ms.bulatov7@gmail.com>
-Date: Wed, 9 Dec 2026 11:36:26 +0300
-X-Gm-Features: Aa3M54rZLMihCeQW9GuFC5BoK5H54O8RV10qTbSOmkeFP0WB-AmWw-n4a8xzD_U
-Message-ID: <CAEyM3Y0WgRTmaD0G-=cdcjRyYB4ru9dyU=vLqb_9taXUizVPgw@mail.gmail.com>
-Subject: Re: [PATCH 25.11] table: fix no cast overflow
+Date: Wed, 9 Dec 2026 11:40:54 +0300
+X-Gm-Features: Aa3M54rgRpWJ1lNvw4dAkgLG9vAMOP7t6l--7IxwUAHPuOIIPlbarAOHk5iT4Nk
+Message-ID: <CAEyM3Y2fnjLq+y9KRJXM8v4=frt6hk63uTZyjvW_-PPgdKZ6EA@mail.gmail.com>
+Subject: Re: [PATCH] table: fix overflow in rte_swx_table_selector_create
 To: Cristian Dumitrescu <cristian.dumitrescu@intel.com>
-Cc: dev@dpdk.org, stable@dpdk.org
+Cc: dev@dpdk.org, stable@dpdk.org, Alexey Simakov <bigalex934@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 X-Mailman-Approved-At: Wed, 09 Dec 2026 12:05:56 +0100
 X-BeenThere: dev@dpdk.org
@@ -104,74 +104,42 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi,
 Gentle ping on this patch. Please let me know if any changes or further
-information are needed (I will fix the tags "Fixes" and the "From" field in
-version 2 of the patch).
+information are needed (I will fix the tag "Fixes" in version 2 of the patch).
 Thanks,
 Mark.
 
-
-On Fri, 13 Nov 2026 at 17:35, Bulatov Mark <ms.bulatov7@gmail.com> wrote:
+On Fri, 13 Nov 2026 at 17:26, Bulatov Mark <ms.bulatov7@gmail.com> wrote:
 >
-> From: Mark Bulatov <ms.bulatov7@gmail.com>
->
-> The sum p->n_buckets + n_buckets_ext fits within the bounds of a uint32_t.
-> However, multiplying this result by bucket_size causes an overflow.
+> table_create_check() checks the bounds of params->n_groups_max and
+> group_size individually. However, this does not guarantee that their
+> product will not cause an overflow.
 >
 > Fix this by using type casting.
 >
 > Found by Linux Verification Center (linuxtesting.org) with SVACE.
 >
-> Fixes: fc972a1305 ("table: rework 16-byte key hash tables")
-> Fixes: ea31510376 ("table: rework 32-byte key hash tables")
-> Fixes: 36842d0aee ("table: rework 8-byte key hash tables")
+> Fixes: f7598a62d1 ("table: support selector table")
 > Cc: stable@dpdk.org
 >
+> Signed-off-by: Alexey Simakov <bigalex934@gmail.com>
 > Signed-off-by: Mark Bulatov <ms.bulatov7@gmail.com>
 > ---
->  lib/table/rte_table_hash_key16.c | 2 +-
->  lib/table/rte_table_hash_key32.c | 2 +-
->  lib/table/rte_table_hash_key8.c  | 2 +-
->  3 files changed, 3 insertions(+), 3 deletions(-)
+>  lib/table/rte_swx_table_selector.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 >
-> diff --git a/lib/table/rte_table_hash_key16.c b/lib/table/rte_table_hash_key16.c
-> index 5b69106dd7..99ccf3f549 100644
-> --- a/lib/table/rte_table_hash_key16.c
-> +++ b/lib/table/rte_table_hash_key16.c
-> @@ -394,7 +394,7 @@ rte_table_hash_create_key16_ext(void *params,
->                 KEYS_PER_BUCKET * entry_size);
->         stack_size = RTE_CACHE_LINE_ROUNDUP(n_buckets_ext * sizeof(uint32_t));
->         total_size = sizeof(struct rte_table_hash) +
-> -               (p->n_buckets + n_buckets_ext) * bucket_size + stack_size;
-> +               (uint64_t)(p->n_buckets + n_buckets_ext) * bucket_size + stack_size;
->         if (total_size > SIZE_MAX) {
->                 TABLE_LOG(ERR, "%s: Cannot allocate %" PRIu64 " bytes "
->                         "for hash table %s",
-> diff --git a/lib/table/rte_table_hash_key32.c b/lib/table/rte_table_hash_key32.c
-> index 0963f57828..1b359bbeb8 100644
-> --- a/lib/table/rte_table_hash_key32.c
-> +++ b/lib/table/rte_table_hash_key32.c
-> @@ -403,7 +403,7 @@ rte_table_hash_create_key32_ext(void *params,
->                 KEYS_PER_BUCKET * entry_size);
->         stack_size = RTE_CACHE_LINE_ROUNDUP(n_buckets_ext * sizeof(uint32_t));
->         total_size = sizeof(struct rte_table_hash) +
-> -               (p->n_buckets + n_buckets_ext) * bucket_size + stack_size;
-> +               (uint64_t)(p->n_buckets + n_buckets_ext) * bucket_size + stack_size;
->         if (total_size > SIZE_MAX) {
->                 TABLE_LOG(ERR, "%s: Cannot allocate %" PRIu64 " bytes "
->                         "for hash table %s",
-> diff --git a/lib/table/rte_table_hash_key8.c b/lib/table/rte_table_hash_key8.c
-> index 5e9dcf10ee..8fd80edafc 100644
-> --- a/lib/table/rte_table_hash_key8.c
-> +++ b/lib/table/rte_table_hash_key8.c
-> @@ -379,7 +379,7 @@ rte_table_hash_create_key8_ext(void *params, int socket_id, uint32_t entry_size)
->                 KEYS_PER_BUCKET * entry_size);
->         stack_size = RTE_CACHE_LINE_ROUNDUP(n_buckets_ext * sizeof(uint32_t));
->         total_size = sizeof(struct rte_table_hash) +
-> -               (p->n_buckets + n_buckets_ext) * bucket_size + stack_size;
-> +               (uint64_t)(p->n_buckets + n_buckets_ext) * bucket_size + stack_size;
+> diff --git a/lib/table/rte_swx_table_selector.c b/lib/table/rte_swx_table_selector.c
+> index d42f67f157..d976904b7d 100644
+> --- a/lib/table/rte_swx_table_selector.c
+> +++ b/lib/table/rte_swx_table_selector.c
+> @@ -289,7 +289,7 @@ rte_swx_table_selector_create(struct rte_swx_table_selector_params *params,
 >
->         if (total_size > SIZE_MAX) {
->                 TABLE_LOG(ERR, "%s: Cannot allocate %" PRIu64 " bytes "
+>         /* Group. */
+>         group_size = params->n_members_per_group_max * sizeof(uint32_t);
+> -       t->group_table_size = params->n_groups_max * group_size;
+> +       t->group_table_size = (uint64_t)params->n_groups_max * group_size;
+>
+>         t->group_table = env_calloc(t->group_table_size, RTE_CACHE_LINE_SIZE, numa_node);
+>         if (!t->group_table)
 > --
 > 2.39.5
 >
