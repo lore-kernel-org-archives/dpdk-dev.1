@@ -2,77 +2,78 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5623606A31D
-	for <dpdk-dev@archiver.kernel.org>; Wed,  9 Dec 2026 16:49:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 926CD606A31D
+	for <dpdk-dev@archiver.kernel.org>; Wed,  9 Dec 2026 16:55:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=gnpKwp/G
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=HZuR18bK
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 232DD4028E;
-	Wed,  9 Dec 2026 17:49:22 +0100 (CET)
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com
- [209.85.214.177])
- by mails.dpdk.org (Postfix) with ESMTPS id 5FA60400EF
- for <dev@dpdk.org>; Wed,  9 Dec 2026 17:49:21 +0100 (CET)
-Received: by mail-pl1-f177.google.com with SMTP id
- d9443c01a7336-2f04b676219so8282855ad.0
- for <dev@dpdk.org>; Wed, 09 Dec 2026 08:49:21 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 0A79740A6C;
+	Wed,  9 Dec 2026 17:55:14 +0100 (CET)
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com
+ [209.85.210.173])
+ by mails.dpdk.org (Postfix) with ESMTPS id 106E24028E
+ for <dev@dpdk.org>; Wed,  9 Dec 2026 17:55:12 +0100 (CET)
+Received: by mail-pf1-f173.google.com with SMTP id
+ d2e1a72fcca58-8e0aee413c2so676480b3a.2
+ for <dev@dpdk.org>; Wed, 09 Dec 2026 08:55:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796834960;
- x=1797439760; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796835310;
+ x=1797440110; darn=dpdk.org; 
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=/ERxOZDLr/5K9jCqsmr8Mzn3sLzDRBRbbrzxDVRJCuk=;
- b=gnpKwp/GXAKYxTKahkxKwnLqtheUw8zs2KllEaDB8YCxdhbJ2ARA1NwvGplwfK6ya0
- ML8VMpyAwol/6vF/sGlj+N5Z7ElvDvAfmo5eoVGcODAAVdOXyB9X6gf7n/ck6gghgq/u
- CksR2dBF9Sj20HXmaLNmFCumGwfPGSFvK0Nl+Fia2e4d8I7bgA1mcA0uNVU+gwHN2azS
- vaRB43HBNhxLA9TbQXLhtAkPQpZajfwQdGuQWLyUXdgcfeCHdDZhsS7tsEpYMtqJ07oX
- EawmRN78sB0dY0v2hmjWqFr2T0pJ+lgsGF67gOyfg7xtF1uVRuO4Wu0HhomlJsYrUqfg
- i5cw==
+ bh=Im1V5IvweF2aokmtQvKDBntnkFnboxkObo4SMRjsrZo=;
+ b=HZuR18bK0/sn4ljm/ZE0C6ZGFuoreWreoQO54/RZQ4iLLVRB+7hnGAwZ/bW6wzQqqP
+ hBiI0tT1vn2Gp3qHEauY5VGKjmUt+2cbDhkspKGZCeQTxxMjzKWuXWoK+dvdw0dOygls
+ ONONlGWTm0lCgDB6muC9NHCWhJGObHSJ7iNwEWGySgzWchJTTdoeQ8VAbRzaPweHlZP7
+ vDxArPXJI2jtWRp/WgXj0zH00Hj7E8bi6XRYZbOwFwuIqI8vBe+CbdKmvUntII2NNooy
+ /TxIhX00P65hkIvGR9doM+HFlpigxExV6tXOw5mBLBMjS3ljxQ3LUfRNzNe2nLHRLIGK
+ HwwQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796834960; x=1797439760;
+ d=1e100.net; s=20260707; t=1796835310; x=1797440110;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=/ERxOZDLr/5K9jCqsmr8Mzn3sLzDRBRbbrzxDVRJCuk=;
- b=mH2hNLO9OmGEUna0dVNByBFP519cay1U/PaijHPaCSXNjDinTqvv6Ox55xWaQgOMHt
- GhGq6vNhXRLaNbDc27XHGMZjNWsCkMQvpWskrpMzcp/1y58DYrgS7MIdH+jIFCT94eG7
- 7wn8eNTivxC8HcDbJV2jJmsMDuoZyakWVMRHxQprydiK5rY3rJVD0Cjtnmn9lm9BnbAw
- YGX0/0crJvvymHh2g15IS8LZ3pJG6Bdatlh+GFYT4amz9IhSJ27O9z3QEqc4MMN8p3t6
- u2LafQRzo874rB1Q7KdpwwN1004p7rZdEN+lv36xUblaRBq2x0nKgCS6buY1yUuEYB0X
- dHIw==
+ bh=Im1V5IvweF2aokmtQvKDBntnkFnboxkObo4SMRjsrZo=;
+ b=xtgMS/mhJP2zjeofPJiwLXCQ9CRyQSrDerKYj2CpOjUI4+BrCrK1ms4lHjZF3SZI8c
+ VihMJBlHIdwZHAwg+2/XMeaQJWSZEA/gYD8Z5/WsNC/prCcLpLaL+v+bEuhXaNIdYO7S
+ PmRCeCgFuzIbKeHxOlWrvIgoW6R37dZYHKIJhnNbGFdnA/KC77qlnc7f+FTpQbWIRAJi
+ n7rk3LWE6n2z9NSct+VSso4u0pRIT7tmbXnfUbN8rLk0SaojUg4IIy3W9Z80Z90rhfo1
+ YxGy5sP+AHAyLyytzlB1TJ5qIzyeEBJXTS9tkr4+Ou3acFFxGaWm2KgrpKkSgg2Ey0SE
+ EAVg==
 X-Forwarded-Encrypted: i=1;
- AL+hErH9OikWs8Tg5NAWTJMJdv00JRDUQlD71C7ZYmWh+Zzym17cRXgnoK7UQkoqLVwqwyY9IXk=@dpdk.org
-X-Gm-Message-State: AB4q+uHSt4HiEtusxfpUVei5ATs9osUY9B/pBbgUYCiIiWyJUpB6yVYJ
- jOgdStFdeqlN20NQfKlpvsUOijyCZNLffGNnqttWbeo1z0ZXoXAMGgJZG4nqv0NUIkA=
-X-Gm-Gg: AZFdTZeHsNlnqvbXxwpF5H2f1tIBZ71PKNdBshNQT9m1D/0h3XHa9mC1KOESh7FzuM6
- mRu2m0l/TpSeEpZRvVVRv1Cu6OwjPSdIhIaUWodcXLuPO0kLAAhaKJHDDbhlqpoL48XD8VjJNAA
- MgrmmpgY15tgbfilAR9vbMTZWvh8xMqPMJZpTahbiq3Cw5qLciy+uclIOaSk8Ryfhk1CK2t0XEg
- c7adZ4qolssmA8qVzwomakvkcFlLwakfjx4D8mCrWh2AkjNLXuTMTke6o7OSovXWgo8s3X656I0
- 03I1yXBGCEC6Bpfz/jlJFrs36yxWio0p67g6J3wEtm0CTyNoyW+vYaLho2XPzk3At21ZbrTqe0X
- pSSy5qjfp13J+emv4Wrd5PxXccmTKpP+Hklswp7qEN2GzPn1b2LIgAsB2WgaXiII2hHLHlwHMWq
- f+iRWKCZYADfcBD39DhYYbV4vv7MgSBuV4MTetyrSVC1FPVpP5O1jcS9td7+YSc93QivTJtme0H
- SK5f1ItCe34Lk8p6tblC8SF4r1mjWjF3wxiW+KR6wT5B3ngjqLt/b1chB7j7ecCTcZbhDk2ZYOg
- Uk+SF56lORWxABhsfxyEoyFFUGWwbYdkAoG8lQFFkCijJCDcTS08yLOpqqYCTK4MJzZ+tQ==
-X-Received: by 2002:a17:903:18b:b0:2ef:e680:4a02 with SMTP id
- d9443c01a7336-2f42c5a9248mr35508055ad.61.1796834959695; 
- Wed, 09 Dec 2026 08:49:19 -0800 (PST)
+ AL+hErG94IZQEUFFlW3qwn/ZiT9ABU+7GGWSHIU/Y1KVkqIYIIYo8JLPRr9RlCW4k4KGcuYIyRY=@dpdk.org
+X-Gm-Message-State: AB4q+uFdCRJcfiZRUFyKtCoJeUBllSnukqJ6PBH2IMqhEjkwpapF+BB2
+ d0anHja7Sf8TtAq0/UW6TMKwiCIMZ6cOWw2kZ+Uo4bgntnTQP6fFVelP/6bIMqc2bbc=
+X-Gm-Gg: AZFdTZfRpStaD0k3ATFrps/3YVvWinlTy4Au0ViXLq2mpnv5+u4SBDkm/rOAM9+b8IM
+ REqJhl8y7ij8Kszwcd4UGk+6VJRSHITdj1EZOIMdZDTLUR5fh994yHXlAC/FZnSIhSEsMBhqhLt
+ Z2RDMMiravz006yV78fy8IhOnkv/SBEIyMFAtphGwhfGSU6WZFnr0GlJFOsBJL8nLk8dqT/MpcD
+ KEpuqGMBpaFuqXIMyCxsZJLo7UMw3BeBygQAHIiblGk8UhVhR3ObOwuk2MxHC5cJUyC5yaGRW/P
+ tKPbwl45kWS0KVXL5JQ3Gxw2fdgl8LN1iuP2kpmNCyPzgCLhEY5l6A+ImVRUia+rj7XZxzPKSDf
+ hXKdvRk33kG9N17Im777YZn9ZxWQRos7BXaU5my79VxhtQG+AgkdNyCItJvyTfDdOSTJX5s3oCB
+ sD7NZOafp/gL0+W8ZcJpnOa6frRNLtLWvMRkkEXfXBp+Y+2JYW/93t4ssLsqsvb+TcrOPMwE0Fp
+ daZ+0iw3tY6MfSE4CjKcyvbBHQl8v3D4zfXgJdLF/+UxAGEKep1c6cx5Pp4TsndhLLUCX27b7+3
+ fD+JvzpSfnZT+dm9sEgcmYrmn/IAtQtJHy9FDaZF6EvCtttW0SrzbSIHCIFcqRpqElzp0CVMVW8
+ cgMORLJeLtPC91c8=
+X-Received: by 2002:a05:6a00:1bcc:b0:886:458a:42e9 with SMTP id
+ d2e1a72fcca58-8e4fffae00amr3499255b3a.49.1796835310483; 
+ Wed, 09 Dec 2026 08:55:10 -0800 (PST)
 Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f42c4124bdsm20382785ad.73.2026.12.09.08.49.19
+ d2e1a72fcca58-8e4fc17c45bsm2157324b3a.35.2026.12.09.08.55.10
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 08:49:19 -0800 (PST)
-Date: Wed, 9 Dec 2026 08:49:17 -0800
+ Wed, 09 Dec 2026 08:55:10 -0800 (PST)
+Date: Wed, 9 Dec 2026 08:55:08 -0800
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: =?UTF-8?B?0JzQsNGA0Log0JHRg9C70LDRgtC+0LI=?= <ms.bulatov7@gmail.com>
 Cc: Cristian Dumitrescu <cristian.dumitrescu@intel.com>, dev@dpdk.org,
- stable@dpdk.org
-Subject: Re: [PATCH 25.11] table: fix no cast overflow
-Message-ID: <20261209084917.65ecaca0@phoenix.local>
-In-Reply-To: <CAEyM3Y0WgRTmaD0G-=cdcjRyYB4ru9dyU=vLqb_9taXUizVPgw@mail.gmail.com>
-References: <20261113143429.6366-1-ms.bulatov7@gmail.com>
- <CAEyM3Y0WgRTmaD0G-=cdcjRyYB4ru9dyU=vLqb_9taXUizVPgw@mail.gmail.com>
+ stable@dpdk.org, Alexey Simakov <bigalex934@gmail.com>
+Subject: Re: [PATCH] table: fix overflow in rte_swx_table_selector_create
+Message-ID: <20261209085508.1740feba@phoenix.local>
+In-Reply-To: <CAEyM3Y2fnjLq+y9KRJXM8v4=frt6hk63uTZyjvW_-PPgdKZ6EA@mail.gmail.com>
+References: <20261113142559.5730-1-ms.bulatov7@gmail.com>
+ <CAEyM3Y2fnjLq+y9KRJXM8v4=frt6hk63uTZyjvW_-PPgdKZ6EA@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -86,97 +87,111 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 9 Dec 2026 11:36:26 +0300
+On Wed, 9 Dec 2026 11:40:54 +0300
 =D0=9C=D0=B0=D1=80=D0=BA =D0=91=D1=83=D0=BB=D0=B0=D1=82=D0=BE=D0=B2 <ms.bul=
 atov7@gmail.com> wrote:
 
 > Hi,
 > Gentle ping on this patch. Please let me know if any changes or further
-> information are needed (I will fix the tags "Fixes" and the "From" field =
-in
-> version 2 of the patch).
+> information are needed (I will fix the tag "Fixes" in version 2 of the pa=
+tch).
 > Thanks,
 > Mark.
+>=20
+> On Fri, 13 Nov 2026 at 17:26, Bulatov Mark <ms.bulatov7@gmail.com> wrote:
+> >
+> > table_create_check() checks the bounds of params->n_groups_max and
+> > group_size individually. However, this does not guarantee that their
+> > product will not cause an overflow.
+> >
+> > Fix this by using type casting.
+> >
+> > Found by Linux Verification Center (linuxtesting.org) with SVACE.
+> >
+> > Fixes: f7598a62d1 ("table: support selector table")
+> > Cc: stable@dpdk.org
+> >
+> > Signed-off-by: Alexey Simakov <bigalex934@gmail.com>
+> > Signed-off-by: Mark Bulatov <ms.bulatov7@gmail.com>
+> > ---
 
-This patch dos not apply to current DPDK and was not valid.
+Sorry, went back and did AI review
 
-AI review:
-Review: [PATCH 25.11] table: fix no cast overflow
-Checked against v25.11 lib/table/rte_table_hash_key{8,16,32}.c
+Review: [PATCH] table: fix overflow in rte_swx_table_selector_create
 
-Error
+Errors
+------
 
-1. The patch changes nothing. In all three create_ext functions:
+The widening cast is on the wrong multiply, so the truncation the
+commit message describes is still there.
 
-	uint64_t bucket_size, stack_size, total_size;
-	uint32_t n_buckets_ext, i;
+	group_size =3D params->n_members_per_group_max * sizeof(uint32_t);
+	t->group_table_size =3D (uint64_t)params->n_groups_max * group_size;
+
+group_size is uint32_t (line 272).  The first expression is evaluated
+in size_t because of sizeof, then narrowed on assignment, so it wraps
+whenever n_members_per_group_max >=3D 1U << 30.  table_create_check()
+permits up to 1U << 31:
+
+	(params->n_members_per_group_max > 1U << 31)
+
+With n_members_per_group_max =3D (1U << 30) + 1 and n_groups_max =3D 1,
+group_size becomes 4 and group_table_size becomes 4 instead of
+4294967300.  env_calloc() then returns a 4-byte region, and group_set()
+indexes it up to t->params.n_members_per_group_max words:
+
+	uint32_t *gt =3D &t->group_table[group_id *
+		t->params.n_members_per_group_max];
+
+That is a heap out-of-bounds write, which is the case the patch is
+meant to close.
+
+Widening group_size fixes both multiplies and makes the cast on
+n_groups_max unnecessary:
+
+	uint64_t group_size;
 	...
-	total_size =3D sizeof(struct rte_table_hash) +
-		(p->n_buckets + n_buckets_ext) * bucket_size + stack_size;
-
-   bucket_size is uint64_t, so the multiplication is already done in
-   64 bits by the usual arithmetic conversions. The cast added here is
-   on an operand that gets converted anyway. Same object code before
-   and after.
-
-   The commit message says the sum fits in 32 bits (true: n_buckets
-   <=3D 2^31, n_buckets_ext <=3D 2^30 + 3) and the multiply overflows
-   (false). This is an SVACE false positive.
-
-2. The real 32-bit overflow is a few lines further down and is not
-   touched. struct rte_table_hash has
-
-	uint32_t n_buckets;
-	uint32_t bucket_size;
-
-   and every index into f->memory[] is uint32_t * uint32_t:
-
-	f->stack =3D (uint32_t *)
-		&f->memory[(p->n_buckets + n_buckets_ext) * f->bucket_size];
-
-	bucket =3D ... &f->memory[bucket_index * f->bucket_size];
-
-	bucket =3D ... &f->memory[(f->n_buckets + bucket_index) *
-			f->bucket_size];
-
-   plus the lookup macros and the lru create loop. total_size is
-   computed in 64 bits and the allocation succeeds, but once the
-   bucket array passes 4 GB (e.g. key32, 2^24 buckets of 256 bytes)
-   these offsets wrap and stack/buckets alias low memory in the
-   table. key8 line 418, key16 line 431, key32 line 441 for the
-   stack pointer; the bucket lookups are in add/delete/lookup.
-
-   If the goal is to fix overflow here, fix those. Either make the
-   offset 64-bit:
-
-	&f->memory[(size_t)bucket_index * f->bucket_size]
-
-   at each site (a small inline helper taking f and index would
-   avoid repeating it), or reject tables that need more than
-   UINT32_MAX bytes of buckets in create:
-
-	if ((uint64_t)(p->n_buckets + n_buckets_ext) * bucket_size >
-	    UINT32_MAX) {
-		TABLE_LOG(ERR, "%s: table %s too large", __func__, p->name);
-		return NULL;
-	}
-
-   (and the equivalent for n_buckets * bucket_size in create_lru).
-   The second is the smaller change and does not touch the fast path.
+	group_size =3D (uint64_t)params->n_members_per_group_max *
+		sizeof(uint32_t);
+	t->group_table_size =3D (uint64_t)params->n_groups_max * group_size;
 
 Info
+----
 
-- Fixes: tags use 10 character hashes; DPDK wants 12.
-- Subject prefix "[PATCH 25.11]" sent to dev@: this code is the same
-  on main. A fix goes to main first and is backported from there.
-- The commit message should state the conditions under which the
-  bug triggers (table size), not only the tool that reported it.
+Pre-existing, not introduced by this patch.
 
-Recommend: reject as is; resubmit against main fixing the f->memory
-index arithmetic.
+table_params_copy() rounds both limits up to a power of two:
+
+	t->params.n_groups_max =3D rte_align32pow2(params->n_groups_max);
+	t->params.n_members_per_group_max =3D
+		rte_align32pow2(params->n_members_per_group_max);
+
+but the group table is sized from the caller's unrounded values
+(line 292), while group_set() bounds group_id against
+t->params.n_groups_max and strides by t->params.n_members_per_group_max
+(line 493).  For n_groups_max =3D 3, n_members_per_group_max =3D 3 the
+allocation is 36 bytes and the last group starts at byte 48.  Sizing
+from t->params.* rather than params->* would remove the mismatch.
+
+Pre-existing, not introduced by this patch.
+
+Two more unwidened multiplies of the same two fields remain in this
+file.  Line 180:
+
+	group_table_size =3D n_groups_max * n_members_per_group_max *
+		sizeof(uint32_t);
+
+n_groups_max * n_members_per_group_max is a 32-bit multiply and wraps
+before sizeof widens it, so rte_swx_table_selector_footprint_get()
+under-reports.  Line 493 computes the group offset with a 32-bit
+multiply as well.  Worth a follow-up patch while the SVACE results are
+in hand.
+
+Review-Result: ERROR
