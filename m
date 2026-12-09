@@ -2,81 +2,88 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F052606A335
-	for <dpdk-dev@archiver.kernel.org>; Wed,  9 Dec 2026 11:06:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9E2D606A32D
+	for <dpdk-dev@archiver.kernel.org>; Wed,  9 Dec 2026 11:06:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=dTptdw3J
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iZ+aeWJ0
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 3398A40DFB;
-	Wed,  9 Dec 2026 12:06:02 +0100 (CET)
-Received: from mx0a-0016f401.pphosted.com (mx0a-0016f401.pphosted.com
- [67.231.148.174])
- by mails.dpdk.org (Postfix) with ESMTPS id 575D94021E
- for <dev@dpdk.org>; Wed,  9 Dec 2026 07:28:30 +0100 (CET)
-Received: from pps.filterd (m0431384.ppops.net [127.0.0.1])
- by mx0a-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B95k95q3828157 for <dev@dpdk.org>; Tue, 8 Dec 2026 22:28:28 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=pfpt0220; bh=D
- SMJ7+INY8zCVjCVGXAvwx9SfSU1tZ6KvLy3bV+R+RI=; b=dTptdw3J3bfhM5SDy
- 0u22QRTTx4g0Kl/4+VIIfFlWTnPw2th7SKftUwrAKgFjhcqicF08cvMn6gB/csv/
- Vr1CymfkZP+f02gZuJ3oEW+ZFI69LAIGb5gXgmpF+PNoCK/Niyz0GoQgECvSWzKo
- cjvOLn8NhtttN1npC8a1Ub/SxM0p8SlwfRaCEZpGRpzvokaofFHCXkqMe/vVs/e3
- dFOc7LfzgY0P0jZB2/HxvJrHEBgL1Xgd5fMsL8ms6HSrT4GTiDrw5BmNXRe25h62
- EQr0NU5bXsbhvdXwNPyFmJj4xpbsEUzVNumGepFe5flTAVKcV0G42iyoh5yurHYe
- DW0vw==
-Received: from dc5-exch05.marvell.com ([199.233.59.128])
- by mx0a-0016f401.pphosted.com (PPS) with ESMTPS id 4jf11085ey-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
- for <dev@dpdk.org>; Tue, 08 Dec 2026 22:28:28 -0800 (PST)
-Received: from DC5-EXCH05.marvell.com (10.69.176.209) by
- DC5-EXCH05.marvell.com (10.69.176.209) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.17; Tue, 8 Dec 2026 22:28:28 -0800
-Received: from maili.marvell.com (10.69.176.80) by DC5-EXCH05.marvell.com
- (10.69.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
- Transport; Tue, 8 Dec 2026 22:28:28 -0800
-Received: from kdhanawade.marvell.com (unknown [10.29.45.45])
- by maili.marvell.com (Postfix) with ESMTP id 6DFF95B6940;
- Tue,  8 Dec 2026 22:28:25 -0800 (PST)
-From: Alok Mishra <almishra@marvell.com>
-To: Nithin Dabilpuram <ndabilpuram@marvell.com>, Kiran Kumar K
- <kirankumark@marvell.com>, Sunil Kumar Kori <skori@marvell.com>, Satha Rao
- <skoteshwar@marvell.com>, Harman Kalra <hkalra@marvell.com>
-CC: <dev@dpdk.org>, <jerinj@marvell.com>, Ashwin Sekhar T K
- <asekhar@marvell.com>
-Subject: [PATCH 2/2] common/cnxk: use cas128 to update pool op range on cn20k
-Date: Wed, 9 Dec 2026 11:27:56 +0500
-Message-ID: <20261209062756.2281399-2-almishra@marvell.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261209062756.2281399-1-almishra@marvell.com>
-References: <20261209062756.2281399-1-almishra@marvell.com>
+	by mails.dpdk.org (Postfix) with ESMTP id 0DBA340698;
+	Wed,  9 Dec 2026 12:06:03 +0100 (CET)
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com
+ [209.85.218.46])
+ by mails.dpdk.org (Postfix) with ESMTPS id 5AB874026D
+ for <dev@dpdk.org>; Wed,  9 Dec 2026 09:36:39 +0100 (CET)
+Received: by mail-ej1-f46.google.com with SMTP id
+ a640c23a62f3a-c5552e47aaaso79468366b.0
+ for <dev@dpdk.org>; Wed, 09 Dec 2026 00:36:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796805399; cv=none;
+ d=google.com; s=arc-20260327;
+ b=EMLxkTbOl2ZuwFGz/uh51H6Ama/gRYiCC0LD9/5lFI4sfIdUYNyvlwBD7a8AWB53v5
+ nEcs9My5UUqUTw+Wev9QjpUw/fmjaqSiUYlXpglqfVb5G/jxXydAtNVrBD/pbRB8mWNq
+ kDnwvtuGsZ8HaG5Drl09GQjXKpvHzAUEPlvT1IxrmYhKpMDCaw6awXUv88zsDdjrnuyi
+ Tv8ZnqolSfzuhQaoW4xuI+e8wzyC3lIPAOMpmJgx8h/tiz9e4G7RjQ2nfUkPBgC2AM+c
+ qVHqGP3fULOO7a+1vMpNRrEb5NBK5PXVMnjDLuCHLj51IVYqetpkaCgMHqRzB5EaUMvr
+ HXuQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=3YEUutbPZkah8+xlU289BbwWlpp/WqY+z/Shjf7EBqk=;
+ fh=p7v9B5daEvMo7L8idpnfeYFywFSZBtbiTWRZ2Edk+Z8=;
+ b=n3DEgsEhKSEfMHMY7U4wvUgn/IMt1hngqBghzdcpHXGEs2B3Q7/h37PgTsja5qOfJZ
+ l+CMNL1Es1xRCq2lqpArEBrpZOo0++c79Qo7Q+rMHhpGEPSHf0nbphmdu3IyEzEH6ik3
+ tmTvVUDoAqM7NCOdWm/tF6PN47co8RfLPdoT04LlwdCa7ttRHWpNLd9uiA70Cf5QlHfe
+ CBMgYTQy9XNXj6lV5pJPXiaUQ0hBmSEwgqvby4y1rI1aow2BBnHaNib+yXl6Mn+ceKjk
+ btGlip5FpPdbTMEB1D+K3bj5a/jeVQ4ixsXea8i2QqDX4L0g5+O3Kp8oSqCTrFh2EiC9
+ DgqQ==; darn=dpdk.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796805399; x=1797410199; darn=dpdk.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=3YEUutbPZkah8+xlU289BbwWlpp/WqY+z/Shjf7EBqk=;
+ b=iZ+aeWJ0Gra9lIuOZezJ+zkfwxEEBS8JDZLQUTQxcA1uERnQ4abZyAGU9IjQz4CuXI
+ PIoBVXkvuvj+l8Phd5ZH/x2st4c/Grjg9w9z9jGNXwJhwn8M3itgxLSuN601zqHh+Yl8
+ 1L3ke2MZrdvbsP4FFjvCKco1AoCCtBfZhSwi8jShX0zlpd6guHyQVU4HnD8ML1BZruyY
+ GG962xW1prYjSiufrZiBNvysDR/0phMAVnZe6ZueMGM+WPU4UB9fSRpXiq81I3u03HwB
+ uhnCJPFDFmh3tsGOXBT/9ZKnd/USToq4/q7TfnizVW3wEzk2AwKCr99n87ppEnGhruh9
+ KD2A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796805399; x=1797410199;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=3YEUutbPZkah8+xlU289BbwWlpp/WqY+z/Shjf7EBqk=;
+ b=vojuL0E1EMOqCXZz9lPkwdVbnGNoqLWLQt7s7vllvUICvX0rwZonYmXIuDgx/nFq/w
+ e6j50RVvlc0K4Dq9eGTj4HHnfUDWwYJDTbodnoYykX1KGyk1UDZw5GyccKRiet665SA1
+ xOoDfjnMlZRm95bHQlDOOWI+3Qw42oCTjyLqjdshIP0bOaIfENkArDJGqHfXVeBYVUG7
+ FnkTYlx4PVEQFUq8hxuBel31Tlz4HvmUJipphfK94uAtA3Bj3nib+ZYI9paOlP2HNB01
+ s/V6CFzNbxuF/hWZphS+FsQ7vSoAS05FCaxNX3MuFRpO+C35ahW13KkjOH6gSFxJwRgF
+ qGOA==
+X-Gm-Message-State: APuU4Z/H9ppplSlD6tFHnmv3fePym6bJEI6pikKhcMw+0KCvSysmrZ6B
+ p/EtOaxxWv5jeL4oaE9YRpgX+rNTAdE4jGCMkmbLMyOwayh+Q6DMZ0K6BGK5S9tHpQLJP7NT6OO
+ w6wwuUzModor/voQYgEfr1mVlSR6RcXE=
+X-Gm-Gg: AZFdTZfsP5mpu39alJB/CoOv+Kgar4iuvpqidXei4UAuQX3PJevc45VcjlLCkcuOSpT
+ b0uwho7eCE+s/Smj+iOtkH1D9bsvlib/XfZFHBl1/XPZZa9/yIUn3eRToiPJuQuoH1yC+mv/ddO
+ vfS47qjg9DJtnYSrj1BWXDgjVNVM1idTK48Q01+HW0pgqy8hrzfy6YojpS5RePcVsycH7ga4Qxo
+ kVG33K89CjO0xjlfj7d1JEYbLANDQgFsX4qjW8W0BTWsTCjCZE6LhCnsjON0TKjvjZKkePWvQ0W
+ 3IoRjjwXxGBz5ZLQN2vafqcNzSC7W0q6tVYvEl2mc0P5UjROi5ljmYxHvEnK8dMQT1SZlkzP8BE
+ QgBIZWXd2iwqLadtw4uLasM3Ufx00as9o6iGMxLq9QEfB3dG+4txhgkr1OMC4jOwfYBo=
+X-Received: by 2002:a17:906:c304:b0:c51:2583:78b9 with SMTP id
+ a640c23a62f3a-c55961d2d4cmr102700066b.34.1796805398461; Wed, 09 Dec 2026
+ 00:36:38 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-Proofpoint-ORIG-GUID: akQ7MopE0qFymoVriZ74Jh4Q-86goAEp
-X-Authority-Analysis: v=2.4 cv=VKdIDNPX c=1 sm=1 tr=0 ts=6b18f50c cx=c_pps
- a=rEv8fa4AjpPjGxpoe8rlIQ==:117 a=rEv8fa4AjpPjGxpoe8rlIQ==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=l0iWHRpgs5sLHlkKQ1IR:22
- a=TtqV-g6YmW1Jfm2GSLaY:22 a=M5GUcnROAAAA:8 a=HIOS7DC7Y_afVhD5-XgA:9
- a=OBjm3rFKGHvpk9ecZwUJ:22
-X-Proofpoint-GUID: akQ7MopE0qFymoVriZ74Jh4Q-86goAEp
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAyMiBTYWx0ZWRfX81aT06apcH69
- LC4lstJcXc31BqSJXp92SMxuw52LLmLcBOWwp02YN3Q3wB6cZMmkC26IPA1eAtZkLX+Pzv6+eJv
- CzOW1xVCv6BsI35eJv8XhlIQoXmubAe89mAGasNs/1eFMflElq80xRoksCRM7z1nwhIfMZDPRKi
- leWDePMqXZct26drHNLQqtZ8r+BkOYHDycQ5qd8J2kgA7gUiKoYQjObaVjTiFYqkgcR9wIpvoVu
- rubGeyDXwizV/crtn/1macONH7chgNldeifhUFg+9lvztVbypqo4ExNJloSN3iVI6yAtsC0+/Fw
- mqRXTQzZfefhb1FEr+TZilL4UiQOEXXl7J0mtgdEGE4NiNFtrLVNJl588jAvQKh52azQKBBRecZ
- WbEoBmV3wPwPpoo/8KF5dqeQbRpIiYtQKkDCfcPuzndQKb60kh4n937fLBakNo9aCwEHpOHu0OL
- vB7sgul3VyH1M6bFtfQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAyMiBTYWx0ZWRfX7HcyF50Y/+E+
- Xl4GoAwuLW7v4kw6ryB1V9fK+wnGSCQ1hB2tBEcTw0A5JByD+70y0igu26Jg5wHs5QG6M//ukpd
- Z2w8gD9/OqEQqWhBIzrjiXTsFqyzuJc=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
+References: <20261113143429.6366-1-ms.bulatov7@gmail.com>
+In-Reply-To: <20261113143429.6366-1-ms.bulatov7@gmail.com>
+From: =?UTF-8?B?0JzQsNGA0Log0JHRg9C70LDRgtC+0LI=?= <ms.bulatov7@gmail.com>
+Date: Wed, 9 Dec 2026 11:36:26 +0300
+X-Gm-Features: Aa3M54rZLMihCeQW9GuFC5BoK5H54O8RV10qTbSOmkeFP0WB-AmWw-n4a8xzD_U
+Message-ID: <CAEyM3Y0WgRTmaD0G-=cdcjRyYB4ru9dyU=vLqb_9taXUizVPgw@mail.gmail.com>
+Subject: Re: [PATCH 25.11] table: fix no cast overflow
+To: Cristian Dumitrescu <cristian.dumitrescu@intel.com>
+Cc: dev@dpdk.org, stable@dpdk.org
+Content-Type: text/plain; charset="UTF-8"
 X-Mailman-Approved-At: Wed, 09 Dec 2026 12:05:56 +0100
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
@@ -87,43 +94,84 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ashwin Sekhar T K <asekhar@marvell.com>
+Hi,
+Gentle ping on this patch. Please let me know if any changes or further
+information are needed (I will fix the tags "Fixes" and the "From" field in
+version 2 of the patch).
+Thanks,
+Mark.
 
-Use CAS128 write to update ptr_start/ptr_end in the pool
-(or halo) context on CN20K instead of STP.
 
-Signed-off-by: Ashwin Sekhar T K <asekhar@marvell.com>
----
- drivers/common/cnxk/roc_npa.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/common/cnxk/roc_npa.c b/drivers/common/cnxk/roc_npa.c
-index 176a26dc6a..95ca7ba5f4 100644
---- a/drivers/common/cnxk/roc_npa.c
-+++ b/drivers/common/cnxk/roc_npa.c
-@@ -42,8 +42,13 @@ roc_npa_pool_op_range_set(uint64_t aura_handle, uint64_t start_iova,
- 	lim[reg].ptr_start = PLT_MIN(lim[reg].ptr_start, start_iova);
- 	lim[reg].ptr_end = PLT_MAX(lim[reg].ptr_end, end_iova);
- 
--	roc_store_pair(lim[reg].ptr_start, reg, start);
--	roc_store_pair(lim[reg].ptr_end, reg, end);
-+	if (roc_model_is_cn20k()) {
-+		roc_atomic128_cas_noreturn(lim[reg].ptr_start, reg, start);
-+		roc_atomic128_cas_noreturn(lim[reg].ptr_end, reg, end);
-+	} else {
-+		roc_store_pair(lim[reg].ptr_start, reg, start);
-+		roc_store_pair(lim[reg].ptr_end, reg, end);
-+	}
- }
- 
- void
--- 
-2.34.1
-
+On Fri, 13 Nov 2026 at 17:35, Bulatov Mark <ms.bulatov7@gmail.com> wrote:
+>
+> From: Mark Bulatov <ms.bulatov7@gmail.com>
+>
+> The sum p->n_buckets + n_buckets_ext fits within the bounds of a uint32_t.
+> However, multiplying this result by bucket_size causes an overflow.
+>
+> Fix this by using type casting.
+>
+> Found by Linux Verification Center (linuxtesting.org) with SVACE.
+>
+> Fixes: fc972a1305 ("table: rework 16-byte key hash tables")
+> Fixes: ea31510376 ("table: rework 32-byte key hash tables")
+> Fixes: 36842d0aee ("table: rework 8-byte key hash tables")
+> Cc: stable@dpdk.org
+>
+> Signed-off-by: Mark Bulatov <ms.bulatov7@gmail.com>
+> ---
+>  lib/table/rte_table_hash_key16.c | 2 +-
+>  lib/table/rte_table_hash_key32.c | 2 +-
+>  lib/table/rte_table_hash_key8.c  | 2 +-
+>  3 files changed, 3 insertions(+), 3 deletions(-)
+>
+> diff --git a/lib/table/rte_table_hash_key16.c b/lib/table/rte_table_hash_key16.c
+> index 5b69106dd7..99ccf3f549 100644
+> --- a/lib/table/rte_table_hash_key16.c
+> +++ b/lib/table/rte_table_hash_key16.c
+> @@ -394,7 +394,7 @@ rte_table_hash_create_key16_ext(void *params,
+>                 KEYS_PER_BUCKET * entry_size);
+>         stack_size = RTE_CACHE_LINE_ROUNDUP(n_buckets_ext * sizeof(uint32_t));
+>         total_size = sizeof(struct rte_table_hash) +
+> -               (p->n_buckets + n_buckets_ext) * bucket_size + stack_size;
+> +               (uint64_t)(p->n_buckets + n_buckets_ext) * bucket_size + stack_size;
+>         if (total_size > SIZE_MAX) {
+>                 TABLE_LOG(ERR, "%s: Cannot allocate %" PRIu64 " bytes "
+>                         "for hash table %s",
+> diff --git a/lib/table/rte_table_hash_key32.c b/lib/table/rte_table_hash_key32.c
+> index 0963f57828..1b359bbeb8 100644
+> --- a/lib/table/rte_table_hash_key32.c
+> +++ b/lib/table/rte_table_hash_key32.c
+> @@ -403,7 +403,7 @@ rte_table_hash_create_key32_ext(void *params,
+>                 KEYS_PER_BUCKET * entry_size);
+>         stack_size = RTE_CACHE_LINE_ROUNDUP(n_buckets_ext * sizeof(uint32_t));
+>         total_size = sizeof(struct rte_table_hash) +
+> -               (p->n_buckets + n_buckets_ext) * bucket_size + stack_size;
+> +               (uint64_t)(p->n_buckets + n_buckets_ext) * bucket_size + stack_size;
+>         if (total_size > SIZE_MAX) {
+>                 TABLE_LOG(ERR, "%s: Cannot allocate %" PRIu64 " bytes "
+>                         "for hash table %s",
+> diff --git a/lib/table/rte_table_hash_key8.c b/lib/table/rte_table_hash_key8.c
+> index 5e9dcf10ee..8fd80edafc 100644
+> --- a/lib/table/rte_table_hash_key8.c
+> +++ b/lib/table/rte_table_hash_key8.c
+> @@ -379,7 +379,7 @@ rte_table_hash_create_key8_ext(void *params, int socket_id, uint32_t entry_size)
+>                 KEYS_PER_BUCKET * entry_size);
+>         stack_size = RTE_CACHE_LINE_ROUNDUP(n_buckets_ext * sizeof(uint32_t));
+>         total_size = sizeof(struct rte_table_hash) +
+> -               (p->n_buckets + n_buckets_ext) * bucket_size + stack_size;
+> +               (uint64_t)(p->n_buckets + n_buckets_ext) * bucket_size + stack_size;
+>
+>         if (total_size > SIZE_MAX) {
+>                 TABLE_LOG(ERR, "%s: Cannot allocate %" PRIu64 " bytes "
+> --
+> 2.39.5
+>
