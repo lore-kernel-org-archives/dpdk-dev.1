@@ -2,96 +2,82 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75EFB606A31A
-	for <dpdk-dev@archiver.kernel.org>; Wed,  9 Dec 2026 19:19:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E79D60A260E
+	for <dpdk-dev@archiver.kernel.org>; Wed,  9 Dec 2026 19:34:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lBV18w2H
+	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=fdienbch
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 1EFA8402DF;
-	Wed,  9 Dec 2026 20:19:38 +0100 (CET)
-Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com
- [209.85.219.53])
- by mails.dpdk.org (Postfix) with ESMTPS id 2634D4028E
- for <dev@dpdk.org>; Wed,  9 Dec 2026 20:19:37 +0100 (CET)
-Received: by mail-qv1-f53.google.com with SMTP id
- 6a1803df08f44-91f0274f88cso14065926d6.0
- for <dev@dpdk.org>; Wed, 09 Dec 2026 11:19:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796843976; cv=none;
- d=google.com; s=arc-20260327;
- b=fTgUAh7OB67hID1XE5kdO5gewxKF85lrwa+nl62yGDLP4VRB1fZfj/0cb4T2ypyEbw
- QHkiF9VWIylsTbRRxUWhoT5CdE40ip7tT7oLeIKSn9x8FcDRdp4zWN50vn5Qn6XF7IxQ
- PZZaP+6TVt9yCP70VAmlCL1GUuY7AvgaUuTE71Fu4VavIO1L6dU9Xg9aVvDJdfvusARR
- WwBuewZrdA1qteo4gOCy43Ei8mSSW1pvwhCklJXIDcUIw6ETs+NuR+STL4Zpemd+jk5o
- 5UHZJIfwyLLjDTloUquEdVSV2S/JQ8pMqWP1OhSi39x8+/wwGvpsqAAuqPdHLUXyEVQz
- W3Wg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=zSkRwrYCNgl9hAjS8ce1/cld/76oBEnk7ooRI3sKsGs=;
- fh=rPcYKFxNjWoBzfMBhN058e85JEq1WVXSssaECaPNfdU=;
- b=KBwPwfOf1wrCmmnxx0+gqh5dggEGatU+b/ZTn5bOPPYi/DBxN/56D6IwJMZUby+Xi5
- /Jo0VGpYibqEXhcCJK6fIytnUE0HtVsINyg0MF21H/uQ/tHaLZ60d0cwch2PNh/3stJd
- HVBHYi+UvBA5UQRC9+2yWf1ZDeV7/iR04naMgTsAneQCJ8NzT1/wMOMUg+wei6Rw2zih
- U2Xi2jFnFHWR8A/3HZ3cVktatftAG0tnAWJo+uNjKGYUrtUFns4E6IC2dCIJsUk6QG7V
- 6n742OQ+GwKb3cSdBe/SoJuEXwSJfElhBUcopAENqT558AVAmUqBz66ycRrcpC0HjSu9
- QizA==; darn=dpdk.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	by mails.dpdk.org (Postfix) with ESMTP id CC08C402DF;
+	Wed,  9 Dec 2026 20:34:37 +0100 (CET)
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com
+ [209.85.215.171])
+ by mails.dpdk.org (Postfix) with ESMTPS id 6EF074028E
+ for <dev@dpdk.org>; Wed,  9 Dec 2026 20:34:36 +0100 (CET)
+Received: by mail-pg1-f171.google.com with SMTP id
+ 41be03b00d2f7-ce16b3e3f93so608247a12.2
+ for <dev@dpdk.org>; Wed, 09 Dec 2026 11:34:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796843976; x=1797448776; darn=dpdk.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796844875;
+ x=1797449675; darn=dpdk.org; 
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=zSkRwrYCNgl9hAjS8ce1/cld/76oBEnk7ooRI3sKsGs=;
- b=lBV18w2H3UVQ0iJZo9LpPq4l6sbKOFxLtvqX/vPivCSXYcAF/XUNOtpuLafacnpqgY
- dMG/b51iS0qTIAZwiRxMUOONioFxms1e4qzg3gvtVIZDXNavOwzjNPpNCnfmGTybpVUH
- cqOrtij+gioOpVUb8zMBuBxd0t7H1wI1EeyK8+CP52BfvaA6ozGW7JvcOSZHSL/l0RO4
- Jso9iT2ELRMFFnBEhhpVtQtG+uc5T96RWbdNfv+vfzW1SySQraKvBSDFo6nPFZM60sqg
- YFov7dF6NdznK7nbJeGrUwU95tnLLbT/dw2ggaM+GqLJUiFjNOyljIt2vUoiZvj/kx7b
- F4Zg==
+ bh=mwow1yZ9wRWeddv4Gn0desg6fUUTc2MRTAVQU3M4vmc=;
+ b=fdienbchH5u2FeR+VThHBcMzuJFtwlEzKQ7EAjA584EeQwKFpzCvQ5vl/IhGYMjPoZ
+ M8s1mYZ3aH/RetTQDEhrn1U1Baa0uyqkFqEjVa+gGbW6o1+CXc0vhJ3DFrbjzlZuprOS
+ Rp5HCzVTQ+9QvH7zKGEqW83TTlQwT99ZQxecMm7UL8kXcQ6gxZfGZ4ZMA+vytu9STMU1
+ utAPc8ennjgtFIuYzjEJ5FFhb4wRTe7qG58Vm97QBCZZc9jgiLS8pMLfY9PDP2Uqu/N2
+ F9+gFZK8rxmB4ZP72ttczax2qj3dfr2nqP6SE1X6hb4Hwc2MuDY7XLIWKNQHa8vLX3bJ
+ bAUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796843976; x=1797448776;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
+ d=1e100.net; s=20260707; t=1796844875; x=1797449675;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=zSkRwrYCNgl9hAjS8ce1/cld/76oBEnk7ooRI3sKsGs=;
- b=Vq3ZBOWTovvp5WBdnsXPbXj0ywUYBNIgMq5I1AUv7KXggbVrbKQUAAu0YJ/4HppRwS
- BKREOjUyCnp4pexIVWU2D+C+qcBwO7kTczJFJYTB8oY6J53PPHmgwNARMTirDhcekTaz
- rnBq/XJTc5onBxFuxMd7Of0DaHKlR0cDwqIbj8P3CxOjgJ3LE4mLs2F/3CzBXsNsjxEA
- S9UlKdaekoopk1YSPZDWxJ3RSqeZ/MBZ34SE41qo3rQblL+5h01EjY9+dJ83BuMo6Niu
- eyMPV0J4Z1E3cO8D2NvDyiiMdoGulvlCMbGE4rYn93S8VOVkodsMc+Z7NOxP+PKA0GG3
- v3Lw==
+ bh=mwow1yZ9wRWeddv4Gn0desg6fUUTc2MRTAVQU3M4vmc=;
+ b=VvxaEeHVsr8YqI8OfOWfzGSxPNXL1JP1vv3ZmblErcyo1/C8bknR0B55z+qi0YzNC6
+ +kSE5F1b+WgAw2r1/Vscc+/sdnrx7XpFJq0bBEisg04hvkRb7+qK+ROwWcoGYx1lCS5a
+ jFRhC/IVFBBYGRg3iVavFltlby9jJ63xW+PQ3Va4TIhv9CXfQeS/Vca1ahdn9UYyloqR
+ UmdSZVZX0Fu0X1CjKd5jZfUWDdWpLAePsRHE0KcMWzkMRQkZ8GdRmX0/xwNNJmSe9xKh
+ dWsMZqz+qsdMuxbzW2RVt3BY497G5k8xO+4z/3nOi0rj4zE5SnhANiEANg0mL3MCWJV9
+ 2uMQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErEuO9JnpbNWUtD6HIdKFJWVORIIDVoqhquEdZrvDtFjlvucZV/KTpQav+EtjUOnpVIfk+c=@dpdk.org
-X-Gm-Message-State: AB4q+uEtgWhBlrdi/wvrn7dTKGRQJF+oB3AlYZTrexyx6TcaPHW7XYnD
- d4kkcOJNgE3k7aaPMTnVtIZhCjiAQfkT05j/BQvK96Ce5nvxv9Xkk9q28E43YEej0RgC8gee4Sz
- V+RFwuCNKQyhyY6ylvdrdYf7flN8Udi0U4djb/j7Y
-X-Gm-Gg: AZFdTZfN36mDMHCvYfb2xSim84XXyzPcUaKQd8JPMCPEpBQjlJwMr6VHnNn0cxgzUQ1
- BxSEsKCkM+m+y8jGlQApmjqMhe6pfmEE7mZ9L+3Vy6/tMiPIR6DR9G6uDYLhAEXsdb9XkuOO0C1
- WQZd2tLTMtEa2RXaXEw7ZM1qxtDG3wUZ5vIpwdQUOmIKBbeI4wQhmo3niZAKVF/Y2NQORTWfegk
- HtaYlCy2bGMGJ5SGHhDpe4d0cN3myAFQG/yUdwpP8QyiFQu94TJvga30f3JtiVYEZd4JGLxGbPh
- Os3HmMwOfIqPwLR9x9OdpDQr47EFkVkohAoUMO7aLglow1G25xO7Oey2u1HYTI2dYP3lcsre2CT
- wMgmvyDc2AWbYZ3xTjZhiW2AC0v4JQAm3mUKxfpTxdbu3bCTUQhX4VNwAPZoiYxiTHeNeq+qbSU
- Rd5pvRsFinq7PXJbzw9vl7XmyBxIh+HPlfIgbCahmlpWTOdX1krZlanLEz1hKWa0GkGcRtxg==
-X-Received: by 2002:ad4:5c69:0:b0:921:1c48:d6b0 with SMTP id
- 6a1803df08f44-923c36f6d33mr55245516d6.31.1796843975365; Wed, 09 Dec 2026
- 11:19:35 -0800 (PST)
+ AL+hErHCJyaVOIREq9I/9guDXIBFJqGYhXwzq1YSm67HXGbibvnyg7fszUJpxWLDZZJSvcFkgbM=@dpdk.org
+X-Gm-Message-State: AB4q+uGuJBxrZcUcNw3MCDisL51xQzULWZB/uw02UBassdiAnV/bZlpe
+ WgPc8tfVrb7L9NDwj1VFF/gu33BApSwUsOMWDNyxbJSdaC35XRT9TKL/SJyVASd7DWw=
+X-Gm-Gg: AZFdTZfXcEuGFb6If8+3NbzDKOpF4ZEnkTyxuyMofrfc5Gq6sHP3l1bQK0F9KMMP+Ky
+ ihCvdLLvMT0R9VUUe4sgT1jE5XZ5x3Hu4Xfgjg9wRMTvukEIEVsnjqOHN88pLv40EqbiHEntgaf
+ p75A+4rU9DmL+MEMIJWj/g/jCXdZSRYF52Xiw31S1/RSxk0XrwdA2JWW027sJYZHHKyOve7sbOk
+ HV6lLM9et2nmrP9RPVrG3cySQe8lYCSVYEjiDJIeAD+QiyD9jzzHI8nQV8bGDI+Z2fvdppXX0l9
+ SKA1aKAv+2YRq7YgjTjLXsd4fd4lQZ84t403njw11d5ldSfeQ7o4gbqslwod6EULBOOqhfzjwDa
+ 61uopVkpZ/LPxW0IGBlCHVFg74FCLzuVz38CkrrUTnwZNAHXY/M4d6RqxJ2rzvmUcFSDQ5Q9LbL
+ X1M6+whWd7/LXQwA+HsQADkbbBeWRxRaHl9KrUPx3FsONyabijSxvl5lxl+Udy50UomvHR2H54J
+ yc1vuqjcDG8nFbQmvnkD7n7qd9P2NSC/B0mVMVJMDo4i2lP77pAa0cM22r8LZoowCuqxyp1pQoN
+ PYcYkuRnPRKJH17iXIEkZxMHN9wKGdRdqqaCfFX3he1XUnXAC5PzzwdILRrM1selBnxb0w==
+X-Received: by 2002:a17:90a:fc47:b0:3b5:834a:e1d6 with SMTP id
+ 98e67ed59e1d1-3b86f85815amr4055455a91.63.1796844874820; 
+ Wed, 09 Dec 2026 11:34:34 -0800 (PST)
+Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b89d258e57sm562177a91.10.2026.12.09.11.34.34
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 09 Dec 2026 11:34:34 -0800 (PST)
+Date: Wed, 9 Dec 2026 11:34:32 -0800
+From: Stephen Hemminger <stephen@networkplumber.org>
+To: Vincent Jardin <vjardin@free.fr>
+Cc: Yipeng Wang <yipeng1.wang@intel.com>, Sameh Gobriel
+ <sameh.gobriel@intel.com>, Bruce Richardson <bruce.richardson@intel.com>,
+ Vladimir Medvedkin <vladimir.medvedkin@intel.com>, Pablo de Lara
+ <pablo.de.lara.guarch@intel.com>, dev@dpdk.org, stable@dpdk.org
+Subject: Re: [PATCH] hash: fix C23 build with Clang 16 and 17
+Message-ID: <20261209113432.459e1e44@phoenix.local>
+In-Reply-To: <20261209-vj_jhash_clang_c23-v1-1-7ebe439bee9a@free.fr>
+References: <20261209-vj_jhash_clang_c23-v1-1-7ebe439bee9a@free.fr>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261203232637.1044501-1-joshwash@google.com>
- <20261204111316.53553b15@phoenix.local>
-In-Reply-To: <20261204111316.53553b15@phoenix.local>
-From: "Jasper Tran O'Leary" <jtranoleary@google.com>
-Date: Wed, 9 Dec 2026 11:19:24 -0800
-X-Gm-Features: Aa3M54pc50pmahKn9CIxnGJTKQ62J9UlBrHiIrBgV3kYVCq3Y9TmE70Kc8WASV0
-Message-ID: <CAAESxLLCxc6B42pk+e4sa8h5M2bifvtQc1Ux6bj=n=EidS+1CA@mail.gmail.com>
-Subject: Re: [PATCH 00/12] net/gve: stability fixes and DQO scattered Rx
- support
-To: Stephen Hemminger <stephen@networkplumber.org>
-Cc: Joshua Washington <joshwash@google.com>, dev@dpdk.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -101,129 +87,32 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-13.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 4, 2026 at 11:13=E2=80=AFAM Stephen Hemminger
-<stephen@networkplumber.org> wrote:
->
-> Lots of feedback from AI review pass.
->
-> Review of "net/gve" series (12 patches), applied on top of 27.03-rc0.
-> Patches 04, 07, 08 and 12 need next-net context; hunks were adjusted
-> to apply here.  All 12 commits build with -Dwerror=3Dtrue.
+On Wed, 09 Dec 2026 19:04:55 +0100
+Vincent Jardin <vjardin@free.fr> wrote:
 
-Thanks for the review=E2=80=94Joshua will follow up with v2 but I'll respon=
-d here
-since all of the errors and warnings were on patches that I authored.
+> s is the misalignment of the key, which the header defines as 0 on x86,
+> where it does not matter: "s == 0" is then a constant, of type int as
+> any comparison in C.
+> 
+> As the right operand of ||, Clang 16 and 17 report a constant that is
+> not a bool, a rule of C++ that they also apply to C23: but an application
+> built with -Werror cannot include rte_jhash.h.
+> 
+> Fixes: 49361c3f3cfa ("hash: remove duplicated code")
+> Cc: stable@dpdk.org
+> 
+> Signed-off-by: Vincent Jardin <vjardin@free.fr>
+> ---
 
->
-> Errors
-> =3D=3D=3D=3D=3D=3D
->
-> Patch 07/12, 12/12: rxq->scatter is stale after reconfigure
->
-> rxq->scatter is latched at Rx queue setup:
-> ...
-> The comment 12/12 adds to gve_dev_start() already describes this
-> sequence ("keeps Rx queues already set up, so check them again"), so
-> refresh the flag there as well:
->
->         for (i =3D 0; i < dev->data->nb_rx_queues; i++) {
->                 struct gve_rx_queue *rxq =3D dev->data->rx_queues[i];
->
->                 if (rxq !=3D NULL)
->                         rxq->scatter =3D !!(dev->data->dev_conf.rxmode.of=
-floads &
->                                           RTE_ETH_RX_OFFLOAD_SCATTER);
->         }
+This only happens with older versions of clang, not reproducible with
+current versions. What version are you using.
 
-That refresh loop (and the comment above it) is already present in
-gve_dev_start() on dpdk-next-net from "net/gve: enforce Rx scatter
-offload in GQI", so it was likely missed when adjusting the hunks onto
-27.03-rc0. No change is needed when applied on dpdk-next-net.
-
-> Warnings
-> =3D=3D=3D=3D=3D=3D=3D=3D
->
-> Patch 07/12: rxm dereferenced without the NULL check added alongside
-> ...
-> sw_ring[rx_buf_id] is cleared as soon as a completion consumes it and
-> is only repopulated by gve_rx_refill_dqo() at the end of the burst, so
-> a buf_id repeated within one burst yields rxm =3D=3D NULL with drop_pkt
-> false.  gve_completed_buf_list_push() also runs twice for that id,
-> leaving completed_buf_list[id] =3D=3D id, which makes
-> gve_completed_buf_list_pop() hand out the same id indefinitely.  Make
-> the two paths agree:
-
-Will fix in v2 by checking rxm =3D=3D NULL before clearing
-sw_ring[rx_buf_id], pushing onto completed_buf_list, or incrementing
-nb_rx_hold.
-
-> Patch 07/12: duplicate cleanup in gve_release_rxq_mbufs()
-> ...
-> The first clear NULLs mbuf_head, so the second pair is dead rather
-> than a double free.  Drop the hunk from 07/12.
-
-Good catch, I'll drop the redundant cleanup hunk from patch 07/12 in v2.
-
-> Patch 10/12: documented full-match restriction is still unenforced
-> ...
-> gve.rst states "Masking is limited to full matches i.e. 0x00...0 or
-> 0xFF...F" and the commit message says masks are validated against
-> each protocol's supported fields.  Either check each
-> supported field ... or drop the claim from the documentation.
-
-Will fix in v2. The gVNIC backend only supports exact full-field masks
-(all-0s or all-1s per field), so we will validate each supported field
-mask accordingly and reject partial masks.
-
-> Info
-> =3D=3D=3D=3D
->
-> Patch 07/12: DQO Rx queue setup is unusable on a jumbo VPC until 12/12
-> ...
-> Both commits build, so bisect is safe, but a bisect
-> landing in 07..11 has no working DQO configuration on such a VPC.
-> Folding the condition into 07/12 avoids that.
-
-This is intentional because patch 07/12 targets stable backport and
-does not yet advertise or implement RTE_ETH_RX_OFFLOAD_SCATTER for DQO
-(which lands in 12/12), so gating on that offload in 07/12 would be
-unreachable via rte_eth_dev_configure(). Between 07/12 and 11/12, DQO
-remains usable on a jumbo VPC with an mbuf pool sized for
-max_mtu + RTE_ETHER_HDR_LEN, avoiding silent packet corruption without
-scatter support. I'd like to leave this check unconditional in 07/12.
-
-> Patch 12/12: RTE_MAX() is dead for DQO
-
-Will fix in v2 by using priv->max_mtu directly for DQO and logging
-"Max MTU" for that path.
-
-> Patch 12/12: frag_len is not checked against rx_buf_len
-> ...
-> Folding the test into gve_rx_seg_invalid_dqo() would cover both.
-
-Will fix in v2 by reading rx_desc->packet_len once and rejecting
-frag_len > rxq->rx_buf_len in gve_rx_seg_invalid_dqo().
-
-> Patch 07/12: DQO drop state needs an end-of-packet to clear
-> ...
-> Bounding it on the number of fragments dropped, rather than on EOP
-> alone, would make it self-recovering.
-
-Keeping drop-until-EOP. Any subsequent valid packet finishes with
-end_of_packet set, which clears drop_pkt and recovers automatically.
-Clearing drop_pkt mid-packet after an arbitrary fragment count risks
-delivering trailing fragments of a dropped jumbo frame as separate
-
-> Patch 09/12: gve_init_rss_config() error path leaves a dangling key
-> ...
-
-Will fix in v2 by zeroing gve_rss_conf up front, calling
-gve_free_rss_config() if indir allocation fails, and setting sizes only
-after both allocations succeed.
+My concern is that it is not worth adding noise just to work around
+a compiler bug on an old compiler.
