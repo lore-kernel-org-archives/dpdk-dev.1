@@ -2,28 +2,27 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEFFD606A31D
-	for <dpdk-dev@archiver.kernel.org>; Thu, 10 Dec 2026 00:29:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9F8A606A31A
+	for <dpdk-dev@archiver.kernel.org>; Thu, 10 Dec 2026 01:06:47 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 8FBF3402B3;
-	Thu, 10 Dec 2026 01:29:56 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id 190C5402B3;
+	Thu, 10 Dec 2026 02:06:46 +0100 (CET)
 Received: from inbox.dpdk.org (inbox.dpdk.org [95.142.172.178])
- by mails.dpdk.org (Postfix) with ESMTPS id 228D24027D
- for <dev@dpdk.org>; Thu, 10 Dec 2026 01:29:55 +0100 (CET)
+ by mails.dpdk.org (Postfix) with ESMTPS id 185354027D
+ for <dev@dpdk.org>; Thu, 10 Dec 2026 02:06:45 +0100 (CET)
 Received: by inbox.dpdk.org (Postfix, from userid 33)
- id EBF314D5BB; Thu, 10 Dec 2026 01:29:54 +0100 (CET)
+ id E39E54CCA5; Thu, 10 Dec 2026 02:06:44 +0100 (CET)
 From: bugzilla@dpdk.org
 To: dev@dpdk.org
-Subject: [DPDK/core Bug 1312] When iterating through the mbufs, mbuf->nb_segs
- indicates there are 21 segments, but when reaching the 8th mbuf, its
- mbuf->next pointer is NULL
-Date: Thu, 10 Dec 2026 00:29:55 +0000
+Subject: [DPDK/core Bug 1293] how to free mempool in secondary as prev
+ process exit unnormally without calling free function
+Date: Thu, 10 Dec 2026 01:06:44 +0000
 X-Bugzilla-Reason: AssignedTo
 X-Bugzilla-Type: changed
 X-Bugzilla-Watch-Reason: None
 X-Bugzilla-Product: DPDK
 X-Bugzilla-Component: core
-X-Bugzilla-Version: 20.11
+X-Bugzilla-Version: 21.11
 X-Bugzilla-Keywords: 
 X-Bugzilla-Severity: normal
 X-Bugzilla-Who: stephen@networkplumber.org
@@ -33,10 +32,10 @@ X-Bugzilla-Priority: Normal
 X-Bugzilla-Assigned-To: dev@dpdk.org
 X-Bugzilla-Target-Milestone: ---
 X-Bugzilla-Flags: 
-X-Bugzilla-Changed-Fields: resolution cc bug_status
-Message-ID: <bug-1312-3-juhd8Lac5Z@https.bugs.dpdk.org/>
-In-Reply-To: <bug-1312-3@https.bugs.dpdk.org/>
-References: <bug-1312-3@https.bugs.dpdk.org/>
+X-Bugzilla-Changed-Fields: resolution bug_status cc
+Message-ID: <bug-1293-3-9eq06lKNdP@https.bugs.dpdk.org/>
+In-Reply-To: <bug-1293-3@https.bugs.dpdk.org/>
+References: <bug-1293-3@https.bugs.dpdk.org/>
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
 X-Bugzilla-URL: https://bugs.dpdk.org/
@@ -58,28 +57,31 @@ X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,MAILING_LIST_MULTI,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-https://bugs.dpdk.org/show_bug.cgi?id=3D1312
+https://bugs.dpdk.org/show_bug.cgi?id=3D1293
 
 Stephen Hemminger (stephen@networkplumber.org) changed:
 
            What    |Removed                     |Added
 ----------------------------------------------------------------------------
          Resolution|---                         |INVALID
-                 CC|                            |stephen@networkplumber.org
              Status|UNCONFIRMED                 |RESOLVED
+                 CC|                            |stephen@networkplumber.org
 
---- Comment #9 from Stephen Hemminger (stephen@networkplumber.org) ---
-(In reply to tingsong from comment #4)
-> (In reply to Dmitry Kozlyuk from comment #2)
-> > Please tell the PMD and the exact HW model (CPU, NIC).
->=20
-> The DPDK driver for the PS1600 NIC is provided by the manufacturer of the
-> NIC itself, based on DPDK v20.11.
->=20
-> Thanks
+--- Comment #1 from Stephen Hemminger (stephen@networkplumber.org) ---
+DPDK bugzilla is poor choice of where to get questions answered, mailing li=
+sts
+or slack work better.
 
-Then you have a buggy network driver from the vendor.
-This bugzilla is for stock DPDK
+It maybe possible to do this but you to move all the resource management to=
+ the
+primary process and use an IPC like the DPDK mp message infrastructure to
+communicate state. But such an implementation would be complicated and frag=
+ile.
+
+In general the simplest is best. Have DPDK application as service started by
+systemd and it has process monitoring. If systemd detects crash, then do a =
+full
+restart
 
 --=20
 You are receiving this mail because:
