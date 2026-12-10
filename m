@@ -2,47 +2,33 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED867606A329
-	for <dpdk-dev@archiver.kernel.org>; Thu, 10 Dec 2026 14:48:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 444D9606A33A
+	for <dpdk-dev@archiver.kernel.org>; Thu, 10 Dec 2026 14:55:43 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id A29484029E;
-	Thu, 10 Dec 2026 15:48:47 +0100 (CET)
-Received: from inbox.dpdk.org (inbox.dpdk.org [95.142.172.178])
- by mails.dpdk.org (Postfix) with ESMTPS id 7E1C140041
- for <dev@dpdk.org>; Thu, 10 Dec 2026 15:48:46 +0100 (CET)
-Received: by inbox.dpdk.org (Postfix, from userid 33)
- id 725724D310; Thu, 10 Dec 2026 15:48:46 +0100 (CET)
-From: bugzilla@dpdk.org
-To: dev@dpdk.org
-Subject: [DPDK/ethdev Bug 2278] net/hinic3: mailbox last-segment length not
- validated
-Date: Thu, 10 Dec 2026 14:48:46 +0000
-X-Bugzilla-Reason: AssignedTo
-X-Bugzilla-Type: new
-X-Bugzilla-Watch-Reason: None
-X-Bugzilla-Product: DPDK
-X-Bugzilla-Component: ethdev
-X-Bugzilla-Version: 26.11
-X-Bugzilla-Keywords: 
-X-Bugzilla-Severity: normal
-X-Bugzilla-Who: yejiacheng4@h-partners.com
-X-Bugzilla-Status: UNCONFIRMED
-X-Bugzilla-Resolution: 
-X-Bugzilla-Priority: Normal
-X-Bugzilla-Assigned-To: dev@dpdk.org
-X-Bugzilla-Target-Milestone: ---
-X-Bugzilla-Flags: 
-X-Bugzilla-Changed-Fields: bug_id short_desc product version rep_platform
- op_sys bug_status bug_severity priority component assigned_to reporter
- target_milestone
-Message-ID: <bug-2278-3@https.bugs.dpdk.org/>
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-X-Bugzilla-URL: https://bugs.dpdk.org/
-Auto-Submitted: auto-generated
-X-Auto-Response-Suppress: All
+	by mails.dpdk.org (Postfix) with ESMTP id E8BA24029E;
+	Thu, 10 Dec 2026 15:55:41 +0100 (CET)
+Received: from tortuga.telka.sk (tortuga.telka.sk [185.14.234.118])
+ by mails.dpdk.org (Postfix) with ESMTPS id 229B640041
+ for <dev@dpdk.org>; Thu, 10 Dec 2026 15:55:41 +0100 (CET)
+Received: (qmail 7703 invoked from network); 10 Dec 2026 14:55:40 -0000
+Received: from il-bld.in.telka.sk (HELO il-bld.localdomain) (il-bld@10.0.0.17)
+ by tortuga.telka.sk with ESMTPSA (DHE-RSA-AES256-GCM-SHA384
+ encrypted); 10 Dec 2026 14:55:40 -0000
+Received: by il-bld.localdomain (Postfix, from userid 5001)
+ id 548B96020A; Thu, 10 Dec 2026 15:55:40 +0100 (CET)
+From: Marcel Telka <marcel@telka.sk>
+To: thomas@monjalon.net,
+	andrew.rybchenko@oktetlabs.ru
+Cc: dev@dpdk.org,
+	Marcel Telka <marcel@telka.sk>,
+	stable@dpdk.org
+Subject: [PATCH] ethdev: fix race in rte_eth_dev_get_module_info()
+Date: Thu, 10 Dec 2026 15:55:32 +0100
+Message-ID: <20261210145532.9945-1-marcel@telka.sk>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,90 +38,69 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-https://bugs.dpdk.org/show_bug.cgi?id=3D2278
+RTE_ETH_VALID_PORTID_OR_ERR_RET() checked port_id with no lock held,
+and the dev->dev_ops->get_module_info dereference that followed was
+also unsynchronized. A concurrent rte_eth_dev_close() ->
+rte_eth_dev_release_port() sets dev_ops to NULL under
+rte_mcfg_ethdev_get_lock(), in the same locked transaction as the
+state change the leading check relies on.
 
-            Bug ID: 2278
-           Summary: net/hinic3: mailbox last-segment length not validated
-           Product: DPDK
-           Version: 26.11
-          Hardware: All
-                OS: All
-            Status: UNCONFIRMED
-          Severity: normal
-          Priority: Normal
-         Component: ethdev
-          Assignee: dev@dpdk.org
-          Reporter: yejiacheng4@h-partners.com
-  Target Milestone: ---
+If the unsynchronized check passes an instant before such a close
+completes, the dev_ops dereference that follows can land on a port
+whose dev_ops has already been set to NULL, crashing.
 
-Overview:
-The DPDK hinic3 PMD does not validate the combination of seq_id and seg_len
-for the last mailbox segment. check_mbox_segment() only checks each field
-independently, so a segment with seq_id 42 and seg_len 33..48 makes
-recv_mbox_handler() write up to 16 bytes past the 2048-byte receive buffer.
-A well-formed message is at most 2040 bytes, so its final segment is at
-most 24 bytes and never overflows; the receiver does not enforce that
-invariant. If such a segment is delivered, the DPDK PF process performs a
-heap out-of-bounds write and crashes.
+Bugzilla ID: 2277
+Fixes: 3a18c44b45df ("ethdev: add access to EEPROM")
+Cc: stable@dpdk.org
 
-## Environment
-- DPDK v26.11-rc4 on aarch64 (Huawei SP620), Linux
-- net/hinic3 PMD, PF bound to vfio-pci and driven by a DPDK process
+Signed-off-by: Marcel Telka <marcel@telka.sk>
+---
+ lib/ethdev/rte_ethdev.c | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-## Steps to reproduce
-Unit level:
-1. Feed the receive path with 43 segments: seq_id 0..41 with seg_len 48,
-   then seq_id 42 with seg_len 48, with a 2048-byte receive buffer placed
-   immediately before a PROT_NONE guard page.
-2. Use the real check_mbox_segment()/recv_mbox_handler() extracted from
-   v26.11-rc4 unchanged.
-
-Hardware (v26.11-rc4, two PFs driven by the PMD):
-1. PF0 is the receiver, with its mailbox buffer placed before a guard page.
-2. PF1 is the sender; temporary test instrumentation (not part of the
-   driver) bypasses the sender-side size check and sends a 2064-byte
-   mailbox message (last segment seq_id 42 / seg_len 48) to PF0.
-
-## Actual
-The receiver copies [2016, 2064), i.e. 16 bytes past the 2048-byte buffer:
-- Unit level: seg_len 24 and 32 pass; 33 and 48 fault at offset 2048.
-- Hardware: PF0 crashes with SIGSEGV within about one second. Backtrace:
-      memcpy
-      hinic3_mbox_func_aeqe_handler
-      hinic3_aeq_poll_msg
-      eal_intr_handle_interrupts
-  A control run with a normal sender does not crash.
-
-## Expected
-A segment with seq_id 42 and seg_len > 32 is rejected and the message is
-dropped, so that seq_id * MBOX_SEG_LEN + seg_len never exceeds
-MBOX_MAX_BUF_SZ (2048).
-
-## Analysis
-- check_mbox_segment() (base/hinic3_mbox.c 317) only checks
-  seq_id > SEQ_ID_MAX_VAL (42) and seg_len > MBOX_SEG_LEN (48).
-- recv_mbox_handler() computes pos =3D seq_id * MBOX_SEG_LEN (line 368) and
-  memcpy's seg_len bytes without a bounds check (lines 369-370).
-- The in-tree sender never produces such a segment, and a PF sender is
-  already privileged, so this is not claimed as a normally reachable path.
-  The only meaningful sources are a non-conforming VF (a malicious guest
-  writing its own VF mailbox registers) or a firmware defect; whether the
-  firmware permits a VF to deliver such a segment has not been verified.
-  Only a DPDK-driven PF is affected.
-
-Suggested fix: reject the segment when
-seq_id * MBOX_SEG_LEN + seg_len > MBOX_MAX_BUF_SZ, and validate
-recv_mbox->mbox_len against MBOX_MAX_BUF_SZ before handing it to the
-handler.
-
-Affected versions: present since v25.11 (introduced by bdc43c2b3a
-"net/hinic3: add mailbox communication module").
-
---=20
-You are receiving this mail because:
-You are the assignee for the bug.=
+diff --git a/lib/ethdev/rte_ethdev.c b/lib/ethdev/rte_ethdev.c
+index 13c82a2783..441657207f 100644
+--- a/lib/ethdev/rte_ethdev.c
++++ b/lib/ethdev/rte_ethdev.c
+@@ -6997,11 +6997,9 @@ rte_eth_dev_get_module_info(uint16_t port_id,
+ 			    struct rte_eth_dev_module_info *modinfo)
+ {
+ 	struct rte_eth_dev *dev;
++	eth_get_module_info_t get_module_info;
+ 	int ret;
+ 
+-	RTE_ETH_VALID_PORTID_OR_ERR_RET(port_id, -ENODEV);
+-	dev = &rte_eth_devices[port_id];
+-
+ 	if (modinfo == NULL) {
+ 		RTE_ETHDEV_LOG_LINE(ERR,
+ 			"Cannot get ethdev port %u EEPROM module info to NULL",
+@@ -7009,9 +7007,19 @@ rte_eth_dev_get_module_info(uint16_t port_id,
+ 		return -EINVAL;
+ 	}
+ 
+-	if (dev->dev_ops->get_module_info == NULL)
++	rte_spinlock_lock(rte_mcfg_ethdev_get_lock());
++	if (!rte_eth_dev_is_valid_port(port_id)) {
++		rte_spinlock_unlock(rte_mcfg_ethdev_get_lock());
++		RTE_ETHDEV_LOG_LINE(ERR, "Invalid port_id=%u", port_id);
++		return -ENODEV;
++	}
++	dev = &rte_eth_devices[port_id];
++	get_module_info = dev->dev_ops->get_module_info;
++	rte_spinlock_unlock(rte_mcfg_ethdev_get_lock());
++
++	if (get_module_info == NULL)
+ 		return -ENOTSUP;
+-	ret = dev->dev_ops->get_module_info(dev, modinfo);
++	ret = get_module_info(dev, modinfo);
+ 
+ 	rte_ethdev_trace_get_module_info(port_id, modinfo, ret);
+ 
