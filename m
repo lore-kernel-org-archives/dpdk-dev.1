@@ -2,49 +2,49 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA69D606A325
-	for <dpdk-dev@archiver.kernel.org>; Thu, 10 Dec 2026 12:34:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 965DC606A325
+	for <dpdk-dev@archiver.kernel.org>; Thu, 10 Dec 2026 12:34:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=AFZnbJ5o
+	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=JDWt4GtG
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 49DF042E70;
-	Thu, 10 Dec 2026 13:30:16 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id 2A47E42E78;
+	Thu, 10 Dec 2026 13:30:17 +0100 (CET)
 Received: from inva130.nxp.com (inva130.nxp.com [92.121.32.55])
- by mails.dpdk.org (Postfix) with ESMTPS id 024D3427DF
+ by mails.dpdk.org (Postfix) with ESMTPS id 43F35427D3
  for <dev@dpdk.org>; Thu, 10 Dec 2026 13:30:02 +0100 (CET)
 Received: from localhost (localhost [127.0.0.1])
- by inva130.nxp.com (Postfix) with ESMTP id D291D60004A0;
- Thu, 10 Dec 2026 13:30:01 +0100 (CET)
+ by inva130.nxp.com (Postfix) with ESMTP id 1D52E60000B1;
+ Thu, 10 Dec 2026 13:30:02 +0100 (CET)
 X-Virus-Scanned: amavis at nxp.com
 Received: from inva130.nxp.com ([127.0.0.1])
  by localhost (inva130.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
- id QyzbWUf4MamL; Thu, 10 Dec 2026 13:29:58 +0100 (CET)
+ id jwR8sP885U9l; Thu, 10 Dec 2026 13:29:57 +0100 (CET)
 Received: from aprdc01srsp001v.ap-rdc01.nxp.com
  (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
- by inva130.nxp.com (Postfix) with ESMTP id 4613660000B1;
- Thu, 10 Dec 2026 13:29:58 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 inva130.nxp.com 4613660000B1
+ by inva130.nxp.com (Postfix) with ESMTP id 6149A6000482;
+ Thu, 10 Dec 2026 13:29:56 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 inva130.nxp.com 6149A6000482
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
- s=nselector2; t=1796905798;
- bh=SYyfYtndFKZbBxLAFRJHEWc4DoGCIIvX7FZnEYGAvXg=;
+ s=nselector2; t=1796905796;
+ bh=Xc1QmzeiUwurVORhjdKLUhBwOX+EDHPDjByWiZ9p/QM=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=AFZnbJ5obbjIQ5aWNKMTc5VLOiTxAGa7pQbM+ulqJcQhL5uAOgquQe+0tcvr/c9wm
- HTzu9sNzekZXrg1PqyfAM9XezPmoDPbj9JqbN/Ji1602O2K1+qSOGK3//eZuSylwHx
- 2NC2yD1gURg/1KtsyqHLc791vdyLiGTaNZ7hnt0Is6khbfl5/YGmCpiLO08ByEijOV
- PdUotKq88KLLcdwhRJ23jAfYoe3x53hi0rniQKS/5XvJISPkTmwhFO6aIFFcSydBUv
- HJsRUfbr7lDoQO44MttLifFkfIsJdnx/BC1p0F9l6KjnI3e7HRpxmymhcy5IuSW7yZ
- VjxY0QMMAzXEg==
+ b=JDWt4GtGqkV48LOfrN0nCOAjMhYtGMETly8nwbYTCKAXPt41OtgS23N5mn2Y+vay2
+ 9E5v/b6QXwPZQvMV0flMQdPMRcWwk4MztcJdEgVkMgnAT8y4KUIN3UEjtqVDXTCHWA
+ Gxv6U3yY78hXbIaRyttTTTIIjtP4htWJXYNwt10S2wVWnvNyJYC73Qh1B8SnGG61Lq
+ LtL3e75n4/LvynOvVp3ffnYsLOPlS+zg13bbQh2FktCbCq7U3sk1WbGYhpMX+OYjl1
+ M59rFGVTsyXI/oMR9rS9ExMVB9NQxNLWj6c+VskcerYDfQ6+RyYjaTlg2pU+d8+5b0
+ XUOOsMhkKMhog==
 Received: from lsv031405.swis.in-blr01.nxp.com
  (lsv031405.swis.in-blr01.nxp.com [92.120.147.93])
- by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id C58081800229;
- Thu, 10 Dec 2026 20:29:57 +0800 (+08)
+ by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id E010618000B6;
+ Thu, 10 Dec 2026 20:29:55 +0800 (+08)
 From: Prashant Gupta <prashant.gupta_3@nxp.com>
 To: stephen@networkplumber.org,
 	dev@dpdk.org
 Cc: jun.yang@nxp.com
-Subject: [PATCH 28/60] event/dpaa2: use DPCI peers for event injection
-Date: Thu, 10 Dec 2026 17:59:09 +0530
-Message-ID: <20261210122942.1609436-29-prashant.gupta_3@nxp.com>
+Subject: [PATCH 22/60] drivers: provide shared FSLMC DPRTC services
+Date: Thu, 10 Dec 2026 17:59:03 +0530
+Message-ID: <20261210122942.1609436-23-prashant.gupta_3@nxp.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261210122942.1609436-1-prashant.gupta_3@nxp.com>
 References: <20261210122942.1609436-1-prashant.gupta_3@nxp.com>
@@ -69,559 +69,578 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jun Yang <jun.yang@nxp.com>
 
-Use the DPCI peer and dynamic queue helpers introduced by the preceding
-bus patch to bind local Rx queues and select the peer Tx queues that
-target them.
+Move the DPRTC MC driver and object management code from the
+DPAA2 Ethernet PMD into bus/fslmc. Add bus-private helpers to
+reserve and release a DPRTC device, and internal interfaces for
+FSLMC-based drivers to read and update its clock.
 
-Maintain per-scheduling-type Tx queue mappings and select the destination
-separately for every event in a burst. Store queue references in each
-port instead of copying queue configuration, and allow enqueue to
-configured destinations not linked to the sending port. Keep the port's
-private-data pointer in shared memory rather than retaining a
-process-local eventdev pointer.
+Reserve an available DPRTC during bus initialization and expose
+the handle through rte_fslmc_bus_info. Update DPAA2 PTP clock
+operations to use this handle instead of a PMD-owned instance.
 
-Transmit only the prepared prefix when an invalid event ends a burst.
-Preserve NONSEQ capability and the legacy ordered-event path through
-the parallel queue without advertising ordered scheduling guarantees.
+Release the reservation during bus teardown and close and free
+DPRTC objects through their object close callback. Close the MC
+session if device creation fails after opening it.
 
-Bound event queue creation, reject zero usable queues, and detach Rx
-bindings before returning DPCI and DPCON resources to their pools.
-Propagate attach and detach failures through creation and removal.
-If probe rollback cannot detach all queues, retain the resources
-independently of the failed eventdev registration and retry their
-cleanup before a subsequent primary probe.
+Reject clock access from secondary processes before dereferencing
+the primary process's RTC handle. Return -ENODEV from PMD clock
+operations when no RTC handle is available, and document these
+access restrictions.
 
-Document peer visibility, asymmetric priority counts, event queue
-resource requirements and static-topology limitations.
+This centralizes DPRTC ownership and allows FSLMC-based drivers
+to share RTC services without depending on the Ethernet PMD.
 
 Signed-off-by: Jun Yang <jun.yang@nxp.com>
 ---
- doc/guides/eventdevs/dpaa2.rst       |  30 +++-
- drivers/event/dpaa2/dpaa2_eventdev.c | 248 +++++++++++++++++----------
- drivers/event/dpaa2/dpaa2_eventdev.h |   9 +-
- 3 files changed, 192 insertions(+), 95 deletions(-)
+ doc/guides/nics/dpaa2.rst                     |  10 ++
+ drivers/bus/fslmc/bus_fslmc_driver.h          |   2 +
+ drivers/bus/fslmc/fslmc_bus.c                 |   7 +
+ drivers/{net/dpaa2 => bus/fslmc}/mc/dprtc.c   |   0
+ .../{net/dpaa2 => bus/fslmc}/mc/fsl_dprtc.h   |   0
+ .../dpaa2 => bus/fslmc}/mc/fsl_dprtc_cmd.h    |   0
+ drivers/bus/fslmc/meson.build                 |   4 +-
+ drivers/bus/fslmc/portal/dpaa2_hw_dprtc.c     | 170 ++++++++++++++++++
+ drivers/bus/fslmc/portal/dpaa2_hw_pvt.h       |  16 ++
+ drivers/bus/fslmc/private.h                   |   4 +
+ drivers/net/dpaa2/dpaa2_ethdev.c              |   1 +
+ drivers/net/dpaa2/dpaa2_ethdev.h              |   1 +
+ drivers/net/dpaa2/dpaa2_ptp.c                 |  98 ++--------
+ drivers/net/dpaa2/meson.build                 |   1 -
+ 14 files changed, 233 insertions(+), 81 deletions(-)
+ rename drivers/{net/dpaa2 => bus/fslmc}/mc/dprtc.c (100%)
+ rename drivers/{net/dpaa2 => bus/fslmc}/mc/fsl_dprtc.h (100%)
+ rename drivers/{net/dpaa2 => bus/fslmc}/mc/fsl_dprtc_cmd.h (100%)
+ create mode 100644 drivers/bus/fslmc/portal/dpaa2_hw_dprtc.c
 
-diff --git a/doc/guides/eventdevs/dpaa2.rst b/doc/guides/eventdevs/dpaa2.rst
-index b1e0a1435d..4ba2568421 100644
---- a/doc/guides/eventdevs/dpaa2.rst
-+++ b/doc/guides/eventdevs/dpaa2.rst
-@@ -1,5 +1,5 @@
- ..  SPDX-License-Identifier: BSD-3-Clause
--    Copyright 2017 NXP
-+    Copyright 2017, 2026 NXP
+diff --git a/doc/guides/nics/dpaa2.rst b/doc/guides/nics/dpaa2.rst
+index 190388bf7d..e2998c51d3 100644
+--- a/doc/guides/nics/dpaa2.rst
++++ b/doc/guides/nics/dpaa2.rst
+@@ -648,6 +648,16 @@ blocking these devices in primary process.
+ Limitations
+ -----------
  
- 
- NXP DPAA2 Eventdev Driver
-@@ -62,6 +62,34 @@ Example:
- 
-    ./your_eventdev_application --vdev="event_dpaa2"
- 
-+DPCI resources and peer connections
-+-----------------------------------
++DPRTC clock access
++~~~~~~~~~~~~~~~~~~
 +
-+Each event queue reserves one DPCON and one DPCI with at least two available
-+Rx priorities: one for parallel events and one for atomic events.
-+Additional priorities on that DPCI do not create additional event queues.
-+If resources are exhausted after complete event queues have been created,
-+the device exposes that reduced capacity. No available event queue, or a
-+failure to attach either Rx priority, causes device creation to fail.
++DPRTC clock read, write and adjustment are supported only in the primary
++process. When a shared RTC handle is available, these operations return
++``-ENOTSUP`` in a secondary process without accessing the MC portal.
++The handle contains the primary process's MC mapping and must not be used
++to issue commands from a secondary process. If no RTC handle is available,
++the PMD returns ``-ENODEV``.
 +
-+An unconnected DPCI uses its own Rx FQIDs for local event injection.
-+For a connected DPCI, both endpoints must be visible to the process and
-+successfully initialized by the fslmc bus before the event device is created.
-+The driver binds the local Rx queues to the event queue's DPCON and uses
-+the peer's corresponding Tx queues to inject events into those local queues.
-+The endpoints may have different Rx priority counts; each endpoint used
-+for an event queue must still provide the two required Rx priorities.
-+
-+Configure DPCI connections before EAL initialization and keep them unchanged
-+while the driver is using the devices. Runtime reconnection and peer removal
-+are not supported by this queue mapping. Stop producers and drain pending
-+events before destroying the event device so its Rx bindings can be detached
-+before the DPCI and DPCON resources are reused.
-+
-+Parallel and atomic scheduling are supported. Ordered events retain the
-+legacy parallel-queue path; the driver does not advertise ordered scheduling
-+and does not provide ordered scheduling guarantees through that path.
-+
- Enabling logs
- -------------
+ Platform Requirement
+ ~~~~~~~~~~~~~~~~~~~~
+ DPAA2 drivers for DPDK can only work on NXP SoCs as listed in the
+diff --git a/drivers/bus/fslmc/bus_fslmc_driver.h b/drivers/bus/fslmc/bus_fslmc_driver.h
+index 0916c3fa53..f7e976bf3f 100644
+--- a/drivers/bus/fslmc/bus_fslmc_driver.h
++++ b/drivers/bus/fslmc/bus_fslmc_driver.h
+@@ -39,6 +39,7 @@ extern "C" {
+ #endif
  
-diff --git a/drivers/event/dpaa2/dpaa2_eventdev.c b/drivers/event/dpaa2/dpaa2_eventdev.c
-index 58dc35beb3..4deab69f18 100644
---- a/drivers/event/dpaa2/dpaa2_eventdev.c
-+++ b/drivers/event/dpaa2/dpaa2_eventdev.c
-@@ -51,23 +51,27 @@
+ struct vfio_device_info;
++struct dpaa2_dprtc_dev;
  
- #define DPAA2_EV_TX_RETRY_COUNT 10000
+ #define DPAA2_INVALID_MBUF_SEQN        0
  
-+/* Retain failed-probe resources independently of the vdev lifetime. */
-+static struct dpaa2_eventdev *dpaa2_pending_cleanup;
-+
- static uint16_t
- dpaa2_eventdev_enqueue_burst(void *port, const struct rte_event ev[],
- 			     uint16_t nb_events)
- {
--
- 	struct dpaa2_port *dpaa2_portal = port;
- 	struct dpaa2_dpio_dev *dpio_dev;
--	uint32_t queue_id = ev[0].queue_id;
-+	struct dpaa2_eventdev *priv = dpaa2_portal->priv;
- 	struct dpaa2_eventq *evq_info;
--	uint32_t fqid, retry_count;
-+	uint32_t queue_id, retry_count, loop, frames_to_send;
- 	struct qbman_swp *swp;
- 	struct qbman_fd fd_arr[MAX_TX_RING_SLOTS];
--	uint32_t loop, frames_to_send;
- 	struct qbman_eq_desc eqdesc[MAX_TX_RING_SLOTS];
- 	uint16_t num_tx = 0;
- 	int i, n, ret;
- 	uint8_t channel_index;
-+	const struct rte_event *event;
-+	struct dpaa2_queue *dpci_txq;
-+	bool invalid_event = false;
+@@ -89,6 +90,7 @@ enum rte_dpaa2_dev_type {
+ };
  
- 	if (unlikely(!DPAA2_PER_LCORE_DPIO)) {
- 		/* Affine current thread context to a qman portal */
-@@ -88,8 +92,8 @@ dpaa2_eventdev_enqueue_burst(void *port, const struct rte_event ev[],
- 
- 	/* Create mapping between portal and channel to receive packets */
- 	for (i = 0; i < DPAA2_EVENT_MAX_QUEUES; i++) {
--		evq_info = &dpaa2_portal->evq_info[i];
--		if (!evq_info->event_port)
-+		evq_info = dpaa2_portal->evq_info[i];
-+		if (!evq_info)
- 			continue;
- 
- 		ret = dpio_add_static_dequeue_channel(dpio_dev->dpio,
-@@ -109,24 +113,33 @@ dpaa2_eventdev_enqueue_burst(void *port, const struct rte_event ev[],
- 	dpaa2_portal->is_port_linked = true;
- 
- skip_linking:
--	evq_info = &dpaa2_portal->evq_info[queue_id];
--
- 	while (nb_events) {
- 		frames_to_send = RTE_MIN(nb_events, dpio_dev->max_eqcr_size);
- 
- 		for (loop = 0; loop < frames_to_send; loop++) {
--			const struct rte_event *event = &ev[num_tx + loop];
--
--			if (event->sched_type != RTE_SCHED_TYPE_ATOMIC)
--				fqid = evq_info->dpci->rx_queue[
--					DPAA2_EVENT_DPCI_PARALLEL_QUEUE].fqid;
--			else
--				fqid = evq_info->dpci->rx_queue[
--					DPAA2_EVENT_DPCI_ATOMIC_QUEUE].fqid;
-+			event = &ev[num_tx + loop];
-+			queue_id = event->queue_id;
-+			if (unlikely(queue_id >= DPAA2_EVENT_MAX_QUEUES ||
-+				queue_id >= priv->nb_event_queues ||
-+				!priv->evq_info[queue_id].valid)) {
-+				DPAA2_EVENTDEV_ERR("Event queue%d is not available",
-+					queue_id);
-+				invalid_event = true;
-+				goto send_partial;
-+			}
-+			evq_info = &priv->evq_info[queue_id];
-+			if (unlikely(event->sched_type >= DPAA2_EVENTQ_LINK_CONF_MAX ||
-+				!evq_info->dpci_txqs[event->sched_type])) {
-+				DPAA2_EVENTDEV_ERR("Event sched_type(%d) is not supported",
-+					event->sched_type);
-+				invalid_event = true;
-+				goto send_partial;
-+			}
-+			dpci_txq = evq_info->dpci_txqs[event->sched_type];
- 
- 			/* Prepare enqueue descriptor */
- 			qbman_eq_desc_clear(&eqdesc[loop]);
--			qbman_eq_desc_set_fq(&eqdesc[loop], fqid);
-+			qbman_eq_desc_set_fq(&eqdesc[loop], dpci_txq->fqid);
- 			qbman_eq_desc_set_no_orp(&eqdesc[loop], 0);
- 			qbman_eq_desc_set_response(&eqdesc[loop], 0, 0);
- 
-@@ -164,6 +177,7 @@ dpaa2_eventdev_enqueue_burst(void *port, const struct rte_event ev[],
- 					 sizeof(struct rte_event));
+ struct rte_fslmc_bus_info {
++	struct dpaa2_dprtc_dev *rtc_handle;
+ 	bool sp_protocol;
+ 	struct mc_version mc_rev;
+ 	uint32_t svr;
+diff --git a/drivers/bus/fslmc/fslmc_bus.c b/drivers/bus/fslmc/fslmc_bus.c
+index 31427c8106..0704daaab6 100644
+--- a/drivers/bus/fslmc/fslmc_bus.c
++++ b/drivers/bus/fslmc/fslmc_bus.c
+@@ -689,6 +689,9 @@ fslmc_filter_control_devices(void)
  		}
- send_partial:
-+		frames_to_send = loop;
- 		loop = 0;
- 		retry_count = 0;
- 		while (loop < frames_to_send) {
-@@ -183,14 +197,16 @@ dpaa2_eventdev_enqueue_burst(void *port, const struct rte_event ev[],
- 			}
- 		}
- 		num_tx += loop;
-+		if (invalid_event)
-+			return num_tx;
- 		nb_events -= loop;
  	}
  
- 	return num_tx;
- err:
- 	for (n = 0; n < i; n++) {
--		evq_info = &dpaa2_portal->evq_info[n];
--		if (!evq_info->event_port)
-+		evq_info = dpaa2_portal->evq_info[n];
-+		if (!evq_info)
- 			continue;
- 		qbman_swp_push_set(swp, evq_info->dpcon->channel_index, 0);
- 		dpio_remove_static_dequeue_channel(dpio_dev->dpio, 0,
-@@ -283,8 +299,8 @@ dpaa2_eventdev_dequeue_burst(void *port, struct rte_event ev[],
- 
- 	/* Create mapping between portal and channel to receive packets */
- 	for (i = 0; i < DPAA2_EVENT_MAX_QUEUES; i++) {
--		evq_info = &dpaa2_portal->evq_info[i];
--		if (!evq_info->event_port)
-+		evq_info = dpaa2_portal->evq_info[i];
-+		if (!evq_info)
- 			continue;
- 
- 		ret = dpio_add_static_dequeue_channel(dpio_dev->dpio,
-@@ -348,8 +364,8 @@ dpaa2_eventdev_dequeue_burst(void *port, struct rte_event ev[],
- 	return num_pkts;
- err:
- 	for (n = 0; n < i; n++) {
--		evq_info = &dpaa2_portal->evq_info[n];
--		if (!evq_info->event_port)
-+		evq_info = dpaa2_portal->evq_info[n];
-+		if (!evq_info)
- 			continue;
- 
- 		qbman_swp_push_set(swp, evq_info->dpcon->channel_index, 0);
-@@ -464,15 +480,42 @@ dpaa2_eventdev_stop(struct rte_eventdev *dev)
- }
- 
- static int
--dpaa2_eventdev_close(struct rte_eventdev *dev)
-+dpaa2_eventdev_release_resources(struct dpaa2_eventdev *priv)
- {
--	EVENTDEV_INIT_FUNC_TRACE();
-+	struct dpaa2_eventq *evq;
-+	int ret;
-+	uint16_t i;
- 
--	RTE_SET_USED(dev);
-+	/* Keep all destinations owned until every DPCI has been detached. */
-+	for (i = 0; i < DPAA2_EVENT_MAX_QUEUES; i++) {
-+		evq = &priv->evq_info[i];
-+		if (!evq->dpci)
-+			continue;
-+		ret = rte_dpaa2_dpci_link_detach(evq->dpci);
-+		if (ret)
-+			return ret;
-+	}
- 
-+	for (i = 0; i < DPAA2_EVENT_MAX_QUEUES; i++) {
-+		evq = &priv->evq_info[i];
-+		if (evq->dpci)
-+			rte_dpaa2_free_dpci_dev(evq->dpci);
-+		if (evq->dpcon)
-+			rte_dpaa2_free_dpcon_dev(evq->dpcon);
-+		memset(evq, 0, sizeof(*evq));
-+	}
-+	priv->max_event_queues = 0;
++	if (rte_eal_process_type() == RTE_PROC_PRIMARY)
++		fslmc_bus_info.rtc_handle = dpaa2_alloc_dprtc_dev();
++
  	return 0;
  }
  
-+static int
-+dpaa2_eventdev_close(struct rte_eventdev *dev)
-+{
-+	EVENTDEV_INIT_FUNC_TRACE();
+@@ -938,6 +941,10 @@ fslmc_bus_close_group(void)
+ 	struct rte_device *rte_dev;
+ 	int ret, first_error = 0;
+ 
++	if (fslmc_bus_info.rtc_handle)
++		dpaa2_free_dprtc_dev(fslmc_bus_info.rtc_handle);
++	fslmc_bus_info.rtc_handle = NULL;
 +
-+	return dpaa2_eventdev_release_resources(dev->data->dev_private);
+ 	TAILQ_FOREACH(rte_dev, &fslmc_control_devices, next) {
+ 		dev = RTE_BUS_DEVICE(rte_dev, *dev);
+ 		ret = fslmc_bus_close_ctrldev(dev);
+diff --git a/drivers/net/dpaa2/mc/dprtc.c b/drivers/bus/fslmc/mc/dprtc.c
+similarity index 100%
+rename from drivers/net/dpaa2/mc/dprtc.c
+rename to drivers/bus/fslmc/mc/dprtc.c
+diff --git a/drivers/net/dpaa2/mc/fsl_dprtc.h b/drivers/bus/fslmc/mc/fsl_dprtc.h
+similarity index 100%
+rename from drivers/net/dpaa2/mc/fsl_dprtc.h
+rename to drivers/bus/fslmc/mc/fsl_dprtc.h
+diff --git a/drivers/net/dpaa2/mc/fsl_dprtc_cmd.h b/drivers/bus/fslmc/mc/fsl_dprtc_cmd.h
+similarity index 100%
+rename from drivers/net/dpaa2/mc/fsl_dprtc_cmd.h
+rename to drivers/bus/fslmc/mc/fsl_dprtc_cmd.h
+diff --git a/drivers/bus/fslmc/meson.build b/drivers/bus/fslmc/meson.build
+index 55f9d2e808..753ccf651c 100644
+--- a/drivers/bus/fslmc/meson.build
++++ b/drivers/bus/fslmc/meson.build
+@@ -1,5 +1,5 @@
+ # SPDX-License-Identifier: BSD-3-Clause
+-# Copyright 2018-2023 NXP
++# Copyright 2018-2023, 2026 NXP
+ 
+ if not is_linux
+     build = false
+@@ -19,12 +19,14 @@ sources = files(
+         'mc/dpio.c',
+         'mc/dpmng.c',
+         'mc/dprc.c',
++        'mc/dprtc.c',
+         'mc/mc_sys.c',
+         'portal/dpaa2_hw_dpbp.c',
+         'portal/dpaa2_hw_dpci.c',
+         'portal/dpaa2_hw_dpcon.c',
+         'portal/dpaa2_hw_dpio.c',
+         'portal/dpaa2_hw_dprc.c',
++        'portal/dpaa2_hw_dprtc.c',
+         'qbman/qbman_portal.c',
+         'qbman/qbman_debug.c',
+ )
+diff --git a/drivers/bus/fslmc/portal/dpaa2_hw_dprtc.c b/drivers/bus/fslmc/portal/dpaa2_hw_dprtc.c
+new file mode 100644
+index 0000000000..1f02e4d9ef
+--- /dev/null
++++ b/drivers/bus/fslmc/portal/dpaa2_hw_dprtc.c
+@@ -0,0 +1,170 @@
++/* SPDX-License-Identifier: BSD-3-Clause
++ *
++ *   Copyright 2026 NXP
++ *
++ */
++
++#include <unistd.h>
++#include <stdio.h>
++#include <sys/types.h>
++#include <errno.h>
++
++#include <eal_export.h>
++#include <rte_eal.h>
++#include <rte_malloc.h>
++#include <dev_driver.h>
++
++#include "private.h"
++#include <fslmc_logs.h>
++#include <mc/fsl_dprtc.h>
++#include "portal/dpaa2_hw_pvt.h"
++
++TAILQ_HEAD(dprtc_dev_list, dpaa2_dprtc_dev);
++static struct dprtc_dev_list dprtc_dev_list
++	= TAILQ_HEAD_INITIALIZER(dprtc_dev_list); /*!< DPRTC device list */
++
++struct dpaa2_dprtc_dev *
++dpaa2_alloc_dprtc_dev(void)
++{
++	struct dpaa2_dprtc_dev *dprtc_dev = NULL;
++	uint16_t expected;
++
++	/* Reserve an available DPRTC device. */
++	TAILQ_FOREACH(dprtc_dev, &dprtc_dev_list, next) {
++		expected = 0;
++		if (rte_atomic_compare_exchange_strong_explicit(&dprtc_dev->in_use,
++				&expected, 1, rte_memory_order_acquire,
++				rte_memory_order_relaxed))
++			break;
++	}
++
++	return dprtc_dev;
 +}
 +
- static void
- dpaa2_eventdev_queue_def_conf(struct rte_eventdev *dev, uint8_t queue_id,
- 			      struct rte_event_queue_conf *queue_conf)
-@@ -556,13 +599,14 @@ dpaa2_eventdev_port_setup(struct rte_eventdev *dev, uint8_t port_id,
- 	RTE_SET_USED(port_conf);
- 
- 	sprintf(event_port_name, "event-port-%d", port_id);
--	portal = rte_malloc(event_port_name, sizeof(struct dpaa2_port), 0);
-+	portal = rte_zmalloc(event_port_name, sizeof(struct dpaa2_port), 0);
- 	if (!portal) {
- 		DPAA2_EVENTDEV_ERR("Memory allocation failure");
- 		return -ENOMEM;
- 	}
-+	portal->priv = dev->data->dev_private;
- 
--	memset(portal, 0, sizeof(struct dpaa2_port));
-+	portal->port_id = port_id;
- 	dev->data->ports[port_id] = portal;
- 	return 0;
- }
-@@ -599,9 +643,10 @@ dpaa2_eventdev_port_link(struct rte_eventdev *dev, void *port,
- 	RTE_SET_USED(priorities);
- 
- 	for (i = 0; i < nb_links; i++) {
-+		if (dpaa2_portal->evq_info[queues[i]])
++RTE_EXPORT_INTERNAL_SYMBOL(rte_dpaa2_dprtc_set_time)
++int rte_dpaa2_dprtc_set_time(struct dpaa2_dprtc_dev *dprtc, uint64_t ns)
++{
++	int ret;
++
++	if (rte_eal_process_type() != RTE_PROC_PRIMARY) {
++		DPAA2_BUS_ERR("DPRTC time update is only supported in the primary process");
++		return -ENOTSUP;
++	}
++
++	ret = dprtc_set_time(&dprtc->dprtc, CMD_PRI_LOW, dprtc->token, ns);
++	if (ret)
++		DPAA2_BUS_ERR("dprtc_set_time failed ret: %d", ret);
++
++	return ret;
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(rte_dpaa2_dprtc_get_time)
++int rte_dpaa2_dprtc_get_time(struct dpaa2_dprtc_dev *dprtc, uint64_t *ns)
++{
++	int ret;
++
++	if (rte_eal_process_type() != RTE_PROC_PRIMARY) {
++		DPAA2_BUS_ERR("DPRTC time read is only supported in the primary process");
++		return -ENOTSUP;
++	}
++
++	ret = dprtc_get_time(&dprtc->dprtc, CMD_PRI_LOW, dprtc->token, ns);
++	if (ret)
++		DPAA2_BUS_ERR("dprtc_get_time failed ret: %d", ret);
++
++	return ret;
++}
++
++void
++dpaa2_free_dprtc_dev(struct dpaa2_dprtc_dev *dprtc)
++{
++	struct dpaa2_dprtc_dev *dprtc_dev = NULL;
++
++	/* Release the DPRTC reservation without closing the device. */
++	TAILQ_FOREACH(dprtc_dev, &dprtc_dev_list, next) {
++		if (dprtc_dev == dprtc) {
++			rte_atomic_store_explicit(&dprtc_dev->in_use, 0,
++				rte_memory_order_release);
++			return;
++		}
++	}
++}
++
++static int
++dpaa2_create_dprtc_device(int vdev_fd __rte_unused,
++	struct vfio_device_info *obj_info __rte_unused,
++	struct rte_dpaa2_device *obj)
++{
++	struct dpaa2_dprtc_dev *dprtc_dev;
++	struct dprtc_attr attr;
++	int ret = 0, close_ret, dprtc_id = obj->object_id;
++
++	/* Allocate DPAA2 dprtc handle */
++	dprtc_dev = rte_zmalloc(NULL, sizeof(struct dpaa2_dprtc_dev), 0);
++	if (!dprtc_dev) {
++		DPAA2_BUS_ERR("Memory allocation failed for DPRTC Device");
++		return -ENOMEM;
++	}
++
++	/* Open the dprtc object */
++	dprtc_dev->dprtc.regs = dpaa2_get_mcp_ptr(MC_PORTAL_INDEX);
++	ret = dprtc_open(&dprtc_dev->dprtc, CMD_PRI_LOW, dprtc_id,
++			&dprtc_dev->token);
++	if (ret) {
++		DPAA2_BUS_ERR("Unable to open dprtc object: err(%d)", ret);
++		goto init_err;
++	}
++
++	ret = dprtc_get_attributes(&dprtc_dev->dprtc, CMD_PRI_LOW,
++			dprtc_dev->token, &attr);
++	if (ret) {
++		DPAA2_BUS_ERR("Unable to get dprtc attr: err(%d)", ret);
++		goto close_dprtc;
++	}
++
++	dprtc_dev->dprtc_id = dprtc_id;
++
++	TAILQ_INSERT_TAIL(&dprtc_dev_list, dprtc_dev, next);
++
++	return 0;
++
++close_dprtc:
++	close_ret = dprtc_close(&dprtc_dev->dprtc, CMD_PRI_LOW, dprtc_dev->token);
++	if (close_ret) {
++		DPAA2_BUS_ERR("Unable to close dprtc object %d: err(%d)",
++			dprtc_id, close_ret);
++	}
++init_err:
++	rte_free(dprtc_dev);
++
++	return ret;
++}
++
++static void
++dpaa2_close_dprtc_device(int object_id)
++{
++	struct dpaa2_dprtc_dev *dprtc_dev;
++	int ret;
++
++	TAILQ_FOREACH(dprtc_dev, &dprtc_dev_list, next) {
++		if (dprtc_dev->dprtc_id != (uint32_t)object_id)
 +			continue;
- 		evq_info = &priv->evq_info[queues[i]];
--		dpaa2_portal->evq_info[queues[i]] = *evq_info;
--		dpaa2_portal->evq_info[queues[i]].event_port = port;
-+		dpaa2_portal->evq_info[queues[i]] = evq_info;
- 		dpaa2_portal->num_linked_evq++;
- 	}
- 
-@@ -624,7 +669,9 @@ dpaa2_eventdev_port_unlink(struct rte_eventdev *dev, void *port,
- 	RTE_SET_USED(queues);
- 
- 	for (i = 0; i < nb_unlinks; i++) {
--		evq_info = &dpaa2_portal->evq_info[queues[i]];
-+		evq_info = dpaa2_portal->evq_info[queues[i]];
-+		if (!evq_info)
-+			continue;
- 
- 		if (DPAA2_PER_LCORE_DPIO && evq_info->dpcon) {
- 			/* todo dpaa2_portal shall have dpio_dev-no per lcore*/
-@@ -637,7 +684,7 @@ dpaa2_eventdev_port_unlink(struct rte_eventdev *dev, void *port,
- 						dpio_dev->token,
- 						evq_info->dpcon->dpcon_id);
- 		}
--		memset(evq_info, 0, sizeof(struct dpaa2_eventq));
-+		dpaa2_portal->evq_info[queues[i]] = NULL;
- 		if (dpaa2_portal->num_linked_evq)
- 			dpaa2_portal->num_linked_evq--;
- 	}
-@@ -1072,41 +1119,6 @@ static struct eventdev_ops dpaa2_eventdev_ops = {
- 	.crypto_adapter_stop		= dpaa2_eventdev_crypto_stop,
++
++		ret = dprtc_close(&dprtc_dev->dprtc, CMD_PRI_LOW, dprtc_dev->token);
++		if (ret) {
++			DPAA2_BUS_ERR("Unable to close dprtc object %d: err(%d)",
++				object_id, ret);
++		}
++		TAILQ_REMOVE(&dprtc_dev_list, dprtc_dev, next);
++		rte_free(dprtc_dev);
++		return;
++	}
++}
++
++static struct rte_dpaa2_object rte_dpaa2_dprtc_obj = {
++	.dev_type = DPAA2_DPRTC,
++	.create = dpaa2_create_dprtc_device,
++	.close = dpaa2_close_dprtc_device,
++};
++
++RTE_PMD_REGISTER_DPAA2_OBJECT(dprtc, rte_dpaa2_dprtc_obj);
+diff --git a/drivers/bus/fslmc/portal/dpaa2_hw_pvt.h b/drivers/bus/fslmc/portal/dpaa2_hw_pvt.h
+index 5009af2dea..331ab91c8d 100644
+--- a/drivers/bus/fslmc/portal/dpaa2_hw_pvt.h
++++ b/drivers/bus/fslmc/portal/dpaa2_hw_pvt.h
+@@ -287,6 +287,15 @@ struct dpaa2_dpcon_dev {
+ 	uint8_t channel_index;
  };
  
--static int
--dpaa2_eventdev_setup_dpci(struct dpaa2_dpci_dev *dpci_dev,
--			  struct dpaa2_dpcon_dev *dpcon_dev)
--{
--	struct dpci_rx_queue_cfg rx_queue_cfg;
--	int ret, i;
--
--	/*Do settings to get the frame on a DPCON object*/
--	rx_queue_cfg.options = DPCI_QUEUE_OPT_DEST |
--		  DPCI_QUEUE_OPT_USER_CTX;
--	rx_queue_cfg.dest_cfg.dest_type = DPCI_DEST_DPCON;
--	rx_queue_cfg.dest_cfg.dest_id = dpcon_dev->dpcon_id;
--	rx_queue_cfg.dest_cfg.priority = DPAA2_EVENT_DEFAULT_DPCI_PRIO;
--
--	dpci_dev->rx_queue[DPAA2_EVENT_DPCI_PARALLEL_QUEUE].cb =
--		dpaa2_eventdev_process_parallel;
--	dpci_dev->rx_queue[DPAA2_EVENT_DPCI_ATOMIC_QUEUE].cb =
--		dpaa2_eventdev_process_atomic;
--
--	for (i = 0 ; i < DPAA2_EVENT_DPCI_MAX_QUEUES; i++) {
--		rx_queue_cfg.user_ctx = (size_t)(&dpci_dev->rx_queue[i]);
--		ret = dpci_set_rx_queue(&dpci_dev->dpci,
--					CMD_PRI_LOW,
--					dpci_dev->token, i,
--					&rx_queue_cfg);
--		if (ret) {
--			DPAA2_EVENTDEV_ERR(
--				"DPCI Rx queue setup failed: err(%d)",
--				ret);
--			return ret;
--		}
--	}
--	return 0;
--}
--
- static int
- dpaa2_eventdev_create(const char *name, struct rte_vdev_device *vdev)
- {
-@@ -1114,12 +1126,22 @@ dpaa2_eventdev_create(const char *name, struct rte_vdev_device *vdev)
- 	struct dpaa2_eventdev *priv;
- 	struct dpaa2_dpcon_dev *dpcon_dev = NULL;
- 	struct dpaa2_dpci_dev *dpci_dev = NULL;
--	int ret;
-+	struct dpaa2_eventq *evq_info;
-+	int ret, cleanup_ret;
++struct dpaa2_dprtc_dev {
++	TAILQ_ENTRY(dpaa2_dprtc_dev) next;
++	struct fsl_mc_io dprtc;
++	uint16_t token;
++	uint32_t dprtc_id;
 +
-+	if (rte_eal_process_type() == RTE_PROC_PRIMARY && dpaa2_pending_cleanup) {
-+		ret = dpaa2_eventdev_release_resources(dpaa2_pending_cleanup);
-+		if (ret) {
-+			DPAA2_EVENTDEV_ERR("Pending DPCI/DPCON cleanup failed: %d", ret);
-+			return ret;
-+		}
-+		rte_free(dpaa2_pending_cleanup);
-+		dpaa2_pending_cleanup = NULL;
-+	}
++	RTE_ATOMIC(uint16_t) in_use;
++};
++
+ /* DPCON channel pool, shared by the net rx-interrupt path and the event PMD */
+ __rte_internal
+ struct dpaa2_dpcon_dev *rte_dpaa2_alloc_dpcon_dev(void);
+@@ -569,6 +578,13 @@ void dpaa2_free_dpbp_dev(struct dpaa2_dpbp_dev *dpbp);
+ __rte_internal
+ int dpaa2_dpbp_supported(void);
  
- 	eventdev = rte_event_pmd_vdev_init(name,
--					   sizeof(struct dpaa2_eventdev),
--					   rte_socket_id(), vdev);
--	if (eventdev == NULL) {
-+		sizeof(struct dpaa2_eventdev), rte_socket_id(), vdev);
-+	if (!eventdev) {
- 		DPAA2_EVENTDEV_ERR("Failed to create Event device %s", name);
- 		goto fail;
++/* RTC handles carry process-local MC mappings; non-primary calls return -ENOTSUP. */
++__rte_internal
++int rte_dpaa2_dprtc_get_time(struct dpaa2_dprtc_dev *dprtc, uint64_t *ns);
++/* Primary process only, as for rte_dpaa2_dprtc_get_time(). */
++__rte_internal
++int rte_dpaa2_dprtc_set_time(struct dpaa2_dprtc_dev *dprtc, uint64_t ns);
++
+ __rte_internal
+ struct dpaa2_dpci_dev *rte_dpaa2_alloc_dpci_dev(void);
+ 
+diff --git a/drivers/bus/fslmc/private.h b/drivers/bus/fslmc/private.h
+index cc2f8f2477..8f8caf85bf 100644
+--- a/drivers/bus/fslmc/private.h
++++ b/drivers/bus/fslmc/private.h
+@@ -11,6 +11,10 @@
+ 
+ extern struct rte_bus rte_fslmc_bus;
+ 
++/* Reserve/release a shared RTC; final teardown belongs to the object close callback. */
++struct dpaa2_dprtc_dev *dpaa2_alloc_dprtc_dev(void);
++void dpaa2_free_dprtc_dev(struct dpaa2_dprtc_dev *dprtc);
++
+ int fslmc_vfio_setup_group(void);
+ int fslmc_vfio_process_mcp(struct rte_dpaa2_device *dev,
+ 	struct rte_fslmc_bus_info *bus_info);
+diff --git a/drivers/net/dpaa2/dpaa2_ethdev.c b/drivers/net/dpaa2/dpaa2_ethdev.c
+index 5054ca7113..afb9973eca 100644
+--- a/drivers/net/dpaa2/dpaa2_ethdev.c
++++ b/drivers/net/dpaa2/dpaa2_ethdev.c
+@@ -3633,6 +3633,7 @@ dpaa2_dev_init(struct rte_eth_dev *eth_dev)
  	}
-@@ -1137,35 +1159,79 @@ dpaa2_eventdev_create(const char *name, struct rte_vdev_device *vdev)
- 		goto done;
  
- 	priv = eventdev->data->dev_private;
--	priv->max_event_queues = 0;
-+	memset(priv, 0, sizeof(struct dpaa2_eventdev));
+ 	priv->mc_rev = dpaa2_dev->bus_info->mc_rev;
++	priv->rtc_handle = dpaa2_dev->bus_info->rtc_handle;
+ 	hw_id = dpaa2_dev->object_id;
+ 	ret = dpni_open(dpni_dev, CMD_PRI_LOW, hw_id, &priv->token);
+ 	if (ret) {
+diff --git a/drivers/net/dpaa2/dpaa2_ethdev.h b/drivers/net/dpaa2/dpaa2_ethdev.h
+index d05ed4be3c..f6ed79d8f1 100644
+--- a/drivers/net/dpaa2/dpaa2_ethdev.h
++++ b/drivers/net/dpaa2/dpaa2_ethdev.h
+@@ -480,6 +480,7 @@ struct dpaa2_dev_priv {
+ 	uint64_t cnt_idx_iova, cnt_values_iova;
+ 	struct mc_version mc_rev;
+ 	uint32_t svr_family;
++	struct dpaa2_dprtc_dev *rtc_handle;
  
- 	do {
-+		evq_info = &priv->evq_info[priv->max_event_queues];
- 		dpcon_dev = rte_dpaa2_alloc_dpcon_dev();
- 		if (!dpcon_dev)
- 			break;
--		priv->evq_info[priv->max_event_queues].dpcon = dpcon_dev;
-+		evq_info->dpcon = dpcon_dev;
- 
- 		dpci_dev = rte_dpaa2_alloc_dpci_dev();
- 		if (!dpci_dev) {
- 			rte_dpaa2_free_dpcon_dev(dpcon_dev);
-+			evq_info->dpcon = NULL;
- 			break;
- 		}
--		priv->evq_info[priv->max_event_queues].dpci = dpci_dev;
-+		evq_info->dpci = dpci_dev;
- 
--		ret = dpaa2_eventdev_setup_dpci(dpci_dev, dpcon_dev);
-+		ret = rte_dpaa2_dpci_link_attach(dpci_dev, DPCI_DEST_DPCON,
-+			dpcon_dev->dpcon_id, 0,
-+			dpaa2_eventdev_process_parallel,
-+			&evq_info->dpci_txqs[RTE_SCHED_TYPE_PARALLEL]);
- 		if (ret) {
--			DPAA2_EVENTDEV_ERR(
--				    "DPCI setup failed: err(%d)", ret);
--			return ret;
-+			DPAA2_EVENTDEV_ERR("DPCI attach parallel RX failed: err(%d)", ret);
-+			goto cleanup;
- 		}
-+
-+		ret = rte_dpaa2_dpci_link_attach(dpci_dev, DPCI_DEST_DPCON,
-+			dpcon_dev->dpcon_id, 0,
-+			dpaa2_eventdev_process_atomic,
-+			&evq_info->dpci_txqs[RTE_SCHED_TYPE_ATOMIC]);
-+		if (ret) {
-+			DPAA2_EVENTDEV_ERR("DPCI attach atomic RX failed: err(%d)", ret);
-+			goto cleanup;
-+		}
-+
-+		/* Preserve the existing ordered-event path through the parallel queue. */
-+		evq_info->dpci_txqs[RTE_SCHED_TYPE_ORDERED] =
-+			evq_info->dpci_txqs[RTE_SCHED_TYPE_PARALLEL];
-+
-+		evq_info->valid = true;
-+
- 		priv->max_event_queues++;
--	} while (dpcon_dev && dpci_dev);
-+	} while (priv->max_event_queues < DPAA2_EVENT_MAX_QUEUES);
-+
-+	if (!priv->max_event_queues) {
-+		DPAA2_EVENTDEV_ERR("No DPCI/DPCON resources for event device %s", name);
-+		ret = -ENODEV;
-+		goto cleanup;
-+	}
- 
- 	DPAA2_EVENTDEV_INFO("%s eventdev created", name);
- 
- done:
- 	event_dev_probing_finish(eventdev);
- 	return 0;
-+cleanup:
-+	cleanup_ret = dpaa2_eventdev_release_resources(priv);
-+	if (cleanup_ret) {
-+		DPAA2_EVENTDEV_ERR("Rollback failed (%d); retaining %s resources",
-+			cleanup_ret, name);
-+		dpaa2_pending_cleanup = priv;
-+		eventdev->data->dev_private = NULL;
-+		ret = cleanup_ret;
-+	}
-+	/* Probe has not exposed ports; only the eventdev registration remains. */
-+	eventdev->device = NULL;
-+	cleanup_ret = rte_event_pmd_release(eventdev);
-+	if (cleanup_ret) {
-+		DPAA2_EVENTDEV_ERR("Failed to release event device %s: %d",
-+			name, cleanup_ret);
-+		return cleanup_ret;
-+	}
-+	return ret;
- fail:
- 	return -EFAULT;
- }
-@@ -1174,8 +1240,7 @@ static int
- dpaa2_eventdev_destroy(const char *name)
- {
- 	struct rte_eventdev *eventdev;
--	struct dpaa2_eventdev *priv;
--	int i;
-+	int ret;
- 
- 	eventdev = rte_event_pmd_get_named_dev(name);
- 	if (eventdev == NULL) {
-@@ -1187,16 +1252,14 @@ dpaa2_eventdev_destroy(const char *name)
- 	if (rte_eal_process_type() != RTE_PROC_PRIMARY)
- 		return 0;
- 
--	priv = eventdev->data->dev_private;
--	for (i = 0; i < priv->max_event_queues; i++) {
--		if (priv->evq_info[i].dpcon)
--			rte_dpaa2_free_dpcon_dev(priv->evq_info[i].dpcon);
--
--		if (priv->evq_info[i].dpci)
--			rte_dpaa2_free_dpci_dev(priv->evq_info[i].dpci);
--
-+	if (eventdev->data->dev_started) {
-+		DPAA2_EVENTDEV_ERR("Stop event device %s before releasing resources", name);
-+		return -EBUSY;
- 	}
--	priv->max_event_queues = 0;
-+
-+	ret = dpaa2_eventdev_close(eventdev);
-+	if (ret)
-+		return ret;
- 
- 	DPAA2_EVENTDEV_INFO("%s eventdev cleaned", name);
- 	return 0;
-@@ -1217,11 +1280,14 @@ static int
- dpaa2_eventdev_remove(struct rte_vdev_device *vdev)
- {
- 	const char *name;
-+	int ret;
- 
- 	name = rte_vdev_device_name(vdev);
- 	DPAA2_EVENTDEV_INFO("Closing %s", name);
- 
--	dpaa2_eventdev_destroy(name);
-+	ret = dpaa2_eventdev_destroy(name);
-+	if (ret)
-+		return ret;
- 
- 	return rte_event_pmd_vdev_uninit(name);
- }
-diff --git a/drivers/event/dpaa2/dpaa2_eventdev.h b/drivers/event/dpaa2/dpaa2_eventdev.h
-index a054dfdbd7..dc48f1776c 100644
---- a/drivers/event/dpaa2/dpaa2_eventdev.h
-+++ b/drivers/event/dpaa2/dpaa2_eventdev.h
-@@ -51,20 +51,23 @@ enum {
-  * the ethdev to eventdev with DPAA2 devices.
+ 	struct dpaa2_dev_flow *curr;
+ 	LIST_HEAD(, dpaa2_dev_flow) flows;
+diff --git a/drivers/net/dpaa2/dpaa2_ptp.c b/drivers/net/dpaa2/dpaa2_ptp.c
+index 751e558c73..49e83fea15 100644
+--- a/drivers/net/dpaa2/dpaa2_ptp.c
++++ b/drivers/net/dpaa2/dpaa2_ptp.c
+@@ -1,5 +1,5 @@
+ /* SPDX-License-Identifier: BSD-3-Clause
+- * Copyright 2019, 2023 NXP
++ * Copyright 2019, 2023-2026 NXP
   */
  
-+#define DPAA2_EVENTQ_LINK_CONF_MAX 4 /** Max schedule type + 1.*/
- struct dpaa2_eventq {
-+	int valid;
- 	/* DPcon device */
- 	struct dpaa2_dpcon_dev *dpcon;
- 	/* Attached DPCI device */
- 	struct dpaa2_dpci_dev *dpci;
--	/* Mapped event port */
--	struct dpaa2_io_portal_t *event_port;
- 	/* Configuration provided by the user */
- 	uint32_t event_queue_cfg;
- 	uint32_t event_queue_id;
-+	struct dpaa2_queue *dpci_txqs[DPAA2_EVENTQ_LINK_CONF_MAX];
- };
+ #include <sys/queue.h>
+@@ -17,19 +17,10 @@
+ #include <rte_time.h>
  
- struct dpaa2_port {
--	struct dpaa2_eventq evq_info[DPAA2_EVENT_MAX_QUEUES];
-+	struct dpaa2_eventdev *priv;
-+	struct dpaa2_eventq *evq_info[DPAA2_EVENT_MAX_QUEUES];
-+	uint8_t port_id;
- 	uint8_t num_linked_evq;
- 	uint8_t is_port_linked;
- 	uint64_t timeout_us;
+ #include <bus_fslmc_driver.h>
+-#include <fsl_dprtc.h>
+-#include <fsl_dpkg.h>
+ 
+ #include <dpaa2_ethdev.h>
+ #include <dpaa2_pmd_logs.h>
+ 
+-struct dpaa2_dprtc_dev {
+-	struct fsl_mc_io dprtc;  /** handle to DPRTC portal object */
+-	uint16_t token;
+-	uint32_t dprtc_id; /*HW ID for DPRTC object */
+-};
+-static struct dpaa2_dprtc_dev *dprtc_dev;
+-
+ int dpaa2_timesync_enable(struct rte_eth_dev *dev __rte_unused)
+ {
+ 	return 0;
+@@ -41,15 +32,16 @@ int dpaa2_timesync_disable(struct rte_eth_dev *dev __rte_unused)
+ }
+ 
+ int dpaa2_timesync_read_time(struct rte_eth_dev *dev,
+-					struct timespec *timestamp)
++	struct timespec *timestamp)
+ {
+ 	uint64_t ns;
+ 	int ret = 0;
++	struct dpaa2_dev_priv *priv = dev->data->dev_private;
+ 
+-	RTE_SET_USED(dev);
++	if (!priv->rtc_handle)
++		return -ENODEV;
+ 
+-	ret = dprtc_get_time(&dprtc_dev->dprtc, CMD_PRI_LOW,
+-			     dprtc_dev->token, &ns);
++	ret = rte_dpaa2_dprtc_get_time(priv->rtc_handle, &ns);
+ 	if (ret) {
+ 		DPAA2_PMD_ERR("dprtc_get_time failed ret: %d", ret);
+ 		return ret;
+@@ -61,19 +53,19 @@ int dpaa2_timesync_read_time(struct rte_eth_dev *dev,
+ }
+ 
+ int dpaa2_timesync_write_time(struct rte_eth_dev *dev,
+-					const struct timespec *ts)
++	const struct timespec *ts)
+ {
+ 	uint64_t ns;
+ 	int ret = 0;
++	struct dpaa2_dev_priv *priv = dev->data->dev_private;
+ 
+-	RTE_SET_USED(dev);
++	if (!priv->rtc_handle)
++		return -ENODEV;
+ 
+ 	ns = rte_timespec_to_ns(ts);
+-
+-	ret = dprtc_set_time(&dprtc_dev->dprtc, CMD_PRI_LOW,
+-			     dprtc_dev->token, ns);
++	ret = rte_dpaa2_dprtc_set_time(priv->rtc_handle, ns);
+ 	if (ret) {
+-		DPAA2_PMD_ERR("dprtc_set_time failed ret: %d", ret);
++		DPAA2_PMD_ERR("Failed(%d) to set rtc", ret);
+ 		return ret;
+ 	}
+ 
+@@ -84,22 +76,22 @@ int dpaa2_timesync_adjust_time(struct rte_eth_dev *dev, int64_t delta)
+ {
+ 	uint64_t ns;
+ 	int ret = 0;
++	struct dpaa2_dev_priv *priv = dev->data->dev_private;
+ 
+-	RTE_SET_USED(dev);
++	if (!priv->rtc_handle)
++		return -ENODEV;
+ 
+-	ret = dprtc_get_time(&dprtc_dev->dprtc, CMD_PRI_LOW,
+-			     dprtc_dev->token, &ns);
++	ret = rte_dpaa2_dprtc_get_time(priv->rtc_handle, &ns);
+ 	if (ret) {
+-		DPAA2_PMD_ERR("dprtc_get_time failed ret: %d", ret);
++		DPAA2_PMD_ERR("Failed(%d) to get rtc", ret);
+ 		return ret;
+ 	}
+ 
+ 	ns += delta;
+ 
+-	ret = dprtc_set_time(&dprtc_dev->dprtc, CMD_PRI_LOW,
+-			     dprtc_dev->token, ns);
++	ret = rte_dpaa2_dprtc_set_time(priv->rtc_handle, ns);
+ 	if (ret) {
+-		DPAA2_PMD_ERR("dprtc_set_time failed ret: %d", ret);
++		DPAA2_PMD_ERR("Failed(%d) to set rtc", ret);
+ 		return ret;
+ 	}
+ 
+@@ -130,55 +122,3 @@ int dpaa2_timesync_read_rx_timestamp(struct rte_eth_dev *dev,
+ 	*timestamp = rte_ns_to_timespec(priv->rx_timestamp);
+ 	return 0;
+ }
+-
+-#if defined(RTE_LIBRTE_IEEE1588)
+-static int
+-dpaa2_create_dprtc_device(int vdev_fd __rte_unused,
+-	struct vfio_device_info *obj_info __rte_unused,
+-	struct rte_dpaa2_device *obj)
+-{
+-	struct dprtc_attr attr;
+-	int ret, dprtc_id = obj->object_id;
+-
+-	PMD_INIT_FUNC_TRACE();
+-
+-	/* Allocate DPAA2 dprtc handle */
+-	dprtc_dev = rte_malloc(NULL, sizeof(struct dpaa2_dprtc_dev), 0);
+-	if (!dprtc_dev) {
+-		DPAA2_PMD_ERR("Memory allocation failed for DPRTC Device");
+-		return -1;
+-	}
+-
+-	/* Open the dprtc object */
+-	dprtc_dev->dprtc.regs = dpaa2_get_mcp_ptr(MC_PORTAL_INDEX);
+-	ret = dprtc_open(&dprtc_dev->dprtc, CMD_PRI_LOW, dprtc_id,
+-			  &dprtc_dev->token);
+-	if (ret) {
+-		DPAA2_PMD_ERR("Unable to open dprtc object: err(%d)", ret);
+-		goto init_err;
+-	}
+-
+-	ret = dprtc_get_attributes(&dprtc_dev->dprtc, CMD_PRI_LOW,
+-				    dprtc_dev->token, &attr);
+-	if (ret) {
+-		DPAA2_PMD_ERR("Unable to get dprtc attr: err(%d)", ret);
+-		goto init_err;
+-	}
+-
+-	dprtc_dev->dprtc_id = dprtc_id;
+-
+-	return 0;
+-
+-init_err:
+-	rte_free(dprtc_dev);
+-
+-	return -1;
+-}
+-
+-static struct rte_dpaa2_object rte_dpaa2_dprtc_obj = {
+-	.dev_type = DPAA2_DPRTC,
+-	.create = dpaa2_create_dprtc_device,
+-};
+-
+-RTE_PMD_REGISTER_DPAA2_OBJECT(dprtc, rte_dpaa2_dprtc_obj);
+-#endif
+diff --git a/drivers/net/dpaa2/meson.build b/drivers/net/dpaa2/meson.build
+index 618cea1123..9e33819827 100644
+--- a/drivers/net/dpaa2/meson.build
++++ b/drivers/net/dpaa2/meson.build
+@@ -17,7 +17,6 @@ sources = files(
+         'dpaa2_recycle.c',
+         'dpaa2_rxtx.c',
+         'dpaa2_ptp.c',
+-        'mc/dprtc.c',
+         'mc/dpkg.c',
+         'mc/dpdmux.c',
+         'mc/dpni.c',
 -- 
 2.43.0
 
