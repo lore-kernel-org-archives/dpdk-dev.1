@@ -2,49 +2,49 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2A6B606A32E
-	for <dpdk-dev@archiver.kernel.org>; Thu, 10 Dec 2026 12:35:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D72F2606A339
+	for <dpdk-dev@archiver.kernel.org>; Thu, 10 Dec 2026 12:35:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=GXPdjGC6
+	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=IB8CCVsb
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id AB5BC42EBD;
-	Thu, 10 Dec 2026 13:30:27 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id A57DA42EC3;
+	Thu, 10 Dec 2026 13:30:28 +0100 (CET)
 Received: from inva130.nxp.com (inva130.nxp.com [92.121.32.55])
- by mails.dpdk.org (Postfix) with ESMTPS id 4FC13427D4
+ by mails.dpdk.org (Postfix) with ESMTPS id 77010427DA
  for <dev@dpdk.org>; Thu, 10 Dec 2026 13:30:05 +0100 (CET)
 Received: from localhost (localhost [127.0.0.1])
- by inva130.nxp.com (Postfix) with ESMTP id 2D8D160004A7;
+ by inva130.nxp.com (Postfix) with ESMTP id 53C5760004A6;
  Thu, 10 Dec 2026 13:30:05 +0100 (CET)
 X-Virus-Scanned: amavis at nxp.com
 Received: from inva130.nxp.com ([127.0.0.1])
  by localhost (inva130.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
- id KrIpaS80Rxvb; Thu, 10 Dec 2026 13:30:01 +0100 (CET)
+ id pUGHO2gC9GL0; Thu, 10 Dec 2026 13:29:58 +0100 (CET)
 Received: from aprdc01srsp001v.ap-rdc01.nxp.com
  (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
- by inva130.nxp.com (Postfix) with ESMTP id 8B2F46000498;
- Thu, 10 Dec 2026 13:30:01 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 inva130.nxp.com 8B2F46000498
+ by inva130.nxp.com (Postfix) with ESMTP id F1C4E6000495;
+ Thu, 10 Dec 2026 13:29:57 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 inva130.nxp.com F1C4E6000495
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
- s=nselector2; t=1796905801;
- bh=b4l8lXCoaOmniSAEp1nPmycOT18AAUhcVUJejveTbIs=;
+ s=nselector2; t=1796905798;
+ bh=dQNkxFpwlEdOtFrjJwjSIkndiyxNngj9brlCWXy9P28=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=GXPdjGC6euX3Otg2D/CpI4yy2EOcgtlm3WFPt9j7qU/l5DK1kfa1SvASHc0YPl97b
- bYQmckV322OAl3/hJNKF92XqRdQaxHtgtmIs1LXO70ZFp/T9eRO5t2yKBIILscvkdE
- psYuRlPwTCdbHQG3/ylNyucf4xdNqFFesv4a3um3gponmapNfxF3gNOYG4DgpdtQqj
- Jq8Rn8Vgd76z7aTrnxK/zidcWWdkQGlpmMa/PJN0dAtVtnAXeCLqD3HubFL3wZWdXM
- IMfF5Jh53TitmtYsW+vkxL9HpFyejqsM309fcbQxPGX+k3rU8aRDYln1Umxw1v25H4
- z1/ZcAoQWfkKQ==
+ b=IB8CCVsbcP1nMiHLm0oMyzWl1u3XeZZEq0AYbyPTSvSc2nZXrVVHQG+uW6+XWEM2B
+ zmJI/G05nAQvbEZi7idTiKFMsiQzbiKqAJYFsdMy6R+7Ufwu3KVH9ZXCWuSc+Q5CJJ
+ /T6bn9r/Tn4X9ny+XUoXr6gE5svHy0MHj3tw7v5yi5t22NiqRKRaCSEWJnMgu50aVX
+ jsKR65rfQzHrDqdSxz5YULjM+QJmTA9y+89aLWhkisxZtlQTsdE6KT4U7j4US3stSo
+ hBo5Yjk5WCa+p+YDlUNFj3k0BEQMEl++Ahdwo1Kc+hUU9s6K2X+XK6RlmkDWdFtkTF
+ xMzfWN3QilvOQ==
 Received: from lsv031405.swis.in-blr01.nxp.com
  (lsv031405.swis.in-blr01.nxp.com [92.120.147.93])
- by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 16943180022C;
- Thu, 10 Dec 2026 20:30:01 +0800 (+08)
+ by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 7D1891800226;
+ Thu, 10 Dec 2026 20:29:57 +0800 (+08)
 From: Prashant Gupta <prashant.gupta_3@nxp.com>
 To: stephen@networkplumber.org,
 	dev@dpdk.org
 Cc: jun.yang@nxp.com
-Subject: [PATCH 38/60] drivers: track DPAA2 native event queue ownership
-Date: Thu, 10 Dec 2026 17:59:19 +0530
-Message-ID: <20261210122942.1609436-39-prashant.gupta_3@nxp.com>
+Subject: [PATCH 27/60] drivers: support FSLMC DPCI peers and dynamic queues
+Date: Thu, 10 Dec 2026 17:59:08 +0530
+Message-ID: <20261210122942.1609436-28-prashant.gupta_3@nxp.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261210122942.1609436-1-prashant.gupta_3@nxp.com>
 References: <20261210122942.1609436-1-prashant.gupta_3@nxp.com>
@@ -69,1114 +69,659 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jun Yang <jun.yang@nxp.com>
 
-Record Ethernet Rx and crypto queue-pair owners using shared eventdev
-data identities instead of process-local handles. Validate queue IDs
-and destinations, and reject duplicate native attachments.
+Query DPCI peer attributes using the peer response layout and allocate
+Rx queues from the local priority count. Discover usable Tx queues with
+dpci_get_tx_queue() rather than relying on MC versions that report the
+local priority count in the peer attributes. Retain local Rx FQIDs for
+event injection when no peer is connected.
 
-Track successful bindings per event queue. Scope detach to the owning
-event device and requested native device, updating counters only when
-an owned binding is removed. Preserve ownership and accounting on
-detach errors.
+Preserve dequeue storage for each Rx queue and release it on creation
+failure and device teardown. Validate CMDIF priorities against the
+actual Rx and Tx queue counts.
 
-Reject adapter binding deletion on started event devices and Rx detach
-on started Ethernet ports. Guard bound queue/device reconfiguration
-and release in existing PMD callbacks. Initialize event templates
-before programming their hardware contexts.
-
-Retain the successful prefix after bulk-add failure and propagate the
-original error instead of automatic rollback.
-
-Add regression tests for binding guards, owner-scoped deletion and
-failed detach. Update binding behavior and lifetime documentation.
+Add DPCI link attach and detach helpers. Bind a local Rx queue to its
+destination and return the peer Tx queue that targets it. Validate the
+peer mapping and clear each callback only after hardware detachment
+succeeds. Prevent attached DPCI devices from being returned to the free
+pool and report the actual MC errors during creation rollback.
 
 Signed-off-by: Jun Yang <jun.yang@nxp.com>
 ---
- doc/guides/eventdevs/dpaa2.rst                |  33 +++
- doc/guides/rel_notes/release_27_03.rst        |   4 +
- drivers/bus/fslmc/portal/dpaa2_hw_pvt.h       |   1 +
- drivers/crypto/dpaa2_sec/dpaa2_sec_dpseci.c   | 103 ++++++-
- drivers/crypto/dpaa2_sec/dpaa2_sec_event.h    |   9 +-
- drivers/event/dpaa2/dpaa2_eventdev.c          | 272 +++++++++++-------
- drivers/event/dpaa2/dpaa2_eventdev.h          |   1 +
- drivers/event/dpaa2/dpaa2_eventdev_selftest.c | 136 +++++++++
- drivers/net/dpaa2/dpaa2_ethdev.c              |  86 +++++-
- drivers/net/dpaa2/dpaa2_ethdev.h              |   8 +-
- 10 files changed, 516 insertions(+), 137 deletions(-)
+ drivers/bus/fslmc/mc/dpci.c              |  37 ++-
+ drivers/bus/fslmc/mc/fsl_dpci.h          |  12 +-
+ drivers/bus/fslmc/portal/dpaa2_hw_dpci.c | 344 ++++++++++++++++++-----
+ drivers/bus/fslmc/portal/dpaa2_hw_pvt.h  |  28 +-
+ drivers/raw/dpaa2_cmdif/dpaa2_cmdif.c    |  12 +-
+ 5 files changed, 354 insertions(+), 79 deletions(-)
 
-diff --git a/doc/guides/eventdevs/dpaa2.rst b/doc/guides/eventdevs/dpaa2.rst
-index 86865d0e25..93f9db9e02 100644
---- a/doc/guides/eventdevs/dpaa2.rst
-+++ b/doc/guides/eventdevs/dpaa2.rst
-@@ -172,6 +172,39 @@ If a test fails before its events are reclaimed, remaining cases and
- automatic resource destruction are skipped to keep queued payloads valid.
- Quiesce workers and drain the instance before manual cleanup.
- 
-+Native queue bindings
-+---------------------
-+
-+Ethernet Rx queues and crypto queue pairs record the owning event device
-+using its shared data identity. A queue accepts one native event destination;
-+duplicate attachment returns ``EBUSY``. Rx interrupt destinations and native
-+event destinations are mutually exclusive.
-+The event device tracks successful native bindings for each event queue.
-+
-+Bulk adapter-add failure retains the successfully configured prefix and
-+returns the original error, logging the retained queue IDs.
-+Quiesce producers and workers, complete application-managed draining,
-+and remove that prefix through the adapter before releasing its queues.
-+An add error does not imply that no bindings remain.
-+
-+Stop the event device and drain queued events before deleting bindings.
-+Rx deletion also requires a stopped Ethernet port; crypto deletion requires
-+completed outstanding crypto operations.
-+Bulk deletion affects only the requested device's bindings owned by the
-+requesting event device. Repeated deletion of an absent owned binding succeeds.
-+For crypto queue pairs, MC detach failure preserves the binding, owner and
-+counters for retry. Ethernet MC destination-reset failures remain warning-only,
-+as described in the Native queue detach section.
-+
-+Detach native bindings before queue or device reconfiguration and release.
-+Bound event queues and devices reject reconfiguration with ``EBUSY``.
-+Event, Ethernet and crypto devices also reject close while bindings remain;
-+crypto queue-pair release returns ``EBUSY`` until detached.
-+An attached Rx queue retains its private state on release, but the ethdev core
-+can still clear the public queue pointer or retire port state after a PMD error.
-+Follow the binding-removal order; do not use these errors as a recovery mechanism.
-+Serialize adapter configuration with native queue/device control operations.
-+
- Portal lifetime
- ---------------
- 
-diff --git a/doc/guides/rel_notes/release_27_03.rst b/doc/guides/rel_notes/release_27_03.rst
-index 6faa0c92be..4c33f1566a 100644
---- a/doc/guides/rel_notes/release_27_03.rst
-+++ b/doc/guides/rel_notes/release_27_03.rst
-@@ -67,6 +67,10 @@ New Features
-   ``RTE_DPAA2_EVENT_PORT_CFG_ATOMIC`` for enqueue, dequeue and Tx adapter calls.
-   Disabled by default; applications must otherwise serialize port access.
- 
-+  Failed bulk native Rx or crypto adapter additions now retain the successful
-+  prefix instead of rolling it back. Applications must remove those bindings
-+  before releasing the affected queues.
-+
- * **Updated NXP DPAA2 Ethernet driver.**
- 
-   Added per-Rx-traffic-class mempool selection. Queues in the same traffic
-diff --git a/drivers/bus/fslmc/portal/dpaa2_hw_pvt.h b/drivers/bus/fslmc/portal/dpaa2_hw_pvt.h
-index 48113731ec..b72333bfc5 100644
---- a/drivers/bus/fslmc/portal/dpaa2_hw_pvt.h
-+++ b/drivers/bus/fslmc/portal/dpaa2_hw_pvt.h
-@@ -266,6 +266,7 @@ typedef void (dpaa2_eventq_cb)(struct dpaa2_dpio_dev *dpio_dev,
- 	const struct qbman_result *dq, void *ctx, struct rte_event *ev);
- 
- struct dpaa2_event_ctx {
-+	const void *event_owner; /* Shared eventdev data, not a process-local handle. */
- 	dpaa2_eventq_cb *cb;
- 	struct rte_event ev;
- 	bool attached;
-diff --git a/drivers/crypto/dpaa2_sec/dpaa2_sec_dpseci.c b/drivers/crypto/dpaa2_sec/dpaa2_sec_dpseci.c
-index 194468e22a..e0df3c8c06 100644
---- a/drivers/crypto/dpaa2_sec/dpaa2_sec_dpseci.c
-+++ b/drivers/crypto/dpaa2_sec/dpaa2_sec_dpseci.c
-@@ -2108,6 +2108,10 @@ dpaa2_sec_queue_pair_release(struct rte_cryptodev *dev, uint16_t queue_pair_id)
- 
- 	PMD_INIT_FUNC_TRACE();
- 
-+	if (qp->rx_vq.event_ctx.attached) {
-+		DPAA2_SEC_ERR("Detach queue pair %u before release", queue_pair_id);
-+		return -EBUSY;
-+	}
- 	dpaa2_queue_storage_free(&qp->rx_vq, 1);
- 	rte_mempool_free(qp->fle_pool);
- 	rte_free(qp);
-@@ -2134,6 +2138,11 @@ dpaa2_sec_queue_pair_setup(struct rte_cryptodev *dev, uint16_t qp_id,
- 
- 	/* If qp is already in use free ring memory and qp metadata. */
- 	if (dev->data->queue_pairs[qp_id] != NULL) {
-+		qp = dev->data->queue_pairs[qp_id];
-+		if (qp->rx_vq.event_ctx.attached) {
-+			DPAA2_SEC_ERR("Detach queue pair %u before reconfiguration", qp_id);
-+			return -EBUSY;
-+		}
- 		DPAA2_SEC_INFO("QP already setup");
- 		return 0;
- 	}
-@@ -3979,12 +3988,31 @@ dpaa2_sec_sym_session_clear(struct rte_cryptodev *dev __rte_unused,
- }
- 
- static int
--dpaa2_sec_dev_configure(struct rte_cryptodev *dev __rte_unused,
--			struct rte_cryptodev_config *config __rte_unused)
-+dpaa2_sec_all_qp_unattached(const struct rte_cryptodev *dev)
-+{
-+	const struct dpaa2_sec_qp *qp;
-+	uint16_t i;
-+
-+	if (!dev->data->queue_pairs)
-+		return true;
-+	for (i = 0; i < dev->data->nb_queue_pairs; i++) {
-+		qp = dev->data->queue_pairs[i];
-+		if (qp && qp->rx_vq.event_ctx.attached)
-+			return false;
-+	}
-+	return true;
-+}
-+
-+static int
-+dpaa2_sec_dev_configure(struct rte_cryptodev *dev,
-+	struct rte_cryptodev_config *config __rte_unused)
- {
- 	PMD_INIT_FUNC_TRACE();
- 
--	return 0;
-+	if (dpaa2_sec_all_qp_unattached(dev))
-+		return 0;
-+
-+	return -EBUSY;
- }
- 
- static int
-@@ -4060,11 +4088,14 @@ dpaa2_sec_dev_stop(struct rte_cryptodev *dev)
- }
- 
- static int
--dpaa2_sec_dev_close(struct rte_cryptodev *dev __rte_unused)
-+dpaa2_sec_dev_close(struct rte_cryptodev *dev)
- {
- 	PMD_INIT_FUNC_TRACE();
- 
--	return 0;
-+	if (dpaa2_sec_all_qp_unattached(dev))
-+		return 0;
-+
-+	return -EBUSY;
- }
- 
- static void
-@@ -4231,16 +4262,33 @@ int
- dpaa2_sec_eventq_attach(const struct rte_cryptodev *dev,
- 		int qp_id,
- 		struct dpaa2_dpcon_dev *dpcon,
--		const struct rte_event *event)
-+		const struct rte_event *event,
-+		const void *event_owner)
- {
- 	struct dpaa2_sec_dev_private *priv = dev->data->dev_private;
--	struct fsl_mc_io *dpseci = (struct fsl_mc_io *)priv->hw;
--	struct dpaa2_sec_qp *qp = dev->data->queue_pairs[qp_id];
-+	struct fsl_mc_io *dpseci;
-+	struct dpaa2_sec_qp *qp;
- 	struct dpseci_rx_queue_cfg cfg;
- 	uint8_t priority;
- 	int ret;
--	struct dpaa2_event_ctx *ctx = &qp->rx_vq.event_ctx;
-+	struct dpaa2_event_ctx *ctx;
- 
-+	if (!event_owner || !priv || qp_id < 0 || qp_id >= dev->data->nb_queue_pairs ||
-+		!dev->data->queue_pairs || !dev->data->queue_pairs[qp_id]) {
-+		DPAA2_SEC_ERR("Invalid event queue pair %d or owner", qp_id);
-+		return -EINVAL;
-+	}
-+	qp = dev->data->queue_pairs[qp_id];
-+	ctx = &qp->rx_vq.event_ctx;
-+	if (ctx->attached) {
-+		DPAA2_SEC_ERR("Queue pair %d already has an event destination", qp_id);
-+		return -EBUSY;
-+	}
-+	dpseci = priv->hw;
-+	if (!dpseci || !dpcon || !event) {
-+		DPAA2_SEC_ERR("Crypto event attach has no local MC portal or destination");
-+		return -ESTALE;
-+	}
- 	if (event->sched_type == RTE_SCHED_TYPE_PARALLEL)
- 		ctx->cb = dpaa2_sec_process_parallel_event;
- 	else if (event->sched_type == RTE_SCHED_TYPE_ATOMIC)
-@@ -4252,6 +4300,7 @@ dpaa2_sec_eventq_attach(const struct rte_cryptodev *dev,
- 
- 	priority = dpaa2_event_priority(event->priority, dpcon->num_priorities);
- 
-+	memcpy(&ctx->ev, event, sizeof(ctx->ev));
- 	memset(&cfg, 0, sizeof(struct dpseci_rx_queue_cfg));
- 	cfg.options = DPSECI_QUEUE_OPT_DEST;
- 	cfg.dest_cfg.dest_type = DPSECI_DEST_DPCON;
-@@ -4301,7 +4350,7 @@ dpaa2_sec_eventq_attach(const struct rte_cryptodev *dev,
- 		return ret;
- 	}
- 
--	memcpy(&ctx->ev, event, sizeof(struct rte_event));
-+	ctx->event_owner = event_owner;
- 	ctx->attached = true;
- 
- 	return 0;
-@@ -4310,14 +4359,34 @@ dpaa2_sec_eventq_attach(const struct rte_cryptodev *dev,
- RTE_EXPORT_INTERNAL_SYMBOL(dpaa2_sec_eventq_detach)
- int
- dpaa2_sec_eventq_detach(const struct rte_cryptodev *dev,
--			int qp_id)
-+			int qp_id, const void *event_owner,
-+			struct dpaa2_event_ctx **event_ctx)
- {
- 	struct dpaa2_sec_dev_private *priv = dev->data->dev_private;
--	struct fsl_mc_io *dpseci = (struct fsl_mc_io *)priv->hw;
--	struct dpaa2_sec_qp *qp = dev->data->queue_pairs[qp_id];
-+	struct fsl_mc_io *dpseci;
-+	struct dpaa2_sec_qp *qp;
-+	struct dpaa2_event_ctx *ctx;
- 	struct dpseci_rx_queue_cfg cfg;
- 	int ret;
- 
-+	if (event_ctx)
-+		*event_ctx = NULL;
-+	if (!event_owner || !priv || qp_id < 0 || qp_id >= dev->data->nb_queue_pairs ||
-+		!dev->data->queue_pairs) {
-+		DPAA2_SEC_ERR("Invalid event queue pair %d or owner", qp_id);
-+		return -EINVAL;
-+	}
-+	qp = dev->data->queue_pairs[qp_id];
-+	if (!qp)
-+		return 0;
-+	ctx = &qp->rx_vq.event_ctx;
-+	if (!ctx->attached || ctx->event_owner != event_owner)
-+		return 0;
-+	dpseci = priv->hw;
-+	if (!dpseci) {
-+		DPAA2_SEC_ERR("Crypto event detach has no local MC portal");
-+		return -ESTALE;
-+	}
- 	memset(&cfg, 0, sizeof(struct dpseci_rx_queue_cfg));
- 	cfg.options = DPSECI_QUEUE_OPT_DEST | DPSECI_QUEUE_OPT_USER_CTX;
- 	cfg.dest_cfg.dest_type = DPSECI_DEST_NONE;
-@@ -4329,7 +4398,10 @@ dpaa2_sec_eventq_detach(const struct rte_cryptodev *dev,
- 		DPAA2_SEC_ERR("Error in dpseci_set_queue: ret: %d", ret);
- 		return ret;
- 	}
--	qp->rx_vq.event_ctx.attached = false;
-+	ctx->attached = false;
-+	ctx->event_owner = NULL;
-+	if (event_ctx)
-+		*event_ctx = ctx;
- 
+diff --git a/drivers/bus/fslmc/mc/dpci.c b/drivers/bus/fslmc/mc/dpci.c
+index 4188325fb9..1c09ba1af5 100644
+--- a/drivers/bus/fslmc/mc/dpci.c
++++ b/drivers/bus/fslmc/mc/dpci.c
+@@ -1,7 +1,7 @@
+ /* SPDX-License-Identifier: BSD-3-Clause OR GPL-2.0
+  *
+  * Copyright 2013-2016 Freescale Semiconductor Inc.
+- * Copyright 2017-2019 NXP
++ * Copyright 2017-2019, 2026 NXP
+  *
+  */
+ #include <fsl_mc_sys.h>
+@@ -304,6 +304,41 @@ int dpci_get_attributes(struct fsl_mc_io *mc_io,
  	return 0;
  }
-@@ -4377,6 +4449,9 @@ dpaa2_sec_uninit(const struct rte_cryptodev *dev)
  
- 	PMD_INIT_FUNC_TRACE();
- 
-+	if (!dpaa2_sec_all_qp_unattached(dev))
-+		return -EBUSY;
-+
- 	/* Function is reverse of dpaa2_sec_dev_init.
- 	 * It does the following:
- 	 * 1. Detach a DPSECI from attached resources i.e. buffer pools, dpbp_id
-diff --git a/drivers/crypto/dpaa2_sec/dpaa2_sec_event.h b/drivers/crypto/dpaa2_sec/dpaa2_sec_event.h
-index bd37365eac..0097d63935 100644
---- a/drivers/crypto/dpaa2_sec/dpaa2_sec_event.h
-+++ b/drivers/crypto/dpaa2_sec/dpaa2_sec_event.h
-@@ -8,14 +8,19 @@
- 
- #include <rte_compat.h>
- 
-+struct dpaa2_event_ctx;
-+
- __rte_internal
- int dpaa2_sec_eventq_attach(const struct rte_cryptodev *dev,
- 		int qp_id,
- 		struct dpaa2_dpcon_dev *dpcon,
--		const struct rte_event *event);
-+		const struct rte_event *event,
-+		const void *event_owner);
- 
-+/* An absent binding for this owner is already detached; event_ctx stays NULL. */
- __rte_internal
- int dpaa2_sec_eventq_detach(const struct rte_cryptodev *dev,
--		int qp_id);
-+		int qp_id, const void *event_owner,
-+		struct dpaa2_event_ctx **event_ctx);
- 
- #endif /* _DPAA2_SEC_EVENT_H_ */
-diff --git a/drivers/event/dpaa2/dpaa2_eventdev.c b/drivers/event/dpaa2/dpaa2_eventdev.c
-index 60608fed41..3338a8d81f 100644
---- a/drivers/event/dpaa2/dpaa2_eventdev.c
-+++ b/drivers/event/dpaa2/dpaa2_eventdev.c
-@@ -936,6 +936,21 @@ dpaa2_eventdev_info_get(struct rte_eventdev *dev,
- 	dev_info->max_profiles_per_port = 1;
- }
- 
-+static int
-+dpaa2_eventdev_check_bindings(const struct dpaa2_eventdev *priv)
++/**
++ * dpci_get_peer_attributes() - Retrieve DPCI peer attributes.
++ * @mc_io:	Pointer to MC portal's I/O object
++ * @cmd_flags:	Command flags; one or more of 'MC_CMD_FLAG_'
++ * @token:	Token of DPCI object
++ * @attr:	Returned DPCI peer's attributes
++ *
++ * Return:	'0' on Success; Error code otherwise.
++ */
++int dpci_get_peer_attributes(struct fsl_mc_io *mc_io,
++			uint32_t cmd_flags,
++			uint16_t token,
++			struct dpci_peer_attr *attr)
 +{
-+	unsigned int i;
++	struct dpci_rsp_get_peer_attr *rsp_params;
++	struct mc_command cmd = { 0 };
++	int err;
 +
-+	for (i = 0; i < RTE_DIM(priv->evq_info); i++) {
-+		if (priv->evq_info[i].native_bindings) {
-+			DPAA2_EVENTDEV_ERR("Detach %u native bindings from event queue%u first",
-+				priv->evq_info[i].native_bindings, i);
-+			return -EBUSY;
-+		}
-+	}
++	/* prepare command */
++	cmd.header = mc_encode_cmd_header(DPCI_CMDID_GET_PEER_ATTR,
++					cmd_flags, token);
++
++	/* send command to mc*/
++	err = mc_send_command(mc_io, &cmd);
++	if (err)
++		return err;
++
++	/* retrieve response parameters */
++	rsp_params = (struct dpci_rsp_get_peer_attr *)cmd.params;
++	attr->peer_id = le32_to_cpu(rsp_params->id);
++	attr->num_of_priorities = rsp_params->num_of_priorities;
++
 +	return 0;
 +}
 +
- static int
- dpaa2_eventdev_configure(const struct rte_eventdev *dev)
- {
-@@ -945,6 +960,9 @@ dpaa2_eventdev_configure(const struct rte_eventdev *dev)
+ /**
+  * dpci_set_rx_queue() - Set Rx queue configuration
+  * @mc_io:	Pointer to MC portal's I/O object
+diff --git a/drivers/bus/fslmc/mc/fsl_dpci.h b/drivers/bus/fslmc/mc/fsl_dpci.h
+index 55b67244c1..a1fb747011 100644
+--- a/drivers/bus/fslmc/mc/fsl_dpci.h
++++ b/drivers/bus/fslmc/mc/fsl_dpci.h
+@@ -1,7 +1,7 @@
+ /* SPDX-License-Identifier: BSD-3-Clause OR GPL-2.0
+  *
+  * Copyright 2013-2016 Freescale Semiconductor Inc.
+- * Copyright 2017-2019 NXP
++ * Copyright 2017-2019, 2026 NXP
+  *
+  */
+ #ifndef __FSL_DPCI_H
+@@ -111,6 +111,16 @@ int dpci_get_attributes(struct fsl_mc_io *mc_io,
+ 			uint16_t token,
+ 			struct dpci_attr *attr);
  
- 	EVENTDEV_INIT_FUNC_TRACE();
- 
-+	ret = dpaa2_eventdev_check_bindings(priv);
-+	if (ret)
-+		return ret;
- 	ret = dpaa2_eventdev_retry_cleanup(dev);
- 	if (ret)
- 		return ret;
-@@ -1019,6 +1037,9 @@ dpaa2_eventdev_release_resources(struct dpaa2_eventdev *priv)
- 	uint16_t i;
- 	uint8_t port_id;
- 
-+	ret = dpaa2_eventdev_check_bindings(priv);
-+	if (ret)
-+		return ret;
- 	rte_spinlock_lock(&priv->ports_lock);
- 	for (i = 0; i < priv->ports_capacity; i++) {
- 		if (priv->ev_ports[i]) {
-@@ -1069,6 +1090,9 @@ dpaa2_eventdev_close(struct rte_eventdev *dev)
- 		DPAA2_EVENTDEV_ERR("Stop event device before closing it");
- 		return -EBUSY;
- 	}
-+	ret = dpaa2_eventdev_check_bindings(priv);
-+	if (ret)
-+		return ret;
- 	while ((port = dpaa2_eventdev_port_next(priv, &slot, false, true))) {
- 		ret = dpaa2_eventdev_port_cleanup(port);
- 		if (ret)
-@@ -1119,6 +1143,11 @@ dpaa2_eventdev_queue_setup(struct rte_eventdev *dev, uint8_t queue_id,
- 
- 	EVENTDEV_INIT_FUNC_TRACE();
- 
-+	if (evq_info->native_bindings) {
-+		DPAA2_EVENTDEV_ERR("Detach native bindings before reconfiguring event queue%u",
-+			queue_id);
-+		return -EBUSY;
-+	}
- 	switch (queue_conf->schedule_type) {
- 	case RTE_SCHED_TYPE_PARALLEL:
- 	case RTE_SCHED_TYPE_ATOMIC:
-@@ -1142,10 +1171,13 @@ dpaa2_eventdev_queue_setup(struct rte_eventdev *dev, uint8_t queue_id,
- static void
- dpaa2_eventdev_queue_release(struct rte_eventdev *dev, uint8_t queue_id)
- {
-+	struct dpaa2_eventdev *priv = dev->data->dev_private;
++struct dpci_peer_attr {
++	int peer_id;
++	uint8_t num_of_priorities;
++};
 +
- 	EVENTDEV_INIT_FUNC_TRACE();
++int dpci_get_peer_attributes(struct fsl_mc_io *mc_io,
++			uint32_t cmd_flags,
++			uint16_t token,
++			struct dpci_peer_attr *attr);
++
+ /**
+  * enum dpci_dest - DPCI destination types
+  * @DPCI_DEST_NONE:	Unassigned destination; The queue is set in parked mode
+diff --git a/drivers/bus/fslmc/portal/dpaa2_hw_dpci.c b/drivers/bus/fslmc/portal/dpaa2_hw_dpci.c
+index 20371fe062..8fbff2db6c 100644
+--- a/drivers/bus/fslmc/portal/dpaa2_hw_dpci.c
++++ b/drivers/bus/fslmc/portal/dpaa2_hw_dpci.c
+@@ -1,6 +1,6 @@
+ /* SPDX-License-Identifier: BSD-3-Clause
+  *
+- *   Copyright 2017, 2020, 2023 NXP
++ *   Copyright 2017, 2020, 2023, 2026 NXP
+  *
+  */
  
--	RTE_SET_USED(dev);
--	RTE_SET_USED(queue_id);
-+	if (priv->evq_info[queue_id].native_bindings)
-+		DPAA2_EVENTDEV_ERR("Detach native bindings before releasing event queue%u",
-+			queue_id);
- }
- 
- static void
-@@ -1323,73 +1355,93 @@ dpaa2_eventdev_eth_caps_get(const struct rte_eventdev *dev,
- }
- 
- static int
--dpaa2_eventdev_eth_queue_add_all(const struct rte_eventdev *dev,
--	const struct rte_eth_dev *eth_dev,
--	const struct rte_event_eth_rx_adapter_queue_conf *queue_conf)
-+dpaa2_eventdev_binding_queue(const struct rte_eventdev *dev,
-+	const struct rte_event *event, struct dpaa2_eventq **evq)
- {
- 	struct dpaa2_eventdev *priv = dev->data->dev_private;
--	uint8_t ev_qid = queue_conf->ev.queue_id;
--	struct dpaa2_dpcon_dev *dpcon = priv->evq_info[ev_qid].dpcon;
--	int i, ret;
--
--	EVENTDEV_INIT_FUNC_TRACE();
-+	uint8_t queue;
- 
--	for (i = 0; i < eth_dev->data->nb_rx_queues; i++) {
--		ret = dpaa2_eth_eventq_attach(eth_dev, i, dpcon, queue_conf);
--		if (ret) {
--			DPAA2_EVENTDEV_ERR("Event queue attach failed: err(%d)", ret);
--			goto fail;
--		}
-+	if (priv->quiesced && dev->data->dev_started) {
-+		DPAA2_EVENTDEV_ERR("Complete the public stop before adding native bindings");
-+		return -EBUSY;
-+	}
-+	if (!event) {
-+		DPAA2_EVENTDEV_ERR("Native binding has no event template");
-+		return -EINVAL;
-+	}
-+	queue = event->queue_id;
-+	if (queue >= priv->nb_event_queues || queue >= DPAA2_EVENT_MAX_QUEUES ||
-+		!priv->evq_info[queue].valid || !priv->evq_info[queue].dpcon) {
-+		DPAA2_EVENTDEV_ERR("Invalid native event queue %u", queue);
-+		return -EINVAL;
- 	}
-+	*evq = &priv->evq_info[queue];
- 	return 0;
--fail:
--	for (i = (i - 1); i >= 0 ; i--)
--		dpaa2_eth_eventq_detach(eth_dev, i);
--
--	return ret;
+@@ -45,19 +45,25 @@ static struct dpaa2_dpci_dev *get_dpci_from_id(uint32_t dpci_id)
  }
  
  static int
--dpaa2_eventdev_eth_queue_add(const struct rte_eventdev *dev,
--	const struct rte_eth_dev *eth_dev, int32_t rx_queue_id,
--	const struct rte_event_eth_rx_adapter_queue_conf *queue_conf)
-+dpaa2_eventdev_binding_del_allowed(const struct rte_eventdev *dev)
+-rte_dpaa2_create_dpci_device(int vdev_fd __rte_unused,
++dpaa2_create_dpci_device(int vdev_fd __rte_unused,
+ 	struct vfio_device_info *obj_info __rte_unused,
+ 	struct rte_dpaa2_device *obj)
  {
- 	struct dpaa2_eventdev *priv = dev->data->dev_private;
--	uint8_t ev_qid = queue_conf->ev.queue_id;
--	struct dpaa2_dpcon_dev *dpcon = priv->evq_info[ev_qid].dpcon;
--	int ret;
+ 	struct dpaa2_dpci_dev *dpci_node;
+ 	struct dpci_attr attr;
++	struct dpci_peer_attr peer_attr;
+ 	struct dpci_rx_queue_cfg rx_queue_cfg;
+ 	struct dpci_rx_queue_attr rx_attr;
+ 	struct dpci_tx_queue_attr tx_attr;
+-	int ret, i, dpci_id = obj->object_id;
++	uint32_t tx_fqids[DPCI_PRIO_NUM];
++	int ret, i, dpci_id = obj->object_id, err;
++	struct dpaa2_queue *rxq;
++
++	memset(&attr, 0, sizeof(struct dpci_attr));
++	memset(&peer_attr, 0, sizeof(struct dpci_peer_attr));
  
--	EVENTDEV_INIT_FUNC_TRACE();
-+	if (dev->data->dev_started || !priv->quiesced) {
-+		DPAA2_EVENTDEV_ERR("Not allowed deleting bindings(start=%d, quiesced=%d)",
-+			dev->data->dev_started, priv->quiesced);
-+		return -EBUSY;
-+	}
-+	return 0;
-+}
+ 	/* Allocate DPAA2 dpci handle */
+-	dpci_node = rte_malloc(NULL, sizeof(struct dpaa2_dpci_dev), 0);
++	dpci_node = rte_zmalloc(NULL, sizeof(struct dpaa2_dpci_dev), 0);
+ 	if (!dpci_node) {
+ 		DPAA2_BUS_ERR("Memory allocation failed for DPCI Device");
+ 		return -ENOMEM;
+@@ -65,88 +71,159 @@ rte_dpaa2_create_dpci_device(int vdev_fd __rte_unused,
  
--	if (rx_queue_id == -1)
--		return dpaa2_eventdev_eth_queue_add_all(dev, eth_dev, queue_conf);
-+static int
-+dpaa2_eventdev_binding_removed(struct dpaa2_eventdev *priv,
-+	const struct dpaa2_event_ctx *ctx)
-+{
-+	uint8_t queue;
- 
--	ret = dpaa2_eth_eventq_attach(eth_dev, rx_queue_id, dpcon, queue_conf);
--	if (ret) {
--		DPAA2_EVENTDEV_ERR("Event queue attach failed: err(%d)", ret);
--		return ret;
-+	if (!ctx)
-+		return 0;
-+	queue = ctx->ev.queue_id;
-+	if (queue >= DPAA2_EVENT_MAX_QUEUES || !priv->evq_info[queue].native_bindings) {
-+		DPAA2_EVENTDEV_ERR("Detached native binding has stale event queue accounting");
-+		return -ESTALE;
+ 	/* Open the dpci object */
+ 	dpci_node->dpci.regs = dpaa2_get_mcp_ptr(MC_PORTAL_INDEX);
+-	ret = dpci_open(&dpci_node->dpci,
+-			CMD_PRI_LOW, dpci_id, &dpci_node->token);
++	ret = dpci_open(&dpci_node->dpci, CMD_PRI_LOW, dpci_id, &dpci_node->token);
+ 	if (ret) {
+ 		DPAA2_BUS_ERR("Resource alloc failure with err code: %d", ret);
+-		goto err;
++		goto open_err;
  	}
-+	priv->evq_info[queue].native_bindings--;
- 	return 0;
- }
  
- static int
--dpaa2_eventdev_eth_queue_del_all(const struct rte_eventdev *dev,
--	const struct rte_eth_dev *eth_dev)
-+dpaa2_eventdev_eth_queue_add(const struct rte_eventdev *dev,
-+	const struct rte_eth_dev *eth_dev, int32_t rx_queue_id,
-+	const struct rte_event_eth_rx_adapter_queue_conf *queue_conf)
- {
--	int i, ret;
-+	struct dpaa2_eventq *evq;
-+	int32_t first, last, i;
-+	int ret;
- 
- 	EVENTDEV_INIT_FUNC_TRACE();
- 
--	RTE_SET_USED(dev);
--
--	for (i = 0; i < eth_dev->data->nb_rx_queues; i++) {
--		ret = dpaa2_eth_eventq_detach(eth_dev, i);
-+	if (!queue_conf || !eth_dev || !eth_dev->data || rx_queue_id < -1 ||
-+		rx_queue_id >= eth_dev->data->nb_rx_queues) {
-+		DPAA2_EVENTDEV_ERR("Invalid native Rx binding request %d", rx_queue_id);
-+		return -EINVAL;
-+	}
-+	ret = dpaa2_eventdev_binding_queue(dev, &queue_conf->ev, &evq);
-+	if (ret)
-+		return ret;
-+	first = rx_queue_id < 0 ? 0 : rx_queue_id;
-+	last = rx_queue_id < 0 ? eth_dev->data->nb_rx_queues : rx_queue_id + 1;
-+	if (last && !eth_dev->data->dev_private) {
-+		DPAA2_EVENTDEV_ERR("Ethernet device has no native queue state");
-+		return -ESTALE;
-+	}
-+	for (i = first; i < last; i++) {
-+		ret = dpaa2_eth_eventq_attach(eth_dev, i, evq->dpcon, queue_conf, dev->data);
- 		if (ret) {
--			DPAA2_EVENTDEV_ERR("Event queue detach failed: err(%d)", ret);
-+			DPAA2_EVENTDEV_ERR("Failed(%d) to attach Rx queue %d", ret, i);
- 			return ret;
- 		}
-+		evq->native_bindings++;
+ 	/* Get the device attributes */
+ 	ret = dpci_get_attributes(&dpci_node->dpci,
+-				  CMD_PRI_LOW, dpci_node->token, &attr);
+-	if (ret != 0) {
++		CMD_PRI_LOW, dpci_node->token, &attr);
++	if (ret) {
+ 		DPAA2_BUS_ERR("Reading device failed with err code: %d", ret);
+-		goto err;
++		goto open_err;
++	} else {
++		if (dpci_id != attr.id) {
++			DPAA2_BUS_ERR("DPCI.%d returned unexpected ID %d", dpci_id, attr.id);
++			ret = -EINVAL;
++			goto open_err;
++		}
++		if (!attr.num_of_priorities || attr.num_of_priorities > DPCI_PRIO_NUM) {
++			DPAA2_BUS_ERR("DPCI.%d invalid Rx priority count %u",
++				dpci_id, attr.num_of_priorities);
++			ret = -EINVAL;
++			goto open_err;
++		}
++		dpci_node->dpci_id = attr.id;
++		dpci_node->rx_queue_num = attr.num_of_priorities;
  	}
--
- 	return 0;
- }
  
-@@ -1397,19 +1449,37 @@ static int
- dpaa2_eventdev_eth_queue_del(const struct rte_eventdev *dev,
- 	const struct rte_eth_dev *eth_dev, int32_t rx_queue_id)
- {
-+	struct dpaa2_eventdev *priv = dev->data->dev_private;
-+	struct dpaa2_event_ctx *ctx;
-+	int32_t first, last, i;
- 	int ret;
- 
- 	EVENTDEV_INIT_FUNC_TRACE();
- 
--	if (rx_queue_id == -1)
--		return dpaa2_eventdev_eth_queue_del_all(dev, eth_dev);
--
--	ret = dpaa2_eth_eventq_detach(eth_dev, rx_queue_id);
--	if (ret) {
--		DPAA2_EVENTDEV_ERR("Event queue detach failed: err(%d)", ret);
-+	ret = dpaa2_eventdev_binding_del_allowed(dev);
-+	if (ret)
- 		return ret;
-+	if (!eth_dev || !eth_dev->data || rx_queue_id < -1 ||
-+		rx_queue_id >= eth_dev->data->nb_rx_queues) {
-+		DPAA2_EVENTDEV_ERR("Invalid native Rx deletion request %d", rx_queue_id);
-+		return -EINVAL;
+-	for (i = 0; i < DPAA2_DPCI_MAX_QUEUES; i++) {
+-		struct dpaa2_queue *rxq;
++	if (dpci_node->rx_queue_num) {
++		dpci_node->rx_queue = rte_zmalloc(NULL,
++			sizeof(struct dpaa2_queue) * dpci_node->rx_queue_num, 0);
++		if (!dpci_node->rx_queue) {
++			DPAA2_BUS_ERR("DPCI.%d alloc rxq failed!", dpci_id);
++			ret = -ENOMEM;
++			goto open_err;
++		}
 +	}
-+	first = rx_queue_id < 0 ? 0 : rx_queue_id;
-+	last = rx_queue_id < 0 ? eth_dev->data->nb_rx_queues : rx_queue_id + 1;
-+	if (last && !eth_dev->data->dev_private) {
-+		DPAA2_EVENTDEV_ERR("Ethernet device has no native queue state");
-+		return -ESTALE;
-+	}
-+	for (i = first; i < last; i++) {
-+		ret = dpaa2_eth_eventq_detach(eth_dev, i, dev->data, &ctx);
++
++	for (i = 0; i < dpci_node->rx_queue_num; i++) {
++		rxq = &dpci_node->rx_queue[i];
++		ret = dpaa2_queue_storage_alloc(rxq, 1);
 +		if (ret) {
-+			DPAA2_EVENTDEV_ERR("Rx queue %d detach failed: %d", i, ret);
-+			return ret;
++			DPAA2_BUS_ERR("DPCI.%d Rx queue%d storage allocation failed: %d",
++				dpci_id, i, ret);
++			goto queue_err;
 +		}
-+		ret = dpaa2_eventdev_binding_removed(priv, ctx);
-+		if (ret)
-+			return ret;
+ 
+ 		memset(&rx_queue_cfg, 0, sizeof(struct dpci_rx_queue_cfg));
+-		ret = dpci_set_rx_queue(&dpci_node->dpci,
+-					CMD_PRI_LOW,
+-					dpci_node->token,
+-					i, &rx_queue_cfg);
++		rx_queue_cfg.options = DPCI_QUEUE_OPT_DEST | DPCI_QUEUE_OPT_USER_CTX;
++		rx_queue_cfg.user_ctx = (uint64_t)&dpci_node->rx_queue[i];
++		rx_queue_cfg.dest_cfg.dest_type = DPCI_DEST_NONE;
++		ret = dpci_set_rx_queue(&dpci_node->dpci, CMD_PRI_LOW,
++			dpci_node->token, i, &rx_queue_cfg);
+ 		if (ret) {
+-			DPAA2_BUS_ERR("Setting Rx queue failed with err code: %d",
+-				      ret);
+-			goto err;
++			DPAA2_BUS_ERR("Setting Rx queue failed with err code: %d", ret);
++			goto queue_err;
+ 		}
+ 
+-		/* Allocate DQ storage for the DPCI Rx queues */
+-		rxq = &dpci_node->rx_queue[i];
+-		ret = dpaa2_queue_storage_alloc(rxq, 1);
+-		if (ret)
+-			goto err;
++		ret = dpci_get_rx_queue(&dpci_node->dpci, CMD_PRI_LOW,
++			dpci_node->token, i, &rx_attr);
++		if (ret) {
++			DPAA2_BUS_ERR("Rx queue fetch failed with err code: %d", ret);
++			goto queue_err;
++		}
++		dpci_node->rx_queue[i].fqid = rx_attr.fqid;
  	}
--
- 	return 0;
- }
  
-@@ -1455,73 +1525,39 @@ dpaa2_eventdev_crypto_caps_get(const struct rte_eventdev *dev,
- 	return 0;
- }
- 
--static int
--dpaa2_eventdev_crypto_queue_add_all(const struct rte_eventdev *dev,
--	const struct rte_cryptodev *cryptodev, const struct rte_event *ev)
--{
--	struct dpaa2_eventdev *priv = dev->data->dev_private;
--	uint8_t ev_qid = ev->queue_id;
--	struct dpaa2_dpcon_dev *dpcon = priv->evq_info[ev_qid].dpcon;
--	int i, ret;
--
--	EVENTDEV_INIT_FUNC_TRACE();
--
--	for (i = 0; i < cryptodev->data->nb_queue_pairs; i++) {
--		ret = dpaa2_sec_eventq_attach(cryptodev, i, dpcon, ev);
--		if (ret) {
--			DPAA2_EVENTDEV_ERR("dpaa2_sec_eventq_attach failed: ret %d", ret);
--			goto fail;
--		}
+ 	/* Enable the device */
+-	ret = dpci_enable(&dpci_node->dpci,
+-			  CMD_PRI_LOW, dpci_node->token);
+-	if (ret != 0) {
++	ret = dpci_enable(&dpci_node->dpci, CMD_PRI_LOW, dpci_node->token);
++	if (ret) {
+ 		DPAA2_BUS_ERR("Enabling device failed with err code: %d", ret);
+-		goto err;
 -	}
--	return 0;
--fail:
--	for (i = (i - 1); i >= 0 ; i--)
--		dpaa2_sec_eventq_detach(cryptodev, i);
 -
--	return ret;
--}
--
- static int
- dpaa2_eventdev_crypto_queue_add(const struct rte_eventdev *dev,
- 	const struct rte_cryptodev *cryptodev, int32_t rx_queue_id,
- 	const struct rte_event_crypto_adapter_queue_conf *conf)
- {
--	struct dpaa2_eventdev *priv = dev->data->dev_private;
--	uint8_t ev_qid = conf->ev.queue_id;
--	struct dpaa2_dpcon_dev *dpcon = priv->evq_info[ev_qid].dpcon;
-+	struct dpaa2_eventq *evq;
-+	int32_t first, last, i;
- 	int ret;
- 
- 	EVENTDEV_INIT_FUNC_TRACE();
- 
--	if (rx_queue_id == -1)
--		return dpaa2_eventdev_crypto_queue_add_all(dev, cryptodev, &conf->ev);
--
--	ret = dpaa2_sec_eventq_attach(cryptodev, rx_queue_id, dpcon, &conf->ev);
--	if (ret) {
--		DPAA2_EVENTDEV_ERR("dpaa2_sec_eventq_attach failed: ret: %d", ret);
-+	if (!conf || !cryptodev || !cryptodev->data || rx_queue_id < -1 ||
-+		rx_queue_id >= cryptodev->data->nb_queue_pairs) {
-+		DPAA2_EVENTDEV_ERR("Invalid native crypto binding request %d", rx_queue_id);
-+		return -EINVAL;
+-	for (i = 0; i < DPAA2_DPCI_MAX_QUEUES; i++) {
+-		/* Get the Rx FQID's */
+-		ret = dpci_get_rx_queue(&dpci_node->dpci,
+-					CMD_PRI_LOW,
+-					dpci_node->token, i,
+-					&rx_attr);
+-		if (ret != 0) {
+-			DPAA2_BUS_ERR("Rx queue fetch failed with err code: %d",
+-				      ret);
+-			goto err;
++		goto enable_err;
 +	}
-+	ret = dpaa2_eventdev_binding_queue(dev, &conf->ev, &evq);
-+	if (ret)
- 		return ret;
-+	first = rx_queue_id < 0 ? 0 : rx_queue_id;
-+	last = rx_queue_id < 0 ? cryptodev->data->nb_queue_pairs : rx_queue_id + 1;
-+	if (last && !cryptodev->data->queue_pairs) {
-+		DPAA2_EVENTDEV_ERR("Crypto device has no queue-pair table");
-+		return -EINVAL;
- 	}
--	return 0;
--}
--
--static int
--dpaa2_eventdev_crypto_queue_del_all(const struct rte_eventdev *dev,
--	const struct rte_cryptodev *cdev)
--{
--	int i, ret;
--
--	EVENTDEV_INIT_FUNC_TRACE();
--
--	RTE_SET_USED(dev);
--
--	for (i = 0; i < cdev->data->nb_queue_pairs; i++) {
--		ret = dpaa2_sec_eventq_detach(cdev, i);
-+	for (i = first; i < last; i++) {
-+		ret = dpaa2_sec_eventq_attach(cryptodev, i, evq->dpcon, &conf->ev, dev->data);
- 		if (ret) {
--			DPAA2_EVENTDEV_ERR("dpaa2_sec_eventq_detach failed:ret %d", ret);
-+			DPAA2_EVENTDEV_ERR("Failed(%d) to attach QP.%d", ret, i);
- 			return ret;
++
++	ret = dpci_get_peer_attributes(&dpci_node->dpci,
++		CMD_PRI_LOW, dpci_node->token, &peer_attr);
++	if (ret) {
++		DPAA2_BUS_ERR("Getting peer failed with err code: %d", ret);
++		goto enable_err;
++	} else if (peer_attr.peer_id < 0) {
++		DPAA2_BUS_INFO("DPCI.%d has no peer, self connected.", dpci_node->dpci_id);
++		/** Connect to self.*/
++		dpci_node->peer_id = dpci_node->dpci_id;
++		dpci_node->tx_queue_num = dpci_node->rx_queue_num;
++	} else {
++		dpci_node->peer_id = peer_attr.peer_id;
++		/* Some MC versions report the local priority count as the peer's. */
++		for (i = 0; i < DPCI_PRIO_NUM; i++) {
++			ret = dpci_get_tx_queue(&dpci_node->dpci, CMD_PRI_LOW,
++				dpci_node->token, i, &tx_attr);
++			if (ret) {
++				DPAA2_BUS_ERR("DPCI.%d Tx queue%d fetch failed: %d",
++					dpci_id, i, ret);
++				goto enable_err;
++			}
++			if (tx_attr.fqid == DPCI_FQID_NOT_VALID)
++				break;
++			tx_fqids[i] = tx_attr.fqid;
++			dpci_node->tx_queue_num++;
  		}
-+		evq->native_bindings++;
- 	}
--
- 	return 0;
- }
- 
-@@ -1529,19 +1565,37 @@ static int
- dpaa2_eventdev_crypto_queue_del(const struct rte_eventdev *dev,
- 	const struct rte_cryptodev *cryptodev, int32_t rx_queue_id)
- {
-+	struct dpaa2_eventdev *priv = dev->data->dev_private;
-+	struct dpaa2_event_ctx *ctx;
-+	int32_t first, last, i;
- 	int ret;
- 
- 	EVENTDEV_INIT_FUNC_TRACE();
- 
--	if (rx_queue_id == -1)
--		return dpaa2_eventdev_crypto_queue_del_all(dev, cryptodev);
--
--	ret = dpaa2_sec_eventq_detach(cryptodev, rx_queue_id);
--	if (ret) {
--		DPAA2_EVENTDEV_ERR("dpaa2_sec_eventq_detach failed: ret: %d", ret);
-+	ret = dpaa2_eventdev_binding_del_allowed(dev);
-+	if (ret)
- 		return ret;
-+	if (!cryptodev || !cryptodev->data || rx_queue_id < -1 ||
-+		rx_queue_id >= cryptodev->data->nb_queue_pairs) {
-+		DPAA2_EVENTDEV_ERR("Invalid native crypto deletion request %d", rx_queue_id);
-+		return -EINVAL;
-+	}
-+	first = rx_queue_id < 0 ? 0 : rx_queue_id;
-+	last = rx_queue_id < 0 ? cryptodev->data->nb_queue_pairs : rx_queue_id + 1;
-+	if (last && !cryptodev->data->queue_pairs) {
-+		DPAA2_EVENTDEV_ERR("Crypto device has no queue-pair table");
-+		return -EINVAL;
-+	}
-+	for (i = first; i < last; i++) {
-+		ret = dpaa2_sec_eventq_detach(cryptodev, i, dev->data, &ctx);
-+		if (ret) {
-+			DPAA2_EVENTDEV_ERR("Queue pair %d detach failed: %d", i, ret);
-+			return ret;
+-		dpci_node->rx_queue[i].fqid = rx_attr.fqid;
++		if (!dpci_node->tx_queue_num) {
++			DPAA2_BUS_ERR("DPCI.%d peer %u has no usable Tx queues",
++				dpci_id, dpci_node->peer_id);
++			ret = -ENODEV;
++			goto enable_err;
 +		}
-+		ret = dpaa2_eventdev_binding_removed(priv, ctx);
-+		if (ret)
-+			return ret;
++	}
+ 
+-		ret = dpci_get_tx_queue(&dpci_node->dpci,
+-					CMD_PRI_LOW,
+-					dpci_node->token, i,
+-					&tx_attr);
+-		if (ret != 0) {
+-			DPAA2_BUS_ERR("Reading device failed with err code: %d",
+-				      ret);
+-			goto err;
++	if (dpci_node->tx_queue_num) {
++		dpci_node->tx_queue = rte_zmalloc(NULL,
++			sizeof(struct dpaa2_queue) * dpci_node->tx_queue_num, 0);
++		if (!dpci_node->tx_queue) {
++			DPAA2_BUS_ERR("DPCI.%d alloc txq failed!", dpci_id);
++			ret = -ENOMEM;
++			goto enable_err;
+ 		}
+-		dpci_node->tx_queue[i].fqid = tx_attr.fqid;
  	}
+ 
+-	dpci_node->dpci_id = dpci_id;
++	for (i = 0; i < dpci_node->tx_queue_num; i++) {
++		if (dpci_node->peer_id != dpci_node->dpci_id)
++			dpci_node->tx_queue[i].fqid = tx_fqids[i];
++		else
++			dpci_node->tx_queue[i].fqid = dpci_node->rx_queue[i].fqid;
++	}
++
+ 	rte_atomic_store_explicit(&dpci_node->in_use, 0, rte_memory_order_relaxed);
+ 
+ 	TAILQ_INSERT_TAIL(&dpci_dev_list, dpci_node, next);
+ 
+ 	return 0;
+ 
+-err:
+-	for (i = 0; i < DPAA2_DPCI_MAX_QUEUES; i++) {
+-		struct dpaa2_queue *rxq = &dpci_node->rx_queue[i];
 -
- 	return 0;
++enable_err:
++	if (dpci_node->tx_queue)
++		rte_free(dpci_node->tx_queue);
++	err = dpci_disable(&dpci_node->dpci, CMD_PRI_LOW, dpci_node->token);
++	if (err) {
++		DPAA2_BUS_ERR("Failed(%d) to disable dpci.%d in error rollback",
++			err, dpci_node->dpci_id);
++	}
++queue_err:
++	for (i = 0; i < dpci_node->rx_queue_num; i++) {
++		rxq = &dpci_node->rx_queue[i];
+ 		dpaa2_queue_storage_free(rxq, 1);
+ 	}
++	if (dpci_node->rx_queue)
++		rte_free(dpci_node->rx_queue);
++open_err:
++	err = dpci_close(&dpci_node->dpci, CMD_PRI_LOW, dpci_node->token);
++	if (err) {
++		DPAA2_BUS_ERR("Failed(%d) to close dpci.%d in error rollback",
++			err, dpci_node->dpci_id);
++	}
++
+ 	rte_free(dpci_node);
+ 
+ 	return ret;
+@@ -156,14 +233,14 @@ RTE_EXPORT_INTERNAL_SYMBOL(rte_dpaa2_alloc_dpci_dev)
+ struct dpaa2_dpci_dev *rte_dpaa2_alloc_dpci_dev(void)
+ {
+ 	struct dpaa2_dpci_dev *dpci_dev = NULL;
++	uint16_t expected;
+ 
+ 	/* Get DPCI dev handle from list using index */
+ 	TAILQ_FOREACH(dpci_dev, &dpci_dev_list, next) {
+-		uint16_t expected = 0;
+-
++		expected = 0;
+ 		if (rte_atomic_compare_exchange_strong_explicit(&dpci_dev->in_use,
+-				&expected, 1, rte_memory_order_acquire,
+-				rte_memory_order_relaxed))
++			&expected, 1, rte_memory_order_acquire,
++			rte_memory_order_relaxed))
+ 			break;
+ 	}
+ 
+@@ -174,37 +251,160 @@ RTE_EXPORT_INTERNAL_SYMBOL(rte_dpaa2_free_dpci_dev)
+ void rte_dpaa2_free_dpci_dev(struct dpaa2_dpci_dev *dpci)
+ {
+ 	struct dpaa2_dpci_dev *dpci_dev = NULL;
++	uint16_t i;
+ 
+ 	/* Match DPCI handle and mark it free */
+ 	TAILQ_FOREACH(dpci_dev, &dpci_dev_list, next) {
+-		if (dpci_dev == dpci) {
+-			rte_atomic_store_explicit(&dpci_dev->in_use, 0,
+-						  rte_memory_order_release);
+-			return;
++		if (dpci_dev != dpci)
++			continue;
++		for (i = 0; i < dpci_dev->rx_queue_num; i++) {
++			if (dpci_dev->rx_queue[i].cb) {
++				DPAA2_BUS_ERR("DPCI.%d Rx queue%d is still attached",
++					dpci_dev->dpci_id, i);
++				return;
++			}
+ 		}
++		rte_atomic_fetch_sub_explicit(&dpci_dev->in_use, 1,
++			rte_memory_order_acq_rel);
++		return;
+ 	}
  }
  
-diff --git a/drivers/event/dpaa2/dpaa2_eventdev.h b/drivers/event/dpaa2/dpaa2_eventdev.h
-index 5a77489e31..ac3b40a49e 100644
---- a/drivers/event/dpaa2/dpaa2_eventdev.h
-+++ b/drivers/event/dpaa2/dpaa2_eventdev.h
-@@ -65,6 +65,7 @@ struct dpaa2_eventq {
- 	/* Configuration provided by the user */
- 	uint32_t event_queue_cfg;
- 	uint32_t event_queue_id;
-+	uint32_t native_bindings;
- 	struct dpaa2_queue *dpci_txqs[DPAA2_EVENTQ_LINK_CONF_MAX];
- };
- 
-diff --git a/drivers/event/dpaa2/dpaa2_eventdev_selftest.c b/drivers/event/dpaa2/dpaa2_eventdev_selftest.c
-index 971d97a4f0..3ce5ddf3ee 100644
---- a/drivers/event/dpaa2/dpaa2_eventdev_selftest.c
-+++ b/drivers/event/dpaa2/dpaa2_eventdev_selftest.c
-@@ -13,6 +13,8 @@
- #include <rte_errno.h>
- #include <rte_ethdev.h>
- #include <rte_eventdev.h>
-+#include <rte_event_crypto_adapter.h>
-+#include <rte_event_eth_rx_adapter.h>
- #include <rte_event_eth_tx_adapter.h>
- #include <rte_hexdump.h>
- #include <rte_mbuf.h>
-@@ -25,9 +27,14 @@
- #include <rte_random.h>
- #include <bus_vdev_driver.h>
- #include <rte_test.h>
-+#include <cryptodev_pmd.h>
-+#include <ethdev_driver.h>
- #include <bus_fslmc_driver.h>
- #include <dpaa2_hw_pvt.h>
- #include <dpaa2_hw_dpio.h>
-+#include <dpaa2_ethdev.h>
-+#include <dpaa2_sec_priv.h>
-+#include <dpaa2_sec_event.h>
- #include <rte_pmd_dpaa2.h>
- 
- #include "dpaa2_eventdev.h"
-@@ -148,6 +155,133 @@ test_event_priority_mapping(void)
- 	return 0;
- }
- 
-+static int
-+test_native_binding_guards(void)
-+{
-+	struct rte_eventdev *dev = &rte_eventdevs[evdev];
-+	struct dpaa2_eventdev *priv = dev->data->dev_private;
-+	struct rte_eth_dev_data eth_data = {0};
-+	struct rte_eth_dev eth_dev = { .data = &eth_data };
-+	struct rte_cryptodev_data crypto_data = {0};
-+	struct rte_cryptodev crypto_dev = { .data = &crypto_data };
-+	struct rte_event_eth_rx_adapter_queue_conf rx_conf = {
-+		.ev = { .sched_type = RTE_SCHED_TYPE_PARALLEL },
-+	};
-+	struct rte_event_crypto_adapter_queue_conf crypto_conf = { .ev = rx_conf.ev };
-+	struct rte_event_queue_conf queue_conf = dev->data->queues_cfg[0];
-+	uint32_t saved_count = priv->evq_info[0].native_bindings;
-+	int ret, configure_ret, close_ret, queue_ret;
-+
-+	RTE_TEST_ASSERT_EQUAL(saved_count, 0, "Binding fixture already has native queues");
-+	RTE_TEST_ASSERT_SUCCESS(dev->dev_ops->eth_rx_adapter_queue_add(dev, &eth_dev,
-+		-1, &rx_conf), "Empty bulk Rx binding failed");
-+	RTE_TEST_ASSERT_SUCCESS(dev->dev_ops->crypto_adapter_queue_pair_add(dev,
-+		&crypto_dev, -1, &crypto_conf), "Empty bulk crypto binding failed");
-+	RTE_TEST_ASSERT_EQUAL(dev->dev_ops->eth_rx_adapter_queue_del(dev, &eth_dev, -1),
-+		-EBUSY, "Running event device allowed Rx deletion");
-+	RTE_TEST_ASSERT_EQUAL(dev->dev_ops->crypto_adapter_queue_pair_del(dev,
-+		&crypto_dev, -1), -EBUSY, "Running event device allowed crypto deletion");
-+	rx_conf.ev.queue_id = UINT8_MAX;
-+	crypto_conf.ev.queue_id = UINT8_MAX;
-+	RTE_TEST_ASSERT_EQUAL(dev->dev_ops->eth_rx_adapter_queue_add(dev, &eth_dev,
-+		-1, &rx_conf), -EINVAL, "Rx binding accepted an invalid event queue");
-+	RTE_TEST_ASSERT_EQUAL(dev->dev_ops->crypto_adapter_queue_pair_add(dev,
-+		&crypto_dev, -1, &crypto_conf), -EINVAL,
-+		"Crypto binding accepted an invalid event queue");
-+	RTE_TEST_ASSERT_EQUAL(dev->dev_ops->eth_rx_adapter_queue_add(dev, &eth_dev,
-+		-2, &rx_conf), -EINVAL, "Rx binding accepted an invalid queue selector");
-+
-+	priv->evq_info[0].native_bindings = 1;
-+	configure_ret = dev->dev_ops->dev_configure(dev);
-+	rte_event_dev_stop(evdev);
-+	close_ret = rte_event_dev_close(evdev);
-+	queue_ret = rte_event_queue_setup(evdev, 0, &queue_conf);
-+	priv->evq_info[0].native_bindings = saved_count;
-+	RTE_TEST_ASSERT_EQUAL(configure_ret, -EBUSY, "Reconfigure bypassed native bindings");
-+	RTE_TEST_ASSERT_EQUAL(close_ret, -EBUSY, "Close released a bound destination");
-+	RTE_TEST_ASSERT_EQUAL(queue_ret, -EBUSY, "Queue setup bypassed native bindings");
-+	ret = dev->dev_ops->eth_rx_adapter_queue_del(dev, &eth_dev, -1);
-+	RTE_TEST_ASSERT_SUCCESS(ret, "Stopped device rejected empty Rx deletion");
-+	ret = dev->dev_ops->crypto_adapter_queue_pair_del(dev, &crypto_dev, -1);
-+	RTE_TEST_ASSERT_SUCCESS(ret, "Stopped device rejected empty crypto deletion");
-+	return 0;
-+}
-+
-+static int
-+test_native_binding_owners(void)
-+{
-+	struct rte_eventdev *dev = &rte_eventdevs[evdev];
-+	struct dpaa2_eventdev *priv = dev->data->dev_private;
-+	struct dpaa2_dev_priv eth_priv = { .nb_rx_queues = 1, .evq_attach_num = 1 };
-+	struct dpaa2_sec_dev_private crypto_priv = {0};
-+	struct dpaa2_queue rxq = {0};
-+	struct dpaa2_sec_qp qp = {0};
-+	void *rx_queues[] = {&rxq}, *queue_pairs[] = {&qp};
-+	struct rte_eth_dev_data eth_data = {
-+		.nb_rx_queues = 1, .rx_queues = rx_queues, .dev_private = &eth_priv,
-+		.dev_started = 1,
-+	};
-+	struct rte_eth_dev eth_dev = { .data = &eth_data };
-+	struct rte_cryptodev_data crypto_data = {
-+		.nb_queue_pairs = 1, .queue_pairs = queue_pairs, .dev_private = &crypto_priv,
-+	};
-+	struct rte_cryptodev crypto_dev = { .data = &crypto_data };
-+	struct rte_event_eth_rx_adapter_queue_conf rx_conf = {
-+		.ev = { .sched_type = RTE_SCHED_TYPE_PARALLEL },
-+	};
-+	struct dpaa2_event_ctx *detached;
-+	uint64_t foreign_owner = 0;
-+	uint32_t saved_count, remaining;
+-
+ static void
+-rte_dpaa2_close_dpci_device(int object_id)
++dpaa2_close_dpci_device(int object_id)
+ {
+ 	struct dpaa2_dpci_dev *dpci_dev = NULL;
++	struct dpaa2_queue *rxq;
++	uint16_t i;
 +	int ret;
-+
-+	eth_priv.rx_vq[0] = &rxq;
-+	rxq.eth_data = &eth_data;
-+	rxq.event_ctx.attached = true;
-+	rxq.event_ctx.event_owner = &foreign_owner;
-+	qp.rx_vq.event_ctx.attached = true;
-+	qp.rx_vq.event_ctx.event_owner = &foreign_owner;
-+	rte_event_dev_stop(evdev);
-+	RTE_TEST_ASSERT_SUCCESS(dev->dev_ops->eth_rx_adapter_queue_del(dev, &eth_dev, -1),
-+		"Bulk Rx deletion touched another owner");
-+	RTE_TEST_ASSERT_SUCCESS(dev->dev_ops->crypto_adapter_queue_pair_del(dev,
-+		&crypto_dev, -1), "Bulk crypto deletion touched another owner");
-+	RTE_TEST_ASSERT(rxq.event_ctx.attached && qp.rx_vq.event_ctx.attached,
-+		"Foreign native bindings were removed");
-+	RTE_TEST_ASSERT_EQUAL(eth_priv.evq_attach_num, 1, "Foreign Rx count changed");
-+	RTE_TEST_ASSERT_EQUAL(priv->evq_info[0].native_bindings, 0,
-+		"Foreign deletion changed event queue accounting");
-+	RTE_TEST_ASSERT_EQUAL(dpaa2_eth_eventq_attach(&eth_dev, 0, priv->evq_info[0].dpcon,
-+		&rx_conf, dev->data), -EBUSY, "Duplicate Rx destination was accepted");
-+	RTE_TEST_ASSERT_EQUAL(dpaa2_sec_eventq_attach(&crypto_dev, 0,
-+		priv->evq_info[0].dpcon, &rx_conf.ev, dev->data), -EBUSY,
-+		"Duplicate crypto destination was accepted");
-+
-+	rxq.event_ctx.event_owner = dev->data;
-+	detached = &rxq.event_ctx;
-+	ret = dpaa2_eth_eventq_detach(&eth_dev, 0, dev->data, &detached);
-+	RTE_TEST_ASSERT_EQUAL(ret, -EBUSY, "Running Ethernet port allowed detach");
-+	RTE_TEST_ASSERT_NULL(detached, "Blocked detach reported a removed binding");
-+	eth_data.dev_started = 0;
-+	ret = dpaa2_eth_eventq_detach(&eth_dev, 0, dev->data, &detached);
-+	RTE_TEST_ASSERT_EQUAL(ret, -ESTALE, "Detach accepted a missing local MC portal");
-+	RTE_TEST_ASSERT_NULL(detached, "Failed Rx detach reported success");
-+	RTE_TEST_ASSERT(rxq.event_ctx.attached && rxq.event_ctx.event_owner == dev->data,
-+		"Failed Rx detach lost ownership");
-+	RTE_TEST_ASSERT_EQUAL(eth_priv.evq_attach_num, 1, "Failed detach changed Rx count");
-+
-+	qp.rx_vq.event_ctx.event_owner = dev->data;
-+	saved_count = priv->evq_info[0].native_bindings;
-+	priv->evq_info[0].native_bindings = 1;
-+	ret = dev->dev_ops->crypto_adapter_queue_pair_del(dev, &crypto_dev, 0);
-+	remaining = priv->evq_info[0].native_bindings;
-+	priv->evq_info[0].native_bindings = saved_count;
-+	RTE_TEST_ASSERT_EQUAL(ret, -ESTALE, "Crypto detach accepted a missing MC portal");
-+	RTE_TEST_ASSERT_EQUAL(remaining, 1, "Failed crypto detach changed binding count");
-+	RTE_TEST_ASSERT(qp.rx_vq.event_ctx.attached &&
-+		qp.rx_vq.event_ctx.event_owner == dev->data, "Failed crypto detach lost ownership");
-+	return 0;
-+}
-+
- struct event_attr {
- 	uint32_t flow_id;
- 	uint8_t event_type;
-@@ -1551,6 +1685,8 @@ test_eventdev_dpaa2(void)
- 	}
  
- 	DPAA2_TEST_RUN(eventdev_setup, eventdev_teardown, test_port_capacity);
-+	DPAA2_TEST_RUN(eventdev_setup, eventdev_teardown, test_native_binding_guards);
-+	DPAA2_TEST_RUN(eventdev_setup, eventdev_teardown, test_native_binding_owners);
- 	DPAA2_TEST_RUN(eventdev_setup_single_link_pair, eventdev_teardown,
- 			test_single_link_queue_limit);
- 	DPAA2_TEST_RUN(eventdev_setup_pair, eventdev_teardown,
-diff --git a/drivers/net/dpaa2/dpaa2_ethdev.c b/drivers/net/dpaa2/dpaa2_ethdev.c
-index 6c9776bfdd..de4e12bf71 100644
---- a/drivers/net/dpaa2/dpaa2_ethdev.c
-+++ b/drivers/net/dpaa2/dpaa2_ethdev.c
-@@ -753,6 +753,10 @@ dpaa2_eth_dev_configure(struct rte_eth_dev *dev)
- 
- 	PMD_INIT_FUNC_TRACE();
- 
-+	if (priv->evq_attach_num) {
-+		DPAA2_PMD_ERR("Detach Rx event queues before reconfiguring %s", dev->data->name);
-+		return -EBUSY;
-+	}
- 	/* interrupt mode is fixed once set; the queue count may still change */
- 	if (priv->intr_mode_set &&
- 	    priv->intr_mode != eth_conf->intr_conf.rxq) {
-@@ -965,11 +969,15 @@ dpaa2_dev_rx_queue_setup(struct rte_eth_dev *dev,
- 	DPAA2_PMD_DEBUG("dev =%p, queue =%d, pool = %p, conf =%p",
- 			dev, rx_queue_id, mb_pool, rx_conf);
- 
-+	dpaa2_q = priv->rx_vq[rx_queue_id];
-+	if (dpaa2_q->event_ctx.attached) {
-+		DPAA2_PMD_ERR("Detach Rx queue %u before reconfiguration", rx_queue_id);
-+		return -EBUSY;
-+	}
- 	if (!mb_pool || mb_pool->ops_index != priv->mem_ops_index || !mb_pool->pool_data) {
- 		DPAA2_PMD_ERR("Rx queue %u requires a DPAA2 mempool", rx_queue_id);
- 		return -EINVAL;
- 	}
--	dpaa2_q = priv->rx_vq[rx_queue_id];
- 	for (queue_id = 0; queue_id < dev->data->nb_rx_queues; queue_id++) {
- 		other_q = dev->data->rx_queues[queue_id];
- 		if (queue_id == rx_queue_id || !other_q ||
-@@ -1323,6 +1331,10 @@ dpaa2_dev_rx_queue_release(struct rte_eth_dev *dev, uint16_t rx_queue_id)
- 	memset(&cfg, 0, sizeof(struct dpni_queue));
- 	PMD_INIT_FUNC_TRACE();
- 
-+	if (dpaa2_q->event_ctx.attached) {
-+		DPAA2_PMD_ERR("Detach Rx queue %u before release", rx_queue_id);
+ 	dpci_dev = get_dpci_from_id((uint32_t)object_id);
++	if (!dpci_dev) {
++		DPAA2_BUS_ERR("dpci.%d was not created?", object_id);
 +		return;
 +	}
- 	total_nb_rx_desc -= dpaa2_q->nb_desc;
  
- 	if (dpaa2_q->cgid != DPAA2_INVALID_CGID) {
-@@ -1783,6 +1795,11 @@ dpaa2_dev_close(struct rte_eth_dev *dev)
- 	if (rte_eal_process_type() != RTE_PROC_PRIMARY)
- 		return 0;
- 
-+	if (priv->evq_attach_num) {
-+		DPAA2_PMD_ERR("Detach %u Rx event queues before closing %s",
-+			priv->evq_attach_num, dev->data->name);
-+		return -EBUSY;
+-	if (dpci_dev) {
+-		rte_dpaa2_free_dpci_dev(dpci_dev);
+-		dpci_close(&dpci_dev->dpci, CMD_PRI_LOW, dpci_dev->token);
+-		TAILQ_REMOVE(&dpci_dev_list, dpci_dev, next);
+-		rte_free(dpci_dev);
++	if (rte_atomic_load_explicit(&dpci_dev->in_use, rte_memory_order_relaxed)) {
++		DPAA2_BUS_ERR("DPCI.%u is still owned", dpci_dev->dpci_id);
++		return;
+ 	}
++	ret = dpci_disable(&dpci_dev->dpci, CMD_PRI_LOW, dpci_dev->token);
++	if (ret) {
++		DPAA2_BUS_ERR("Failed(%d) to disable dpci.%d", ret, dpci_dev->dpci_id);
++		return;
 +	}
- 	if (!dpni) {
- 		DPAA2_PMD_WARN("Already closed or not started");
- 		return -EINVAL;
-@@ -2930,17 +2947,37 @@ RTE_EXPORT_INTERNAL_SYMBOL(dpaa2_eth_eventq_attach)
- int dpaa2_eth_eventq_attach(const struct rte_eth_dev *dev,
- 		int eth_rx_queue_id,
- 		struct dpaa2_dpcon_dev *dpcon,
--		const struct rte_event_eth_rx_adapter_queue_conf *queue_conf)
-+		const struct rte_event_eth_rx_adapter_queue_conf *queue_conf,
-+		const void *event_owner)
- {
- 	struct dpaa2_dev_priv *eth_priv = dev->data->dev_private;
- 	struct fsl_mc_io *dpni = (struct fsl_mc_io *)dev->process_private;
--	struct dpaa2_queue *dpaa2_ethq = eth_priv->rx_vq[eth_rx_queue_id];
--	struct dpaa2_event_ctx *ctx = &dpaa2_ethq->event_ctx;
--	uint8_t flow_id = dpaa2_ethq->flow_id;
-+	struct dpaa2_queue *dpaa2_ethq;
-+	struct dpaa2_event_ctx *ctx;
-+	uint8_t flow_id;
- 	struct dpni_queue cfg;
- 	uint8_t options, priority;
- 	int ret;
- 
-+	if (!event_owner || !eth_priv || eth_rx_queue_id < 0 ||
-+		eth_rx_queue_id >= eth_priv->nb_rx_queues ||
-+		!eth_priv->rx_vq[eth_rx_queue_id] || !dev->data->rx_queues ||
-+		!dev->data->rx_queues[eth_rx_queue_id]) {
-+		DPAA2_PMD_ERR("Invalid Rx event queue %d or owner", eth_rx_queue_id);
++	for (i = 0; i < dpci_dev->rx_queue_num; i++) {
++		rxq = &dpci_dev->rx_queue[i];
++		dpaa2_queue_storage_free(rxq, 1);
++	}
++	rte_free(dpci_dev->rx_queue);
++	rte_free(dpci_dev->tx_queue);
++	ret = dpci_close(&dpci_dev->dpci, CMD_PRI_LOW, dpci_dev->token);
++	if (ret)
++		DPAA2_BUS_ERR("Failed(%d) to close dpci.%d", ret, dpci_dev->dpci_id);
++	TAILQ_REMOVE(&dpci_dev_list, dpci_dev, next);
++	rte_free(dpci_dev);
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(rte_dpaa2_dpci_link_attach)
++int
++rte_dpaa2_dpci_link_attach(struct dpaa2_dpci_dev *dpci_dev,
++	enum dpci_dest dest_type, uint32_t dest_id, uint8_t priority,
++	dpaa2_queue_cb_dqrr_t *rx_cb, struct dpaa2_queue **txq)
++{
++	struct dpci_rx_queue_cfg rx_queue_cfg;
++	uint16_t i;
++	int ret;
++	struct dpaa2_dpci_dev *peer_dpci;
++
++	if (!rx_cb) {
++		DPAA2_BUS_ERR("DPCI.%d attach requires an Rx callback",
++			dpci_dev->dpci_id);
 +		return -EINVAL;
 +	}
-+	dpaa2_ethq = eth_priv->rx_vq[eth_rx_queue_id];
-+	ctx = &dpaa2_ethq->event_ctx;
-+	flow_id = dpaa2_ethq->flow_id;
-+	if (ctx->attached || dpaa2_ethq->napi_dpcon) {
-+		DPAA2_PMD_ERR("Rx queue %d already has an event or interrupt destination",
-+			eth_rx_queue_id);
++
++	memset(&rx_queue_cfg, 0, sizeof(struct dpci_rx_queue_cfg));
++	if (dpci_dev->dpci_id == dpci_dev->peer_id) {
++		peer_dpci = dpci_dev;
++	} else {
++		peer_dpci = get_dpci_from_id(dpci_dev->peer_id);
++		if (!peer_dpci) {
++			DPAA2_BUS_ERR("Get peer of DPCI.%d failed", dpci_dev->dpci_id);
++			return -ENODEV;
++		}
++		if (peer_dpci->peer_id != dpci_dev->dpci_id ||
++			peer_dpci->tx_queue_num != dpci_dev->rx_queue_num) {
++			DPAA2_BUS_ERR("DPCI.%d peer %u has inconsistent queue mapping",
++				dpci_dev->dpci_id, peer_dpci->dpci_id);
++			return -EINVAL;
++		}
++	}
++
++	/*Do settings to get the frame on a DPCON object*/
++	rx_queue_cfg.options = DPCI_QUEUE_OPT_DEST |
++		  DPCI_QUEUE_OPT_USER_CTX;
++	rx_queue_cfg.dest_cfg.dest_type = dest_type;
++	rx_queue_cfg.dest_cfg.dest_id = dest_id;
++	rx_queue_cfg.dest_cfg.priority = priority;
++	rx_queue_cfg.order_preservation_en = 0;
++
++	for (i = 0; i < dpci_dev->rx_queue_num; i++) {
++		if (!dpci_dev->rx_queue[i].cb)
++			break;
++	}
++	if (i >= dpci_dev->rx_queue_num || i >= peer_dpci->tx_queue_num) {
++		DPAA2_BUS_ERR("DPCI.%d No queue pair available!", dpci_dev->dpci_id);
 +		return -EBUSY;
 +	}
-+	if (!dpni || !dpcon || !queue_conf) {
-+		DPAA2_PMD_ERR("Rx event attach has no local MC portal or destination");
-+		return -ESTALE;
++
++	rx_queue_cfg.user_ctx = (uint64_t)(&dpci_dev->rx_queue[i]);
++	ret = dpci_set_rx_queue(&dpci_dev->dpci, CMD_PRI_LOW,
++		dpci_dev->token, i, &rx_queue_cfg);
++	if (ret) {
++		DPAA2_BUS_ERR("DPCI.%d Rx queue%d setup failed: err(%d)",
++			dpci_dev->dpci_id, i, ret);
++		return ret;
 +	}
- 	if (queue_conf->ev.sched_type == RTE_SCHED_TYPE_PARALLEL)
- 		ctx->cb = dpaa2_dev_process_parallel_event;
- 	else if (queue_conf->ev.sched_type == RTE_SCHED_TYPE_ATOMIC)
-@@ -2952,6 +2989,7 @@ int dpaa2_eth_eventq_attach(const struct rte_eth_dev *dev,
- 
- 	priority = dpaa2_event_priority(queue_conf->ev.priority, dpcon->num_priorities);
- 
-+	memcpy(&ctx->ev, &queue_conf->ev, sizeof(ctx->ev));
- 	memset(&cfg, 0, sizeof(struct dpni_queue));
- 	options = DPNI_QUEUE_OPT_DEST;
- 	cfg.destination.type = DPNI_DEST_DPCON;
-@@ -2999,24 +3037,48 @@ int dpaa2_eth_eventq_attach(const struct rte_eth_dev *dev,
- 		return ret;
- 	}
- 
--	memcpy(&ctx->ev, &queue_conf->ev, sizeof(struct rte_event));
-+	ctx->event_owner = event_owner;
- 	ctx->attached = true;
-+	eth_priv->evq_attach_num++;
- 
- 	return 0;
++	dpci_dev->rx_queue[i].cb = rx_cb;
++
++	/* The peer's Tx queue targets the local Rx queue configured above. */
++	if (txq)
++		*txq = &peer_dpci->tx_queue[i];
++
++	return 0;
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(rte_dpaa2_dpci_link_detach)
++int
++rte_dpaa2_dpci_link_detach(struct dpaa2_dpci_dev *dpci_dev)
++{
++	struct dpci_rx_queue_cfg cfg = {
++		.options = DPCI_QUEUE_OPT_DEST | DPCI_QUEUE_OPT_USER_CTX,
++		.dest_cfg = { .dest_type = DPCI_DEST_NONE },
++	};
++	uint16_t i;
++	int ret;
++
++	for (i = 0; i < dpci_dev->rx_queue_num; i++) {
++		if (!dpci_dev->rx_queue[i].cb)
++			continue;
++		ret = dpci_set_rx_queue(&dpci_dev->dpci, CMD_PRI_LOW,
++			dpci_dev->token, i, &cfg);
++		if (ret) {
++			DPAA2_BUS_ERR("DPCI.%d Rx queue%d detach failed: %d",
++				dpci_dev->dpci_id, i, ret);
++			return ret;
++		}
++		dpci_dev->rx_queue[i].cb = NULL;
++	}
++
++	return 0;
  }
  
- RTE_EXPORT_INTERNAL_SYMBOL(dpaa2_eth_eventq_detach)
- int dpaa2_eth_eventq_detach(const struct rte_eth_dev *dev,
--		int eth_rx_queue_id)
-+		int eth_rx_queue_id, const void *event_owner,
-+		struct dpaa2_event_ctx **event_ctx)
- {
- 	struct dpaa2_dev_priv *eth_priv = dev->data->dev_private;
- 	struct fsl_mc_io *dpni = (struct fsl_mc_io *)dev->process_private;
--	struct dpaa2_queue *dpaa2_ethq = eth_priv->rx_vq[eth_rx_queue_id];
--	uint8_t flow_id = dpaa2_ethq->flow_id;
-+	struct dpaa2_queue *dpaa2_ethq;
-+	struct dpaa2_event_ctx *ctx;
-+	uint8_t flow_id;
- 	struct dpni_queue cfg;
- 	uint8_t options;
- 	int ret;
+ static struct rte_dpaa2_object rte_dpaa2_dpci_obj = {
+ 	.dev_type = DPAA2_CI,
+-	.create = rte_dpaa2_create_dpci_device,
+-	.close = rte_dpaa2_close_dpci_device,
++	.create = dpaa2_create_dpci_device,
++	.close = dpaa2_close_dpci_device,
+ };
  
-+	if (event_ctx)
-+		*event_ctx = NULL;
-+	if (!event_owner || !eth_priv || eth_rx_queue_id < 0 ||
-+		eth_rx_queue_id >= eth_priv->nb_rx_queues ||
-+		!eth_priv->rx_vq[eth_rx_queue_id]) {
-+		DPAA2_PMD_ERR("Invalid Rx event queue %d or owner", eth_rx_queue_id);
-+		return -EINVAL;
-+	}
-+	dpaa2_ethq = eth_priv->rx_vq[eth_rx_queue_id];
-+	ctx = &dpaa2_ethq->event_ctx;
-+	if (!ctx->attached || ctx->event_owner != event_owner)
-+		return 0;
-+	if (dev->data->dev_started) {
-+		DPAA2_PMD_ERR("Stop Ethernet port before detaching Rx queue %d", eth_rx_queue_id);
-+		return -EBUSY;
-+	}
-+	if (!dpni || !eth_priv->evq_attach_num) {
-+		DPAA2_PMD_ERR("Rx event detach has stale MC state or binding accounting");
-+		return -ESTALE;
-+	}
-+	flow_id = dpaa2_ethq->flow_id;
- 	memset(&cfg, 0, sizeof(struct dpni_queue));
- 	options = DPNI_QUEUE_OPT_DEST | DPNI_QUEUE_OPT_USER_CTX;
- 	cfg.destination.type = DPNI_DEST_NONE;
-@@ -3028,7 +3090,11 @@ int dpaa2_eth_eventq_detach(const struct rte_eth_dev *dev,
- 		DPAA2_PMD_WARN("Failed(%d) to reset rxq.%d; continue detach",
- 			ret, eth_rx_queue_id);
- 	}
--	dpaa2_ethq->event_ctx.attached = false;
-+	ctx->attached = false;
-+	ctx->event_owner = NULL;
-+	eth_priv->evq_attach_num--;
-+	if (event_ctx)
-+		*event_ctx = ctx;
+ RTE_PMD_REGISTER_DPAA2_OBJECT(dpci, rte_dpaa2_dpci_obj);
+diff --git a/drivers/bus/fslmc/portal/dpaa2_hw_pvt.h b/drivers/bus/fslmc/portal/dpaa2_hw_pvt.h
+index e154f6b10f..fdb046ed23 100644
+--- a/drivers/bus/fslmc/portal/dpaa2_hw_pvt.h
++++ b/drivers/bus/fslmc/portal/dpaa2_hw_pvt.h
+@@ -14,6 +14,7 @@
+ #include <dpaax_iova_table.h>
  
- 	return 0;
- }
-diff --git a/drivers/net/dpaa2/dpaa2_ethdev.h b/drivers/net/dpaa2/dpaa2_ethdev.h
-index 75001c2fec..a568500cee 100644
---- a/drivers/net/dpaa2/dpaa2_ethdev.h
-+++ b/drivers/net/dpaa2/dpaa2_ethdev.h
-@@ -439,6 +439,7 @@ struct dpaa2_dev_priv {
- 	uint8_t en_loose_ordered;
- 	uint8_t max_cgs;
- 	uint8_t cgid_in_use[MAX_RX_QUEUES];
-+	uint16_t evq_attach_num;
+ #include <mc/fsl_mc_sys.h>
++#include <mc/fsl_dpci.h>
+ #include <fsl_qbman_portal.h>
+ #include <bus_fslmc_driver.h>
  
- 	/* Current hash distribution size per RX TC, written by
- 	 * dpaa2_setup_flow_dist_size() and read by reta_query / reta_update.
-@@ -570,11 +571,14 @@ __rte_internal
- int dpaa2_eth_eventq_attach(const struct rte_eth_dev *dev,
- 		int eth_rx_queue_id,
- 		struct dpaa2_dpcon_dev *dpcon,
--		const struct rte_event_eth_rx_adapter_queue_conf *queue_conf);
-+		const struct rte_event_eth_rx_adapter_queue_conf *queue_conf,
-+		const void *event_owner);
+@@ -82,7 +83,6 @@
+ #define DPAA2_HW_BUF_RESERVE	0
+ #define DPAA2_PACKET_LAYOUT_ALIGN	64 /*changing from 256 */
  
-+/* event_ctx is NULL unless a matching owned binding was successfully removed. */
+-#define DPAA2_DPCI_MAX_QUEUES 2
+ #define DPAA2_INVALID_FLOW_ID 0xffff
+ #define DPAA2_INVALID_FQ_ID ((uint32_t)(-1))
+ #define DPAA2_INVALID_CGID 0xff
+@@ -269,13 +269,16 @@ struct dpaa2_dprc_dev {
+ 
+ struct dpaa2_dpci_dev {
+ 	TAILQ_ENTRY(dpaa2_dpci_dev) next;
+-		/**< Pointer to Next device instance */
++	/**< Pointer to Next device instance */
+ 	struct fsl_mc_io dpci;  /** handle to DPCI portal object */
+ 	uint16_t token;
+ 	RTE_ATOMIC(uint16_t) in_use;
+ 	uint32_t dpci_id; /*HW ID for DPCI object */
+-	struct dpaa2_queue rx_queue[DPAA2_DPCI_MAX_QUEUES];
+-	struct dpaa2_queue tx_queue[DPAA2_DPCI_MAX_QUEUES];
++	uint32_t peer_id;
++	uint16_t rx_queue_num;
++	uint16_t tx_queue_num;
++	struct dpaa2_queue *rx_queue;
++	struct dpaa2_queue *tx_queue;
+ };
+ 
+ struct dpaa2_dpcon_dev {
+@@ -593,6 +596,23 @@ struct dpaa2_dpci_dev *rte_dpaa2_alloc_dpci_dev(void);
  __rte_internal
- int dpaa2_eth_eventq_detach(const struct rte_eth_dev *dev,
--		int eth_rx_queue_id);
-+		int eth_rx_queue_id, const void *event_owner,
-+		struct dpaa2_event_ctx **event_ctx);
+ void rte_dpaa2_free_dpci_dev(struct dpaa2_dpci_dev *dpci);
  
- uint16_t dpaa2_dev_rx(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts);
++__rte_internal
++int rte_dpaa2_dpci_link_attach(struct dpaa2_dpci_dev *dpci_dev,
++	enum dpci_dest dest_type, uint32_t dest_id, uint8_t priority,
++	dpaa2_queue_cb_dqrr_t *rx_cb, struct dpaa2_queue **txq);
++
++/**
++ * Detach all attached Rx queues of an exclusively owned DPCI.
++ * The caller must quiesce producers and drain pending dequeues first.
++ * Successfully detached queues are reusable; on an MC error, the failed
++ * queue and remaining queues retain their callbacks for a subsequent retry.
++ * Do not release the DPCI or its destinations until this returns zero.
++ *
++ * @return 0 on success, or the MC error code on failure.
++ */
++__rte_internal
++int rte_dpaa2_dpci_link_detach(struct dpaa2_dpci_dev *dpci_dev);
++
+ /* Global MCP pointer */
+ __rte_internal
+ void *dpaa2_get_mcp_ptr(int portal_idx);
+diff --git a/drivers/raw/dpaa2_cmdif/dpaa2_cmdif.c b/drivers/raw/dpaa2_cmdif/dpaa2_cmdif.c
+index 34a3c4f6af..ca3d6f247e 100644
+--- a/drivers/raw/dpaa2_cmdif/dpaa2_cmdif.c
++++ b/drivers/raw/dpaa2_cmdif/dpaa2_cmdif.c
+@@ -1,5 +1,5 @@
+ /* SPDX-License-Identifier: BSD-3-Clause
+- * Copyright 2018-2019, 2024 NXP
++ * Copyright 2018-2019, 2024-2026 NXP
+  */
+ 
+ #include <stdio.h>
+@@ -76,6 +76,11 @@ dpaa2_cmdif_enqueue_bufs(struct rte_rawdev *dev,
+ 	swp = DPAA2_PER_LCORE_PORTAL;
+ 
+ 	cmdif_send_cnxt = (struct rte_dpaa2_cmdif_context *)(context);
++	if (cmdif_send_cnxt->priority >= cidev->tx_queue_num) {
++		DPAA2_CMDIF_ERR("Tx priority %u exceeds DPCI queue count %u",
++			cmdif_send_cnxt->priority, cidev->tx_queue_num);
++		return -EINVAL;
++	}
+ 	txq = &(cidev->tx_queue[cmdif_send_cnxt->priority]);
+ 
+ 	/* Prepare enqueue descriptor */
+@@ -141,6 +146,11 @@ dpaa2_cmdif_dequeue_bufs(struct rte_rawdev *dev,
+ 	swp = DPAA2_PER_LCORE_PORTAL;
+ 
+ 	cmdif_rcv_cnxt = (struct rte_dpaa2_cmdif_context *)(context);
++	if (cmdif_rcv_cnxt->priority >= cidev->rx_queue_num) {
++		DPAA2_CMDIF_ERR("Rx priority %u exceeds DPCI queue count %u",
++			cmdif_rcv_cnxt->priority, cidev->rx_queue_num);
++		return -EINVAL;
++	}
+ 	rxq = &(cidev->rx_queue[cmdif_rcv_cnxt->priority]);
+ 	dq_storage = rxq->q_storage[0]->dq_storage[0];
  
 -- 
 2.43.0
