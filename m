@@ -2,50 +2,49 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA392606A329
-	for <dpdk-dev@archiver.kernel.org>; Thu, 10 Dec 2026 12:30:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D913606A330
+	for <dpdk-dev@archiver.kernel.org>; Thu, 10 Dec 2026 12:30:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=S/0IFhzc
+	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=Sifh0gkt
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 7E0BA40E27;
-	Thu, 10 Dec 2026 13:29:52 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id 7C2DF40E03;
+	Thu, 10 Dec 2026 13:29:53 +0100 (CET)
 Received: from inva129.nxp.com (inva129.nxp.com [92.121.32.54])
- by mails.dpdk.org (Postfix) with ESMTPS id 8C37040294
+ by mails.dpdk.org (Postfix) with ESMTPS id BE0C540E03
  for <dev@dpdk.org>; Thu, 10 Dec 2026 13:29:50 +0100 (CET)
 Received: from localhost (localhost [127.0.0.1])
- by inva129.nxp.com (Postfix) with ESMTP id 4CF3E60000B5;
+ by inva129.nxp.com (Postfix) with ESMTP id 90CD760000B6;
  Thu, 10 Dec 2026 13:29:50 +0100 (CET)
 X-Virus-Scanned: amavis at nxp.com
 Received: from inva129.nxp.com ([127.0.0.1])
  by localhost (inva129.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 3qo11X8LPUet; Thu, 10 Dec 2026 13:29:48 +0100 (CET)
+ id 3cDGe7__RXdA; Thu, 10 Dec 2026 13:29:49 +0100 (CET)
 Received: from aprdc01srsp001v.ap-rdc01.nxp.com
  (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
- by inva129.nxp.com (Postfix) with ESMTP id F16B5600008F;
- Thu, 10 Dec 2026 13:29:47 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 inva129.nxp.com F16B5600008F
+ by inva129.nxp.com (Postfix) with ESMTP id 9505460000AD;
+ Thu, 10 Dec 2026 13:29:48 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 inva129.nxp.com 9505460000AD
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
  s=nselector2; t=1796905788;
- bh=3XPD55FesgcmERECtN4SF7KtG87GGCLQgjeDv03nw40=;
+ bh=Z+dAICIK+1naVTt8u5Giyof+mZRl90vQhxyGL9eaKQI=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=S/0IFhzc1aRlYps3JMfGlzaQjgdX/bs1IhKZToD2ztx+ZAIQXY6d2/DuR5i49bYXv
- 9rKLPLFppH67ZKevaeMBRKEtMRg4+SatkdaXh6fUtKSa0DqtNRJZDY7sRCHucxcWnX
- P1OcNTurba66Fc9miDFCulGu2sKEx/QlP5pYTFy8D7aRtm99P5OpNUa/DxwMfCJbku
- 6MDp+AiDn4PFr8bcQfUhoF7yvIDBbHiraKR3LovWre1iWGLErnOFsGxIM02MarUU3J
- ANTj9xI4htBC9BauNzX1/IHwGvdhtqkIOMT8xC6e6MjIB2ah3/0675GTDFgTHwgHcq
- MOZ8HPMSdlL1g==
+ b=Sifh0gkt5vjZpsgOA7bgqdBwR9sckeyCxI1sYsVefR2/xi8HIC2SpMXsm+ZVdaPAI
+ Ba3MRfiJObaVRl7wzU34ogCQWW7sSQxeVqEMe28Uv5eSl/mQUxwiGo8FhvMXpES3oh
+ 7L4DfGj946MkqslClM8O2zmsr6ocxR5KkGbcVj+HCq8FWTlnsjhsvUKmvFB9J2aCR1
+ 1G4S9XB6UpwnUAUtCpha+RVPtRom2NZKPxNWpKKAXSjB9i/JQJPyzte4zWbZEKWI+8
+ hz8Ie8dJyOcSizgmFOOQ9yb969r9lxWjbmU40XFlxq2eOvLMS76eYZkiI43jlTGHui
+ h0wQ+3JEsoYoA==
 Received: from lsv031405.swis.in-blr01.nxp.com
  (lsv031405.swis.in-blr01.nxp.com [92.120.147.93])
- by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 2C2D6180022D;
+ by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id C020D1800226;
  Thu, 10 Dec 2026 20:29:47 +0800 (+08)
 From: Prashant Gupta <prashant.gupta_3@nxp.com>
 To: stephen@networkplumber.org,
 	dev@dpdk.org
 Cc: jun.yang@nxp.com
-Subject: [PATCH 04/60] bus/fslmc: unify name parsing and support type-level
- devargs
-Date: Thu, 10 Dec 2026 17:58:45 +0530
-Message-ID: <20261210122942.1609436-5-prashant.gupta_3@nxp.com>
+Subject: [PATCH 06/60] net/dpaa2: select a per-device Tx SG pool at start
+Date: Thu, 10 Dec 2026 17:58:47 +0530
+Message-ID: <20261210122942.1609436-7-prashant.gupta_3@nxp.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261210122942.1609436-1-prashant.gupta_3@nxp.com>
 References: <20261210122942.1609436-1-prashant.gupta_3@nxp.com>
@@ -70,722 +69,405 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jun Yang <jun.yang@nxp.com>
 
-Use one bounded parser for scanning, devargs lookup and device matching.
-Keep type names and per-type device counts in one descriptor table and
-reuse packed type/object comparisons.
+Replace the global Tx scatter-gather pool and device count with a
+pool reference and ownership flag in each DPNI private structure.
 
-Allow type-level devargs while preferring exact object matches regardless
-of argument order. Keep per-device copies of type-level arguments and
-release shared templates only after device cleanup.
+At primary device start, scan configured Rx queues in queue-ID
+order and borrow the first DPAA2 pool with enough data room for
+128 SG entries after the mbuf headroom. Reuse the cached mempool
+ops index for backend identification. Otherwise, create a dedicated
+hardware pool named for the DPNI.
 
-Document that object-level arguments replace the whole type-level set,
-rather than merging individual options.
+Retain dedicated pools across stop/start cycles and free them after
+a successful DPNI reset during close. Keep borrowed pools under
+application ownership. Secondary processes use the shared reference.
+
+Update all SG Tx call sites and validate segment counts and table
+space. Handle post-enable start failures and preserve close errors
+during removal. Document pool selection, lifetime and Rx contention.
 
 Signed-off-by: Jun Yang <jun.yang@nxp.com>
 ---
- doc/guides/nics/dpaa2.rst              |  11 +
- doc/guides/rel_notes/release_27_03.rst |   6 +
- drivers/bus/fslmc/bus_fslmc_driver.h   |   1 +
- drivers/bus/fslmc/fslmc_bus.c          | 457 +++++++++++++++++--------
- 4 files changed, 330 insertions(+), 145 deletions(-)
+ doc/guides/nics/dpaa2.rst        |  22 +++++-
+ drivers/net/dpaa2/dpaa2_ethdev.c | 119 +++++++++++++++++++------------
+ drivers/net/dpaa2/dpaa2_ethdev.h |   4 +-
+ drivers/net/dpaa2/dpaa2_rxtx.c   |  29 ++++++--
+ 4 files changed, 119 insertions(+), 55 deletions(-)
 
 diff --git a/doc/guides/nics/dpaa2.rst b/doc/guides/nics/dpaa2.rst
-index 2928575208..cd3ef67a8e 100644
+index c33c312c4f..bc63e11ae7 100644
 --- a/doc/guides/nics/dpaa2.rst
 +++ b/doc/guides/nics/dpaa2.rst
-@@ -468,6 +468,17 @@ Refer to the document :doc:`build_and_test` for details.
-       testpmd>
+@@ -1,5 +1,5 @@
+ ..  SPDX-License-Identifier: BSD-3-Clause
+-    Copyright 2016,2020-2021 NXP
++    Copyright 2016,2020-2021, 2026 NXP
  
  
-+FSLMC device arguments support both object-level and type-level matching:
-+
-+``fslmc:<device>.N,...``
-+   Applies only to object ``<device>.N``.
-+
-+``fslmc:<device>,...``
-+   Applies to all ``<device>.*`` objects, for example ``fslmc:dpni,...``.
-+
-+When both are present, the complete object-level argument set takes precedence;
-+it is not merged with the type-level argument set.
-+
- * Use dev arg option ``drv_loopback=1`` to loopback packets at
-   driver level. Any packet received will be reflected back by the
-   driver on same port. e.g. ``fslmc:dpni.1,drv_loopback=1``
-diff --git a/doc/guides/rel_notes/release_27_03.rst b/doc/guides/rel_notes/release_27_03.rst
-index a91813faca..bf154d22f0 100644
---- a/doc/guides/rel_notes/release_27_03.rst
-+++ b/doc/guides/rel_notes/release_27_03.rst
-@@ -56,6 +56,12 @@ New Features
-      =======================================================
+ DPAA2 Poll Mode Driver
+@@ -423,6 +423,26 @@ Stop the port before changing pools, and keep each pool alive while any
+ configured Rx queue uses it. Tx copies from non-DPAA2 pools use the first
+ configured Rx queue's pool and reject packets that do not fit its buffers.
  
- 
-+* **Updated NXP FSLMC bus.**
++Tx scatter-gather pool
++^^^^^^^^^^^^^^^^^^^^^
 +
-+  Added type-level device argument matching, with object-level arguments
-+  taking precedence.
++At primary device start, the PMD checks Rx pools in queue-ID order and
++borrows the first DPAA2 pool with room for 128 scatter-gather entries after
++``RTE_PKTMBUF_HEADROOM``. Tx tables compete with Rx packets for buffers,
++so size the pool accordingly. Borrowed pools remain application-owned and
++must stay alive until device close, including after Rx queue reconfiguration.
 +
++If no suitable Rx pool exists, including for Tx-only devices, the PMD
++creates a per-DPNI DPAA2 pool with 2048 objects and a cache size of 256.
++Its data room includes headroom plus space for 128 entries, and it requires
++an available DPBP. Dedicated pools are reused across stop/start and freed
++only after a successful DPNI reset during close.
++Secondary processes use the shared pool reference without creating or
++destroying it; device start must be performed by the primary process.
 +
- Removed Items
- -------------
- 
-diff --git a/drivers/bus/fslmc/bus_fslmc_driver.h b/drivers/bus/fslmc/bus_fslmc_driver.h
-index 9c4182a42f..2dab742a94 100644
---- a/drivers/bus/fslmc/bus_fslmc_driver.h
-+++ b/drivers/bus/fslmc/bus_fslmc_driver.h
-@@ -121,6 +121,7 @@ struct rte_dpaa2_device {
- 	char name[RTE_DEV_NAME_MAX_LEN];
- 	const struct rte_fslmc_bus_info *bus_info;
- 	bool control_initialized; /**< Control-device setup completed. */
-+	bool devargs_owned; /**< Device owns a copy of type-level arguments. */
- };
- 
- /**
-diff --git a/drivers/bus/fslmc/fslmc_bus.c b/drivers/bus/fslmc/fslmc_bus.c
-index c0f6987311..89ac98b618 100644
---- a/drivers/bus/fslmc/fslmc_bus.c
-+++ b/drivers/bus/fslmc/fslmc_bus.c
-@@ -30,11 +30,32 @@
- #define VFIO_IOMMU_GROUP_PATH "/sys/kernel/iommu_groups"
- 
- struct rte_bus rte_fslmc_bus;
--static int fslmc_bus_device_count[DPAA2_DEVTYPE_MAX];
- static struct rte_fslmc_bus_info fslmc_bus_info;
- static struct rte_dpaa2_object_list fslmc_control_handlers =
- 	TAILQ_HEAD_INITIALIZER(fslmc_control_handlers);
- 
-+struct fslmc_dev_desc {
-+	uint32_t dev_count;
-+	const char *type_name;
-+};
++The Tx fast path neither creates pools nor selects a fallback pool on
++allocation failure; packets not accepted remain application-owned.
 +
-+static struct fslmc_dev_desc s_fslmc_dev_desc[DPAA2_DEVTYPE_MAX] = {
-+	[DPAA2_ETH] = {.type_name = "dpni"},
-+	[DPAA2_CRYPTO] = {.type_name = "dpseci"},
-+	[DPAA2_CON] = {.type_name = "dpcon"},
-+	[DPAA2_BPOOL] = {.type_name = "dpbp"},
-+	[DPAA2_IO] = {.type_name = "dpio"},
-+	[DPAA2_CI] = {.type_name = "dpci"},
-+	[DPAA2_MPORTAL] = {.type_name = "dpmcp"},
-+	[DPAA2_QDMA] = {.type_name = "dpdmai"},
-+	[DPAA2_MUX] = {.type_name = "dpdmux"},
-+	[DPAA2_SW] = {.type_name = "dpsw"},
-+	[DPAA2_DPRTC] = {.type_name = "dprtc"},
-+	[DPAA2_DPRC] = {.type_name = "dprc"},
-+	[DPAA2_MAC] = {.type_name = "dpmac"},
-+	[DPAA2_UNKNOWN] = {.type_name = "unknown"},
-+};
-+
- /*
-  * Control devices (MPORTAL, IO, CON, CI, BPOOL, MUX, DPRC) are bus infrastructure,
-  * not regular devices. They are initialized during scan/setup and don't participate
-@@ -55,40 +76,37 @@ rte_fslmc_get_device_count(enum rte_dpaa2_dev_type device_type)
- {
- 	if (device_type >= DPAA2_DEVTYPE_MAX)
- 		return 0;
--	return fslmc_bus_device_count[device_type];
-+	return s_fslmc_dev_desc[device_type].dev_count;
+ 
+ Supported DPAA2 SoCs
+ --------------------
+diff --git a/drivers/net/dpaa2/dpaa2_ethdev.c b/drivers/net/dpaa2/dpaa2_ethdev.c
+index eb4306094e..f772a53206 100644
+--- a/drivers/net/dpaa2/dpaa2_ethdev.c
++++ b/drivers/net/dpaa2/dpaa2_ethdev.c
+@@ -10,6 +10,7 @@
+ 
+ #include <eal_export.h>
+ #include <rte_mbuf.h>
++#include <rte_errno.h>
+ #include <ethdev_driver.h>
+ #include <rte_malloc.h>
+ #include <rte_memcpy.h>
+@@ -109,9 +110,6 @@ dpaa2_dist_size_is_supported(uint16_t n)
+ 	return false;
  }
  
- static int
--compare_dpaa2_devname(struct rte_dpaa2_device *dev1,
--		      struct rte_dpaa2_device *dev2)
-+fslmc_dev_compare_id(enum rte_dpaa2_dev_type type1, uint16_t object_id1,
-+	enum rte_dpaa2_dev_type type2, uint16_t object_id2)
- {
--	int comp;
-+	uint32_t dev1_id, dev2_id;
+-int dpaa2_valid_dev;
+-struct rte_mempool *dpaa2_tx_sg_pool;
+-
+ struct rte_dpaa2_xstats_name_off {
+ 	char name[RTE_ETH_XSTATS_NAME_SIZE];
+ 	uint8_t page_id; /* dpni statistics page id */
+@@ -1493,6 +1491,49 @@ dpaa2_dev_disable(struct rte_eth_dev *dev)
+ 	return -ETIMEDOUT;
+ }
  
--	if (dev1->dev_type > dev2->dev_type) {
--		comp = 1;
--	} else if (dev1->dev_type < dev2->dev_type) {
--		comp = -1;
--	} else {
--		/* Check the ID as types match */
--		if (dev1->object_id > dev2->object_id)
--			comp = 1;
--		else if (dev1->object_id < dev2->object_id)
--			comp = -1;
--		else
--			comp = 0; /* Duplicate device name */
--	}
-+	dev1_id = ((uint32_t)type1) << 16 | object_id1;
-+	dev2_id = ((uint32_t)type2) << 16 | object_id2;
- 
--	return comp;
-+	return (dev1_id > dev2_id) - (dev1_id < dev2_id);
-+}
-+
 +static int
-+fslmc_dev_cmp_order(const struct rte_dpaa2_device *dev1,
-+	const struct rte_dpaa2_device *dev2)
++dpaa2_tx_sg_pool_init(struct rte_eth_dev *dev)
 +{
-+	return fslmc_dev_compare_id(dev1->dev_type, dev1->object_id,
-+		dev2->dev_type, dev2->object_id);
- }
- 
- static void
--insert_in_device_list(struct rte_dpaa2_device *newdev)
-+fslmc_insert_dev_in_list(struct rte_dpaa2_device *newdev)
- {
- 	int comp, inserted = 0;
- 	struct rte_dpaa2_device *dev = NULL;
- 
- 	RTE_BUS_FOREACH_DEV(dev, &rte_fslmc_bus) {
--		comp = compare_dpaa2_devname(newdev, dev);
-+		comp = fslmc_dev_cmp_order(newdev, dev);
- 		if (comp < 0) {
- 			rte_bus_insert_device(&rte_fslmc_bus, &dev->device, &newdev->device);
- 			inserted = 1;
-@@ -100,7 +118,19 @@ insert_in_device_list(struct rte_dpaa2_device *newdev)
- 		rte_bus_add_device(&rte_fslmc_bus, &newdev->device);
- 
- 	if (newdev->dev_type < DPAA2_DEVTYPE_MAX)
--		fslmc_bus_device_count[newdev->dev_type]++;
-+		s_fslmc_dev_desc[newdev->dev_type].dev_count++;
-+}
++	struct dpaa2_dev_priv *priv = dev->data->dev_private;
++	const uint16_t data_room_size = RTE_PKTMBUF_HEADROOM +
++		DPAA2_MAX_SGS * sizeof(struct qbman_sge);
++	struct dpaa2_queue *rxq;
++	struct rte_mempool *mp;
++	char name[RTE_MEMPOOL_NAMESIZE];
++	uint16_t queue_id;
++	int ret;
 +
-+static void
-+fslmc_dev_free_devargs(struct rte_dpaa2_device *dev)
-+{
-+	if (!dev->devargs_owned)
-+		return;
++	if (priv->tx_sg_pool_owned)
++		return 0;
 +
-+	rte_devargs_reset(dev->device.devargs);
-+	free(dev->device.devargs);
-+	dev->device.devargs = NULL;
-+	dev->devargs_owned = false;
- }
- 
- static void
-@@ -109,7 +139,8 @@ fslmc_bus_free_device(struct rte_device *rte_dev)
- 	struct rte_dpaa2_device *dev = RTE_BUS_DEVICE(rte_dev, *dev);
- 
- 	if (dev->dev_type < DPAA2_DEVTYPE_MAX)
--		fslmc_bus_device_count[dev->dev_type]--;
-+		s_fslmc_dev_desc[dev->dev_type].dev_count--;
-+	fslmc_dev_free_devargs(dev);
- 	free(dev);
- }
- 
-@@ -121,14 +152,14 @@ fslmc_bus_remove_device(struct rte_dpaa2_device *dev)
- }
- 
- static void
--insert_in_control_device_list(struct rte_dpaa2_device *dev)
-+fslmc_insert_control_dev_in_list(struct rte_dpaa2_device *dev)
- {
- 	struct rte_device *rte_dev;
- 	struct rte_device *prev;
- 
- 	prev = NULL;
- 	TAILQ_FOREACH(rte_dev, &fslmc_control_devices, next) {
--		if (compare_dpaa2_devname(dev, RTE_BUS_DEVICE(rte_dev, *dev)) < 0)
-+		if (fslmc_dev_cmp_order(dev, RTE_BUS_DEVICE(rte_dev, *dev)) < 0)
- 			break;
- 		prev = rte_dev;
- 	}
-@@ -139,7 +170,7 @@ insert_in_control_device_list(struct rte_dpaa2_device *dev)
- 		TAILQ_INSERT_HEAD(&fslmc_control_devices, &dev->device, next);
- 
- 	if (dev->dev_type < DPAA2_DEVTYPE_MAX)
--		fslmc_bus_device_count[dev->dev_type]++;
-+		s_fslmc_dev_desc[dev->dev_type].dev_count++;
- }
- 
- static void
-@@ -150,7 +181,7 @@ fslmc_remove_control_device(struct rte_dpaa2_device *dev)
- }
- 
- static void
--dump_device_list(void)
-+fslmc_dump_device_list(void)
- {
- 	struct rte_dpaa2_device *dev;
- 	struct rte_device *rte_dev;
-@@ -170,49 +201,196 @@ dump_device_list(void)
- }
- 
- static int
--fslmc_scan_one_device(char *dev_name)
-+fslmc_dev_get_type_by_name(const char *name, size_t len,
-+	enum rte_dpaa2_dev_type *dev_type)
- {
--	enum rte_dpaa2_dev_type dev_type = DPAA2_UNKNOWN;
--	struct rte_dpaa2_device *dev = NULL;
--	static const struct {
--		const char *prefix;
--		enum rte_dpaa2_dev_type type;
--	} dev_types[] = {
--		{ "dpni.", DPAA2_ETH },
--		{ "dpseci.", DPAA2_CRYPTO },
--		{ "dpcon.", DPAA2_CON },
--		{ "dpbp.", DPAA2_BPOOL },
--		{ "dpio.", DPAA2_IO },
--		{ "dpci.", DPAA2_CI },
--		{ "dpmcp.", DPAA2_MPORTAL },
--		{ "dpdmai.", DPAA2_QDMA },
--		{ "dpdmux.", DPAA2_MUX },
--		{ "dprtc.", DPAA2_DPRTC },
--		{ "dprc.", DPAA2_DPRC },
--	};
--	char *dev_id;
--	int ret = -1;
-+	enum rte_dpaa2_dev_type i;
-+	const char *type_name;
++	priv->tx_sg_pool = NULL;
++	if (!dev->data->nb_tx_queues)
++		return 0;
 +
-+	for (i = 0; i < DPAA2_DEVTYPE_MAX; i++) {
-+		type_name = s_fslmc_dev_desc[i].type_name;
-+		if (strlen(type_name) == len && !strncmp(type_name, name, len)) {
-+			*dev_type = i;
++	for (queue_id = 0; queue_id < dev->data->nb_rx_queues; queue_id++) {
++		rxq = dev->data->rx_queues[queue_id];
++		mp = rxq->mb_pool;
++		if (mp && mp->ops_index == priv->mem_ops_index &&
++			rte_pktmbuf_data_room_size(mp) >= data_room_size) {
++			priv->tx_sg_pool = mp;
 +			return 0;
 +		}
 +	}
 +
-+	return -EINVAL;
-+}
-+
-+#define FSLMC_IS_BUS_OR_NAME_PREFIX(name, prefix_len, bus_name) \
-+	(((prefix_len) == strlen((bus_name)) && \
-+	!strncmp((name), (bus_name), strlen((bus_name)))) || \
-+	((prefix_len) == (sizeof("name") - 1) && \
-+	!strncmp((name), "name", sizeof("name") - 1)))
-+
-+static int
-+fslmc_dev_parse_name(const char *name, const char **obj_name,
-+	enum rte_dpaa2_dev_type *dev_type, bool *has_object_id,
-+	uint16_t *object_id)
-+{
-+	size_t bus_len, type_len, prefix_len;
-+	const char *dev = name, *sep, *dot, *bus_name, *id;
-+	enum rte_dpaa2_dev_type parsed_dev_type;
-+	uint32_t parsed_object_id = 0;
-+	int ret;
- 
--	if (dev_name == NULL)
-+	if (!name || !has_object_id)
-+		return -EINVAL;
-+
-+	bus_name = rte_bus_name(&rte_fslmc_bus);
-+	bus_len = strlen(bus_name);
-+	sep = strchr(name, ':');
-+	if (sep) {
-+		prefix_len = sep - name;
-+		if (!FSLMC_IS_BUS_OR_NAME_PREFIX(name, prefix_len, bus_name))
-+			return -EINVAL;
-+		dev = sep + 1;
-+	} else {
-+		sep = strchr(name, '=');
-+		if (sep) {
-+			prefix_len = sep - name;
-+			if (!FSLMC_IS_BUS_OR_NAME_PREFIX(name, prefix_len, bus_name))
-+				return -EINVAL;
-+			dev = sep + 1;
-+		} else if (!strncmp(name, bus_name, bus_len) && name[bus_len] == '.') {
-+			dev = name + bus_len + 1;
-+		}
++	snprintf(name, sizeof(name), "dpaa2_tx_sg_%d", priv->hw_id);
++	mp = rte_pktmbuf_pool_create_by_ops(name, DPAA2_POOL_SIZE,
++		DPAA2_POOL_CACHE_SIZE, 0, data_room_size, rte_socket_id(),
++		DPAA2_MEMPOOL_OPS_NAME);
++	if (!mp) {
++		ret = -rte_errno;
++		DPAA2_PMD_ERR("dpni.%d: SG pool creation failed: %d", priv->hw_id, ret);
++		return ret;
 +	}
-+
-+	if (strnlen(dev, RTE_DEV_NAME_MAX_LEN) == RTE_DEV_NAME_MAX_LEN)
-+		return -EINVAL;
-+
-+	dot = strchr(dev, '.');
-+	type_len = dot ? (size_t)(dot - dev) : strlen(dev);
-+	ret = fslmc_dev_get_type_by_name(dev, type_len, &parsed_dev_type);
-+	if (ret)
- 		return ret;
- 
--	for (unsigned int i = 0; i < RTE_DIM(dev_types); i++) {
--		if (strncmp(dev_types[i].prefix, dev_name, strlen(dev_types[i].prefix)) != 0)
-+	if (!dot) {
-+		*has_object_id = false;
-+	} else {
-+		if (!dot[1])
-+			return -EINVAL;
-+		for (id = dot + 1; *id; id++) {
-+			if (*id < '0' || *id > '9')
-+				return -EINVAL;
-+			parsed_object_id = parsed_object_id * 10 + (*id - '0');
-+			if (parsed_object_id > UINT16_MAX)
-+				return -EINVAL;
-+		}
-+		*has_object_id = true;
-+		if (object_id)
-+			*object_id = parsed_object_id;
-+	}
-+
-+	if (dev_type)
-+		*dev_type = parsed_dev_type;
-+	if (obj_name)
-+		*obj_name = dev;
++	priv->tx_sg_pool = mp;
++	priv->tx_sg_pool_owned = true;
 +	return 0;
 +}
 +
-+static struct rte_devargs *
-+fslmc_dev_find_devargs(const char *name, bool *type_match)
-+{
-+	struct rte_devargs *devargs, *type_devargs = NULL;
-+	const char *bus_name;
-+	enum rte_dpaa2_dev_type dev_type, devargs_type;
-+	bool has_object_id, devargs_has_object_id;
-+	uint16_t object_id, devargs_object_id;
-+	int ret;
-+
-+	*type_match = false;
-+	ret = fslmc_dev_parse_name(name, NULL, &dev_type, &has_object_id, &object_id);
-+	if (ret)
-+		return NULL;
-+
-+	bus_name = rte_bus_name(&rte_fslmc_bus);
-+	RTE_EAL_DEVARGS_FOREACH(bus_name, devargs) {
-+		ret = fslmc_dev_parse_name(devargs->name, NULL, &devargs_type,
-+			&devargs_has_object_id, &devargs_object_id);
-+		if (ret || devargs_type != dev_type)
- 			continue;
--		dev_id = dev_name + strlen(dev_types[i].prefix);
--		dev_type = dev_types[i].type;
--		break;
-+		if (has_object_id && devargs_has_object_id &&
-+		    !fslmc_dev_compare_id(dev_type, object_id, devargs_type, devargs_object_id))
-+			return devargs;
-+		if (!devargs_has_object_id && !type_devargs)
-+			type_devargs = devargs;
- 	}
+ static int
+ dpaa2_dev_start(struct rte_eth_dev *dev)
+ {
+@@ -1504,7 +1545,7 @@ dpaa2_dev_start(struct rte_eth_dev *dev)
+ 	struct dpni_error_cfg	err_cfg;
+ 	struct dpni_queue_id qid;
+ 	struct dpaa2_queue *dpaa2_q;
+-	int ret, i;
++	int ret, i, disable_ret;
+ 	struct rte_intr_handle *intr_handle;
  
--	if (dev_type == DPAA2_UNKNOWN) {
--		char *ptr = strchr(dev_name, '.');
-+	*type_match = type_devargs != NULL;
-+	return type_devargs;
-+}
+ 	dpaa2_dev = RTE_CLASS_TO_BUS_DEVICE(dev, *dpaa2_dev);
+@@ -1512,6 +1553,11 @@ dpaa2_dev_start(struct rte_eth_dev *dev)
  
--		if (ptr == NULL) {
--			DPAA2_BUS_ERR("Invalid device found: (%s)", dev_name);
--			ret = 0;
--			goto cleanup;
-+static int
-+fslmc_dev_update_devargs(struct rte_dpaa2_device *dev)
-+{
-+	struct rte_devargs *devargs, *copy = NULL;
-+	bool type_match;
-+	int ret;
-+
-+	devargs = fslmc_dev_find_devargs(dev->device.name, &type_match);
-+	if (type_match) {
-+		copy = calloc(1, sizeof(*copy));
-+		if (!copy) {
-+			DPAA2_BUS_ERR("Unable to allocate devargs for %s", dev->device.name);
-+			return -ENOMEM;
- 		}
--		dev_id = ptr + 1;
-+
-+		/* Reparse so the device owns all backing strings, including layers. */
-+		if (devargs->bus_str) {
-+			ret = rte_devargs_parsef(copy, "%s%s%s%s%s",
-+				devargs->bus_str,
-+				devargs->cls_str ? "/" : "",
-+				devargs->cls_str ? devargs->cls_str : "",
-+				devargs->drv_str ? "/" : "",
-+				devargs->drv_str ? devargs->drv_str : "");
-+		} else {
-+			ret = rte_devargs_parsef(copy, "%s:%s,%s",
-+				rte_bus_name(&rte_fslmc_bus), dev->device.name,
-+				devargs->args ? devargs->args : "");
-+		}
-+		if (ret)
-+			goto error;
-+		/* Generic per-device cleanup must not remove the shared type template. */
-+		ret = rte_strscpy(copy->name, dev->device.name, sizeof(copy->name));
-+		if (ret < 0)
-+			goto error;
-+		copy->type = devargs->type;
-+		copy->policy = devargs->policy;
+ 	PMD_INIT_FUNC_TRACE();
+ 
++	if (rte_eal_process_type() != RTE_PROC_PRIMARY) {
++		DPAA2_PMD_ERR("Device start must be performed by the primary process");
++		return -EPERM;
 +	}
 +
-+	fslmc_dev_free_devargs(dev);
-+	dev->device.devargs = copy ? copy : devargs;
-+	dev->devargs_owned = type_match;
-+	return 0;
-+
-+error:
-+	DPAA2_BUS_ERR("Unable to copy devargs for %s: %d", dev->device.name, ret);
-+	rte_devargs_reset(copy);
-+	free(copy);
-+	return ret;
-+}
-+
-+static int
-+fslmc_scan_one_device(char *dev_name)
-+{
-+	enum rte_dpaa2_dev_type dev_type;
-+	struct rte_dpaa2_device *dev = NULL;
-+	struct rte_devargs *devargs;
-+	uint16_t object_id;
-+	bool has_object_id, type_match;
-+	int ret;
-+
-+	if (!dev_name) {
-+		DPAA2_BUS_ERR("Device name is NULL");
-+		return -EINVAL;
-+	}
-+	ret = fslmc_dev_parse_name(dev_name, NULL, &dev_type, &has_object_id, &object_id);
-+	if (ret || !has_object_id) {
-+		DPAA2_BUS_DEBUG("Skipping non-object directory (%s)", dev_name);
-+		return 0;
- 	}
- 
- 	/*
-@@ -224,7 +402,7 @@ fslmc_scan_one_device(char *dev_name)
- 	 * mode as they are initialized by fslmc_bus_process_ctrldevs(), not probed.
+ 	/* napi: FQs are scheduled to their DPCON at rx_queue_setup, not here; just
+ 	 * select the channel burst (the worker subscribes its portal later)
  	 */
- 	if (dev_type != DPAA2_MPORTAL && dev_type != DPAA2_IO) {
--		struct rte_devargs *devargs = rte_bus_find_devargs(&rte_fslmc_bus, dev_name);
-+		devargs = fslmc_dev_find_devargs(dev_name, &type_match);
- 
- 		if (devargs && devargs->policy == RTE_DEV_BLOCKED) {
- 			DPAA2_BUS_DEBUG("Skipping blocklisted device (%s)", dev_name);
-@@ -256,12 +434,7 @@ fslmc_scan_one_device(char *dev_name)
- 
- 	dev->device.numa_node = SOCKET_ID_ANY;
- 	dev->dev_type = dev_type;
--
--	if (sscanf(dev_id, "%hu", &dev->object_id) != 1) {
--		DPAA2_BUS_ERR("Failed to parse object ID");
--		ret = -EINVAL;
--		goto cleanup;
--	}
-+	dev->object_id = object_id;
- 
- 	if (rte_strscpy(dev->name, dev_name, sizeof(dev->name)) < 0) {
- 		DPAA2_BUS_ERR("Unable to copy device name: %s", rte_strerror(rte_errno));
-@@ -269,107 +442,75 @@ fslmc_scan_one_device(char *dev_name)
- 		goto cleanup;
+@@ -1556,7 +1602,7 @@ dpaa2_dev_start(struct rte_eth_dev *dev)
+ 		if (ret) {
+ 			DPAA2_PMD_ERR("Error in getting flow information: "
+ 				      "err=%d", ret);
+-			return ret;
++			goto disable;
+ 		}
+ 		dpaa2_q->fqid = qid.fqid;
  	}
- 	dev->device.name = dev->name;
--	dev->device.devargs = rte_bus_find_devargs(&rte_fslmc_bus, dev_name);
-+	ret = fslmc_dev_update_devargs(dev);
+@@ -1567,7 +1613,7 @@ dpaa2_dev_start(struct rte_eth_dev *dev)
+ 		if (ret) {
+ 			DPAA2_PMD_ERR("Error getting rx err flow information: err=%d",
+ 						ret);
+-			return ret;
++			goto disable;
+ 		}
+ 		dpaa2_q = priv->rx_err_vq;
+ 		dpaa2_q->fqid = qid.fqid;
+@@ -1594,9 +1640,13 @@ dpaa2_dev_start(struct rte_eth_dev *dev)
+ 	if (ret) {
+ 		DPAA2_PMD_ERR("Error to dpni_set_errors_behavior: code = %d",
+ 			      ret);
+-		return ret;
++		goto disable;
+ 	}
+ 
++	ret = dpaa2_tx_sg_pool_init(dev);
 +	if (ret)
-+		goto cleanup;
- 	dev->bus_info = &fslmc_bus_info;
- 
- 	switch (dev_type) {
- 	case DPAA2_ETH:
- 	case DPAA2_CRYPTO:
- 	case DPAA2_QDMA:
--		insert_in_device_list(dev);
-+		fslmc_insert_dev_in_list(dev);
- 		break;
- 	default:
--		insert_in_control_device_list(dev);
-+		fslmc_insert_control_dev_in_list(dev);
- 		break;
- 	}
++		goto disable;
++
+ 	/* if the interrupts were configured on this devices*/
+ 	if (intr_handle && rte_intr_fd_get(intr_handle) &&
+ 	    dev->data->dev_conf.intr_conf.lsc != 0) {
+@@ -1631,6 +1681,13 @@ dpaa2_dev_start(struct rte_eth_dev *dev)
+ 		dev->data->tx_queue_state[i] = RTE_ETH_QUEUE_STATE_STARTED;
  
  	return 0;
- cleanup:
-+	fslmc_dev_free_devargs(dev);
- 	free(dev);
++
++disable:
++	disable_ret = dpni_disable(dpni, CMD_PRI_LOW, priv->token);
++	if (disable_ret)
++		DPAA2_PMD_ERR("dpni.%d: disable after start failure failed: %d",
++			priv->hw_id, disable_ret);
++	return ret;
+ }
+ 
+ /**
+@@ -1716,6 +1773,11 @@ dpaa2_dev_close(struct rte_eth_dev *dev)
+ 		return ret;
+ 	}
+ 
++	if (priv->tx_sg_pool_owned)
++		rte_mempool_free(priv->tx_sg_pool);
++	priv->tx_sg_pool = NULL;
++	priv->tx_sg_pool_owned = false;
++
+ 	memset(&link, 0, sizeof(link));
+ 	rte_eth_linkstatus_set(dev, &link);
+ 
+@@ -3877,35 +3939,6 @@ rte_pmd_dpaa2_set_one_step_ts(uint16_t port_id, uint16_t offset, uint8_t ch_upda
+ }
+ #endif
+ 
+-static int dpaa2_tx_sg_pool_init(void)
+-{
+-	char name[RTE_MEMZONE_NAMESIZE];
+-
+-	if (dpaa2_tx_sg_pool)
+-		return 0;
+-
+-	sprintf(name, "dpaa2_mbuf_tx_sg_pool");
+-	if (rte_eal_process_type() == RTE_PROC_PRIMARY) {
+-		dpaa2_tx_sg_pool = rte_pktmbuf_pool_create(name,
+-			DPAA2_POOL_SIZE,
+-			DPAA2_POOL_CACHE_SIZE, 0,
+-			DPAA2_MAX_SGS * sizeof(struct qbman_sge),
+-			rte_socket_id());
+-		if (!dpaa2_tx_sg_pool) {
+-			DPAA2_PMD_ERR("SG pool creation failed");
+-			return -ENOMEM;
+-		}
+-	} else {
+-		dpaa2_tx_sg_pool = rte_mempool_lookup(name);
+-		if (!dpaa2_tx_sg_pool) {
+-			DPAA2_PMD_ERR("SG pool lookup failed");
+-			return -ENOMEM;
+-		}
+-	}
+-
+-	return 0;
+-}
+-
+ static int
+ rte_dpaa2_probe(struct rte_dpaa2_driver *dpaa2_drv,
+ 		struct rte_dpaa2_device *dpaa2_dev)
+@@ -3959,11 +3992,7 @@ rte_dpaa2_probe(struct rte_dpaa2_driver *dpaa2_drv,
+ 	/* Invoke PMD device initialization function */
+ 	diag = dpaa2_dev_init(eth_dev);
+ 	if (!diag) {
+-		diag = dpaa2_tx_sg_pool_init();
+-		if (diag)
+-			return diag;
+ 		rte_eth_dev_probing_finish(eth_dev);
+-		dpaa2_valid_dev++;
+ 		return 0;
+ 	}
+ 
+@@ -3980,18 +4009,14 @@ rte_dpaa2_remove(struct rte_dpaa2_device *dpaa2_dev)
+ 	eth_dev = rte_eth_dev_allocated(dpaa2_dev->device.name);
+ 	if (eth_dev) {
+ 		ret = dpaa2_dev_close(eth_dev);
+-		if (ret)
++		if (ret) {
+ 			DPAA2_PMD_ERR("dpaa2_dev_close ret= %d", ret);
++			return ret;
++		}
+ 
+ 		ret = rte_eth_dev_release_port(eth_dev);
+ 	}
+ 
+-	dpaa2_valid_dev--;
+-	if (!dpaa2_valid_dev) {
+-		rte_mempool_free(dpaa2_tx_sg_pool);
+-		dpaa2_tx_sg_pool = NULL;
+-	}
+-
  	return ret;
  }
  
- static int
--rte_fslmc_parse(const char *name, void *addr)
-+fslmc_bus_parse(const char *name, void *addr)
+diff --git a/drivers/net/dpaa2/dpaa2_ethdev.h b/drivers/net/dpaa2/dpaa2_ethdev.h
+index ee6c3727f4..aeb3886036 100644
+--- a/drivers/net/dpaa2/dpaa2_ethdev.h
++++ b/drivers/net/dpaa2/dpaa2_ethdev.h
+@@ -167,8 +167,6 @@
+ #define DPAA2_MAC_STATS_INDEX_DMA_SIZE (DPAA2_MAC_NUM_STATS * sizeof(uint32_t))
+ #define DPAA2_MAC_STATS_VALUE_DMA_SIZE (DPAA2_MAC_NUM_STATS * sizeof(uint64_t))
+ 
+-/* Global pool used by driver for SG list TX */
+-extern struct rte_mempool *dpaa2_tx_sg_pool;
+ /* Maximum SG segments */
+ #define DPAA2_MAX_SGS 128
+ /* SG pool size */
+@@ -420,6 +418,8 @@ struct dpaa2_dev_priv {
+ 	uint32_t options;
+ 	void *rx_vq[MAX_RX_QUEUES];
+ 	void *tx_vq[MAX_TX_QUEUES];
++	struct rte_mempool *tx_sg_pool;
++	bool tx_sg_pool_owned; /**< False when borrowing an application Rx pool */
+ 	void *tx_conf_vq[MAX_TX_QUEUES * DPAA2_MAX_CHANNELS];
+ 	void *rx_err_vq;
+ 	uint32_t flags; /*dpaa2 config flags */
+diff --git a/drivers/net/dpaa2/dpaa2_rxtx.c b/drivers/net/dpaa2/dpaa2_rxtx.c
+index 682bd4e6c9..344b838dc3 100644
+--- a/drivers/net/dpaa2/dpaa2_rxtx.c
++++ b/drivers/net/dpaa2/dpaa2_rxtx.c
+@@ -457,6 +457,7 @@ eth_fd_to_mbuf(const struct qbman_fd *fd,
+ 
+ static int __rte_noinline __rte_hot
+ eth_mbuf_to_sg_fd(struct rte_mbuf *mbuf,
++		  struct rte_mempool *sg_pool,
+ 		  struct qbman_fd *fd,
+ 		  struct sw_buf_free *free_buf,
+ 		  uint32_t *free_count,
+@@ -465,15 +466,20 @@ eth_mbuf_to_sg_fd(struct rte_mbuf *mbuf,
  {
--	uint16_t dev_id;
--	const char *t_ptr;
--	const char *sep;
--	uint8_t sep_exists = 0;
--	int ret = -1;
--
--	/* There are multiple ways this can be called, with bus:dev, name=dev
--	 * or just dev. In all cases, the 'addr' is actually a string.
--	 */
--	sep = strchr(name, ':');
--	if (!sep) {
--		/* check for '=' */
--		sep = strchr(name, '=');
--		if (!sep)
--			sep_exists = 0;
--		else
--			sep_exists = 1;
--	} else
--		sep_exists = 1;
-+	const char *obj_name;
-+	bool has_object_id;
-+	int ret;
+ 	struct rte_mbuf *cur_seg = mbuf, *mi, *temp;
+ 	struct qbman_sge *sgt, *sge = NULL;
++	uint16_t sg_size = mbuf->nb_segs * sizeof(struct qbman_sge);
+ 	int i, offset = 0;
  
--	/* Check if starting part if either of 'fslmc:' or 'name=', separator
--	 * exists.
--	 */
--	if (sep_exists) {
--		/* If either of "fslmc" or "name" are starting part */
--		if (!strncmp(name, rte_fslmc_bus.name, strlen(rte_fslmc_bus.name)) ||
--		   (!strncmp(name, "name", strlen("name")))) {
--			goto jump_out;
--		} else {
--			DPAA2_BUS_DEBUG("Invalid device for matching (%s).",
--					name);
--			ret = -EINVAL;
--			goto err_out;
--		}
--	} else
--		sep = name;
--
--jump_out:
--	/* Validate device name */
--	if (strncmp("dpni", sep, 4) &&
--	    strncmp("dpseci", sep, 6) &&
--	    strncmp("dpcon", sep, 5) &&
--	    strncmp("dpbp", sep, 4) &&
--	    strncmp("dpio", sep, 4) &&
--	    strncmp("dpci", sep, 4) &&
--	    strncmp("dpmcp", sep, 5) &&
--	    strncmp("dpdmai", sep, 6) &&
--	    strncmp("dpdmux", sep, 6)) {
--		DPAA2_BUS_DEBUG("Unknown or unsupported device (%s)", sep);
--		ret = -EINVAL;
--		goto err_out;
-+	ret = fslmc_dev_parse_name(name, &obj_name, NULL, &has_object_id, NULL);
-+	if (ret) {
-+		DPAA2_BUS_DEBUG("Unknown or unsupported device (%s)", name);
-+		return ret;
- 	}
- 
--	t_ptr = strchr(sep, '.');
--	if (!t_ptr || sscanf(t_ptr + 1, "%hu", &dev_id) != 1) {
--		DPAA2_BUS_ERR("Missing device id in device name (%s)", sep);
--		ret = -EINVAL;
--		goto err_out;
-+	if (addr) {
-+		ret = rte_strscpy(addr, obj_name, RTE_DEV_NAME_MAX_LEN);
-+		if (ret < 0)
-+			return ret;
- 	}
--
--	if (addr)
--		strcpy(addr, sep);
--
--	ret = 0;
--err_out:
--	return ret;
-+	return 0;
- }
- 
- static int
--fslmc_dev_compare(const char *name1, const char *name2)
-+fslmc_bus_dev_compare(const char *name1, const char *name2)
- {
--	char devname1[32], devname2[32];
-+	enum rte_dpaa2_dev_type dev_type1, dev_type2;
-+	bool has_object_id1, has_object_id2, type_match;
-+	uint16_t object_id1, object_id2;
-+	int ret;
- 
--	if (rte_fslmc_parse(name1, devname1) != 0 ||
--			rte_fslmc_parse(name2, devname2) != 0)
--		return 1;
-+	ret = fslmc_dev_parse_name(name1, NULL, &dev_type1, &has_object_id1, &object_id1);
-+	if (ret)
-+		return ret;
-+	ret = fslmc_dev_parse_name(name2, NULL, &dev_type2, &has_object_id2, &object_id2);
-+	if (ret)
-+		return ret;
-+	if (dev_type1 != dev_type2)
-+		return fslmc_dev_compare_id(dev_type1, 0, dev_type2, 0);
- 
--	return strncmp(devname1, devname2, sizeof(devname1));
-+	if (has_object_id1 && !has_object_id2) {
-+		/* Generic lookup must prefer an explicit object over its type template. */
-+		if (fslmc_dev_find_devargs(name1, &type_match) && !type_match)
-+			return 1;
-+	}
-+	if (!has_object_id1 || !has_object_id2)
-+		return 0;
-+	return fslmc_dev_compare_id(dev_type1, object_id1, dev_type2, object_id2);
- }
- 
- static int
-@@ -474,12 +615,22 @@ fslmc_bus_scan(void)
- 	static int process_once;
- 	int groupid;
- 	char *group_name;
-+	bool has_object_id;
- 
- 	if (process_once) {
- 		DPAA2_BUS_DEBUG("Fslmc bus already scanned. Not rescanning");
- 		RTE_BUS_FOREACH_DEV(dev, &rte_fslmc_bus) {
--			dev->device.devargs = rte_bus_find_devargs(&rte_fslmc_bus,
--				dev->device.name);
-+			ret = fslmc_dev_parse_name(dev->device.name, NULL, NULL,
-+				&has_object_id, NULL);
-+			if (!ret && !has_object_id)
-+				ret = -EINVAL;
-+			if (ret) {
-+				DPAA2_BUS_ERR("Invalid device found: (%s)", dev->device.name);
-+				goto scan_fail;
-+			}
-+			ret = fslmc_dev_update_devargs(dev);
-+			if (ret)
-+				goto scan_fail;
- 		}
- 		return 0;
- 	}
-@@ -521,6 +672,9 @@ fslmc_bus_scan(void)
- 	while ((entry = readdir(dir)) != NULL) {
- 		if (entry->d_name[0] == '.' || entry->d_type != DT_DIR)
- 			continue;
-+		ret = fslmc_dev_parse_name(entry->d_name, NULL, NULL, &has_object_id, NULL);
-+		if (ret || !has_object_id)
-+			continue;
- 
- 		ret = fslmc_scan_one_device(entry->d_name);
- 		if (ret != 0) {
-@@ -533,7 +687,7 @@ fslmc_bus_scan(void)
- 
- 	DPAA2_BUS_INFO("FSLMC Bus scan completed");
- 	/* If debugging is enabled, device list is dumped to log output */
--	dump_device_list();
-+	fslmc_dump_device_list();
- 
- 	process_once = 1;
- 
-@@ -788,6 +942,8 @@ fslmc_bus_match(const struct rte_driver *drv, const struct rte_device *dev)
- static int
- fslmc_bus_cleanup(struct rte_bus *bus)
- {
-+	struct rte_devargs *devargs, *next;
-+	bool has_object_id;
- 	int ret;
- 
- 	ret = rte_bus_generic_cleanup(bus);
-@@ -805,6 +961,17 @@ fslmc_bus_cleanup(struct rte_bus *bus)
- 		fslmc_remove_control_device(dev);
- 	}
- 
-+	/* Type-level templates outlive all device-owned copies. */
-+	for (devargs = rte_devargs_next(rte_bus_name(bus), NULL); devargs; devargs = next) {
-+		next = rte_devargs_next(rte_bus_name(bus), devargs);
-+		ret = fslmc_dev_parse_name(devargs->name, NULL, NULL, &has_object_id, NULL);
-+		if (ret || has_object_id)
-+			continue;
-+		ret = rte_devargs_remove(devargs);
-+		if (ret)
-+			DPAA2_BUS_ERR("Unable to remove type-level devargs: %d", ret);
++	if (unlikely(!mbuf->nb_segs || mbuf->nb_segs > DPAA2_MAX_SGS)) {
++		DPAA2_PMD_DP_DEBUG("Invalid S/G segment count: %u", mbuf->nb_segs);
++		return -EINVAL;
 +	}
 +
- 	return 0;
- }
- 
-@@ -940,8 +1107,8 @@ struct rte_bus rte_fslmc_bus = {
- 	.probe = fslmc_bus_probe,
- 	.free_device = fslmc_bus_free_device,
- 	.cleanup = fslmc_bus_cleanup,
--	.parse = rte_fslmc_parse,
--	.dev_compare = fslmc_dev_compare,
-+	.parse = fslmc_bus_parse,
-+	.dev_compare = fslmc_bus_dev_compare,
- 	.find_device = rte_bus_generic_find_device,
- 	.get_iommu_class = fslmc_bus_get_iommu_class,
- 	.match = fslmc_bus_match,
+ #ifdef RTE_LIBRTE_IEEE1588
+ 	/* annotation area for timestamp in first buffer */
+ 	offset = 0x64;
+ #endif
+ 	if (RTE_MBUF_DIRECT(mbuf) &&
+-		(mbuf->data_off > (mbuf->nb_segs * sizeof(struct qbman_sge)
+-		+ offset))) {
++		(mbuf->data_off > sg_size + offset)) {
+ 		temp = mbuf;
+ 		if (rte_mbuf_refcnt_read(temp) > 1) {
+ 			/* If refcnt > 1, invalid bpid is set to ensure
+@@ -491,12 +497,21 @@ eth_mbuf_to_sg_fd(struct rte_mbuf *mbuf,
+ 		}
+ 		DPAA2_SET_FD_OFFSET(fd, offset);
+ 	} else {
+-		temp = rte_pktmbuf_alloc(dpaa2_tx_sg_pool);
+-		if (temp == NULL) {
++		if (unlikely(!sg_pool)) {
++			DPAA2_PMD_DP_DEBUG("No S/G pool configured");
++			return -ENODEV;
++		}
++		temp = rte_pktmbuf_alloc(sg_pool);
++		if (!temp) {
+ 			DPAA2_PMD_DP_DEBUG("No memory to allocate S/G table");
+ 			return -ENOMEM;
+ 		}
+-		DPAA2_SET_ONLY_FD_BPID(fd, mempool_to_bpid(dpaa2_tx_sg_pool));
++		if (unlikely(rte_pktmbuf_tailroom(temp) < sg_size)) {
++			DPAA2_PMD_DP_DEBUG("Insufficient space for S/G table: %u", sg_size);
++			rte_pktmbuf_free(temp);
++			return -ENOSPC;
++		}
++		DPAA2_SET_ONLY_FD_BPID(fd, mempool_to_bpid(sg_pool));
+ 		DPAA2_SET_FD_OFFSET(fd, temp->data_off);
+ #ifdef RTE_LIBRTE_MEMPOOL_DEBUG
+ 		rte_mempool_check_cookies(rte_mempool_from_obj((void *)temp),
+@@ -1504,6 +1519,7 @@ dpaa2_dev_tx(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts)
+ 				if (unlikely((*bufs)->nb_segs > 1)) {
+ 					mp = (*bufs)->pool;
+ 					if (eth_mbuf_to_sg_fd(*bufs,
++							      priv->tx_sg_pool,
+ 							      &fd_arr[loop],
+ 							      buf_to_free,
+ 							      &free_count,
+@@ -1552,6 +1568,7 @@ dpaa2_dev_tx(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts)
+ 				bpid = mempool_to_bpid(mp);
+ 				if (unlikely((*bufs)->nb_segs > 1)) {
+ 					if (eth_mbuf_to_sg_fd(*bufs,
++							priv->tx_sg_pool,
+ 							&fd_arr[loop],
+ 							buf_to_free,
+ 							&free_count,
+@@ -1835,6 +1852,7 @@ dpaa2_dev_tx_multi_txq_ordered(void **queue,
+ 			bpid = mempool_to_bpid(mp);
+ 			if (unlikely((*bufs)->nb_segs > 1)) {
+ 				if (eth_mbuf_to_sg_fd(*bufs,
++						      priv->tx_sg_pool,
+ 						      &fd_arr[loop],
+ 						      buf_to_free,
+ 						      &free_count,
+@@ -2007,6 +2025,7 @@ dpaa2_dev_tx_ordered(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts)
+ 				bpid = mempool_to_bpid(mp);
+ 				if (unlikely((*bufs)->nb_segs > 1)) {
+ 					if (eth_mbuf_to_sg_fd(*bufs,
++							      priv->tx_sg_pool,
+ 							      &fd_arr[loop],
+ 							      buf_to_free,
+ 							      &free_count,
 -- 
 2.43.0
 
