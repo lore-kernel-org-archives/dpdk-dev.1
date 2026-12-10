@@ -2,77 +2,155 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C65D5606A32E
-	for <dpdk-dev@archiver.kernel.org>; Thu, 10 Dec 2026 08:12:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88DDE606A33A
+	for <dpdk-dev@archiver.kernel.org>; Thu, 10 Dec 2026 08:51:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zfeUj3G0
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PlwIRCf1
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id DD5944027D;
-	Thu, 10 Dec 2026 09:12:31 +0100 (CET)
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com
- [209.85.210.179])
- by mails.dpdk.org (Postfix) with ESMTPS id 315854025F
- for <dev@dpdk.org>; Thu, 10 Dec 2026 09:12:31 +0100 (CET)
-Received: by mail-pf1-f179.google.com with SMTP id
- d2e1a72fcca58-8b68e59ab33so1561807b3a.2
- for <dev@dpdk.org>; Thu, 10 Dec 2026 00:12:31 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 0814E4027D;
+	Thu, 10 Dec 2026 09:51:44 +0100 (CET)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+ by mails.dpdk.org (Postfix) with ESMTPS id 31CD040150;
+ Thu, 10 Dec 2026 09:51:40 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796890349; x=1797495149; darn=dpdk.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=ZaISP27FqTCV5LjBCSBVU5G6wZm0pO4qdHtGFuKLn3E=;
- b=zfeUj3G0NDX2GN7YHZLAxYKqvpCAoIEpqRJUKFvLrBi5/4/NrcrWyl5fURo3XyZu1e
- DZbtgwsKlDHpSOTQh1Hd2bLzAUOTJAwpNP4iQQrAfAQ3Rkpm7aOFqsG1HvPrrBXibF/J
- G6x0d+Y4RdOILhhWAmAVGTsrWuF9OEuphGxQLqA6ljfV+gBF78k3gY8aQlJ7Dc5GHv2U
- EGIBym37uQ3rAMcF+JyQpolKqf1dHd3TdciHLxbPsUPVs45+rQewSLiM6BxBbxXiooet
- I5xxQ8F8usLmw0gOF/Vb2TdJ++6bYI+hvOiAzujfOuTDutz0t105zz5h6l0xLtQpWTNI
- FM0A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796890349; x=1797495149;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=ZaISP27FqTCV5LjBCSBVU5G6wZm0pO4qdHtGFuKLn3E=;
- b=Mk8LkaNI+ssXZOIRFkGe675TvUbWzO8eb+ZbrZhVOxow30nLSijhy7gato6qMx9JCF
- YVRRKCvTU6XB06LXW/y4hV8uwszJbjESxQ4h+5HdEh7ohayEQiPz2ee47T95MJN4mCbJ
- S4Q6WruT0Qd28BeLXMbRzPNIPjWya4w6JjXXGmeOmgvhSZ7GX0M8+zbyQtBCN4N9vwHz
- 7a4khRg9hGQdfk2DY9SLCHXP8Bm8yW+avo0aVZmaxGnvkP1VZR7vR0l74SwYivaTzqum
- ezM71DI/1HXOCdbaoSEocXOtg274ZYfylW5xc4SeYQ6nZeKuPDUoXMpi79UikOWwSMOQ
- JC8g==
-X-Gm-Message-State: AB4q+uEGkNDf30spPG2FDgJNk7fOPR6iadauM74dqBpRra7YZY8iR7O7
- ON8tKJCUWn5EDJDZjJ8NTSE6elYGaWttJ8DVfifSBPwWPARmF8A/AzH7dIP+rQ==
-X-Gm-Gg: AZFdTZeosNf7aRSYWo5Cms9MuryfoiIYaQvzcB1bQv3DsIJOMeDM+eECRuIdB7TIodU
- BXwtxEiDgly7KhhbPElwNzuA/6rah5DZcXL5cul0wuwoR6TnpZE5IyRmqsYhtmH782Cb+fRK2q3
- kh0j26inn/rgcDPZ/x0NyQABAoLkipxfU+RlfQSw9Jq4BTpAz+QZJfcvf62WrcOlRMpbZxiHYHy
- mW7NwSq7HSBEbXCHiBbNcuubfAu0i34bVezxX63KXVCh3SlkXGBLZSKg+vhwQ0MqDSkNNSTfBzJ
- kgQtULeLedaRr6TXRPm/qukv0cm6yzYGzu/4CywPOAMorXEbwmpLKnJLYBorUyZgKtkkojPFGPH
- hwIZHo+6ij9jIjOOCau5zb/ZCut49wnoc0vjnE4AZWOMez7fUIeXgszd4Zt9X8pkNP7kPpuSqSS
- kusDo7FH5bw6M5gVU9MjAYMnBBBt0/GmqjtZAN4JgQ873K33AljRgNvCAPr/pW5EfgCOrhEbTEe
- frC65l+1TYK1VXpKUl1jJmZDvPPhLi6xBU0tMDEOC7yV7Ip7YCkLG7T/pAkZOalshD6s58+RHbc
- RimjlU7Jyfl4jIoXY07FjCK2oaIA6DIj/R0xiiYu7YIvJxWpCZYan1+s2xoXfQdJ+7pYY3N2irH
- ecLwS1XNgUixSvzsgVc+zwwG62sOn3DNpydupaYYquuA+O2NCO0CjYylYPxmD
-X-Received: by 2002:a17:90b:5626:b0:3ac:4e18:2390 with SMTP id
- 98e67ed59e1d1-3b86f1022a2mr5641865a91.7.1796890349238; 
- Thu, 10 Dec 2026 00:12:29 -0800 (PST)
-Received: from mr55p01nt-relayp01.apple.com ([207.225.234.147])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b8a0559fd6sm2282562a91.13.2026.12.10.00.12.28
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Thu, 10 Dec 2026 00:12:28 -0800 (PST)
-From: Scott Mitchell <scott.k.mitch1@gmail.com>
-To: dev@dpdk.org
-Cc: stephen@networkplumber.org, thomas@monjalon.net, david.marchand@redhat.com,
- mb@smartsharesystems.com, Scott Mitchell <scott.k.mitch1@gmail.com>
-Subject: [PATCH v2] net/af_packet: report Rx checksum status
-Date: Thu, 10 Dec 2026 00:12:27 -0800
-Message-ID: <20261210081227.74083-1-scott.k.mitch1@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261209075039.26587-1-scott.k.mitch1@gmail.com>
-References: <20261209075039.26587-1-scott.k.mitch1@gmail.com>
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796892702; x=1828428702;
+ h=date:from:to:cc:subject:message-id:references:
+ content-transfer-encoding:in-reply-to:mime-version;
+ bh=kLWSmdoefu5shjlVrYh77a4HGWFBpX8twAq1JLJqtIo=;
+ b=PlwIRCf1nv6SCBcCF5QHHRVjtazbM8Pg52WMLUBEbY3YG6tnKSQsyLVD
+ 5pzRf6O+hOB9eY3JurBjwUSKmK7h+fkvvAOUxk06Yo0XFPsAY8mFlwcUP
+ vQFT3BB/g8Ij5IbCXBuu8paX5s4f33qCkDaervAxBBLIbcVkerFCEb2q4
+ HkKcMXtxJYg/+ZWWCy7mjsSY6qT2CA1Q3l3xqY+rzI7DiKjWne0ElZeTO
+ 3i6VKCCK7rAhdXRHnlhjWVSvaPj0ttiHivY+Z+hVFnDM5RmEP0n/RwnfC
+ HEubQMgZFOs0dYUJh6fuBtgmZTt70AZNFBJkQaFlRP3lZWWOO/wR+Rzhw Q==;
+X-CSE-ConnectionGUID: IiaUgYDdScycDe1abAC5SA==
+X-CSE-MsgGUID: 9ijlYRB7SymSE49+Ir3Zwg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5777171"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5777171"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+ by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 10 Dec 2026 00:51:26 -0800
+X-CSE-ConnectionGUID: 59sxWjPWRSm0PuWsXe8V/Q==
+X-CSE-MsgGUID: aRDd1+zST9yKVni+U3tymQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="7016917"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+ by orviesa010.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 10 Dec 2026 00:51:24 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 10 Dec 2026 00:51:22 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Thu, 10 Dec 2026 00:51:22 -0800
+Received: from MW6PR02CU001.outbound.protection.outlook.com (52.101.48.9) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 10 Dec 2026 00:51:22 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Ef1mhBrzHiHVqrfsn/XIWiihUZnHy6/FYjCpufLldKLsMDde0ajEhArwwgIJz1u/uziIHjgRPxDpZURRSum5Or4yfY8S/q6ahwOeqwlAfSXFWVDQ5GDkOZQ8HUODhp8OoPJ0VGEhIx0zdQHy4JpDkApU+gfM1TLCeGjiIFFIL7gg8rm+wQOeMXHeVqIGFy9PcLH7OIbBQndskdyUft5W76w9sYsqAeKChTejMVX22FsE7YJg3DZ0gjoU4sUBoYrB9abvJ2zqd9Q5mYvuZxP+TVUWktSD6OBCHiOikNG5uTe8G67XAZdiGXk74ZLL9RX9OJCWH8tznLZzzi/3beeblw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ayyca4d4ppqzr/iFNXD0Dj+g3ugzxPFUCvLbxbRlA4M=;
+ b=yXOdchHJcRTQ8yMEBvTjjPDWlSCUW2wy6y8As/aew1cvgeysLjBo7DTqivqxYo30SGSDLwo5LTZgx8/lsyzUnheht5vsA12AnRVCZfN+JGXBZ8Fg9HK+sEfohTTQRHlSEJV/nbzLJsKQ9jyuTWOxlkX+nx8IXARfAqIpZs80wI8nqf+TeVSezDRdr2pVVWL5yCqqgbCsBqpG/FJSecSXt0ufumYZL7m6AAQox9hHSFov4klPrYs+7PfeYV7tfnHhjbfPGZLBa/2v3GUJIEW4+hIBI5NlRo5ATslG2bqQbMJuCR8Jhm6BTNc1tsiutIHuhbjAJhBBgVxn7ejZHAAaGQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from SN7PR11MB8066.namprd11.prod.outlook.com (2603:10b6:806:2df::18)
+ by SN7PR11MB7566.namprd11.prod.outlook.com (2603:10b6:806:34d::7)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 10 Dec
+ 2026 08:51:14 +0000
+Received: from SN7PR11MB8066.namprd11.prod.outlook.com
+ ([fe80::983e:d43f:94ff:21f9]) by SN7PR11MB8066.namprd11.prod.outlook.com
+ ([fe80::983e:d43f:94ff:21f9%5]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
+ 08:51:14 +0000
+Date: Thu, 10 Dec 2026 08:51:08 +0000
+From: Bruce Richardson <bruce.richardson@intel.com>
+To: Morten =?iso-8859-1?Q?Br=F8rup?= <mb@smartsharesystems.com>
+CC: Vincent Jardin <vjardin@free.fr>, Stephen Hemminger
+ <stephen@networkplumber.org>, Yipeng Wang <yipeng1.wang@intel.com>, "Sameh
+ Gobriel" <sameh.gobriel@intel.com>, Vladimir Medvedkin
+ <vladimir.medvedkin@intel.com>, Pablo de Lara
+ <pablo.de.lara.guarch@intel.com>, <dev@dpdk.org>, <stable@dpdk.org>
+Subject: Re: [PATCH] hash: fix C23 build with Clang 16 and 17
+Message-ID: <axpn_LPacpVzfy4Q@bricha3-mobl1.ger.corp.intel.com>
+References: <20261209-vj_jhash_clang_c23-v1-1-7ebe439bee9a@free.fr>
+ <20261209113432.459e1e44@phoenix.local>
+ <axnT10nicsY5zLPy@l30177.home>
+ <98CBD80474FA8B44BF855DF32C47DC35F65B79@smartserver.smartshare.dk>
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <98CBD80474FA8B44BF855DF32C47DC35F65B79@smartserver.smartshare.dk>
+X-ClientProxiedBy: DUZPR01CA0275.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:4b9::6) To SN7PR11MB8066.namprd11.prod.outlook.com
+ (2603:10b6:806:2df::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN7PR11MB8066:EE_|SN7PR11MB7566:EE_
+X-MS-Office365-Filtering-Correlation-Id: b4fd591d-618c-4b6e-cbf8-08df569abf2a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|23010399003|376014|1800799024|366016|4143699003|11063799006|22082099003|18002099003|261026121527099003|56012099006|261028144727099003|261022105027099003|10067099003|261022075727099003|261026140227099003|41080700001|15866825006;
+X-Microsoft-Antispam-Message-Info: zxrWFMgjX7+oIwKSZfoJESknUm/V3fYTkP5HBtkuxqvaPoE4IygNZ2SfrnGROlcxFcTGHn1oc/uEg/T7Q+A38Eb5g+dHJR4rZJ4eynwFBP7MKwU0MMs8ctFa9THIXvp2ohWBnMhg6PIpesliG0+h6SFl3i+P2U3Kukv5EI3Z1vtYnJLYF1PajwPtvdNpsNUeX1TzRKvBBs0VBrPRiWqYUZ5o6wvEc8yomCLwVxsbRYrl6NBzblrUN+pqVfgshbEVYVIERfpTsW94r19RxRLcRaMq6y6VSDdRIhHKj6cYXDX0IU+dbTnLilyMQOOkHL0+TiZoI/X6djKFFq4zYoBDBLAqKaGyrsz55dbDME3hWyCScC90LQqUNJ6OxqlOv92d8pwtzQyKNc93A4zthFxcqUzw+HUILjaLa3C/2tT2264jqeseoKUvMA/WGHyuy2Ch3PTRjwR7Lx0UiTqTB88OAVSV8kZEDOiCir0nsi9/OvyIP+heJlJBljMhE7w3BTZAoG3TZUTe2323w7ZhIgHYjn8bhVeMhG/yloWWE2L4F3jN1R9/YK6E2N8Nhaq6iegkNlt4ZnU/Bv12KQ+Ox7JwARVX9ev4+hKuIgpg/n53GSQQlejBm2CsUZyuX/CylfGjz3qNo89wjRbrzvFEZdVXOSQ88TQDXhVnO86kTv3zSlVGlY5WV2qNra9Nxw/oF059qMJkLeRBnPwbbF3vEt1UCvfqtJ/h3132gMnedJGBemG+3UXahGUmwH4C2fdNsqqt
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:SN7PR11MB8066.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(376014)(1800799024)(366016)(4143699003)(11063799006)(22082099003)(18002099003)(261026121527099003)(56012099006)(261028144727099003)(261022105027099003)(10067099003)(261022075727099003)(261026140227099003)(41080700001)(15866825006);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?g23N+9E6acxoIqz62NN8xaVGHepJReLzt1UmA74LbLvnGhc//xL2Cp/QCK?=
+ =?iso-8859-1?Q?hnrOBEj/rmQhT9S4b5DHvtZ7i15QrUJGPl7Ad02wvKbX9W2ipVUV8V1pd7?=
+ =?iso-8859-1?Q?Yg7Svv4GPJAFnU/9WPZ5/1LnnIOxgVNcTM/emHwsKrcyXT27IEFEangOuT?=
+ =?iso-8859-1?Q?DHO1yOB0oUZYzXUoqZOKvuAYsPqMZE+UTJwaT/FuRl3ZPCBCA9A+Az4WIN?=
+ =?iso-8859-1?Q?UL3polhL6pevy16DzEytVKk2bPynmxWIc+CTxBNYC0FGUr1agfwQaSolvD?=
+ =?iso-8859-1?Q?SaJeCuaHBg1lviAYk3mTL1Pl/2UjEycugSHUPzfmTCZwA5FJNjg/Ohnpol?=
+ =?iso-8859-1?Q?i9XixQSDLVASw6rT2N/i5s55W9qIescQ77hJCMVZLCDqcK7AP7iJ62W5iu?=
+ =?iso-8859-1?Q?exBpw5DmG3e5mJTGwJCkH7FFVOKhGDrDUVN/ksLmEYC89ohK0aHugFcF+K?=
+ =?iso-8859-1?Q?ZHp5aHR29nOMyWMEKenKUySA5RhXj45uyPuGgrCbEix1haCy7KhLB5rDDP?=
+ =?iso-8859-1?Q?yWTq9lPX56Ip+Njb3LX/ZHLiMOaMEFo0lmfbc6eQLLx1XN2qo5vmA4Uho/?=
+ =?iso-8859-1?Q?4itR62Cf25TKmDGsKbhoWvRk0Fkm8FFpQPGEu+ihNbKOHOD2fwk+TR7Ol/?=
+ =?iso-8859-1?Q?JRcJ4hRiVb24H9M4BP6s1RqpCktMtYjC/3zPc28jPP0pxGQvWHZv7RvaS4?=
+ =?iso-8859-1?Q?6rBB4oesES32EsedVBpiclouFl1S9SWZ/FM6Xz6oBCbaHIL/vaOPX2XZtf?=
+ =?iso-8859-1?Q?gR/64MEMDhjjBbANX7aMH8NIeRLa3QyNvB2VFjMxkk9C8j7x1FwQ1FN59W?=
+ =?iso-8859-1?Q?G65z/dbSK58qQTd6u+cnAGAdLHkm0ntqcdOnnYLb+A67AopixrHzUxkbLH?=
+ =?iso-8859-1?Q?Tb0P1tmRPGpZqDERV5vU5nnvOR7an3f235w1whPIXZfdiKGjxIB7sqxH9y?=
+ =?iso-8859-1?Q?MWplLmvwziPIZwwoI8D/v0jTG7WAH2OcWP2maYWLoUSGySF5+t+DB3lPmq?=
+ =?iso-8859-1?Q?/n2Qcv+jTcW3cIPLolx/AzMUKufuABnyHAByGjGdwxjF07sJ/eLjOPmaWF?=
+ =?iso-8859-1?Q?7REsjASwea0yT2jLLP5qVvoNNIQYDnTn2Mc5XhL/t3mlfjUOeD8+1HVV1i?=
+ =?iso-8859-1?Q?Btj6wWByEecpDVEWoLjGNoSOdiQqq0uRj7aIF9PeEWFLspW56MuspqPmcK?=
+ =?iso-8859-1?Q?+C47Pfr2b8MghJsqqpHncaWJ8S/amr4jb8pStsHhsxhZRlbBbNpXVsr9I2?=
+ =?iso-8859-1?Q?ICeRfnKZjlEZnhbA0JTjYDYB4mytb+vW5jAoEPR6fcOOPjLzOo5VnPkHyj?=
+ =?iso-8859-1?Q?dlAMYq5E7FshcF9JYl1WdYGWBCN6zHu7mrZQZHDVK9kZZCZWZD9Y5cgZVw?=
+ =?iso-8859-1?Q?vEH5/GNKL3FMEo2Q3H85Pv/2QVYrh+76AUCJNdNSyiX92fVJyvNHcyzm9h?=
+ =?iso-8859-1?Q?8S/YnVQO6rPT91K20mXZ5B9DT0R8cY9bFbhkYZ1jEGMHQTpHwiWrQGZ2tK?=
+ =?iso-8859-1?Q?h5o2MonCr7GKu9OIyEMoca9HpnwHKDl9DenNDQRKnObho6NmqHjnBjnTu/?=
+ =?iso-8859-1?Q?n39CYsgNMomcfeNvT3YAeHJGUDvh9rJsxFXKwOZCIQ/52N/S8WcWCI5LhI?=
+ =?iso-8859-1?Q?tyFNZGwnFt/2j+5KT83Hw8wkjCQUPKVGNW5GTKefVyFWqcL1y2pZYDENjG?=
+ =?iso-8859-1?Q?UJNKHJ28yRNDQQfrMZryzHaaOIGnJ0CEe6hsGud8xMFUtEkmBA1iN/u5+h?=
+ =?iso-8859-1?Q?QacFO64GUw0/DhSr/2qFWUN5tG6s+HbbGPUrQvJ+UOOu7jNlJVW+/wbNjN?=
+ =?iso-8859-1?Q?348zW8Oh/c05yPux8GP1lzeb8P8dJTo=3D?=
+X-Exchange-RoutingPolicyChecked: gWGEUwvLNWStCJ6iCHuLyd9xW2MiIVv9iU8okXWxj2boGfCjcHqcnM8iVZRdF92wtChCzrejfyxTNoNO8/UCgIFN8l9ZIXhVVvQk9f0aUAqH3ckDCh2zTKxc45GtEbbVh/aYoKqqWxjY84wLmfW/s6oQrBgcfOP3ZEXoeK+iQL6d7UVJZJc7LPeOwKlXtl8imsW0/rHDLVPMoZqfjo8PZH4pfnaypzsMS8pSlSg87EQfHljVtorxLrDmb3AIhA1PAb5JnJYOiCZ6uo3cIKBCwEdJIqAB/i56p5108UPClHQ72pZIify+s+AOmVxFLox0JQTOVkq1knGJMU1mUeBbiA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: b4fd591d-618c-4b6e-cbf8-08df569abf2a
+X-MS-Exchange-CrossTenant-AuthSource: SN7PR11MB8066.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 08:51:14.4559 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 03Cs7p62Cc/GdZHXwrICDWcsT/S0evmVAJ1qhH6eDW6bvBE4NR8EY91xIRMDJJiIElblk7LE6NGIhvUGuehhydhQIN1cq70jRj8D8bd+ogI=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR11MB7566
+X-OriginatorOrg: intel.com
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -82,478 +160,39 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The kernel passes the Rx checksum status in the virtio_net_hdr ahead of
-each frame: VIRTIO_NET_HDR_F_DATA_VALID when the NIC or kernel verified
-the L4 checksum (CHECKSUM_UNNECESSARY), and VIRTIO_NET_HDR_F_NEEDS_CSUM
-when the packet comes from the local stack with a partial checksum. When
-Rx UDP or TCP checksum offload is enabled, report these as
-RTE_MBUF_F_RX_L4_CKSUM_GOOD and RTE_MBUF_F_RX_L4_CKSUM_NONE.
-TP_STATUS_CSUM_VALID is not used: before Linux 6.1 it is also set for
-CHECKSUM_COMPLETE, whose L4 checksum nothing has checked.
+On Thu, Dec 10, 2026 at 08:21:12AM +0100, Morten Brørup wrote:
+> > From: Vincent Jardin [mailto:vjardin@free.fr]
+> > Sent: Wednesday, 9 December 2026 23.19
+> > 
+> > Hi,
+> > 
+> > > This only happens with older versions of clang, not reproducible with
+> > > current versions. What version are you using.
+> > >
+> > > My concern is that it is not worth adding noise just to work around
+> > > a compiler bug on an old compiler.
+> > 
+> > clang 16.0.6, the clang-16 package of Ubuntu 24.04.
+> > It is used by grout's CI.
+> > 
+> > Agreed that it is a compiler bug but this cast does not change the
+> > object
+> > code so I'd prefer to "hide" this compiler bug instead of fighting
+> > with the distro's packages.
+> 
+> OK.
+> For clarity, please keep the original code, and add the workaround wrapped in a "#if CLANG VERSION < XYZ" with a comment describing that it is a workaround for a compiler bug.
+> 
+I'd disagree and tend to support going with Vincent's original suggested patch.
+It's only adding an explicit "(bool)" cast - not exactly an ongoing
+maintenance burden, so let's just add the cast and not clutter the code
+with ifdef's etc.
 
-The kernel does not report the IPv4 header checksum, so with Rx IPv4
-checksum offload enabled the PMD verifies it in software.
-
-Applications on veth, for example, then no longer see packets from the
-local stack as having bad checksums.
-
-Signed-off-by: Scott Mitchell <scott.k.mitch1@gmail.com>
----
-Depends-on: series-40306 ("net/af_packet: add Tx checksum offload")
-
-v2:
-* Take the L4 status from the Rx virtio_net_hdr, not TP_STATUS_CSUM_VALID,
-  which before Linux 6.1 is also set for CHECKSUM_COMPLETE.
-* Verify the Rx IPv4 header checksum in software.
-* Test L4_CKSUM_GOOD through a TAP with IFF_NAPI, where GRO verifies the
-  TCP checksum, and IPv4 good and bad.
-* Depend on the Tx checksum patch, which sets PACKET_VNET_HDR.
-
- app/test/test_pmd_af_packet.c             | 208 +++++++++++++++++++++-
- doc/guides/nics/af_packet.rst             |   8 +
- doc/guides/rel_notes/release_27_03.rst    |   2 +
- drivers/net/af_packet/rte_eth_af_packet.c |  61 ++++++-
- 4 files changed, 269 insertions(+), 10 deletions(-)
-
-diff --git a/app/test/test_pmd_af_packet.c b/app/test/test_pmd_af_packet.c
-index e9f5897231..ac86373fb8 100644
---- a/app/test/test_pmd_af_packet.c
-+++ b/app/test/test_pmd_af_packet.c
-@@ -7,6 +7,7 @@
- #include <inttypes.h>
- #include <sys/ioctl.h>
- #include <sys/socket.h>
-+#include <sys/uio.h>
- #include <linux/if.h>
- #include <linux/if_packet.h>
- #include <linux/if_tun.h>
-@@ -82,6 +83,7 @@ struct tag_count {
- /* Test device names */
- #define AF_PACKET_DEV_NAME "net_af_packet_test"
- #define TAP_DEV_NAME "dpdkafptest"
-+#define TAP_VNET_DEV_NAME "dpdkafpvnet"
- 
- /* Frames built by fill_seq_frame(), with an IEEE local experimental EtherType */
- #define TEST_ETHER_TYPE 0x88B5
-@@ -114,11 +116,11 @@ static bool port_created;
- static bool port_started;
- 
- /*
-- * Create a TAP interface for testing.
-+ * Create a TAP interface for testing, with extra TUNSETIFF flags.
-  * Returns fd on success, -1 on failure.
-  */
- static int
--create_tap_interface(const char *name)
-+create_tap_interface(const char *name, short flags)
- {
- 	struct ifreq ifr;
- 	int fd, ret;
-@@ -131,7 +133,7 @@ create_tap_interface(const char *name)
- 	}
- 
- 	memset(&ifr, 0, sizeof(ifr));
--	ifr.ifr_flags = IFF_TAP | IFF_NO_PI;
-+	ifr.ifr_flags = IFF_TAP | IFF_NO_PI | flags;
- 	snprintf(ifr.ifr_name, IFNAMSIZ, "%s", name);
- 
- 	ret = ioctl(fd, TUNSETIFF, &ifr);
-@@ -436,19 +438,18 @@ layout_devargs(char *buf, size_t size, const char *extra)
- 	return framecnt;
- }
- 
--/* Helper: Create, configure and start an extra af_packet port on the TAP. */
-+/* Helper: Create, configure and start an extra af_packet port with conf. */
- static int
--create_test_port(const char *name, const char *args, uint64_t tx_offloads,
--		 uint16_t *pid)
-+create_test_port_conf(const char *name, const char *args,
-+		      const struct rte_eth_conf *conf, uint16_t *pid)
- {
--	struct rte_eth_conf conf = { .txmode.offloads = tx_offloads };
- 	int ret;
- 
- 	ret = create_af_packet_port(name, args, pid);
- 	if (ret != 0)
- 		return ret;
- 
--	ret = rte_eth_dev_configure(*pid, 1, 1, &conf);
-+	ret = rte_eth_dev_configure(*pid, 1, 1, conf);
- 	if (ret == 0)
- 		ret = rte_eth_rx_queue_setup(*pid, 0, RING_SIZE,
- 					     rte_eth_dev_socket_id(*pid), NULL, mp);
-@@ -464,6 +465,16 @@ create_test_port(const char *name, const char *args, uint64_t tx_offloads,
- 	return ret;
- }
- 
-+/* Helper: Create, configure and start an extra af_packet port on the TAP. */
-+static int
-+create_test_port(const char *name, const char *args, uint64_t tx_offloads,
-+		 uint16_t *pid)
-+{
-+	struct rte_eth_conf conf = { .txmode.offloads = tx_offloads };
-+
-+	return create_test_port_conf(name, args, &conf, pid);
-+}
-+
- /*
-  * Helper: Build a TEST_ETHER_TYPE frame of len bytes carrying seq and a
-  * payload pattern derived from it.
-@@ -691,7 +702,7 @@ test_af_packet_setup(void)
- 	}
- 
- 	/* Create TAP interface for testing */
--	tap_fd = create_tap_interface(TAP_DEV_NAME);
-+	tap_fd = create_tap_interface(TAP_DEV_NAME, 0);
- 	if (tap_fd >= 0)
- 		tap_created = true;
- 	else {
-@@ -2457,6 +2468,184 @@ test_af_packet_tx_cksum(void)
- 	return ret;
- }
- 
-+/* Rx checksum test frames: two seq frames, then IPv4 TCP frames with id as source port */
-+enum { RXCK_PARTIAL, RXCK_PLAIN, RXCK_TCP, RXCK_BAD_IP, RXCK_NB };
-+#define RXCK_TCP_DST_PORT 0x4321
-+#define RXCK_FLAGS_MASK (RTE_MBUF_F_RX_L4_CKSUM_MASK | RTE_MBUF_F_RX_IP_CKSUM_MASK)
-+
-+/* Helper: Build Rx checksum test frame id and its virtio_net_hdr. Returns its length. */
-+static size_t
-+build_rx_cksum_frame(uint8_t *frame, unsigned int id, struct virtio_net_hdr *vh)
-+{
-+	struct rte_ether_hdr *eth = (struct rte_ether_hdr *)frame;
-+	struct rte_ipv4_hdr *ip = (struct rte_ipv4_hdr *)(eth + 1);
-+	struct rte_tcp_hdr *tcp = (struct rte_tcp_hdr *)(ip + 1);
-+
-+	memset(vh, 0, sizeof(*vh));
-+	if (id < RXCK_TCP) {
-+		/* partial: the kernel only needs csum_start past a minimum IP header */
-+		if (id == RXCK_PARTIAL) {
-+			vh->flags = VIRTIO_NET_HDR_F_NEEDS_CSUM;
-+			vh->csum_start = sizeof(*eth) + sizeof(*ip);
-+		}
-+		fill_seq_frame(frame, TEST_FRAME_LEN, &FD_MAC_TAG, id);
-+		return TEST_FRAME_LEN;
-+	}
-+
-+	/* exact IP length, ID 0 and DF so GRO checks the TCP checksum */
-+	memset(frame, 0, sizeof(*eth) + sizeof(*ip) + sizeof(*tcp));
-+	memset(&eth->dst_addr, 0xFF, RTE_ETHER_ADDR_LEN);
-+	rte_ether_addr_copy(&FD_MAC_TAG, &eth->src_addr);
-+	eth->ether_type = rte_cpu_to_be_16(RTE_ETHER_TYPE_IPV4);
-+	ip->version_ihl = RTE_IPV4_VHL_DEF;
-+	ip->total_length = rte_cpu_to_be_16(sizeof(*ip) + sizeof(*tcp));
-+	ip->fragment_offset = rte_cpu_to_be_16(RTE_IPV4_HDR_DF_FLAG);
-+	ip->time_to_live = 64;
-+	ip->next_proto_id = IPPROTO_TCP;
-+	ip->src_addr = rte_cpu_to_be_32(RTE_IPV4(10, 0, 0, 1));
-+	ip->dst_addr = rte_cpu_to_be_32(RTE_IPV4(10, 0, 0, 2));
-+	tcp->src_port = rte_cpu_to_be_16(id);
-+	tcp->dst_port = rte_cpu_to_be_16(RXCK_TCP_DST_PORT);
-+	tcp->data_off = (sizeof(*tcp) / 4) << 4;
-+	tcp->tcp_flags = RTE_TCP_ACK_FLAG;
-+	tcp->cksum = rte_ipv4_udptcp_cksum(ip, tcp);
-+	ip->hdr_checksum = rte_ipv4_cksum(ip);
-+	if (id == RXCK_BAD_IP)
-+		ip->hdr_checksum ^= 0xffff;
-+	return sizeof(*eth) + sizeof(*ip) + sizeof(*tcp);
-+}
-+
-+/* Helper: Return the id of a frame from build_rx_cksum_frame(), or -1. */
-+static int
-+rx_cksum_frame_id(const uint8_t *frame, size_t len)
-+{
-+	const struct rte_ether_hdr *eth = (const struct rte_ether_hdr *)frame;
-+	const struct rte_tcp_hdr *tcp;
-+	int64_t seq;
-+	uint16_t id;
-+
-+	seq = check_seq_frame(frame, len, &FD_MAC_TAG, TEST_FRAME_LEN);
-+	if (seq >= 0 && seq < RXCK_TCP)
-+		return seq;
-+	if (len < sizeof(*eth) + sizeof(struct rte_ipv4_hdr) + sizeof(*tcp) ||
-+	    eth->ether_type != rte_cpu_to_be_16(RTE_ETHER_TYPE_IPV4) ||
-+	    !rte_is_same_ether_addr(&eth->src_addr, &FD_MAC_TAG))
-+		return -1;
-+	tcp = (const struct rte_tcp_hdr *)(frame + sizeof(*eth) + sizeof(struct rte_ipv4_hdr));
-+	id = rte_be_to_cpu_16(tcp->src_port);
-+	if (tcp->dst_port != rte_cpu_to_be_16(RXCK_TCP_DST_PORT) || id < RXCK_TCP || id >= RXCK_NB)
-+		return -1;
-+	return id;
-+}
-+
-+/*
-+ * Helper: Inject the Rx checksum test frames through fd and check the L4 and
-+ * IP checksum flags the port reports for each.
-+ */
-+static int
-+check_rx_cksum_flags(int fd, uint16_t pid, const uint64_t *expect)
-+{
-+	uint8_t frame[TEST_FRAME_LEN];
-+	struct virtio_net_hdr vh;
-+	struct iovec iov[2] = {
-+		{ .iov_base = &vh, .iov_len = sizeof(vh) },
-+		{ .iov_base = frame },
-+	};
-+	struct rte_mbuf *bufs[BURST_SIZE];
-+	bool seen[RXCK_NB] = { false };
-+	unsigned int i, nb_seen = 0;
-+	uint64_t elapsed, flags;
-+	uint16_t j, nb_rx;
-+	int id, ret = TEST_SUCCESS;
-+
-+	for (i = 0; i < RXCK_NB; i++) {
-+		iov[1].iov_len = build_rx_cksum_frame(frame, i, &vh);
-+		if (writev(fd, iov, RTE_DIM(iov)) != (ssize_t)(sizeof(vh) + iov[1].iov_len)) {
-+			printf("TAP write failed: %s\n", strerror(errno));
-+			return TEST_FAILED;
-+		}
-+	}
-+
-+	for (elapsed = 0; nb_seen < RXCK_NB && elapsed < TAP_READ_TIMEOUT_US;
-+	     elapsed += STATS_POLL_INTERVAL_US) {
-+		nb_rx = rte_eth_rx_burst(pid, 0, bufs, BURST_SIZE);
-+		for (j = 0; j < nb_rx; j++) {
-+			id = rx_cksum_frame_id(rte_pktmbuf_mtod(bufs[j], uint8_t *),
-+					       rte_pktmbuf_data_len(bufs[j]));
-+			if (id < 0 || seen[id])
-+				continue;
-+			seen[id] = true;
-+			nb_seen++;
-+			flags = bufs[j]->ol_flags & RXCK_FLAGS_MASK;
-+			if (flags != expect[id]) {
-+				printf("Frame %d: cksum flags 0x%" PRIx64 ", expected 0x%" PRIx64 "\n",
-+				       id, flags, expect[id]);
-+				ret = TEST_FAILED;
-+			}
-+		}
-+		rte_pktmbuf_free_bulk(bufs, nb_rx);
-+		if (nb_rx == 0)
-+			rte_delay_us_block(STATS_POLL_INTERVAL_US);
-+	}
-+	if (nb_seen < RXCK_NB) {
-+		printf("RX: %u of %u frames arrived\n", nb_seen, RXCK_NB);
-+		return TEST_FAILED;
-+	}
-+	return ret;
-+}
-+
-+/*
-+ * Test: Rx checksum status, through a TAP with IFF_NAPI so GRO checks TCP
-+ * checksums. A partial frame (NEEDS_CSUM) is reported as L4 checksum none, a
-+ * TCP frame GRO verified as L4 checksum good, and IPv4 headers as IP checksum
-+ * good or bad. With the offloads disabled no flags are reported.
-+ */
-+static int
-+test_af_packet_rx_cksum(void)
-+{
-+	static const uint64_t enabled[RXCK_NB] = {
-+		[RXCK_PARTIAL] = RTE_MBUF_F_RX_L4_CKSUM_NONE,
-+		[RXCK_PLAIN] = 0,
-+		[RXCK_TCP] = RTE_MBUF_F_RX_L4_CKSUM_GOOD | RTE_MBUF_F_RX_IP_CKSUM_GOOD,
-+		[RXCK_BAD_IP] = RTE_MBUF_F_RX_IP_CKSUM_BAD,
-+	};
-+	static const uint64_t disabled[RXCK_NB] = { 0 };
-+	const char *name = "net_af_packet_rx_cksum";
-+	struct rte_eth_conf conf = {
-+		.rxmode.offloads = RTE_ETH_RX_OFFLOAD_IPV4_CKSUM |
-+			RTE_ETH_RX_OFFLOAD_UDP_CKSUM | RTE_ETH_RX_OFFLOAD_TCP_CKSUM,
-+	};
-+	uint16_t pid;
-+	int fd, ret;
-+
-+	if (!tap_created) {
-+		printf("SKIPPED: TAP interface not available (need root)\n");
-+		return TEST_SKIPPED;
-+	}
-+
-+	fd = create_tap_interface(TAP_VNET_DEV_NAME, IFF_VNET_HDR | IFF_NAPI);
-+	if (fd < 0) {
-+		printf("SKIPPED: TAP interface with IFF_VNET_HDR and IFF_NAPI not available\n");
-+		return TEST_SKIPPED;
-+	}
-+
-+	ret = create_test_port_conf(name, "iface=" TAP_VNET_DEV_NAME, &conf, &pid);
-+	if (ret == 0) {
-+		ret = check_rx_cksum_flags(fd, pid, enabled);
-+		destroy_test_port(name, pid);
-+	}
-+	if (ret == 0) {
-+		conf.rxmode.offloads = 0;
-+		ret = create_test_port_conf(name, "iface=" TAP_VNET_DEV_NAME, &conf, &pid);
-+		if (ret == 0) {
-+			ret = check_rx_cksum_flags(fd, pid, disabled);
-+			destroy_test_port(name, pid);
-+		}
-+	}
-+	destroy_tap_interface(fd);
-+	return ret == 0 ? TEST_SUCCESS : TEST_FAILED;
-+}
-+
- static struct unit_test_suite af_packet_test_suite = {
- 	.suite_name = "AF_PACKET PMD Unit Test Suite",
- 	.setup = test_af_packet_setup,
-@@ -2487,6 +2676,7 @@ static struct unit_test_suite af_packet_test_suite = {
- 		TEST_CASE(test_af_packet_tx_mbuf_accounting),
- 		TEST_CASE(test_af_packet_tx_ring_full),
- 		TEST_CASE(test_af_packet_tx_cksum),
-+		TEST_CASE(test_af_packet_rx_cksum),
- 		TEST_CASE(test_af_packet_qdisc_bypass),
- 		TEST_CASE(test_af_packet_multi_queue),
- 		TEST_CASE(test_af_packet_fanout_modes),
-diff --git a/doc/guides/nics/af_packet.rst b/doc/guides/nics/af_packet.rst
-index 1403c56b00..dc2c762654 100644
---- a/doc/guides/nics/af_packet.rst
-+++ b/doc/guides/nics/af_packet.rst
-@@ -102,5 +102,13 @@ Features and Limitations
-    checksum, in the NIC when it supports it. Tunnel offloads are not supported;
-    packets that request checksums with tunnel offload flags, or with IPv6
-    extension headers other than Hop-by-Hop and Destination Options, are dropped.
-+*  With ``RTE_ETH_RX_OFFLOAD_UDP_CKSUM`` or ``RTE_ETH_RX_OFFLOAD_TCP_CKSUM``
-+   enabled, the PMD reports the checksum status from the Rx ``virtio_net_hdr``:
-+   ``RTE_MBUF_F_RX_L4_CKSUM_GOOD`` when the NIC or kernel verified the L4
-+   checksum (``CHECKSUM_UNNECESSARY``), ``RTE_MBUF_F_RX_L4_CKSUM_NONE`` for
-+   packets from the local stack whose checksum is not yet filled in, and
-+   unknown otherwise.
-+   With ``RTE_ETH_RX_OFFLOAD_IPV4_CKSUM`` enabled, the PMD verifies the IPv4
-+   header checksum, which the kernel does not report.
- *  The PMD will add the kernel packet timestamp with nanoseconds resolution and
-    UNIX origo, i.e. time since 1-JAN-1970 UTC, if ``RTE_ETH_RX_OFFLOAD_TIMESTAMP`` is enabled.
-diff --git a/doc/guides/rel_notes/release_27_03.rst b/doc/guides/rel_notes/release_27_03.rst
-index cd7395ea88..ed342b8308 100644
---- a/doc/guides/rel_notes/release_27_03.rst
-+++ b/doc/guides/rel_notes/release_27_03.rst
-@@ -60,6 +60,8 @@ New Features
-   * Added Tx checksum offload for IPv4, UDP and TCP, completed by the kernel
-     through ``PACKET_VNET_HDR``. The header takes 10 bytes from every Rx and Tx
-     frame, so the largest packet for a given ``framesz`` is 10 bytes smaller.
-+  * Added Rx L4 checksum status reported by the kernel, and Rx IPv4 header
-+    checksum verification.
- 
- * **Updated Huawei hinic3 ethernet driver.**
- 
-diff --git a/drivers/net/af_packet/rte_eth_af_packet.c b/drivers/net/af_packet/rte_eth_af_packet.c
-index 7236d3f3b9..ffa9597091 100644
---- a/drivers/net/af_packet/rte_eth_af_packet.c
-+++ b/drivers/net/af_packet/rte_eth_af_packet.c
-@@ -85,6 +85,8 @@ struct __rte_cache_aligned pkt_rx_queue {
- 	uint8_t vlan_strip;
- 	uint8_t timestamp_offloading;
- 	uint8_t scatter_enabled;
-+	uint8_t rx_cksum;
-+	uint8_t rx_ip_cksum;
- 	uint8_t ignore_outgoing;
- 
- 	volatile unsigned long rx_pkts;
-@@ -121,6 +123,8 @@ struct pmd_internals {
- 	struct pkt_tx_queue *tx_queue;
- 	uint8_t vlan_strip;
- 	uint8_t timestamp_offloading;
-+	uint8_t rx_cksum;
-+	uint8_t rx_ip_cksum;
- };
- 
- static const char *valid_arguments[] = {
-@@ -205,6 +209,37 @@ tpacket_write_status(struct tpacket2_hdr *ppd, uint32_t status)
- 			rte_memory_order_release);
- }
- 
-+/* Verify the IPv4 header checksum, which the kernel does not report, in the frame */
-+static inline uint64_t
-+af_packet_rx_ip_cksum(const uint8_t *data, uint32_t len)
-+{
-+	const struct rte_ether_hdr *eth = (const struct rte_ether_hdr *)data;
-+	const struct rte_ipv4_hdr *ip;
-+	uint32_t l2_len = sizeof(*eth);
-+	uint16_t type;
-+	int i;
-+
-+	if (unlikely(len < l2_len))
-+		return RTE_MBUF_F_RX_IP_CKSUM_UNKNOWN;
-+	type = eth->ether_type;
-+	/* the kernel usually strips the outer tag; skip up to two left in the data */
-+	for (i = 0; i < 2 && (type == RTE_BE16(RTE_ETHER_TYPE_VLAN) ||
-+			      type == RTE_BE16(RTE_ETHER_TYPE_QINQ)); i++) {
-+		if (unlikely(len < l2_len + sizeof(struct rte_vlan_hdr)))
-+			return RTE_MBUF_F_RX_IP_CKSUM_UNKNOWN;
-+		type = ((const struct rte_vlan_hdr *)(data + l2_len))->eth_proto;
-+		l2_len += sizeof(struct rte_vlan_hdr);
-+	}
-+	if (type != RTE_BE16(RTE_ETHER_TYPE_IPV4))
-+		return RTE_MBUF_F_RX_IP_CKSUM_UNKNOWN;
-+
-+	ip = (const struct rte_ipv4_hdr *)(data + l2_len);
-+	if (unlikely(len < l2_len + sizeof(*ip) || rte_ipv4_hdr_len(ip) < sizeof(*ip) ||
-+		     len < l2_len + rte_ipv4_hdr_len(ip)))
-+		return RTE_MBUF_F_RX_IP_CKSUM_BAD;
-+	return rte_ipv4_cksum(ip) == 0 ? RTE_MBUF_F_RX_IP_CKSUM_GOOD : RTE_MBUF_F_RX_IP_CKSUM_BAD;
-+}
-+
- static uint16_t
- eth_af_packet_rx(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts)
- {
-@@ -297,6 +332,22 @@ eth_af_packet_rx(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts)
- 			}
- 		}
- 
-+		/*
-+		 * The kernel sets DATA_VALID only for CHECKSUM_UNNECESSARY; before Linux 6.1
-+		 * TP_STATUS_CSUM_VALID also covers unchecked CHECKSUM_COMPLETE, so it isn't used.
-+		 */
-+		if (pkt_q->rx_cksum) {
-+			const struct virtio_net_hdr *vh = (const struct virtio_net_hdr *)
-+				((uint8_t *)ppd + ppd->tp_mac - sizeof(*vh));
-+
-+			if (vh->flags & VIRTIO_NET_HDR_F_DATA_VALID)
-+				mbuf->ol_flags |= RTE_MBUF_F_RX_L4_CKSUM_GOOD;
-+			else if (vh->flags & VIRTIO_NET_HDR_F_NEEDS_CSUM)
-+				mbuf->ol_flags |= RTE_MBUF_F_RX_L4_CKSUM_NONE;
-+		}
-+		if (pkt_q->rx_ip_cksum)
-+			mbuf->ol_flags |= af_packet_rx_ip_cksum(pbuf, pkt_len);
-+
- 		/* add kernel provided timestamp when offloading is enabled */
- 		if (pkt_q->timestamp_offloading) {
- 			/* since TPACKET_V2 timestamps are provided in nanoseconds resolution */
-@@ -594,6 +645,9 @@ eth_dev_configure(struct rte_eth_dev *dev)
- 
- 	internals->vlan_strip = !!(rxmode->offloads & RTE_ETH_RX_OFFLOAD_VLAN_STRIP);
- 	internals->timestamp_offloading = !!(rxmode->offloads & RTE_ETH_RX_OFFLOAD_TIMESTAMP);
-+	internals->rx_cksum = !!(rxmode->offloads &
-+		(RTE_ETH_RX_OFFLOAD_UDP_CKSUM | RTE_ETH_RX_OFFLOAD_TCP_CKSUM));
-+	internals->rx_ip_cksum = !!(rxmode->offloads & RTE_ETH_RX_OFFLOAD_IPV4_CKSUM);
- 	return 0;
- }
- 
-@@ -618,7 +672,10 @@ eth_dev_info(struct rte_eth_dev *dev, struct rte_eth_dev_info *dev_info)
- 		RTE_ETH_TX_OFFLOAD_TCP_CKSUM;
- 	dev_info->rx_offload_capa = RTE_ETH_RX_OFFLOAD_VLAN_STRIP |
- 		RTE_ETH_RX_OFFLOAD_TIMESTAMP |
--		RTE_ETH_RX_OFFLOAD_SCATTER;
-+		RTE_ETH_RX_OFFLOAD_SCATTER |
-+		RTE_ETH_RX_OFFLOAD_IPV4_CKSUM |
-+		RTE_ETH_RX_OFFLOAD_UDP_CKSUM |
-+		RTE_ETH_RX_OFFLOAD_TCP_CKSUM;
- 
- 	return 0;
- }
-@@ -812,6 +869,8 @@ eth_rx_queue_setup(struct rte_eth_dev *dev,
- 	pkt_q->in_port = dev->data->port_id;
- 	pkt_q->vlan_strip = internals->vlan_strip;
- 	pkt_q->timestamp_offloading = internals->timestamp_offloading;
-+	pkt_q->rx_cksum = internals->rx_cksum;
-+	pkt_q->rx_ip_cksum = internals->rx_ip_cksum;
- 	pkt_q->scatter_enabled = scatter_enabled;
- 
- 	return 0;
--- 
-2.54.0 (Apple Git-157)
-
+/Bruce
