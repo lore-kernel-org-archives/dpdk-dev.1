@@ -2,44 +2,35 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12CB9606A687
-	for <dpdk-dev@archiver.kernel.org>; Thu, 10 Dec 2026 10:15:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 138FD606A325
+	for <dpdk-dev@archiver.kernel.org>; Thu, 10 Dec 2026 10:21:10 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id C6CE34027D;
-	Thu, 10 Dec 2026 11:15:14 +0100 (CET)
-Received: from dkmailrelay1.smartsharesystems.com
- (smartserver.smartsharesystems.com [77.243.40.215])
- by mails.dpdk.org (Postfix) with ESMTPS id D83F240150;
- Thu, 10 Dec 2026 11:15:13 +0100 (CET)
-Received: from smartserver.smartsharesystems.com
- (smartserver.smartsharesys.local [192.168.4.10])
- by dkmailrelay1.smartsharesystems.com (Postfix) with ESMTP id 80DD9201E8;
- Thu, 10 Dec 2026 11:15:13 +0100 (CET)
-Content-class: urn:content-classes:message
-Subject: RE: [PATCH v2] hash: fix C23 build with Clang 15 to 17
+	by mails.dpdk.org (Postfix) with ESMTP id 1E5514027D;
+	Thu, 10 Dec 2026 11:21:08 +0100 (CET)
+Received: from tortuga.telka.sk (tortuga.telka.sk [185.14.234.118])
+ by mails.dpdk.org (Postfix) with ESMTPS id 945FA40150
+ for <dev@dpdk.org>; Thu, 10 Dec 2026 11:21:07 +0100 (CET)
+Received: (qmail 737 invoked from network); 10 Dec 2026 10:21:07 -0000
+Received: from il-bld.in.telka.sk (HELO il-bld.localdomain) (il-bld@10.0.0.17)
+ by tortuga.telka.sk with ESMTPSA (DHE-RSA-AES256-GCM-SHA384
+ encrypted); 10 Dec 2026 10:21:07 -0000
+Received: by il-bld.localdomain (Postfix, from userid 5001)
+ id DDE2F147A8; Thu, 10 Dec 2026 11:21:06 +0100 (CET)
+From: Marcel Telka <marcel@telka.sk>
+To: thomas@monjalon.net,
+	andrew.rybchenko@oktetlabs.ru
+Cc: dev@dpdk.org,
+	Marcel Telka <marcel@telka.sk>,
+	stable@dpdk.org
+Subject: [PATCH] ethdev: fix race in rte_eth_dev_get_name_by_port()
+Date: Thu, 10 Dec 2026 11:20:05 +0100
+Message-ID: <20261210102004.142164-2-marcel@telka.sk>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261209084352.67d1273d@phoenix.local>
+References: <20261209084352.67d1273d@phoenix.local>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="UTF-8"
-Content-Transfer-Encoding: base64
-Date: Thu, 10 Dec 2026 11:15:10 +0100
-Message-ID: <98CBD80474FA8B44BF855DF32C47DC35F65B7E@smartserver.smartshare.dk>
-In-Reply-To: <20261210-vj_jhash_clang_c23-v2-1-e8bc404aceb5@free.fr>
-X-MimeOLE: Produced By Microsoft Exchange V6.5
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-Thread-Topic: [PATCH v2] hash: fix C23 build with Clang 15 to 17
-Thread-Index: Ad2Ijgl7141rlTPSTr6DF0tEzLjW6wAARH+g
-References: <20261209-vj_jhash_clang_c23-v1-1-7ebe439bee9a@free.fr>
- <20261210-vj_jhash_clang_c23-v2-1-e8bc404aceb5@free.fr>
-From: =?UTF-8?B?TW9ydGVuIEJyw7hydXA=?= <mb@smartsharesystems.com>
-To: "Vincent Jardin" <vjardin@free.fr>, "Yipeng Wang" <yipeng1.wang@intel.com>,
- "Sameh Gobriel" <sameh.gobriel@intel.com>,
- "Bruce Richardson" <bruce.richardson@intel.com>,
- "Vladimir Medvedkin" <vladimir.medvedkin@intel.com>,
- "Pablo de Lara" <pablo.de.lara.guarch@intel.com>
-Cc: <dev@dpdk.org>, "Stephen Hemminger" <stephen@networkplumber.org>,
- <stable@dpdk.org>
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,43 +40,66 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PiBGcm9tOiBWaW5jZW50IEphcmRpbiBbbWFpbHRvOnZqYXJkaW5AZnJlZS5mcl0NCj4gU2VudDog
-VGh1cnNkYXksIDEwIERlY2VtYmVyIDIwMjYgMTEuMDYNCj4gDQo+IHMgaXMgdGhlIG1pc2FsaWdu
-bWVudCBvZiB0aGUga2V5LCB3aGljaCB0aGUgaGVhZGVyIGRlZmluZXMgYXMgMCBvbiB4ODYsDQo+
-IHdoZXJlIGl0IGRvZXMgbm90IG1hdHRlcjogInMgPT0gMCIgaXMgdGhlbiBhIGNvbnN0YW50LCBv
-ZiB0eXBlIGludCBhcw0KPiBhbnkgY29tcGFyaXNvbiBpbiBDLg0KPiANCj4gQXMgdGhlIHJpZ2h0
-IG9wZXJhbmQgb2YgfHwsIENsYW5nIDE1IHRvIDE3IHJlcG9ydCBhIGNvbnN0YW50IHRoYXQgaXMN
-Cj4gbm90IGEgYm9vbCwgYSBydWxlIG9mIEMrKyB0aGF0IHRoZXkgYWxzbyBhcHBseSB0byBDMjM6
-IGJ1dCBhbg0KPiBhcHBsaWNhdGlvbg0KPiBidWlsdCB3aXRoIC1XZXJyb3IgY2Fubm90IGluY2x1
-ZGUgcnRlX2poYXNoLmguDQo+IA0KPiBGaXhlczogNDkzNjFjM2YzY2ZhICgiaGFzaDogcmVtb3Zl
-IGR1cGxpY2F0ZWQgY29kZSIpDQo+IENjOiBzdGFibGVAZHBkay5vcmcNCj4gDQo+IFNpZ25lZC1v
-ZmYtYnk6IFZpbmNlbnQgSmFyZGluIDx2amFyZGluQGZyZWUuZnI+DQo+IC0tLQ0KPiBDaGFuZ2Vz
-IGluIHYyOg0KPiAtIEtlZXAgdGhlIGNhc3QgYnV0IGNvbW1lbnQgKEJydWNlLCBNb3J0ZW4pLg0K
-PiAtIENsYW5nIDE1IGlzIGFmZmVjdGVkIHRvbyENCj4gLSBMaW5rIHRvIHYxOiBodHRwczovL2xv
-cmUua2VybmVsLm9yZy9yLzIwMjYxMjA5LXZqX2poYXNoX2NsYW5nX2MyMy12MS0NCj4gMS03ZWJl
-NDM5YmVlOWFAZnJlZS5mcg0KPiAtLS0NCj4gIGxpYi9oYXNoL3J0ZV9qaGFzaC5oIHwgNyArKysr
-KystDQo+ICAxIGZpbGUgY2hhbmdlZCwgNiBpbnNlcnRpb25zKCspLCAxIGRlbGV0aW9uKC0pDQo+
-IA0KPiBkaWZmIC0tZ2l0IGEvbGliL2hhc2gvcnRlX2poYXNoLmggYi9saWIvaGFzaC9ydGVfamhh
-c2guaA0KPiBpbmRleCBiNzA3OTlkMjA5Li5hYjhiYWY5MTkzIDEwMDY0NA0KPiAtLS0gYS9saWIv
-aGFzaC9ydGVfamhhc2guaA0KPiArKysgYi9saWIvaGFzaC9ydGVfamhhc2guaA0KPiBAQCAtMTEs
-NiArMTEsNyBAQA0KPiAgICogamhhc2ggZnVuY3Rpb25zLg0KPiAgICovDQo+IA0KPiArI2luY2x1
-ZGUgPHN0ZGJvb2wuaD4NCj4gICNpbmNsdWRlIDxzdGRpbnQuaD4NCj4gICNpbmNsdWRlIDxzdHJp
-bmcuaD4NCj4gICNpbmNsdWRlIDxsaW1pdHMuaD4NCj4gQEAgLTk4LDcgKzk5LDExIEBAIF9fcnRl
-X2poYXNoXzJoYXNoZXMoY29uc3Qgdm9pZCAqa2V5LCB1aW50MzJfdA0KPiBsZW5ndGgsIHVpbnQz
-Ml90ICpwYywNCj4gIAljb25zdCB1aW50MzJfdCAqayA9ICh1aW50MzJfdCAqKSgodWludHB0cl90
-KWtleSAmICh1aW50cHRyX3QpfjMpOw0KPiAgCWNvbnN0IHVpbnQzMl90IHMgPSAoKHVpbnRwdHJf
-dClrZXkgJiAzKSAqIENIQVJfQklUOw0KPiAgI2VuZGlmDQo+IC0JaWYgKCFjaGVja19hbGlnbiB8
-fCBzID09IDApIHsNCj4gKwkvKg0KPiArCSAqIGJvb2wgY2FzdCBpcyBzdXBlcmZsdW91cywgd29y
-a2Fyb3VuZCBvZiBDbGFuZyB2ZXJzaW9ucyAxNSB0bw0KPiAxNyBpbiBDMjMgbW9kZToNCj4gKwkg
-KiBvbiB4ODYsIGl0IHJlcG9ydCBhIGNvbnN0YW50IG9mICJzID09IDAiIHdpdGggLVdjb25zdGFu
-dC0NCj4gbG9naWNhbC1vcGVyYW5kDQo+ICsJICovDQo+ICsJaWYgKCFjaGVja19hbGlnbiB8fCAo
-Ym9vbCkocyA9PSAwKSkgew0KPiAgCQl3aGlsZSAobGVuZ3RoID4gMTIpIHsNCj4gIAkJCWEgKz0g
-a1swXTsNCj4gIAkJCWIgKz0ga1sxXTsNCj4gDQo+IC0tLQ0KDQpSZXZpZXdlZC1ieTogTW9ydGVu
-IEJyw7hydXAgPG1iQHNtYXJ0c2hhcmVzeXN0ZW1zLmNvbT4NCg0K
+RTE_ETH_VALID_PORTID_OR_ERR_RET() checks port_id before
+rte_mcfg_ethdev_get_lock() is acquired, so it races with a concurrent
+rte_eth_dev_close() -> rte_eth_dev_release_port(), which performs the
+following under that same lock: sets state to RTE_ETH_DEV_UNUSED,
+zeroes the port's rte_eth_dev_data, and, if it was the last allocated
+port, frees the whole shared memzone and sets eth_dev_shared_data
+itself to NULL.
+
+If the unsynchronized check passes an instant before such a close
+completes, the subsequent read under the lock observes data that has
+already changed: either this port's own name has been zeroed (the
+function wrongly returns success with an empty name instead of
+-ENODEV), or, when it was the last port, eth_dev_shared_data is NULL
+and the read crashes.
+
+Re-check port validity inside the lock, right before the read, since
+the state write and the later data invalidation both happen within
+rte_eth_dev_release_port()'s single locked section: a lock holder that
+observes one is guaranteed to also observe the other.
+
+Bugzilla ID: 2176
+Fixes: 5fa337858df6 ("ethdev: protect shared memory accesses under one lock")
+Cc: stable@dpdk.org
+
+Signed-off-by: Marcel Telka <marcel@telka.sk>
+---
+ lib/ethdev/rte_ethdev.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/lib/ethdev/rte_ethdev.c b/lib/ethdev/rte_ethdev.c
+index 13c82a2783..faa75851c8 100644
+--- a/lib/ethdev/rte_ethdev.c
++++ b/lib/ethdev/rte_ethdev.c
+@@ -717,8 +717,6 @@ RTE_EXPORT_SYMBOL(rte_eth_dev_get_name_by_port)
+ int
+ rte_eth_dev_get_name_by_port(uint16_t port_id, char *name, size_t size)
+ {
+-	RTE_ETH_VALID_PORTID_OR_ERR_RET(port_id, -ENODEV);
+-
+ 	if (name == NULL) {
+ 		RTE_ETHDEV_LOG_LINE(ERR, "Cannot get ethdev port %u name to NULL", port_id);
+ 		return -EINVAL;
+@@ -731,6 +729,13 @@ rte_eth_dev_get_name_by_port(uint16_t port_id, char *name, size_t size)
+ 	}
+ 
+ 	rte_spinlock_lock(rte_mcfg_ethdev_get_lock());
++
++	if (!rte_eth_dev_is_valid_port(port_id)) {
++		rte_spinlock_unlock(rte_mcfg_ethdev_get_lock());
++		RTE_ETHDEV_LOG_LINE(ERR, "Invalid port_id=%u", port_id);
++		return -ENODEV;
++	}
++
+ 	/*
+ 	 * Use the shared data name rather than rte_eth_devices[].data->name
+ 	 * because vdev drivers may overwrite the per-process data pointer.
