@@ -2,82 +2,78 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B580E606A31A
-	for <dpdk-dev@archiver.kernel.org>; Thu, 10 Dec 2026 17:44:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C811F606A31A
+	for <dpdk-dev@archiver.kernel.org>; Thu, 10 Dec 2026 17:54:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=a0lsOluO
+	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=Opz7aXwa
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 1963F4029E;
-	Thu, 10 Dec 2026 18:44:10 +0100 (CET)
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com
- [209.85.214.178])
- by mails.dpdk.org (Postfix) with ESMTPS id C22F340041
- for <dev@dpdk.org>; Thu, 10 Dec 2026 18:44:08 +0100 (CET)
-Received: by mail-pl1-f178.google.com with SMTP id
- d9443c01a7336-2f02b9c1f6fso8440975ad.0
- for <dev@dpdk.org>; Thu, 10 Dec 2026 09:44:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796924647;
- x=1797529447; darn=dpdk.org; 
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=LWqgCdPAf9jnbk4FX5gCSbJtKSL4/4A7conF2eLUtiE=;
- b=a0lsOluO9XYmN8SMbpoTKcHmOu8uC9oSlAU67Gz+MH7G1rlUv3ssfafrdQES4NuE2s
- sAHP7luVEvRNJpNvMoOGHWqU/HaXKFl1AQmQfscd9tABmQTxrcY2cASw7dHimb+9ZpLp
- 4HgHvkXu/r2Po7gYknJlo4Lp54Zew8WM6CX5z6l3QQeeVkUuoVaAS39dsrT8otPKCRex
- AM7kxEpt37fA0vlzf4zLQ1AEJAjmA5B2TUhUggrLEfp/1r8HIuLKm7rBVf298vGFg97P
- Uo6NHh9Z3XYLtBN3V/bHCgm/UaJ70ol7kMh/JjY69E7E+M+yvJRn3eXhZP0xitSa4GFN
- Mf3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796924647; x=1797529447;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=LWqgCdPAf9jnbk4FX5gCSbJtKSL4/4A7conF2eLUtiE=;
- b=iY9J6QqPZTL0h3F9kZESiReBvtVirlKzNAB8fghfOEFN/hJOErSCKCNE18e4+a9R7H
- utwtR4lkIRVF/py7rMChgCmsAZlxm37jBmZvQ31X4MWyEp40FXYAYpr/ENltlek0Gm0N
- KbL0jSkBGswPBEyk/XlNz1kU7xZiUuKnStddTHkrKgWyMgC0lGwvRXqnjbwzu5C9byI+
- Smks3gwr0iZ60XPHPF6a0CDzwaVwfnuRl3wczVCyEf8nWzjMJZ/zlyywx5QO+PiRdn/H
- YnOAsHcVoBkKUzU1OZxGqxTjSQt5h1BWZLb075HrEsDeMXenFTisVCuuyZqmr/Xy6a5R
- 16Tg==
-X-Forwarded-Encrypted: i=1;
- AL+hErE12FRPEIOFVfrqq+U7JzfFhQ+nWElA0tJCS2O3mh3H3TYhAs2oNVR/oKoPycQLdzsdKa4=@dpdk.org
-X-Gm-Message-State: AB4q+uEKbFrIUxkT4WqW5pE5O8eY7MbtIIswQKLOyf1KeFe4puyA+Yzg
- by1FFigwLYtq7UohBchTIeHWdSrbT7fuQ9y+fTc3pD4VEX0mK9hyBBqMRy3q/TScQhkICoMoak4
- dlhgikns=
-X-Gm-Gg: AZFdTZd6icqRWHAx7HloMtYO7KAJkld8SZ6fRoosZ4/7U9nvLie/Iwck5BsMnNWo8JX
- 73nz6JHYtIY+qVgBt8p6fU5MHWDzSwcmBihsMgI8YwgW11KIiDOnNLoW53iTw5dB2SJ8HHCOS1v
- gHxz/DR7DS2I3lOiw7AHJPyhuUQD2tFxMjyf/dUlxUv2B6w26mSMUwNOs4td3BhrefCqK/HyHWc
- TL3dQcafxLu13gJfGtJf5ZPum7k2kKf2FHVfQ9vGsm5FWtqvFygf9FHsdeZ+RvogRxZPWtZh6Qf
- OAvFIVNXh/T6+h631e0FmKJyrAxXwNiuwghubClesshm3Uo4qMY9nZg0rD48DyKprNo2Dr58Liq
- 7dT4eyLYD85nSewtrjRpnZofN9Iislqe2C/Xo+jWJoUHM9Jw+BT/WSMOI7mHbGTmp6XwL+rd3fF
- a5Xemd9xjbgjWtJBZ+nei6TMXajSwEXIR0dSzD/TbBXLzh5hVT0cO4MjAnVyHE6m5jGazPMHDN0
- AWqeXd8HKIUVOlVNO0HpoTMnE0qd8C9P9vwz4r6QhT7sFkD6TCGFer+THZhfcgRjjdOMTxduhnI
- 5cFpPI0tXPo7kgmXyrkx+bvMNQByFlJCQnZarcZD/eZGWsUvNHPS9dB1BzgFSYLS6F21aCNHtgq
- UrAffgTHYw88Ps1nI
-X-Received: by 2002:a17:902:e952:b0:2f1:e4fa:6383 with SMTP id
- d9443c01a7336-2f47b9fbdedmr897425ad.28.1796924646860; 
- Thu, 10 Dec 2026 09:44:06 -0800 (PST)
-Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
- by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f42c3b5708sm44190895ad.17.2026.12.10.09.44.06
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 10 Dec 2026 09:44:06 -0800 (PST)
-Date: Thu, 10 Dec 2026 09:44:03 -0800
-From: Stephen Hemminger <stephen@networkplumber.org>
-To: Marcel Telka <marcel@telka.sk>
-Cc: thomas@monjalon.net, andrew.rybchenko@oktetlabs.ru, dev@dpdk.org,
- stable@dpdk.org
-Subject: Re: [PATCH] ethdev: fix race in rte_eth_find_next_owned_by()
-Message-ID: <20261210094403.4b8b9efa@phoenix.local>
-In-Reply-To: <20261210133227.2833-1-marcel@telka.sk>
-References: <20261210133227.2833-1-marcel@telka.sk>
+	by mails.dpdk.org (Postfix) with ESMTP id 858E64029E;
+	Thu, 10 Dec 2026 18:54:03 +0100 (CET)
+Received: from mx0b-0016f401.pphosted.com (mx0a-0016f401.pphosted.com
+ [67.231.148.174])
+ by mails.dpdk.org (Postfix) with ESMTPS id ED34240041;
+ Thu, 10 Dec 2026 18:54:01 +0100 (CET)
+Received: from pps.filterd (m0045849.ppops.net [127.0.0.1])
+ by mx0a-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BAGGW5D3579187; Thu, 10 Dec 2026 09:54:00 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
+ cc:content-transfer-encoding:content-type:date:from:message-id
+ :mime-version:subject:to; s=pfpt0220; bh=wbhU/9OAnqH0GUA0atV8fyU
+ 9m3dRIPOOV6h+lV479qk=; b=Opz7aXwaS/ui50HBoLehof9aabD4L4Nc7iFUPyR
+ wau7q22kYt70dMS7BDleJLHgKSKn7kYR/6RJM5R38F6C2e5dJsluLMNlvvacn+h8
+ 8/n5kcX9tPQATS9CyzHi0qA++Kq69haIBWeEwSJRnlY0NUXqTmhCP1EmWMUXrBhC
+ cPkgWhLEIwhvoWzPSzccUrQrO7yn1QNaNws/yULnpiF4SQfXCjColOMioDbDoJYC
+ QlVkYEam/ZHY2uFZPYF2YfRulof7cfwsqXwnLqpNHAxzIVxkpnjtiJyvgQEihqZm
+ byyd3PaZ8MsiU6mBGv1ZsaTq0aYPB2XyN1cYuWgIxjnekew==
+Received: from dc6wp-exch02.marvell.com ([4.21.29.225])
+ by mx0a-0016f401.pphosted.com (PPS) with ESMTPS id 4jfrujjgsh-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Thu, 10 Dec 2026 09:53:59 -0800 (PST)
+Received: from DC6WP-EXCH02.marvell.com (10.76.176.209) by
+ DC6WP-EXCH02.marvell.com (10.76.176.209) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.17; Thu, 10 Dec 2026 09:53:58 -0800
+Received: from maili.marvell.com (10.69.176.80) by DC6WP-EXCH02.marvell.com
+ (10.76.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
+ Transport; Thu, 10 Dec 2026 09:53:58 -0800
+Received: from kdhanawade.marvell.com (unknown [10.29.45.45])
+ by maili.marvell.com (Postfix) with ESMTP id ACAD03F70A2;
+ Thu, 10 Dec 2026 09:53:55 -0800 (PST)
+From: Alok Mishra <almishra@marvell.com>
+To: Nithin Dabilpuram <ndabilpuram@marvell.com>, Kiran Kumar K
+ <kirankumark@marvell.com>, Sunil Kumar Kori <skori@marvell.com>, Satha Rao
+ <skoteshwar@marvell.com>, Harman Kalra <hkalra@marvell.com>
+CC: <dev@dpdk.org>, <jerinj@marvell.com>, Alok Mishra <almishra@marvell.com>, 
+ <stable@dpdk.org>
+Subject: [PATCH] net/cnxk: fix memory leak on TM add failure
+Date: Thu, 10 Dec 2026 22:53:46 +0500
+Message-ID: <20261210175346.2336472-1-almishra@marvell.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA3MSBTYWx0ZWRfXzfG42RQx2dLu
+ zL/V0zGUJj6uSzk6FO6iS7GdKxhYipIDdYo+FMBAAJ+BUKMJpk1ZyNKEbS8qvD1UurWJw7mXNpm
+ dd77Atc47qjbzOB5WkEp1v8+xtpuJtunGBFopn9Mn2xAw3YrngM9N7a2u+uI8gNlGcDQl9nRohi
+ j1QyY+MjcE30vk5iGGMluKiTjoBVj5uTQAOxUoEdf1bOWUWZrLTerBHyP05N9uPGUNv4/UKZJCL
+ 6dl99Muodbe8RXTDBw1/uTOZTdGjJt7trs0kNCf9PlpHx4ZLIEGsccs9n5Y3Ub3h/TfngGAD0nj
+ 3HMjJHMyHt5cjUzsr+5C/PmsHw1+bcbBWV223RTMfTRpnucXVC+4eDXng1GzCIr7XTbU7TMUR4y
+ pROojGtHysfa46t9RpDYSEPMQY9leAzlGGDEFoTvVpkbkdW5XS9AY4rOiNQrhrAxczsfKi4w52D
+ 1qH+oka5LT2TKQ8PybA==
+X-Proofpoint-ORIG-GUID: aniz3aH5NAnVBaZEn74RjAP8ce4R7jFl
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA3MSBTYWx0ZWRfX/d/oOb/46HLT
+ mMhPzsbPYlTGyOxa+luIlqcqp4QYj/boYhQhZYgMHEqTZQSJ8jLqmxud5QzsDf3zTxUy50jTaft
+ Lui9F6004XbJUf9/4gmW9nIbPHgJtPQ=
+X-Authority-Analysis: v=2.4 cv=Y+RtIReN c=1 sm=1 tr=0 ts=6b1ae737 cx=c_pps
+ a=gIfcoYsirJbf48DBMSPrZA==:117 a=gIfcoYsirJbf48DBMSPrZA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=l0iWHRpgs5sLHlkKQ1IR:22
+ a=EAYMVhzMl8SCOHhVQcBL:22 a=8rWy6zfcAAAA:8 a=M5GUcnROAAAA:8
+ a=rBQwO0Id8-bVoAhvwi0A:9 a=YjdVzJdQTyZRADMV7wFX:22 a=OBjm3rFKGHvpk9ecZwUJ:22
+X-Proofpoint-GUID: aniz3aH5NAnVBaZEn74RjAP8ce4R7jFl
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -87,73 +83,44 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 10 Dec 2026 14:32:27 +0100
-Marcel Telka <marcel@telka.sk> wrote:
+Free the node/profile buffers in cnxk_nix_tm_node_add() and
+cnxk_nix_tm_shaper_profile_add() when the ROC add call fails.
 
-> rte_eth_find_next() checks a port's state with no lock held, and
-> rte_eth_find_next_owned_by() then dereferences
-> rte_eth_devices[port_id].data->owner.id, also with no lock. A
-> concurrent rte_eth_dev_close() -> rte_eth_dev_release_port() sets
-> state to RTE_ETH_DEV_UNUSED and later nulls data, both under
-> rte_mcfg_ethdev_get_lock() in one locked transaction.
-> 
-> If the unsynchronized state check passes an instant before such a
-> close completes, the owner.id dereference that follows can land on
-> a port whose data has already been set to NULL, crashing.
-> 
-> Bugzilla ID: 2276
-> Fixes: 5b7ba31148a8 ("ethdev: add port ownership")
-> Cc: stable@dpdk.org
-> 
-> Signed-off-by: Marcel Telka <marcel@telka.sk>
+Fixes: 4435371b8fb ("net/cnxk: add TM shaper and node operations")
+Cc: stable@dpdk.org
 
-NAK
+Signed-off-by: Alok Mishra <almishra@marvell.com>
+---
+ drivers/net/cnxk/cnxk_tm.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-This is not a bug in ethdev. The ethdev control path is not thread
-safe, and that is documented:
+diff --git a/drivers/net/cnxk/cnxk_tm.c b/drivers/net/cnxk/cnxk_tm.c
+index 0ed6732dda..f2b05248ff 100644
+--- a/drivers/net/cnxk/cnxk_tm.c
++++ b/drivers/net/cnxk/cnxk_tm.c
+@@ -309,6 +309,7 @@ cnxk_nix_tm_shaper_profile_add(struct rte_eth_dev *eth_dev, uint32_t id,
+ 	if (rc) {
+ 		error->type = roc_nix_tm_err_to_rte_err(rc);
+ 		error->message = roc_error_msg_get(rc);
++		rte_free(profile);
+ 	}
+ 
+ 	return rc;
+@@ -395,6 +396,7 @@ cnxk_nix_tm_node_add(struct rte_eth_dev *eth_dev, uint32_t node_id,
+ 	if (rc < 0) {
+ 		error->type = roc_nix_tm_err_to_rte_err(rc);
+ 		error->message = roc_error_msg_get(rc);
++		rte_free(node);
+ 		return rc;
+ 	}
+ 	error->type = RTE_TM_ERROR_TYPE_NONE;
+-- 
+2.34.1
 
-  doc/guides/prog_guide/thread_safety.rst:
-    The setup and configuration of the PMD is not performance
-    sensitive, but is not thread safe either.
-
-  lib/ethdev/rte_ethdev.h:
-    ... lock-free functions which assume to not be invoked in
-    parallel on different logical cores to work on the same target
-    object. [...] It is the responsibility of the upper level
-    application to enforce this rule.
-
-An application that calls rte_eth_dev_close() in one thread while
-another thread is iterating or using the same port must do its own
-serialization.
-
-Taking the lock inside rte_eth_find_next_owned_by() does not change
-that. The function returns a port id after the lock is dropped, so
-a close racing with the caller makes the port invalid before the
-loop body uses it. The crash moves from the iterator to the next
-ethdev call. There is no way to make an API that returns a bare
-port id safe against concurrent close without a reference count or
-holding a lock across the whole loop.
-
-> +	rte_spinlock_lock(rte_mcfg_ethdev_get_lock());
-> +
->  	port_id = rte_eth_find_next(port_id);
-
-This also deadlocks. eth_dev_telemetry_do() holds the ethdev lock
-around every telemetry handler, and eth_dev_handle_port_list() uses
-RTE_ETH_FOREACH_DEV which ends up here. The spinlock is not
-recursive, so /ethdev/list hangs with the lock held.
-
-The same applies to the other patches adding this lock to ethdev
-control functions. I am closing bug 2276 and the related reports as
-invalid, and marking the patches rejected.
-
-If the documentation is not explicit enough about port close and
-hotplug versus iteration, a patch to thread_safety.rst and the
-RTE_ETH_FOREACH_DEV doxygen would be welcome.
