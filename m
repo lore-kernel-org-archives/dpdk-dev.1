@@ -2,49 +2,49 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB987606A31D
-	for <dpdk-dev@archiver.kernel.org>; Thu, 10 Dec 2026 12:36:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 181C4606A325
+	for <dpdk-dev@archiver.kernel.org>; Thu, 10 Dec 2026 12:36:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=VUiv5MDD
+	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=HnntbGpc
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 126F642E90;
+	by mails.dpdk.org (Postfix) with ESMTP id CA85042ED4;
 	Thu, 10 Dec 2026 13:30:31 +0100 (CET)
 Received: from inva130.nxp.com (inva130.nxp.com [92.121.32.55])
- by mails.dpdk.org (Postfix) with ESMTPS id 34DCF427DA
+ by mails.dpdk.org (Postfix) with ESMTPS id 60CA542DC3
  for <dev@dpdk.org>; Thu, 10 Dec 2026 13:30:06 +0100 (CET)
 Received: from localhost (localhost [127.0.0.1])
- by inva130.nxp.com (Postfix) with ESMTP id 0A2466000499;
+ by inva130.nxp.com (Postfix) with ESMTP id 3E8CD600049B;
  Thu, 10 Dec 2026 13:30:06 +0100 (CET)
 X-Virus-Scanned: amavis at nxp.com
 Received: from inva130.nxp.com ([127.0.0.1])
  by localhost (inva130.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ys618M5_Hykd; Thu, 10 Dec 2026 13:30:01 +0100 (CET)
+ id YuZAMK0wt9gH; Thu, 10 Dec 2026 13:30:04 +0100 (CET)
 Received: from aprdc01srsp001v.ap-rdc01.nxp.com
  (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
- by inva130.nxp.com (Postfix) with ESMTP id A5F7C600049B;
- Thu, 10 Dec 2026 13:30:00 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 inva130.nxp.com A5F7C600049B
+ by inva130.nxp.com (Postfix) with ESMTP id C47196000491;
+ Thu, 10 Dec 2026 13:30:03 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 inva130.nxp.com C47196000491
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
- s=nselector2; t=1796905801;
- bh=N1fd0zVXIY6QRD3P3Om1h23cUO3Tez+LoS6HhsulcG4=;
+ s=nselector2; t=1796905803;
+ bh=eGvccGXLrHPhAioBi6dN3aKLSjPdqRjS1JiPpq2i9HA=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=VUiv5MDDu4Hmi1Idm1gH/qrYkqeBTwQh2HG9Xy8fvdhmRzhcEaKgGOjfvVT51Iu4x
- 47vd/1DoiIOVEWdRUN4AImdEGIPCjMwje19Kc2ydCcZomq5Z4JtGtFJEQ0+Ad0QVWV
- c0HlGd1E+Qs4TQvwBEtsEXFB6hwsOrraOxAIaZFyd1Rrv9lC7B1EMCz3ruLK7HoxCH
- oySHnPZNUESvfw/C0FpK4EZlLpFlScNpWUSV3DpXUScjbJbKJNF/0gxOjFRWXEGVxt
- NZpiMYFdB7oDSeGBO9pOgj3E9BunBZ6YTMkS0kebM9bBv8daspqf3GQMi1QZIfdr77
- AADDvJjnLsYCw==
+ b=HnntbGpcmPsgrIzeOns75D7zElWAqD+of9Xr1q8gB7aJQp2yQyKRPv7VSFvW2YdVk
+ /OR+46xASJLAvm7uw5zWDpTeuh3M4MIZqC5HONvEPKh70mS1hIc+CFaWGa6AS7O8Pc
+ m/e6e7/rEvYmJ499xFYCQDglIULGRFN/ujb2fGVkxbOaYRqrcS3Mrw0XuYyTEa3tbW
+ EfLNiYZXNQyFrRxmkHgqbuGVWYZM5ZXLMJPPVO697Y0X4thmA3JDBajxUAtCfdiKUs
+ ljv/lkUUSNi91177SAxHUxkOIPwypzaOCoYrBvEhz3368YPLJ879aTqrto95wXMCbA
+ qIoPHz0+foJcQ==
 Received: from lsv031405.swis.in-blr01.nxp.com
  (lsv031405.swis.in-blr01.nxp.com [92.120.147.93])
- by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id CA4511800226;
- Thu, 10 Dec 2026 20:29:59 +0800 (+08)
+ by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 483FA180022D;
+ Thu, 10 Dec 2026 20:30:03 +0800 (+08)
 From: Prashant Gupta <prashant.gupta_3@nxp.com>
 To: stephen@networkplumber.org,
 	dev@dpdk.org
 Cc: jun.yang@nxp.com
-Subject: [PATCH 34/60] drivers: unify DPAA2 event dequeue contexts
-Date: Thu, 10 Dec 2026 17:59:15 +0530
-Message-ID: <20261210122942.1609436-35-prashant.gupta_3@nxp.com>
+Subject: [PATCH 45/60] net/dpaa2: share Rx congestion groups per traffic class
+Date: Thu, 10 Dec 2026 17:59:26 +0530
+Message-ID: <20261210122942.1609436-46-prashant.gupta_3@nxp.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261210122942.1609436-1-prashant.gupta_3@nxp.com>
 References: <20261210122942.1609436-1-prashant.gupta_3@nxp.com>
@@ -69,597 +69,589 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jun Yang <jun.yang@nxp.com>
 
-Introduce a common event context for DPCI, DPNI and DPSECI queues.
-Store the callback, event template and attachment state together,
-and pass the context through FQD_CTX.
+Assign one custom congestion group to each eligible Rx traffic class
+instead of allocating a separate group for every Rx queue.
 
-Update dequeue callbacks and dispatch to use the common context,
-recovering native queues where needed. Restore native queue contexts
-after successful detach and preserve attachment state on MC errors.
+Track queue references and descriptor totals per TC. Set the shared
+frame-based taildrop threshold to the sum of configured queue descriptor
+counts, updating it on setup and release. Retain per-queue byte-based
+taildrop for TCs without a custom congestion group.
 
-On Ethernet Rx destination-reset failure, log a warning and complete
-software detach without propagating the MC error. For DPCI and crypto
-queues, propagate MC detach errors and preserve attachment state.
+Restore the previous shared threshold when queue programming fails and
+track failed restoration for recovery before further configuration or
+device enable.
 
-Document the different native detach error policies.
+Account Rx descriptors on successful setup and remove them on release
+or close. Document the shared congestion-group policy.
 
 Signed-off-by: Jun Yang <jun.yang@nxp.com>
 ---
- doc/guides/eventdevs/dpaa2.rst              |  9 +++
- drivers/bus/fslmc/portal/dpaa2_hw_dpci.c    | 18 +++---
- drivers/bus/fslmc/portal/dpaa2_hw_pvt.h     | 35 +++++++----
- drivers/crypto/dpaa2_sec/dpaa2_sec_dpseci.c | 66 ++++++++++-----------
- drivers/event/dpaa2/dpaa2_eventdev.c        | 28 ++++-----
- drivers/net/dpaa2/dpaa2_ethdev.c            | 26 ++++----
- drivers/net/dpaa2/dpaa2_ethdev.h            |  9 +--
- drivers/net/dpaa2/dpaa2_rxtx.c              | 42 +++++--------
- 8 files changed, 122 insertions(+), 111 deletions(-)
+ doc/guides/nics/dpaa2.rst              |  13 +
+ doc/guides/rel_notes/release_27_03.rst |   3 +
+ drivers/net/dpaa2/dpaa2_ethdev.c       | 349 ++++++++++++++-----------
+ drivers/net/dpaa2/dpaa2_ethdev.h       |   9 +-
+ 4 files changed, 226 insertions(+), 148 deletions(-)
 
-diff --git a/doc/guides/eventdevs/dpaa2.rst b/doc/guides/eventdevs/dpaa2.rst
-index 6d334471b7..ec483c8742 100644
---- a/doc/guides/eventdevs/dpaa2.rst
-+++ b/doc/guides/eventdevs/dpaa2.rst
-@@ -90,6 +90,15 @@ Parallel and atomic scheduling are supported. Ordered events retain the
- legacy parallel-queue path; the driver does not advertise ordered scheduling
- and does not provide ordered scheduling guarantees through that path.
+diff --git a/doc/guides/nics/dpaa2.rst b/doc/guides/nics/dpaa2.rst
+index 940eb8d5d6..72fab138b8 100644
+--- a/doc/guides/nics/dpaa2.rst
++++ b/doc/guides/nics/dpaa2.rst
+@@ -791,6 +791,19 @@ For four Rx TCs with 64 queues each, only queues 0 through 127 are exposed:
+ queues 0 through 63 belong to TC 0 and queues 64 through 127 belong to TC 1.
+ This Rx mapping is independent of the Tx channel/TC mapping.
  
-+Native queue detach
-+-------------------
++Receive congestion groups
++-------------------------
 +
-+When detaching an Ethernet Rx queue, a failed MC destination reset is logged
-+as a warning. Software attachment state is cleared and detach returns success,
-+but this does not confirm that the hardware destination was reset.
-+For crypto queue pairs, an MC detach error is returned and software attachment
-+state is retained.
++Rx queues in a TC share a custom congestion group when available.
++Its frame-based taildrop threshold is the sum of descriptor counts of
++successfully configured queues in that TC. Otherwise, per-queue byte-based
++taildrop applies. Disabling Rx taildrop disables both forms.
 +
- Event sequence metadata
++Failed taildrop restoration or queue release is retried before queue setup,
++release or device enable (start or link up). Enable fails if recovery cannot
++complete. Event-bound queues must be detached before pending release can
++finish, and cannot be reattached until release succeeds.
++
+ Transmit queue mapping
  ----------------------
  
-diff --git a/drivers/bus/fslmc/portal/dpaa2_hw_dpci.c b/drivers/bus/fslmc/portal/dpaa2_hw_dpci.c
-index 8fbff2db6c..228a45b8a6 100644
---- a/drivers/bus/fslmc/portal/dpaa2_hw_dpci.c
-+++ b/drivers/bus/fslmc/portal/dpaa2_hw_dpci.c
-@@ -258,7 +258,7 @@ void rte_dpaa2_free_dpci_dev(struct dpaa2_dpci_dev *dpci)
- 		if (dpci_dev != dpci)
- 			continue;
- 		for (i = 0; i < dpci_dev->rx_queue_num; i++) {
--			if (dpci_dev->rx_queue[i].cb) {
-+			if (dpci_dev->rx_queue[i].event_ctx.attached) {
- 				DPAA2_BUS_ERR("DPCI.%d Rx queue%d is still attached",
- 					dpci_dev->dpci_id, i);
- 				return;
-@@ -310,12 +310,13 @@ RTE_EXPORT_INTERNAL_SYMBOL(rte_dpaa2_dpci_link_attach)
- int
- rte_dpaa2_dpci_link_attach(struct dpaa2_dpci_dev *dpci_dev,
- 	enum dpci_dest dest_type, uint32_t dest_id, uint8_t priority,
--	dpaa2_queue_cb_dqrr_t *rx_cb, struct dpaa2_queue **txq)
-+	dpaa2_eventq_cb *rx_cb, struct dpaa2_queue **txq)
- {
- 	struct dpci_rx_queue_cfg rx_queue_cfg;
- 	uint16_t i;
- 	int ret;
- 	struct dpaa2_dpci_dev *peer_dpci;
-+	struct dpaa2_event_ctx *event_ctx;
+diff --git a/doc/guides/rel_notes/release_27_03.rst b/doc/guides/rel_notes/release_27_03.rst
+index fdcfc974fc..2d99e66982 100644
+--- a/doc/guides/rel_notes/release_27_03.rst
++++ b/doc/guides/rel_notes/release_27_03.rst
+@@ -90,6 +90,9 @@ New Features
+   Fixed Rx queue exposure to cap at 128 queues while preserving
+   hardware traffic-class boundaries for queue mapping and flow steering.
  
- 	if (!rx_cb) {
- 		DPAA2_BUS_ERR("DPCI.%d attach requires an Rx callback",
-@@ -349,7 +350,7 @@ rte_dpaa2_dpci_link_attach(struct dpaa2_dpci_dev *dpci_dev,
- 	rx_queue_cfg.order_preservation_en = 0;
- 
- 	for (i = 0; i < dpci_dev->rx_queue_num; i++) {
--		if (!dpci_dev->rx_queue[i].cb)
-+		if (!dpci_dev->rx_queue[i].event_ctx.attached)
- 			break;
- 	}
- 	if (i >= dpci_dev->rx_queue_num || i >= peer_dpci->tx_queue_num) {
-@@ -357,7 +358,8 @@ rte_dpaa2_dpci_link_attach(struct dpaa2_dpci_dev *dpci_dev,
- 		return -EBUSY;
- 	}
- 
--	rx_queue_cfg.user_ctx = (uint64_t)(&dpci_dev->rx_queue[i]);
-+	event_ctx = &dpci_dev->rx_queue[i].event_ctx;
-+	rx_queue_cfg.user_ctx = (uint64_t)event_ctx;
- 	ret = dpci_set_rx_queue(&dpci_dev->dpci, CMD_PRI_LOW,
- 		dpci_dev->token, i, &rx_queue_cfg);
- 	if (ret) {
-@@ -365,7 +367,8 @@ rte_dpaa2_dpci_link_attach(struct dpaa2_dpci_dev *dpci_dev,
- 			dpci_dev->dpci_id, i, ret);
- 		return ret;
- 	}
--	dpci_dev->rx_queue[i].cb = rx_cb;
-+	event_ctx->cb = rx_cb;
-+	event_ctx->attached = true;
- 
- 	/* The peer's Tx queue targets the local Rx queue configured above. */
- 	if (txq)
-@@ -386,8 +389,9 @@ rte_dpaa2_dpci_link_detach(struct dpaa2_dpci_dev *dpci_dev)
- 	int ret;
- 
- 	for (i = 0; i < dpci_dev->rx_queue_num; i++) {
--		if (!dpci_dev->rx_queue[i].cb)
-+		if (!dpci_dev->rx_queue[i].event_ctx.attached)
- 			continue;
-+		cfg.user_ctx = (uint64_t)&dpci_dev->rx_queue[i];
- 		ret = dpci_set_rx_queue(&dpci_dev->dpci, CMD_PRI_LOW,
- 			dpci_dev->token, i, &cfg);
- 		if (ret) {
-@@ -395,7 +399,7 @@ rte_dpaa2_dpci_link_detach(struct dpaa2_dpci_dev *dpci_dev)
- 				dpci_dev->dpci_id, i, ret);
- 			return ret;
- 		}
--		dpci_dev->rx_queue[i].cb = NULL;
-+		dpci_dev->rx_queue[i].event_ctx.attached = false;
- 	}
- 
- 	return 0;
-diff --git a/drivers/bus/fslmc/portal/dpaa2_hw_pvt.h b/drivers/bus/fslmc/portal/dpaa2_hw_pvt.h
-index e6bdf5eb7a..19a3296352 100644
---- a/drivers/bus/fslmc/portal/dpaa2_hw_pvt.h
-+++ b/drivers/bus/fslmc/portal/dpaa2_hw_pvt.h
-@@ -256,15 +256,31 @@ struct queue_storage_info_t {
- 
- struct dpaa2_queue;
- 
--typedef void (dpaa2_queue_cb_dqrr_t)(struct dpaa2_dpio_dev *dpio_dev,
--		const struct qbman_fd *fd,
--		const struct qbman_result *dq,
--		struct dpaa2_queue *rxq,
--		struct rte_event *ev);
--
- typedef void (dpaa2_queue_cb_eqresp_free_t)(uint16_t eqresp_ci,
- 					struct dpaa2_queue *dpaa2_q);
- 
-+typedef void (dpaa2_eventq_cb)(struct dpaa2_dpio_dev *dpio_dev,
-+	const struct qbman_result *dq, void *ctx, struct rte_event *ev);
++  Changed Rx taildrop from per-queue limits to a shared per-TC budget when
++  custom congestion groups are available.
 +
-+struct dpaa2_event_ctx {
-+	dpaa2_eventq_cb *cb;
-+	struct rte_event ev;
-+	bool attached;
-+};
-+
-+static __rte_always_inline void
-+dpaa2_event_header_set_from_ctx(const struct dpaa2_event_ctx *ctx, struct rte_event *ev,
-+	uint8_t event_type)
-+{
-+	ev->flow_id = ctx->ev.flow_id;
-+	ev->sub_event_type = ctx->ev.sub_event_type;
-+	ev->event_type = event_type;
-+	ev->op = RTE_EVENT_OP_NEW;
-+	ev->sched_type = ctx->ev.sched_type;
-+	ev->queue_id = ctx->ev.queue_id;
-+	ev->priority = ctx->ev.priority;
-+}
-+
- static __rte_always_inline uint8_t
- dpaa2_event_priority(uint8_t priority, uint8_t num_priorities)
- {
-@@ -291,8 +307,7 @@ struct __rte_cache_aligned dpaa2_queue {
- 		/**Egress*/
- 		struct qbman_result *cscn;
- 	};
--	struct rte_event ev;
--	dpaa2_queue_cb_dqrr_t *cb;
-+	struct dpaa2_event_ctx event_ctx;
- 	dpaa2_queue_cb_eqresp_free_t *cb_eqresp_free;
- 	struct dpaa2_bp_info *bp_array;
- 	/*to store tx_conf_queue corresponding to tx_queue*/
-@@ -699,13 +714,13 @@ void rte_dpaa2_free_dpci_dev(struct dpaa2_dpci_dev *dpci);
- __rte_internal
- int rte_dpaa2_dpci_link_attach(struct dpaa2_dpci_dev *dpci_dev,
- 	enum dpci_dest dest_type, uint32_t dest_id, uint8_t priority,
--	dpaa2_queue_cb_dqrr_t *rx_cb, struct dpaa2_queue **txq);
-+	dpaa2_eventq_cb *rx_cb, struct dpaa2_queue **txq);
- 
- /**
-  * Detach all attached Rx queues of an exclusively owned DPCI.
-  * The caller must quiesce producers and drain pending dequeues first.
-  * Successfully detached queues are reusable; on an MC error, the failed
-- * queue and remaining queues retain their callbacks for a subsequent retry.
-+ * queue and remaining queues remain attached for a subsequent retry.
-  * Do not release the DPCI or its destinations until this returns zero.
-  *
-  * @return 0 on success, or the MC error code on failure.
-diff --git a/drivers/crypto/dpaa2_sec/dpaa2_sec_dpseci.c b/drivers/crypto/dpaa2_sec/dpaa2_sec_dpseci.c
-index 8c97ee0046..56dc02d589 100644
---- a/drivers/crypto/dpaa2_sec/dpaa2_sec_dpseci.c
-+++ b/drivers/crypto/dpaa2_sec/dpaa2_sec_dpseci.c
-@@ -2157,6 +2157,7 @@ dpaa2_sec_queue_pair_setup(struct rte_cryptodev *dev, uint16_t qp_id,
- 		return -ENOMEM;
- 	}
- 
-+	memset(&qp->rx_vq.event_ctx, 0, sizeof(qp->rx_vq.event_ctx));
- 	qp->rx_vq.crypto_data = dev->data;
- 	qp->tx_vq.crypto_data = dev->data;
- 	retcode = dpaa2_queue_storage_alloc((&qp->rx_vq), 1);
-@@ -4164,20 +4165,16 @@ void dpaa2_sec_stats_reset(struct rte_cryptodev *dev)
- 
- static void __rte_hot
- dpaa2_sec_process_parallel_event(struct dpaa2_dpio_dev *dpio_dev,
--	const struct qbman_fd *fd, const struct qbman_result *dq,
--	struct dpaa2_queue *rxq, struct rte_event *ev)
-+	const struct qbman_result *dq, void *ctx, struct rte_event *ev)
- {
-+	const struct qbman_fd *fd = qbman_result_DQ_fd(dq);
-+	struct dpaa2_event_ctx *ev_ctx = ctx;
-+	struct dpaa2_queue *rxq = container_of(ev_ctx, struct dpaa2_queue, event_ctx);
- 	struct dpaa2_sec_qp *qp;
- 	struct qbman_swp *swp = dpio_dev->sw_portal;
- 
- 	qp = container_of(rxq, struct dpaa2_sec_qp, rx_vq);
--	ev->flow_id = rxq->ev.flow_id;
--	ev->sub_event_type = rxq->ev.sub_event_type;
--	ev->event_type = RTE_EVENT_TYPE_CRYPTODEV;
--	ev->op = RTE_EVENT_OP_NEW;
--	ev->sched_type = rxq->ev.sched_type;
--	ev->queue_id = rxq->ev.queue_id;
--	ev->priority = rxq->ev.priority;
-+	dpaa2_event_header_set_from_ctx(ev_ctx, ev, RTE_EVENT_TYPE_CRYPTODEV);
- 	ev->event_ptr = dpaa2_sec_fd_to_mbuf(fd, qp);
- 
- 	qbman_swp_dqrr_consume(swp, dq);
-@@ -4185,20 +4182,16 @@ dpaa2_sec_process_parallel_event(struct dpaa2_dpio_dev *dpio_dev,
- 
- static void
- dpaa2_sec_process_atomic_event(struct dpaa2_dpio_dev *dpio_dev,
--	const struct qbman_fd *fd, const struct qbman_result *dq,
--	struct dpaa2_queue *rxq, struct rte_event *ev)
-+	const struct qbman_result *dq, void *ctx, struct rte_event *ev)
- {
-+	const struct qbman_fd *fd = qbman_result_DQ_fd(dq);
-+	struct dpaa2_event_ctx *ev_ctx = ctx;
-+	struct dpaa2_queue *rxq = container_of(ev_ctx, struct dpaa2_queue, event_ctx);
- 	struct dpaa2_sec_qp *qp;
- 	struct rte_crypto_op *crypto_op;
- 
- 	qp = container_of(rxq, struct dpaa2_sec_qp, rx_vq);
--	ev->flow_id = rxq->ev.flow_id;
--	ev->sub_event_type = rxq->ev.sub_event_type;
--	ev->event_type = RTE_EVENT_TYPE_CRYPTODEV;
--	ev->op = RTE_EVENT_OP_NEW;
--	ev->sched_type = rxq->ev.sched_type;
--	ev->queue_id = rxq->ev.queue_id;
--	ev->priority = rxq->ev.priority;
-+	dpaa2_event_header_set_from_ctx(ev_ctx, ev, RTE_EVENT_TYPE_CRYPTODEV);
- 
- 	crypto_op = dpaa2_sec_fd_to_mbuf(fd, qp);
- 	dpaa2_dq_atomic_save(dq, crypto_op->sym->m_src, dpio_dev);
-@@ -4207,21 +4200,17 @@ dpaa2_sec_process_atomic_event(struct dpaa2_dpio_dev *dpio_dev,
- 
- static void __rte_hot
- dpaa2_sec_process_ordered_event(struct dpaa2_dpio_dev *dpio_dev,
--	const struct qbman_fd *fd, const struct qbman_result *dq,
--	struct dpaa2_queue *rxq, struct rte_event *ev)
-+	const struct qbman_result *dq, void *ctx, struct rte_event *ev)
- {
-+	const struct qbman_fd *fd = qbman_result_DQ_fd(dq);
-+	struct dpaa2_event_ctx *ev_ctx = ctx;
- 	struct rte_crypto_op *crypto_op;
-+	struct dpaa2_queue *rxq = container_of(ev_ctx, struct dpaa2_queue, event_ctx);
- 	struct dpaa2_sec_qp *qp;
- 	struct qbman_swp *swp = dpio_dev->sw_portal;
- 
- 	qp = container_of(rxq, struct dpaa2_sec_qp, rx_vq);
--	ev->flow_id = rxq->ev.flow_id;
--	ev->sub_event_type = rxq->ev.sub_event_type;
--	ev->event_type = RTE_EVENT_TYPE_CRYPTODEV;
--	ev->op = RTE_EVENT_OP_NEW;
--	ev->sched_type = rxq->ev.sched_type;
--	ev->queue_id = rxq->ev.queue_id;
--	ev->priority = rxq->ev.priority;
-+	dpaa2_event_header_set_from_ctx(ev_ctx, ev, RTE_EVENT_TYPE_CRYPTODEV);
- 	crypto_op = dpaa2_sec_fd_to_mbuf(fd, qp);
- 
- 	*dpaa2_seqn(crypto_op->sym->m_src) = DPAA2_ENQUEUE_FLAG_ORP;
-@@ -4249,13 +4238,14 @@ dpaa2_sec_eventq_attach(const struct rte_cryptodev *dev,
- 	struct dpseci_rx_queue_cfg cfg;
- 	uint8_t priority;
- 	int ret;
-+	struct dpaa2_event_ctx *ctx = &qp->rx_vq.event_ctx;
- 
- 	if (event->sched_type == RTE_SCHED_TYPE_PARALLEL)
--		qp->rx_vq.cb = dpaa2_sec_process_parallel_event;
-+		ctx->cb = dpaa2_sec_process_parallel_event;
- 	else if (event->sched_type == RTE_SCHED_TYPE_ATOMIC)
--		qp->rx_vq.cb = dpaa2_sec_process_atomic_event;
-+		ctx->cb = dpaa2_sec_process_atomic_event;
- 	else if (event->sched_type == RTE_SCHED_TYPE_ORDERED)
--		qp->rx_vq.cb = dpaa2_sec_process_ordered_event;
-+		ctx->cb = dpaa2_sec_process_ordered_event;
- 	else
- 		return -EINVAL;
- 
-@@ -4268,7 +4258,7 @@ dpaa2_sec_eventq_attach(const struct rte_cryptodev *dev,
- 	cfg.dest_cfg.priority = priority;
- 
- 	cfg.options |= DPSECI_QUEUE_OPT_USER_CTX;
--	cfg.user_ctx = (size_t)(&qp->rx_vq);
-+	cfg.user_ctx = (size_t)ctx;
- 	if (event->sched_type == RTE_SCHED_TYPE_ATOMIC) {
- 		cfg.options |= DPSECI_QUEUE_OPT_ORDER_PRESERVATION;
- 		cfg.order_preservation_en = 1;
-@@ -4310,7 +4300,8 @@ dpaa2_sec_eventq_attach(const struct rte_cryptodev *dev,
- 		return ret;
- 	}
- 
--	memcpy(&qp->rx_vq.ev, event, sizeof(struct rte_event));
-+	memcpy(&ctx->ev, event, sizeof(struct rte_event));
-+	ctx->attached = true;
- 
- 	return 0;
- }
-@@ -4322,19 +4313,24 @@ dpaa2_sec_eventq_detach(const struct rte_cryptodev *dev,
- {
- 	struct dpaa2_sec_dev_private *priv = dev->data->dev_private;
- 	struct fsl_mc_io *dpseci = (struct fsl_mc_io *)priv->hw;
-+	struct dpaa2_sec_qp *qp = dev->data->queue_pairs[qp_id];
- 	struct dpseci_rx_queue_cfg cfg;
- 	int ret;
- 
- 	memset(&cfg, 0, sizeof(struct dpseci_rx_queue_cfg));
--	cfg.options = DPSECI_QUEUE_OPT_DEST;
-+	cfg.options = DPSECI_QUEUE_OPT_DEST | DPSECI_QUEUE_OPT_USER_CTX;
- 	cfg.dest_cfg.dest_type = DPSECI_DEST_NONE;
-+	cfg.user_ctx = (uint64_t)&qp->rx_vq;
- 
- 	ret = dpseci_set_rx_queue(dpseci, CMD_PRI_LOW, priv->token,
- 				  qp_id, &cfg);
--	if (ret)
-+	if (ret) {
- 		DPAA2_SEC_ERR("Error in dpseci_set_queue: ret: %d", ret);
-+		return ret;
-+	}
-+	qp->rx_vq.event_ctx.attached = false;
- 
--	return ret;
-+	return 0;
- }
- 
- static struct rte_cryptodev_ops crypto_ops = {
-diff --git a/drivers/event/dpaa2/dpaa2_eventdev.c b/drivers/event/dpaa2/dpaa2_eventdev.c
-index 23cdcafb6b..6359b02ad1 100644
---- a/drivers/event/dpaa2/dpaa2_eventdev.c
-+++ b/drivers/event/dpaa2/dpaa2_eventdev.c
-@@ -257,14 +257,13 @@ static void dpaa2_eventdev_dequeue_wait(uint64_t timeout_ticks)
- 
- static void
- dpaa2_eventdev_process_parallel(struct dpaa2_dpio_dev *dpio_dev,
--	const struct qbman_fd *fd, const struct qbman_result *dq,
--	struct dpaa2_queue *rxq, struct rte_event *ev)
-+	const struct qbman_result *dq, void *ctx, struct rte_event *ev)
- {
-+	const struct qbman_fd *fd = qbman_result_DQ_fd(dq);
- 	struct qbman_swp *swp = dpio_dev->sw_portal;
--	struct rte_event *ev_temp =
--		(struct rte_event *)(size_t)DPAA2_GET_FD_ADDR(fd);
-+	struct rte_event *ev_temp = (void *)DPAA2_GET_FD_ADDR(fd);
- 
--	RTE_SET_USED(rxq);
-+	RTE_SET_USED(ctx);
- 
- 	*ev = *ev_temp;
- 	rte_free(ev_temp);
-@@ -274,13 +273,12 @@ dpaa2_eventdev_process_parallel(struct dpaa2_dpio_dev *dpio_dev,
- 
- static void
- dpaa2_eventdev_process_atomic(struct dpaa2_dpio_dev *dpio_dev,
--	const struct qbman_fd *fd, const struct qbman_result *dq,
--	struct dpaa2_queue *rxq, struct rte_event *ev)
-+	const struct qbman_result *dq, void *ctx, struct rte_event *ev)
- {
--	struct rte_event *ev_temp =
--		(struct rte_event *)(size_t)DPAA2_GET_FD_ADDR(fd);
-+	const struct qbman_fd *fd = qbman_result_DQ_fd(dq);
-+	struct rte_event *ev_temp = (void *)DPAA2_GET_FD_ADDR(fd);
- 
--	RTE_SET_USED(rxq);
-+	RTE_SET_USED(ctx);
- 
- 	*ev = *ev_temp;
- 	rte_free(ev_temp);
-@@ -296,8 +294,7 @@ dpaa2_eventdev_dequeue_burst(void *port, struct rte_event ev[],
- 	struct dpaa2_port *dpaa2_portal = port;
- 	struct dpaa2_eventq *evq_info;
- 	struct qbman_swp *swp;
--	const struct qbman_fd *fd;
--	struct dpaa2_queue *rxq;
-+	struct dpaa2_event_ctx *ctx;
- 	int num_pkts = 0, ret, i = 0, n;
- 	uint8_t channel_index;
- 
-@@ -358,10 +355,9 @@ dpaa2_eventdev_dequeue_burst(void *port, struct rte_event ev[],
- 		}
- 		qbman_swp_prefetch_dqrr_next(swp);
- 
--		fd = qbman_result_DQ_fd(dq);
--		rxq = (struct dpaa2_queue *)(size_t)qbman_result_DQ_fqd_ctx(dq);
--		if (rxq) {
--			rxq->cb(dpio_dev, fd, dq, rxq, &ev[num_pkts]);
-+		ctx = (void *)qbman_result_DQ_fqd_ctx(dq);
-+		if (ctx) {
-+			ctx->cb(dpio_dev, dq, ctx, &ev[num_pkts]);
- 		} else {
- 			qbman_swp_dqrr_consume(swp, dq);
- 			DPAA2_EVENTDEV_ERR("Null Return VQ received");
+   Removed the advertised ``RTE_ETH_TX_OFFLOAD_VLAN_INSERT`` capability
+   and software VLAN insertion from the Tx paths.
+   The implementation provided no hardware acceleration and added
 diff --git a/drivers/net/dpaa2/dpaa2_ethdev.c b/drivers/net/dpaa2/dpaa2_ethdev.c
-index 39f9ea27e2..6c9776bfdd 100644
+index d18d5da462..7ccb6af5e1 100644
 --- a/drivers/net/dpaa2/dpaa2_ethdev.c
 +++ b/drivers/net/dpaa2/dpaa2_ethdev.c
-@@ -2935,17 +2935,18 @@ int dpaa2_eth_eventq_attach(const struct rte_eth_dev *dev,
- 	struct dpaa2_dev_priv *eth_priv = dev->data->dev_private;
- 	struct fsl_mc_io *dpni = (struct fsl_mc_io *)dev->process_private;
- 	struct dpaa2_queue *dpaa2_ethq = eth_priv->rx_vq[eth_rx_queue_id];
-+	struct dpaa2_event_ctx *ctx = &dpaa2_ethq->event_ctx;
- 	uint8_t flow_id = dpaa2_ethq->flow_id;
- 	struct dpni_queue cfg;
- 	uint8_t options, priority;
- 	int ret;
- 
- 	if (queue_conf->ev.sched_type == RTE_SCHED_TYPE_PARALLEL)
--		dpaa2_ethq->cb = dpaa2_dev_process_parallel_event;
-+		ctx->cb = dpaa2_dev_process_parallel_event;
- 	else if (queue_conf->ev.sched_type == RTE_SCHED_TYPE_ATOMIC)
--		dpaa2_ethq->cb = dpaa2_dev_process_atomic_event;
-+		ctx->cb = dpaa2_dev_process_atomic_event;
- 	else if (queue_conf->ev.sched_type == RTE_SCHED_TYPE_ORDERED)
--		dpaa2_ethq->cb = dpaa2_dev_process_ordered_event;
-+		ctx->cb = dpaa2_dev_process_ordered_event;
- 	else
- 		return -EINVAL;
- 
-@@ -2989,7 +2990,7 @@ int dpaa2_eth_eventq_attach(const struct rte_eth_dev *dev,
- 	}
- 
- 	options |= DPNI_QUEUE_OPT_USER_CTX;
--	cfg.user_context = (size_t)(dpaa2_ethq);
-+	cfg.user_context = (uint64_t)ctx;
- 
- 	ret = dpni_set_queue(dpni, CMD_PRI_LOW, eth_priv->token, DPNI_QUEUE_RX,
- 			     dpaa2_ethq->tc_index, flow_id, options, &cfg);
-@@ -2998,7 +2999,8 @@ int dpaa2_eth_eventq_attach(const struct rte_eth_dev *dev,
- 		return ret;
- 	}
- 
--	memcpy(&dpaa2_ethq->ev, &queue_conf->ev, sizeof(struct rte_event));
-+	memcpy(&ctx->ev, &queue_conf->ev, sizeof(struct rte_event));
-+	ctx->attached = true;
- 
+@@ -714,6 +714,7 @@ dpaa2_free_rx_tx_queues(struct rte_eth_dev *dev)
+ 						RTE_MAX_LCORE);
+ 			dpaa2_queue_storage_free(dpaa2_q,
+ 				RTE_MAX_LCORE);
++			total_nb_rx_desc -= dpaa2_q->nb_desc;
+ 			priv->rx_queue_cfg_valid[i] = false;
+ 			priv->rx_vq[i] = NULL;
+ 		}
+@@ -953,6 +954,118 @@ dpaa2_eth_dev_configure(struct rte_eth_dev *dev)
  	return 0;
  }
-@@ -3016,15 +3018,19 @@ int dpaa2_eth_eventq_detach(const struct rte_eth_dev *dev,
- 	int ret;
  
- 	memset(&cfg, 0, sizeof(struct dpni_queue));
--	options = DPNI_QUEUE_OPT_DEST;
-+	options = DPNI_QUEUE_OPT_DEST | DPNI_QUEUE_OPT_USER_CTX;
- 	cfg.destination.type = DPNI_DEST_NONE;
-+	cfg.user_context = (uint64_t)dpaa2_ethq;
- 
- 	ret = dpni_set_queue(dpni, CMD_PRI_LOW, eth_priv->token, DPNI_QUEUE_RX,
--			     dpaa2_ethq->tc_index, flow_id, options, &cfg);
--	if (ret)
--		DPAA2_PMD_ERR("Error in dpni_set_queue: ret: %d", ret);
-+			dpaa2_ethq->tc_index, flow_id, options, &cfg);
++static int
++dpaa2_dev_rx_cg_taildrop_set(struct rte_eth_dev *dev, uint8_t tc, uint32_t nb_desc)
++{
++	struct dpaa2_dev_priv *priv = dev->data->dev_private;
++	struct dpni_taildrop taildrop = {0};
++	int ret;
++
++	taildrop.enable = nb_desc && !(priv->flags & DPAA2_RX_TAILDROP_OFF);
++	taildrop.units = DPNI_CONGESTION_UNIT_FRAMES;
++	taildrop.threshold = nb_desc;
++	ret = dpni_set_taildrop(dev->process_private, CMD_PRI_LOW, priv->token,
++		DPNI_CP_CONGESTION_GROUP, DPNI_QUEUE_RX, tc, tc, &taildrop);
 +	if (ret) {
-+		DPAA2_PMD_WARN("Failed(%d) to reset rxq.%d; continue detach",
-+			ret, eth_rx_queue_id);
++		DPAA2_PMD_ERR("TC %u: failed to set shared taildrop to %u: %d",
++			tc, nb_desc, ret);
 +	}
-+	dpaa2_ethq->event_ctx.attached = false;
- 
--	return ret;
++	return ret;
++}
++
++static int
++dpaa2_dev_rx_cg_taildrop_restore(struct rte_eth_dev *dev, uint8_t tc)
++{
++	struct dpaa2_dev_priv *priv = dev->data->dev_private;
++	int ret;
++
++	ret = dpaa2_dev_rx_cg_taildrop_set(dev, tc, priv->cg_desc[tc].cg_nb_desc);
++	priv->cg_desc[tc].cg_dirty = !!ret;
++	if (ret)
++		DPAA2_PMD_ERR("TC %u: shared taildrop rollback failed; recovery required", tc);
++	return ret;
++}
++
++static int
++dpaa2_dev_rx_queue_release_pending(struct rte_eth_dev *dev, uint16_t rx_queue_id)
++{
++	struct dpaa2_dev_priv *priv = dev->data->dev_private;
++	struct dpaa2_queue *dpaa2_q = priv->rx_vq[rx_queue_id];
++	struct fsl_mc_io *dpni = dev->process_private;
++	uint8_t options = 0;
++	uint32_t cg_nb_desc;
++	int ret;
++	struct dpni_queue cfg;
++
++	if (dpaa2_q->event_ctx.attached) {
++		DPAA2_PMD_ERR("Rx queue %u is still attached to an event destination",
++			rx_queue_id);
++		return -EBUSY;
++	}
++	if (priv->rx_queue_cfg_valid[rx_queue_id])
++		cfg = priv->rx_queue_cfg[rx_queue_id];
++	else
++		memset(&cfg, 0, sizeof(cfg));
++	PMD_INIT_FUNC_TRACE();
++
++	if (dpaa2_q->cgid != DPAA2_INVALID_CGID) {
++		options = DPNI_QUEUE_OPT_CLEAR_CGID;
++		cfg.cgid = dpaa2_q->cgid;
++		cg_nb_desc = priv->cg_desc[cfg.cgid].cg_nb_desc - dpaa2_q->nb_desc;
++		ret = dpaa2_dev_rx_cg_taildrop_set(dev, cfg.cgid, cg_nb_desc);
++		if (ret)
++			return ret;
++
++		ret = dpni_set_queue(dpni, CMD_PRI_LOW, priv->token, DPNI_QUEUE_RX,
++			dpaa2_q->tc_index, dpaa2_q->flow_id, options, &cfg);
++		if (ret) {
++			DPAA2_PMD_ERR("Unable to clear CGR from q=%u err=%d", dpaa2_q->fqid, ret);
++			dpaa2_dev_rx_cg_taildrop_restore(dev, cfg.cgid);
++			return ret;
++		}
++		priv->cg_desc[cfg.cgid].cg_nb_desc = cg_nb_desc;
++		priv->cg_desc[cfg.cgid].cgid_in_use--;
++		dpaa2_q->cgid = DPAA2_INVALID_CGID;
++	}
++	total_nb_rx_desc -= dpaa2_q->nb_desc;
++	dpaa2_q->nb_desc = 0;
++	priv->rx_queue_cfg_valid[rx_queue_id] = false;
++
++	/* keep the DPCON on the FQ across a reconfigure; freed at dev_close */
++	if (dpaa2_q->napi_dpcon)
++		dpaa2_dev_rx_queue_intr_unbind(dpaa2_q);
++
++	dpaa2_q->mb_pool = NULL;
++	dpaa2_q->fqid = DPAA2_INVALID_FQ_ID;
++	priv->rx_release_pending[rx_queue_id] = false;
 +	return 0;
++}
++
++static int
++dpaa2_dev_rx_cg_taildrop_sync(struct rte_eth_dev *dev)
++{
++	struct dpaa2_dev_priv *priv = dev->data->dev_private;
++	uint8_t tc;
++	uint16_t qid;
++	int ret;
++
++	for (tc = 0; tc < MAX_TCS; tc++) {
++		if (!priv->cg_desc[tc].cg_dirty)
++			continue;
++		ret = dpaa2_dev_rx_cg_taildrop_restore(dev, tc);
++		if (ret)
++			return ret;
++	}
++	for (qid = 0; qid < priv->nb_rx_queues; qid++) {
++		if (!priv->rx_release_pending[qid])
++			continue;
++		ret = dpaa2_dev_rx_queue_release_pending(dev, qid);
++		if (ret)
++			return ret;
++	}
++	return 0;
++}
++
+ /* Function to setup RX flow information. It contains traffic class ID,
+  * flow ID, destination configuration etc.
+  */
+@@ -971,9 +1084,11 @@ dpaa2_dev_rx_queue_setup(struct rte_eth_dev *dev,
+ 	struct dpni_queue cfg;
+ 	struct dpni_queue_id qid;
+ 	uint8_t options = 0;
+-	uint8_t flow_id;
+-	uint16_t queue_id;
+-	int i, ret;
++	uint16_t queue_id, flow_id;
++	uint32_t cg_nb_desc = 0;
++	struct dpni_taildrop taildrop;
++	struct dpaa2_rx_cg_desc *cg_desc = NULL;
++	int ret;
+ 
+ 	PMD_INIT_FUNC_TRACE();
+ 
+@@ -985,6 +1100,10 @@ dpaa2_dev_rx_queue_setup(struct rte_eth_dev *dev,
+ 		DPAA2_PMD_ERR("Detach Rx queue %u before reconfiguration", rx_queue_id);
+ 		return -EBUSY;
+ 	}
++	ret = dpaa2_dev_rx_cg_taildrop_sync(dev);
++	if (ret)
++		return ret;
++
+ 	if (!mb_pool || mb_pool->ops_index != priv->mem_ops_index || !mb_pool->pool_data) {
+ 		DPAA2_PMD_ERR("Rx queue %u requires a DPAA2 mempool", rx_queue_id);
+ 		return -EINVAL;
+@@ -1006,15 +1125,18 @@ dpaa2_dev_rx_queue_setup(struct rte_eth_dev *dev,
+ 			return ret;
+ 	}
+ 
+-	total_nb_rx_desc += nb_rx_desc;
+-	if (total_nb_rx_desc > MAX_NB_RX_DESC_IN_PEB &&
+-	    (priv->options & DPNI_OPT_V1_PFDR_IN_PEB)) {
+-		DPAA2_PMD_WARN("RX descriptor exceeds limit(%d) to load PFDR in PEB",
+-			       MAX_NB_RX_DESC_IN_PEB);
+-		DPAA2_PMD_WARN("Suggest removing 0x%08x from DPNI creating options(0x%08x)",
+-			       DPNI_OPT_V1_PFDR_IN_PEB, priv->options);
+-		DPAA2_PMD_WARN("Or reduce RX descriptor number(%d) per queue",
+-			       nb_rx_desc);
++	if (!priv->rx_queue_cfg_valid[rx_queue_id]) {
++		/* Release leaves destination and FLC programmed in hardware. */
++		ret = dpni_get_queue(dpni, CMD_PRI_LOW, priv->token, DPNI_QUEUE_RX,
++			dpaa2_q->tc_index, dpaa2_q->flow_id, &cfg, &qid);
++		if (ret) {
++			DPAA2_PMD_ERR("rxq %u: failed to read configuration: %d",
++				rx_queue_id, ret);
++			return ret;
++		}
++		cfg.cgid = DPAA2_INVALID_CGID;
++	} else {
++		cfg = priv->rx_queue_cfg[rx_queue_id];
+ 	}
+ 
+ 	dpaa2_q->offloads = rx_conf->offloads;
+@@ -1028,15 +1150,14 @@ dpaa2_dev_rx_queue_setup(struct rte_eth_dev *dev,
+ 	if (dev->data->dev_conf.intr_conf.rxq && !dpaa2_q->napi_dpcon) {
+ 		dpaa2_q->napi_dpcon = rte_dpaa2_alloc_dpcon_dev();
+ 		if (!dpaa2_q->napi_dpcon) {
+-			DPAA2_PMD_ERR("rxq %d: no DPCON for rx-queue interrupts",
+-				      rx_queue_id);
++			DPAA2_PMD_ERR("rxq %d: no DPCON for rx-queue interrupts", rx_queue_id);
+ 			ret = -ENODEV;
+ 			goto err_free_dpcon;
+ 		}
+ 		dpcon_allocated = true;
+ 		/* the DPCON must be enabled to generate CDAN notifications */
+ 		ret = dpcon_enable(&dpaa2_q->napi_dpcon->dpcon, CMD_PRI_LOW,
+-				   dpaa2_q->napi_dpcon->token);
++				dpaa2_q->napi_dpcon->token);
+ 		if (ret) {
+ 			DPAA2_PMD_ERR("rxq %d: dpcon_enable: %d", rx_queue_id, ret);
+ 			goto err_free_dpcon;
+@@ -1058,14 +1179,11 @@ dpaa2_dev_rx_queue_setup(struct rte_eth_dev *dev,
+ 		cfg.destination.id = dpaa2_q->napi_dpcon->dpcon_id;
+ 	}
+ 
+-	if (cfg.cgid == DPAA2_INVALID_CGID) {
+-		/* check if a private cgr available. */
+-		for (i = 0; i < priv->max_cgs; i++) {
+-			if (!priv->cgid_in_use[i]) {
+-				cfg.cgid = i;
+-				break;
+-			}
+-		}
++	if (dpaa2_q->tc_index < priv->max_cgs && dpaa2_q->tc_index < MAX_TCS) {
++		cfg.cgid = dpaa2_q->tc_index;
++		cg_desc = &priv->cg_desc[cfg.cgid];
++	} else {
++		cfg.cgid = DPAA2_INVALID_CGID;
+ 	}
+ 
+ 	if (cfg.cgid != DPAA2_INVALID_CGID)
+@@ -1091,93 +1209,57 @@ dpaa2_dev_rx_queue_setup(struct rte_eth_dev *dev,
+ 				&cfg.flc.value);
+ 		}
+ 	}
++	if (cg_desc) {
++		cg_nb_desc = cg_desc->cg_nb_desc - dpaa2_q->nb_desc + nb_rx_desc;
++		ret = dpaa2_dev_rx_cg_taildrop_set(dev, cfg.cgid, cg_nb_desc);
++		if (ret)
++			goto err_free_dpcon;
++	}
+ 	ret = dpni_set_queue(dpni, CMD_PRI_LOW, priv->token, DPNI_QUEUE_RX,
+ 			dpaa2_q->tc_index, flow_id, options, &cfg);
+ 	if (ret) {
+ 		DPAA2_PMD_ERR("Error in setting the rx flow: = %d", ret);
++		if (cfg.cgid != DPAA2_INVALID_CGID)
++			dpaa2_dev_rx_cg_taildrop_restore(dev, cfg.cgid);
+ 		goto err_free_dpcon;
+ 	}
++	if (cg_desc) {
++		if (!priv->rx_queue_cfg_valid[rx_queue_id])
++			cg_desc->cgid_in_use++;
++		cg_desc->cg_nb_desc = cg_nb_desc;
++	}
+ 	priv->rx_queue_cfg[rx_queue_id] = cfg;
+ 	priv->rx_queue_cfg_valid[rx_queue_id] = true;
+ 	dpaa2_q->cgid = cfg.cgid;
+-	if (cfg.cgid != DPAA2_INVALID_CGID)
+-		priv->cgid_in_use[cfg.cgid] = 1;
+ 	/* The committed queue now owns this destination, even if taildrop fails. */
+ 	dpcon_allocated = false;
+ 
+-	dpaa2_q->nb_desc = nb_rx_desc;
+-
+-	if (!(priv->flags & DPAA2_RX_TAILDROP_OFF)) {
+-		struct dpni_taildrop taildrop;
+-
+-		taildrop.enable = 1;
+-		/* Private CGR will use tail drop length as nb_rx_desc.
+-		 * for rest cases we can use standard byte based tail drop.
+-		 * There is no HW restriction, but number of CGRs are limited,
+-		 * hence this restriction is placed.
+-		 */
+-		if (dpaa2_q->cgid != DPAA2_INVALID_CGID) {
+-			/*enabling per rx queue congestion control */
+-			taildrop.threshold = nb_rx_desc;
+-			taildrop.units = DPNI_CONGESTION_UNIT_FRAMES;
+-			taildrop.oal = 0;
+-			DPAA2_PMD_DEBUG("Enabling CG Tail Drop on queue = %d",
+-					rx_queue_id);
+-			ret = dpni_set_taildrop(dpni, CMD_PRI_LOW, priv->token,
+-						DPNI_CP_CONGESTION_GROUP,
+-						DPNI_QUEUE_RX,
+-						dpaa2_q->tc_index,
+-						dpaa2_q->cgid, &taildrop);
+-		} else {
+-			/*enabling per rx queue congestion control */
++	if (cfg.cgid == DPAA2_INVALID_CGID) {
++		memset(&taildrop, 0, sizeof(taildrop));
++		if (!(priv->flags & DPAA2_RX_TAILDROP_OFF)) {
++			taildrop.enable = 1;
+ 			taildrop.threshold = CONG_THRESHOLD_RX_BYTES_Q;
+ 			taildrop.units = DPNI_CONGESTION_UNIT_BYTES;
+ 			taildrop.oal = CONG_RX_OAL;
+-			DPAA2_PMD_DEBUG("Enabling Byte based Drop on queue= %d",
+-					rx_queue_id);
+-			ret = dpni_set_taildrop(dpni, CMD_PRI_LOW, priv->token,
+-						DPNI_CP_QUEUE, DPNI_QUEUE_RX,
+-						dpaa2_q->tc_index, flow_id,
+-						&taildrop);
+-		}
+-		if (ret) {
+-			DPAA2_PMD_ERR("Error in setting taildrop. err=(%d)",
+-				ret);
+-			goto err_free_dpcon;
+-		}
+-	} else { /* Disable tail Drop */
+-		struct dpni_taildrop taildrop = {0};
+-		DPAA2_PMD_INFO("Tail drop is disabled on queue");
+-
+-		taildrop.enable = 0;
+-		if (dpaa2_q->cgid != DPAA2_INVALID_CGID) {
+-			ret = dpni_set_taildrop(dpni, CMD_PRI_LOW, priv->token,
+-					DPNI_CP_CONGESTION_GROUP, DPNI_QUEUE_RX,
+-					dpaa2_q->tc_index,
+-					dpaa2_q->cgid, &taildrop);
+-		} else {
+-			ret = dpni_set_taildrop(dpni, CMD_PRI_LOW, priv->token,
+-					DPNI_CP_QUEUE, DPNI_QUEUE_RX,
+-					dpaa2_q->tc_index, flow_id, &taildrop);
+ 		}
++		ret = dpni_set_taildrop(dpni, CMD_PRI_LOW, priv->token,
++			DPNI_CP_QUEUE, DPNI_QUEUE_RX, dpaa2_q->tc_index, flow_id, &taildrop);
+ 		if (ret) {
+-			DPAA2_PMD_ERR("Error in setting taildrop. err=(%d)",
+-				ret);
++			DPAA2_PMD_ERR("Error in setting taildrop. err=(%d)", ret);
+ 			goto err_free_dpcon;
+ 		}
+ 	}
+-	if (!priv->rx_queue_cfg_valid[rx_queue_id]) {
+-		/* Release leaves destination and FLC programmed in hardware. */
+-		ret = dpni_get_queue(dpni, CMD_PRI_LOW, priv->token, DPNI_QUEUE_RX,
+-				dpaa2_q->tc_index, dpaa2_q->flow_id, &cfg, &qid);
+-		if (ret) {
+-			DPAA2_PMD_ERR("rxq %u: failed to read configuration: %d",
+-				rx_queue_id, ret);
+-			goto err_free_dpcon;
+-		}
+-		cfg.cgid = DPAA2_INVALID_CGID;
+-	} else {
+-		cfg = priv->rx_queue_cfg[rx_queue_id];
++
++	total_nb_rx_desc += (int)nb_rx_desc - dpaa2_q->nb_desc;
++	dpaa2_q->nb_desc = nb_rx_desc;
++	if (total_nb_rx_desc > MAX_NB_RX_DESC_IN_PEB &&
++	    (priv->options & DPNI_OPT_V1_PFDR_IN_PEB)) {
++		DPAA2_PMD_WARN("RX descriptor exceeds limit(%d) to load PFDR in PEB",
++			       MAX_NB_RX_DESC_IN_PEB);
++		DPAA2_PMD_WARN("Suggest removing 0x%08x from DPNI creating options(0x%08x)",
++			       DPNI_OPT_V1_PFDR_IN_PEB, priv->options);
++		DPAA2_PMD_WARN("Or reduce RX descriptor number(%d) per queue",
++			       nb_rx_desc);
+ 	}
+ 
+ 	dpaa2_q->mb_pool = mb_pool;
+@@ -1209,8 +1291,8 @@ dpaa2_dev_tx_queue_setup(struct rte_eth_dev *dev,
+ 	struct fsl_mc_io *dpni = dev->process_private;
+ 	struct dpni_queue tx_conf_cfg;
+ 	struct dpni_queue tx_flow_cfg;
+-	uint8_t options = 0, flow_id;
+-	uint16_t channel_id;
++	uint8_t options = 0;
++	uint16_t channel_id, flow_id;
+ 	struct dpni_queue_id qid;
+ 	uint32_t tc_id, tx_fqid;
+ 	int ret;
+@@ -1349,49 +1431,16 @@ dpaa2_dev_rx_queue_intr_unbind(struct dpaa2_queue *dpaa2_q)
+ static void
+ dpaa2_dev_rx_queue_release(struct rte_eth_dev *dev, uint16_t rx_queue_id)
+ {
+-	struct dpaa2_queue *dpaa2_q = dev->data->rx_queues[rx_queue_id];
+-	struct dpaa2_dev_priv *priv = dpaa2_q->eth_data->dev_private;
+-	struct fsl_mc_io *dpni = dev->process_private;
+-	uint8_t options = 0;
++	struct dpaa2_dev_priv *priv = dev->data->dev_private;
+ 	int ret;
+-	struct dpni_queue cfg;
+ 
+ 	PMD_INIT_FUNC_TRACE();
+ 
+-	if (dpaa2_q->event_ctx.attached) {
+-		DPAA2_PMD_ERR("Detach Rx queue %u before release", rx_queue_id);
+-		return;
+-	}
+-	if (priv->rx_queue_cfg_valid[rx_queue_id])
+-		cfg = priv->rx_queue_cfg[rx_queue_id];
+-	else
+-		memset(&cfg, 0, sizeof(cfg));
+-
+-	if (dpaa2_q->cgid != DPAA2_INVALID_CGID) {
+-		options = DPNI_QUEUE_OPT_CLEAR_CGID;
+-		cfg.cgid = dpaa2_q->cgid;
+-
+-		ret = dpni_set_queue(dpni, CMD_PRI_LOW, priv->token,
+-				     DPNI_QUEUE_RX,
+-				     dpaa2_q->tc_index, dpaa2_q->flow_id,
+-				     options, &cfg);
+-		if (ret) {
+-			DPAA2_PMD_ERR("Unable to clear CGR from q=%u err=%d",
+-					dpaa2_q->fqid, ret);
+-			return;
+-		}
+-		priv->cgid_in_use[dpaa2_q->cgid] = 0;
+-		dpaa2_q->cgid = DPAA2_INVALID_CGID;
+-	}
+-	total_nb_rx_desc -= dpaa2_q->nb_desc;
+-	priv->rx_queue_cfg_valid[rx_queue_id] = false;
+-
+-	/* keep the DPCON on the FQ across a reconfigure; freed at dev_close */
+-	if (dpaa2_q->napi_dpcon)
+-		dpaa2_dev_rx_queue_intr_unbind(dpaa2_q);
+-
+-	dpaa2_q->mb_pool = NULL;
+-	dpaa2_q->fqid = DPAA2_INVALID_FQ_ID;
++	/* Ethdev clears its queue pointer even when this callback cannot finish. */
++	priv->rx_release_pending[rx_queue_id] = true;
++	ret = dpaa2_dev_rx_cg_taildrop_sync(dev);
++	if (ret)
++		DPAA2_PMD_ERR("rxq %u: release deferred after error %d", rx_queue_id, ret);
  }
  
  static int
+@@ -1629,6 +1678,10 @@ dpaa2_dev_start(struct rte_eth_dev *dev)
+ 		return -EPERM;
+ 	}
+ 
++	ret = dpaa2_dev_rx_cg_taildrop_sync(dev);
++	if (ret)
++		return ret;
++
+ 	/* napi: FQs are scheduled to their DPCON at rx_queue_setup, not here; just
+ 	 * select the channel burst (the worker subscribes its portal later)
+ 	 */
+@@ -2250,7 +2303,7 @@ dpaa2_dev_xstats_get(struct rte_eth_dev *dev,
+ 	struct rte_eth_xstat *xstats, unsigned int n)
+ {
+ 	struct fsl_mc_io *dpni = (struct fsl_mc_io *)dev->process_private;
+-	unsigned int i = 0, j = 0, num = RTE_DIM(dpaa2_xstats_strings);
++	unsigned int i = 0, num = RTE_DIM(dpaa2_xstats_strings);
+ 	struct dpaa2_dev_priv *priv = dev->data->dev_private;
+ 	union dpni_statistics value[13] = {};
+ 	struct dpni_rx_tc_policing_cfg cfg;
+@@ -2283,17 +2336,11 @@ dpaa2_dev_xstats_get(struct rte_eth_dev *dev,
+ 	if (retcode)
+ 		goto err;
+ 
+-	for (j = 0; j < priv->max_cgs; j++) {
+-		if (!priv->cgid_in_use[j]) {
+-			/* Get Counters from page_4*/
+-			retcode = dpni_get_statistics(dpni, CMD_PRI_LOW,
+-						      priv->token,
+-						      4, 0, &value[4]);
+-			if (retcode)
+-				goto err;
+-			break;
+-		}
+-	}
++	/* Get Counters from page_4, as in dpaa2_xstats_get_by_id(). */
++	retcode = dpni_get_statistics(dpni, CMD_PRI_LOW, priv->token,
++				      4, 0, &value[4]);
++	if (retcode)
++		goto err;
+ 
+ 	for (tc = 0; tc < priv->num_rx_tc; tc++) {
+ 		retcode = dpni_get_rx_tc_policing(dpni, CMD_PRI_LOW,
+@@ -2578,6 +2625,9 @@ dpaa2_dev_set_link_up(struct rte_eth_dev *dev)
+ 
+ 	/* Enable link if not already enabled */
+ 	if (!en) {
++		ret = dpaa2_dev_rx_cg_taildrop_sync(dev);
++		if (ret)
++			return ret;
+ 		ret = dpni_enable(dpni, CMD_PRI_LOW, priv->token);
+ 		if (ret) {
+ 			DPAA2_PMD_ERR("Interface Link UP failed (%d)", ret);
+@@ -3018,8 +3068,9 @@ int dpaa2_eth_eventq_attach(const struct rte_eth_dev *dev,
+ 	dpaa2_ethq = eth_priv->rx_vq[eth_rx_queue_id];
+ 	ctx = &dpaa2_ethq->event_ctx;
+ 	flow_id = dpaa2_ethq->flow_id;
+-	if (ctx->attached || dpaa2_ethq->napi_dpcon) {
+-		DPAA2_PMD_ERR("Rx queue %d already has an event or interrupt destination",
++	if (ctx->attached || dpaa2_ethq->napi_dpcon ||
++		eth_priv->rx_release_pending[eth_rx_queue_id]) {
++		DPAA2_PMD_ERR("Rx queue %d already has a destination or pending release",
+ 			eth_rx_queue_id);
+ 		return -EBUSY;
+ 	}
+@@ -3848,8 +3899,12 @@ dpaa2_dev_init(struct rte_eth_dev *eth_dev)
+ 	else
+ 		priv->max_cgs = 0;
+ 
+-	for (i = 0; i < priv->max_cgs; i++)
+-		priv->cgid_in_use[i] = 0;
++	memset(priv->cg_desc, 0, sizeof(struct dpaa2_rx_cg_desc) * MAX_TCS);
++	memset(priv->rx_release_pending, 0, sizeof(priv->rx_release_pending));
++	if (priv->max_cgs && priv->max_cgs < priv->num_rx_tc) {
++		DPAA2_PMD_WARN("Only %u CGIDs for %u Rx TCs; remaining TCs use queue taildrop",
++			priv->max_cgs, priv->num_rx_tc);
++	}
+ 
+ 	num_rx_queues = (uint16_t)attr.num_rx_tcs * attr.num_queues;
+ 	if (num_rx_queues > MAX_RX_QUEUES)
 diff --git a/drivers/net/dpaa2/dpaa2_ethdev.h b/drivers/net/dpaa2/dpaa2_ethdev.h
-index 9e4d0444c1..75001c2fec 100644
+index bea67ecca4..47055239b1 100644
 --- a/drivers/net/dpaa2/dpaa2_ethdev.h
 +++ b/drivers/net/dpaa2/dpaa2_ethdev.h
-@@ -588,14 +588,11 @@ uint16_t dpaa2_dev_prefetch_rx_channel(void *queue, struct rte_mbuf **bufs,
- uint16_t dpaa2_dev_rx_channel(void *queue, struct rte_mbuf **bufs,
- 			      uint16_t nb_pkts);
- void dpaa2_dev_process_parallel_event(struct dpaa2_dpio_dev *dpio_dev,
--	const struct qbman_fd *fd, const struct qbman_result *dq,
--	struct dpaa2_queue *rxq, struct rte_event *ev);
-+	const struct qbman_result *dq, void *ctx, struct rte_event *ev);
- void dpaa2_dev_process_atomic_event(struct dpaa2_dpio_dev *dpio_dev,
--	const struct qbman_fd *fd, const struct qbman_result *dq,
--	struct dpaa2_queue *rxq, struct rte_event *ev);
-+	const struct qbman_result *dq, void *ctx, struct rte_event *ev);
- void dpaa2_dev_process_ordered_event(struct dpaa2_dpio_dev *dpio_dev,
--	const struct qbman_fd *fd, const struct qbman_result *dq,
--	struct dpaa2_queue *rxq, struct rte_event *ev);
-+	const struct qbman_result *dq, void *ctx, struct rte_event *ev);
- uint16_t dpaa2_dev_tx(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts);
- uint16_t dpaa2_dev_tx_ordered(void *queue, struct rte_mbuf **bufs,
- 			      uint16_t nb_pkts);
-diff --git a/drivers/net/dpaa2/dpaa2_rxtx.c b/drivers/net/dpaa2/dpaa2_rxtx.c
-index 14af5c504c..829292a11f 100644
---- a/drivers/net/dpaa2/dpaa2_rxtx.c
-+++ b/drivers/net/dpaa2/dpaa2_rxtx.c
-@@ -1314,22 +1314,18 @@ dpaa2_dev_prefetch_rx_channel(void *queue, struct rte_mbuf **bufs,
+@@ -410,6 +410,12 @@ struct extract_s {
+ 	uint8_t *tc_extract_param[MAX_TCS];
+ };
  
- void __rte_hot
- dpaa2_dev_process_parallel_event(struct dpaa2_dpio_dev *dpio_dev,
--	const struct qbman_fd *fd, const struct qbman_result *dq,
--	struct dpaa2_queue *rxq, struct rte_event *ev)
-+	const struct qbman_result *dq, void *ctx, struct rte_event *ev)
- {
-+	const struct qbman_fd *fd = qbman_result_DQ_fd(dq);
-+	struct dpaa2_event_ctx *ev_ctx = ctx;
-+	struct dpaa2_queue *rxq = container_of(ev_ctx, struct dpaa2_queue, event_ctx);
- 	const struct dpaa2_dev_priv *priv = rxq->eth_data->dev_private;
- 	struct qbman_swp *swp = dpio_dev->sw_portal;
++struct dpaa2_rx_cg_desc {
++	uint8_t cgid_in_use;
++	uint32_t cg_nb_desc;
++	bool cg_dirty;
++};
++
+ struct dpaa2_dev_priv {
+ 	void *hw;
+ 	int32_t hw_id;
+@@ -440,7 +446,8 @@ struct dpaa2_dev_priv {
+ 	uint8_t num_channels;
+ 	uint8_t en_loose_ordered;
+ 	uint8_t max_cgs;
+-	uint8_t cgid_in_use[MAX_RX_QUEUES];
++	struct dpaa2_rx_cg_desc cg_desc[MAX_TCS];
++	bool rx_release_pending[MAX_RX_QUEUES];
+ 	uint16_t evq_attach_num;
  
- 	if (priv->svr_family != SVR_LX2160A)
- 		dpaa2_annotation_prefetch(fd);
- 
--	ev->flow_id = rxq->ev.flow_id;
--	ev->sub_event_type = rxq->ev.sub_event_type;
--	ev->event_type = RTE_EVENT_TYPE_ETHDEV;
--	ev->op = RTE_EVENT_OP_NEW;
--	ev->sched_type = rxq->ev.sched_type;
--	ev->queue_id = rxq->ev.queue_id;
--	ev->priority = rxq->ev.priority;
-+	dpaa2_event_header_set_from_ctx(ev_ctx, ev, RTE_EVENT_TYPE_ETHDEV);
- 
- 	dpaa2_dev_rx_print_parser_result(priv, fd);
- 	ev->mbuf = dpaa2_dev_fd_to_mbuf(priv, fd);
-@@ -1340,21 +1336,17 @@ dpaa2_dev_process_parallel_event(struct dpaa2_dpio_dev *dpio_dev,
- 
- void __rte_hot
- dpaa2_dev_process_atomic_event(struct dpaa2_dpio_dev *dpio_dev,
--	const struct qbman_fd *fd, const struct qbman_result *dq,
--	struct dpaa2_queue *rxq, struct rte_event *ev)
-+	const struct qbman_result *dq, void *ctx, struct rte_event *ev)
- {
-+	const struct qbman_fd *fd = qbman_result_DQ_fd(dq);
-+	struct dpaa2_event_ctx *ev_ctx = ctx;
-+	struct dpaa2_queue *rxq = container_of(ev_ctx, struct dpaa2_queue, event_ctx);
- 	const struct dpaa2_dev_priv *priv = rxq->eth_data->dev_private;
- 
- 	if (priv->svr_family != SVR_LX2160A)
- 		dpaa2_annotation_prefetch(fd);
- 
--	ev->flow_id = rxq->ev.flow_id;
--	ev->sub_event_type = rxq->ev.sub_event_type;
--	ev->event_type = RTE_EVENT_TYPE_ETHDEV;
--	ev->op = RTE_EVENT_OP_NEW;
--	ev->sched_type = rxq->ev.sched_type;
--	ev->queue_id = rxq->ev.queue_id;
--	ev->priority = rxq->ev.priority;
-+	dpaa2_event_header_set_from_ctx(ev_ctx, ev, RTE_EVENT_TYPE_ETHDEV);
- 
- 	dpaa2_dev_rx_print_parser_result(priv, fd);
- 	ev->mbuf = dpaa2_dev_fd_to_mbuf(priv, fd);
-@@ -1365,22 +1357,18 @@ dpaa2_dev_process_atomic_event(struct dpaa2_dpio_dev *dpio_dev,
- 
- void __rte_hot
- dpaa2_dev_process_ordered_event(struct dpaa2_dpio_dev *dpio_dev,
--	const struct qbman_fd *fd, const struct qbman_result *dq,
--	struct dpaa2_queue *rxq, struct rte_event *ev)
-+	const struct qbman_result *dq, void *ctx, struct rte_event *ev)
- {
-+	const struct qbman_fd *fd = qbman_result_DQ_fd(dq);
-+	struct dpaa2_event_ctx *ev_ctx = ctx;
-+	struct dpaa2_queue *rxq = container_of(ev_ctx, struct dpaa2_queue, event_ctx);
- 	const struct dpaa2_dev_priv *priv = rxq->eth_data->dev_private;
- 	struct qbman_swp *swp = dpio_dev->sw_portal;
- 
- 	if (priv->svr_family != SVR_LX2160A)
- 		dpaa2_annotation_prefetch(fd);
- 
--	ev->flow_id = rxq->ev.flow_id;
--	ev->sub_event_type = rxq->ev.sub_event_type;
--	ev->event_type = RTE_EVENT_TYPE_ETHDEV;
--	ev->op = RTE_EVENT_OP_NEW;
--	ev->sched_type = rxq->ev.sched_type;
--	ev->queue_id = rxq->ev.queue_id;
--	ev->priority = rxq->ev.priority;
-+	dpaa2_event_header_set_from_ctx(ev_ctx, ev, RTE_EVENT_TYPE_ETHDEV);
- 
- 	dpaa2_dev_rx_print_parser_result(priv, fd);
- 	ev->mbuf = dpaa2_dev_fd_to_mbuf(priv, fd);
+ 	/* Current hash distribution size per RX TC, written by
 -- 
 2.43.0
 
