@@ -2,75 +2,76 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1140F606A31A
-	for <dpdk-dev@archiver.kernel.org>; Thu, 10 Dec 2026 19:38:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A87FA606A31D
+	for <dpdk-dev@archiver.kernel.org>; Thu, 10 Dec 2026 19:47:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=C6Hs5PWW
+	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Fw7zPCyc
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id A50684028F;
-	Thu, 10 Dec 2026 20:38:51 +0100 (CET)
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com
- [209.85.210.173])
- by mails.dpdk.org (Postfix) with ESMTPS id D3E4440041
- for <dev@dpdk.org>; Thu, 10 Dec 2026 20:38:49 +0100 (CET)
-Received: by mail-pf1-f173.google.com with SMTP id
- d2e1a72fcca58-8e18dfa8957so16965b3a.3
- for <dev@dpdk.org>; Thu, 10 Dec 2026 11:38:49 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 5BD1E4029E;
+	Thu, 10 Dec 2026 20:47:33 +0100 (CET)
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com
+ [209.85.214.181])
+ by mails.dpdk.org (Postfix) with ESMTPS id D8D4E40041
+ for <dev@dpdk.org>; Thu, 10 Dec 2026 20:47:31 +0100 (CET)
+Received: by mail-pl1-f181.google.com with SMTP id
+ d9443c01a7336-2f0213202fdso447905ad.3
+ for <dev@dpdk.org>; Thu, 10 Dec 2026 11:47:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796931528;
- x=1797536328; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796932050;
+ x=1797536850; darn=dpdk.org; 
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=r6v0er+B0mJ/Vc4D6h/ulj7UI+6I/ci8kgtIA9YzbVw=;
- b=C6Hs5PWWkiZJu5Qs2r6GiJHbI2o3yMWQe1qJiQpmwMvII/KP6N3kwIattfnYHgvQNL
- TcFz3+AHVowor4MFlTAFdQuOGyPF0O8YY6zf0pJkcf1ybE2yRSyt7ISr9XAohKYY5owq
- 543+JORBQIFkIouC4Fdvu2gxX/ndFN3vwzu/e+RJcJ7o4qDlxIb1TYKodqwDqopkJtkC
- WJiCJvQjTRX7NBVfxu1PVfpc7L7HS+Hz0myxv/BPCZZL85CLfQEMg+5VwZVuMU/gqO0T
- XQu7MlYSNnmh+Mtzm3ocg4EMEVZ39OpBzOt1uYMchwbuBLTwJ11eMFZSUGfM39+Je1kl
- vw4w==
+ bh=PJgJ6rmcFcm9lGOAzV3HIW8+rSN0GgWeKeZNDvepvuw=;
+ b=Fw7zPCycTLYqKbTXX4bSKqgeLAMifVJu8Ip3XiLFr1YQQppXqOvsLGlVsAhZFFEBKK
+ x+05uaT1nw4PHlW3EZOKL5FVXMHyfC0hC6xZiNABO0b0K797qWQE7IUsxR6cIBwS+eYN
+ EmhGXITHj0T/DpjC+ARR3KBCo9x5Xd7OEBckJDwgsu/7DoxszXQLcp+rnBucKKRD2kOS
+ ywh8hOzo9suvfNNCIXvavi1gEfIERTZSkJfvlQW8O0mykmKkjoCT003/sUCfcvVVhsTl
+ ryMQABah+0aIovN8XFDOWxaO6MeaSXonkVDb668RT7FpYFtKKM4vrJphl4bTJW3Xi7Y7
+ AdNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796931528; x=1797536328;
+ d=1e100.net; s=20260707; t=1796932050; x=1797536850;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=r6v0er+B0mJ/Vc4D6h/ulj7UI+6I/ci8kgtIA9YzbVw=;
- b=ReDSHXQ/QMo18bzbNWrAooc0t2fGp7DW1cnkyFVHhhaucxCBeJQle5hud0f4zkiUNY
- d1neHx653P+VYjhCt8fUT1bn1UW2ZotaBqWnr+ovIGQG94rNBXHvDa5R/C1VKlz3GIW5
- w8uPu7Umy64fBmQ2xzixlWFNf74IX9leFKyI7xPRrnz4kuz+jUvkddgm75WTunIQltNf
- K/yiYiac1U7FTtDJa2nIgebU4p6zPLzmreUVR3Uos2UBXAJDljsOUK5W0A/XGbCglR6c
- skvX/sKHEefGVgFXwZ8ZkkpH/HC5QIxVTiMz3MZlA4ltQrumY4SU8GaR6BBAD0GXREwy
- GwCQ==
-X-Gm-Message-State: AB4q+uGJf362MIgRitT1JVPl466r70x8Szv3Sm1uP9W8UBA0Ax5WXN5/
- g9G0b2y8VaRlpaUTdN3UvgEqmyPwsDzCfrbxsVPTkyjfjF5aqqGkMk7vmfBPAw0n2xI=
-X-Gm-Gg: AZFdTZfwgA/WNCLBYpYko8KFZ3Jgc4WRV1T6YdxVtH5zbIen0RgBq9vP9J3r7EWXEyO
- 23aecOsYyPsEX7S8yq7AIeKo28wCt55atrAAVgRfM9Z5MztngBc92zfWns1kq9NVU6PEulT3i+K
- ajwk1ScaQBLTnh1q3iod5NXP/+c4JbOqQ44+B5mDCKSDbSNL2EN6c88hetQ557G79C14jK8rLxv
- rkdaxHLYAlE2MX287KsJqoSx0JgevaQ8pg2iSQjffN8pohSrlLPch6fRk9jZ+ko4V6X5Dd3m5Gi
- zDOpauWuJM6HBmpQABlPzwI3Lm8AAku7LEXpJEOpN5iD6VHQj0Uh4QzvG5u/BR18r2euXqB1sWJ
- 6RUZNDM2gViqrgWpPeeqfS72lCKOLPUEacFa7dwXzw1IyVRhMrjJGCZ+pAEdoh9ek8G73YsZy19
- 9VuDjHidLqrMOy2uNutv2MrRCAkV+GaQI1FtcKeGFiVnUPGK2dV+qkUbgCfumo5maFPnfR3D6HD
- Gxgds9wFRtR8cIsVXIP7Ktbh1Xud/rqHP8ZAITf9I8/nulJYOQ5L3NN0Q/oIHFjNouq9RLQ5CZz
- ISKSC0HkQ5elRHnTIyCxzJs0qAkl/7/G+HZoCKwH9RhQ2b6pB3Y/Iq3orfS+TYaJvaGq1a4=
-X-Received: by 2002:a05:6a00:170b:b0:8a0:3ed7:93a3 with SMTP id
- d2e1a72fcca58-8e7c535ae14mr566895b3a.29.1796931527980; 
- Thu, 10 Dec 2026 11:38:47 -0800 (PST)
+ bh=PJgJ6rmcFcm9lGOAzV3HIW8+rSN0GgWeKeZNDvepvuw=;
+ b=BKni3HCu3xanCd4YbfXe81FyzSBT7KnT+GL6xRVb7KWMKUGtFYMYJam5X0n+VALym7
+ 4TVgE2SDlwJ4uDrUVvugK/6otVLkNhLMaa0IX0wGLZds563mEFrx61vNwlq1IggEzhsU
+ nXyUVl2Gi4EDcj3kLPgLmhUsqFYQBhWUHwzw8By5YVIgClNb/FV52CEb+HERULwWWHd5
+ gCAt31w2YoKOdE3BgkYYPpFTP3XcL5BH367OO4PMbZyh0u1dxsRGleRb/8o+CJJaSBUv
+ Pa7v0EOrz8V+LBzLddHg9BzTop7Hu5RZmM9t0H3z1LczGVPHlpOCz5O7+L17YK8lQy6e
+ 9mZw==
+X-Gm-Message-State: AB4q+uHOpAXCySquZ805gWENNEs+Hhnnzb5XFrD4eEBdUKbDbnMgl+xU
+ rg75x99fMXf+i3mVGgN3bPTq/vdH1rs5suNg4PPa5ah0rQR03ax/gUSUH2dBix8M+WI=
+X-Gm-Gg: AZFdTZdbyqu6bJCLk1wQFicxh8s8j6X3r7zekAHStA5ORBxsLjbNOoaFFSKFzrXlS2S
+ mMCXzHpiIily++caa8zsCJIQNyVoMFX5hwRj93XQOtzPJzv9U49XYhFn/g0qom53anTI8Vig/7y
+ WakaT/KdMA0B/+O6IiQqZ58kfVsjkIBi3c65ldoDLEMdMTaZT7VAeOZlOyjmGFDfnc9Kvqbj/7/
+ asQb6qmUN3z6A8RKK6DWDwIVZOXWxHNIycifobtVxD7lfyUvROCie+vzb36CmzKzMNd+cplQMk4
+ EO6hM3XM79yYxoStDx1i47I8HqIN+vT8TF1bxDFOuEzROT5RlAhz9eC9dhLdAhre/9snpvvANtv
+ W1jiQ7LwzXLweB70bQzOV3B8sv1qQc3syAK1waS/N8np0lAtijY8y30BIZofyM4oDlEtrXGeiNe
+ D8if6kQRKmNxbfr1zWvConn+h2mn4pPVN0OGwPOjuyytdTtofLZpFbdLFqgfs8eAJy3DaWE1W/M
+ is95ZXR9SRBB8PQXzsReJDmr2S6Fy0vSxtXOZ2kIHZOXrrVmezzwR2GW9ywEORPvqHYcnyJt9gF
+ C+6i3jxHQzNlqwGqJyCgzIEnF19HbXSpdSCucku5leI2S3WDzHHSIfXQ57RbR9uyCFXVyOY=
+X-Received: by 2002:a17:902:e54e:b0:2f4:281f:7482 with SMTP id
+ d9443c01a7336-2f47bc65046mr4283145ad.46.1796932050124; 
+ Thu, 10 Dec 2026 11:47:30 -0800 (PST)
 Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8e7f19a2308sm59478b3a.17.2026.12.10.11.38.47
+ d9443c01a7336-2f47d8d04b3sm428995ad.6.2026.12.10.11.47.29
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 10 Dec 2026 11:38:47 -0800 (PST)
-Date: Thu, 10 Dec 2026 11:38:45 -0800
+ Thu, 10 Dec 2026 11:47:29 -0800 (PST)
+Date: Thu, 10 Dec 2026 11:47:28 -0800
 From: Stephen Hemminger <stephen@networkplumber.org>
-To: Scott Mitchell <scott.k.mitch1@gmail.com>
-Cc: dev@dpdk.org, thomas@monjalon.net, david.marchand@redhat.com,
- mb@smartsharesystems.com
-Subject: Re: [PATCH v2] net/af_packet: add Tx checksum offload
-Message-ID: <20261210113845.233d6c27@phoenix.local>
-In-Reply-To: <20261210080202.62620-1-scott.k.mitch1@gmail.com>
-References: <20261209072957.4430-1-scott.k.mitch1@gmail.com>
- <20261210080202.62620-1-scott.k.mitch1@gmail.com>
+To: Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>
+Cc: <dev@dpdk.org>, Jakub Grajciar <jgrajcia@cisco.com>, David Marchand
+ <david.marchand@redhat.com>, Thomas Monjalon <thomas@monjalon.net>,
+ <stable@dpdk.org>
+Subject: Re: [PATCH v5] net/memif: fix control channel teardown races
+Message-ID: <20261210114728.13b526f1@phoenix.local>
+In-Reply-To: <20261210092029.1333275-1-sriram.yagnaraman@ericsson.com>
+References: <20261209120143.215741-1-sriram.yagnaraman@ericsson.com>
+ <20261210092029.1333275-1-sriram.yagnaraman@ericsson.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
@@ -91,63 +92,57 @@ X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 10 Dec 2026 00:02:02 -0800
-Scott Mitchell <scott.k.mitch1@gmail.com> wrote:
+On Thu, 10 Dec 2026 10:20:29 +0100
+Sriram Yagnaraman <sriram.yagnaraman@ericsson.com> wrote:
 
-> Set PACKET_VNET_HDR so each frame carries a virtio_net_hdr, and use it
-> for IPv4, UDP and TCP Tx checksum offload. The PMD writes the IPv4 header
-> checksum and the L4 pseudo-header in the ring frame after the copy and
-> sets VIRTIO_NET_HDR_F_NEEDS_CSUM; the kernel completes the L4 checksum,
-> in the NIC when the device supports it. The mbuf is not written.
+> The control channel is torn down from two threads: the EAL interrupt
+> thread (memif_intr_handler() on peer hang-up, peer disconnect or
+> protocol error, and the bad descriptor alarm) and an application thread
+> (dev_stop/dev_close -> memif_disconnect()). Both race to unregister the
+> callback and free the channel and the device resources, which
+> memif_pmd_autotest hit as a SIGSEGV during teardown.
 > 
-> The header takes 10 bytes from each Rx and Tx frame, so the largest
-> packet for a given framesz is 10 bytes smaller.
+> Give the channel a single owner and serialize the device teardown:
 > 
-> Tunnel offloads are not advertised: af_packet cannot mark an skb as
-> encapsulated, so NICs that parse headers would checksum the outer L4
-> header, not the inner one. A packet that requests checksums with tunnel
-> offload flags, or with IPv6 extension headers other than Hop-by-Hop and
-> Destination Options, is dropped and counted in oerrors.
+>   - Whoever clears pmd->cc under cc_lock owns the channel and is the
+>     only one that frees it.
+>   - The device teardown (link, flags, queue eventfds, regions) is done
+>     under cc_lock by both the handler and memif_disconnect(), so the
+>     two can not overlap. After unlocking the handler touches only the
+>     channel, as the device may be closed and freed.
+>   - memif_cc_release() queues the optional disconnect reason, flushes
+>     the disconnect message and frees the channel, once no other thread
+>     can touch it. On the interrupt thread it tries a plain unregister
+>     first and defers the free only from the channel's own handler; on
+>     an application thread it waits the handler out.
+>   - memif_disconnect() takes the reason, so dev_close and the bad
+>     descriptor alarm no longer queue a message on pmd->cc themselves.
+>   - A peer disconnect goes through the handler's own release path
+>     instead of a nested memif_disconnect().
+>   - A handler that does not own the channel drops its callback so the
+>     EOF fd (level-triggered) can not re-fire and starve the owner.
+>   - Handlers use the channel they run on instead of re-reading pmd->cc,
+>     which the application thread may have cleared.
+>   - pmd->flags is written under cc_lock wherever the interrupt thread
+>     can run, so the server's DISABLED re-check when it publishes
+>     pmd->cc for a new peer can not be defeated by a lost update.
+>   - dev_start and dev_stop are refused in a secondary process: the
+>     control channel lives in shared memory but its callback is
+>     registered in the primary only, so a secondary must not create or
+>     free it, nor flip the shared started state behind the primary.
+>     dev_close also cancels the bad descriptor alarm itself.
 > 
-> Signed-off-by: Scott Mitchell <scott.k.mitch1@gmail.com>
-> Reviewed-by: Stephen Hemminger <stephen@networkplumber.org>
+> Fixes: 09c7e63a71f9 ("net/memif: introduce memory interface PMD")
+> Cc: stable@dpdk.org
+> 
+> Reported-by: Stephen Hemminger <stephen@networkplumber.org>
+> Suggested-by: Stephen Hemminger <stephen@networkplumber.org>
+> Signed-off-by: Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>
 > ---
 
-AI review spotted missing check here:
+I applied this to next-net but reworded the commit message
+to be more concise using claude. I have a prompt and also use
+the kernel review prompts slop indicator skill to try and control
+AI word salad.
 
- 
-Tx: IPv6 without extension headers does not check ip6->proto.
- 
-	if (ip == NULL && unlikely(m->l3_len != sizeof(ph))) {
- 
-    The walk this guards is what rejects a chain that disagrees with
-    l3_len, and it ends by checking nh against l4_proto.  An
-    application that sets l3_len to 40 on a packet that does carry
-    extension headers skips all of it: csum_start then points at the
-    first extension header, the pseudo-header sum is written six bytes
-    into it, and the kernel folds its result into the same place.  The
-    frame goes out with two bytes of the option mangled and the real
-    L4 checksum untouched.  Every other mismatch in the function is
-    dropped; this is the one that is transmitted.  The IPv4 path
-    already has the equivalent check, rte_ipv4_hdr_len(ip) !=
-    m->l3_len, and the same check for IPv6 is one line:
- 
-	} else if ((ol_flags & (RTE_MBUF_F_TX_IPV6 |
-				RTE_MBUF_F_TX_IP_CKSUM)) ==
-		   RTE_MBUF_F_TX_IPV6) {
-		ip6 = (const struct rte_ipv6_hdr *)(data + m->l2_len);
- 
-		/* l3_len includes any extension headers */
-		if (unlikely(m->l3_len < sizeof(*ip6) ||
-			     l4_off + l4_hdr_len > m->pkt_len))
-			return false;
-		if (unlikely(m->l3_len == sizeof(*ip6) &&
-			     ip6->proto != l4_proto))
-			return false;
-		l4_end = m->l2_len + sizeof(*ip6) +
-			 rte_be_to_cpu_16(ip6->payload_len);
-	} else {
- 
-    l4_proto is always UDP or TCP in this branch: IPv6 with IP_CKSUM
-    is rejected by the branch condition itself, and L4_NO_CKSUM on its
-    own leaves AF_PACKET_TX_CKSUM_FLAGS clear and returns at the top.
+
