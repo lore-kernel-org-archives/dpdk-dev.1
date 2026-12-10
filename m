@@ -2,77 +2,80 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB9CA606A31D
-	for <dpdk-dev@archiver.kernel.org>; Mon, 14 Dec 2026 13:53:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70552606A31D
+	for <dpdk-dev@archiver.kernel.org>; Mon, 14 Dec 2026 13:53:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=Y5vjL1Va
+	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=FiTUD+pn
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 6D71B400D2;
-	Mon, 14 Dec 2026 14:52:36 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id 481C74014C;
+	Mon, 14 Dec 2026 14:52:37 +0100 (CET)
 Received: from mx0b-0016f401.pphosted.com (mx0b-0016f401.pphosted.com
  [67.231.156.173])
- by mails.dpdk.org (Postfix) with ESMTPS id A2C8E40150
- for <dev@dpdk.org>; Thu, 10 Dec 2026 10:57:45 +0100 (CET)
+ by mails.dpdk.org (Postfix) with ESMTPS id 14AE340150
+ for <dev@dpdk.org>; Thu, 10 Dec 2026 10:57:54 +0100 (CET)
 Received: from pps.filterd (m0045851.ppops.net [127.0.0.1])
  by mx0b-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BA984DP4107602 for <dev@dpdk.org>; Thu, 10 Dec 2026 01:57:44 -0800
+ 6BA985UK4107632 for <dev@dpdk.org>; Thu, 10 Dec 2026 01:57:54 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=pfpt0220; bh=d
- auGuyAiz82GEpwgN/YSxlRqNxX3b1hwz+iYIA68lBg=; b=Y5vjL1Va8Jcet5/6C
- VG8eIcyiBij4TNoK+pG2KJ6h9v3h1Fybj372erTFU+Np6FD3hpBFFQkAFgaZcIqm
- TXVTYYw1ikp/IUE6BiMEuFEPsc7UtMg0ktxIbJFRDzoe9klXJQfFVWJNb66yFVFj
- D3srb0ntL6qXLfrhx05xEeGsjJOxEqS/H/indMJ65qLEeD1T5TOMJSlfYGnnn5Le
- sAX7/lR5l90l/DQtnuZ1OXa6o6h38TJvtiAPREfQLLZgg2HRvjjPNSsL3cvS12EM
- bw9tCkVJfHqYyaIG6B+GztLGuZOTLyznoQ4rxAbzxbOrCXDdYnQK9oGZFBIPSRae
- 9vCWQ==
+ :message-id:mime-version:references:subject:to; s=pfpt0220; bh=X
+ SX7+FdSuAOeEkH9cZrlpP4HyaVaEko9D7kI+5k42XI=; b=FiTUD+pnL0IEbwcKE
+ eA9wwusT835nNgsmO4LoC9+5UBpqYLNobKLa4fHo5GQLfFlASHI9Y6ghaHG8X3sz
+ sQmLyMb1YkuWleRHzzEfsM0eO4pIewT7UjfG4wFFUVIVjWNq6QUlSRaqmcuk8gd4
+ eHI3fSRFCb6E/KVbsgBaAfTflLMT5LWnRUPuLMBjKST0g6kPuzRWr5XtaozM5ek4
+ AuM3lUQ7o/+DNW0jT4/OmzKvjqjw7pxNR7ESW2f0sRHKme6LzFmV6G1X8E671jpp
+ EblPt8/su0K5bHBoO+iMgvmzyxxMR82PrIRZwzDnMsASE6KMPmlrNHTgEmqps+4Q
+ MtarQ==
 Received: from dc5-exch05.marvell.com ([199.233.59.128])
- by mx0b-0016f401.pphosted.com (PPS) with ESMTPS id 4jfs6c07g3-1
+ by mx0b-0016f401.pphosted.com (PPS) with ESMTPS id 4jfs6c07gj-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
- for <dev@dpdk.org>; Thu, 10 Dec 2026 01:57:44 -0800 (PST)
+ for <dev@dpdk.org>; Thu, 10 Dec 2026 01:57:53 -0800 (PST)
 Received: from DC5-EXCH05.marvell.com (10.69.176.209) by
  DC5-EXCH05.marvell.com (10.69.176.209) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.17; Thu, 10 Dec 2026 01:57:43 -0800
+ 15.2.2562.17; Thu, 10 Dec 2026 01:57:52 -0800
 Received: from maili.marvell.com (10.69.176.80) by DC5-EXCH05.marvell.com
  (10.69.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
- Transport; Thu, 10 Dec 2026 01:57:43 -0800
+ Transport; Thu, 10 Dec 2026 01:57:52 -0800
 Received: from kdhanawade.marvell.com (unknown [10.29.45.45])
- by maili.marvell.com (Postfix) with ESMTP id 9F9BE3F70B6;
- Thu, 10 Dec 2026 01:57:40 -0800 (PST)
+ by maili.marvell.com (Postfix) with ESMTP id 2797A3F70B6;
+ Thu, 10 Dec 2026 01:57:49 -0800 (PST)
 From: Alok Mishra <almishra@marvell.com>
 To: Nithin Dabilpuram <ndabilpuram@marvell.com>, Kiran Kumar K
  <kirankumark@marvell.com>, Sunil Kumar Kori <skori@marvell.com>, Satha Rao
  <skoteshwar@marvell.com>, Harman Kalra <hkalra@marvell.com>
-CC: <dev@dpdk.org>, <jerinj@marvell.com>
-Subject: [PATCH v2 1/2] common/cnxk: update RVU PF vector count
-Date: Thu, 10 Dec 2026 14:56:32 +0500
-Message-ID: <20261210095633.2332118-1-almishra@marvell.com>
+CC: <dev@dpdk.org>, <jerinj@marvell.com>, Ashwin Sekhar T K
+ <asekhar@marvell.com>
+Subject: [PATCH v2 2/2] common/cnxk: use cas128 to update pool op range on
+ cn20k
+Date: Thu, 10 Dec 2026 14:56:33 +0500
+Message-ID: <20261210095633.2332118-2-almishra@marvell.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261209062756.2281399-2-almishra@marvell.com>
+In-Reply-To: <20261210095633.2332118-1-almishra@marvell.com>
 References: <20261209062756.2281399-2-almishra@marvell.com>
+ <20261210095633.2332118-1-almishra@marvell.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAzOSBTYWx0ZWRfX64BMg2WmKw6i
- eckaB2k4hPTao9KXXy51teTIwEbCgd6b/Pu4aqvDLSe79zE83fzSsp2k6WaS97FBMd3JVRCF4ZG
- a10Arp84JIRsbHaARormE0mnhcwtAtg=
-X-Authority-Analysis: v=2.4 cv=WdOZ+EhX c=1 sm=1 tr=0 ts=6b1a7798 cx=c_pps
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAzOSBTYWx0ZWRfX9WupUwnY60Jd
+ UOBiDX+cmzsD2kJuO+yXpga6u8nNiAX0pWLmRzbUSJ3ZsrssU+HNumCOHYzAEW/d1+4oym5arD5
+ 0QNGGxjvR5EMSjVG2/DXPcJG32TyV/Q=
+X-Authority-Analysis: v=2.4 cv=WdOZ+EhX c=1 sm=1 tr=0 ts=6b1a77a1 cx=c_pps
  a=rEv8fa4AjpPjGxpoe8rlIQ==:117 a=rEv8fa4AjpPjGxpoe8rlIQ==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=l0iWHRpgs5sLHlkKQ1IR:22
- a=QXcCYyLzdtTjyudCfB6f:22 a=M5GUcnROAAAA:8 a=AmKkHK2Wni-RW07CWqEA:9
+ a=QXcCYyLzdtTjyudCfB6f:22 a=M5GUcnROAAAA:8 a=XhxYLYGZofHehPydlugA:9
  a=OBjm3rFKGHvpk9ecZwUJ:22
-X-Proofpoint-GUID: t_ZCYVT5L9V6HcCGzYsiOxJVpexZSrDd
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAzOSBTYWx0ZWRfXwvC81x5ufi80
- 55nj9NgJZgQjRr7a43sCDpcKsnut5FAy4toe/Zaxs3j/uSGg9ZTmRCRmbDMTc6VguUiN77i2Stn
- r4Y1maQE6kKdKNDo9qtjV9jRkpbEvAMZCBmhmEf4RjxTyqhafwipJ75Dgf0/VBagAe0OlCO/iq2
- onfsmI5JuTAgiMqkcHZ5WykgR9M2fzr/g/WUogl3dOl8C6MAQjoYvUI9L6fcIbeomX+g4Hm7yvO
- wCxHpqTxs+8HnjMepKvUudPGRkY3EQhaphuVB4isLqFCnv6cZCMPIQeDok/Ay065guctuKrrJhC
- lmCv1OoJaokJWECPnFRx0wuThkXV0E4vvPfCR0CAwTNv8SnNjhnDOTqMSyczsHpI47PWmz81Wmf
- XTfugXbRwFL7BSWnuuI1GMJq2oa5qbfCa7PXm0viulufn/KhJYqu8jh9Xi1o17fZZxQ6w53RMEk
- ifUffoev//NnYkTs/Sw==
-X-Proofpoint-ORIG-GUID: t_ZCYVT5L9V6HcCGzYsiOxJVpexZSrDd
+X-Proofpoint-GUID: jbH4TEbJcRztZvR9FuyN98cMYpORa5UL
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAzOSBTYWx0ZWRfX9t8TLSPzfNrm
+ Kg7RHYfW8eD7jqNqFCFtZLWfLII6PEgZBoEcTOW/ZnzNtoupL6yZ6iO47R2cKzUesLCDDUWHgO5
+ tPrSO74PeSydUqUq0s4r1jTBbtDZ4I0k4TZLYWesf3JvggSuj9pwV1AJJIWANloe1otJmQLFHMQ
+ uafcFoWJkquMo3dTb51owkjWcX/j9+4Cm2kn3Q/OZXTfkwG+EGUVMQnhh+RKH+/UrZ8ROrcfHEr
+ ivFPPJEEwOC11IKgJ84S8cR8ryW+ktqU7trfhB/Scb2M8+wlRtXg12dMQ8s1EkOXNTM1anvN1BF
+ yFViiP7FIVHfUJT7TFy9TqgKbym1HBSm+P3xPhLuA0w26OaL5LOfD/MTXuD2ADJ2Z7Q+UvuYR/5
+ fY2pxDPTO80/H+X8wVHm3LOLMjtwxzzH2VxbmfrxlUmwguUaoqMYMuDsxRSEPsGYONmEdgbA2V3
+ P/1klC5P15Abc0Y/khA==
+X-Proofpoint-ORIG-GUID: jbH4TEbJcRztZvR9FuyN98cMYpORa5UL
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
@@ -93,29 +96,50 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Harman Kalra <hkalra@marvell.com>
+From: Ashwin Sekhar T K <asekhar@marvell.com>
 
-With new vectors added to support ALT_AF feature, APPF mbox interrupt
-vector has been changed
+Use CAS128 write to update ptr_start/ptr_end in the pool
+(or halo) context on CN20K instead of STP.
 
-Signed-off-by: Harman Kalra <hkalra@marvell.com>
+Signed-off-by: Ashwin Sekhar T K <asekhar@marvell.com>
 ---
- drivers/common/cnxk/hw/rvu.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/common/cnxk/roc_io.h  | 2 +-
+ drivers/common/cnxk/roc_npa.c | 9 +++++++--
+ 2 files changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/common/cnxk/hw/rvu.h b/drivers/common/cnxk/hw/rvu.h
-index 01f19b0a16..77f6637716 100644
---- a/drivers/common/cnxk/hw/rvu.h
-+++ b/drivers/common/cnxk/hw/rvu.h
-@@ -187,7 +187,7 @@
- #define RVU_MBOX_PF_INT_VEC_VFPF_MBOX1	(0x5ull)
- #define RVU_MBOX_PF_INT_VEC_VFPF1_MBOX0 (0x6ull)
- #define RVU_MBOX_PF_INT_VEC_VFPF1_MBOX1 (0x7ull)
--#define RVU_MBOX_PF_INT_VEC_AFPF_MBOX	(0x8ull)
-+#define RVU_MBOX_PF_INT_VEC_AFPF_MBOX	(0x30ull)
+diff --git a/drivers/common/cnxk/roc_io.h b/drivers/common/cnxk/roc_io.h
+index 131578e625..98f25fdbd2 100644
+--- a/drivers/common/cnxk/roc_io.h
++++ b/drivers/common/cnxk/roc_io.h
+@@ -48,7 +48,7 @@
  
- #define RVU_MBOX_PF_VFPF_INTX(a)	 (0x1000 | (a) << 3)
- #define RVU_MBOX_PF_VFPF_INT_W1SX(a)	 (0x1020 | (a) << 3)
+ #if defined(__clang__)
+ static __plt_always_inline void
+-roc_atomic128_cas_noreturn(uint64_t swap0, uint64_t swap1, int64_t *ptr)
++roc_atomic128_cas_noreturn(uint64_t swap0, uint64_t swap1, uint64_t ptr)
+ {
+ 	register uint64_t x0 __asm("x0") = swap0;
+ 	register uint64_t x1 __asm("x1") = swap1;
+diff --git a/drivers/common/cnxk/roc_npa.c b/drivers/common/cnxk/roc_npa.c
+index 176a26dc6a..95ca7ba5f4 100644
+--- a/drivers/common/cnxk/roc_npa.c
++++ b/drivers/common/cnxk/roc_npa.c
+@@ -42,8 +42,13 @@ roc_npa_pool_op_range_set(uint64_t aura_handle, uint64_t start_iova,
+ 	lim[reg].ptr_start = PLT_MIN(lim[reg].ptr_start, start_iova);
+ 	lim[reg].ptr_end = PLT_MAX(lim[reg].ptr_end, end_iova);
+ 
+-	roc_store_pair(lim[reg].ptr_start, reg, start);
+-	roc_store_pair(lim[reg].ptr_end, reg, end);
++	if (roc_model_is_cn20k()) {
++		roc_atomic128_cas_noreturn(lim[reg].ptr_start, reg, start);
++		roc_atomic128_cas_noreturn(lim[reg].ptr_end, reg, end);
++	} else {
++		roc_store_pair(lim[reg].ptr_start, reg, start);
++		roc_store_pair(lim[reg].ptr_end, reg, end);
++	}
+ }
+ 
+ void
 -- 
 2.34.1
 
