@@ -2,49 +2,49 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDE07606A330
-	for <dpdk-dev@archiver.kernel.org>; Thu, 10 Dec 2026 12:33:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F17EF606A329
+	for <dpdk-dev@archiver.kernel.org>; Thu, 10 Dec 2026 12:33:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=fqhAMRnc
+	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=l0Ekk+Sd
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 3A7AE42D66;
-	Thu, 10 Dec 2026 13:30:11 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id 03DD3427E5;
+	Thu, 10 Dec 2026 13:30:12 +0100 (CET)
 Received: from inva130.nxp.com (inva130.nxp.com [92.121.32.55])
- by mails.dpdk.org (Postfix) with ESMTPS id 1687C410D5
+ by mails.dpdk.org (Postfix) with ESMTPS id 66091427C6
  for <dev@dpdk.org>; Thu, 10 Dec 2026 13:30:00 +0100 (CET)
 Received: from localhost (localhost [127.0.0.1])
- by inva130.nxp.com (Postfix) with ESMTP id E8305600049B;
- Thu, 10 Dec 2026 13:29:59 +0100 (CET)
+ by inva130.nxp.com (Postfix) with ESMTP id 429FC6000498;
+ Thu, 10 Dec 2026 13:30:00 +0100 (CET)
 X-Virus-Scanned: amavis at nxp.com
 Received: from inva130.nxp.com ([127.0.0.1])
  by localhost (inva130.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
- id pwm-zRjXl4-0; Thu, 10 Dec 2026 13:29:55 +0100 (CET)
+ id xZR6dpN4wvSE; Thu, 10 Dec 2026 13:29:58 +0100 (CET)
 Received: from aprdc01srsp001v.ap-rdc01.nxp.com
  (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
- by inva130.nxp.com (Postfix) with ESMTP id DE79A60000B2;
- Thu, 10 Dec 2026 13:29:54 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 inva130.nxp.com DE79A60000B2
+ by inva130.nxp.com (Postfix) with ESMTP id 5CBA16000491;
+ Thu, 10 Dec 2026 13:29:57 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 inva130.nxp.com 5CBA16000491
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
- s=nselector2; t=1796905795;
- bh=p9dMXI/6LOgp4n77f34LQBnJnjUQF7fMd7r4UkYrFLw=;
+ s=nselector2; t=1796905797;
+ bh=taygyGgSyZd9OtVcBZ0CiRlTggd+pVMT5jI+gkZlKQo=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=fqhAMRncJoX7JxQM0g0hPDdtFl+6TzwqSyJENpIuAecwPKlxJNOE5zVqp1x5XDmok
- R+ouqYR7GDwTwATkbxN0JZeDgAozEct1pZH33YIxizplnu5oSbDFeBP/1ihmH8z5EW
- k7YdUixIx33UAuRge72UCCPTRcpyQcuDrihVuzwu6BkhcplL1N+agO5BTv7pvBLdoy
- 6W/efq75T+s2aK5t7Ux383bWA20gqX5x2vYmS8O5W6qRxDsw1qbx+bzAgwnSNnxcgj
- lWE0jQrFQhgb79l/5OKZb5NyZoGsyaYKbjCKwIxDv+Gpuirc7mh9MjWmGthfDr03yd
- V2O8OyubkKwWA==
+ b=l0Ekk+Sd3z1JJDU8+V7NC8a516yGQdP08AYq/guWVHnQSy3LxROWZP1ADyUcjL6zu
+ sCK7x+B97ZbPA41mpX/b1fwCUDOLRCrC/djWUdcwAaNBP1EzY5hSZ7ppA4889rLwgV
+ 7WON9HpNycR7K6y90O6Pws2diNK+qKo5jZnfFO71uwI3h3Ut72Qyt/ZeTrLJIFWt+K
+ Rw1dkUha7cGiUuII3/dFLGgzUO/b3MyeHpImRZwX6E8JE4Ro6UINnvrHEGRYp0kGMQ
+ 2/T8g65CN/5MB8vPioMdttKJwrG2n/Gzg7zEuuvVAJ6ET8eHeFYwyz4mAxFzVjSuNa
+ 2DLkk5DNg385Q==
 Received: from lsv031405.swis.in-blr01.nxp.com
  (lsv031405.swis.in-blr01.nxp.com [92.120.147.93])
- by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id B309A18000B6;
- Thu, 10 Dec 2026 20:29:53 +0800 (+08)
+ by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id D356E180022C;
+ Thu, 10 Dec 2026 20:29:56 +0800 (+08)
 From: Prashant Gupta <prashant.gupta_3@nxp.com>
 To: stephen@networkplumber.org,
 	dev@dpdk.org
 Cc: jun.yang@nxp.com
-Subject: [PATCH 17/60] crypto/dpaa2_sec: use table-driven devargs parsing
-Date: Thu, 10 Dec 2026 17:58:58 +0530
-Message-ID: <20261210122942.1609436-18-prashant.gupta_3@nxp.com>
+Subject: [PATCH 25/60] drivers: batch DQRR consumption with per-DPIO control
+Date: Thu, 10 Dec 2026 17:59:06 +0530
+Message-ID: <20261210122942.1609436-26-prashant.gupta_3@nxp.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261210122942.1609436-1-prashant.gupta_3@nxp.com>
 References: <20261210122942.1609436-1-prashant.gupta_3@nxp.com>
@@ -69,361 +69,360 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jun Yang <jun.yang@nxp.com>
 
-Convert dpaa2_sec devargs handling to the shared dpaax_devargs table.
-Declare each argument key once to generate both the parsing table and
-the registered parameter string.
+Accumulate consumed DQRR indices and acknowledge them with a vector-mode
+DCAP write when half the ring is pending. Share the accumulator between
+pointer-based and index-based consumption, and allow a NULL result to
+flush pending acknowledgments without writing DCAP when none remain.
 
-Replace the custom parser with dpaax_get_devargs() and per-argument
-callbacks. Interpret drv_strict_order by value: zero selects loose
-ordering and a nonzero value selects strict ordering. Warn about
-unparseable or out-of-range integer values and leave the current
-setting unchanged. Process repeated arguments in command-line order.
+Flush pending acknowledgments before event dequeue waits and returns,
+before clearing NAPI portal interrupt status, and before releasing a
+DPIO portal.
 
-Move the dump level from process-global state to per-device private
-data, with error-only dumping as the default for each device. Validate
-dump mode values before converting them to the enum: warn and ignore
-negative values, and retain the existing full-dump clamp for values
-greater than two.
+Add the per-DPIO drv_dqrr_vec argument using the shared DPAAX devarg
+parser. Enable batching by default and retain immediate single-index
+acknowledgments when disabled. Register and document the argument.
 
 Signed-off-by: Jun Yang <jun.yang@nxp.com>
 ---
- doc/guides/cryptodevs/dpaa2_sec.rst         |  16 +-
- drivers/crypto/dpaa2_sec/dpaa2_sec_dpseci.c | 156 ++++++++------------
- drivers/crypto/dpaa2_sec/dpaa2_sec_priv.h   |   8 +
- 3 files changed, 81 insertions(+), 99 deletions(-)
+ doc/guides/nics/dpaa2.rst                     | 16 ++++++
+ drivers/bus/fslmc/portal/dpaa2_hw_dpio.c      | 26 ++++++++-
+ drivers/bus/fslmc/portal/dpaa2_hw_pvt.h       |  1 +
+ .../bus/fslmc/qbman/include/fsl_qbman_base.h  |  4 ++
+ .../fslmc/qbman/include/fsl_qbman_portal.h    |  8 ++-
+ drivers/bus/fslmc/qbman/qbman_portal.c        | 56 ++++++++++++++++---
+ drivers/bus/fslmc/qbman/qbman_portal.h        |  7 ++-
+ drivers/event/dpaa2/dpaa2_eventdev.c          |  6 +-
+ drivers/net/dpaa2/dpaa2_ethdev.c              |  1 +
+ 9 files changed, 112 insertions(+), 13 deletions(-)
 
-diff --git a/doc/guides/cryptodevs/dpaa2_sec.rst b/doc/guides/cryptodevs/dpaa2_sec.rst
-index 30283a5e57..176f6cde52 100644
---- a/doc/guides/cryptodevs/dpaa2_sec.rst
-+++ b/doc/guides/cryptodevs/dpaa2_sec.rst
-@@ -178,6 +178,15 @@ For enabling logs, use the following EAL parameter:
- Using ``crypto.dpaa2`` as log matching criteria, all Crypto PMD logs can be
- enabled which are lower than logging ``level``.
+diff --git a/doc/guides/nics/dpaa2.rst b/doc/guides/nics/dpaa2.rst
+index bbcc5a3442..0d48929f57 100644
+--- a/doc/guides/nics/dpaa2.rst
++++ b/doc/guides/nics/dpaa2.rst
+@@ -530,6 +530,22 @@ FSLMC device arguments support both object-level and type-level matching:
+ When both are present, the complete object-level argument set takes precedence;
+ it is not merged with the type-level argument set.
  
-+Device arguments
-+----------------
++DPIO consume mode
++~~~~~~~~~~~~~~~~~
 +
-+Argument values must be valid integers.
-+Values that cannot be parsed or represented as an integer produce a warning
-+and leave the current setting unchanged.
-+Repeated arguments are processed in command-line order;
-+the last valid value takes precedence.
++``drv_dqrr_vec`` is a per-DPIO switch: ``1`` (default) or any nonzero integer
++batches DQRR consumption acknowledgments; ``0`` acknowledges entries immediately.
++For example, ``fslmc:dpio.1,drv_dqrr_vec=0``.
 +
- Enabling debug prints
- ---------------------
- 
-@@ -186,6 +195,10 @@ error. There are 3 dump modes available 0, 1 and 2. Mode 0 means no dump print
- on error, mode 1 means dump HW error code and mode 2 means dump HW error code
- along with other useful debugging information like session, queue, descriptor
- data.
-+The dump mode is configured independently for each device.
-+Devices without an explicit setting use mode ``1``.
-+Negative values produce a warning and leave the current setting unchanged.
-+Values greater than ``2`` produce a warning and are adjusted to mode ``2``.
- e.g. ``fslmc:dpseci.1,drv_dump_mode=1``
- 
- Alternatively, set the environment variable ``drv_dump_mode`` to the desired mode value.
-@@ -198,7 +211,8 @@ Enable strict ordering
- ----------------------
- 
- Use dev arg option ``drv_strict_order=1`` to enable strict ordering.
--By default, loose ordering is set for ordered schedule type event.
-+A nonzero value enables strict ordering; zero selects loose ordering.
-+Loose ordering is the default for ordered schedule type events.
- e.g. ``fslmc:dpseci.1,drv_strict_order=1``
- 
- Alternatively, set the environment variable ``drv_strict_order=1``
-diff --git a/drivers/crypto/dpaa2_sec/dpaa2_sec_dpseci.c b/drivers/crypto/dpaa2_sec/dpaa2_sec_dpseci.c
-index 5b902df49b..062d2e71b6 100644
---- a/drivers/crypto/dpaa2_sec/dpaa2_sec_dpseci.c
-+++ b/drivers/crypto/dpaa2_sec/dpaa2_sec_dpseci.c
-@@ -31,6 +31,7 @@
- #include <fsl_dpseci.h>
- #include <fsl_mc_sys.h>
- #include <rte_hexdump.h>
++Invalid values are warned about and ignored; the last valid repeated value wins.
++If the argument list cannot be parsed, a warning is logged and defaults are retained.
++
++The setting is fixed at DPIO creation and shared by all consumers of the portal.
++Configure all relevant DPIOs to disable batching throughout the application.
++
++DPNI device arguments
++~~~~~~~~~~~~~~~~~~~~~
++
+ The device arguments below use zero to disable an option and a nonzero value
+ to enable it.
+ Invalid values produce a warning and leave the current setting unchanged.
+diff --git a/drivers/bus/fslmc/portal/dpaa2_hw_dpio.c b/drivers/bus/fslmc/portal/dpaa2_hw_dpio.c
+index 32652c0639..83552f8d86 100644
+--- a/drivers/bus/fslmc/portal/dpaa2_hw_dpio.c
++++ b/drivers/bus/fslmc/portal/dpaa2_hw_dpio.c
+@@ -32,7 +32,7 @@
+ #include <rte_memcpy.h>
+ #include <rte_string_fns.h>
+ #include <rte_cycles.h>
+-#include <rte_kvargs.h>
 +#include <dpaax_devarg.h>
+ #include <dev_driver.h>
  
- #include "dpaa2_sec_priv.h"
- #include "dpaa2_sec_event.h"
-@@ -55,18 +56,44 @@
- #define DPAA2_DEFAULT_NAT_T_PORT 4500
- #define NO_PREFETCH 0
- 
--#define DRIVER_DUMP_MODE "drv_dump_mode"
--#define DRIVER_STRICT_ORDER "drv_strict_order"
-+static void
-+dpaa2_sec_devarg_order_set(void *vdev, const char *key, int val)
-+{
-+	struct rte_cryptodev *dev = vdev;
-+	struct dpaa2_sec_dev_private *priv = dev->data->dev_private;
- 
--/* DPAA2_SEC_DP_DUMP levels */
--enum dpaa2_sec_dump_levels {
--	DPAA2_SEC_DP_NO_DUMP,
--	DPAA2_SEC_DP_ERR_DUMP,
--	DPAA2_SEC_DP_FULL_DUMP
-+	RTE_SET_USED(key);
-+	priv->en_loose_ordered = !val;
-+}
-+
-+static void
-+dpaa2_sec_devarg_dump_set(void *vdev, const char *key, int val)
-+{
-+	struct rte_cryptodev *dev = vdev;
-+	struct dpaa2_sec_dev_private *priv = dev->data->dev_private;
-+
-+	if (val < 0) {
-+		DPAA2_SEC_WARN("Negative value(%d) for %s, leaving current setting unchanged",
-+			val, key);
-+		return;
-+	}
-+	if (val > DPAA2_SEC_DP_FULL_DUMP) {
-+		DPAA2_SEC_WARN("%s: val(%d) > full dump(%d), changing to full dump",
-+			__func__, val, DPAA2_SEC_DP_FULL_DUMP);
-+		val = DPAA2_SEC_DP_FULL_DUMP;
-+	}
-+	priv->dump_level = (enum dpaa2_sec_dump_levels)val;
-+}
-+
-+#define DPAA2_DEVARGS(ENTRY) \
-+	ENTRY("drv_dump_mode", dpaa2_sec_devarg_dump_set, 0) \
-+	ENTRY("drv_strict_order", dpaa2_sec_devarg_order_set, 0)
-+
-+static const struct dpaax_devargs s_dpaa2_sec_devargs[] = {
-+	DPAA2_DEVARGS(DPAAX_DEVARG_TABLE_ENTRY)
- };
- 
- uint8_t cryptodev_driver_id;
--uint8_t dpaa2_sec_dp_dump = DPAA2_SEC_DP_ERR_DUMP;
- 
- static int s_dpaa2_sec_cntx_pos = -1;
- 
-@@ -1705,10 +1732,9 @@ dpaa2_sec_fd_to_mbuf(const struct qbman_fd *fd,
- static void
- dpaa2_sec_dump(struct rte_crypto_op *op, FILE *f)
+ #include <fslmc_logs.h>
+@@ -302,6 +302,7 @@ dpaa2_configure_stashing(struct dpaa2_dpio_dev *dpio_dev, int cpu_id, bool ethrx
+ static void dpaa2_put_qbman_swp(struct dpaa2_dpio_dev *dpio_dev)
  {
--	int i;
- 	dpaa2_sec_session *sess = NULL;
- 	struct ctxt_priv *priv;
--	uint8_t bufsize;
-+	uint8_t bufsize, i;
- 	struct rte_crypto_sym_op *sym_op;
- 
- 	if (op->sess_type == RTE_CRYPTO_OP_WITH_SESSION)
-@@ -1721,7 +1747,7 @@ dpaa2_sec_dump(struct rte_crypto_op *op, FILE *f)
- 	if (sess == NULL)
- 		goto mbuf_dump;
- 
--	priv = (struct ctxt_priv *)sess->ctxt;
-+	priv = sess->ctxt;
- 	fprintf(f, "\n****************************************\n"
- 		"session params:\n\tContext type:\t%d\n\tDirection:\t%s\n"
- 		"\tCipher alg:\t%d\n\tAuth alg:\t%d\n\tAead alg:\t%d\n"
-@@ -1750,7 +1776,7 @@ dpaa2_sec_dump(struct rte_crypto_op *op, FILE *f)
- 		sess->pdcp.hfn_threshold);
- 
- #endif
--	bufsize = (uint8_t)priv->flc_desc[0].flc.word1_sdl;
-+	bufsize = priv->flc_desc[0].flc.word1_sdl;
- 	fprintf(f, "Descriptor Dump:\n");
- 	for (i = 0; i < bufsize; i++)
- 		fprintf(f, "\tDESC[%d]:0x%x\n", i, priv->flc_desc[0].desc[i]);
-@@ -1956,10 +1982,10 @@ dpaa2_sec_enqueue_burst_ordered(void *qp, struct rte_crypto_op **ops,
- 
- static uint16_t
- dpaa2_sec_dequeue_burst(void *qp, struct rte_crypto_op **ops,
--			uint16_t nb_ops)
-+	uint16_t nb_ops)
- {
- 	/* Function is responsible to receive frames for a given device and VQ*/
--	struct dpaa2_sec_qp *dpaa2_qp = (struct dpaa2_sec_qp *)qp;
-+	struct dpaa2_sec_qp *dpaa2_qp = qp;
- 	struct qbman_result *dq_storage;
- 	uint32_t fqid = dpaa2_qp->rx_vq.fqid;
- 	int ret, num_rx = 0;
-@@ -1967,6 +1993,7 @@ dpaa2_sec_dequeue_burst(void *qp, struct rte_crypto_op **ops,
- 	struct qbman_swp *swp;
- 	const struct qbman_fd *fd;
- 	struct qbman_pull_desc pulldesc;
-+	struct dpaa2_sec_dev_private *priv = dpaa2_qp->rx_vq.crypto_data->dev_private;
- 
- 	if (!DPAA2_PER_LCORE_DPIO) {
- 		ret = dpaa2_affine_qbman_swp();
-@@ -2022,8 +2049,7 @@ dpaa2_sec_dequeue_burst(void *qp, struct rte_crypto_op **ops,
- 			is_last = 1;
- 			/* Check for valid frame. */
- 			status = (uint8_t)qbman_result_DQ_flags(dq_storage);
--			if (unlikely(
--				(status & QBMAN_DQ_STAT_VALIDFRAME) == 0)) {
-+			if (unlikely(!(status & QBMAN_DQ_STAT_VALIDFRAME))) {
- 				DPAA2_SEC_DP_DEBUG("No frame is delivered");
- 				continue;
- 			}
-@@ -2034,10 +2060,9 @@ dpaa2_sec_dequeue_burst(void *qp, struct rte_crypto_op **ops,
- 
- 		if (unlikely(fd->simple.frc)) {
- 			/* TODO Parse SEC errors */
--			if (dpaa2_sec_dp_dump > DPAA2_SEC_DP_NO_DUMP) {
--				DPAA2_SEC_DP_ERR("SEC returned Error - %x",
--						 fd->simple.frc);
--				if (dpaa2_sec_dp_dump > DPAA2_SEC_DP_ERR_DUMP)
-+			if (priv->dump_level > DPAA2_SEC_DP_NO_DUMP) {
-+				DPAA2_SEC_DP_ERR("SEC returned Error - %x", fd->simple.frc);
-+				if (priv->dump_level > DPAA2_SEC_DP_ERR_DUMP)
- 					dpaa2_sec_dump(ops[num_rx], stdout);
- 			}
- 
-@@ -2054,7 +2079,7 @@ dpaa2_sec_dequeue_burst(void *qp, struct rte_crypto_op **ops,
- 	dpaa2_qp->rx_vq.rx_pkts += num_rx;
- 
- 	DPAA2_SEC_DP_DEBUG("SEC RX pkts %d err pkts %" PRIu64, num_rx,
--				dpaa2_qp->rx_vq.err_pkts);
-+		dpaa2_qp->rx_vq.err_pkts);
- 	/*Return the total number of packets received to DPAA2 app*/
- 	return num_rx;
- }
-@@ -4378,72 +4403,6 @@ dpaa2_sec_uninit(const struct rte_cryptodev *dev)
- 	return 0;
- }
- 
--static int
--check_devargs_handler(const char *key, const char *value,
--		      void *opaque)
--{
--	struct rte_cryptodev *dev = (struct rte_cryptodev *)opaque;
--	struct dpaa2_sec_dev_private *priv = dev->data->dev_private;
--
--	if (!strcmp(key, "drv_strict_order")) {
--		priv->en_loose_ordered = false;
--	} else if (!strcmp(key, "drv_dump_mode")) {
--		dpaa2_sec_dp_dump = atoi(value);
--		if (dpaa2_sec_dp_dump > DPAA2_SEC_DP_FULL_DUMP) {
--			DPAA2_SEC_WARN("WARN: DPAA2_SEC_DP_DUMP_LEVEL is not "
--				      "supported, changing to FULL error"
--				      " prints");
--			dpaa2_sec_dp_dump = DPAA2_SEC_DP_FULL_DUMP;
--		}
--	} else
--		return -1;
--
--	return 0;
--}
--
--static void
--dpaa2_sec_get_devargs(struct rte_cryptodev *cryptodev, const char *key)
--{
--	struct dpaa2_sec_dev_private *internals;
--	struct rte_kvargs *kvlist;
--	struct rte_devargs *devargs;
--	int ret;
--	char *env;
--
--	internals = cryptodev->data->dev_private;
--
--	devargs = cryptodev->device->devargs;
--	if (!devargs)
--		goto env_set;
--
--	kvlist = rte_kvargs_parse(devargs->args, NULL);
--	if (!kvlist)
--		goto env_set;
--
--	if (!rte_kvargs_count(kvlist, key)) {
--		rte_kvargs_free(kvlist);
--		goto env_set;
--	}
--
--	ret = rte_kvargs_process(kvlist, key,
--			check_devargs_handler, (void *)cryptodev);
--	rte_kvargs_free(kvlist);
--	if (!ret)
--		return;
--
--env_set:
--	env = getenv(DRIVER_STRICT_ORDER);
--	if (env)
--		internals->en_loose_ordered = !atoi(env);
--
--	env = getenv(DRIVER_DUMP_MODE);
--	if (env) {
--		dpaa2_sec_dp_dump = atoi(env);
--		if (dpaa2_sec_dp_dump > DPAA2_SEC_DP_FULL_DUMP)
--			dpaa2_sec_dp_dump = DPAA2_SEC_DP_FULL_DUMP;
--	}
--}
--
- static int
- dpaa2_sec_dev_init(struct rte_cryptodev *cryptodev)
- {
-@@ -4477,12 +4436,16 @@ dpaa2_sec_dev_init(struct rte_cryptodev *cryptodev)
- 
- 	internals = cryptodev->data->dev_private;
- 
--	/*
--	 * For secondary processes, we don't initialise any further as primary
--	 * has already done this work. Only check we don't need a different
--	 * RX function
--	 */
--	if (rte_eal_process_type() != RTE_PROC_PRIMARY) {
-+	if (rte_eal_process_type() == RTE_PROC_PRIMARY) {
-+		internals->en_loose_ordered = true;
-+		internals->dump_level = DPAA2_SEC_DP_ERR_DUMP;
-+		dpaax_get_devargs(s_dpaa2_sec_devargs, cryptodev, NULL, dpaa2_logtype_sec);
-+	} else {
-+		/*
-+		 * For secondary processes, we don't initialise any further as primary
-+		 * has already done this work. Only check we don't need a different
-+		 * RX function
-+		 */
- 		DPAA2_SEC_DEBUG("Device already init by primary process");
- 		return 0;
+ 	if (dpio_dev) {
++		qbman_swp_dqrr_consume(dpio_dev->sw_portal, NULL);
+ 		/* rx-queue interrupts (net PMD) can arm a portal without the
+ 		 * event driver; tear it down unconditionally. Safe when never
+ 		 * armed: intr_deinit returns early if intr is not enabled.
+@@ -439,6 +440,22 @@ dpaa2_close_dpio_device(int object_id)
  	}
-@@ -4525,10 +4488,7 @@ dpaa2_sec_dev_init(struct rte_cryptodev *cryptodev)
- 	cryptodev->data->nb_queue_pairs = internals->max_nb_queue_pairs;
- 	internals->hw = dpseci;
- 	internals->token = token;
--	internals->en_loose_ordered = true;
+ }
  
--	dpaa2_sec_get_devargs(cryptodev, DRIVER_DUMP_MODE);
--	dpaa2_sec_get_devargs(cryptodev, DRIVER_STRICT_ORDER);
- 	DPAA2_SEC_INFO("driver %s: created", cryptodev->data->name);
- 	return 0;
- 
-@@ -4614,6 +4574,6 @@ RTE_PMD_REGISTER_DPAA2(CRYPTODEV_NAME_DPAA2_SEC_PMD, rte_dpaa2_sec_driver);
- RTE_PMD_REGISTER_CRYPTO_DRIVER(dpaa2_sec_crypto_drv,
- 		rte_dpaa2_sec_driver.driver, cryptodev_driver_id);
- RTE_PMD_REGISTER_PARAM_STRING(CRYPTODEV_NAME_DPAA2_SEC_PMD,
--		DRIVER_STRICT_ORDER "=<int>"
--		DRIVER_DUMP_MODE "=<int>");
-+		DPAA2_DEVARGS(DPAAX_DEVARG_STRING_ENTRY)
-+);
- RTE_LOG_REGISTER(dpaa2_logtype_sec, pmd.crypto.dpaa2, NOTICE);
-diff --git a/drivers/crypto/dpaa2_sec/dpaa2_sec_priv.h b/drivers/crypto/dpaa2_sec/dpaa2_sec_priv.h
-index bb97dd6dfc..a0bbdde9be 100644
---- a/drivers/crypto/dpaa2_sec/dpaa2_sec_priv.h
-+++ b/drivers/crypto/dpaa2_sec/dpaa2_sec_priv.h
-@@ -21,6 +21,13 @@ extern uint8_t cryptodev_driver_id;
- #define FLE_POOL_CACHE_SIZE	512
- #define FLE_SG_MEM_SIZE(num)	(FLE_POOL_BUF_SIZE + ((num) * 32))
- 
-+/* DPAA2_SEC_DP_DUMP levels */
-+enum dpaa2_sec_dump_levels {
-+	DPAA2_SEC_DP_NO_DUMP,
-+	DPAA2_SEC_DP_ERR_DUMP,
-+	DPAA2_SEC_DP_FULL_DUMP
++static void
++dpaa2_dpio_set_dqrr_vec(void *vdev, const char *key, int val)
++{
++	struct dpaa2_dpio_dev *dpio_dev = vdev;
++
++	RTE_SET_USED(key);
++	dpio_dev->dqrr_vec_enable = !!val;
++}
++
++#define DPAA2_DPIO_DEVARGS(ENTRY) \
++	ENTRY("drv_dqrr_vec", dpaa2_dpio_set_dqrr_vec, 0)
++
++static const struct dpaax_devargs s_dpio_devargs[] = {
++	DPAA2_DPIO_DEVARGS(DPAAX_DEVARG_TABLE_ENTRY)
 +};
 +
- #define MAX_QUEUES		64
- #define MAX_DESC_SIZE		64
- /** private data structure for each DPAA2_SEC device */
-@@ -35,6 +42,7 @@ struct dpaa2_sec_dev_private {
- 	/**< Max number of queue pairs supported by device */
- 	uint8_t en_ordered;
- 	uint8_t en_loose_ordered;
-+	enum dpaa2_sec_dump_levels dump_level;
+ static int
+ dpaa2_create_dpio_device(int vdev_fd,
+ 	struct vfio_device_info *obj_info,
+@@ -463,6 +480,9 @@ dpaa2_create_dpio_device(int vdev_fd,
+ 		DPAA2_BUS_ERR("Memory allocation failed for DPIO Device");
+ 		return -1;
+ 	}
++	dpio_dev->dqrr_vec_enable = true;
++	dpaax_get_devargs_impl(s_dpio_devargs, RTE_DIM(s_dpio_devargs),
++		&obj->device, dpio_dev, NULL, dpaa2_logtype_bus);
+ 
+ 	dpio_dev->dpio = NULL;
+ 	dpio_dev->hw_id = object_id;
+@@ -551,6 +571,7 @@ dpaa2_create_dpio_device(int vdev_fd,
+ 	p_des.soc_family = soc_family;
+ 	p_des.eqcr_mode = qman_eqcr_vb_ring;
+ 	p_des.cena_access_mode = qman_cena_fastest_access;
++	p_des.dqrr_vec_enable = dpio_dev->dqrr_vec_enable;
+ 
+ 	dpio_dev->sw_portal = qbman_swp_init(&p_des);
+ 	if (dpio_dev->sw_portal == NULL) {
+@@ -715,3 +736,6 @@ static struct rte_dpaa2_object rte_dpaa2_dpio_obj = {
  };
  
- struct dpaa2_sec_qp {
+ RTE_PMD_REGISTER_DPAA2_OBJECT(dpio, rte_dpaa2_dpio_obj);
++RTE_PMD_REGISTER_PARAM_STRING(dpio,
++	DPAA2_DPIO_DEVARGS(DPAAX_DEVARG_STRING_ENTRY)
++);
+diff --git a/drivers/bus/fslmc/portal/dpaa2_hw_pvt.h b/drivers/bus/fslmc/portal/dpaa2_hw_pvt.h
+index b58b926442..e154f6b10f 100644
+--- a/drivers/bus/fslmc/portal/dpaa2_hw_pvt.h
++++ b/drivers/bus/fslmc/portal/dpaa2_hw_pvt.h
+@@ -140,6 +140,7 @@ struct dpaa2_dpio_dev {
+ 	int32_t hw_id; /**< An unique ID of this DPIO device instance */
+ 	uint8_t intr_enabled; /**< DQRI portal interrupt already set up */
+ 	uint16_t ethrx_intr_refcnt; /**< rx queues currently armed on this portal */
++	bool dqrr_vec_enable;
+ 	struct dpaa2_portal_dqrr dpaa2_held_bufs;
+ };
+ 
+diff --git a/drivers/bus/fslmc/qbman/include/fsl_qbman_base.h b/drivers/bus/fslmc/qbman/include/fsl_qbman_base.h
+index 194c87c706..dee5b0a17b 100644
+--- a/drivers/bus/fslmc/qbman/include/fsl_qbman_base.h
++++ b/drivers/bus/fslmc/qbman/include/fsl_qbman_base.h
+@@ -7,6 +7,8 @@
+ #ifndef _FSL_QBMAN_BASE_H
+ #define _FSL_QBMAN_BASE_H
+ 
++#include <stdbool.h>
++
+ /**
+  * DOC: QBMan basic structures
+  *
+@@ -55,6 +57,7 @@ enum qbman_cena_access_mode {
+  * valid bit array mode are supported.
+  * @cena_access_mode: Mode used to access the CENA region, direct
+  *                    or memory backed.
++ * @dqrr_vec_enable: Enable batched DQRR consumption when supported.
+  *
+  * Descriptor for a QBMan software portal, expressed in terms that make sense to
+  * the user context. Ie. on MC, this information is likely to be true-physical,
+@@ -73,6 +76,7 @@ struct qbman_swp_desc {
+ 	uint32_t soc_family;
+ 	enum qbman_eqcr_mode eqcr_mode;
+ 	enum qbman_cena_access_mode cena_access_mode;
++	bool dqrr_vec_enable;
+ };
+ 
+ /* Driver object for managing a QBMan portal */
+diff --git a/drivers/bus/fslmc/qbman/include/fsl_qbman_portal.h b/drivers/bus/fslmc/qbman/include/fsl_qbman_portal.h
+index 5414637fff..29fa5616cb 100644
+--- a/drivers/bus/fslmc/qbman/include/fsl_qbman_portal.h
++++ b/drivers/bus/fslmc/qbman/include/fsl_qbman_portal.h
+@@ -449,7 +449,10 @@ void qbman_swp_prefetch_dqrr_next(struct qbman_swp *s);
+  * qbman_swp_dqrr_consume() -  Consume DQRR entries previously returned from
+  * qbman_swp_dqrr_next().
+  * @s: the software portal object.
+- * @dq: the DQRR entry to be consumed.
++ * @dq: the DQRR entry to be consumed, NULL to flush accumulated entries.
++ *
++ * Entries are consumed in batches. A caller that stops polling the portal
++ * must pass a NULL dq to release entries already processed.
+  */
+ __rte_internal
+ void qbman_swp_dqrr_consume(struct qbman_swp *s, const struct qbman_result *dq);
+@@ -458,6 +461,9 @@ void qbman_swp_dqrr_consume(struct qbman_swp *s, const struct qbman_result *dq);
+  * qbman_swp_dqrr_idx_consume() -  Given the DQRR index consume the DQRR entry
+  * @s: the software portal object.
+  * @dqrr_index: the DQRR index entry to be consumed.
++ *
++ * Entries are consumed in batches. Use qbman_swp_dqrr_consume(s, NULL) to
++ * flush accumulated indices before stopping polling.
+  */
+ __rte_internal
+ void qbman_swp_dqrr_idx_consume(struct qbman_swp *s, uint8_t dqrr_index);
+diff --git a/drivers/bus/fslmc/qbman/qbman_portal.c b/drivers/bus/fslmc/qbman/qbman_portal.c
+index 686cc73910..871592fe5f 100644
+--- a/drivers/bus/fslmc/qbman/qbman_portal.c
++++ b/drivers/bus/fslmc/qbman/qbman_portal.c
+@@ -9,13 +9,20 @@
+ #include "qbman_portal.h"
+ 
+ #include <eal_export.h>
++#include <rte_bitops.h>
+ 
+ /* QBMan portal management command codes */
+ #define QBMAN_MC_ACQUIRE       0x30
+ #define QBMAN_WQCHAN_CONFIGURE 0x46
+ 
+ /* Reverse mapping of QBMAN_CENA_SWP_DQRR() */
+-#define QBMAN_IDX_FROM_DQRR(p) (((unsigned long)p & 0x1ff) >> 6)
++#define QBMAN_DQRR_OFFSET_MASK 0x1ff
++#define QBMAN_DQRR_ENTRY_SHIFT 6
++#define QBMAN_IDX_FROM_DQRR(p) \
++	(((uintptr_t)(p) & QBMAN_DQRR_OFFSET_MASK) >> QBMAN_DQRR_ENTRY_SHIFT)
++
++#define DQRR_DCAP_CI_VEC_OFFSET 16
++#define DQRR_DCAP_CI_VEC_SELECT 0x100
+ 
+ /* QBMan FQ management command codes */
+ #define QBMAN_FQ_SCHEDULE	0x48
+@@ -285,6 +292,10 @@ struct qbman_swp *qbman_swp_init(const struct qbman_swp_desc *d)
+ 		p->dqrr.reset_bug = 0;
+ 	}
+ 
++	/* Flush at half capacity to leave space for further dequeues. */
++	p->dqrr.ci_vec_en = d->dqrr_vec_enable;
++	p->dqrr.ci_flush_th = p->dqrr.dqrr_size / 2;
++
+ 	ret = qbman_swp_sys_init(&p->sys, d, p->dqrr.dqrr_size);
+ 	if (ret) {
+ 		free(p);
+@@ -2226,21 +2237,48 @@ const struct qbman_result *qbman_swp_dqrr_next_mem_back(struct qbman_swp *s)
+ 	return p;
+ }
+ 
+-/* Consume DQRR entries previously returned from qbman_swp_dqrr_next(). */
++static __rte_always_inline void
++qbman_swp_dqrr_vec_flush(struct qbman_swp *s, uint8_t threshold)
++{
++	if (s->dqrr.ci_count < threshold)
++		return;
++
++	qbman_cinh_write(&s->sys, QBMAN_CINH_SWP_DCAP,
++		s->dqrr.ci_vector | DQRR_DCAP_CI_VEC_SELECT);
++	s->dqrr.ci_vector = 0;
++	s->dqrr.ci_count = 0;
++}
++
++static __rte_always_inline void
++qbman_swp_dqrr_vec_consume(struct qbman_swp *s, uint8_t idx)
++{
++	s->dqrr.ci_vector |= RTE_BIT32(idx + DQRR_DCAP_CI_VEC_OFFSET);
++	s->dqrr.ci_count++;
++	qbman_swp_dqrr_vec_flush(s, s->dqrr.ci_flush_th);
++}
++
++/** Consume a DQRR entry previously returned from qbman_swp_dqrr_next().
++ * A NULL result flushes pending consumption acknowledgments.
++ */
+ RTE_EXPORT_INTERNAL_SYMBOL(qbman_swp_dqrr_consume)
+-void qbman_swp_dqrr_consume(struct qbman_swp *s,
+-			    const struct qbman_result *dq)
++void qbman_swp_dqrr_consume(struct qbman_swp *s, const struct qbman_result *dq)
+ {
+-	qbman_cinh_write(&s->sys,
+-			QBMAN_CINH_SWP_DCAP, QBMAN_IDX_FROM_DQRR(dq));
++	if (unlikely(!dq))
++		qbman_swp_dqrr_vec_flush(s, 1);
++	else if (s->dqrr.ci_vec_en)
++		qbman_swp_dqrr_vec_consume(s, QBMAN_IDX_FROM_DQRR(dq));
++	else
++		qbman_cinh_write(&s->sys, QBMAN_CINH_SWP_DCAP, QBMAN_IDX_FROM_DQRR(dq));
+ }
+ 
+ /* Consume DQRR entries previously returned from qbman_swp_dqrr_next(). */
+ RTE_EXPORT_INTERNAL_SYMBOL(qbman_swp_dqrr_idx_consume)
+-void qbman_swp_dqrr_idx_consume(struct qbman_swp *s,
+-			    uint8_t dqrr_index)
++void qbman_swp_dqrr_idx_consume(struct qbman_swp *s, uint8_t dqrr_index)
+ {
+-	qbman_cinh_write(&s->sys, QBMAN_CINH_SWP_DCAP, dqrr_index);
++	if (s->dqrr.ci_vec_en)
++		qbman_swp_dqrr_vec_consume(s, dqrr_index);
++	else
++		qbman_cinh_write(&s->sys, QBMAN_CINH_SWP_DCAP, dqrr_index);
+ }
+ 
+ /*********************************/
+diff --git a/drivers/bus/fslmc/qbman/qbman_portal.h b/drivers/bus/fslmc/qbman/qbman_portal.h
+index 1cf7918309..2e25806c11 100644
+--- a/drivers/bus/fslmc/qbman/qbman_portal.h
++++ b/drivers/bus/fslmc/qbman/qbman_portal.h
+@@ -1,7 +1,7 @@
+ /* SPDX-License-Identifier: BSD-3-Clause
+  *
+  * Copyright (C) 2014-2016 Freescale Semiconductor, Inc.
+- * Copyright 2018-2020 NXP
++ * Copyright 2018-2020, 2026 NXP
+  *
+  */
+ 
+@@ -93,6 +93,11 @@ struct qbman_swp {
+ 		uint32_t valid_bit;
+ 		uint8_t dqrr_size;
+ 		int reset_bug;
++		/* DQRR indices awaiting a vector-mode DCAP write. */
++		bool ci_vec_en;
++		uint8_t ci_count;
++		uint8_t ci_flush_th;
++		uint32_t ci_vector;
+ 	} dqrr;
+ 	struct {
+ 		uint32_t pi;
+diff --git a/drivers/event/dpaa2/dpaa2_eventdev.c b/drivers/event/dpaa2/dpaa2_eventdev.c
+index 40c8d6f568..c1cbbb0615 100644
+--- a/drivers/event/dpaa2/dpaa2_eventdev.c
++++ b/drivers/event/dpaa2/dpaa2_eventdev.c
+@@ -320,11 +320,12 @@ dpaa2_eventdev_dequeue_burst(void *port, struct rte_event ev[],
+ 		dq = qbman_swp_dqrr_next(swp);
+ 		if (!dq) {
+ 			if (!num_pkts && timeout_ticks) {
++				qbman_swp_dqrr_consume(swp, NULL);
+ 				dpaa2_eventdev_dequeue_wait(timeout_ticks);
+ 				timeout_ticks = 0;
+ 				continue;
+ 			}
+-			return num_pkts;
++			break;
+ 		}
+ 		qbman_swp_prefetch_dqrr_next(swp);
+ 
+@@ -335,12 +336,15 @@ dpaa2_eventdev_dequeue_burst(void *port, struct rte_event ev[],
+ 		} else {
+ 			qbman_swp_dqrr_consume(swp, dq);
+ 			DPAA2_EVENTDEV_ERR("Null Return VQ received");
++			qbman_swp_dqrr_consume(swp, NULL);
+ 			return 0;
+ 		}
+ 
+ 		num_pkts++;
+ 	} while (num_pkts < nb_events);
+ 
++	/* Flush pending consumes even when the burst limit ends polling. */
++	qbman_swp_dqrr_consume(swp, NULL);
+ 	return num_pkts;
+ err:
+ 	for (n = 0; n < i; n++) {
+diff --git a/drivers/net/dpaa2/dpaa2_ethdev.c b/drivers/net/dpaa2/dpaa2_ethdev.c
+index 7084275ef6..a2262cd2f2 100644
+--- a/drivers/net/dpaa2/dpaa2_ethdev.c
++++ b/drivers/net/dpaa2/dpaa2_ethdev.c
+@@ -3153,6 +3153,7 @@ dpaa2_napi_drain_portal(struct dpaa2_dpio_dev *dpio)
+ 
+ 	while ((dq = qbman_swp_dqrr_next(dpio->sw_portal)))
+ 		qbman_swp_dqrr_consume(dpio->sw_portal, dq);
++	qbman_swp_dqrr_consume(dpio->sw_portal, NULL);
+ 	qbman_swp_interrupt_clear_status(dpio->sw_portal, 0xffffffff);
+ }
+ 
 -- 
 2.43.0
 
