@@ -2,71 +2,72 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57D1B606A31D
-	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 18:49:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A99EE606A31A
+	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 18:50:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ClUKJF/N
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=mnDBZxu/
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id C74A742E75;
-	Fri, 11 Dec 2026 19:48:48 +0100 (CET)
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com
- [209.85.210.171])
- by mails.dpdk.org (Postfix) with ESMTPS id F3A72427E0
- for <dev@dpdk.org>; Fri, 11 Dec 2026 19:48:42 +0100 (CET)
-Received: by mail-pf1-f171.google.com with SMTP id
- d2e1a72fcca58-8e23e2f6fb2so485278b3a.1
- for <dev@dpdk.org>; Fri, 11 Dec 2026 10:48:42 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id B54F542E60;
+	Fri, 11 Dec 2026 19:48:49 +0100 (CET)
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com
+ [209.85.210.172])
+ by mails.dpdk.org (Postfix) with ESMTPS id 8F2AF42DD1
+ for <dev@dpdk.org>; Fri, 11 Dec 2026 19:48:43 +0100 (CET)
+Received: by mail-pf1-f172.google.com with SMTP id
+ d2e1a72fcca58-8e1602a5d15so630465b3a.2
+ for <dev@dpdk.org>; Fri, 11 Dec 2026 10:48:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797014921;
- x=1797619721; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797014922;
+ x=1797619722; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=YKkZt+Gb/Le9fKEkH07XcP2vFtKmde8cPRjSSlRFCYQ=;
- b=ClUKJF/NP6GdyFZhAeoPC9EY/TLUgFh8okWr25BAMskPnBwO7L50I8lXd8rQhEw+3k
- EuBFeEH4ClT/JaSau2mnje68wmASGu6hcn6BAeXFnFB/6EYE1XJJk4WVbuCM0tW1PyvJ
- CMpFxEQpksdml7XK1ec42aY80C+/N3g6BFNtUSZak3YqXMspdThnc24Ugv+PjTm1koqX
- y6xsU3aX5r7iTnxbdf5Lm6MVOtPLe75sUBEzDjhH25+3U+umDZI4xZcmTCNA5J3IeCGT
- GXMCKLaXfs3DHN3GfaNgToi03TnxRuMXc/BnedwFmcQRpeBxwbAxV91uHGrOubJY8BgQ
- vu6Q==
+ bh=ecBTInXa0x13CZ/aDJS6lxMFBM5cC/+n6iEazxICGHs=;
+ b=mnDBZxu/wuE+2Jda7QjC50kCpTPqfnQYK/spuF3197k6Yi58sBqJVok9B1UjvMLQF1
+ Yb15gTH6CN9kXZ5QlFDabaZpmCA52pTd0V0LATcbVZbe9D8DyMKNBHF7tyA97Jqd6Aii
+ r8PpmgcR9V3fjshXHSU+rFJdLw4LPMlsJ8bKurbgTrIIjNZxCybkhs2MiDM5R6BMG88/
+ 5RMkq4myXZxNtz1x0m1VTWIrkVC1xTENd4ORNBtQXF5dsntXako5XKCtVTuidKjTn8M/
+ cJvXImq6B3fUO7ihTPP6DxcVtb8E6A0FnUqeTj8gva+Va32VUc9XZapj751kiyCuUk9Q
+ aJUQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797014921; x=1797619721;
+ d=1e100.net; s=20260707; t=1797014922; x=1797619722;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=YKkZt+Gb/Le9fKEkH07XcP2vFtKmde8cPRjSSlRFCYQ=;
- b=iK1JOSAegUG3njaShsUhXN+y4JWNZ0zfEmsLaMheA77+WZhhZMw+7AYExf5T6tDyUN
- X1EU63wO32zfNk/A5e0f3KYYHknAqZBdE13mpiw2DiGlt93KXqTrBmtbhZj483UW1Ug1
- dCb1604EgaNCuIwtRU8lMtCO551itdXc6hfbKuOPkOpZ6hV10IzJ9PfhJ/jz7Mu8ZQUm
- c8nZrzZfNIwYo3YUjnnC3W4vs+lhea4fj8zAg9Bcm7+32MtZLrnRryDbp3NhsMclOTL8
- QlgY4Ttv4P6K2epw021DALnfmBFqTQk7G0obMUCictpr5k+vh2jzIVciUR81dgQ8jRom
- BCYw==
-X-Gm-Message-State: AB4q+uHbOK66DVfBkuUQK7ndrh2YR194SQ0dtO0B8uJ9IfhD4Nn5WvOI
- HNj0U/197URjtY+1gDJVb9fZVurrmJIQTszForpeDkXoQrobX0i2Xsw1J354m1m/F0SzMlATldW
- WeAPR744=
-X-Gm-Gg: AZFdTZcaF9KQYakRsAr9g37f7D99RbeBEaiLMS+rMkwGzUMCt+wP8Ki0f53y7ZPML5h
- P8hCbZ9kqbPoKCvDUhHTSh+BsGx73u7KbHg8xtWWpSAofEyes2GvFHwybrdA//cPR8nrYf57nL7
- LktHLxv6Njy4mRn6DhBK13I8y+ZcOs6VmQudYM6gs1cLEeJKN6VTvol1XZ9Vd8MEk97I3WaRPvf
- UewlmPuG6G2OIsobWafbnuLXMOEqmk0dWrh/qjk/+qjiklfq76kgi9CrXmt5wogQNOvFMSmVbiR
- 6uastUWe7vQkExXu2+aRqAONejWEPoGI0wj3aQ09ojB+1NqXQQe8XhSfUyzICLaU4jlFlsDxYFB
- gLO69fSvMbnPxZa1eSasrs38iQ4LsTz12OnXKoh1WA1MzZ6zP8oSUsKXCOtMP1muxxBcofxAkFH
- zUbPysxyBY4G6DqQebJF7VDGDn0wbKewtS79J9sI9iuvjfOEYaUOo7NxiWWKUMypqXYlKhjGi/n
- F34LgllI9uRe5QVEwYcgFFZylQ+QzFodYl+/Q+MgYBTCYYn60IHS3LaGndQNp95AFujPhjjQQnz
- Wl1soXiVfX82risbJrNycpNt+TI+gSifYvcsGdyucjAyL4UAj3mcOeD0S5kG2vHqx6PY
-X-Received: by 2002:a05:6a00:2d16:b0:8e2:384f:3144 with SMTP id
- d2e1a72fcca58-8e7c6eefa4bmr3670111b3a.15.1797014921246; 
- Fri, 11 Dec 2026 10:48:41 -0800 (PST)
+ bh=ecBTInXa0x13CZ/aDJS6lxMFBM5cC/+n6iEazxICGHs=;
+ b=VtiLBdfvqMgTNBAIXmpFncMOzU+91EJF0PL7MWe8qfzn6Vdv9xmrhGl5FuIZ/FLvMi
+ vn7wUMQHQKaFxXZ3NRdMKaVQSLGGW0FwRWKlXt5CDn01nUoX88opMJocxHoxVjai9soN
+ GjCYNR1W6lLQBbcfRIy7cMZYJDb7FCNicYFpUPcT+UCEX5WovVQaceccisUUm3SdDLLv
+ Q4RZ42Jb8l2Zbm2IobahKeSzqvRSgV5dd/s6OO0OGl92Wp6ZEM8yK9fQVmfTH1oK9DlX
+ kI4ucMmNfXlulqlsrp40zntdaE7NzRN9JRaCzhWnHPsG10GKL1wZkvtFZoI5IwBYN2mQ
+ ve0w==
+X-Gm-Message-State: AB4q+uEDM+ilLhJ94WQYh2dhGNtPPMC2c3ClfvxgCB79oZynWi9oCni7
+ okctRlmD5TGOnqZvjk7wPc4VJ6hX06MG/Zr6kBFjwfxduzRfnDYgCcwMN3jqe2eBgEji25pZ6vk
+ HfIpnthQ=
+X-Gm-Gg: AZFdTZe2MWXaT7QYeiT0VtmyPk8Y2T+jfYZ7cTBozNMz9uA4LUIYB4cEIt6S1QnhI7Y
+ fjrZWhvnuzPCSyeDLa/mxMMpL0QUiaLZVosVAqYjoHDSgc4vmLwViGS+CVCX/xdBIGEL5pe4oj2
+ NYj5tgrjPywDHHOPNDZRQb88yM+HXQpqy3/NYaWdy3PnVw0qunQxdDErE6KuIGRZr2gMaFu6GU+
+ TXM1b5Wy1wtUi/TuwwytM/z1GF42sH/H06gnaPZklPFgLYVaER3jPZ0W9KF5I+697RvYhaDepGz
+ q/wmOIod3vtMPXebXsjJ/Tv7WtbNPleNm83IZMenutI1KVuHnRaTmLqcvPt8zjs2gz+SIViA5PI
+ L8jIFpo5lTDD2uDjKvKv7NsWq+PZIWJVTgtlMe3At4iuPWwWKJuf9hEt4NIH8FVYnZrg3rZ0Gtc
+ w4quMDWzcJU46S383UsP+HK+Qg4AXwEeiRaCu/Mb7BnU2caSWX4XUZZ+zBooMsfxF44ZU/HKp8e
+ Zfa5qTtQpqElBHoVplWqyxa4BdKX3mznJkDjtUoprn4KqklYBzOwcVIhwPHJm/jRIzjpPy6fLGm
+ wdRbuIwhLb6DZxgQ+aiSaLP71P+qPWsetlquYrbOb+V9+7oruJyt3heGhiXS2eQxxWM3
+X-Received: by 2002:a05:6a00:2307:b0:8e3:8df6:2d7d with SMTP id
+ d2e1a72fcca58-8e7c72e5829mr3307632b3a.22.1797014922012; 
+ Fri, 11 Dec 2026 10:48:42 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8e7f283f578sm2289356b3a.47.2026.12.11.10.48.40
+ d2e1a72fcca58-8e7f283f578sm2289356b3a.47.2026.12.11.10.48.41
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 10:48:40 -0800 (PST)
+ Fri, 11 Dec 2026 10:48:41 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
-Cc: Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH v7 10/69] test/kvargs: add numeric conversion cases
-Date: Fri, 11 Dec 2026 10:45:25 -0800
-Message-ID: <20261211184829.1063545-11-stephen@networkplumber.org>
+Cc: Stephen Hemminger <stephen@networkplumber.org>,
+ Chengwen Feng <fengchengwen@huawei.com>
+Subject: [PATCH v7 11/69] kvargs: add a socket ID handler
+Date: Fri, 11 Dec 2026 10:45:26 -0800
+Message-ID: <20261211184829.1063545-12-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211184829.1063545-1-stephen@networkplumber.org>
 References: <20261028141750.310963-1-stephen@networkplumber.org>
@@ -90,267 +91,180 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Cover the new conversion handlers: the value forms each accepts, the
-boundaries of every target type, and the malformed values which were
-silently accepted before.
+Device arguments naming a NUMA socket are common, and every driver that
+takes one open codes the same range check against RTE_MAX_NUMA_NODES.
+They do not agree on what the range is: dlb2 accepts RTE_MAX_NUMA_NODES
+itself, and turbo_sw and bbdev_null check only the upper bound, so a
+negative socket id is taken as valid.
 
-For each handler a good value checks both the return and the stored
-result, since a handler which reports success but writes nothing, or
-writes the wrong width, is the bug being guarded against. A bad value
-checks that the target is left alone, which is what lets a caller seed
-it with a default and ignore the error.
+Add a handler for these: rte_kvargs_handle_socket_id()
+It stores through an int and accepts -1,
+which is SOCKET_ID_ANY, through RTE_MAX_NUMA_NODES - 1.
+
+SOCKET_ID_ANY is spelled as a literal -1 rather than included from
+rte_memory.h, since kvargs sits below EAL.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
+Acked-by: Chengwen Feng <fengchengwen@huawei.com>
 ---
- app/test/test_kvargs.c | 221 +++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 221 insertions(+)
+ app/test/test_kvargs.c                 | 31 ++++++++++++++++++++++++++
+ doc/guides/prog_guide/devargs.rst      |  5 +++++
+ doc/guides/rel_notes/release_27_03.rst |  1 +
+ lib/kvargs/rte_kvargs.c                | 18 +++++++++++++++
+ lib/kvargs/rte_kvargs.h                | 27 ++++++++++++++++++++++
+ 5 files changed, 82 insertions(+)
 
 diff --git a/app/test/test_kvargs.c b/app/test/test_kvargs.c
-index a14b75948a..b74dfd6acb 100644
+index b74dfd6acb..f05c7918e9 100644
 --- a/app/test/test_kvargs.c
 +++ b/app/test/test_kvargs.c
-@@ -2,6 +2,8 @@
-  * Copyright 2014 6WIND S.A.
-  */
- 
-+#include <errno.h>
-+#include <stdint.h>
- #include <stdlib.h>
- #include <stdio.h>
- #include <string.h>
-@@ -328,6 +330,221 @@ static int test_invalid_kvargs(void)
- 	return -1;
+@@ -515,6 +515,36 @@ test_handle_bool(void)
+ 	return TEST_SUCCESS;
  }
  
-+/* Check the numeric conversion helpers on a value passed through kvargs. */
 +static int
-+handle_one(arg_handler_t handler, const char *value, void *opaque)
++test_handle_socket_id(void)
 +{
-+	struct rte_kvargs *kvlist;
-+	char args[128];
-+	int ret;
++	char buf[32];
 +
-+	if (value != NULL)
-+		snprintf(args, sizeof(args), "k=%s", value);
-+	else
-+		snprintf(args, sizeof(args), "k");
++	/* SOCKET_ID_ANY is a valid socket id, anything below it is not. */
++	CHECK_GOOD(rte_kvargs_handle_socket_id, int, "-1", -1);
++	CHECK_GOOD(rte_kvargs_handle_socket_id, int, "0", 0);
++	CHECK_BAD(rte_kvargs_handle_socket_id, int, "-2");
++	CHECK_BAD(rte_kvargs_handle_socket_id, int, "");
++	CHECK_BAD(rte_kvargs_handle_socket_id, int, "1x");
 +
-+	kvlist = rte_kvargs_parse(args, NULL);
-+	if (kvlist == NULL)
-+		return -1;
-+
-+	ret = rte_kvargs_process_opt(kvlist, "k", handler, opaque);
-+	rte_kvargs_free(kvlist);
-+
-+	/* rte_kvargs_process_opt() flattens the handler error to -1. */
-+	return ret;
-+}
-+
-+/* A handler must accept a good value, and leave the target alone otherwise. */
-+#define CHECK_GOOD(handler, type, str, expected) do { \
-+	type v = (type)0x5a; \
-+	TEST_ASSERT_SUCCESS(handle_one(handler, str, &v), \
-+			    "%s rejected \"%s\"", #handler, str); \
-+	TEST_ASSERT_EQUAL(v, (type)(expected), \
-+			  "%s(\"%s\") gave the wrong value", #handler, str); \
-+} while (0)
-+
-+#define CHECK_BAD(handler, type, str) do { \
-+	type v = (type)0x5a; \
-+	TEST_ASSERT_FAIL(handle_one(handler, str, &v), \
-+			 "%s accepted \"%s\"", #handler, str); \
-+	TEST_ASSERT_EQUAL(v, (type)0x5a, \
-+			  "%s clobbered the target on \"%s\"", #handler, str); \
-+} while (0)
-+
-+static int
-+test_handle_unsigned(void)
-+{
-+	CHECK_GOOD(rte_kvargs_handle_u8, uint8_t, "0", 0);
-+	CHECK_GOOD(rte_kvargs_handle_u8, uint8_t, "255", 255);
-+	CHECK_GOOD(rte_kvargs_handle_u8, uint8_t, "0xff", 255);
-+	CHECK_GOOD(rte_kvargs_handle_u8, uint8_t, "0XFF", 255);
-+	CHECK_GOOD(rte_kvargs_handle_u8, uint8_t, "+7", 7);
-+	/* A leading zero must not select octal. */
-+	CHECK_GOOD(rte_kvargs_handle_u8, uint8_t, "010", 10);
-+	CHECK_BAD(rte_kvargs_handle_u8, uint8_t, "256");
-+	CHECK_BAD(rte_kvargs_handle_u8, uint8_t, "-1");
-+
-+	CHECK_GOOD(rte_kvargs_handle_u16, uint16_t, "65535", 65535);
-+	CHECK_BAD(rte_kvargs_handle_u16, uint16_t, "65536");
-+
-+	CHECK_GOOD(rte_kvargs_handle_u32, uint32_t, "4294967295", UINT32_MAX);
-+	CHECK_BAD(rte_kvargs_handle_u32, uint32_t, "4294967296");
-+
-+	CHECK_GOOD(rte_kvargs_handle_u64, uint64_t, "18446744073709551615",
-+		   UINT64_MAX);
-+	CHECK_GOOD(rte_kvargs_handle_u64, uint64_t, "0xffffffffffffffff",
-+		   UINT64_MAX);
-+	CHECK_BAD(rte_kvargs_handle_u64, uint64_t, "18446744073709551616");
-+
-+	CHECK_GOOD(rte_kvargs_handle_uint, unsigned int, "42", 42);
-+	CHECK_GOOD(rte_kvargs_handle_size, size_t, "42", 42);
-+
-+	/* Malformed values, rejected for every width. */
-+	CHECK_BAD(rte_kvargs_handle_u32, uint32_t, "");
-+	CHECK_BAD(rte_kvargs_handle_u32, uint32_t, "abc");
-+	CHECK_BAD(rte_kvargs_handle_u32, uint32_t, "12abc");
-+	CHECK_BAD(rte_kvargs_handle_u32, uint32_t, "12 34");
-+	CHECK_BAD(rte_kvargs_handle_u32, uint32_t, "0x");
-+	CHECK_BAD(rte_kvargs_handle_u32, uint32_t, "0x0x10");
-+	CHECK_BAD(rte_kvargs_handle_u32, uint32_t, "0X0X10");
-+	CHECK_BAD(rte_kvargs_handle_u32, uint32_t, "--1");
-+	CHECK_BAD(rte_kvargs_handle_u32, uint32_t, "+-1");
-+	/* strtoull() would skip the space and negate what follows. */
-+	CHECK_BAD(rte_kvargs_handle_u32, uint32_t, "+ 1");
-+	CHECK_BAD(rte_kvargs_handle_u32, uint32_t, "- 1");
-+	CHECK_BAD(rte_kvargs_handle_u32, uint32_t, "+ -1");
-+	/* Trailing white space is fine, though. */
-+	CHECK_GOOD(rte_kvargs_handle_u32, uint32_t, " 12 ", 12);
-+
-+	/* A key with no value at all. */
++	/* The last valid value, and the first one past it. */
 +	{
-+		uint32_t v = 0x5a;
++		int socket = 0x5a;
 +
-+		TEST_ASSERT_FAIL(handle_one(rte_kvargs_handle_u32, NULL, &v),
-+				 "u32 accepted a key with no value");
-+		TEST_ASSERT_EQUAL(v, 0x5aU, "target clobbered");
++		snprintf(buf, sizeof(buf), "%d", RTE_MAX_NUMA_NODES - 1);
++		TEST_ASSERT_SUCCESS(handle_one(rte_kvargs_handle_socket_id, buf,
++					       &socket), "socket id %s rejected", buf);
++		TEST_ASSERT_EQUAL(socket, RTE_MAX_NUMA_NODES - 1, "wrong socket id");
++
++		snprintf(buf, sizeof(buf), "%d", RTE_MAX_NUMA_NODES);
++		TEST_ASSERT_FAIL(handle_one(rte_kvargs_handle_socket_id, buf,
++					    &socket), "socket id %s accepted", buf);
++		TEST_ASSERT_EQUAL(socket, RTE_MAX_NUMA_NODES - 1, "target clobbered");
 +	}
 +
 +	return TEST_SUCCESS;
 +}
 +
-+static int
-+test_handle_signed(void)
-+{
-+	CHECK_GOOD(rte_kvargs_handle_i8, int8_t, "-128", -128);
-+	CHECK_GOOD(rte_kvargs_handle_i8, int8_t, "127", 127);
-+	CHECK_BAD(rte_kvargs_handle_i8, int8_t, "-129");
-+	CHECK_BAD(rte_kvargs_handle_i8, int8_t, "128");
-+
-+	CHECK_GOOD(rte_kvargs_handle_i16, int16_t, "-32768", -32768);
-+	CHECK_BAD(rte_kvargs_handle_i16, int16_t, "32768");
-+
-+	CHECK_GOOD(rte_kvargs_handle_i32, int32_t, "-2147483648", INT32_MIN);
-+	CHECK_BAD(rte_kvargs_handle_i32, int32_t, "2147483648");
-+
-+	/* INT64_MIN has a magnitude one past INT64_MAX. */
-+	CHECK_GOOD(rte_kvargs_handle_i64, int64_t, "-9223372036854775808",
-+		   INT64_MIN);
-+	CHECK_GOOD(rte_kvargs_handle_i64, int64_t, "9223372036854775807",
-+		   INT64_MAX);
-+	CHECK_BAD(rte_kvargs_handle_i64, int64_t, "9223372036854775808");
-+	CHECK_BAD(rte_kvargs_handle_i64, int64_t, "-9223372036854775809");
-+
-+	/* A sign in front of a hex value. */
-+	CHECK_GOOD(rte_kvargs_handle_i32, int32_t, "-0x10", -16);
-+	CHECK_BAD(rte_kvargs_handle_i32, int32_t, "-0x0x10");
-+
-+	CHECK_GOOD(rte_kvargs_handle_int, int, "-1", -1);
-+	CHECK_GOOD(rte_kvargs_handle_int, int, "+1", 1);
-+	CHECK_BAD(rte_kvargs_handle_int, int, "");
-+	CHECK_BAD(rte_kvargs_handle_int, int, "1x");
-+	CHECK_BAD(rte_kvargs_handle_int, int, "-");
-+	CHECK_BAD(rte_kvargs_handle_int, int, "- 1");
-+	CHECK_BAD(rte_kvargs_handle_int, int, "--1");
-+
-+	CHECK_GOOD(rte_kvargs_handle_long, long, "-1", -1);
-+	CHECK_GOOD(rte_kvargs_handle_long, long, "+1", 1);
-+	CHECK_BAD(rte_kvargs_handle_long, long, "");
-+	CHECK_BAD(rte_kvargs_handle_long, long, "1x");
-+
-+	CHECK_GOOD(rte_kvargs_handle_ulong, unsigned long, "1", 1);
-+	CHECK_GOOD(rte_kvargs_handle_ulong, unsigned long, "0x10", 16);
-+	CHECK_BAD(rte_kvargs_handle_ulong, unsigned long, "-1");
-+	CHECK_BAD(rte_kvargs_handle_ulong, unsigned long, "1x");
-+
-+	return TEST_SUCCESS;
-+}
-+
-+static int
-+test_handle_bool(void)
-+{
-+	static const char * const yes[] = {
-+		"1", "y", "Y", "yes", "YES", "on", "On", "true", "TRUE",
-+	};
-+	static const char * const no[] = {
-+		"0", "n", "N", "no", "NO", "off", "Off", "false", "FALSE",
-+	};
-+	unsigned int i;
-+	bool v;
-+
-+	for (i = 0; i < RTE_DIM(yes); i++) {
-+		v = false;
-+		TEST_ASSERT_SUCCESS(handle_one(rte_kvargs_handle_bool, yes[i], &v),
-+				    "bool rejected \"%s\"", yes[i]);
-+		TEST_ASSERT(v, "\"%s\" should be true", yes[i]);
-+	}
-+
-+	for (i = 0; i < RTE_DIM(no); i++) {
-+		v = true;
-+		TEST_ASSERT_SUCCESS(handle_one(rte_kvargs_handle_bool, no[i], &v),
-+				    "bool rejected \"%s\"", no[i]);
-+		TEST_ASSERT(!v, "\"%s\" should be false", no[i]);
-+	}
-+
-+	/* A bare key is enough to enable the option. */
-+	v = false;
-+	TEST_ASSERT_SUCCESS(handle_one(rte_kvargs_handle_bool, NULL, &v),
-+			    "bool rejected a key with no value");
-+	TEST_ASSERT(v, "a key with no value should be true");
-+
-+	/* But a blank value is not a missing one. */
-+	CHECK_BAD(rte_kvargs_handle_bool, bool, "");
-+	CHECK_BAD(rte_kvargs_handle_bool, bool, "2");
-+	CHECK_BAD(rte_kvargs_handle_bool, bool, "yep");
-+
-+	return TEST_SUCCESS;
-+}
-+
-+static int
-+test_kvargs_to_range(void)
-+{
-+	uint64_t u = 0x5a;
-+	int64_t s = 0x5a;
-+
-+	TEST_ASSERT_SUCCESS(rte_kvargs_to_uint("10", 0, 10, &u), "10 in [0,10]");
-+	TEST_ASSERT_EQUAL(u, 10U, "wrong value");
-+
-+	TEST_ASSERT_EQUAL(rte_kvargs_to_uint("11", 0, 10, &u), -ERANGE,
-+			  "11 should be out of [0,10]");
-+	TEST_ASSERT_EQUAL(u, 10U, "target clobbered on range error");
-+
-+	TEST_ASSERT_EQUAL(rte_kvargs_to_uint("0", 1, 10, &u), -ERANGE,
-+			  "0 should be out of [1,10]");
-+	TEST_ASSERT_EQUAL(rte_kvargs_to_uint(NULL, 0, 10, &u), -EINVAL,
-+			  "NULL should be rejected");
-+	TEST_ASSERT_EQUAL(rte_kvargs_to_uint("x", 0, 10, &u), -EINVAL,
-+			  "\"x\" should be rejected");
-+	TEST_ASSERT_EQUAL(rte_kvargs_to_uint("5", 0, 10, NULL), -EINVAL,
-+			  "a NULL result should be rejected");
-+
-+	TEST_ASSERT_SUCCESS(rte_kvargs_to_int("-5", -10, 10, &s), "-5 in [-10,10]");
-+	TEST_ASSERT_EQUAL(s, -5, "wrong value");
-+	TEST_ASSERT_EQUAL(rte_kvargs_to_int("-11", -10, 10, &s), -ERANGE,
-+			  "-11 should be out of [-10,10]");
-+
-+	return TEST_SUCCESS;
-+}
-+
- static struct unit_test_suite kvargs_test_suite  = {
- 	.suite_name = "Kvargs Unit Test Suite",
- 	.setup = NULL,
-@@ -354,6 +571,10 @@ static struct unit_test_suite kvargs_test_suite  = {
- 		TEST_CASE(test_parse_empty_elements),
- 		TEST_CASE(test_parse_with_only_key),
- 		TEST_CASE(test_invalid_kvargs),
-+		TEST_CASE(test_handle_unsigned),
-+		TEST_CASE(test_handle_signed),
-+		TEST_CASE(test_handle_bool),
-+		TEST_CASE(test_kvargs_to_range),
+ static int
+ test_kvargs_to_range(void)
+ {
+@@ -574,6 +604,7 @@ static struct unit_test_suite kvargs_test_suite  = {
+ 		TEST_CASE(test_handle_unsigned),
+ 		TEST_CASE(test_handle_signed),
+ 		TEST_CASE(test_handle_bool),
++		TEST_CASE(test_handle_socket_id),
+ 		TEST_CASE(test_kvargs_to_range),
  		TEST_CASES_END() /**< NULL terminate unit test array */
  	}
- };
+diff --git a/doc/guides/prog_guide/devargs.rst b/doc/guides/prog_guide/devargs.rst
+index 03c8582ee6..5da49ec70d 100644
+--- a/doc/guides/prog_guide/devargs.rst
++++ b/doc/guides/prog_guide/devargs.rst
+@@ -255,9 +255,11 @@ conversion handlers provided by kvargs, which do the range checking:
+ 
+    uint16_t queues = 1;
+    bool scalar = false;
++   int socket_id = SOCKET_ID_ANY;
+ 
+    rte_kvargs_process(kvlist, "queues", rte_kvargs_handle_u16, &queues);
+    rte_kvargs_process_opt(kvlist, "scalar", rte_kvargs_handle_bool, &scalar);
++   rte_kvargs_process(kvlist, "socket_id", rte_kvargs_handle_socket_id, &socket_id);
+ 
+ A numeric value is decimal, or hexadecimal with a ``0x`` or ``0X``
+ prefix. A leading zero does not select octal, so ``010`` is ten rather
+@@ -273,6 +275,9 @@ rte_kvargs_process_opt(); rte_kvargs_process() rejects a missing value
+ first. An empty ``scalar=`` is rejected, since that is what an unset
+ shell variable expands to.
+ 
++An argument naming a NUMA socket uses ``rte_kvargs_handle_socket_id()``,
++which accepts ``SOCKET_ID_ANY`` through ``RTE_MAX_NUMA_NODES - 1``.
++
+ For Ethernet devices, use ``rte_eth_devargs_parse()``
+ to parse standard Ethernet arguments like representors:
+ 
+diff --git a/doc/guides/rel_notes/release_27_03.rst b/doc/guides/rel_notes/release_27_03.rst
+index f98efba364..31b843f089 100644
+--- a/doc/guides/rel_notes/release_27_03.rst
++++ b/doc/guides/rel_notes/release_27_03.rst
+@@ -63,6 +63,7 @@ New Features
+   See ``rte_kvargs.h`` for the full list.
+ 
+   * Added handlers storing into the integer types and ``bool``.
++  * Added a handler for a NUMA socket id.
+ 
+ 
+ Removed Items
+diff --git a/lib/kvargs/rte_kvargs.c b/lib/kvargs/rte_kvargs.c
+index 0b0595aa59..7b8f99f012 100644
+--- a/lib/kvargs/rte_kvargs.c
++++ b/lib/kvargs/rte_kvargs.c
+@@ -741,3 +741,21 @@ rte_kvargs_handle_bool(const char *key, const char *value, void *opaque)
+ 
+ 	return -EINVAL;
+ }
++
++RTE_EXPORT_EXPERIMENTAL_SYMBOL(rte_kvargs_handle_socket_id, 27.03)
++int
++rte_kvargs_handle_socket_id(const char *key, const char *value, void *opaque)
++{
++	int64_t val;
++	int ret;
++
++	/* SOCKET_ID_ANY, which is -1, is a valid socket id. It is spelled
++	 * out here rather than included from EAL, which kvargs sits below.
++	 */
++	ret = kvargs_store_int(key, value, opaque, -1,
++			       RTE_MAX_NUMA_NODES - 1, &val);
++	if (ret == 0)
++		*(int *)opaque = (int)val;
++
++	return ret;
++}
+diff --git a/lib/kvargs/rte_kvargs.h b/lib/kvargs/rte_kvargs.h
+index 118cf3c79b..acc15607bc 100644
+--- a/lib/kvargs/rte_kvargs.h
++++ b/lib/kvargs/rte_kvargs.h
+@@ -359,6 +359,33 @@ int rte_kvargs_handle_size(const char *key, const char *value, void *opaque);
+ __rte_experimental
+ int rte_kvargs_handle_bool(const char *key, const char *value, void *opaque);
+ 
++/**
++ * @warning
++ * @b EXPERIMENTAL: this API may change without prior notice.
++ *
++ * Convert a key/value pair to a NUMA socket id.
++ *
++ * Accepts -1, which is SOCKET_ID_ANY, through RTE_MAX_NUMA_NODES - 1.
++ * The bound is the compile time maximum rather than the set of sockets
++ * present on the running system, matching what drivers checked before
++ * this helper existed.
++ *
++ * @param key
++ *   The key, used for error reporting only. May be NULL.
++ * @param value
++ *   The value to convert.
++ * @param opaque
++ *   Pointer to an ``int`` to store the result into. On error it is left
++ *   unmodified.
++ *
++ * @return
++ *   - 0 on success.
++ *   - -EINVAL if the value is malformed, or if @p opaque is NULL.
++ *   - -ERANGE if the value is not a valid socket id.
++ */
++__rte_experimental
++int rte_kvargs_handle_socket_id(const char *key, const char *value, void *opaque);
++
+ /**
+  * @warning
+  * @b EXPERIMENTAL: this API may change without prior notice.
 -- 
 2.53.0
 
