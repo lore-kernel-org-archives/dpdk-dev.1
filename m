@@ -2,72 +2,72 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D220606A31A
-	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 18:32:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2A52606A31A
+	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 18:32:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cr8NcWk5
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=EuNpieNp
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 18B9B42E60;
-	Fri, 11 Dec 2026 19:30:43 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id 4CBDF42E6C;
+	Fri, 11 Dec 2026 19:30:44 +0100 (CET)
 Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com
  [209.85.216.52])
- by mails.dpdk.org (Postfix) with ESMTPS id 0C7C942DF1
- for <dev@dpdk.org>; Fri, 11 Dec 2026 19:30:38 +0100 (CET)
+ by mails.dpdk.org (Postfix) with ESMTPS id 191C242D83
+ for <dev@dpdk.org>; Fri, 11 Dec 2026 19:30:40 +0100 (CET)
 Received: by mail-pj1-f52.google.com with SMTP id
- 98e67ed59e1d1-3b501791bb5so518778a91.1
- for <dev@dpdk.org>; Fri, 11 Dec 2026 10:30:37 -0800 (PST)
+ 98e67ed59e1d1-3b405d8f1cfso714413a91.3
+ for <dev@dpdk.org>; Fri, 11 Dec 2026 10:30:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797013836;
- x=1797618636; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797013838;
+ x=1797618638; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=j5h9QsTM/qVBi25gb/yo5HC6ZUQBgjHLTD2KEg1Pkug=;
- b=cr8NcWk5v5LYOmurAugH2Gq8xD73fQysRaVDYiHXFhTZhO/SijeKXldoLWDJfmfyBA
- poSIInyKWRRkMqeuFLdGSiaETotzuiJv89WaRgH3eEZX3HAY9OljlZPmg98Csak9CeOn
- V/Y7GTp/7x9lQPYmroD3mxm5jNemQSXFqrF3IPn7GuBc2PSmUvaHxrPcOqyE05pKIXxp
- 2BovlFstJm/XRAF/7Yq9aRWT6lI/iakd3zikZa7nnLrg79KxRoPNKVdKgh4IdnLJDgxM
- 3RVUgZFZ3ZaSyOcaTOmqyf5AL46AmdWJ+jTlxRt5mWS3XKnatgGwpKglEM0/mqtrcYyf
- jF1w==
+ bh=NxtpdsX+rpgso9rOI2G5IH+qs3JHKvqP2bMX2HKPqNY=;
+ b=EuNpieNp8Z78eH/J2Sz1Wuzrtd+qjqLMO9Z5f5Grzzgw+3FGFcmSNhPlLvRcSBxXrr
+ 6gr+WEH15ekSnJToXBN1Sk7kKou/E2nfNBt5Bep4nc+mOoYOyrOeb0r6K7yQjkB0w83Y
+ qkpKKhrLVU7XMu0nrk49OcXTRIALCeRZmEiccpB1Nz5dJt6w1b4Qq7WZUqX2NrrwvM9m
+ K4umLDGUi+cBenXULLFTC0xJOBieiA2xzPHW5ksdenr9/STdgNdftJxr4ZmMr63HbREe
+ epG/bnSSJgg/kLCPjj0Ozq53g8n0DpeSLupC4bF2Yma+QIgf1JebP+WKFiWEOx+aWOKf
+ ttqQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797013836; x=1797618636;
+ d=1e100.net; s=20260707; t=1797013838; x=1797618638;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=j5h9QsTM/qVBi25gb/yo5HC6ZUQBgjHLTD2KEg1Pkug=;
- b=ZwlPanD2QVWn5m4BWXBnUVYEseWy4Xvdgxr+oOLh/z3dNFHF/2A2ZUQBSIvBi8MzAq
- RPwHGEXNzZGVwY2YwOSzF51vZh3H9HbpogmUmGB0DR7ivPr26pfzlTZYMHvs7a/QflCG
- QkmIIvsvYS6EJjcHZv97gTuwRnz3dAq+U9iLdPh7b0k3ojuZle9InyyVwSPU3ivST3J9
- zntxuM3uUl2S2VMlxk/DlKRZl4Lvt4Fb0JxWqCMHmWatI3QHvG6Qd8zn5V8k/IipPC94
- ZOA5QpoDTYdG53JEwVXc46z2z6n1G1Yojkg0UHWzwO95Ln2k/3jNd6sR/5fRxU2igW8G
- vAqw==
-X-Gm-Message-State: AB4q+uGwoEUev34C0pt4kI0y3EmtQNvAi1BNF+GoCGxLl5aa2fdab2eF
- ahtDHYubfiqoY0FDa/lFh1NPFV9wv1bIqRkVI/6WOdAUOHjHvYblrRUGpLyRJiJDJMOBTAZEKin
- p9tjC+RQ=
-X-Gm-Gg: AZFdTZeiiCuM3A6i1FOWgE77t79SoDFG9TM5fEhXAyAoDaTBp4g47/g9pYyK1TFsI0l
- CC51wLidbNjA2qqDPgnU+m+8Ztiaj2iW3lb2HZ6hI8DmdfUg7stLex5YwXQ6Ss7wFCyYP4svPz2
- B8KXXUQtHLma2iR0Tx1E8bmK63ShbypO0ffQQCW0OUQ9FmZbi1sxqgcMzbEtV+yuNqVGM1FzQ6L
- qCH2NNkHh65TtOJm5zRm+2OH+WR6g+/GesWJoVkq0JSVbUR7vgxnycQqfLqxfV9hoRd6zej1uTM
- WDmaCZ2MicJDHS9qA8UyYS4VhvgEhYLZcIy87RJLi60BxvoM6ezcPEWHS74yhB/nH/JKqsItO+D
- h6wM7qg0JLVI0ffcQPrVUzwAUnK5nhZ/UqtpKMo6E/welD6XubAvhPuLTebQ7sUamOUdC+Aq3df
- pfzhenyUj4/P0DmR1SWjh6Lg4dkSf74nuC8e4aFvAFomompDao8lcRigptTHo3S5gYpcrHm51Qq
- rcD9XCmhc8tJF128BnRTUP0fr6bPyN/+Iet8qLeY8eVoU9OrGBPqyOQtZqWvxGErTOfG1TWQZUs
- esQZ5OfYfENR5nGbqOyVveI6y4nsfuRkplgxyWgPhq+5sOwQNAiXo2al5TisG/DGVjEv
-X-Received: by 2002:a17:90b:2e42:b0:3ac:ea3b:f28b with SMTP id
- 98e67ed59e1d1-3b8ba8041b2mr2535955a91.24.1797013836423; 
- Fri, 11 Dec 2026 10:30:36 -0800 (PST)
+ bh=NxtpdsX+rpgso9rOI2G5IH+qs3JHKvqP2bMX2HKPqNY=;
+ b=kEkEZl1OlY3QllZ7L/w9omG3HRnLUmQKLUUyDBIF03CSVgbhiEJtBskEr5o84aF/jP
+ nKiCDELU9jFrRt/4N03ox3CuOuTfE/t86QOwilej8FkbpT9ZtQO8atEIyB9K23KTFG3o
+ ggbB1IaBoWIl9V9XV+cQl+RkSIn+zQRV3Jhc7IkTCNc0oUvRq8WpI8+AbSnVe8TgH/OF
+ AQ9drFb9mb1ryOQ4e7Zfju57u7Djh6dHWbC49xgeo3J7twZl0TROP0LXoieWQgJ+/xgT
+ WokHtGc4ThKsn/O+ONNGyFxxTXtmq4BtGx5LFFGsU4HzB0LUJdGQv1ZjRrq3lSOXZgUY
+ 9G6A==
+X-Gm-Message-State: AB4q+uFqw+EZi1QlnY5DhYOj306DlS8pNvl2gMyX6utKQHjuZ9hCZ9oN
+ hAct3aWfsskEvQSJ1goqG9HkikxXLmA4bWEyCKzC5bwWc+aDYdpm1a3kx2Ea9w2WDXgp13jBZ+T
+ lFxyK
+X-Gm-Gg: AZFdTZcTPyNcfQNFN4pE7eNcgGdgtHe4V5aIsT5sLpY9TKa81RlxIaIdzQ7UGkDwMmE
+ lD845VZ36u5oPzBSYmVGZZQS55+fw9dQABuLiMCIsxk0Uvja25AzjgSkpM/B83bUxolBgNzxBRX
+ rAQs9s1DAkOX0E/HVKvfCAX8snOmgBJwkcOm2Jl2dBqX+LGgiNITWe4PtsCLAVrce2tVFGmLitE
+ wy3YbGu8TV6cEMFud69llVB7nOGHcqbLTu7dRQUjuDgx1EWfPbN7CSA+7nwSKfRaDa2MZx3Zl7y
+ qQGUe+guJyCXPh1OBiqRj1OpNxtKVulp7jthpFOUCAE4L3E7NdPwJ/HPx0aytvgIM7/DxUYWTVI
+ g0yByyKI7R/vHw1azIJT7ipEbS8rrz13abfP3Y9iEhcAudOkLWDLOX3dtrAL3tn3JNCu48uIchG
+ uMU7AmzMUhoD+yWsh8SjMgXF8ULGb8wak4f69MEl6ShvRd9f992TpeepxIH92piYbSy/AQMEYK5
+ ZsuqOLhoWpZKDCdanGN4okkgxAVoHupi9lMbsVBx+e06LACLWqI4VqFSwxXcBANCp/eDTWXqJLT
+ 0wCML/JzJMtCaexp7t/w2JpIkez8m7Lv4Ux4ffDPo0ucuilYeeufIh1EG0i9uIUIbrJZ
+X-Received: by 2002:a17:90b:568d:b0:3ab:9c73:12e with SMTP id
+ 98e67ed59e1d1-3b8ba1c7245mr2985865a91.6.1797013837195; 
+ Fri, 11 Dec 2026 10:30:37 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b8bf5542b7sm4799070a91.17.2026.12.11.10.30.35
+ 98e67ed59e1d1-3b8bf5542b7sm4799070a91.17.2026.12.11.10.30.36
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
  Fri, 11 Dec 2026 10:30:36 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Vladimir Medvedkin <vladimir.medvedkin@intel.com>
-Subject: [PATCH 18/19] net/iavf: remove redundant flow argument check
-Date: Fri, 11 Dec 2026 10:28:46 -0800
-Message-ID: <20261211183019.955767-19-stephen@networkplumber.org>
+ Liron Himi <lironh@marvell.com>
+Subject: [PATCH 19/19] net/mvpp2: remove redundant flow argument check
+Date: Fri, 11 Dec 2026 10:28:47 -0800
+Message-ID: <20261211183019.955767-20-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211183019.955767-1-stephen@networkplumber.org>
 References: <20261211183019.955767-1-stephen@networkplumber.org>
@@ -94,26 +94,26 @@ The checking of flow API args is now done in ethdev.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/intel/iavf/iavf_generic_flow.c | 6 ------
+ drivers/net/mvpp2/mrvl_flow.c | 6 ------
  1 file changed, 6 deletions(-)
 
-diff --git a/drivers/net/intel/iavf/iavf_generic_flow.c b/drivers/net/intel/iavf/iavf_generic_flow.c
-index 9608ec59b1..ec62a1e70b 100644
---- a/drivers/net/intel/iavf/iavf_generic_flow.c
-+++ b/drivers/net/intel/iavf/iavf_generic_flow.c
-@@ -2178,12 +2178,6 @@ iavf_flow_process_filter(struct rte_eth_dev *dev,
- 		IAVF_DEV_PRIVATE_TO_ADAPTER(dev->data->dev_private);
- 	struct iavf_info *vf = IAVF_DEV_PRIVATE_TO_VF(ad);
- 
--	if (!pattern) {
--		rte_flow_error_set(error, EINVAL, RTE_FLOW_ERROR_TYPE_ITEM_NUM,
--				   NULL, "NULL pattern.");
+diff --git a/drivers/net/mvpp2/mrvl_flow.c b/drivers/net/mvpp2/mrvl_flow.c
+index 9932e28edc..77377590c0 100644
+--- a/drivers/net/mvpp2/mrvl_flow.c
++++ b/drivers/net/mvpp2/mrvl_flow.c
+@@ -1364,12 +1364,6 @@ mrvl_flow_parse_attr(struct mrvl_priv *priv __rte_unused,
+ 		     struct rte_flow *flow __rte_unused,
+ 		     struct rte_flow_error *error)
+ {
+-	if (!attr) {
+-		rte_flow_error_set(error, EINVAL, RTE_FLOW_ERROR_TYPE_ATTR,
+-				   NULL, "NULL attribute");
 -		return -rte_errno;
 -	}
 -
- 	*engine = iavf_parse_engine(ad, flow, &vf->rss_parser_list,
- 				    attr, pattern, actions, error);
- 	if (*engine)
+ 	if (attr->group) {
+ 		rte_flow_error_set(error, ENOTSUP,
+ 				   RTE_FLOW_ERROR_TYPE_ATTR_GROUP, NULL,
 -- 
 2.53.0
 
