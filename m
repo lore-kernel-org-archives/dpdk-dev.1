@@ -2,114 +2,116 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D77606A32D
-	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 11:08:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 381DF606A336
+	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 11:35:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=h6Z4q+Y8
+	dkim=pass (2048-bit key, unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=pxIPLwax
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 8B1DC402E7;
-	Fri, 11 Dec 2026 12:08:44 +0100 (CET)
-Received: from BN1PR04CU002.outbound.protection.outlook.com
- (mail-eastus2azon11010040.outbound.protection.outlook.com [52.101.56.40])
- by mails.dpdk.org (Postfix) with ESMTPS id 2BA15402A4
- for <dev@dpdk.org>; Fri, 11 Dec 2026 12:08:43 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id E010C402E7;
+	Fri, 11 Dec 2026 12:35:05 +0100 (CET)
+Received: from CH4PR04CU002.outbound.protection.outlook.com
+ (mail-northcentralusazon11013035.outbound.protection.outlook.com
+ [40.107.201.35])
+ by mails.dpdk.org (Postfix) with ESMTPS id 6EE3D402A4;
+ Fri, 11 Dec 2026 12:35:04 +0100 (CET)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Dcqryk9fCLF2pTOjzcs7zTS+lgXqU8gnmROqv91gGfdYoiCE/KAcvsymf0bW5wHOUnMhzPI5zf9Jcg7x/L+xWxwSCqK+Go+7c8iVqxmgz6oZuvZhBCuO3Wf/yRVlqP4pPWLzMM76DbkVjoEG8nnxo2xIE71P5ljIIi0+KWryTKWE0aAGR2FGbfSw2mbX5kyArBGtJJWu3bjUW1nv6ToQh2qtzbmGAOebNC0vnUTGV5OJOH8T1d1eO4e2SD1qariPQBvMUJaF7PzRigKfmcIrd2+mskA3IDxetq+3VLMKPVcCqOjd7wHiRGaNYnHmHc6OH9KBx7qFPOgneq51I6qvvw==
+ b=msr3t4aF29Qs4HyPbL2IiBWhZkaBoUYp0sLDKIBdGbh7oNU6/38edOw8Hb3mhaAU4ULc3peHQeG4Za+8coltFeYGl8gv/VpX4sRE0G1yfCHB+z95sDZSjd8zdFe6IqLuE2yO4C13l2dMOs/yRfzUVyVyF0c0t8Fk1+cvdItTa/OkPpL2PQ3u4chRBJFAmcco4/QDQ4f8eaclY1dcdRaxfYtFK96TpidyThRkCKQiWv9hzii7TDgnbkozewKrbnaB2RO3857jQyfj3dPQqY4uXbmqf1ww25NS1D2KgrfG/wAnUaEpPosqxi4pE7L0OQo/+j526jwxJZdcxWptcb1Y8A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zTu91f3oedqT5EJt+SpfWLS5J2rt2lFQL+f0R8GWsqs=;
- b=cVUwMI5OYoGYLFF910OMWQI7DTcB3wvo0iUxvBuZj2NChUPK2oiWz1HsGnjb++uVFy8VjcsIy9dxwnVZP3OhxufBWayUfPYUd8vGgmzcjBt2r+1mPocxbtLZ/VDugircbJPvoCvxQmZ09ME+nYxRlHg2P56dCvp7IUm5brq05qSX6244uvQw1o3GIi29Odil02BZKn1Ny++q4JSb9WzfJ3VMGn0zD4fh96nanM1hj2GJLC7037/J7BSDEjryUq3WgZUrVCcish5WDHVqa+KD9sSL00k/fRr6exwANZcBOewXNN3PectSXI4YTfaM3FUiM1s3mpALEzLl3DgzW7S0og==
+ bh=qP2+iF1RUZSmAO2cmaTMwBQNM0bBJIlh/FVg7xOWdN0=;
+ b=ikx5UGhB0oakfTSot2KnrPP8u5yOhcAn1y1CMrmvN4ov1Yq5oBDTxfLehilHZYz1zrf+wNZECS+CgzFKtq2RHRNRPZgVAsqmvbBGXpXwUd1X4HosAX9DkUf4aXifnwtTzPYdQDyoidBPSsuCXjJgKg1zz6AcV3NYRdt5Twr/piJS4fUbiw2wMS82TE/EiGfgMJ4SOu8Qqq4c4vioHvjqJjSzaBVEFpQC7YQemOZOA0Eu/xFY1B8URFXrKgdi+CEdTIK5/kw3REPslOqAG4TRFdKeiKDIKwjuK9X+HULpWgkX84EldUhw6CBuG/x8+nuT7XMyvToZxkoKKcTrr05ADA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=altera.com; dmarc=pass action=none header.from=altera.com;
  dkim=pass header.d=altera.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=altera.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=zTu91f3oedqT5EJt+SpfWLS5J2rt2lFQL+f0R8GWsqs=;
- b=h6Z4q+Y8l+Xr6N+49PXDsOfkXPF+sUBaWt3c7dNjJIsig45x8um+CCSV6amqZcuplstTO7DJJ6HMTuq+SsLcT5H5CoYdPfDpqq8S1a4gxeHs0HAvTdHnq5ckC8g2zmVm/OId9jHc4tMuwTd0qYVK7d4yAY3MYszF0faPKQA9uWDqGuZxjjbz1F71Bn/3tgrfqDv3eZyFqd85tyPz0F+t03dOkhqPx7W9GPOzYDyxrfIi6HUKtsydbS1k/IHZ6PtsxmZJvt4j99BeaVCsoAU82hnbaaYSRZszRqS8nMXTiP4lfPv874GY6/wQv/jDCJ71FxIM/7nKY0dTg2rY0WXu3Q==
+ bh=qP2+iF1RUZSmAO2cmaTMwBQNM0bBJIlh/FVg7xOWdN0=;
+ b=pxIPLwax2X7wfnfACKX3dOy8aMHAkf/UdNgsuhgoJFMNSMaRst5bOrbkazb/h92NubigTiLwBwU62HVjhwJuwQNDdGyNVEnLY78Zr3Dc0f6jLtbbPuQFK51L0vyN8TVA/Ba9ImvcVU0wFY1s+TO2Oh9rP6kekP6QmXDxM+o0xdX98w8bvBxw9Iy1TQQYINagSe9CvbgvHCSnnUO/EYfQVx+vXp1XNXuG8zhLG7/DGKPiCSi/Yeug+P16Szi5qoTF0IwHs4XyXoC3ChcNUI3o4WK+H8AQIviUFgW7eLVDSt3ODctVL2XGZekf8K1mSCuOGhT5weirNh1aBbUXkXTEeg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=altera.com;
 Received: from DS4PR03MB8131.namprd03.prod.outlook.com (2603:10b6:8:280::9) by
- MW5PR03MB6957.namprd03.prod.outlook.com (2603:10b6:303:1a8::14) with
+ BY1PR03MB7922.namprd03.prod.outlook.com (2603:10b6:a03:5b6::18) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
- 2026 11:08:32 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Fri, 11 Dec
+ 2026 11:34:59 +0000
 Received: from DS4PR03MB8131.namprd03.prod.outlook.com
  ([fe80::5759:ab24:f49c:ac71]) by DS4PR03MB8131.namprd03.prod.outlook.com
  ([fe80::5759:ab24:f49c:ac71%3]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 11:08:32 +0000
+ 11:34:59 +0000
 From: Cheryl Bansal <cheryl.bansal@altera.com>
-To: chenbox@nvidia.com, nipun.gupta@amd.com, david.marchand@redhat.com,
- stephen@networkplumber.org, dev@dpdk.org
-Cc: Cheryl Bansal <cheryl.bansal@altera.com>
-Subject: [PATCH v4] bus/pci: let drivers select the BARs to map
-Date: Fri, 11 Dec 2026 16:37:23 +0530
-Message-Id: <20261211110723.1563137-1-cheryl.bansal@altera.com>
+To: dev@dpdk.org,
+	stephen@networkplumber.org
+Cc: bruce.richardson@intel.com, arnon@qwilt.com, david.marchand@redhat.com,
+ Cheryl Bansal <cheryl.bansal@altera.com>, stable@dpdk.org
+Subject: [PATCH v2] eal: set errno when shared config init fails
+Date: Fri, 11 Dec 2026 17:04:45 +0530
+Message-Id: <20261211113445.1597286-1-cheryl.bansal@altera.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261202124353.873889-1-cheryl.bansal@altera.com>
-References: <20261202124353.873889-1-cheryl.bansal@altera.com>
+In-Reply-To: <20261130150902.2562849-1-cheryl.bansal@altera.com>
+References: <20261130150902.2562849-1-cheryl.bansal@altera.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: SI2PR02CA0051.apcprd02.prod.outlook.com
- (2603:1096:4:196::10) To DS4PR03MB8131.namprd03.prod.outlook.com
+X-ClientProxiedBy: SI1PR02CA0019.apcprd02.prod.outlook.com
+ (2603:1096:4:1f4::15) To DS4PR03MB8131.namprd03.prod.outlook.com
  (2603:10b6:8:280::9)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS4PR03MB8131:EE_|MW5PR03MB6957:EE_
-X-MS-Office365-Filtering-Correlation-Id: 17c8581a-82be-4181-590c-08df577717d8
+X-MS-TrafficTypeDiagnostic: DS4PR03MB8131:EE_|BY1PR03MB7922:EE_
+X-MS-Office365-Filtering-Correlation-Id: ed7f94ea-d7b8-4f29-5c25-08df577ac9ea
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|1800799024|376014|366016|55112099003|261021135927099003|10067099003|56012099006|261022075727099003|261026140227099003|261009223027099003|261102130727099003|261102123227099003|261009221227099003|261026121527099003|261022105027099003|261028144727099003|261021121427099003|261021123027099003|22082099003|18002099003|11063799006;
-X-Microsoft-Antispam-Message-Info: AVasIzoxs2b1RwseFumwnripX7zoYg3onu1yhqkDD1Uks0eW4bw1ZflGqMZX2x/E/yYotm7/7/s80810mHWHEpUUD3WsHWLGYA4HfrKlWtpuBLucfuhZOB7/Ps40NdPxh8LIJU6st+9M8QrMGDJs0Q6ivN/igRM0SMdqIA9rlPNXOQmUIxNROa+dIbModBZUfyoLA/cvGH9NNSMxwp70SUwdYxY8Ck/ywO0hCfZvfgxDPNQhHcnoQZ0I9Rcr5qMz2ZnZWUeUqjgtdNahMuyuvJB8SqjU2bdyhhZZap2u4mkFOhFE8IwSXB7s5TaZoEXva8wlObzFQpJMxlFp5WmcyDjQlAcMRc2pIOy/FvFIyxY7clMFTG8KlUXd6TVLuxVDM7Q+DBvfXSjY73tj+QLLQzBaxzsiCqZWH7QWlLKEiEWfxJB/rpG7xJGMyj+LuBC/aMvPNV7QkilukF4y67W9MmxgVZx4PqiKd1YYL0ZGiKc0Jf2W7J1VUcnDMUJxBi1XLuyQoyW4xbS8dUwVZNsg1JiU5cx3WjHdwjeKy2i+xpUpXlCLv5XezFrVJ7i5xKjYosXALoCRaqYf6jWI/Z3w1uwYYanHjVr9GSqABDgvx5l/h4PBrwjznmus9DobdNFZ
+ ARA:13230040|366016|23010399003|376014|1800799024|18002099003|22082099003|55112099003|261028144727099003|10067099003|56012099006|261022105027099003|261026121527099003|261021121427099003|261021135927099003|261026140227099003|261022075727099003|261102123227099003|261021123027099003|261009223027099003|6133799003|11063799006;
+X-Microsoft-Antispam-Message-Info: WOFWaY3yI7BMYy93phLAnLwhpknm1jBk6vhWXouJrzbMTwdc3pFKJgj/LIICFs0wDndvlkFqyzZ1Mb24hY627Rq9fJX6AOQ7UEKYH9A4NkMIXEvIBEdNAf5U6J55DgZKQkYsgmoFF3T6DZlJs2z8Jry7Rf7T2L29SYmqJ8vy0xkXB+e4+seH7bd+Ep6gBm4dQbANoz0zm59EGWTgHaUbGzvGWwwsRQJnlGjgQrynCJYgsFQPka9wWyTwHIcZmdXhWKf9IVmwRpHa8RhdZOwwCwRiBUxPmh5o227naWUi7SE9a8R2FW7zD74M82cyT7uI4K/8h+9s0vUbqbLXxxDXAqVvVjKF22bRvgJ9Ww5avazycAYmyy7A4/KRZ279LKsiklJBkX9KA4VT6igcZs83bjPBXKYCCI85+BX5bfgI/hU5SQy4eaCsAUWD5RxInArPcNWjhZr+x+7WQ7oDBTwYgWsdGkJZLulUZQDDQGLq5xsaDjuoa8LGd/uKRTYXzb43t2sv4uhuZQOgsS4DK7Sh8QuSEeCHrq3jXw6WZWP5/+XDojQUny0QzHHmdxlJCkfvfmSoFvDndwnozeZeR3mzrHH/SDaL2s5MhjMUQpoHabWj8AtYpiCbJAjyf69MA1dW8lNTY+x15ebmE866W5Z2VXQl7rFYAyOgSdgvWMZSMo8=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:DS4PR03MB8131.namprd03.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(1800799024)(376014)(366016)(55112099003)(261021135927099003)(10067099003)(56012099006)(261022075727099003)(261026140227099003)(261009223027099003)(261102130727099003)(261102123227099003)(261009221227099003)(261026121527099003)(261022105027099003)(261028144727099003)(261021121427099003)(261021123027099003)(22082099003)(18002099003)(11063799006);
+ SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(18002099003)(22082099003)(55112099003)(261028144727099003)(10067099003)(56012099006)(261022105027099003)(261026121527099003)(261021121427099003)(261021135927099003)(261026140227099003)(261022075727099003)(261102123227099003)(261021123027099003)(261009223027099003)(6133799003)(11063799006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?5OPxeRv4lV1BLuVJfTaDOJ0OfhuDVKJyWm7Y30/aS1gAIOlc8QUjbfy6aaqN?=
- =?us-ascii?Q?cE+moDD73ScoYGODU1GA0JysMupQGDCv+M3jxjv9KwDhSiFXK/siD7CekPCD?=
- =?us-ascii?Q?aCPwrh3iEZC6uvY754sBPRWNnK4JfZfKJZAwWC8/at1lustVoFnQZadlRwyU?=
- =?us-ascii?Q?46xDEZ4zgetye9T2tufBriM0vnDZdvZOq+Pnl83Fq87BsbYoYS6wrSCjk75m?=
- =?us-ascii?Q?IoUjMB/5yRJYQLC1wCKtiW4ZDuHkJuOraJLVdCK5r5+vicmuj/yQtrjdqmFu?=
- =?us-ascii?Q?FoITDyYYiUQAIzO6c7m/lmwhpixa3hVGfQw/UJkydVXeoqjSdwSMcP3lyaLq?=
- =?us-ascii?Q?ZKc62CIJfV0hnK1EPP07gUpYDBwil0rdIBk6N+m0gaKObdk7+c8fo2vzu6Wx?=
- =?us-ascii?Q?CDw3X+6mYD/3h7+bjhDyH7bjcEHnU43HV+guyLvZYgLwtq+uDXu8bBRNm7CX?=
- =?us-ascii?Q?Ej0wWul1ewMDp0uwUcW/r0uuaEQ0Qde6pFQZ7ZZtX2URly2kJwfUUCP8vLX4?=
- =?us-ascii?Q?2q0piSOKd5o1zN+AMlyp3QlTRjuPgNPH0HX0UvL2BU6V0ETecnQdwBS7rQ8t?=
- =?us-ascii?Q?wNwu/OBY/5na2MRow478zzwA8TYf0wlLfxtDKtlUWLybTckyHHgUgGRY0e4C?=
- =?us-ascii?Q?FzEfTKfCi6qggTJzACz8XHxcRol+pDFHwDu5Jsh5ACB1fWviAlm8FZS8A9w0?=
- =?us-ascii?Q?IqliNInFqkRHe2t7XjK5RVtCoPd/iCH09dBFKgcE0hCwrkVMNofBWbDu0y9j?=
- =?us-ascii?Q?yPPiLrwnIIN1Q7Ktd4tqn80OE3Ma/ib1jNMLki5E9Q7qYpHFjW4TGkvsAO9+?=
- =?us-ascii?Q?U33HQsQJ12mqlZAqSCGMin1Ksi8PC1beg24NxEWJcpkQtPX0MKc8DcWVzemv?=
- =?us-ascii?Q?bkdFrl8LKpbpu0/tw12bHQ3KIrcNfhOfSJxT5Nihn3LdcicBRMp4U8QUmGrj?=
- =?us-ascii?Q?U80REsI/oGbs4T+YDlaiP0wISWgLH/QCBrqx6+iUoY/K3ppIqUPldq035tag?=
- =?us-ascii?Q?pjrtJVuPJVGlDEzUySgFIPPJ4KFTGjB8IPaZkOf7ovbSGuLaInQESeueBkyc?=
- =?us-ascii?Q?9NCL39K3/AXQv3efCqMouWflKCib9461sWLnolsB+yaIHTx+XIhqv/BhuHaH?=
- =?us-ascii?Q?NKQNAacQxbOg53mw7WE7fHNs0jPIv7BiBBZtDD8tUyPDmmhVO3wZxzdrdt4y?=
- =?us-ascii?Q?rbsUzmdPBb/h5jGoORGwF+h8QZ002DLdwC6Q+lkEp5nLv+oSu7aoNcN+AK3I?=
- =?us-ascii?Q?KtHe5k1YEmG95TPp7U+foHVJcBiG3EneFn+OE3TPvHM+K+qBp8LqI8DHBHwl?=
- =?us-ascii?Q?OBHlJWB/CTAxoxpJmKtlUSTmqfwmiuZd+tR3geSyT8N/YmJ65aVqdgW/d+LJ?=
- =?us-ascii?Q?LLRWp8b/GdTnITWly6lJRnIaQHeITsyemcAWAMhH/VnOTenVFmAZolznZa4g?=
- =?us-ascii?Q?Anz7n+h1oOfZ6zG0zp1ldEGjGPUgbpTeLamHZwKfaa/KYleddEPgJhW93Ts2?=
- =?us-ascii?Q?KAyiEfN9rXpGVhW2Tvom/fexti2prObeDDXkSZ/dojygFuyHR8EtP948vZwo?=
- =?us-ascii?Q?XNjZNZQ38xV90w5C8RFo1qAw+70Qphbf+2QcbTPK3dniZAvyXQek4YmRNwyX?=
- =?us-ascii?Q?h0RA8yxR6veJeX4nKJFArKYXY9bNwj99mM0EiXkd71UGEjsc6dKsJ9uaBbFA?=
- =?us-ascii?Q?uD1zyWmhayAbz8fa77GhId7u4fpb+EoCLboQRXrKJ+UbXilmOPfdeIXaOeJZ?=
- =?us-ascii?Q?adE1a+sF0w=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?5nV0knCwAo4vMfa/QZmqyjhqqb3pkZPkCsNhXwTdTu/nzvpaVPUEOQOLZjp0?=
+ =?us-ascii?Q?tCe1W4x7iDjjNZv23q7xfeIb+/TIKAS6r1jDWOeDTJe5AhZ+W021Mrl3XgeU?=
+ =?us-ascii?Q?UK7yqRwVK8oaJs+UGDKqmis+gppMnkxD+uVVTDJzifO6BTCAJOBUgJhO76lP?=
+ =?us-ascii?Q?lVk5Aw/RsB1b8dVo3MxQ5cpkH5xukWwyLoy+6rDRppeohg51td4brDMO1CXb?=
+ =?us-ascii?Q?h2ogMXxPXP5Q3V3qkooa/KgQy6tAHthsNYKCIBG+nUosFTSeLKHQG/3XQpd9?=
+ =?us-ascii?Q?4U2f9nV3eNxYYKaOR10K9c2HgJ3SC8SiH/6sa8D/+zu4kiDWWdSiBEYip/rN?=
+ =?us-ascii?Q?pEID8CeWRdapw2SiqJJOlP55njKTOc3aQcCfE8kTdYTk4nvP0X0hIu2NNjO3?=
+ =?us-ascii?Q?JsB4elyyOfyLJUAN6Htg7rJDYMilq4SJ4XcaJPgPAb7EJgTZJ7KB86NQt2x7?=
+ =?us-ascii?Q?HzYimT9av2pINhouQRqHzK1zGV8rliGDObm8NLnWU4ByNQmiS3umLV0rxWuy?=
+ =?us-ascii?Q?HcSB6oBax+MRev0JM0Eh4zkvTpNEa23SkgNvIgWGqe7H9/R72ztgBHC7nF8i?=
+ =?us-ascii?Q?ZfaOvAqIDsQzHXFfBRRjJbfSi7eWJVII+swQxnLjSm6AD6vqoOBw1/5+dMSV?=
+ =?us-ascii?Q?kfSZQMKZ/CFiHCY+acje0sYME2QVL6F03NgTcy1OAXnAJxFGD4bsJKXHmtJO?=
+ =?us-ascii?Q?yODW+RUNc5LWsoUNIlJrSTlPHaVNF21wg+ycB1IUAu6cV7Wxdw4464ZAA8Sj?=
+ =?us-ascii?Q?q2XPLjiUDr/IetLHvCdy77K36ORmcxcLfFpch2l5z0QzJW3fn7lpJ+ds47Bo?=
+ =?us-ascii?Q?vg/Zy7SuxF+N2C8nbrbreaR1SZzkdqhJvoViM58PGquCi0Bbu44pVmrkmsxj?=
+ =?us-ascii?Q?v4QWGgncwk524/b2dEjPUquGDdz1xp6E9JxF0HOF8WDbyzy3xeLJCBZh1iMM?=
+ =?us-ascii?Q?ozNs7PFfo7DcYri8FlNhRioyX1Twqa8+HOnwb0r53dZ7FlNubNuM3Vwsz+6a?=
+ =?us-ascii?Q?5HqjkxVno4yo3+UusZRIwVh5VhG4Piy0hTSGDfRAnKgCqOeEuACfxwTbx7lE?=
+ =?us-ascii?Q?VVIhe2R2hrVDbSLgVRu7NjvllA/Ae1r0cOqmqQl2LKh9KCTXR1wmjTlTTgzu?=
+ =?us-ascii?Q?WfxfeyTe0CsrFZubsWVAzP20q3znbBrfayqCL8cxQY0w5c0PxK1uu/yJ63l7?=
+ =?us-ascii?Q?qIwwC5lrPr+3nxqQkaFZQA2BnZjoo+zcZnOTHEtYHMb60KUAR+gfHJIr0J6u?=
+ =?us-ascii?Q?BD9lquUVCx7faBYrehnUACKTx9lvhRy/p0aekbZHdeZu+ebkV2UDZLKQXccQ?=
+ =?us-ascii?Q?8bkATGeKrhHLw5cq2vz0DienGmsZw5zjm35Me67beC1sdEljCPlLEM8nRBJ5?=
+ =?us-ascii?Q?BGjl8V8h5OLPwJ4/+2iZ5zZrmzoCxy/8JsTjmxJebvFgEm6xEAHEF8g/p2YF?=
+ =?us-ascii?Q?3BAG45RM1E3PHmzsMkzs0JLGQYpo1Qav2PnwG0izMVdbXrl5zlMP3R8mmdzm?=
+ =?us-ascii?Q?Pel6ijLFqrsdGb77G/e2WKTr/FChVO0SUruC5aRu5uHD3goumwUKXoxK3s9Y?=
+ =?us-ascii?Q?zJa8pLUcYiIg0ItW615mjKRJHV2oDno5zuqdB/y0n6Mt3xdQhxlJmY4UrdwL?=
+ =?us-ascii?Q?N7LJi+zWDo5oRQ30wRt0P8zgr6YAeAg0ls2E8s84fGZxTAbKtqK10YH0Dg19?=
+ =?us-ascii?Q?UDZTv+8OIku9Prep6mNKoMfrOuD+fpZ1fXdQDuXjv1//dL+XdxOhFOOIEjUD?=
+ =?us-ascii?Q?OAtLJvTs4A=3D=3D?=
 X-OriginatorOrg: altera.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 17c8581a-82be-4181-590c-08df577717d8
+X-MS-Exchange-CrossTenant-Network-Message-Id: ed7f94ea-d7b8-4f29-5c25-08df577ac9ea
 X-MS-Exchange-CrossTenant-AuthSource: DS4PR03MB8131.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 11:08:32.4524 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 11:34:59.8012 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: fbd72e03-d4a5-4110-adce-614d51f2077a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: u2wLabiAvfhPTlDYSW6tAr8kvlmU3nW5FBZ/NmpjPK3Ek72eOIc62QhSWPHkrB6+rFkX+Exu2AwtQ+2nxkGbFfoaq/TjmSHzVTAytegJamI=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW5PR03MB6957
+X-MS-Exchange-CrossTenant-UserPrincipalName: HgkP/lkpDV+3ehfuxEUXCWvf/CoaLUUBrZ8Vi6qpxPETT0lm4z3QvRgSA8OYxdDY2MpuLFEnaSdrw9qi/CgSJC7zH3Y5DYts0sknb/MOohk=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY1PR03MB7922
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -126,411 +128,253 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Different devices need different BARs mapped. An MCDMA device
-uses BAR0 for config and, on some devices, BAR2 for PIO. The bus
-maps every valid BAR, so the driver cannot select that set. Each
-unused BAR still gets an mmap, which reserves virtual address space
-in the process for a region the driver never reads or writes.
+rte_eal_init() is documented to return -1 with rte_errno set.
+rte_config_init() returns -1 without setting it, so a second primary
+process fails the config lock and the caller observes rte_errno 0.
 
-Add an optional get_bar_mask() callback to struct rte_pci_driver.
-For a driver that sets RTE_PCI_DRV_NEED_MAPPING, the bus calls it
-once in the primary process and passes the mask to the map operation
-of the kernel driver. Bit N selects BAR N. A driver without the
-callback gets every BAR, as before. A mask that is zero or has a bit
-above BAR5 fails the probe with -EINVAL. Windows does not call the
-callback, because netuio maps the BARs during the bus scan.
+Set rte_errno at each failure so the caller can tell the causes apart:
+ - config lock held by another primary process: EBUSY
+ - open(), ftruncate() or mmap() failing: the errno of the call
+ - secondary process cannot map the config at the address used by the
+   primary: EADDRNOTAVAIL
+ - primary and secondary DPDK version mismatch: EPROTO
+ - primary process refusing the secondary: EACCES
+ - invalid process type: EINVAL
 
-UIO and VFIO map slots stay indexed by BAR number, so a secondary
-process maps the same BARs as the primary even when some are skipped.
+Document the new values in rte_eal_init().
+
+Bugzilla ID: 2156
+Fixes: 4e8854ae89fa ("eal: do not panic on shared memory init")
+Cc: stable@dpdk.org
 
 Signed-off-by: Cheryl Bansal <cheryl.bansal@altera.com>
 ---
-
-The Altera MCDMA driver is the submitted RFC below. It maps every BAR
-today and will provide get_bar_mask() once this patch is accepted:
-https://patches.dpdk.org/project/dpdk/list/?series=39993
-
-Depends-on: patch-173824 ("bus/pci: factor kernel-driver dispatch into ops table")
-
-v4:
-* Rebase on David Marchand's ops table patch.
-* Replace rte_pci_map_device_bars() with a get_bar_mask() callback in
-  the PCI driver definition. The bus calls it once, in the primary
-  process, and passes the mask to the map operation. The mask is no
-  longer stored in the device.
-* Use PCI_BAR_MASK_ALL instead of a zero mask, drop pci_get_bar_mask().
-* UIO remap only checks that the BAR has an address.
-* Do not call get_bar_mask() on Windows, where the mask is not used.
-  The mask check runs only for map operations that use it.
-* Move the MCDMA paragraph below this line.
-
-v3:
-* Document the return value: 0, -EINVAL for a mask above BAR5,
-  negative on mapping failure, and positive if no supported kernel
-  driver is found.
-* On Windows the mask is recorded only. Netuio maps the BARs at probe.
-* Drop the unused errno.h and rte_kvargs.h includes.
-
 v2:
-* Drop the PCI bus devarg. A driver calls rte_pci_map_device_bars()
-  from probe() and does not set RTE_PCI_DRV_NEED_MAPPING.
-  A failed map is the driver's probe error.
-* Rebased on v26.11. For 27.03.
+  - set a different errno for each failure instead of one for all,
+    using EBUSY for the held lock as suggested by Stephen Hemminger
+  - document the new values in rte_eal_init()
 
- drivers/bus/pci/bus_pci_driver.h | 17 +++++++++
- drivers/bus/pci/linux/pci_vfio.c | 13 +++++--
- drivers/bus/pci/pci_common.c     | 48 ++++++++++++++++++++++----
- drivers/bus/pci/pci_common_uio.c | 59 ++++++++++++++++----------------
- drivers/bus/pci/private.h        |  9 +++--
- drivers/bus/pci/windows/pci.c    |  3 +-
- 6 files changed, 108 insertions(+), 41 deletions(-)
+ lib/eal/freebsd/eal.c     | 11 +++++++++++
+ lib/eal/include/rte_eal.h | 11 ++++++++++-
+ lib/eal/linux/eal.c       | 11 +++++++++++
+ 3 files changed, 32 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/bus/pci/bus_pci_driver.h b/drivers/bus/pci/bus_pci_driver.h
-index c04ebddf59..c5265386b1 100644
---- a/drivers/bus/pci/bus_pci_driver.h
-+++ b/drivers/bus/pci/bus_pci_driver.h
-@@ -113,6 +113,22 @@ typedef int (pci_dma_map_t)(struct rte_pci_device *dev, void *addr,
- typedef int (pci_dma_unmap_t)(struct rte_pci_device *dev, void *addr,
- 			      uint64_t iova, size_t len);
+diff --git a/lib/eal/freebsd/eal.c b/lib/eal/freebsd/eal.c
+index faf5f0e911..ced6470383 100644
+--- a/lib/eal/freebsd/eal.c
++++ b/lib/eal/freebsd/eal.c
+@@ -120,6 +120,7 @@ rte_eal_config_create(void)
+ 	if (mem_cfg_fd < 0){
+ 		mem_cfg_fd = open(pathname, O_RDWR | O_CREAT, 0600);
+ 		if (mem_cfg_fd < 0) {
++			rte_errno = errno;
+ 			EAL_LOG(ERR, "Cannot open '%s' for rte_mem_config",
+ 				pathname);
+ 			return -1;
+@@ -128,6 +129,7 @@ rte_eal_config_create(void)
  
-+/**
-+ * Select the BARs the bus maps for a device.
-+ *
-+ * Called once, in the primary process, before the bus maps a device whose
-+ * driver sets RTE_PCI_DRV_NEED_MAPPING. A secondary process maps the BARs
-+ * the primary mapped. Not called on Windows, where netuio maps the BARs
-+ * during the bus scan and the mask is not used.
-+ *
-+ * @param dev
-+ *   Pointer to the PCI device.
-+ * @return
-+ *   Bitmask of BARs to map, bit N selects BAR N (0-5). A zero mask, or a
-+ *   bit above BAR5, makes the probe fail with -EINVAL.
-+ */
-+typedef uint8_t (pci_bar_mask_t)(const struct rte_pci_device *dev);
-+
- /**
-  * A structure describing a PCI driver.
-  */
-@@ -124,6 +140,7 @@ struct rte_pci_driver {
- 	pci_dma_unmap_t *dma_unmap;	   /**< device dma unmap function. */
- 	const struct rte_pci_id *id_table; /**< ID table, NULL terminated. */
- 	uint32_t drv_flags;                /**< Flags RTE_PCI_DRV_*. */
-+	pci_bar_mask_t *get_bar_mask;      /**< Optional, BARs to map. NULL maps all. */
- };
+ 	retval = ftruncate(mem_cfg_fd, cfg_len);
+ 	if (retval < 0){
++		rte_errno = errno;
+ 		close(mem_cfg_fd);
+ 		mem_cfg_fd = -1;
+ 		EAL_LOG(ERR, "Cannot resize '%s' for rte_mem_config",
+@@ -137,6 +139,7 @@ rte_eal_config_create(void)
  
- /** Device needs PCI BAR mapping (done with either IGB_UIO or VFIO) */
-diff --git a/drivers/bus/pci/linux/pci_vfio.c b/drivers/bus/pci/linux/pci_vfio.c
-index bc3b5cd031..1815b297c7 100644
---- a/drivers/bus/pci/linux/pci_vfio.c
-+++ b/drivers/bus/pci/linux/pci_vfio.c
-@@ -726,7 +726,7 @@ pci_vfio_fill_regions(struct rte_pci_device *dev, int vfio_dev_fd,
- }
+ 	retval = fcntl(mem_cfg_fd, F_SETLK, &wr_lock);
+ 	if (retval < 0){
++		rte_errno = (errno == EACCES || errno == EAGAIN) ? EBUSY : errno;
+ 		close(mem_cfg_fd);
+ 		mem_cfg_fd = -1;
+ 		EAL_LOG(ERR, "Cannot create lock on '%s'. Is another primary "
+@@ -159,6 +162,7 @@ rte_eal_config_create(void)
+ 			cfg_len_aligned, PROT_READ | PROT_WRITE,
+ 			MAP_SHARED | MAP_FIXED, mem_cfg_fd, 0);
+ 	if (mapped_mem_cfg_addr == MAP_FAILED) {
++		rte_errno = errno;
+ 		EAL_LOG(ERR, "Cannot remap memory for rte_config: %s", strerror(errno));
+ 		munmap(rte_mem_cfg_addr, cfg_len);
+ 		close(mem_cfg_fd);
+@@ -193,6 +197,7 @@ rte_eal_config_attach(void)
+ 	if (mem_cfg_fd < 0){
+ 		mem_cfg_fd = open(pathname, O_RDWR);
+ 		if (mem_cfg_fd < 0) {
++			rte_errno = errno;
+ 			EAL_LOG(ERR, "Cannot open '%s' for rte_mem_config",
+ 				pathname);
+ 			return -1;
+@@ -203,6 +208,7 @@ rte_eal_config_attach(void)
+ 				PROT_READ, MAP_SHARED, mem_cfg_fd, 0);
+ 	/* don't close the fd here, it will be closed on reattach */
+ 	if (rte_mem_cfg_addr == MAP_FAILED) {
++		rte_errno = errno;
+ 		close(mem_cfg_fd);
+ 		mem_cfg_fd = -1;
+ 		EAL_LOG(ERR, "Cannot mmap memory for rte_config! error %i (%s)",
+@@ -244,11 +250,13 @@ rte_eal_config_reattach(void)
  
- static int
--pci_vfio_map_resource_primary(struct rte_pci_device *dev)
-+pci_vfio_map_resource_primary(struct rte_pci_device *dev, uint8_t bar_mask)
- {
- 	struct rte_pci_device_internal *pdev = RTE_PCI_DEVICE_INTERNAL(dev);
- 	struct vfio_device_info device_info = { .argsz = sizeof(device_info) };
-@@ -824,6 +824,12 @@ pci_vfio_map_resource_primary(struct rte_pci_device *dev)
- 		pdev->region[i].size = reg->size;
- 		pdev->region[i].offset = reg->offset;
- 
-+		/* skip BARs the driver did not select */
-+		if ((bar_mask & (1U << i)) == 0) {
-+			free(reg);
-+			continue;
-+		}
-+
- 		/* chk for io port region */
- 		ret = pci_vfio_is_ioport_bar(dev, vfio_dev_fd, i);
- 		if (ret < 0) {
-@@ -1016,14 +1022,14 @@ pci_vfio_map_resource_secondary(struct rte_pci_device *dev)
-  * primary and secondary processes follow almost exactly the same path
-  */
- static int
--pci_vfio_map_resource(struct rte_pci_device *dev)
-+pci_vfio_map_resource(struct rte_pci_device *dev, uint8_t bar_mask)
- {
- 	/* try mapping the NIC resources using VFIO if it exists */
- 	if (!pci_vfio_is_enabled())
+ 	if (mem_config == MAP_FAILED || mem_config != rte_mem_cfg_addr) {
+ 		if (mem_config != MAP_FAILED) {
++			rte_errno = EADDRNOTAVAIL;
+ 			EAL_LOG(ERR, "Cannot mmap memory for rte_config at [%p], got [%p] - please use '--base-virtaddr' option",
+ 					rte_mem_cfg_addr, mem_config);
+ 			munmap(mem_config, sizeof(struct rte_mem_config));
+ 			return -1;
+ 		}
++		rte_errno = errno;
+ 		EAL_LOG(ERR, "Cannot mmap memory for rte_config! error %i (%s)",
+ 			errno, strerror(errno));
  		return -1;
- 
- 	if (rte_eal_process_type() == RTE_PROC_PRIMARY)
--		return pci_vfio_map_resource_primary(dev);
-+		return pci_vfio_map_resource_primary(dev, bar_mask);
- 	else
- 		return pci_vfio_map_resource_secondary(dev);
- }
-@@ -1175,6 +1181,7 @@ pci_vfio_unmap_resource(struct rte_pci_device *dev)
- 
- const struct pci_driver_ops pci_vfio_ops = {
- 	.map = pci_vfio_map_resource,
-+	.uses_bar_mask = true,
- 	.unmap = pci_vfio_unmap_resource,
- };
- 
-diff --git a/drivers/bus/pci/pci_common.c b/drivers/bus/pci/pci_common.c
-index d561c1a0eb..c8e2665a2c 100644
---- a/drivers/bus/pci/pci_common.c
-+++ b/drivers/bus/pci/pci_common.c
-@@ -141,10 +141,9 @@ pci_unmap_resource(void *requested_addr, size_t size)
- 		PCI_LOG(DEBUG, "  PCI memory unmapped at %p", requested_addr);
- }
- 
--/* Map pci device */
--RTE_EXPORT_SYMBOL(rte_pci_map_device)
--int
--rte_pci_map_device(struct rte_pci_device *dev)
-+/* Map the BARs of a pci device selected by bar_mask */
-+static int
-+pci_map_device(struct rte_pci_device *dev, uint8_t bar_mask)
- {
- 	const struct pci_driver_ops *ops = pci_driver_ops_get(dev);
- 
-@@ -156,7 +155,40 @@ rte_pci_map_device(struct rte_pci_device *dev)
- 	if (ops->map == NULL)
- 		return 0;
- 
--	return ops->map(dev);
-+	return ops->map(dev, bar_mask);
-+}
-+
-+/*
-+ * Get the BARs a driver selects for a pci device. The driver is asked only
-+ * when the kernel driver's ops use the mask (uses_bar_mask), and only in the
-+ * primary process. A secondary process maps what the primary mapped.
-+ */
-+static int
-+pci_select_bars(struct rte_pci_device *dev, const struct rte_pci_driver *drv,
-+		uint8_t *bar_mask)
-+{
-+	const struct pci_driver_ops *ops = pci_driver_ops_get(dev);
-+
-+	*bar_mask = PCI_BAR_MASK_ALL;
-+	if (ops == NULL || !ops->uses_bar_mask || drv->get_bar_mask == NULL ||
-+			rte_eal_process_type() != RTE_PROC_PRIMARY)
-+		return 0;
-+
-+	*bar_mask = drv->get_bar_mask(dev);
-+	if (*bar_mask == 0 || *bar_mask > PCI_BAR_MASK_ALL) {
-+		PCI_LOG(ERR, "Invalid BAR mask 0x%x for %s",
-+			(unsigned int)*bar_mask, dev->device.name);
-+		return -EINVAL;
-+	}
-+	return 0;
-+}
-+
-+/* Map pci device */
-+RTE_EXPORT_SYMBOL(rte_pci_map_device)
-+int
-+rte_pci_map_device(struct rte_pci_device *dev)
-+{
-+	return pci_map_device(dev, PCI_BAR_MASK_ALL);
- }
- 
- /* Unmap pci device */
-@@ -272,7 +304,11 @@ pci_probe_device(struct rte_driver *drv, struct rte_device *dev)
+@@ -307,12 +315,14 @@ rte_config_init(void)
+ 			return -1;
+ 		eal_mcfg_wait_complete();
+ 		if (eal_mcfg_check_version() < 0) {
++			rte_errno = EPROTO;
+ 			EAL_LOG(ERR, "Primary and secondary process DPDK version mismatch");
+ 			return -1;
  		}
- 
- 		if (pci_drv->drv_flags & RTE_PCI_DRV_NEED_MAPPING) {
--			ret = rte_pci_map_device(pci_dev);
-+			uint8_t bar_mask;
-+
-+			ret = pci_select_bars(pci_dev, pci_drv, &bar_mask);
-+			if (ret == 0)
-+				ret = pci_map_device(pci_dev, bar_mask);
- 			if (ret != 0) {
- 				rte_intr_instance_free(pci_dev->vfio_req_intr_handle);
- 				pci_dev->vfio_req_intr_handle = NULL;
-diff --git a/drivers/bus/pci/pci_common_uio.c b/drivers/bus/pci/pci_common_uio.c
-index 20625783b8..8b1e853404 100644
---- a/drivers/bus/pci/pci_common_uio.c
-+++ b/drivers/bus/pci/pci_common_uio.c
-@@ -27,7 +27,7 @@ EAL_REGISTER_TAILQ(rte_uio_tailq)
- static int
- pci_uio_map_secondary(struct rte_pci_device *dev)
- {
--	int fd, i = 0, j, res_idx;
-+	int fd, j, res_idx;
- 	struct mapped_pci_resource *uio_res;
- 	struct mapped_pci_res_list *uio_res_list =
- 			RTE_TAILQ_CAST(rte_uio_tailq.head, mapped_pci_res_list);
-@@ -38,51 +38,47 @@ pci_uio_map_secondary(struct rte_pci_device *dev)
- 		if (rte_pci_addr_cmp(&uio_res->pci_addr, &dev->addr))
- 			continue;
- 
--		/* Map all BARs */
-+		/* Map the BARs the primary process mapped */
- 		for (res_idx = 0; res_idx != PCI_MAX_RESOURCE; res_idx++) {
--			/* skip empty BAR */
--			if (dev->mem_resource[res_idx].phys_addr == 0)
--				continue;
-+			struct pci_map *map = &uio_res->maps[res_idx];
- 
--			if (i >= uio_res->nb_maps)
--				return -1;
-+			/* skip BAR not mapped by the primary process */
-+			if (map->addr == NULL)
-+				continue;
- 
- 			/*
- 			 * open devname, to mmap it
- 			 */
--			fd = open(uio_res->maps[i].path, O_RDWR);
-+			fd = open(map->path, O_RDWR);
- 			if (fd < 0) {
- 				PCI_LOG(ERR, "Cannot open %s: %s",
--					uio_res->maps[i].path, strerror(errno));
-+					map->path, strerror(errno));
- 				return -1;
- 			}
- 
--			void *mapaddr = pci_map_resource(uio_res->maps[i].addr,
--					fd, (off_t)uio_res->maps[i].offset,
--					(size_t)uio_res->maps[i].size,
-+			void *mapaddr = pci_map_resource(map->addr,
-+					fd, (off_t)map->offset,
-+					(size_t)map->size,
- 					RTE_MAP_FORCE_ADDRESS_NOREPLACE);
- 
- 			/* fd is not needed in secondary process, close it */
- 			close(fd);
--			if (mapaddr != uio_res->maps[i].addr) {
-+			if (mapaddr != map->addr) {
- 				PCI_LOG(ERR, "Cannot mmap device resource file %s to address: %p",
--					uio_res->maps[i].path,
--					uio_res->maps[i].addr);
-+					map->path, map->addr);
- 				if (mapaddr != NULL) {
- 					/* unmap addrs correctly mapped */
--					for (j = 0; j < i; j++)
-+					for (j = 0; j < res_idx; j++)
- 						pci_unmap_resource(
- 							uio_res->maps[j].addr,
- 							(size_t)uio_res->maps[j].size);
- 					/* unmap addr wrongly mapped */
- 					pci_unmap_resource(mapaddr,
--						(size_t)uio_res->maps[i].size);
-+						(size_t)map->size);
- 				}
- 				return -1;
- 			}
- 			dev->mem_resource[res_idx].addr = mapaddr;
--
--			i++;
+ 		if (rte_eal_config_reattach() < 0)
+ 			return -1;
+ 		if (!__rte_mp_enable()) {
++			rte_errno = EACCES;
+ 			EAL_LOG(ERR, "Primary process refused secondary attachment");
+ 			return -1;
  		}
- 		return 0;
- 	}
-@@ -93,9 +89,9 @@ pci_uio_map_secondary(struct rte_pci_device *dev)
- 
- /* map the PCI resource of a PCI device in virtual memory */
- static int
--pci_uio_map_resource(struct rte_pci_device *dev)
-+pci_uio_map_resource(struct rte_pci_device *dev, uint8_t bar_mask)
- {
--	int i, map_idx = 0, ret;
-+	int i, ret;
- 	uint64_t phaddr;
- 	struct mapped_pci_resource *uio_res = NULL;
- 	struct mapped_pci_res_list *uio_res_list =
-@@ -110,28 +106,32 @@ pci_uio_map_resource(struct rte_pci_device *dev)
- 	if (rte_eal_process_type() != RTE_PROC_PRIMARY)
- 		return pci_uio_map_secondary(dev);
- 
--	/* Map all BARs */
-+	/* Map the selected BARs, maps[] is indexed by BAR number */
- 	for (i = 0; i != PCI_MAX_RESOURCE; i++) {
-+		/* skip BARs the driver did not select */
-+		if ((bar_mask & (1U << i)) == 0)
-+			continue;
-+
- 		/* skip empty BAR */
- 		phaddr = dev->mem_resource[i].phys_addr;
- 		if (phaddr == 0)
- 			continue;
- 
- 		ret = pci_uio_map_resource_by_index(dev, i,
--				uio_res, map_idx);
-+				uio_res, i);
- 		if (ret)
- 			goto error;
--
--		map_idx++;
- 	}
- 
--	uio_res->nb_maps = map_idx;
-+	uio_res->nb_maps = PCI_MAX_RESOURCE;
- 
- 	TAILQ_INSERT_TAIL(uio_res_list, uio_res, next);
- 
- 	return 0;
- error:
--	for (i = 0; i < map_idx; i++) {
-+	for (i = 0; i < PCI_MAX_RESOURCE; i++) {
-+		if (uio_res->maps[i].addr == NULL)
-+			continue;
- 		pci_unmap_resource(uio_res->maps[i].addr,
- 				(size_t)uio_res->maps[i].size);
- 		rte_free(uio_res->maps[i].path);
-@@ -168,8 +168,8 @@ pci_uio_remap_resource(struct rte_pci_device *dev)
- 
- 	/* Remap all BARs */
- 	for (i = 0; i != PCI_MAX_RESOURCE; i++) {
--		/* skip empty BAR */
--		if (dev->mem_resource[i].phys_addr == 0)
-+		/* skip BAR that was not mapped */
-+		if (dev->mem_resource[i].addr == NULL)
- 			continue;
- 		map_address = mmap(dev->mem_resource[i].addr,
- 				(size_t)dev->mem_resource[i].len,
-@@ -240,5 +240,6 @@ pci_uio_unmap_resource(struct rte_pci_device *dev)
- 
- const struct pci_driver_ops pci_uio_ops = {
- 	.map = pci_uio_map_resource,
-+	.uses_bar_mask = true,
- 	.unmap = pci_uio_unmap_resource,
- };
-diff --git a/drivers/bus/pci/private.h b/drivers/bus/pci/private.h
-index 5bd9040bc8..532562a72d 100644
---- a/drivers/bus/pci/private.h
-+++ b/drivers/bus/pci/private.h
-@@ -103,13 +103,18 @@ struct mapped_pci_resource {
- /** mapped pci device list */
- TAILQ_HEAD(mapped_pci_res_list, mapped_pci_resource);
- 
-+/** Mask selecting every BAR. */
-+#define PCI_BAR_MASK_ALL ((1U << PCI_MAX_RESOURCE) - 1)
-+
- /**
-  * Operations to access a PCI device through the kernel driver it is bound to (VFIO, UIO, netuio).
-  * A NULL member means the operation is a no-op for this mechanism.
+@@ -320,6 +330,7 @@ rte_config_init(void)
+ 		break;
+ 	case RTE_PROC_AUTO:
+ 	case RTE_PROC_INVALID:
++		rte_errno = EINVAL;
+ 		EAL_LOG(ERR, "Invalid process type %d",
+ 			config->process_type);
+ 		return -1;
+diff --git a/lib/eal/include/rte_eal.h b/lib/eal/include/rte_eal.h
+index 7241f3be5d..dc68ea0e4b 100644
+--- a/lib/eal/include/rte_eal.h
++++ b/lib/eal/include/rte_eal.h
+@@ -88,12 +88,18 @@ int rte_eal_iopl_init(void);
+  *   Error codes returned via rte_errno:
+  *     EACCES indicates a permissions issue.
+  *
++ *     EADDRNOTAVAIL indicates a secondary process could not map the
++ *                   shared configuration at the address of the primary.
++ *
+  *     EAGAIN indicates either a bus or system resource was not available,
+  *            setup may be attempted again.
+  *
+  *     EALREADY indicates that the rte_eal_init function has already been
+  *              called, and cannot be called again.
+  *
++ *     EBUSY indicates another primary process holds the shared
++ *           configuration lock.
++ *
+  *     EFAULT indicates the tailq configuration name was not found in
+  *            memory configuration.
+  *
+@@ -106,9 +112,12 @@ int rte_eal_iopl_init(void);
+  *     ENOTSUP indicates that the EAL cannot initialize on this system.
+  *
+  *     EPROTO indicates that the PCI bus is either not present, or is not
+- *            readable by the eal.
++ *            readable by the eal, or that a secondary process was built
++ *            from a different DPDK version than its primary.
+  *
+  *     ENOEXEC indicates that a service core failed to launch successfully.
++ *
++ *     Other values are the errno of the system call that failed.
   */
- struct pci_driver_ops {
--	/** Map the device resources in virtual memory. */
--	int (*map)(struct rte_pci_device *dev);
-+	/** Map the BARs selected by bar_mask (bit N is BAR N) in virtual memory. */
-+	int (*map)(struct rte_pci_device *dev, uint8_t bar_mask);
-+	/** Whether map() uses bar_mask. If not, the driver's get_bar_mask() is not called. */
-+	bool uses_bar_mask;
- 	/** Unmap the device resources. */
- 	void (*unmap)(struct rte_pci_device *dev);
- };
-diff --git a/drivers/bus/pci/windows/pci.c b/drivers/bus/pci/windows/pci.c
-index c54bde758c..9fdb222034 100644
---- a/drivers/bus/pci/windows/pci.c
-+++ b/drivers/bus/pci/windows/pci.c
-@@ -38,7 +38,8 @@ DEFINE_DEVPROPKEY(DEVPKEY_Device_Numa_Node, 0x540b947e, 0x8b40, 0x45bc,
-  */
+ int rte_eal_init(int argc, char **argv);
  
- static int
--pci_unsupported_map(struct rte_pci_device *dev __rte_unused)
-+pci_unsupported_map(struct rte_pci_device *dev __rte_unused,
-+		uint8_t bar_mask __rte_unused)
- {
- 	/* Only devices bound to netuio can be mapped. */
- 	return -1;
+diff --git a/lib/eal/linux/eal.c b/lib/eal/linux/eal.c
+index 278504237d..fc6fd4fb98 100644
+--- a/lib/eal/linux/eal.c
++++ b/lib/eal/linux/eal.c
+@@ -198,6 +198,7 @@ rte_eal_config_create(void)
+ 	if (mem_cfg_fd < 0){
+ 		mem_cfg_fd = open(pathname, O_RDWR | O_CREAT, 0600);
+ 		if (mem_cfg_fd < 0) {
++			rte_errno = errno;
+ 			EAL_LOG(ERR, "Cannot open '%s' for rte_mem_config",
+ 				pathname);
+ 			return -1;
+@@ -206,6 +207,7 @@ rte_eal_config_create(void)
+ 
+ 	retval = ftruncate(mem_cfg_fd, cfg_len);
+ 	if (retval < 0){
++		rte_errno = errno;
+ 		close(mem_cfg_fd);
+ 		mem_cfg_fd = -1;
+ 		EAL_LOG(ERR, "Cannot resize '%s' for rte_mem_config",
+@@ -215,6 +217,7 @@ rte_eal_config_create(void)
+ 
+ 	retval = fcntl(mem_cfg_fd, F_SETLK, &wr_lock);
+ 	if (retval < 0){
++		rte_errno = (errno == EACCES || errno == EAGAIN) ? EBUSY : errno;
+ 		close(mem_cfg_fd);
+ 		mem_cfg_fd = -1;
+ 		EAL_LOG(ERR, "Cannot create lock on '%s'. Is another primary "
+@@ -237,6 +240,7 @@ rte_eal_config_create(void)
+ 			cfg_len_aligned, PROT_READ | PROT_WRITE,
+ 			MAP_SHARED | MAP_FIXED, mem_cfg_fd, 0);
+ 	if (mapped_mem_cfg_addr == MAP_FAILED) {
++		rte_errno = errno;
+ 		munmap(rte_mem_cfg_addr, cfg_len);
+ 		close(mem_cfg_fd);
+ 		mem_cfg_fd = -1;
+@@ -273,6 +277,7 @@ rte_eal_config_attach(void)
+ 	if (mem_cfg_fd < 0){
+ 		mem_cfg_fd = open(pathname, O_RDWR);
+ 		if (mem_cfg_fd < 0) {
++			rte_errno = errno;
+ 			EAL_LOG(ERR, "Cannot open '%s' for rte_mem_config",
+ 				pathname);
+ 			return -1;
+@@ -283,6 +288,7 @@ rte_eal_config_attach(void)
+ 	mem_config = (struct rte_mem_config *) mmap(NULL, sizeof(*mem_config),
+ 			PROT_READ, MAP_SHARED, mem_cfg_fd, 0);
+ 	if (mem_config == MAP_FAILED) {
++		rte_errno = errno;
+ 		close(mem_cfg_fd);
+ 		mem_cfg_fd = -1;
+ 		EAL_LOG(ERR, "Cannot mmap memory for rte_config! error %i (%s)",
+@@ -325,12 +331,14 @@ rte_eal_config_reattach(void)
+ 
+ 	if (mem_config == MAP_FAILED || mem_config != rte_mem_cfg_addr) {
+ 		if (mem_config != MAP_FAILED) {
++			rte_errno = EADDRNOTAVAIL;
+ 			/* errno is stale, don't use */
+ 			EAL_LOG(ERR, "Cannot mmap memory for rte_config at [%p], got [%p] - please use '--base-virtaddr' option",
+ 				 rte_mem_cfg_addr, mem_config);
+ 			munmap(mem_config, sizeof(struct rte_mem_config));
+ 			return -1;
+ 		}
++		rte_errno = errno;
+ 		EAL_LOG(ERR, "Cannot mmap memory for rte_config! error %i (%s)",
+ 			errno, strerror(errno));
+ 		return -1;
+@@ -389,12 +397,14 @@ rte_config_init(void)
+ 			return -1;
+ 		eal_mcfg_wait_complete();
+ 		if (eal_mcfg_check_version() < 0) {
++			rte_errno = EPROTO;
+ 			EAL_LOG(ERR, "Primary and secondary process DPDK version mismatch");
+ 			return -1;
+ 		}
+ 		if (rte_eal_config_reattach() < 0)
+ 			return -1;
+ 		if (!__rte_mp_enable()) {
++			rte_errno = EACCES;
+ 			EAL_LOG(ERR, "Primary process refused secondary attachment");
+ 			return -1;
+ 		}
+@@ -402,6 +412,7 @@ rte_config_init(void)
+ 		break;
+ 	case RTE_PROC_AUTO:
+ 	case RTE_PROC_INVALID:
++		rte_errno = EINVAL;
+ 		EAL_LOG(ERR, "Invalid process type %d",
+ 			config->process_type);
+ 		return -1;
 -- 
 2.43.0
 
