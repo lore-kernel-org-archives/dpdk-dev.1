@@ -2,73 +2,72 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7609A606A31A
-	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 18:55:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65568606A31A
+	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 18:55:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=YSDmRp+6
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=X2lrGGu9
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 66BA642FDD;
-	Fri, 11 Dec 2026 19:49:29 +0100 (CET)
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com
- [209.85.216.41])
- by mails.dpdk.org (Postfix) with ESMTPS id DD8C042F55
- for <dev@dpdk.org>; Fri, 11 Dec 2026 19:49:17 +0100 (CET)
-Received: by mail-pj1-f41.google.com with SMTP id
- 98e67ed59e1d1-3b602512f9aso696168a91.1
- for <dev@dpdk.org>; Fri, 11 Dec 2026 10:49:17 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 3DFC242FE7;
+	Fri, 11 Dec 2026 19:49:30 +0100 (CET)
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com
+ [209.85.210.180])
+ by mails.dpdk.org (Postfix) with ESMTPS id 9BE1542F4D
+ for <dev@dpdk.org>; Fri, 11 Dec 2026 19:49:18 +0100 (CET)
+Received: by mail-pf1-f180.google.com with SMTP id
+ d2e1a72fcca58-8b271e573adso581433b3a.2
+ for <dev@dpdk.org>; Fri, 11 Dec 2026 10:49:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797014956;
- x=1797619756; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797014957;
+ x=1797619757; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=2d5I6RfGs4ozcuWRP0apnYYyVJP+5TNX2DKnH1VeMbU=;
- b=YSDmRp+6PCm8qflZz1f2EGYCEbM4Fo5X0Nns0Bwmtaq0psGO327J+aqPIxtibniupJ
- KKKkgWjaDczrO9z89fLVTbG6Wg6zEv20rPCOyb+7bUniXWhRh+zTkErlKwvEADTdo3bw
- QUJ1MhlM9KbAp5X95nhRy619cYOkWxGJ0MOn1YemBaWQObKWHpbKM8M8hRng7IgiG6cF
- BE68O/ASarZmHiUoN7OoM+BH88GQiuvSmBHlqaxOKHNRupeMONFFkcAP3yuPHK7U99GV
- uvUjXjVbs/0JQUDy6L/fQz8YWwhFUWSS4L8GvsFIdM8jxegb943Guyukkuj4wesru+zs
- 5G4w==
+ bh=z5lVC1SS/cdI/RiIW7IOKhYqMkFlXAgIZw+yqdZB4TQ=;
+ b=X2lrGGu9TpjJlanR6BqykeUZeeyYr06jE97B9g1cr+GOqES/weoZGOm0iLUcmwJjCX
+ jHJ9NEja37CqksbJQX5UKd2msuuWC3+HQA10p3SajreVqUxL8Yte65yHcpgUx6YIUPNI
+ MQA4ztkhkdqOqjRGEQ+tdvfLIm/92xnOtPZVYdr0z0MUYrVVmUUhxqEp9ldtIC+Qkc3J
+ 6uBBhMPl8OgxJhIgZ5mu7rX+I/kv3KDhmIpPydt09dejsb5MnWWQyFd6S17YxtRasnq1
+ rjvuNWZNmWkjhxnGyenCi10+Qm7r4zGITmEPA+zfSL5kz0YjHhz+om0TMHr6BXO4XzWF
+ Ma0w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797014956; x=1797619756;
+ d=1e100.net; s=20260707; t=1797014957; x=1797619757;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=2d5I6RfGs4ozcuWRP0apnYYyVJP+5TNX2DKnH1VeMbU=;
- b=mHE3IyTVz69JKbeOifmasrIdChAewswwHIwpIGLBuacFyGnIakeJ90I/wxPR7Jxh/M
- hUYHWrxTowbLruBWyJQ24MLYgzMBfvzMrVQE9q659aCJu2vu2xvUlj4JByhbi3ClLlet
- hKr1xgTT31+vllwcxOdINFDuKQJXcIAfty2Z5K1baC6CvakHy7m0Hso7U7dx3t5xRrrl
- xIf1hvG5wRXvkNB8IW2VDyZmTmVCSzgF/EFEnT/CpLv51W6bFGxJlzb4Lr1gjaZ8UeTN
- YmMyLpSnx6gJWyxueEfVn0dz6L6rxi7Cjmi+OFQRxR1trdgXlLCuZrYUNm7xSzv57fyd
- UnlQ==
-X-Gm-Message-State: AB4q+uFxVt79/oHnCoT7XJt94kV2dq74Z8lQx04jUpIYpOKrp1VMaciv
- fl6ZR/POe9taEMLTgizsVuiThcFmPT7+7xr0pmfCx65RVb+362aNfBxcMIPL+DqYOM8/1GqhRtA
- DdFMndrQ=
-X-Gm-Gg: AZFdTZcDsvGzm1+Yh+/kWg7CQ7eII26lbqGD4J0SAIJKIORP0W0uxITd568V+vfOpFf
- MgZA973yKkujJeWCHUzVWcc5H3M3hToHxTE7xFpUwsQJecDliXD9CwiBdrJhT6NyN/fz+BQvzcR
- 32O3eidqFxupGKP6DP4QDCjirJ6Lx3hCXYVyd4LBkti0ao5e+VKRw5+4pvZ4LdnTq/X7HBGiEKH
- RlmpRfWyv4PVR3vc+RcI0bVupWQwYDAFP/NUv45jOQKOJkhd60hAf5M5rOa/vgSN1b5zoV1Vzpq
- Zt3LK3SPG8MhhuL8WzWTpu+lpAJrIEnLWZ12vm3CYX8h4s37fS3+sDdgqZMa/l7HUugh9zKlFtq
- zO5ZiY4LCdq4mU80ah8Nir4IF1SNJO2yapONHMDgyFlVN3DTjl+fjKDYMOUUyBqA8ZVoKLQxyLZ
- ieoHVB1B/5/73TjJC3xzl2Ehtx5LGXVdLqVoRklR+UnilWcnlxI74sirtp0QNo0LvayPX0GreYp
- lUSbJHw+P9X+6FRQs4T7nQVkwoyv1u8zzDJ9IMh2sLwW1BGce001J+I2nBUHnYhmj9KOp5hk86S
- qIp31utadRXdhOm2HqT1no5Ple4Ssuqvl97ItItiwU97K6M7IXJ/U+O8pL0BD67qpXRU
-X-Received: by 2002:a17:90b:2683:b0:3ac:7842:bd50 with SMTP id
- 98e67ed59e1d1-3b8ba6d6881mr2928083a91.15.1797014956333; 
- Fri, 11 Dec 2026 10:49:16 -0800 (PST)
+ bh=z5lVC1SS/cdI/RiIW7IOKhYqMkFlXAgIZw+yqdZB4TQ=;
+ b=b6rHf4X+oYTU5vSk1y+0PQlhGKOyPEYw0WpiHW19HlMBGUsK8UMWN5k79k6j1NXjCW
+ SArbrpviqnuLtHGOS9PLTD/rMaL5LrUMDKj+ZUCfpUTce56Ww4Urr1SQH67BXRKu3/W8
+ 8143pMY+FHEk0qLOvsbx9Vf4fU/s4nzALdLh/y6MyyLVZkI6ltjEeOAUY/A5BbLFWCWM
+ 7Z185K1AjzzTp9GYM4IsLei25l/5MF48dMqAx/bMTkdLHCJE+RjNIRno8P9EiWlIqylz
+ pY27q9+3G1DBYYWYjaRssHXtFEAQt7Fk3XX0qx8f2IFRXUHC1gUwSZQ+Ev6cu6bt3VZ4
+ zdJQ==
+X-Gm-Message-State: AB4q+uFpoCeFckBT6jm7PDcXtfA38gXyK+7sE5pG7R24T8D75lXAI47e
+ WbUr6sejxMMRo0sQABIvQ35eNaEH+m4UKeQM2OwNLV30rDgQ5GLg6MQFBfV8T3rtZvXEoY8ulZW
+ tEhKLY9w=
+X-Gm-Gg: AZFdTZcBAP0CqWFfoKONmWxxKuIIv4qajbdSGEWOyyDLWIipY+bvS3m5BWMUW0V54J7
+ An5kdtUrkOyA5DcA1fVVI9NBsm3n15TJklI/BNg/QiEkir9nvfF3KiQ4hjQ1Oep+9BiO+7Vo8xI
+ 0ZgMkws/6GrgmeMXgFIySNlmaubdzINiD5B/I27Mic+6HnHN5ugVdL3lpzY5WXA9HRe6RKqxtmo
+ QAVADOhh+3haaO83iG8VP3xdR5v8Fh8H9p1CcZ2fTow478wyiN7kjU7N/VnjG3pOXgQi6ZisTnx
+ 02Ut5vlQRDw2jjcxJxlMxOOzbvXqmWgSBYJf7bLBznOuPXL7sBWGf0ft0AMwQRRD4CRHUthexqx
+ 8onqttDWqk/LG2VE1zp0OlTmLR0xzQcBAoYaTdZ1bfewUMqbtZdL7IPzGV51vXYW20PHvnJup8T
+ Gg77Odoq3VzuXFCVwBRa//zkExrnmPA86HHhJsdUXjRAMzlChVpdzYOKU6GaoL2Jq/XDKMh1613
+ 2iDgnZHhl1gC5l5BeOZWGI8PegsgudkLWRv59JT5x2EoMvHy/66fbRIsqH3TAQfT+vYdZHB3jeh
+ qx6/eTyB7qlTTY+8wxQxTFVFa2iWoFsEYIVm9Bv/YL8XH6RAnL/EbA8s4JSV6gdj6Km7dQ==
+X-Received: by 2002:a05:6a00:3e0e:b0:8df:f722:c19a with SMTP id
+ d2e1a72fcca58-8e7c8e47e07mr3661226b3a.52.1797014957115; 
+ Fri, 11 Dec 2026 10:49:17 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8e7f283f578sm2289356b3a.47.2026.12.11.10.49.15
+ d2e1a72fcca58-8e7f283f578sm2289356b3a.47.2026.12.11.10.49.16
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
  Fri, 11 Dec 2026 10:49:16 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Matan Azrad <matan@nvidia.com>,
- Viacheslav Ovsiienko <viacheslavo@nvidia.com>
-Subject: [PATCH v7 53/69] net/mlx4: use kvargs numeric helpers
-Date: Fri, 11 Dec 2026 10:46:08 -0800
-Message-ID: <20261211184829.1063545-54-stephen@networkplumber.org>
+ Andrew Rybchenko <andrew.rybchenko@oktetlabs.ru>
+Subject: [PATCH v7 54/69] net/sfc: use kvargs numeric helpers
+Date: Fri, 11 Dec 2026 10:46:09 -0800
+Message-ID: <20261211184829.1063545-55-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211184829.1063545-1-stephen@networkplumber.org>
 References: <20261028141750.310963-1-stephen@networkplumber.org>
@@ -92,109 +91,152 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mlx4_arg_parse() checks errno without clearing it first, so a stale
-value left by earlier code rejects a valid argument, while a malformed
-value such as "abc" sets no errno at all and is silently taken as zero.
-The end pointer is never checked, so "1junk" is accepted.
+sfc_kvarg_long_handler() only checked that strtol() consumed at least one
+character, so trailing garbage such as "5abc" was accepted, and errno was
+never checked, so an out of range value was silently taken as LONG_MAX or
+LONG_MIN.
 
-Base 0 was used, so a leading zero silently selected octal.
+It did nothing beyond that conversion, so drop it and use the new
+rte_kvargs_handle_long(). The callers keep their long variables and their
+own range checks.
 
-The PCI_SLOT_NAME parser is left alone: it reads sysfs rather than a
-device argument.
-
-mr_ext_memseg_en is a boolean, so make the mlx4_conf field bool and
-parse it with rte_kvargs_handle_bool(). mlx4_arg_parse() serves several
-keys through a cast function pointer, so the boolean gets a call of its
-own and the generic loop skips it. The one bit field it is later copied
-into stays as it is.
+Also drop sfc_kvarg_bool_handler(), which has no callers, along with
+sfc_kvarg_match_value() which only it used. Its word forms are the ones
+rte_kvargs_handle_bool() now accepts for every driver.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/mlx4/mlx4.c | 33 +++++++++++++++++++++------------
- 1 file changed, 21 insertions(+), 12 deletions(-)
+ drivers/net/sfc/sfc.c        |  2 +-
+ drivers/net/sfc/sfc_kvargs.c | 59 ------------------------------------
+ drivers/net/sfc/sfc_kvargs.h |  4 ---
+ drivers/net/sfc/sfc_port.c   |  2 +-
+ 4 files changed, 2 insertions(+), 65 deletions(-)
 
-diff --git a/drivers/net/mlx4/mlx4.c b/drivers/net/mlx4/mlx4.c
-index c5015bc03c..c3794cd798 100644
---- a/drivers/net/mlx4/mlx4.c
-+++ b/drivers/net/mlx4/mlx4.c
-@@ -70,7 +70,7 @@ struct mlx4_conf {
- 		uint32_t present; /**< Bit-field for existing ports. */
- 		uint32_t enabled; /**< Bit-field for user-enabled ports. */
- 	} ports;
--	int mr_ext_memseg_en;
-+	bool mr_ext_memseg_en;
- 	/** Whether memseg should be extended for MR creation. */
- };
+diff --git a/drivers/net/sfc/sfc.c b/drivers/net/sfc/sfc.c
+index f13c5e2460..032ec71bab 100644
+--- a/drivers/net/sfc/sfc.c
++++ b/drivers/net/sfc/sfc.c
+@@ -1214,7 +1214,7 @@ sfc_kvarg_rxd_wait_timeout_ns(struct sfc_adapter *sa)
+ 	value = SFC_RXD_WAIT_TIMEOUT_NS_DEF;
  
-@@ -532,12 +532,10 @@ mlx4_ibv_device_to_pci_addr(const struct ibv_device *device,
- static int
- mlx4_arg_parse(const char *key, const char *val, struct mlx4_conf *conf)
- {
--	unsigned long tmp;
-+	uint64_t tmp;
+ 	rc = sfc_kvargs_process(sa, SFC_KVARG_RXD_WAIT_TIMEOUT_NS,
+-				sfc_kvarg_long_handler, &value);
++				rte_kvargs_handle_long, &value);
+ 	if (rc != 0)
+ 		return rc;
  
--	errno = 0;
--	tmp = strtoul(val, NULL, 0);
--	if (errno) {
--		rte_errno = errno;
-+	if (rte_kvargs_to_uint(val, 0, UINT32_MAX, &tmp) < 0) {
-+		rte_errno = EINVAL;
- 		WARN("%s: \"%s\" is not a valid integer", key, val);
- 		return -rte_errno;
- 	}
-@@ -545,18 +543,16 @@ mlx4_arg_parse(const char *key, const char *val, struct mlx4_conf *conf)
- 		uint32_t ports = rte_log2_u32(conf->ports.present + 1);
+diff --git a/drivers/net/sfc/sfc_kvargs.c b/drivers/net/sfc/sfc_kvargs.c
+index eb36fa98ca..026ea7948c 100644
+--- a/drivers/net/sfc/sfc_kvargs.c
++++ b/drivers/net/sfc/sfc_kvargs.c
+@@ -7,9 +7,6 @@
+  * for Solarflare) and Solarflare Communications, Inc.
+  */
  
- 		if (tmp >= ports) {
--			ERROR("port index %lu outside range [0,%" PRIu32 ")",
--			      tmp, ports);
-+			ERROR("port index %u outside range [0,%u)",
-+			      (unsigned int)tmp, ports);
- 			return -EINVAL;
- 		}
- 		if (!(conf->ports.present & (1 << tmp))) {
- 			rte_errno = EINVAL;
--			ERROR("invalid port index %lu", tmp);
-+			ERROR("invalid port index %u", (unsigned int)tmp);
- 			return -rte_errno;
- 		}
- 		conf->ports.enabled |= 1 << tmp;
--	} else if (strcmp(MLX4_MR_EXT_MEMSEG_EN_KVARG, key) == 0) {
--		conf->mr_ext_memseg_en = !!tmp;
- 	} else {
- 		rte_errno = EINVAL;
- 		WARN("%s: unknown parameter", key);
-@@ -590,8 +586,21 @@ mlx4_args(struct rte_devargs *devargs, struct mlx4_conf *conf)
- 		ERROR("failed to parse kvargs");
- 		return -rte_errno;
- 	}
-+	/*
-+	 * mr_ext_memseg_en is a boolean and has a handler of its own; the
-+	 * loop below covers the arguments which mlx4_arg_parse() handles.
-+	 */
-+	ret = rte_kvargs_process_opt(kvlist, MLX4_MR_EXT_MEMSEG_EN_KVARG,
-+				     rte_kvargs_handle_bool,
-+				     &conf->mr_ext_memseg_en);
-+	if (ret != 0)
-+		goto free_kvlist;
-+
- 	/* Process parameters. */
- 	for (i = 0; pmd_mlx4_init_params[i]; ++i) {
-+		if (strcmp(pmd_mlx4_init_params[i],
-+			   MLX4_MR_EXT_MEMSEG_EN_KVARG) == 0)
-+			continue;
- 		arg_count = rte_kvargs_count(kvlist, pmd_mlx4_init_params[i]);
- 		while (arg_count-- > 0) {
- 			ret = rte_kvargs_process(kvlist,
-@@ -783,7 +792,7 @@ mlx4_pci_probe(struct rte_pci_driver *pci_drv, struct rte_pci_device *pci_dev)
- 	struct rte_eth_dev *prev_dev = NULL;
- 	struct mlx4_conf conf = {
- 		.ports.present = 0,
--		.mr_ext_memseg_en = 1,
-+		.mr_ext_memseg_en = true,
- 	};
- 	unsigned int vf;
- 	int i;
+-#include <stdbool.h>
+-#include <strings.h>
+-
+ #include <rte_devargs.h>
+ #include <rte_kvargs.h>
+ 
+@@ -50,19 +47,6 @@ sfc_kvargs_cleanup(struct sfc_adapter *sa)
+ 	rte_kvargs_free(sa->kvargs);
+ }
+ 
+-static int
+-sfc_kvarg_match_value(const char *value, const char * const *values,
+-		      unsigned int n_values)
+-{
+-	unsigned int i;
+-
+-	for (i = 0; i < n_values; ++i)
+-		if (strcasecmp(value, values[i]) == 0)
+-			return 1;
+-
+-	return 0;
+-}
+-
+ int
+ sfc_kvargs_process(struct sfc_adapter *sa, const char *key_match,
+ 		   arg_handler_t handler, void *opaque_arg)
+@@ -83,49 +67,6 @@ sfc_kvargs_process_opt(struct sfc_adapter *sa, const char *key_match,
+ 	return -rte_kvargs_process_opt(sa->kvargs, key_match, handler, opaque_arg);
+ }
+ 
+-int
+-sfc_kvarg_bool_handler(__rte_unused const char *key,
+-		       const char *value_str, void *opaque)
+-{
+-	const char * const true_strs[] = {
+-		"1", "y", "yes", "on", "true"
+-	};
+-	const char * const false_strs[] = {
+-		"0", "n", "no", "off", "false"
+-	};
+-	bool *value = opaque;
+-
+-	if (sfc_kvarg_match_value(value_str, true_strs,
+-				  RTE_DIM(true_strs)))
+-		*value = true;
+-	else if (sfc_kvarg_match_value(value_str, false_strs,
+-				       RTE_DIM(false_strs)))
+-		*value = false;
+-	else
+-		return -EINVAL;
+-
+-	return 0;
+-}
+-
+-int
+-sfc_kvarg_long_handler(__rte_unused const char *key,
+-		       const char *value_str, void *opaque)
+-{
+-	long value;
+-	char *endptr;
+-
+-	if (!opaque)
+-		return -EINVAL;
+-
+-	value = strtol(value_str, &endptr, 0);
+-	if (endptr == value_str)
+-		return -EINVAL;
+-
+-	*(long *)opaque = value;
+-
+-	return 0;
+-}
+-
+ int
+ sfc_kvarg_string_handler(__rte_unused const char *key,
+ 			 const char *value_str, void *opaque)
+diff --git a/drivers/net/sfc/sfc_kvargs.h b/drivers/net/sfc/sfc_kvargs.h
+index 4dcc61e973..5a65d7a9ac 100644
+--- a/drivers/net/sfc/sfc_kvargs.h
++++ b/drivers/net/sfc/sfc_kvargs.h
+@@ -86,10 +86,6 @@ int sfc_kvargs_process(struct sfc_adapter *sa, const char *key_match,
+ int sfc_kvargs_process_opt(struct sfc_adapter *sa, const char *key_match,
+ 			   arg_handler_t handler, void *opaque_arg);
+ 
+-int sfc_kvarg_bool_handler(const char *key, const char *value_str,
+-			   void *opaque);
+-int sfc_kvarg_long_handler(const char *key, const char *value_str,
+-			   void *opaque);
+ int sfc_kvarg_string_handler(const char *key, const char *value_str,
+ 			     void *opaque);
+ 
+diff --git a/drivers/net/sfc/sfc_port.c b/drivers/net/sfc/sfc_port.c
+index d84648d454..1daaa2de7c 100644
+--- a/drivers/net/sfc/sfc_port.c
++++ b/drivers/net/sfc/sfc_port.c
+@@ -483,7 +483,7 @@ sfc_port_attach(struct sfc_adapter *sa)
+ 	kvarg_stats_update_period_ms = SFC_MAC_STATS_UPDATE_PERIOD_MS_DEF;
+ 
+ 	rc = sfc_kvargs_process(sa, SFC_KVARG_STATS_UPDATE_PERIOD_MS,
+-				sfc_kvarg_long_handler,
++				rte_kvargs_handle_long,
+ 				&kvarg_stats_update_period_ms);
+ 	if ((rc == 0) &&
+ 	    ((kvarg_stats_update_period_ms < 0) ||
 -- 
 2.53.0
 
