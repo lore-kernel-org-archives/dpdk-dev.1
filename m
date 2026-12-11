@@ -2,73 +2,75 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33D00606A31A
-	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 18:49:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2151606A31A
+	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 18:49:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qI9F44BV
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=DKf3KUES
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 19CF542E12;
+	by mails.dpdk.org (Postfix) with ESMTP id D12F742E45;
 	Fri, 11 Dec 2026 19:48:45 +0100 (CET)
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com
- [209.85.216.47])
- by mails.dpdk.org (Postfix) with ESMTPS id 6E23442DD3
- for <dev@dpdk.org>; Fri, 11 Dec 2026 19:48:39 +0100 (CET)
-Received: by mail-pj1-f47.google.com with SMTP id
- 98e67ed59e1d1-3b564fe29cfso641636a91.3
- for <dev@dpdk.org>; Fri, 11 Dec 2026 10:48:39 -0800 (PST)
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com
+ [209.85.210.174])
+ by mails.dpdk.org (Postfix) with ESMTPS id 8027D427E0
+ for <dev@dpdk.org>; Fri, 11 Dec 2026 19:48:40 +0100 (CET)
+Received: by mail-pf1-f174.google.com with SMTP id
+ d2e1a72fcca58-8e0bcaeed37so1101920b3a.0
+ for <dev@dpdk.org>; Fri, 11 Dec 2026 10:48:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797014918;
- x=1797619718; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797014919;
+ x=1797619719; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=yg9PxI3oEujyLib2wzNYyo5PEnri3YUjoD+n3W3eHnw=;
- b=qI9F44BVdnN90MQHsqdiKU6kWiSpYH8CorA/KvCjma8zEUbu9klit2X9pKzxkfdKg1
- zfCLuzWb1i2pDxsQlgIM2KTrTvtkG7D54Zsa0dqL152jYRYqCBAduhboiaXssR1QXeoO
- uCf3ceb8eTCU8O5jrZqAD+m2MaCmZ320vw1ioSn4KoO/k5jaKteky+5K3cGPAigBOXHt
- jFNS8EkqHOSkAGCFHiFjzjaB7kHxHi8wf53BkLfZD9DfvwkIClALNtNHwFw/7WmOYJ5l
- lAqGOFSIQPvZ3DuuwsvQMpoFIB3UURc53ZRW/+8IDqPndzTZsKqfR0TxO1k62YqUGsrq
- zq9Q==
+ bh=XB6RtbGCs75r59uIazCBY+GYoE0Yxad3Ikw3zfigAfM=;
+ b=DKf3KUES5+VEH6hRkronAHIWUCb52gdPKUmt4d5OVB/swFw6sMihUJQZR8DtYqiQ85
+ JlKUlGnfIdqZLD/AQTRYBi9sN4paU87MyGxJZjV1TkCnaCOVPST5QEQ/ZMeXiGeUk2CT
+ 4D6oFa+7+Eb8T7DxnJ66xVF1PItYt4Ya4sDi1NGe1vSeF12pv3yYOl4l2VrAhb1ftdcu
+ 11T1M7iAW3Fzphg9O2pfi4nmPoPyGK7Mq1xQJXSHhKujv3OiQ+CdAgen7dsI8hZsqqpr
+ 30eJ/xia3rhQgwGimTUXkzfU+tsR8zYW+lAsh8KAjNYp5hJ8qzKi4IP2r0WSxUESRy+x
+ LStQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797014918; x=1797619718;
+ d=1e100.net; s=20260707; t=1797014919; x=1797619719;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=yg9PxI3oEujyLib2wzNYyo5PEnri3YUjoD+n3W3eHnw=;
- b=HpTrZFzr+YXiq0UoEDD88PNQEL66lwasU9o8PbHn7TTf6nfxVHuN0jJYSs23xLs0X6
- PbgHAOhr2bN7A5YMh8u6bef9RyrSjnWEYzTYpt6QP/vTz10SUnG0Yc8+/zSR+IZ8xJPp
- XWJQFuo93IlexfYQWMl+yDxmiLJTCgFm08cbH6BgQT2Q59Cau202CC1rz5dtS9VYO7/e
- KwcKdSla8InY/tYP0CB36E4X1KOfJfTLzAhaOVos4ffIVvMFU6EtwBzo9R2moI/9eaCn
- 2NJj7N7QvlDfAmFKN/P/ZQzvwcI+VGcmJA1efZgknNaaFwkL5IIgKbWIKZmvwAjI4J64
- Dpeg==
-X-Gm-Message-State: AB4q+uFxnP6g5SWCSD9wRtq9V/G6Xvq0wLupdYSoHgc08ydyTJM9dlfd
- sRga6XYyvMAkv/czmtUSJxjC7x8at27zj7yng3HGeRE6AIRR50wZshMtnFPysjCz6tIq83zuIuc
- YUMrRwGU=
-X-Gm-Gg: AZFdTZeoNUbLTRjKlQip7bP5VB+wJPCU47bnvyFZFSaCnS7Q1XF8Mm5xkqK1gK15RlD
- nKj5S1muk8LZ4lquW5i7A3tPdNw3y4RtHImaUby2EUpDizHkDkJNaPULa93f5brZCj4SccQWYb3
- /IHBF8jYeKoY+PjAOGcBoURWArwCBPWj4uWunPfh7OV+2/zByUwCLketvip+dCX8qDh1VTpfv3K
- dBXB7rL8Hnr+sHPrUPIkPlAdKbhWpbpVVwxjoWofSEIz+Yf5rViQ5XCAlImRr2hNrj7zaozyH+L
- YEjsKpdqv+h98mcU2e87Oialw9HB3r8npDJzdvdUxyzJv9spmMDAeYM1/+73mDzk1h5qZaYDIZx
- bhxa4VYtomLL3yAYzpR1VM83R/0j5o3z3Mb4td/XWB/3W0zTW3pnj+T9n6wv2Mj/rpq/CEutHf8
- IkPzLv7GXIEutYq1KGJWxp0m40t969ZAkLGUYhFhb5sxQeR4CPLtww0Jfa+safq6wzfYjoV6dqx
- 6BDLkaXH9zqt/b1Zm6I1CLKautZUa7TbFvVgMv3GecbVEnSeHdqQ52u42OVR5fsP4LFevmg/PyS
- DjdxlUapxMVef6Q5vm18PESWjfvNjVL1iQZAhzbT4ixr2FDLJ9ejs9MnQwp5B8oS9p9HPCL1BsJ
- 2WpSDXRrBD1EMZA==
-X-Received: by 2002:a17:90b:4a91:b0:3ac:83c1:2c0 with SMTP id
- 98e67ed59e1d1-3b8ba8b49d0mr2876194a91.64.1797014917928; 
- Fri, 11 Dec 2026 10:48:37 -0800 (PST)
+ bh=XB6RtbGCs75r59uIazCBY+GYoE0Yxad3Ikw3zfigAfM=;
+ b=pRx+umVH7w1P7TMsq1W1ZaMur+bdxH+ZCAG+FJmK9DdwysSDceDrn53HE0UrMm2XRe
+ FSRgA8D2WsRPSV2l7tpk5g5lN1fs7B1KTwxbaJlwCyzdWzi2TIZfFS+MVOC4YC513GFG
+ +MBxbq7uVrmDTZA3i9bduIj8mnR2F3QWaaz5fUUi5OTq3yBbjzhPcvWVfJD+5ggQmueN
+ V7orRqfw7BCEjqtyxa5T7N+uxcHlU5cdRUAxiA7e3THn2+7Ia7u0P97Cxa1mHnMTjp8O
+ 9DebSRFkftUoAvZvzOnVuaSLBu97i+4YfrKdysIsRUQdtUiKq6dipQ18aOM471nuhGfv
+ goLQ==
+X-Gm-Message-State: AB4q+uFOgg6C+gYmji+w5Plj2freb0YKxKmWBz01J/o9VUrc6cVcYVv2
+ CcX39odPLUFi+cS+g5ZNLzwDT1XLiBg85y9OR87DvkLcX3PS95rjUaGfuz3/ZrXXfASzbum+ugA
+ ykrBBxqg=
+X-Gm-Gg: AZFdTZem4iX18SJ2fS/jMBg6f9hji9OM3p3ZYkBs/SRk0PkH0WjdDYpqWHx/SEn6E9g
+ xbXAmqOMknQ6Axfd6z0rdHVmdQxQtzNDpcpea/qVMYstRPGrMJWhXEQ/z2ciaAfBy+x9Z+vY8vX
+ jXZfkbCYLiktXWvbiwt99zjP7UcelNWJ6yHs1ep0MlfknbQIg/F2wRlUWs/cri+Shnnqk3A1NRj
+ HEcTId4uXDnwLgYI1BhzKuW3+R7RyJQjSLXDgLILQ1IDRw8VTDH3yzle1cZGhk79DttWwBid1yf
+ JczKxaJze8Bx36eh0MIQCIIPZYz//V3lyNG9gl9cCISxoC16gFGMiIKowgWU2zyeqiCabLCR+4/
+ ZSFjpx9kO8j2t/rByBZ9GmmM48CBLyluMlFYO7j2TFsJM9rc1B9E998dTPkfFnoTioFQIehQB6X
+ n4WkkZa4q+Qoyk3MtH+QdUMcHpVi38OBfvRMhtGJny0ZamKDdKLObw0aK0G+MZSAHU2KZWNkcTm
+ lqbnmsS+FAKrkM7FrUQ5iOGMdRYQL61U/WET0gOI5kjtw/oNJSXITc4icGO+84cdtA5Xkm+OK6f
+ 8rlW9qttQhTSWM3T229m8Flti1pG8cNkR5Im5ne3LfBdZFyKqOgXeExf7lqo/AjqCnOL
+X-Received: by 2002:a05:6a00:2990:b0:8e1:d518:a2d6 with SMTP id
+ d2e1a72fcca58-8e7c3fb2d8dmr3528036b3a.7.1797014918820; 
+ Fri, 11 Dec 2026 10:48:38 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8e7f283f578sm2289356b3a.47.2026.12.11.10.48.37
+ d2e1a72fcca58-8e7f283f578sm2289356b3a.47.2026.12.11.10.48.38
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 10:48:37 -0800 (PST)
+ Fri, 11 Dec 2026 10:48:38 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>, stable@dpdk.org,
- Srikanth Yalavarthi <syalavarthi@marvell.com>
-Subject: [PATCH v7 06/69] ml/cnxk: fix max queue pairs parsing into wrong width
-Date: Fri, 11 Dec 2026 10:45:21 -0800
-Message-ID: <20261211184829.1063545-7-stephen@networkplumber.org>
+ Gagandeep Singh <g.singh@nxp.com>, Hemant Agrawal <hemant.agrawal@nxp.com>,
+ Akhil Goyal <gakhil@marvell.com>,
+ Nicolas Chautru <nicolas.chautru@intel.com>,
+ Nipun Gupta <nipun.gupta@amd.com>
+Subject: [PATCH v7 07/69] baseband/la12xx: fix devargs parsing into wrong width
+Date: Fri, 11 Dec 2026 10:45:22 -0800
+Message-ID: <20261211184829.1063545-8-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211184829.1063545-1-stephen@networkplumber.org>
 References: <20261028141750.310963-1-stephen@networkplumber.org>
@@ -92,38 +94,72 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-parse_uint_arg() stores through a uint32_t pointer, but its only caller
-passes &mvtvm_mldev->max_nb_qpairs, which is a uint16_t followed by
-cache_model_data in the same structure. Parsing that argument writes
-past the field.
+parse_u16_arg() stores through a uint16_t pointer and
+parse_integer_arg() through a uint32_t pointer, but both device
+arguments are 8 bit fields: queues_num is a uint8_t and modem_id an
+int8_t, and they are adjacent in struct bbdev_la12xx_params. Parsing
+either argument therefore writes past the field and corrupts its
+neighbour.
 
-Store a uint16_t and reject a value which does not fit one.
+Store each through a pointer of the width the field actually has.
 
-Fixes: 48c6081ab4b3 ("ml/cnxk: enable creation of MVTVM virtual device")
+Fixes: ee36ba0f3042 ("baseband/la12xx: add devargs option for max queues")
+Fixes: 915cdc075dba ("baseband/la12xx: support multiple modems")
 Cc: stable@dpdk.org
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/ml/cnxk/mvtvm_ml_dev.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/baseband/la12xx/bbdev_la12xx.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/ml/cnxk/mvtvm_ml_dev.c b/drivers/ml/cnxk/mvtvm_ml_dev.c
-index 74959a12fc..52394e0999 100644
---- a/drivers/ml/cnxk/mvtvm_ml_dev.c
-+++ b/drivers/ml/cnxk/mvtvm_ml_dev.c
-@@ -42,10 +42,10 @@ parse_uint_arg(const char *key __rte_unused, const char *value, void *extra_args
- 	errno = 0;
+diff --git a/drivers/baseband/la12xx/bbdev_la12xx.c b/drivers/baseband/la12xx/bbdev_la12xx.c
+index 1116dacc4b..56fd255591 100644
+--- a/drivers/baseband/la12xx/bbdev_la12xx.c
++++ b/drivers/baseband/la12xx/bbdev_la12xx.c
+@@ -913,21 +913,21 @@ setup_la12xx_dev(struct rte_bbdev *dev)
+ }
  
- 	i = strtol(value, &end, 10);
--	if (*end != 0 || errno != 0 || i < 0)
-+	if (*end != 0 || errno != 0 || i < 0 || i > UINT16_MAX)
+ static inline int
+-parse_u16_arg(const char *key, const char *value, void *extra_args)
++parse_u8_arg(const char *key, const char *value, void *extra_args)
+ {
+-	uint16_t *u16 = extra_args;
++	uint8_t *u8 = extra_args;
+ 
+ 	uint64_t result;
+ 	if ((value == NULL) || (extra_args == NULL))
  		return -EINVAL;
+ 	errno = 0;
+ 	result = strtoul(value, NULL, 0);
+-	if ((result >= (1 << 16)) || (errno != 0)) {
++	if ((result > UINT8_MAX) || (errno != 0)) {
+ 		rte_bbdev_log(ERR, "Invalid value %" PRIu64 " for %s",
+ 			      result, key);
+ 		return -ERANGE;
+ 	}
+-	*u16 = (uint16_t)result;
++	*u8 = (uint8_t)result;
+ 	return 0;
+ }
+ 
+@@ -948,7 +948,7 @@ parse_integer_arg(const char *key __rte_unused,
+ 		return -EINVAL;
+ 	}
  
 -	*((uint32_t *)extra_args) = i;
-+	*((uint16_t *)extra_args) = i;
++	*((int8_t *)extra_args) = i;
  
  	return 0;
  }
+@@ -970,7 +970,7 @@ parse_bbdev_la12xx_params(struct bbdev_la12xx_params *params,
+ 			return -EFAULT;
+ 
+ 		ret = rte_kvargs_process(kvlist, bbdev_la12xx_valid_params[0],
+-					&parse_u16_arg, &params->queues_num);
++					&parse_u8_arg, &params->queues_num);
+ 		if (ret < 0)
+ 			goto exit;
+ 
 -- 
 2.53.0
 
