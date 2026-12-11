@@ -2,52 +2,51 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D187606A31A
-	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 10:56:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3E99606A31A
+	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 10:56:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=blkMMiL9
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=My42xGLe
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id ACB77410E3;
-	Fri, 11 Dec 2026 11:56:26 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id DBA0A42795;
+	Fri, 11 Dec 2026 11:56:28 +0100 (CET)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
- by mails.dpdk.org (Postfix) with ESMTPS id 3E0B740285
- for <dev@dpdk.org>; Fri, 11 Dec 2026 11:56:24 +0100 (CET)
+ by mails.dpdk.org (Postfix) with ESMTPS id 4921040F1A
+ for <dev@dpdk.org>; Fri, 11 Dec 2026 11:56:26 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796986584; x=1828522584;
+ t=1796986586; x=1828522586;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=oMAwXvPBz8TSauUptGCR8OCyqatO1f12fYLcDUCDVK8=;
- b=blkMMiL9jQzr/76G2MEZwx49xop/NL3bRTZEKkIUHJTw4qXAYPYhxVhL
- guWKKrOsV9ufMizhQBkiY2+HY1HwNPrkoX0lvnmDgM4/pRdFbAb+v42Mh
- bjM+/IOWvo6RDlWgg2bCwBCXp0/GwbfxVpEKuU4VrJpVvOOTnnvMx/IdL
- 7xelipDltBlzFZkbI8XShOCHq75i0NAiQPp3SAZp+aV2qVVvLioOUkdLh
- 3ZfIs4Me2eejc5zW7fLrivR1xdgJD+mPi/GZirnZ4zDUbDHh/o3foM/pw
- lMKegPBmxluplv6ppOFjrfJJk9xFtfQkwTQtnUNcCt7zGceFA/iu+TOaf A==;
-X-CSE-ConnectionGUID: fonnjS5qRjGH5mIHpoeZLw==
-X-CSE-MsgGUID: NhEv0On5RBeWoh5/buhBow==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="6021101"
+ bh=BZGpUOczx+w8bw72+aChzPcOav+ZBfsiqUv0UnHYVhM=;
+ b=My42xGLeLhMuvNEB4efCe0bK+9Ete84C0XAZri6lXUX9ZRGTpIN4WTFd
+ mwdhVRCBYhwDOOzFWXh1Hm1wrCxb6aUvEOkuJ14HA5cXFZFl3/u3PNHSV
+ QRVlHkhqEAdQjarMxp7UpOJbdh1EQa/Vd4g23I95YrE6zKRU3NuWJbgx+
+ 8sZeF8nAtKqCvvYFnieIdznmaOkvnt86XS95roHmMetGhu4XxgEoKkBne
+ Bu6a8xilK7QxQAtL21R48yCB3SbfRcHE8Nkn1G1qs6ttEb7BNPKKTKF+Y
+ dRRIlC/ouSSuDghHsrCMzFl+7jRJOU/0V2KznXMEr59n3KlJ04RSJBKTb w==;
+X-CSE-ConnectionGUID: OpVnZaklQ1WS5xBRXbOADw==
+X-CSE-MsgGUID: eXXMm6piR2SO03iH5Jwe6w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="6021104"
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="6021101"
+   d="scan'208";a="6021104"
 Received: from fmviesa004.fm.intel.com ([10.60.135.144])
  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 11 Dec 2026 02:56:24 -0800
-X-CSE-ConnectionGUID: laD7EqCARCq1RTKToU6b2g==
-X-CSE-MsgGUID: OwT+CI0DTzivbp6qDjVDSg==
+ 11 Dec 2026 02:56:26 -0800
+X-CSE-ConnectionGUID: 5I8Icg1fRziRa7XpG1Vimg==
+X-CSE-MsgGUID: gDz5IXVHTAGB9QD4Hwt3yw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15722052"
+   d="scan'208";a="15722056"
 Received: from gnrd03.iind.intel.com ([10.190.213.135])
- by fmviesa004.fm.intel.com with ESMTP; 11 Dec 2026 02:56:22 -0800
+ by fmviesa004.fm.intel.com with ESMTP; 11 Dec 2026 02:56:25 -0800
 From: Soumyadeep Hore <soumyadeep.hore@intel.com>
 To: dev@dpdk.org, bruce.richardson@intel.com, rajesh3.kumar@intel.com,
  aman.deep.singh@intel.com
 Cc: dawid.wesierski@intel.com, manoj.kumar.subbarao@intel.com,
- Paul Greenwalt <paul.greenwalt@intel.com>, vladimir.medvedkin@intel.com
-Subject: [PATCH v2 3/6] net/iavf/base: add VF Earliest TxTime First offload
- register
-Date: Fri, 11 Dec 2026 16:26:04 +0530
-Message-ID: <20261211105607.553761-4-soumyadeep.hore@intel.com>
+ vladimir.medvedkin@intel.com
+Subject: [PATCH v2 4/6] net/intel/common: add Tx time queue field for iavf
+Date: Fri, 11 Dec 2026 16:26:05 +0530
+Message-ID: <20261211105607.553761-5-soumyadeep.hore@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261211105607.553761-1-soumyadeep.hore@intel.com>
 References: <20261202125739.3662552-2-soumyadeep.hore@intel.com>
@@ -71,49 +70,27 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Paul Greenwalt <paul.greenwalt@intel.com>
+The iavf driver gains Earliest TxTime First (ETF) offload support and
+needs a pointer to its Tx time queue in the shared Tx queue structure.
+Add it to the iavf-specific fields of struct ci_tx_queue.
 
-Virtual Function (VF) Earliest TxTime First (ETF) hardware offload
-support is available on E830 hardware.
-
-Add the timestamp ring doorbell register IAVF_GLQTX_TXTIME_DBELL_LSB and
-the Tx time stamp descriptor struct iavf_ts_desc.
-
-Signed-off-by: Paul Greenwalt <paul.greenwalt@intel.com>
 Signed-off-by: Soumyadeep Hore <soumyadeep.hore@intel.com>
 ---
- drivers/net/intel/iavf/base/iavf_register.h | 1 +
- drivers/net/intel/iavf/base/iavf_type.h     | 5 +++++
- 2 files changed, 6 insertions(+)
+ drivers/net/intel/common/tx.h | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/net/intel/iavf/base/iavf_register.h b/drivers/net/intel/iavf/base/iavf_register.h
-index 96df411e06..1ca5110c6a 100644
---- a/drivers/net/intel/iavf/base/iavf_register.h
-+++ b/drivers/net/intel/iavf/base/iavf_register.h
-@@ -83,6 +83,7 @@
- #define IAVF_VFINT_STAT_CTL01                      0x00005400 /* Reset: CORER */
- #define IAVF_QRX_TAIL1(_Q)        (0x00002000 + ((_Q) * 4)) /* _i=0...15 */ /* Reset: CORER */
- #define IAVF_QTX_TAIL1(_Q)        (0x00000000 + ((_Q) * 4)) /* _i=0...15 */ /* Reset: PFR */
-+#define IAVF_GLQTX_TXTIME_DBELL_LSB(_Q) (0x0000D000 + ((_Q) * 8)) /* _Q=0...255 */ /* Reset: PFR */
- #define IAVF_VFQF_HENA(_i)             (0x0000C400 + ((_i) * 4)) /* _i=0...1 */ /* Reset: CORER */
- #define IAVF_VFQF_HKEY(_i)         (0x0000CC00 + ((_i) * 4)) /* _i=0...12 */ /* Reset: CORER */
- #define IAVF_VFQF_HKEY_MAX_INDEX   12
-diff --git a/drivers/net/intel/iavf/base/iavf_type.h b/drivers/net/intel/iavf/base/iavf_type.h
-index b7d7027b9d..1597a49150 100644
---- a/drivers/net/intel/iavf/base/iavf_type.h
-+++ b/drivers/net/intel/iavf/base/iavf_type.h
-@@ -713,6 +713,11 @@ enum iavf_rx_prog_status_desc_error_bits {
- #define IAVF_FOUR_BIT_MASK	0xF
- #define IAVF_EIGHTEEN_BIT_MASK	0x3FFFF
- 
-+/* Tx time stamp descriptor */
-+struct iavf_ts_desc {
-+	__le32 tx_desc_idx_tstamp;
-+};
-+
- /* TX Descriptor */
- struct iavf_tx_desc {
- 	__le64 buffer_addr; /* Address of descriptor's data buf */
+diff --git a/drivers/net/intel/common/tx.h b/drivers/net/intel/common/tx.h
+index 00bf90181c..2f47f62ce1 100644
+--- a/drivers/net/intel/common/tx.h
++++ b/drivers/net/intel/common/tx.h
+@@ -244,6 +244,7 @@ struct ci_tx_queue {
+ 			uint8_t vlan_flag;
+ 			uint8_t tc;
+ 			bool lldp_enabled;
++			struct iavf_txtime *iavf_tsq; /* Tx Time based queue */
+ 		};
+ 		struct { /* ixgbe specific values */
+ 			const struct ixgbe_txq_ops *ops;
 -- 
 2.43.0
 
