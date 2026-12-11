@@ -2,64 +2,57 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 195DA606A336
-	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 09:10:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C89A2606A31A
+	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 10:56:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=nl1wSz+F
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ltxEm1YG
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id A1CD4402A4;
-	Fri, 11 Dec 2026 10:10:22 +0100 (CET)
-Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com
- [113.46.200.219])
- by mails.dpdk.org (Postfix) with ESMTPS id 1C59840285
- for <dev@dpdk.org>; Fri, 11 Dec 2026 10:10:21 +0100 (CET)
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
- c=relaxed/relaxed; q=dns/txt; h=From;
- bh=YD/Se2WVtq5C3UVgXDeorUBev9ODo/1YFHh7h/IvfnE=;
- b=nl1wSz+FpG70fN5gm5JR2hcIM1vYf06apMpZvZXnLrGkcBPgYWt3VsDSJa/R335a5Vz/0DSTl
- 2ltXSVT8iQ0jwjiV+AnE/Psp8eYTHA3XWGGVfJIO3Sf4V8I7NhqxY7rfZY6ayRfmzh+kOtbJCvf
- PnVQZXxoQSGJ+FoxgbRVYfs=
-Received: from mail.maildlp.com (unknown [172.19.162.223])
- by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jm3f55tQNz1prPw;
- Fri, 11 Dec 2026 17:08:45 +0800 (CST)
-Received: from kwepemo500009.china.huawei.com (unknown [7.202.194.199])
- by mail.maildlp.com (Postfix) with ESMTPS id 3481B40575;
- Fri, 11 Dec 2026 17:10:15 +0800 (CST)
-Received: from [10.67.121.161] (10.67.121.161) by
- kwepemo500009.china.huawei.com (7.202.194.199) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 11 Dec 2026 17:10:14 +0800
-Message-ID: <7d4d4574-017a-40f3-84f1-2b05250080b1@huawei.com>
-Date: Fri, 11 Dec 2026 17:10:13 +0800
+	by mails.dpdk.org (Postfix) with ESMTP id EB351402A4;
+	Fri, 11 Dec 2026 11:56:20 +0100 (CET)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+ by mails.dpdk.org (Postfix) with ESMTPS id 2D93F40285
+ for <dev@dpdk.org>; Fri, 11 Dec 2026 11:56:19 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796986579; x=1828522579;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=xbp6gRCREoh8FvPupkJ3WRX9e9Wf00P8v1FDco5dGP4=;
+ b=ltxEm1YGuF4hXy5dKKnVxZI2Q7agQOFFzD6jGBTg0BrCq3x+UM3cEr0j
+ voDpabS+qd+BYncCH0+niJf5ETj5J4irLs3DshPNQH/bwDJi1EwHPm1mn
+ uroC33idb7L2BsuLQnvBbR54uXaG9dcgPt0d593luCzpOK0HVmz1Mi57J
+ VRQaRigQkWNhYmLCBxlvHNptzxiHuQttZAEAC7fn6/+IuS28eBC3bZNSg
+ mlV48ESuW7BfTeisgwYn2TbLjBURcVNEpStc5hd36V7IWWcNCopTHekjK
+ TRJsaPUmyL+uh5iJByQL+LI6+RbyMw75jNx7YRO759vfqMD5Gk0wxAqHm A==;
+X-CSE-ConnectionGUID: T/SUvgupQX2vngRmkhJ+FA==
+X-CSE-MsgGUID: LJVNFR2vRlCBsbwCf41ZrA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="6021093"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="6021093"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+ by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 11 Dec 2026 02:56:17 -0800
+X-CSE-ConnectionGUID: 2D7afXa8QmG9BuT9WBC5eg==
+X-CSE-MsgGUID: 7Cpp+dhxQbSMbJYvUaYeKw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="15722040"
+Received: from gnrd03.iind.intel.com ([10.190.213.135])
+ by fmviesa004.fm.intel.com with ESMTP; 11 Dec 2026 02:56:15 -0800
+From: Soumyadeep Hore <soumyadeep.hore@intel.com>
+To: dev@dpdk.org, bruce.richardson@intel.com, rajesh3.kumar@intel.com,
+ aman.deep.singh@intel.com
+Cc: dawid.wesierski@intel.com, manoj.kumar.subbarao@intel.com,
+ vladimir.medvedkin@intel.com
+Subject: [PATCH v2 0/6] net/iavf: support Earliest TxTime First offload
+Date: Fri, 11 Dec 2026 16:26:01 +0530
+Message-ID: <20261211105607.553761-1-soumyadeep.hore@intel.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261202125739.3662552-2-soumyadeep.hore@intel.com>
+References: <20261202125739.3662552-2-soumyadeep.hore@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/3] ipc: check message parameter sizes at build time
-To: Thomas Monjalon <thomas@monjalon.net>, <dev@dpdk.org>
-CC: Hemant Agrawal <hemant.agrawal@nxp.com>, Sachin Saxena
- <sachin.saxena@nxp.com>, Dariusz Sosnowski <dsosnowski@nvidia.com>,
- Viacheslav Ovsiienko <viacheslavo@nvidia.com>, Bing Zhao <bingz@nvidia.com>,
- Ori Kam <orika@nvidia.com>, Suanming Mou <suanmingm@nvidia.com>, Matan Azrad
- <matan@nvidia.com>, Kai Ji <kai.ji@intel.com>, Ciara Loftus
- <ciara.loftus@intel.com>, Maryam Tahhan <mtahhan@redhat.com>, Shai Brandes
- <shaibran@amazon.com>, Evgeny Schemeilin <evgenys@amazon.com>, Amit Bernstein
- <amitbern@amazon.com>, Wajeeh Atrash <atrwajee@amazon.com>, Xingui Yang
- <yangxingui@huawei.com>, Wei Hu <weh@microsoft.com>, Sriram Yagnaraman
- <sriram.yagnaraman@ericsson.com>, Jakub Grajciar <jgrajcia@cisco.com>, Jie
- Liu <liujie5@linkdatatechnology.com>, Stephen Hemminger
- <stephen@networkplumber.org>, Maxime Coquelin <maxime.coquelin@redhat.com>,
- Chenbo Xia <chenbox@nvidia.com>, Anatoly Burakov <anatoly.burakov@intel.com>, 
- Reshma Pattan <reshma.pattan@intel.com>
-References: <20261103170717.1243319-1-thomas@monjalon.net>
- <20261209160138.1144689-1-thomas@monjalon.net>
- <20261209160138.1144689-4-thomas@monjalon.net>
-Content-Language: en-US
-From: fengchengwen <fengchengwen@huawei.com>
-In-Reply-To: <20261209160138.1144689-4-thomas@monjalon.net>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
- kwepemo500009.china.huawei.com (7.202.194.199)
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -69,24 +62,82 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-For hns3 part,
-Acked-by: Chengwen Feng <fengchengwen@huawei.com>
+This series adds the Earliest TxTime First (ETF) offload, also known as
+Tx packet pacing or send-on-timestamp, to the iavf driver on E830.
 
-On 12/9/2026 11:18 PM, Thomas Monjalon wrote:
-> Check that each IPC parameter structure fits in rte_mp_msg.param
-> by adding static asserts after message parameters definitions.
-> 
-> Note there is already check_input() function doing the same check at
-> runtime. It is still useful in case the message is modified.
-> 
-> The static asserts validate any change of RTE_MP_MAX_PARAM_LEN.
-> 
-> Signed-off-by: Thomas Monjalon <thomas@monjalon.net>
+The first three patches take the virtchnl and register definitions from
+the shared base code used by the Linux iavf driver. The VF requests the
+VIRTCHNL_VF_OFFLOAD_TXTIME capability with VIRTCHNL_OP_GET_VF_CAPS2 and
+passes a timestamp ring per Tx queue to the PF, which configures the Tx
+time queue context. The launch time handling follows the fixed E830 PF
+support: full PHC timestamp encoding rounded to 128 ns, a 30 ms horizon
+and immediate send of unscheduled packets. As a device clock read is a
+request to the PF, the Tx path estimates the clock with the TSC.
+
+The offload needs a PF driver that supports Tx time for VFs.
+
+Tested on an E830 100G VF, with a receiver timestamping every packet
+in hardware:
+- packets 10 us apart: 98.6% of the gaps within +-256 ns, 73 ns launch
+  jitter
+- 8 Tx queues, bursts of 8 packets 128 ns apart: 100% within +-256 ns,
+  47 ns launch jitter
+
+Known issue: the Linux ice PF driver does not disable the Tx time queue
+of a VF when the VF queue is disabled. A VF that stops with packets
+still scheduled, or that is killed, leaves the Tx time engine stuck
+until a core reset. This has to be fixed in the PF driver.
+
+v2:
+- drop the teardown reconfigure without the Tx time flag and the
+  stop_txtime state, the PF disables a VF queue the same way in that
+  path, so it has to be fixed on the PF side
+- replace the fixed 68 ms busy wait on stop by a sleep until the latest
+  scheduled launch time, bounded by the timestamp window, on port and
+  queue stop, and skip it during reset recovery
+- clear the extended capabilities before negotiating them
+- refresh the clock estimate under phc_sync_lock only while Tx time
+  queues are started, once per period even on failure, and skip reads
+  with a round trip longer than 4 ms
+- check the capability before allocating, use one error label
+- name the cases of the launch time encoding, drop the redundant
+  dynamic flag test
+- use a wrapper struct for the GET_VF_CAPS2 request
+- explain the encoding, timestamp 0, rounding and the ring length in
+  the commit message
+
+Paul Greenwalt (3):
+  net/iavf/base: add VF Earliest TxTime First offload support
+  net/iavf/base: add VF Earliest TxTime First offload flag
+  net/iavf/base: add VF Earliest TxTime First offload register
+
+Soumyadeep Hore (3):
+  net/intel/common: add Tx time queue field for iavf
+  net/iavf: support Earliest TxTime First offload
+  doc: add iavf Earliest TxTime First offload
+
+ doc/guides/nics/intel_vf.rst                |  37 ++++
+ doc/guides/rel_notes/release_27_03.rst      |   6 +
+ drivers/net/intel/common/tx.h               |   1 +
+ drivers/net/intel/iavf/base/iavf_register.h |   1 +
+ drivers/net/intel/iavf/base/iavf_type.h     |   5 +
+ drivers/net/intel/iavf/base/virtchnl.h      |  60 ++++++-
+ drivers/net/intel/iavf/iavf.h               |  49 +++++
+ drivers/net/intel/iavf/iavf_ethdev.c        | 174 ++++++++++++++++++
+ drivers/net/intel/iavf/iavf_rxtx.c          | 189 +++++++++++++++++++-
+ drivers/net/intel/iavf/iavf_rxtx.h          |  29 +++
+ drivers/net/intel/iavf/iavf_vchnl.c         |  64 +++++++
+ 11 files changed, 611 insertions(+), 4 deletions(-)
+
+
+base-commit: ddb3b0c47d172d951b1b3660e8acd754a6a92eb0
+-- 
+2.43.0
 
