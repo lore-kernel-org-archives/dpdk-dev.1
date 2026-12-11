@@ -2,73 +2,71 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4205606A31A
-	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 18:49:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2014606A31A
+	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 18:49:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=RXWbWOyO
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=kXUmnS0l
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id CA20C42E55;
-	Fri, 11 Dec 2026 19:48:46 +0100 (CET)
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com
- [209.85.210.170])
- by mails.dpdk.org (Postfix) with ESMTPS id 405F740DDC
- for <dev@dpdk.org>; Fri, 11 Dec 2026 19:48:41 +0100 (CET)
-Received: by mail-pf1-f170.google.com with SMTP id
- d2e1a72fcca58-8e647b688a3so554368b3a.0
- for <dev@dpdk.org>; Fri, 11 Dec 2026 10:48:41 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 08DA842E6C;
+	Fri, 11 Dec 2026 19:48:48 +0100 (CET)
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com
+ [209.85.210.177])
+ by mails.dpdk.org (Postfix) with ESMTPS id 75EF7427E0
+ for <dev@dpdk.org>; Fri, 11 Dec 2026 19:48:42 +0100 (CET)
+Received: by mail-pf1-f177.google.com with SMTP id
+ d2e1a72fcca58-8e32ddf6faaso590879b3a.1
+ for <dev@dpdk.org>; Fri, 11 Dec 2026 10:48:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797014920;
- x=1797619720; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797014921;
+ x=1797619721; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=90UqQpyL0orEpaf1g9O3SQmOhaPOIMtxxYAfSexDNuU=;
- b=RXWbWOyOYl8112V2v5hh4UDXeyPPD6vzi6jmRKHyCFpXQhDRpi6ETY0Y3cO8BKGcH6
- JlLusKGUFB+0Ypn1eyrpxj+ZK8UTR9FpsLFbja2RFqmiG+CyL+PQ7utxZJ2wl7AY6/xT
- QNE4F7HDWfcrJrYFpq52t3mtax4AbzWI06cJfbcmLGG4J3yGoIrFIPWidlxUCe3SiiBP
- Yz0ZhpDkCPpiF77ccUZmW6gdUILHcT4drmE5EX0PFzh/0fh6yJqtm7Q6AlIK0g0/DDVm
- 1SI5VFDkGTLiDU+V2oYS7+xll2cHPRC9tTZ/BF8uLmGVOP3JiyvzJ4XwGfZ9G1iGPQvG
- vwkA==
+ bh=TY2YPyLNqhKXurKlPNwegj6U9fgFD5pIQycHKFXfnJY=;
+ b=kXUmnS0lfUkQoGta3GPIB38qn5QRgjjy8fPa7N6+xyOjzor77HeBWYDoqp3UjnSYRG
+ Hgkl3zdM8RJA7kbnsbkkpnZkjBvpXsJ01VmALzdbbVrDuhE1/zUkOsQ00gh/eBcfsY5Y
+ J1VjexWRuQGH10RU4Tco0DN59ndV+QxaR5Zj6gzI8ezkwu+Z02ji8jIyOIpMmOGMxwBX
+ BVQCGlFAxAekLI9jw/G14bt/sPsHg99mn8UAIEv/k9uOLfUo1g44jNeLNUsDOdbImu3A
+ zH0DowX5keRJyCrhqzmrnNbVmUGBeX7Xb7pqCKUL7KY4vIkBksYoAQDb6ej3osjolx1J
+ D1wg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797014920; x=1797619720;
+ d=1e100.net; s=20260707; t=1797014921; x=1797619721;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=90UqQpyL0orEpaf1g9O3SQmOhaPOIMtxxYAfSexDNuU=;
- b=JhvRDOihsv1F2YhJ7rttsmouan5EOCDFpCWu4kdpOR8ZDFSl5OgmcAYn0jMxMecIGh
- jwdcj2JQyg2c6rUrOoM3TnjD26uG0T/u6GSprOcqSfYCKq+PYvjg3sCrzp25LVFVdBDU
- sA+agZmebCB6XcSWmvtQAVJbJ+yQq12eLU9MlyQ/21at+g5/IlvXvtu80X9nT9nIycqy
- 7tSAs/bTFP2ehShZIBzVk7chQuQ6iBaeN8vRG0yud3RuhxkRsvTZUTuwbvZD9CgH4n1N
- VykjllP1wHH/OFlpHTbosVj/CoEloMCRE5LBYuXD1RhyQ9o4OEQcIM8oViAFo2XPC/Vy
- KoHw==
-X-Gm-Message-State: AB4q+uGOhgrHysb+1sHbvx/Ix4A0AEn+rO4Wze2S9mkBlZR8JxnqgLkm
- gq1EFEquNEBYJRW0cBz/K2crLJ70cSo4678e5fNqbojmMJsgvdVY+CbDkiFpsJfBVMkL9KpcgBD
- rvpgTahM=
-X-Gm-Gg: AZFdTZch02TCQq9yBs+P+tLf6gxQl3B3B1hk9VjeaSts3ymrD/qlxIFfe4t9OYjUGkl
- 1/TuGrMLaeX8ulf67XNSDILuEgBwOZUYhoDnb4UOIt+D7zVPkP7Q5XG0mNX5P6fy+zU2cNkwPic
- /Dy2AKyaW/a1fV7RAdDDvLBr8zC0ZrdEMW2c9Cr5O0973xI6W4dkvW7oTPRhd4UqojGPHXt8fAy
- lSXW/QqtPgTvQ8dUajYrkS2jQgq62tIpLopC4ew8/Iu9+dI0Pau8m70yiYj746nXHc/PKYAcm0v
- sEJamYI5QgRusbyMAiof5Xzgw7H/tnNHhxvJ/E0vEWSyaIx0YrBBS1NzniYWdaggLVEO50lhkef
- Xs5hWul+M+YaxXSZE6cUQ2qyaiPuDK8Mu0SMKImYgvkEvgSM0F+HBfVx7SVOBCNZWS+F35bZliI
- s8aO+p6DORrf1ccUp92a3wz+5Zn48cRzPF0KUr7sbxb15JZ2drSgPkQSiI83tWsFCREGGEzOMgS
- ByhfE90WWuhjwxTGA2tQn7czAvuaz4otrzV/fK1bQnrgpNeLCTicWOiWlzFGwCqgo73j8WyBNzh
- DRFR3pTHCf1eMlYvbhkhHZNdfNHfsFLkKbGW2ETTUbUQeA/0kbYSitjk2P5NFNAu7dEt
-X-Received: by 2002:a17:90b:3843:b0:3ac:9669:8461 with SMTP id
- 98e67ed59e1d1-3b8c27fd982mr1816093a91.15.1797014919650; 
- Fri, 11 Dec 2026 10:48:39 -0800 (PST)
+ bh=TY2YPyLNqhKXurKlPNwegj6U9fgFD5pIQycHKFXfnJY=;
+ b=H7OpHHvou4M1zu2eGhqx5tmPDgL8o9qIK4264ms5zP0wxWaiaDfgLNPBPOfCXQ2h+6
+ Em4yoY5wEio8RSF4TIAboo29+UkSmBC7kJLMXZ7BB7HKI1IRzYIOEyUBqbTXQlVwhghx
+ 7Yfwqvzvv1gvasbvz3ujzag00xGXSjccGuW5yxO+IvvUUQuApzhJGderVb0JOYJlm/HJ
+ U2L2ujfLYvFJicGmF331KINVdXqXWhw2zxHwDOKDfs9lib6OudWMoGNiO9+xXotmFqVJ
+ skK7V3iMSXDwL7i9onc0qQb3eSggJkY/UuwhHchhaMSvPfDD7tjQvCt/Dd5b5JtopgLt
+ ugkg==
+X-Gm-Message-State: AB4q+uGIpg0J95hqd7ePqJiqZTxf4RVkIOxUCf9hjVYyX6DicQDka62t
+ gblKaWlERiTZ89xxoz+9CcgAQMNRqXPy1P55WB5pvnuaDBtrXuryj7gsvHTOgpoWbsek2c0WA17
+ NGStELBE=
+X-Gm-Gg: AZFdTZcVFTqc0XYF3ay9VdK/+dx8VU7Ae65q5Vqiiqkk58CZ0BtpHcvyaL5JfW4xnmi
+ rw0D+hlKjiB8j0rBw65geKHpwNcrDZWfzWLi8waLZ6w0WdnIP5RcK0MVq7QBo+ICRyKmlq9c1s8
+ BqJlODGF+R/km9SsfLU5lgtLa92sXcOWzTmz9xZqDZTefiQvmWggfXjSQvtLZ0Z6ngcZLhbearW
+ CRE1HuZfbiOuKmjxrKv6lTnvCozK4RgF4b4GEBGWl/TfeWaMk91KLGKga3MCSNRfI/kPbMppu3J
+ 4Dr5QjyrmrIBu/JhaH06yClWUCu92GokRRp0qDKiz/choPEcuGKvmKvj6k+ynNWaIht6VJAq1Sx
+ JJ9xtAaJAX4ScsdAkG4Zil7DGqIRECqyav8PuaXAv3Ep9C0gAtZCfXwzbvdWYjRyvaie+qVBCvO
+ apiSJCqQXPkEcTmBde9o8xFJyXzBk6tqdxwG8WYFNcpd8NfWQiRSz7KlDm7/6jqsymoDiMqRay6
+ 0zblOdkgy2sHwDMQi5/SVEEwIjTRlsnWiCXcHM+9eBhXrr+l1gn3FNv6WonPwzFtn/n6Y/iMGYT
+ KiW+xotOm0iYEAqcFvwmjOuN8QtdNjupl/IQzjkrM+HPpo/fzd4ncB6z0YLnbg24j9go
+X-Received: by 2002:a05:6a00:2d82:b0:8e1:8f12:3131 with SMTP id
+ d2e1a72fcca58-8e944d23e29mr145972b3a.9.1797014920476; 
+ Fri, 11 Dec 2026 10:48:40 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
  d2e1a72fcca58-8e7f283f578sm2289356b3a.47.2026.12.11.10.48.39
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 10:48:39 -0800 (PST)
+ Fri, 11 Dec 2026 10:48:40 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
-Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Thomas Monjalon <thomas@monjalon.net>,
- Bruce Richardson <bruce.richardson@intel.com>
-Subject: [PATCH v7 08/69] net/ring: make NUMA node signed
-Date: Fri, 11 Dec 2026 10:45:23 -0800
-Message-ID: <20261211184829.1063545-9-stephen@networkplumber.org>
+Cc: Stephen Hemminger <stephen@networkplumber.org>
+Subject: [PATCH v7 09/69] kvargs: add numeric conversion helpers
+Date: Fri, 11 Dec 2026 10:45:24 -0800
+Message-ID: <20261211184829.1063545-10-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211184829.1063545-1-stephen@networkplumber.org>
 References: <20261028141750.310963-1-stephen@networkplumber.org>
@@ -92,248 +90,770 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-rte_eth_from_rings() takes a numa node (socket) but used unsigned
-where int should have been used to allow for SOCKET_ID_ANY.
-The only usage is in call rte_malloc routines with socket
-and those functions expect int.
+Drivers which take numeric values in devargs each open code the
+conversion from string to integer, and often get it wrong.
+A survey of the tree finds at least fifteen separate
+implementations of "parse an unsigned integer devarg", of which two are
+exported from lib/ and byte for byte identical to each other.
 
-Change the parameter to int socket_id and carry that through the two
-internal create functions. The devargs path keeps working as before:
-"nodeaction=name:-1:CREATE" was already accepted, since strtol()
-returned -1 into an unsigned int which became SOCKET_ID_ANY again at
-the allocation.
+The recurring bugs are:
 
-The ABI checker flags the signedness change on an exported function.
-It is not a binary change: int and unsigned int are the same size and
-in the same register class, and rte_zmalloc_socket() and
-rte_ring_create() already took the value as an int, so an old caller
-passing (unsigned)-1 reached them as SOCKET_ID_ANY before this patch
-too. Suppress the warning until the next major ABI version.
+  - atoi() is used, so overflow is undefined and nothing is validated;
+  - errno is checked without being reset first, so an unrelated earlier
+    failure rejects a valid value;
+  - errno is checked but endptr is not, so "foo" is silently accepted
+    as zero;
+  - endptr is checked but errno is not, so an overflowing value is
+    accepted as ULLONG_MAX;
+  - the result is stored into a narrower type with no range check, so
+    nb_desc=65537 silently becomes 1;
+  - strtoul() is used for an unsigned target, so a leading '-' is
+    accepted and wrapped around, and dev_caps_mask=-1 enables
+    everything;
+  - the value is dereferenced without checking for NULL, so a key given
+    with no value segfaults;
+  - base 0 is passed, so a leading zero unexpectedly selects octal.
+
+Add a set of helpers matching arg_handler_t, so they can be passed
+straight to rte_kvargs_process(), covering the integer types drivers
+actually store into. Each validates the whole string and only writes
+the target on success, so a caller supplied default survives a bad
+argument.
+
+Add rte_kvargs_handle_bool for on/off style arguments. It accepts the
+word forms which only sfc supports today, and treats a key given
+without a value as true.
+
+Where a driver needs a range narrower than the target type, expose the
+underlying rte_kvargs_to_uint and rte_kvargs_to_int.
+
+Octal is deliberately not supported: no driver documents it, and
+reading "010" as eight has been a recurring surprise.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- devtools/libabigail.abignore           |  6 ++++
- doc/guides/rel_notes/release_27_03.rst |  4 +++
- drivers/net/ring/rte_eth_ring.c        | 38 +++++++++++++-------------
- drivers/net/ring/rte_eth_ring.h        | 11 ++++----
- 4 files changed, 35 insertions(+), 24 deletions(-)
+ doc/guides/prog_guide/devargs.rst      |  25 ++
+ doc/guides/rel_notes/release_27_03.rst |   9 +
+ lib/kvargs/rte_kvargs.c                | 432 +++++++++++++++++++++++++
+ lib/kvargs/rte_kvargs.h                | 186 +++++++++++
+ 4 files changed, 652 insertions(+)
 
-diff --git a/devtools/libabigail.abignore b/devtools/libabigail.abignore
-index 21b8cd6113..6b7772565d 100644
---- a/devtools/libabigail.abignore
-+++ b/devtools/libabigail.abignore
-@@ -33,3 +33,9 @@
- ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
- ; Temporary exceptions till next major ABI version ;
- ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+diff --git a/doc/guides/prog_guide/devargs.rst b/doc/guides/prog_guide/devargs.rst
+index c8a7224aa0..03c8582ee6 100644
+--- a/doc/guides/prog_guide/devargs.rst
++++ b/doc/guides/prog_guide/devargs.rst
+@@ -248,6 +248,31 @@ PMD drivers can parse devargs using the kvargs library:
+        return 0;
+    }
+ 
++Rather than writing a handler for each numeric argument, use the
++conversion handlers provided by kvargs, which do the range checking:
 +
-+; The numa node parameter of rte_eth_from_rings() changed from unsigned
-+; to int so that SOCKET_ID_ANY can be passed. Same size and the value was
-+; already converted to int internally, so old binaries are unaffected.
-+[suppress_function]
-+	name = rte_eth_from_rings
++.. code-block:: c
++
++   uint16_t queues = 1;
++   bool scalar = false;
++
++   rte_kvargs_process(kvlist, "queues", rte_kvargs_handle_u16, &queues);
++   rte_kvargs_process_opt(kvlist, "scalar", rte_kvargs_handle_bool, &scalar);
++
++A numeric value is decimal, or hexadecimal with a ``0x`` or ``0X``
++prefix. A leading zero does not select octal, so ``010`` is ten rather
++than eight. A leading ``+`` or ``-`` is accepted, but the unsigned
++handlers reject a negative value instead of wrapping it around. The
++whole string must be a number: trailing characters, an empty value and
++a value which does not fit the type are all rejected.
++
++Boolean arguments accept ``1``, ``y``, ``yes``, ``on`` and ``true``,
++case insensitively, and their negative counterparts. A bare ``scalar``
++with no value means true, but reaches the handler only through
++rte_kvargs_process_opt(); rte_kvargs_process() rejects a missing value
++first. An empty ``scalar=`` is rejected, since that is what an unset
++shell variable expands to.
++
+ For Ethernet devices, use ``rte_eth_devargs_parse()``
+ to parse standard Ethernet arguments like representors:
+ 
 diff --git a/doc/guides/rel_notes/release_27_03.rst b/doc/guides/rel_notes/release_27_03.rst
-index a91813faca..36101f52d6 100644
+index 36101f52d6..f98efba364 100644
 --- a/doc/guides/rel_notes/release_27_03.rst
 +++ b/doc/guides/rel_notes/release_27_03.rst
-@@ -84,6 +84,10 @@ API Changes
-    Also, make sure to start the actual text at the margin.
-    =======================================================
+@@ -55,6 +55,15 @@ New Features
+      Also, make sure to start the actual text at the margin.
+      =======================================================
  
-+* net/ring: the last parameter of ``rte_eth_from_rings()`` changed from
-+  ``const unsigned numa_node`` to ``int socket_id``, so that
-+  ``SOCKET_ID_ANY`` can be passed.
++* **Added conversion helpers to kvargs.**
++
++  Added ``arg_handler_t`` compatible helpers which convert a device argument
++  and check its range, so that a malformed or out of range value is reported
++  and rejected instead of being truncated, wrapped around or taken as zero.
++  See ``rte_kvargs.h`` for the full list.
++
++  * Added handlers storing into the integer types and ``bool``.
 +
  
- ABI Changes
- -----------
-diff --git a/drivers/net/ring/rte_eth_ring.c b/drivers/net/ring/rte_eth_ring.c
-index d75ae2cbed..4204e1d661 100644
---- a/drivers/net/ring/rte_eth_ring.c
-+++ b/drivers/net/ring/rte_eth_ring.c
-@@ -32,7 +32,7 @@ struct ring_internal_args {
- 	const unsigned int nb_rx_queues;
- 	struct rte_ring * const *tx_queues;
- 	const unsigned int nb_tx_queues;
--	const unsigned int numa_node;
-+	int socket_id;
- };
- 
- /* rte_eth_from_rings() stashes a pointer to its on-stack args here */
-@@ -361,7 +361,7 @@ do_eth_dev_ring_create(const char *name,
- 		const unsigned int nb_rx_queues,
- 		struct rte_ring *const tx_queues[],
- 		const unsigned int nb_tx_queues,
--		const unsigned int numa_node, enum dev_action action,
-+		int socket_id, enum dev_action action,
- 		struct rte_eth_dev **eth_dev_p)
- {
- 	struct rte_eth_dev_data *data = NULL;
-@@ -371,24 +371,24 @@ do_eth_dev_ring_create(const char *name,
- 	void **tx_queues_local = NULL;
- 	unsigned int i;
- 
--	PMD_LOG(INFO, "Creating rings-backed ethdev on numa socket %u",
--			numa_node);
-+	PMD_LOG(INFO, "Creating rings-backed ethdev on numa socket %d",
-+			socket_id);
- 
- 	rx_queues_local = rte_calloc_socket(name, nb_rx_queues,
--					    sizeof(void *), 0, numa_node);
-+					    sizeof(void *), 0, socket_id);
- 	if (rx_queues_local == NULL) {
- 		rte_errno = ENOMEM;
- 		goto error;
- 	}
- 
- 	tx_queues_local = rte_calloc_socket(name, nb_tx_queues,
--					    sizeof(void *), 0, numa_node);
-+					    sizeof(void *), 0, socket_id);
- 	if (tx_queues_local == NULL) {
- 		rte_errno = ENOMEM;
- 		goto error;
- 	}
- 
--	internals = rte_zmalloc_socket(name, sizeof(*internals), 0, numa_node);
-+	internals = rte_zmalloc_socket(name, sizeof(*internals), 0, socket_id);
- 	if (internals == NULL) {
- 		rte_errno = ENOMEM;
- 		goto error;
-@@ -404,7 +404,7 @@ do_eth_dev_ring_create(const char *name,
- 	/* now put it all together
- 	 * - store EAL device in eth_dev,
- 	 * - store queue data in internals,
--	 * - store numa_node info in eth_dev_data
-+	 * - store socket id info in eth_dev_data
- 	 * - point eth_dev_data to internals
- 	 * - and point eth_dev structure to new eth_dev_data structure
- 	 */
-@@ -439,7 +439,7 @@ do_eth_dev_ring_create(const char *name,
- 	data->dev_flags |= RTE_ETH_DEV_AUTOFILL_QUEUE_XSTATS;
- 
- 	eth_dev->dev_ops = &ops;
--	data->numa_node = numa_node;
-+	data->numa_node = socket_id;
- 
- 	/* finally assign rx and tx ops */
- 	eth_dev->rx_pkt_burst = eth_ring_rx;
-@@ -464,14 +464,14 @@ rte_eth_from_rings(const char *name, struct rte_ring *const rx_queues[],
- 		const unsigned int nb_rx_queues,
- 		struct rte_ring *const tx_queues[],
- 		const unsigned int nb_tx_queues,
--		const unsigned int numa_node)
-+		int socket_id)
- {
- 	struct ring_internal_args args = {
- 		.rx_queues = rx_queues,
- 		.nb_rx_queues = nb_rx_queues,
- 		.tx_queues = tx_queues,
- 		.nb_tx_queues = nb_tx_queues,
--		.numa_node = numa_node,
-+		.socket_id = socket_id,
- 	};
- 	char ring_name[RTE_RING_NAMESIZE];
- 	uint16_t port_id = RTE_MAX_ETHPORTS;
-@@ -526,7 +526,7 @@ rte_eth_from_ring(struct rte_ring *r)
- static int
- eth_dev_ring_create(const char *name,
- 		struct rte_vdev_device *vdev,
--		const unsigned int numa_node,
-+		int socket_id,
- 		enum dev_action action, struct rte_eth_dev **eth_dev)
- {
- 	/* rx and tx are so-called from point of view of first port.
-@@ -549,7 +549,7 @@ eth_dev_ring_create(const char *name,
- 		}
- 
- 		rxtx[i] = (action == DEV_CREATE) ?
--				rte_ring_create(rng_name, 1024, numa_node,
-+				rte_ring_create(rng_name, 1024, socket_id,
- 						RING_F_SP_ENQ|RING_F_SC_DEQ) :
- 				rte_ring_lookup(rng_name);
- 		if (rxtx[i] == NULL)
-@@ -557,7 +557,7 @@ eth_dev_ring_create(const char *name,
- 	}
- 
- 	if (do_eth_dev_ring_create(name, vdev, rxtx, num_rings, rxtx, num_rings,
--		numa_node, action, eth_dev) < 0)
-+		socket_id, action, eth_dev) < 0)
- 		return -1;
- 
- 	return 0;
-@@ -565,7 +565,7 @@ eth_dev_ring_create(const char *name,
- 
- struct node_action_pair {
- 	char name[ETH_RING_ACTION_MAX_LEN];
--	unsigned int node;
-+	int socket_id;
- 	enum dev_action action;
- };
- 
-@@ -626,7 +626,7 @@ static int parse_kvlist(const char *key __rte_unused,
- 		goto out;
- 
- 	errno = 0;
--	info->list[info->count].node = strtol(node, &end, 10);
-+	info->list[info->count].socket_id = strtol(node, &end, 10);
- 
- 	if ((errno != 0) || (*end != '\0')) {
- 		PMD_LOG(WARNING,
-@@ -686,7 +686,7 @@ rte_pmd_ring_probe(struct rte_vdev_device *dev)
- 			internal_args->nb_rx_queues,
- 			internal_args->tx_queues,
- 			internal_args->nb_tx_queues,
--			internal_args->numa_node,
-+			internal_args->socket_id,
- 			DEV_ATTACH,
- 			&eth_dev);
- 		return ret >= 0 ? 0 : ret;
-@@ -740,7 +740,7 @@ rte_pmd_ring_probe(struct rte_vdev_device *dev)
- 		for (info->count = 0; info->count < info->total; info->count++) {
- 			ret = eth_dev_ring_create(info->list[info->count].name,
- 						  dev,
--						  info->list[info->count].node,
-+						  info->list[info->count].socket_id,
- 						  info->list[info->count].action,
- 						  &eth_dev);
- 			if (ret == -1 && info->list[info->count].action == DEV_CREATE) {
-@@ -748,7 +748,7 @@ rte_pmd_ring_probe(struct rte_vdev_device *dev)
- 					"Attach to pmd_ring for %s",
- 					name);
- 				ret = eth_dev_ring_create(name, dev,
--						info->list[info->count].node,
-+						info->list[info->count].socket_id,
- 						DEV_ATTACH,
- 						&eth_dev);
- 			}
-diff --git a/drivers/net/ring/rte_eth_ring.h b/drivers/net/ring/rte_eth_ring.h
-index 98292c7b33..dfbfce9f2f 100644
---- a/drivers/net/ring/rte_eth_ring.h
-+++ b/drivers/net/ring/rte_eth_ring.h
-@@ -24,17 +24,18 @@ extern "C" {
-  *    pointer to array of rte_rings to be used as TX queues
-  * @param nb_tx_queues
-  *    number of elements in the tx_queues array
-- * @param numa_node
-- *    the numa node on which the memory for this port is to be allocated
-+ * @param socket_id
-+ *    the NUMA socket on which the memory for this port is to be allocated,
-+ *    or SOCKET_ID_ANY
-  * @return
-  *    the port number of the newly created the ethdev or -1 on error.
+ Removed Items
+ -------------
+diff --git a/lib/kvargs/rte_kvargs.c b/lib/kvargs/rte_kvargs.c
+index 4e3198b33f..0b0595aa59 100644
+--- a/lib/kvargs/rte_kvargs.c
++++ b/lib/kvargs/rte_kvargs.c
+@@ -3,15 +3,28 @@
+  * Copyright(c) 2014 6WIND S.A.
   */
- int rte_eth_from_rings(const char *name,
- 		struct rte_ring * const rx_queues[],
--		const unsigned nb_rx_queues,
-+		const unsigned int nb_rx_queues,
- 		struct rte_ring *const tx_queues[],
--		const unsigned nb_tx_queues,
--		const unsigned numa_node);
-+		const unsigned int nb_tx_queues,
-+		int socket_id);
  
- /**
-  * Create a new ethdev port from a ring
++#include <ctype.h>
++#include <errno.h>
++#include <inttypes.h>
++#include <limits.h>
+ #include <string.h>
+ #include <stdlib.h>
+ #include <stdbool.h>
++#include <stdint.h>
+ 
+ #include <eal_export.h>
++#include <rte_common.h>
++#include <rte_log.h>
+ #include <rte_os_shim.h>
+ 
+ #include "rte_kvargs.h"
+ 
++RTE_LOG_REGISTER_DEFAULT(kvargs_logtype, INFO);
++#define RTE_LOGTYPE_KVARGS kvargs_logtype
++
++#define KVARGS_LOG(level, ...) \
++	RTE_LOG_LINE(level, KVARGS, __VA_ARGS__)
++
+ /*
+  * Receive a string with a list of arguments following the pattern
+  * key=value,key=value,... and insert them into the list.
+@@ -309,3 +322,422 @@ rte_kvargs_parse_delim(const char *args, const char * const valid_keys[],
+ 	free(copy);
+ 	return kvlist;
+ }
++
++
++/* Skip trailing white space, and tell whether anything else is left. */
++static bool
++kvargs_at_end(const char *str)
++{
++	while (isspace((unsigned char)*str))
++		str++;
++
++	return *str == '\0';
++}
++
++/*
++ * Consume an optional sign, and report whether it was negative.
++ *
++ * strtoull() skips white space and a sign of its own, and negates on '-',
++ * so the sign has to be taken away from it: it is handled here and anything
++ * that follows must be a digit or an 0x prefix. That rejects "+-1" and
++ * "- 1", which strtoull() would otherwise accept.
++ */
++static bool
++kvargs_get_sign(const char **str)
++{
++	const char *s = *str;
++	bool negative;
++
++	while (isspace((unsigned char)*s))
++		s++;
++
++	negative = (*s == '-');
++	if (*s == '-' || *s == '+')
++		s++;
++
++	*str = s;
++	return negative;
++}
++
++/*
++ * Convert the magnitude of a value, reading it as decimal unless a 0x or 0X
++ * prefix turns up where the decimal conversion stopped, in which case read
++ * it again as hexadecimal.
++ *
++ * Passing base 0 to strtoull() instead would let a leading zero select
++ * octal. That is deliberately not supported: no driver documents it, and
++ * silently reading "010" as eight has been a recurring source of surprise.
++ *
++ * errno is cleared before each attempt, since the decimal pass can set
++ * ERANGE on a long run of digits which the hexadecimal pass accepts.
++ */
++static int
++kvargs_strtoull(const char *str, unsigned long long *result)
++{
++	unsigned long long val;
++	char *endptr;
++
++	errno = 0;
++	val = strtoull(str, &endptr, 10);
++	if (endptr == str)
++		return -EINVAL;		/* not a number at all */
++
++	if (*endptr == 'x' || *endptr == 'X') {
++		errno = 0;
++		val = strtoull(str, &endptr, 16);
++		if (endptr == str)
++			return -EINVAL;
++	}
++
++	if (errno == ERANGE)
++		return -ERANGE;
++	if (errno != 0)
++		return -EINVAL;
++	if (!kvargs_at_end(endptr))
++		return -EINVAL;		/* trailing garbage */
++
++	*result = val;
++	return 0;
++}
++
++RTE_EXPORT_EXPERIMENTAL_SYMBOL(rte_kvargs_to_uint, 27.03)
++int
++rte_kvargs_to_uint(const char *value, uint64_t min, uint64_t max,
++		   uint64_t *result)
++{
++	const char *str = value;
++	unsigned long long val;
++	int ret;
++
++	if (str == NULL || result == NULL)
++		return -EINVAL;
++
++	/* "-1" would otherwise be silently wrapped around to UINT64_MAX. */
++	if (kvargs_get_sign(&str))
++		return -EINVAL;
++
++	/* Nothing may sit between the sign and the digits. */
++	if (!isdigit((unsigned char)*str))
++		return -EINVAL;
++
++	ret = kvargs_strtoull(str, &val);
++	if (ret != 0)
++		return ret;
++
++	if (val < min || val > max)
++		return -ERANGE;
++
++	*result = val;
++	return 0;
++}
++
++RTE_EXPORT_EXPERIMENTAL_SYMBOL(rte_kvargs_to_int, 27.03)
++int
++rte_kvargs_to_int(const char *value, int64_t min, int64_t max, int64_t *result)
++{
++	const char *str = value;
++	unsigned long long mag;
++	bool negative;
++	int64_t val;
++	int ret;
++
++	if (str == NULL || result == NULL)
++		return -EINVAL;
++
++	negative = kvargs_get_sign(&str);
++
++	/* Nothing may sit between the sign and the digits. */
++	if (!isdigit((unsigned char)*str))
++		return -EINVAL;
++
++	/*
++	 * The sign is consumed above, so that a 0x prefix can be found behind
++	 * it, and the magnitude is parsed unsigned. Letting strtoll() do the
++	 * whole job instead would reject INT64_MIN, whose magnitude is one
++	 * past INT64_MAX.
++	 */
++	ret = kvargs_strtoull(str, &mag);
++	if (ret != 0)
++		return ret;
++
++	if (negative) {
++		if (mag > (unsigned long long)INT64_MAX + 1)
++			return -ERANGE;
++		/* Negate in unsigned space; -INT64_MIN would overflow. */
++		val = (int64_t)(-(uint64_t)mag);
++	} else {
++		if (mag > INT64_MAX)
++			return -ERANGE;
++		val = (int64_t)mag;
++	}
++
++	if (val < min || val > max)
++		return -ERANGE;
++
++	*result = val;
++	return 0;
++}
++
++/*
++ * The typed handlers below share this shape: convert with a range matching
++ * the target type, then store. The target is written only on success, so a
++ * caller-supplied default survives a bad argument.
++ */
++static int
++kvargs_store_uint(const char *key, const char *value, void *opaque,
++		  uint64_t max, uint64_t *val)
++{
++	int ret;
++
++	if (opaque == NULL)
++		return -EINVAL;
++
++	ret = rte_kvargs_to_uint(value, 0, max, val);
++	if (ret < 0)
++		KVARGS_LOG(ERR, "invalid value \"%s\" for key \"%s\", expected 0..%" PRIu64,
++			   value != NULL ? value : "", key != NULL ? key : "", max);
++
++	return ret;
++}
++
++static int
++kvargs_store_int(const char *key, const char *value, void *opaque,
++		 int64_t min, int64_t max, int64_t *val)
++{
++	int ret;
++
++	if (opaque == NULL)
++		return -EINVAL;
++
++	ret = rte_kvargs_to_int(value, min, max, val);
++	if (ret < 0)
++		KVARGS_LOG(ERR,
++			   "invalid value \"%s\" for key \"%s\", expected %" PRId64 "..%" PRId64,
++			   value != NULL ? value : "", key != NULL ? key : "",
++			   min, max);
++
++	return ret;
++}
++
++RTE_EXPORT_EXPERIMENTAL_SYMBOL(rte_kvargs_handle_u8, 27.03)
++int
++rte_kvargs_handle_u8(const char *key, const char *value, void *opaque)
++{
++	uint64_t val;
++	int ret;
++
++	ret = kvargs_store_uint(key, value, opaque, UINT8_MAX, &val);
++	if (ret == 0)
++		*(uint8_t *)opaque = (uint8_t)val;
++
++	return ret;
++}
++
++RTE_EXPORT_EXPERIMENTAL_SYMBOL(rte_kvargs_handle_u16, 27.03)
++int
++rte_kvargs_handle_u16(const char *key, const char *value, void *opaque)
++{
++	uint64_t val;
++	int ret;
++
++	ret = kvargs_store_uint(key, value, opaque, UINT16_MAX, &val);
++	if (ret == 0)
++		*(uint16_t *)opaque = (uint16_t)val;
++
++	return ret;
++}
++
++RTE_EXPORT_EXPERIMENTAL_SYMBOL(rte_kvargs_handle_u32, 27.03)
++int
++rte_kvargs_handle_u32(const char *key, const char *value, void *opaque)
++{
++	uint64_t val;
++	int ret;
++
++	ret = kvargs_store_uint(key, value, opaque, UINT32_MAX, &val);
++	if (ret == 0)
++		*(uint32_t *)opaque = (uint32_t)val;
++
++	return ret;
++}
++
++RTE_EXPORT_EXPERIMENTAL_SYMBOL(rte_kvargs_handle_u64, 27.03)
++int
++rte_kvargs_handle_u64(const char *key, const char *value, void *opaque)
++{
++	uint64_t val;
++	int ret;
++
++	ret = kvargs_store_uint(key, value, opaque, UINT64_MAX, &val);
++	if (ret == 0)
++		*(uint64_t *)opaque = (uint64_t)val;
++
++	return ret;
++}
++
++RTE_EXPORT_EXPERIMENTAL_SYMBOL(rte_kvargs_handle_uint, 27.03)
++int
++rte_kvargs_handle_uint(const char *key, const char *value, void *opaque)
++{
++	uint64_t val;
++	int ret;
++
++	ret = kvargs_store_uint(key, value, opaque, UINT_MAX, &val);
++	if (ret == 0)
++		*(unsigned int *)opaque = (unsigned int)val;
++
++	return ret;
++}
++
++RTE_EXPORT_EXPERIMENTAL_SYMBOL(rte_kvargs_handle_size, 27.03)
++int
++rte_kvargs_handle_size(const char *key, const char *value, void *opaque)
++{
++	uint64_t val;
++	int ret;
++
++	ret = kvargs_store_uint(key, value, opaque, SIZE_MAX, &val);
++	if (ret == 0)
++		*(size_t *)opaque = (size_t)val;
++
++	return ret;
++}
++
++RTE_EXPORT_EXPERIMENTAL_SYMBOL(rte_kvargs_handle_i8, 27.03)
++int
++rte_kvargs_handle_i8(const char *key, const char *value, void *opaque)
++{
++	int64_t val;
++	int ret;
++
++	ret = kvargs_store_int(key, value, opaque, INT8_MIN, INT8_MAX, &val);
++	if (ret == 0)
++		*(int8_t *)opaque = (int8_t)val;
++
++	return ret;
++}
++
++RTE_EXPORT_EXPERIMENTAL_SYMBOL(rte_kvargs_handle_i16, 27.03)
++int
++rte_kvargs_handle_i16(const char *key, const char *value, void *opaque)
++{
++	int64_t val;
++	int ret;
++
++	ret = kvargs_store_int(key, value, opaque, INT16_MIN, INT16_MAX, &val);
++	if (ret == 0)
++		*(int16_t *)opaque = (int16_t)val;
++
++	return ret;
++}
++
++RTE_EXPORT_EXPERIMENTAL_SYMBOL(rte_kvargs_handle_i32, 27.03)
++int
++rte_kvargs_handle_i32(const char *key, const char *value, void *opaque)
++{
++	int64_t val;
++	int ret;
++
++	ret = kvargs_store_int(key, value, opaque, INT32_MIN, INT32_MAX, &val);
++	if (ret == 0)
++		*(int32_t *)opaque = (int32_t)val;
++
++	return ret;
++}
++
++RTE_EXPORT_EXPERIMENTAL_SYMBOL(rte_kvargs_handle_i64, 27.03)
++int
++rte_kvargs_handle_i64(const char *key, const char *value, void *opaque)
++{
++	int64_t val;
++	int ret;
++
++	ret = kvargs_store_int(key, value, opaque, INT64_MIN, INT64_MAX, &val);
++	if (ret == 0)
++		*(int64_t *)opaque = (int64_t)val;
++
++	return ret;
++}
++
++RTE_EXPORT_EXPERIMENTAL_SYMBOL(rte_kvargs_handle_int, 27.03)
++int
++rte_kvargs_handle_int(const char *key, const char *value, void *opaque)
++{
++	int64_t val;
++	int ret;
++
++	ret = kvargs_store_int(key, value, opaque, INT_MIN, INT_MAX, &val);
++	if (ret == 0)
++		*(int *)opaque = (int)val;
++
++	return ret;
++}
++
++RTE_EXPORT_EXPERIMENTAL_SYMBOL(rte_kvargs_handle_long, 27.03)
++int
++rte_kvargs_handle_long(const char *key, const char *value, void *opaque)
++{
++	int64_t val;
++	int ret;
++
++	ret = kvargs_store_int(key, value, opaque, LONG_MIN, LONG_MAX, &val);
++	if (ret == 0)
++		*(long *)opaque = (long)val;
++
++	return ret;
++}
++
++RTE_EXPORT_EXPERIMENTAL_SYMBOL(rte_kvargs_handle_ulong, 27.03)
++int
++rte_kvargs_handle_ulong(const char *key, const char *value, void *opaque)
++{
++	uint64_t val;
++	int ret;
++
++	ret = kvargs_store_uint(key, value, opaque, ULONG_MAX, &val);
++	if (ret == 0)
++		*(unsigned long *)opaque = (unsigned long)val;
++
++	return ret;
++}
++
++static const char * const kvargs_true[] = { "1", "y", "yes", "on", "true" };
++static const char * const kvargs_false[] = { "0", "n", "no", "off", "false" };
++
++RTE_EXPORT_EXPERIMENTAL_SYMBOL(rte_kvargs_handle_bool, 27.03)
++int
++rte_kvargs_handle_bool(const char *key, const char *value, void *opaque)
++{
++	unsigned int i;
++
++	if (opaque == NULL)
++		return -EINVAL;
++
++	/* A bare key means true; only rte_kvargs_process_opt() allows it.
++	 * An empty value is a blank value, not a missing one, so it is
++	 * rejected below.
++	 */
++	if (value == NULL) {
++		*(bool *)opaque = true;
++		return 0;
++	}
++
++	for (i = 0; i < RTE_DIM(kvargs_true); i++) {
++		if (strcasecmp(value, kvargs_true[i]) == 0) {
++			*(bool *)opaque = true;
++			return 0;
++		}
++	}
++
++	for (i = 0; i < RTE_DIM(kvargs_false); i++) {
++		if (strcasecmp(value, kvargs_false[i]) == 0) {
++			*(bool *)opaque = false;
++			return 0;
++		}
++	}
++
++	KVARGS_LOG(ERR, "invalid value \"%s\" for key \"%s\", expected a boolean",
++		   value, key != NULL ? key : "");
++
++	return -EINVAL;
++}
+diff --git a/lib/kvargs/rte_kvargs.h b/lib/kvargs/rte_kvargs.h
+index 73fa1e621b..118cf3c79b 100644
+--- a/lib/kvargs/rte_kvargs.h
++++ b/lib/kvargs/rte_kvargs.h
+@@ -21,6 +21,10 @@
+  * ethernet devices at initialization for arguments parsing.
+  */
+ 
++#include <stdint.h>
++
++#include <rte_compat.h>
++
+ #ifdef __cplusplus
+ extern "C" {
+ #endif
+@@ -230,6 +234,188 @@ int rte_kvargs_process_opt(const struct rte_kvargs *kvlist,
+ unsigned rte_kvargs_count(const struct rte_kvargs *kvlist,
+ 	const char *key_match);
+ 
++/**
++ * @warning
++ * @b EXPERIMENTAL: this API may change without prior notice.
++ *
++ * Handlers to convert a key/value pair into a numeric type.
++ *
++ * The functions below all match the ``arg_handler_t`` prototype, so they can
++ * be passed directly to rte_kvargs_process():
++ *
++ * @code
++ *   uint16_t nb_desc = DEFAULT_NB_DESC;
++ *
++ *   ret = rte_kvargs_process(kvlist, "nb_desc",
++ *                            rte_kvargs_handle_u16, &nb_desc);
++ * @endcode
++ *
++ * The value string is accepted only if it represents the whole number, that
++ * is:
++ *
++ * - it is not NULL and not empty;
++ * - it is decimal, or hexadecimal with a ``0x`` or ``0X`` prefix;
++ * - it has no trailing characters other than white space;
++ * - it does not overflow the target type.
++ *
++ * A leading ``+`` or ``-`` sign is accepted. The unsigned handlers reject a
++ * negative value rather than wrapping it around, which is what strtoul()
++ * would otherwise do.
++ *
++ * Note that a leading zero does @b not select octal, so ``010`` is ten and
++ * not eight.
++ *
++ * @param key
++ *   The key, used for error reporting only. May be NULL.
++ * @param value
++ *   The value to convert.
++ * @param opaque
++ *   Pointer to the variable to store the result into. The pointed-to type
++ *   must match the handler: for example rte_kvargs_handle_u16() requires a
++ *   ``uint16_t *``. On error the variable is left unmodified.
++ *
++ * @return
++ *   - 0 on success.
++ *   - -EINVAL if the value is missing or malformed, or if @p opaque is NULL.
++ *   - -ERANGE if the value does not fit in the target type.
++ */
++__rte_experimental
++int rte_kvargs_handle_u8(const char *key, const char *value, void *opaque);
++
++/** Convert a value to uint16_t. See rte_kvargs_handle_u8(). */
++__rte_experimental
++int rte_kvargs_handle_u16(const char *key, const char *value, void *opaque);
++
++/** Convert a value to uint32_t. See rte_kvargs_handle_u8(). */
++__rte_experimental
++int rte_kvargs_handle_u32(const char *key, const char *value, void *opaque);
++
++/** Convert a value to uint64_t. See rte_kvargs_handle_u8(). */
++__rte_experimental
++int rte_kvargs_handle_u64(const char *key, const char *value, void *opaque);
++
++/** Convert a value to int8_t. See rte_kvargs_handle_u8(). */
++__rte_experimental
++int rte_kvargs_handle_i8(const char *key, const char *value, void *opaque);
++
++/** Convert a value to int16_t. See rte_kvargs_handle_u8(). */
++__rte_experimental
++int rte_kvargs_handle_i16(const char *key, const char *value, void *opaque);
++
++/** Convert a value to int32_t. See rte_kvargs_handle_u8(). */
++__rte_experimental
++int rte_kvargs_handle_i32(const char *key, const char *value, void *opaque);
++
++/** Convert a value to int64_t. See rte_kvargs_handle_u8(). */
++__rte_experimental
++int rte_kvargs_handle_i64(const char *key, const char *value, void *opaque);
++
++/** Convert a value to unsigned int. See rte_kvargs_handle_u8(). */
++__rte_experimental
++int rte_kvargs_handle_uint(const char *key, const char *value, void *opaque);
++
++/** Convert a value to int. See rte_kvargs_handle_u8(). */
++__rte_experimental
++int rte_kvargs_handle_int(const char *key, const char *value, void *opaque);
++
++/** Convert a value to long. See rte_kvargs_handle_u8(). */
++__rte_experimental
++int rte_kvargs_handle_long(const char *key, const char *value, void *opaque);
++
++/** Convert a value to unsigned long. See rte_kvargs_handle_u8(). */
++__rte_experimental
++int rte_kvargs_handle_ulong(const char *key, const char *value, void *opaque);
++
++/** Convert a value to size_t. See rte_kvargs_handle_u8(). */
++__rte_experimental
++int rte_kvargs_handle_size(const char *key, const char *value, void *opaque);
++
++/**
++ * @warning
++ * @b EXPERIMENTAL: this API may change without prior notice.
++ *
++ * Convert a key/value pair to a boolean.
++ *
++ * Accepts, case insensitively, ``1``, ``y``, ``yes``, ``on`` and ``true``
++ * for true; ``0``, ``n``, ``no``, ``off`` and ``false`` for false.
++ *
++ * A key given without a value, as in ``key``, is treated as true. Use
++ * rte_kvargs_process_opt() rather than rte_kvargs_process() to support
++ * that form, since the latter rejects a missing value before the handler
++ * is called. An empty value, as in ``key=``, is rejected.
++ *
++ * @param key
++ *   The key, used for error reporting only. May be NULL.
++ * @param value
++ *   The value to convert. NULL means true.
++ * @param opaque
++ *   Pointer to a ``bool`` to store the result into. On error it is left
++ *   unmodified.
++ *
++ * @return
++ *   - 0 on success.
++ *   - -EINVAL if the value is malformed or if @p opaque is NULL.
++ */
++__rte_experimental
++int rte_kvargs_handle_bool(const char *key, const char *value, void *opaque);
++
++/**
++ * @warning
++ * @b EXPERIMENTAL: this API may change without prior notice.
++ *
++ * Convert a string to an unsigned integer, checking it against a range.
++ *
++ * This is the underlying conversion used by the rte_kvargs_handle_*()
++ * unsigned handlers. It is meant for drivers which need a range narrower
++ * than the target type, or which parse a value obtained from
++ * rte_kvargs_get() rather than from a handler.
++ *
++ * @param value
++ *   The string to convert. Must be non-NULL and non-empty. See
++ *   rte_kvargs_handle_u8() for the accepted syntax.
++ * @param min
++ *   Smallest acceptable value, inclusive.
++ * @param max
++ *   Largest acceptable value, inclusive.
++ * @param result
++ *   Where to store the converted value. Left unmodified on error.
++ *
++ * @return
++ *   - 0 on success.
++ *   - -EINVAL if the value is missing or malformed, or if @p result is NULL.
++ *   - -ERANGE if the value is outside [@p min, @p max].
++ */
++__rte_experimental
++int rte_kvargs_to_uint(const char *value, uint64_t min, uint64_t max,
++	uint64_t *result);
++
++/**
++ * @warning
++ * @b EXPERIMENTAL: this API may change without prior notice.
++ *
++ * Convert a string to a signed integer, checking it against a range.
++ *
++ * This is the signed counterpart of rte_kvargs_to_uint().
++ *
++ * @param value
++ *   The string to convert. Must be non-NULL and non-empty. See
++ *   rte_kvargs_handle_u8() for the accepted syntax.
++ * @param min
++ *   Smallest acceptable value, inclusive.
++ * @param max
++ *   Largest acceptable value, inclusive.
++ * @param result
++ *   Where to store the converted value. Left unmodified on error.
++ *
++ * @return
++ *   - 0 on success.
++ *   - -EINVAL if the value is missing or malformed, or if @p result is NULL.
++ *   - -ERANGE if the value is outside [@p min, @p max].
++ */
++__rte_experimental
++int rte_kvargs_to_int(const char *value, int64_t min, int64_t max,
++	int64_t *result);
++
+ #ifdef __cplusplus
+ }
+ #endif
 -- 
 2.53.0
 
