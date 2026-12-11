@@ -2,19 +2,19 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5B2C606A31A
-	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 18:31:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9CF3606A31A
+	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 18:31:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=QM6Fb5gh
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=nAnIAVPB
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 24A3342DD1;
+	by mails.dpdk.org (Postfix) with ESMTP id EF42442DD4;
 	Fri, 11 Dec 2026 19:30:33 +0100 (CET)
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com
- [209.85.216.41])
- by mails.dpdk.org (Postfix) with ESMTPS id 2733842D7A
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com
+ [209.85.216.46])
+ by mails.dpdk.org (Postfix) with ESMTPS id BD62E42D7B
  for <dev@dpdk.org>; Fri, 11 Dec 2026 19:30:30 +0100 (CET)
-Received: by mail-pj1-f41.google.com with SMTP id
- 98e67ed59e1d1-3b54096b2d0so841215a91.1
+Received: by mail-pj1-f46.google.com with SMTP id
+ 98e67ed59e1d1-3b567ae3c66so604813a91.0
  for <dev@dpdk.org>; Fri, 11 Dec 2026 10:30:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797013829;
@@ -22,52 +22,52 @@ DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=ItzFFZrU9s4H6HX74PZF4OUgFeQmz+gPKkXRbSnyqeg=;
- b=QM6Fb5ghZBfnr/Ga0zxajdKAZGgC8Y4+a1wfvsc0Bh/9X7lFdwK7MxSg+c6Ayrff4Z
- +Lgn+wPFMLP+PZlLhDzFVZlG8KYyoMB8Uho3tmpr5aR0ytDOD3BVoefwpdyKXm+qTZeN
- p7VTh78vxwvrhMuXQezjYJAxRfA1ynouF6ZqpjcOvSVaOh/uBuyajU6nec1H+boybgh4
- G/sy0hD3zRSUi3avSQunqa+u8Prhfkn4s4C/iwhcfWLsbLXjA8Llq9wv6Kk3Vx5iAH+v
- sV422y9iK2V7UAICOQfaHFMcKsnDeO4ZpoWHIPFtKYDHPD9vupOjQiu+5gUBhp+tthjt
- rDyw==
+ bh=JwZNIZFw4kL+GGAeT6TdZ0D49OqomzbRJQP2oQKWiKY=;
+ b=nAnIAVPB1KcXczCecnDj2gp1PgQePeF4NZVYQSsJT2WCRvcOoAzvIMD+P7u0OTSFLr
+ Q++y/NJwusS/D297/dV0fYBaAadKyslVl5bfy+JwZ20/r4jMhswRoBJVrf5NATx/4RUM
+ 35qizKbLGaafZ6cAInw+ArEbVM78ab3t2Tj9iadJY4ixjWU+iKVp/AcziOuWdDOQFRSS
+ rzHKQOIXofRuXREFrbAQ5jcAuQR/3GeWBuX2u9hivmWDIWzuD7ejunHob8VO2OpRL9vZ
+ NZ3hbu2DHSiKQKwiDj2Z86hFIy3MX+lAdOi9Wa5i1D7b1FBWEBcdqLtADT5qRd8pfOYE
+ LCHg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20260707; t=1797013829; x=1797618629;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=ItzFFZrU9s4H6HX74PZF4OUgFeQmz+gPKkXRbSnyqeg=;
- b=d0c3EixZVUWaIlep2FwAAmbyoldru7CU6ZYUcHAbiKxHZit21bEhcVc4tNnNdaghsi
- a1HE9cgocNRIZVmeiUCulW+ybPyXExU/g6Jp4azNfyGErIQqL4ITp7fcBgEDgXXShFdP
- G/mE5SYqK8LICQj/1qSym3f8T++TVRvWfLj2iYlMfTsA8M5wD+N+PgZSbl2cDUn/prBz
- jU6I0Vtv7me/vy2v3iZ9KjEPelomS3AT6PCx0EsKa//LsyFWoigGqLKrEDEk5Cua5+MI
- k4F1EIS3QpSXdnDNPZqcQY+QDuEuf3WCdK6oZuBep7tiuVwRyCFRGVtQRY4MINHdjxV8
- NKMQ==
-X-Gm-Message-State: AB4q+uEwMi66NOBPGz4IfrwG1owbp4ap7fYoQeJHEUvJBfaNeBz0/MkS
- h59iH2sANy7gY+5wkxU8XplpkCURMtbZnvOzhIHWscG0zgN1SpgYJlpK1JnZnmgZIBTykXI8nJ2
- hfR/WyaA=
-X-Gm-Gg: AZFdTZeIjpj+QcMN1n2yzqGiqOwCHkdX5nVS1ox7zU2G46bJSLxdvkTxzcN9yH+dUOA
- WUMHlGSp7hccF5MGluDQEoVMhj/iscbm1kUpcrLyawMcsqOIUYNnnKKFN50MG5rvwRdb/NlLIBX
- IscKr6/wVKLrWQeUE9/tFXgV3sWB/Zs+EuQv6MzdCHHhVBDmsMIM/tDXJASV05GoZU9Gc0hpuX/
- JKSKB5XWaO/6jsptEl2hlmU1tldWVO1w+emYxa3qmjRjgcSJuBOxMxjPjMW5X1Q9lE7iLouFIxP
- g/GhgbfbreMGMtYyFyHQog1u2hve1Ck5phCQepp2S8zg3JG33NMud43pBZC0hRy1b87sMHitE6M
- +Hubh6FuFDDcjspJcFIJAJPYCXmnDIdBUj8YyAL2yLx2+pQLgD7dinlxBv8slqn3wLl2GohdC7Q
- 4L15JBpGd5ER1SSWA4BvGG6L/r21UkJ4mbs1ltIjt2NUPkVXmPZkMrPPz/T4OGhT3QfQPha/y/W
- svNvxF5z1H29SCwpVuTIXEm8eSnlP5TUKA0LHHHeBODg6Zhk62yvPCmbeaxvDvt8wv1Gv6N0UGC
- tBBFsLKQ6kbDhZL4EEXYDcn1wbYDmXwvASIwGPtM3L2Or8bsVWMW62mv5BX3ArMDxfGf
-X-Received: by 2002:a17:90a:120f:b0:3b7:e5d1:a174 with SMTP id
- 98e67ed59e1d1-3b8ba6956cbmr2276415a91.22.1797013828329; 
- Fri, 11 Dec 2026 10:30:28 -0800 (PST)
+ bh=JwZNIZFw4kL+GGAeT6TdZ0D49OqomzbRJQP2oQKWiKY=;
+ b=hPIH0TNURmHt5V4OSUiENqE78qMwDuzlvhzORr5AJxGh4F37caC3bMPwzxRUWZAqK7
+ uryZyHV4JMpGvHsSO/Pe8RTE8ufWMocD390dt/rkmrbBqLhRSM3JpD3j0qkt3U0ItWx6
+ 7jqfoFalSTg5moMlJplcHPMZhxj0BWY+gmcgd7rgqR+zwAcc3w7al88eVXgosXt2RFg2
+ jiZqTkTLZuGneVOENPrVJrlKTeWtun5ahCxm8FnY6UM5FfIu9hQL8u/YsEu+K/r4jy/4
+ QyNQ7WO3fup0b5eE7WKy85So+lMxJ6Tay/tBfTHZwfVs8hFbsVLupvcwu6EHR+tStAm9
+ HGXw==
+X-Gm-Message-State: AB4q+uHw1Ea2vXQYNEhx/Po9N2WkVL9VR/bQcdXcab3lAevLqQLj1RCo
+ XWW89zKGLsMb3JzAD8NU/wX6GDGqxVwtmh9SdVRj+8WGjMGvWzT/96wRoV4FkdDWJwmzFfkJJFd
+ g8mC+HEI=
+X-Gm-Gg: AZFdTZemuLOCBEgOXRs1LceqWKyFjEdXUQIrSj8dvqQTewFn5KdGMxtn1DnpTb+r50/
+ IYVMGeqh1YKu8/+uyPEjRRxeL9yLHedOjyXliaNr/CxmEvaVU+j7MxA3LKD7otGeuzvWaM6EqpF
+ VChM+AsMAtr+Sce2dEkx2CMaLRNZr3txrkOFsxDKtTTzhKmEzM+zPfutzMt683160wlKMYvqUEl
+ UkyqK5IptyzpWicKB7xdNubv3nTH0xYqDlPrj0pz7EzW022sFJMf72GIGNIuRAaOzPw/GFS88FH
+ T7y6TydgpZQy+hURIMfVnWGLbNE8Vf4U+GtEnfjxfR+6GAlUlDPal7uxNblnQuvgQQ/vWiAm3xS
+ m2J8O24Cc60xOiHoFGNaek5O1guiYfu5JGAEDXc9SqaXLoiRGkrhx1gZmOveE5iyNxyZCl2CwB+
+ 5ZxTIvyyjYBWZR3YkjXd5Etxw0D711hrYGx5YPvVLn6hDak8wfvHFDlwuUV2ya22aK0qARym+el
+ h9pqAG+0cvl1i35TXYA3+IVWr2KuoTj7E36VeA27+K9T55J1/rbkWNCLrc2t0OFQX9hWQbWpza4
+ F/4ZaqeQvX2q5bemc1V0w4KtUtTf8dzENRjZ8cV9oNQGrW13nD5MBMBlzQz1Dj5DaSXDKRWWftR
+ LBHPkVwJyWRxOcCQ=
+X-Received: by 2002:a17:90b:4a48:b0:3ac:7116:434a with SMTP id
+ 98e67ed59e1d1-3b8ba695659mr2973837a91.15.1797013829069; 
+ Fri, 11 Dec 2026 10:30:29 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b8bf5542b7sm4799070a91.17.2026.12.11.10.30.27
+ 98e67ed59e1d1-3b8bf5542b7sm4799070a91.17.2026.12.11.10.30.28
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
  Fri, 11 Dec 2026 10:30:28 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
-Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Jiawen Wu <jiawenwu@trustnetic.com>, Zaiyu Wang <zaiyuwang@trustnetic.com>
-Subject: [PATCH 08/19] net/txgbe: remove redundant flow argument checks
-Date: Fri, 11 Dec 2026 10:28:36 -0800
-Message-ID: <20261211183019.955767-9-stephen@networkplumber.org>
+Cc: Stephen Hemminger <stephen@networkplumber.org>
+Subject: [PATCH 09/19] net/e1000: remove redundant flow argument checks
+Date: Fri, 11 Dec 2026 10:28:37 -0800
+Message-ID: <20261211183019.955767-10-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211183019.955767-1-stephen@networkplumber.org>
 References: <20261211183019.955767-1-stephen@networkplumber.org>
@@ -94,16 +94,17 @@ The checking of flow API args is now done in ethdev.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/txgbe/txgbe_flow.c | 126 ---------------------------------
- 1 file changed, 126 deletions(-)
+ drivers/net/intel/e1000/igb_flow.c | 83 ------------------------------
+ drivers/net/intel/e1000/igc_flow.c |  3 --
+ 2 files changed, 86 deletions(-)
 
-diff --git a/drivers/net/txgbe/txgbe_flow.c b/drivers/net/txgbe/txgbe_flow.c
-index 39d94eb1ea..aeb2feace0 100644
---- a/drivers/net/txgbe/txgbe_flow.c
-+++ b/drivers/net/txgbe/txgbe_flow.c
-@@ -113,26 +113,6 @@ cons_parse_ntuple_filter(const struct rte_flow_attr *attr,
- 	struct rte_flow_item_eth eth_null;
- 	struct rte_flow_item_vlan vlan_null;
+diff --git a/drivers/net/intel/e1000/igb_flow.c b/drivers/net/intel/e1000/igb_flow.c
+index ca76bf5ae4..50232ff567 100644
+--- a/drivers/net/intel/e1000/igb_flow.c
++++ b/drivers/net/intel/e1000/igb_flow.c
+@@ -106,26 +106,6 @@ cons_parse_ntuple_filter(const struct rte_flow_attr *attr,
+ 	const struct rte_flow_item_sctp *sctp_mask;
+ 	uint32_t index;
  
 -	if (!pattern) {
 -		rte_flow_error_set(error,
@@ -125,12 +126,12 @@ index 39d94eb1ea..aeb2feace0 100644
 -		return -rte_errno;
 -	}
 -
- 	memset(&eth_null, 0, sizeof(struct rte_flow_item_eth));
- 	memset(&vlan_null, 0, sizeof(struct rte_flow_item_vlan));
+ 	/* parse pattern */
+ 	index = 0;
  
-@@ -613,27 +593,6 @@ cons_parse_ethertype_filter(const struct rte_flow_attr *attr,
- 	const struct rte_flow_item_eth *eth_mask;
+@@ -499,27 +479,6 @@ cons_parse_ethertype_filter(const struct rte_flow_attr *attr,
  	const struct rte_flow_action_queue *act_q;
+ 	uint32_t index;
  
 -	if (!pattern) {
 -		rte_flow_error_set(error, EINVAL,
@@ -153,12 +154,12 @@ index 39d94eb1ea..aeb2feace0 100644
 -		return -rte_errno;
 -	}
 -
- 	item = next_no_void_pattern(pattern, NULL);
- 	/* The first non-void item should be MAC. */
- 	if (item->type != RTE_FLOW_ITEM_TYPE_ETH) {
-@@ -865,28 +824,6 @@ cons_parse_syn_filter(const struct rte_flow_attr *attr,
- 	const struct rte_flow_item_tcp *tcp_mask;
+ 	/* Parse pattern */
+ 	index = 0;
+ 
+@@ -769,27 +728,6 @@ cons_parse_syn_filter(const struct rte_flow_attr *attr,
  	const struct rte_flow_action_queue *act_q;
+ 	uint32_t index;
  
 -	if (!pattern) {
 -		rte_flow_error_set(error, EINVAL,
@@ -181,25 +182,24 @@ index 39d94eb1ea..aeb2feace0 100644
 -		return -rte_errno;
 -	}
 -
--
- 	/* the first not void item should be MAC or IPv4 or IPv6 or TCP */
- 	item = next_no_void_pattern(pattern, NULL);
- 	if (item->type != RTE_FLOW_ITEM_TYPE_ETH &&
-@@ -1128,27 +1065,6 @@ cons_parse_l2_tn_filter(struct rte_eth_dev *dev,
- 	const struct rte_flow_action_vf *act_vf;
- 	struct rte_pci_device *pci_dev = RTE_CLASS_TO_BUS_DEVICE(dev, *pci_dev);
+ 	/* parse pattern */
+ 	index = 0;
+ 
+@@ -1055,27 +993,6 @@ cons_parse_flex_filter(const struct rte_flow_attr *attr,
+ 	int32_t relative[IGB_FLEX_RAW_NUM] = {0};
+ 	int32_t	raw_offset[IGB_FLEX_RAW_NUM] = {0};
  
 -	if (!pattern) {
 -		rte_flow_error_set(error, EINVAL,
--			RTE_FLOW_ERROR_TYPE_ITEM_NUM,
--			NULL, "NULL pattern.");
+-				RTE_FLOW_ERROR_TYPE_ITEM_NUM,
+-				NULL, "NULL pattern.");
 -		return -rte_errno;
 -	}
 -
 -	if (!actions) {
 -		rte_flow_error_set(error, EINVAL,
--				   RTE_FLOW_ERROR_TYPE_ACTION_NUM,
--				   NULL, "NULL action.");
+-				RTE_FLOW_ERROR_TYPE_ACTION_NUM,
+-				NULL, "NULL action.");
 -		return -rte_errno;
 -	}
 -
@@ -210,65 +210,23 @@ index 39d94eb1ea..aeb2feace0 100644
 -		return -rte_errno;
 -	}
 -
- 	/* The first not void item should be e-tag. */
- 	item = next_no_void_pattern(pattern, NULL);
- 	if (item->type != RTE_FLOW_ITEM_TYPE_E_TAG) {
-@@ -1551,27 +1467,6 @@ txgbe_parse_fdir_filter_normal(struct rte_eth_dev *dev __rte_unused,
- 	const struct rte_flow_item_raw *raw_spec;
- 	uint8_t j;
+ 	/* parse pattern */
+ 	index = 0;
  
--	if (!pattern) {
--		rte_flow_error_set(error, EINVAL,
--			RTE_FLOW_ERROR_TYPE_ITEM_NUM,
--			NULL, "NULL pattern.");
--		return -rte_errno;
--	}
+diff --git a/drivers/net/intel/e1000/igc_flow.c b/drivers/net/intel/e1000/igc_flow.c
+index b947cf8b08..73f500a3d1 100644
+--- a/drivers/net/intel/e1000/igc_flow.c
++++ b/drivers/net/intel/e1000/igc_flow.c
+@@ -68,9 +68,6 @@ static int
+ igc_parse_attribute(const struct rte_flow_attr *attr,
+ 	struct igc_all_filter *filter, struct rte_flow_error *error)
+ {
+-	if (!attr)
+-		return 0;
 -
--	if (!actions) {
--		rte_flow_error_set(error, EINVAL,
--				   RTE_FLOW_ERROR_TYPE_ACTION_NUM,
--				   NULL, "NULL action.");
--		return -rte_errno;
--	}
--
--	if (!attr) {
--		rte_flow_error_set(error, EINVAL,
--				   RTE_FLOW_ERROR_TYPE_ATTR,
--				   NULL, "NULL attribute.");
--		return -rte_errno;
--	}
--
- 	/**
- 	 * Some fields may not be provided. Set spec to 0 and mask to default
- 	 * value. So, we need not do anything for the not provided fields later.
-@@ -2186,27 +2081,6 @@ txgbe_parse_fdir_filter_tunnel(const struct rte_flow_attr *attr,
- 	u8 ptid = 0;
- 	uint32_t j;
- 
--	if (!pattern) {
--		rte_flow_error_set(error, EINVAL,
--			RTE_FLOW_ERROR_TYPE_ITEM_NUM,
--				   NULL, "NULL pattern.");
--		return -rte_errno;
--	}
--
--	if (!actions) {
--		rte_flow_error_set(error, EINVAL,
--				   RTE_FLOW_ERROR_TYPE_ACTION_NUM,
--				   NULL, "NULL action.");
--		return -rte_errno;
--	}
--
--	if (!attr) {
--		rte_flow_error_set(error, EINVAL,
--				   RTE_FLOW_ERROR_TYPE_ATTR,
--				   NULL, "NULL attribute.");
--		return -rte_errno;
--	}
--
- 	/**
- 	 * Some fields may not be provided. Set spec to 0 and mask to default
- 	 * value. So, we need not do anything for the not provided fields later.
+ 	if (attr->group)
+ 		return rte_flow_error_set(error, EINVAL,
+ 				RTE_FLOW_ERROR_TYPE_ATTR_GROUP, attr,
 -- 
 2.53.0
 
