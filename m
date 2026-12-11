@@ -2,31 +2,31 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A7A7606A31D
-	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 03:02:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B03C606A327
+	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 03:02:18 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 6EA95427B1;
-	Fri, 11 Dec 2026 04:01:20 +0100 (CET)
-Received: from out28-194.mail.aliyun.com (out28-194.mail.aliyun.com
- [115.124.28.194])
- by mails.dpdk.org (Postfix) with ESMTPS id 6823040E68
+	by mails.dpdk.org (Postfix) with ESMTP id 35256427B8;
+	Fri, 11 Dec 2026 04:01:21 +0100 (CET)
+Received: from out28-100.mail.aliyun.com (out28-100.mail.aliyun.com
+ [115.124.28.100])
+ by mails.dpdk.org (Postfix) with ESMTPS id A3D7740EDB
  for <dev@dpdk.org>; Fri, 11 Dec 2026 04:01:14 +0100 (CET)
-X-Alimail-AntiSpam: AC=CONTINUE; BC=0.07436395|-1; CH=green;
- DM=|CONTINUE|false|; DS=CONTINUE|ham_system_inform|0.018013-0.0142711-0.967716;
- FP=14877074062060718784|2|2|2|0|-1|-1|-1;
- HT=maildocker-contentspam011083006203; MF=dimon.zhao@nebula-matrix.com; NM=1;
- PH=DS; RN=4; RT=4; SR=0; TI=SMTPD_---.kLDTZv._1796958068; 
+X-Alimail-AntiSpam: AC=CONTINUE; BC=0.1063481|-1; CH=green; DM=|CONTINUE|false|;
+ DS=CONTINUE|ham_regular_dialog|0.0213388-0.000328035-0.978333;
+ FP=16888916570379243895|2|2|2|0|-1|-1|-1;
+ HT=maildocker-contentspam033037034254; MF=dimon.zhao@nebula-matrix.com; NM=1;
+ PH=DS; RN=4; RT=4; SR=0; TI=SMTPD_---.kLDTZxk_1796958071; 
 Received: from
  dimonzhao-1.NEBULA-MATRIX.COM(mailfrom:dimon.zhao@nebula-matrix.com
- fp:SMTPD_---.kLDTZv._1796958068 cluster:ay29) by smtp.aliyun-inc.com;
- Fri, 11 Dec 2026 11:01:09 +0800
+ fp:SMTPD_---.kLDTZxk_1796958071 cluster:ay29) by smtp.aliyun-inc.com;
+ Fri, 11 Dec 2026 11:01:11 +0800
 From: Dimon Zhao <dimon.zhao@nebula-matrix.com>
 To: dev@dpdk.org
 Cc: Dimon Zhao <dimon.zhao@nebula-matrix.com>,
  Leon Yu <leon.yu@nebula-matrix.com>, Sam Chen <sam.chen@nebula-matrix.com>
-Subject: [PATCH v5 06/11] net/nbl: add draco device layer
-Date: Fri, 11 Dec 2026 11:00:46 +0800
-Message-ID: <20261211030052.2011376-7-dimon.zhao@nebula-matrix.com>
+Subject: [PATCH v5 11/11] doc: update nbl driver guide for draco
+Date: Fri, 11 Dec 2026 11:00:51 +0800
+Message-ID: <20261211030052.2011376-12-dimon.zhao@nebula-matrix.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211030052.2011376-1-dimon.zhao@nebula-matrix.com>
 References: <20261126073430.3168813-1-dimon.zhao@nebula-matrix.com>
@@ -50,85 +50,58 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use common SNIC device lifecycle callbacks for leonis and draco.
-Connect draco channel setup and teardown, mailbox interrupts,
-MAC and multicast rules, statistics and link state initialization.
-
-Reject draco PFs operating without kernel coexistence.
+Update the NBL guide with supported Draco NICs and the PF coexistence
+requirement. Add Draco support to the 27.03 release notes.
 
 Signed-off-by: Dimon Zhao <dimon.zhao@nebula-matrix.com>
 ---
- drivers/net/nbl/nbl_dev/nbl_dev.c | 33 ++++++++++++++++++++++---------
- 1 file changed, 24 insertions(+), 9 deletions(-)
+ doc/guides/nics/nbl.rst                | 8 ++++++++
+ doc/guides/rel_notes/release_27_03.rst | 6 ++++++
+ 2 files changed, 14 insertions(+)
 
-diff --git a/drivers/net/nbl/nbl_dev/nbl_dev.c b/drivers/net/nbl/nbl_dev/nbl_dev.c
-index 2af0b080b4..cafe9cc8ba 100644
---- a/drivers/net/nbl/nbl_dev/nbl_dev.c
-+++ b/drivers/net/nbl/nbl_dev/nbl_dev.c
-@@ -837,12 +837,21 @@ static int nbl_dev_teardown_chan_queue(struct nbl_adapter *adapter)
- 	return ret;
- }
+diff --git a/doc/guides/nics/nbl.rst b/doc/guides/nics/nbl.rst
+index 81ed1633ac..2c39676fcd 100644
+--- a/doc/guides/nics/nbl.rst
++++ b/doc/guides/nics/nbl.rst
+@@ -34,6 +34,13 @@ The following Nebulamatrix device models are supported by the same nbl driver:
+ - S1205CQ-A00CSP
+ - S1055AS-A00CSP
+ - S1052AS-A00CSP
++- S2055AS-A00CHT
++- S2025XS-A00CHT
++- S2045XS-A00CHT
++- S2025XT-A00CHT-F
++- S2045XT-A00CHT-F
++- S2055AS-A00CSP
++- S2048XS-A00CFT
  
--static int nbl_dev_leonis_init(void *adapter)
-+static int nbl_dev_snic_init(void *p)
- {
--	return nbl_dev_setup_chan_queue((struct nbl_adapter *)adapter);
-+	struct nbl_adapter *adapter = (struct nbl_adapter *)p;
-+	struct nbl_common_info *common = NBL_ADAPTER_TO_COMMON(adapter);
+ 
+ Linux Prerequisites
+@@ -79,6 +86,7 @@ to be mapped to physical address (PA)
+ with the EAL command line option ``--iova-mode=pa``.
+ 
+ Only PF supports coexistence between DPDK and kernel driver; VF does not.
++Draco PFs support coexistence mode only.
+ 
+ 
+ Prerequisites
+diff --git a/doc/guides/rel_notes/release_27_03.rst b/doc/guides/rel_notes/release_27_03.rst
+index 3083ea794c..f045508e13 100644
+--- a/doc/guides/rel_notes/release_27_03.rst
++++ b/doc/guides/rel_notes/release_27_03.rst
+@@ -74,6 +74,12 @@ New Features
+   * Added Tx burst mode reporting.
+   * Added Tx queue copied-mbuf statistics.
+ 
++* **Added Draco support to the Nebulamatrix NBL driver.**
 +
-+	if (adapter->caps.product_type == NBL_DRACO_TYPE &&
-+	    NBL_IS_NOT_COEXISTENCE(common) && !common->is_vf) {
-+		NBL_LOG(ERR, "draco PF only supports coexistence");
-+		return -ENOTSUP;
-+	}
++  Added support for Draco PFs in coexistence mode and for VFs in
++  non-coexistence mode. Added hardware Rx VLAN stripping and Tx VLAN
++  insertion for PFs and extended statistics for Draco ports.
 +
-+	return nbl_dev_setup_chan_queue(adapter);
- }
+ * **Added NXP DPAA offline (O/H) port support.**
  
--static void nbl_dev_leonis_uninit(void *adapter)
-+static void nbl_dev_snic_uninit(void *adapter)
- {
- 	nbl_dev_teardown_chan_queue((struct nbl_adapter *)adapter);
- }
-@@ -959,7 +968,7 @@ static int nbl_dev_common_start(struct nbl_dev_mgt *dev_mgt)
- 	return ret;
- }
- 
--static int nbl_dev_leonis_start(void *p)
-+static int nbl_dev_snic_start(void *p)
- {
- 	struct nbl_adapter *adapter = (struct nbl_adapter *)p;
- 	struct nbl_dev_mgt *dev_mgt = NBL_ADAPTER_TO_DEV_MGT(adapter);
-@@ -977,7 +986,7 @@ static int nbl_dev_leonis_start(void *p)
- 	return 0;
- }
- 
--static void nbl_dev_leonis_stop(void *p)
-+static void nbl_dev_snic_stop(void *p)
- {
- 	struct nbl_adapter *adapter = (struct nbl_adapter *)p;
- 	struct nbl_dev_mgt *dev_mgt = NBL_ADAPTER_TO_DEV_MGT(adapter);
-@@ -1328,10 +1337,16 @@ int nbl_dev_start(void *p)
- 
- const struct nbl_product_dev_ops nbl_product_dev_ops[NBL_PRODUCT_MAX] = {
- 	[NBL_LEONIS_TYPE] = {
--		.dev_init	= nbl_dev_leonis_init,
--		.dev_uninit	= nbl_dev_leonis_uninit,
--		.dev_start	= nbl_dev_leonis_start,
--		.dev_stop	= nbl_dev_leonis_stop,
-+		.dev_init	= nbl_dev_snic_init,
-+		.dev_uninit	= nbl_dev_snic_uninit,
-+		.dev_start	= nbl_dev_snic_start,
-+		.dev_stop	= nbl_dev_snic_stop,
-+	},
-+	[NBL_DRACO_TYPE] = {
-+		.dev_init	= nbl_dev_snic_init,
-+		.dev_uninit	= nbl_dev_snic_uninit,
-+		.dev_start	= nbl_dev_snic_start,
-+		.dev_stop	= nbl_dev_snic_stop,
- 	},
- };
- 
+   Added a DPAA offline (O/H) port type that loops Rx/Tx frame queues through
 -- 
 2.53.0
 
