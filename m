@@ -2,73 +2,72 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86860606A31A
-	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 18:53:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 906F0606A31A
+	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 18:53:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Nf7oQmfH
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=HBzTXQSf
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 9DF9C427E2;
-	Fri, 11 Dec 2026 19:49:11 +0100 (CET)
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com
- [209.85.210.178])
- by mails.dpdk.org (Postfix) with ESMTPS id 7D43842ED1
- for <dev@dpdk.org>; Fri, 11 Dec 2026 19:49:02 +0100 (CET)
-Received: by mail-pf1-f178.google.com with SMTP id
- d2e1a72fcca58-8e060f22dc2so521291b3a.0
- for <dev@dpdk.org>; Fri, 11 Dec 2026 10:49:02 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 68E1942F17;
+	Fri, 11 Dec 2026 19:49:12 +0100 (CET)
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com
+ [209.85.210.177])
+ by mails.dpdk.org (Postfix) with ESMTPS id 458EA42EC7
+ for <dev@dpdk.org>; Fri, 11 Dec 2026 19:49:03 +0100 (CET)
+Received: by mail-pf1-f177.google.com with SMTP id
+ d2e1a72fcca58-8e292a53ff5so656164b3a.0
+ for <dev@dpdk.org>; Fri, 11 Dec 2026 10:49:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797014941;
- x=1797619741; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797014942;
+ x=1797619742; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=43a7EYtpc24T4gkTQQrMnxztrVVGJQjBiz81tysFfcI=;
- b=Nf7oQmfHsB5Hvw5SdGDJK5VS4N24bGVKH4W3dDqvdO0AAKhRlVeZqBM8MACYJ2QkxB
- ibdNeqIRZQy9oCwDdRttWu2OfeSrb7X+UNGiZt4JQhWv1IWy8lf8ZAv9KNQutCDbYVNC
- buzBf3oLhkxTl20qSqhN3hS6piH5ctVlNzLz0MHOIk5yfdTh6pp5VE/xFYNiT/oNhnD5
- FWuAbAP8OdPDyWiZZmeIyW+YKZfvTI/qAJxwARlj3NdlhRBcef1WkKjAu7ZqWkug3OXd
- SsXlK7//S3mGrp4o6OvLbQno9NHlW1Lq8En02QM4QxfD9Xe2hXalKIwGwayynh3iOdRR
- MZOQ==
+ bh=MCQ02DTVNX/MM/nlc0jLN8Mj8OgMldXV1Aub6vit8P8=;
+ b=HBzTXQSfZlSywCbYRC6djqEiQDG27m4UHX1PZTVx1KasI0wWc1Xxf1//wHywED/AsF
+ BIPOAnbHxe5XOB0HK56H79C0QZcpAY/qkvQWFvZMaeefze4fNV9VqaNM6AXT4Q6fESB3
+ cHuTQJcCTcLLerLMRU7X393M1PEaXRSUlBQtTDtg8HUaq79kHFwnlr1rX/Jluzo2CV0L
+ XOPScdyYeYj6eRVyZi5YU/zIxRXopYP/B5oOKMkUh6CJ86qXBe5HLiiah+ScVRjO4Mgv
+ 6leFD5dBaYWfR4JjK371XFOC78HGwrZIj6n6JCiyozvSRLjf7GENT5esDiPYkub9Hu3L
+ dPwQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797014941; x=1797619741;
+ d=1e100.net; s=20260707; t=1797014942; x=1797619742;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=43a7EYtpc24T4gkTQQrMnxztrVVGJQjBiz81tysFfcI=;
- b=vmDKBUtgY9gVp0Eg6/ETEOnnTnO7d+BtIF7LtQyrA7/havtxkUS90T2DEloeK8UmLr
- KavIFTtnbqMAY9l63zjeigH56fNOCPhJ0MnAXLyZOgRdaUEkoGsYQUjmbIJbRrnbN4zC
- 3Pum6p37Oo/MPAWflWGlJ/fJH7oaMAEuVJrVVwbmcGWLZt5wrxnsrYlIoEFPVcsWNMH8
- W4BQbyKb4I1wrxajwUxFb3/XWinC7lYfvCBHmEwIas69MfxojvVqdLf2c5vdiDJG6bXT
- QVwZTqF/AAN+9WGyDzLv/WUmPH6/2iKxCL4hzEOe/zVom0N1dxcJUUAIBBTPsYdd3nQS
- Og5A==
-X-Gm-Message-State: APuU4Z9d4RmxgekvlbzGb7crs0hGtHe+a6nfTQJI7V4ncvWujmBM+uJH
- FbuUsaw4nXQyiP5N/XcuxAYPjN0y+xrl3lMIev77L8nmHGU+io1Fl0ID0I2p7MNMhvVgwJli7Jg
- et2v3sqI=
-X-Gm-Gg: AZFdTZdg5sEBw5t6vUFxMZs+FkuKHSLKyfnROev97OF/coTqi9cCKrb/qdob/2FtTeT
- 0KBky5LSmabyCacvMwFr0jp+/s73bhcU/Kp8qzFZXbNESpwkWJ5PlG3xMONPQCuksE/3ScElSjm
- I+/Z+4GnbNOjBAIXgMLw6LctB1cPUvhZChO7qsin1RSpf/RjQvVdJr2WDjD2r3zAzMvo4DFmdhJ
- o4mv+7WvBVCcmx5SRc425oKkHN0pBZrb6mTwAJrk0U7nkzqhswVL3DN92tjgkn+FqLTrpyDWkpn
- bZ4jXdJLRJJWNiGk9fGL/Ev/ZTROISDOJoRVhG3oYwlI6co/pGHNQQAwLAuXTJi98NzU2rVGS7+
- FkJdYPt8Yk6yQ/mcWUgUXmvQTFYohT5I4zX62pUI/WhrN0SShZTzkVEdd+SFCIIZuJTGaQEzRRg
- VdpGlQB/hnKUvvEwFH5Wigk2pzfn8cgCXnpAf+FJsia4++Fp9Pc3n24n3wltUqToLUjQvIdQdRT
- iQHbhEPj5rH+nsPMrobg3IBU0bdQPR8VJAtdTr1vZBZG+euCY5kkYhxsZhIS+5n9aTTayTd3QOE
- DpNz7q9newLeFz8GikGJnDKEMBTIcb6FQfo4OYJ2Z2vfkZkS5Se/NDtVu7tUIdoaMqUw
-X-Received: by 2002:a05:6a00:1408:b0:8c2:5120:4218 with SMTP id
- d2e1a72fcca58-8e7c4699a58mr3080151b3a.7.1797014940929; 
- Fri, 11 Dec 2026 10:49:00 -0800 (PST)
+ bh=MCQ02DTVNX/MM/nlc0jLN8Mj8OgMldXV1Aub6vit8P8=;
+ b=T24tJcJJC7vNYJlFMrbj48uzZ9t2AUQ9SS2OwN6S3f5u1dFN5Zk15DnMmXU6oA7R+P
+ 3oFFpUf8gv8pKLevMBnB5jftWGy0JtkFuuOhw60VEJE4+zzHI5K92nfmTVC2i+3Jw36n
+ 3FtMGEqbCcd5xcxxtwkXXXuePIBDKrsmUSe4G4SC9g/bQovcp4kYo5yOjVpb3h9UyUpF
+ ym2p/4WZ8DOsJuxX+LyyYatL9/n1uiJIlbDcGkCgOSWPGbv/kNmCK5xODdCLXzLKNX0m
+ l8PSGUjQLAtv+m3SwOx8Xi/b27lwVBBn3cWABjy+rPPsj+5cD+zzPkXgUpELLQNUVbMO
+ FZ7w==
+X-Gm-Message-State: AB4q+uEXsrY4hdYF4VUlUxoKfHZolFZBsAMvfir9eOGj/YwP6D9JBZwV
+ KwqwvWsLCyosC7gi3ageUUN3rwV/bXYRCTvdNU/F45JwaoU+vhv+FHsQkAdRyM4wO0VOSjwhiIC
+ kNY9lO18=
+X-Gm-Gg: AZFdTZdzcm1YvxQZaBlSawNwc0zg65j2+7V4ounH2r3iLe+0CKVzAinmMKAgCmkhDO0
+ yhUUstEy+QqGDn14iFKfTtasJ0V+vC/NaymAgi2aam+WdS8XBJjBBicdSx7Jh53kKggWP7Ljmew
+ 6A8G4KjYN4xWMttXnFrTIXUR3z0lvxTPRS1EQQAD9HEzU+JryCmB/XdvZasHUN3EEIUoCHSIrup
+ qPLlPzkLxIsQO+nijgmuy2dnzSuIuzsA5PbfZE/TVL2N6nkuHGI1FARQVOuvFUy4MTDJzlunjSc
+ zF7Xf1P0AZy5LaBD9zpbg6jNTCa/pNe6kbUBEDWWXbw8L1HfzP54uNadMrOdvChRxeCpm/jyG6l
+ bBUFQH87IwcM4B8c0KD6tmSvQiGrcvJXPEGslgL1qVLRm2fj4TW3CkozzC8CvnEW7f5Xif16E29
+ GmMw+5+ZA6UVJBswD9doGO56eefi/O1K2TqBeML7ALYBqAj82ToYEyhJ7VQv7OEGRPCEjYxgAZ+
+ n6rJejN5FTiSUNgGVfFlYloMgDDymL+cHs2wgSJEEtFuxsRLmuMP7UJbjG2McRVkZ7AafW8zDF5
+ l/MPJssZUxhy93Q+2vyNzKf+CsaUbjn8gbLi8/1bUBPW6oAAjTjKO8cUNOlvbQ7kF+Vu
+X-Received: by 2002:a05:6a00:9298:b0:8c0:7517:b9de with SMTP id
+ d2e1a72fcca58-8e7c4c7be73mr3856841b3a.32.1797014941716; 
+ Fri, 11 Dec 2026 10:49:01 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8e7f283f578sm2289356b3a.47.2026.12.11.10.49.00
+ d2e1a72fcca58-8e7f283f578sm2289356b3a.47.2026.12.11.10.49.01
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 10:49:00 -0800 (PST)
+ Fri, 11 Dec 2026 10:49:01 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Jingjing Wu <jingjing.wu@intel.com>,
  Praveen Shetty <praveen.shetty@intel.com>
-Subject: [PATCH v7 35/69] net/idpf: use kvargs numeric helpers
-Date: Fri, 11 Dec 2026 10:45:50 -0800
-Message-ID: <20261211184829.1063545-36-stephen@networkplumber.org>
+Subject: [PATCH v7 36/69] net/cpfl: use kvargs numeric helpers
+Date: Fri, 11 Dec 2026 10:45:51 -0800
+Message-ID: <20261211184829.1063545-37-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211184829.1063545-1-stephen@networkplumber.org>
 References: <20261028141750.310963-1-stephen@networkplumber.org>
@@ -104,13 +103,13 @@ value enables the option.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/intel/idpf/idpf_ethdev.c | 26 +++-----------------------
+ drivers/net/intel/cpfl/cpfl_ethdev.c | 26 +++-----------------------
  1 file changed, 3 insertions(+), 23 deletions(-)
 
-diff --git a/drivers/net/intel/idpf/idpf_ethdev.c b/drivers/net/intel/idpf/idpf_ethdev.c
-index 6a874bfa08..ebc986a04c 100644
---- a/drivers/net/intel/idpf/idpf_ethdev.c
-+++ b/drivers/net/intel/idpf/idpf_ethdev.c
+diff --git a/drivers/net/intel/cpfl/cpfl_ethdev.c b/drivers/net/intel/cpfl/cpfl_ethdev.c
+index fd84d9b21e..856a682778 100644
+--- a/drivers/net/intel/cpfl/cpfl_ethdev.c
++++ b/drivers/net/intel/cpfl/cpfl_ethdev.c
 @@ -3,6 +3,7 @@
   */
  
@@ -119,7 +118,7 @@ index 6a874bfa08..ebc986a04c 100644
  #include <rte_eal.h>
  #include <rte_ether.h>
  #include <rte_malloc.h>
-@@ -1240,27 +1241,6 @@ parse_vport(const char *key, const char *value, void *args)
+@@ -1544,27 +1545,6 @@ parse_vport(const char *key, const char *value, void *args)
  	return 0;
  }
  
@@ -145,23 +144,23 @@ index 6a874bfa08..ebc986a04c 100644
 -}
 -
  static int
- idpf_parse_devargs(struct rte_pci_device *pci_dev, struct idpf_adapter_ext *adapter,
- 		   struct idpf_devargs *idpf_args)
-@@ -1303,12 +1283,12 @@ idpf_parse_devargs(struct rte_pci_device *pci_dev, struct idpf_adapter_ext *adap
+ enlist(uint16_t *list, uint16_t *len_list, const uint16_t max_list, uint16_t val)
+ {
+@@ -1742,12 +1722,12 @@ cpfl_parse_devargs(struct rte_pci_device *pci_dev, struct cpfl_adapter_ext *adap
  	if (ret != 0)
- 		goto bail;
+ 		goto fail;
  
--	ret = rte_kvargs_process(kvlist, IDPF_TX_SINGLE_Q, &parse_bool,
-+	ret = rte_kvargs_process_opt(kvlist, IDPF_TX_SINGLE_Q, rte_kvargs_handle_bool,
+-	ret = rte_kvargs_process(kvlist, CPFL_TX_SINGLE_Q, &parse_bool,
++	ret = rte_kvargs_process_opt(kvlist, CPFL_TX_SINGLE_Q, rte_kvargs_handle_bool,
  				 &adapter->base.is_tx_singleq);
  	if (ret != 0)
- 		goto bail;
+ 		goto fail;
  
--	ret = rte_kvargs_process(kvlist, IDPF_RX_SINGLE_Q, &parse_bool,
-+	ret = rte_kvargs_process_opt(kvlist, IDPF_RX_SINGLE_Q, rte_kvargs_handle_bool,
+-	ret = rte_kvargs_process(kvlist, CPFL_RX_SINGLE_Q, &parse_bool,
++	ret = rte_kvargs_process_opt(kvlist, CPFL_RX_SINGLE_Q, rte_kvargs_handle_bool,
  				 &adapter->base.is_rx_singleq);
  	if (ret != 0)
- 		goto bail;
+ 		goto fail;
 -- 
 2.53.0
 
