@@ -2,19 +2,19 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EA08606A31A
-	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 18:51:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2418606A31A
+	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 18:51:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KaINnY/v
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=mUlFzbl8
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id A950142EB0;
-	Fri, 11 Dec 2026 19:48:58 +0100 (CET)
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com
- [209.85.210.169])
- by mails.dpdk.org (Postfix) with ESMTPS id 5CAFB42E7B
- for <dev@dpdk.org>; Fri, 11 Dec 2026 19:48:51 +0100 (CET)
-Received: by mail-pf1-f169.google.com with SMTP id
- d2e1a72fcca58-8e8f515955eso372829b3a.1
+	by mails.dpdk.org (Postfix) with ESMTP id A085042EAE;
+	Fri, 11 Dec 2026 19:48:59 +0100 (CET)
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com
+ [209.85.210.174])
+ by mails.dpdk.org (Postfix) with ESMTPS id 0B03342E5D
+ for <dev@dpdk.org>; Fri, 11 Dec 2026 19:48:52 +0100 (CET)
+Received: by mail-pf1-f174.google.com with SMTP id
+ d2e1a72fcca58-8c70c2ab5a2so546601b3a.3
  for <dev@dpdk.org>; Fri, 11 Dec 2026 10:48:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797014930;
@@ -22,54 +22,51 @@ DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=+Fr2NssRWUkBGxXz287xpkiNAgIaNc+CLayzwgPm8Lg=;
- b=KaINnY/v26+/WNNcQw5j/riTGqR2TEOPKyHkQOGLsEirYg/o8S9m7sRE0wgQSBNF52
- bNk88tMUzVLqExkeB/ndqF/nN2oPyTA6V5Werdb2xD1+EiYiJJPlu/7e/e2u+A17NB6b
- 4rsv7yvJsp7lBD8BDuaSKo+anZPal/ItjnAJCfP+71qH5GA/TgcVcyT43/h5qgveVJsO
- TApQcdiYiConRtpOCmfk0FdXEuPAlD263o3uWJ0RvBbvHUWDyZUuEj01ozOU2hEegvUm
- BNbR2wtkBlLOIYYd7G4UgsuGflQeMYJCa08qQU2Mq7MzJKkCgWcBMtv1cUl+OpehLJ+0
- 0qyQ==
+ bh=CqAPMSgYqr+0a0IqrflyYXAid6FyYUU1vEtsBi5ICsQ=;
+ b=mUlFzbl8gfY/JQPSa3YR2f+0iVVYQsMmEAfV6N6VLO5+A8OJGLIFAPfJs19jKvcM5Y
+ 5vrfiOb94RIDnBAkNCbrG5nwUAAPBLakHRhfMDp8ks5ky4pN2vx6B2kvwfYEIfA23T2v
+ RSDSyTFDdTgBhaWtZxaiww2zV1ouXvQp+audt52WV+mmJ29apuN+F2vTlJWorB8vx/VM
+ eNVbFmtoL5+wGAeyLO5JSH2d9t7IpAsk5utshGl0F/IHX/6NSAMCiQ7m4UBgdJGlA8QI
+ RWuePx5sE5XSGBoDCfAuAkXXnbQlulq057eMLekMxT8DMeZD0H3jQ6ncZYwpAUy7HDui
+ NERw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20260707; t=1797014930; x=1797619730;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=+Fr2NssRWUkBGxXz287xpkiNAgIaNc+CLayzwgPm8Lg=;
- b=Cb+M18am/LM4Cq6xiP7za+VsZ9zR6cwzXsbmjUp2b9RnYdSXPxeEMuIuyD7kYbZ1Fa
- 881lMTMnjorShAFKk6N8PCbF+5Gy7tlGKKvV585bEPsvYHUlBS6w1ogPeG1vvnBkJeFn
- Wyjz7uNe6GJi/GhrXB9ADM+U4nw/290cQJLZl02mLz3hs6T4FZJTGzLELC0TUtAiNSik
- VajsSKoDKMmkN3a7pT2ZQAL9pVkzPp1Jhrhqbl0WhW2ZpiAnWFX5pQG+MrxK41mhirnE
- 4k2/lvuAd3LaO3DtvdDhY/lNWB3L5PVcqdeNNL5sT51LE32wlyDO2WVtpS6Z9wKiDp3+
- zGyw==
-X-Gm-Message-State: AB4q+uHeIW1dPKE8RRIVtbGL1gkT6Co9+0g5W/fnEIZIMp1w1RorvVoY
- ctrlWaenYPWJfuvDjJRak/3b/pZppl/z3Vrz5SV+KyVMLDaesy0/p7cMcL0MGQoG2aKP6iMWh0k
- 1aqq+L+4=
-X-Gm-Gg: AZFdTZfq1VAm8DPLQgbZZk/qS9lMPCB5qf9flcSOJ8wP70rReQsT9oAtqKFkWQok0pH
- rjbWKSSxlNUY/fjaMbq5mkB80dzRMZ3du5bZj2KiqjVXTCWQOqfWRSjKIHk+V7IPlCJKmshlis/
- nfl3fLzwD/qHrZdHnS7kh3Ssa+08XBHqglzVlFDPXzalQ5c8pzs5ttnqVkfZDeXBvf2UPALmKMz
- Fnrh+/2vcW/5TEU+YbqGotYhTMz88c41Fy18apzy3Rw48RYIWMZUbZazmxHkjc4Rh6CXGFEQxvL
- R6kMfHs4qINWl9i9SDoNL38zpPX07R1FeYLFUkaH/3iqmD55C4T/BodFVhGxCFDGzTeHl1Q0eXU
- Z2BnujQW4lj4sjvHlABybjGy9MI5KhQTPWhUXj07fw42JvaxXxZTWYKHIX6k936y4PDKDUqkLph
- rE/ugMHWVmlBAXYF7gxKxRRx3Y5Nm/rNLrqeVDQ7FvfLAiGUbEOB8/7BQ0Hbm7GHjIheJbgJBz4
- QVjoc0ofUhrOiPhcaw6naDK3mT7jO7TyTuoPxDiWJEYv4Ww7Lh3d9gJDhBZpb32kJBM3Hh7DzL4
- YG6Y4pBJB0EOphdw/Bf6lUkOkdQQyVe/+sQ84331YPK2gXvGV++Qibf+VrG9ZIk6t1NArBg80Ka
- btM7e1rbFbkxMLw==
-X-Received: by 2002:a05:6a00:3d01:b0:8dc:bcd5:73a5 with SMTP id
- d2e1a72fcca58-8e7c895a1ffmr3183575b3a.52.1797014929714; 
- Fri, 11 Dec 2026 10:48:49 -0800 (PST)
+ bh=CqAPMSgYqr+0a0IqrflyYXAid6FyYUU1vEtsBi5ICsQ=;
+ b=s+3omQL3oUIvo2z6BhqFfnJYeVDcqVnplMoRp9Al/00i18J0KAbA1B+4PLbwHdJ74+
+ +zyOXb2ZBjlLo57vl6EjPgeHRCBQFo/4awwW3q7/cdXbHAhEOVJT1HxVwFoJa5K2H2Yj
+ AOPChOMrsegwkhfZ2FRxTRL1l/WHU53vTehOn9prFm7QzjvFep+FDHawx68r18OdMka0
+ udnsz3Ew/VIVCSKfDskoohvKSk0mRltboLAYCkVnuvF5wTsw9RExchEnU6DRJu7CZl7u
+ vX9xI8Wl7lMBn3wA7DV0au4aIS42vzqsnt/t+EHO2x23djy3jolUaQ1VgTseotQ5TMq4
+ 9BlA==
+X-Gm-Message-State: AB4q+uF0pN1Z6UKTGp1By03yEroQelHDJSfC/ie00f8YeWqeLaSK7brC
+ +uy6lRtZN2W2hchzuxvxfDFv9PPobk0D9KNzrHv/roGrnfFAVia/fTPWRWMGwm4rrbeYUJFHFAH
+ 4CP2X4t4=
+X-Gm-Gg: AZFdTZf0QHHVsohf6ep69H3+496P3EEYlMUxXPOgIZ/icHRgqKYaECMlOEg3zUHa4CN
+ J2cKwg3yOEsEB8Su3C+o9Ydq1E3n7GFRUT6TcFuG5URSTPE89g88iO9DqlpUEGGGtO4X5WpX477
+ UYjJ+HriHJS/S2e/lKUYZyfR2cJXsdAdfeMcmpdOrGMjmv2BrFyfbzA/G3Wm/AbOjP/MHF6lxfM
+ TLcKqOZxUhNwqs3QUXSf987DMc3rRtbUu2pjmS3KUygOSpLWx1pCkviHO1r4cNDAYTLUi/Jugkb
+ +jQx6ZNao/9d8+yIRmLDQQaSOgJOsybW42vcdEcNr50mqbMbh/VMtlg5UPuBqrMzRy4WDVFy3UZ
+ w9WjGaxM2ItV8I/fSUkdKHkbDRs13hEmz6sno434llf0agoDL9g38XX4DX0wNyZe2lTcdrJQ3pt
+ oJWSGL9QBNerwAYKPwZBYu+EzJcq+PKtIA/PR8Ffj6VgUK6XomD23AK6CVEy1pgSG6/3RvRST/a
+ aSG8sJEXzkjvsfZ18dR+5DoKVLzTpFwQYHVCVDERqq4wuwUfX6kk67u2h4pakdE2+TdxRsL6Vbz
+ sVNqaTf0+63EfAoe4xLEOhvuITTtSVDnp0CB9xF+E3iHeJ0rrITCec+cHVP9fKlpMeD7
+X-Received: by 2002:a05:6a00:1303:b0:8e0:57c6:3c7d with SMTP id
+ d2e1a72fcca58-8e7c6af9403mr3720975b3a.16.1797014930466; 
+ Fri, 11 Dec 2026 10:48:50 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
  d2e1a72fcca58-8e7f283f578sm2289356b3a.47.2026.12.11.10.48.49
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 10:48:49 -0800 (PST)
+ Fri, 11 Dec 2026 10:48:50 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
-Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
- Jakub Grajciar <jgrajcia@cisco.com>
-Subject: [PATCH v7 21/69] net/memif: use kvargs numeric helpers
-Date: Fri, 11 Dec 2026 10:45:36 -0800
-Message-ID: <20261211184829.1063545-22-stephen@networkplumber.org>
+Cc: Stephen Hemminger <stephen@networkplumber.org>
+Subject: [PATCH v7 22/69] net/af_packet: use kvargs numeric helpers
+Date: Fri, 11 Dec 2026 10:45:37 -0800
+Message-ID: <20261211184829.1063545-23-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211184829.1063545-1-stephen@networkplumber.org>
 References: <20261028141750.310963-1-stephen@networkplumber.org>
@@ -93,157 +90,188 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-memif_set_id() dereferences the value without checking it for NULL, so
-"net_memif,id" with no value crashes. It then ignores the result of the
-conversion entirely, with a comment noting that zero is a valid id, so
-"id=foo" silently selects interface zero.
+The open coded parse_uint() is correct, but the same checks are now
+available from kvargs. Use them, and express the lower bound as part of
+the range rather than as a separate test after each call.
 
-memif_set_bs() and memif_set_rs() check neither errno nor the end
-pointer, so a malformed value is taken as zero and rejected with a
-misleading message, while an overflowing one wraps into range.
+qdisc_bypass and ignore_outgoing are booleans, so parse them with
+rte_kvargs_handle_bool() into a bool. A bare "qdisc_bypass" with no
+value now enables it, which the manual pair loop here supports without
+any further change.
 
-memif_set_owner() is nearly correct but does not reset errno before
-strtoul(), and rejects UINT32_MAX which is a valid uid.
+Note that both parameters of rte_pmd_init_internals() stay an unsigned
+int: the address of each is passed to setsockopt(), which expects a
+four byte int.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/memif/rte_eth_memif.c | 73 ++++++++++++++-----------------
- 1 file changed, 34 insertions(+), 39 deletions(-)
+ drivers/net/af_packet/rte_eth_af_packet.c | 81 ++++++-----------------
+ 1 file changed, 20 insertions(+), 61 deletions(-)
 
-diff --git a/drivers/net/memif/rte_eth_memif.c b/drivers/net/memif/rte_eth_memif.c
-index 0680dc3947..748810c71a 100644
---- a/drivers/net/memif/rte_eth_memif.c
-+++ b/drivers/net/memif/rte_eth_memif.c
-@@ -2083,45 +2083,42 @@ memif_set_zc(const char *key __rte_unused, const char *value, void *extra_args)
- 	return 0;
- }
+diff --git a/drivers/net/af_packet/rte_eth_af_packet.c b/drivers/net/af_packet/rte_eth_af_packet.c
+index fbaea57615..1c2da2d6da 100644
+--- a/drivers/net/af_packet/rte_eth_af_packet.c
++++ b/drivers/net/af_packet/rte_eth_af_packet.c
+@@ -15,7 +15,6 @@
+ #include <rte_kvargs.h>
+ #include <bus_vdev_driver.h>
  
--static int
--memif_set_id(const char *key __rte_unused, const char *value, void *extra_args)
--{
--	memif_interface_id_t *id = (memif_interface_id_t *)extra_args;
--
--	/* even if parsing fails, 0 is a valid id */
--	*id = strtoul(value, NULL, 10);
--	return 0;
--}
--
+-#include <ctype.h>
+ #include <errno.h>
+ #include <limits.h>
+ #include <linux/if_ether.h>
+@@ -70,7 +69,7 @@ struct __rte_cache_aligned pkt_rx_queue {
+ 	uint8_t vlan_strip;
+ 	uint8_t timestamp_offloading;
+ 	uint8_t scatter_enabled;
+-	uint8_t ignore_outgoing;
++	bool ignore_outgoing;
+ 
+ 	volatile unsigned long rx_pkts;
+ 	volatile unsigned long rx_bytes;
+@@ -204,7 +203,7 @@ eth_af_packet_rx(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts)
+ 			break;
+ 
+ 		/* skip outgoing frames if ignore_outgoing is set */
+-		if (pkt_q->ignore_outgoing != 0) {
++		if (pkt_q->ignore_outgoing) {
+ 			sll = (struct sockaddr_ll *)((uint8_t *)ppd +
+ 					TPACKET_ALIGN(sizeof(*ppd)));
+ 			if (sll->sll_pkttype == PACKET_OUTGOING)
+@@ -1209,36 +1208,17 @@ rte_pmd_init_internals(struct rte_vdev_device *dev,
+ /* Parse an unsigned integer device argument. */
  static int
- memif_set_bs(const char *key __rte_unused, const char *value, void *extra_args)
+ parse_uint(const char *key, const char *value,
+-	   unsigned int *out, unsigned long limit)
++	   unsigned int *out, unsigned long min, unsigned long max)
  {
--	unsigned long tmp;
--	uint16_t *pkt_buffer_size = (uint16_t *)extra_args;
-+	uint64_t tmp;
-+	int ret;
- 
--	tmp = strtoul(value, NULL, 10);
--	if (tmp == 0 || tmp > 0xFFFF) {
--		MIF_LOG(ERR, "Invalid buffer size: %s.", value);
-+	if (extra_args == NULL)
- 		return -EINVAL;
-+
-+	ret = rte_kvargs_to_uint(value, 1, UINT16_MAX, &tmp);
-+	if (ret < 0) {
-+		MIF_LOG(ERR, "Invalid buffer size: %s.", value);
-+		return ret;
- 	}
--	*pkt_buffer_size = tmp;
-+
-+	*(uint16_t *)extra_args = tmp;
- 	return 0;
- }
- 
- static int
- memif_set_rs(const char *key __rte_unused, const char *value, void *extra_args)
- {
--	unsigned long tmp;
--	memif_log2_ring_size_t *log2_ring_size =
--	    (memif_log2_ring_size_t *)extra_args;
-+	uint64_t tmp;
-+	int ret;
- 
--	tmp = strtoul(value, NULL, 10);
--	if (tmp == 0 || tmp > ETH_MEMIF_MAX_LOG2_RING_SIZE) {
-+	if (extra_args == NULL)
-+		return -EINVAL;
-+
-+	ret = rte_kvargs_to_uint(value, 1, ETH_MEMIF_MAX_LOG2_RING_SIZE, &tmp);
-+	if (ret < 0) {
- 		MIF_LOG(ERR, "Invalid ring size: %s (max %u).",
- 			value, ETH_MEMIF_MAX_LOG2_RING_SIZE);
--		return -EINVAL;
-+		return ret;
- 	}
--	*log2_ring_size = tmp;
-+
-+	*(memif_log2_ring_size_t *)extra_args = tmp;
- 	return 0;
- }
- 
-@@ -2193,21 +2190,19 @@ memif_set_owner(const char *key, const char *value, void *extra_args)
- 	RTE_ASSERT(sizeof(uid_t) == sizeof(uint32_t));
- 	RTE_ASSERT(sizeof(gid_t) == sizeof(uint32_t));
- 
 -	unsigned long val;
--	char *end = NULL;
--	uint32_t *id = (uint32_t *)extra_args;
+-	char *endptr;
 +	uint64_t val;
-+	int ret;
  
--	val = strtoul(value, &end, 10);
--	if (*value == '\0' || *end != '\0') {
--		MIF_LOG(ERR, "Failed to parse %s: %s.", key, value);
-+	if (extra_args == NULL)
- 		return -EINVAL;
+-	if (value == NULL) {
+-		PMD_LOG(ERR, "no value for argument \"%s\"", key);
+-		return -1;
 -	}
--	if (val >= UINT32_MAX) {
--		MIF_LOG(ERR, "Invalid %s: %s.", key, value);
--		return -ERANGE;
-+
-+	ret = rte_kvargs_to_uint(value, 0, UINT32_MAX, &val);
-+	if (ret < 0) {
-+		MIF_LOG(ERR, "Failed to parse %s: %s.", key, value);
-+		return ret;
+-
+-	/* Skip leading whitespace so a leading sign can be detected. */
+-	while (isspace((unsigned char)*value))
+-		value++;
+-
+-	/* strtoul() silently accepts and negates a leading '-'. */
+-	if (*value == '\0' || *value == '-') {
+-		PMD_LOG(ERR, "invalid value \"%s\" for argument \"%s\"",
+-			value, key);
+-		return -1;
+-	}
+-
+-	errno = 0;
+-	val = strtoul(value, &endptr, 10);
+-	if (errno != 0 || *endptr != '\0' || val > limit) {
++	if (rte_kvargs_to_uint(value, min, max, &val) < 0) {
+ 		PMD_LOG(ERR, "invalid value \"%s\" for argument \"%s\"",
+-			value, key);
++			value == NULL ? "" : value, key);
+ 		return -1;
  	}
  
--	*id = val;
-+	*(uint32_t *)extra_args = val;
+-	*out = (unsigned int)val;
++	*out = val;
  	return 0;
  }
  
-@@ -2312,15 +2307,15 @@ rte_pmd_memif_probe(struct rte_vdev_device *vdev)
- 		if (ret < 0)
- 			goto exit;
- 		ret = rte_kvargs_process(kvlist, ETH_MEMIF_ID_ARG,
--					 &memif_set_id, &id);
-+					 rte_kvargs_handle_u32, &id);
- 		if (ret < 0)
- 			goto exit;
- 		ret = rte_kvargs_process(kvlist, ETH_MEMIF_PKT_BUFFER_SIZE_ARG,
--					 &memif_set_bs, &pkt_buffer_size);
-+					 memif_set_bs, &pkt_buffer_size);
- 		if (ret < 0)
- 			goto exit;
- 		ret = rte_kvargs_process(kvlist, ETH_MEMIF_RING_SIZE_ARG,
--					 &memif_set_rs, &log2_ring_size);
-+					 memif_set_rs, &log2_ring_size);
- 		if (ret < 0)
- 			goto exit;
- 		ret = rte_kvargs_process(kvlist, ETH_MEMIF_SOCKET_ARG,
-@@ -2333,11 +2328,11 @@ rte_pmd_memif_probe(struct rte_vdev_device *vdev)
- 		if (ret < 0)
- 			goto exit;
- 		ret = rte_kvargs_process(kvlist, ETH_MEMIF_OWNER_UID_ARG,
--					 &memif_set_owner, &owner_uid);
-+					 memif_set_owner, &owner_uid);
- 		if (ret < 0)
- 			goto exit;
- 		ret = rte_kvargs_process(kvlist, ETH_MEMIF_OWNER_GID_ARG,
--					 &memif_set_owner, &owner_gid);
-+					 memif_set_owner, &owner_gid);
- 		if (ret < 0)
- 			goto exit;
- 		ret = rte_kvargs_process(kvlist, ETH_MEMIF_MAC_ARG,
+@@ -1257,9 +1237,9 @@ rte_eth_from_packet(struct rte_vdev_device *dev,
+ 	unsigned int framesize = DFLT_FRAME_SIZE;
+ 	unsigned int framecount = DFLT_FRAME_COUNT;
+ 	unsigned int qpairs = 1;
+-	unsigned int qdisc_bypass = 1;
++	bool qdisc_bypass = true;
+ 	const char *fanout_mode = NULL;
+-	unsigned int ignore_outgoing = 0;
++	bool ignore_outgoing = false;
+ 
+ 	/* do some parameter checking */
+ 	if (*sockfd < 0)
+@@ -1273,52 +1253,31 @@ rte_eth_from_packet(struct rte_vdev_device *dev,
+ 	for (k_idx = 0; k_idx < kvlist->count; k_idx++) {
+ 		pair = &kvlist->pairs[k_idx];
+ 		if (strstr(pair->key, ETH_AF_PACKET_NUM_Q_ARG) != NULL) {
+-			if (parse_uint(pair->key, pair->value,
+-				       &qpairs, RTE_MAX_QUEUES_PER_PORT) < 0)
+-				return -1;
+-			if (qpairs < 1) {
+-				PMD_LOG(ERR,
+-					"%s: invalid qpairs value",
+-					name);
++			if (parse_uint(pair->key, pair->value, &qpairs,
++				       1, RTE_MAX_QUEUES_PER_PORT) < 0)
+ 				return -1;
+-			}
+ 			continue;
+ 		}
+ 		if (strstr(pair->key, ETH_AF_PACKET_BLOCKSIZE_ARG) != NULL) {
+-			if (parse_uint(pair->key, pair->value, &blocksize, UINT_MAX) < 0)
+-				return -1;
+-			if (!blocksize) {
+-				PMD_LOG(ERR,
+-					"%s: invalid blocksize value",
+-					name);
++			if (parse_uint(pair->key, pair->value, &blocksize,
++				       1, UINT_MAX) < 0)
+ 				return -1;
+-			}
+ 			continue;
+ 		}
+ 		if (strstr(pair->key, ETH_AF_PACKET_FRAMESIZE_ARG) != NULL) {
+-			if (parse_uint(pair->key, pair->value, &framesize, UINT_MAX) < 0)
+-				return -1;
+-			if (!framesize) {
+-				PMD_LOG(ERR,
+-					"%s: invalid framesize value",
+-					name);
++			if (parse_uint(pair->key, pair->value, &framesize,
++				       1, UINT_MAX) < 0)
+ 				return -1;
+-			}
+ 			continue;
+ 		}
+ 		if (strstr(pair->key, ETH_AF_PACKET_FRAMECOUNT_ARG) != NULL) {
+-			if (parse_uint(pair->key, pair->value, &framecount, UINT_MAX) < 0)
++			if (parse_uint(pair->key, pair->value, &framecount,
++				       1, UINT_MAX) < 0)
+ 				return -1;
+-			if (!framecount) {
+-				PMD_LOG(ERR,
+-					"%s: invalid framecount value",
+-					name);
+-				return -1;
+-			}
+ 			continue;
+ 		}
+ 		if (strstr(pair->key, ETH_AF_PACKET_QDISC_BYPASS_ARG) != NULL) {
+-			if (parse_uint(pair->key, pair->value, &qdisc_bypass, 1) < 0)
++			if (rte_kvargs_handle_bool(pair->key, pair->value, &qdisc_bypass) < 0)
+ 				return -1;
+ 			continue;
+ 		}
+@@ -1327,7 +1286,7 @@ rte_eth_from_packet(struct rte_vdev_device *dev,
+ 			continue;
+ 		}
+ 		if (strstr(pair->key, ETH_AF_PACKET_IGNORE_OUTGOING_ARG) != NULL) {
+-			if (parse_uint(pair->key, pair->value, &ignore_outgoing, 1) < 0)
++			if (rte_kvargs_handle_bool(pair->key, pair->value, &ignore_outgoing) < 0)
+ 				return -1;
+ 			continue;
+ 		}
+@@ -1357,7 +1316,7 @@ rte_eth_from_packet(struct rte_vdev_device *dev,
+ 		PMD_LOG(DEBUG, "%s:\tfanout mode %s", name, fanout_mode);
+ 	else
+ 		PMD_LOG(DEBUG, "%s:\tfanout mode %s", name, "default PACKET_FANOUT_HASH");
+-	PMD_LOG(DEBUG, "%s:\tignore outgoing %u", name, ignore_outgoing);
++	PMD_LOG(DEBUG, "%s:\tignore outgoing %d", name, ignore_outgoing);
+ 
+ 	if (rte_pmd_init_internals(dev, *sockfd, qpairs,
+ 				   blocksize, blockcount,
 -- 
 2.53.0
 
