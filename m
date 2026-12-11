@@ -2,77 +2,42 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BBE8606A31A
-	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 17:33:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77B51606A31A
+	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 17:34:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=WpZJeHU5
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uX6DX+v6
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 4C70B427B8;
-	Fri, 11 Dec 2026 18:33:18 +0100 (CET)
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com
- [209.85.215.172])
- by mails.dpdk.org (Postfix) with ESMTPS id A725E40E01
- for <dev@dpdk.org>; Fri, 11 Dec 2026 18:33:17 +0100 (CET)
-Received: by mail-pg1-f172.google.com with SMTP id
- 41be03b00d2f7-ccca948203aso353954a12.3
- for <dev@dpdk.org>; Fri, 11 Dec 2026 09:33:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797010396;
- x=1797615196; darn=dpdk.org; 
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=XmyDfrqLERWd6hDD91d2y8ZprHcA7YbhxU2FtBGKVZk=;
- b=WpZJeHU5x5T1bzn0E5Pqkvv3pCgehk9xqqrNm46+hUf4HwqaOznq9VMHbSC0LPIuTt
- lCWJ5m7vhyKfiiwqcwuUUnEIGQ7v6NukQxGj6O+HCzUEmj462EtiOblmbb4exDjtwzd4
- AJWp0h1eGP2H3UJUDeI42xQdPjn/K7lHDBDSrw52+pJ8GuAFhyKWMONMEEbLtqub6yqk
- ERqOGVRZUo3dcrsRwXxjDtdYRe2HxdIDQV8cIQ8NiwH4AHEqdIe0O5vA6s8bEfgkDER/
- BW1afHs1sH0kIKnONo4s6HiCklJRo+6yoHDolO58FDpYzd01kDZn5fySSSpSBboB4ywf
- 7JgQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797010396; x=1797615196;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=XmyDfrqLERWd6hDD91d2y8ZprHcA7YbhxU2FtBGKVZk=;
- b=pU4FTXooZRM+gmqBheRbDv5nrZpNEk9FbolratM7yqLwqnabml4dB3O/yjB6j8zoT9
- b79z01yWuSmF6p7XRGNlPWZYLkN8AZtPIQgWg7pjYSoQYdAxMxBoqzmSPnF5DK0eou8h
- nUrNmnmBw0iavwH4vdxZmQcTiviarC7xTd2nx6vA+I8Vod6qOI01IsUNRbeNQsCmmEe9
- UyVHCtRVVJyxwML55JgBoxx0b8ph5YEEDu/bWjykiTap4oeRuo/Q3ByWDuSjlPAZyRSp
- 2emkuTN5k6ybjaGsNFnxPiM5XCMsR2VWih6VDcYkMN7bOpWHfE7zecQarWJaWNqm3PDt
- D41g==
-X-Gm-Message-State: AB4q+uFjhaCwmnaVbjGAIqWqOH3Z4twblxn54kOHjLgw3q8ONp7KRaQr
- 5XXkPm8VvkLLueVHOBT/k5uMEaprF45V3rBq0NG7qpeakdv8MWEseuPCdDe4xQRyJdg=
-X-Gm-Gg: AZFdTZfvW5J4zQp0LzMX0ppWwrVtj5upAus6wzau4FsnPPa9n8Ls70DEIP4pqMYUmu+
- jQszMgQn8ti5tl1eXMdzhps1e8ZS5ZMpQnw2wyXy+d1YqeoW3QtRcA7eBQ4Gyo/M94r6kpLqf9r
- 2P03Q+YscsCnucLg8SgSQ8OckxGOA3hZdnXZFD+4Jef7TMRCInNta60+LQd2MMwP3eZg0iMoiAR
- abBAXnIYkRbXaB9zAGVJpyk5vM+bcP7MadRiqeRi4jUlvVAewGx8NjfbPo/t2vQ9S9E+nLn/HUD
- axcIhJ1qDrHRSUuQWoczAUOOnFoadJC6fQnIAd2V9RxUlRq+Rs5s0CE7MoWBiSGvyWsKadMFZze
- 3IuSuQasJLzkbvtQv+86Sx/zzEsKHUdXBfBOOHxEEGG1BzmMppiejpBzcfd133AumJIgWByDFtK
- uBERqRDq2wjK+ngOx1jnMzcxH0mIKKSd8NkGqv/ID9GYwmiPhpYvBhdOoDcxANAhRVfyalrDVt4
- rkh7oc1Vpik/7EIYQWW98HZWAcQPgLnVZuS+oMw2m9SVsoh5BGOHb8bKkCADe5/kf9ce1uXlWqY
- DzSDcxpGZi5h3BNOCQlls+mrQ4WlXNCob7s9WchldVn6otUyMRZXi3QEFoJaTau/zjMjaxA=
-X-Received: by 2002:a17:90b:5785:b0:3aa:6b5d:9fe4 with SMTP id
- 98e67ed59e1d1-3b8ba6d265emr2690402a91.12.1797010395892; 
- Fri, 11 Dec 2026 09:33:15 -0800 (PST)
-Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b8bf5542b7sm4612465a91.17.2026.12.11.09.33.15
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 09:33:15 -0800 (PST)
-Date: Fri, 11 Dec 2026 09:33:13 -0800
-From: Stephen Hemminger <stephen@networkplumber.org>
-To: Cheryl Bansal <cheryl.bansal@altera.com>
-Cc: dev@dpdk.org, hkalra@marvell.com, bruce.richardson@intel.com,
- anatoly.burakov@intel.com, stable@dpdk.org
-Subject: Re: [PATCH] eal/freebsd: set errno when kqueue creation fails
-Message-ID: <20261211093313.005c504a@phoenix.local>
-In-Reply-To: <20261211113530.1597961-1-cheryl.bansal@altera.com>
-References: <20261211113530.1597961-1-cheryl.bansal@altera.com>
+	by mails.dpdk.org (Postfix) with ESMTP id 6C5D340E01;
+	Fri, 11 Dec 2026 18:34:14 +0100 (CET)
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+ by mails.dpdk.org (Postfix) with ESMTP id E66FC40DDC
+ for <dev@dpdk.org>; Fri, 11 Dec 2026 18:34:12 +0100 (CET)
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+ by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 598711476
+ for <dev@dpdk.org>; Fri, 11 Dec 2026 09:34:08 -0800 (PST)
+Received: from [10.122.4.67] (unknown [10.122.4.67])
+ by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D43A03F7B4
+ for <dev@dpdk.org>; Fri, 11 Dec 2026 09:34:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+ t=1797010451; bh=rXPJrB3lt0P5m75PlTEEKqnHxByYkIEynm9HQYXxUpw=;
+ h=Date:Subject:To:References:From:In-Reply-To:From;
+ b=uX6DX+v6yRrB4JdBbSqWoElmjDEFdmUQfplCiL4gsXpem6TKtBtdeaDQPfzIieiB/
+ NGiRPJvthKR6CRuw5ZElw9VH/rHmWBXJOl9kKQcSG2k3WqIjhawzGDwJ+XaxHg/OrQ
+ DPCIi6YGjB29OMWIkUddim0DXUcXm0MSCPNG/asU=
+Message-ID: <8bae8708-4a8e-4197-8972-307cfb992edb@arm.com>
+Date: Fri, 11 Dec 2026 11:34:08 -0600
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH dpdk v2 5/5] hash: fix double free on delete with RCU
+To: dev@dpdk.org
+References: <20261209140808.476751-8-rjarry@redhat.com>
+ <20261209160951.504224-7-rjarry@redhat.com>
+ <20261209160951.504224-12-rjarry@redhat.com>
+Content-Language: en-US
+From: Wathsala Vithanage <wathsala.vithanage@arm.com>
+In-Reply-To: <20261209160951.504224-12-rjarry@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
@@ -83,29 +48,147 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 11 Dec 2026 17:05:30 +0530
-Cheryl Bansal <cheryl.bansal@altera.com> wrote:
+Reviewed-by: Wathsala Vithanage <wathsala.vithanage@arm.com>
 
-> rte_eal_init() is documented to return -1 with rte_errno set.
-> rte_eal_intr_init() returns -1 when kqueue() fails without setting it,
-> so the caller observes rte_errno 0. The Linux version sets it on the
-> equivalent pipe() failure.
-> 
-> Set rte_errno from errno before the error log can change it.
-> 
-> Fixes: 23150bd8d8a8 ("eal/bsd: add interrupt thread")
+On 12/9/26 10:09, Robin Jarry wrote:
+> When integrated RCU is enabled on a table without lock free read/write
+> concurrency nor RTE_HASH_EXTRA_FLAGS_NO_FREE_ON_DEL, deleting a key
+> frees its index and the emptied ext bucket immediately. Both are also
+> put in the RCU defer queue and freed again on reclaim. The same index is
+> then given to two different keys and an ext bucket in use can be linked
+> twice.
+>
+> With integrated RCU, only free deleted key indexes and ext buckets on
+> reclaim, like it is done with lock free concurrency.
+>
+> Fixes: 769b2de7fb52 ("hash: implement RCU resources reclamation")
 > Cc: stable@dpdk.org
-> 
-> Signed-off-by: Cheryl Bansal <cheryl.bansal@altera.com>
+>
+> Signed-off-by: Robin Jarry <rjarry@redhat.com>
 > ---
-
-Yes its better to set errno, but not sure it really needs backport to stable.
-My reason is that stable is already getting large and adding more changes just makes
-it harder to manage.
+>   app/test/test_hash.c       | 84 ++++++++++++++++++++++++++++++++++++++
+>   lib/hash/rte_cuckoo_hash.c |  2 +
+>   2 files changed, 86 insertions(+)
+>
+> diff --git a/app/test/test_hash.c b/app/test/test_hash.c
+> index a4db64324e50..840d81f69455 100644
+> --- a/app/test/test_hash.c
+> +++ b/app/test/test_hash.c
+> @@ -2940,6 +2940,89 @@ test_hash_rcu_qsbr_sync_no_lock(void)
+>   	return ret;
+>   }
+>   
+> +/* Matches RTE_HASH_BUCKET_ENTRIES in rte_cuckoo_hash.h. */
+> +#define HASH_BUCKET_ENTRIES 8
+> +
+> +static uint32_t
+> +test_hash_same_hash(const void *key __rte_unused, uint32_t len __rte_unused,
+> +	uint32_t init_val __rte_unused)
+> +{
+> +	return 0;
+> +}
+> +
+> +/*
+> + * Without lock free concurrency, delete must not free the key index and the
+> + * empty extendable bucket both immediately and on RCU reclaim.
+> + */
+> +static int
+> +test_hash_rcu_qsbr_del_free_once(void)
+> +{
+> +	struct rte_hash_rcu_config rcu = {
+> +		.mode = RTE_HASH_QSBR_MODE_DQ,
+> +	};
+> +	struct rte_hash_parameters params = {
+> +		.name = "test_del_free_once",
+> +		.entries = 64,
+> +		.key_len = sizeof(uint32_t),
+> +		.hash_func = test_hash_same_hash,
+> +		.socket_id = SOCKET_ID_ANY,
+> +		.extra_flag = RTE_HASH_EXTRA_FLAGS_EXT_TABLE,
+> +	};
+> +	int32_t pos[64];
+> +	struct rte_hash *hash;
+> +	uint32_t key, n, i;
+> +	int ret = -1;
+> +
+> +	hash = rte_hash_create(&params);
+> +	if (hash == NULL)
+> +		goto end;
+> +	rcu.v = rte_zmalloc(NULL, rte_rcu_qsbr_get_memsize(RTE_MAX_LCORE), RTE_CACHE_LINE_SIZE);
+> +	if (rcu.v == NULL || rte_rcu_qsbr_init(rcu.v, RTE_MAX_LCORE) != 0)
+> +		goto end;
+> +	if (rte_hash_rcu_qsbr_add(hash, &rcu) != 0)
+> +		goto end;
+> +
+> +	/* All keys go in the same bucket, then in ext buckets. The last key
+> +	 * is alone in the second ext bucket.
+> +	 */
+> +	for (key = 0; key < 2 * HASH_BUCKET_ENTRIES + 1; key++) {
+> +		if (rte_hash_add_key(hash, &key) < 0)
+> +			goto end;
+> +	}
+> +	key--;
+> +	if (rte_hash_del_key(hash, &key) < 0 ||
+> +			rte_hash_rcu_qsbr_dq_reclaim(hash, NULL, NULL, NULL) != 0)
+> +		goto end;
+> +
+> +	/* Fill the table: every key needs a distinct index. */
+> +	for (n = 0, key = 100; n < RTE_DIM(pos); n++, key++) {
+> +		pos[n] = rte_hash_add_key(hash, &key);
+> +		if (pos[n] == -ENOSPC)
+> +			break;
+> +		if (pos[n] < 0) {
+> +			printf("add %u failed: %d\n", n, pos[n]);
+> +			goto end;
+> +		}
+> +		for (i = 0; i < n; i++) {
+> +			if (pos[i] == pos[n]) {
+> +				printf("keys %u and %u share index %d\n", i, n, pos[n]);
+> +				goto end;
+> +			}
+> +		}
+> +	}
+> +	if (rte_hash_count(hash) != (int32_t)params.entries) {
+> +		printf("count %d, expected %u\n", rte_hash_count(hash), params.entries);
+> +		goto end;
+> +	}
+> +
+> +	ret = 0;
+> +end:
+> +	rte_hash_free(hash);
+> +	rte_free(rcu.v);
+> +
+> +	return ret;
+> +}
+> +
+>   /*
+>    * Wrapper functions for tests that take parameters.
+>    */
+> @@ -3040,6 +3123,7 @@ static struct unit_test_suite hash_test_suite = {
+>   		TEST_CASE(test_hash_rcu_qsbr_replace_auto_free),
+>   		TEST_CASE(test_hash_rcu_qsbr_replace_no_block),
+>   		TEST_CASE(test_hash_rcu_qsbr_sync_no_lock),
+> +		TEST_CASE(test_hash_rcu_qsbr_del_free_once),
+>   		TEST_CASES_END()
+>   	}
+>   };
+> diff --git a/lib/hash/rte_cuckoo_hash.c b/lib/hash/rte_cuckoo_hash.c
+> index 7d7455b5d42f..69ef2c1920ff 100644
+> --- a/lib/hash/rte_cuckoo_hash.c
+> +++ b/lib/hash/rte_cuckoo_hash.c
+> @@ -1972,6 +1972,8 @@ rte_hash_rcu_qsbr_add(struct rte_hash *h, struct rte_hash_rcu_config *cfg)
+>   	hash_rcu_cfg->free_key_data_func = cfg->free_key_data_func;
+>   	hash_rcu_cfg->key_data_ptr = cfg->key_data_ptr;
+>   
+> +	/* Deleted key indexes and ext buckets are freed by RCU only. */
+> +	h->no_free_on_del = 1;
+>   	h->hash_rcu_cfg = hash_rcu_cfg;
+>   
+>   	return 0;
