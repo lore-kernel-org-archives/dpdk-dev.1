@@ -2,70 +2,70 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2517606A327
-	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 13:52:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A35C606A68C
+	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 13:52:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=r0kI4cDF
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=mHk1tz54
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id E0ACE427DB;
-	Fri, 11 Dec 2026 14:51:57 +0100 (CET)
-Received: from SN4PR2101CU001.outbound.protection.outlook.com
- (mail-southcentralusazon11012025.outbound.protection.outlook.com
- [40.93.195.25]) by mails.dpdk.org (Postfix) with ESMTPS id 8A669427CB
- for <dev@dpdk.org>; Fri, 11 Dec 2026 14:51:54 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id B79BC427DF;
+	Fri, 11 Dec 2026 14:52:06 +0100 (CET)
+Received: from BL2PR02CU003.outbound.protection.outlook.com
+ (mail-eastusazon11011046.outbound.protection.outlook.com [52.101.52.46])
+ by mails.dpdk.org (Postfix) with ESMTPS id 5A178427DD
+ for <dev@dpdk.org>; Fri, 11 Dec 2026 14:52:05 +0100 (CET)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=eriE0daBeYX2FH3Q2ciTG9VW8QkFMzd8zM2UXimmQgl1QVa5vnhoT6vEs58pDpjXvpYNmHcx0GU/EugNPHKeKUEjKU+qCXsLd/bMg8MjeBfFOMGZqcwJwapja3AHvEvm/91232Urw9AD2W2XlY/vAK6bWAss2YXVKqmwSOyDOVbNzRlBpHZxLWtNhFxYKY4sK0vyRZFwXTPG4PoEx1V67Ns0NzHcvzv287/UD5u3qwnV8tsOQkp84oZKgcGcHHaqbEc9Cg7HmuCkFsn1Y7EMyFDW7ikfGeg5Mkc8J5q6Cls5m/OWh4t/5bRDEK6Eo/psWWfJqGxTFm8HE+4k01zDtA==
+ b=AQSJtn70c9qvEqyFVWZqXh8EZ05g9ldYDnqBO61L8kkNQOkVSGZF21cr31w31e969KOK2jGS8BJ//gGCcnbm3eI6NiZVmB1E42jRZc6bHSuePqux21H8l0Qq7tGb7gtblv4gwAuJO5dylMcR+RJCFYL02e9spMMTjvU5WNJ++80J2XPzxBccyEWNCnTlRcnIvLvm+Y/gbdguPKEA/XYG+Cow2TG0K9MmkZQ5xovSb6/2Rr0mQdcvLCFLY8fDvSRXSLkWAefmzYK/4mQUm7UXVZcDhFFi6vzMdmLzdM4tYpXFEsZtzrl2/XZ6nmq5R13G+UVSwDxrqWvqTRph6+PBcQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=awWxkL52KSqrg2kxjHTd2LDzQ1d6gNL3DBIibY4cFa0=;
- b=tQB5mFo6zEaNJHlo4p/uLYtk7t49QDZ0LmlH4mMHo+KvrbpadBm19uhKzU9XF9+/2Pg+t0VE5L5Ybv8Qfy+BuAicb8rnRRxzprqMKPW3HBo9Y3xymJtpIyf6srfSydRC7vVgRlmD61koo/yd2S8yjCG17sXpyEo5wvLdM+QKGfZTV5xBWSi361fjEMa1g5ptGteZhdjJuq0TwXMgWG6BCVwTsuPjFFbPpkh8B9lGGeLqS3QOwhRpnPi9nIdQ7455CvXByIXLxl19KTHEhhKuVfO8e4ell1sAb4zuUgYtFEZoyhcK09a8DqPjg78L2YAAfjYbXXT3eWAHtXhvufLZrA==
+ bh=YKZMUXOvyqSLU2vyfRcsP5jcCVhbKpmfbuuke6GfJYA=;
+ b=kr6kdRHtiKm9Drt4aJ/UlFCDNb8qhUxF5JOBr8DiE1iqazJjFguQcBbG1LycruuMbsummRXWgPfut4rPNId9j8nDSZq6ThIlRRoPOf2pb3QIuiCuePjFSgWfGX8K5/HMkfEmnk+BpqwBkbsqtVejq61UucpSk5Q5C0Cie6oPeizGrJFj7AlU6VBtQb1+XWoTyvsmvLNnNa7JEFTKJigHsUIHSylO01AmYynRtLsi/0YG6lql/l6FPTEQEbQA/hjVsMa1GdFm91i/f8EjEjubDRGoBK42Kx5XgC6Es5HMFG3DE3QWO7v8imR6aD642BhlwZNSsWTN8i47dtyYuBX/NQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.160) smtp.rcpttodomain=dpdk.org smtp.mailfrom=nvidia.com;
+ 216.228.117.161) smtp.rcpttodomain=dpdk.org smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=awWxkL52KSqrg2kxjHTd2LDzQ1d6gNL3DBIibY4cFa0=;
- b=r0kI4cDFJf15mvwWAaARJ7eDbQd/Z7dulI5+87SrRvPt+/LC5KEOWEWmpfecT3IbUsW2yy8uOiaemG4AGAjks3oEvnp8U+Cdfhl8tQDP7+jiIlIaP8fahCIUdtghNF+Bkj6sXhB4WF8NFLJrfCjAOL3hTmg0pq/cmb9l1UvSwnVEN9M/kMMheU3FNnPLj42lCZ8CEB9MrqVzKHLS5AJxe5ht7YmBNQF2p20DMgaVl94DtQhNdujO9AdM3LYZlmGX7hRMXvfQ4IJgdWayMON+b9OFEB0xnNNvdCnzsWvxVNrBE8XGsTh1Nu74/3waOjPd3nPoHcdbFlJbjOVVQvLO7g==
-Received: from BL0PR02CA0058.namprd02.prod.outlook.com (2603:10b6:207:3c::42)
- by SA5PPFB1A5CE29A.namprd12.prod.outlook.com
- (2603:10b6:80f:fc04::8dc) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 11 Dec
- 2026 13:51:48 +0000
-Received: from IA0PEPF00000046.namprd04.prod.outlook.com
- (2603:10b6:207:3c:cafe::36) by BL0PR02CA0058.outlook.office365.com
- (2603:10b6:207:3c::42) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Fri,
- 11 Dec 2026 13:51:48 +0000
+ bh=YKZMUXOvyqSLU2vyfRcsP5jcCVhbKpmfbuuke6GfJYA=;
+ b=mHk1tz544UsAwQCxVyYHARmDvvTI220kCpWBSgURjScrqpZ8WoESOgwoKCrcoiR1C3PvYby2CkZypDAZQ3HeUHabnkhTslIsvWMF0TH2qPDVgrWlgQB82fCzfixHw8mtLzlhdjQyyttz4tG5VpjOfWGccGxhCDf29mt9aTWNeTKqzd03IX1rlVWiBFblesJX/2JiD3WZaI04ahPgOgeum0fbiJID2h5Ec6AJKk37rsDYuZE13KUX+OWaiuq1EWWNhSw8rUNPur9gSwe5iGHPT2s3mwuDh7NxQymjPlmKoid2bNpHfKeJtWdbSj+BYykcpf/fRGW7eWCKKMWLtd83tw==
+Received: from CH2PR14CA0024.namprd14.prod.outlook.com (2603:10b6:610:60::34)
+ by CH1PPF2EB7CF87B.namprd12.prod.outlook.com
+ (2603:10b6:61f:fc00::60b) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
+ 2026 13:51:55 +0000
+Received: from CH7PEPF00000015.namprd21.prod.outlook.com
+ (2603:10b6:610:60:cafe::71) by CH2PR14CA0024.outlook.office365.com
+ (2603:10b6:610:60::34) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Fri, 11
+ Dec 2026 13:51:55 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.160)
+ is 216.228.117.161)
  smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
 Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.160) by
- IA0PEPF00000046.mail.protection.outlook.com (10.167.249.170) with Microsoft
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ CH7PEPF00000015.mail.protection.outlook.com (10.167.244.164) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 11 Dec 2026 13:51:48 +0000
+ 15.21.709.2 via Frontend Transport; Fri, 11 Dec 2026 13:51:54 +0000
 Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Fri, 11 Dec
- 2026 05:51:28 -0800
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 11 Dec
+ 2026 05:51:30 -0800
 Received: from nvidia.com (10.126.231.37) by rnnvmail201.nvidia.com
  (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 11 Dec
- 2026 05:51:26 -0800
+ 2026 05:51:28 -0800
 From: Dariusz Sosnowski <dsosnowski@nvidia.com>
 To: Viacheslav Ovsiienko <viacheslavo@nvidia.com>, Bing Zhao
  <bingz@nvidia.com>, Ori Kam <orika@nvidia.com>, Suanming Mou
  <suanmingm@nvidia.com>, Matan Azrad <matan@nvidia.com>
 CC: <dev@dpdk.org>
-Subject: [RFC 7/8] common/mlx5: find device of network interface
-Date: Fri, 11 Dec 2026 14:50:55 +0100
-Message-ID: <20261211135056.2698688-8-dsosnowski@nvidia.com>
+Subject: [RFC 8/8] net/mlx5: support probing port by network interface name
+Date: Fri, 11 Dec 2026 14:50:56 +0100
+Message-ID: <20261211135056.2698688-9-dsosnowski@nvidia.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261211135056.2698688-1-dsosnowski@nvidia.com>
 References: <20261211135056.2698688-1-dsosnowski@nvidia.com>
@@ -77,29 +77,29 @@ X-ClientProxiedBy: rnnvmail203.nvidia.com (10.129.68.9) To
  rnnvmail201.nvidia.com (10.129.68.8)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PEPF00000046:EE_|SA5PPFB1A5CE29A:EE_
-X-MS-Office365-Filtering-Correlation-Id: 14a78e55-a7b5-4f3b-7641-08df578de6ab
+X-MS-TrafficTypeDiagnostic: CH7PEPF00000015:EE_|CH1PPF2EB7CF87B:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1d34d7c1-56bc-445a-f375-08df578dea91
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|376014|82310400026|36860700016|23010399003|11063799006|261009223027099003|261021123027099003|261021121427099003|18002099003|22082099003|261102123227099003|261102130727099003|56012099006|261026140227099003|261022105027099003|261026121527099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: 4kwVxmjTaZ0Go9emowFBVXyUbqpsasxxLGNgCoO+56/IGgnyGD4R22QKMespenvopRNHTW/T7yCNswAii4S2V01EXnaLKUWJVe9tW2ZxXbpSCrhhaBJFUI7PFFmXHIWvpSkN4dXDxR7IasgeuFTqcZZ+kLV+VGqxyCrhKQvujInBlL5gVbn3K4+H/DDQ0Wnuw9n78iW96sRzm5XgaeawyHxhpwzlQK7ZCAVuyoCt7rPCvo+1p3YWpphB29tqGoCLg6XtThcPRDXQlyT9Pzxz0HilFsr5K6r0XN0Sk21uQil66h8dizXFZ4U8IAuOoFHObhkeJQXIKj6TPGSoz+UnlLy+VovJNgdRPc2ofczvWgd7McKOet1KWh8ZU3Lxw3wfynY/88Xu7e94pvXvLBlvFMIhB1pD49/fTfhGWuPhiw30R2DPVnwltj4KCCTb72dSPW0+KxbIH+L0KtboOg+W1p2zwG69wVdWJwBQVt4Y32nCUk8/wW970aCatsuMgDVa02xRfxyawEFyGjyIHp6fKZDMm7/K/0OcdbFEb6r05HC+/44ZDZy//FjzHxgsYeMEC7OH6gBzfKGdN4TajpnEIwsHgosa02U9jFWDGhgCIPhMOpn5cbI36qkJQpM+He+W96OyjpL040Y7CcHHtiPLtSZoZ3I5wlcmPvXVkoNRZ+rdKAnEGqkS6EWik6B7BZ44mC5ERfGEn7Vdl+plY0noVA==
-X-Forefront-Antispam-Report: CIP:216.228.117.160; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:mail.nvidia.com; PTR:dc6edge1.nvidia.com; CAT:NONE;
- SFS:(13230040)(1800799024)(376014)(82310400026)(36860700016)(23010399003)(11063799006)(261009223027099003)(261021123027099003)(261021121427099003)(18002099003)(22082099003)(261102123227099003)(261102130727099003)(56012099006)(261026140227099003)(261022105027099003)(261026121527099003)(261028144727099003)(10067099003);
+ ARA:13230040|82310400026|36860700016|23010399003|376014|1800799024|11063799006|18002099003|56012099006|6133799003|22082099003|261022075727099003|261021123027099003|261021121427099003|261028144727099003|261026135527099003|10067099003|261022115727099003|261026140227099003|261026121527099003|261026130827099003|261022113327099003|261102130727099003|261009223027099003|261021130227099003|261021133027099003|261021135927099003|261102123227099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info: dlxiDS+cyk2eVvQdTgj0pX23JfvMYHC482pKaoWyOb4EVShHRsiczh8Xn7d123Nhr3IexlwSVD9aS7Nsu7aHlphOY0IcPEQaQojxS9cBn1bJ5FFR7K4/S4j5wccqtxQJeACfJdXTkuV9IsS+rfaQzYM56XlaNVxqWUACVNGAwe5iC1+IjN2OWCMMeFtc+hsPybsDaLSMS556D6hcCh7f44T9a7FR4odu5YyURe9w3qOtTrLbLLpM14hr5nzRfscjyCUPPYDCwJuYY6A4cLlnEkVRUT9+45owDae6tP4CDnp059ojbl6CcqHxOBV1iKFe7oqcKb1XBdK0BKVo+XtqkSpGOXwGcKsN6MclS9wMtIDraBQLy8WyNN4YSEeGCwcAImyrFgjY7yxsykcwrXzhfZx+yk4xuNYAFtw0HDOTUAcf129pKZoCHSPsUdQZbGCgTOJGuljbgkJSMdhsxjgo2xJDm/JWRYOW+7NfV0Dyj7cbMi1vFgbBg0lb1UzaDHDUALbnXRPczkHhaW8rtbIEZiBAOrNtdVQvdLzZbNHoNIxyyFfINNFCCOD0Gqs5d1hf61552QUS+ymwK0pXiDxiGXzYXVbBrqsGG/K93iIcHNEihW/I1B0LZgPwocZdZSPNRMwkzYGuoUxzrLEMjzcMooI/0wWNhpn4pIHCdGNAm1PW8P3Gjki01LPPcfrZ02t+0uAIfMTvzOKkkeT9RHW0og==
+X-Forefront-Antispam-Report: CIP:216.228.117.161; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:mail.nvidia.com; PTR:dc6edge2.nvidia.com; CAT:NONE;
+ SFS:(13230040)(82310400026)(36860700016)(23010399003)(376014)(1800799024)(11063799006)(18002099003)(56012099006)(6133799003)(22082099003)(261022075727099003)(261021123027099003)(261021121427099003)(261028144727099003)(261026135527099003)(10067099003)(261022115727099003)(261026140227099003)(261026121527099003)(261026130827099003)(261022113327099003)(261102130727099003)(261009223027099003)(261021130227099003)(261021133027099003)(261021135927099003)(261102123227099003)(261022105027099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: RAQcdcij4n1ukV2Hqxe74FRVpHdDan/wIA9g/2e2RR4bq3ECj6mqfuMTQqefm9IPBCeIUi7JrBPqw5gtL3rDWfdt7QpHG8AF2fM1h/q1bM0gTfZoDCz5mIqRFPZaVYD0W12twsW77xOC++zAmif9x22Lw9dK77MHmT00Afvu0zMdgmsEac13AuDjnaAte5hMrNvU1SA5AAr4V4th2FM1nrSMUB5gaTEBz6r9zaH//DlkUfhErsfOgMKnAfSombmNMlCvISUVyj6wUBTvzWtTd8rFScjK36fyEB2XfPxaEf/rUZvmiXeoUiyLwgbi5PEApFCBqrvoKw2lE9uLRxLGHNtN+Y4hVGXqCkX5X9BKYZEXBD/5Dih5IAR9I5WZ58bp3Oz7YhpS8INx6T7Vb3IXRNcFKL+DeKH7ZIIQsrqN4kd2x01r7doWp55eUbXsaMm5
+X-MS-Exchange-AntiSpam-MessageData-0: 7iQTJlezAjgiVGVlREv4cHghh+0YP+elALaV+ePATEuuLzm3eaGqbLoXIuh9r9ImUv3sxmzVSwJ84JlxTAejjfYiZSNWROVVclEPpQNm5WiRKeFh/iWVOj+aFWNNWAjXk0zFXboOkfWPScGtfBJ9z7ZIStk7XjezVKDfiPv3CvGpdNoVDjuAwimLNrr9UYa/DzG0R+lfnX9f0nyG+AP70RYozcEHCvM8QZ8II0hLwG+jXIOak1fGKDp2dvEyiWO1kXLzKpX9QPEL9t5llPFwJK1XS1zOGjmYMps3iczT7L2tG1qTYPccxUWHix0iCnU/T97TdJgLq+lDeiKO5I/GVHv+LjWiia2jrHUDizJjTVeHaj9+rhv7606pdDOwmjLog98GCGthlHqy14DopEKh8lsJjkgOYLX0nncFjKYB+F/cSkHj2O/OHcT6LDnDolvQ
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 13:51:48.0114 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 14a78e55-a7b5-4f3b-7641-08df578de6ab
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 13:51:54.5869 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1d34d7c1-56bc-445a-f375-08df578dea91
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a; Ip=[216.228.117.160];
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a; Ip=[216.228.117.161];
  Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource: IA0PEPF00000046.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: CH7PEPF00000015.namprd21.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA5PPFB1A5CE29A
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH1PPF2EB7CF87B
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -116,214 +116,192 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add an internal function finding the mlx5 device
-related to a network interface, for the "kernel_ifname"
-device argument of class drivers.
+Support the "kernel_ifname" device argument, selecting a single port
+to probe by its network interface name.
+The port can be an uplink, a representor, an SF or a bonding device.
 
-The Verbs device with a port related to the network interface
-is found through RDMA netlink, and its parent device is used:
-a PCI function, or an SF on auxiliary bus.
-For a bonding device, it is the PCI function of the bond owner.
+The device of the network interface is found by the common mlx5
+function, registered in ethdev.
+On bonding device, ports of all bonded PFs are probed
+through the PCI device of the bond owner.
 
-It is not supported on Windows.
+Unlike with the "representor" device argument,
+the related uplink port is not probed implicitly.
 
 Signed-off-by: Dariusz Sosnowski <dsosnowski@nvidia.com>
 ---
- .../common/mlx5/linux/mlx5_common_auxiliary.c |   2 +-
- drivers/common/mlx5/linux/mlx5_common_os.c    | 103 ++++++++++++++++++
- drivers/common/mlx5/mlx5_common.h             |   4 +
- drivers/common/mlx5/mlx5_common_private.h     |   1 +
- drivers/common/mlx5/windows/mlx5_common_os.c  |  16 +++
- 5 files changed, 125 insertions(+), 1 deletion(-)
+ doc/guides/nics/mlx5.rst         | 25 ++++++++++++++++
+ drivers/net/mlx5/linux/mlx5_os.c | 51 ++++++++++++++++++++++++++++----
+ drivers/net/mlx5/mlx5.c          |  8 ++++-
+ 3 files changed, 78 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/common/mlx5/linux/mlx5_common_auxiliary.c b/drivers/common/mlx5/linux/mlx5_common_auxiliary.c
-index 3ee2f4638a..c0c95c601d 100644
---- a/drivers/common/mlx5/linux/mlx5_common_auxiliary.c
-+++ b/drivers/common/mlx5/linux/mlx5_common_auxiliary.c
-@@ -137,7 +137,7 @@ mlx5_get_aux_ibv_device(const struct rte_auxiliary_device *dev)
- 	return ibv_match;
- }
+diff --git a/doc/guides/nics/mlx5.rst b/doc/guides/nics/mlx5.rst
+index 890a2abe25..92159352ba 100644
+--- a/doc/guides/nics/mlx5.rst
++++ b/doc/guides/nics/mlx5.rst
+@@ -790,6 +790,31 @@ for an additional list of options shared with other mlx5 drivers.
  
--static bool
-+bool
- mlx5_common_auxiliary_match(const char *name)
- {
- 	return strncmp(name, MLX5_AUXILIARY_PREFIX,
-diff --git a/drivers/common/mlx5/linux/mlx5_common_os.c b/drivers/common/mlx5/linux/mlx5_common_os.c
-index 71d67b71e1..8168093a8a 100644
---- a/drivers/common/mlx5/linux/mlx5_common_os.c
-+++ b/drivers/common/mlx5/linux/mlx5_common_os.c
-@@ -10,6 +10,8 @@
- #include <dlfcn.h>
- #endif
- #include <dirent.h>
-+#include <libgen.h>
-+#include <limits.h>
- #include <net/if.h>
- #include <fcntl.h>
+     <Primary_PCI_BDF>,representor=pf[0,2]vf[0-2]
  
-@@ -730,6 +732,107 @@ mlx5_os_get_ibv_dev(const struct rte_device *dev)
- 	return ibv;
- }
++- ``kernel_ifname`` parameter [string]
++
++  This parameter can be used to probe a single port,
++  selected by the name of its kernel network interface.
++  The port can be an uplink, a PF, VF or SF representor, an SF or a bonding device.
++  It is supported on Linux only.
++
++  It is a standard parameter of the ``class`` layer, described in
++  :ref:`ethernet_device_standard_device_arguments`.
++  It cannot be combined with the ``representor`` parameter.
++  The driver finds the PCI device or the SF of the network interface.
++  For a bonding device, it is the PCI device of the bond owner.
++  Other driver arguments are given in the ``driver`` layer.
++
++  For instance, to probe the representor with network interface ``pf0vf0``::
++
++    class=eth,kernel_ifname=pf0vf0/driver=mlx5_pci,dv_flow_en=2
++
++  Only the port with the given network interface is probed.
++  Unlike with the ``representor`` parameter, the uplink port is not probed implicitly.
++  When using HW steering (``dv_flow_en=2``), the transfer proxy port
++  must be probed and started before representor ports can be started.
++  More ports of an already probed device can be added with hotplug,
++  for example with testpmd command ``port attach class=eth,kernel_ifname=<name>``.
++
+ - ``max_dump_files_num`` parameter [int]
  
-+/* Get the name of the mlx5 device a Verbs device belongs to. */
-+static int
-+mlx5_ibv_parent_name(const struct ibv_device *ibv, char *name, size_t size)
-+{
-+	char path[PATH_MAX];
-+	MKSTR(drv_link, "%s/device/driver", ibv->ibdev_path);
-+	MKSTR(dev_link, "%s/device", ibv->ibdev_path);
+   The maximum number of files per PMD entity that may be created for debug information.
+diff --git a/drivers/net/mlx5/linux/mlx5_os.c b/drivers/net/mlx5/linux/mlx5_os.c
+index 686ccfa66f..9026cddc2a 100644
+--- a/drivers/net/mlx5/linux/mlx5_os.c
++++ b/drivers/net/mlx5/linux/mlx5_os.c
+@@ -1341,13 +1341,18 @@ mlx5_dev_spawn(struct rte_device *dpdk_dev,
+ 	int own_domain_id = 0;
+ 	uint16_t port_id;
+ 	struct mlx5_port_info vport_info = { .query_flags = 0 };
++	enum rte_eth_representor_type hpf_type;
+ 	int nl_rdma;
+ 	int i;
+ 	struct mlx5_indexed_pool_config icfg[RTE_DIM(default_icfg)];
+ 
+ 	memcpy(icfg, default_icfg, sizeof(icfg));
+-	/* Determine if this port representor is supposed to be spawned. */
++	/*
++	 * Determine if this port representor is supposed to be spawned.
++	 * Port selected by network interface name is chosen by the caller.
++	 */
+ 	if (switch_info->representor && dpdk_dev->devargs &&
++	    eth_da->kernel_ifname[0] == '\0' &&
+ 	    !mlx5_representor_match(spawn, eth_da))
+ 		return NULL;
+ 	/* Build device name. */
+@@ -1566,8 +1571,10 @@ mlx5_dev_spawn(struct rte_device *dpdk_dev,
+ 		priv->vport_id = switch_info->representor ?
+ 				 switch_info->port_name + 1 : -1;
+ 	}
+-	priv->representor_id = mlx5_representor_id_encode(switch_info,
+-							  eth_da->type);
++	/* Host PF representor is recognized by VF type, see mlx5_is_hpf(). */
++	hpf_type = eth_da->kernel_ifname[0] != '\0' ?
++		   RTE_ETH_REPRESENTOR_VF : eth_da->type;
++	priv->representor_id = mlx5_representor_id_encode(switch_info, hpf_type);
+ 	/*
+ 	 * Look for sibling devices in order to reuse their switch domain
+ 	 * if any, otherwise allocate one.
+@@ -2765,8 +2772,12 @@ mlx5_os_pci_probe_pf(struct mlx5_common_device *cdev,
+ 				case MLX5_PHYS_PORT_NAME_TYPE_PFVF:
+ 					/* Fallthrough */
+ 				case MLX5_PHYS_PORT_NAME_TYPE_PFSF:
+-					if (list[ns].info.pf_num == bd)
++					if (eth_da.kernel_ifname[0] != '\0') {
++						list[ns].pf_bond = list[ns].info.pf_num;
+ 						ns++;
++					} else if (list[ns].info.pf_num == bd) {
++						ns++;
++					}
+ 					break;
+ 				default:
+ 					break;
+@@ -2944,7 +2955,24 @@ mlx5_os_pci_probe_pf(struct mlx5_common_device *cdev,
+ 	 * (i.e. master first, then representors from lowest to highest ID).
+ 	 */
+ 	qsort(list, ns, sizeof(*list), mlx5_dev_spawn_data_cmp);
+-	if (eth_da.type != RTE_ETH_REPRESENTOR_NONE) {
++	if (eth_da.kernel_ifname[0] != '\0') {
++		unsigned int ifindex = if_nametoindex(eth_da.kernel_ifname);
 +
-+	if (realpath(drv_link, path) == NULL ||
-+	    strncmp(basename(path), "mlx5_core", strlen("mlx5_core")) != 0)
-+		return -ENODEV;
-+	if (realpath(dev_link, path) == NULL ||
-+	    rte_strscpy(name, basename(path), size) < 0)
-+		return -ENODEV;
-+	return 0;
-+}
-+
-+static bool
-+mlx5_ibv_has_ifindex(int nl_rdma, const struct ibv_device *ibv, unsigned int ifindex)
-+{
-+	struct mlx5_dev_info info = { .probe_opt = 0 };
-+	unsigned int np = mlx5_nl_portnum(nl_rdma, ibv->name, &info);
-+	unsigned int i;
-+
-+	for (i = 1; i <= np; i++)
-+		if (mlx5_nl_ifindex(nl_rdma, ibv->name, i, &info) == ifindex)
-+			return true;
-+	return false;
-+}
-+
-+/* Get the name of the parent of the Verbs device with a port of the network interface. */
-+static int
-+mlx5_kernel_ifname_dev_name(const char *kernel_ifname, char *devname, size_t size)
-+{
-+	struct ibv_device **ibv_list;
-+	unsigned int ifindex;
-+	int ret = -ENODEV;
-+	int nl_rdma;
-+	int n;
-+	int i;
-+
-+	ifindex = if_nametoindex(kernel_ifname);
-+	if (ifindex == 0 || mlx5_glue == NULL)
-+		return -ENODEV;
-+	nl_rdma = mlx5_nl_init(NETLINK_RDMA, 0);
-+	if (nl_rdma < 0)
-+		return -ENODEV;
-+	ibv_list = mlx5_glue->get_device_list(&n);
-+	if (ibv_list != NULL) {
-+		for (i = 0; i < n; i++) {
-+			if (mlx5_ibv_parent_name(ibv_list[i], devname, size) == 0 &&
-+			    mlx5_ibv_has_ifindex(nl_rdma, ibv_list[i], ifindex)) {
-+				ret = 0;
++		for (i = 0; i != ns; ++i)
++			if (list[i].ifindex == ifindex)
 +				break;
-+			}
++		if (i == ns) {
++			DRV_LOG(ERR, "network interface %s is not a port of PCI device "
++				PCI_PRI_FMT, eth_da.kernel_ifname,
++				owner_pci.domain, owner_pci.bus,
++				owner_pci.devid, owner_pci.function);
++			rte_errno = ENODEV;
++			ret = -rte_errno;
++			goto exit;
 +		}
-+		mlx5_glue->free_device_list(ibv_list);
++		list[0] = list[i];
++		ns = 1;
++	} else if (eth_da.type != RTE_ETH_REPRESENTOR_NONE) {
+ 		/* Set devargs default values. */
+ 		if (eth_da.nb_ports == 0 && ns > 0) {
+ 			if (list[0].pf_bond >= 0 && list[0].info.representor)
+@@ -3069,6 +3097,12 @@ mlx5_os_parse_eth_devargs(struct rte_device *dev,
+ 			return -rte_errno;
+ 		}
+ 	}
++	if (rte_eth_devargs_parse_kernel_ifname(dev->devargs, eth_da) < 0) {
++		DRV_LOG(ERR, "failed to parse device arguments: %s",
++			dev->devargs->cls_str);
++		rte_errno = EINVAL;
++		return -rte_errno;
 +	}
-+	close(nl_rdma);
-+	return ret;
-+}
-+
-+/**
-+ * Find the mlx5 device related to a network interface.
-+ *
-+ * The device is the parent of the Verbs device with a port
-+ * related to the network interface: a PCI function or an SF.
-+ * For a bonding device, it is the PCI function of the bond owner.
-+ *
-+ * @param[in] kernel_ifname
-+ *   Network interface name.
-+ * @param[out] da
-+ *   Device arguments, in which the bus and the device name are set on success.
-+ *
-+ * @return
-+ *   0 on success, -ENODEV otherwise.
-+ */
-+RTE_EXPORT_INTERNAL_SYMBOL(mlx5_os_kernel_ifname_resolve)
-+int
-+mlx5_os_kernel_ifname_resolve(const char *kernel_ifname, struct rte_devargs *da)
-+{
-+	char name[RTE_DEV_NAME_MAX_LEN];
-+	struct rte_pci_addr addr;
-+	struct rte_bus *bus;
-+
-+	if (mlx5_kernel_ifname_dev_name(kernel_ifname, name, sizeof(name)) != 0)
-+		return -ENODEV;
-+	if (rte_pci_addr_parse(name, &addr) == 0) {
-+		bus = rte_bus_find_by_name("pci");
-+		rte_pci_device_name(&addr, name, sizeof(name));
-+	} else if (mlx5_common_auxiliary_match(name)) {
-+		bus = rte_bus_find_by_name("auxiliary");
-+	} else {
-+		return -ENODEV;
-+	}
-+	if (bus == NULL || rte_strscpy(da->name, name, sizeof(da->name)) < 0)
-+		return -ENODEV;
-+	da->bus = bus;
-+	return 0;
-+}
-+
- static struct ibv_device *
- mlx5_vdpa_get_ibv_dev(const struct rte_device *dev)
- {
-diff --git a/drivers/common/mlx5/mlx5_common.h b/drivers/common/mlx5/mlx5_common.h
-index 8b8f20e2f4..3a5ada8c69 100644
---- a/drivers/common/mlx5/mlx5_common.h
-+++ b/drivers/common/mlx5/mlx5_common.h
-@@ -633,6 +633,10 @@ __rte_internal
- void *
- mlx5_os_get_physical_device_ctx(struct mlx5_common_device *cdev);
- 
-+__rte_internal
-+int
-+mlx5_os_kernel_ifname_resolve(const char *kernel_ifname, struct rte_devargs *da);
-+
- int mlx5_os_open_device(struct mlx5_common_device *cdev, uint32_t classes);
- int mlx5_os_pd_prepare(struct mlx5_common_device *cdev);
- int mlx5_os_pd_release(struct mlx5_common_device *cdev);
-diff --git a/drivers/common/mlx5/mlx5_common_private.h b/drivers/common/mlx5/mlx5_common_private.h
-index 12a5bdb41b..eade6736b4 100644
---- a/drivers/common/mlx5/mlx5_common_private.h
-+++ b/drivers/common/mlx5/mlx5_common_private.h
-@@ -36,6 +36,7 @@ struct ibv_device *mlx5_get_aux_ibv_device(
- 		const struct rte_auxiliary_device *dev);
- int mlx5_auxiliary_get_pci_str(const struct rte_auxiliary_device *dev,
- 			       char *addr, size_t size);
-+bool mlx5_common_auxiliary_match(const char *name);
- 
- #ifdef __cplusplus
- }
-diff --git a/drivers/common/mlx5/windows/mlx5_common_os.c b/drivers/common/mlx5/windows/mlx5_common_os.c
-index ca68ca05d6..ba6fc323ab 100644
---- a/drivers/common/mlx5/windows/mlx5_common_os.c
-+++ b/drivers/common/mlx5/windows/mlx5_common_os.c
-@@ -267,6 +267,22 @@ mlx5_os_open_device(struct mlx5_common_device *cdev, uint32_t classes)
- 	return -rte_errno;
+ 	return 0;
  }
  
-+/**
-+ * Find the mlx5 device related to a network interface.
-+ *
-+ * Not supported on Windows.
-+ *
-+ * @return
-+ *   -ENODEV.
-+ */
-+RTE_EXPORT_INTERNAL_SYMBOL(mlx5_os_kernel_ifname_resolve)
-+int
-+mlx5_os_kernel_ifname_resolve(const char *kernel_ifname __rte_unused,
-+			      struct rte_devargs *da __rte_unused)
-+{
-+	return -ENODEV;
-+}
+@@ -3149,6 +3183,13 @@ mlx5_os_auxiliary_probe(struct mlx5_common_device *cdev,
+ 		return ret;
+ 	}
+ 	spawn.ifindex = ret;
++	if (eth_da.kernel_ifname[0] != '\0' &&
++	    if_nametoindex(eth_da.kernel_ifname) != spawn.ifindex) {
++		DRV_LOG(ERR, "network interface %s is not a port of device %s",
++			eth_da.kernel_ifname, dev->name);
++		rte_errno = ENODEV;
++		return -rte_errno;
++	}
+ 	spawn.cdev = cdev;
+ 	/* Spawn device. */
+ 	eth_dev = mlx5_dev_spawn(dev, &spawn, &eth_da, mkvlist);
+diff --git a/drivers/net/mlx5/mlx5.c b/drivers/net/mlx5/mlx5.c
+index 915ad5816f..bc3bade5de 100644
+--- a/drivers/net/mlx5/mlx5.c
++++ b/drivers/net/mlx5/mlx5.c
+@@ -3956,6 +3956,10 @@ static struct mlx5_class_driver mlx5_net_driver = {
+ 	.intr_rmv = 1,
+ };
+ 
++static struct rte_eth_kernel_ifname_resolver mlx5_kernel_ifname_resolver = {
++	.resolve = mlx5_os_kernel_ifname_resolve,
++};
 +
- /**
-  * API function to obtain a new MLX5 context for a given common device.
-  *
+ /* Initialize driver log type. */
+ RTE_LOG_REGISTER_DEFAULT(mlx5_logtype, NOTICE)
+ 
+@@ -3970,8 +3974,10 @@ RTE_INIT(rte_mlx5_pmd_init)
+ 	mlx5_set_ptype_table();
+ 	mlx5_set_cksum_table();
+ 	mlx5_set_swp_types_table();
+-	if (mlx5_glue)
++	if (mlx5_glue) {
+ 		mlx5_class_driver_register(&mlx5_net_driver);
++		rte_eth_kernel_ifname_resolver_register(&mlx5_kernel_ifname_resolver);
++	}
+ }
+ 
+ RTE_PMD_EXPORT_NAME(MLX5_ETH_DRIVER_NAME);
 -- 
 2.43.0
 
