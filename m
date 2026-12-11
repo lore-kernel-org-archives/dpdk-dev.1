@@ -2,37 +2,48 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A43606A31A
-	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 03:02:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37532606A32F
+	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 08:44:12 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=jYhhVES2
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id AC5FB427C9;
-	Fri, 11 Dec 2026 04:01:22 +0100 (CET)
-Received: from out28-53.mail.aliyun.com (out28-53.mail.aliyun.com
- [115.124.28.53])
- by mails.dpdk.org (Postfix) with ESMTPS id 8810840E20
- for <dev@dpdk.org>; Fri, 11 Dec 2026 04:01:16 +0100 (CET)
-X-Alimail-AntiSpam: AC=CONTINUE; BC=0.07436259|-1; CH=green;
- DM=|CONTINUE|false|; DS=CONTINUE|ham_alarm|0.0017191-4.83048e-05-0.998233;
- FP=9401243539845416148|2|2|2|0|-1|-1|-1; HT=maildocker-contentspam033045023102;
- MF=dimon.zhao@nebula-matrix.com; NM=1; PH=DS; RN=4; RT=4; SR=0;
- TI=SMTPD_---.kLDTZxB_1796958070; 
-Received: from
- dimonzhao-1.NEBULA-MATRIX.COM(mailfrom:dimon.zhao@nebula-matrix.com
- fp:SMTPD_---.kLDTZxB_1796958070 cluster:ay29) by smtp.aliyun-inc.com;
- Fri, 11 Dec 2026 11:01:11 +0800
-From: Dimon Zhao <dimon.zhao@nebula-matrix.com>
-To: dev@dpdk.org
-Cc: Dimon Zhao <dimon.zhao@nebula-matrix.com>,
- Leon Yu <leon.yu@nebula-matrix.com>, Sam Chen <sam.chen@nebula-matrix.com>
-Subject: [PATCH v5 10/11] net/nbl: support draco hardware VLAN offload
-Date: Fri, 11 Dec 2026 11:00:50 +0800
-Message-ID: <20261211030052.2011376-11-dimon.zhao@nebula-matrix.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211030052.2011376-1-dimon.zhao@nebula-matrix.com>
-References: <20261126073430.3168813-1-dimon.zhao@nebula-matrix.com>
- <20261211030052.2011376-1-dimon.zhao@nebula-matrix.com>
+	by mails.dpdk.org (Postfix) with ESMTP id 66C54402A4;
+	Fri, 11 Dec 2026 09:44:10 +0100 (CET)
+Received: from forward502e.mail.yandex.net (forward502e.mail.yandex.net
+ [93.77.172.87]) by mails.dpdk.org (Postfix) with ESMTPS id 33AAF40285
+ for <dev@dpdk.org>; Fri, 11 Dec 2026 09:44:09 +0100 (CET)
+Received: from mail-nwsmtp-smtp-production-main-79 (unknown)
+ by forward502e.mail.yandex.net (postfix) with ESMTPS id D92D5100248;
+ Fri, 11 Dec 2026 11:44:06 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-79 with ESMTPSA id
+ 4iPo1uKc4iE0-Q4SUnYxt; Fri, 11 Dec 2026 11:44:05 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
+ t=1796978646; bh=luxMEO9pI615QpqzEZn5dPkboM3yTIn9S4ohp0X339Y=;
+ h=From:In-Reply-To:Cc:Date:References:To:Subject:Message-ID;
+ b=jYhhVES26U8KuFpBOXBI+8WiiqSbwW9MhqS36nhgd5z24Y+RBhISt5bT5A7uJA7i3
+ LFBQiIwPSUEM0c86KNfZiG6RIngODuOqkDsWSnTBMZ6qoayhHP62uV9fT5BleqnGMC
+ 9w2dk7Ca3+aftUriNAw/ECQ/l34GjOGAG48dRLRI=
+Authentication-Results: mail-nwsmtp-smtp-production-main-79;
+ dkim=pass header.i=@yandex.ru
+Message-ID: <628d72e7-f6f2-4f7c-8aea-46c3635ddb48@yandex.ru>
+Date: Fri, 11 Dec 2026 08:44:04 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 39/39] eal: provide hooks for init with externally
+ supplied config
+To: Bruce Richardson <bruce.richardson@intel.com>
+Cc: dev@dpdk.org
+References: <20260721094555.2188496-1-bruce.richardson@intel.com>
+ <20261126181414.124094-1-bruce.richardson@intel.com>
+ <20261126181414.124094-40-bruce.richardson@intel.com>
+ <c86210c2-139c-4116-873a-55b879f2ab4d@yandex.ru>
+ <axfKF_xIwEB7fcJP@bricha3-mobl1.ger.corp.intel.com>
+Content-Language: en-US
+From: Konstantin Ananyev <konstantin.v.ananyev@yandex.ru>
+In-Reply-To: <axfKF_xIwEB7fcJP@bricha3-mobl1.ger.corp.intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
@@ -43,282 +54,170 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
+X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Advertise VLAN insertion and stripping capabilities for Draco PFs.
-Fill the Tx extension header for hardware VLAN insertion and report
-stripped VLAN metadata from the Rx extension header when Rx VLAN
-stripping is enabled.
 
-The hardware supplies a TCI without a separate stripped flag. Check
-the full TCI to preserve priority tags with VID 0 and a nonzero PCP
-or DEI.
+08.12.2026 09:12, Bruce Richardson пишет:
+> On Sun, Dec 06, 2026 at 02:34:45PM +0000, Konstantin Ananyev wrote:
+>>
+>>> Now that we have a split EAL init, where most work is done on a
+>>> configured eal_user_cfg structure, add in hooks to allow other libraries
+>>> to init EAL by passing in that structure pre-configured.
+>>>
+>>> We export an internal function that wraps the second stage init, while
+>>> taking care of the run_once flag, before calling the main initialization
+>>> function with a prepopulated config.
+>>>
+>>> Also, export internally the platform info function so that any callers
+>>> of this new function can do any necessary validation of parameters as
+>>> part of their setup.
+>>>
+>>> Signed-off-by: Bruce Richardson <bruce.richardson@intel.com>
+>>> ---
+>>>    lib/eal/common/eal_common_config.c  |  5 ++-
+>>>    lib/eal/common/eal_common_lcore.c   |  6 +--
+>>>    lib/eal/common/eal_common_thread.c  |  2 +-
+>>>    lib/eal/common/eal_internal_cfg.h   |  8 +++-
+>>>    lib/eal/freebsd/eal.c               | 57 ++++++++++++++++++++++++---
+>>>    lib/eal/freebsd/eal_hugepage_info.c |  2 +-
+>>>    lib/eal/freebsd/eal_memory.c        |  6 +--
+>>>    lib/eal/linux/eal.c                 | 55 ++++++++++++++++++++++++--
+>>>    lib/eal/linux/eal_hugepage_info.c   |  2 +-
+>>>    lib/eal/windows/eal.c               | 60 ++++++++++++++++++++++++++++-
+>>>    lib/eal/windows/eal_hugepages.c     |  2 +-
+>>>    lib/eal/windows/eal_memalloc.c      |  2 +-
+>>>    12 files changed, 183 insertions(+), 24 deletions(-)
+>>>
+>>> diff --git a/lib/eal/common/eal_common_config.c b/lib/eal/common/eal_common_config.c
+>>> index 110921ae93..73074f2520 100644
+>>> --- a/lib/eal/common/eal_common_config.c
+>>> +++ b/lib/eal/common/eal_common_config.c
+>>> @@ -68,8 +68,9 @@ eal_get_user_configuration(void)
+>>>    }
+>>>    /* Return a pointer to the platform state structure */
+>>> +RTE_EXPORT_INTERNAL_SYMBOL(rte_eal_get_platform_info)
+>>>    const struct eal_platform_info *
+>>> -eal_get_platform_info(void)
+>>> +rte_eal_get_platform_info(void)
+>>>    {
+>>>    	/* platform-discovered and runtime EAL state */
+>>>    	static struct eal_platform_info eal_platform_info;
+>>> @@ -305,7 +306,7 @@ int
+>>>    eal_apply_hugepage_mem_sz_limits(void)
+>>>    {
+>>>    	const struct eal_user_cfg *user_cfg = eal_get_user_configuration();
+>>> -	const struct eal_platform_info *platform_info = eal_get_platform_info();
+>>> +	const struct eal_platform_info *platform_info = rte_eal_get_platform_info();
+>>>    	struct eal_runtime_state *runtime_state = eal_get_runtime_state();
+>>>    	unsigned int i;
+>>> diff --git a/lib/eal/common/eal_common_lcore.c b/lib/eal/common/eal_common_lcore.c
+>>> index 842230e729..47a754a990 100644
+>>> --- a/lib/eal/common/eal_common_lcore.c
+>>> +++ b/lib/eal/common/eal_common_lcore.c
+>>> @@ -55,7 +55,7 @@ RTE_EXPORT_SYMBOL(rte_lcore_to_cpu_id)
+>>>    int rte_lcore_to_cpu_id(int lcore_id)
+>>>    {
+>>>    	const struct eal_runtime_state *runtime_state = eal_get_runtime_state();
+>>> -	const struct eal_platform_info *platform_info = eal_get_platform_info();
+>>> +	const struct eal_platform_info *platform_info = rte_eal_get_platform_info();
+>>>    	unsigned int cpu;
+>>>    	if (unlikely(lcore_id >= RTE_MAX_LCORE))
+>>> @@ -278,7 +278,7 @@ RTE_EXPORT_SYMBOL(rte_socket_count)
+>>>    unsigned int
+>>>    rte_socket_count(void)
+>>>    {
+>>> -	const struct eal_platform_info *platform_info = eal_get_platform_info();
+>>> +	const struct eal_platform_info *platform_info = rte_eal_get_platform_info();
+>>>    	return platform_info->numa_node_count;
+>>>    }
+>>> @@ -286,7 +286,7 @@ RTE_EXPORT_SYMBOL(rte_socket_id_by_idx)
+>>>    int
+>>>    rte_socket_id_by_idx(unsigned int idx)
+>>>    {
+>>> -	const struct eal_platform_info *platform_info = eal_get_platform_info();
+>>> +	const struct eal_platform_info *platform_info = rte_eal_get_platform_info();
+>>>    	if (idx >= platform_info->numa_node_count) {
+>>>    		rte_errno = EINVAL;
+>>>    		return -1;
+>>> diff --git a/lib/eal/common/eal_common_thread.c b/lib/eal/common/eal_common_thread.c
+>>> index a2e08242bd..b56dd4f2b6 100644
+>>> --- a/lib/eal/common/eal_common_thread.c
+>>> +++ b/lib/eal/common/eal_common_thread.c
+>>> @@ -40,7 +40,7 @@ unsigned rte_socket_id(void)
+>>>    int
+>>>    eal_cpuset_socket_id(const rte_cpuset_t *cpusetp)
+>>>    {
+>>> -	const struct eal_platform_info *platform_info = eal_get_platform_info();
+>>> +	const struct eal_platform_info *platform_info = rte_eal_get_platform_info();
+>>>    	int socket_id = SOCKET_ID_ANY;
+>>>    	if (cpusetp == NULL)
+>>> diff --git a/lib/eal/common/eal_internal_cfg.h b/lib/eal/common/eal_internal_cfg.h
+>>> index 935d322345..ecc17e94e1 100644
+>>> --- a/lib/eal/common/eal_internal_cfg.h
+>>> +++ b/lib/eal/common/eal_internal_cfg.h
+>>> @@ -25,6 +25,7 @@
+>>>    #include <rte_bitset.h>
+>>>    #include <rte_stdatomic.h>
+>>>    #include "eal_thread.h"
+>>> +#include "rte_compat.h"
+>>>    /* Forward declaration — full definition is in eal_memcfg.h */
+>>>    struct rte_mem_config;
+>>> @@ -390,8 +391,13 @@ struct eal_runtime_state {
+>>>    	struct eal_solib_list loaded_plugins; /**< all plugins loaded by eal_plugins_init() */
+>>>    };
+>>> -const struct eal_platform_info *eal_get_platform_info(void);
+>>> +__rte_internal
+>>> +const struct eal_platform_info *rte_eal_get_platform_info(void);
+>>>    struct eal_user_cfg *eal_get_user_configuration(void);
+>>>    struct eal_runtime_state *eal_get_runtime_state(void);
+>>> +__rte_internal
+>>> +int
+>>> +rte_eal_runtime_init(const char *progname, const struct eal_user_cfg *user_provided_cfg);
+>>> +
+>> So rte_eal_runtime_init() and  'struct eal_user_cfg' are still internal,
+>> correct?
+>>
+>> I presume making them public would be next step, next patch series?
+>>
+>>
+> That *could* be the next step, but I would not be in favour of that because
+> it gives us a massive ABI-compatibility headache and would prevent us
+> adding args to the structure. Instead, we should look at providing new ways
+> of generating the eal_user_cfg struct via APIs, and then calling
+> runtime_init using that, keeping both hidden.
+>
+> For example, a current prototype I'm looking at has functions including:
+>
+> rte_eal_params_create(name)  // name used as file-prefix param
+>
+> rte_eal_params_add_lcore(params, lcore_id, cpuset, is_main)
+>
+> rte_eal_params_enable/disable_auto_probe(params)
+>
+> rte_eal_init_with_params(params)
+>
+> The advantage of this is that we keep all structures internal and hidden,
+> and by providing parameter-specific APIs we can type-check parameters as
+> they are added, giving meaningful error messages
 
-Configure Rx VLAN parsing by sending a channel request to the
-managing PF without waiting for an ACK. Propagate send errors.
-Update the VLAN offload callback declaration to match its
-implementation.
+I see... yep, probably it is more safe and easier to maintain in terms 
+of ABI.
 
-Initialize the Draco Rx extension header with RSS hash reporting
-disabled so stripped VLAN tags appear in the expected field.
-Apply the configured Rx VLAN strip state before starting the queues.
-
-Signed-off-by: Dimon Zhao <dimon.zhao@nebula-matrix.com>
----
- drivers/net/nbl/nbl_dev/nbl_dev.c             | 45 ++++++++++++++++---
- drivers/net/nbl/nbl_dev/nbl_dev.h             |  2 +-
- drivers/net/nbl/nbl_dispatch.c                | 36 +++++++++++++++
- drivers/net/nbl/nbl_hw/nbl_txrx.c             | 18 +++++++-
- drivers/net/nbl/nbl_include/nbl_def_channel.h | 12 +++++
- .../net/nbl/nbl_include/nbl_def_dispatch.h    |  2 +
- drivers/net/nbl/nbl_include/nbl_include.h     | 12 +++++
- 7 files changed, 118 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/net/nbl/nbl_dev/nbl_dev.c b/drivers/net/nbl/nbl_dev/nbl_dev.c
-index 59115d3508..13fbf4483a 100644
---- a/drivers/net/nbl/nbl_dev/nbl_dev.c
-+++ b/drivers/net/nbl/nbl_dev/nbl_dev.c
-@@ -328,6 +328,25 @@ int nbl_dev_port_start(struct rte_eth_dev *eth_dev)
- 	if (ret)
- 		return ret;
- 
-+	if (adapter->caps.product_type == NBL_DRACO_TYPE && !common->is_vf) {
-+		struct nbl_dev_mgt *dev_mgt = NBL_ADAPTER_TO_DEV_MGT(adapter);
-+		struct nbl_dispatch_ops *disp_ops = NBL_DEV_MGT_TO_DISP_OPS(dev_mgt);
-+
-+		/* Initialize UDF0 so the VLAN TCI is written to DW2. */
-+		ret = disp_ops->cfg_rss_hash(NBL_DEV_MGT_TO_DISP_PRIV(dev_mgt),
-+					     dev_mgt->net_dev->vsi_id, NBL_RX_RSS_HASH_OFF);
-+		if (ret) {
-+			NBL_LOG(ERR, "Rx extension header config failed %d", ret);
-+			return ret;
-+		}
-+
-+		ret = nbl_vlan_offload_set(eth_dev, RTE_ETH_VLAN_STRIP_MASK);
-+		if (ret) {
-+			NBL_LOG(ERR, "vlan strip config failed %d", ret);
-+			return ret;
-+		}
-+	}
-+
- 	ret = nbl_dev_txrx_start(eth_dev);
- 	if (ret) {
- 		NBL_LOG(ERR, "dev_txrx_start failed %d", ret);
-@@ -537,7 +556,7 @@ int nbl_dev_infos_get(struct rte_eth_dev *eth_dev, struct rte_eth_dev_info *dev_
- 	dev_info->default_txportconf.nb_queues = ring_mgt->tx_ring_num;
- 	dev_info->tx_offload_capa = RTE_ETH_TX_OFFLOAD_MULTI_SEGS;
- 	dev_info->rx_offload_capa = RTE_ETH_RX_OFFLOAD_SCATTER;
--	if (adapter->caps.product_type == NBL_LEONIS_TYPE && !common->is_vf) {
-+	if (!common->is_vf) {
- 		dev_info->tx_offload_capa |= RTE_ETH_TX_OFFLOAD_VLAN_INSERT;
- 		dev_info->rx_offload_capa |= RTE_ETH_RX_OFFLOAD_VLAN_STRIP;
- 	}
-@@ -901,12 +920,26 @@ int nbl_promiscuous_disable(struct rte_eth_dev *eth_dev)
- 	return 0;
- }
- 
--int nbl_vlan_offload_set(__rte_unused struct rte_eth_dev *dev, __rte_unused int mask)
-+int nbl_vlan_offload_set(struct rte_eth_dev *dev, int mask)
- {
--	/*
--	 * No hardware or state change needed since
--	 * receive does VLAN in software based on rxmode.offload
--	 */
-+	struct rte_eth_conf *dev_conf = &dev->data->dev_conf;
-+	struct nbl_adapter *adapter = ETH_DEV_TO_NBL_DEV_PF_PRIV(dev);
-+	struct nbl_dev_mgt *dev_mgt = NBL_ADAPTER_TO_DEV_MGT(adapter);
-+	struct nbl_dispatch_ops *disp_ops = NBL_DEV_MGT_TO_DISP_OPS(dev_mgt);
-+	uint64_t offloads = dev_conf->rxmode.offloads;
-+	void *disp_priv = NBL_DEV_MGT_TO_DISP_PRIV(dev_mgt);
-+	u16 vsi_id = dev_mgt->net_dev->vsi_id;
-+
-+	if (mask & RTE_ETH_VLAN_STRIP_MASK) {
-+		if (adapter->caps.product_type == NBL_DRACO_TYPE) {
-+			if (offloads & RTE_ETH_RX_OFFLOAD_VLAN_STRIP)
-+				return disp_ops->cfg_rx_vlan_parse(disp_priv, vsi_id,
-+								   NBL_RX_VLAN_PARSE_CVLAN);
-+			else
-+				return disp_ops->cfg_rx_vlan_parse(disp_priv, vsi_id,
-+								   NBL_RX_VLAN_PARSE_OFF);
-+		}
-+	}
- 	return 0;
- }
- 
-diff --git a/drivers/net/nbl/nbl_dev/nbl_dev.h b/drivers/net/nbl/nbl_dev/nbl_dev.h
-index c7f0dc0f9a..6c467e416a 100644
---- a/drivers/net/nbl/nbl_dev/nbl_dev.h
-+++ b/drivers/net/nbl/nbl_dev/nbl_dev.h
-@@ -106,6 +106,6 @@ int nbl_xstats_reset(struct rte_eth_dev *eth_dev);
- int nbl_mtu_set(struct rte_eth_dev *eth_dev, uint16_t mtu);
- int nbl_promiscuous_enable(struct rte_eth_dev *eth_dev);
- int nbl_promiscuous_disable(struct rte_eth_dev *eth_dev);
--int nbl_vlan_offload_set(__rte_unused struct rte_eth_dev *dev, __rte_unused int mask);
-+int nbl_vlan_offload_set(struct rte_eth_dev *dev, int mask);
- 
- #endif
-diff --git a/drivers/net/nbl/nbl_dispatch.c b/drivers/net/nbl/nbl_dispatch.c
-index c15f5b76f5..bd2726dffd 100644
---- a/drivers/net/nbl/nbl_dispatch.c
-+++ b/drivers/net/nbl/nbl_dispatch.c
-@@ -1050,6 +1050,34 @@ static int nbl_disp_set_mtu(void *priv, u16 vsi_id, u16 mtu)
- 	return ret;
- }
- 
-+static int nbl_disp_chan_cfg_rx_vlan_parse_req(void *priv, u16 vsi_id, u16 rx_vlan_mode)
-+{
-+	struct nbl_dispatch_mgt *disp_mgt = priv;
-+	const struct nbl_channel_ops *chan_ops = NBL_DISP_MGT_TO_CHAN_OPS(disp_mgt);
-+	struct nbl_chan_param_cfg_rx_vlan_parse param = {0};
-+	struct nbl_chan_send_info chan_send = {0};
-+
-+	param.vsi_id = vsi_id;
-+	param.rx_vlan_mode = rx_vlan_mode;
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_CFG_RX_VLAN_PARSE, &param, sizeof(param), NULL, 0, 0);
-+	return chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
-+}
-+
-+static int nbl_disp_chan_cfg_rss_hash_req(void *priv, u16 vsi_id, u16 rss_hash_mode)
-+{
-+	struct nbl_dispatch_mgt *disp_mgt = priv;
-+	const struct nbl_channel_ops *chan_ops = NBL_DISP_MGT_TO_CHAN_OPS(disp_mgt);
-+	struct nbl_chan_param_cfg_rss_hash param = {0};
-+	struct nbl_chan_send_info chan_send = {0};
-+
-+	param.vsi_id = vsi_id;
-+	param.rss_hash_mode = rss_hash_mode;
-+	NBL_CHAN_SEND(chan_send, NBL_DISP_MGT_GET_DST_ID(disp_mgt),
-+		      NBL_CHAN_MSG_CFG_RSS_HASH, &param, sizeof(param), NULL, 0, 1);
-+	return chan_ops->send_msg(NBL_DISP_MGT_TO_CHAN_PRIV(disp_mgt), &chan_send);
-+}
-+
- static int nbl_disp_chan_set_mtu_req(void *priv, u16 vsi_id, u16 mtu)
- {
- 	struct nbl_dispatch_mgt *disp_mgt = (struct nbl_dispatch_mgt *)priv;
-@@ -1300,6 +1328,14 @@ do {									\
- 			 NBL_DISP_CTRL_LVL_MGT,				\
- 			 NBL_CHAN_MSG_SET_PROSISC_MODE,			\
- 			 nbl_disp_chan_set_promisc_mode_req, NULL);	\
-+	NBL_DISP_SET_OPS(cfg_rx_vlan_parse, NULL,			\
-+			 NBL_DISP_CTRL_LVL_NEVER,			\
-+			 NBL_CHAN_MSG_CFG_RX_VLAN_PARSE,		\
-+			 nbl_disp_chan_cfg_rx_vlan_parse_req, NULL);	\
-+	NBL_DISP_SET_OPS(cfg_rss_hash, NULL,			\
-+			 NBL_DISP_CTRL_LVL_NEVER,			\
-+			 NBL_CHAN_MSG_CFG_RSS_HASH,			\
-+			 nbl_disp_chan_cfg_rss_hash_req, NULL);		\
- 	NBL_DISP_SET_OPS(set_mtu, nbl_disp_set_mtu,			\
- 			 NBL_DISP_CTRL_LVL_MGT,	NBL_CHAN_MSG_MTU_SET,	\
- 			 nbl_disp_chan_set_mtu_req,			\
-diff --git a/drivers/net/nbl/nbl_hw/nbl_txrx.c b/drivers/net/nbl/nbl_hw/nbl_txrx.c
-index 6717e1a58f..e3a8a774d0 100644
---- a/drivers/net/nbl/nbl_hw/nbl_txrx.c
-+++ b/drivers/net/nbl/nbl_hw/nbl_txrx.c
-@@ -127,8 +127,11 @@ static inline u16 nbl_prep_tx_ehdr_leonis(union nbl_tx_extend_head *head, struct
- 
- static inline u16 nbl_prep_tx_ehdr_draco(union nbl_tx_extend_head *head, struct rte_mbuf *mbuf)
- {
--	RTE_SET_USED(head);
--	RTE_SET_USED(mbuf);
-+	if (mbuf->ol_flags & RTE_MBUF_F_TX_VLAN) {
-+		head->draco.vlan_tag = mbuf->vlan_tci;
-+		head->draco.vlan_etype = NBL_TX_VLAN_ETYPE_0X8100;
-+		head->draco.vlan_vld = 1;
-+	}
- 	return 0;
- }
- 
-@@ -757,6 +760,17 @@ nbl_res_txrx_recv_pkts(void *rx_queue, struct rte_mbuf **rx_pkts, u16 nb_pkts)
- 			rx_mbuf->data_len = rx_desc->len - rxq->exthdr_len;
- 			rx_mbuf->pkt_len = rx_desc->len - rxq->exthdr_len;
- 			rx_mbuf->port = rxq->port_id;
-+			if (rxq->product == NBL_DRACO_TYPE) {
-+				rx_mbuf->ol_flags = 0;
-+				rx_mbuf->vlan_tci = 0;
-+				if (rx_ext_hdr->draco.vlan &&
-+				    (rxq->eth_dev->data->dev_conf.rxmode.offloads &
-+				     RTE_ETH_RX_OFFLOAD_VLAN_STRIP)) {
-+					rx_mbuf->vlan_tci = rx_ext_hdr->draco.vlan;
-+					rx_mbuf->ol_flags = RTE_MBUF_F_RX_VLAN |
-+						RTE_MBUF_F_RX_VLAN_STRIPPED;
-+				}
-+			}
- 			rx_mbuf->data_off = RTE_PKTMBUF_HEADROOM + rxq->exthdr_len;
- 		} else {
- 			last_mbuf->next = rx_entry->mbuf;
-diff --git a/drivers/net/nbl/nbl_include/nbl_def_channel.h b/drivers/net/nbl/nbl_include/nbl_def_channel.h
-index 49140d8f98..665695aaf4 100644
---- a/drivers/net/nbl/nbl_include/nbl_def_channel.h
-+++ b/drivers/net/nbl/nbl_include/nbl_def_channel.h
-@@ -258,7 +258,9 @@ enum nbl_chan_msg_type {
- 	NBL_CHAN_GET_USTORE_PKT_DROP_STATS,
- 	NBL_CHAN_GET_USTORE_TOTAL_PKT_DROP_STATS,
- 
-+	NBL_CHAN_MSG_CFG_RX_VLAN_PARSE = 500,
- 	NBL_CHAN_MSG_MTU_SET = 501,
-+	NBL_CHAN_MSG_CFG_RSS_HASH = 502,
- 	NBL_CHAN_MSG_SET_RXFH_INDIR = 506,
- 
- 	/* mailbox msg end */
-@@ -448,6 +450,16 @@ struct nbl_chan_param_set_promisc_mode {
- 	u16 mode;
- };
- 
-+struct nbl_chan_param_cfg_rx_vlan_parse {
-+	u16 vsi_id;
-+	u16 rx_vlan_mode;
-+};
-+
-+struct nbl_chan_param_cfg_rss_hash {
-+	u16 vsi_id;
-+	u16 rss_hash_mode;
-+};
-+
- struct nbl_chan_param_set_mtu {
- 	u16 vsi_id;
- 	u16 mtu;
-diff --git a/drivers/net/nbl/nbl_include/nbl_def_dispatch.h b/drivers/net/nbl/nbl_include/nbl_def_dispatch.h
-index ea17362909..b7db315ef0 100644
---- a/drivers/net/nbl/nbl_include/nbl_def_dispatch.h
-+++ b/drivers/net/nbl/nbl_include/nbl_def_dispatch.h
-@@ -19,6 +19,8 @@ enum {
- };
- 
- struct nbl_dispatch_ops {
-+	int (*cfg_rx_vlan_parse)(void *priv, u16 vsi_id, u16 rx_vlan_mode);
-+	int (*cfg_rss_hash)(void *priv, u16 vsi_id, u16 rss_hash_mode);
- 	int (*configure_msix_map)(void *priv, u16 num_net_msix, u16 num_others_msix,
- 				  bool net_msix_mask_en);
- 	int (*destroy_msix_map)(void *priv);
-diff --git a/drivers/net/nbl/nbl_include/nbl_include.h b/drivers/net/nbl/nbl_include/nbl_include.h
-index fbf200a559..101f945e7a 100644
---- a/drivers/net/nbl/nbl_include/nbl_include.h
-+++ b/drivers/net/nbl/nbl_include/nbl_include.h
-@@ -81,6 +81,18 @@ struct nbl_func_caps {
- 	u32 rsv:31;
- };
- 
-+enum nbl_rx_vlan_parse_mode {
-+	NBL_RX_VLAN_PARSE_OFF = 1,
-+	NBL_RX_VLAN_PARSE_CVLAN,
-+	NBL_RX_VLAN_PARSE_SVLAN,
-+	NBL_RX_VLAN_PARSE_CVLAN_OR_SVLAN,
-+};
-+
-+enum {
-+	NBL_RX_RSS_HASH_OFF = 1,
-+	NBL_RX_RSS_HASH_ON,
-+};
-+
- struct nbl_start_rx_ring_param {
- 	u16 queue_idx;
- 	u16 nb_desc;
--- 
-2.53.0
-
+> . For example, we can check
+> the cpuset matches available CPUs on the system as the lcore is added, not
+> later at init time. I'm also thinking - and this is a subject for
+> discussion - that we can use the new API surface to try and simplify and
+> rationalize the list of args (so long as its well-documented). For example,
+> have "in-memory" mode on by default, and instead of giving a specific API
+> for it, we have functions to enable/disable multi-process. Have the
+> functions try and follow the intent of what the user might want, rather
+> than exposing the exact details of all the flags used to achieve the
+> result.
+>
+> /Bruce
