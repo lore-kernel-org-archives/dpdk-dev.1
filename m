@@ -2,77 +2,75 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD4E606A31A
-	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 17:37:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 685F4606A31D
+	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 17:38:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=gnDiwyst
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=e89EFUg7
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 58A7140E01;
-	Fri, 11 Dec 2026 18:37:13 +0100 (CET)
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com
- [209.85.214.177])
- by mails.dpdk.org (Postfix) with ESMTPS id 22D6640DDC
- for <dev@dpdk.org>; Fri, 11 Dec 2026 18:37:11 +0100 (CET)
-Received: by mail-pl1-f177.google.com with SMTP id
- d9443c01a7336-2f03920c477so10803065ad.2
- for <dev@dpdk.org>; Fri, 11 Dec 2026 09:37:11 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 16A3C40E01;
+	Fri, 11 Dec 2026 18:38:34 +0100 (CET)
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com
+ [209.85.214.179])
+ by mails.dpdk.org (Postfix) with ESMTPS id B8A6D40DDC
+ for <dev@dpdk.org>; Fri, 11 Dec 2026 18:38:32 +0100 (CET)
+Received: by mail-pl1-f179.google.com with SMTP id
+ d9443c01a7336-2f05b465cd1so7183015ad.3
+ for <dev@dpdk.org>; Fri, 11 Dec 2026 09:38:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797010629;
- x=1797615429; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797010711;
+ x=1797615511; darn=dpdk.org; 
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=ElPJlRPLcGu3jGc6DvWUWYgqmwSRIoIFgsT0ezeROgY=;
- b=gnDiwystsM0MA1NMx62cofBESdCxBdflQNWzjpi4dyV0paf7PRh0KZQVPuxyTe+dhe
- yZHtjGRcF6M2WIfkRtsGRC/oJdK8PcYvEOdpp8UK/UIq875yPH0ijiZIK/iiNk5RlDhT
- 0NQOLSBuYW3g7cpUs30AwB54XffjZa9bc4KRymyQ93tMUanfSTon+oJNC6WRtn3W/8QG
- Pfocz1ZG80p6ws01HwiTQ723Oz2KhTMKxgeHz+k5HVLnux8BypE9zgAzAdTbx0TabL8a
- UzA9sg3ZWBfjuLv+C2qrlgGpFbY0ZQnTrcrNZEbC6IOTljZs8GXGsKjkG21Ui0oZkkJe
- lvnw==
+ bh=/7qrm+AS8rhIbRXt5t3yQkCxpUCPIoIql3UJxlRlDFU=;
+ b=e89EFUg7weUfsSuhl1/aClvBpmaZwLO8Sd5LauT8s/VmSKw0gWqkIPX5CDn4tnVQvo
+ lGgibrfI2I+xKwziHxANkhxof3PeKSp4EcWrOf9ydGqG7651WrZA/AQhRfnpXiZADbfu
+ nJqLdfYnfdZZ2QdILAPcXb080bkfQKTDOS+Njf7ievLu4Srams5/owGTtqwblToYtFjB
+ GuJgzBn+awZbFXGNkPgQj4bOlydUwkeH5svQjpSgNn/jDf4WEk4fIwZ70CxftKpMwm3K
+ 08XFU/0nNE/f3D6kaZZrhdgvw+WRSXeIQIXIOHdHcXp171tGQnAZ9SUDBN5VHZ5gawMf
+ LIOQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797010629; x=1797615429;
+ d=1e100.net; s=20260707; t=1797010711; x=1797615511;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=ElPJlRPLcGu3jGc6DvWUWYgqmwSRIoIFgsT0ezeROgY=;
- b=Vl5X2ZfVWf+St35vIUa+y5lP5BL3EtJut4j54isv/c/AdJAnYz+1zRTDanMHQoca/k
- vtPP/cMzWIcc9oDz6+PoS5yd8uPaOCY2n6Ww7AvE7iXdWfY3O916i734fb94UOyBWgc6
- RyypFrLChvzDvp7ROFsmqhsQrZ1+miqsluOGAgLJwxmxVGzn57bsRsCeQhPv5NefxSDN
- sXohyhPYOF8SlguYWMkiHA3Uo+uL3KBd2RCSUc8JeWmfHqZ5As/rkXZ8n6SPhf1VtCvK
- DkdjqYF8MEK4wn6osWn9hbij8wVM4ZxmYO5Icyzh0MUHNPRrcRlFqOdZVOApS17/4uY2
- RQfA==
-X-Forwarded-Encrypted: i=1;
- AL+hErEHbzKS34KWg7nlYYAQxoexBnFEMSfNW5KB9AF5WzHROgrLOGJ3x8OOpVIsQDcFoE2VoAc=@dpdk.org
-X-Gm-Message-State: AB4q+uFxE/wPo9neb/tcDzzTrQXYRNyfjmaDFntrxjimt04niYuzZt5Z
- Rv/tuH/cNoZp2zbDKFWXQTlUqiRxtSc22Cpjg+YGBpdLaprRUTgiHaEBGx18yATTRG0=
-X-Gm-Gg: AZFdTZeEF4Vp7GKpKmD+pSCxTCE6s+ar1Fk4+g7flQDZytyqy8OfF/ASHDuodvLtcjo
- wRvUNI94cRGVYI4gvTRJGgs0YBt0CyLilfbruEgjqIUqp7JxpPBbJTHVCmbroM6T2TjJJiq1ct2
- HgVluZGhl/5KNL2vgFT1VZ/xvU7m6PXmXOr+z/1bhBnHpEgtxRhp/zT6snEvP/yPjGp95pbaZPE
- j7KqcA+NTrkcL4RMM3ncyWpp0DpoVtZvd9AM9OJKsejOaplj7I5ExZ1Yga+A7G8pk7q+8+GDi4x
- HUHYEF6f8AZn4uwLkrlaCAhn8KCO40UIdr+QCcYM6y57YEgPvj8Ck+x3lvbyeJceod/htVvXJ75
- Kg0GNdhNkyIfkgKK1AmUvNE/YiHysaS+LhU5y1qiZwaKy965UjebdQ24Z7Fq5vnHtAbtZVzXvP3
- sdFihkWLvrz9exd5f3dELePN45fp0yB7V6sEw85hx1JQrq6CBaAgPKCQ9y/nWGfHakk+pB85Ehz
- UEHBckN+IyxgrSXlcNfbqwrLO8hoeNYQ+oTmg/vYN/6hfSMQXRabO2ELGxY6bRyZYKLfSZeIjKc
- lqLH0gwdMRJRxA3mA4uPvj1kUsmFPdltyrolwNxBKiTqXYRIafpAXfauL6hzOxNnD1UJzw4=
-X-Received: by 2002:a17:902:d545:b0:2ed:2b2f:8632 with SMTP id
- d9443c01a7336-2f47b8f094cmr34693375ad.22.1797010629240; 
- Fri, 11 Dec 2026 09:37:09 -0800 (PST)
+ bh=/7qrm+AS8rhIbRXt5t3yQkCxpUCPIoIql3UJxlRlDFU=;
+ b=yE1H0qH32XSLW2lCutZoqNv5A3Hpwg1Wy5ZJYwapvrYnYDbxMFlFEEtnWG+n0Y9ESC
+ XB1gte8Gd3oIyR/+8YhlpiO14nJi1w5hEccjI3t7jWNOmy8+6xO3qhwQKa2V36L5hH7s
+ HhHKlH0tpF4L+pJJ9rjLGLL+meg4t66M40lllbSEizETMkutY6dWcPEYgsrPdnZjua5S
+ YZhKyXlh5mgamG3LeuOLXVS3XlWHgssekofkOrq4LSdE5cPms+kTTI26/7hDIodVsGJn
+ BMBkmirZFhUutyvhasKkxiUmgFSU5LvtIsYLyzgYZFs9DhHz6/wFGvw2CCGNEnL8yP6S
+ hkUA==
+X-Gm-Message-State: AB4q+uFPztkm6oqbrGIiCd3XLiUXqrZz2I1OUM3kgh4GzS/N8O3bbuis
+ jDhL/5UXQY5s02vnRl60QjdLnunXxa6XseRe+nou1/AWMpB+2gIyzV7UT1NbduS1kXCp/3uYbUs
+ Lals37/g=
+X-Gm-Gg: AZFdTZf1QC6YSAC+zT0VAi1bWNwCyCC9+kp8D8nhbfo04EK5Nfiyp325LncCDd4gTUx
+ TmFs0CXOY5adIxjwrPom7t8GbFyRMW0MlrsU0a4NjvX7jhhSW0Yo+zySmI/QzgcS/fkuFN6W3EA
+ 8dYEQOKixYBhsQ9NKDYerVAb7A0U1sjQayRwpakWhyQnVjNstnnUJ++n0TLBEqk4VsSNLhx33xN
+ /1VWHMhKXHpUfmltdi0pa6dRUGJxogtRH7uUrdlJpULgEFx8GCpssPFA55iTwDldKNkINxjTyd9
+ agFjg5eFQD+YCkJtsCC7/n4xMjj4sbMPzbrb4UiLudIeJmk3xAvdu/7Mh6TzPUH2u8xuNvQBN4f
+ 7fQgpKT8VCdox6/ZKUIIOubkAX+j0oCna6QP1vksppMhPUohq4thPLZjKR2r1VwM4dKtyjXe7X8
+ BZ8wupTX0K78oxyRCf8XQYTxL1Ocfwo3dD7ykwai9bAmxmAV0yVIeB21uw6p8KiMkp2kVf0Mx+z
+ ZSAaMib2kvUGVpVVmar+k+I4Fc2zwGJ1drbiGcAiuk0lPOmzidpOvbnRWnOGNudPxoAEczjVzhg
+ nX7j5wSA0bWcUL60JZHZoKXslRTgvcDOlhuYYN/TH0GgARoYTeDmGS423BW10FSoCYZ8VAs=
+X-Received: by 2002:a17:902:d551:b0:2f1:8fcd:80eb with SMTP id
+ d9443c01a7336-2f47b58507fmr32729505ad.8.1797010710813; 
+ Fri, 11 Dec 2026 09:38:30 -0800 (PST)
 Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f47d990914sm22609075ad.27.2026.12.11.09.37.08
+ d9443c01a7336-2f47d990c6csm22283015ad.32.2026.12.11.09.38.30
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 09:37:08 -0800 (PST)
-Date: Fri, 11 Dec 2026 09:37:07 -0800
+ Fri, 11 Dec 2026 09:38:30 -0800 (PST)
+Date: Fri, 11 Dec 2026 09:38:29 -0800
 From: Stephen Hemminger <stephen@networkplumber.org>
-To: Dariusz Sosnowski <dsosnowski@nvidia.com>
-Cc: Viacheslav Ovsiienko <viacheslavo@nvidia.com>, Bing Zhao
- <bingz@nvidia.com>, Ori Kam <orika@nvidia.com>, Suanming Mou
- <suanmingm@nvidia.com>, Matan Azrad <matan@nvidia.com>, <dev@dpdk.org>
-Subject: Re: [PATCH 00/13] net/mlx5: support nested E-Switch
-Message-ID: <20261211093707.17ab05d8@phoenix.local>
-In-Reply-To: <20261026162709.1292958-1-dsosnowski@nvidia.com>
-References: <20261026162709.1292958-1-dsosnowski@nvidia.com>
+To: Dimon Zhao <dimon.zhao@nebula-matrix.com>
+Cc: dev@dpdk.org
+Subject: Re: [PATCH v4 00/11] net/nbl: add Draco support
+Message-ID: <20261211093829.3b6fffe0@phoenix.local>
+In-Reply-To: <20261211014850.1964287-1-dimon.zhao@nebula-matrix.com>
+References: <20261126073430.3168813-1-dimon.zhao@nebula-matrix.com>
+ <20261211014850.1964287-1-dimon.zhao@nebula-matrix.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
@@ -93,316 +91,220 @@ X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 26 Oct 2026 17:26:56 +0100
-Dariusz Sosnowski <dsosnowski@nvidia.com> wrote:
+On Fri, 11 Dec 2026 09:48:38 +0800
+Dimon Zhao <dimon.zhao@nebula-matrix.com> wrote:
 
-> NVIDIA NICs and DPUs have an embedded switch (E-Switch)
-> to which all associated functions (PFs, VFs, SFs) and physical ports
-> are connected through virtual ports (vports).
-> When E-Switch is in switchdev mode, it is exposed as a single IB device
-> with multiple ports, owned by the PF (E-Switch manager).
-> Uplink and each of the representor netdevs are bound to one of the IB device ports.
-> mlx5 PMD probes the PF device and spawns ethdev ports
-> for the uplink and for representors selected through representor devargs.
-> Type and location of each port in the E-Switch topology
-> are derived from phys_port_name of the related netdev.
+> This series adds support for Nebulamatrix Draco adapters to the NBL PMD.
 > 
-> Future FW and Linux kernel releases will introduce nested E-Switch.
-> Nested E-Switch groups a set of VFs or SFs into a new E-Switch instance.
-> Its architecture is similar to the regular E-Switch:
-> there is a single IB device with multiple ports,
-> owned by one of the grouped functions, which serves as the E-Switch manager
-> (transfer proxy) of the nested E-Switch.
-> Remaining grouped functions are bound to other IB device ports
-> and serve as representors.
+> All supported features in this series were tested on physical Leonis and
+> Draco adapters. The tests covered PF and VF operation, packet forwarding,
+> statistics and extended statistics, VLAN offloads, MTU, promiscuous mode,
+> and device information.
 > 
-> However, nested E-Switch differs from the regular one in ways
-> which break assumptions made by mlx5 PMD:
+> Changes in v4:
+> - Flush mailbox writes by reading back the register just written.
+> - Use prefixed access macros only for mailbox fields whose offsets
+>   differ between Leonis and Draco.
+> - Carry the VSI type in GET_VSI_ID and document how the kernel obtains
+>   the source function ID.
+> - Check the doorbell index limit at compile time and honor the Rx VLAN
+>   strip setting when reporting Draco packet metadata.
+> - Read hardware xstats outside the lock and fix cleanup on initialization
+>   failure.
 > 
-> - Ports of nested E-Switch are netdevs of real VFs/SFs,
->   not representor netdevs created on the PF.
->   Each of these functions has its own PCI or auxiliary device,
->   but the IB device can be opened only through the device of E-Switch manager.
->   mlx5 PMD assumes a one-to-one relation between rte_device and mlx5 common device,
->   and that all ethdev ports in a single E-Switch are spawned on the same rte_device.
-> - These netdevs do not have phys_port_name.
->   Instead, they are related to devlink ports with VIRTUAL flavour.
+> Changes in v3:
+> - Fold the Leonis Tx VLAN fallback stride fix and its size check into
+>   the Tx/Rx burst patch so the series applies directly to dpdk-next-net.
 > 
-> Goal of this patchset is to allow mlx5 PMD to probe ports of nested E-Switch.
-> Each of the grouped VFs/SFs is probed using its own PCI or auxiliary device,
-> which mlx5 PMD associates with the IB device of the nested E-Switch.
-> Representor devargs are not required for such ports
-> and ethdev port name is the name of the probed device.
-> Probing of ports not related to VIRTUAL devlink ports is unchanged.
-> Other mlx5 class drivers (compress, crypto, regex, vdpa)
-> still allow probing only through the IB device owner.
+> Changes in v2:
+> - Defer Draco PCI matching until the Tx and Rx burst paths are available.
+> - Use the same coexistence check in the PF and channel paths. Keep the
+>   product type in the channel manager and align the GET_VSI_ID mailbox
+>   response with the kernel driver.
+> - Use the 16-byte Draco Rx extension header from datapath enablement and
+>   apply the configured Rx VLAN strip state at port start.
+> - Extend narrow Draco hardware counters to 64 bits across samples.
+> - Keep the Leonis Tx fallback stride fix in its standalone patch and
+>   check the Leonis VLAN fallback header size at compile time.
+> - Add the Draco entry to the DPDK 27.03 release notes.
 > 
-> - Patches 1-5 - Rework Netlink helpers in common/mlx5,
->   so that they can be used in common driver code, before any ethdev port is spawned.
->   IB port number and IB port to ifindex queries no longer require
->   the IB port to netdev cache, generic netdev query is separated from switch info query,
->   and parent device (bus and device name) of a netdev is queried.
->   Also adds a check whether given device is an auxiliary device.
-> - Patch 6 - When mlx5 common device is created, gathers a list of associated devices.
->   For each IB device port, the parent device of related netdev is added to the list.
-> - Patch 7 - Uses associated devices list to find mlx5 common device for the probed rte_device
->   and passes the probed rte_device to mlx5 class drivers.
->   Only class drivers which explicitly opt in can be probed
->   through a device other than the IB device owner.
-> - Patches 8-9 - Add Netlink queries for the devlink port related to a netdev
->   (through IFLA_DEVLINK_PORT attribute, available since Linux 6.2)
->   and for flavour of that devlink port.
-> - Patch 10 - Adds a common check whether given device is managed by any mlx5 driver.
-> - Patch 11 - Adds MLX5_ETH_FOREACH_SIBLING macro, which iterates over mlx5 ethdev ports
->   sharing the same mlx5 common device. It replaces iteration over ports
->   sharing the same rte_device, which is no longer valid for nested E-Switch.
-> - Patch 12 - Allows probing mlx5 networking driver through associated PCI devices (VFs).
->   Ports related to VIRTUAL devlink ports are recognized as nested E-Switch ports:
->   port of IB device owner is the E-Switch manager, others are representors.
->   Only the port related to the probed device is spawned.
-> - Patch 13 - Allows probing mlx5 networking driver through associated auxiliary devices (SFs).
->   Auxiliary device with multiport IB device is treated as nested E-Switch port.
+> Dimon Zhao (11):
+>   net/nbl: prepare common interfaces for draco
+>   net/nbl: add draco HW layer
+>   net/nbl: add draco channel layer
+>   net/nbl: add draco resource layer
+>   net/nbl: add draco dispatch layer
+>   net/nbl: add draco device layer
+>   net/nbl: support draco queue setup and release
+>   net/nbl: support draco Tx and Rx burst
+>   net/nbl: support draco stats and xstats
+>   net/nbl: support draco hardware VLAN offload
+>   doc: update nbl driver guide for draco
 > 
-> Dariusz Sosnowski (13):
->   common/mlx5: rework IB port number query
->   common/mlx5: allow ifindex query without cache
->   common/mlx5: separate netdev info from switch info
->   common/mlx5: query parent device over Netlink
->   common/mlx5: add check for auxiliary device
->   common/mlx5: gather associated devices
->   common/mlx5: always use EAL device for probing
->   common/mlx5: query devlink port for netdevs
->   common/mlx5: get devlink port by port index
->   common/mlx5: add check for managed device
->   net/mlx5: add sibling device iteration macro
->   net/mlx5: allow associated devices
->   net/mlx5: allow multiport auxiliary device probe
+>  doc/guides/nics/nbl.rst                       |   8 +
+>  doc/guides/rel_notes/release_27_03.rst        |   6 +
+>  drivers/net/nbl/meson.build                   |   2 +
+>  drivers/net/nbl/nbl_core.c                    |  19 +-
+>  drivers/net/nbl/nbl_core.h                    |  10 +
+>  drivers/net/nbl/nbl_dev/nbl_dev.c             | 339 ++++++++++++++----
+>  drivers/net/nbl/nbl_dev/nbl_dev.h             |  15 +-
+>  drivers/net/nbl/nbl_dispatch.c                | 194 +++++++---
+>  drivers/net/nbl/nbl_dispatch.h                |   1 +
+>  drivers/net/nbl/nbl_ethdev.c                  |   9 +
+>  drivers/net/nbl/nbl_hw/nbl_channel.c          | 125 ++++---
+>  drivers/net/nbl/nbl_hw/nbl_channel.h          |  53 ++-
+>  drivers/net/nbl/nbl_hw/nbl_hw.h               |   4 +
+>  .../nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.c   | 244 +++++++++++++
+>  .../nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.h   |  62 ++++
+>  .../nbl/nbl_hw/nbl_hw_draco/nbl_res_draco.c   | 279 ++++++++++++++
+>  .../nbl/nbl_hw/nbl_hw_draco/nbl_res_draco.h   |  10 +
+>  .../nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.c |   3 +-
+>  .../nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.h |   1 -
+>  drivers/net/nbl/nbl_hw/nbl_resource.h         |  75 ++++
+>  drivers/net/nbl/nbl_hw/nbl_txrx.c             |  85 ++++-
+>  drivers/net/nbl/nbl_include/nbl_def_channel.h |  21 +-
+>  .../net/nbl/nbl_include/nbl_def_dispatch.h    |   7 +-
+>  drivers/net/nbl/nbl_include/nbl_def_hw.h      |   5 +
+>  .../net/nbl/nbl_include/nbl_def_resource.h    |   6 +-
+>  drivers/net/nbl/nbl_include/nbl_include.h     |  15 +
+>  26 files changed, 1411 insertions(+), 187 deletions(-)
+>  create mode 100644 drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.c
+>  create mode 100644 drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_hw_draco_snic.h
+>  create mode 100644 drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_res_draco.c
+>  create mode 100644 drivers/net/nbl/nbl_hw/nbl_hw_draco/nbl_res_draco.h
 > 
->  drivers/common/mlx5/linux/meson.build        |   6 +
->  drivers/common/mlx5/linux/mlx5_common_os.c   | 164 ++++++
->  drivers/common/mlx5/linux/mlx5_common_os.h   |   4 +
->  drivers/common/mlx5/linux/mlx5_nl.c          | 578 ++++++++++++++-----
->  drivers/common/mlx5/linux/mlx5_nl.h          |  67 ++-
->  drivers/common/mlx5/mlx5_common.c            | 108 +++-
->  drivers/common/mlx5/mlx5_common.h            |  54 ++
->  drivers/common/mlx5/windows/mlx5_common_os.c |  19 +
->  drivers/common/mlx5/windows/mlx5_common_os.h |   1 +
->  drivers/compress/mlx5/mlx5_compress.c        |   1 +
->  drivers/crypto/mlx5/mlx5_crypto.c            |   1 +
->  drivers/net/mlx5/linux/mlx5_ethdev_os.c      |  24 +-
->  drivers/net/mlx5/linux/mlx5_os.c             | 280 +++++++--
->  drivers/net/mlx5/linux/mlx5_os.h             |   2 +-
->  drivers/net/mlx5/mlx5.c                      |  81 ++-
->  drivers/net/mlx5/mlx5.h                      |   8 +
->  drivers/net/mlx5/mlx5_ethdev.c               |  40 +-
->  drivers/net/mlx5/mlx5_flow.c                 |  24 +-
->  drivers/net/mlx5/mlx5_mac.c                  |   8 +-
->  drivers/net/mlx5/mlx5_trigger.c              |  10 +-
->  drivers/net/mlx5/windows/mlx5_os.c           |  25 +-
->  drivers/regex/mlx5/mlx5_regex.c              |   1 +
->  drivers/vdpa/mlx5/mlx5_vdpa.c                |   1 +
->  23 files changed, 1221 insertions(+), 286 deletions(-)
 > 
-> --
-> 2.43.0
-> 
+> base-commit: baff659fce98bdabe904c4061970a03fdc0f9b6f
+
+Still lots of issues from AI review.
+Most disconcerting large copy/paste of code.
+
+Subject: Re: [PATCH v5 00/11] net/nbl: add Draco support
+
+Series applies cleanly to next-net and every commit builds with
+-Dwerror=true.
 
 
-Lots of issues from AI review, this patch is not ready to merge.
+Series
 
-Review: [PATCH v2 00/13] mlx5 associated devices / nested E-Switch
+Warning: Leonis fixes and behaviour changes are buried in Draco
+patches
 
-Series applies to main (27.03-rc0) and every commit builds with
--Dwerror=true for common/mlx5 + net/mlx5 (Linux, rdma-core 50).
+  Several hunks change existing Leonis behaviour in code that is in
+  25.11:
 
-Series summary
+    02/11  mailbox write: 400us delay replaced by a readback
+    03/11  nbl_chan_setup_chan_mgt() leaked mailbox on
+           state_bitmap_init_fail
+    08/11  Rx tail wrap flag ORed into bit 0 of the index
+    08/11  Tx doorbell now carries tail and wrap; Rx doorbell
+           written after every refill batch
 
-The lookup from rte_device to mlx5_common_device now goes only
-through cdev->associated_devices. That list is filled in the primary
-only, emptied on any fill error, and is never fixed up on removal.
-That gives three regressions in existing (non-nested) setups:
-secondary processes, netlink failure at create time, and hot-unplug.
-See 06, 07 and 12. The simplest fix for most of them is to keep the
-owner match in to_mlx5_device() unconditionally and treat the list
-as an extension only.
+  The Rx tail encoding and the mailbox leak are bug fixes that
+  should go to stable. Move these into separate patches at the
+  start of the series, each with Fixes: and Cc: stable@dpdk.org:
 
+    Fixes: edeb40df98cb ("net/nbl: support device start and stop")
+    Fixes: a1c5ffa13b2c ("net/nbl: add channel layer")
 
-Patch 06/13 common/mlx5: gather associated devices
-
-Error: on failure the error path frees every entry, including the
-owner entry inserted at the top of the function:
-
-    release_return:
-        while (ret < 0 && !TAILQ_EMPTY(&cdev->associated_devices)) {
-
-mlx5_common_dev_create() then logs "Only owner device is allowed"
-and continues, but after 07 the owner is no longer findable:
-to_mlx5_device(cdev->dev) returns NULL. Remove returns -ENODEV and
-leaks the cdev; a probe-again creates a second cdev on the same IB
-device. Failures here are ordinary (no NETLINK_RDMA in a container,
-mlx5_nl_portnum() failing on an old kernel). Free only the entries
-added after the owner:
-
-    release_return:
-        if (ret < 0) {
-            while ((assoc = TAILQ_FIRST(&cdev->associated_devices))
-                   != NULL && !assoc->is_rte_device) {
-                TAILQ_REMOVE(&cdev->associated_devices, assoc, next);
-                mlx5_free(assoc);
-            }
-        }
-
-(The owner is inserted first with TAILQ_INSERT_HEAD and the others
-also at the head, so the owner is last. Insert the others with
-TAILQ_INSERT_TAIL, or just walk and skip is_rte_device entries.)
-
-Warning: for a multi-port IB device (VF-LAG bond, MPESW, socket
-direct) the second PF's PCI device is now an associated device of
-whichever PF is probed first. Before this series probing PF1 created
-its own cdev. Now it finds PF0's cdev, and with probe_associated == 0
-(all classes until 12) drivers_probe() fails with "Invalid device".
-After 12, net on PF1 fails with ENOENT unless the port is VIRTUAL.
-Which PF becomes the owner also depends on probe order. Restrict
-association to the case it is meant for (ports whose devlink flavour
-is VIRTUAL) or explain in the commit log why bond/MPESW users are
-not affected.
-
-Info: the commit log says the bus/name entries are "later on probe
-... matched to allocated rte_device and replaced with that info".
-Nothing in the series does that replacement; fix the text or the
-code. Typo in 07 log: "prepars".
+  The doorbell format and mailbox delay changes are not stable
+  material but still belong in their own Leonis patch, so a
+  regression on Leonis bisects to something other than "add draco
+  Tx and Rx burst".
 
 
-Patch 07/13 common/mlx5: always use EAL device for probing
+[PATCH v5 02/11] net/nbl: add draco HW layer
+[PATCH v5 04/11] net/nbl: add draco resource layer
 
-Error: mlx5_associated_device_contains() falls through to the
-bus/name compare for is_rte_device entries. dev and info share a
-union, so info.bus_name is the rte_device pointer and info.dev_name
-is NULL:
+Warning: nbl_hw_draco_snic.c and nbl_res_draco.c are copies of the
+Leonis files
 
-    if (assoc->is_rte_device && rte_dev == assoc->dev)
-        return true;
-    if (mlx5_dev_matches(rte_dev, assoc->info.bus_name,
-                         assoc->info.dev_name))
+  diff against nbl_hw_leonis_snic.c is about 50 lines, nearly all
+  renames; the only functional addition is capture_bdf(). The same
+  applies to nbl_res_draco.c vs nbl_res_leonis.c (bits table and
+  capture_bdf() call in res_start), and the mailbox register
+  defines and qinfo structs in nbl_hw_draco_snic.h duplicate the
+  Leonis header.
 
-That runs strcmp() on the bytes of a struct rte_device, and if it
-ever matches, rte_pci_addr_parse(NULL). This runs for every probe
-lookup. Make the cases exclusive:
+  Every future fix now has to be made twice, as the recent
+  rte_free() vs free() fix in nbl_res_setup_ops() already was.
 
-    if (assoc->is_rte_device) {
-        if (rte_dev == assoc->dev)
-            return true;
-        continue;
-    }
+  Use one snic HW file and one resource file with the product
+  differences in data, e.g. a capture_bdf op that is NULL for
+  Leonis and an optional bits table:
 
-Error: secondary process. mlx5_common_dev_create() jumps to exit
-before mlx5_os_fill_associated_devices() in a secondary, so the list
-is empty and to_mlx5_device() never matches anything there.
-mlx5_common_dev_remove() returns -ENODEV, the cdev leaks, and
-rte_dev_dma_map()/unmap() fail in the secondary. Keep the direct
-owner check in to_mlx5_device():
+	if (hw_ops->capture_bdf) {
+		ret = hw_ops->capture_bdf(priv, &func_id, &mgt_pf);
+		if (ret)
+			return ret;
+		common->mgt_pf = mgt_pf;
+	}
 
-    TAILQ_FOREACH(cdev, &devices_list, next) {
-        if (rte_dev == cdev->dev ||
-            mlx5_associated_device_contains(cdev, rte_dev))
-            return cdev;
-    }
-
-That also covers the empty-list case from 06.
+Info: capture_bdf() returns func_id that no caller uses, and always
+returns 0. Drop the func_id argument unless a later series needs it.
 
 
-Patch 11/13 net/mlx5: add sibling device iteration macro
+[PATCH v5 05/11] net/nbl: add draco dispatch layer
 
-Info: mlx5_hw_proxy_port_allowed_stop() changes meaning. Before, any
-other started port in the domain blocked the stop. Now only
-representors do, so in MPESW a started second uplink (master, not
-representor) no longer blocks stopping the proxy. If intended, say
-so in the commit log.
+Info: NBL_DISP_CTRL_LVL_MGT branch in nbl_disp_draco_init() is dead
 
-Info: the trailing check in mlx5_eth_find_next_sibling() is dead;
-the loop already leaves port_id == RTE_MAX_ETHPORTS:
+  06/11 rejects Draco PFs without coexistence before dispatch is
+  used, so "NBL_IS_NOT_COEXISTENCE(common) && !common->is_vf" can
+  never be true here. Use NBL_DISP_CTRL_LVL_NET unconditionally.
 
-    -	if (port_id >= RTE_MAX_ETHPORTS)
-    -		return RTE_MAX_ETHPORTS;
-    -
-     	return port_id;
+Info: adding sfid grows the GET_VSI_ID request from 4 to 6 bytes for
+Leonis as well. Confirm the Leonis kernel driver accepts the longer
+request.
 
 
-Patch 12/13 net/mlx5: allow associated devices
+[PATCH v5 07/11] net/nbl: support draco queue setup and release
 
-Error: mlx5_net_remove() now iterates MLX5_ETH_FOREACH_SIBLING(cdev),
-which compares priv->sh->cdev. In a secondary, priv and sh are the
-primary's shared memory, so priv->sh->cdev is the primary's cdev,
-while the cdev passed in is the one the secondary allocated. No port
-matches and nothing is closed on secondary detach. The old
-RTE_ETH_FOREACH_DEV_OF(port_id, cdev->dev) worked in both. Either
-keep the device-based iteration for remove, or compare by IB device
-(sh) instead of cdev pointer.
+Info: add size checks for the new extension headers, as 03/11 does
+for the mailbox descriptors:
 
-Error: removing an associated device tears down the whole common
-device. mlx5_common_dev_remove(assoc_dev) finds the owner's cdev,
-calls drivers_remove(cdev, cdev->classes_loaded), which now closes
-every sibling port including the owner's, then frees the cdev. EAL
-still considers the owner device probed; its later remove gets
--ENODEV. The reverse order (owner removed first) leaves the
-associated rte_devices with a driver but no cdev. Remove needs to
-close only ports whose eth_dev->device == the removed device, and
-release the cdev only when the owner itself goes away (or refcount
-the cdev across its probed devices).
-
-Warning: probe order dependency. If EAL probes an associated device
-before the owner (higher-BDF owner, or SF numbering in 13),
-to_mlx5_device() finds no cdev, mlx5_common_dev_create() tries to
-open an IB device for a function that has none, and the probe fails
-permanently. At least document that the owner must be probed first.
-Better: fail with a clear message naming the requirement.
-
-Warning: rte_eth_copy_pci_info(list[i].eth_dev, list[i].pci_dev) now
-copies the owner's PCI info into ports whose eth_dev->device is the
-associated device. That sets the wrong numa_node, and socket direct
-is exactly the case where the two functions sit on different nodes.
-Use the probed device:
-
-    -	list[ns].pci_dev = owner_pci_dev;
-    +	list[ns].pci_dev = RTE_BUS_DEVICE(dev, *list[ns].pci_dev);
-
-(dev is known to be PCI on this path.) Keep owner_pci_dev only where
-the owner's address is really needed (owner_pci for IB matching).
-
-Info: check_virtual_port() opens a NETLINK_GENERIC socket and
-resolves the devlink family for every NOTSET port, and each
-associated-device probe walks all IB ports again. With N VF ports
-that is O(N^2) socket opens at startup. Open the genl socket and
-resolve the family once in mlx5_os_pci_probe_pf() and pass them
-down.
+	static_assert(sizeof(struct nbl_tx_ehdr_draco) == 16,
+		      "Invalid Draco Tx extension header");
+	static_assert(sizeof(struct nbl_rx_ehdr_draco) == 16,
+		      "Invalid Draco Rx extension header");
 
 
-Patch 13/13 net/mlx5: allow multiport auxiliary device probe
+[PATCH v5 09/11] net/nbl: support draco stats and xstats
 
-Error: 12 had an explicit runtime check in mlx5_os_auxiliary_probe()
-rejecting cdev->dev != dev. This patch replaces it with
-MLX5_ASSERT(cdev->dev == dev) in
-mlx5_auxiliary_fill_single_spawn_data(). That path is reachable for
-an associated SF when NETLINK_RDMA cannot be opened (the code falls
-back to portnum = 1). In a non-debug build it then spawns the
-associated SF on IB port 1 of the owner device. Keep a real check:
+Info: the 32-bit counter extension depends on the sampling period
 
-    if (cdev->dev != dev) {
-        DRV_LOG(ERR, "dev %s is not owner of %s, cannot probe"
-                " without NETLINK_RDMA",
-                dev->name, cdev->dev->name);
-        rte_errno = ENOTSUP;
-        return -rte_errno;
-    }
+  A 32-bit packet counter at 100G with 64 byte frames wraps in
+  about 29 s; NBL_ALARM_INTERNAL is 10 s. That margin halves with
+  each doubling of port speed. Put the constraint next to the
+  counter table so a later change to the interval or a faster
+  part does not silently lose wraps.
 
-Warning: SF probe previously needed no RDMA netlink. Now a socket
-open failure falls back to single port, but mlx5_nl_portnum()
-returning 0 fails the probe outright. Treat both the same way (fall
-back to portnum = 1 for the owner), or plain single-port SFs regress
-on systems where the nldev query fails.
 
-Info: rte_eth_representor_info_get() on an SF E-Switch master now
-reaches mlx5_representor_info_fill(), which does
-RTE_BUS_DEVICE(dev->device, struct rte_pci_device) on an auxiliary
-device. This was already wrong for SFs, but 13 is what makes SFs
-E-Switch managers. Guard with mlx5_dev_is_pci().
+[PATCH v5 10/11] net/nbl: support draco hardware VLAN offload
+
+Warning: nbl_dev_port_start() error path leaves the port in user
+network mode
+
+  nbl_userdev_port_config(adapter, NBL_USER_NETWORK) runs first.
+  If cfg_rss_hash() or nbl_vlan_offload_set() then fails, the
+  function returns without switching back to NBL_KERNEL_NETWORK,
+  unlike the nbl_dev_txrx_start() failure path below it. Use a
+  common unwind:
+
+		ret = disp_ops->cfg_rss_hash(...);
+		if (ret) {
+			NBL_LOG(ERR, "Rx extension header config failed %d", ret);
+			goto restore_kernel;
+		}
+	...
+	restore_kernel:
+		nbl_userdev_port_config(adapter, NBL_KERNEL_NETWORK);
+		return ret;
+
+Warning: Rx VLAN parse is configured without an ACK
+
+  nbl_disp_chan_cfg_rx_vlan_parse_req() passes ack = 0, so
+  msg.ack_err is never filled in by the kernel and
+  rte_eth_dev_set_vlan_offload() returns success even if the PF
+  rejects the request. cfg_rss_hash uses ack = 1 for the same kind
+  of request. Use ack = 1, or add a comment explaining why the
+  kernel cannot acknowledge this message.
