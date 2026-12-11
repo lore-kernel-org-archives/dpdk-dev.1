@@ -2,73 +2,73 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DDB8606A31A
-	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 18:54:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE2B0606A31A
+	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 18:54:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=f4afuXW5
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Mw8k4SII
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 3216D42F83;
-	Fri, 11 Dec 2026 19:49:22 +0100 (CET)
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com
- [209.85.210.171])
- by mails.dpdk.org (Postfix) with ESMTPS id 60ED042F0D
- for <dev@dpdk.org>; Fri, 11 Dec 2026 19:49:11 +0100 (CET)
-Received: by mail-pf1-f171.google.com with SMTP id
- d2e1a72fcca58-8b2f59de176so1034269b3a.2
- for <dev@dpdk.org>; Fri, 11 Dec 2026 10:49:11 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 24E3042F9B;
+	Fri, 11 Dec 2026 19:49:23 +0100 (CET)
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com
+ [209.85.210.169])
+ by mails.dpdk.org (Postfix) with ESMTPS id 7270542F1B
+ for <dev@dpdk.org>; Fri, 11 Dec 2026 19:49:12 +0100 (CET)
+Received: by mail-pf1-f169.google.com with SMTP id
+ d2e1a72fcca58-8d9a1df134eso597908b3a.2
+ for <dev@dpdk.org>; Fri, 11 Dec 2026 10:49:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797014950;
- x=1797619750; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797014951;
+ x=1797619751; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=OKxUEVbJ7Erz74hDFkw6tzizrTyFFayeauUoWajPxqo=;
- b=f4afuXW5644QjfyqCTK8sM4kbAu0CvxwEb6FkWk7W17Ps+LqICS/uAwZmODQiwQaP7
- SUHa4STcRdivA/6u695YM9Ov3RBXIq28iyAuydKjY2G098cN9U+A7KAVAUkMu625k2Vs
- lVEa1UXSItobM4KxBMl/apNEG12CzYS5CJ+TziaGTLYWJVtZG/BVUrugTzJ6HjUUzFjV
- VUft4vgbEgkGq8ZD2PdXsvUfLEPmTAgfNHEpm2JT/80qVHgs8Nw0EWOQCOUE9hNFyyrR
- ho1JsjwZtn+Uijn34u1r2Trk8Co+33Z7amm1NLDRxI/oVmdYJrkvHt8i9KYd6jMUhQJA
- HQjQ==
+ bh=IDZFDLXmi5Fc3QMzoJE8xTnsoZoQ6onfcJIeyYOxBTc=;
+ b=Mw8k4SIIYZnCq1bIftMFGeZRTe8IQvs5vNpvczkCXncctV4Bl1kiWv+OVM2DQym1Nf
+ 6cUPAVc1g0wkFiLEo+ChkTEwp8gaYfxjvB01HcdPaQrSDUafq5j/ga9sLypEY4/kpaIO
+ sYMBC1v6KZNPcMHQOI7kn6gYhf4IBTePF/nGaNAxu/OZiBLOuNbzla6AJsfFCrXui8rw
+ HEONREYczbM/uc2bU8YG5ImXRQFuc1D+K+0HjfN03T8GhSZiLyNx2xVXebwoW+Lf/b7J
+ 4xc3X4ysfltOMZTAyxE19Ny9S5dmZoxY7HtGGaYPB7XPBPOHU29/tVOYDqj5Ys3IGpQx
+ gOCw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797014950; x=1797619750;
+ d=1e100.net; s=20260707; t=1797014951; x=1797619751;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=OKxUEVbJ7Erz74hDFkw6tzizrTyFFayeauUoWajPxqo=;
- b=npFgVvZc83iGav/C/EFdt0k0DONiQlN3+ftwXGiG5FfgLEWgQJW+K1fCay1ZcbRAir
- gGmKR0AipmUHeAo2/7LB+gk/Sik+137V6TTgfUeS8QLnZ/RXf0cMT8kC4uBAu1HfhwAA
- XOeR7GJQgOkFRobbmhmjivGgPLsXZCRBPpMOFpK5KRKv73/y9u+dVq8OvP6jdYUGQftQ
- yE+XJjz9rfo1UshLUBtlHdeavsr7pGGrbfJuS6jUOBIWkUqZj2i8yfZ6YDq4ZZqqqfcp
- 9j8D1+rZ6nmjfteN/jnsM5exl4lEgwiW6P9HXe7VRnlZ1e6HGaDPIy/lyt71wTacTrZE
- kguw==
-X-Gm-Message-State: AB4q+uHgEyd/kXN4exFIPScPDqiRz8MtSgW8xRhlcUX74IMIuAIHjFTG
- lGNPCEKOC2ZGl4IRwtiak94DHHPoupjc8kPk6IFzWFWxcD8/s9s3IxmG07I4OVKe3a3W+I7DJ9L
- eEcrUWPk=
-X-Gm-Gg: AZFdTZf14dN+aXN7AVv3w5aA2c2O2nTltYZR251aRgzYpRmymkb6hO5Y/LtXjEq/CCt
- mVzgwWLxC+LHj0pbJB9vQuwHrj0QDrhl/ZJffW6QcR6YPGijBXJ9vPMRelFh2UGlt5u22c9YzR1
- Wzp3DSpVsBwcREGv5jsokOg/q6rtRYjSvta9bDfaYgB4Wb9YUJqwmV33VPGRlji8zfTBeYfpqEH
- pW+9SxzUKB/viH8h/BO8cQZlsQSsedoOPlW7qLA4vWS2jSt0nMkuVR/wcc042z5UjEEx/EUldKs
- q1jimf1/JdxYedHfZBfRimexV7if1BeIlq+Rd+dvH/V9jK+04JdR93jOryg/XRKfH9g4+DWt4hT
- D3SAmJrOeMgzy5uCOvmzEYYg4TiO6UWTf7mAhOU2WEcBKyVcMP/pNIhGtgZQkVWR6icvdVvB9cp
- 2shZeTwDmflEIZtsAa3PKI035F3x4qQwZSU23ZBFF3EXAqAItfkl8TMJ0SoPExXAu8h9eu02e6c
- BiA/8Kg3kh/P/8So3lR9zPAhuSuqgSSlquuRF43u2CdCFOzsi0kQ5OtMhPEHTEQaOSP6WyloFwC
- 3QsuW4M7Md86NtqKXoE4WFee/2n29abpTN96k56+bVqF/4Zd7BuzbD6Osn/rDmOJh7Oq
-X-Received: by 2002:a05:6a00:330b:b0:8e3:8df6:2d89 with SMTP id
- d2e1a72fcca58-8e7c469c268mr3647315b3a.7.1797014949816; 
- Fri, 11 Dec 2026 10:49:09 -0800 (PST)
+ bh=IDZFDLXmi5Fc3QMzoJE8xTnsoZoQ6onfcJIeyYOxBTc=;
+ b=Ky9YjZ+xR1aTgMP5HQMcIOswedDJiHIAvkSKldmIFAT13GJaozTENoL8l/kv7c0tmh
+ K4k8pwZ8HQpgfZmghWHr4sf2NUjkvIN11gAL9bAECAMYhTCd5vma2i1DzFOsBp0sDplA
+ pN0uaC5C0Nz459gzxwGQOgQ2wueq0FjDk39H0fnuhB/fICZcW/dMUusuc95mMvEmYK+S
+ 9AQcdSTy+XlFuQRbSkQqhmECj1Rk2FdlkoviCY3Y+IgQMFS3nJFAqslsYfNtvUjLQ/b1
+ RUJ3NSOR7h5C3rSsdZc8HUmTi0ox5jCguN2P904zN+qLzJHPs+PSwchHGVMrjZp0rQ1x
+ pL9Q==
+X-Gm-Message-State: AB4q+uHzhFzrEPUQ3WlYfbKk+dLivzwFKGWVD5Z1ENuVRid5HMjCRRHo
+ QOPztaV5BIxRpQje2lEMv9+ke+PHngIKNYneDNvZg4EBQ317KsFjTrJFVKNgz6s+1LJ/jyGC5Yi
+ Dc3xXOug=
+X-Gm-Gg: AZFdTZezJNgFg69R+Qkac9O/dpYxBEtH4k18aWfvghTfovicFkzp21vizkH5J5d3b1d
+ wHPmmS6wylUrQlbx6vvuorwPSmqU8lNBWmSuMye0H8lALGkN2GShrfsWsHrBqctGXRy+MWSl6uJ
+ ImTLlgVFSdt81O6n+0CzFYzEgtdsyYiOiuT4BmKf+kcj73QjZ/pKe1MvotulJW6dWjpMTR+SIVD
+ wAZJDniLpNzJ/DHkla2qH2gr6f9Q1hx1NjiDAN3h9SywZksGVVOq1YkZq5mZ69TPbJ3deyTYTnO
+ OOnL05bnnrPxcV/ci4pmRiKsIQ0n4TwI41UduSno6um7GCwHWb5hIEcvefH1a73YFsSVaC4gWUJ
+ /O73WW1ZugSlbxLtESFfNJwWtTsNEINGG5NMefQbWxYm23zfcONwwKqU+R53ib/EcVOlFQ3hCeu
+ USsZgIWElFz2Il4r5V+6WCyoHBja2xSifwI6rmYPTJHU9f+OwMAKycQ0l0TS7Xv+5shEOhRx20t
+ J3bnNpz7RMQ5FYRKWh503U6dCxghWsnLehwX2+K84aH6q8+yN1xi9A5UhmzF6cUddUqvySnZHL6
+ fDHRyXETf/O21vSMD8V7VwJkmuvV4uaj4qVZvfklfm9LAyX5ARXmYRiYh/HXUpa2eijU
+X-Received: by 2002:a05:6a00:4b0c:b0:8e1:40a4:f0f2 with SMTP id
+ d2e1a72fcca58-8e7c76ce5bbmr3532297b3a.22.1797014950652; 
+ Fri, 11 Dec 2026 10:49:10 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8e7f283f578sm2289356b3a.47.2026.12.11.10.49.09
+ d2e1a72fcca58-8e7f283f578sm2289356b3a.47.2026.12.11.10.49.10
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 10:49:09 -0800 (PST)
+ Fri, 11 Dec 2026 10:49:10 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Chengwen Feng <fengchengwen@huawei.com>,
- Xingui Yang <yangxingui@huawei.com>
-Subject: [PATCH v7 46/69] net/hns3: use kvargs numeric helpers
-Date: Fri, 11 Dec 2026 10:46:01 -0800
-Message-ID: <20261211184829.1063545-47-stephen@networkplumber.org>
+ Gagandeep Singh <g.singh@nxp.com>, Sachin Saxena <sachin.saxena@nxp.com>,
+ Vanshika Shukla <vanshika.shukla@nxp.com>
+Subject: [PATCH v7 47/69] net/enetc: use kvargs numeric helpers
+Date: Fri, 11 Dec 2026 10:46:02 -0800
+Message-ID: <20261211184829.1063545-48-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211184829.1063545-1-stephen@networkplumber.org>
 References: <20261028141750.310963-1-stephen@networkplumber.org>
@@ -92,44 +92,196 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-hns3_parse_mbx_time_limit() checks neither errno nor the end pointer, so
-a malformed value such as "abc" is taken as zero and then silently
-ignored by the range test that follows.
+The VSI timeout and delay arguments are parsed with strtoul() without
+checking the end pointer, so a value such as "10abc" is accepted. They
+are also assigned into a uint32_t before being validated, so a value
+above UINT32_MAX is truncated and only rejected if it happens to
+truncate to zero.
 
-The range test is now part of the conversion, which keeps the existing
-behaviour of leaving the default in place when the value is out of
-range.
+Report the offending string rather than the truncated value, which was
+not meaningful once the conversion had failed.
 
-The device capability mask parser is converted separately, later in this
-series, since it needs the hexadecimal handler rather than a decimal one.
+The nc argument used atoi(), so any unparsable value was taken as zero
+and silently ignored. The vf_link_legacy handler did validate, but only
+to store a value in 0..1, which is what rte_kvargs_handle_bool() does.
+Use that for both, and update the parameter strings to say 0|1 rather
+than int.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
-Acked-by: Chengwen Feng <fengchengwen@huawei.com>
 ---
- drivers/net/hns3/hns3_common.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ drivers/net/enetc/enetc4_ethdev.c | 13 ++++--
+ drivers/net/enetc/enetc4_vf.c     | 70 +++++++++++--------------------
+ 2 files changed, 33 insertions(+), 50 deletions(-)
 
-diff --git a/drivers/net/hns3/hns3_common.c b/drivers/net/hns3/hns3_common.c
-index 4ce7a2c722..dd761fcef6 100644
---- a/drivers/net/hns3/hns3_common.c
-+++ b/drivers/net/hns3/hns3_common.c
-@@ -231,14 +231,13 @@ hns3_parse_mbx_time_limit(const char *key, const char *value, void *extra_args)
- 	if (value == NULL || extra_args == NULL)
- 		return 0;
+diff --git a/drivers/net/enetc/enetc4_ethdev.c b/drivers/net/enetc/enetc4_ethdev.c
+index 199cd45ee5..efa7d9abb2 100644
+--- a/drivers/net/enetc/enetc4_ethdev.c
++++ b/drivers/net/enetc/enetc4_ethdev.c
+@@ -151,14 +151,19 @@ static int parse_txq_wrr(const char *key __rte_unused, const char *value,
+ }
  
--	val = strtoul(value, NULL, HNS3_CONVERT_TO_DECIMAL);
--
- 	/*
- 	 * 500ms is empirical value in process of mailbox communication. If
- 	 * the delay value is set to one lower than the empirical value, mailbox
- 	 * communication may fail.
- 	 */
--	if (val > HNS3_MBX_DEF_TIME_LIMIT_MS && val <= UINT16_MAX)
-+	if (rte_kvargs_to_uint(value, HNS3_MBX_DEF_TIME_LIMIT_MS + 1,
-+			       UINT16_MAX, &val) == 0)
- 		*(uint16_t *)extra_args = val;
+ static int
+-parse_nc(const char *key __rte_unused, const char *value, void *extra_args)
++parse_nc(const char *key, const char *value, void *extra_args)
+ {
+ 	struct rte_eth_dev *dev = extra_args;
+ 	struct enetc_eth_hw *hw =
+ 		ENETC_DEV_PRIVATE_TO_HW(dev->data->dev_private);
++	bool nc;
++	int ret;
++
++	ret = rte_kvargs_handle_bool(key, value, &nc);
++	if (ret < 0)
++		return ret;
+ 
+-	if (value && atoi(value) == 1)
+-		hw->nc_mode = 1;
++	hw->nc_mode = nc;
  
  	return 0;
+ }
+@@ -1636,5 +1641,5 @@ RTE_PMD_REGISTER_KMOD_DEP(net_enetc4, "* vfio-pci");
+ RTE_PMD_REGISTER_PARAM_STRING(net_enetc4,
+ 			      ENETC4_TXQ_PRIORITIES "=<string> "
+ 			      ENETC4_TXQ_WRR "=<string> "
+-			      ENETC4_NC_MEMORY "=<int>");
++			      ENETC4_NC_MEMORY "=<0|1>");
+ RTE_LOG_REGISTER_DEFAULT(enetc4_logtype_pmd, NOTICE);
+diff --git a/drivers/net/enetc/enetc4_vf.c b/drivers/net/enetc/enetc4_vf.c
+index 6eb1e5d760..421b9ceab1 100644
+--- a/drivers/net/enetc/enetc4_vf.c
++++ b/drivers/net/enetc/enetc4_vf.c
+@@ -22,7 +22,7 @@ enetc4_vf_get_devarg_nc(struct rte_eth_dev *dev)
+ 		ENETC_DEV_PRIVATE_TO_HW(dev->data->dev_private);
+ 	struct rte_devargs *devargs = dev->device->devargs;
+ 	struct rte_kvargs *kvlist;
+-	const char *val;
++	bool nc = false;
+ 
+ 	if (!devargs)
+ 		return;
+@@ -31,9 +31,9 @@ enetc4_vf_get_devarg_nc(struct rte_eth_dev *dev)
+ 	if (!kvlist)
+ 		return;
+ 
+-	val = rte_kvargs_get(kvlist, ENETC4_NC_MEMORY);
+-	if (val && atoi(val) == 1)
+-		hw->nc_mode = 1;
++	if (rte_kvargs_process_opt(kvlist, ENETC4_NC_MEMORY,
++				   rte_kvargs_handle_bool, &nc) == 0)
++		hw->nc_mode = nc;
+ 
+ 	rte_kvargs_free(kvlist);
+ }
+@@ -108,40 +108,14 @@ enetc_crc_calc(uint16_t crc, const uint8_t *buffer, size_t len)
+ 	return crc;
+ }
+ 
+-static int
+-parse_vf_link_legacy(const char *key __rte_unused, const char *value,
+-		     void *opaque)
+-{
+-	struct rte_eth_dev *dev = (struct rte_eth_dev *)opaque;
+-	struct enetc_eth_hw *hw =
+-			ENETC_DEV_PRIVATE_TO_HW(dev->data->dev_private);
+-	char *endptr;
+-	unsigned long val;
+-
+-	if (!value || *value == '\0') {
+-		ENETC_PMD_WARN("Empty value for devarg %s, ignoring",
+-			       ENETC_VF_LINK_LEGACY);
+-		return -EINVAL;
+-	}
+-
+-	errno = 0;
+-	val = strtoul(value, &endptr, 0);
+-	if (errno != 0 || *endptr != '\0' || val > 1) {
+-		ENETC_PMD_WARN("Invalid value '%s' for devarg %s, expected 0 or 1",
+-			       value, ENETC_VF_LINK_LEGACY);
+-		return -EINVAL;
+-	}
+-
+-	hw->vf_link_legacy = (uint8_t)val;
+-
+-	return 0;
+-}
+-
+ static void
+ enetc4_vf_get_devargs(struct rte_eth_dev *dev)
+ {
++	struct enetc_eth_hw *hw =
++		ENETC_DEV_PRIVATE_TO_HW(dev->data->dev_private);
+ 	struct rte_devargs *devargs;
+ 	struct rte_kvargs *kvlist;
++	bool legacy = false;
+ 
+ 	devargs = dev->device->devargs;
+ 	if (!devargs)
+@@ -152,10 +126,12 @@ enetc4_vf_get_devargs(struct rte_eth_dev *dev)
+ 		return;
+ 
+ 	if (rte_kvargs_count(kvlist, ENETC_VF_LINK_LEGACY)) {
+-		if (rte_kvargs_process(kvlist, ENETC_VF_LINK_LEGACY,
+-				       parse_vf_link_legacy, (void *)dev) < 0)
++		if (rte_kvargs_process_opt(kvlist, ENETC_VF_LINK_LEGACY,
++					   rte_kvargs_handle_bool, &legacy) < 0)
+ 			ENETC_PMD_WARN("Failed to parse devarg %s",
+ 				       ENETC_VF_LINK_LEGACY);
++		else
++			hw->vf_link_legacy = legacy;
+ 	}
+ 
+ 	rte_kvargs_free(kvlist);
+@@ -2012,28 +1988,30 @@ enetc4_vf_dev_init(struct rte_eth_dev *eth_dev)
+ 			/* parse optional VSI-PSI timeout devarg */
+ 			val = rte_kvargs_get(kvlist, ENETC4_VSI_TIMEOUT);
+ 			if (val) {
+-				errno = 0;
+-				hw->vsi_timeout = (uint32_t)strtoul(val, NULL, 0);
+-				if (errno != 0 || hw->vsi_timeout == 0) {
+-					ENETC_PMD_ERR("Invalid VSI Timeout value = %u",
+-							hw->vsi_timeout);
++				uint64_t num;
++
++				if (rte_kvargs_to_uint(val, 1, UINT32_MAX, &num) < 0) {
++					ENETC_PMD_ERR("Invalid VSI Timeout value = %s",
++							val);
+ 					rte_kvargs_free(kvlist);
+ 					return -1;
+ 				}
++				hw->vsi_timeout = num;
+ 				ENETC_PMD_NOTICE("VSI timeout set to %u", hw->vsi_timeout);
+ 			}
+ 
+ 			/* parse optional VSI-PSI delay devarg */
+ 			val = rte_kvargs_get(kvlist, ENETC4_VSI_DELAY);
+ 			if (val) {
+-				errno = 0;
+-				hw->vsi_delay = (uint32_t)strtoul(val, NULL, 0);
+-				if (errno != 0 || hw->vsi_delay == 0) {
+-					ENETC_PMD_ERR("Invalid VSI Delay value = %u",
+-							hw->vsi_delay);
++				uint64_t num;
++
++				if (rte_kvargs_to_uint(val, 1, UINT32_MAX, &num) < 0) {
++					ENETC_PMD_ERR("Invalid VSI Delay value = %s",
++							val);
+ 					rte_kvargs_free(kvlist);
+ 					return -1;
+ 				}
++				hw->vsi_delay = num;
+ 				ENETC_PMD_NOTICE("VSI delay set to %u us", hw->vsi_delay);
+ 			}
+ 
+@@ -2207,7 +2185,7 @@ RTE_PMD_REGISTER_PARAM_STRING(net_enetc4_vf,
+ 			      ENETC4_VSI_DISABLE "=<any> "
+ 			      ENETC4_VSI_TIMEOUT "=<uint> "
+ 			      ENETC4_VSI_DELAY "=<uint> "
+-			      ENETC4_NC_MEMORY "=<int> "
++			      ENETC4_NC_MEMORY "=<0|1> "
+ 			      ENETC4_TXQ_PRIORITIES "=<string> "
+ 			      ENETC4_TXQ_WRR "=<string> "
+ 			      ENETC_VF_LINK_LEGACY "=<0|1>");
 -- 
 2.53.0
 
