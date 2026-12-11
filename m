@@ -2,72 +2,73 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26F85606A31A
-	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 18:50:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86DE4606A31A
+	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 18:50:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XIBP/M/C
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Yx3iz8dK
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 1DC1842E80;
-	Fri, 11 Dec 2026 19:48:52 +0100 (CET)
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com
- [209.85.210.177])
- by mails.dpdk.org (Postfix) with ESMTPS id 0857C42E48
+	by mails.dpdk.org (Postfix) with ESMTP id A40F942E91;
+	Fri, 11 Dec 2026 19:48:53 +0100 (CET)
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com
+ [209.85.216.51])
+ by mails.dpdk.org (Postfix) with ESMTPS id ABAE242E4B
  for <dev@dpdk.org>; Fri, 11 Dec 2026 19:48:46 +0100 (CET)
-Received: by mail-pf1-f177.google.com with SMTP id
- d2e1a72fcca58-8e8253e8cc1so770518b3a.1
- for <dev@dpdk.org>; Fri, 11 Dec 2026 10:48:45 -0800 (PST)
+Received: by mail-pj1-f51.google.com with SMTP id
+ 98e67ed59e1d1-3ae1da332bcso610682a91.2
+ for <dev@dpdk.org>; Fri, 11 Dec 2026 10:48:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797014924;
- x=1797619724; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797014925;
+ x=1797619725; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=xJq5GxqsghmXGTUte96o0KN1rFX3EcSI+PXElBWMvA4=;
- b=XIBP/M/CHbJ+hk4K0yUKTtvciRpL8tC5q/lVW++e1FoxNruS5Zc1lz1Cd6Infsn2qH
- VFgyiWNq/2gAowWVev86wysi6ja/+RsXhZvJyqsbypyBaZvT3P6eTSza1UUruOWYJhZT
- 1/2ur8H+2CR1MdO6aNYPkDKmzPS6scwBxquMGPkyn+NYrHetkPQIsQ2tjXNHgdvvAi4m
- UJFKY39INYpkRZv3ntoUAHo/1hx3IgKYDRNMpH3eD9M12fUeqwZuKPg0EODUCZDqODo3
- 1d92QnrHJ3etkzg3Uiw84ns3MYYPHnLMPpTufcLHlqJXkzbEsgZ2aF7bBrV5oz3FIvyb
- CZyg==
+ bh=9YMyE1LpuO9TQ7SYhvNGSaO+0HBmOit0PxGpqWPWS5U=;
+ b=Yx3iz8dKkYoaOSZY7XonH0pyZmHfo/LGtasf+JMw8K4jKtLYsw8Pbvw5D3GDPE1mso
+ dBqlOWISTjtm0o82ZQalsmH7a65iMCByu8M+OAAmwcxBmzQiV3n9/LRLYVfTxY72635v
+ YQ3lOkhyx6xfhR+nAv0a43kBwndhnpN1Pj/SLTdbVdMAJ2XIrI6nn3FLIcqx0296aYtw
+ gNsG/fGKcOsUOGgykVQ0xH9EkvjBp2XKBNBnbniNTnIztjj2qInYCRHhxwQZdJ3C0kOA
+ yHX4dgebXWRMoBgvu1u5GGJDXHhuIhpVlNpH7pKybbK0GZZh6cDk/i5DmhxUt5lDXXs9
+ GV2Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797014924; x=1797619724;
+ d=1e100.net; s=20260707; t=1797014925; x=1797619725;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=xJq5GxqsghmXGTUte96o0KN1rFX3EcSI+PXElBWMvA4=;
- b=qyKb5IkDAGFPteKOz7VFPg4gUOTZrdYhDj7iebTiP71rz0gTv9UfOKixE1SqBPUKfO
- qaQl0VDjlkEgWMY9883E3BW9+2J6LbClv4/jbbQnbNBXsQVzOmT7TT9DKYZWooOpVblg
- zzedXio+hKBD0Jen+Gw8qmRIFg3SXJ1WEiv31VJFtlFT57ebZDTOC/HcJUH9Ms8fyw0t
- GadeLKd909auGatmwThCg4OjV8R3GtgMe5fSlgX2aOR4BI6jkylJOiB0F59osNj5F7eb
- CX+WQVN9ivqKQoHumlTGAkEYlxaPxXJ0Fjmy1K08ZPELQcD9mWHBMf+xNZSDoWlke/YZ
- DY2Q==
-X-Gm-Message-State: AB4q+uGCKqM8csNK9w0A5CFaHLelOdDPl6Z/Zy0njrnOKzaBiX7KaBrI
- 1v90xLMkAjGRWB29rYM7OXmIZygU413cL8on+rI1CUk74O+H14k3FQ8qEw5cGZpVwJDrRyGD4au
- G7FpKbYI=
-X-Gm-Gg: AZFdTZd2fkindgA+eBWLuJEB664VSBT5iXrJNO1Ejqg+0o3397Qxu492pNnE/gqQSOA
- h6z55N8M11YXBhckWvQizoIwUYhD5K8J4zHdqj7PzSvVPhRa3hNGJDTjFAv3x+Bq7P1BMDSREn9
- SpBqcQcYsgRDIySxvBnsXv5dlo2B3g7CjRf+OkpNe+MKRRn4tQqRU/bVpsFZZxEONsYnC1HZ4iK
- 0qoGDGB+FHtnPLomcztxKRWFIe75SVZViI2/6NUVZgiJkt4eYGDBzZMGDCDCbYTdzpIBfMpJn8Z
- qJL6LLS86LY26y2F+3lrIoHRFl1Pkp4L17vdcY6VPOdA7YVfbjlzczKo5Qax1ff10CJITNlhJXE
- tHkAMnGg5zLzjQ1JmBCWnCVK+QQAUiwak5t2t5EMGzND7QZ3zWFRMOzdcm04VR5SyGIZ00qj9a8
- +RMcNhv+5Tf2OgvD7/UFm3GS9Z65aGtErJ9TwvNK22EUu9E8cF/Vjn86YzWXonPurGMC+UN6V4E
- 8HjCxpJEiBxW3ibIFBv5UPeqIJAUqGUgeU3g/IX0U0qLXuHpz+dSWfXUDnDnDeyUttkMCg/gZBZ
- UW+JbMMO2qT7KdFhHO/W8Fma5DqliCrQeh009Ovz+n5RJBxXtdXQ8h4UmqptQwpz61gP
-X-Received: by 2002:a05:6a00:27a0:b0:8e0:91dc:994c with SMTP id
- d2e1a72fcca58-8e7c47962a3mr3774892b3a.22.1797014924362; 
- Fri, 11 Dec 2026 10:48:44 -0800 (PST)
+ bh=9YMyE1LpuO9TQ7SYhvNGSaO+0HBmOit0PxGpqWPWS5U=;
+ b=dC8lV0O9NxFwCWeIrIlqkftEhD3zrDy5rGxeupH23CRDlIQ0z+kdGFpLPHk3SZDOSC
+ pERWiFqVAzRfdRm/bCxgT1ChpcP2lbNL2eXtSDtK0T4pNRmDMD6tn2+zzWH3cUc7t0eZ
+ jBEUlvM7Ndrk3ElURqP2jhvet9Ge004H6xfrbLxQ6uqHbkNwfOilt1S6WTsRTfi7oszJ
+ mZaN2iPxGLlDKJNEufvDb9Y2A3EH1mhYdcgCQNqWuzF7aXHQf3EwqcngCy8cna/v8mir
+ 3BBJUIoAriizQevfKCeT5p8aoxEeOSssufpRsQYjBhcT5TpIQph4hqQ82H8Bc122e+Xh
+ VBeQ==
+X-Gm-Message-State: AB4q+uFxiwkHi5w/S4FVr2jNg9PVbNYyW8YOzMlgedQM/Q13W4oNpwWX
+ Q/yQ4V+rbVdVXxRbzRgbME/fZeCV3VTz51rRZe7vQvCnSbCmyAmmSyTuLlxQ/IETlM7fx087S3H
+ +Q8J+hNA=
+X-Gm-Gg: AZFdTZdsvtwlpU6SSN8aXsouET1Ivy+ZQfYmwVXftE/hkY69FXfCRoyqeLIQZ4CO3fl
+ /II2M+HmC2fUm2cexvFJKpGDZ3QA+88uQUzFVREjW1l1KcwrHzwfzyaoKinyyv9ktO3hosNs5X6
+ b9ValxyB7qWXpDHClhM1mnK1FXOauzcRz13kqq2UUNX+4fn1rtayv/hZoPmbh3HHNE8kUM9v0oI
+ UEzba8lW1qaeHIvh+xqUGZO0BdRprD7BsAW5sTkIWEz1vY6caPBccaU33FLguMB5zNyPF1gBEqe
+ aqphAztSY9epb+404Wcs3EStPDxXjld4zfdQCfwWTCrszn8qV1n7fcDLwo8ByXSFNUDAYD2Zjco
+ +2rd9vHV7OUONEgRiiXrhHenHS/ch3yIJw0CprASiF0nSoTLr5U8UHAICZ54bR3PkTBB05svRQ9
+ RH8PS+Zi5frjmfkYfYNE7CpP+6K8gdpAAuh7230Pc0zvXbCO13WCxx9/j7jILK7KkoJp/8kYqiT
+ R6hUCJpJN7TEOGFb9CBffJxEStGr/ahfpDQeOIGAXdA8FnUsRPP81R3qr8phDv/1s7+9grrxdgR
+ h1Pf1//L4mGc2H0VcVRKziauvHJwlBqLcnOxZnY4tI1bKVaWjgcI/CZqi35f1CxPNU1o
+X-Received: by 2002:a17:90b:4acc:b0:3ab:2d17:51c5 with SMTP id
+ 98e67ed59e1d1-3b8ba1c30a2mr3051804a91.6.1797014925120; 
+ Fri, 11 Dec 2026 10:48:45 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8e7f283f578sm2289356b3a.47.2026.12.11.10.48.43
+ d2e1a72fcca58-8e7f283f578sm2289356b3a.47.2026.12.11.10.48.44
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
  Fri, 11 Dec 2026 10:48:44 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Tetsuya Mukawa <mtetsuyah@gmail.com>
-Subject: [PATCH v7 14/69] net/null: use kvargs numeric helpers
-Date: Fri, 11 Dec 2026 10:45:29 -0800
-Message-ID: <20261211184829.1063545-15-stephen@networkplumber.org>
+ Maxime Coquelin <maxime.coquelin@redhat.com>,
+ Chenbo Xia <chenbox@nvidia.com>
+Subject: [PATCH v7 15/69] net/vhost: use kvargs numeric helpers
+Date: Fri, 11 Dec 2026 10:45:30 -0800
+Message-ID: <20261211184829.1063545-16-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211184829.1063545-1-stephen@networkplumber.org>
 References: <20261028141750.310963-1-stephen@networkplumber.org>
@@ -91,192 +92,180 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The three device argument handlers each convert with strtoul() and
-check neither errno nor the end pointer, so "size=foo" is silently
-taken as zero and "size=99999999999999999999" as ULONG_MAX truncated
-to unsigned int. The checks for UINT_MAX that follow only catch the
-truncated overflow case on a 32 bit build.
+open_int() converts with strtoul() and checks errno without resetting
+it first, so an unrelated earlier failure makes a valid value fail,
+and an overflow which does not happen to produce USHRT_MAX is accepted.
+The end pointer is not checked at all, so "queues=foo" is silently
+taken as zero.
 
-A zero packet size was accepted, and the value is later cast to the
-16 bit mbuf data length, so anything above 65535 was silently
-truncated. Convert with an explicit 1..UINT16_MAX range instead.
+The boolean arguments only ever get compared against 0 and 1, so make
+them bool and parse them with rte_kvargs_handle_bool(). A bare key now
+enables the option, and the usual spellings are accepted.
 
-The copy and no-rx arguments are booleans, so store them as bool and
-use rte_kvargs_handle_bool. This also means they now accept the word
-forms such as "copy=on", not only 0 and 1.
-
-While here, set an error code when copy and no-rx are both given.
-The error was logged but the zero return from the last successful
-rte_kvargs_process() was returned, so probe reported success without
-ever creating the device.
-
-The booleans use rte_kvargs_process_opt(), so that a bare key with no
-value enables the option.
+queues keeps a handler of its own, since its range is 1..
+RTE_MAX_QUEUES_PER_PORT rather than the whole of uint16_t.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- doc/guides/nics/null.rst        |  2 +-
- drivers/net/null/rte_eth_null.c | 78 ++++++++++-----------------------
- 2 files changed, 24 insertions(+), 56 deletions(-)
+ drivers/net/vhost/rte_eth_vhost.c | 69 ++++++++++++++++---------------
+ 1 file changed, 35 insertions(+), 34 deletions(-)
 
-diff --git a/doc/guides/nics/null.rst b/doc/guides/nics/null.rst
-index c0e3199102..fd8d685d83 100644
---- a/doc/guides/nics/null.rst
-+++ b/doc/guides/nics/null.rst
-@@ -30,7 +30,7 @@ Runtime Configuration
- 
- - ``size`` [optional, default=64 bytes]
- 
-- Custom packet length value to use.r
-+ Custom packet length value to use, from 1 to 65535.
-  If ``copy`` is enabled, this is the length of copy operation.
- 
- .. code-block:: console
-diff --git a/drivers/net/null/rte_eth_null.c b/drivers/net/null/rte_eth_null.c
-index a2f70fee79..f99f062798 100644
---- a/drivers/net/null/rte_eth_null.c
-+++ b/drivers/net/null/rte_eth_null.c
-@@ -3,7 +3,8 @@
-  *  All rights reserved.
-  */
- 
--#include <stdlib.h>
-+#include <stdbool.h>
-+#include <stdint.h>
- 
- #include <rte_mbuf.h>
- #include <ethdev_driver.h>
-@@ -19,8 +20,8 @@
- #define ETH_NULL_PACKET_NO_RX_ARG	"no-rx"
- 
- static unsigned int default_packet_size = 64;
--static unsigned int default_packet_copy;
--static unsigned int default_no_rx;
-+static bool default_packet_copy;
-+static bool default_no_rx;
- 
- static const char *valid_arguments[] = {
- 	ETH_NULL_PACKET_SIZE_ARG,
-@@ -45,15 +46,15 @@ struct null_queue {
- };
- 
- struct pmd_options {
--	unsigned int packet_copy;
-+	bool packet_copy;
- 	unsigned int packet_size;
--	unsigned int no_rx;
-+	bool no_rx;
- };
- 
- struct pmd_internals {
- 	unsigned int packet_size;
--	unsigned int packet_copy;
--	unsigned int no_rx;
-+	bool packet_copy;
-+	bool no_rx;
- 	uint16_t port_id;
- 
- 	struct null_queue rx_null_queues[RTE_MAX_QUEUES_PER_PORT];
-@@ -606,55 +607,22 @@ eth_dev_null_create(struct rte_vdev_device *dev, struct pmd_options *args)
+diff --git a/drivers/net/vhost/rte_eth_vhost.c b/drivers/net/vhost/rte_eth_vhost.c
+index e4e90e7a5c..eabbb7833f 100644
+--- a/drivers/net/vhost/rte_eth_vhost.c
++++ b/drivers/net/vhost/rte_eth_vhost.c
+@@ -1644,17 +1644,18 @@ open_iface(const char *key __rte_unused, const char *value, void *extra_args)
  	return 0;
  }
  
 -static inline int
--get_packet_size_arg(const char *key __rte_unused,
--		const char *value, void *extra_args)
--{
--	const char *a = value;
--	unsigned int *packet_size = extra_args;
--
--	if ((value == NULL) || (extra_args == NULL))
--		return -EINVAL;
--
--	*packet_size = (unsigned int)strtoul(a, NULL, 0);
--	if (*packet_size == UINT_MAX)
--		return -1;
--
--	return 0;
--}
--
--static inline int
--get_packet_copy_arg(const char *key __rte_unused,
--		const char *value, void *extra_args)
--{
--	const char *a = value;
--	unsigned int *packet_copy = extra_args;
--
--	if ((value == NULL) || (extra_args == NULL))
--		return -EINVAL;
--
--	*packet_copy = (unsigned int)strtoul(a, NULL, 0);
--	if (*packet_copy == UINT_MAX)
--		return -1;
--
--	return 0;
--}
--
-+/* Packet size is stored in a 16 bit mbuf data length, and must not be zero. */
- static int
--get_packet_no_rx_arg(const char *key __rte_unused,
-+get_packet_size_arg(const char *key __rte_unused,
- 		const char *value, void *extra_args)
+-open_int(const char *key __rte_unused, const char *value, void *extra_args)
++static int
++open_queues(const char *key, const char *value, void *extra_args)
  {
--	const char *a = value;
--	unsigned int no_rx;
-+	uint64_t packet_size;
-+	int ret;
+-	uint16_t *n = extra_args;
++	uint64_t queues;
  
 -	if (value == NULL || extra_args == NULL)
-+	if (extra_args == NULL)
++	if (rte_kvargs_to_uint(value, 1, RTE_MAX_QUEUES_PER_PORT, &queues) < 0) {
++		VHOST_LOG_LINE(ERR, "invalid %s, must be 1..%u", key,
++			       RTE_MAX_QUEUES_PER_PORT);
  		return -EINVAL;
++	}
  
--	no_rx = (unsigned int)strtoul(a, NULL, 0);
--	if (no_rx != 0 && no_rx != 1)
+-	*n = (uint16_t)strtoul(value, NULL, 0);
+-	if (*n == USHRT_MAX && errno == ERANGE)
 -		return -1;
-+	ret = rte_kvargs_to_uint(value, 1, UINT16_MAX, &packet_size);
-+	if (ret < 0)
-+		return ret;
++	*(uint16_t *)extra_args = queues;
  
--	*(unsigned int *)extra_args = no_rx;
-+	*(unsigned int *)extra_args = packet_size;
  	return 0;
  }
+@@ -1668,13 +1669,13 @@ rte_pmd_vhost_probe(struct rte_vdev_device *dev)
+ 	uint16_t queues;
+ 	uint64_t flags = RTE_VHOST_USER_NET_STATS_ENABLE;
+ 	uint64_t disable_flags = 0;
+-	uint16_t client_mode = 0;
+-	uint16_t iommu_support = 0;
+-	uint16_t postcopy_support = 0;
+-	uint16_t tso = 0;
+-	uint16_t linear_buf = 0;
+-	uint16_t ext_buf = 0;
+-	uint16_t legacy_ol_flags = 0;
++	bool client_mode = false;
++	bool iommu_support = false;
++	bool postcopy_support = false;
++	bool tso = false;
++	bool linear_buf = false;
++	bool ext_buf = false;
++	bool legacy_ol_flags = false;
+ 	struct rte_eth_dev *eth_dev;
+ 	const char *name = rte_vdev_device_name(dev);
  
-@@ -714,16 +682,15 @@ rte_pmd_null_probe(struct rte_vdev_device *dev)
+@@ -1712,16 +1713,16 @@ rte_pmd_vhost_probe(struct rte_vdev_device *dev)
+ 
+ 	if (rte_kvargs_count(kvlist, ETH_VHOST_QUEUES_ARG) == 1) {
+ 		ret = rte_kvargs_process(kvlist, ETH_VHOST_QUEUES_ARG,
+-					 &open_int, &queues);
+-		if (ret < 0 || queues > RTE_MAX_QUEUES_PER_PORT)
++					 &open_queues, &queues);
++		if (ret < 0)
+ 			goto out_free;
+ 
+ 	} else
+ 		queues = 1;
+ 
+ 	if (rte_kvargs_count(kvlist, ETH_VHOST_CLIENT_ARG) == 1) {
+-		ret = rte_kvargs_process(kvlist, ETH_VHOST_CLIENT_ARG,
+-					 &open_int, &client_mode);
++		ret = rte_kvargs_process_opt(kvlist, ETH_VHOST_CLIENT_ARG,
++					     rte_kvargs_handle_bool, &client_mode);
  		if (ret < 0)
- 			goto free_kvlist;
+ 			goto out_free;
  
--
--		ret = rte_kvargs_process(kvlist,
-+		ret = rte_kvargs_process_opt(kvlist,
- 				ETH_NULL_PACKET_COPY_ARG,
--				&get_packet_copy_arg, &args.packet_copy);
-+				rte_kvargs_handle_bool, &args.packet_copy);
- 		if (ret < 0)
- 			goto free_kvlist;
- 
--		ret = rte_kvargs_process(kvlist,
-+		ret = rte_kvargs_process_opt(kvlist,
- 				ETH_NULL_PACKET_NO_RX_ARG,
--				&get_packet_no_rx_arg, &args.no_rx);
-+				rte_kvargs_handle_bool, &args.no_rx);
- 		if (ret < 0)
- 			goto free_kvlist;
- 
-@@ -732,11 +699,12 @@ rte_pmd_null_probe(struct rte_vdev_device *dev)
- 				"Both %s and %s arguments at the same time not supported",
- 				ETH_NULL_PACKET_COPY_ARG,
- 				ETH_NULL_PACKET_NO_RX_ARG);
-+			ret = -EINVAL;
- 			goto free_kvlist;
- 		}
+@@ -1730,8 +1731,8 @@ rte_pmd_vhost_probe(struct rte_vdev_device *dev)
  	}
  
--	PMD_LOG(INFO, "Configure pmd_null: packet size is %d, "
-+	PMD_LOG(INFO, "Configure pmd_null: packet size is %u, "
- 			"packet copy is %s", args.packet_size,
- 			args.packet_copy ? "enabled" : "disabled");
+ 	if (rte_kvargs_count(kvlist, ETH_VHOST_IOMMU_SUPPORT) == 1) {
+-		ret = rte_kvargs_process(kvlist, ETH_VHOST_IOMMU_SUPPORT,
+-					 &open_int, &iommu_support);
++		ret = rte_kvargs_process_opt(kvlist, ETH_VHOST_IOMMU_SUPPORT,
++					     rte_kvargs_handle_bool, &iommu_support);
+ 		if (ret < 0)
+ 			goto out_free;
  
+@@ -1740,8 +1741,8 @@ rte_pmd_vhost_probe(struct rte_vdev_device *dev)
+ 	}
+ 
+ 	if (rte_kvargs_count(kvlist, ETH_VHOST_POSTCOPY_SUPPORT) == 1) {
+-		ret = rte_kvargs_process(kvlist, ETH_VHOST_POSTCOPY_SUPPORT,
+-					 &open_int, &postcopy_support);
++		ret = rte_kvargs_process_opt(kvlist, ETH_VHOST_POSTCOPY_SUPPORT,
++					     rte_kvargs_handle_bool, &postcopy_support);
+ 		if (ret < 0)
+ 			goto out_free;
+ 
+@@ -1750,49 +1751,49 @@ rte_pmd_vhost_probe(struct rte_vdev_device *dev)
+ 	}
+ 
+ 	if (rte_kvargs_count(kvlist, ETH_VHOST_VIRTIO_NET_F_HOST_TSO) == 1) {
+-		ret = rte_kvargs_process(kvlist,
++		ret = rte_kvargs_process_opt(kvlist,
+ 				ETH_VHOST_VIRTIO_NET_F_HOST_TSO,
+-				&open_int, &tso);
++				rte_kvargs_handle_bool, &tso);
+ 		if (ret < 0)
+ 			goto out_free;
+ 	}
+ 
+-	if (tso == 0) {
++	if (!tso) {
+ 		disable_flags |= (1ULL << VIRTIO_NET_F_HOST_TSO4);
+ 		disable_flags |= (1ULL << VIRTIO_NET_F_HOST_TSO6);
+ 	}
+ 
+ 	if (rte_kvargs_count(kvlist, ETH_VHOST_LINEAR_BUF) == 1) {
+-		ret = rte_kvargs_process(kvlist,
++		ret = rte_kvargs_process_opt(kvlist,
+ 				ETH_VHOST_LINEAR_BUF,
+-				&open_int, &linear_buf);
++				rte_kvargs_handle_bool, &linear_buf);
+ 		if (ret < 0)
+ 			goto out_free;
+ 
+-		if (linear_buf == 1)
++		if (linear_buf)
+ 			flags |= RTE_VHOST_USER_LINEARBUF_SUPPORT;
+ 	}
+ 
+ 	if (rte_kvargs_count(kvlist, ETH_VHOST_EXT_BUF) == 1) {
+-		ret = rte_kvargs_process(kvlist,
++		ret = rte_kvargs_process_opt(kvlist,
+ 				ETH_VHOST_EXT_BUF,
+-				&open_int, &ext_buf);
++				rte_kvargs_handle_bool, &ext_buf);
+ 		if (ret < 0)
+ 			goto out_free;
+ 
+-		if (ext_buf == 1)
++		if (ext_buf)
+ 			flags |= RTE_VHOST_USER_EXTBUF_SUPPORT;
+ 	}
+ 
+ 	if (rte_kvargs_count(kvlist, ETH_VHOST_LEGACY_OL_FLAGS) == 1) {
+-		ret = rte_kvargs_process(kvlist,
++		ret = rte_kvargs_process_opt(kvlist,
+ 				ETH_VHOST_LEGACY_OL_FLAGS,
+-				&open_int, &legacy_ol_flags);
++				rte_kvargs_handle_bool, &legacy_ol_flags);
+ 		if (ret < 0)
+ 			goto out_free;
+ 	}
+ 
+-	if (legacy_ol_flags == 0)
++	if (!legacy_ol_flags)
+ 		flags |= RTE_VHOST_USER_NET_COMPLIANT_OL_FLAGS;
+ 
+ 	if (dev->device.numa_node == SOCKET_ID_ANY)
 -- 
 2.53.0
 
