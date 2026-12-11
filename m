@@ -2,57 +2,105 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D618F606A31A
-	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 13:04:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78BF9606A31D
+	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 13:51:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=UswNt55G
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=skQ8oK44
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 21A4F427B1;
-	Fri, 11 Dec 2026 14:04:09 +0100 (CET)
-Received: from inva129.nxp.com (inva129.nxp.com [92.121.32.54])
- by mails.dpdk.org (Postfix) with ESMTPS id C5E6942795;
- Fri, 11 Dec 2026 14:04:03 +0100 (CET)
-Received: from localhost (localhost [127.0.0.1])
- by inva129.nxp.com (Postfix) with ESMTP id A194860000AF;
- Fri, 11 Dec 2026 14:04:03 +0100 (CET)
-X-Virus-Scanned: amavis at nxp.com
-Received: from inva129.nxp.com ([127.0.0.1])
- by localhost (inva129.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 8nzkEtQLS-nW; Fri, 11 Dec 2026 14:04:00 +0100 (CET)
-Received: from aprdc01srsp001v.ap-rdc01.nxp.com
- (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
- by inva129.nxp.com (Postfix) with ESMTP id 38ABE60000B6;
- Fri, 11 Dec 2026 14:04:00 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 inva129.nxp.com 38ABE60000B6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
- s=nselector2; t=1796994240;
- bh=Hs4taxoKR1YyyT+ZH6Kx1IM3EQOK2bqum414WAXvEi0=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=UswNt55Gek2hjAOAthaNjV5b5F/qc1QAgreXHZP/aQly0m/lXW5rMeaQBvKKoNN86
- 7QyRDprQzTBSuf4UaQxiXrW627pcAXd+UfHOCWI9+V29qowwjEv21APULAiiL+aGaH
- txutmBeRWcvcPCzZBkXX+hiv53wGFpL4bPtiNciyzim2WQna+kjQACGHzjoNprdsRZ
- Np9XZaYdbJrbbSr3EMYBwqcC/ULHigXJzSVbXu+FZUc7CTPDqJ5loBv0XBVK2A/17G
- 2XT/EJ5tby6l8eTFhpFJsIyjXYeiHFB1Ob10mOSUK4k0PUYx9KULU7VJTLTXGovZl3
- VbPsfxneQUO+A==
-Received: from lsv031405.swis.in-blr01.nxp.com
- (lsv031405.swis.in-blr01.nxp.com [92.120.147.93])
- by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 5E3B51800224;
- Fri, 11 Dec 2026 21:03:59 +0800 (+08)
-From: Prashant Gupta <prashant.gupta_3@nxp.com>
-To: stephen@networkplumber.org,
-	dev@dpdk.org
-Cc: jun.yang@nxp.com,
-	stable@dpdk.org
-Subject: [PATCH v2 4/6] drivers: fix DPAA2 event priority mapping
-Date: Fri, 11 Dec 2026 18:33:54 +0530
-Message-ID: <20261211130356.88574-5-prashant.gupta_3@nxp.com>
+	by mails.dpdk.org (Postfix) with ESMTP id ED1A840693;
+	Fri, 11 Dec 2026 14:51:41 +0100 (CET)
+Received: from SA9PR02CU001.outbound.protection.outlook.com
+ (mail-southcentralusazon11013014.outbound.protection.outlook.com
+ [40.93.196.14]) by mails.dpdk.org (Postfix) with ESMTPS id 04CB8402E7
+ for <dev@dpdk.org>; Fri, 11 Dec 2026 14:51:40 +0100 (CET)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=r9g0BubEbPw52G/tNs99NxQw4eZETYhIGeISuFYtXFXnptg8AmyE9HDgW+UavFDPdl4hPJ02N2LlmoiVqIsaOEk6s9Ca7ryga4aVZAwA8pMBl18+xKfOAca/pMCj1t1C/eRhF5vYavng5e1Fy+Uio7qKfkRrwppjTYPvMPxsEtg8DM5II0VCqHJot2hePq+FbBOjCCYji7Q08LPpNY5vBJFyV0SAr+iS5lr87qv90OU+X+HY2egaAktwvquToKfxnjAme3JmdKuibAqL5Tl0lbiXupbuYQ38e/7znM2wE+0hYxpLQog4DBLlqLtK05rMVr6sHgIverPDe1JRn3GEQw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=FW+G2NgyAsp+B9bOG5o9DobhyXlZuYKi9dB6ySx90+k=;
+ b=erw3mAQ6VPXA713czFj5hUwNeCH8RH578aNQIP+p9pIcWPVOo+DLIBCIrZUy7jLZkPOoA3pip1yBBYGAkIo19ZiPqu7r4xoRQSIsKrIdxgF6FEsHuHflWLeMKCVTaIlRQr2/7Y72pQFaypo+1HErf5wdZyLEquFsjRbp5qJnnKvME551tZfQxORtXLD5Y9wTsocwIa6Jqg8xhTaw/5LqnD6ojMaeYrqlZPWYQhOWNbbt/UPML5LKr4weQ0IPuFNR02mDoh2Tp8Ff+UW3AWnztH0a1Vjhe4nk3wq4EEcSLvrAJrBVY/3XuFRoc6kSjT8TKf6JHC4MuRQwV7lOBj80Sg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=monjalon.net smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=FW+G2NgyAsp+B9bOG5o9DobhyXlZuYKi9dB6ySx90+k=;
+ b=skQ8oK44SbISNy4ceeVpJ3rlHXUb/1v31KBZ7PfpR4NKe/gJKiXog2pcc44bLvj9D2EDclIV0pTV9F9lD1J7P5eQM9ER9cFHe1ar+DHCr90LO+nM1qvypOd4NMd2ZUjaROUfbjhDQ18uqaPKBlmDxrp8SRD3cbMfCeyxt7wvjnvi+gisqj+ftm2LziJWeqXiBc5pdCNpUlHXGpE1RqtSjlBEt0Z/CAmtX7y78cTEzcvk+y6gpBaiwN6P03xQMY5okzRAV+8O8bNaHXxyXG7RQ3m85ep2niq5EXPoxbdyeywBuO3l09rHs4vmZX6kH2OpswRBB1OYyNiUPk6tIh7TCw==
+Received: from MW4PR03CA0154.namprd03.prod.outlook.com (2603:10b6:303:8d::9)
+ by CY1PR12MB9699.namprd12.prod.outlook.com (2603:10b6:930:108::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
+ 2026 13:51:34 +0000
+Received: from MWH0EPF000D8952.namprd05.prod.outlook.com
+ (2603:10b6:303:8d:cafe::83) by MW4PR03CA0154.outlook.office365.com
+ (2603:10b6:303:8d::9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Fri,
+ 11 Dec 2026 13:51:34 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161)
+ smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ MWH0EPF000D8952.mail.protection.outlook.com (10.167.249.218) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Fri, 11 Dec 2026 13:51:34 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 11 Dec
+ 2026 05:51:15 -0800
+Received: from nvidia.com (10.126.231.37) by rnnvmail201.nvidia.com
+ (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 11 Dec
+ 2026 05:51:12 -0800
+From: Dariusz Sosnowski <dsosnowski@nvidia.com>
+To: Thomas Monjalon <thomas@monjalon.net>, Andrew Rybchenko
+ <andrew.rybchenko@oktetlabs.ru>, Dmitry Kozlyuk <dmitry.kozliuk@gmail.com>,
+ Viacheslav Ovsiienko <viacheslavo@nvidia.com>, Bing Zhao <bingz@nvidia.com>,
+ Ori Kam <orika@nvidia.com>, Suanming Mou <suanmingm@nvidia.com>, Matan Azrad
+ <matan@nvidia.com>
+CC: <dev@dpdk.org>
+Subject: [RFC PATCH 0/8] probe ports by network interface name
+Date: Fri, 11 Dec 2026 14:50:48 +0100
+Message-ID: <20261211135056.2698688-1-dsosnowski@nvidia.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211130356.88574-1-prashant.gupta_3@nxp.com>
-References: <20261210122942.1609436-1-prashant.gupta_3@nxp.com>
- <20261211130356.88574-1-prashant.gupta_3@nxp.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail203.nvidia.com (10.129.68.9) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MWH0EPF000D8952:EE_|CY1PR12MB9699:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2277810b-e636-4345-02fd-08df578dde5d
+X-LD-Processed: 43083d15-7273-40c1-b7db-39efd9ccc17a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|82310400026|36860700016|23010399003|376014|1800799024|11063799006|6133799003|18002099003|10067099003|56012099006|261021123027099003|261102123227099003|261021135927099003|261021121427099003|261026121527099003|261022105027099003|261028144727099003|261026140227099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info: 5IAAYyDsAJGlKbpSjO9MB3v3zHQ7Xq5l7H8qdt7i1jeaY+FgTvU/ZrrHzvqcK25N2ZnepI7FRdoqQOW8bvepwN7Ohg4Lz96A42ahrN+m+C+g04/zW63GbTsIT2QlOqqKAboKIeNlm9aE1m4uuX5U6B1gbS0svoxj1CXJs7Oe5HUvmiBCnheqBLxMNMMn9JE6YIF2AOo51j3iqmZvUVpOTT3hKGOH5RlpdN7eO+Vbb9udnsmSFjQmQBVW5ogJS7x0mNEs7+i/ybDAu19LsXRh9uejoqMmehIKpgcdCK7v7x004070po2YWyavjdrdDOUCFk376Mm9Ao4DgAqBexOoL2eczcDdrlE4A6/1zx6TT6YLqy5qgVsFgalNwzmCo16TsN1mtIlG/agPkVCng1Vk8/w88dZSFAlEVppRg/V8nt7JLK1c3zaGCMrvpTTxNb9B8jqVV2e1EgLMX/xD90foqBU5Trn3sstf52w7yvJBaVCQqpqHjOGVTSTJV1LsDYq0+vcMqGg6BnGx18u8C+FnyxcvFxEtZuudkJVuOUCwngua65Sa3NpqNsqBKRL92WfPsn1eOawkMohEMZ9aF9UFy9S3HTLmhHQEyoUnVoVVtPxrtTyU+8cxfanzGmCrCEkofiyPXbsCBSWmNIT6XKOa88NG1hEadirv0tO5Iz1H4eWUXYcDuKjCb0QEesWhiDx/XmonbE3yf6xG4YknI4P9Xg==
+X-Forefront-Antispam-Report: CIP:216.228.117.161; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:mail.nvidia.com; PTR:dc6edge2.nvidia.com; CAT:NONE;
+ SFS:(13230040)(82310400026)(36860700016)(23010399003)(376014)(1800799024)(11063799006)(6133799003)(18002099003)(10067099003)(56012099006)(261021123027099003)(261102123227099003)(261021135927099003)(261021121427099003)(261026121527099003)(261022105027099003)(261028144727099003)(261026140227099003)(261009223027099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: YNo6AuQHGT0nuVrPHz5aQvJCO7RK9c5hcLKMf/DAOgnmCUfZ1HAAo+EDzOfcG8TudAWxjnxdj8+pmz1llE2tQG5fP5OXZve40rscVwWeZ+RCcWOMqxhB99DhtWWcDmzKW3LiQc32L4kjPY2cuvdd6f7SRRXRB/RYd4dzgK7w6OopPH0w3k1MVS9HdYjixF/4/2geiIt9yhDZ2uEncHGCHsowmOkeNpdlQ7vMfMXTOuUTAyqMmrM1rH8pVAnVMl2sFqeZV3f0TWZdoloOvOVReX8eUhYUM0OWF0/A3yjzifUh0FrMJ+W8eK1fHHhgIGoXD+4INrSq/AXJn2hVitNLPAxqp9VSXgSVP/aZ0YrE1CYqJmn5AQjxd64sbL4hRImlzgxv1nKXkQyCsFxani9skCUhpCgYRWgDw+/FBGSQ20mbswevfF0AMca/9idAOY1P
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 13:51:34.1480 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2277810b-e636-4345-02fd-08df578dde5d
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a; Ip=[216.228.117.161];
+ Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource: MWH0EPF000D8952.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY1PR12MB9699
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,94 +110,145 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jun Yang <jun.yang@nxp.com>
+Goal of this RFC is to provide a more ergonomic way to probe
+ports associated with existing Linux network interface.
+This patchset contains a minimal working example for mlx5 driver.
+Hopefully this could also benefit other drivers
+relying on network interfaces, such as tap or af_packet.
 
-Ethernet and crypto event queue attachment divide by the requested
-priority. This divides by zero at priority 0 and can produce an
-out-of-range DPCON priority for other values.
+Bifurcated network drivers use existing system interfaces
+as a backend for DPDK port, such as Linux netdev or IB devices
+in case of mlx5 driver.
 
-Scale the event priority to the number of DPCON priority levels.
+On Linux, NVIDIA NICs with embedded switch (E-Switch) expose
+additional representor netdevs for each port connected to the switch.
+Probing representors requires:
 
-Fixes: 3835cc228f32 ("event/dpaa2: set priority as per DPCON device")
-Cc: stable@dpdk.org
+- knowledge of switch topology to properly encode representor,
+- knowledge of the primary PCI/auxiliary device for the switch.
 
-Signed-off-by: Jun Yang <jun.yang@nxp.com>
----
- drivers/bus/fslmc/portal/dpaa2_hw_pvt.h     | 9 ++++++++-
- drivers/crypto/dpaa2_sec/dpaa2_sec_dpseci.c | 3 +--
- drivers/net/dpaa2/dpaa2_ethdev.c            | 5 ++---
- 3 files changed, 11 insertions(+), 6 deletions(-)
+First requires users to translate netdev to representor devarg,
+to encode PF and VF or SF number, along with possible
+PCI controller index in case of representors of external vports.
+This is done for example through parsing netdev's phys_port_name
+string or relevant devlink port attributes.
 
-diff --git a/drivers/bus/fslmc/portal/dpaa2_hw_pvt.h b/drivers/bus/fslmc/portal/dpaa2_hw_pvt.h
-index 556e1b01c0..a93cca90ac 100644
---- a/drivers/bus/fslmc/portal/dpaa2_hw_pvt.h
-+++ b/drivers/bus/fslmc/portal/dpaa2_hw_pvt.h
-@@ -1,7 +1,7 @@
- /* SPDX-License-Identifier: BSD-3-Clause
-  *
-  *   Copyright (c) 2016 Freescale Semiconductor, Inc. All rights reserved.
-- *   Copyright 2016-2024 NXP
-+ *   Copyright 2016-2024,2026 NXP
-  *
-  */
- 
-@@ -167,6 +167,13 @@ typedef void (dpaa2_queue_cb_dqrr_t)(struct qbman_swp *swp,
- typedef void (dpaa2_queue_cb_eqresp_free_t)(uint16_t eqresp_ci,
- 					struct dpaa2_queue *dpaa2_q);
- 
-+static inline uint8_t
-+dpaa2_event_priority(uint8_t priority, uint8_t num_priorities)
-+{
-+	return (uint32_t)priority * num_priorities /
-+		(RTE_EVENT_DEV_PRIORITY_LOWEST + 1U);
-+}
-+
- struct __rte_cache_aligned dpaa2_queue {
- 	struct rte_mempool *mb_pool; /**< mbuf pool to populate RX ring. */
- 	union {
-diff --git a/drivers/crypto/dpaa2_sec/dpaa2_sec_dpseci.c b/drivers/crypto/dpaa2_sec/dpaa2_sec_dpseci.c
-index d83698f1ad..3c12f319fa 100644
---- a/drivers/crypto/dpaa2_sec/dpaa2_sec_dpseci.c
-+++ b/drivers/crypto/dpaa2_sec/dpaa2_sec_dpseci.c
-@@ -4233,8 +4233,7 @@ dpaa2_sec_eventq_attach(const struct rte_cryptodev *dev,
- 	else
- 		return -EINVAL;
- 
--	priority = (RTE_EVENT_DEV_PRIORITY_LOWEST / event->priority) *
--		   (dpcon->num_priorities - 1);
-+	priority = dpaa2_event_priority(event->priority, dpcon->num_priorities);
- 
- 	memset(&cfg, 0, sizeof(struct dpseci_rx_queue_cfg));
- 	cfg.options = DPSECI_QUEUE_OPT_DEST;
-diff --git a/drivers/net/dpaa2/dpaa2_ethdev.c b/drivers/net/dpaa2/dpaa2_ethdev.c
-index b3a725c0ea..9508b6eae2 100644
---- a/drivers/net/dpaa2/dpaa2_ethdev.c
-+++ b/drivers/net/dpaa2/dpaa2_ethdev.c
-@@ -1,6 +1,6 @@
- /* SPDX-License-Identifier: BSD-3-Clause
-  * Copyright (c) 2016 Freescale Semiconductor, Inc. All rights reserved.
-- * Copyright 2016-2025 NXP
-+ * Copyright 2016-2026 NXP
-  */
- 
- #include <time.h>
-@@ -2848,8 +2848,7 @@ int dpaa2_eth_eventq_attach(const struct rte_eth_dev *dev,
- 	else
- 		return -EINVAL;
- 
--	priority = (RTE_EVENT_DEV_PRIORITY_LOWEST / queue_conf->ev.priority) *
--		   (dpcon->num_priorities - 1);
-+	priority = dpaa2_event_priority(queue_conf->ev.priority, dpcon->num_priorities);
- 
- 	memset(&cfg, 0, sizeof(struct dpni_queue));
- 	options = DPNI_QUEUE_OPT_DEST;
--- 
+Second requires more complex logic in case of mlx5 driver.
+For setups with shared E-Switch, such as Multiport E-Switch,
+there are multiple PFs connected by a single IB device.
+User is required to provide the BDF of the PF bound to the IB device,
+which involves traversal of whole netdev to IB port, to IB device
+topology.
+
+This series adds the "kernel_ifname" argument
+in the class layer of the Ethernet class:
+
+  class=eth,kernel_ifname=<name>[/driver=<driver>,args...]
+
+It selects a single port by its network interface name.
+EAL calls a new optional class callback with the class layer.
+Without bus layer, ethdev asks the callbacks registered by drivers
+for the device of the network interface,
+and sets the bus and the name of the device.
+The PMD gets the name from the class layer.
+EAL does not know the "kernel_ifname" key.
+
+The bus layer cannot be given with "kernel_ifname",
+because the driver finds the device.
+"kernel_ifname" is not accepted in the device arguments
+of the simplified syntax, or in the driver layer.
+
+This patchset specifically forbids usage of "kernel_ifname"
+and "representor" together, because resulting probing logic
+would become too complex. For example:
+
+  class=eth,kernel_ifname=pf0vf3,representor=vf[0-1]
+
+Opens a question how to implement and define the logic:
+
+- probe union of matched ports
+- probe intersection of matched ports
+- kernel_ifname names the device,
+  representor means representor on the device
+  - this also contradicts one of the goals
+    which is to use ifname in place of representor
+
+Combining two device arguments leads to more "loose" API.
+Combination is rejected to simplify the probing API.
+
+The new class callback is added at the end of struct rte_class,
+which is in a public header.
+Classes are defined only by DPDK libraries,
+so the size change is ignored in the ABI check.
+Is it acceptable in 27.03?
+
+Series contains:
+
+- Patch 1 - Small mlx5 fix for error handling on devargs parse.
+- Patch 2 - Fix ethdev port iteration with "class=eth,..." devargs
+  which have a driver layer.
+- Patch 3 - Add rte_if_nametoindex() to avoid platform-dependent code
+  at ethdev layer.
+- Patch 4 - Add an optional class callback to EAL,
+  called by rte_devargs_parse() with the class layer.
+  Without bus layer, the class may designate the device.
+- Patch 5 - Add "kernel_ifname" class argument to ethdev:
+  device lookup through callbacks registered by drivers,
+  port iteration, and a helper for PMDs.
+- Patch 6 - Allow iteration by device name in all buses which support
+  "name" bus parameter. This allows mlx5 SFs to be properly iterated on
+  with RTE_ETH_FOREACH_MATCHING_DEV() macro.
+- Patch 7 - Add mlx5 common function finding the device
+  of a network interface through RDMA netlink.
+- Patch 8 - Add mlx5 support for probing ports
+  by kernel_ifname device argument.
+
+Dariusz Sosnowski (8):
+  net/mlx5: fix error code on devargs parsing failure
+  ethdev: fix port iteration with driver layer
+  eal: add function to get network interface index
+  eal: allow device class to designate device
+  ethdev: add network interface name device argument
+  ethdev: support port iteration on generic buses
+  common/mlx5: find device of network interface
+  net/mlx5: support probing port by network interface name
+
+ devtools/libabigail.abignore                  |   7 +
+ doc/api/doxy-api-index.md                     |   1 +
+ doc/guides/nics/mlx5.rst                      |  25 ++++
+ doc/guides/prog_guide/devargs.rst             |   4 +
+ doc/guides/prog_guide/ethdev/ethdev.rst       |  12 ++
+ .../common/mlx5/linux/mlx5_common_auxiliary.c |   2 +-
+ drivers/common/mlx5/linux/mlx5_common_os.c    | 103 ++++++++++++++
+ drivers/common/mlx5/mlx5_common.h             |   4 +
+ drivers/common/mlx5/mlx5_common_private.h     |   1 +
+ drivers/common/mlx5/windows/mlx5_common_os.c  |  16 +++
+ drivers/net/mlx5/linux/mlx5_os.c              |  53 ++++++-
+ drivers/net/mlx5/mlx5.c                       |   8 +-
+ lib/eal/common/eal_common_devargs.c           |   8 ++
+ lib/eal/include/meson.build                   |   1 +
+ lib/eal/include/rte_class.h                   |  16 +++
+ lib/eal/include/rte_devargs.h                 |   4 +
+ lib/eal/include/rte_if.h                      |  41 ++++++
+ lib/eal/unix/meson.build                      |   1 +
+ lib/eal/unix/rte_if.c                         |  22 +++
+ lib/eal/windows/meson.build                   |   1 +
+ lib/eal/windows/rte_if.c                      |  16 +++
+ lib/ethdev/ethdev_driver.h                    |  58 ++++++++
+ lib/ethdev/rte_class_eth.c                    | 131 ++++++++++++++++++
+ lib/ethdev/rte_ethdev.c                       |  25 ++--
+ 24 files changed, 545 insertions(+), 15 deletions(-)
+ create mode 100644 lib/eal/include/rte_if.h
+ create mode 100644 lib/eal/unix/rte_if.c
+ create mode 100644 lib/eal/windows/rte_if.c
+
+--
 2.43.0
 
