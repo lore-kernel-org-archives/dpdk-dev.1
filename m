@@ -2,49 +2,45 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37532606A32F
-	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 08:44:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F075A606A695
+	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 08:46:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=jYhhVES2
+	dkim=pass (1024-bit key) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=dWZRpX8E
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 66C54402A4;
-	Fri, 11 Dec 2026 09:44:10 +0100 (CET)
-Received: from forward502e.mail.yandex.net (forward502e.mail.yandex.net
- [93.77.172.87]) by mails.dpdk.org (Postfix) with ESMTPS id 33AAF40285
- for <dev@dpdk.org>; Fri, 11 Dec 2026 09:44:09 +0100 (CET)
-Received: from mail-nwsmtp-smtp-production-main-79 (unknown)
- by forward502e.mail.yandex.net (postfix) with ESMTPS id D92D5100248;
- Fri, 11 Dec 2026 11:44:06 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-79 with ESMTPSA id
- 4iPo1uKc4iE0-Q4SUnYxt; Fri, 11 Dec 2026 11:44:05 +0300
+	by mails.dpdk.org (Postfix) with ESMTP id A7FC5402A4;
+	Fri, 11 Dec 2026 09:46:35 +0100 (CET)
+Received: from forward504e.mail.yandex.net (forward504e.mail.yandex.net
+ [93.77.172.89]) by mails.dpdk.org (Postfix) with ESMTPS id 8527B40285
+ for <dev@dpdk.org>; Fri, 11 Dec 2026 09:46:34 +0100 (CET)
+Received: from mail-nwsmtp-smtp-production-main-83
+ (mail-nwsmtp-smtp-production-main-83.yp-c.yandex.net)
+ by forward504e.mail.yandex.net (postfix) with ESMTPS id 4C268C018D;
+ Fri, 11 Dec 2026 11:46:33 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-83 with ESMTPSA id
+ VkPuUCKY2Gk0-ujjU65IP; Fri, 11 Dec 2026 11:46:32 +0300
 X-Yandex-Fwd: 1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
- t=1796978646; bh=luxMEO9pI615QpqzEZn5dPkboM3yTIn9S4ohp0X339Y=;
- h=From:In-Reply-To:Cc:Date:References:To:Subject:Message-ID;
- b=jYhhVES26U8KuFpBOXBI+8WiiqSbwW9MhqS36nhgd5z24Y+RBhISt5bT5A7uJA7i3
- LFBQiIwPSUEM0c86KNfZiG6RIngODuOqkDsWSnTBMZ6qoayhHP62uV9fT5BleqnGMC
- 9w2dk7Ca3+aftUriNAw/ECQ/l34GjOGAG48dRLRI=
-Authentication-Results: mail-nwsmtp-smtp-production-main-79;
+ t=1796978792; bh=K6fJNZnrvq0dMo/qjgYA8TnpgGX2HKJpN1Axp6ycRK0=;
+ h=In-Reply-To:From:Date:References:To:Subject:Message-ID;
+ b=dWZRpX8EDyUwWuqWprGM4PhVgzaGzfXPP21P/FVwsxFFCSr9RMEjClte9CvdzObAU
+ i24m1wj/0SluUmyBRQ0jVwwm6Tq+FnBCQM2nW/8s7pT40ovhs5lU6HSkeEJuWvlfQJ
+ JMOnLamQ/DHOE3iVh/KVI0Qlt6J8mp22nH3PIFrA=
+Authentication-Results: mail-nwsmtp-smtp-production-main-83;
  dkim=pass header.i=@yandex.ru
-Message-ID: <628d72e7-f6f2-4f7c-8aea-46c3635ddb48@yandex.ru>
-Date: Fri, 11 Dec 2026 08:44:04 +0000
+Message-ID: <714d450b-3591-4e1d-aef2-ecd1a8818564@yandex.ru>
+Date: Fri, 11 Dec 2026 08:46:31 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 39/39] eal: provide hooks for init with externally
- supplied config
-To: Bruce Richardson <bruce.richardson@intel.com>
-Cc: dev@dpdk.org
+Subject: Re: [PATCH v3 00/39] Rework EAL configuration
+To: Bruce Richardson <bruce.richardson@intel.com>, dev@dpdk.org
 References: <20260721094555.2188496-1-bruce.richardson@intel.com>
  <20261126181414.124094-1-bruce.richardson@intel.com>
- <20261126181414.124094-40-bruce.richardson@intel.com>
- <c86210c2-139c-4116-873a-55b879f2ab4d@yandex.ru>
- <axfKF_xIwEB7fcJP@bricha3-mobl1.ger.corp.intel.com>
 Content-Language: en-US
 From: Konstantin Ananyev <konstantin.v.ananyev@yandex.ru>
-In-Reply-To: <axfKF_xIwEB7fcJP@bricha3-mobl1.ger.corp.intel.com>
+In-Reply-To: <20261126181414.124094-1-bruce.richardson@intel.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,161 +59,151 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-08.12.2026 09:12, Bruce Richardson пишет:
-> On Sun, Dec 06, 2026 at 02:34:45PM +0000, Konstantin Ananyev wrote:
->>
->>> Now that we have a split EAL init, where most work is done on a
->>> configured eal_user_cfg structure, add in hooks to allow other libraries
->>> to init EAL by passing in that structure pre-configured.
->>>
->>> We export an internal function that wraps the second stage init, while
->>> taking care of the run_once flag, before calling the main initialization
->>> function with a prepopulated config.
->>>
->>> Also, export internally the platform info function so that any callers
->>> of this new function can do any necessary validation of parameters as
->>> part of their setup.
->>>
->>> Signed-off-by: Bruce Richardson <bruce.richardson@intel.com>
->>> ---
->>>    lib/eal/common/eal_common_config.c  |  5 ++-
->>>    lib/eal/common/eal_common_lcore.c   |  6 +--
->>>    lib/eal/common/eal_common_thread.c  |  2 +-
->>>    lib/eal/common/eal_internal_cfg.h   |  8 +++-
->>>    lib/eal/freebsd/eal.c               | 57 ++++++++++++++++++++++++---
->>>    lib/eal/freebsd/eal_hugepage_info.c |  2 +-
->>>    lib/eal/freebsd/eal_memory.c        |  6 +--
->>>    lib/eal/linux/eal.c                 | 55 ++++++++++++++++++++++++--
->>>    lib/eal/linux/eal_hugepage_info.c   |  2 +-
->>>    lib/eal/windows/eal.c               | 60 ++++++++++++++++++++++++++++-
->>>    lib/eal/windows/eal_hugepages.c     |  2 +-
->>>    lib/eal/windows/eal_memalloc.c      |  2 +-
->>>    12 files changed, 183 insertions(+), 24 deletions(-)
->>>
->>> diff --git a/lib/eal/common/eal_common_config.c b/lib/eal/common/eal_common_config.c
->>> index 110921ae93..73074f2520 100644
->>> --- a/lib/eal/common/eal_common_config.c
->>> +++ b/lib/eal/common/eal_common_config.c
->>> @@ -68,8 +68,9 @@ eal_get_user_configuration(void)
->>>    }
->>>    /* Return a pointer to the platform state structure */
->>> +RTE_EXPORT_INTERNAL_SYMBOL(rte_eal_get_platform_info)
->>>    const struct eal_platform_info *
->>> -eal_get_platform_info(void)
->>> +rte_eal_get_platform_info(void)
->>>    {
->>>    	/* platform-discovered and runtime EAL state */
->>>    	static struct eal_platform_info eal_platform_info;
->>> @@ -305,7 +306,7 @@ int
->>>    eal_apply_hugepage_mem_sz_limits(void)
->>>    {
->>>    	const struct eal_user_cfg *user_cfg = eal_get_user_configuration();
->>> -	const struct eal_platform_info *platform_info = eal_get_platform_info();
->>> +	const struct eal_platform_info *platform_info = rte_eal_get_platform_info();
->>>    	struct eal_runtime_state *runtime_state = eal_get_runtime_state();
->>>    	unsigned int i;
->>> diff --git a/lib/eal/common/eal_common_lcore.c b/lib/eal/common/eal_common_lcore.c
->>> index 842230e729..47a754a990 100644
->>> --- a/lib/eal/common/eal_common_lcore.c
->>> +++ b/lib/eal/common/eal_common_lcore.c
->>> @@ -55,7 +55,7 @@ RTE_EXPORT_SYMBOL(rte_lcore_to_cpu_id)
->>>    int rte_lcore_to_cpu_id(int lcore_id)
->>>    {
->>>    	const struct eal_runtime_state *runtime_state = eal_get_runtime_state();
->>> -	const struct eal_platform_info *platform_info = eal_get_platform_info();
->>> +	const struct eal_platform_info *platform_info = rte_eal_get_platform_info();
->>>    	unsigned int cpu;
->>>    	if (unlikely(lcore_id >= RTE_MAX_LCORE))
->>> @@ -278,7 +278,7 @@ RTE_EXPORT_SYMBOL(rte_socket_count)
->>>    unsigned int
->>>    rte_socket_count(void)
->>>    {
->>> -	const struct eal_platform_info *platform_info = eal_get_platform_info();
->>> +	const struct eal_platform_info *platform_info = rte_eal_get_platform_info();
->>>    	return platform_info->numa_node_count;
->>>    }
->>> @@ -286,7 +286,7 @@ RTE_EXPORT_SYMBOL(rte_socket_id_by_idx)
->>>    int
->>>    rte_socket_id_by_idx(unsigned int idx)
->>>    {
->>> -	const struct eal_platform_info *platform_info = eal_get_platform_info();
->>> +	const struct eal_platform_info *platform_info = rte_eal_get_platform_info();
->>>    	if (idx >= platform_info->numa_node_count) {
->>>    		rte_errno = EINVAL;
->>>    		return -1;
->>> diff --git a/lib/eal/common/eal_common_thread.c b/lib/eal/common/eal_common_thread.c
->>> index a2e08242bd..b56dd4f2b6 100644
->>> --- a/lib/eal/common/eal_common_thread.c
->>> +++ b/lib/eal/common/eal_common_thread.c
->>> @@ -40,7 +40,7 @@ unsigned rte_socket_id(void)
->>>    int
->>>    eal_cpuset_socket_id(const rte_cpuset_t *cpusetp)
->>>    {
->>> -	const struct eal_platform_info *platform_info = eal_get_platform_info();
->>> +	const struct eal_platform_info *platform_info = rte_eal_get_platform_info();
->>>    	int socket_id = SOCKET_ID_ANY;
->>>    	if (cpusetp == NULL)
->>> diff --git a/lib/eal/common/eal_internal_cfg.h b/lib/eal/common/eal_internal_cfg.h
->>> index 935d322345..ecc17e94e1 100644
->>> --- a/lib/eal/common/eal_internal_cfg.h
->>> +++ b/lib/eal/common/eal_internal_cfg.h
->>> @@ -25,6 +25,7 @@
->>>    #include <rte_bitset.h>
->>>    #include <rte_stdatomic.h>
->>>    #include "eal_thread.h"
->>> +#include "rte_compat.h"
->>>    /* Forward declaration — full definition is in eal_memcfg.h */
->>>    struct rte_mem_config;
->>> @@ -390,8 +391,13 @@ struct eal_runtime_state {
->>>    	struct eal_solib_list loaded_plugins; /**< all plugins loaded by eal_plugins_init() */
->>>    };
->>> -const struct eal_platform_info *eal_get_platform_info(void);
->>> +__rte_internal
->>> +const struct eal_platform_info *rte_eal_get_platform_info(void);
->>>    struct eal_user_cfg *eal_get_user_configuration(void);
->>>    struct eal_runtime_state *eal_get_runtime_state(void);
->>> +__rte_internal
->>> +int
->>> +rte_eal_runtime_init(const char *progname, const struct eal_user_cfg *user_provided_cfg);
->>> +
->> So rte_eal_runtime_init() and  'struct eal_user_cfg' are still internal,
->> correct?
->>
->> I presume making them public would be next step, next patch series?
->>
->>
-> That *could* be the next step, but I would not be in favour of that because
-> it gives us a massive ABI-compatibility headache and would prevent us
-> adding args to the structure. Instead, we should look at providing new ways
-> of generating the eal_user_cfg struct via APIs, and then calling
-> runtime_init using that, keeping both hidden.
+> This patchset reworks how configuration is stored and managed in EAL.
+> The existing "internal_config", "rte_config", "lcore_config" structures,
+> which sometimes have arbitrary separation between them (especially the
+> first two) are replaced by three new structures with clearly defined
+> roles:
 >
-> For example, a current prototype I'm looking at has functions including:
+> - eal_platform_info - contains the raw HW info for the system, details
+>    of CPUs and hugepage mounts. This is initialized on first use - even
+>    before EAL init is called - and is then immutable, since our HW should
+>    not change much underneath us. Its early availability means that it
+>    can be used to sanity check the contents of the other structs as they
+>    are being built up.
 >
-> rte_eal_params_create(name)  // name used as file-prefix param
+> - eal_user_cfg - contains the config settings passed in by the user. For
+>    existing rte_eal_init, this is built up in the arg parse stage, and
+>    it's contents verified against the platform info, e.g. to check core
+>    masks are valid etc. Once argument parsing is completed, is also
+>    immutable.
 >
-> rte_eal_params_add_lcore(params, lcore_id, cpuset, is_main)
+> - runtime_cfg - basically all the runtime settings that need to be there
+>    for DPDK to run, or which change over time. Largely combined content
+>    of the old rte_config, internal_config and lcore_config structs. This
+>    is initialized from the other two structs by eal initialization and
+>    can be modified by EAL at any time.
 >
-> rte_eal_params_enable/disable_auto_probe(params)
+> Once that is done, we have a clean separation between user provided
+> configuration and the rest of EAL, we can split EAL init into two parts,
+> the first of which parses cmdline arguments and then calls the second
+> which takes the eal_user_cfg struct result of that parse and does the
+> actual initialization. The longer-term objective is to have other
+> first-stage functions that prepare the user_cfg struct for
+> initialization, so that we can move away from argc/argv as the only
+> method of configuring DPDK initialization.
 >
-> rte_eal_init_with_params(params)
+> v3: rebase for 27.03
+> v2: minor rework following AI review.
 >
-> The advantage of this is that we keep all structures internal and hidden,
-> and by providing parameter-specific APIs we can type-check parameters as
-> they are added, giving meaningful error messages
+> Bruce Richardson (39):
+>    telemetry: make cpuset init parameter const
+>    argparse: check for range overflow in CPU lists
+>    eal: define new functionally distinct config structs
+>    eal: move memory request fields to user config
+>    eal: move NUMA request fields to user config
+>    eal: move hugepage policy fields to user config
+>    eal: move process policy fields to user config
+>    eal: move hugepage limit fields to new config structs
+>    eal: move advanced user config options to user cfg struct
+>    eal: move hugepage size info to platform info struct
+>    eal: move runtime state to appropriate structure
+>    eal: record details of all cpus in platform info
+>    eal: use platform info for lcore lookups
+>    eal: add macro for lowest set CPU bit in a set
+>    eal: store lcore configuration in runtime data
+>    eal: move core indices bitset to runtime state
+>    eal: cleanup CPU init function
+>    eal: move NUMA node information to platform info struct
+>    eal: move lcore role and count to runtime state
+>    eal: make lcore role a field in lcore config struct
+>    eal: move main lcore setting to runtime config struct
+>    eal: move IOVA mode and process type to runtime cfg
+>    eal: move memory config pointer to runtime state struct
+>    eal: remove rte_config structure
+>    eal: separate runtime state update from arg parsing
+>    eal: move device options staging list into user cfg
+>    eal: separate plugin paths from loaded plugin objects
+>    eal: simplify internal driver path iteration APIs
+>    eal: move trace config into user config struct
+>    eal: record service cores in user config struct
+>    eal: store user-provided lcore info in user config struct
+>    eal: clarify docs on params taking lcore IDs
+>    eal: remove internal config reset function
+>    eal: move functions setting runtime state
+>    eal: initialize platform info on first use
+>    eal: remove duplicated scan of sysfs for hugepage details
+>    eal: add utilities for working with user config struct
+>    eal: split EAL init into two stages
+>    eal: provide hooks for init with externally supplied config
+>
+>   app/test/process.c                        |   4 +-
+>   app/test/test_argparse.c                  |  10 +
+>   doc/guides/linux_gsg/eal_args.include.rst |  38 +-
+>   lib/argparse/rte_argparse.c               |   5 +
+>   lib/eal/common/eal_common_bus.c           |   4 +-
+>   lib/eal/common/eal_common_config.c        | 267 ++++++-
+>   lib/eal/common/eal_common_dynmem.c        |  70 +-
+>   lib/eal/common/eal_common_fbarray.c       |  10 +-
+>   lib/eal/common/eal_common_launch.c        |  25 +-
+>   lib/eal/common/eal_common_lcore.c         | 267 ++++---
+>   lib/eal/common/eal_common_mcfg.c          |  46 +-
+>   lib/eal/common/eal_common_memalloc.c      |   5 +-
+>   lib/eal/common/eal_common_memory.c        | 104 ++-
+>   lib/eal/common/eal_common_memzone.c       |  24 +-
+>   lib/eal/common/eal_common_options.c       | 899 ++++++++--------------
+>   lib/eal/common/eal_common_proc.c          |  10 +-
+>   lib/eal/common/eal_common_tailqs.c        |   6 +-
+>   lib/eal/common/eal_common_thread.c        |  67 +-
+>   lib/eal/common/eal_common_timer.c         |   2 +-
+>   lib/eal/common/eal_common_trace.c         |  30 +-
+>   lib/eal/common/eal_common_trace_utils.c   | 104 ---
+>   lib/eal/common/eal_hugepages.h            |   8 +
+>   lib/eal/common/eal_internal_cfg.h         | 385 +++++++--
+>   lib/eal/common/eal_memcfg.h               |   3 +
+>   lib/eal/common/eal_option_list.h          |   6 +-
+>   lib/eal/common/eal_options.h              |   8 +-
+>   lib/eal/common/eal_private.h              | 121 ++-
+>   lib/eal/common/eal_trace.h                |  11 -
+>   lib/eal/common/malloc_elem.c              |  15 +-
+>   lib/eal/common/malloc_heap.c              |  41 +-
+>   lib/eal/common/malloc_mp.c                |   2 +-
+>   lib/eal/common/rte_malloc.c               |  14 +-
+>   lib/eal/common/rte_service.c              |  17 +-
+>   lib/eal/freebsd/eal.c                     | 291 ++++---
+>   lib/eal/freebsd/eal_hugepage_info.c       |  78 +-
+>   lib/eal/freebsd/eal_lcore.c               |  16 +-
+>   lib/eal/freebsd/eal_memory.c              |  46 +-
+>   lib/eal/freebsd/include/rte_os.h          |   2 +
+>   lib/eal/include/rte_eal.h                 |  35 +-
+>   lib/eal/include/rte_memzone.h             |  10 +-
+>   lib/eal/include/rte_tailq.h               |   2 +-
+>   lib/eal/linux/eal.c                       | 297 ++++---
+>   lib/eal/linux/eal_hugepage_info.c         | 231 +++---
+>   lib/eal/linux/eal_lcore.c                 |  43 ++
+>   lib/eal/linux/eal_memalloc.c              | 168 ++--
+>   lib/eal/linux/eal_memory.c                | 167 ++--
+>   lib/eal/linux/eal_timer_hpet.c            |  21 +-
+>   lib/eal/linux/include/rte_os.h            |  10 +
+>   lib/eal/unix/eal_unix_thread.c            |  11 +-
+>   lib/eal/windows/eal.c                     | 197 +++--
+>   lib/eal/windows/eal_hugepages.c           |  60 +-
+>   lib/eal/windows/eal_lcore.c               |   6 +
+>   lib/eal/windows/eal_memalloc.c            |  37 +-
+>   lib/eal/windows/eal_memory.c              |  14 +-
+>   lib/eal/windows/eal_thread.c              |  11 +-
+>   lib/eal/windows/eal_windows.h             |   8 -
+>   lib/eal/windows/include/rte_os.h          |   1 +
+>   lib/eal/windows/include/sched.h           |  10 +
+>   lib/telemetry/telemetry.c                 |   4 +-
+>   lib/telemetry/telemetry_internal.h        |   2 +-
+>   60 files changed, 2492 insertions(+), 1914 deletions(-)
+>
+> --
 
-I see... yep, probably it is more safe and easier to maintain in terms 
-of ABI.
+LGTM
 
-> . For example, we can check
-> the cpuset matches available CPUs on the system as the lcore is added, not
-> later at init time. I'm also thinking - and this is a subject for
-> discussion - that we can use the new API surface to try and simplify and
-> rationalize the list of args (so long as its well-documented). For example,
-> have "in-memory" mode on by default, and instead of giving a specific API
-> for it, we have functions to enable/disable multi-process. Have the
-> functions try and follow the intent of what the user might want, rather
-> than exposing the exact details of all the flags used to achieve the
-> result.
->
-> /Bruce
+Series-acked-by: Konstantin Ananyev <konstantin.v.ananyev@yandex.ru>
+
+
+> 2.55.0
