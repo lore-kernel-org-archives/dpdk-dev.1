@@ -2,73 +2,74 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40409606A31A
-	for <dpdk-dev@archiver.kernel.org>; Sat, 12 Dec 2026 20:13:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 868C7606A31A
+	for <dpdk-dev@archiver.kernel.org>; Sat, 12 Dec 2026 20:13:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vz/acL6v
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kV0v7DNY
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 3C6D4402D6;
-	Sat, 12 Dec 2026 21:13:28 +0100 (CET)
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com
- [74.125.82.176])
- by mails.dpdk.org (Postfix) with ESMTPS id 812CD40264
- for <dev@dpdk.org>; Sat, 12 Dec 2026 21:13:26 +0100 (CET)
-Received: by mail-dy1-f176.google.com with SMTP id
- 5a478bee46e88-38190551625so3093268eec.1
- for <dev@dpdk.org>; Sat, 12 Dec 2026 12:13:26 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 16FEC40E2F;
+	Sat, 12 Dec 2026 21:13:29 +0100 (CET)
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com
+ [74.125.82.172])
+ by mails.dpdk.org (Postfix) with ESMTPS id 290F040264
+ for <dev@dpdk.org>; Sat, 12 Dec 2026 21:13:27 +0100 (CET)
+Received: by mail-dy1-f172.google.com with SMTP id
+ 5a478bee46e88-38699cf08dfso2983152eec.1
+ for <dev@dpdk.org>; Sat, 12 Dec 2026 12:13:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=gmail.com; s=20260707; t=1797106405; x=1797711205; darn=dpdk.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=yAjtfD4Ch19j+5RKxSngz1a+UdijmyARhMskbD8zaaA=;
- b=Vz/acL6v2UL9EpUzDKLl4r06go4UghpYnl88uNGRPHHY4vmVX3Jei17YWQCGbs3HVZ
- zzPTPWR7TlFoQYpo16vI3LQ+nBM6WuK2/LAgukMX/5ozeFsaFBaFuoP/V/vsJHVa3Ksi
- Fxnz/bjk3LzPNOgp9pBbp7siLsayelTaVr1bthZ64U6KXYafdqOT5F8ihAi7Owh25DHu
- FOPL7Kna1AKGYBNXfsggB8PxagCro8yfJ6rDgVn/trtVbi3tkmo6Tw+jrzvwe/Pz1cG/
- WPplv2aAzcQ7LBZTdTCYnbpeRc+AaFrbHZ07iQS6ndBk5sd2Nukg4vtF0s4UyBBOWKiD
- iQUA==
+ bh=kVosasDAoUJFEdn2SVDJ+z/337uncOkrwuFtyh8oeho=;
+ b=kV0v7DNYcw4WApLkA75TuG93JSUTyWw4HmnYJEpfqjz7+doRr2R8cIKYNdflWkZdR5
+ BaIpq3Q9wodiQIrNvdjVeyu07zB4BtCHs4nQpziF5ABOhoESwp2zVM736IkkrXXBb54s
+ 2C6SmcMyXXnGHmGaALCI9YOgyslJY7CIFPENdcE9yrFzpj9iviQknKZTPP8Q2VGqbeeX
+ DvrKhs1vOIjShbsZaVTugvgIdDIZGuQ8m9eujBsHuu2/H7H8WXP1XnIjj76XKU/4IJzl
+ VSZdLd/1kUyXWqNH4d+T98grcbTNJukRyuk5Om7A8m3QcR/jPVaFxqYa9XZpiEclLdsT
+ qq/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20260707; t=1797106405; x=1797711205;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=yAjtfD4Ch19j+5RKxSngz1a+UdijmyARhMskbD8zaaA=;
- b=URuyihosao3/Vl6/qDyteoM3qtpOkktyXaWcbNSVCGu27KAka8no4cG9elw+4Y2DCS
- G5D9dP91I0Wn4tHWyc8XO32gcfxx3z7LMt26P5whBwbMaXldaxmnj2zTRYFkB44VudP0
- Eww9C+0AjAy/9lRHZiHZWMHKtvf3A8031jMggME4pgeTuQk3VUmOQRoUd4TB42uvVh5X
- eHxAFpEtFBZIQNBu9DSw6wijkLIjCRfgjrl9plZhueoURknGcPM1cFsoFyI3nLUBHah8
- BVwv5A/gY187P143boc2ytYcKTC2DcNNKEervPpEe/BiINx/j34UOHQ+sQL88ZZBGIB1
- mvtw==
-X-Gm-Message-State: AB4q+uHFB5UmQ8cMHWZbMHsRVxKgwoN/d2Ymz3sWo54PRURqOmHiovK0
- JNqmMONmhN/4DxFhFA80DuJPwn7sSTWw5MFSOZTQ6iQ7U8saTd4xk3VCNP9sDw==
-X-Gm-Gg: AZFdTZfjnmADQyszeigqcgpHmT93euNECejPOtwOI9f5FRJIBlAxKTxgWO/YbRg/1gT
- Q/AdGVLoH9zGAr6AWRK1oyCwKs2Z9J2gZi7PW7/y8RsH76+5kYgEwb279mMD3NYrM5fT/AJkV+l
- XXznAgf/H9MWQ9nLhzU1W/ZbLbzm3H4MfSnMWhtLtJSkZTarRVDDX7SjqwEWSnDI9kic03p4TZj
- 4OA6BxYfHcXTi49Ab3eFiNlfg1HGE6WTR0RmK7EzY2K3rCJKhdQUcBkfvwkdiFa7ZGkRRTR/R13
- UZQo8qgIZCPEk5ElWF0z5jpx/8KP69CLU/sG3xZ0s+/q0DhaUY1vLCY5YtbQvxWU4EwbivuT7rU
- hiT0V3gGO5CjmfvcAl6gR0MoMtfYSX4csA94vFNMxgSigkKHpBFD4783+bs9iw+kqqpPhtYtpLI
- FpMhkgv6Kgn6n8hCGgz3B9XNelQluK5Jng1qrYFzUIE/Ou18t1985gyALXZA9sgAbyziBIzEieL
- JqoLr+mMMAdPScMz5sNjseiYv6xpclVO5WGJPAFvBHYORS4W3F/G9IpytM63pFPfz9/36lIZe6g
- 6SdU+JSCn6esUdyclRGyc0FeFijLenXemajA4G9nh21gaJ08GELSCMRXp29zraPAPQLi5DG+g1G
- cj1zXvpcp5H7l8nfIisDqTNjD6ntmzK86
-X-Received: by 2002:a05:7300:80c7:b0:387:2fe5:907b with SMTP id
- 5a478bee46e88-389f6411f3dmr3028105eec.21.1797106404644; 
- Sat, 12 Dec 2026 12:13:24 -0800 (PST)
+ bh=kVosasDAoUJFEdn2SVDJ+z/337uncOkrwuFtyh8oeho=;
+ b=hznrgWRq7J1HGa/RDm/RpEA08wxXu3g3SZI52CtosxupewolNVM7Q6JBW67keNxKI+
+ FGDs2yUvBOOU5W/6gzln+dDX5oe9ptOE0ezNpCoXkoDaqJCEWsGq6jLheTFBNOnlaWu2
+ hujiabl3IRlZVAwb8Kt2LUn65BpS/iDXpEpc4AdDeYZdSN+vbjkKyUsKTgRzkesvwxeW
+ ml+smnXXcfQ6GQW340J8NxjE6MZGKaW69EUPEFai6b2tcqBuidVJZT1U5gylfBRtQZLi
+ mWhbvFn10gg3ua+2TPNrxUiyTzZ5C8kAqPyD6RGsPGv00By5JBLX5+DFD6ocei8jd3Ms
+ c4tw==
+X-Gm-Message-State: AB4q+uHSXoM/y7UNF8KbsBsXjacHqFnyrrcF+uLKhrBDITjUJ7AjNH4a
+ bjGb/hHUW+/DpT6KHREgJyIwl/X5Bgf2G30HYG/KoLnFnB1M3b4W2F2JbJsCeQ==
+X-Gm-Gg: AZFdTZcMIKqCvQ/O9UWb7RhyAEiGqDYYrgQVi/StU6qkEdcyuGk2cotbnTQrNGvzJRi
+ uOeFNdsfStfHDxSw3WQsT/saKYdf8BmbvgO9L/t35jfQVlUxbTlwuhkef2LP5h4ZDhOkB9O1c2s
+ E9WvAO95NPDwQgZR/gELWTDL1xafdbhYCuk60K/xYPgcz8O4Y/MbDmPgh/89HduI+SdqNPp57oI
+ KTcSWwF8URp+544Rw8r6fgC90s06K3a1QMMTo9pvbi0jZ7mOIDO+jb1cyy6WIsbeTjdF5cgxZ+V
+ 1RfYOttW2q6dfPoWVY6trcWJd/w8issnzQX1aMNaatL6ydjkLWUdNzSeVYXCOiLtqLYaGcGmN/M
+ 2SXlceIiwthFxoNf3hAmgR5wbreetp4gIJ7ikdmwM+yiE7M2EJySU+BKvk+I82pZJwJtuIBw1pA
+ rAzgf1nn9i/8nKcNDXlMXN96szyZewol/eCaBvyRPvSZxAKQ6sTaZYs/Oh4BgMgcHQq9jHXepPg
+ DAjQ8pp7UTcHwMomvenqXoR//XpaxO+VZCb+eq+Nd4WrZcK1Flia+LYw3tdEz74rKizADjGJIcL
+ S6nenRsS/9HB1jqGen/Wb/WZ4tl5X09w/cS6GmPzoxaEMNhorqpiNwxafrTj3zgFNVerCPM36nK
+ wzlRLPSj6XXx0w28bgieT8mCUMj72owyj
+X-Received: by 2002:a05:7300:30cb:b0:386:c6dd:261e with SMTP id
+ 5a478bee46e88-389fc93a7demr1717793eec.19.1797106405425; 
+ Sat, 12 Dec 2026 12:13:25 -0800 (PST)
 Received: from mac.com ([136.24.82.250]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-389f76d7677sm19422400eec.18.2026.12.12.12.13.23
+ 5a478bee46e88-389f76d7677sm19422400eec.18.2026.12.12.12.13.24
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Sat, 12 Dec 2026 12:13:24 -0800 (PST)
+ Sat, 12 Dec 2026 12:13:25 -0800 (PST)
 From: Scott Mitchell <scott.k.mitch1@gmail.com>
 To: dev@dpdk.org
 Cc: stephen@networkplumber.org, thomas@monjalon.net, david.marchand@redhat.com,
  mb@smartsharesystems.com, Scott Mitchell <scott.k.mitch1@gmail.com>
-Subject: [PATCH v6 0/3] net/af_packet: add io_uring Tx acceleration
-Date: Sat, 12 Dec 2026 12:13:19 -0800
-Message-ID: <20261212201322.73848-1-scott.k.mitch1@gmail.com>
+Subject: [PATCH v6 1/3] config: detect liburing
+Date: Sat, 12 Dec 2026 12:13:20 -0800
+Message-ID: <20261212201322.73848-2-scott.k.mitch1@gmail.com>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261204160714.25381-1-scott.k.mitch1@gmail.com>
+In-Reply-To: <20261212201322.73848-1-scott.k.mitch1@gmail.com>
 References: <20261204160714.25381-1-scott.k.mitch1@gmail.com>
+ <20261212201322.73848-1-scott.k.mitch1@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -81,72 +82,55 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Kick the af_packet Tx ring through an io_uring SQPOLL thread instead of
-sendto(), so the kernel's Tx processing runs on a kernel thread rather
-than the PMD lcore. Patch 1 adds common liburing detection, patch 2 uses
-it in af_packet, and patch 3 adds tests.
+Detect liburing once and set RTE_HAS_LIBURING, as done for libpcap, so
+drivers and libraries can share the check, and list it with the
+optional libraries. Version 2.4 is the oldest tested.
 
-v6:
-* tx_io_uring_enabled=1 alone is a complete configuration: one unpinned
-  SQPOLL thread per port. tx_io_uring_threads defaults to 1 (was 0, one
-  per queue, which is still accepted) and tx_io_uring_q_cpu stays
-  optional. (Stephen)
-* tx_io_uring_sq_thread_idle is removed; the idle time is 500 ms.
-  (Stephen)
-* Rebased on next-net; the af_packet series it depended on is applied,
-  so there is no Depends-on.
+Suggested-by: Stephen Hemminger <stephen@networkplumber.org>
+Signed-off-by: Scott Mitchell <scott.k.mitch1@gmail.com>
+---
+ config/meson.build                | 6 ++++++
+ doc/guides/linux_gsg/sys_reqs.rst | 2 ++
+ 2 files changed, 8 insertions(+)
 
-v5:
-* tx_io_uring_sq_size is removed; the SQ has a fixed size of 1024, since
-  a kick only tells the kernel to scan the ring. (Stephen)
-* Rebased on v10 of "net/af_packet fixes and Tx features".
-
-v4:
-* Tests are split into their own patch and check only what the driver
-  does; they no longer look at /proc for SQPOLL threads or fds. (Stephen)
-* Queue q % tx_io_uring_threads leads each shared SQPOLL thread; the
-  shared ring array and its allocation are gone. (Stephen)
-* ATTACH_WQ failure, and io_uring devargs the port can't honor, fail
-  probe. (Stephen)
-* Failed kicks are counted as Tx errors. (Stephen)
-* tx_io_uring_wq_num is renamed tx_io_uring_threads. (Stephen)
-* IORING_SETUP_SINGLE_ISSUER is dropped; the SQ size is kept in the
-  queue; the io_uring members follow the Tx stats; tx_io_uring_q_cpu
-  values are no longer on the stack; parameter logs are DEBUG and only
-  when enabled. (Stephen)
-* io_uring_unregister_files() stays before io_uring_queue_exit(): ring
-  exit is asynchronous, so the sockets would outlive close and their
-  fanout group would block the next port on the interface.
-* Docs: SQPOLL CPU cost, XPS, Tx error counting; liburing is listed
-  with the optional libraries. (Stephen)
-* The throughput claim is dropped from the commit message. (Stephen)
-* The subjects keep "io_uring", so check-git-log warns about the
-  underscore.
-
-v3 and earlier: see the v5 cover letter.
-
-Scott Mitchell (3):
-  config: detect liburing
-  net/af_packet: add io_uring Tx acceleration
-  test/af_packet: add io_uring Tx tests
-
- app/test/test_pmd_af_packet.c             | 354 ++++++++++++++++++++++
- config/meson.build                        |   6 +
- doc/guides/linux_gsg/sys_reqs.rst         |   2 +
- doc/guides/nics/af_packet.rst             |  26 +-
- doc/guides/rel_notes/release_27_03.rst    |   1 +
- drivers/net/af_packet/meson.build         |   5 +
- drivers/net/af_packet/rte_eth_af_packet.c | 282 ++++++++++++++++-
- 7 files changed, 663 insertions(+), 13 deletions(-)
-
+diff --git a/config/meson.build b/config/meson.build
+index bfac1cd93d..6b60971bc3 100644
+--- a/config/meson.build
++++ b/config/meson.build
+@@ -301,6 +301,12 @@ if (pcap_dep.found() and cc.has_header('pcap.h', dependencies: pcap_dep)
+     dpdk_extra_ldflags += '-l@0@'.format(pcap_lib)
+ endif
+ 
++# check for liburing
++iouring_dep = dependency('liburing', version: '>= 2.4', required: false, method: 'pkg-config')
++if iouring_dep.found()
++    dpdk_conf.set('RTE_HAS_LIBURING', 1)
++endif
++
+ # for clang 32-bit compiles we need libatomic for 64-bit atomic ops
+ if cc.get_id() == 'clang' and dpdk_conf.get('RTE_ARCH_64') == false
+     atomic_dep = cc.find_library('atomic', required: true)
+diff --git a/doc/guides/linux_gsg/sys_reqs.rst b/doc/guides/linux_gsg/sys_reqs.rst
+index a3b23e8168..d6f105b926 100644
+--- a/doc/guides/linux_gsg/sys_reqs.rst
++++ b/doc/guides/linux_gsg/sys_reqs.rst
+@@ -85,6 +85,8 @@ For libraries the additional dependencies include:
+ 
+ *   libelf: to compile and use the bpf library.
+ 
++*   liburing (2.4 or later): for io_uring, used by the af_packet poll-mode driver.
++
+ For poll-mode drivers, the additional dependencies for each driver can be
+ found in that driver's documentation in the relevant DPDK guide document,
+ e.g. :doc:`/nics/index`
 -- 
 2.54.0 (Apple Git-157)
 
