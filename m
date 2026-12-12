@@ -2,78 +2,107 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5324606A31A
-	for <dpdk-dev@archiver.kernel.org>; Sat, 12 Dec 2026 03:27:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B016B606A31A
+	for <dpdk-dev@archiver.kernel.org>; Sat, 12 Dec 2026 13:32:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gtX0/Vm1
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=O3BQfJn8
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id CAB4D402D0;
-	Sat, 12 Dec 2026 04:27:40 +0100 (CET)
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com
- [209.85.210.176])
- by mails.dpdk.org (Postfix) with ESMTPS id 0BF27402A2
- for <dev@dpdk.org>; Sat, 12 Dec 2026 04:27:40 +0100 (CET)
-Received: by mail-pf1-f176.google.com with SMTP id
- d2e1a72fcca58-8a4c72951b8so1056311b3a.3
- for <dev@dpdk.org>; Fri, 11 Dec 2026 19:27:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797046058; x=1797650858; darn=dpdk.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=YxCbfSsm54tkMFrss1L+TAK/xL21ZYfr7efWoUvgA2Q=;
- b=gtX0/Vm16Iqb9IiNLjpEhTJLudXH0BaMOi0777z6jR4NwfbddZwEnyO4Tk9BTd+j00
- Zcn4wG2I1xWyuqxQbW/ZyR8mayVXyC1BFgKHD5jQcrV9MQYdK2ljjtrn3VQp5uSmVOLf
- cwRwKvBUFyhyNB+wXDH78RXnf52b+ojMpwH4tBtoQeqRWkXLOJlQhdgUpWAzAM2vzMwD
- hFvlQLa28ZMsrCTSH3PunA0WfeBbM3qftK6DYqtscllQvG3DsaR63u8nyAePBAlkM0ML
- kPLFVN6zDMIv+eOQEkUO5vIuP4N9HS45QBq9k92sEs/+xP8ZcuOxvY1J0f6wDmKH0K/p
- 5pbg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797046058; x=1797650858;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=YxCbfSsm54tkMFrss1L+TAK/xL21ZYfr7efWoUvgA2Q=;
- b=a4d3PHnFbO7fCzzXOOhGMtXqqLFg7i3B1GDMIb783mgxPzFkayRDoEMaIjTEUK0NtX
- KAZNojFB7Gk8Q5bcofQQBG4TCU8/M5onLMePfEXrq71C00dOyyxW6zxZ1xDDCQ2aMYS9
- CMl99sLNIJQ4l3xLK8aemaxQ4hryfoDrEgq/HRfN81r7Y3AX2nesD79RE0w92CY+s3tD
- 7bXexLMd4D6xZn6r4u115ymqMZBMmBPmQzfSN5dQnmDCBIs9t5H0stZr9I+/elHJ8noH
- qJe/CgR7r2YMYbnh0kLdwilf9v2LFxI3RcIpDzKDV2MH6iHFjZjbSYHjgzbFhBmXkcl1
- J44w==
-X-Gm-Message-State: AB4q+uF+RQxp9YPe8TW9CBtE+igiLZdHMjsmyfHw55Rb2rTPu5/0XwBY
- tT0o9lJdEIIvP9tABvfJJPZMihrdZunM/x0LK3owcOvYNU8FYkVIgAQ7IPJPNw==
-X-Gm-Gg: AZFdTZe2312Uzf3LyKsHNHiksy1Rv/dgLFClIP88ZvUvedficP7OumpyuX0t8WDT44Q
- 7y7bzC4DKMHEruRtDVr95wijx4tm3XHQqZn9c/MxB844QBPbh70RUyNxTX4fgWBU6EeFwBsPqRo
- 8S3UM4IYNuqugY7tC9JSfnsnWzZUlH5mAPbV0ybKDcSm1HRJHQxYhyzXB9tyNgplaKYSUjQoeTr
- /FZ33KxqIe1ZS2zYj+D5nwOzAKvbaGbTxEtc5ehg2jY1njnP0Odw0YZgfAi5I2dwzhII4jTe21z
- AoA/H6yGWO6J7cYaWruWVfAcVc16ZZq0SBqgsc+F4u9m9NtDDh8HMg/WvCw5j9F2tHW1/y3vf09
- cycRWfbuDywqTE17Vh/W8BBRbZKdPOzyZijngpZ2zOBk8a25vz7n6j2MYRiL28nRvoLMiH4F01x
- cXBqEshruTAsGV4g3E4lxq6AptiBmR9SfG11zcIIaEHukx8Uv36chesJvXKjmuRiPOaQekJnKn7
- aRadoK+KbFJ886e3LMf0ztU7Fv8trhS6x7UhPj5Fysktzv8u0ll6mGvgSTz/B2aGTh/yiUB1rcj
- a8zpcLRNpw4LuFeabcOgzYoasKu1mYcL8F5+ZMxOqaWElIQRdp+PWMyeQqFXhqmADbwouJW3OcF
- z+gkx0XdghqRV0+J4PUJ3dkhwG4p4wZDPqcDaalBsGv0zkeYMXKEuLNkuPxxp0+7/pVIw
-X-Received: by 2002:a05:6a00:8018:b0:8e1:bab1:bca with SMTP id
- d2e1a72fcca58-8e7c9a03067mr4468435b3a.58.1797046058105; 
- Fri, 11 Dec 2026 19:27:38 -0800 (PST)
-Received: from mr55p01nt-relayp01.apple.com
- ([2600:100f:b21d:55f3:415:ab3b:6684:4723])
- by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8e7f206dd2fsm2960061b3a.31.2026.12.11.19.27.37
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Fri, 11 Dec 2026 19:27:37 -0800 (PST)
-From: Scott Mitchell <scott.k.mitch1@gmail.com>
-To: dev@dpdk.org
-Cc: stephen@networkplumber.org, thomas@monjalon.net, david.marchand@redhat.com,
- mb@smartsharesystems.com, Scott Mitchell <scott.k.mitch1@gmail.com>
-Subject: [PATCH v3] net/af_packet: report Rx checksum status
-Date: Fri, 11 Dec 2026 19:27:35 -0800
-Message-ID: <20261212032735.34033-1-scott.k.mitch1@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261210081227.74083-1-scott.k.mitch1@gmail.com>
-References: <20261210081227.74083-1-scott.k.mitch1@gmail.com>
+	by mails.dpdk.org (Postfix) with ESMTP id 0ADD5402D5;
+	Sat, 12 Dec 2026 14:32:18 +0100 (CET)
+Received: from BYAPR05CU005.outbound.protection.outlook.com
+ (mail-westusazon11010028.outbound.protection.outlook.com [52.101.85.28])
+ by mails.dpdk.org (Postfix) with ESMTPS id 0CED940264
+ for <dev@dpdk.org>; Sat, 12 Dec 2026 14:32:16 +0100 (CET)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=MbibD0E+YfW1WxfjUIl7y63R0ZCQqvOP6hxxeptqu9RCW7MwizLk2fxJXuVLuFaCwcyo9cxp5ROb+Y1s3SHFw9ObE/Kth94eHhhm+zmxvdupcPtb5zjJoCNrhhDYND4yMs+CIeQYCtCzdYOw6TqPPpZup+XC9uCl1p0yLU9DDbjEBVi6U6dbrXvib32aPZbN39z8KzAWB5op0Ib0BR9xfIw0sn1TvYbrKBQfqctwrcDpONdhkVSfzyj0GByW4tfl1E5/C3NmcjpKKp1l1kL7BbTjCHcnT6COrLw0+H5y0QAvOmhjN25CmXszlnUAS/rejjk9y2otUGsKK6nEwOmp5w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=p6QrGwM0FYN6qk8otcP9/MCeS3eZ0FTkYuOqNUc7OBE=;
+ b=kmydZ+v/Ai8oQC/5lzTZhdJx5q3lw19jpyd8rvpsij+orbThAziHnlh5boLK8VlfYUWMYzgHYJvfDrk4YjC8f3Yifgsn6RPoKAeyAf+S32qeSttyPK/sxJKZ96cmkFbX3glON+esVzn+gxZpMp2MHN94pcOuxSHluHGx3Fr7ts9ZQRta3duNI6IvX/42u6Ahs2smtv40l2QqjbKlHpbNtAKVKC/3OT1Rkk/xBcwSGYFTAgn60Btr9e7ELKXmcmUJijtHSM13k9ZuYbthNdUlcyDqGqqgqj12DJr7MhC+WplIIMOtowF+UcutdcsAquaOqlGaxyCUD4gULePss84iWA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.160) smtp.rcpttodomain=networkplumber.org
+ smtp.mailfrom=nvidia.com; dmarc=pass (p=reject sp=reject pct=100) action=none
+ header.from=nvidia.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=p6QrGwM0FYN6qk8otcP9/MCeS3eZ0FTkYuOqNUc7OBE=;
+ b=O3BQfJn8rpMKaOzqPduN+fGKPjC5/MM3SPh5+QUWZhTMWGayfV4ATWMCbL8DmSc7FqbsgTtYwJfnyUZo07gtbeEfRtd3n6DLX7wzwiC1R5v4B7pMgzOxGGGhJNVTRuvrRV2VUqO8geHBwxFFKgKRYE57aXdeFGjPOaH6u8LuQIE3QFPmb8vJZ0Ex3GmSmW56e0Cy7XO7FzadB8y9F9A2E3xEA7a6VTaQewTKycAEkVciM0aEuGJw8CUqhulIx64jI1TTDliorlZIjbbd8euCEc3hZptDQymUmpGukGsvG/Y2SCik9pSGpyTmW5ZXO62wuGz5HL9wzocb0uWAQ5qrng==
+Received: from CY5PR15CA0183.namprd15.prod.outlook.com (2603:10b6:930:81::29)
+ by CH2PR12MB4168.namprd12.prod.outlook.com (2603:10b6:610:a8::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Sat, 12 Dec
+ 2026 13:32:06 +0000
+Received: from PH2PEPF00048918.namprd05.prod.outlook.com
+ (2603:10b6:930:81:cafe::9) by CY5PR15CA0183.outlook.office365.com
+ (2603:10b6:930:81::29) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Sat,
+ 12 Dec 2026 13:32:06 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160)
+ smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ PH2PEPF00048918.mail.protection.outlook.com (10.167.243.74) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Sat, 12 Dec 2026 13:32:06 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Sat, 12 Dec
+ 2026 05:31:52 -0800
+Received: from nvidia.com (10.126.231.37) by rnnvmail201.nvidia.com
+ (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sat, 12 Dec
+ 2026 05:31:51 -0800
+Date: Sat, 12 Dec 2026 14:31:43 +0100
+From: Dariusz Sosnowski <dsosnowski@nvidia.com>
+To: Stephen Hemminger <stephen@networkplumber.org>
+CC: Thomas Monjalon <thomas@monjalon.net>, Andrew Rybchenko
+ <andrew.rybchenko@oktetlabs.ru>, Dmitry Kozlyuk <dmitry.kozliuk@gmail.com>,
+ Viacheslav Ovsiienko <viacheslavo@nvidia.com>, Bing Zhao <bingz@nvidia.com>,
+ Ori Kam <orika@nvidia.com>, Suanming Mou <suanmingm@nvidia.com>, Matan Azrad
+ <matan@nvidia.com>, <dev@dpdk.org>
+Subject: Re: [RFC PATCH 0/8] probe ports by network interface name
+Message-ID: <zrytz3egzpddy2wsvcrimh3rifzb7m5huyv4euaqxbwclca5ub@q6sovrwuzzha>
+References: <20261211135056.2698688-1-dsosnowski@nvidia.com>
+ <20261211092958.05b6dd9a@phoenix.local>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261211092958.05b6dd9a@phoenix.local>
+X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH2PEPF00048918:EE_|CH2PR12MB4168:EE_
+X-MS-Office365-Filtering-Correlation-Id: 53df32c3-9ccb-4182-f085-08df585450c5
+X-LD-Processed: 43083d15-7273-40c1-b7db-39efd9ccc17a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|82310400026|36860700016|1800799024|23010399003|376014|56012099006|5023799004|11063799006|4143699003|6133799003|13003099007|18002099003|22082099003|261028144727099003|261026121527099003|261026130827099003|261026140227099003|261021121427099003|261021123027099003|261021130227099003|261022105027099003|261009223027099003|261022113327099003|261022075727099003|261021135927099003|261022115727099003|261102130727099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: kL6fVH7kBXTnGDjLZWplyG8iQMUWwyMS2mSfmEnkxl+hD/MFGl1J261WyDnOaqBnhFdJC4lAbSjYk8Ez1dNZelVDUOx0znQxuDbhUI7havlyMEQquNn0P4AdqdsYQySAWpdTJdHN/wiHBScr8leVklmJkfcslExODniV45U/ZEV86EHrRU3cHml+dikbhyajZQF8+PrqZi35+XWmcB/CXveA6GL2V5FL+6R0yc+x8CYZtdrJqOjneJS0QnBO+tTHDUxTTE7nfeg5S9URSJ6TwjIF9z6sA3N6b2y/3vNvOl8I/aLNUkNtrkUYwPDt/G7sbqALz6YAFYP8n7f5nOL6uwqus+pdvCrSuV+h2XlJqOCH1MTbJOSDQYYejH5XS2iuJnfFc4h64hPa2rmIwN7ih1huN+ZKaSHssjKvmKiu8qlVGR2+pDo7RUXlrICe0gJ+03wG4pimyDRhgZDYqZ7FbXHs1e4s+I37Y/qk1urFYu0yPskltk6yA2b3fgFTUphr6mN27/KFd7oHphUzhQWmHgOrBwOeEQCb655JIJA/mO5Ll9glJiHzgAcAqXSKDXFx/+/hZQdVGRPB14OSQ0CB2/Fm/ggilvZbVdDodPEZIaVbOa4DuHuan21wCKKRchvFARatyuTWTdQnwi9JJ0cTqlbOV0NlWukZA9Z8P2IEW5GHO+JbzXlxoIW/DIxb6Wy3JC0TgYM6KUO9zWIZ6+24fg==
+X-Forefront-Antispam-Report: CIP:216.228.117.160; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:mail.nvidia.com; PTR:dc6edge1.nvidia.com; CAT:NONE;
+ SFS:(13230040)(82310400026)(36860700016)(1800799024)(23010399003)(376014)(56012099006)(5023799004)(11063799006)(4143699003)(6133799003)(13003099007)(18002099003)(22082099003)(261028144727099003)(261026121527099003)(261026130827099003)(261026140227099003)(261021121427099003)(261021123027099003)(261021130227099003)(261022105027099003)(261009223027099003)(261022113327099003)(261022075727099003)(261021135927099003)(261022115727099003)(261102130727099003)(261102123227099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: c883UVfendDyviK7wefu8D6hTzFy9VWShyBwDebG7HjeKn6G5Ral0zr4eE1BYDqkFTX+LczfJCdWc8h7CNnb476Us6jstBrHDiIH5bWIUUIsnwOz+hrQpPPq3GNRBeBCIzPJRJ3fg9rA/ZgUO2v8/qtu0agIxv5M7jgs8W+FkuGZw6X4JY0848IUb2gyzyjt90mQmyuNg0x2KFZELPG4aBf7ww/rmuNf2FbTTKVMxxArr5OFFOWGMfxGKXmM1RraBKPW7JuwIohGEeUWWNr2X9Hy4sERnvcZUi0H4aERsfQSUVTDLWUGdc6o0Yv07WrVXKDjoSV3KWO1Q5Zm2Bcexv/6C4j4E9m6VlFsJ6TOreWkDepLj3yv0riM2ZIQD/07txAGPHNFx0LWUwnfarb6ATEHf71TjEro5mArncqcd3AGMSO7lEyoYZ25h7KCnZG5
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 12 Dec 2026 13:32:06.4604 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 53df32c3-9ccb-4182-f085-08df585450c5
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a; Ip=[216.228.117.160];
+ Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource: PH2PEPF00048918.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR12MB4168
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -83,479 +112,493 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The kernel passes the Rx checksum status in the virtio_net_hdr ahead of
-each frame: VIRTIO_NET_HDR_F_DATA_VALID when the NIC or kernel verified
-the L4 checksum (CHECKSUM_UNNECESSARY), and VIRTIO_NET_HDR_F_NEEDS_CSUM
-when the packet comes from the local stack with a partial checksum. When
-Rx UDP or TCP checksum offload is enabled, report these as
-RTE_MBUF_F_RX_L4_CKSUM_GOOD and RTE_MBUF_F_RX_L4_CKSUM_NONE.
-TP_STATUS_CSUM_VALID is not used: before Linux 6.1 it is also set for
-CHECKSUM_COMPLETE, whose L4 checksum nothing has checked.
+Hi Stephen,
 
-The kernel does not report the IPv4 header checksum, so with Rx IPv4
-checksum offload enabled the PMD verifies it in software.
+Thank you for the review. My answers are inline.
 
-Applications on veth, for example, then no longer see packets from the
-local stack as having bad checksums.
+On Fri, Dec 11, 2026 at 09:29:58AM -0800, Stephen Hemminger wrote:
+> On Fri, 11 Dec 2026 14:50:48 +0100
+> Dariusz Sosnowski <dsosnowski@nvidia.com> wrote:
+> 
+> > Goal of this RFC is to provide a more ergonomic way to probe
+> > ports associated with existing Linux network interface.
+> > This patchset contains a minimal working example for mlx5 driver.
+> > Hopefully this could also benefit other drivers
+> > relying on network interfaces, such as tap or af_packet.
+> > 
+> > Bifurcated network drivers use existing system interfaces
+> > as a backend for DPDK port, such as Linux netdev or IB devices
+> > in case of mlx5 driver.
+> > 
+> > On Linux, NVIDIA NICs with embedded switch (E-Switch) expose
+> > additional representor netdevs for each port connected to the switch.
+> > Probing representors requires:
+> > 
+> > - knowledge of switch topology to properly encode representor,
+> > - knowledge of the primary PCI/auxiliary device for the switch.
+> > 
+> > First requires users to translate netdev to representor devarg,
+> > to encode PF and VF or SF number, along with possible
+> > PCI controller index in case of representors of external vports.
+> > This is done for example through parsing netdev's phys_port_name
+> > string or relevant devlink port attributes.
+> > 
+> > Second requires more complex logic in case of mlx5 driver.
+> > For setups with shared E-Switch, such as Multiport E-Switch,
+> > there are multiple PFs connected by a single IB device.
+> > User is required to provide the BDF of the PF bound to the IB device,
+> > which involves traversal of whole netdev to IB port, to IB device
+> > topology.
+> > 
+> > This series adds the "kernel_ifname" argument
+> > in the class layer of the Ethernet class:
+> > 
+> >   class=eth,kernel_ifname=<name>[/driver=<driver>,args...]
+> > 
+> > It selects a single port by its network interface name.
+> > EAL calls a new optional class callback with the class layer.
+> > Without bus layer, ethdev asks the callbacks registered by drivers
+> > for the device of the network interface,
+> > and sets the bus and the name of the device.
+> > The PMD gets the name from the class layer.
+> > EAL does not know the "kernel_ifname" key.
+> > 
+> > The bus layer cannot be given with "kernel_ifname",
+> > because the driver finds the device.
+> > "kernel_ifname" is not accepted in the device arguments
+> > of the simplified syntax, or in the driver layer.
+> > 
+> > This patchset specifically forbids usage of "kernel_ifname"
+> > and "representor" together, because resulting probing logic
+> > would become too complex. For example:
+> > 
+> >   class=eth,kernel_ifname=pf0vf3,representor=vf[0-1]
+> > 
+> > Opens a question how to implement and define the logic:
+> > 
+> > - probe union of matched ports
+> > - probe intersection of matched ports
+> > - kernel_ifname names the device,
+> >   representor means representor on the device
+> >   - this also contradicts one of the goals
+> >     which is to use ifname in place of representor
+> > 
+> > Combining two device arguments leads to more "loose" API.
+> > Combination is rejected to simplify the probing API.
+> > 
+> > The new class callback is added at the end of struct rte_class,
+> > which is in a public header.
+> > Classes are defined only by DPDK libraries,
+> > so the size change is ignored in the ABI check.
+> > Is it acceptable in 27.03?
+> > 
+> > Series contains:
+> > 
+> > - Patch 1 - Small mlx5 fix for error handling on devargs parse.
+> > - Patch 2 - Fix ethdev port iteration with "class=eth,..." devargs
+> >   which have a driver layer.
+> > - Patch 3 - Add rte_if_nametoindex() to avoid platform-dependent code
+> >   at ethdev layer.
+> > - Patch 4 - Add an optional class callback to EAL,
+> >   called by rte_devargs_parse() with the class layer.
+> >   Without bus layer, the class may designate the device.
+> > - Patch 5 - Add "kernel_ifname" class argument to ethdev:
+> >   device lookup through callbacks registered by drivers,
+> >   port iteration, and a helper for PMDs.
+> > - Patch 6 - Allow iteration by device name in all buses which support
+> >   "name" bus parameter. This allows mlx5 SFs to be properly iterated on
+> >   with RTE_ETH_FOREACH_MATCHING_DEV() macro.
+> > - Patch 7 - Add mlx5 common function finding the device
+> >   of a network interface through RDMA netlink.
+> > - Patch 8 - Add mlx5 support for probing ports
+> >   by kernel_ifname device argument.
+> > 
+> > Dariusz Sosnowski (8):
+> >   net/mlx5: fix error code on devargs parsing failure
+> >   ethdev: fix port iteration with driver layer
+> >   eal: add function to get network interface index
+> >   eal: allow device class to designate device
+> >   ethdev: add network interface name device argument
+> >   ethdev: support port iteration on generic buses
+> >   common/mlx5: find device of network interface
+> >   net/mlx5: support probing port by network interface name
+> > 
+> >  devtools/libabigail.abignore                  |   7 +
+> >  doc/api/doxy-api-index.md                     |   1 +
+> >  doc/guides/nics/mlx5.rst                      |  25 ++++
+> >  doc/guides/prog_guide/devargs.rst             |   4 +
+> >  doc/guides/prog_guide/ethdev/ethdev.rst       |  12 ++
+> >  .../common/mlx5/linux/mlx5_common_auxiliary.c |   2 +-
+> >  drivers/common/mlx5/linux/mlx5_common_os.c    | 103 ++++++++++++++
+> >  drivers/common/mlx5/mlx5_common.h             |   4 +
+> >  drivers/common/mlx5/mlx5_common_private.h     |   1 +
+> >  drivers/common/mlx5/windows/mlx5_common_os.c  |  16 +++
+> >  drivers/net/mlx5/linux/mlx5_os.c              |  53 ++++++-
+> >  drivers/net/mlx5/mlx5.c                       |   8 +-
+> >  lib/eal/common/eal_common_devargs.c           |   8 ++
+> >  lib/eal/include/meson.build                   |   1 +
+> >  lib/eal/include/rte_class.h                   |  16 +++
+> >  lib/eal/include/rte_devargs.h                 |   4 +
+> >  lib/eal/include/rte_if.h                      |  41 ++++++
+> >  lib/eal/unix/meson.build                      |   1 +
+> >  lib/eal/unix/rte_if.c                         |  22 +++
+> >  lib/eal/windows/meson.build                   |   1 +
+> >  lib/eal/windows/rte_if.c                      |  16 +++
+> >  lib/ethdev/ethdev_driver.h                    |  58 ++++++++
+> >  lib/ethdev/rte_class_eth.c                    | 131 ++++++++++++++++++
+> >  lib/ethdev/rte_ethdev.c                       |  25 ++--
+> >  24 files changed, 545 insertions(+), 15 deletions(-)
+> >  create mode 100644 lib/eal/include/rte_if.h
+> >  create mode 100644 lib/eal/unix/rte_if.c
+> >  create mode 100644 lib/eal/windows/rte_if.c
+> > 
+> > --
+> > 2.43.0
+> >
+> 
+> You don't need to add rte_if_nametoindex(). Instead use the common pattern
+> of introducing needed wrappers in Windows OS shim. Doing it that way
+> keeps EAL smaller.
 
-Signed-off-by: Scott Mitchell <scott.k.mitch1@gmail.com>
----
-v3:
-* Rebased on next-net, which now has the Tx checksum patch.
+Providing the wrappers in OS shim was something I looked into initially.
+I decided to go with the wrapper because of the following:
 
-v2:
-* Take the L4 status from the Rx virtio_net_hdr, not TP_STATUS_CSUM_VALID,
-  which before Linux 6.1 is also set for CHECKSUM_COMPLETE.
-* Verify the Rx IPv4 header checksum in software.
-* Test L4_CKSUM_GOOD through a TAP with IFF_NAPI, where GRO verifies the
-  TCP checksum, and IPv4 good and bad.
-* Depend on the Tx checksum patch, which sets PACKET_VNET_HDR.
+- if_nametoindex() has different semantics on Windows than Linux/FreeBSD
+    - According to Windows docs, when this function fails
+      it is not possible to determine an error code,
+      so no good error can be reported.
+    - Documentation lists ConvertInterface* APIs as preferred.
+    - https://learn.microsoft.com/en-us/windows/win32/api/netioapi/nf-netioapi-if_nametoindex
+- Adding this function shim requires:
+    - Including <net/if.h> in ethdev library code
+      which pulls in a lot of unnecessary (for now) definitions and declarations,
+      where only if_nametoindex is needed here.
+    - Adding net/if.h file to lib/eal/windows/include.
+      This will include iphlpapi.h header.
+      Linking additional library (iphlpapi) to EAL/ethdev will be needed.
 
- app/test/test_pmd_af_packet.c             | 208 +++++++++++++++++++++-
- doc/guides/nics/af_packet.rst             |   8 +
- doc/guides/rel_notes/release_27_03.rst    |   2 +
- drivers/net/af_packet/rte_eth_af_packet.c |  61 ++++++-
- 4 files changed, 269 insertions(+), 10 deletions(-)
+If the above is acceptable, I'll move to OS shim solution.
+Also, this might not be needed if we move to kernel_ifindex (see below).
 
-diff --git a/app/test/test_pmd_af_packet.c b/app/test/test_pmd_af_packet.c
-index 459971e38c..56b20d5091 100644
---- a/app/test/test_pmd_af_packet.c
-+++ b/app/test/test_pmd_af_packet.c
-@@ -7,6 +7,7 @@
- #include <inttypes.h>
- #include <sys/ioctl.h>
- #include <sys/socket.h>
-+#include <sys/uio.h>
- #include <linux/if.h>
- #include <linux/if_packet.h>
- #include <linux/if_tun.h>
-@@ -82,6 +83,7 @@ struct tag_count {
- /* Test device names */
- #define AF_PACKET_DEV_NAME "net_af_packet_test"
- #define TAP_DEV_NAME "dpdkafptest"
-+#define TAP_VNET_DEV_NAME "dpdkafpvnet"
- 
- /* Frames built by fill_seq_frame(), with an IEEE local experimental EtherType */
- #define TEST_ETHER_TYPE 0x88B5
-@@ -114,11 +116,11 @@ static bool port_created;
- static bool port_started;
- 
- /*
-- * Create a TAP interface for testing.
-+ * Create a TAP interface for testing, with extra TUNSETIFF flags.
-  * Returns fd on success, -1 on failure.
-  */
- static int
--create_tap_interface(const char *name)
-+create_tap_interface(const char *name, short flags)
- {
- 	struct ifreq ifr;
- 	int fd, ret;
-@@ -131,7 +133,7 @@ create_tap_interface(const char *name)
- 	}
- 
- 	memset(&ifr, 0, sizeof(ifr));
--	ifr.ifr_flags = IFF_TAP | IFF_NO_PI;
-+	ifr.ifr_flags = IFF_TAP | IFF_NO_PI | flags;
- 	snprintf(ifr.ifr_name, IFNAMSIZ, "%s", name);
- 
- 	ret = ioctl(fd, TUNSETIFF, &ifr);
-@@ -436,19 +438,18 @@ layout_devargs(char *buf, size_t size, const char *extra)
- 	return framecnt;
- }
- 
--/* Helper: Create, configure and start an extra af_packet port on the TAP. */
-+/* Helper: Create, configure and start an extra af_packet port with conf. */
- static int
--create_test_port(const char *name, const char *args, uint64_t tx_offloads,
--		 uint16_t *pid)
-+create_test_port_conf(const char *name, const char *args,
-+		      const struct rte_eth_conf *conf, uint16_t *pid)
- {
--	struct rte_eth_conf conf = { .txmode.offloads = tx_offloads };
- 	int ret;
- 
- 	ret = create_af_packet_port(name, args, pid);
- 	if (ret != 0)
- 		return ret;
- 
--	ret = rte_eth_dev_configure(*pid, 1, 1, &conf);
-+	ret = rte_eth_dev_configure(*pid, 1, 1, conf);
- 	if (ret == 0)
- 		ret = rte_eth_rx_queue_setup(*pid, 0, RING_SIZE,
- 					     rte_eth_dev_socket_id(*pid), NULL, mp);
-@@ -464,6 +465,16 @@ create_test_port(const char *name, const char *args, uint64_t tx_offloads,
- 	return ret;
- }
- 
-+/* Helper: Create, configure and start an extra af_packet port on the TAP. */
-+static int
-+create_test_port(const char *name, const char *args, uint64_t tx_offloads,
-+		 uint16_t *pid)
-+{
-+	struct rte_eth_conf conf = { .txmode.offloads = tx_offloads };
-+
-+	return create_test_port_conf(name, args, &conf, pid);
-+}
-+
- /*
-  * Helper: Build a TEST_ETHER_TYPE frame of len bytes carrying seq and a
-  * payload pattern derived from it.
-@@ -691,7 +702,7 @@ test_af_packet_setup(void)
- 	}
- 
- 	/* Create TAP interface for testing */
--	tap_fd = create_tap_interface(TAP_DEV_NAME);
-+	tap_fd = create_tap_interface(TAP_DEV_NAME, 0);
- 	if (tap_fd >= 0)
- 		tap_created = true;
- 	else {
-@@ -2465,6 +2476,184 @@ test_af_packet_tx_cksum(void)
- 	return ret;
- }
- 
-+/* Rx checksum test frames: two seq frames, then IPv4 TCP frames with id as source port */
-+enum { RXCK_PARTIAL, RXCK_PLAIN, RXCK_TCP, RXCK_BAD_IP, RXCK_NB };
-+#define RXCK_TCP_DST_PORT 0x4321
-+#define RXCK_FLAGS_MASK (RTE_MBUF_F_RX_L4_CKSUM_MASK | RTE_MBUF_F_RX_IP_CKSUM_MASK)
-+
-+/* Helper: Build Rx checksum test frame id and its virtio_net_hdr. Returns its length. */
-+static size_t
-+build_rx_cksum_frame(uint8_t *frame, unsigned int id, struct virtio_net_hdr *vh)
-+{
-+	struct rte_ether_hdr *eth = (struct rte_ether_hdr *)frame;
-+	struct rte_ipv4_hdr *ip = (struct rte_ipv4_hdr *)(eth + 1);
-+	struct rte_tcp_hdr *tcp = (struct rte_tcp_hdr *)(ip + 1);
-+
-+	memset(vh, 0, sizeof(*vh));
-+	if (id < RXCK_TCP) {
-+		/* partial: the kernel only needs csum_start past a minimum IP header */
-+		if (id == RXCK_PARTIAL) {
-+			vh->flags = VIRTIO_NET_HDR_F_NEEDS_CSUM;
-+			vh->csum_start = sizeof(*eth) + sizeof(*ip);
-+		}
-+		fill_seq_frame(frame, TEST_FRAME_LEN, &FD_MAC_TAG, id);
-+		return TEST_FRAME_LEN;
-+	}
-+
-+	/* exact IP length, ID 0 and DF so GRO checks the TCP checksum */
-+	memset(frame, 0, sizeof(*eth) + sizeof(*ip) + sizeof(*tcp));
-+	memset(&eth->dst_addr, 0xFF, RTE_ETHER_ADDR_LEN);
-+	rte_ether_addr_copy(&FD_MAC_TAG, &eth->src_addr);
-+	eth->ether_type = rte_cpu_to_be_16(RTE_ETHER_TYPE_IPV4);
-+	ip->version_ihl = RTE_IPV4_VHL_DEF;
-+	ip->total_length = rte_cpu_to_be_16(sizeof(*ip) + sizeof(*tcp));
-+	ip->fragment_offset = rte_cpu_to_be_16(RTE_IPV4_HDR_DF_FLAG);
-+	ip->time_to_live = 64;
-+	ip->next_proto_id = IPPROTO_TCP;
-+	ip->src_addr = rte_cpu_to_be_32(RTE_IPV4(10, 0, 0, 1));
-+	ip->dst_addr = rte_cpu_to_be_32(RTE_IPV4(10, 0, 0, 2));
-+	tcp->src_port = rte_cpu_to_be_16(id);
-+	tcp->dst_port = rte_cpu_to_be_16(RXCK_TCP_DST_PORT);
-+	tcp->data_off = (sizeof(*tcp) / 4) << 4;
-+	tcp->tcp_flags = RTE_TCP_ACK_FLAG;
-+	tcp->cksum = rte_ipv4_udptcp_cksum(ip, tcp);
-+	ip->hdr_checksum = rte_ipv4_cksum(ip);
-+	if (id == RXCK_BAD_IP)
-+		ip->hdr_checksum ^= 0xffff;
-+	return sizeof(*eth) + sizeof(*ip) + sizeof(*tcp);
-+}
-+
-+/* Helper: Return the id of a frame from build_rx_cksum_frame(), or -1. */
-+static int
-+rx_cksum_frame_id(const uint8_t *frame, size_t len)
-+{
-+	const struct rte_ether_hdr *eth = (const struct rte_ether_hdr *)frame;
-+	const struct rte_tcp_hdr *tcp;
-+	int64_t seq;
-+	uint16_t id;
-+
-+	seq = check_seq_frame(frame, len, &FD_MAC_TAG, TEST_FRAME_LEN);
-+	if (seq >= 0 && seq < RXCK_TCP)
-+		return seq;
-+	if (len < sizeof(*eth) + sizeof(struct rte_ipv4_hdr) + sizeof(*tcp) ||
-+	    eth->ether_type != rte_cpu_to_be_16(RTE_ETHER_TYPE_IPV4) ||
-+	    !rte_is_same_ether_addr(&eth->src_addr, &FD_MAC_TAG))
-+		return -1;
-+	tcp = (const struct rte_tcp_hdr *)(frame + sizeof(*eth) + sizeof(struct rte_ipv4_hdr));
-+	id = rte_be_to_cpu_16(tcp->src_port);
-+	if (tcp->dst_port != rte_cpu_to_be_16(RXCK_TCP_DST_PORT) || id < RXCK_TCP || id >= RXCK_NB)
-+		return -1;
-+	return id;
-+}
-+
-+/*
-+ * Helper: Inject the Rx checksum test frames through fd and check the L4 and
-+ * IP checksum flags the port reports for each.
-+ */
-+static int
-+check_rx_cksum_flags(int fd, uint16_t pid, const uint64_t *expect)
-+{
-+	uint8_t frame[TEST_FRAME_LEN];
-+	struct virtio_net_hdr vh;
-+	struct iovec iov[2] = {
-+		{ .iov_base = &vh, .iov_len = sizeof(vh) },
-+		{ .iov_base = frame },
-+	};
-+	struct rte_mbuf *bufs[BURST_SIZE];
-+	bool seen[RXCK_NB] = { false };
-+	unsigned int i, nb_seen = 0;
-+	uint64_t elapsed, flags;
-+	uint16_t j, nb_rx;
-+	int id, ret = TEST_SUCCESS;
-+
-+	for (i = 0; i < RXCK_NB; i++) {
-+		iov[1].iov_len = build_rx_cksum_frame(frame, i, &vh);
-+		if (writev(fd, iov, RTE_DIM(iov)) != (ssize_t)(sizeof(vh) + iov[1].iov_len)) {
-+			printf("TAP write failed: %s\n", strerror(errno));
-+			return TEST_FAILED;
-+		}
-+	}
-+
-+	for (elapsed = 0; nb_seen < RXCK_NB && elapsed < TAP_READ_TIMEOUT_US;
-+	     elapsed += STATS_POLL_INTERVAL_US) {
-+		nb_rx = rte_eth_rx_burst(pid, 0, bufs, BURST_SIZE);
-+		for (j = 0; j < nb_rx; j++) {
-+			id = rx_cksum_frame_id(rte_pktmbuf_mtod(bufs[j], uint8_t *),
-+					       rte_pktmbuf_data_len(bufs[j]));
-+			if (id < 0 || seen[id])
-+				continue;
-+			seen[id] = true;
-+			nb_seen++;
-+			flags = bufs[j]->ol_flags & RXCK_FLAGS_MASK;
-+			if (flags != expect[id]) {
-+				printf("Frame %d: cksum flags 0x%" PRIx64 ", expected 0x%" PRIx64 "\n",
-+				       id, flags, expect[id]);
-+				ret = TEST_FAILED;
-+			}
-+		}
-+		rte_pktmbuf_free_bulk(bufs, nb_rx);
-+		if (nb_rx == 0)
-+			rte_delay_us_block(STATS_POLL_INTERVAL_US);
-+	}
-+	if (nb_seen < RXCK_NB) {
-+		printf("RX: %u of %u frames arrived\n", nb_seen, RXCK_NB);
-+		return TEST_FAILED;
-+	}
-+	return ret;
-+}
-+
-+/*
-+ * Test: Rx checksum status, through a TAP with IFF_NAPI so GRO checks TCP
-+ * checksums. A partial frame (NEEDS_CSUM) is reported as L4 checksum none, a
-+ * TCP frame GRO verified as L4 checksum good, and IPv4 headers as IP checksum
-+ * good or bad. With the offloads disabled no flags are reported.
-+ */
-+static int
-+test_af_packet_rx_cksum(void)
-+{
-+	static const uint64_t enabled[RXCK_NB] = {
-+		[RXCK_PARTIAL] = RTE_MBUF_F_RX_L4_CKSUM_NONE,
-+		[RXCK_PLAIN] = 0,
-+		[RXCK_TCP] = RTE_MBUF_F_RX_L4_CKSUM_GOOD | RTE_MBUF_F_RX_IP_CKSUM_GOOD,
-+		[RXCK_BAD_IP] = RTE_MBUF_F_RX_IP_CKSUM_BAD,
-+	};
-+	static const uint64_t disabled[RXCK_NB] = { 0 };
-+	const char *name = "net_af_packet_rx_cksum";
-+	struct rte_eth_conf conf = {
-+		.rxmode.offloads = RTE_ETH_RX_OFFLOAD_IPV4_CKSUM |
-+			RTE_ETH_RX_OFFLOAD_UDP_CKSUM | RTE_ETH_RX_OFFLOAD_TCP_CKSUM,
-+	};
-+	uint16_t pid;
-+	int fd, ret;
-+
-+	if (!tap_created) {
-+		printf("SKIPPED: TAP interface not available (need root)\n");
-+		return TEST_SKIPPED;
-+	}
-+
-+	fd = create_tap_interface(TAP_VNET_DEV_NAME, IFF_VNET_HDR | IFF_NAPI);
-+	if (fd < 0) {
-+		printf("SKIPPED: TAP interface with IFF_VNET_HDR and IFF_NAPI not available\n");
-+		return TEST_SKIPPED;
-+	}
-+
-+	ret = create_test_port_conf(name, "iface=" TAP_VNET_DEV_NAME, &conf, &pid);
-+	if (ret == 0) {
-+		ret = check_rx_cksum_flags(fd, pid, enabled);
-+		destroy_test_port(name, pid);
-+	}
-+	if (ret == 0) {
-+		conf.rxmode.offloads = 0;
-+		ret = create_test_port_conf(name, "iface=" TAP_VNET_DEV_NAME, &conf, &pid);
-+		if (ret == 0) {
-+			ret = check_rx_cksum_flags(fd, pid, disabled);
-+			destroy_test_port(name, pid);
-+		}
-+	}
-+	destroy_tap_interface(fd);
-+	return ret == 0 ? TEST_SUCCESS : TEST_FAILED;
-+}
-+
- static struct unit_test_suite af_packet_test_suite = {
- 	.suite_name = "AF_PACKET PMD Unit Test Suite",
- 	.setup = test_af_packet_setup,
-@@ -2495,6 +2684,7 @@ static struct unit_test_suite af_packet_test_suite = {
- 		TEST_CASE(test_af_packet_tx_mbuf_accounting),
- 		TEST_CASE(test_af_packet_tx_ring_full),
- 		TEST_CASE(test_af_packet_tx_cksum),
-+		TEST_CASE(test_af_packet_rx_cksum),
- 		TEST_CASE(test_af_packet_qdisc_bypass),
- 		TEST_CASE(test_af_packet_multi_queue),
- 		TEST_CASE(test_af_packet_fanout_modes),
-diff --git a/doc/guides/nics/af_packet.rst b/doc/guides/nics/af_packet.rst
-index 1403c56b00..dc2c762654 100644
---- a/doc/guides/nics/af_packet.rst
-+++ b/doc/guides/nics/af_packet.rst
-@@ -102,5 +102,13 @@ Features and Limitations
-    checksum, in the NIC when it supports it. Tunnel offloads are not supported;
-    packets that request checksums with tunnel offload flags, or with IPv6
-    extension headers other than Hop-by-Hop and Destination Options, are dropped.
-+*  With ``RTE_ETH_RX_OFFLOAD_UDP_CKSUM`` or ``RTE_ETH_RX_OFFLOAD_TCP_CKSUM``
-+   enabled, the PMD reports the checksum status from the Rx ``virtio_net_hdr``:
-+   ``RTE_MBUF_F_RX_L4_CKSUM_GOOD`` when the NIC or kernel verified the L4
-+   checksum (``CHECKSUM_UNNECESSARY``), ``RTE_MBUF_F_RX_L4_CKSUM_NONE`` for
-+   packets from the local stack whose checksum is not yet filled in, and
-+   unknown otherwise.
-+   With ``RTE_ETH_RX_OFFLOAD_IPV4_CKSUM`` enabled, the PMD verifies the IPv4
-+   header checksum, which the kernel does not report.
- *  The PMD will add the kernel packet timestamp with nanoseconds resolution and
-    UNIX origo, i.e. time since 1-JAN-1970 UTC, if ``RTE_ETH_RX_OFFLOAD_TIMESTAMP`` is enabled.
-diff --git a/doc/guides/rel_notes/release_27_03.rst b/doc/guides/rel_notes/release_27_03.rst
-index cd7395ea88..ed342b8308 100644
---- a/doc/guides/rel_notes/release_27_03.rst
-+++ b/doc/guides/rel_notes/release_27_03.rst
-@@ -60,6 +60,8 @@ New Features
-   * Added Tx checksum offload for IPv4, UDP and TCP, completed by the kernel
-     through ``PACKET_VNET_HDR``. The header takes 10 bytes from every Rx and Tx
-     frame, so the largest packet for a given ``framesz`` is 10 bytes smaller.
-+  * Added Rx L4 checksum status reported by the kernel, and Rx IPv4 header
-+    checksum verification.
- 
- * **Updated Huawei hinic3 ethernet driver.**
- 
-diff --git a/drivers/net/af_packet/rte_eth_af_packet.c b/drivers/net/af_packet/rte_eth_af_packet.c
-index 920c7293ee..93d23f6712 100644
---- a/drivers/net/af_packet/rte_eth_af_packet.c
-+++ b/drivers/net/af_packet/rte_eth_af_packet.c
-@@ -85,6 +85,8 @@ struct __rte_cache_aligned pkt_rx_queue {
- 	uint8_t vlan_strip;
- 	uint8_t timestamp_offloading;
- 	uint8_t scatter_enabled;
-+	uint8_t rx_cksum;
-+	uint8_t rx_ip_cksum;
- 	uint8_t ignore_outgoing;
- 
- 	volatile unsigned long rx_pkts;
-@@ -121,6 +123,8 @@ struct pmd_internals {
- 	struct pkt_tx_queue *tx_queue;
- 	uint8_t vlan_strip;
- 	uint8_t timestamp_offloading;
-+	uint8_t rx_cksum;
-+	uint8_t rx_ip_cksum;
- };
- 
- static const char *valid_arguments[] = {
-@@ -205,6 +209,37 @@ tpacket_write_status(struct tpacket2_hdr *ppd, uint32_t status)
- 			rte_memory_order_release);
- }
- 
-+/* Verify the IPv4 header checksum, which the kernel does not report, in the frame */
-+static inline uint64_t
-+af_packet_rx_ip_cksum(const uint8_t *data, uint32_t len)
-+{
-+	const struct rte_ether_hdr *eth = (const struct rte_ether_hdr *)data;
-+	const struct rte_ipv4_hdr *ip;
-+	uint32_t l2_len = sizeof(*eth);
-+	uint16_t type;
-+	int i;
-+
-+	if (unlikely(len < l2_len))
-+		return RTE_MBUF_F_RX_IP_CKSUM_UNKNOWN;
-+	type = eth->ether_type;
-+	/* the kernel usually strips the outer tag; skip up to two left in the data */
-+	for (i = 0; i < 2 && (type == RTE_BE16(RTE_ETHER_TYPE_VLAN) ||
-+			      type == RTE_BE16(RTE_ETHER_TYPE_QINQ)); i++) {
-+		if (unlikely(len < l2_len + sizeof(struct rte_vlan_hdr)))
-+			return RTE_MBUF_F_RX_IP_CKSUM_UNKNOWN;
-+		type = ((const struct rte_vlan_hdr *)(data + l2_len))->eth_proto;
-+		l2_len += sizeof(struct rte_vlan_hdr);
-+	}
-+	if (type != RTE_BE16(RTE_ETHER_TYPE_IPV4))
-+		return RTE_MBUF_F_RX_IP_CKSUM_UNKNOWN;
-+
-+	ip = (const struct rte_ipv4_hdr *)(data + l2_len);
-+	if (unlikely(len < l2_len + sizeof(*ip) || rte_ipv4_hdr_len(ip) < sizeof(*ip) ||
-+		     len < l2_len + rte_ipv4_hdr_len(ip)))
-+		return RTE_MBUF_F_RX_IP_CKSUM_BAD;
-+	return rte_ipv4_cksum(ip) == 0 ? RTE_MBUF_F_RX_IP_CKSUM_GOOD : RTE_MBUF_F_RX_IP_CKSUM_BAD;
-+}
-+
- static uint16_t
- eth_af_packet_rx(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts)
- {
-@@ -297,6 +332,22 @@ eth_af_packet_rx(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts)
- 			}
- 		}
- 
-+		/*
-+		 * The kernel sets DATA_VALID only for CHECKSUM_UNNECESSARY; before Linux 6.1
-+		 * TP_STATUS_CSUM_VALID also covers unchecked CHECKSUM_COMPLETE, so it isn't used.
-+		 */
-+		if (pkt_q->rx_cksum) {
-+			const struct virtio_net_hdr *vh = (const struct virtio_net_hdr *)
-+				((uint8_t *)ppd + ppd->tp_mac - sizeof(*vh));
-+
-+			if (vh->flags & VIRTIO_NET_HDR_F_DATA_VALID)
-+				mbuf->ol_flags |= RTE_MBUF_F_RX_L4_CKSUM_GOOD;
-+			else if (vh->flags & VIRTIO_NET_HDR_F_NEEDS_CSUM)
-+				mbuf->ol_flags |= RTE_MBUF_F_RX_L4_CKSUM_NONE;
-+		}
-+		if (pkt_q->rx_ip_cksum)
-+			mbuf->ol_flags |= af_packet_rx_ip_cksum(pbuf, pkt_len);
-+
- 		/* add kernel provided timestamp when offloading is enabled */
- 		if (pkt_q->timestamp_offloading) {
- 			/* since TPACKET_V2 timestamps are provided in nanoseconds resolution */
-@@ -600,6 +651,9 @@ eth_dev_configure(struct rte_eth_dev *dev)
- 
- 	internals->vlan_strip = !!(rxmode->offloads & RTE_ETH_RX_OFFLOAD_VLAN_STRIP);
- 	internals->timestamp_offloading = !!(rxmode->offloads & RTE_ETH_RX_OFFLOAD_TIMESTAMP);
-+	internals->rx_cksum = !!(rxmode->offloads &
-+		(RTE_ETH_RX_OFFLOAD_UDP_CKSUM | RTE_ETH_RX_OFFLOAD_TCP_CKSUM));
-+	internals->rx_ip_cksum = !!(rxmode->offloads & RTE_ETH_RX_OFFLOAD_IPV4_CKSUM);
- 	return 0;
- }
- 
-@@ -624,7 +678,10 @@ eth_dev_info(struct rte_eth_dev *dev, struct rte_eth_dev_info *dev_info)
- 		RTE_ETH_TX_OFFLOAD_TCP_CKSUM;
- 	dev_info->rx_offload_capa = RTE_ETH_RX_OFFLOAD_VLAN_STRIP |
- 		RTE_ETH_RX_OFFLOAD_TIMESTAMP |
--		RTE_ETH_RX_OFFLOAD_SCATTER;
-+		RTE_ETH_RX_OFFLOAD_SCATTER |
-+		RTE_ETH_RX_OFFLOAD_IPV4_CKSUM |
-+		RTE_ETH_RX_OFFLOAD_UDP_CKSUM |
-+		RTE_ETH_RX_OFFLOAD_TCP_CKSUM;
- 
- 	return 0;
- }
-@@ -818,6 +875,8 @@ eth_rx_queue_setup(struct rte_eth_dev *dev,
- 	pkt_q->in_port = dev->data->port_id;
- 	pkt_q->vlan_strip = internals->vlan_strip;
- 	pkt_q->timestamp_offloading = internals->timestamp_offloading;
-+	pkt_q->rx_cksum = internals->rx_cksum;
-+	pkt_q->rx_ip_cksum = internals->rx_ip_cksum;
- 	pkt_q->scatter_enabled = scatter_enabled;
- 
- 	return 0;
--- 
-2.54.0 (Apple Git-157)
+> Also ifnames are not a stable thing, they can change
+> while application is running.
 
+Agreed that it might cause some problems.
+Documented assumption here was that port is probed after network interface
+reached its final name because of udev, but users might change the names manually after that point.
+
+Alternative is to move to kernel_ifindex.
+
+What do you think about replacing kernel_ifname with kernel_ifindex?
+This would delegate the translation of the name to the application:
+
+  class=eth,kernel_ifindex=<index>[/driver=<driver>,args...]
+
+> 
+> 
+> The AI review came up with some things.
+> 
+> Review: [RFC 0/8] probe port by kernel network interface name
+> Dariusz Sosnowski, 11 Dec 2026
+> 
+> Applied cleanly to main (27.03-rc0). EAL, ethdev, bus and net/null
+> build with -Dwerror=true on Linux after patch 8. common/mlx5 and
+> net/mlx5 were not compiled (no rdma-core in the build environment).
+> 
+> Series summary
+> --------------
+> 
+> The direction is reasonable: the key lives in the eth class layer,
+> the resolver hook is generic in ethdev, and only the bond case
+> really needs driver knowledge (RDMA netlink). Four things need
+> rework before this goes past RFC:
+> 
+> - Patch 4 changes the layout of struct rte_class, which is in an
+>   installed header and registered through the stable
+>   rte_class_register(). 27.03 is not an ABI window.
+> - Patch 3 adds a public EAL API that is not needed; a Windows
+>   header shim for if_nametoindex() is enough.
+> - The interface name is resolved again at every step (resolver,
+>   probe, each iterator match) instead of once; only the ifindex is
+>   stable while the application runs.
+> - Two -a options resolving to the same device are silently
+>   collapsed to one, and the bond path in patch 8 can spawn the
+>   same representor twice under different port names.
+> 
+> 
+> Patch 3/8 eal: add function to get network interface index
+> -----------------------------------------------------------
+> 
+> Warning:
+> 
+> A new public header and experimental API is too much for a
+> one-line wrapper. The only caller, eth_kernel_ifname_cmp(), checks
+> for 0 and never looks at rte_errno, so the wrapper adds nothing.
+> 
+> Drop this patch. Windows has if_nametoindex() with the POSIX
+> signature in iphlpapi, so a header shim alongside the existing
+> dirent.h and sys/queue.h shims is enough:
+> 
+>   /* lib/eal/windows/include/net/if.h */
+>   #ifndef _NET_IF_H_
+>   #define _NET_IF_H_
+> 
+>   #include <rte_windows.h>
+>   #include <iphlpapi.h>
+> 
+>   #ifndef IF_NAMESIZE
+>   #define IF_NAMESIZE 16
+>   #endif
+> 
+>   #endif
+> 
+> Add iphlpapi to the EAL Windows ext_deps next to ws2_32. Keep it
+> as its own header rather than in rte_os_shim.h, so iphlpapi is not
+> pulled into every user of the shim. ethdev then includes
+> <net/if.h> and calls if_nametoindex() directly.
+
+Discussed above regarding rte_if_nametoindex().
+
+> 
+> 
+> Patch 4/8 eal: allow device class to designate device
+> ------------------------------------------------------
+> 
+> Warning:
+> 
+> struct rte_class is in rte_class.h, which is in the public headers
+> list, and rte_class_register() is exported as a stable symbol. An
+> out-of-tree class built against the old header has no
+> devargs_parse member; rte_devargs_parse() then reads past the end
+> of that object and calls whatever is there. The abignore entry
+> justifies this with "classes are defined only by DPDK libraries",
+> which the API does not enforce.
+> 
+> Either wait for the 27.11 ABI window, or keep the struct unchanged
+> and add a separate registration, for example:
+> 
+>   __rte_experimental
+>   int rte_class_devargs_parse_register(struct rte_class *cls,
+>                                        rte_class_devargs_parse_t fn);
+> 
+> with the callback table kept privately in eal_common_class.c.
+
+It'll be updated in v2 - Internal rte_class_devargs_parse_register()
+will be added, similar to how ethdev implements it in this
+patchset to avoid ABI change.
+No need for __rte_experimental, since it can be internal API.
+
+> 
+> Info:
+> 
+> The bus hook runs inside rte_devargs_layers_parse() but the new
+> class hook runs only in rte_devargs_parse(). rte_dev_iterator_init()
+> calls rte_devargs_layers_parse() directly and never sees the class
+> designation. Fine for this series, but the asymmetry should be
+> stated in the rte_class_devargs_parse_t doc comment.
+
+Ok, v2 will document that.
+
+> 
+> 
+> Patch 5/8 ethdev: add network interface name device argument
+> -------------------------------------------------------------
+> 
+> Warning:
+> 
+> The interface name is a user-changeable label, and the series
+> keeps it as the reference long after probe. The name is not
+> interpreted anywhere (good), but it is turned into an ifindex
+> independently at each step:
+> 
+>   - eth_devargs_parse() -> resolver -> if_nametoindex() in
+>     mlx5_kernel_ifname_dev_name()
+>   - mlx5_os_pci_probe_pf() / mlx5_os_auxiliary_probe(),
+>     if_nametoindex() again
+>   - eth_kernel_ifname_cmp(), if_nametoindex() for every port on
+>     every iteration step
+> 
+> Only the ifindex is stable while the application runs. Names are
+> not: at boot, udev rules and NetworkManager rename interfaces while
+> the application may already be starting. Each lookup can see a
+> different name space:
+> 
+>   - before the rename, the configured name does not exist yet and
+>     probe fails with "No device found"
+>   - worse, the configured name may be a transient kernel name
+>     (eth1) that at that moment belongs to a different netdev, so
+>     the wrong port is probed
+>   - between probe and the testpmd attach iteration, the port can be
+>     renamed and is no longer found
+>   - a secondary process re-parsing the same devargs string through
+>     hotplug_mp later resolves a different device or none
+> 
+> Resolve the name once, in eth_devargs_parse(), and carry the
+> ifindex from there on:
+> 
+>   - resolver callback takes the ifindex:
+>       typedef int (*rte_eth_kernel_ifname_resolve_t)(
+>               unsigned int ifindex, struct rte_devargs *da);
+>   - struct rte_eth_devargs holds "unsigned int kernel_ifindex"
+>     instead of the char[16] name, and the mlx5 probe paths compare
+>     list[i].ifindex / spawn.ifindex against it directly
+>   - rte_eth_iterator_init() resolves kernel_ifname once and rewrites
+>     the class string to an ifindex key, so eth_dev_match() compares
+>     dev_info.if_index against a number and never touches the name
+> 
+> The name should only appear in log messages after that point.
+> 
+> Resolving once fixes everything after probe, but not the boot race
+> at the lookup itself; that is inherent to selecting by name. The
+> documentation in ethdev.rst and mlx5.rst must say so: the
+> application has to start after interface naming has settled (for
+> systemd, order the unit after the udev and NetworkManager units
+> that rename the interface), and transient kernel names must not be
+> used.
+
+Discussed above - using kernel_ifindex as an alternative.
+
+> 
+> Devargs from the EAL command line are matched to devices with
+> rte_bus_find_devargs(), which returns the first entry with the
+> same bus and name. Both of these resolve to the same PCI device:
+> 
+>   -a class=eth,kernel_ifname=pf0vf0 -a class=eth,kernel_ifname=pf0vf1
+> 
+> The second entry is never used and pf0vf1 is silently not probed.
+> The same happens when mixed with a legacy
+> "-a <BDF>,representor=vf1". The representor syntax can express a
+> list; kernel_ifname cannot, so users will hit this immediately.
+> At minimum reject it: in rte_devargs_add(), fail when an entry with
+> the same bus and name is already in devargs_list. Better, allow a
+> list value (kernel_ifname=[pf0vf0,pf0vf1]) and resolve each name,
+> requiring they designate the same device.
+
+Agreed, will adjust in v2:
+
+- A list value: kernel_ifname=[pf0vf0,pf0vf1]
+  (or kernel_ifindex=[12,13]). All entries must designate
+  the same device. The PMD probes all listed ports, and fails
+  if one of them is not a port of the device.
+- rte_devargs_add() fails if an entry for the same device exists,
+  and one of the two entries got its device from the class layer.
+  A -b with such an entry fails too.
+
+> 
+> Info:
+> 
+> eth_kernel_ifname_cmp() matches any port whose dev_info.if_index
+> equals the interface. af_xdp and tap also report the netdev they
+> are attached to, so "class=eth,kernel_ifname=eth1" in testpmd
+> port attach will also set up an af_xdp port bound to eth1. Restrict
+> the iterator match to ports whose rte_device is the one the
+> resolver designated, or document it.
+
+Agreed. In v2, rte_eth_iterator_init() will call rte_devargs_parse()
+for a "class=eth,..." string. If the class designates a device,
+the iterator matches only the ports of this device.
+
+> 
+> rte_eth_devargs_parse_kernel_ifname() must be called after
+> rte_eth_devargs_parse() because the latter clears eth_devargs.
+> That ordering dependency is easy to get wrong in the next PMD;
+> consider folding it into a single helper taking struct rte_devargs.
+> 
+> A generic Linux fallback resolver in ethdev, reading the
+> /sys/class/net/<name>/device link (PCI function or auxiliary SF),
+> would cover PF, VF, SF and representor netdevs of any driver.
+> Only the mlx5 bond case needs the RDMA netlink walk in patch 7.
+> Without it the new class key works for one vendor only.
+
+Regarding fallback resolver, I prefer not to add it:
+
+- Most PMDs do not read the new key. With a generic fallback,
+  such a PMD would probe the device with its default ports
+  and ignore the key, with no error. Now, only a driver which
+  supports the key registers a callback, so the user gets
+  an error.
+- For a NIC which is not bifurcated, the network interface exists
+  only while the kernel driver owns the device. Then the DPDK PMD
+  cannot probe it.
+- It is Linux-only code in ethdev.
+
+Alternatively, it could be an opt-in default resolver, so any PMD relying
+on Linux network interfaces would inherit implementation from ethdev.
+
+> 
+> Release notes entry for the new class argument is missing.
+
+v2 will cover release notes.
+
+> 
+> 
+> Patch 6/8 ethdev: support port iteration on generic buses
+> ----------------------------------------------------------
+> 
+> Info:
+> 
+> The commit message describes a bug (ports of an attached auxiliary
+> device are not set up by testpmd) present since the auxiliary bus
+> was added. Add a Fixes: tag and Cc: stable@dpdk.org, like patch 2.
+
+v2 will add the tags.
+
+> 
+> 
+> Patch 8/8 net/mlx5: support probing port by network interface name
+> -------------------------------------------------------------------
+> 
+> Warning:
+> 
+> In the bond branch of mlx5_os_pci_probe_pf(), kernel_ifname now
+> accepts PFVF/PFSF/PFHPF ports of every bonded PF under the owner
+> PCI device, with pf_bond = pf_num. build_port_name() prefixes the
+> port name with dpdk_dev->name, so a PF1 representor probed this way
+> is named "<PF0 BDF>_mlx5_bond_0_...pf1vf0", while probing PF1 with
+> representor=pf1vf0 names it "<PF1 BDF>_mlx5_bond_0_...pf1vf0".
+> The already-spawned check in mlx5_dev_spawn() is by name only, so
+> the same vport can end up as two ethdev ports. Either keep the
+> spawn under the PCI function that owns the PF (resolve to that
+> function in patch 7 rather than the bond owner), or make
+> build_port_name() use the PF's own address for bond representors.
+
+The new key gives the PCI device of the bond IB device,
+which is the bond owner (PF0). So a PF1 representor gets the name
+"<PF0 BDF>_mlx5_bond_0_representor_c0pf1vf0". This is the same name
+as with the syntax documented in mlx5.rst:
+
+  <Primary_PCI_BDF>,representor=pf[0,1]vf[0-2]
+
+So the already-spawned check works between these two forms.
+The duplicate that you describe exists already without this
+series, between "<PF0 BDF>,representor=pf1vf0" and
+"<PF1 BDF>,representor=pf1vf0":
+mlx5_device_bond_pci_match() accepts both.
+It can be fixed separately in mlx5.
+
+> 
+> Info:
+> 
+> mlx5_os_parse_eth_devargs() sets rte_errno = EINVAL for every
+> parse failure; the helpers return a negative errno, use it:
+> 
+>   ret = rte_eth_devargs_parse_kernel_ifname(dev->devargs, eth_da);
+>   if (ret < 0) {
+>           ...
+>           rte_errno = -ret;
+>           return ret;
+>   }
+> 
+> Same applies to the two sites fixed in patch 1.
+
+Will adjust in v2.
+
+Best regards,
+Dariusz Sosnowski
