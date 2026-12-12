@@ -2,79 +2,47 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AD55606A31A
-	for <dpdk-dev@archiver.kernel.org>; Sat, 12 Dec 2026 18:07:59 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JE8eWwiL
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7948D606A31D
+	for <dpdk-dev@archiver.kernel.org>; Sat, 12 Dec 2026 18:37:29 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 0320E402D5;
-	Sat, 12 Dec 2026 19:07:58 +0100 (CET)
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com
- [209.85.210.178])
- by mails.dpdk.org (Postfix) with ESMTPS id CB83D40264
- for <dev@dpdk.org>; Sat, 12 Dec 2026 19:07:56 +0100 (CET)
-Received: by mail-pf1-f178.google.com with SMTP id
- d2e1a72fcca58-8b2382bf051so1059725b3a.3
- for <dev@dpdk.org>; Sat, 12 Dec 2026 10:07:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797098875;
- x=1797703675; darn=dpdk.org; 
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=1Fb0JUctub6fbzrdhzpc4UiC8AsVp+aWzoTbCBBHgaQ=;
- b=JE8eWwiLZX0LQtmjzE6y/LCDADYl1ZFQ3/CKPVuH9MXu3tKhK9+caXs0JjLlpqr3I4
- qdN7mgXatRzHy8akNw3KuztH34iXHDyr6JqMWbRirPzI7ywUCNVepwxOEcw5Z29jHNCB
- 8LvV82EbicS5C933lhOfXZoIFIj2vbcrSdYbqriMi//gJNr5OqKdXw5v2K35JFPT9f4r
- myN6GQHO2uCJFq9lIKtdliWZWxGoxT7WhJL3tm/Ud43C4ZAz5ogJ5GjiQAWKdmi6RgsF
- fB7IxdiOJPXgkLi5yA9RSBc3I2LAkLuZRUhnbQuwLEXcp891DSaOF73x+Rh51P3sEp/d
- hEvQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797098875; x=1797703675;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=1Fb0JUctub6fbzrdhzpc4UiC8AsVp+aWzoTbCBBHgaQ=;
- b=A127+GWDdD7nYA5XEQIMk8hO+KUkEVlHwdGev5FyayUTRn26o3BMIJG/RZgPKWa7tu
- VanOkJovzwjKPMUabE2+aqlwc33l6aPtWfBNiO8VPoZK9J7eaxIabHcpZ08C9AhaGC84
- Ds2U3wvGauU9QTNnZ5tuq4rprKIl1GslujSnpWggd0sMfLL91J3Y0hm8LiQcIxQ4l7Lt
- 32++SgDx1dbCLD/hFAffQC1ROdoUYss6UAuSWPh+UVgv6QE0Zn2LOd0OMSDZ8YNdBieS
- Q/CjJSft9UpdUYYBmmc1D0/iDBIFqPrUG7RlDyzdxq3PjUSvuGxuLJzF9h12h1OaY/MS
- SsTg==
-X-Gm-Message-State: AB4q+uHPksR/50Bhv5WKKj0KMn4lYEwE7P4bM3s5denXjM8K8Nnr9jT2
- HusabYFWdJVacEwfbc2rdsEKpIkJnsMTk4H1F012Ng7P3+i6FoNnhsBoq8015+Lmmz0=
-X-Gm-Gg: AZFdTZfbkTaqixZ1/cBgntIhWfqANK5sX+E50v+IKmhG8mSfs+pXyPbT7J4zCc78D2C
- wVryuzgnKeYxhTyPtJmLcRyiJjORg8njZozYkIMkg2ASCPMBQyLuk1pDzqAPrCeV/3QRZ6uGlGU
- 0ar53qbl809EaHMCXatg93f7mIvKmCII0KXqKhabudRMzrf5Ryk6o5f1gwrfZ+xKImIGg0j/7Zn
- vD+S5h0mHKGyp1ryK5zUktfMcjUkviw+01coo2bskiTHa09YJ7Ru0IA32hW5n5gD68g+VathSTe
- JmBVBSb8rcwasPgP5/fJ60clyMgElxkvx1JkVYY9grl7YmO+7qZNVd4yqECJzu2iU778Ukw2DNW
- nQm41bo2EZHj4t83OKcqYOE6umAYySM7+6HpwbwJ7kzLyUL8IhvnOfMaqunpBfBvxoTvGPuVJLc
- n194AEx67oMlxAFUDpELaC8BOXXDujMmmsNELtpTU/nYqovy005bwPVArom7zMG/Gvt7EIpDK8C
- oZkUD86F9r1Rts7rX8cuWvy7dRsmAPlZheFGNCTy81CQLGdlL8YhKl3L1nlgtVz67aaqb7LTqUm
- Z4oBetQbx/w6aE6oH8yA2fAZrbDvIQ/ls/4jGO19Agd3ZE0/AUX/mQY+oETlqwhdmveAf/U=
-X-Received: by 2002:a05:6a00:a88c:b0:8e0:d02a:bba2 with SMTP id
- d2e1a72fcca58-8e9eaf9ffc0mr1066700b3a.35.1797098874977; 
- Sat, 12 Dec 2026 10:07:54 -0800 (PST)
-Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
- by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8ea448ad769sm494731b3a.14.2026.12.12.10.07.54
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 12 Dec 2026 10:07:54 -0800 (PST)
-Date: Sat, 12 Dec 2026 10:07:52 -0800
-From: Stephen Hemminger <stephen@networkplumber.org>
-To: Joshua Washington <joshwash@google.com>
-Cc: dev@dpdk.org, blasko@google.com, jtranoleary@google.com
-Subject: Re: [PATCH v2 00/12] net/gve: stability fixes and DQO scattered Rx
- support
-Message-ID: <20261212100752.198f21b4@phoenix.local>
-In-Reply-To: <20261211193006.1489420-1-joshwash@google.com>
-References: <20261203232637.1044501-1-joshwash@google.com>
- <20261211193006.1489420-1-joshwash@google.com>
+	by mails.dpdk.org (Postfix) with ESMTP id 3652E402D5;
+	Sat, 12 Dec 2026 19:37:28 +0100 (CET)
+Received: from inbox.dpdk.org (inbox.dpdk.org [95.142.172.178])
+ by mails.dpdk.org (Postfix) with ESMTPS id 5012740264
+ for <dev@dpdk.org>; Sat, 12 Dec 2026 19:37:27 +0100 (CET)
+Received: by inbox.dpdk.org (Postfix, from userid 33)
+ id 2E5AE412C3; Sat, 12 Dec 2026 19:37:27 +0100 (CET)
+From: bugzilla@dpdk.org
+To: dev@dpdk.org
+Subject: [DPDK/ethdev Bug 2281] net/bnxt: Rx queue reconfigure at runtime
+ leaves queues out of   RSS steering
+Date: Sat, 12 Dec 2026 18:37:26 +0000
+X-Bugzilla-Reason: AssignedTo
+X-Bugzilla-Type: new
+X-Bugzilla-Watch-Reason: None
+X-Bugzilla-Product: DPDK
+X-Bugzilla-Component: ethdev
+X-Bugzilla-Version: 26.11
+X-Bugzilla-Keywords: 
+X-Bugzilla-Severity: normal
+X-Bugzilla-Who: stephen@networkplumber.org
+X-Bugzilla-Status: UNCONFIRMED
+X-Bugzilla-Resolution: 
+X-Bugzilla-Priority: Normal
+X-Bugzilla-Assigned-To: dev@dpdk.org
+X-Bugzilla-Target-Milestone: ---
+X-Bugzilla-Flags: 
+X-Bugzilla-Changed-Fields: bug_id short_desc product version rep_platform
+ op_sys bug_status bug_severity priority component assigned_to reporter
+ target_milestone
+Message-ID: <bug-2281-3@https.bugs.dpdk.org/>
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+X-Bugzilla-URL: https://bugs.dpdk.org/
+Auto-Submitted: auto-generated
+X-Auto-Response-Suppress: All
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -84,152 +52,194 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,MAILING_LIST_MULTI,
 	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 11 Dec 2026 11:29:52 -0800
-Joshua Washington <joshwash@google.com> wrote:
+https://bugs.dpdk.org/show_bug.cgi?id=3D2281
 
-> This patch series collects 11 bug fixes followed by DQO scattered Rx
-> support for the GVE PMD:
-> 
-> Fixes (patches 01-11):
-> - Disable per-queue start/stop ops until individual queue lifecycle
->   commands are supported, preventing device/driver ring desync.
-> - Free partially received GQI Rx chains on queue teardown and avoid
->   allocating an extra unposted mbuf in GQI Rx queue setup.
-> - Guard against integer underflow in GQI Rx when frag_size < GVE_RX_PAD
->   and against integer truncation / descriptor bounds violations in GQI
->   QPL Tx.
-> - Stop counting normal ring-exhaustion backpressure as oerrors in DQO
->   Tx.
-> - Disable unsupported TCP LRO/RSC offload and drop multi-segment Rx
->   packets when scatter is disabled in DQO.
-> - Reject non-power-of-2 ring sizes in DQO Rx/Tx setup, handle RSS
->   allocation failures cleanly without corrupting cached state, and
->   reject unsupported flow attributes and item masks.
-> 
-> Feature (patch 12):
-> - Add scattered Rx offload support for the DQO descriptor format.
-> 
-> Changes in v2:
->   - Patch 07/12: Guard against NULL rxm / duplicate rx_buf_id in
->     gve_rx_burst_dqo() before pushing to completed_buf_list or
->     dereferencing rxm.
->   - Patch 07/12: Remove redundant rxq->ctx cleanup in
->     gve_release_rxq_mbufs() already handled by patch 02/12.
->   - Patch 09/12: Zero gve_rss_conf up front and clean up via
->     gve_free_rss_config() on allocation failure in gve_init_rss_config().
->   - Patch 10/12: Enforce full-field masks (all-0s or all-1s per field)
->     across all supported flow item parsers, rejecting partial masks.
->   - Patch 12/12: Replace dead RTE_MAX(mtu, priv->max_mtu) with
->     priv->max_mtu for DQO in gve_rx_check_scatter() and log "Max MTU"
->     for DQO.
->   - Patch 12/12: Validate frag_len <= rxq->rx_buf_len in
->     gve_rx_seg_invalid_dqo().
+            Bug ID: 2281
+           Summary: net/bnxt: Rx queue reconfigure at runtime leaves
+                    queues out of   RSS steering
+           Product: DPDK
+           Version: 26.11
+          Hardware: All
+                OS: All
+            Status: UNCONFIRMED
+          Severity: normal
+          Priority: Normal
+         Component: ethdev
+          Assignee: dev@dpdk.org
+          Reporter: stephen@networkplumber.org
+  Target Milestone: ---
 
-Still have some concerns reported by AI review:
-
-Subject: Re: [PATCH v2 00/12] net/gve: fixes and DQO scattered Rx
-
-Applied to main (27.03-rc0) except 04/12, which depends on GQI QPL Tx
-changes not in main; 04/12 reviewed from the diff only. Every applied
-commit builds with -Dwerror=true.
+Saw sporadic failure of bnxt steering test on unrelated patch.
+AI analysis shows:
 
 
-[PATCH v2 07/12] net/gve: drop multi-seg Rx packets if scatter is off
+Description
+-----------
 
-Warning: queue setup rejects DQO buffers against the device max MTU
+After reconfiguring Rx queue ring size at runtime and restarting the
+queues, RSS stops distributing traffic across all configured queues.
+Affected queues report state "started" with the new descriptor count but
+receive nothing. Queues that were never stopped or reconfigured are also
+affected.
 
-	rx_buf_len = gve_rx_buf_len_dqo(pool);
-	if (gve_rx_dqo_needs_scatter(hw->max_mtu, rx_buf_len)) {
-
-The end-of-packet check added in this same patch already drops any
-frame the device splits across buffers, which fixes the corrupt mbuf
-problem by itself. Rejecting setup on hw->max_mtu turns a working
-config into a hard failure: on a jumbo VPC (max_mtu 8896) the default
-2 KB mempool can no longer set up a DQO queue, even with port MTU
-1500. As a stable backport without 12/12 there is no way out other
-than 9 KB mbufs. GQI handles the same device behaviour by checking
-dev->data->mtu and dropping oversize chains; DQO should do the same:
-
-	if (gve_rx_dqo_needs_scatter(dev->data->mtu, rx_buf_len)) {
-
-and leave frames above the port MTU to the !is_eop drop path.
-
-Warning: unrelated rx_tail fix not described in the commit message
-
-	+	rxq->rx_tail = rx_id;
-	 	if (nb_rx > 0) {
-	-		rxq->rx_tail = rx_id;
-
-Before this, a burst that consumed only error completions flipped
-cur_gen_bit and cleared sw_ring[] slots but did not save rx_tail, so
-the next burst reprocessed the same descriptors with NULL rxm. That
-is a real bug fix; say so in the commit message.
+Seen in DTS dynamic_queue_conf/rx_queue_configuration on bnxt. The other
+three cases in the same suite pass on the same hardware in the same run.
 
 
-[PATCH v2 12/12] net/gve: support scattered Rx for DQO
+Reproducer
+----------
 
-Warning: mtu_set ignores the requested MTU on DQO
+This is the sequence DTS issues, including the duplicated "setup" (see
+Observations). Added PMD debug logging, which the original run lacked.
 
-	+	check_mtu = gve_is_gqi(priv) ? mtu : priv->max_mtu;
+  dpdk-testpmd -l <cores> -a <bdf0> -a <bdf1> \
+      --log-level=3Dpmd.net.bnxt.*:debug -- -i \
+      --port-topology=3Dchained --rxq=3D8 --txq=3D8 --mask-event=3Dintr_lsc
 
-Same issue as 07/12 at port start and rte_eth_dev_set_mtu(): with
-scatter off, lowering the MTU to a value that fits the buffers still
-fails because the check uses max_mtu. Use mtu for both formats:
+  testpmd> show port 0 rss reta 8 (0xff)
+  testpmd> port 0 rxq 2 stop
+  testpmd> port 0 rxq 6 stop
+  testpmd> port 0 rxq 7 stop
+  testpmd> set fwd mac
+  testpmd> show port 0 rss reta 8 (0xff)
+  testpmd> port config 0 rxq 2 ring_size 256
+  testpmd> port 0 rxq 2 setup
+  testpmd> port config 0 rxq 6 ring_size 256
+  testpmd> port 0 rxq 6 setup
+  testpmd> port config 0 rxq 7 ring_size 256
+  testpmd> port 0 rxq 7 setup
+  testpmd> show port 0 rss reta 8 (0xff)
+  testpmd> port 0 rxq 2 setup
+  testpmd> port 0 rxq 2 start
+  testpmd> port 0 rxq 6 setup
+  testpmd> port 0 rxq 6 start
+  testpmd> port 0 rxq 7 setup
+  testpmd> port 0 rxq 7 start
+  testpmd> show port 0 rss reta 8 (0xff)
+  testpmd> show rxq info 0 7
+  testpmd> start
 
-	needs_scatter = gve_is_gqi(priv) ?
-		gve_rx_gqi_needs_scatter(mtu, rxq->rx_buf_len) :
-		gve_rx_dqo_needs_scatter(mtu, rxq->rx_buf_len);
+Then send traffic with enough flow variety to cover 8 queues. DTS sends
+1024 packets, dst 192.168.1.1 through 192.168.1.254, src 192.168.0.1,
+plain IPv4 with a Raw payload. Then:
 
-and drop the "Max MTU" special case in the log message and the
-matching limitation text in gve.rst.
-
-
-[PATCH v2 03/12] net/gve: fix integer underflow in GQI Rx path
-
-Info: the QPL copy is still unbounded above (pre-existing)
-
-	gve_rx_mbuf(rxq, rxe, frag_size, rx_id);
-
-frag_size comes from the descriptor and is copied from the QPL page
-into the mbuf with no check against rxq->rx_buf_len. The commit
-targets the same out-of-bounds copy; 12/12 adds this bound for DQO.
-Consider in the same check:
-
-	if (unlikely(frag_size > rxq->rx_buf_len)) {
-
-
-[PATCH v2 09/12] net/gve: properly handle RSS realloc failures
-
-Info: comment in gve_dev_configure() is now wrong
-
-	/* Reset RSS RETA in case number of queues changed, but don't fail
-	 * configure if the cache cannot be updated.
-	 */
-
-configure now fails on -ENOMEM from gve_init_rss_config_from_priv()
-(and already failed on configure_rss errors). Update or drop it.
-
-Info: gve_configure_rss_adminq() repeats the NULL/size checks that
-gve_adminq_configure_rss() now does, and gve_update_priv_rss_config()
-checks for priv == NULL on an internal helper. One check is enough.
+  testpmd> stop
 
 
-[PATCH v2 10/12] net/gve: reject unsupported flow attributes and item masks
+Actual result
+-------------
 
-Info: the supported/partial mask block is copied into seven parsers.
-gve_flow_field_mask_is_full() already handles any field size, so the
-IPv4, port and SPI checks can use it too:
+"show rxq info 0 7" reports the queue up with the new ring size:
 
-	!gve_flow_field_mask_is_full(&mask->hdr.src_port,
-				     sizeof(mask->hdr.src_port))
+  Rx queue state: started
+  Number of RXDs: 256
 
-and the rte_flow_error_set() calls can move into one helper that
-takes the item, its default mask and size.
+but queue 7 receives no traffic. Per-queue Rx counts on port 0 after the
+1024 packets, with 2, 6 and 7 having been reconfigured and restarted:
 
-Review-Result: WARNING
+  queue 0:     0     <- never stopped, never reconfigured
+  queue 1:   258
+  queue 2:     1     <- reconfigured
+  queue 3:   260
+  queue 4:   249
+  queue 5:     0     <- never stopped, never reconfigured
+  queue 6:   259     <- reconfigured
+  queue 7:     0     <- reconfigured
+
+1024 packets landed in 4 buckets of roughly 255 rather than 8 of roughly
+128. DTS asserts that every reconfigured queue received something, so it
+failed on queue 7.
+
+
+Expected result
+---------------
+
+All 8 queues receive roughly 128 packets each.
+
+
+Observations
+------------
+
+1. The hash itself is working on this NIC. Three other cases in the same
+   suite, same run, same packet set, spread evenly over all 8 queues:
+
+     rx_queue_stop           stop + restart, no reconfigure   8 queues, ~128
+each
+     tx_queue_configuration  port 1 txq only                  8 queues, ~128
+each
+     tx_queue_stop           port 1 txq only                  8 queues, ~129
+each
+
+   Only the case calling rx_queue_setup() on a running port failed.
+
+2. This is not RSS distribution luck. With 254 distinct destination
+   addresses the chance of a given bucket of 8 staying empty is
+   (7/8)^254, about 1e-15. Three empty buckets is not chance.
+
+3. Queues 0 and 5 were never stopped and never reconfigured, and still
+   received nothing. So the effect is not confined to the queues the
+   test touched.
+
+4. Queue 2 received exactly 1 packet, which suggests a steering table
+   update landing partway through the burst.
+
+5. The obvious explanation does not hold. In bnxt_rxq.c the RSS group
+   table is keyed off vnic->fw_grp_ids[], and bnxt_rx_queue_start() has
+   an early return if the entry is still set:
+
+       if (vnic->fw_grp_ids[rx_queue_id] !=3D INVALID_HW_RING_ID) {
+               PMD_DRV_LOG_LINE(ERR, "invalid ring id %d", rx_queue_id);
+               return 0;      /* skips bnxt_vnic_rss_queue_status_update() =
+*/
+       }
+
+   A stale entry would skip the RSS table update and explain the
+   symptom. But bnxt_rx_queue_stop() runs first here and sets the entry
+   to INVALID_HW_RING_ID, and nothing in the setup path sets it again,
+   so the guard should not fire. Mentioned because it is the first place
+   to look and it appears to be a dead end.
+
+6. The one unusual thing about the sequence: testpmd "setup" is issued
+   twice per queue. DTS calls it once in _modify_ring_size() and again
+   in the test wrapper before start. Each call reaches
+   bnxt_rx_queue_setup_op(), which calls bnxt_rx_queue_release_op() and
+   reallocates, and bnxt_rx_queue_start() then does
+   bnxt_free_hwrm_rx_ring() plus bnxt_alloc_hwrm_rx_ring() again. So the
+   HW ring is freed and reallocated three times across the sequence.
+   Flagging it as the distinctive element of the failing sequence, not
+   as a demonstrated cause.
+
+I have not identified the mechanism. The reproducer above, with the RETA
+dumps and PMD debug output, should settle it.
+
+
+Frequency
+---------
+
+Unknown. I have one observed failure. The test suite landed in v24.11,
+so roughly a year of exposure, and only one of its four cases exercises
+this path. The queues to modify are chosen by an unseeded
+random.randint(), so the queue asserted on varies between runs, but I
+cannot say from one data point how often the underlying fault occurs or
+whether it depends on which queues are picked. UNH CI history for
+dynamic_queue_conf/rx_queue_configuration on bnxt would give the real
+rate.
+
+
+Notes
+-----
+
+Found while testing an unrelated ethdev rte_flow validation series. That
+series is not implicated: this test makes no rte_flow calls, and the
+only bnxt change in it removes redundant argument checks from
+bnxt_flow.c. The failure reproduces the same way on the queue path,
+which the series does not touch.
+
+--=20
+You are receiving this mail because:
+You are the assignee for the bug.=
