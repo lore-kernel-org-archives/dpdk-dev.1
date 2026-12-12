@@ -2,73 +2,73 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1499606A31A
-	for <dpdk-dev@archiver.kernel.org>; Sat, 12 Dec 2026 22:59:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96065606A31A
+	for <dpdk-dev@archiver.kernel.org>; Sat, 12 Dec 2026 22:59:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SU24pYDy
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UTSxbKuv
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 4C81D42E49;
-	Sat, 12 Dec 2026 23:58:28 +0100 (CET)
-Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com
- [209.85.160.169])
- by mails.dpdk.org (Postfix) with ESMTPS id CEA8940E44
- for <dev@dpdk.org>; Sat, 12 Dec 2026 23:58:23 +0100 (CET)
-Received: by mail-qt1-f169.google.com with SMTP id
- d75a77b69052e-55d2d380f6aso20727341cf.2
- for <dev@dpdk.org>; Sat, 12 Dec 2026 14:58:23 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id DE3D642E67;
+	Sat, 12 Dec 2026 23:58:29 +0100 (CET)
+Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com
+ [209.85.219.41])
+ by mails.dpdk.org (Postfix) with ESMTPS id AFF6C40E44
+ for <dev@dpdk.org>; Sat, 12 Dec 2026 23:58:24 +0100 (CET)
+Received: by mail-qv1-f41.google.com with SMTP id
+ 6a1803df08f44-9217fbf97fbso16832996d6.2
+ for <dev@dpdk.org>; Sat, 12 Dec 2026 14:58:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=gmail.com; s=20260707; t=1797116303; x=1797721103; darn=dpdk.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=OAQEU/AwrayznnGIGlwk7kUk8j619nIBL1h1oA5DXMA=;
- b=SU24pYDyYvdGlV5Fgl1wRgujMkLoOvsJFL4E61FsB1bLbb90qRQ5RWqdYdJcP+HbFT
- vUkbJrw+Pe/Q4QTCta2y9UF5oe1RNuqYkNiSXBSrIH8H9DTifPWqJOLe8Ek9DSAzqIg4
- RY4slBf+/HgC96PDPokQeiJJ8nPdx44vzYnjSSRglora7PB1nIvh6doKy8bQXke65NTR
- uJmwG9JcKsT+vxdnDWJ0p4kfFgpv5AXRhRpJ43BvpbHUBTQGQTDpNbZgOBeewK6PWfDg
- zuuPUBtj/qhQtOPZn6gb7/5UwpqO5I801MGKFc8az3X9zYsddZjexwPK00g7whwHKOCl
- Rq/A==
+ bh=1/mw7wY7EhWIntEfkttuVCGSM86ljLfPP6HQZFuAFLg=;
+ b=UTSxbKuv5GtOMf7NODGJqRzXZEyDq34YCLV9gl1uisn6qv1xDlOGwo+eUpJCSGEMvn
+ 3J1CxEmFxkf3WgfzH7aJzWATXJS3MvPEubU5CckyUqUZVMVD5iiDiuO23bElw8s/WGf6
+ D7oeOGr2KMXS4TraNlB6FYQsg3zncQxCyUH8O6cXDTJ87M84TlYudIf0PlFDc0BxuG2m
+ ix4WCCEjS9F1Sriqg3/xaRh+LJp2GVmCrDeGTQgQFV6A+EUATkB07n1ySUPuEiB3pl9R
+ y2M2DDrH5x/0dlitJMkhmT1cRcKmPLdgyE7bymPbIn0Jf9FSJf6y5LhZ9OSFWpizCGA/
+ xptA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20260707; t=1797116303; x=1797721103;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=OAQEU/AwrayznnGIGlwk7kUk8j619nIBL1h1oA5DXMA=;
- b=ZXWIHGxCchuWepj3PZSSB7dSv2b1BfDH2v19hyptmZaVElB6Y7VgznqvqccCbql+Hr
- 6ITh6/KpiUFeV0VIvVNmGdgGyipBREqjDlW+nRkOKqJ0HmhkIpBv69jwbzhgYaTxMzQP
- ywnrS+1xbVaX1MR93tk5OBu+goespoVrhOJyEbO8eEZlvDC1A8jgVvTF5ArvpjPNvjVf
- DmXLXx5J/77eb89HP5DRphXf1RybPvf3jKlZteL/Sel1i7um2ZhO23ijpxYtAuC8pdf+
- SFpPVwc3ihCSsnh6nfPvTsFd5YmR3A2JqnmjuiW2JeAQFjWB3AdzQsPnBCgXgEQnbd5v
- uLGg==
-X-Gm-Message-State: AB4q+uGMNk2tJDMP8wOscNsS7jyAA7hSuKcFtf8Jbf5kp4Eqv8itcBtA
- xljzz4HHTExOyFcr7SYyDQ1I74sRUTJ05o9FeeX5dIn6a8v4e1oRL6Vuj0Yesg==
-X-Gm-Gg: AZFdTZfWLxc8xb+5xTZTx00DagaAgQiSA2pivHn9NNel8qPC8QS/OWVpmBeqIqThQRu
- zWVp88nlVPjlNQnTGNtbvA/v63X/gNmqUlnHY2JLBiU3pNk8kdbt1HQKLjV97gV0zgPEteUO6BO
- CUtQFEq2WHcdwVcBm1Xy3vCuY30GMuSlOTvqpSf4jKSSLntBUhWhDCRi3GadT5SJ1DuAVIYt7tX
- RXxiPRzvESkwiRiNGMTpIiQGMqPXq6yhae/gWv5vI7OxWXBXuFkkNFa1YV3MzirFwQj78viycXD
- WMYilsvW+rI7CiDDdKxDMT8lLyyvU+CAFaeatdN6k1TipBL5O8rnFQVpLgdyLF9BRmnOjTf2Qzr
- 8X7bdjMSEVF2zwCjNy3m7YMI00pm3PVdIwHisSNvnqJte/QdgHjPJJKjGgAyf7YINACE/4VjbAr
- uJBKNjlkX+jZCURGQum/L97mxnwNTXglfgT1sMDKf1ZbUgEm8TetIIOkWaYZXXHDM+j3b+5o5n4
- 5ia2YILffe+blChxwPj2IJRxMhln7qa4xihjqVPtCQM/i2PB2nUyMtenALwGCzEgg8Yl1M/htD1
- iGYByGU0WI2jwDRfaHOk3tDnvlzalKohnGyGioqqs04MdsLhkzUx+4bDNMbfbjRwPGnHGJ9PAuC
- LiblfXj6JjzidKjdahTQ2GYFiyy/5IDWy12Fys7x0aT/pNY9iUF0=
-X-Received: by 2002:a05:620a:444c:b0:94b:e58c:ddfa with SMTP id
- af79cd13be357-94be58cefc8mr47158285a.32.1797116301942; 
- Sat, 12 Dec 2026 14:58:21 -0800 (PST)
+ bh=1/mw7wY7EhWIntEfkttuVCGSM86ljLfPP6HQZFuAFLg=;
+ b=2f6cuwIpkDJTwGiodox5L1uJQ13sbaU2UWa5o0v718uytRxQgknHCF57ScdjNHBLIq
+ Nq1bDt8AV1D2IMiGodHN+iJQcl0CrIj06JdY1P0VrxTPySxcGmqsTvIZz3kWMHiRguDT
+ 8d6Z9ErrZ7Mjhun0uLIvbaVXDWqNIr/EIjlNHAt8aCuY4whEPeaAAdODoh/1QmydQBuT
+ RlJTtu8R3xLhxnpK+i0l6fyXyiTHhRMU28Fiwf0DtflxVG1Kc/tP3TmggcEyKZUgVdK2
+ PoWj8fRDF0Hhbq5foYiABEcPMGy8yyXd8db/12efcN/a9G7s7jC7cP8fJgIRhhn951+A
+ ntgw==
+X-Gm-Message-State: AB4q+uERg7NISOxkSmw84gQKkaOdJ6KWvsosngX4vNZfc1r107I6yI6j
+ k+KrIN+u81dY1C4eSemYoYUk7TJxgPoZ/4WyRWkFYzzGcjUlLhMLnUde9y57zQ==
+X-Gm-Gg: AZFdTZdsTixluudYy1hjpD46y6iJRIO8P7OMaTvZ+AdapEQYkU29aRWMTfRpmkonE78
+ PgHQry0JoiDpOUv05juciI06w5vtfoLJ1Bhk9w20VBSK+S6t6qQTHXuWwVg5b+ugFRRS6gDVLw0
+ bqe42R67ATvlcb1Quc3pEvIOaa9orig4efQSVZVfTEm6e88O2v6HNKeL82m7GaQHz7IjOT6WU4Q
+ GUAHEOUCq7nEk7u7/6EunmR8OY0yXqJR1lLBSqjxiWAPWfau0pW6wCcK+WEpbzZlBZyQ2+zygeQ
+ TDwl70mUHWwUCAnFvxZU6ip50utppY92XQe+1O5W0E8WxH7+qvNjuNkOFuZQQa3F92QFP9YY/gx
+ F/oihdm/nliRKdj/u5b38UnpHKy4MF3qVHgR+nXj6ZzARpbUoL5MfviBRRiXFUAmDySjJMrToU0
+ L9zqw+k3WKkDKHWgGRdOkaSbguIdxknmSqRkfqfITw5XGnM5jZKZSufi1+9KH8MmK2fB4Vathwq
+ ebbCcD4y3rbzzZuPpBwIn4sTqVW4NZRu1qIfeVVlRRLFUqzGTghJhc9hOxim13//9Na++sqGazJ
+ YWkZppmCH9o7ZUWDHXXFNk0L9guYsp938Xf2OJv9QcgLsW7KAxn9bGIntJHnNmQYGX23vTlBZj+
+ QPBP+gH2on62tMUqokrQN6dveX3nprxsP61VBkBofeeylhpKhH+Y=
+X-Received: by 2002:ad4:5cac:0:b0:921:5a7b:c30c with SMTP id
+ 6a1803df08f44-923f5e84914mr55890456d6.56.1797116302871; 
+ Sat, 12 Dec 2026 14:58:22 -0800 (PST)
 Received: from pravin-HP-Z840 (ool-944c2819.dyn.optonline.net. [148.76.40.25])
  by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-92407cae267sm691446d6.45.2026.12.12.14.58.21
+ 6a1803df08f44-92407cae267sm691446d6.45.2026.12.12.14.58.22
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 12 Dec 2026 14:58:21 -0800 (PST)
+ Sat, 12 Dec 2026 14:58:22 -0800 (PST)
 From: Pravin Pathak <pravinpathakdev@gmail.com>
 To: dev@dpdk.org
 Cc: jerinj@marvell.com, bruce.richardson@intel.com, thomas@monjalon.net,
  david.marchand@redhat.com, nipun.gupta@amd.com, chenbox@nvidia.com,
  tirthendu.sarkar@intel.com, mattias.ronnblom@ericsson.com,
  stephen@networkplumber.org, Pravin Pathak <pravin.pathak.dev@gmail.com>
-Subject: [PATCH v3 7/8] event/slb: all internal and AI review fixes
-Date: Sat, 12 Dec 2026 17:58:09 -0500
-Message-ID: <20261212225811.3975504-8-pravinpathakdev@gmail.com>
+Subject: [PATCH v3 8/8] event/slb: address review feedback and ring lib access
+Date: Sat, 12 Dec 2026 17:58:10 -0500
+Message-ID: <20261212225811.3975504-9-pravinpathakdev@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261212225811.3975504-1-pravinpathakdev@gmail.com>
 References: <20261107013011.2443138-9-pravinpathakdev@gmail.com>
@@ -85,2069 +85,2309 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Pravin Pathak <pravin.pathak.dev@gmail.com>
 
-- Force RTE_SCHED_TYPE_ATOMIC on events dequeued from single-link queues
-  and skip atomic/ordered state allocations for single-link queues.
-- Remove RTE_EVENT_DEV_CAP_RUNTIME_PORT_LINK advertisement from driver
-  info, feature matrix, and release notes.
-- Reset atomic queue flow-to-port mappings, hold buffers, migration
-  state, per-port stats, ordered reorder buffers, and port history when
-  the device is stopped in slb_stop().
-- Default port new_event_threshold in slb_port_def_conf() to 1/4 of
-  SLB_IN_RING_SIZE (clamped to nb_events_limit when configured) and
-  lower SLB_MIN_CREDIT_LOAN from 512 to 256 so more ports can borrow
-  credits concurrently.
-- Validate duplicate/conflicting queue-port links and slot capacity at
-  the start of slb_port_link_one(), and fix priority levels to 2.
-- Validate nb_event_ports and nb_event_queues limits in slb_configure(),
-  avoid rounding max_inflight to a power of 2, and precompute
-  migration_cooldown_cycles once during configuration.
-- Verify all queues are configured and linked to at least one port in
-  slb_start().
-- Use relaxed stores when clearing drained reorder buffer slots and
-  avoid duplicate acquire load on the first burst element in
-  slb_reorder_drain().
-- Ensure hold buffer capacity before dequeuing in slb_atomic_refill()
-  and continue refilling uncongested ports while hold buffer space
-  remains.
-- Enforce 1-to-1 single-link port and single-link queue pairing in
-  slb_port_link_one(), disallowing linking a single-link queue to a
-  regular port or a regular queue to a single-linked port.
-- Preserve event sched_type on single-link dequeue and only clear
-  impl_opaque to 0.
-- Add missing standard C headers (<stdio.h>, <stdlib.h>, <string.h>)
-  to fix implicit declaration of abs() on ARM64 builds.
-- Defer credit return for released ordered events until
-  slb_reorder_drain() reclaims the reorder buffer slot so the ordered
-  queue ring cannot wrap onto an undrained slot.
-- Re-check buf[drain_idx].state after unlocking queue->reorder_lock in
-  slb_reorder_drain() to prevent a lost wakeup when another port marks
-  drain_idx READY/RELEASED and fails trylock just before unlock.
-- Use release memory ordering when resetting reorder buffer slots to
-  SLB_REORDER_EMPTY and assert queue ring enqueue burst counts.
-- Set default new_event_threshold to 3/4 of SLB_IN_RING_SIZE and check
-  new_event_threshold inside slb_port_acquire_credits() only when
-  borrowing from the central pool after checking the port's local
-  credit cache.
-- Return 0 with rte_errno set to EINVAL/ENOSPC on release underflow or
-  credit exhaustion instead of aborting with RTE_VERIFY().
-- Widen hold_count to uint32_t, clamp hold buffer copy lengths, and
-  define SLB_HOLD_BUFFER_REFILL_HEADROOM.
-- Widen timer frequency multiplication for migration cooldown cycles
-  and avoid unsigned subtraction underflow in cooldown checks.
-- Clean up queue resources via slb_queue_release() on setup failure
-  and unlink all port references (both single-link and q_entries) on
-  queue release.
-- Guard against NULL q->q_ring in slb_dump() when dumping unconfigured
-  queues.
-- Make internal functions (slb_dump, slb_reorder_drain,
-  slb_port_return_credits) static and update SLB documentation and
-  26.11 release notes.
+- Consolidate all DSW-derived credit management, port/queue statistics,
+  and xstats functions into slb_evdev.h and slb_xstats.c with Ericsson
+  attribution.
+- Remove direct accesses to struct rte_ring internal fields, private
+  helpers, and raw ring buffer scanning in the SLB eventdev driver
+- Clamp enqueue burst length to source_port->enqueue_depth in all three
+  enqueue wrappers before calling slb_event_enqueue_burst_generic().
+- Drop port references and per-port atomic rings from all queues in
+  slb_port_setup() before resetting port state, and return 0 from
+  slb_port_unlink_one() when unlinking an unmapped queue so
+  rte_event_port_setup() clears links_map on reconfiguration.
+- Size per-port credit_loan dynamically from nb_events_limit and
+  nb_event_ports and keep max_inflight equal to nb_events_limit to
+  prevent credit cache starvation.
+- Verify queue ring capacity is at least max_inflight in slb_start().
+- Skip queue_enqueued[] updates for RELEASE events in the general and
+  ordered enqueue paths, and restore queue_dequeued[] and enqueue_calls
+  counter updates.
+- Make slb_atomic_port_stats.q_returned and per-port migrations_in/out
+  atomic, and move is_loaded and last_migrated_time into
+  slb_atomic_port_stats under each atomic queue's refill_lock.
+- Add pre-trylock seq_cst fence in slb_reorder_drain(), bound the ring
+  scan in slb_find_lightest_flow_on_port(), and enforce target cooldown
+  in slb_find_migration_target_port().
+- Remove unused struct fields, macros, and redundant NULL checks, and
+  expand selftest coverage for implicit release disabled, credit
+  exhaustion, atomic flow migration, and device reconfiguration.
+- Create ordered queue rings with RING_F_MC_HTS_DEQ and replace
+  slb_ordered_ring_dequeue_burst() with the public ring peek API
+  (rte_ring_dequeue_burst_elem_start() and
+  rte_ring_dequeue_elem_finish()), assigning sequence numbers from
+  a queue-local ord_deq_seq counter serialized by the HTS window.
+- Size reorder_buffer via rte_ring_get_size() and cache reorder_size
+  and reorder_mask on struct slb_queue instead of reading ->r.size
+  and ->r.mask directly.
+- Reset ord_deq_seq alongside reorder_drain_idx on device stop.
+- Count per-flow buffered events for overloaded atomic ports from
+  hold_buffer under refill_lock in slb_find_lightest_flow_on_port()
+  instead of scanning the per-port ring buffer directly.
+- Add a compile-time static_assert that SLB_MAX_EVENTS fits in the
+  uint16_t history seq_slot field.
+- Use the upper 11 bits of Knuth's multiplicative hash in
+  slb_flow_hash() so all 20 flow_id bits contribute to slot selection.
+- Guard slb_assign_unmapped_flow_port() and slb_atomic_refill() against
+  an empty serving_ports_mask and compute num_serving_ports from the
+  mask directly.
+- Allow slb_port_link_one() to update servicing priority when re-linking
+  an already-linked queue, and make slb_port_unlink_one() a no-op when
+  the queue is not linked.
+- Size credit_loan using nb_events_limit / (4 * nb_event_ports) so
+  cached credits across idle ports cannot starve the global pool, and
+  rename SLB_MIN_CREDIT_LOAN to SLB_MAX_CREDIT_LOAN.
+- Skip 0-count held flows and lone active flows in
+  slb_find_lightest_flow_on_port() so idle flows are never migrated.
+- Add relaxed lock/idle pre-checks before rte_spinlock_trylock() in
+  slb_atomic_refill() using atomic hold_count and migration.in_progress.
+- Track active port history entries with a 256-bit history_active bitmap
+  so implicit release iterates only active slots.
+- Shrink struct slb_port_q_entry from 24 to 16 bytes by looking up
+  queues via queue_id instead of storing a redundant queue pointer.
+- Fixed SLB selftest for atomic flow migration after count==0 fix.
+- Use SLB_LOG_LINE(ERR, ...) for control-path errors, replace
+  __rte_always_inline with inline in slb_evdev.h, and add missing
+  <assert.h>, <stdalign.h>, and <rte_memcpy.h> includes.
 
 Signed-off-by: Pravin Pathak <pravin.pathak.dev@gmail.com>
 ---
- doc/guides/eventdevs/features/slb.ini  |   1 -
- doc/guides/eventdevs/slb.rst           |  39 +--
- doc/guides/rel_notes/release_26_11.rst |   7 +
- drivers/event/slb/slb_evdev.c          | 348 +++++++++++++++-------
- drivers/event/slb/slb_evdev.h          |  28 +-
- drivers/event/slb/slb_event.c          | 397 +++++++++++++++++--------
- 6 files changed, 540 insertions(+), 280 deletions(-)
+ doc/guides/eventdevs/slb.rst     |  19 +-
+ drivers/event/slb/slb_evdev.c    | 283 ++++++++++++------
+ drivers/event/slb/slb_evdev.h    |  68 ++---
+ drivers/event/slb/slb_event.c    | 479 +++++++++++++++++++------------
+ drivers/event/slb/slb_selftest.c | 364 +++++++++++++++++++++--
+ 5 files changed, 862 insertions(+), 351 deletions(-)
 
-diff --git a/doc/guides/eventdevs/features/slb.ini b/doc/guides/eventdevs/features/slb.ini
-index 0364840bc9..33036301a8 100644
---- a/doc/guides/eventdevs/features/slb.ini
-+++ b/doc/guides/eventdevs/features/slb.ini
-@@ -11,7 +11,6 @@ distributed_sched          = Y
- burst_mode                 = Y
- implicit_release_disable   = Y
- nonseq_mode                = Y
--runtime_port_link          = Y
- multiple_queue_port        = Y
- carry_flow_id              = Y
- maintenance_free           = Y
 diff --git a/doc/guides/eventdevs/slb.rst b/doc/guides/eventdevs/slb.rst
-index d319b94920..73c0491045 100644
+index 73c0491045..3b0a1cdab9 100644
 --- a/doc/guides/eventdevs/slb.rst
 +++ b/doc/guides/eventdevs/slb.rst
-@@ -4,9 +4,10 @@
- Software Load Balancer (SLB) Eventdev Driver
- ============================================
- 
--The Software Load Balancer (SLB) event device is a poll-mode eventdev driver
--which distributes events among multiple worker ports and cores without requiring
--dedicated scheduling service cores or hardware coprocessors.
-+The Software Load Balancer (SLB) is a software event device and a poll-mode Eventdev driver.
-+It uses a distributed scheduler, allowing it to scale well. SLB does not require dedicated
-+cores for scheduling. It supports Atomic, Parallel, and Ordered queues with dynamic atomic
-+flow load balancing. SLB also requires no internal core communication and is maintenance-free.
+@@ -7,7 +7,8 @@ Software Load Balancer (SLB) Eventdev Driver
+ The Software Load Balancer (SLB) is a software event device and a poll-mode Eventdev driver.
+ It uses a distributed scheduler, allowing it to scale well. SLB does not require dedicated
+ cores for scheduling. It supports Atomic, Parallel, and Ordered queues with dynamic atomic
+-flow load balancing. SLB also requires no internal core communication and is maintenance-free.
++flow load balancing. SLB also does not requires internal core communication and is
++maintenance-free.
  
  Features
  --------
-@@ -19,25 +20,17 @@ Queues
- * **Atomic**: Flow-pinned scheduling guaranteeing strict per-flow packet ordering.
-   Includes dynamic load tracking and automatic flow migration to rebalance overloaded
-   ports while preserving in-flight sequence integrity.
--* **Ordered**: Ticket-based sequence tracking and reorder buffer providing end-to-end
--  packet order restoration across parallel processing workers.
--* **Single-Link**: Dedicated direct queue mapping from a producer port to a single
--  consumer port using optimized single-consumer rings.
-+* **Ordered**: Sequence number-based tracking and reordering.
-+* **Single-Link**: Implemented using optimized multi-producer single-consumer rings.
+@@ -28,7 +29,7 @@ Ports & Scheduling Capabilities
  
- Ports & Scheduling Capabilities
- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- 
--* **Distributed Scheduling**: No dedicated service core required; scheduling work is
--  performed inline during enqueue and dequeue operations.
--* **Prefix Sum Burst Enqueue**: Interleaved multi-queue bursts are grouped and scattered
--  via prefix-sum offsets, dispatching single batched bursts to queue rings to eliminate
--  atomic Compare-And-Swap contention on multi-producer rings.
-+* **Distributed Scheduling**: No dedicated service core required.
+ * **Distributed Scheduling**: No dedicated service core required.
  * **Dynamic Flow Migration**: Atomic queues monitor port dequeue loads and migrate
--  eligible victim flows from overloaded ports to underloaded ports with cooling cycles.
-+  Eligible flows from overloaded ports to underloaded ports with cooling cycles.
+-  Eligible flows from overloaded ports to underloaded ports with cooling cycles.
++  eligible flows from overloaded ports to underloaded ports with cooling cycles.
  * **Credit Pool Management**: Centralized event credit pool with per-port credit caching
    to enforce device-wide in-flight event limits (``max_num_events``).
--* **Runtime Port Linking**: Supports dynamic linking and unlinking of ports and queues
--  both when stopped and at runtime.
  * **Maintenance Free**: Operates without requiring periodic maintenance calls
-   (``RTE_EVENT_DEV_CAP_MAINTENANCE_FREE``).
- 
-@@ -62,7 +55,15 @@ application code or from the EAL command line:
- Limitations
+@@ -56,14 +57,10 @@ Limitations
  -----------
  
--* **Flow Hash Table Size**: Atomic queues use an internal flow mapping table
--  dimensioned to 2048 concurrent active flows per queue (``SLB_ATOMIC_FLOWS``).
--* **Maximum Ports and Queues**: Configured for up to 64 ports (``SLB_MAX_PORTS``)
--  and 64 queues (``SLB_MAX_QUEUES``).
-+* **Maximum Ports and Queues**: Supports up to 64 ports and 64 queues.
-+* **Priorities and linking**: Priority is configured per port-to-queue link via
-+  ``rte_event_port_link()`` (supports two service priority levels, configured at compile time
-+  via ``SLB_MAX_PRIORITIES``). SLB does not support per-queue priority
-+  (``RTE_EVENT_DEV_CAP_QUEUE_QOS``), per-event priority (``RTE_EVENT_DEV_CAP_EVENT_QOS``),
-+  or runtime port linking/unlinking after device start (``RTE_EVENT_DEV_CAP_RUNTIME_PORT_LINK``).
-+* **Queues Types**: Does not support all-types queues (``RTE_EVENT_DEV_CAP_QUEUE_ALL_TYPES``).
-+* **In-Flight Event Limit**: Each port maintains a local cache of up to ``SLB_PORT_MAX_CREDITS``
-+  credits. To avoid credit-cache starvation when ``nb_events_limit`` is configured smaller than
-+  ``nb_event_ports * SLB_PORT_MAX_CREDITS``, SLB raises the internal credit pool size to
-+  ``max(nb_events_limit, nb_event_ports * SLB_PORT_MAX_CREDITS)`` (capped at ``SLB_MAX_EVENTS``),
-+  so the device may hold more in-flight events than the configured ``nb_events_limit``.
-diff --git a/doc/guides/rel_notes/release_26_11.rst b/doc/guides/rel_notes/release_26_11.rst
-index d3ab3662dd..caafc436c7 100644
---- a/doc/guides/rel_notes/release_26_11.rst
-+++ b/doc/guides/rel_notes/release_26_11.rst
-@@ -331,6 +331,13 @@ New Features
-   with AMD-specific hardware access, a primary/secondary topology
-   and a packed scratchpad handshake.
- 
-+* **Added Software Load Balancer (SLB) eventdev PMD.**
-+
-+  Introduced a new poll-mode eventdev driver (``event_slb``) supporting
-+  parallel, atomic, ordered, and single-link scheduling with dynamic
-+  atomic flow migration and strict two-level port-queue service priorities.
-+  Runtime port linking and unlinking after device start is not supported.
-+
- * **Supported auto-detection of uncore power driver.**
- 
-   The uncore power library got automatic probing of multiple uncore drivers
+ * **Maximum Ports and Queues**: Supports up to 64 ports and 64 queues.
++* **In-flight Events Limit**: Supported ``nb_events_limit`` range is ``1024`` to ``16384``.
+ * **Priorities and linking**: Priority is configured per port-to-queue link via
+-  ``rte_event_port_link()`` (supports two service priority levels, configured at compile time
+-  via ``SLB_MAX_PRIORITIES``). SLB does not support per-queue priority
+-  (``RTE_EVENT_DEV_CAP_QUEUE_QOS``), per-event priority (``RTE_EVENT_DEV_CAP_EVENT_QOS``),
+-  or runtime port linking/unlinking after device start (``RTE_EVENT_DEV_CAP_RUNTIME_PORT_LINK``).
++  ``rte_event_port_link()`` (supports two service priority levels). SLB does not support
++  per-queue priority (``RTE_EVENT_DEV_CAP_QUEUE_QOS``), per-event priority
++  (``RTE_EVENT_DEV_CAP_EVENT_QOS``), or runtime port linking/unlinking after device start
++  (``RTE_EVENT_DEV_CAP_RUNTIME_PORT_LINK``).
+ * **Queues Types**: Does not support all-types queues (``RTE_EVENT_DEV_CAP_QUEUE_ALL_TYPES``).
+-* **In-Flight Event Limit**: Each port maintains a local cache of up to ``SLB_PORT_MAX_CREDITS``
+-  credits. To avoid credit-cache starvation when ``nb_events_limit`` is configured smaller than
+-  ``nb_event_ports * SLB_PORT_MAX_CREDITS``, SLB raises the internal credit pool size to
+-  ``max(nb_events_limit, nb_event_ports * SLB_PORT_MAX_CREDITS)`` (capped at ``SLB_MAX_EVENTS``),
+-  so the device may hold more in-flight events than the configured ``nb_events_limit``.
 diff --git a/drivers/event/slb/slb_evdev.c b/drivers/event/slb/slb_evdev.c
-index 24875fce64..f1e5f00ec3 100644
+index f1e5f00ec3..6236a1c438 100644
 --- a/drivers/event/slb/slb_evdev.c
 +++ b/drivers/event/slb/slb_evdev.c
-@@ -29,6 +29,7 @@ slb_port_reset_history(struct slb_port *port)
- {
- 	port->history[0].active = false;
- 	port->history[0].next_free = SLB_PORT_HISTORY_FREE_END;
-+	/* 1 -> 2 -> 3 ..... 255 -> END */
- 	for (int i = 1; i < SLB_PORT_HISTORY_SIZE; i++) {
- 		port->history[i].active = false;
- 		port->history[i].next_free = i + 1;
-@@ -39,7 +40,7 @@ slb_port_reset_history(struct slb_port *port)
+@@ -10,7 +10,6 @@
+ #include <rte_bitops.h>
+ #include <rte_cycles.h>
+ #include <rte_malloc.h>
+-#include <rte_ring_elem.h>
+ #include <rte_errno.h>
+ #include <rte_stdatomic.h>
+ #include <eventdev_pmd.h>
+@@ -38,6 +37,26 @@ slb_port_reset_history(struct slb_port *port)
+ 		SLB_PORT_HISTORY_FREE_END;
+ 	port->history_head = 1;
  	port->history_avail = SLB_PORT_HISTORY_MAX_TOKENS;
- }
- 
--/* Setup Eventdev port. Reset all mapped queues */
-+/* Setup Eventdev port. Reset all mapped queues and history tracking */
- static int
- slb_port_setup(struct rte_eventdev *dev, uint8_t port_id,
- 	       const struct rte_event_port_conf *conf)
-@@ -86,10 +87,6 @@ slb_port_setup(struct rte_eventdev *dev, uint8_t port_id,
- 		.last_migrated_time = 0,
- 	};
- 
--	port->remap_input_q = false;
--	rte_atomic_store_explicit(&port->active_queues, 0,
--				  rte_memory_order_relaxed);
--
- 	dev->data->ports[port_id] = port;
- 
- 	/* Reset all queues mapped to this port */
-@@ -106,12 +103,18 @@ slb_port_setup(struct rte_eventdev *dev, uint8_t port_id,
- 
- /* Default Eventdev port configuration for SLB */
- static void
--slb_port_def_conf(struct rte_eventdev *dev __rte_unused,
-+slb_port_def_conf(struct rte_eventdev *dev,
- 		  uint8_t port_id __rte_unused,
- 		  struct rte_event_port_conf *port_conf)
- {
-+	int32_t threshold = (3 * SLB_IN_RING_SIZE) / 4;
++	memset(port->history_active, 0, sizeof(port->history_active));
++}
 +
-+	if (dev->data->dev_conf.nb_events_limit > 0 &&
-+	    threshold > dev->data->dev_conf.nb_events_limit)
-+		threshold = dev->data->dev_conf.nb_events_limit;
-+
- 	*port_conf = (struct rte_event_port_conf) {
--		.new_event_threshold = 1024,
-+		.new_event_threshold = threshold,
- 		.dequeue_depth = SLB_MAX_PORT_DEQUEUE_DEPTH / 4,
- 		.enqueue_depth = SLB_MAX_PORT_ENQUEUE_DEPTH / 4
- 	};
-@@ -122,6 +125,33 @@ slb_port_release(void *p __rte_unused)
- {
- }
- 
++/* Drop a port's references and per-port atomic rings from all queues */
 +static void
-+slb_port_unlink_queue_from_prio(struct slb_port *port, int prio, int slot)
++slb_port_drop_from_queues(struct slb_evdev *slb, uint16_t port_id)
 +{
-+	/* Shift the queue entries to overwriting the unlinked queue slot */
-+	for (int k = slot; k < port->num_q[prio] - 1; k++)
-+		port->q_entries[prio][k] = port->q_entries[prio][k + 1];
++	for (int q = 0; q < SLB_MAX_QUEUES; q++) {
++		struct slb_queue *queue = &slb->queues[q];
 +
-+	/* Decrement mapped queue count and Clear the last slot after shifting */
-+	port->num_q[prio]--;
-+	memset(&port->q_entries[prio][port->num_q[prio]], 0,
-+	       sizeof(struct slb_port_q_entry));
-+	/* Adjust the next queue index if it points beyond the new count */
-+	if (port->next_q[prio] >= port->num_q[prio])
-+		port->next_q[prio] = 0;
-+}
-+
-+/* Find the slot of a queue in a specific priority level, returning -1 if not found */
-+static int
-+slb_port_find_queue_slot(struct slb_port *port, int prio, uint8_t qid)
-+{
-+	for (int s = 0; s < port->num_q[prio]; s++) {
-+		if (port->q_entries[prio][s].queue_id == qid)
-+			return s;
-+	}
-+	return -1;
-+}
-+
- /* Called to free queue resources on device close or reconfiguration */
- static void
- slb_queue_release(struct rte_eventdev *dev, uint8_t queue_id)
-@@ -129,6 +159,26 @@ slb_queue_release(struct rte_eventdev *dev, uint8_t queue_id)
- 	struct slb_evdev *slb = slb_pmd_priv(dev);
- 	struct slb_queue *queue = &slb->queues[queue_id];
- 
-+	/* Unlink any port references before freeing queue rings */
-+	for (int i = 0; i < slb->num_ports; i++) {
-+		struct slb_port *port = &slb->ports[i];
-+
-+		if (port->single_linked_q == queue) {
-+			port->single_linked_q = NULL;
-+			port->single_linked_ring = NULL;
-+		} else {
-+			for (int pr = 0; pr < SLB_MAX_PRIORITIES; pr++) {
-+				int slot = slb_port_find_queue_slot(
-+					port, pr, queue_id);
-+				if (slot >= 0)
-+					slb_port_unlink_queue_from_prio(
-+						port, pr, slot);
-+			}
++		if (!(queue->serving_ports_mask & RTE_BIT64(port_id)))
++			continue;
++		queue->serving_ports_mask &= ~RTE_BIT64(port_id);
++		queue->num_serving_ports =
++			rte_popcount64(queue->serving_ports_mask);
++		if (queue->per_port_rings[port_id] != NULL) {
++			rte_event_ring_free(queue->per_port_rings[port_id]);
++			queue->per_port_rings[port_id] = NULL;
 +		}
 +	}
-+	queue->serving_ports_mask = 0;
-+	queue->num_serving_ports = 0;
-+
- 	if (queue->atomic_state) {
- 		rte_free(queue->atomic_state);
- 		queue->atomic_state = NULL;
-@@ -149,7 +199,9 @@ slb_queue_release(struct rte_eventdev *dev, uint8_t queue_id)
- 	}
  }
  
--/* Setup Eventdev queue. Eventdev queues are implemented as DPDK rings */
-+/* Setup Eventdev queue. Eventdev queues are implemented as DPDK rings.
-+ *  SLB Supports single-link, atomic, parallel, and ordered queues.
-+ */
- static int
- slb_queue_setup(struct rte_eventdev *dev, uint8_t queue_id,
- 		const struct rte_event_queue_conf *conf)
-@@ -158,6 +210,7 @@ slb_queue_setup(struct rte_eventdev *dev, uint8_t queue_id,
+ /* Setup Eventdev port. Reset all mapped queues and history tracking */
+@@ -53,6 +72,9 @@ slb_port_setup(struct rte_eventdev *dev, uint8_t port_id,
+ 
+ 	port = &slb->ports[port_id];
+ 
++	/* Drop this port from all queues before resetting port state */
++	slb_port_drop_from_queues(slb, port_id);
++
+ 	implicit_release =
+ 	    !(conf->event_port_cfg & RTE_EVENT_PORT_CFG_DISABLE_IMPL_REL);
+ 
+@@ -74,17 +96,11 @@ slb_port_setup(struct rte_eventdev *dev, uint8_t port_id,
+ 		.is_single_linked = conf->event_port_cfg &
+ 				   RTE_EVENT_PORT_CFG_SINGLE_LINK,
+ 		.inflight_credits = 0,
+-		.credits_drained = false,
+-		.total_dequeues = 0,
+-		.empty_dequeues = 0,
+ 		.pending_releases = 0,
+-		.is_loaded = false,
+ 		.single_linked_q = NULL,
+ 		.single_linked_ring = NULL,
+-		.flow_migrations = 0,
+ 		.migrations_in = 0,
+ 		.migrations_out = 0,
+-		.last_migrated_time = 0,
+ 	};
+ 
+ 	dev->data->ports[port_id] = port;
+@@ -121,8 +137,21 @@ slb_port_def_conf(struct rte_eventdev *dev,
+ }
+ 
+ static void
+-slb_port_release(void *p __rte_unused)
++slb_port_release(void *p)
+ {
++	struct slb_port *port = p;
++
++	if (port == NULL || port->slb == NULL)
++		return;
++
++	slb_port_drop_from_queues(port->slb, port->id);
++	port->single_linked_q = NULL;
++	port->single_linked_ring = NULL;
++	for (int pr = 0; pr < SLB_MAX_PRIORITIES; pr++) {
++		port->next_q[pr] = 0;
++		port->num_q[pr] = 0;
++		memset(port->q_entries[pr], 0, sizeof(port->q_entries[pr]));
++	}
+ }
+ 
+ static void
+@@ -160,7 +189,7 @@ slb_queue_release(struct rte_eventdev *dev, uint8_t queue_id)
  	struct slb_queue *queue = &slb->queues[queue_id];
- 	struct rte_event_ring *ring;
- 	char ring_name[RTE_RING_NAMESIZE];
-+	unsigned int ring_flags = RING_F_EXACT_SZ;
+ 
+ 	/* Unlink any port references before freeing queue rings */
+-	for (int i = 0; i < slb->num_ports; i++) {
++	for (int i = 0; i < SLB_MAX_PORTS; i++) {
+ 		struct slb_port *port = &slb->ports[i];
+ 
+ 		if (port->single_linked_q == queue) {
+@@ -186,6 +215,8 @@ slb_queue_release(struct rte_eventdev *dev, uint8_t queue_id)
+ 	if (queue->reorder_buffer) {
+ 		rte_free(queue->reorder_buffer);
+ 		queue->reorder_buffer = NULL;
++		queue->reorder_size = 0;
++		queue->reorder_mask = 0;
+ 	}
+ 	if (queue->q_ring) {
+ 		rte_event_ring_free(queue->q_ring);
+@@ -214,12 +245,14 @@ slb_queue_setup(struct rte_eventdev *dev, uint8_t queue_id,
  	uint32_t q_size = (slb->max_inflight > 0) ?
  			  (uint32_t)slb->max_inflight : SLB_IN_RING_SIZE;
  
-@@ -170,25 +223,23 @@ slb_queue_setup(struct rte_eventdev *dev, uint8_t queue_id,
++	if (conf->event_queue_cfg & RTE_EVENT_QUEUE_CFG_ALL_TYPES) {
++		SLB_LOG_LINE(ERR, "RTE_EVENT_QUEUE_CFG_ALL_TYPES is not supported");
++		return -ENOTSUP;
++	}
++
+ 	/* Release existing queue resources if reconfiguring */
+ 	slb_queue_release(dev, queue_id);
+ 
+-	snprintf(ring_name, sizeof(ring_name), "slb%d_q%u", dev->data->dev_id,
+-		 queue_id);
+-
  	if (conf->event_queue_cfg & RTE_EVENT_QUEUE_CFG_SINGLE_LINK) {
  		/* MP -> SC ring for single-link queues */
  		queue->is_single_link = true;
--		ring = rte_event_ring_create(ring_name, q_size,
--			dev->data->socket_id, RING_F_SC_DEQ | RING_F_EXACT_SZ);
-+		ring_flags |= RING_F_SC_DEQ;
- 	} else if (conf->schedule_type == RTE_SCHED_TYPE_ATOMIC) {
+@@ -228,26 +261,33 @@ slb_queue_setup(struct rte_eventdev *dev, uint8_t queue_id,
  		/* MP -> SC ring for atomic queues main ring */
  		queue->is_single_link = false;
--		ring = rte_event_ring_create(ring_name, q_size,
--			dev->data->socket_id, RING_F_SC_DEQ | RING_F_EXACT_SZ);
-+		ring_flags |= RING_F_SC_DEQ;
- 	} else if (conf->schedule_type == RTE_SCHED_TYPE_PARALLEL ||
- 		   conf->schedule_type == RTE_SCHED_TYPE_ORDERED) {
- 		/* MP -> MC ring for parallel or ordered queues */
+ 		ring_flags |= RING_F_SC_DEQ;
+-	} else if (conf->schedule_type == RTE_SCHED_TYPE_PARALLEL ||
+-		   conf->schedule_type == RTE_SCHED_TYPE_ORDERED) {
+-		/* MP -> MC ring for parallel or ordered queues */
++	} else if (conf->schedule_type == RTE_SCHED_TYPE_PARALLEL) {
++		/* MP -> MC ring for parallel queues */
++		queue->is_single_link = false;
++	} else if (conf->schedule_type == RTE_SCHED_TYPE_ORDERED) {
++		/* MP -> MC HTS ring for ordered queues so dequeue peek
++		 * serializes ord_deq_seq assignment across consumers.
++		 */
  		queue->is_single_link = false;
--		ring = rte_event_ring_create(ring_name, q_size,
--			dev->data->socket_id, RING_F_EXACT_SZ);
++		ring_flags |= RING_F_MC_HTS_DEQ;
  	} else {
- 		SLB_LOG_DP_LINE(ERR, "Unsupported schedule_type %u",
- 				conf->schedule_type);
+-		SLB_LOG_DP_LINE(ERR, "Unsupported schedule_type %u",
+-				conf->schedule_type);
++		SLB_LOG_LINE(ERR, "Unsupported schedule_type %u",
++			     conf->schedule_type);
  		return -ENOTSUP;
  	}
  
-+	ring = rte_event_ring_create(ring_name, q_size, dev->data->socket_id,
-+				     ring_flags);
- 	if (ring == NULL)
- 		return -ENOMEM;
- 
-@@ -197,8 +248,9 @@ slb_queue_setup(struct rte_eventdev *dev, uint8_t queue_id,
+-	ring = rte_event_ring_create(ring_name, q_size, dev->data->socket_id,
+-				     ring_flags);
+-	if (ring == NULL)
+-		return -ENOMEM;
+-
+-	queue->q_ring = ring;
+ 	queue->schedule_type = conf->schedule_type;
  	queue->serving_ports_mask = 0;
  	queue->num_serving_ports = 0;
  
--	/* Atomic queue allocation */
--	if (conf->schedule_type == RTE_SCHED_TYPE_ATOMIC) {
-+	/* Atomic queue state allocation */
-+	if (!queue->is_single_link &&
-+	    conf->schedule_type == RTE_SCHED_TYPE_ATOMIC) {
- 		for (int i = 0; i < SLB_MAX_PORTS; i++)
- 			queue->per_port_rings[i] = NULL;
- 
-@@ -206,7 +258,7 @@ slb_queue_setup(struct rte_eventdev *dev, uint8_t queue_id,
- 			sizeof(struct slb_atomic_state),
- 			RTE_CACHE_LINE_SIZE, dev->data->socket_id);
- 		if (queue->atomic_state == NULL) {
--			rte_event_ring_free(ring);
-+			slb_queue_release(dev, queue_id);
- 			return -ENOMEM;
- 		}
- 		for (int i = 0; i < SLB_ATOMIC_FLOWS; i++)
-@@ -227,12 +279,13 @@ slb_queue_setup(struct rte_eventdev *dev, uint8_t queue_id,
- 	}
- 
++	snprintf(ring_name, sizeof(ring_name), "slb%d_q%u",
++		 dev->data->dev_id, queue_id);
++	ring = rte_event_ring_create(ring_name, q_size,
++				     dev->data->socket_id, ring_flags);
++	if (ring == NULL)
++		return -ENOMEM;
++	queue->q_ring = ring;
++
+ 	/* Atomic queue state allocation */
+ 	if (!queue->is_single_link &&
+ 	    conf->schedule_type == RTE_SCHED_TYPE_ATOMIC) {
+@@ -267,8 +307,11 @@ slb_queue_setup(struct rte_eventdev *dev, uint8_t queue_id,
+ 				-1, rte_memory_order_relaxed);
+ 		queue->atomic_state->next_port_rr = 0;
+ 		rte_spinlock_init(&queue->atomic_state->refill_lock);
+-		queue->atomic_state->hold_count = 0;
+-		queue->atomic_state->migration.in_progress = false;
++		rte_atomic_store_explicit(&queue->atomic_state->hold_count, 0,
++					  rte_memory_order_relaxed);
++		rte_atomic_store_explicit(
++			&queue->atomic_state->migration.in_progress, false,
++			rte_memory_order_relaxed);
+ 		queue->atomic_state->migrations_count = 0;
+ 		memset(queue->atomic_state->port_stats, 0,
+ 		       sizeof(queue->atomic_state->port_stats));
+@@ -281,17 +324,24 @@ slb_queue_setup(struct rte_eventdev *dev, uint8_t queue_id,
  	/* Ordered queue reorder buffer allocation */
--	if (conf->schedule_type == RTE_SCHED_TYPE_ORDERED) {
-+	if (!queue->is_single_link &&
-+	    conf->schedule_type == RTE_SCHED_TYPE_ORDERED) {
+ 	if (!queue->is_single_link &&
+ 	    conf->schedule_type == RTE_SCHED_TYPE_ORDERED) {
++		uint32_t ring_sz = rte_ring_get_size(&queue->q_ring->r);
++
  		queue->reorder_buffer = rte_zmalloc_socket("slb_reorder_buf",
- 			sizeof(struct slb_reorder_entry) * ring->r.size,
+-			sizeof(struct slb_reorder_entry) * ring->r.size,
++			sizeof(struct slb_reorder_entry) * ring_sz,
  			RTE_CACHE_LINE_SIZE, dev->data->socket_id);
  		if (queue->reorder_buffer == NULL) {
--			rte_event_ring_free(ring);
-+			slb_queue_release(dev, queue_id);
+ 			slb_queue_release(dev, queue_id);
  			return -ENOMEM;
  		}
++		queue->reorder_size = ring_sz;
++		queue->reorder_mask = ring_sz - 1;
  		queue->reorder_drain_idx = 0;
-@@ -257,45 +310,65 @@ slb_queue_def_conf(struct rte_eventdev *dev __rte_unused,
- 	};
- }
- 
--static void
--slb_port_unlink_queue_from_prio(struct slb_port *port, int prio, int slot)
--{
--	for (int k = slot; k < port->num_q[prio] - 1; k++)
--		port->q_entries[prio][k] = port->q_entries[prio][k + 1];
--
--	port->num_q[prio]--;
--	memset(&port->q_entries[prio][port->num_q[prio]], 0,
--	       sizeof(struct slb_port_q_entry));
--	if (port->next_q[prio] >= port->num_q[prio])
--		port->next_q[prio] = 0;
--}
--
--static int
--slb_port_find_queue_slot(struct slb_port *port, int prio, uint8_t qid)
--{
--	for (int s = 0; s < port->num_q[prio]; s++) {
--		if (port->q_entries[prio][s].queue_id == qid)
--			return s;
--	}
--	return -1;
--}
--
-+/* Link a queue to a port at a specific priority level */
- static int
- slb_port_link_one(struct slb_port *port, struct slb_queue *queue,
- 		  uint8_t qid, uint8_t app_prio, bool has_prio)
- {
-+	struct rte_event_ring *dq_ring;
-+	uint16_t slot;
- 	int prio;
--	bool found = false;
- 
- 	if (port->is_single_linked) {
--		if (port->single_linked_q != NULL &&
--		    port->single_linked_q != queue) {
-+		/* Only a single-link queue can be linked to a single-linked port */
-+		if (!queue->is_single_link) {
-+			rte_errno = EINVAL;
-+			return -EINVAL;
-+		}
-+		/* Re-linking the same queue to the same port is a no-op */
-+		if (port->single_linked_q == queue)
-+			return 0;
-+		/* Only one queue can be linked to a single-linked port, and a
-+		 * single-link queue can only be linked to one port.
-+		 */
-+		if (port->single_linked_q != NULL ||
-+		    queue->serving_ports_mask != 0) {
- 			rte_errno = EINVAL;
- 			return -EINVAL;
- 		}
- 		port->single_linked_q = queue;
- 		port->single_linked_ring = queue->q_ring;
++		queue->ord_deq_seq = 0;
+ 		rte_spinlock_init(&queue->reorder_lock);
  	} else {
-+		/* A single-link queue cannot be linked to a regular port */
-+		if (queue->is_single_link) {
-+			rte_errno = EINVAL;
-+			return -EINVAL;
-+		}
-+
-+		/* Convert application priority to internal priority level (0 or 1) */
-+		if (has_prio)
-+			prio = (app_prio < RTE_EVENT_DEV_PRIORITY_NORMAL) ? 0 : 1;
-+		else
-+			prio = SLB_MAX_PRIORITIES - 1;
-+
-+		/* Check if queue is already mapped to this port at requested priority */
-+		for (int pr = 0; pr < SLB_MAX_PRIORITIES; pr++) {
-+			if (slb_port_find_queue_slot(port, pr, qid) >= 0) {
-+				if (pr == prio)
-+					return 0;
-+				rte_errno = EINVAL;
-+				return -EINVAL;
-+			}
-+		}
-+
-+		/* Ensure a free mapping slot is available at the requested priority */
-+		slot = port->num_q[prio];
-+		if (slot >= SLB_PORT_MAX_Q_MAP_PER_PRIO) {
-+			rte_errno = ENOSPC;
-+			return -ENOSPC;
-+		}
-+
-+		/* Allocate per-port ring when linking an atomic queue */
- 		if (queue->schedule_type == RTE_SCHED_TYPE_ATOMIC &&
- 		    queue->per_port_rings[port->id] == NULL) {
- 			char ring_name[RTE_RING_NAMESIZE];
-@@ -316,50 +389,23 @@ slb_port_link_one(struct slb_port *port, struct slb_queue *queue,
- 			queue->per_port_rings[port->id] = ring;
- 		}
- 
--		if (has_prio)
--			prio = (app_prio < RTE_EVENT_DEV_PRIORITY_NORMAL) ? 0 : 1;
--		else
--			prio = SLB_MAX_PRIORITIES - 1;
-+		dq_ring = (queue->schedule_type == RTE_SCHED_TYPE_ATOMIC) ?
-+			  queue->per_port_rings[port->id] : queue->q_ring;
- 
--		for (int pr = 0; pr < SLB_MAX_PRIORITIES; pr++) {
--			int s = slb_port_find_queue_slot(port, pr, qid);
--
--			if (s >= 0) {
--				if (pr == prio)
--					found = true;
--				else
--					slb_port_unlink_queue_from_prio(port, pr, s);
--				break;
--			}
--		}
--		if (!found) {
--			uint16_t slot = port->num_q[prio];
--			struct rte_event_ring *dq_ring =
--				(queue->schedule_type == RTE_SCHED_TYPE_ATOMIC) ?
--				queue->per_port_rings[port->id] : queue->q_ring;
--
--			if (slot >= SLB_PORT_MAX_Q_MAP_PER_PRIO) {
--				rte_errno = ENOSPC;
--				return -ENOSPC;
--			}
--			port->q_entries[prio][slot].dq_ring = dq_ring;
--			port->q_entries[prio][slot].queue = queue;
--			port->q_entries[prio][slot].queue_id = qid;
--			port->q_entries[prio][slot].schedule_type =
--				queue->schedule_type;
--			port->num_q[prio]++;
--		}
--
--		rte_atomic_fetch_or_explicit(&port->active_queues,
--					     (1ULL << qid),
--					     rte_memory_order_release);
-+		port->q_entries[prio][slot].dq_ring = dq_ring;
-+		port->q_entries[prio][slot].queue = queue;
-+		port->q_entries[prio][slot].queue_id = qid;
-+		port->q_entries[prio][slot].schedule_type = queue->schedule_type;
-+		port->num_q[prio]++;
+ 		queue->reorder_buffer = NULL;
++		queue->reorder_size = 0;
++		queue->reorder_mask = 0;
  	}
  
-+	/* Add newly linked port to the queue's serving ports mask */
- 	queue->serving_ports_mask |= (1ULL << port->id);
- 	queue->num_serving_ports = rte_popcount64(queue->serving_ports_mask);
  	return 0;
- }
+@@ -319,6 +369,11 @@ slb_port_link_one(struct slb_port *port, struct slb_queue *queue,
+ 	uint16_t slot;
+ 	int prio;
  
-+/* Unlink a queue from a port */
- static int
- slb_port_unlink_one(struct slb_port *port, struct slb_queue *queue, uint8_t qid)
- {
-@@ -372,7 +418,7 @@ slb_port_unlink_one(struct slb_port *port, struct slb_queue *queue, uint8_t qid)
++	if (queue->q_ring == NULL) {
++		rte_errno = EINVAL;
++		return -EINVAL;
++	}
++
+ 	if (port->is_single_linked) {
+ 		/* Only a single-link queue can be linked to a single-linked port */
+ 		if (!queue->is_single_link) {
+@@ -351,13 +406,21 @@ slb_port_link_one(struct slb_port *port, struct slb_queue *queue,
+ 		else
+ 			prio = SLB_MAX_PRIORITIES - 1;
+ 
+-		/* Check if queue is already mapped to this port at requested priority */
++		/* If queue is already linked to this port, update its priority */
+ 		for (int pr = 0; pr < SLB_MAX_PRIORITIES; pr++) {
+-			if (slb_port_find_queue_slot(port, pr, qid) >= 0) {
++			int existing = slb_port_find_queue_slot(port, pr, qid);
++
++			if (existing >= 0) {
+ 				if (pr == prio)
+ 					return 0;
+-				rte_errno = EINVAL;
+-				return -EINVAL;
++				if (port->num_q[prio] >=
++				    SLB_PORT_MAX_Q_MAP_PER_PRIO) {
++					rte_errno = ENOSPC;
++					return -ENOSPC;
++				}
++				slb_port_unlink_queue_from_prio(port, pr,
++								existing);
++				break;
+ 			}
  		}
- 		port->single_linked_q = NULL;
- 		port->single_linked_ring = NULL;
--	} else {
-+	} else { /* Unlink queue by finding its slot */
+ 
+@@ -391,9 +454,7 @@ slb_port_link_one(struct slb_port *port, struct slb_queue *queue,
+ 
+ 		dq_ring = (queue->schedule_type == RTE_SCHED_TYPE_ATOMIC) ?
+ 			  queue->per_port_rings[port->id] : queue->q_ring;
+-
+ 		port->q_entries[prio][slot].dq_ring = dq_ring;
+-		port->q_entries[prio][slot].queue = queue;
+ 		port->q_entries[prio][slot].queue_id = qid;
+ 		port->q_entries[prio][slot].schedule_type = queue->schedule_type;
+ 		port->num_q[prio]++;
+@@ -412,12 +473,11 @@ slb_port_unlink_one(struct slb_port *port, struct slb_queue *queue, uint8_t qid)
+ 	bool found = false;
+ 
+ 	if (port->is_single_linked) {
+-		if (port->single_linked_q != queue) {
+-			rte_errno = EINVAL;
+-			return -EINVAL;
++		if (port->single_linked_q == queue) {
++			port->single_linked_q = NULL;
++			port->single_linked_ring = NULL;
++			found = true;
+ 		}
+-		port->single_linked_q = NULL;
+-		port->single_linked_ring = NULL;
+ 	} else { /* Unlink queue by finding its slot */
  		for (int prio = 0; prio < SLB_MAX_PRIORITIES; prio++) {
  			int s = slb_port_find_queue_slot(port, prio, qid);
- 
-@@ -382,21 +428,17 @@ slb_port_unlink_one(struct slb_port *port, struct slb_queue *queue, uint8_t qid)
+@@ -428,20 +488,20 @@ slb_port_unlink_one(struct slb_port *port, struct slb_queue *queue, uint8_t qid)
  				break;
  			}
  		}
--		if (!found) {
-+		if (!found) { /* No link found */
- 			rte_errno = EINVAL;
- 			return -EINVAL;
- 		}
+-		if (!found) { /* No link found */
+-			rte_errno = EINVAL;
+-			return -EINVAL;
+-		}
++	}
  
-+		/* For atomic queues, free the per-port ring if it exists */
- 		if (queue->schedule_type == RTE_SCHED_TYPE_ATOMIC &&
- 		    queue->per_port_rings[port->id] != NULL) {
- 			rte_event_ring_free(queue->per_port_rings[port->id]);
- 			queue->per_port_rings[port->id] = NULL;
- 		}
--
--		rte_atomic_fetch_and_explicit(&port->active_queues,
--					      ~(1ULL << qid),
--					      rte_memory_order_release);
--		port->remap_input_q = true;
+-		/* For atomic queues, free the per-port ring if it exists */
+-		if (queue->schedule_type == RTE_SCHED_TYPE_ATOMIC &&
+-		    queue->per_port_rings[port->id] != NULL) {
+-			rte_event_ring_free(queue->per_port_rings[port->id]);
+-			queue->per_port_rings[port->id] = NULL;
+-		}
++	if (!found)
++		return 0;
++
++	/* For atomic queues, free the per-port ring if it exists */
++	if (!port->is_single_linked &&
++	    queue->schedule_type == RTE_SCHED_TYPE_ATOMIC &&
++	    queue->per_port_rings[port->id] != NULL) {
++		rte_event_ring_free(queue->per_port_rings[port->id]);
++		queue->per_port_rings[port->id] = NULL;
  	}
  
- 	queue->serving_ports_mask &= ~(1ULL << port->id);
-@@ -404,6 +446,7 @@ slb_port_unlink_one(struct slb_port *port, struct slb_queue *queue, uint8_t qid)
+-	queue->serving_ports_mask &= ~(1ULL << port->id);
++	queue->serving_ports_mask &= ~RTE_BIT64(port->id);
+ 	queue->num_serving_ports = rte_popcount64(queue->serving_ports_mask);
  	return 0;
  }
- 
-+/* Link all queues to a port at specific priorities */
- static int
- slb_port_link(struct rte_eventdev *dev, void *p, const uint8_t queues[],
- 	      const uint8_t priorities[], uint16_t num)
-@@ -425,6 +468,7 @@ slb_port_link(struct rte_eventdev *dev, void *p, const uint8_t queues[],
- 	return num;
- }
- 
-+/* Unlink all queues from a port */
- static int
- slb_port_unlink(struct rte_eventdev *dev, void *p, uint8_t queues[],
- 		uint16_t num)
-@@ -444,6 +488,7 @@ slb_port_unlink(struct rte_eventdev *dev, void *p, uint8_t queues[],
- 	return num;
- }
- 
-+/* Get information about the event device */
- static void
- slb_info_get(struct rte_eventdev *dev __rte_unused,
- 	     struct rte_event_dev_info *info)
-@@ -452,8 +497,8 @@ slb_info_get(struct rte_eventdev *dev __rte_unused,
- 		.driver_name = SLB_PMD_NAME,
- 		.max_event_queues = SLB_MAX_QUEUES,
- 		.max_event_queue_flows = SLB_MAX_FLOWS,
--		.max_event_queue_priority_levels = SLB_MAX_PRIORITIES,
--		.max_event_priority_levels = SLB_MAX_PRIORITIES,
-+		.max_event_queue_priority_levels = 1,
-+		.max_event_priority_levels = 1,
- 		.max_event_ports = SLB_MAX_PORTS,
- 		.max_event_port_dequeue_depth = SLB_MAX_PORT_DEQUEUE_DEPTH,
- 		.max_event_port_enqueue_depth = SLB_MAX_PORT_ENQUEUE_DEPTH,
-@@ -473,13 +518,13 @@ slb_info_get(struct rte_eventdev *dev __rte_unused,
- 	};
- }
- 
-+/* Configure the event device */
- static int
- slb_configure(const struct rte_eventdev *dev)
+@@ -524,50 +584,49 @@ slb_configure(const struct rte_eventdev *dev)
  {
  	struct slb_evdev *slb = slb_pmd_priv(dev);
  	const struct rte_event_dev_config *conf = &dev->data->dev_conf;
- 	int32_t min_max_in_flight;
--	uint32_t q_size;
+-	int32_t min_max_in_flight;
  
- 	if (conf->nb_events_limit <= 0 ||
+-	if (conf->nb_events_limit <= 0 ||
++	if (conf->nb_events_limit < SLB_MIN_EVENTS ||
  	    conf->nb_events_limit > SLB_MAX_EVENTS) {
-@@ -489,6 +534,23 @@ slb_configure(const struct rte_eventdev *dev)
+-		SLB_LOG_DP_LINE(INFO,
+-			"nb_events_limit (%d) invalid, max is %d",
+-			conf->nb_events_limit, SLB_MAX_EVENTS);
++		SLB_LOG_LINE(ERR,
++			"nb_events_limit (%d) invalid, valid range is [%d, %d]",
++			conf->nb_events_limit, SLB_MIN_EVENTS, SLB_MAX_EVENTS);
++		slb->num_ports = 0;
++		slb->num_queues = 0;
  		return -EINVAL;
  	}
  
-+	/* Validate max event ports and queues that SLB can support */
-+	if (conf->nb_event_ports == 0 ||
-+	    conf->nb_event_ports > SLB_MAX_PORTS) {
-+		SLB_LOG_DP_LINE(INFO,
-+			"nb_event_ports (%u) invalid, max is %d",
-+			conf->nb_event_ports, SLB_MAX_PORTS);
-+		return -EINVAL;
-+	}
-+
-+	if (conf->nb_event_queues == 0 ||
-+	    conf->nb_event_queues > SLB_MAX_QUEUES) {
-+		SLB_LOG_DP_LINE(INFO,
-+			"nb_event_queues (%u) invalid, max is %d",
-+			conf->nb_event_queues, SLB_MAX_QUEUES);
-+		return -EINVAL;
-+	}
-+
+ 	/* Validate max event ports and queues that SLB can support */
+ 	if (conf->nb_event_ports == 0 ||
+ 	    conf->nb_event_ports > SLB_MAX_PORTS) {
+-		SLB_LOG_DP_LINE(INFO,
++		SLB_LOG_LINE(ERR,
+ 			"nb_event_ports (%u) invalid, max is %d",
+ 			conf->nb_event_ports, SLB_MAX_PORTS);
++		slb->num_ports = 0;
++		slb->num_queues = 0;
+ 		return -EINVAL;
+ 	}
+ 
+ 	if (conf->nb_event_queues == 0 ||
+ 	    conf->nb_event_queues > SLB_MAX_QUEUES) {
+-		SLB_LOG_DP_LINE(INFO,
++		SLB_LOG_LINE(ERR,
+ 			"nb_event_queues (%u) invalid, max is %d",
+ 			conf->nb_event_queues, SLB_MAX_QUEUES);
++		slb->num_ports = 0;
++		slb->num_queues = 0;
+ 		return -EINVAL;
+ 	}
+ 
  	slb->num_ports = conf->nb_event_ports;
  	slb->num_queues = conf->nb_event_queues;
  
-@@ -499,33 +561,40 @@ slb_configure(const struct rte_eventdev *dev)
+-	/* Size per-port credit loan from nb_events_limit and nb_event_ports
+-	 * so cached credits across all ports can never starve the pool.
++	/* Size per-port credit loan so that even if every port caches up to
++	 * (2 * credit_loan - 1) credits, at least half of nb_events_limit
++	 * remains available in the global pool.
+ 	 */
+-	slb->credit_loan = RTE_MIN(SLB_MIN_CREDIT_LOAN,
++	slb->credit_loan = RTE_MIN(SLB_MAX_CREDIT_LOAN,
  		RTE_MAX(1, conf->nb_events_limit /
- 			(2 * (int32_t)conf->nb_event_ports)));
- 
--	min_max_in_flight = conf->nb_event_ports * SLB_PORT_MAX_CREDITS;
-+	/* Compute minimum credits required to avoid deadlock */
-+	min_max_in_flight = (int32_t)conf->nb_event_ports * SLB_PORT_MAX_CREDITS;
- 	if (min_max_in_flight > SLB_MAX_EVENTS)
- 		min_max_in_flight = SLB_MAX_EVENTS;
- 
--	q_size = rte_align32pow2((uint32_t)RTE_MAX(conf->nb_events_limit,
--						   min_max_in_flight));
--	if (q_size > SLB_MAX_EVENTS)
--		q_size = SLB_MAX_EVENTS;
+-			(2 * (int32_t)conf->nb_event_ports)));
 -
--	slb->max_inflight = (int32_t)q_size;
-+	/* Set credit pool size to max of nb_events_limit and minimum required to avoid deadlock */
-+	slb->max_inflight = RTE_MAX(conf->nb_events_limit, min_max_in_flight);
-+	slb->migration_cooldown_cycles =
-+		((uint64_t)rte_get_timer_hz() * SLB_MIGRATION_COOLDOWN_MS) / 1000;
+-	/* Compute minimum credits required to avoid deadlock */
+-	min_max_in_flight = (int32_t)conf->nb_event_ports * SLB_PORT_MAX_CREDITS;
+-	if (min_max_in_flight > SLB_MAX_EVENTS)
+-		min_max_in_flight = SLB_MAX_EVENTS;
+-
+-	/* Set credit pool size to max of nb_events_limit and minimum required to avoid deadlock */
+-	slb->max_inflight = RTE_MAX(conf->nb_events_limit, min_max_in_flight);
++			   (4 * (int32_t)conf->nb_event_ports)));
++	slb->max_inflight = conf->nb_events_limit;
+ 	slb->migration_cooldown_cycles =
+ 		((uint64_t)rte_get_timer_hz() * SLB_MIGRATION_COOLDOWN_MS) / 1000;
  	return 0;
- }
- 
-+/* Start the event device */
- static int
- slb_start(struct rte_eventdev *dev)
+@@ -579,15 +638,32 @@ slb_start(struct rte_eventdev *dev)
  {
  	struct slb_evdev *slb = slb_pmd_priv(dev);
  
-+	/* Make sure all queues are set up and have at least one linked port */
++	/* Make sure all configured ports are set up */
++	for (int i = 0; i < slb->num_ports; i++) {
++		if (dev->data->ports[i] == NULL) {
++			SLB_LOG_LINE(ERR, "Port %d is not configured", i);
++			return -ESTALE;
++		}
++	}
++
+ 	/* Make sure all queues are set up and have at least one linked port */
  	for (int i = 0; i < slb->num_queues; i++) {
--		if (slb->queues[i].serving_ports_mask == 0)
--			SLB_LOG_DP_LINE(INFO,
--				"Queue %d has no linked ports on start", i);
-+		if (slb->queues[i].q_ring == NULL ||
-+		    slb->queues[i].serving_ports_mask == 0) {
-+			SLB_LOG_DP_LINE(ERR,
-+				"Queue %d is not configured or has no linked ports",
-+				i);
-+			return -ENOLINK;
+-		if (slb->queues[i].q_ring == NULL ||
+-		    slb->queues[i].serving_ports_mask == 0) {
+-			SLB_LOG_DP_LINE(ERR,
++		struct slb_queue *q = &slb->queues[i];
++		unsigned int cap;
++
++		if (q->q_ring == NULL || q->serving_ports_mask == 0) {
++			SLB_LOG_LINE(ERR,
+ 				"Queue %d is not configured or has no linked ports",
+ 				i);
+ 			return -ENOLINK;
+ 		}
++		cap = rte_event_ring_get_capacity(q->q_ring);
++		if (cap < (unsigned int)slb->max_inflight) {
++			SLB_LOG_LINE(ERR,
++				"Queue %d ring capacity (%u) is less than max_inflight (%d)",
++				i, cap, slb->max_inflight);
++			return -EINVAL;
 +		}
  	}
  
-+	/* No events in flight */
- 	rte_atomic_store_explicit(&slb->credits_on_loan, 0,
- 				  rte_memory_order_relaxed);
- 
-+	/* Reset port states */
+ 	/* No events in flight */
+@@ -598,7 +674,6 @@ slb_start(struct rte_eventdev *dev)
  	for (int i = 0; i < slb->num_ports; i++) {
  		struct slb_port *port = &slb->ports[i];
  		port->inflight_credits = 0;
-@@ -537,6 +606,7 @@ slb_start(struct rte_eventdev *dev)
- 	return 0;
- }
- 
-+/* Empty the event queue */
- static void
- slb_drain_ring(uint8_t dev_id, struct rte_event_ring *ring,
- 	       eventdev_stop_flush_t flush, void *flush_arg)
-@@ -546,6 +616,7 @@ slb_drain_ring(uint8_t dev_id, struct rte_event_ring *ring,
- 	if (ring == NULL)
- 		return;
- 
-+	/* Dequeue all events from the ring and call user callback if provided */
- 	while (rte_event_ring_dequeue_burst(ring, &ev, 1, NULL)) {
- 		if (flush != NULL)
- 			flush(dev_id, ev, flush_arg);
-@@ -553,6 +624,7 @@ slb_drain_ring(uint8_t dev_id, struct rte_event_ring *ring,
- 	rte_ring_reset(&ring->r);
- }
- 
-+/* Stop the event device */
- static void
- slb_stop(struct rte_eventdev *dev)
- {
-@@ -564,53 +636,95 @@ slb_stop(struct rte_eventdev *dev)
- 	for (uint8_t qid = 0; qid < slb->num_queues; qid++) {
- 		struct slb_queue *q = &slb->queues[qid];
- 
--		if (q->schedule_type == RTE_SCHED_TYPE_ATOMIC && q->atomic_state != NULL) {
-+		if (q->schedule_type == RTE_SCHED_TYPE_ATOMIC &&
-+		    q->atomic_state != NULL) {
-+			struct slb_atomic_state *astate = q->atomic_state;
-+
-+			/* Call user callback for each held event */
-+			for (uint32_t h = 0; h < astate->hold_count; h++) {
-+				if (flush != NULL)
-+					flush(dev_id, astate->hold_buffer[h],
-+					      flush_arg);
-+			}
-+			astate->hold_count = 0;
-+			astate->next_port_rr = 0;
-+			astate->migration.in_progress = false;
-+
-+			/* Reset flow to port mapping */
- 			for (int f = 0; f < SLB_ATOMIC_FLOWS; f++) {
- 				rte_atomic_store_explicit(
--					&q->atomic_state->flow_map.flows[f].port_id,
-+					&astate->flow_map.flows[f].port_id,
- 					-1, rte_memory_order_relaxed);
--				q->atomic_state->flow_last_migrated[f] = 0;
-+				astate->flow_last_migrated[f] = 0;
- 			}
--			q->atomic_state->migration.in_progress = false;
- 
-+			memset(astate->port_stats, 0,
-+			       sizeof(astate->port_stats));
-+
-+			/* Drain all events from per-port rings */
- 			for (uint16_t pid = 0; pid < slb->num_ports; pid++) {
--				q->atomic_state->port_stats[pid].load_counter = 0;
- 				if (q->per_port_rings[pid] != NULL)
- 					slb_drain_ring(dev_id,
- 						       q->per_port_rings[pid],
- 						       flush, flush_arg);
- 			}
-+		} else if (q->schedule_type == RTE_SCHED_TYPE_ORDERED &&
-+			   q->reorder_buffer != NULL && q->q_ring != NULL) {
-+			for (uint32_t s = 0; s < q->q_ring->r.size; s++) {
-+				uint8_t st = rte_atomic_load_explicit(
-+					&q->reorder_buffer[s].state,
-+					rte_memory_order_relaxed);
-+				/* Flush all ready events from the reorder buffer. */
-+				if (st == SLB_REORDER_READY && flush != NULL)
-+					flush(dev_id,
-+					      q->reorder_buffer[s].event,
-+					      flush_arg);
-+				/* Mark freed slot as empty */
-+				rte_atomic_store_explicit(
-+					&q->reorder_buffer[s].state,
-+					SLB_REORDER_EMPTY,
-+					rte_memory_order_release);
-+			}
-+			q->reorder_drain_idx = 0;
- 		}
- 
- 		if (q->q_ring != NULL)
- 			slb_drain_ring(dev_id, q->q_ring, flush, flush_arg);
- 	}
- 
-+	/* Reset each port's state, history lists and queue mappings */
- 	for (int i = 0; i < slb->num_ports; i++) {
- 		struct slb_port *port = &slb->ports[i];
- 		port->inflight_credits = 0;
- 		port->credits_drained = false;
-+		port->pending_releases = 0;
- 		port->is_loaded = false;
-+		port->last_migrated_time = 0;
-+		slb_port_reset_history(port);
+-		port->credits_drained = false;
  		for (int p = 0; p < SLB_MAX_PRIORITIES; p++)
  			port->next_q[p] = 0;
  	}
- 
-+	/* Reset the credit pool to all available */
- 	rte_atomic_store_explicit(&slb->credits_on_loan, 0,
- 				  rte_memory_order_relaxed);
+@@ -621,7 +696,6 @@ slb_drain_ring(uint8_t dev_id, struct rte_event_ring *ring,
+ 		if (flush != NULL)
+ 			flush(dev_id, ev, flush_arg);
+ 	}
+-	rte_ring_reset(&ring->r);
  }
  
-+/* Close the event device */
- static int
- slb_close(struct rte_eventdev *dev)
- {
+ /* Stop the event device */
+@@ -641,14 +715,20 @@ slb_stop(struct rte_eventdev *dev)
+ 			struct slb_atomic_state *astate = q->atomic_state;
+ 
+ 			/* Call user callback for each held event */
+-			for (uint32_t h = 0; h < astate->hold_count; h++) {
++			uint32_t hold_cnt = rte_atomic_load_explicit(
++				&astate->hold_count, rte_memory_order_relaxed);
++
++			for (uint32_t h = 0; h < hold_cnt; h++) {
+ 				if (flush != NULL)
+ 					flush(dev_id, astate->hold_buffer[h],
+ 					      flush_arg);
+ 			}
+-			astate->hold_count = 0;
++			rte_atomic_store_explicit(&astate->hold_count, 0,
++						  rte_memory_order_relaxed);
+ 			astate->next_port_rr = 0;
+-			astate->migration.in_progress = false;
++			rte_atomic_store_explicit(
++				&astate->migration.in_progress, false,
++				rte_memory_order_relaxed);
+ 
+ 			/* Reset flow to port mapping */
+ 			for (int f = 0; f < SLB_ATOMIC_FLOWS; f++) {
+@@ -669,8 +749,8 @@ slb_stop(struct rte_eventdev *dev)
+ 						       flush, flush_arg);
+ 			}
+ 		} else if (q->schedule_type == RTE_SCHED_TYPE_ORDERED &&
+-			   q->reorder_buffer != NULL && q->q_ring != NULL) {
+-			for (uint32_t s = 0; s < q->q_ring->r.size; s++) {
++			   q->reorder_buffer != NULL) {
++			for (uint32_t s = 0; s < q->reorder_size; s++) {
+ 				uint8_t st = rte_atomic_load_explicit(
+ 					&q->reorder_buffer[s].state,
+ 					rte_memory_order_relaxed);
+@@ -686,6 +766,7 @@ slb_stop(struct rte_eventdev *dev)
+ 					rte_memory_order_release);
+ 			}
+ 			q->reorder_drain_idx = 0;
++			q->ord_deq_seq = 0;
+ 		}
+ 
+ 		if (q->q_ring != NULL)
+@@ -696,10 +777,7 @@ slb_stop(struct rte_eventdev *dev)
+ 	for (int i = 0; i < slb->num_ports; i++) {
+ 		struct slb_port *port = &slb->ports[i];
+ 		port->inflight_credits = 0;
+-		port->credits_drained = false;
+ 		port->pending_releases = 0;
+-		port->is_loaded = false;
+-		port->last_migrated_time = 0;
+ 		slb_port_reset_history(port);
+ 		for (int p = 0; p < SLB_MAX_PRIORITIES; p++)
+ 			port->next_q[p] = 0;
+@@ -717,9 +795,12 @@ slb_close(struct rte_eventdev *dev)
  	struct slb_evdev *slb = slb_pmd_priv(dev);
  
-+	/* Release all resources acquired by the queues */
- 	for (int i = 0; i < slb->num_queues; i++)
+ 	/* Release all resources acquired by the queues */
+-	for (int i = 0; i < slb->num_queues; i++)
++	for (int i = 0; i < SLB_MAX_QUEUES; i++)
  		slb_queue_release(dev, i);
  
++	slb->num_queues = 0;
++	slb->num_ports = 0;
++
  	return 0;
  }
  
--void
-+/* Dump the event device current state and statistics */
-+static void
- slb_dump(struct rte_eventdev *dev, FILE *f)
- {
- 	struct slb_evdev *slb = slb_pmd_priv(dev);
-@@ -649,14 +763,12 @@ slb_dump(struct rte_eventdev *dev, FILE *f)
+@@ -732,9 +813,6 @@ slb_dump(struct rte_eventdev *dev, FILE *f)
+ 	uint64_t total_mig_in = 0, total_mig_out = 0;
+ 	int i;
+ 
+-	if (dev == NULL || f == NULL)
+-		return;
+-
+ 	pool_on_loan = rte_atomic_load_explicit(&slb->credits_on_loan,
+ 						rte_memory_order_relaxed);
+ 	pool_avail = slb->max_inflight - pool_on_loan;
+@@ -748,14 +826,18 @@ slb_dump(struct rte_eventdev *dev, FILE *f)
+ 	fprintf(f, "\n  PORT FLOW MIGRATION COUNTERS:\n");
+ 	for (i = 0; i < slb->num_ports; i++) {
+ 		struct slb_port *p = &slb->ports[i];
++		uint64_t mig_in = rte_atomic_load_explicit(
++			&p->migrations_in, rte_memory_order_relaxed);
++		uint64_t mig_out = rte_atomic_load_explicit(
++			&p->migrations_out, rte_memory_order_relaxed);
+ 
+-		total_mig_in += p->migrations_in;
+-		total_mig_out += p->migrations_out;
++		total_mig_in += mig_in;
++		total_mig_out += mig_out;
+ 		fprintf(f,
+ 			"    Port %2u: Migrated-In: %6" PRIu64
+ 			" | Migrated-Out: %6" PRIu64 " | Net: %+5" PRId64 "\n",
+-			i, p->migrations_in, p->migrations_out,
+-			(int64_t)p->migrations_in - (int64_t)p->migrations_out);
++			i, mig_in, mig_out,
++			(int64_t)mig_in - (int64_t)mig_out);
+ 	}
+ 	fprintf(f, "    Total Flow Migrations: IN=%" PRIu64 ", OUT=%" PRIu64 "\n",
+ 		total_mig_in, total_mig_out);
+@@ -763,13 +845,17 @@ slb_dump(struct rte_eventdev *dev, FILE *f)
  	fprintf(f, "\n  PORT STATISTICS & QUEUE LINKAGES:\n");
  	for (i = 0; i < slb->num_ports; i++) {
  		struct slb_port *p = &slb->ports[i];
--		uint64_t aq = rte_atomic_load_explicit(&p->active_queues,
--						       rte_memory_order_acquire);
++		uint64_t mig_in = rte_atomic_load_explicit(
++			&p->migrations_in, rte_memory_order_relaxed);
++		uint64_t mig_out = rte_atomic_load_explicit(
++			&p->migrations_out, rte_memory_order_relaxed);
  		int linked_count = 0;
  
  		fprintf(f,
--			"    Port %2u (credits=%3d, active=0x%08" PRIx64
--			", loaded=%d, mig_in=%" PRIu64 ", mig_out=%" PRIu64 "): ",
--			i, p->inflight_credits, aq, p->is_loaded,
-+			"    Port %2u (credits=%3d, loaded=%d"
-+			", mig_in=%" PRIu64 ", mig_out=%" PRIu64 "): ",
-+			i, p->inflight_credits, p->is_loaded,
- 			p->migrations_in, p->migrations_out);
+-			"    Port %2u (credits=%3d, loaded=%d"
++			"    Port %2u (credits=%3d"
+ 			", mig_in=%" PRIu64 ", mig_out=%" PRIu64 "): ",
+-			i, p->inflight_credits, p->is_loaded,
+-			p->migrations_in, p->migrations_out);
++			i, p->inflight_credits,
++			mig_in, mig_out);
  
  		if (p->is_single_linked) {
-@@ -694,6 +806,12 @@ slb_dump(struct rte_eventdev *dev, FILE *f)
- 	fprintf(f, "\n  ALL QUEUES STATUS:\n");
- 	for (i = 0; i < slb->num_queues; i++) {
- 		struct slb_queue *q = &slb->queues[i];
-+
-+		if (q->q_ring == NULL) {
-+			fprintf(f, "    Queue %2u: (not configured)\n", i);
-+			continue;
-+		}
-+
- 		uint32_t count = rte_event_ring_count(q->q_ring);
- 		uint32_t ring_size = rte_event_ring_get_capacity(q->q_ring);
- 
-@@ -703,7 +821,8 @@ slb_dump(struct rte_eventdev *dev, FILE *f)
- 			i, count, ring_size, q->serving_ports_mask,
- 			q->num_serving_ports, q->schedule_type,
- 			q->is_single_link);
--		if (q->schedule_type == RTE_SCHED_TYPE_ATOMIC) {
-+		if (!q->is_single_link &&
-+		    q->schedule_type == RTE_SCHED_TYPE_ATOMIC) {
- 			if (q->atomic_state) {
- 				fprintf(f,
+ 			if (p->single_linked_q) {
+@@ -828,8 +914,12 @@ slb_dump(struct rte_eventdev *dev, FILE *f)
  					"      Atomic State: total_migrations=%" PRIu64
-@@ -734,7 +853,8 @@ slb_dump(struct rte_eventdev *dev, FILE *f)
+ 					", hold_count=%u\n",
+ 					q->atomic_state->migrations_count,
+-					q->atomic_state->hold_count);
+-				if (q->atomic_state->migration.in_progress) {
++					rte_atomic_load_explicit(
++						&q->atomic_state->hold_count,
++						rte_memory_order_relaxed));
++				if (rte_atomic_load_explicit(
++					&q->atomic_state->migration.in_progress,
++					rte_memory_order_relaxed)) {
+ 					fprintf(f,
+ 						"      MIGRATION IN PROGRESS: from port %u, flow_idx=%u\n",
+ 						q->atomic_state->migration.port_id,
+@@ -842,14 +932,17 @@ slb_dump(struct rte_eventdev *dev, FILE *f)
+ 
+ 						fprintf(f,
+ 							"      Per-port ring %d: %u events"
+-							" (load_counter=%u, flows=%u,"
++							" (load_counter=%u, loaded=%d, flows=%u,"
+ 							" enq=%" PRIu64 ", ret=%" PRIu64 ")\n",
+ 							j,
+ 							rte_event_ring_count(q->per_port_rings[j]),
+ 							ps->load_counter,
++							ps->is_loaded,
+ 							ps->flow_count,
+ 							ps->q_enqueued,
+-							ps->q_returned);
++							rte_atomic_load_explicit(
++								&ps->q_returned,
++								rte_memory_order_relaxed));
  					}
  				}
  			}
--		} else if (q->schedule_type == RTE_SCHED_TYPE_ORDERED) {
-+		} else if (!q->is_single_link &&
-+			   q->schedule_type == RTE_SCHED_TYPE_ORDERED) {
- 			fprintf(f, "      Ordered reorder_drain_idx=%u\n",
- 				q->reorder_drain_idx);
- 		}
 diff --git a/drivers/event/slb/slb_evdev.h b/drivers/event/slb/slb_evdev.h
-index 163082eaa6..6b61144573 100644
+index 6b61144573..2ad55cf050 100644
 --- a/drivers/event/slb/slb_evdev.h
 +++ b/drivers/event/slb/slb_evdev.h
-@@ -1,5 +1,5 @@
- /* SPDX-License-Identifier: BSD-3-Clause
-- * Copyright(c) 2018-2019 Ericsson AB
-+ * Copyright(c) 2018 Ericsson AB
-  * Copyright(c) 2026 Pravin Pathak <pravin.pathak.dev@gmail.com>
-  */
+@@ -6,11 +6,12 @@
+ #ifndef _SLB_EVDEV_H_
+ #define _SLB_EVDEV_H_
  
-@@ -19,21 +19,23 @@
++#include <assert.h>
++#include <stdalign.h>
+ #include <stdbool.h>
+ #include <stdlib.h>
+ #include <rte_common.h>
+ #include <rte_bitops.h>
+-#include <rte_bitset.h>
+ #include <rte_event_ring.h>
+ #include <rte_eventdev.h>
+ #include <rte_spinlock.h>
+@@ -23,13 +24,11 @@
+ #define SLB_MAX_PORT_ENQUEUE_DEPTH (128u)
  
- #define SLB_PMD_NAME RTE_STR(event_slb)
- #define SLB_MAX_PORTS (64)
--#define SLB_MAX_PORT_DEQUEUE_DEPTH (128)
--#define SLB_MAX_PORT_ENQUEUE_DEPTH (128)
-+#define SLB_MAX_PORT_DEQUEUE_DEPTH (128u)
-+#define SLB_MAX_PORT_ENQUEUE_DEPTH (128u)
-+
  #define SLB_MAX_QUEUES (64)
++#define SLB_MIN_EVENTS (1024)
  #define SLB_MAX_EVENTS (16384)
  #define SLB_MAX_FLOWS_BITS (16)
  #define SLB_MAX_FLOWS (1 << (SLB_MAX_FLOWS_BITS))
- #define SLB_MAX_FLOWS_MASK (SLB_MAX_FLOWS - 1)
--#define SLB_MIN_CREDIT_LOAN (512)
-+#define SLB_MIN_CREDIT_LOAN (256)
- #define SLB_PORT_MAX_CREDITS (2 * SLB_MIN_CREDIT_LOAN)
- #define SLB_PORT_MIN_CREDITS (SLB_MIN_CREDIT_LOAN)
+-#define SLB_MAX_FLOWS_MASK (SLB_MAX_FLOWS - 1)
+-#define SLB_MIN_CREDIT_LOAN (256)
+-#define SLB_PORT_MAX_CREDITS (2 * SLB_MIN_CREDIT_LOAN)
+-#define SLB_PORT_MIN_CREDITS (SLB_MIN_CREDIT_LOAN)
++#define SLB_MAX_CREDIT_LOAN (256)
  #define SLB_IN_RING_SIZE (SLB_MAX_EVENTS)
  
  /* Maximum number of queues that can be linked to a port per priority */
- #define SLB_PORT_MAX_Q_MAP_PER_PRIO (SLB_MAX_QUEUES)
--/* Number of priority levels supported by SLB */
-+
-+/* Number of priority levels supported by SLB. Currently fixed to 2 */
+@@ -38,9 +37,6 @@
+ /* Number of priority levels supported by SLB. Currently fixed to 2 */
  #define SLB_MAX_PRIORITIES 2
  
- /* Total max mapping slots (per-prio * priorities) */
-@@ -89,8 +91,9 @@ struct slb_reorder_entry {
- #define SLB_ATOMIC_FLOWS 2048
- #define SLB_ATOMIC_FLOWS_MASK (SLB_ATOMIC_FLOWS - 1)
- #define SLB_HOLD_BUFFER_SIZE (SLB_MAX_PORT_DEQUEUE_DEPTH * 64)
-+#define SLB_HOLD_BUFFER_REFILL_HEADROOM 3
- #define SLB_MIGRATION_LOAD_THRESHOLD 16
--#define SLB_MIGRATION_COOLDOWN_MS 500
-+#define SLB_MIGRATION_COOLDOWN_MS 500ULL
+-/* Total max mapping slots (per-prio * priorities) */
+-#define SLB_PORT_MAX_Q_MAP (SLB_PORT_MAX_Q_MAP_PER_PRIO * SLB_MAX_PRIORITIES)
+-
+ extern int event_slb_logtype;
+ #define RTE_LOGTYPE_EVENT_SLB event_slb_logtype
+ #define SLB_LOG_LINE(level, ...) \
+@@ -54,25 +50,22 @@ extern int event_slb_logtype;
  
- /* Per-flow entry for atomic scheduling affinity */
- struct slb_flow {
-@@ -122,7 +125,7 @@ struct slb_atomic_state {
+ struct slb_queue;
+ 
+-/* Pre-resolved queue dequeue entry for core-local port access */
++/* Pre-resolved queue dequeue entry for core-local port access (16 bytes) */
+ struct slb_port_q_entry {
+ 	struct rte_event_ring *dq_ring;
+-	struct slb_queue *queue;
+ 	uint8_t queue_id;
+ 	uint8_t schedule_type;
+-	uint8_t pad[6];
+ };
+ 
+ #define SLB_PORT_HISTORY_SIZE 256
++#define SLB_PORT_HISTORY_WORDS (SLB_PORT_HISTORY_SIZE / 64)
+ #define SLB_PORT_HISTORY_MAX_TOKENS (SLB_PORT_HISTORY_SIZE - 1)
+ #define SLB_PORT_HISTORY_FREE_END 0xFFFF
+ 
+ struct slb_history_entry {
+-	uint32_t flow_id;
+ 	uint16_t seq_slot;
+ 	uint16_t next_free;
+ 	uint8_t orig_queue_id;
+-	uint8_t enq_port_id;
+ 	uint8_t sched_type;
+ 	bool active;
+ };
+@@ -88,8 +81,8 @@ struct slb_reorder_entry {
+ 	RTE_ATOMIC(uint8_t) state;
+ };
+ 
+-#define SLB_ATOMIC_FLOWS 2048
+-#define SLB_ATOMIC_FLOWS_MASK (SLB_ATOMIC_FLOWS - 1)
++#define SLB_ATOMIC_FLOWS_BITS 11
++#define SLB_ATOMIC_FLOWS (1 << SLB_ATOMIC_FLOWS_BITS)
+ #define SLB_HOLD_BUFFER_SIZE (SLB_MAX_PORT_DEQUEUE_DEPTH * 64)
+ #define SLB_HOLD_BUFFER_REFILL_HEADROOM 3
+ #define SLB_MIGRATION_LOAD_THRESHOLD 16
+@@ -110,12 +103,16 @@ struct __rte_cache_aligned slb_atomic_port_stats {
+ 	uint32_t load_counter; /* Incremented when full, decremented when space available */
+ 	uint32_t flow_count;   /* Number of active flows mapped to this port */
+ 	uint64_t q_enqueued;   /* Events scheduled into this port's atomic port-Q */
+-	uint64_t q_returned;   /* Events returned (FORWARD/RELEASE) by this port */
++	uint64_t last_migrated_time;
++	bool is_loaded;
++	/* Separate cache line to avoid false sharing with refill writes to q_enqueued */
++	alignas(RTE_CACHE_LINE_SIZE)
++	RTE_ATOMIC(uint64_t) q_returned; /* Events returned (FORWARD/RELEASE) by this port */
+ };
+ 
+ /* Active migration state for an atomic queue */
+ struct slb_migration_state {
+-	bool in_progress;
++	RTE_ATOMIC(bool) in_progress;
+ 	uint8_t port_id;       /* Source port being drained */
+ 	uint32_t flow_idx;     /* Flow hash index being migrated */
+ };
+@@ -125,7 +122,7 @@ struct slb_atomic_state {
  	struct slb_flow_map flow_map;
  	uint32_t next_port_rr;
  	rte_spinlock_t refill_lock;
--	uint16_t hold_count;
-+	uint32_t hold_count;
+-	uint32_t hold_count;
++	RTE_ATOMIC(uint32_t) hold_count;
  	struct slb_migration_state migration;
  	uint64_t migrations_count;
  	uint64_t flow_last_migrated[SLB_ATOMIC_FLOWS];
-@@ -140,15 +143,13 @@ struct __rte_cache_aligned slb_port {
- 	uint16_t pending_releases;
- 	int32_t inflight_credits;
+@@ -145,39 +142,34 @@ struct __rte_cache_aligned slb_port {
  	int32_t new_event_threshold;
--	RTE_ATOMIC(uint64_t) active_queues;
  	uint16_t num_q[SLB_MAX_PRIORITIES];
  	uint16_t next_q[SLB_MAX_PRIORITIES];
++	uint16_t dequeue_depth;
++	uint16_t enqueue_depth;
  	bool is_single_linked;
  	bool implicit_release;
- 	bool credits_drained;
--	bool remap_input_q;
- 	bool is_loaded; /* Port marked loaded for atomic flow migration */
--	uint8_t pad_port[3];
-+	uint8_t pad_port[4];
+-	bool credits_drained;
+-	bool is_loaded; /* Port marked loaded for atomic flow migration */
+-	uint8_t pad_port[4];
++	uint8_t pad_port[2];
  	struct rte_event_ring *single_linked_ring;
  	struct slb_evdev *slb;
  
-@@ -197,7 +198,7 @@ struct slb_queue {
- 	rte_spinlock_t reorder_lock;
+-	/* --- Cachelines 1..6: Pre-resolved queue mappings for dequeue --- */
++	/* --- Pre-resolved queue mappings for dequeue (16 B/entry, 4/cacheline) --- */
+ 	alignas(RTE_CACHE_LINE_SIZE)
+ 	struct slb_port_q_entry q_entries[SLB_MAX_PRIORITIES][SLB_PORT_MAX_Q_MAP_PER_PRIO];
+ 
+-	/* --- Cachelines 7+: Per-port history buffer --- */
++	/* --- Per-port history active bitmap and buffer --- */
+ 	alignas(RTE_CACHE_LINE_SIZE)
++	uint64_t history_active[SLB_PORT_HISTORY_WORDS];
+ 	struct slb_history_entry history[SLB_PORT_HISTORY_SIZE];
+ 
+ 	/* --- Cold Section: Statistics counters and config --- */
+ 	alignas(RTE_CACHE_LINE_SIZE)
+-	uint16_t dequeue_depth;
+-	uint16_t enqueue_depth;
+ 	struct slb_queue *single_linked_q;
+-	uint64_t flow_migrations;
+-	uint64_t migrations_in;
+-	uint64_t migrations_out;
+-	uint64_t last_migrated_time;
++	RTE_ATOMIC(uint64_t) migrations_in;
++	RTE_ATOMIC(uint64_t) migrations_out;
+ 	uint64_t enqueue_calls;
+ 	uint64_t new_enqueued;
+ 	uint64_t forward_enqueued;
+ 	uint64_t release_enqueued;
+ 	uint64_t dequeue_calls;
+ 	uint64_t dequeued;
+-	uint64_t empty_dequeues;
+-	uint64_t total_dequeues;
+ 	uint64_t queue_enqueued[SLB_MAX_QUEUES];
+ 	uint64_t queue_dequeued[SLB_MAX_QUEUES];
+ };
+@@ -194,13 +186,21 @@ struct slb_queue {
+ 	struct slb_atomic_state *atomic_state;
+ 	/* For ordered queues (dynamically allocated) */
+ 	struct slb_reorder_entry *reorder_buffer;
++	uint32_t reorder_size;
++	uint32_t reorder_mask;
++
++	/* Drainer state (serialized by reorder_lock) */
++	alignas(RTE_CACHE_LINE_SIZE) rte_spinlock_t reorder_lock;
+ 	uint32_t reorder_drain_idx;
+-	rte_spinlock_t reorder_lock;
++
++	/* Consumer sequence counter (serialized by RING_F_MC_HTS_DEQ peek) */
++	alignas(RTE_CACHE_LINE_SIZE) uint32_t ord_deq_seq;
  };
  
--/* Limited by the size of 'serving_ports_mask' and 'active_queues' bitmasks */
-+/* Limited by the size of 64-bit port and queue bitmasks */
+ /* Limited by the size of 64-bit port and queue bitmasks */
  static_assert(SLB_MAX_PORTS <= 64, "Max compile-time port count exceeded");
  static_assert(SLB_MAX_QUEUES <= 64, "Max compile-time queue count exceeded");
++static_assert(SLB_MAX_EVENTS <= 65535, "SLB_MAX_EVENTS exceeds uint16_t seq_slot");
  
-@@ -210,6 +211,7 @@ struct slb_evdev {
- 	uint8_t num_queues;
- 	int32_t max_inflight;
- 	int32_t credit_loan;
-+	uint64_t migration_cooldown_cycles;
+ struct slb_evdev {
+ 	struct rte_eventdev_data *data;
+@@ -320,12 +320,12 @@ slb_port_queue_enqueue_stats(struct slb_port *source_port, uint8_t queue_id)
  
- 	alignas(RTE_CACHE_LINE_SIZE) RTE_ATOMIC(int32_t) credits_on_loan;
- };
-@@ -226,10 +228,6 @@ uint16_t slb_event_enqueue_forward_burst(void *port,
- uint16_t slb_event_dequeue_burst(void *port, struct rte_event *events,
- 				uint16_t num, uint64_t wait);
+ /* Port->queue dequeue statistics */
+ static inline void
+-slb_port_queue_dequeued_stats(struct slb_port *source_port, uint8_t queue_id, uint16_t deq)
++slb_port_queue_dequeued_stats(struct slb_port *source_port, uint8_t queue_id,
++								uint16_t deq)
+ {
+ 	source_port->queue_dequeued[queue_id] += deq;
+ }
  
--void slb_reorder_drain(struct slb_evdev *slb, struct slb_queue *queue);
 -
--void slb_dump(struct rte_eventdev *dev, FILE *f);
--
- /* Acquire credits for new events */
- static inline bool
- slb_port_acquire_credits(struct slb_evdev *slb, struct slb_port *port,
+ /* Port->queue enqueue statistics */
+ static inline void
+ slb_port_queue_enqueue_burst_stats(struct slb_port *source_port,
 diff --git a/drivers/event/slb/slb_event.c b/drivers/event/slb/slb_event.c
-index d10c95a315..d57c0ea1a8 100644
+index d57c0ea1a8..bbf3025618 100644
 --- a/drivers/event/slb/slb_event.c
 +++ b/drivers/event/slb/slb_event.c
-@@ -9,6 +9,7 @@
- #include <limits.h>
+@@ -10,7 +10,7 @@
  #include <rte_bitops.h>
  #include <rte_cycles.h>
-+#include <rte_errno.h>
- #include <rte_ring_elem.h>
+ #include <rte_errno.h>
+-#include <rte_ring_elem.h>
++#include <rte_memcpy.h>
  #include <rte_stdatomic.h>
  
-@@ -16,24 +17,33 @@
+ #include "slb_evdev.h"
+@@ -30,6 +30,9 @@ slb_reorder_drain(struct slb_evdev *slb, struct slb_port *port,
+ 	int32_t released_credits = 0;
  
- #define REORDER_BURST_SZ 64
- 
--/* Drain in-order contiguous ready events from ordered queue's reorder buffer */
--void
--slb_reorder_drain(struct slb_evdev *slb, struct slb_queue *queue)
-+/* Drain contiguous ready events from ordered queue's reorder buffer.
-+ * Thread-safe: uses queue->reorder_lock internally.
-+ */
-+static void
-+slb_reorder_drain(struct slb_evdev *slb, struct slb_port *port,
-+		  struct slb_queue *queue)
- {
- 	if (queue == NULL || queue->reorder_buffer == NULL)
- 		return;
- 
-+	int32_t released_credits = 0;
+ retry:
++	/* Ensure prior state store is visible before trylock acquire */
++	rte_atomic_thread_fence(rte_memory_order_seq_cst);
 +
-+retry:
  	/* Only one thread can drain the reorder buffer at a time */
--	if (!rte_spinlock_trylock(&queue->reorder_lock))
-+	if (!rte_spinlock_trylock(&queue->reorder_lock)) {
-+		if (released_credits > 0)
-+			slb_port_return_credits(slb, port, released_credits);
- 		return;
-+	}
+ 	if (!rte_spinlock_trylock(&queue->reorder_lock)) {
+ 		if (released_credits > 0)
+@@ -38,7 +41,7 @@ slb_reorder_drain(struct slb_evdev *slb, struct slb_port *port,
+ 	}
  
  	uint32_t drain_idx = queue->reorder_drain_idx;
- 	uint32_t mask = queue->q_ring->r.mask;
+-	uint32_t mask = queue->q_ring->r.mask;
++	uint32_t mask = queue->reorder_mask;
  	struct slb_reorder_entry *buf = queue->reorder_buffer;
  	uint8_t state;
  
--	/* Drain from current drain index till hitting an empty slot.
--	 * Released slots need no processing except marking them empty.
-+	/* Drain events from the current drain index till an empty slot.
-+	 * Released event slots return their held credit once drained.
- 	 */
- 	while ((state = rte_atomic_load_explicit(&buf[drain_idx].state,
- 						 rte_memory_order_acquire)) !=
-@@ -43,45 +53,57 @@ slb_reorder_drain(struct slb_evdev *slb, struct slb_queue *queue)
- 						  SLB_REORDER_EMPTY,
- 						  rte_memory_order_release);
- 			drain_idx = (drain_idx + 1) & mask;
-+			released_credits++;
- 			continue;
- 		}
- 
--		/* Gather contiguous READY events destined for same target_qid */
-+		/* Gather contiguous READY events destined to same target_qid */
- 		struct rte_event burst[REORDER_BURST_SZ];
- 		uint16_t burst_size = 0;
- 		uint8_t target_qid = buf[drain_idx].event.queue_id;
- 
--		while (burst_size < REORDER_BURST_SZ &&
--		       rte_atomic_load_explicit(&buf[drain_idx].state,
--						rte_memory_order_acquire) ==
--		       SLB_REORDER_READY &&
--		       buf[drain_idx].event.queue_id == target_qid) {
-+		do {
- 			burst[burst_size++] = buf[drain_idx].event;
- 			rte_atomic_store_explicit(&buf[drain_idx].state,
- 						  SLB_REORDER_EMPTY,
- 						  rte_memory_order_release);
- 			drain_idx = (drain_idx + 1) & mask;
--		}
--
--		if (burst_size == 0)
--			break;
-+		} while (burst_size < REORDER_BURST_SZ &&
-+			 rte_atomic_load_explicit(&buf[drain_idx].state,
-+						  rte_memory_order_acquire) ==
-+			 SLB_REORDER_READY &&
-+			 buf[drain_idx].event.queue_id == target_qid);
+@@ -76,7 +79,8 @@ slb_reorder_drain(struct slb_evdev *slb, struct slb_port *port,
  
  		/* Target queue is sized to max_inflight and can never be full */
--		rte_event_ring_enqueue_burst(slb->queues[target_qid].q_ring,
--					     burst, burst_size, NULL);
-+		uint16_t enq = rte_event_ring_enqueue_burst(
-+			slb->queues[target_qid].q_ring, burst, burst_size, NULL);
-+		RTE_ASSERT(enq == burst_size);
+ 		uint16_t enq = rte_event_ring_enqueue_burst(
+-			slb->queues[target_qid].q_ring, burst, burst_size, NULL);
++			slb->queues[target_qid].q_ring, burst, burst_size,
++			NULL);
+ 		RTE_ASSERT(enq == burst_size);
  	}
  
- 	queue->reorder_drain_idx = drain_idx;
- 	rte_spinlock_unlock(&queue->reorder_lock);
-+
-+	/* Re-check after unlock in case another port marked drain_idx
-+	 * READY/RELEASED and failed trylock before we unlocked.
-+	 */
-+	rte_atomic_thread_fence(rte_memory_order_seq_cst);
-+	if (unlikely(rte_atomic_load_explicit(&buf[drain_idx].state,
-+					      rte_memory_order_acquire) !=
-+		     SLB_REORDER_EMPTY))
-+		goto retry;
-+
-+	if (released_credits > 0)
-+		slb_port_return_credits(slb, port, released_credits);
- }
- 
--/* Hash flow ID to atomic flow slot index */
-+/* Hash 20-bit flow ID into atomic flow slot index (SLB_ATOMIC_FLOWS) */
+@@ -100,53 +104,57 @@ slb_reorder_drain(struct slb_evdev *slb, struct slb_port *port,
  static inline uint32_t
  slb_flow_hash(uint32_t flow_id)
  {
- 	return (flow_id * 2654435761U) & SLB_ATOMIC_FLOWS_MASK;
+-	return (flow_id * 2654435761U) & SLB_ATOMIC_FLOWS_MASK;
++	return (flow_id * 2654435761U) >> (32 - SLB_ATOMIC_FLOWS_BITS);
  }
  
-+/* Find the lightest flow on a given port to migrate */
+-/* Find the lightest flow on a given port to migrate */
++/* Find the lightest flow on a given port to migrate.
++ *
++ * When a heavy (elephant) flow shares a port with lighter (mouse) flows,
++ * migrating the elephant flow would move the congestion to the target port
++ * and cause the elephant flow to ping-pong across ports. Instead, SLB keeps
++ * the heavy flow pinned on its current core and offloads the lightest flows
++ * away from it, isolating the elephant flow on its own core while minimizing
++ * the number of held events that need to be remapped.
++ */
  static int32_t
  slb_find_lightest_flow_on_port(struct slb_queue *queue, uint8_t port_id,
  			       uint64_t now, uint64_t cooldown_cycles)
-@@ -105,12 +127,14 @@ slb_find_lightest_flow_on_port(struct slb_queue *queue, uint8_t port_id,
- 	r = &ering->r;
- 	cons = rte_atomic_load_explicit(&r->cons.tail, rte_memory_order_relaxed);
- 	prod = rte_atomic_load_explicit(&r->prod.tail, rte_memory_order_relaxed);
--	count = prod - cons;
-+	count = prod - cons; /* Number of atomic events in the per port ring */
+ {
+-	struct rte_event_ring *ering = queue->per_port_rings[port_id];
+ 	struct slb_atomic_state *astate = queue->atomic_state;
+-	struct rte_ring *r;
+-	uint32_t cons;
+-	uint32_t prod;
+-	uint32_t count;
+ 	uint16_t counts[SLB_ATOMIC_FLOWS];
+ 	int32_t best_flow_idx = -1;
+ 	uint32_t min_events = UINT32_MAX;
++	uint32_t active_flows = 0;
++	uint32_t hold_cnt;
  
+-	if (unlikely(ering == NULL || astate == NULL))
++	if (unlikely(astate == NULL))
+ 		return -1;
+ 
+ 	if (astate->port_stats[port_id].flow_count <= 1)
+ 		return -1;
+ 
+-	r = &ering->r;
+-	cons = rte_atomic_load_explicit(&r->cons.tail, rte_memory_order_relaxed);
+-	prod = rte_atomic_load_explicit(&r->prod.tail, rte_memory_order_relaxed);
+-	count = prod - cons; /* Number of atomic events in the per port ring */
+-
++	/* Count events buffered in hold_buffer for each flow on this port */
++	hold_cnt = rte_atomic_load_explicit(&astate->hold_count,
++					    rte_memory_order_relaxed);
  	memset(counts, 0, sizeof(counts));
- 	if (count > 0) {
-+		/* Skip over the ring header and point to events */
- 		struct rte_event *ring_events = (struct rte_event *)(r + 1);
+-	if (count > 0) {
+-		/* Skip over the ring header and point to events */
+-		struct rte_event *ring_events = (struct rte_event *)(r + 1);
+-
+-		/* Count events for each flow in per port queue */
+-		for (uint32_t i = 0; i < count; i++) {
+-			uint32_t slot = (cons + i) & r->mask;
+-			uint32_t f_idx = slb_flow_hash(ring_events[slot].flow_id);
++	for (uint32_t i = 0; i < hold_cnt; i++) {
++		if (astate->hold_ports[i] == port_id) {
++			uint32_t f_idx =
++				slb_flow_hash(astate->hold_buffer[i].flow_id);
  
-+		/* Count events for each flow in per port queue */
- 		for (uint32_t i = 0; i < count; i++) {
- 			uint32_t slot = (cons + i) & r->mask;
- 			uint32_t f_idx = slb_flow_hash(ring_events[slot].flow_id);
-@@ -119,11 +143,13 @@ slb_find_lightest_flow_on_port(struct slb_queue *queue, uint8_t port_id,
+ 			counts[f_idx]++;
  		}
  	}
  
-+	/* Find the flow with the minimum number of events */
+-	/* Find the flow with the minimum number of events */
++	/* Find the active flow (at least 1 held event) with the minimum count */
  	for (uint32_t f = 0; f < SLB_ATOMIC_FLOWS; f++) {
  		if (rte_atomic_load_explicit(&astate->flow_map.flows[f].port_id,
  					     rte_memory_order_relaxed) == (int32_t)port_id) {
-+			/* Skip flows that have been migrated recently */
++			if (counts[f] == 0)
++				continue;
++
++			active_flows++;
++
+ 			/* Skip flows that have been migrated recently */
  			if (astate->flow_last_migrated[f] != 0 &&
--			    (now - astate->flow_last_migrated[f]) < cooldown_cycles)
-+			    now < astate->flow_last_migrated[f] + cooldown_cycles)
- 				continue;
- 
- 			if (counts[f] < min_events) {
-@@ -136,16 +162,19 @@ slb_find_lightest_flow_on_port(struct slb_queue *queue, uint8_t port_id,
- 	return best_flow_idx;
- }
- 
-+/* Check if port is loaded and migration is necessary. Start the flow
-+ * migration processes if required.
-+ */
- static void
- slb_check_and_trigger_migration(struct slb_evdev *slb, struct slb_queue *queue,
- 				struct slb_atomic_state *astate, uint8_t full_port_id)
- {
- 	struct slb_atomic_port_stats *pstats = &astate->port_stats[full_port_id];
-+	uint64_t cooldown_cycles = slb->migration_cooldown_cycles;
- 	uint64_t now;
--	uint64_t hz;
--	uint64_t cooldown_cycles;
- 	int32_t flow_to_migrate;
- 
-+	/* Check if the port has crossed load threshold */
- 	pstats->load_counter++;
- 	if (pstats->load_counter < SLB_MIGRATION_LOAD_THRESHOLD)
- 		return;
-@@ -153,20 +182,21 @@ slb_check_and_trigger_migration(struct slb_evdev *slb, struct slb_queue *queue,
- 	if (astate->migration.in_progress)
- 		return;
- 
-+	/* Already marked for migration */
- 	if (slb->ports[full_port_id].is_loaded)
- 		return;
- 
--	if (pstats->flow_count <= 1)
-+	if (pstats->flow_count <= 1) /* Not enough flows to migrate */
- 		return;
- 
- 	now = rte_get_timer_cycles();
--	hz = rte_get_timer_hz();
--	cooldown_cycles = (hz * SLB_MIGRATION_COOLDOWN_MS) / 1000;
- 
-+	/* Port is still in cooldown period */
- 	if (slb->ports[full_port_id].last_migrated_time != 0 &&
--	    (now - slb->ports[full_port_id].last_migrated_time) < cooldown_cycles)
-+	    now < slb->ports[full_port_id].last_migrated_time + cooldown_cycles)
- 		return;
- 
-+	/* Find flow to migrate*/
- 	flow_to_migrate = slb_find_lightest_flow_on_port(
- 		queue, full_port_id, now, cooldown_cycles);
- 	if (flow_to_migrate < 0)
-@@ -179,6 +209,7 @@ slb_check_and_trigger_migration(struct slb_evdev *slb, struct slb_queue *queue,
- 	astate->migration.flow_idx = (uint32_t)flow_to_migrate;
- }
- 
-+/* Find the target port (one with minimum flows) for flow migration */
- static inline int
- slb_find_migration_target_port(struct slb_evdev *slb, struct slb_queue *queue,
- 			       struct slb_atomic_state *astate, uint8_t mig_port,
-@@ -197,7 +228,7 @@ slb_find_migration_target_port(struct slb_evdev *slb, struct slb_queue *queue,
- 			continue;
- 
- 		if (cp->last_migrated_time == 0 ||
--		    (now - cp->last_migrated_time) >= cooldown_cycles) {
-+		    now >= cp->last_migrated_time + cooldown_cycles) {
- 			if ((int)astate->port_stats[cand_port].flow_count < min_flows) {
- 				min_flows = (int)astate->port_stats[cand_port].flow_count;
- 				target_port = cand_port;
-@@ -209,54 +240,64 @@ slb_find_migration_target_port(struct slb_evdev *slb, struct slb_queue *queue,
- 	return target_port;
- }
- 
-+/* Complete the flow migration process from original port to target port */
- static inline void
- slb_complete_flow_migration(struct slb_evdev *slb, struct slb_atomic_state *astate,
- 			    uint8_t mig_port, int target_port, uint64_t now)
- {
- 	uint32_t f_idx = astate->migration.flow_idx;
- 
-+	/* Switch the flow mapping to the target port */
- 	rte_atomic_store_explicit(&astate->flow_map.flows[f_idx].port_id,
- 				  target_port, rte_memory_order_release);
- 
--	for (uint16_t h = 0; h < astate->hold_count; h++) {
-+	/* Switch all events in hold buffer to the target port */
-+	for (uint32_t h = 0; h < astate->hold_count; h++) {
- 		if (astate->hold_ports[h] == mig_port &&
- 		    slb_flow_hash(astate->hold_buffer[h].flow_id) == f_idx) {
- 			astate->hold_ports[h] = (uint8_t)target_port;
+ 			    now < astate->flow_last_migrated[f] + cooldown_cycles)
+@@ -159,6 +167,10 @@ slb_find_lightest_flow_on_port(struct slb_queue *queue, uint8_t port_id,
  		}
  	}
  
-+	/* Update migration timestamps */
- 	astate->flow_last_migrated[f_idx] = now;
- 	slb->ports[mig_port].last_migrated_time = now;
- 	slb->ports[target_port].last_migrated_time = now;
++	/* Keep a lone active (elephant) flow pinned on its dedicated port */
++	if (active_flows <= 1)
++		return -1;
++
+ 	return best_flow_idx;
+ }
  
-+	/* Update flow counts */
+@@ -179,11 +191,12 @@ slb_check_and_trigger_migration(struct slb_evdev *slb, struct slb_queue *queue,
+ 	if (pstats->load_counter < SLB_MIGRATION_LOAD_THRESHOLD)
+ 		return;
+ 
+-	if (astate->migration.in_progress)
++	if (rte_atomic_load_explicit(&astate->migration.in_progress,
++				     rte_memory_order_relaxed))
+ 		return;
+ 
+ 	/* Already marked for migration */
+-	if (slb->ports[full_port_id].is_loaded)
++	if (pstats->is_loaded)
+ 		return;
+ 
+ 	if (pstats->flow_count <= 1) /* Not enough flows to migrate */
+@@ -192,26 +205,29 @@ slb_check_and_trigger_migration(struct slb_evdev *slb, struct slb_queue *queue,
+ 	now = rte_get_timer_cycles();
+ 
+ 	/* Port is still in cooldown period */
+-	if (slb->ports[full_port_id].last_migrated_time != 0 &&
+-	    now < slb->ports[full_port_id].last_migrated_time + cooldown_cycles)
++	if (pstats->last_migrated_time != 0 &&
++	    now < pstats->last_migrated_time + cooldown_cycles)
+ 		return;
+ 
+-	/* Find flow to migrate*/
++	/* Find flow to migrate */
+ 	flow_to_migrate = slb_find_lightest_flow_on_port(
+ 		queue, full_port_id, now, cooldown_cycles);
+-	if (flow_to_migrate < 0)
++	if (flow_to_migrate < 0) {
++		pstats->load_counter = 0;
+ 		return;
++	}
+ 
+ 	pstats->load_counter = 0;
+-	slb->ports[full_port_id].is_loaded = true;
+-	astate->migration.in_progress = true;
++	pstats->is_loaded = true;
++	rte_atomic_store_explicit(&astate->migration.in_progress, true,
++				  rte_memory_order_relaxed);
+ 	astate->migration.port_id = full_port_id;
+ 	astate->migration.flow_idx = (uint32_t)flow_to_migrate;
+ }
+ 
+ /* Find the target port (one with minimum flows) for flow migration */
+ static inline int
+-slb_find_migration_target_port(struct slb_evdev *slb, struct slb_queue *queue,
++slb_find_migration_target_port(struct slb_queue *queue,
+ 			       struct slb_atomic_state *astate, uint8_t mig_port,
+ 			       uint64_t now, uint64_t cooldown_cycles)
+ {
+@@ -221,7 +237,7 @@ slb_find_migration_target_port(struct slb_evdev *slb, struct slb_queue *queue,
+ 
+ 	while (temp_mask != 0) {
+ 		uint8_t cand_port = rte_ctz64(temp_mask);
+-		struct slb_port *cp = &slb->ports[cand_port];
++		struct slb_atomic_port_stats *cp = &astate->port_stats[cand_port];
+ 
+ 		temp_mask &= ~(1ULL << cand_port);
+ 		if (cand_port == mig_port || cp->is_loaded)
+@@ -229,12 +245,10 @@ slb_find_migration_target_port(struct slb_evdev *slb, struct slb_queue *queue,
+ 
+ 		if (cp->last_migrated_time == 0 ||
+ 		    now >= cp->last_migrated_time + cooldown_cycles) {
+-			if ((int)astate->port_stats[cand_port].flow_count < min_flows) {
+-				min_flows = (int)astate->port_stats[cand_port].flow_count;
++			if ((int)cp->flow_count < min_flows) {
++				min_flows = (int)cp->flow_count;
+ 				target_port = cand_port;
+ 			}
+-		} else if (target_port == -1) {
+-			target_port = cand_port;
+ 		}
+ 	}
+ 	return target_port;
+@@ -252,7 +266,10 @@ slb_complete_flow_migration(struct slb_evdev *slb, struct slb_atomic_state *asta
+ 				  target_port, rte_memory_order_release);
+ 
+ 	/* Switch all events in hold buffer to the target port */
+-	for (uint32_t h = 0; h < astate->hold_count; h++) {
++	uint32_t hold_cnt = rte_atomic_load_explicit(&astate->hold_count,
++						     rte_memory_order_relaxed);
++
++	for (uint32_t h = 0; h < hold_cnt; h++) {
+ 		if (astate->hold_ports[h] == mig_port &&
+ 		    slb_flow_hash(astate->hold_buffer[h].flow_id) == f_idx) {
+ 			astate->hold_ports[h] = (uint8_t)target_port;
+@@ -261,8 +278,8 @@ slb_complete_flow_migration(struct slb_evdev *slb, struct slb_atomic_state *asta
+ 
+ 	/* Update migration timestamps */
+ 	astate->flow_last_migrated[f_idx] = now;
+-	slb->ports[mig_port].last_migrated_time = now;
+-	slb->ports[target_port].last_migrated_time = now;
++	astate->port_stats[mig_port].last_migrated_time = now;
++	astate->port_stats[target_port].last_migrated_time = now;
+ 
+ 	/* Update flow counts */
  	if (astate->port_stats[mig_port].flow_count > 0)
- 		astate->port_stats[mig_port].flow_count--;
+@@ -270,42 +287,52 @@ slb_complete_flow_migration(struct slb_evdev *slb, struct slb_atomic_state *asta
  	astate->port_stats[target_port].flow_count++;
  	astate->migrations_count++;
  
-+	/* Update migration counters */
- 	slb->ports[mig_port].flow_migrations++;
- 	slb->ports[mig_port].migrations_out++;
- 	slb->ports[target_port].migrations_in++;
+-	/* Update migration counters */
+-	slb->ports[mig_port].flow_migrations++;
+-	slb->ports[mig_port].migrations_out++;
+-	slb->ports[target_port].migrations_in++;
++	/* Update per-port migration counters atomically across queues */
++	rte_atomic_fetch_add_explicit(&slb->ports[mig_port].migrations_out,
++				      1, rte_memory_order_relaxed);
++	rte_atomic_fetch_add_explicit(&slb->ports[target_port].migrations_in,
++				      1, rte_memory_order_relaxed);
  
-+	/* Mark migration as complete */
+ 	/* Mark migration as complete */
  	astate->port_stats[mig_port].load_counter = 0;
- 	slb->ports[mig_port].is_loaded = false;
- 	astate->migration.in_progress = false;
+-	slb->ports[mig_port].is_loaded = false;
+-	astate->migration.in_progress = false;
++	astate->port_stats[mig_port].is_loaded = false;
++	rte_atomic_store_explicit(&astate->migration.in_progress, false,
++				  rte_memory_order_relaxed);
  }
  
-+/* Assign a port to unmapped flow */
+ /* Assign a port to unmapped flow */
  static inline uint8_t
- slb_assign_unmapped_flow_port(struct slb_evdev *slb, struct slb_atomic_state *astate,
+-slb_assign_unmapped_flow_port(struct slb_evdev *slb, struct slb_atomic_state *astate,
++slb_assign_unmapped_flow_port(struct slb_atomic_state *astate,
  			      uint64_t serving_mask, uint16_t num_serving_ports)
  {
- 	uint32_t rr_counter = astate->next_port_rr++;
--	int port_offset = rr_counter % num_serving_ports;
-+	int port_offset = rr_counter % num_serving_ports; /* Pick next port */
+-	uint32_t rr_counter = astate->next_port_rr++;
+-	int port_offset = rr_counter % num_serving_ports; /* Pick next port */
++	uint32_t rr_counter;
++	int port_offset;
  	uint64_t temp_mask = serving_mask;
  	uint8_t assigned_port = 0;
  
-+	/* Convert offset to port ID */
++	if (unlikely(serving_mask == 0 || num_serving_ports == 0))
++		return 0;
++
++	rr_counter = astate->next_port_rr++;
++	port_offset = rr_counter % num_serving_ports; /* Pick next port */
++
+ 	/* Convert offset to port ID */
  	for (int j = 0; j <= port_offset; j++) {
++		if (unlikely(temp_mask == 0))
++			break;
  		assigned_port = rte_ctz64(temp_mask);
  		temp_mask &= (temp_mask - 1);
  	}
  
-+	/* If next port in RR selection is loaded then find an unloaded port */
- 	if (slb->ports[assigned_port].is_loaded) {
+ 	/* If next port in RR selection is loaded then find an unloaded port */
+-	if (slb->ports[assigned_port].is_loaded) {
++	if (astate->port_stats[assigned_port].is_loaded) {
  		uint64_t cand_mask = serving_mask;
  
-@@ -273,14 +314,14 @@ slb_assign_unmapped_flow_port(struct slb_evdev *slb, struct slb_atomic_state *as
- 	return assigned_port;
- }
+ 		while (cand_mask != 0) {
+ 			uint8_t cp = rte_ctz64(cand_mask);
  
--/* If port queue is empty for an atomic queue, pull events from main atomic queue to fill
-- * up port queues.
-+/* If per port atomic queue is empty, pull events from the main atomic queue to fill
-+ * up all port queues. Handle migration and hold buffer processing.
-  */
- static void
- slb_atomic_refill(struct slb_port *port, struct slb_queue *queue)
- {
- 	struct slb_evdev *slb = port->slb;
--	struct rte_event master_events[SLB_MAX_PORT_DEQUEUE_DEPTH];
-+	struct rte_event rcv_events[SLB_MAX_PORT_DEQUEUE_DEPTH];
- 	uint16_t n_deq;
- 	uint16_t i;
- 	uint64_t full_ports_mask = 0;
-@@ -291,28 +332,27 @@ slb_atomic_refill(struct slb_port *port, struct slb_queue *queue)
+ 			cand_mask &= (cand_mask - 1);
+-			if (!slb->ports[cp].is_loaded) {
++			if (!astate->port_stats[cp].is_loaded) {
+ 				assigned_port = cp;
+ 				break;
+ 			}
+@@ -328,25 +355,40 @@ slb_atomic_refill(struct slb_port *port, struct slb_queue *queue)
+ 	struct slb_atomic_state *astate = queue->atomic_state;
+ 	uint64_t serving_mask;
+ 	uint16_t num_serving_ports;
++	uint32_t hold_cnt;
+ 
  	if (unlikely(astate == NULL))
  		return;
  
-+	/* Only one thread can refill at a time */
++	/* Fast relaxed pre-checks to avoid locked RMW and q_ring contention */
++	if (rte_spinlock_is_locked(&astate->refill_lock))
++		return;
++
++	if (rte_event_ring_count(queue->q_ring) == 0 &&
++	    rte_atomic_load_explicit(&astate->hold_count,
++				     rte_memory_order_relaxed) == 0 &&
++	    !rte_atomic_load_explicit(&astate->migration.in_progress,
++				      rte_memory_order_relaxed))
++		return;
++
+ 	/* Only one thread can refill at a time */
  	if (!rte_spinlock_trylock(&astate->refill_lock))
  		return;
  
--	/* 0. Detect migration in progress before hold buffer processing */
-+	/* 0. Handle migration in progress before hold buffer processing */
- 	if (astate->migration.in_progress) {
+ 	/* 0. Handle migration in progress before hold buffer processing */
+-	if (astate->migration.in_progress) {
++	if (rte_atomic_load_explicit(&astate->migration.in_progress,
++				     rte_memory_order_relaxed)) {
  		uint8_t mig_port = astate->migration.port_id;
  		uint64_t enq_cnt = astate->port_stats[mig_port].q_enqueued;
- 		uint64_t ret_cnt = astate->port_stats[mig_port].q_returned;
+-		uint64_t ret_cnt = astate->port_stats[mig_port].q_returned;
++		uint64_t ret_cnt = rte_atomic_load_explicit(
++			&astate->port_stats[mig_port].q_returned,
++			rte_memory_order_acquire);
  
-+		/* Check if it is safe to migrate. i.e. no pending events */
+ 		/* Check if it is safe to migrate. i.e. no pending events */
  		if (enq_cnt == ret_cnt) {
  			uint64_t now = rte_get_timer_cycles();
--			uint64_t hz = rte_get_timer_hz();
--			uint64_t cooldown_cycles =
--				(hz * SLB_MIGRATION_COOLDOWN_MS) / 1000;
  			int target_port = slb_find_migration_target_port(
- 				slb, queue, astate, mig_port, now,
--				cooldown_cycles);
-+				slb->migration_cooldown_cycles);
+-				slb, queue, astate, mig_port, now,
++				queue, astate, mig_port, now,
+ 				slb->migration_cooldown_cycles);
  
  			if (target_port != -1)
- 				slb_complete_flow_migration(
+@@ -354,20 +396,25 @@ slb_atomic_refill(struct slb_port *port, struct slb_queue *queue)
  					slb, astate, mig_port, target_port, now);
--			else {
-+			else { /* If no suitable target port found, cancel migration */
+ 			else { /* If no suitable target port found, cancel migration */
  				astate->port_stats[mig_port].load_counter = 0;
- 				slb->ports[mig_port].is_loaded = false;
- 				astate->migration.in_progress = false;
-@@ -320,49 +360,55 @@ slb_atomic_refill(struct slb_port *port, struct slb_queue *queue)
+-				slb->ports[mig_port].is_loaded = false;
+-				astate->migration.in_progress = false;
++				astate->port_stats[mig_port].is_loaded = false;
++				rte_atomic_store_explicit(
++					&astate->migration.in_progress, false,
++					rte_memory_order_relaxed);
+ 			}
  		}
  	}
  
-+	/* Add the migration port to the full ports mask to avoid scheduling events to it */
- 	if (astate->migration.in_progress)
+ 	/* Add the migration port to the full ports mask to avoid scheduling events to it */
+-	if (astate->migration.in_progress)
++	if (rte_atomic_load_explicit(&astate->migration.in_progress,
++				     rte_memory_order_relaxed))
  		full_ports_mask |= (1ULL << astate->migration.port_id);
  
--	/* 1. Process Hold Buffer first */
-+	/* 1. Process Hold Buffer events */
- 	if (astate->hold_count > 0) {
--		uint16_t retained = 0;
--		uint16_t count = astate->hold_count;
-+		uint32_t retained = 0;
-+		uint32_t count = astate->hold_count;
-+		uint32_t h_idx = 0;
+ 	/* 1. Process Hold Buffer events */
+-	if (astate->hold_count > 0) {
++	hold_cnt = rte_atomic_load_explicit(&astate->hold_count,
++					    rte_memory_order_relaxed);
++	if (hold_cnt > 0) {
+ 		uint32_t retained = 0;
+-		uint32_t count = astate->hold_count;
++		uint32_t count = hold_cnt;
+ 		uint32_t h_idx = 0;
  
--		i = 0;
--		while (i < count) {
--			uint8_t dest_port_id = astate->hold_ports[i];
--			uint16_t burst_len = 1;
-+		while (h_idx < count) {
-+			uint8_t dest_port_id = astate->hold_ports[h_idx];
-+			uint32_t burst_len = 1;
- 
--			while ((i + burst_len) < count &&
--			       astate->hold_ports[i + burst_len] == dest_port_id)
-+			/* Collect consecutive events for the same destination port */
-+			while ((h_idx + burst_len) < count &&
-+			       astate->hold_ports[h_idx + burst_len] == dest_port_id)
- 				burst_len++;
- 
-+			/* If destination port is full, retain the event in hold buffer*/
- 			if (full_ports_mask & (1ULL << dest_port_id)) {
--				if (retained != i) {
-+				if (retained != h_idx) {
- 					memmove(&astate->hold_buffer[retained],
--						&astate->hold_buffer[i],
-+						&astate->hold_buffer[h_idx],
- 						burst_len * sizeof(struct rte_event));
- 					memmove(&astate->hold_ports[retained],
--						&astate->hold_ports[i],
-+						&astate->hold_ports[h_idx],
- 						burst_len);
- 				}
- 				retained += burst_len;
--				i += burst_len;
-+				h_idx += burst_len;
- 				continue;
- 			}
- 
-+			/* Enqueue events to the destination port */
- 			uint16_t enqueued = rte_event_ring_enqueue_burst(
- 				queue->per_port_rings[dest_port_id],
--				&astate->hold_buffer[i], burst_len, NULL);
-+				&astate->hold_buffer[h_idx], burst_len, NULL);
- 			astate->port_stats[dest_port_id].q_enqueued += enqueued;
- 
-+			/* If enqueue was successful then decrement the load counter */
- 			if (enqueued > 0 &&
- 			    astate->port_stats[dest_port_id].load_counter > 0)
- 				astate->port_stats[dest_port_id].load_counter--;
- 
-+			/* If enqueue was not successful, retain the event in hold buffer */
- 			if (enqueued < burst_len) {
--				uint16_t rem = burst_len - enqueued;
--				uint16_t start_idx = i + enqueued;
-+				uint32_t rem = burst_len - enqueued;
-+				uint32_t start_idx = h_idx + enqueued;
- 
- 				full_ports_mask |= (1ULL << dest_port_id);
- 				if (retained != start_idx) {
-@@ -374,16 +420,21 @@ slb_atomic_refill(struct slb_port *port, struct slb_queue *queue)
- 						rem);
- 				}
- 				retained += rem;
-+				/* If no events were enqueued, trigger migration */
- 				if (enqueued == 0)
- 					slb_check_and_trigger_migration(
- 						slb, queue, astate, dest_port_id);
- 			}
- 
--			i += burst_len;
-+			h_idx += burst_len;
+ 		while (h_idx < count) {
+@@ -429,11 +476,13 @@ slb_atomic_refill(struct slb_port *port, struct slb_queue *queue)
+ 			h_idx += burst_len;
  		}
  
- 		astate->hold_count = retained;
--		if (astate->hold_count > 0) {
-+		/* Return without pulling events from main atomic queue
-+		 * if hold buffer does not have enough free space.
-+		 */
-+		if (SLB_HOLD_BUFFER_SIZE - astate->hold_count <
-+		    SLB_HOLD_BUFFER_REFILL_HEADROOM * RTE_DIM(rcv_events)) {
+-		astate->hold_count = retained;
++		hold_cnt = retained;
++		rte_atomic_store_explicit(&astate->hold_count, hold_cnt,
++					  rte_memory_order_relaxed);
+ 		/* Return without pulling events from main atomic queue
+ 		 * if hold buffer does not have enough free space.
+ 		 */
+-		if (SLB_HOLD_BUFFER_SIZE - astate->hold_count <
++		if (SLB_HOLD_BUFFER_SIZE - hold_cnt <
+ 		    SLB_HOLD_BUFFER_REFILL_HEADROOM * RTE_DIM(rcv_events)) {
  			rte_spinlock_unlock(&astate->refill_lock);
  			return;
- 		}
-@@ -393,14 +444,13 @@ slb_atomic_refill(struct slb_port *port, struct slb_queue *queue)
+@@ -442,10 +491,14 @@ slb_atomic_refill(struct slb_port *port, struct slb_queue *queue)
+ 
+ 	/* 2. Dequeue events from main atomic queue in batches */
  	serving_mask = queue->serving_ports_mask;
- 	num_serving_ports = queue->num_serving_ports;
+-	num_serving_ports = queue->num_serving_ports;
++	if (unlikely(serving_mask == 0)) {
++		rte_spinlock_unlock(&astate->refill_lock);
++		return;
++	}
++	num_serving_ports = rte_popcount64(serving_mask);
  
--	if (num_serving_ports == 0) {
--		rte_spinlock_unlock(&astate->refill_lock);
--		return;
--	}
--
  	for (int iter = 0; iter < 2; iter++) {
-+		if (SLB_HOLD_BUFFER_SIZE - astate->hold_count <
-+		    RTE_DIM(rcv_events))
-+			break;
-+
- 		n_deq = rte_event_ring_dequeue_burst(
--			queue->q_ring, master_events, RTE_DIM(master_events), NULL);
-+			queue->q_ring, rcv_events, RTE_DIM(rcv_events), NULL);
- 
- 		if (n_deq == 0)
+-		if (SLB_HOLD_BUFFER_SIZE - astate->hold_count <
++		if (SLB_HOLD_BUFFER_SIZE - hold_cnt <
+ 		    RTE_DIM(rcv_events))
  			break;
-@@ -412,14 +462,19 @@ slb_atomic_refill(struct slb_port *port, struct slb_queue *queue)
- 		struct rte_event sorted_events[SLB_MAX_PORT_DEQUEUE_DEPTH];
- 		uint64_t batch_ports_mask = 0;
  
-+		/* Dequeue events from main atomic queue, sort events,
-+		 * enqueue events to destination port queues. If destination port queue
-+		 * is full, retain events in hold buffer
-+		 */
- 		for (i = 0; i < n_deq; i++) {
--			struct rte_event *ev = &master_events[i];
-+			struct rte_event *ev = &rcv_events[i];
- 			uint32_t flow_idx = slb_flow_hash(ev->flow_id);
- 			int32_t dest_port_id =
- 				rte_atomic_load_explicit(
- 					&astate->flow_map.flows[flow_idx].port_id,
- 					rte_memory_order_acquire);
- 
-+			/* If flow is unmapped, map it to a port */
+@@ -477,7 +530,7 @@ slb_atomic_refill(struct slb_port *port, struct slb_queue *queue)
+ 			/* If flow is unmapped, map it to a port */
  			if (unlikely(dest_port_id == -1)) {
  				dest_port_id = slb_assign_unmapped_flow_port(
- 					slb, astate, serving_mask, num_serving_ports);
-@@ -432,6 +487,7 @@ slb_atomic_refill(struct slb_port *port, struct slb_queue *queue)
- 			dest_ports[i] = (uint8_t)dest_port_id;
- 			uint64_t p_bit = (1ULL << dest_port_id);
- 
-+			/* Count events for each destination port */
- 			if (!(batch_ports_mask & p_bit)) {
- 				batch_ports_mask |= p_bit;
- 				port_counts[dest_port_id] = 1;
-@@ -443,6 +499,7 @@ slb_atomic_refill(struct slb_port *port, struct slb_queue *queue)
- 		uint16_t current_offset = 0;
- 		uint64_t pmask = batch_ports_mask;
- 
-+		/* Calculate offsets for each destination port */
- 		while (pmask != 0) {
- 			uint8_t p = rte_ctz64(pmask);
- 
-@@ -452,10 +509,11 @@ slb_atomic_refill(struct slb_port *port, struct slb_queue *queue)
- 			current_offset += port_counts[p];
- 		}
- 
-+		/* Sort events by destination port */
- 		for (i = 0; i < n_deq; i++) {
- 			uint8_t p = dest_ports[i];
- 
--			sorted_events[insert_pos[p]++] = master_events[i];
-+			sorted_events[insert_pos[p]++] = rcv_events[i];
- 		}
- 
- 		pmask = batch_ports_mask;
-@@ -466,40 +524,47 @@ slb_atomic_refill(struct slb_port *port, struct slb_queue *queue)
- 
- 			pmask &= (pmask - 1);
- 
-+			/* If destination port is full, retain events in hold buffer */
+-					slb, astate, serving_mask, num_serving_ports);
++					astate, serving_mask, num_serving_ports);
+ 				rte_atomic_store_explicit(
+ 					&astate->flow_map.flows[flow_idx].port_id,
+ 					dest_port_id, rte_memory_order_release);
+@@ -528,14 +581,17 @@ slb_atomic_refill(struct slb_port *port, struct slb_queue *queue)
  			if (full_ports_mask & (1ULL << p)) {
--				uint16_t space = SLB_HOLD_BUFFER_SIZE - astate->hold_count;
--				uint16_t to_copy = RTE_MIN(p_count, space);
--
--				if (to_copy > 0) {
-+				uint32_t to_copy = RTE_MIN(
-+					(uint32_t)p_count,
-+					SLB_HOLD_BUFFER_SIZE - astate->hold_count);
-+				if (likely(to_copy > 0)) {
- 					rte_memcpy(&astate->hold_buffer[astate->hold_count],
+ 				uint32_t to_copy = RTE_MIN(
+ 					(uint32_t)p_count,
+-					SLB_HOLD_BUFFER_SIZE - astate->hold_count);
++					SLB_HOLD_BUFFER_SIZE - hold_cnt);
+ 				if (likely(to_copy > 0)) {
+-					rte_memcpy(&astate->hold_buffer[astate->hold_count],
++					rte_memcpy(&astate->hold_buffer[hold_cnt],
  						   &sorted_events[p_start],
  						   to_copy * sizeof(struct rte_event));
--					memset(&astate->hold_ports[astate->hold_count], p, to_copy);
-+					memset(&astate->hold_ports[astate->hold_count],
-+					       p, to_copy);
- 					astate->hold_count += to_copy;
+-					memset(&astate->hold_ports[astate->hold_count],
++					memset(&astate->hold_ports[hold_cnt],
+ 					       p, to_copy);
+-					astate->hold_count += to_copy;
++					hold_cnt += to_copy;
++					rte_atomic_store_explicit(
++						&astate->hold_count, hold_cnt,
++						rte_memory_order_relaxed);
  				}
  				continue;
  			}
- 
-+			/* Enqueue events to the destination port */
- 			uint16_t enqueued = rte_event_ring_enqueue_burst(
- 				queue->per_port_rings[p], &sorted_events[p_start], p_count, NULL);
- 			astate->port_stats[p].q_enqueued += enqueued;
- 
-+			/* If all events were enqueued successfully, decrement load counter */
- 			if (enqueued == p_count) {
- 				if (unlikely(astate->port_stats[p].load_counter > 0))
- 					astate->port_stats[p].load_counter--;
- 			} else {
--				uint16_t rem = p_count - enqueued;
--				uint16_t space = SLB_HOLD_BUFFER_SIZE - astate->hold_count;
--				uint16_t to_copy = RTE_MIN(rem, space);
--
-+				uint32_t rem = p_count - enqueued;
-+				uint32_t to_copy = RTE_MIN(
-+					rem,
-+					SLB_HOLD_BUFFER_SIZE - astate->hold_count);
-+				/* Mark the destination port as full and retain remaining events */
+@@ -553,16 +609,19 @@ slb_atomic_refill(struct slb_port *port, struct slb_queue *queue)
+ 				uint32_t rem = p_count - enqueued;
+ 				uint32_t to_copy = RTE_MIN(
+ 					rem,
+-					SLB_HOLD_BUFFER_SIZE - astate->hold_count);
++					SLB_HOLD_BUFFER_SIZE - hold_cnt);
+ 				/* Mark the destination port as full and retain remaining events */
  				full_ports_mask |= (1ULL << p);
--				if (to_copy > 0) {
-+				if (likely(to_copy > 0)) {
- 					rte_memcpy(&astate->hold_buffer[astate->hold_count],
+ 				if (likely(to_copy > 0)) {
+-					rte_memcpy(&astate->hold_buffer[astate->hold_count],
++					rte_memcpy(&astate->hold_buffer[hold_cnt],
  						   &sorted_events[p_start + enqueued],
  						   to_copy * sizeof(struct rte_event));
--					memset(&astate->hold_ports[astate->hold_count], p, to_copy);
-+					memset(&astate->hold_ports[astate->hold_count],
-+					       p, to_copy);
- 					astate->hold_count += to_copy;
+-					memset(&astate->hold_ports[astate->hold_count],
++					memset(&astate->hold_ports[hold_cnt],
+ 					       p, to_copy);
+-					astate->hold_count += to_copy;
++					hold_cnt += to_copy;
++					rte_atomic_store_explicit(
++						&astate->hold_count, hold_cnt,
++						rte_memory_order_relaxed);
  				}
-+				/* If not a single event was enqueued, check for migration */
+ 				/* If not a single event was enqueued, check for migration */
  				if (enqueued == 0)
- 					slb_check_and_trigger_migration(
- 						slb, queue, astate, p);
-@@ -510,6 +575,16 @@ slb_atomic_refill(struct slb_port *port, struct slb_queue *queue)
+@@ -575,6 +634,47 @@ slb_atomic_refill(struct slb_port *port, struct slb_queue *queue)
  	rte_spinlock_unlock(&astate->refill_lock);
  }
  
-+/* Enqueue a burst of events from source_port.
-+ *
-+ * Design invariant: Every queue ring (q_ring) is created with RING_F_EXACT_SZ
-+ * and capacity equal to slb->max_inflight. Because NEW events must acquire
-+ * credits from slb->max_inflight upfront and FORWARD events are verified
-+ * against source_port->pending_releases, the total number of in-flight events
-+ * across the entire device can never exceed slb->max_inflight. Consequently,
-+ * q_ring can never fill and rte_event_ring_enqueue_burst() onto q_ring is
-+ * guaranteed to enqueue the full burst.
++static inline void
++slb_atomic_count_returned(uint8_t oq_id, uint64_t *atomic_ret_mask,
++			  uint16_t atomic_ret_counts[SLB_MAX_QUEUES])
++{
++	uint64_t oq_bit = RTE_BIT64(oq_id);
++
++	if (!(*atomic_ret_mask & oq_bit)) {
++		*atomic_ret_mask |= oq_bit;
++		atomic_ret_counts[oq_id] = 1;
++	} else {
++		atomic_ret_counts[oq_id]++;
++	}
++}
++
++/* Flush per-burst returned atomic event counts with single-writer atomic store.
++ * History entries in port->history[] belong exclusively to that port, so
++ * port_stats[port_id].q_returned has a single writer and avoids LOCK XADD.
 + */
- static inline uint16_t
- slb_event_enqueue_burst_generic(struct slb_port *source_port,
- 				const struct rte_event events[],
-@@ -523,6 +598,7 @@ slb_event_enqueue_burst_generic(struct slb_port *source_port,
++static inline void
++slb_atomic_flush_returned(struct slb_evdev *slb, uint8_t port_id,
++			  uint64_t atomic_ret_mask,
++			  const uint16_t atomic_ret_counts[SLB_MAX_QUEUES])
++{
++	while (atomic_ret_mask != 0) {
++		uint8_t oq_id = rte_ctz64(atomic_ret_mask);
++		struct slb_queue *oq = &slb->queues[oq_id];
++
++		atomic_ret_mask &= (atomic_ret_mask - 1);
++		if (likely(oq->atomic_state != NULL)) {
++			uint64_t cur = rte_atomic_load_explicit(
++				&oq->atomic_state->port_stats[port_id].q_returned,
++				rte_memory_order_relaxed);
++
++			rte_atomic_store_explicit(
++				&oq->atomic_state->port_stats[port_id].q_returned,
++				cur + atomic_ret_counts[oq_id],
++				rte_memory_order_release);
++		}
++	}
++}
++
+ /* Enqueue a burst of events from source_port.
+  *
+  * Design invariant: Every queue ring (q_ring) is created with RING_F_EXACT_SZ
+@@ -595,6 +695,8 @@ slb_event_enqueue_burst_generic(struct slb_port *source_port,
+ 	struct slb_evdev *slb = source_port->slb;
+ 	uint16_t cur_pending;
+ 
++	source_port->enqueue_calls++;
++
  	if (unlikely(events_len == 0))
  		return 0;
  
-+	/* If operation types are not known, count them */
- 	if (!op_types_known) {
- 		for (uint16_t i = 0; i < events_len; i++) {
- 			switch (events[i].op) {
-@@ -539,44 +615,48 @@ slb_event_enqueue_burst_generic(struct slb_port *source_port,
+@@ -611,6 +713,9 @@ slb_event_enqueue_burst_generic(struct slb_port *source_port,
+ 			case RTE_EVENT_OP_RELEASE:
+ 				num_release++;
+ 				break;
++			default:
++				rte_errno = EINVAL;
++				return 0;
+ 			}
  		}
  	}
- 
--	/* Check credit threshold for NEW events */
--	if (num_new > 0) {
--		if (unlikely(rte_atomic_load_explicit(&slb->credits_on_loan,
--						      rte_memory_order_relaxed) >
--			     source_port->new_event_threshold))
--			return 0;
-+	/* Check for release underflow before acquiring credits */
-+	cur_pending = source_port->pending_releases;
-+	if (unlikely(num_forward + num_release > cur_pending)) {
-+		rte_errno = EINVAL;
-+		return 0;
-+	}
- 
-+	/* Acquire credits if there are NEW events */
-+	if (num_new > 0) {
- 		if (unlikely(!slb_port_acquire_credits(slb, source_port,
--						       num_new)))
-+						       num_new))) {
-+			rte_errno = ENOSPC;
- 			return 0;
-+		}
- 	}
- 
--	if (num_release > 0)
--		slb_port_return_credits(slb, source_port, num_release);
--
--	cur_pending = source_port->pending_releases;
--	RTE_VERIFY(num_forward + num_release <= cur_pending);
-+	source_port->pending_releases = cur_pending - (num_forward + num_release);
- 
- 	slb_port_enqueue_stats(source_port, num_new, num_forward, num_release);
- 
--	/* Unified zero-copy fast path: when port has no in-flight ordered/atomic events
--	 * and no release ops.
-+	/* Unified zero-copy fast path: when burst does not have past ordered/atomic
-+	 * events being forwarded and there are no RELEASE events. This means no
-+	 * history list entries are present.
- 	 */
- 	if (likely(source_port->history_avail == SLB_PORT_HISTORY_MAX_TOKENS &&
- 		   num_release == 0)) {
- 		uint8_t q0 = events[0].queue_id;
- 		uint16_t burst_size = 1;
- 
-+		/* Collect events going to the same queue in a burst */
- 		while (burst_size < events_len &&
- 		       events[burst_size].queue_id == q0)
- 			burst_size++;
- 
-+		/* Enqueue the entire burst if going to the same queue */
+@@ -652,7 +757,8 @@ slb_event_enqueue_burst_generic(struct slb_port *source_port,
+ 		/* Enqueue the entire burst if going to the same queue */
  		if (likely(burst_size == events_len)) {
--			rte_event_ring_enqueue_burst(slb->queues[q0].q_ring,
--						     events, events_len, NULL);
-+			uint16_t enq = rte_event_ring_enqueue_burst(
-+				slb->queues[q0].q_ring, events, events_len, NULL);
-+			RTE_ASSERT(enq == events_len);
+ 			uint16_t enq = rte_event_ring_enqueue_burst(
+-				slb->queues[q0].q_ring, events, events_len, NULL);
++				slb->queues[q0].q_ring, events, events_len,
++				NULL);
+ 			RTE_ASSERT(enq == events_len);
  			slb_port_queue_enqueue_burst_stats(source_port, q0,
  							   events_len);
--		} else {
-+		} else { /* Sort events by destination queue */
- 			uint8_t dest_queues[SLB_MAX_PORT_ENQUEUE_DEPTH];
- 			uint16_t queue_counts[SLB_MAX_QUEUES];
- 			uint16_t insert_pos[SLB_MAX_QUEUES];
-@@ -619,31 +699,32 @@ slb_event_enqueue_burst_generic(struct slb_port *source_port,
- 				sorted_events[insert_pos[q]++] = events[k];
- 			}
+@@ -724,6 +830,7 @@ slb_event_enqueue_burst_generic(struct slb_port *source_port,
  
-+			/* Enqueue events to their respective queues */
- 			qmask = batch_queues_mask;
- 			while (qmask != 0) {
- 				uint8_t q = rte_ctz64(qmask);
- 				uint16_t count = queue_counts[q];
- 				uint16_t offset = queue_offsets[q];
-+				uint16_t enq;
- 
- 				qmask &= (qmask - 1);
--				rte_event_ring_enqueue_burst(slb->queues[q].q_ring,
--							     &sorted_events[offset],
--							     count, NULL);
-+				enq = rte_event_ring_enqueue_burst(
-+					slb->queues[q].q_ring,
-+					&sorted_events[offset], count, NULL);
-+				RTE_ASSERT(enq == count);
- 				slb_port_queue_enqueue_burst_stats(source_port, q,
- 								   count);
- 			}
- 		}
- 
--		if (num_forward > 0)
--			source_port->pending_releases -= num_forward;
--
- 		SLB_LOG_DP_PORT_LINE(DEBUG, source_port->id,
- 				     "%d events accepted.", events_len);
- 		return events_len;
- 	}
- 
--	/* General path for bursts with in-flight ordered/atomic events or releases */
-+	/* General path for bursts with any mix of events */
+ 	/* General path for bursts with any mix of events */
  	uint64_t ordered_drain_mask = 0;
-+	uint16_t ordered_releases = 0;
++	uint64_t atomic_ret_mask = 0;
+ 	uint16_t ordered_releases = 0;
  	uint16_t freed_count = 0;
  	uint16_t head = source_port->history_head;
- 	uint16_t n_enq = 0;
-@@ -651,14 +732,19 @@ slb_event_enqueue_burst_generic(struct slb_port *source_port,
+@@ -731,6 +838,7 @@ slb_event_enqueue_burst_generic(struct slb_port *source_port,
+ 	uint8_t dest_queues[SLB_MAX_PORT_ENQUEUE_DEPTH];
  	const struct rte_event *enq_events[SLB_MAX_PORT_ENQUEUE_DEPTH];
  	uint16_t queue_counts[SLB_MAX_QUEUES];
++	uint16_t atomic_ret_counts[SLB_MAX_QUEUES];
  	uint64_t batch_queues_mask = 0;
-+	bool has_history = (source_port->history_avail <
-+			    SLB_PORT_HISTORY_MAX_TOKENS);
- 
- 	for (uint16_t idx = 0; idx < events_len; idx++) {
- 		const struct rte_event *ev = &events[idx];
--		uint8_t h_idx = (ev->op != RTE_EVENT_OP_NEW) ? ev->impl_opaque : 0;
-+		/* History list index 0 is used by NEW, parallel, and single-link events */
-+		uint8_t h_idx = (has_history && ev->op != RTE_EVENT_OP_NEW) ?
-+				ev->impl_opaque : 0;
- 		struct slb_history_entry *hist =
- 			(h_idx != 0 && source_port->history[h_idx].active) ?
- 			&source_port->history[h_idx] : NULL;
- 
-+		/* Ordered event is being forwarded/released. */
- 		if (hist != NULL && hist->sched_type == RTE_SCHED_TYPE_ORDERED) {
- 			struct slb_queue *orig_q = &slb->queues[hist->orig_queue_id];
- 
-@@ -666,26 +752,35 @@ slb_event_enqueue_burst_generic(struct slb_port *source_port,
- 				uint16_t slot = hist->seq_slot;
- 
- 				if (ev->op == RTE_EVENT_OP_RELEASE) {
-+					/* Release the reorder buffer entry; credit is
-+					 * returned when slb_reorder_drain reclaims slot
-+					 */
- 					rte_atomic_store_explicit(
- 						&orig_q->reorder_buffer[slot].state,
- 						SLB_REORDER_RELEASED,
- 						rte_memory_order_release);
-+					ordered_releases++;
- 				} else {
-+					/* Put event in reorder buffer */
- 					orig_q->reorder_buffer[slot].event = *ev;
- 					rte_atomic_store_explicit(
+ 	bool has_history = (source_port->history_avail <
+ 			    SLB_PORT_HISTORY_MAX_TOKENS);
+@@ -767,67 +875,51 @@ slb_event_enqueue_burst_generic(struct slb_port *source_port,
  						&orig_q->reorder_buffer[slot].state,
  						SLB_REORDER_READY,
  						rte_memory_order_release);
++					slb_port_queue_enqueue_stats(
++						source_port, ev->queue_id);
  				}
-+				/* Mark the ordered queue for draining */
+ 				/* Mark the ordered queue for draining */
  				ordered_drain_mask |= (1ULL << hist->orig_queue_id);
  			}
-+			/* Free the history entry */
+ 			/* Free the history entry */
  			hist->active = false;
++			source_port->history_active[h_idx >> 6] &=
++				~RTE_BIT64(h_idx & 63);
  			hist->next_free = head;
  			head = h_idx;
  			freed_count++;
- 			slb_port_queue_enqueue_stats(source_port, ev->queue_id);
- 		} else if (ev->op == RTE_EVENT_OP_RELEASE) {
-+			/* Atomic or parallel event being released */
- 			if (hist != NULL) {
-+				/* Count atomic events being returned */
- 				if (hist->sched_type == RTE_SCHED_TYPE_ATOMIC) {
- 					struct slb_queue *orig_q =
- 						&slb->queues[hist->orig_queue_id];
-@@ -694,6 +789,7 @@ slb_event_enqueue_burst_generic(struct slb_port *source_port,
- 						orig_q->atomic_state->port_stats[ep].q_returned++;
- 					}
- 				}
-+				/* Free the history entry */
- 				hist->active = false;
- 				hist->next_free = head;
- 				head = h_idx;
-@@ -701,7 +797,9 @@ slb_event_enqueue_burst_generic(struct slb_port *source_port,
- 			}
- 			slb_port_queue_enqueue_stats(source_port, ev->queue_id);
+-			slb_port_queue_enqueue_stats(source_port, ev->queue_id);
+-		} else if (ev->op == RTE_EVENT_OP_RELEASE) {
+-			/* Atomic or parallel event being released */
+-			if (hist != NULL) {
+-				/* Count atomic events being returned */
+-				if (hist->sched_type == RTE_SCHED_TYPE_ATOMIC) {
+-					struct slb_queue *orig_q =
+-						&slb->queues[hist->orig_queue_id];
+-					if (orig_q->atomic_state) {
+-						uint8_t ep = hist->enq_port_id;
+-						orig_q->atomic_state->port_stats[ep].q_returned++;
+-					}
+-				}
+-				/* Free the history entry */
+-				hist->active = false;
+-				hist->next_free = head;
+-				head = h_idx;
+-				freed_count++;
+-			}
+-			slb_port_queue_enqueue_stats(source_port, ev->queue_id);
  		} else {
-+			/* Atomic/Parallel event being forwarded*/
+-			/* Atomic/Parallel event being forwarded*/
++			/* Atomic or parallel event being released or forwarded */
  			if (hist != NULL) {
-+				/* Count atomic events being returned */
- 				if (hist->sched_type == RTE_SCHED_TYPE_ATOMIC) {
- 					struct slb_queue *orig_q =
- 						&slb->queues[hist->orig_queue_id];
-@@ -710,6 +808,7 @@ slb_event_enqueue_burst_generic(struct slb_port *source_port,
- 						orig_q->atomic_state->port_stats[ep].q_returned++;
- 					}
- 				}
-+				/* Free the history entry */
+-				/* Count atomic events being returned */
+-				if (hist->sched_type == RTE_SCHED_TYPE_ATOMIC) {
+-					struct slb_queue *orig_q =
+-						&slb->queues[hist->orig_queue_id];
+-					if (orig_q->atomic_state) {
+-						uint8_t ep = hist->enq_port_id;
+-						orig_q->atomic_state->port_stats[ep].q_returned++;
+-					}
+-				}
++				if (hist->sched_type == RTE_SCHED_TYPE_ATOMIC)
++					slb_atomic_count_returned(
++						hist->orig_queue_id,
++						&atomic_ret_mask,
++						atomic_ret_counts);
+ 				/* Free the history entry */
  				hist->active = false;
++				source_port->history_active[h_idx >> 6] &=
++					~RTE_BIT64(h_idx & 63);
  				hist->next_free = head;
  				head = h_idx;
-@@ -723,6 +822,7 @@ slb_event_enqueue_burst_generic(struct slb_port *source_port,
- 			enq_events[n_enq] = ev;
- 			n_enq++;
+ 				freed_count++;
+ 			}
  
-+			/* Count the number of events going to each queue */
- 			if (!(batch_queues_mask & q_bit)) {
- 				batch_queues_mask |= q_bit;
- 				queue_counts[qid] = 1;
-@@ -732,13 +832,16 @@ slb_event_enqueue_burst_generic(struct slb_port *source_port,
+-			uint8_t qid = ev->queue_id;
+-			uint64_t q_bit = (1ULL << qid);
++			if (ev->op != RTE_EVENT_OP_RELEASE) {
++				uint8_t qid = ev->queue_id;
++				uint64_t q_bit = (1ULL << qid);
+ 
+-			dest_queues[n_enq] = qid;
+-			enq_events[n_enq] = ev;
+-			n_enq++;
++				dest_queues[n_enq] = qid;
++				enq_events[n_enq] = ev;
++				n_enq++;
+ 
+-			/* Count the number of events going to each queue */
+-			if (!(batch_queues_mask & q_bit)) {
+-				batch_queues_mask |= q_bit;
+-				queue_counts[qid] = 1;
+-			} else {
+-				queue_counts[qid]++;
++				/* Count the number of events going to each queue */
++				if (!(batch_queues_mask & q_bit)) {
++					batch_queues_mask |= q_bit;
++					queue_counts[qid] = 1;
++				} else {
++					queue_counts[qid]++;
++				}
+ 			}
  		}
  	}
+@@ -840,7 +932,8 @@ slb_event_enqueue_burst_generic(struct slb_port *source_port,
+ 			uint16_t enq;
  
--	if (n_enq > 0) {
-+	if (n_enq > 0) { /* There are events to enqueue */
- 		if (likely((batch_queues_mask & (batch_queues_mask - 1)) == 0 &&
- 			   n_enq == events_len)) {
-+			/* Entire batch is going to a single queue */
- 			uint8_t q = rte_ctz64(batch_queues_mask);
-+			uint16_t enq;
- 
--			rte_event_ring_enqueue_burst(slb->queues[q].q_ring,
--						     events, events_len, NULL);
-+			enq = rte_event_ring_enqueue_burst(
-+				slb->queues[q].q_ring, events, events_len, NULL);
-+			RTE_ASSERT(enq == events_len);
+ 			enq = rte_event_ring_enqueue_burst(
+-				slb->queues[q].q_ring, events, events_len, NULL);
++				slb->queues[q].q_ring, events, events_len,
++				NULL);
+ 			RTE_ASSERT(enq == events_len);
  			slb_port_queue_enqueue_burst_stats(source_port, q,
  							   events_len);
- 		} else {
-@@ -748,6 +851,7 @@ slb_event_enqueue_burst_generic(struct slb_port *source_port,
- 			uint16_t current_offset = 0;
- 			uint64_t qmask = batch_queues_mask;
- 
-+			/* Calculate the offset for each queue */
- 			while (qmask != 0) {
- 				uint8_t q = rte_ctz64(qmask);
- 
-@@ -757,48 +861,59 @@ slb_event_enqueue_burst_generic(struct slb_port *source_port,
- 				current_offset += queue_counts[q];
- 			}
- 
-+			/* Sort events by queue */
- 			for (uint16_t k = 0; k < n_enq; k++) {
- 				uint8_t q = dest_queues[k];
- 
- 				sorted_events[insert_pos[q]++] = *enq_events[k];
- 			}
- 
-+			/* Enqueue events for each queue */
- 			qmask = batch_queues_mask;
- 			while (qmask != 0) {
- 				uint8_t q = rte_ctz64(qmask);
- 				uint16_t count = queue_counts[q];
- 				uint16_t offset = queue_offsets[q];
-+				uint16_t enq;
- 
- 				qmask &= (qmask - 1);
--				rte_event_ring_enqueue_burst(slb->queues[q].q_ring,
--							     &sorted_events[offset],
--							     count, NULL);
-+				enq = rte_event_ring_enqueue_burst(
-+					slb->queues[q].q_ring,
-+					&sorted_events[offset], count, NULL);
-+				RTE_ASSERT(enq == count);
- 				slb_port_queue_enqueue_burst_stats(source_port, q,
- 								   count);
- 			}
- 		}
- 	}
- 
-+	/* Return credits for non-ordered RELEASE events immediately; ordered
-+	 * RELEASE credits are returned when slb_reorder_drain reclaims the slot.
-+	 */
-+	if (num_release > ordered_releases)
-+		slb_port_return_credits(slb, source_port,
-+					num_release - ordered_releases);
-+
-+	/* Update the history list head once after all frees*/
- 	if (freed_count > 0) {
- 		source_port->history_head = head;
+@@ -900,6 +993,10 @@ slb_event_enqueue_burst_generic(struct slb_port *source_port,
  		source_port->history_avail += freed_count;
  	}
  
-+	/* If events are added to reorder buffers, call the drain function */
++	if (atomic_ret_mask != 0)
++		slb_atomic_flush_returned(slb, (uint8_t)source_port->id,
++					  atomic_ret_mask, atomic_ret_counts);
++
+ 	/* If events are added to reorder buffers, call the drain function */
  	while (ordered_drain_mask != 0) {
  		uint8_t qid = rte_ctz64(ordered_drain_mask);
+@@ -920,6 +1017,9 @@ slb_event_enqueue_burst(void *port, const struct rte_event events[],
+ {
+ 	struct slb_port *source_port = port;
  
- 		ordered_drain_mask &= ~(1ULL << qid);
--		slb_reorder_drain(slb, &slb->queues[qid]);
-+		slb_reorder_drain(slb, source_port, &slb->queues[qid]);
- 	}
- 
--	if (num_forward + num_release > 0)
--		source_port->pending_releases -= (num_forward + num_release);
--
- 	SLB_LOG_DP_PORT_LINE(DEBUG, source_port->id,
- 			     "%d events accepted.", events_len);
- 	return events_len;
- }
- 
-+/* Enqueue burst of mix event type. (NEW, FORWARDED, RELEASED) */
- uint16_t
- slb_event_enqueue_burst(void *port, const struct rte_event events[],
- 			uint16_t events_len)
-@@ -809,6 +924,7 @@ slb_event_enqueue_burst(void *port, const struct rte_event events[],
++	if (unlikely(events_len > source_port->enqueue_depth))
++		events_len = source_port->enqueue_depth;
++
+ 	return slb_event_enqueue_burst_generic(source_port, events, events_len,
  					       false, 0, 0, 0);
  }
+@@ -931,6 +1031,9 @@ slb_event_enqueue_new_burst(void *port, const struct rte_event events[],
+ {
+ 	struct slb_port *source_port = port;
  
-+/* Enqueue burst of all new events */
- uint16_t
- slb_event_enqueue_new_burst(void *port, const struct rte_event events[],
- 			    uint16_t events_len)
-@@ -819,6 +935,7 @@ slb_event_enqueue_new_burst(void *port, const struct rte_event events[],
++	if (unlikely(events_len > source_port->enqueue_depth))
++		events_len = source_port->enqueue_depth;
++
+ 	return slb_event_enqueue_burst_generic(source_port, events, events_len,
  					       true, events_len, 0, 0);
  }
+@@ -942,38 +1045,13 @@ slb_event_enqueue_forward_burst(void *port, const struct rte_event events[],
+ {
+ 	struct slb_port *source_port = port;
  
-+/* Enqueue burst of all forwarded events */
- uint16_t
- slb_event_enqueue_forward_burst(void *port, const struct rte_event events[],
- 				uint16_t events_len)
-@@ -829,6 +946,9 @@ slb_event_enqueue_forward_burst(void *port, const struct rte_event events[],
++	if (unlikely(events_len > source_port->enqueue_depth))
++		events_len = source_port->enqueue_depth;
++
+ 	return slb_event_enqueue_burst_generic(source_port, events, events_len,
  					       true, 0, events_len, 0);
  }
  
-+/* Dequeue events from an ordered queue. Event's slot in the ring is
-+ * used as its sequence number
-+ */
- static inline uint16_t
- slb_ordered_ring_dequeue_burst(struct rte_event_ring *r,
- 			       struct rte_event *events,
-@@ -854,6 +974,7 @@ slb_ordered_ring_dequeue_burst(struct rte_event_ring *r,
- 	return n;
- }
- 
-+/* Create history entries for events dequeued from a queue_id of type sched_type */
+-/* Dequeue events from an ordered queue. Event's slot in the ring is
+- * used as its sequence number
+- */
+-static inline uint16_t
+-slb_ordered_ring_dequeue_burst(struct rte_event_ring *r,
+-			       struct rte_event *events,
+-			       uint16_t num, uint32_t *start_slot)
+-{
+-	uint32_t cons_head, cons_next;
+-	uint32_t entries;
+-	uint16_t n;
+-
+-	n = __rte_ring_move_cons_head(&r->r, 0, num,
+-				      RTE_RING_QUEUE_VARIABLE,
+-				      &cons_head, &cons_next, &entries);
+-	if (n == 0)
+-		return 0;
+-
+-	*start_slot = cons_head & r->r.mask;
+-
+-	__rte_ring_dequeue_elems(&r->r, cons_head, events,
+-				 sizeof(struct rte_event), n);
+-
+-	__rte_ring_update_tail(&r->r.cons, cons_head, cons_next, 0);
+-
+-	return n;
+-}
+-
+ /* Create history entries for events dequeued from a queue_id of type sched_type */
  static inline void
  slb_port_record_dequeued_history(struct slb_port *port, struct rte_event events[],
- 				 uint16_t dequeued, uint8_t queue_id,
-@@ -883,12 +1004,14 @@ slb_port_record_dequeued_history(struct slb_port *port, struct rte_event events[
- 	port->history_avail -= dequeued;
- }
- 
-+/* Dequeue events from the port */
- static inline uint16_t
- slb_port_dequeue(struct slb_port *port, struct rte_event events[],
- 		 uint16_t num)
- {
- 	uint16_t dequeued = 0;
- 
-+	/* If port is single-linked, it is simple dequeue from the linked queue */
- 	if (port->is_single_linked) {
- 		if (unlikely(port->single_linked_ring == NULL))
- 			return 0;
-@@ -899,17 +1022,13 @@ slb_port_dequeue(struct slb_port *port, struct rte_event events[],
+@@ -991,13 +1069,10 @@ slb_port_record_dequeued_history(struct slb_port *port, struct rte_event events[
+ 		head = h->next_free;
+ 		h->orig_queue_id = queue_id;
+ 		h->sched_type = sched_type;
+-		if (is_ordered) {
++		if (is_ordered)
+ 			h->seq_slot = (start_slot + j) & ring_mask;
+-		} else {
+-			h->enq_port_id = (uint8_t)port->id;
+-			h->flow_id = events[j].flow_id;
+-		}
+ 		h->active = true;
++		port->history_active[h_idx >> 6] |= RTE_BIT64(h_idx & 63);
+ 		events[j].impl_opaque = (uint8_t)h_idx;
+ 	}
+ 	port->history_head = head;
+@@ -1019,6 +1094,10 @@ slb_port_dequeue(struct slb_port *port, struct rte_event events[],
+ 							events, num, NULL);
+ 		for (uint16_t j = 0; j < dequeued; j++)
+ 			events[j].impl_opaque = 0;
++		if (dequeued > 0 && port->single_linked_q != NULL) {
++			uint8_t qid = port->single_linked_q - port->slb->queues;
++			slb_port_queue_dequeued_stats(port, qid, dequeued);
++		}
  		return dequeued;
  	}
  
--	uint64_t active_queues = rte_atomic_load_explicit(
--		&port->active_queues, rte_memory_order_acquire);
--	if (!active_queues)
--		return 0;
--
- 	for (int pr = 0; pr < SLB_MAX_PRIORITIES; pr++) {
- 		int slots = port->num_q[pr];
- 
- 		if (slots == 0)
--			continue;
-+			continue; /* No queues mapped at this priority */
- 
-+		/* Start from where we left off */
- 		int start = port->next_q[pr];
- 
- 		if (unlikely(start >= slots))
-@@ -923,10 +1042,6 @@ slb_port_dequeue(struct slb_port *port, struct rte_event events[],
- 
- 			struct slb_port_q_entry *qent = &port->q_entries[pr][idx];
- 			uint8_t queue_id = qent->queue_id;
--
--			if (!((active_queues >> queue_id) & 1))
--				continue;
--
- 			struct rte_event_ring *ring_to_dq = qent->dq_ring;
- 
- 			if (unlikely(ring_to_dq == NULL))
-@@ -938,7 +1053,7 @@ slb_port_dequeue(struct slb_port *port, struct rte_event events[],
- 
- 			if (is_ordered || is_atomic) {
- 				if (unlikely(port->history_avail == 0))
--					continue;
-+					continue; /* No available history entries */
- 
+@@ -1058,18 +1137,32 @@ slb_port_dequeue(struct slb_port *port, struct rte_event events[],
  				uint16_t dequeue_num = RTE_MIN(num,
  							       port->history_avail);
-@@ -948,11 +1063,12 @@ slb_port_dequeue(struct slb_port *port, struct rte_event events[],
- 					dequeued = slb_ordered_ring_dequeue_burst(
- 						ring_to_dq, events, dequeue_num,
- 						&start_slot);
--				} else {
-+				} else { /* Atomic queue */
+ 				uint32_t start_slot = 0;
++				uint32_t ring_mask = 0;
+ 
+ 				if (is_ordered) {
+-					dequeued = slb_ordered_ring_dequeue_burst(
+-						ring_to_dq, events, dequeue_num,
+-						&start_slot);
++					struct slb_queue *ord_q =
++						&port->slb->queues[queue_id];
++
++					ring_mask = ord_q->reorder_mask;
++					dequeued = rte_ring_dequeue_burst_elem_start(
++						&ring_to_dq->r, events,
++						sizeof(struct rte_event),
++						dequeue_num, NULL);
++					if (dequeued > 0) {
++						start_slot = ord_q->ord_deq_seq &
++							     ring_mask;
++						ord_q->ord_deq_seq += dequeued;
++						rte_ring_dequeue_elem_finish(
++							&ring_to_dq->r, dequeued);
++					}
+ 				} else { /* Atomic queue */
  					dequeued = rte_event_ring_dequeue_burst(
  						ring_to_dq, events, dequeue_num,
  						NULL);
  					if (dequeued == 0) {
-+						/* Per port queue is empty, call for refill */
- 						slb_atomic_refill(port, qent->queue);
+ 						/* Per port queue is empty, call for refill */
+-						slb_atomic_refill(port, qent->queue);
++						slb_atomic_refill(port,
++							&port->slb->queues[queue_id]);
  						dequeued = rte_event_ring_dequeue_burst(
  							ring_to_dq, events, dequeue_num,
-@@ -960,18 +1076,22 @@ slb_port_dequeue(struct slb_port *port, struct rte_event events[],
- 					}
- 				}
- 
-+				/* Create history entries for dequeued events */
- 				if (dequeued > 0)
+ 							NULL);
+@@ -1081,7 +1174,7 @@ slb_port_dequeue(struct slb_port *port, struct rte_event events[],
  					slb_port_record_dequeued_history(
  						port, events, dequeued, queue_id,
  						sched_type, start_slot,
- 						ring_to_dq->r.mask);
--			} else {
-+			} else { /* Parallel queue */
+-						ring_to_dq->r.mask);
++						ring_mask);
+ 			} else { /* Parallel queue */
  				dequeued = rte_event_ring_dequeue_burst(
  					ring_to_dq, events, num, NULL);
- 				for (uint16_t j = 0; j < dequeued; j++)
- 					events[j].impl_opaque = 0;
- 			}
- 
-+			/* If dequeued non-zero events successfully, move to the next queue
-+			 * for the next dequeue call and return
-+			 */
+@@ -1093,6 +1186,8 @@ slb_port_dequeue(struct slb_port *port, struct rte_event events[],
+ 			 * for the next dequeue call and return
+ 			 */
  			if (dequeued > 0) {
++				slb_port_queue_dequeued_stats(port, queue_id,
++							      dequeued);
  				idx++;
  				port->next_q[pr] = (idx >= slots) ? 0 : idx;
-@@ -982,17 +1102,24 @@ slb_port_dequeue(struct slb_port *port, struct rte_event events[],
- 	return 0;
- }
- 
-+/* Process pending releases for the port */
- static inline void
- slb_port_process_implicit_release(struct slb_port *port, struct slb_evdev *slb,
- 				  uint16_t pending)
- {
+ 				return dequeued;
+@@ -1110,6 +1205,8 @@ slb_port_process_implicit_release(struct slb_port *port, struct slb_evdev *slb,
  	uint16_t head;
-+	uint16_t ordered_releases = 0;
+ 	uint16_t ordered_releases = 0;
  	uint64_t ordered_drain_mask = 0;
++	uint64_t atomic_ret_mask = 0;
++	uint16_t atomic_ret_counts[SLB_MAX_QUEUES];
  
-+	port->pending_releases = 0;
-+
- 	if (port->is_single_linked ||
--	    port->history_avail >= SLB_PORT_HISTORY_MAX_TOKENS)
--		goto done;
-+	    port->history_avail >= SLB_PORT_HISTORY_MAX_TOKENS) {
-+		slb_port_return_credits(slb, port, pending);
-+		return;
-+	}
+ 	port->pending_releases = 0;
  
-+	/* Process all history entries */
+@@ -1119,46 +1216,57 @@ slb_port_process_implicit_release(struct slb_port *port, struct slb_evdev *slb,
+ 		return;
+ 	}
+ 
+-	/* Process all history entries */
++	/* Process only active history entries via the 256-bit active bitmap */
  	head = port->history_head;
- 	for (int i = 1; i < SLB_PORT_HISTORY_SIZE; i++) {
- 		struct slb_history_entry *hist = &port->history[i];
-@@ -1000,6 +1127,9 @@ slb_port_process_implicit_release(struct slb_port *port, struct slb_evdev *slb,
- 		if (!hist->active)
+-	for (int i = 1; i < SLB_PORT_HISTORY_SIZE; i++) {
+-		struct slb_history_entry *hist = &port->history[i];
++	for (uint32_t w = 0; w < SLB_PORT_HISTORY_WORDS; w++) {
++		uint64_t mask = port->history_active[w];
+ 
+-		if (!hist->active)
++		if (mask == 0)
  			continue;
  
-+		/* Ordered releases will free the reorder buffer slot; credit is
-+		 * returned when slb_reorder_drain reclaims the slot.
-+		 */
- 		if (hist->sched_type == RTE_SCHED_TYPE_ORDERED) {
- 			struct slb_queue *oq = &slb->queues[hist->orig_queue_id];
+-		/* Ordered releases will free the reorder buffer slot; credit is
+-		 * returned when slb_reorder_drain reclaims the slot.
+-		 */
+-		if (hist->sched_type == RTE_SCHED_TYPE_ORDERED) {
+-			struct slb_queue *oq = &slb->queues[hist->orig_queue_id];
++		port->history_active[w] = 0;
++		while (mask != 0) {
++			uint16_t i = (uint16_t)((w << 6) + rte_ctz64(mask));
++			struct slb_history_entry *hist = &port->history[i];
  
-@@ -1009,8 +1139,10 @@ slb_port_process_implicit_release(struct slb_port *port, struct slb_evdev *slb,
- 					SLB_REORDER_RELEASED,
- 					rte_memory_order_release);
- 				ordered_drain_mask |= (1ULL << hist->orig_queue_id);
-+				ordered_releases++;
- 			}
- 		} else if (hist->sched_type == RTE_SCHED_TYPE_ATOMIC) {
-+			/* Atomic releases are counted as returned events */
- 			struct slb_queue *oq = &slb->queues[hist->orig_queue_id];
+-			if (oq->reorder_buffer) {
+-				rte_atomic_store_explicit(
+-					&oq->reorder_buffer[hist->seq_slot].state,
+-					SLB_REORDER_RELEASED,
+-					rte_memory_order_release);
+-				ordered_drain_mask |= (1ULL << hist->orig_queue_id);
+-				ordered_releases++;
+-			}
+-		} else if (hist->sched_type == RTE_SCHED_TYPE_ATOMIC) {
+-			/* Atomic releases are counted as returned events */
+-			struct slb_queue *oq = &slb->queues[hist->orig_queue_id];
++			mask &= (mask - 1);
  
- 			if (oq->atomic_state) {
-@@ -1019,6 +1151,7 @@ slb_port_process_implicit_release(struct slb_port *port, struct slb_evdev *slb,
- 				oq->atomic_state->port_stats[ep].q_returned++;
+-			if (oq->atomic_state) {
+-				uint8_t ep = hist->enq_port_id;
++			/* Ordered releases will free the reorder buffer slot;
++			 * credit is returned when slb_reorder_drain reclaims
++			 * the slot.
++			 */
++			if (hist->sched_type == RTE_SCHED_TYPE_ORDERED) {
++				struct slb_queue *oq =
++					&slb->queues[hist->orig_queue_id];
+ 
+-				oq->atomic_state->port_stats[ep].q_returned++;
++				if (oq->reorder_buffer) {
++					rte_atomic_store_explicit(
++						&oq->reorder_buffer[hist->seq_slot].state,
++						SLB_REORDER_RELEASED,
++						rte_memory_order_release);
++					ordered_drain_mask |=
++						(1ULL << hist->orig_queue_id);
++					ordered_releases++;
++				}
++			} else if (hist->sched_type == RTE_SCHED_TYPE_ATOMIC) {
++				/* Atomic releases are counted as returned */
++				slb_atomic_count_returned(hist->orig_queue_id,
++							  &atomic_ret_mask,
++							  atomic_ret_counts);
  			}
++			/* Free the history entry */
++			hist->active = false;
++			hist->next_free = head;
++			head = i;
++			port->history_avail++;
  		}
-+		/* Free the history entries */
- 		hist->active = false;
- 		hist->next_free = head;
- 		head = (uint16_t)i;
-@@ -1026,18 +1159,19 @@ slb_port_process_implicit_release(struct slb_port *port, struct slb_evdev *slb,
+-		/* Free the history entries */
+-		hist->active = false;
+-		hist->next_free = head;
+-		head = (uint16_t)i;
+-		port->history_avail++;
  	}
  	port->history_head = head;
  
-+	if (pending > ordered_releases)
-+		slb_port_return_credits(slb, port, pending - ordered_releases);
++	if (atomic_ret_mask != 0)
++		slb_atomic_flush_returned(slb, (uint8_t)port->id,
++					  atomic_ret_mask, atomic_ret_counts);
 +
-+	/* If there are ordered releases, call the reorder drain function */
- 	while (ordered_drain_mask != 0) {
- 		uint8_t qid = rte_ctz64(ordered_drain_mask);
+ 	if (pending > ordered_releases)
+ 		slb_port_return_credits(slb, port, pending - ordered_releases);
  
- 		ordered_drain_mask &= ~(1ULL << qid);
--		slb_reorder_drain(slb, &slb->queues[qid]);
-+		slb_reorder_drain(slb, port, &slb->queues[qid]);
- 	}
+@@ -1192,10 +1300,7 @@ slb_event_dequeue_burst(void *p, struct rte_event events[], uint16_t num,
+ 	n = slb_port_dequeue(port, events, num);
+ 	if (n > 0)
+ 		port->pending_releases += n;
+-	port->dequeued += n;
 -
--done:
--	slb_port_return_credits(slb, port, pending);
--	port->pending_releases = 0;
+-	if (n == 0)
+-		port->empty_dequeues++;
++	slb_port_dequeue_stats(port, n);
+ 
+ 	return n;
+ }
+diff --git a/drivers/event/slb/slb_selftest.c b/drivers/event/slb/slb_selftest.c
+index 4a072b811b..30bf0c8a44 100644
+--- a/drivers/event/slb/slb_selftest.c
++++ b/drivers/event/slb/slb_selftest.c
+@@ -7,10 +7,12 @@
+ #include <stdint.h>
+ #include <stdbool.h>
+ #include <inttypes.h>
++#include <errno.h>
+ 
+ #include <rte_bus_vdev.h>
+ #include <rte_common.h>
+ #include <rte_cycles.h>
++#include <rte_errno.h>
+ #include <rte_eventdev.h>
+ 
+ #include "slb_evdev.h"
+@@ -32,6 +34,7 @@
+ #define TOTAL_ATOMIC_EVENTS (NUM_FLOWS * EVENTS_PER_FLOW)
+ 
+ static int g_dev_id = -1;
++static bool g_vdev_created;
+ 
+ static int
+ init_selftest_device(void)
+@@ -58,16 +61,32 @@ init_selftest_device(void)
+ 	int ret;
+ 	int p;
+ 
+-	g_dev_id = rte_event_dev_get_dev_id(SLB_PMD_NAME);
++	if (g_dev_id < 0)
++		g_dev_id = rte_event_dev_get_dev_id(SLB_PMD_NAME);
++	if (g_dev_id < 0) {
++		uint8_t count = rte_event_dev_count();
++
++		for (uint8_t id = 0; id < count; id++) {
++			if (rte_event_dev_info_get(id, &info) == 0 &&
++			    info.driver_name != NULL &&
++			    strcmp(info.driver_name, SLB_PMD_NAME) == 0) {
++				g_dev_id = id;
++				break;
++			}
++		}
++	}
+ 	if (g_dev_id < 0) {
+ 		ret = rte_vdev_init("event_slb_selftest", NULL);
+ 		if (ret < 0) {
+ 			SLB_LOG_LINE(ERR, "Failed to init vdev event_slb_selftest");
+ 			return -1;
+ 		}
++		g_vdev_created = true;
+ 		g_dev_id = rte_event_dev_get_dev_id("event_slb_selftest");
+ 		if (g_dev_id < 0) {
+ 			SLB_LOG_LINE(ERR, "Cannot find initialized vdev");
++			rte_vdev_uninit("event_slb_selftest");
++			g_vdev_created = false;
+ 			return -1;
+ 		}
+ 	}
+@@ -158,15 +177,19 @@ cleanup_selftest_device(void)
+ 		rte_event_dev_close(g_dev_id);
+ 		g_dev_id = -1;
+ 	}
++	if (g_vdev_created) {
++		rte_vdev_uninit("event_slb_selftest");
++		g_vdev_created = false;
++	}
  }
  
-+/* Eventdev dequeue burst function */
- uint16_t
- slb_event_dequeue_burst(void *p, struct rte_event events[], uint16_t num,
- 			uint64_t wait __rte_unused)
-@@ -1047,6 +1181,7 @@ slb_event_dequeue_burst(void *p, struct rte_event events[], uint16_t num,
- 	uint16_t pending = port->pending_releases;
- 	uint16_t n;
+ static int
+ test_parallel_queue(void)
+ {
+-	struct rte_event rx_ev[32];
++	struct rte_event rx_ev[16];
+ 	struct rte_event ev[32];
+ 	uint16_t enqd, deqd = 0;
+-	uint16_t n = 0;
++	uint16_t n, j;
+ 	int tries = 0;
+ 	int i;
  
-+	/* Handle pending releases */
- 	if (port->implicit_release && pending > 0)
- 		slb_port_process_implicit_release(port, slb, pending);
+@@ -185,15 +208,28 @@ test_parallel_queue(void)
+ 		return -1;
+ 	}
  
++	/* Dequeue in bursts of 16 across PORT_W1 and PORT_W2, releasing each
++	 * burst on the same port it was dequeued from.
++	 */
+ 	while (deqd < 32 && tries++ < 1000) {
+-		n = rte_event_dequeue_burst(g_dev_id, PORT_W1, rx_ev + deqd,
+-					    32 - deqd, 0);
+-		deqd += n;
+-		if (deqd < 32) {
+-			n = rte_event_dequeue_burst(g_dev_id, PORT_W2,
+-						    rx_ev + deqd, 32 - deqd, 0);
++		n = rte_event_dequeue_burst(g_dev_id, PORT_W1, rx_ev, 16, 0);
++		if (n > 0) {
++			for (j = 0; j < n; j++)
++				rx_ev[j].op = RTE_EVENT_OP_RELEASE;
++			if (rte_event_enqueue_burst(g_dev_id, PORT_W1, rx_ev, n) != n)
++				return -1;
+ 			deqd += n;
+ 		}
++		if (deqd < 32) {
++			n = rte_event_dequeue_burst(g_dev_id, PORT_W2, rx_ev, 16, 0);
++			if (n > 0) {
++				for (j = 0; j < n; j++)
++					rx_ev[j].op = RTE_EVENT_OP_RELEASE;
++				if (rte_event_enqueue_burst(g_dev_id, PORT_W2, rx_ev, n) != n)
++					return -1;
++				deqd += n;
++			}
++		}
+ 	}
+ 
+ 	if (deqd != 32) {
+@@ -201,11 +237,6 @@ test_parallel_queue(void)
+ 		return -1;
+ 	}
+ 
+-	/* Release events */
+-	for (i = 0; i < 32; i++)
+-		rx_ev[i].op = RTE_EVENT_OP_RELEASE;
+-	rte_event_enqueue_burst(g_dev_id, PORT_W1, rx_ev, 32);
+-
+ 	return 0;
+ }
+ 
+@@ -465,6 +496,259 @@ test_stop_flush(void)
+ 	return 0;
+ }
+ 
++static int
++test_implicit_release_disabled(void)
++{
++	struct rte_event_port_conf p_conf = {
++		.dequeue_depth = 64,
++		.enqueue_depth = 64,
++		.new_event_threshold = 2048,
++		.event_port_cfg = RTE_EVENT_PORT_CFG_DISABLE_IMPL_REL
++	};
++	uint8_t ldb_queues[] = { Q_PARALLEL, Q_ATOMIC, Q_ORDERED };
++	struct rte_event ev[16];
++	struct rte_event rx1[8];
++	struct rte_event rx2[8];
++	struct rte_event extra_rel;
++	uint16_t n1, n2;
++	int i;
++
++	rte_event_dev_stop(g_dev_id);
++	if (rte_event_port_setup(g_dev_id, PORT_W1, &p_conf) < 0)
++		return -1;
++	if (rte_event_port_link(g_dev_id, PORT_W1, ldb_queues, NULL, 3) != 3)
++		return -1;
++	if (rte_event_dev_start(g_dev_id) < 0)
++		return -1;
++
++	memset(ev, 0, sizeof(ev));
++	for (i = 0; i < 16; i++) {
++		ev[i].op = RTE_EVENT_OP_NEW;
++		ev[i].sched_type = RTE_SCHED_TYPE_ORDERED;
++		ev[i].queue_id = Q_ORDERED;
++		ev[i].u64 = i;
++	}
++
++	if (rte_event_enqueue_burst(g_dev_id, PORT_PROD, ev, 16) != 16)
++		return -1;
++
++	/* Dequeue two separate bursts of 8 without releasing the first burst */
++	n1 = rte_event_dequeue_burst(g_dev_id, PORT_W1, rx1, 8, 0);
++	n2 = rte_event_dequeue_burst(g_dev_id, PORT_W1, rx2, 8, 0);
++	if (n1 != 8 || n2 != 8) {
++		SLB_LOG_LINE(ERR, "Implicit-release-disabled dequeue failed (%u, %u)",
++			     n1, n2);
++		return -1;
++	}
++
++	/* Both bursts remain pending; releasing all 16 explicitly must succeed */
++	for (i = 0; i < 8; i++) {
++		rx1[i].op = RTE_EVENT_OP_RELEASE;
++		rx2[i].op = RTE_EVENT_OP_RELEASE;
++	}
++	if (rte_event_enqueue_burst(g_dev_id, PORT_W1, rx1, 8) != 8)
++		return -1;
++	if (rte_event_enqueue_burst(g_dev_id, PORT_W1, rx2, 8) != 8)
++		return -1;
++
++	/* Any extra release beyond pending_releases must be rejected with EINVAL */
++	memset(&extra_rel, 0, sizeof(extra_rel));
++	extra_rel.op = RTE_EVENT_OP_RELEASE;
++	rte_errno = 0;
++	if (rte_event_enqueue_burst(g_dev_id, PORT_W1, &extra_rel, 1) != 0 ||
++	    rte_errno != EINVAL) {
++		SLB_LOG_LINE(ERR, "Expected release underflow EINVAL");
++		return -1;
++	}
++
++	/* Restore default port config (implicit release enabled) on PORT_W1 */
++	rte_event_dev_stop(g_dev_id);
++	p_conf.event_port_cfg = 0;
++	if (rte_event_port_setup(g_dev_id, PORT_W1, &p_conf) < 0)
++		return -1;
++	if (rte_event_port_link(g_dev_id, PORT_W1, ldb_queues, NULL, 3) != 3)
++		return -1;
++	if (rte_event_dev_start(g_dev_id) < 0)
++		return -1;
++
++	return 0;
++}
++
++static int
++test_credit_exhaustion(void)
++{
++	struct rte_event ev[32];
++	struct rte_event rx[32];
++	uint32_t total_enq = 0;
++	uint32_t total_deq = 0;
++	uint16_t n, j;
++	int i;
++
++	memset(ev, 0, sizeof(ev));
++	for (i = 0; i < 32; i++) {
++		ev[i].op = RTE_EVENT_OP_NEW;
++		ev[i].sched_type = RTE_SCHED_TYPE_PARALLEL;
++		ev[i].queue_id = Q_PARALLEL;
++	}
++
++	/* Enqueue until PORT_PROD hits new_event_threshold / credit exhaustion */
++	for (i = 0; i < 200; i++) {
++		n = rte_event_enqueue_new_burst(g_dev_id, PORT_PROD, ev, 32);
++		total_enq += n;
++		if (n < 32)
++			break;
++	}
++
++	if (total_enq == 0 || total_enq > 4096) {
++		SLB_LOG_LINE(ERR, "Unexpected credit limit total_enq=%u", total_enq);
++		return -1;
++	}
++
++	rte_errno = 0;
++	if (rte_event_enqueue_new_burst(g_dev_id, PORT_PROD, ev, 32) != 0 ||
++	    rte_errno != ENOSPC) {
++		SLB_LOG_LINE(ERR, "Expected ENOSPC on credit exhaustion");
++		return -1;
++	}
++
++	/* Drain and release all in-flight events so credits return to pool */
++	while (total_deq < total_enq) {
++		n = rte_event_dequeue_burst(g_dev_id, PORT_W1, rx, 32, 0);
++		if (n > 0) {
++			for (j = 0; j < n; j++)
++				rx[j].op = RTE_EVENT_OP_RELEASE;
++			rte_event_enqueue_burst(g_dev_id, PORT_W1, rx, n);
++			total_deq += n;
++		}
++		n = rte_event_dequeue_burst(g_dev_id, PORT_W2, rx, 32, 0);
++		if (n > 0) {
++			for (j = 0; j < n; j++)
++				rx[j].op = RTE_EVENT_OP_RELEASE;
++			rte_event_enqueue_burst(g_dev_id, PORT_W2, rx, n);
++			total_deq += n;
++		}
++	}
++
++	/* Verify NEW enqueue succeeds again after credits are returned */
++	if (rte_event_enqueue_new_burst(g_dev_id, PORT_PROD, ev, 32) != 32) {
++		SLB_LOG_LINE(ERR, "Enqueue after credit recovery failed");
++		return -1;
++	}
++	n = rte_event_dequeue_burst(g_dev_id, PORT_W1, rx, 32, 0);
++	for (j = 0; j < n; j++)
++		rx[j].op = RTE_EVENT_OP_RELEASE;
++	if (n > 0)
++		rte_event_enqueue_burst(g_dev_id, PORT_W1, rx, n);
++
++	return 0;
++}
++
++static int
++test_atomic_migration(void)
++{
++	struct rte_event ev[32];
++	struct rte_event rx[32];
++	uint64_t mig_out_before, mig_out_after;
++	uint16_t n, j;
++	int step, i;
++
++	rte_event_dev_stop(g_dev_id);
++	if (rte_event_dev_start(g_dev_id) < 0)
++		return -1;
++
++	mig_out_before = rte_event_dev_xstats_by_name_get(
++		g_dev_id, "port_1_migrations_out", NULL);
++
++	/* 1. Pin flows 0, 2 to PORT_W1 and flows 1, 3 to PORT_W2 in round-robin */
++	memset(ev, 0, sizeof(ev));
++	for (i = 0; i < 4; i++) {
++		ev[i].op = RTE_EVENT_OP_NEW;
++		ev[i].sched_type = RTE_SCHED_TYPE_ATOMIC;
++		ev[i].queue_id = Q_ATOMIC;
++		ev[i].flow_id = i;
++	}
++	if (rte_event_enqueue_burst(g_dev_id, PORT_PROD, ev, 4) != 4)
++		return -1;
++
++	n = rte_event_dequeue_burst(g_dev_id, PORT_W1, rx, 4, 0);
++	for (j = 0; j < n; j++)
++		rx[j].op = RTE_EVENT_OP_RELEASE;
++	if (n > 0)
++		rte_event_enqueue_burst(g_dev_id, PORT_W1, rx, n);
++
++	n = rte_event_dequeue_burst(g_dev_id, PORT_W2, rx, 4, 0);
++	for (j = 0; j < n; j++)
++		rx[j].op = RTE_EVENT_OP_RELEASE;
++	if (n > 0)
++		rte_event_enqueue_burst(g_dev_id, PORT_W2, rx, n);
++
++	/* 2. Overload PORT_W1 with heavy flow 0 and light flow 2 while PORT_W2 refills */
++	for (i = 0; i < 32; i++) {
++		ev[i].op = RTE_EVENT_OP_NEW;
++		ev[i].sched_type = RTE_SCHED_TYPE_ATOMIC;
++		ev[i].queue_id = Q_ATOMIC;
++		ev[i].flow_id = (i < 30) ? 0 : 2;
++	}
++	for (step = 0; step < 36; step++) {
++		n = rte_event_enqueue_burst(g_dev_id, PORT_PROD, ev, 32);
++		if (n != 32)
++			return -1;
++		/* Dequeue on PORT_W2 (empty ring) so PORT_W2 invokes slb_atomic_refill */
++		n = rte_event_dequeue_burst(g_dev_id, PORT_W2, rx, 32, 0);
++		if (n > 0) {
++			for (j = 0; j < n; j++)
++				rx[j].op = RTE_EVENT_OP_RELEASE;
++			rte_event_enqueue_burst(g_dev_id, PORT_W2, rx, n);
++		}
++	}
++
++	/* 3. Drain PORT_W1 so q_enqueued == q_returned and complete migration on refill */
++	for (step = 0; step < 64; step++) {
++		n = rte_event_dequeue_burst(g_dev_id, PORT_W1, rx, 32, 0);
++		if (n > 0) {
++			for (j = 0; j < n; j++)
++				rx[j].op = RTE_EVENT_OP_RELEASE;
++			rte_event_enqueue_burst(g_dev_id, PORT_W1, rx, n);
++		}
++		n = rte_event_dequeue_burst(g_dev_id, PORT_W2, rx, 32, 0);
++		if (n > 0) {
++			for (j = 0; j < n; j++)
++				rx[j].op = RTE_EVENT_OP_RELEASE;
++			rte_event_enqueue_burst(g_dev_id, PORT_W2, rx, n);
++		}
++	}
++
++	mig_out_after = rte_event_dev_xstats_by_name_get(
++		g_dev_id, "port_1_migrations_out", NULL);
++	if (mig_out_after <= mig_out_before) {
++		SLB_LOG_LINE(ERR, "Expected flow migration from PORT_W1 (before=%"
++			     PRIu64 ", after=%" PRIu64 ")",
++			     mig_out_before, mig_out_after);
++		return -1;
++	}
++
++	return 0;
++}
++
++static int
++test_reconfigure(void)
++{
++	/* Stop and reconfigure all queues, ports, and links on the existing device */
++	rte_event_dev_stop(g_dev_id);
++	if (init_selftest_device() < 0) {
++		SLB_LOG_LINE(ERR, "Reconfiguration of existing device failed");
++		return -1;
++	}
++
++	/* Verify traffic across parallel, atomic, and single-link queues after reconfigure */
++	if (test_parallel_queue() < 0 ||
++	    test_atomic_queue() < 0 ||
++	    test_single_link() < 0)
++		return -1;
++
++	return 0;
++}
++
+ int
+ test_slb_eventdev(void)
+ {
+@@ -476,45 +760,77 @@ test_slb_eventdev(void)
+ 		return -1;
+ 	}
+ 
+-	SLB_LOG_LINE(INFO, "  [1/5] Testing Parallel Queue...");
++	SLB_LOG_LINE(INFO, "  [1/9] Testing Parallel Queue...");
+ 	if (test_parallel_queue() < 0) {
+ 		SLB_LOG_LINE(ERR, "  FAILED: Parallel Queue test failed");
+ 		cleanup_selftest_device();
+ 		return -1;
+ 	}
+-	SLB_LOG_LINE(INFO, "  [1/5] Parallel Queue: PASS");
++	SLB_LOG_LINE(INFO, "  [1/9] Parallel Queue: PASS");
+ 
+-	SLB_LOG_LINE(INFO, "  [2/5] Testing Atomic Queue...");
++	SLB_LOG_LINE(INFO, "  [2/9] Testing Atomic Queue...");
+ 	if (test_atomic_queue() < 0) {
+ 		SLB_LOG_LINE(ERR, "  FAILED: Atomic Queue test failed");
+ 		cleanup_selftest_device();
+ 		return -1;
+ 	}
+-	SLB_LOG_LINE(INFO, "  [2/5] Atomic Queue: PASS");
++	SLB_LOG_LINE(INFO, "  [2/9] Atomic Queue: PASS");
+ 
+-	SLB_LOG_LINE(INFO, "  [3/5] Testing Ordered Queue...");
++	SLB_LOG_LINE(INFO, "  [3/9] Testing Ordered Queue...");
+ 	if (test_ordered_forward() < 0) {
+ 		SLB_LOG_LINE(ERR, "  FAILED: Ordered Queue test failed");
+ 		cleanup_selftest_device();
+ 		return -1;
+ 	}
+-	SLB_LOG_LINE(INFO, "  [3/5] Ordered Queue: PASS");
++	SLB_LOG_LINE(INFO, "  [3/9] Ordered Queue: PASS");
+ 
+-	SLB_LOG_LINE(INFO, "  [4/5] Testing Single-Link Queue...");
++	SLB_LOG_LINE(INFO, "  [4/9] Testing Single-Link Queue...");
+ 	if (test_single_link() < 0) {
+ 		SLB_LOG_LINE(ERR, "  FAILED: Single-Link Queue test failed");
+ 		cleanup_selftest_device();
+ 		return -1;
+ 	}
+-	SLB_LOG_LINE(INFO, "  [4/5] Single-Link Queue: PASS");
++	SLB_LOG_LINE(INFO, "  [4/9] Single-Link Queue: PASS");
+ 
+-	SLB_LOG_LINE(INFO, "  [5/5] Testing Device Stop & Flush...");
++	SLB_LOG_LINE(INFO, "  [5/9] Testing Device Stop & Flush...");
+ 	if (test_stop_flush() < 0) {
+ 		SLB_LOG_LINE(ERR, "  FAILED: Stop Flush test failed");
+ 		cleanup_selftest_device();
+ 		return -1;
+ 	}
+-	SLB_LOG_LINE(INFO, "  [5/5] Device Stop & Flush: PASS");
++	SLB_LOG_LINE(INFO, "  [5/9] Device Stop & Flush: PASS");
++
++	SLB_LOG_LINE(INFO, "  [6/9] Testing Implicit Release Disabled...");
++	if (test_implicit_release_disabled() < 0) {
++		SLB_LOG_LINE(ERR, "  FAILED: Implicit Release Disabled test failed");
++		cleanup_selftest_device();
++		return -1;
++	}
++	SLB_LOG_LINE(INFO, "  [6/9] Implicit Release Disabled: PASS");
++
++	SLB_LOG_LINE(INFO, "  [7/9] Testing Credit Exhaustion & Recovery...");
++	if (test_credit_exhaustion() < 0) {
++		SLB_LOG_LINE(ERR, "  FAILED: Credit Exhaustion test failed");
++		cleanup_selftest_device();
++		return -1;
++	}
++	SLB_LOG_LINE(INFO, "  [7/9] Credit Exhaustion & Recovery: PASS");
++
++	SLB_LOG_LINE(INFO, "  [8/9] Testing Atomic Flow Migration...");
++	if (test_atomic_migration() < 0) {
++		SLB_LOG_LINE(ERR, "  FAILED: Atomic Flow Migration test failed");
++		cleanup_selftest_device();
++		return -1;
++	}
++	SLB_LOG_LINE(INFO, "  [8/9] Atomic Flow Migration: PASS");
++
++	SLB_LOG_LINE(INFO, "  [9/9] Testing Device Reconfiguration...");
++	if (test_reconfigure() < 0) {
++		SLB_LOG_LINE(ERR, "  FAILED: Device Reconfiguration test failed");
++		cleanup_selftest_device();
++		return -1;
++	}
++	SLB_LOG_LINE(INFO, "  [9/9] Device Reconfiguration: PASS");
+ 
+ 	cleanup_selftest_device();
+ 	SLB_LOG_LINE(INFO, "=== SLB Eventdev Selftest PASSED ===");
 -- 
 2.53.0
 
