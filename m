@@ -2,73 +2,86 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8E15606A330
-	for <dpdk-dev@archiver.kernel.org>; Mon, 14 Dec 2026 13:53:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C31C606A338
+	for <dpdk-dev@archiver.kernel.org>; Mon, 14 Dec 2026 13:53:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IDsqMWe9
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UX1TzN7Y
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id E91B4401A2;
-	Mon, 14 Dec 2026 14:52:39 +0100 (CET)
-Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
- by mails.dpdk.org (Postfix) with ESMTPS id 6F953402A2
- for <dev@dpdk.org>; Sat, 12 Dec 2026 01:38:06 +0100 (CET)
-Received: by mail-pj2-f4.google.com with SMTP id
- d9443c01a7336-2f066a193bbso15038935ad.0
- for <dev@dpdk.org>; Fri, 11 Dec 2026 16:38:06 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 9FC0E401C4;
+	Mon, 14 Dec 2026 14:52:41 +0100 (CET)
+Received: from mail-oi1-f175.google.com (mail-oi1-f175.google.com
+ [209.85.167.175])
+ by mails.dpdk.org (Postfix) with ESMTPS id 76F04402A2
+ for <dev@dpdk.org>; Sat, 12 Dec 2026 06:32:22 +0100 (CET)
+Received: by mail-oi1-f175.google.com with SMTP id
+ 5614622812f47-57ed36fe639so829675b6e.2
+ for <dev@dpdk.org>; Fri, 11 Dec 2026 21:32:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797053541; cv=none;
+ d=google.com; s=arc-20260327;
+ b=czuJDRG7d3n1DT4Umr9uY11+n4BVAjnVhz264dxige1tpC2u5U0+wM8CkmWZijtV1o
+ jKMC38L1/b7+AJQ7MjK5mqoHP15oh3Cb96vsWVzvBmoR7MfaHztPp6kiz+XD0QzwybJ0
+ luaGOSnD9BsdjyZa/Tpvm10ru/yRN/tAjFmWzg/elyzEBhY1vAaKrPOlXkzm0pnc9BU6
+ sPowUmSZ/NFJxKZsdgU8pE4f4/dKVJCccYGuTYqT12eKwBvCLfKTDK2rR0Kw09DkkY1A
+ HjQobJHUu6C6GjaxeZSZkCatikTXWDL8GkvOei1k/YxPCuEc63+nSgvvksHfvXVO1nPm
+ mYmw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=to:subject:message-id:date:mime-version:from:dkim-signature;
+ bh=TspJYWm/syPkgdSVPRqiIzxKUBXwNYxx5tcBuC6L3M8=;
+ fh=eUqWHLlhrxpykrabbQYbmT5B5FclN6p18glcXqrZikU=;
+ b=Hbh8DOmCf5PGuea7ZxQHezIJRaWrdy6cOXPK2T37SxTg3hWGUsJnas+lrHYv/1LvLJ
+ RxXuRqS54OMnrnEVUJdsrn7pGrJH3TvfVGl8y5qBpjGDQQbfSNpJFYvHcaYeFX75a42W
+ 7pSg37xvqk9rTtUKQw8DBQKWxjb8dnnC5jyELRAGVk3OByOqM+PrPQ/uz46eLtc3C0Dp
+ gBp8+5P3BQ+PA3FkKwfPqsTfUv6R/thqR9hWb8LMqjfituboqsnd1ACcVpsLb9i+xlPk
+ supIwmw8TZHqEZd42uf9ujqWQIW2bXRRyh51h5BMBPt4uaB6sE3AGD5m9pXYHjWGn9Vd
+ /GVg==; darn=dpdk.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797035885; x=1797640685; darn=dpdk.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=HeudQUIGicpybf/uqX3wKjmZa2za5C5SoHznufMImFI=;
- b=IDsqMWe91zDZtEaiM8HLt/GGEKejsrxTZfPZJlFOa77zkqt1UBKsSVvd0w6qIr1FRW
- CBHR3TjLxCuEXBnw55IMH9JmBSPu7srBFElsGdSVT1USOyoHsxE5u3pjxxxACYiIReYe
- 4OP0FXFUsXc89xQ3qOi9GPGo9P3t2PNCr5eM94N6Gsz1cNq/BLn8EOMK55zgJfePhJJJ
- XS6lAB84y22I+TWkxA4Z0VQf0Gk+W6zNt5wRjbNByR8d7euPXwO9gzWIGEly6PN6ncno
- m8afDvFRcNCY+QiazY03MuQDUqpbOOkamMWf9ULdmpD1BiYioBkHSmLp3MiSbYGLt8V8
- s0ng==
+ d=gmail.com; s=20260707; t=1797053541; x=1797658341; darn=dpdk.org;
+ h=content-type:to:subject:message-id:date:mime-version:from:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=TspJYWm/syPkgdSVPRqiIzxKUBXwNYxx5tcBuC6L3M8=;
+ b=UX1TzN7YxEM33xEXjlTuCRQlTKNQXltTueguHsM8fQD1lMjQxwXB5zb7YOzlKwRcuU
+ 9mvehoXc4wLnl5DtBCkYq9t7aDfaLavOzFv1e5SJN0BDrHlHXyz5NhiQitmBBFssYsMw
+ uqHHYcp844rUjkTCh9s+1mnhNE9IslOrOlTeI5aBqGtsrqAJa9MZ9o/BSOMcGglBbmaN
+ AlCtYEGBBEPXrKS5AiVnH55a2vWY1zs1VU+e3NpNBjsCkdPZl8g9fLZFcUuQFlanY8gY
+ iFB/PxINdT0EZ77vpdn0CLCQCdN3W3B0/aoS2YE8Pejcbqy18xJJhLgjlzSJLORqDJ0S
+ H6Ag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797035885; x=1797640685;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=HeudQUIGicpybf/uqX3wKjmZa2za5C5SoHznufMImFI=;
- b=W8O473BsySwrS9QeeDIDi//g20C7C3JE+RyeR2XnnXIh3DBj//RQKsM/lwKmeL6ebl
- +mKpeM49Cp8c8CGQ1qrJezmuDsf1jK57f4Z1+dyOYfyn+/YLfxVOXnIPMbOuRNaR6Bww
- RuHhQzFQVgoOF36ruw82ZRbsuwyI+E8GCyt6o8zZCRjmcApsHDQFZZ2k3qgQMROEcbpX
- EhY3ecIUbGymMP6PzuV+X8H6+zFwtuOujgeiw0qUObMbXQKdRcaw3436ks6PFksrFE2k
- PIxQVqdeeFKZ2jnQFiBFg1mgn244/SbVYWVcErBzdxk0OB92MvDLVjNrOpu0H3Mi7fJ0
- ZyyA==
-X-Gm-Message-State: AB4q+uGH4onLf79vO4Og0McmBXQZfXN/vPPd6JUnjbJXUrnnDY3zRtPD
- 3Lc1BD3m0zV+iYOtazH25RhUVvFPpk4HrBWvsWZIwtfJp+pthNEdrRyAI5IJqzHri/ftcQ==
-X-Gm-Gg: AZFdTZcFGlms6n70fD8ezRbCdNPPaqKJmUsNuQBO+xp29BA/EyXUB9xJT3PYL/BQoWx
- 53wRbXTmi9BbMl4WoixLp81mgmKi+6fw8mpCa0P677n6zXbC+AIfzNbma13h3IHAt3mKPBwTtai
- FISn5UlfNkjrx0gbMQ0eWE4Sf1jKsi68ixwiEbD2pG4a3SDy9+yglJkqnzvJfQuWk4DBDZxCQ9T
- HNNo8YW7vO0JFyuv2cc/HItkD4UvM/7rDjZMW8KE1U55buH4LShw+J1qHk7Cs8l9SaV9fFgS9Mm
- CPQDlycs8BHd034tsxLZ16NrHF3BeEfyMMmHmFlyVqwOPkrMKfFPdZVchWGqJJl7id5HuJjdfQb
- C6njX047tCccJL2u1W/Idn4M1s7V6gYxPk4Mn7nGPTAKMiQtEvc+kFGgY0qWzT87qnujyyBCOJu
- 2518XlxZpOvdhz2BrBcbYBloFU7gVTlm7vjzd5KCCktz3BcWbY1LIsg4u+4Zytp0rBMuE5rQXkT
- gnMx/h80EuLF1em+NbDD1lKZ/u8rDZmvC2+BFw0VSD89V0eIIxzLL/fyUgJKXNDZUqi4RCSFoU4
- bn8x8hwefnmocH2arx9pKOTy6PrrfH+shUHQshVOH7AHG3owin/dspXuo5hK88mzQorUvrY7cmQ
- =
-X-Received: by 2002:a17:903:1b06:b0:2f1:3a0e:e66a with SMTP id
- d9443c01a7336-2f49f597afdmr2131325ad.61.1797035884639; 
- Fri, 11 Dec 2026 16:38:04 -0800 (PST)
-Received: from LAPTOP-H6E44CS6 ([2409:8900:1b94:a5e2:31ba:ed9a:842f:1854])
- by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f47d9ad6a0sm28025195ad.63.2026.12.11.16.38.02
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 16:38:04 -0800 (PST)
-From: Yang Xiaoliang <xiaoliangyang69@gmail.com>
-To: dev@dpdk.org
-Cc: cristian.dumitrescu@intel.com,
-	stable@dpdk.org
-Subject: [PATCH v2] meter: fix typo in trTCM params comment
-Date: Sat, 12 Dec 2026 08:37:15 +0800
-Message-ID: <20261212003715.262-1-xiaoliangyang69@gmail.com>
-X-Mailer: git-send-email 2.53.0.windows.2
+ d=1e100.net; s=20260707; t=1797053541; x=1797658341;
+ h=content-type:to:subject:message-id:date:mime-version:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=TspJYWm/syPkgdSVPRqiIzxKUBXwNYxx5tcBuC6L3M8=;
+ b=yClMTXxD+WlaxDvl3yl9Wn8Th8zJbctptuZi4UCmaWNBt6LWLhKYui2C7BJKTuUVw5
+ 2NBVP2iOi3KOizXMZFvJz24k3YFFh7uVjttBnU8NJJIBsz2OaX8tc04K/v8PL6RM2j91
+ 2BnU37wCzyQWY6fRdSdX8FHK7PziFg51WFzkzqRgI8J3cB7kAexu79hkQqgQJyhXaXpI
+ VOhsMXfhkEhz8ujmped0FTZi9FZ7Lr1kgtFM3QvWE+muSyKCaSh0V3V58/9ssjA+Gi4C
+ 0rL2h6h8JblcZHf1cNcB/fmGfDvERJpEDCAjc7w7QkYgS1HSzQMUDCFXclRjAZ2KV4Bn
+ 6/Dg==
+X-Gm-Message-State: AB4q+uHdNUgqjNXNyky+XRMS/I9GsUU7KZjWx5UNnBPX2VOWdwRnIipT
+ ocOanSfBoLwVq2NcL0FyIOZAVvsTk9B12L0vZKgMl/gWZTHsjvhy6WlzKzqAJvuXkLRrNpePBnw
+ tAP4j6n5cd1IWt5Yoz5J2dkfhYauokK0yTU7eh+c=
+X-Gm-Gg: AZFdTZd60gGiqcXBimjEix9e/i3YOlZJCzEjqZ6GLxfyq63lO0QDw8BdQmU0LSqvRr3
+ /bp136EtX9TZgvmeT8EjT27udQdivp12j8p1+L51JvwYwktuWi1UvyFnvHlv6sApLGL5ffEc8Pc
+ Zwtl9cbGm6d6qjR3AARZnEAzG53NX/U0SSgIVEumpOgVhec2CGZs17oIY0vTC7cFYtbMkZFU8cJ
+ k4om1qjDhdJNnHsgjzDBUUJq3YVWvOLrpzVVft+abfxLvYNHPq4JmOwIrZ/d7haQPp/KSAB+OhT
+ e39AnccoW3lf+URhJVZzmQG4ZcB5ICMJrg2UMWd2j2EGoSKYbUcpECf0Y0YrQ4y/o2lqvuNO4IP
+ Rk0we/SuwWbLTlFkrtP+NwQukjQqKNDAh7NcubkFtYg==
+X-Received: by 2002:a05:6808:1389:b0:53a:ad3c:17aa with SMTP id
+ 5614622812f47-57fe9bc07b8mr731340b6e.55.1797053541165; Fri, 11 Dec 2026
+ 21:32:21 -0800 (PST)
+Received: from 138594053405 named unknown by gmailapi.google.com with
+ HTTPREST; Sat, 12 Dec 2026 05:32:19 +0000
+From: mattopensourcecont@gmail.com
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sat, 12 Dec 2026 05:32:19 +0000
+X-Gm-Features: Aa3M54qRjt_8Tx-i_4oH1Zd9qTNEvZvdyuHs-kPuOVx4gkEbIZuOqc3n2Dj3QZk
+Message-ID: <CALq-nLC+HQvifA1fFNB=4O-q05AYCm1jrkvMNSOM4N2VXfxNKg@mail.gmail.com>
+Subject: Re: [PATCH] test/cksum: fix EtherType of IPv6 TCP packet
+To: dev@dpdk.org
+Content-Type: text/plain; charset="UTF-8"
 X-Mailman-Approved-At: Mon, 14 Dec 2026 14:52:31 +0100
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
@@ -79,44 +92,24 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The trTCM comment refers to EBS, but struct rte_meter_trtcm_params has
-no EBS field: its peak burst size field is PBS. Also use "and" instead
-of "or", matching rte_meter_trtcm_profile_config() which rejects zero
-CBS and PBS.
+Hi Scott,
 
-Fixes: e6541fdec8 ("meter: initial import")
-Cc: stable@dpdk.org
+Tested on a Lenovo Legion 5, Ubuntu 24.04.5, x86_64, master
+checkout, branch test-cksum-173506.
 
-Signed-off-by: Yang Xiaoliang <xiaoliangyang69@gmail.com>
----
-v2: resend unchanged. The v1 mail was line-wrapped by the mail client,
-so the diff context was corrupted and the patch failed to apply
-(pw173417). Added the missing Fixes: and Cc: stable tags.
+Before the patch:
+  ./build/app/test/dpdk-test --no-huge -l 0-1 -- cksum_autotest
+  Test OK
 
- lib/meter/rte_meter.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+After applying pw173506 and rebuilding with ninja -C build:
+  ./build/app/test/dpdk-test --no-huge -l 0-1 -- cksum_autotest
+  Test OK
 
-diff --git a/lib/meter/rte_meter.h b/lib/meter/rte_meter.h
-index ab2380c154..7bd728c609 100644
---- a/lib/meter/rte_meter.h
-+++ b/lib/meter/rte_meter.h
-@@ -46,7 +46,7 @@ struct rte_meter_srtcm_params {
- 
- /** trTCM parameters per metered traffic flow. The CIR, PIR, CBS and PBS parameters
- only count bytes of IP packets and do not include link specific headers. PIR has to
--be greater than or equal to CIR. Both CBS or EBS have to be greater than zero. */
-+be greater than or equal to CIR. Both CBS and PBS have to be greater than zero. */
- struct rte_meter_trtcm_params {
- 	uint64_t cir; /**< Committed Information Rate (CIR). Measured in bytes per second. */
- 	uint64_t pir; /**< Peak Information Rate (PIR). Measured in bytes per second. */
--- 
-2.55.0.windows.5
-
+Tested-by: Matt Goralka <mattopensourcecont@gmail.com>
