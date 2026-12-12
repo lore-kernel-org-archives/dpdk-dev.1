@@ -2,64 +2,78 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACBFB606A31D
-	for <dpdk-dev@archiver.kernel.org>; Fri, 11 Dec 2026 19:31:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5324606A31A
+	for <dpdk-dev@archiver.kernel.org>; Sat, 12 Dec 2026 03:27:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z5TwEAL8
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gtX0/Vm1
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 5F18042EAF;
-	Fri, 11 Dec 2026 20:30:41 +0100 (CET)
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com
- [209.85.167.197])
- by mails.dpdk.org (Postfix) with ESMTPS id BED1842E9B
- for <dev@dpdk.org>; Fri, 11 Dec 2026 20:30:37 +0100 (CET)
-Received: by mail-oi1-f197.google.com with SMTP id
- 5614622812f47-4c734afb8deso1791040b6e.1
- for <dev@dpdk.org>; Fri, 11 Dec 2026 11:30:37 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id CAB4D402D0;
+	Sat, 12 Dec 2026 04:27:40 +0100 (CET)
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com
+ [209.85.210.176])
+ by mails.dpdk.org (Postfix) with ESMTPS id 0BF27402A2
+ for <dev@dpdk.org>; Sat, 12 Dec 2026 04:27:40 +0100 (CET)
+Received: by mail-pf1-f176.google.com with SMTP id
+ d2e1a72fcca58-8a4c72951b8so1056311b3a.3
+ for <dev@dpdk.org>; Fri, 11 Dec 2026 19:27:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797017436; x=1797622236; darn=dpdk.org;
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=jkTJ4aF0MGr19CHbUKLXH6dEdqGHKofIb7/63O/HLoI=;
- b=Z5TwEAL8pT+tSYa7tOtL8GwP16EshM1Rza+l9aKQFud2lMRkpQi1o7G3uONDPegFeJ
- IisqNDFjfpA2qgb4mO4PVZsfwAL5owjVZUXcgjw0r8weC5sU8U+MyKHzR1Cn3l408QO0
- vGCfuRTVmv/tdgpCnnRwKuENcoExwUfWfOCEHmfq6+tnJ7TPGY8S/1cZSgWEuIdoxP7T
- 1mzI4YfEVIPqrOeRH+fqcV43qkAHlE/OLOzfGlz8ypE5a6CkrSTTAVYQ+OawVm6lqbSz
- kNaZriJ2Rqtis6jFqQ0wEX/NOA/VgW/9eoJTUvbP5FQkVNMi03DQmBHJyJANQzOUxeVv
- /vIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797017436; x=1797622236;
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1797046058; x=1797650858; darn=dpdk.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=jkTJ4aF0MGr19CHbUKLXH6dEdqGHKofIb7/63O/HLoI=;
- b=wrwpBpgNf/o7LGaqb1vIZzvCTxlRVgwcOmTvWutSZk9b+lhjN28brLev2M6Zxy4vBK
- sd7G5kDRyeq+b7t/g2eRLhrLzUTVNP9I9QL+KYAd3lLUr/LE28AvNdTg3U1n9wRWfDHR
- SsEGLLl9qkw5vy16gFW8zv+ZjxZNJBv9rwezwYhLbWEGPvccWerhvpBHMvTApXQh+AK0
- SplP3uMkGxlmESUThiKaUif4izlJTJSJ6OUw3rKmHWZczdman4sNfmdz1JvZqwjrA3I7
- 3GE7kPpW1oufpe8Tsr3Ee798JZT2cA8FCKB/DKnAyl7Zhgeso/RjVNoSLkjZGNR15MvX
- E+0Q==
-X-Gm-Message-State: APuU4Z++5nFTXonE7mNYBNXv+2pJn+7YjE0+TqNa6X6WNYspTNh8MOZe
- FZLiRWPdP+182IO5KbZqb1h1Wz9nBQtY8wgr0Im7/kcGrRRUfa3aMl3IDEWvfu0IHoQ3Da7enB5
- OPfnsXAsbK9QxLg==
-X-Received: from jahd23.prod.google.com ([2002:a05:6638:86d7:b0:624:4ecc:508d])
- (user=joshwash job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:4fe3:b0:57f:4406:a223 with SMTP id
- 5614622812f47-57fc5c97a08mr4315136b6e.0.1797017436285; 
- Fri, 11 Dec 2026 11:30:36 -0800 (PST)
-Date: Fri, 11 Dec 2026 11:30:04 -0800
-In-Reply-To: <20261211193006.1489420-1-joshwash@google.com>
+ bh=YxCbfSsm54tkMFrss1L+TAK/xL21ZYfr7efWoUvgA2Q=;
+ b=gtX0/Vm16Iqb9IiNLjpEhTJLudXH0BaMOi0777z6jR4NwfbddZwEnyO4Tk9BTd+j00
+ Zcn4wG2I1xWyuqxQbW/ZyR8mayVXyC1BFgKHD5jQcrV9MQYdK2ljjtrn3VQp5uSmVOLf
+ cwRwKvBUFyhyNB+wXDH78RXnf52b+ojMpwH4tBtoQeqRWkXLOJlQhdgUpWAzAM2vzMwD
+ hFvlQLa28ZMsrCTSH3PunA0WfeBbM3qftK6DYqtscllQvG3DsaR63u8nyAePBAlkM0ML
+ kPLFVN6zDMIv+eOQEkUO5vIuP4N9HS45QBq9k92sEs/+xP8ZcuOxvY1J0f6wDmKH0K/p
+ 5pbg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797046058; x=1797650858;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=YxCbfSsm54tkMFrss1L+TAK/xL21ZYfr7efWoUvgA2Q=;
+ b=a4d3PHnFbO7fCzzXOOhGMtXqqLFg7i3B1GDMIb783mgxPzFkayRDoEMaIjTEUK0NtX
+ KAZNojFB7Gk8Q5bcofQQBG4TCU8/M5onLMePfEXrq71C00dOyyxW6zxZ1xDDCQ2aMYS9
+ CMl99sLNIJQ4l3xLK8aemaxQ4hryfoDrEgq/HRfN81r7Y3AX2nesD79RE0w92CY+s3tD
+ 7bXexLMd4D6xZn6r4u115ymqMZBMmBPmQzfSN5dQnmDCBIs9t5H0stZr9I+/elHJ8noH
+ qJe/CgR7r2YMYbnh0kLdwilf9v2LFxI3RcIpDzKDV2MH6iHFjZjbSYHjgzbFhBmXkcl1
+ J44w==
+X-Gm-Message-State: AB4q+uF+RQxp9YPe8TW9CBtE+igiLZdHMjsmyfHw55Rb2rTPu5/0XwBY
+ tT0o9lJdEIIvP9tABvfJJPZMihrdZunM/x0LK3owcOvYNU8FYkVIgAQ7IPJPNw==
+X-Gm-Gg: AZFdTZe2312Uzf3LyKsHNHiksy1Rv/dgLFClIP88ZvUvedficP7OumpyuX0t8WDT44Q
+ 7y7bzC4DKMHEruRtDVr95wijx4tm3XHQqZn9c/MxB844QBPbh70RUyNxTX4fgWBU6EeFwBsPqRo
+ 8S3UM4IYNuqugY7tC9JSfnsnWzZUlH5mAPbV0ybKDcSm1HRJHQxYhyzXB9tyNgplaKYSUjQoeTr
+ /FZ33KxqIe1ZS2zYj+D5nwOzAKvbaGbTxEtc5ehg2jY1njnP0Odw0YZgfAi5I2dwzhII4jTe21z
+ AoA/H6yGWO6J7cYaWruWVfAcVc16ZZq0SBqgsc+F4u9m9NtDDh8HMg/WvCw5j9F2tHW1/y3vf09
+ cycRWfbuDywqTE17Vh/W8BBRbZKdPOzyZijngpZ2zOBk8a25vz7n6j2MYRiL28nRvoLMiH4F01x
+ cXBqEshruTAsGV4g3E4lxq6AptiBmR9SfG11zcIIaEHukx8Uv36chesJvXKjmuRiPOaQekJnKn7
+ aRadoK+KbFJ886e3LMf0ztU7Fv8trhS6x7UhPj5Fysktzv8u0ll6mGvgSTz/B2aGTh/yiUB1rcj
+ a8zpcLRNpw4LuFeabcOgzYoasKu1mYcL8F5+ZMxOqaWElIQRdp+PWMyeQqFXhqmADbwouJW3OcF
+ z+gkx0XdghqRV0+J4PUJ3dkhwG4p4wZDPqcDaalBsGv0zkeYMXKEuLNkuPxxp0+7/pVIw
+X-Received: by 2002:a05:6a00:8018:b0:8e1:bab1:bca with SMTP id
+ d2e1a72fcca58-8e7c9a03067mr4468435b3a.58.1797046058105; 
+ Fri, 11 Dec 2026 19:27:38 -0800 (PST)
+Received: from mr55p01nt-relayp01.apple.com
+ ([2600:100f:b21d:55f3:415:ab3b:6684:4723])
+ by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-8e7f206dd2fsm2960061b3a.31.2026.12.11.19.27.37
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Fri, 11 Dec 2026 19:27:37 -0800 (PST)
+From: Scott Mitchell <scott.k.mitch1@gmail.com>
+To: dev@dpdk.org
+Cc: stephen@networkplumber.org, thomas@monjalon.net, david.marchand@redhat.com,
+ mb@smartsharesystems.com, Scott Mitchell <scott.k.mitch1@gmail.com>
+Subject: [PATCH v3] net/af_packet: report Rx checksum status
+Date: Fri, 11 Dec 2026 19:27:35 -0800
+Message-ID: <20261212032735.34033-1-scott.k.mitch1@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261210081227.74083-1-scott.k.mitch1@gmail.com>
+References: <20261210081227.74083-1-scott.k.mitch1@gmail.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261203232637.1044501-1-joshwash@google.com>
- <20261211193006.1489420-1-joshwash@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211193006.1489420-13-joshwash@google.com>
-Subject: [PATCH v2 12/12] net/gve: support scattered Rx for DQO
-From: Joshua Washington <joshwash@google.com>
-To: Joshua Washington <joshwash@google.com>
-Cc: dev@dpdk.org, blasko@google.com, jtranoleary@google.com
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -69,365 +83,479 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jasper Tran O'Leary <jtranoleary@google.com>
+The kernel passes the Rx checksum status in the virtio_net_hdr ahead of
+each frame: VIRTIO_NET_HDR_F_DATA_VALID when the NIC or kernel verified
+the L4 checksum (CHECKSUM_UNNECESSARY), and VIRTIO_NET_HDR_F_NEEDS_CSUM
+when the packet comes from the local stack with a partial checksum. When
+Rx UDP or TCP checksum offload is enabled, report these as
+RTE_MBUF_F_RX_L4_CKSUM_GOOD and RTE_MBUF_F_RX_L4_CKSUM_NONE.
+TP_STATUS_CSUM_VALID is not used: before Linux 6.1 it is also set for
+CHECKSUM_COMPLETE, whose L4 checksum nothing has checked.
 
-Add scattered RX offload support for the DQO descriptor format.
+The kernel does not report the IPv4 header checksum, so with Rx IPv4
+checksum offload enabled the PMD verifies it in software.
 
-When a received frame exceeds the size of a single RX buffer in DQO
-mode, the device slices the packet across multiple RX buffers and clears
-the end-of-packet indicator on all but the final completion descriptor.
+Applications on veth, for example, then no longer see packets from the
+local stack as having bad checksums.
 
-- Advertise scattered RX for DQO and allow RX buffers smaller than the
-  device maximum frame size when scatter RX is enabled, while still
-  rejecting them at queue setup, port start, and MTU updates when
-  scatter is disabled.
-- Chain segments across burst boundaries on the RX queue context, apply
-  packet type, checksum, RSS hash, and hardware timestamp metadata from
-  the end-of-packet completion descriptor, and free partial chains on
-  error or queue teardown.
-- Update the GVE feature matrix and documentation for scattered RX.
-
-Signed-off-by: Jasper Tran O'Leary <jtranoleary@google.com>
-Signed-off-by: Joshua Washington <joshwash@google.com>
+Signed-off-by: Scott Mitchell <scott.k.mitch1@gmail.com>
 ---
-Changes in v2:
-- Replace dead RTE_MAX(mtu, priv->max_mtu) with priv->max_mtu for DQO
-  in gve_rx_check_scatter() and log "Max MTU" for DQO.
-- Validate frag_len <= rxq->rx_buf_len in gve_rx_seg_invalid_dqo().
----
- doc/guides/nics/features/gve.ini       |  2 +-
- doc/guides/nics/gve.rst                | 18 ++++++
- doc/guides/rel_notes/release_27_03.rst |  4 ++
- drivers/net/gve/gve_ethdev.c           | 34 ++++++----
- drivers/net/gve/gve_rx_dqo.c           | 89 +++++++++++++++++++-------
- 5 files changed, 111 insertions(+), 36 deletions(-)
+v3:
+* Rebased on next-net, which now has the Tx checksum patch.
 
-diff --git a/doc/guides/nics/features/gve.ini b/doc/guides/nics/features/gve.ini
-index 909858d8f0..3a746d73ef 100644
---- a/doc/guides/nics/features/gve.ini
-+++ b/doc/guides/nics/features/gve.ini
-@@ -6,7 +6,7 @@
- [Features]
- Speed capabilities   = Y
- MTU update           = Y
--Scattered Rx         = P
-+Scattered Rx         = Y
- TSO                  = Y
- RSS hash             = Y
- RSS key update       = Y
-diff --git a/doc/guides/nics/gve.rst b/doc/guides/nics/gve.rst
-index 5a1efad05b..13634a178c 100644
---- a/doc/guides/nics/gve.rst
-+++ b/doc/guides/nics/gve.rst
-@@ -68,6 +68,7 @@ Supported features of the GVE PMD are:
- - Multiple queues for Tx and Rx
- - TSO offload
- - Link state information
-+- Rx multi-segments (Scattered Rx)
- - Tx multi-segments (Scatter Tx)
- - Tx UDP/TCP/SCTP Checksum
- - RSS hash configuration
-@@ -80,6 +81,23 @@ It'll be added in a future DPDK release.
- Also, only GQI_QPL queue format is in use on GCP
- since GQI_RDA hasn't been released in production.
+v2:
+* Take the L4 status from the Rx virtio_net_hdr, not TP_STATUS_CSUM_VALID,
+  which before Linux 6.1 is also set for CHECKSUM_COMPLETE.
+* Verify the Rx IPv4 header checksum in software.
+* Test L4_CKSUM_GOOD through a TAP with IFF_NAPI, where GRO verifies the
+  TCP checksum, and IPv4 good and bad.
+* Depend on the Tx checksum patch, which sets PACKET_VNET_HDR.
+
+ app/test/test_pmd_af_packet.c             | 208 +++++++++++++++++++++-
+ doc/guides/nics/af_packet.rst             |   8 +
+ doc/guides/rel_notes/release_27_03.rst    |   2 +
+ drivers/net/af_packet/rte_eth_af_packet.c |  61 ++++++-
+ 4 files changed, 269 insertions(+), 10 deletions(-)
+
+diff --git a/app/test/test_pmd_af_packet.c b/app/test/test_pmd_af_packet.c
+index 459971e38c..56b20d5091 100644
+--- a/app/test/test_pmd_af_packet.c
++++ b/app/test/test_pmd_af_packet.c
+@@ -7,6 +7,7 @@
+ #include <inttypes.h>
+ #include <sys/ioctl.h>
+ #include <sys/socket.h>
++#include <sys/uio.h>
+ #include <linux/if.h>
+ #include <linux/if_packet.h>
+ #include <linux/if_tun.h>
+@@ -82,6 +83,7 @@ struct tag_count {
+ /* Test device names */
+ #define AF_PACKET_DEV_NAME "net_af_packet_test"
+ #define TAP_DEV_NAME "dpdkafptest"
++#define TAP_VNET_DEV_NAME "dpdkafpvnet"
  
-+Scattered Rx
-+^^^^^^^^^^^^
-+
-+The driver supports receiving a frame into multiple chained mbufs
-+via the standard ``RTE_ETH_RX_OFFLOAD_SCATTER`` offload capability.
-+
-+**Limitations**
-+
-+- The device delivers frames up to its maximum MTU
-+  (``max_mtu`` reported by ``rte_eth_dev_info_get()``),
-+  regardless of the MTU configured on the port.
-+- With the DQO queue format,
-+  if ``RTE_ETH_RX_OFFLOAD_SCATTER`` is not enabled,
-+  each Rx buffer must be large enough to hold a frame of the device maximum MTU,
-+  i.e. ``max_mtu`` plus the 14-byte Ethernet header.
-+  Rx queue setup, port start, and MTU update fail otherwise.
-+
- RSS
- ^^^
+ /* Frames built by fill_seq_frame(), with an IEEE local experimental EtherType */
+ #define TEST_ETHER_TYPE 0x88B5
+@@ -114,11 +116,11 @@ static bool port_created;
+ static bool port_started;
  
-diff --git a/doc/guides/rel_notes/release_27_03.rst b/doc/guides/rel_notes/release_27_03.rst
-index 3083ea794c..790cebdc39 100644
---- a/doc/guides/rel_notes/release_27_03.rst
-+++ b/doc/guides/rel_notes/release_27_03.rst
-@@ -55,6 +55,10 @@ New Features
-      Also, make sure to start the actual text at the margin.
-      =======================================================
+ /*
+- * Create a TAP interface for testing.
++ * Create a TAP interface for testing, with extra TUNSETIFF flags.
+  * Returns fd on success, -1 on failure.
+  */
+ static int
+-create_tap_interface(const char *name)
++create_tap_interface(const char *name, short flags)
+ {
+ 	struct ifreq ifr;
+ 	int fd, ret;
+@@ -131,7 +133,7 @@ create_tap_interface(const char *name)
+ 	}
  
-+* **Updated Google gve driver.**
-+
-+  Added scattered Rx support on DQO queues.
-+
- * **Updated Huawei hinic3 ethernet driver.**
+ 	memset(&ifr, 0, sizeof(ifr));
+-	ifr.ifr_flags = IFF_TAP | IFF_NO_PI;
++	ifr.ifr_flags = IFF_TAP | IFF_NO_PI | flags;
+ 	snprintf(ifr.ifr_name, IFNAMSIZ, "%s", name);
  
-   * Added vport statistics, including CIR drop, and VF link
-diff --git a/drivers/net/gve/gve_ethdev.c b/drivers/net/gve/gve_ethdev.c
-index dcb270d269..9a0e1d7bb7 100644
---- a/drivers/net/gve/gve_ethdev.c
-+++ b/drivers/net/gve/gve_ethdev.c
-@@ -462,25 +462,36 @@ gve_start_queues(struct rte_eth_dev *dev)
+ 	ret = ioctl(fd, TUNSETIFF, &ifr);
+@@ -436,19 +438,18 @@ layout_devargs(char *buf, size_t size, const char *extra)
+ 	return framecnt;
+ }
+ 
+-/* Helper: Create, configure and start an extra af_packet port on the TAP. */
++/* Helper: Create, configure and start an extra af_packet port with conf. */
+ static int
+-create_test_port(const char *name, const char *args, uint64_t tx_offloads,
+-		 uint16_t *pid)
++create_test_port_conf(const char *name, const char *args,
++		      const struct rte_eth_conf *conf, uint16_t *pid)
+ {
+-	struct rte_eth_conf conf = { .txmode.offloads = tx_offloads };
+ 	int ret;
+ 
+ 	ret = create_af_packet_port(name, args, pid);
+ 	if (ret != 0)
+ 		return ret;
+ 
+-	ret = rte_eth_dev_configure(*pid, 1, 1, &conf);
++	ret = rte_eth_dev_configure(*pid, 1, 1, conf);
+ 	if (ret == 0)
+ 		ret = rte_eth_rx_queue_setup(*pid, 0, RING_SIZE,
+ 					     rte_eth_dev_socket_id(*pid), NULL, mp);
+@@ -464,6 +465,16 @@ create_test_port(const char *name, const char *args, uint64_t tx_offloads,
  	return ret;
  }
  
--/* GQI chains a frame larger than one Rx buffer into a multi-segment
-- * mbuf. No Rx offload is per-queue here, so check the port offloads.
-+/* A frame larger than one Rx buffer is chained into a multi-segment
-+ * mbuf, which requires Rx scatter to be enabled. No Rx offload is
-+ * per-queue here, so check the port offloads.
-  */
- static int
- gve_rx_check_scatter(struct rte_eth_dev *dev, uint16_t mtu)
- {
- 	struct gve_priv *priv = dev->data->dev_private;
-+	uint16_t check_mtu;
- 	uint16_t i;
- 
--	if (!gve_is_gqi(priv) ||
--	    (dev->data->dev_conf.rxmode.offloads & RTE_ETH_RX_OFFLOAD_SCATTER))
-+	if (dev->data->dev_conf.rxmode.offloads & RTE_ETH_RX_OFFLOAD_SCATTER)
- 		return 0;
- 
-+	check_mtu = gve_is_gqi(priv) ? mtu : priv->max_mtu;
- 	for (i = 0; i < dev->data->nb_rx_queues; i++) {
- 		struct gve_rx_queue *rxq = dev->data->rx_queues[i];
-+		bool needs_scatter;
- 
--		if (rxq != NULL && gve_rx_gqi_needs_scatter(mtu, rxq->rx_buf_len)) {
--			PMD_DRV_LOG(ERR, "MTU %u needs Rx scatter with %u byte Rx buffers",
--				    mtu, rxq->rx_buf_len);
-+		if (rxq == NULL)
-+			continue;
-+
-+		needs_scatter = gve_is_gqi(priv) ?
-+			gve_rx_gqi_needs_scatter(check_mtu, rxq->rx_buf_len) :
-+			gve_rx_dqo_needs_scatter(check_mtu, rxq->rx_buf_len);
-+		if (needs_scatter) {
-+			PMD_DRV_LOG(ERR,
-+				    "%s %u needs Rx scatter with %u byte Rx buffers",
-+				    gve_is_gqi(priv) ? "MTU" : "Max MTU",
-+				    check_mtu, rxq->rx_buf_len);
- 			return -EINVAL;
- 		}
- 	}
-@@ -950,12 +961,9 @@ gve_dev_info_get(struct rte_eth_dev *dev, struct rte_eth_dev_info *dev_info)
- 	dev_info->max_mtu = priv->max_mtu;
- 	dev_info->min_mtu = RTE_ETHER_MIN_MTU;
- 
--	dev_info->rx_offload_capa = RTE_ETH_RX_OFFLOAD_RSS_HASH;
--	/* GQI receives a frame larger than one Rx buffer as a chain of
--	 * buffers (gve_rx_burst follows GVE_RXF_PKT_CONT).
--	 */
--	if (gve_is_gqi(priv))
--		dev_info->rx_offload_capa |= RTE_ETH_RX_OFFLOAD_SCATTER;
-+	dev_info->rx_offload_capa =
-+		RTE_ETH_RX_OFFLOAD_RSS_HASH |
-+		RTE_ETH_RX_OFFLOAD_SCATTER;
- 	if (priv->clk_read_type != GVE_DEV_CLK_UNSUPPORTED &&
- 	    priv->nic_ts_report_mz != NULL)
- 		dev_info->rx_offload_capa |= RTE_ETH_RX_OFFLOAD_TIMESTAMP;
-diff --git a/drivers/net/gve/gve_rx_dqo.c b/drivers/net/gve/gve_rx_dqo.c
-index 067dc95c06..8b0bae5ee1 100644
---- a/drivers/net/gve/gve_rx_dqo.c
-+++ b/drivers/net/gve/gve_rx_dqo.c
-@@ -155,6 +155,21 @@ gve_rx_set_mbuf_ptype(struct gve_priv *priv, struct rte_mbuf *rx_mbuf,
- 	}
- }
- 
-+static inline bool
-+gve_rx_seg_invalid_dqo(volatile struct gve_rx_compl_desc_dqo *rx_desc,
-+		       struct gve_rx_queue *rxq, bool is_eop,
-+		       uint16_t frag_len)
++/* Helper: Create, configure and start an extra af_packet port on the TAP. */
++static int
++create_test_port(const char *name, const char *args, uint64_t tx_offloads,
++		 uint16_t *pid)
 +{
-+	bool is_first_seg = (rxq->ctx.mbuf_head == NULL);
-+	bool unexpected_multiseg = is_first_seg && !is_eop && !rxq->scatter;
-+	bool max_segs_exceeded = rxq->ctx.mbuf_head != NULL &&
-+				 rxq->ctx.mbuf_head->nb_segs >= RTE_MBUF_MAX_NB_SEGS;
-+	bool len_exceeded = frag_len > rxq->rx_buf_len;
++	struct rte_eth_conf conf = { .txmode.offloads = tx_offloads };
 +
-+	return rx_desc->rx_error != 0 || unexpected_multiseg ||
-+	       max_segs_exceeded || len_exceeded;
++	return create_test_port_conf(name, args, &conf, pid);
 +}
 +
- uint16_t
- gve_rx_burst_dqo(void *rx_queue, struct rte_mbuf **rx_pkts, uint16_t nb_pkts)
- {
-@@ -162,9 +177,10 @@ gve_rx_burst_dqo(void *rx_queue, struct rte_mbuf **rx_pkts, uint16_t nb_pkts)
- 	struct gve_rx_queue *rxq;
- 	uint64_t last_sync = 0;
- 	struct gve_priv *priv;
-+	struct rte_mbuf *pkt;
- 	struct rte_mbuf *rxm;
- 	uint16_t rx_buf_id;
--	uint16_t pkt_len;
-+	uint16_t frag_len;
- 	uint16_t rx_id;
- 	uint16_t nb_rx;
- 	uint64_t bytes;
-@@ -201,6 +217,7 @@ gve_rx_burst_dqo(void *rx_queue, struct rte_mbuf **rx_pkts, uint16_t nb_pkts)
+ /*
+  * Helper: Build a TEST_ETHER_TYPE frame of len bytes carrying seq and a
+  * payload pattern derived from it.
+@@ -691,7 +702,7 @@ test_af_packet_setup(void)
+ 	}
  
- 		rx_buf_id = rte_le_to_cpu_16(rx_desc->buf_id);
- 		is_eop = rx_desc->end_of_packet != 0;
-+		frag_len = rte_le_to_cpu_16(rx_desc->packet_len);
- 		rxm = NULL;
+ 	/* Create TAP interface for testing */
+-	tap_fd = create_tap_interface(TAP_DEV_NAME);
++	tap_fd = create_tap_interface(TAP_DEV_NAME, 0);
+ 	if (tap_fd >= 0)
+ 		tap_created = true;
+ 	else {
+@@ -2465,6 +2476,184 @@ test_af_packet_tx_cksum(void)
+ 	return ret;
+ }
  
- 		if (unlikely(rx_buf_id >= rxq->nb_rx_desc)) {
-@@ -228,7 +245,8 @@ gve_rx_burst_dqo(void *rx_queue, struct rte_mbuf **rx_pkts, uint16_t nb_pkts)
- 		}
- 
- 		if (!rxq->ctx.drop_pkt &&
--		    unlikely(rx_desc->rx_error != 0 || !is_eop)) {
-+		    unlikely(gve_rx_seg_invalid_dqo(rx_desc, rxq, is_eop,
-+						    frag_len))) {
- 			rxq->stats.errors++;
- 			rxq->ctx.drop_pkt = true;
- 		}
-@@ -236,19 +254,38 @@ gve_rx_burst_dqo(void *rx_queue, struct rte_mbuf **rx_pkts, uint16_t nb_pkts)
- 		if (unlikely(rxq->ctx.drop_pkt)) {
- 			if (rxm != NULL)
- 				rte_pktmbuf_free(rxm);
-+			if (rxq->ctx.mbuf_head != NULL) {
-+				rte_pktmbuf_free(rxq->ctx.mbuf_head);
-+				rxq->ctx.mbuf_head = NULL;
-+				rxq->ctx.mbuf_tail = NULL;
-+			}
- 			if (is_eop)
- 				gve_rx_ctx_clear(&rxq->ctx);
- 			continue;
- 		}
- 
--		pkt_len = rte_le_to_cpu_16(rx_desc->packet_len);
--		rxm->pkt_len = pkt_len;
--		rxm->data_len = pkt_len;
--		rxm->port = rxq->port_id;
--		gve_rx_set_mbuf_ptype(rxq->hw, rxm, rx_desc);
--		rxm->ol_flags = RTE_MBUF_F_RX_RSS_HASH;
--		gve_parse_csum_ol_flags(rxm, rx_desc);
--		rxm->hash.rss = rte_le_to_cpu_32(rx_desc->hash);
-+		rxm->data_len = frag_len;
-+		if (rxq->ctx.mbuf_head == NULL) {
-+			rxq->ctx.mbuf_head = rxm;
-+			rxq->ctx.mbuf_tail = rxm;
-+			rxm->nb_segs = 1;
-+			rxm->pkt_len = frag_len;
-+			rxm->port = rxq->port_id;
-+		} else {
-+			rxq->ctx.mbuf_head->nb_segs++;
-+			rxq->ctx.mbuf_head->pkt_len += frag_len;
-+			rxq->ctx.mbuf_tail->next = rxm;
-+			rxq->ctx.mbuf_tail = rxm;
++/* Rx checksum test frames: two seq frames, then IPv4 TCP frames with id as source port */
++enum { RXCK_PARTIAL, RXCK_PLAIN, RXCK_TCP, RXCK_BAD_IP, RXCK_NB };
++#define RXCK_TCP_DST_PORT 0x4321
++#define RXCK_FLAGS_MASK (RTE_MBUF_F_RX_L4_CKSUM_MASK | RTE_MBUF_F_RX_IP_CKSUM_MASK)
++
++/* Helper: Build Rx checksum test frame id and its virtio_net_hdr. Returns its length. */
++static size_t
++build_rx_cksum_frame(uint8_t *frame, unsigned int id, struct virtio_net_hdr *vh)
++{
++	struct rte_ether_hdr *eth = (struct rte_ether_hdr *)frame;
++	struct rte_ipv4_hdr *ip = (struct rte_ipv4_hdr *)(eth + 1);
++	struct rte_tcp_hdr *tcp = (struct rte_tcp_hdr *)(ip + 1);
++
++	memset(vh, 0, sizeof(*vh));
++	if (id < RXCK_TCP) {
++		/* partial: the kernel only needs csum_start past a minimum IP header */
++		if (id == RXCK_PARTIAL) {
++			vh->flags = VIRTIO_NET_HDR_F_NEEDS_CSUM;
++			vh->csum_start = sizeof(*eth) + sizeof(*ip);
 +		}
++		fill_seq_frame(frame, TEST_FRAME_LEN, &FD_MAC_TAG, id);
++		return TEST_FRAME_LEN;
++	}
 +
-+		if (!is_eop)
-+			continue;
++	/* exact IP length, ID 0 and DF so GRO checks the TCP checksum */
++	memset(frame, 0, sizeof(*eth) + sizeof(*ip) + sizeof(*tcp));
++	memset(&eth->dst_addr, 0xFF, RTE_ETHER_ADDR_LEN);
++	rte_ether_addr_copy(&FD_MAC_TAG, &eth->src_addr);
++	eth->ether_type = rte_cpu_to_be_16(RTE_ETHER_TYPE_IPV4);
++	ip->version_ihl = RTE_IPV4_VHL_DEF;
++	ip->total_length = rte_cpu_to_be_16(sizeof(*ip) + sizeof(*tcp));
++	ip->fragment_offset = rte_cpu_to_be_16(RTE_IPV4_HDR_DF_FLAG);
++	ip->time_to_live = 64;
++	ip->next_proto_id = IPPROTO_TCP;
++	ip->src_addr = rte_cpu_to_be_32(RTE_IPV4(10, 0, 0, 1));
++	ip->dst_addr = rte_cpu_to_be_32(RTE_IPV4(10, 0, 0, 2));
++	tcp->src_port = rte_cpu_to_be_16(id);
++	tcp->dst_port = rte_cpu_to_be_16(RXCK_TCP_DST_PORT);
++	tcp->data_off = (sizeof(*tcp) / 4) << 4;
++	tcp->tcp_flags = RTE_TCP_ACK_FLAG;
++	tcp->cksum = rte_ipv4_udptcp_cksum(ip, tcp);
++	ip->hdr_checksum = rte_ipv4_cksum(ip);
++	if (id == RXCK_BAD_IP)
++		ip->hdr_checksum ^= 0xffff;
++	return sizeof(*eth) + sizeof(*ip) + sizeof(*tcp);
++}
 +
-+		pkt = rxq->ctx.mbuf_head;
-+		gve_rx_set_mbuf_ptype(priv, pkt, rx_desc);
-+		pkt->ol_flags = RTE_MBUF_F_RX_RSS_HASH;
-+		gve_parse_csum_ol_flags(pkt, rx_desc);
-+		pkt->hash.rss = rte_le_to_cpu_32(rx_desc->hash);
++/* Helper: Return the id of a frame from build_rx_cksum_frame(), or -1. */
++static int
++rx_cksum_frame_id(const uint8_t *frame, size_t len)
++{
++	const struct rte_ether_hdr *eth = (const struct rte_ether_hdr *)frame;
++	const struct rte_tcp_hdr *tcp;
++	int64_t seq;
++	uint16_t id;
++
++	seq = check_seq_frame(frame, len, &FD_MAC_TAG, TEST_FRAME_LEN);
++	if (seq >= 0 && seq < RXCK_TCP)
++		return seq;
++	if (len < sizeof(*eth) + sizeof(struct rte_ipv4_hdr) + sizeof(*tcp) ||
++	    eth->ether_type != rte_cpu_to_be_16(RTE_ETHER_TYPE_IPV4) ||
++	    !rte_is_same_ether_addr(&eth->src_addr, &FD_MAC_TAG))
++		return -1;
++	tcp = (const struct rte_tcp_hdr *)(frame + sizeof(*eth) + sizeof(struct rte_ipv4_hdr));
++	id = rte_be_to_cpu_16(tcp->src_port);
++	if (tcp->dst_port != rte_cpu_to_be_16(RXCK_TCP_DST_PORT) || id < RXCK_TCP || id >= RXCK_NB)
++		return -1;
++	return id;
++}
++
++/*
++ * Helper: Inject the Rx checksum test frames through fd and check the L4 and
++ * IP checksum flags the port reports for each.
++ */
++static int
++check_rx_cksum_flags(int fd, uint16_t pid, const uint64_t *expect)
++{
++	uint8_t frame[TEST_FRAME_LEN];
++	struct virtio_net_hdr vh;
++	struct iovec iov[2] = {
++		{ .iov_base = &vh, .iov_len = sizeof(vh) },
++		{ .iov_base = frame },
++	};
++	struct rte_mbuf *bufs[BURST_SIZE];
++	bool seen[RXCK_NB] = { false };
++	unsigned int i, nb_seen = 0;
++	uint64_t elapsed, flags;
++	uint16_t j, nb_rx;
++	int id, ret = TEST_SUCCESS;
++
++	for (i = 0; i < RXCK_NB; i++) {
++		iov[1].iov_len = build_rx_cksum_frame(frame, i, &vh);
++		if (writev(fd, iov, RTE_DIM(iov)) != (ssize_t)(sizeof(vh) + iov[1].iov_len)) {
++			printf("TAP write failed: %s\n", strerror(errno));
++			return TEST_FAILED;
++		}
++	}
++
++	for (elapsed = 0; nb_seen < RXCK_NB && elapsed < TAP_READ_TIMEOUT_US;
++	     elapsed += STATS_POLL_INTERVAL_US) {
++		nb_rx = rte_eth_rx_burst(pid, 0, bufs, BURST_SIZE);
++		for (j = 0; j < nb_rx; j++) {
++			id = rx_cksum_frame_id(rte_pktmbuf_mtod(bufs[j], uint8_t *),
++					       rte_pktmbuf_data_len(bufs[j]));
++			if (id < 0 || seen[id])
++				continue;
++			seen[id] = true;
++			nb_seen++;
++			flags = bufs[j]->ol_flags & RXCK_FLAGS_MASK;
++			if (flags != expect[id]) {
++				printf("Frame %d: cksum flags 0x%" PRIx64 ", expected 0x%" PRIx64 "\n",
++				       id, flags, expect[id]);
++				ret = TEST_FAILED;
++			}
++		}
++		rte_pktmbuf_free_bulk(bufs, nb_rx);
++		if (nb_rx == 0)
++			rte_delay_us_block(STATS_POLL_INTERVAL_US);
++	}
++	if (nb_seen < RXCK_NB) {
++		printf("RX: %u of %u frames arrived\n", nb_seen, RXCK_NB);
++		return TEST_FAILED;
++	}
++	return ret;
++}
++
++/*
++ * Test: Rx checksum status, through a TAP with IFF_NAPI so GRO checks TCP
++ * checksums. A partial frame (NEEDS_CSUM) is reported as L4 checksum none, a
++ * TCP frame GRO verified as L4 checksum good, and IPv4 headers as IP checksum
++ * good or bad. With the offloads disabled no flags are reported.
++ */
++static int
++test_af_packet_rx_cksum(void)
++{
++	static const uint64_t enabled[RXCK_NB] = {
++		[RXCK_PARTIAL] = RTE_MBUF_F_RX_L4_CKSUM_NONE,
++		[RXCK_PLAIN] = 0,
++		[RXCK_TCP] = RTE_MBUF_F_RX_L4_CKSUM_GOOD | RTE_MBUF_F_RX_IP_CKSUM_GOOD,
++		[RXCK_BAD_IP] = RTE_MBUF_F_RX_IP_CKSUM_BAD,
++	};
++	static const uint64_t disabled[RXCK_NB] = { 0 };
++	const char *name = "net_af_packet_rx_cksum";
++	struct rte_eth_conf conf = {
++		.rxmode.offloads = RTE_ETH_RX_OFFLOAD_IPV4_CKSUM |
++			RTE_ETH_RX_OFFLOAD_UDP_CKSUM | RTE_ETH_RX_OFFLOAD_TCP_CKSUM,
++	};
++	uint16_t pid;
++	int fd, ret;
++
++	if (!tap_created) {
++		printf("SKIPPED: TAP interface not available (need root)\n");
++		return TEST_SKIPPED;
++	}
++
++	fd = create_tap_interface(TAP_VNET_DEV_NAME, IFF_VNET_HDR | IFF_NAPI);
++	if (fd < 0) {
++		printf("SKIPPED: TAP interface with IFF_VNET_HDR and IFF_NAPI not available\n");
++		return TEST_SKIPPED;
++	}
++
++	ret = create_test_port_conf(name, "iface=" TAP_VNET_DEV_NAME, &conf, &pid);
++	if (ret == 0) {
++		ret = check_rx_cksum_flags(fd, pid, enabled);
++		destroy_test_port(name, pid);
++	}
++	if (ret == 0) {
++		conf.rxmode.offloads = 0;
++		ret = create_test_port_conf(name, "iface=" TAP_VNET_DEV_NAME, &conf, &pid);
++		if (ret == 0) {
++			ret = check_rx_cksum_flags(fd, pid, disabled);
++			destroy_test_port(name, pid);
++		}
++	}
++	destroy_tap_interface(fd);
++	return ret == 0 ? TEST_SUCCESS : TEST_FAILED;
++}
++
+ static struct unit_test_suite af_packet_test_suite = {
+ 	.suite_name = "AF_PACKET PMD Unit Test Suite",
+ 	.setup = test_af_packet_setup,
+@@ -2495,6 +2684,7 @@ static struct unit_test_suite af_packet_test_suite = {
+ 		TEST_CASE(test_af_packet_tx_mbuf_accounting),
+ 		TEST_CASE(test_af_packet_tx_ring_full),
+ 		TEST_CASE(test_af_packet_tx_cksum),
++		TEST_CASE(test_af_packet_rx_cksum),
+ 		TEST_CASE(test_af_packet_qdisc_bypass),
+ 		TEST_CASE(test_af_packet_multi_queue),
+ 		TEST_CASE(test_af_packet_fanout_modes),
+diff --git a/doc/guides/nics/af_packet.rst b/doc/guides/nics/af_packet.rst
+index 1403c56b00..dc2c762654 100644
+--- a/doc/guides/nics/af_packet.rst
++++ b/doc/guides/nics/af_packet.rst
+@@ -102,5 +102,13 @@ Features and Limitations
+    checksum, in the NIC when it supports it. Tunnel offloads are not supported;
+    packets that request checksums with tunnel offload flags, or with IPv6
+    extension headers other than Hop-by-Hop and Destination Options, are dropped.
++*  With ``RTE_ETH_RX_OFFLOAD_UDP_CKSUM`` or ``RTE_ETH_RX_OFFLOAD_TCP_CKSUM``
++   enabled, the PMD reports the checksum status from the Rx ``virtio_net_hdr``:
++   ``RTE_MBUF_F_RX_L4_CKSUM_GOOD`` when the NIC or kernel verified the L4
++   checksum (``CHECKSUM_UNNECESSARY``), ``RTE_MBUF_F_RX_L4_CKSUM_NONE`` for
++   packets from the local stack whose checksum is not yet filled in, and
++   unknown otherwise.
++   With ``RTE_ETH_RX_OFFLOAD_IPV4_CKSUM`` enabled, the PMD verifies the IPv4
++   header checksum, which the kernel does not report.
+ *  The PMD will add the kernel packet timestamp with nanoseconds resolution and
+    UNIX origo, i.e. time since 1-JAN-1970 UTC, if ``RTE_ETH_RX_OFFLOAD_TIMESTAMP`` is enabled.
+diff --git a/doc/guides/rel_notes/release_27_03.rst b/doc/guides/rel_notes/release_27_03.rst
+index cd7395ea88..ed342b8308 100644
+--- a/doc/guides/rel_notes/release_27_03.rst
++++ b/doc/guides/rel_notes/release_27_03.rst
+@@ -60,6 +60,8 @@ New Features
+   * Added Tx checksum offload for IPv4, UDP and TCP, completed by the kernel
+     through ``PACKET_VNET_HDR``. The header takes 10 bytes from every Rx and Tx
+     frame, so the largest packet for a given ``framesz`` is 10 bytes smaller.
++  * Added Rx L4 checksum status reported by the kernel, and Rx IPv4 header
++    checksum verification.
  
- 		if (last_sync != 0 &&
- 		    (rx_desc->ts_sub_nsecs_low & GVE_DQO_RX_HWTSTAMP_VALID) &&
-@@ -256,12 +293,14 @@ gve_rx_burst_dqo(void *rx_queue, struct rte_mbuf **rx_pkts, uint16_t nb_pkts)
- 			uint32_t ts = rte_le_to_cpu_32(rx_desc->ts);
- 			uint64_t full_ts = gve_reconstruct_ts(last_sync, ts);
+ * **Updated Huawei hinic3 ethernet driver.**
  
--			*RTE_MBUF_DYNFIELD(rxm, priv->mbuf_timestamp_offset, uint64_t *) = full_ts;
--			rxm->ol_flags |= priv->mbuf_timestamp_mask;
-+			*RTE_MBUF_DYNFIELD(pkt, priv->mbuf_timestamp_offset,
-+					   uint64_t *) = full_ts;
-+			pkt->ol_flags |= priv->mbuf_timestamp_mask;
+diff --git a/drivers/net/af_packet/rte_eth_af_packet.c b/drivers/net/af_packet/rte_eth_af_packet.c
+index 920c7293ee..93d23f6712 100644
+--- a/drivers/net/af_packet/rte_eth_af_packet.c
++++ b/drivers/net/af_packet/rte_eth_af_packet.c
+@@ -85,6 +85,8 @@ struct __rte_cache_aligned pkt_rx_queue {
+ 	uint8_t vlan_strip;
+ 	uint8_t timestamp_offloading;
+ 	uint8_t scatter_enabled;
++	uint8_t rx_cksum;
++	uint8_t rx_ip_cksum;
+ 	uint8_t ignore_outgoing;
+ 
+ 	volatile unsigned long rx_pkts;
+@@ -121,6 +123,8 @@ struct pmd_internals {
+ 	struct pkt_tx_queue *tx_queue;
+ 	uint8_t vlan_strip;
+ 	uint8_t timestamp_offloading;
++	uint8_t rx_cksum;
++	uint8_t rx_ip_cksum;
+ };
+ 
+ static const char *valid_arguments[] = {
+@@ -205,6 +209,37 @@ tpacket_write_status(struct tpacket2_hdr *ppd, uint32_t status)
+ 			rte_memory_order_release);
+ }
+ 
++/* Verify the IPv4 header checksum, which the kernel does not report, in the frame */
++static inline uint64_t
++af_packet_rx_ip_cksum(const uint8_t *data, uint32_t len)
++{
++	const struct rte_ether_hdr *eth = (const struct rte_ether_hdr *)data;
++	const struct rte_ipv4_hdr *ip;
++	uint32_t l2_len = sizeof(*eth);
++	uint16_t type;
++	int i;
++
++	if (unlikely(len < l2_len))
++		return RTE_MBUF_F_RX_IP_CKSUM_UNKNOWN;
++	type = eth->ether_type;
++	/* the kernel usually strips the outer tag; skip up to two left in the data */
++	for (i = 0; i < 2 && (type == RTE_BE16(RTE_ETHER_TYPE_VLAN) ||
++			      type == RTE_BE16(RTE_ETHER_TYPE_QINQ)); i++) {
++		if (unlikely(len < l2_len + sizeof(struct rte_vlan_hdr)))
++			return RTE_MBUF_F_RX_IP_CKSUM_UNKNOWN;
++		type = ((const struct rte_vlan_hdr *)(data + l2_len))->eth_proto;
++		l2_len += sizeof(struct rte_vlan_hdr);
++	}
++	if (type != RTE_BE16(RTE_ETHER_TYPE_IPV4))
++		return RTE_MBUF_F_RX_IP_CKSUM_UNKNOWN;
++
++	ip = (const struct rte_ipv4_hdr *)(data + l2_len);
++	if (unlikely(len < l2_len + sizeof(*ip) || rte_ipv4_hdr_len(ip) < sizeof(*ip) ||
++		     len < l2_len + rte_ipv4_hdr_len(ip)))
++		return RTE_MBUF_F_RX_IP_CKSUM_BAD;
++	return rte_ipv4_cksum(ip) == 0 ? RTE_MBUF_F_RX_IP_CKSUM_GOOD : RTE_MBUF_F_RX_IP_CKSUM_BAD;
++}
++
+ static uint16_t
+ eth_af_packet_rx(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts)
+ {
+@@ -297,6 +332,22 @@ eth_af_packet_rx(void *queue, struct rte_mbuf **bufs, uint16_t nb_pkts)
+ 			}
  		}
  
--		rx_pkts[nb_rx++] = rxm;
--		bytes += pkt_len;
-+		rx_pkts[nb_rx++] = pkt;
-+		bytes += pkt->pkt_len;
-+		gve_rx_ctx_clear(&rxq->ctx);
- 	}
++		/*
++		 * The kernel sets DATA_VALID only for CHECKSUM_UNNECESSARY; before Linux 6.1
++		 * TP_STATUS_CSUM_VALID also covers unchecked CHECKSUM_COMPLETE, so it isn't used.
++		 */
++		if (pkt_q->rx_cksum) {
++			const struct virtio_net_hdr *vh = (const struct virtio_net_hdr *)
++				((uint8_t *)ppd + ppd->tp_mac - sizeof(*vh));
++
++			if (vh->flags & VIRTIO_NET_HDR_F_DATA_VALID)
++				mbuf->ol_flags |= RTE_MBUF_F_RX_L4_CKSUM_GOOD;
++			else if (vh->flags & VIRTIO_NET_HDR_F_NEEDS_CSUM)
++				mbuf->ol_flags |= RTE_MBUF_F_RX_L4_CKSUM_NONE;
++		}
++		if (pkt_q->rx_ip_cksum)
++			mbuf->ol_flags |= af_packet_rx_ip_cksum(pbuf, pkt_len);
++
+ 		/* add kernel provided timestamp when offloading is enabled */
+ 		if (pkt_q->timestamp_offloading) {
+ 			/* since TPACKET_V2 timestamps are provided in nanoseconds resolution */
+@@ -600,6 +651,9 @@ eth_dev_configure(struct rte_eth_dev *dev)
  
- 	rxq->rx_tail = rx_id;
-@@ -286,6 +325,8 @@ gve_release_rxq_mbufs_dqo(struct gve_rx_queue *rxq)
- 		}
- 	}
+ 	internals->vlan_strip = !!(rxmode->offloads & RTE_ETH_RX_OFFLOAD_VLAN_STRIP);
+ 	internals->timestamp_offloading = !!(rxmode->offloads & RTE_ETH_RX_OFFLOAD_TIMESTAMP);
++	internals->rx_cksum = !!(rxmode->offloads &
++		(RTE_ETH_RX_OFFLOAD_UDP_CKSUM | RTE_ETH_RX_OFFLOAD_TCP_CKSUM));
++	internals->rx_ip_cksum = !!(rxmode->offloads & RTE_ETH_RX_OFFLOAD_IPV4_CKSUM);
+ 	return 0;
+ }
  
-+	if (rxq->ctx.mbuf_head != NULL)
-+		rte_pktmbuf_free(rxq->ctx.mbuf_head);
- 	gve_rx_ctx_clear(&rxq->ctx);
+@@ -624,7 +678,10 @@ eth_dev_info(struct rte_eth_dev *dev, struct rte_eth_dev_info *dev_info)
+ 		RTE_ETH_TX_OFFLOAD_TCP_CKSUM;
+ 	dev_info->rx_offload_capa = RTE_ETH_RX_OFFLOAD_VLAN_STRIP |
+ 		RTE_ETH_RX_OFFLOAD_TIMESTAMP |
+-		RTE_ETH_RX_OFFLOAD_SCATTER;
++		RTE_ETH_RX_OFFLOAD_SCATTER |
++		RTE_ETH_RX_OFFLOAD_IPV4_CKSUM |
++		RTE_ETH_RX_OFFLOAD_UDP_CKSUM |
++		RTE_ETH_RX_OFFLOAD_TCP_CKSUM;
  
- 	rxq->nb_avail = rxq->nb_rx_desc;
-@@ -366,6 +407,7 @@ gve_rx_queue_setup_dqo(struct rte_eth_dev *dev, uint16_t queue_id,
- 	struct gve_rx_queue *rxq;
- 	uint16_t free_thresh;
- 	uint16_t rx_buf_len;
-+	uint64_t offloads;
- 	int err = 0;
+ 	return 0;
+ }
+@@ -818,6 +875,8 @@ eth_rx_queue_setup(struct rte_eth_dev *dev,
+ 	pkt_q->in_port = dev->data->port_id;
+ 	pkt_q->vlan_strip = internals->vlan_strip;
+ 	pkt_q->timestamp_offloading = internals->timestamp_offloading;
++	pkt_q->rx_cksum = internals->rx_cksum;
++	pkt_q->rx_ip_cksum = internals->rx_ip_cksum;
+ 	pkt_q->scatter_enabled = scatter_enabled;
  
- 	/* Ring size is required to be a power of two. */
-@@ -375,15 +417,16 @@ gve_rx_queue_setup_dqo(struct rte_eth_dev *dev, uint16_t queue_id,
- 		return -EINVAL;
- 	}
- 
--	/* Without Rx scatter support on DQO, each Rx buffer must fit any
-+	/* Without Rx scatter enabled, each DQO Rx buffer must fit any
- 	 * incoming frame up to the device maximum MTU.
- 	 */
-+	offloads = dev->data->dev_conf.rxmode.offloads | conf->offloads;
- 	rx_buf_len = gve_rx_buf_len_dqo(pool);
--	if (gve_rx_dqo_needs_scatter(hw->max_mtu, rx_buf_len)) {
-+	if (!(offloads & RTE_ETH_RX_OFFLOAD_SCATTER) &&
-+	    gve_rx_dqo_needs_scatter(hw->max_mtu, rx_buf_len)) {
- 		PMD_DRV_LOG(ERR,
--			    "Max MTU %u needs at least %u byte Rx buffers (got %u)",
--			    hw->max_mtu, hw->max_mtu + RTE_ETHER_HDR_LEN,
--			    rx_buf_len);
-+			    "Max MTU %u needs Rx scatter with %u byte Rx buffers",
-+			    hw->max_mtu, rx_buf_len);
- 		return -EINVAL;
- 	}
- 
-@@ -404,8 +447,7 @@ gve_rx_queue_setup_dqo(struct rte_eth_dev *dev, uint16_t queue_id,
- 	}
- 
- 	/* Setup hardware timestamping if enabled */
--	if ((conf->offloads & RTE_ETH_RX_OFFLOAD_TIMESTAMP) ||
--	    (dev->data->dev_conf.rxmode.offloads & RTE_ETH_RX_OFFLOAD_TIMESTAMP))
-+	if (offloads & RTE_ETH_RX_OFFLOAD_TIMESTAMP)
- 		rxq->timestamp_enabled = true;
- 
- 	/* check free_thresh here */
-@@ -413,7 +455,7 @@ gve_rx_queue_setup_dqo(struct rte_eth_dev *dev, uint16_t queue_id,
- 			conf->rx_free_thresh : GVE_DEFAULT_RX_FREE_THRESH;
- 	if (free_thresh >= nb_desc) {
- 		PMD_DRV_LOG(ERR, "rx_free_thresh (%u) must be less than nb_desc (%u).",
--			    free_thresh, rxq->nb_rx_desc);
-+			    free_thresh, nb_desc);
- 		err = -EINVAL;
- 		goto free_rxq;
- 	}
-@@ -423,6 +465,9 @@ gve_rx_queue_setup_dqo(struct rte_eth_dev *dev, uint16_t queue_id,
- 	rxq->queue_id = queue_id;
- 	rxq->port_id = dev->data->port_id;
- 	rxq->ntfy_id = hw->num_ntfy_blks / 2 + queue_id;
-+	rxq->scatter = !!(offloads & RTE_ETH_RX_OFFLOAD_SCATTER);
-+	if (rxq->scatter)
-+		dev->data->scattered_rx = 1;
- 
- 	rxq->mpool = pool;
- 	rxq->hw = hw;
+ 	return 0;
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.54.0 (Apple Git-157)
 
