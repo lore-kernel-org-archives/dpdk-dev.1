@@ -2,97 +2,185 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05D69606A327
-	for <dpdk-dev@archiver.kernel.org>; Sat, 12 Dec 2026 23:15:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1114C606A31D
+	for <dpdk-dev@archiver.kernel.org>; Sun, 13 Dec 2026 04:23:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ty8sD7fA
+	dkim=pass (2048-bit key, unprotected) header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=XiW2WQbJ
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 35D49402AC;
-	Sun, 13 Dec 2026 00:15:35 +0100 (CET)
-Received: from mail-vk1-f171.google.com (mail-vk1-f171.google.com
- [209.85.221.171])
- by mails.dpdk.org (Postfix) with ESMTPS id ED7214027E
- for <dev@dpdk.org>; Sun, 13 Dec 2026 00:15:33 +0100 (CET)
-Received: by mail-vk1-f171.google.com with SMTP id
- 71dfb90a1353d-5f17ac6b797so949715e0c.3
- for <dev@dpdk.org>; Sat, 12 Dec 2026 15:15:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797117333; cv=none;
- d=google.com; s=arc-20260327;
- b=h8RXP1PkfC4EdOjnLsJ1/TFEnzDHFqgHTBo7MMq3SK7iIs8ybo2btDaq8m8/utGwwl
- r0A3mD3zDS2rNMwhugyLh8trO9v50Sl1WoOI9wAoL15BpMtljF8IeceqNDV8lvYP3B1d
- qOsB3CzfccbY7iOUnTt8VGiKtgxjgitl5y24uuVdE/xpNjMRD6DfxEi2ogLLaIMlZVZ0
- cHGndXz9drzAG58FMyTKignu147qEbrjgNWNrgCKyiSQQsNAjpfhsOKm8dXH/eoDUKHY
- 7sB6FL7Y4vNQy/5R2Qo2vI+deiTj7gMae5ACdrXBRNjluzVcNCJTRswZ3FrTOiME+O6B
- hVzQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=fFXXuWV40DIYQG0FIrBY+se0baPSe0kJUN6oRfkut9I=;
- fh=rQzWN5BTpGN61G9nA9B4DUy0UxZjB+8jiOfY5L4ihKc=;
- b=XX7R8GWE+4OnAmxL6qtjsPAlEVutwwpQo5xUsdzUnFGB8cAVGqub1/XqPMlTDwOypE
- ZQSjya4NzxV3SGdaMVR5aXiuslJoquEACPUk3JrihjJoGLV+rpfjcugr/6uoNWnce/2O
- 6Ard6+pA06ZA+4QMv7eSf76R2i8QHYyye6h0HitpqaSXJxycCgGRH0YWcPhvA3BJrQYX
- IfZsCVk2p3nApZJcXrPQdjxHTfLFZ50tETH1XmjaJm2Zwr27cOstVYpuPQx0NaP6STvZ
- raCBvfta9YDrbXs7yF3FvEWMdH8c7vlye12WQo0K6gDILCazkR6z+BfSjXnHoY5Ggmjw
- OTLw==; darn=dpdk.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	by mails.dpdk.org (Postfix) with ESMTP id 988FA4027E;
+	Sun, 13 Dec 2026 05:23:34 +0100 (CET)
+Received: from alln-iport-2.cisco.com (alln-iport-2.cisco.com [173.37.142.89])
+ by mails.dpdk.org (Postfix) with ESMTPS id 032EF400D7
+ for <dev@dpdk.org>; Sun, 13 Dec 2026 05:23:32 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797117333; x=1797722133; darn=dpdk.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=fFXXuWV40DIYQG0FIrBY+se0baPSe0kJUN6oRfkut9I=;
- b=ty8sD7fAXZQ4E0mobXQjQ6zehmtG4NwvhCNok/WYe9q4POTpCp3RmqO8laWGvcIPnP
- hTJC5JfxKuko3If4HtmuzwpdzmxHCCjFtCZ4YUTWUwFBUmjthQWAAaX7DGE7paBMl5sP
- DQgESR0ggDqGwy48LsPebJGHJE1dct4vcNnECOHOj99imkIcmTUC/k4+f1argcNZ+yhg
- h9d1z28t2BGIVQmzFglTvmN76Wreppbqx8g2JTPJrqCKilujSK1NAuOQlYCI8Q/ss1rD
- IZ+BLri76w7oDEwqkIcAPxQAuXdE0aQ73rhEN5YbRwJQdB1jsKo1CQfvTSvZrjETNBZc
- tE0Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797117333; x=1797722133;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=fFXXuWV40DIYQG0FIrBY+se0baPSe0kJUN6oRfkut9I=;
- b=Qgg00o3mKEIbWucuKS9v9jHfx53hwa/Xxet0PjTTcVXN1dddozzJnUzFWVEZ2mR5UZ
- AYvkzoL41/ie+zHHqqxaKfkumCcHsBDKH0tQ9342eDGSHOgFyDIQD88jsdKbvyipY3cT
- gLJcctcR3w/xD9NL2YzBEx7uMvovvRyuyJ3G2uncnfnm5R3BP5NxBBE/KagGGk+3uDZQ
- QNICsh7V264e6VneaJOMHf+ZrXMV4JhatrXQiEaCWGCAH0VYhUwHmd4hi99mt1V6Abs7
- 2FcFgtUaVMhwRaHodPorSqPswaUCTlLIEmRxCLZOuoWxzrtBCUiTDVaYF4X6CXi44l58
- JeLg==
-X-Gm-Message-State: AB4q+uFBP2ewIeTjSgY2ntoC8dqPaZXvoxJNHfQRj31idtWSuthjVlj1
- HDYcfM0s9RuB4Gd6Tv00zTpwxAAy0tHNnJuJyuw1ciopTxCAqpFBpwty+orYSDwCpOD8aKhNvyy
- ogYRVcmrSVKrYQ4Uqr6/7R0hgd7M2FyM=
-X-Gm-Gg: AZFdTZfry/fTS7AB5EfAPg5GfulhXbRG+McbX6aFWexWi8yXBSFcL7Rx8VbU81Sqiv1
- fHWWuGb4xo24cjx0+Zf5DPOBtWpSnmF3xVq04iH+pKQ/b6RIeu0N3cT6HHBja/+P5vyCHr8ZqsH
- a7P5EqHY0L7X3JpaNNqqhwsa1/qFRh7Pv0aE3+8EeFIrck/qR+QKimG/toAcabJStfAhgYwtq1F
- RbXNIGFlTGr82H5ReO25uZJ0rAus/glTfbsW05NyB3tgbS6kVDHTFUkYU1wJL3YTJm2bJtMC7w8
- mcX+QAQk3AwzGTwikQ1mpR1WYf+JdjDbsDuVsgiTrzxMyA+dqjZTyolrkC9hg21opY95CpQhCfJ
- Llsq+vzQJkBAq3+ti0yrqWkDviolRw2okmalFieJDGO2u8H2wCxYJ7GLSU6SQKycZjll6HY7/Aq
- OmjgPTrY1jFJ9M+oK72PfYi7d0Wm95hIb/zuU28Q==
-X-Received: by 2002:a05:6122:c87:b0:5f0:ff6:683 with SMTP id
- 71dfb90a1353d-5f180235ccfmr1678710e0c.20.1797117332693; Sat, 12 Dec 2026
- 15:15:32 -0800 (PST)
+ d=cisco.com; i=@cisco.com; l=5238; q=dns/txt;
+ s=iport01; t=1797135813; x=1798345413;
+ h=from:to:cc:subject:date:message-id:references:
+ in-reply-to:content-transfer-encoding:mime-version;
+ bh=4vR9U0ReUN1gIPWwOc64r0lgGJw0a+s/P7+ou1E4UrQ=;
+ b=XiW2WQbJ+O5M7z6+fRddEeVgh7gSVg625+iLXDYtoR4SJzbJmLQQYhvX
+ ed2WsFB1e1X6tUEPRYSLG1v+Wl6PzDgh6luCeqp116dlejXuSx9an3BRo
+ spTTBIeBIQGJsuhqtzRkVcxgySLQU0Pi+4IPRhmvOjbUUWWqaz+lQXXFt
+ xfWCJeWYvCdg5Rag3ftAjjsrF4yMSry0a/Hi9NyGt8Vc3AZhWq4DUCZhC
+ 3hZJIuiwVuDyPLTCKzquujdyyBf5XlM1/6JrXY9PukHfEFBjQc4KHuLpZ
+ F8XlFEwnc+dd3uSCXOimkOZrrPWJWgS4ELqFXbnqxEvTehL4bN0JpK5// A==;
+X-CSE-ConnectionGUID: 9SKNR9RfSnG2euHJRQRPgg==
+X-CSE-MsgGUID: NzQCVSdTQy+SPSsetg4GzQ==
+X-IPAS-Result: =?us-ascii?q?A0CFAwDiHB5r/40QJK1aHgEBCxIMZYEgC4FuU4IcEkmIJ?=
+ =?us-ascii?q?QOFK4h9nimBfg8BAQENAlEEAQGFBQKOJAImNAkOAQIEAwIDAQEBAQEBAQEBA?=
+ =?us-ascii?q?QEBCgEBBQEBAQIBBwWBDhOGXJASAQEBAQIBEhUTPwULAgEIFx4BEDEdCAIEA?=
+ =?us-ascii?q?QkEBQgahS4nAwECrmFzAoodeIEBM4EB4D0UAYE4iGIBhWMZhH8nG4FJRIEVQ?=
+ =?us-ascii?q?oJqPoRFhBSCMASCIoEMjmSLZFJ4HANZLAFVExcLBwWBJRAzAyovLSNLBS0dc?=
+ =?us-ascii?q?AwnEikXER5YGwYFEiAqQENbgRKBA1uBKyZdAQIfRC0VgXYCglCBI10CAUZBD?=
+ =?us-ascii?q?gdFUwklPgUSRyQiCBIJARMaLAqBGjU8CSY/FQxbDAsaBRpHCAILAgxyKBEQE?=
+ =?us-ascii?q?x0cJC8FFyY8GweBDCcdGxcOAigGFSELgQsaBQdtBxcnAm09NwYPGQMEgTUFl?=
+ =?us-ascii?q?T6CJHx7FIIok26zRwqEI6IXF6pzmQgjqHwCBAIEBQIRAQEGgWg8gVlwFYMiU?=
+ =?us-ascii?q?xkP4Ed6PgEHAgcPAoFzkgABAQ?=
+IronPort-PHdr: A9a23:JQ26dh8jOgKDyf9uWBDoyV9kXcBvk7zwOghQ7YIolPcVNK+i5J/le
+ kfY4KYlgFzIWNDD4ulfw6rNsq/mUHAd+5vJrn0YcZJNWhNEwcUblgAtGoiEXGXwLeXhaGoxG
+ 8EqaQ==
+IronPort-Data: A9a23:3zD52K8F2kNCmUY50/jNDrUDxX+TJUtcMsCJ2f8bNWPcYEJGY0x3z
+ mcfXTqAafeJZWLzfd5/ad++oxgE7cCAnNdgTQpprnhEQiMRo6IpJzg2wmQcns+2BpeeJK6yx
+ 5xGMrEsFOhtEDmB4E/rYuK8xZVF/fngbqLmD+LZMTxGSwZhSSMw4TpugOdRbrRA2bBVOCvT/
+ 4mjyyHjEAX9gWAtaDtPs/vrRC5H5ZwehhtJ5jTSWtgT1LPuvyF9JI4SI6i3M0z5TuF8dsamR
+ /zOxa2O5WjQ+REgELuNyt4XpWVTH9Y+lSDX4pZnc/DKbipq/0Te4Y5nXBYoUnq7vh3S9zxHJ
+ HqhgrTrIeshFvWkdO3wyHC0GQkmVUFN0OevzXRSLaV/wmWeG0YAzcmCA2lnBq4+wLdND1pI2
+ qYVNRAvVCm5v+25lefTpulE3qzPLeHiOIcZ/3UlxjbDALN+HdbIQr7B4plT2zJYasJmRKmFI
+ ZFHL2MxKk2cOnWjOX9PYH46tOe5gX/8cjhwo1OOrq1x6G/WpOB0+Om3bIONIo3WHK25mG6+t
+ FvtwV/1PigLd+en8iGI7n3wqf32yHaTtIU6UefQGuRRqFGe2EQfEBEVE1yhrpGEZlWWUtZbL
+ QkQvyEpt6V3rBDtRdjmVBr+q3mB1vIBZ+dt/yQBwFjl4oLf4h2SAS4PSTspVTDsnJZeqeACv
+ rNRo+7UOA==
+IronPort-HdrOrdr: A9a23:1UaXmaxi1lpxQ1ZYI+4wKrPxI+gkLtp133Aq2lEZdPULSL36qy
+ n+ppQmPEHP6Qr5AEtQ5+xoWJPtfZvdnaQFh7X5To3SLTUO31HYY72KjLGSjwEIdBeOjNK1uZ
+ 0QF5SWTeeAcmSS7vyKrjVQcexQveVvmZrA7YyxvhUdKD2CKZsQkzuRYTzra3GeMTM2fqbRY6
+ DsnvavyQDQHkg/X4CQPFVAde7FoNHAiZLhZjA7JzNP0mOzpALtwoTXVzyD0Dkjcx4n+9of2F
+ mAvx3y562lvf3+8RnBym/V4a1Rndvq2vFDCMaPhsV9EESstu+vXutccozHmApwjPCk6V4snt
+ WJiQwnJd5P53TYeXzwiQfx2iH7uQxeqEPK+Bu9uz/OsMb5TDU1B45qnoRCaCbU7EImoZVVzL
+ 9L5WSErJBaZCmw3hgVpuK4Ei2CpHDE5kbKotRjyUC3lrFuMYO5mLZvuH+91q1wRB4SprpXS9
+ WGR/uslMq+OWnqHEwx+FMfgOCEbzAUAgqMRFQEt4i+1jhbm2088m4jrfZvxEvpMPkGOsV5Dy
+ OuCNU0qJheCsARdq5zH+EHXI++DXHMWwvFNCaILU3gD7xvAQOHl3fb2sR92AiRQu1B8LIi3J
+ DaFF9Iv287fEzjTcWIwZ1Q6xjIBGGwRy7kxM1S74Vw/uSUfsunDQSTDFQ118ewqfQWBcPWH/
+ 61JZJNGvfmaW/jA5xA0QHyU4RbbXMeTMoWsNAmXE/mmLOAFqT68ujANPrDLrvkFjgpHmv5H3
+ sYRTD2YN5N60i6M0WI9iQ5m0mdDXAX0agAZJQypdJjurTlHrc8xzQotQ==
+X-Talos-CUID: 9a23:k6+ns29B2WnouZ1TgMaVvx8vOeYfI0fT93H/eUKlKURTcYetRlDFrQ==
+X-Talos-MUID: 9a23:tHhcmAUSNmGxNdPq/Bn+vRpcD8tU2rXtM3g2ipgatJWrJxUlbg==
+X-IronPort-Anti-Spam-Filtered: true
+Received: from alln-l-core-04.cisco.com ([173.36.16.141])
+ by alln-iport-2.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384;
+ 13 Dec 2026 04:23:31 +0000
+Received: from alln-opgw-3.cisco.com (alln-opgw-3.cisco.com [173.37.147.251])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by alln-l-core-04.cisco.com (Postfix) with ESMTPS id 0397318000184
+ for <dev@dpdk.org>; Sun, 13 Dec 2026 04:23:31 +0000 (GMT)
+X-CSE-ConnectionGUID: 2ZoafT5uRNS0bmTSa8yt6w==
+X-CSE-MsgGUID: EGvDmtA7QJuCGuIeiX2JQQ==
+Authentication-Results: alln-opgw-3.cisco.com;
+ dkim=pass (signature verified) header.i=@cisco.com
+X-IronPort-AV: E=Sophos;i="6.29,97,1794873600"; 
+   d="scan'208";a="73981954"
+Received: from mail-eastus2azon11010028.outbound.protection.outlook.com (HELO
+ BN1PR04CU002.outbound.protection.outlook.com) ([52.101.56.28])
+ by alln-opgw-3.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384;
+ 13 Dec 2026 04:23:30 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=rGh5yFafy3y3yLMtS920HlcwA3tAqg/y9b04Z2qJf8Oa3Ktl5+ZHUtZGNH+wWkvIAyQAUpYXXtBT545XpOqNq3LtCqdbU3L8QQ9YUGEBrm1YzLG03ItoD7qzaDVygvmmjCxpkF1rN3Bn+b5cG7LudGUCuF4Cc9SkCmuxiB2ECCM96GgR8GMK6bJjilTcfJXAMh8HMBOn+hc0gi6JMhA/FHvQn0LoXHvexEcW4xs4m6jQOq8gMRufwLUOppEAi+HV+N1gIBdWspMLYN8nXwzW2YxWE74s7gqDPqAPnZxclrSro+iZgG5ctxqmVOKCElXcnS2BFkwoiLkcj9blGqbIOw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4vR9U0ReUN1gIPWwOc64r0lgGJw0a+s/P7+ou1E4UrQ=;
+ b=nrF+0TOQcbuwO3jsuQlziP3hJ1PWkDq5hZ7IYebYfXYOSEpI1LkXwiA+PW+a0f8Sv9jfFyLeWCf94fRMzB0xChlIECnUEgwWvllrfFnoU41kjQ6+BJXsCdQjIh7XNqtQ+0PWP0n6wyXod1HZgHFANylsL7pcEajwSBrAE1DrWUVCQdxwDxajZw7Uy06sxUfYadu1u02UU1gzh+fpSgcmATV17si5+dZMncc0ypCNpJ4UL5MiO/t19+NN6DSEeNMiPW+O/2jvEE2ZwXZ7g4nPyzGe4ii0UZlWjLKemI6epcIv0dWqZw/mtX4HMhClOXGvx0wt/1q012i2q8/KK/J6ng==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=cisco.com; dmarc=pass action=none header.from=cisco.com;
+ dkim=pass header.d=cisco.com; arc=none
+Received: from IA3PR11MB8987.namprd11.prod.outlook.com (2603:10b6:208:574::18)
+ by EA3PR11MB986640.namprd11.prod.outlook.com (2603:10b6:303:309::14)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Sun, 13 Dec
+ 2026 04:23:28 +0000
+Received: from IA3PR11MB8987.namprd11.prod.outlook.com
+ ([fe80::f91f:4301:96d7:1925]) by IA3PR11MB8987.namprd11.prod.outlook.com
+ ([fe80::f91f:4301:96d7:1925%4]) with mapi id 15.21.0688.013; Sun, 13 Dec 2026
+ 04:23:21 +0000
+From: "Hyong Youb Kim (hyonkim)" <hyonkim@cisco.com>
+To: Stephen Hemminger <stephen@networkplumber.org>, "dev@dpdk.org"
+ <dev@dpdk.org>
+CC: "John Daley (johndale)" <johndale@cisco.com>
+Subject: RE: [PATCH 06/19] net/enic: remove redundant flow argument checks
+Thread-Topic: [PATCH 06/19] net/enic: remove redundant flow argument checks
+Thread-Index: AQHdiZ3Bv75SYB116E63deDFeyLZVrdaX80w
+Date: Sun, 13 Dec 2026 04:23:21 +0000
+Message-ID: <IA3PR11MB89874F741771AAB1F70A4716BF512@IA3PR11MB8987.namprd11.prod.outlook.com>
+References: <20261211183019.955767-1-stephen@networkplumber.org>
+ <20261211183019.955767-7-stephen@networkplumber.org>
+In-Reply-To: <20261211183019.955767-7-stephen@networkplumber.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: IA3PR11MB8987:EE_|EA3PR11MB986640:EE_
+x-ms-office365-filtering-correlation-id: b55e7701-b8a1-488d-fe4d-08df58d0d21c
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|23010399003|366016|1800799024|10070799003|376014|18002099003|38070700021|22082099003|261026121527099003|10067099003|261022105027099003|261021123027099003|261022075727099003|261009223027099003|261021135927099003|261021121427099003|261028144727099003|261026140227099003|261102123227099003|56012099006|11063799006|4143699003;
+x-microsoft-antispam-message-info: 37WKZgBGMoH/h3sezYDgItgKTfvdvyDQkvAlhmuS98XcVx4M8B1H8oFWzoh+/EWTlRZ9j1xMNtt6nr+GhM10jZLxuh+XAWEFFiAMuZBPjB5IX1mSdx2Dm6u+9KnV6h/UswcS9lpxQEU5kcAWkcd2bkrApHO9/iMT7PoZ64G5fgqw9IzrOLJGmrOvpTxnF/gw3WUKtf8+x26wEiFqL3bSBMpqKnsuIbLfNg9K6IbtKTCehzlDQw7i0g/J80zL/oaMDdCN3VEv7vaJUmq0C49BqGBA/ralbcb9BHu6C+4CNWa/7WhZHqqlj82rQMFl7lsKU09BMSBDORnXhm30UeJmsOa1ydzFniuUbZyMIQnSqJ9v46PO4rYmvMO9026tikFBSBfwCw97Iyx9C7J89OBe8+5DyZX1Hdx3Ef11DFd6okpuhHkNDehr9o5Pss7IiPslZm3kvGdKxfiSaRupgO3vp32Da6jLVQA8ISGFL9byukFObgxz46b0ueLf7hIZ1cV+L6uwLUC1VttR7jq0FFqnDlngkgGwr3wrEKledvf3T6IdblKEVHKp8SxjUXzXIH+unfpPS4aq3jw5sbaS1exbcq4p0wq43NKkLDCCVe1ExE0ZJEFBQNGq3yCxK9EidO2ea/erBXKk+rZwAxu2IDALFMWBjfpwro7Zg9HNiQkEwFdU7YCCliuDF9qk6VN4jClfOs525Wpzs9Vauofn2OdCBx7qN6zjxg3uzUBOHvjuOfE=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:IA3PR11MB8987.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(366016)(1800799024)(10070799003)(376014)(18002099003)(38070700021)(22082099003)(261026121527099003)(10067099003)(261022105027099003)(261021123027099003)(261022075727099003)(261009223027099003)(261021135927099003)(261021121427099003)(261028144727099003)(261026140227099003)(261102123227099003)(56012099006)(11063799006)(4143699003);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?AloBztGNJLa7xVlHIq0JTcgg0UyIUMefT2pmpUAt4nxqBqI4sshF9Omq7GYj?=
+ =?us-ascii?Q?6GrKM59zzItQEEe4CPFhY+3BS2fT13/SgM/KaWXPbURL4UXcd5hPC6uh3IhF?=
+ =?us-ascii?Q?CnFV6DfJYZhnY04rdxflgtrq6T8KV2QjZdvN5MC7ktsJKPGQCytvAqBAuYxq?=
+ =?us-ascii?Q?jYSJoM4kS5D+tP4kFoSPTGQxAic2A9/RTnglUq84UVpE7EFjL1Rc4DRc0OiP?=
+ =?us-ascii?Q?AKDS919cv/C6ZVyaUnOyDfXeB3CblSVdIumLoPgxHml+XSjllFYl04WU5bUX?=
+ =?us-ascii?Q?ue51splmG3RZARaeT2QES0bdMpyxPwkBdAxgnjgLqRNvSDV1itO4icNOSkYq?=
+ =?us-ascii?Q?L7Cqzntas6+fwFdBW3OuQVeu2KTRdZEHzbhuFKasr9DQukt7dOgpqkEgqlvQ?=
+ =?us-ascii?Q?eF/YawIK2+XnHGpk6vqDOtuFzsDzPqrY99id8wSVAeu8TKWdUhoCfmnFUMZI?=
+ =?us-ascii?Q?1ttT2sRd4XWfwJvnEno0rY0hhH6JZuh0PQk4w3n7HH/6dr6h7HnF3z+b6V+T?=
+ =?us-ascii?Q?5/bR06TvXKYc1DkXvWFWNJWnsJaf+dM6g1fYnJ2D4/tbxpWGxAUBqqwpzQdS?=
+ =?us-ascii?Q?eNrHWZwKJ6+kx2HOF41CjfoE5fxQTTyTOdDngsU/2Tpauw/W9QTdZjEixALg?=
+ =?us-ascii?Q?gcwXsvIzPLowVaLfqgEopzEppT1Vh33ywDnIrDHAq5IZQMhbwIJrCzYqDTy3?=
+ =?us-ascii?Q?d2xcAarxc4/KHK1jAZ/B11S1dnIO9lQACzTsWJwG2XDr8k6/lZDne1yY1UDs?=
+ =?us-ascii?Q?Kjy3XTJMyJIIzZFAq1tvg10bgbwG/qrsdrww503QhZXAQhzHXYkvu3HYjSsJ?=
+ =?us-ascii?Q?gS5bVyifzNDEeICPIKpwlHo1Zp0EH6V+m0Yh+Zg/Um9fEAg0t1FRF/WVj9kS?=
+ =?us-ascii?Q?8UIwAeUu+H7xa1nro5t63EHNpFxjSvfLEiRxENdZjPhdefU6kXA8y62O7CNW?=
+ =?us-ascii?Q?4nwy27D399EmKbDMO5dhgct2JDXoiCvyYYo0++xRjXqpRHIJMy/xd+jcPtJb?=
+ =?us-ascii?Q?9NclVkGTm1XVEJRXfKvajddoIu6sEozmbIDMoKDzOBtWiCE5RdMrzR8OVNX8?=
+ =?us-ascii?Q?gM64LFBXnrpZkhrAUJ9qIaUG/yYsLc4OsyWz2hsH6XIDXvr7G12UE70d/MUW?=
+ =?us-ascii?Q?QqssDb8d8ZdtlZ2I9FfdB5iuiqf/7NC8uHoyKCMfoGpNraA6898qwmQwT1I7?=
+ =?us-ascii?Q?0klUktwzwccwIXk2x1o6I2dz/UThakxP8nCdBpURyy2SzqkPqOM65LkT83AD?=
+ =?us-ascii?Q?aE859Ky/EQW7xjJwVgZoYDR6HulkbakE2+ZxqsVtBueIxROeRBE7IgTAoL/C?=
+ =?us-ascii?Q?Jb7YIiz/U38Ixyk6Od5rnTCI1wJXXzHZAmNSWjsHfOIzAE3M+QWufUpa3p2e?=
+ =?us-ascii?Q?oqnkZ0KPcfeITZj6gUzr3N8LdLjfOiN9ZcJ3l/UwtUz5GfF0WaE2xKaPep6K?=
+ =?us-ascii?Q?2qQEU1kPxeJbivf9pfjM3ivtAVdydvXcUYk02OqkNWMwyM1u757mft85WQvx?=
+ =?us-ascii?Q?K+El9Nw6EezDH6M3AZRskWutj8L+J90de3ofF+2vU3RgsfZ/JZX6jN6ALiMf?=
+ =?us-ascii?Q?0ZgaVoN0W6A8zFaUuvomx9OglG+hHi4DNMFW7+BAUPb03DHdWR9ibeF9l60F?=
+ =?us-ascii?Q?lfWHX3rvfT6zUOgKNhEFlrsTBm84pbgiaWNaTCXZAhMaiTJgIp4L2tC7w8B/?=
+ =?us-ascii?Q?cSVFVx1NF55EvSoDftILDYPY7/q3qsLeVdqG3xC7gN38cQm2+mbPcU46C5tJ?=
+ =?us-ascii?Q?kZwi0viWshtyqPKg94UIN3t3fit9lzfb7ktMVO1J2mB8B6w2qIwY?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261107013011.2443138-9-pravinpathakdev@gmail.com>
- <20261117175709.2346400-1-pravinpathakdev@gmail.com>
- <20261117104657.4c11285c@phoenix.local>
-In-Reply-To: <20261117104657.4c11285c@phoenix.local>
-From: Pravin Pathak <pravinpathakdev@gmail.com>
-Date: Sat, 12 Dec 2026 18:15:21 -0500
-X-Gm-Features: Aa3M54p3f6Ql7j4ryAakde0kpfUNTyMak6YaYtuk-lb0sqDfCNkdL_-Ta8BaDf8
-Message-ID: <CAPbG5O_LufiCEYXufrtxtJRAmoMRK5ow=ZzH_icejqZX=7v7cw@mail.gmail.com>
-Subject: Re: [PATCH v2 0/8] event/slb: introducing software load balancer
- eventdev PMD
-To: Stephen Hemminger <stephen@networkplumber.org>
-Cc: dev@dpdk.org, jerinj@marvell.com, bruce.richardson@intel.com, 
- thomas@monjalon.net, david.marchand@redhat.com, nipun.gupta@amd.com, 
- chenbox@nvidia.com, tirthendu.sarkar@intel.com, mattias.ronnblom@ericsson.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-Exchange-RoutingPolicyChecked: NFHlPpAMPWuWOuECUlxWi5HFrov3NUqpqaNkGUSElJ8eNq8l09KbOqF4ra9NhXcVKLXRgXcgImAwcT8tQgaTeNzSeu6kk/XoRzWEsZ4onWtRkrb77jjRx+7QKd4rIPruma7T+Jsc09E7JqgbRU7rlXU4naH0SbZPUIv+AO4jluMQXuI39QCHJM1E7G5wGbutrzkVaJbDF0vuIyZVtMLbbIzUz1MODhKCkTL1tLj71xz5XShJViQckVs+hN+CkMuaslQD4P96Sv4shrrFnDHFM68myT3OxY/GhG9qk3nblZLLNeIJTa3m6rqR2wn9nxSq5YxaC3QLuBPvifxthUjwZw==
+X-OriginatorOrg: cisco.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: IA3PR11MB8987.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b55e7701-b8a1-488d-fe4d-08df58d0d21c
+X-MS-Exchange-CrossTenant-originalarrivaltime: 13 Dec 2026 04:23:21.1231 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 5ae1af62-9505-4097-a69a-c1553ef7840e
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: UmJh8du+MYaHgkFpHjWxEcV7VsQOi2XF2BniuWBbRcQvRCjFiMoaTWDkULbkFbM9sYBi2yBQ9amC3AjNSOaWug==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: EA3PR11MB986640
+X-Outbound-Client-TLS: ANONYMOUS; alln-opgw-3.cisco.com [173.37.147.251];
+ TLSv1.3; TLS_AES_256_GCM_SHA384; 256
+X-Outbound-SMTP-Client: 173.37.147.251, alln-opgw-3.cisco.com
+X-Outbound-Node: alln-l-core-04.cisco.com
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -102,275 +190,183 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-24.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Stephen -
-Thanks for the review feedback. I sent out the v3 patch which addresses
-all the feedback so far. Please let me know new review feedback as code
-changed a lot fixing all the reported suggestions and issues. Performance
-is not impacted much with all new additions.
+> Subject: [PATCH 06/19] net/enic: remove redundant flow argument checks
+>=20
+> The checking of flow API args is now done in ethdev.
+>=20
+> Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
+> ---
+>  drivers/net/enic/enic_flow.c    | 75 ++++++++++++---------------------
+>  drivers/net/enic/enic_fm_flow.c | 51 +++++++---------------
+>  2 files changed, 42 insertions(+), 84 deletions(-)
+>=20
 
-dpdk-test-eventdev -l 0-13 --vdev event_xx  -- --test=3Dperf_queue --plcore=
-s=3D1
---wlcores=3D5-8 --nb_flows=3D64 --nb_pkts=3D200000000 --worker_deq_depth=3D=
-64
+Acked-by: Hyong Youb Kim <hyonkim@cisco.com>
 
- --stlist=3Dx   SLB     DSW      SW
-p                110      54          26
-a                88        54          24
-o                66        NA         17.9
+Thanks.
+-Hyong
 
-p,p,p,p      44.8     27          8.3
-a,a,a,a       27      29.2        7.0
-o,o,o,o      19.5     NA         4.5
-p,a,p,a      35.2     27          6.8
+> diff --git a/drivers/net/enic/enic_flow.c b/drivers/net/enic/enic_flow.c
+> index 539b0eb725..0622655b9b 100644
+> --- a/drivers/net/enic/enic_flow.c
+> +++ b/drivers/net/enic/enic_flow.c
+> @@ -1514,56 +1514,35 @@ enic_flow_parse(struct rte_eth_dev *dev,
+>  	memset(enic_filter, 0, sizeof(*enic_filter));
+>  	memset(enic_action, 0, sizeof(*enic_action));
+>=20
+> -	if (!pattern) {
+> -		rte_flow_error_set(error, EINVAL, RTE_FLOW_ERROR_TYPE_ITEM_NUM,
+> -				   NULL, "No pattern specified");
+> +	if (attrs->group) {
+> +		rte_flow_error_set(error, ENOTSUP,
+> +				   RTE_FLOW_ERROR_TYPE_ATTR_GROUP,
+> +				   NULL,
+> +				   "priority groups are not supported");
+>  		return -rte_errno;
+> -	}
+> -
+> -	if (!actions) {
+> -		rte_flow_error_set(error, EINVAL,
+> -				   RTE_FLOW_ERROR_TYPE_ACTION_NUM,
+> -				   NULL, "No action specified");
+> +	} else if (attrs->priority) {
+> +		rte_flow_error_set(error, ENOTSUP,
+> +				   RTE_FLOW_ERROR_TYPE_ATTR_PRIORITY,
+> +				   NULL,
+> +				   "priorities are not supported");
+>  		return -rte_errno;
+> -	}
+> -
+> -	if (attrs) {
+> -		if (attrs->group) {
+> -			rte_flow_error_set(error, ENOTSUP,
+> -					   RTE_FLOW_ERROR_TYPE_ATTR_GROUP,
+> -					   NULL,
+> -					   "priority groups are not supported");
+> -			return -rte_errno;
+> -		} else if (attrs->priority) {
+> -			rte_flow_error_set(error, ENOTSUP,
+> -					   RTE_FLOW_ERROR_TYPE_ATTR_PRIORITY,
+> -					   NULL,
+> -					   "priorities are not supported");
+> -			return -rte_errno;
+> -		} else if (attrs->egress) {
+> -			rte_flow_error_set(error, ENOTSUP,
+> -					   RTE_FLOW_ERROR_TYPE_ATTR_EGRESS,
+> -					   NULL,
+> -					   "egress is not supported");
+> -			return -rte_errno;
+> -		} else if (attrs->transfer) {
+> -			rte_flow_error_set(error, ENOTSUP,
+> -					   RTE_FLOW_ERROR_TYPE_ATTR_TRANSFER,
+> -					   NULL,
+> -					   "transfer is not supported");
+> -			return -rte_errno;
+> -		} else if (!attrs->ingress) {
+> -			rte_flow_error_set(error, ENOTSUP,
+> -					   RTE_FLOW_ERROR_TYPE_ATTR_INGRESS,
+> -					   NULL,
+> -					   "only ingress is supported");
+> -			return -rte_errno;
+> -		}
+> -
+> -	} else {
+> -		rte_flow_error_set(error, EINVAL,
+> -				   RTE_FLOW_ERROR_TYPE_ATTR,
+> -				   NULL, "No attribute specified");
+> +	} else if (attrs->egress) {
+> +		rte_flow_error_set(error, ENOTSUP,
+> +				   RTE_FLOW_ERROR_TYPE_ATTR_EGRESS,
+> +				   NULL,
+> +				   "egress is not supported");
+> +		return -rte_errno;
+> +	} else if (attrs->transfer) {
+> +		rte_flow_error_set(error, ENOTSUP,
+> +				   RTE_FLOW_ERROR_TYPE_ATTR_TRANSFER,
+> +				   NULL,
+> +				   "transfer is not supported");
+> +		return -rte_errno;
+> +	} else if (!attrs->ingress) {
+> +		rte_flow_error_set(error, ENOTSUP,
+> +				   RTE_FLOW_ERROR_TYPE_ATTR_INGRESS,
+> +				   NULL,
+> +				   "only ingress is supported");
+>  		return -rte_errno;
+>  	}
+>=20
+> diff --git a/drivers/net/enic/enic_fm_flow.c b/drivers/net/enic/enic_fm_f=
+low.c
+> index 4b0a513977..38af93ca20 100644
+> --- a/drivers/net/enic/enic_fm_flow.c
+> +++ b/drivers/net/enic/enic_fm_flow.c
+> @@ -2205,44 +2205,23 @@ enic_fm_flow_parse(struct enic_flowman *fm,
+>=20
+>  	ENICPMD_FUNC_TRACE();
+>  	ret =3D 0;
+> -	if (!pattern) {
+> -		rte_flow_error_set(error, EINVAL, RTE_FLOW_ERROR_TYPE_ITEM_NUM,
+> -				   NULL, "no pattern specified");
+> +	if (attrs->group !=3D FM_TCAM_RTE_GROUP && attrs->priority) {
+> +		rte_flow_error_set(error, ENOTSUP,
+> +				   RTE_FLOW_ERROR_TYPE_ATTR_PRIORITY,
+> +				   NULL,
+> +				   "priorities are not supported for non-default (0) groups");
+>  		return -rte_errno;
+> -	}
+> -
+> -	if (!actions) {
+> -		rte_flow_error_set(error, EINVAL,
+> -				   RTE_FLOW_ERROR_TYPE_ACTION_NUM,
+> -				   NULL, "no action specified");
+> +	} else if (!fm->owner_enic->switchdev_mode && attrs->transfer) {
+> +		rte_flow_error_set(error, ENOTSUP,
+> +				   RTE_FLOW_ERROR_TYPE_ATTR_TRANSFER,
+> +				   NULL,
+> +				   "transfer is not supported");
+>  		return -rte_errno;
+> -	}
+> -
+> -	if (attrs) {
+> -		if (attrs->group !=3D FM_TCAM_RTE_GROUP && attrs->priority) {
+> -			rte_flow_error_set(error, ENOTSUP,
+> -					   RTE_FLOW_ERROR_TYPE_ATTR_PRIORITY,
+> -					   NULL,
+> -					   "priorities are not supported for non-default (0) groups");
+> -			return -rte_errno;
+> -		} else if (!fm->owner_enic->switchdev_mode && attrs->transfer) {
+> -			rte_flow_error_set(error, ENOTSUP,
+> -					   RTE_FLOW_ERROR_TYPE_ATTR_TRANSFER,
+> -					   NULL,
+> -					   "transfer is not supported");
+> -			return -rte_errno;
+> -		} else if (attrs->ingress && attrs->egress) {
+> -			rte_flow_error_set(error, ENOTSUP,
+> -					   RTE_FLOW_ERROR_TYPE_ATTR_INGRESS,
+> -					   NULL,
+> -					   "bidirectional rules not supported");
+> -			return -rte_errno;
+> -		}
+> -
+> -	} else {
+> -		rte_flow_error_set(error, EINVAL,
+> -				   RTE_FLOW_ERROR_TYPE_ATTR,
+> -				   NULL, "no attribute specified");
+> +	} else if (attrs->ingress && attrs->egress) {
+> +		rte_flow_error_set(error, ENOTSUP,
+> +				   RTE_FLOW_ERROR_TYPE_ATTR_INGRESS,
+> +				   NULL,
+> +				   "bidirectional rules not supported");
+>  		return -rte_errno;
+>  	}
+>=20
+> --
+> 2.53.0
 
-Scaling using test-eventdev
-
-workers  --stlist=3Dx    SLB     DSW     SW
-------------------------------------------
-2        P                   137     108      18
-4        P                   218     100.4    25.5
-6        P                  194        93.7    27.6
-8        P                  147.5     82.5    28.0
-10       P                 123.5     76.5    26.7
-
-2        a                   80.0     118      25.3
-4        a                 126.5     102.0   24.0
-6        a                140.5       96.5    22.6
-8        a                149.7       85.2    22.2
-10       a               141.8       76.2    21.2
-
-2        o                 56.7      NA   15.7
-4        o                78.2      NA   18.2
-6        o                95.6      NA   17.9
-8        o              104.8      NA   18.2
-10       o               81.2      NA   17.3
-
-On Tue, Nov 17, 2026 at 1:46=E2=80=AFPM Stephen Hemminger
-<stephen@networkplumber.org> wrote:
->
-> On Tue, 17 Nov 2026 12:57:00 -0500
-> Pravin Pathak <pravinpathakdev@gmail.com> wrote:
->
-> > From: Pravin Pathak <pravin.pathak.dev@gmail.com>
-> >
-> > This series introduces the Software Load Balancer (SLB) Eventdev PMD
-> > (`event_slb`) supporting parallel, atomic and ordered queues. It is
-> > a distributed software scheduler that scales well.
-> >
-> > v2:
-> >       - Fixed ARM64 build issue
-> >       - Fixed reorder queue early credit release
-> >       - Made all internal functions static
-> >       - Fixed all AI review feedback
->
-> Lots more AI review feedback
->
-> Subject: Re: [PATCH v2 0/8] event/slb: software load balancer PMD
->
-> Series applies to main; each commit builds with gcc -Werror (x86),
-> tip also builds with clang.
->
-> Series
-> =3D=3D=3D=3D=3D=3D
->
-> Warning: patches 7 and 8 are fixups to code added earlier in this
-> same series. For a new driver, fold them into the patches that
-> introduce the code. As posted:
->   - patches 1-7 do not build on arm64 (abs() without <stdlib.h>,
->     per the patch 8 log), which breaks bisect;
->   - patches 2-7 abort via RTE_VERIFY() on application misuse in
->     the enqueue fast path;
->   - patches 1-6 advertise RUNTIME_PORT_LINK;
->   - the Ericsson copyright for DSW-derived code only shows up in 8.
-> The patch 7 log also contradicts itself on single-link sched_type
-> ("force ATOMIC" and "preserve sched_type").
->
->
-> Patch 1/8 event/slb: introduce software load balancer PMD
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D
->
-> Error: enqueue never clamps events_len to the port enqueue depth.
-> Patch 2 then adds stack arrays sized SLB_MAX_PORT_ENQUEUE_DEPTH
-> (dest_queues[], enq_events[], sorted_events[]), so a burst of more
-> than 128 events overflows the stack. The eventdev layer checks
-> this only in debug builds. Clamp it in the three wrappers, before
-> the counts are passed down, as dsw does:
->
->         if (unlikely(events_len > source_port->enqueue_depth))
->                 events_len =3D source_port->enqueue_depth;
->
-> Error: slb_port_setup() overwrites the whole port, including
-> q_entries and single_linked_q. Queues still have the port bit set
-> in serving_ports_mask, and atomic queues still hold
-> per_port_rings[port_id]. rte_event_port_setup() then calls
-> unlink(NULL) from links_map. slb_port_unlink_one() cannot find the
-> slot and returns -EINVAL, so nothing is unlinked and links_map
-> stays stale. After a reconfigure:
->   - a single-link queue cannot be relinked (serving_ports_mask
->     !=3D 0 returns -EINVAL);
->   - slb_start() passes on the stale mask, and atomic refill can
->     pin flows to a port that no longer dequeues that queue. Those
->     events sit in its per-port ring forever.
-> Drop the port from all queues before resetting it:
->
->         for (int q =3D 0; q < SLB_MAX_QUEUES; q++) {
->                 struct slb_queue *queue =3D &slb->queues[q];
->
->                 if (!(queue->serving_ports_mask & RTE_BIT64(port_id)))
->                         continue;
->                 queue->serving_ports_mask &=3D ~RTE_BIT64(port_id);
->                 queue->num_serving_ports =3D
->                         rte_popcount64(queue->serving_ports_mask);
->                 if (queue->per_port_rings[port_id] !=3D NULL) {
->                         rte_event_ring_free(queue->per_port_rings[port_id=
-]);
->                         queue->per_port_rings[port_id] =3D NULL;
->                 }
->         }
->
-> Also make slb_port_unlink_one() return 0 for a queue that is not
-> linked, so the library's unlink-all clears links_map.
->
-> Warning: credit caching can starve producers. Each port can cache
-> up to SLB_PORT_MAX_CREDITS - 1 (511) credits, and nothing reclaims
-> idle caches. max_inflight is capped at SLB_MAX_EVENTS (16384), so
-> with more than 32 ports the caches can hold the whole pool while
-> no events are in flight. NEW enqueue then fails forever. Raising
-> the pool above nb_events_limit (documented in patch 8) also breaks
-> the nb_events_limit contract. Size the loan from the configuration
-> instead:
->
->         slb->credit_loan =3D RTE_MIN(SLB_MIN_CREDIT_LOAN,
->                 RTE_MAX(1, conf->nb_events_limit /
->                            (2 * conf->nb_event_ports)));
->
-> then use slb->credit_loan and 2 * slb->credit_loan in place of
-> SLB_PORT_MIN_CREDITS and SLB_PORT_MAX_CREDITS, and set
-> max_inflight =3D nb_events_limit.
->
-> Info: slb_dump() calls slb_pmd_priv(dev) before checking dev for
-> NULL. The eventdev layer never passes NULL, so drop the check.
->
->
-> Patch 2/8 event/slb: add support for ordered queues
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D
->
-> Error: in the general enqueue path, RELEASE events update
-> queue_enqueued[ev->queue_id]. A RELEASE event only has to carry a
-> valid impl_opaque. queue_id can be any value up to 255, but the
-> array has 64 entries, so this writes past it into the port struct.
-> It also counts releases as enqueues. Remove
-> slb_port_queue_enqueue_stats() from the RELEASE branch, and in the
-> ordered branch call it only for FORWARD.
->
-> Warning: slb_ordered_ring_dequeue_burst() uses ring internals
-> (__rte_ring_move_cons_head, __rte_ring_dequeue_elems,
-> __rte_ring_update_tail from rte_ring_elem_pvt.h). These are not
-> API and can change with any ring rework. Patch 4 does the same in
-> slb_find_lightest_flow_on_port() by reading slots through
-> (struct rte_event *)(r + 1). That also races with the consumer,
-> which can move past those slots during the scan. Either add a
-> public ring dequeue that returns the starting index, or keep an
-> explicit sequence counter for ordered queues.
->
-> Warning: the queue_dequeued[] update was removed here, so the
-> port_N_queue_M_dequeued xstat (patch 5) always reads 0. The same
-> goes for total_dequeues. enqueue_calls is never incremented either,
-> but slb_dump() prints it.
->
->
-> Patch 3/8 event/slb: add support for atomic queues
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D
->
-> Warning: port_stats[ep].q_returned is a plain uint64_t that the
-> worker port increments with no lock. slb_atomic_refill() reads it
-> under refill_lock to decide when migration is safe. That is a data
-> race (64-bit tearing on 32-bit targets, and the load may be
-> hoisted). Use RTE_ATOMIC(uint64_t): the worker should do a release
-> fetch_add and refill an acquire load.
->
->
-> Patch 4/8 event/slb: add dynamic flow migration for atomic queues
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->
-> Warning: slb_port.is_loaded, last_migrated_time and
-> migrations_in/out are per port, but they are written from the
-> refill path of each atomic queue under that queue's own
-> refill_lock. Two atomic queues refilling at the same time race on
-> them, and one queue's migration marks the port loaded for every
-> queue. Move is_loaded and last_migrated_time into
-> slb_atomic_port_stats so the queue's refill_lock protects them.
->
-> Info: slb_find_lightest_flow_on_port() picks the flow with the
-> fewest events in the congested ring. That is usually a flow with
-> zero queued events, so migrating it does not relieve the port.
-> Either pick the heaviest eligible flow, or explain why the
-> lightest is chosen. When every candidate is in cooldown,
-> slb_find_migration_target_port() falls back to one of them anyway,
-> which defeats the cooldown.
->
->
-> Patch 6/8 event/slb: add self-test and documentation
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D
->
-> Info: test_parallel_queue() releases all 32 events on PORT_W1
-> even if some were dequeued on PORT_W2. It only passes because W1
-> gets all 32 in its first call. Release each event on the port it
-> was dequeued from. There is no coverage for implicit release
-> disabled, migration, credit exhaustion, or reconfigure; a
-> reconfigure test would have caught the port setup bug above.
->
->
-> Patch 7/8 event/slb: fine tuning and fixes
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->
-> Warning: queue rings are sized from max_inflight at queue setup.
-> If the device is reconfigured with a larger nb_events_limit and
-> the queues are not set up again, the invariant that q_ring can
-> never be full no longer holds. RTE_ASSERT is compiled out, so
-> events would be dropped while enqueue still returns events_len.
-> Either re-create the rings in slb_configure() when max_inflight
-> grows, or return -EINVAL from slb_start() when a queue's ring
-> capacity is less than max_inflight.
->
->
-> Patch 8/8 event/slb: address ARM64 build and all code reviews
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->
-> Warning: the lost-wakeup fix in slb_reorder_drain() is one-sided.
-> The marking side does a release store of the state and then a
-> trylock (an acquire load). C11 allows those to reorder, so both
-> threads can still miss each other. A seq_cst fence is needed on
-> the marking side too, at function entry before the trylock:
->
->         rte_atomic_thread_fence(rte_memory_order_seq_cst);
->         if (!rte_spinlock_trylock(&queue->reorder_lock)) {
->
-> Info: slb.rst says SLB_MAX_PRIORITIES is configurable at compile
-> time, but this patch removes the #ifndef override.
->
-> Info: leftovers to remove: credits_drained, total_dequeues,
-> empty_dequeues (written, never read), flow_migrations (duplicates
-> migrations_out), slb_history_entry.flow_id (written, never read),
-> SLB_PORT_MAX_Q_MAP, SLB_MAX_FLOWS_MASK, and the #include of
-> rte_bitset.h.
