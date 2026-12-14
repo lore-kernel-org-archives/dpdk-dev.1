@@ -2,70 +2,70 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE50B606A31D
-	for <dpdk-dev@archiver.kernel.org>; Mon, 14 Dec 2026 13:54:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D4FD606A31D
+	for <dpdk-dev@archiver.kernel.org>; Mon, 14 Dec 2026 13:54:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U1sZUmYL
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q2iv+5j9
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 60DF5401D1;
-	Mon, 14 Dec 2026 14:52:44 +0100 (CET)
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com
- [209.85.216.46])
- by mails.dpdk.org (Postfix) with ESMTPS id 07EBC40679
- for <dev@dpdk.org>; Mon, 14 Dec 2026 07:22:05 +0100 (CET)
-Received: by mail-pj1-f46.google.com with SMTP id
- 98e67ed59e1d1-3b83df6b9baso1309837a91.3
- for <dev@dpdk.org>; Sun, 13 Dec 2026 22:22:04 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 67572401C0;
+	Mon, 14 Dec 2026 14:52:45 +0100 (CET)
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com
+ [209.85.214.172])
+ by mails.dpdk.org (Postfix) with ESMTPS id 847A740658
+ for <dev@dpdk.org>; Mon, 14 Dec 2026 07:25:02 +0100 (CET)
+Received: by mail-pl1-f172.google.com with SMTP id
+ d9443c01a7336-2f04bea9a93so27309925ad.3
+ for <dev@dpdk.org>; Sun, 13 Dec 2026 22:25:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797229323; x=1797834123; darn=dpdk.org;
+ d=gmail.com; s=20260707; t=1797229501; x=1797834301; darn=dpdk.org;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
  bh=5IGF0sZDcXkotbI2EG4IFOYQp+bmVHTZKn4iPmz0Cnw=;
- b=U1sZUmYLYc96c5FvFHE1r/cswbRLUVLjsFaKUOfC1VlK9T476t1yDWsogD7UtaIRXb
- ml0oDTthDPkV8Fwx/LTNHu/XH/poPIGg92/jmDagtjOMuZ5aHuQGS+6ex9RgOE3thO8D
- L23orQf+Qrj9Ml0myCen+mEG74kLq4I6KGjbIUPLg/0Fxo9DUQU602geugqmsZUuYTaQ
- 48RbCV2Ix/9H1SKcaV3bCbGPPOr9KJQ8K6QFx7fSTWGJXSKxMiSc1GmGID+rDn55JQfA
- uF0Q4KC/aHBxYJOIcS1sbW7qk4D6B+/Vx/UcolDxoIh19jCc8V9NNJg0vG0g8+EmNq0E
- xH/w==
+ b=q2iv+5j9wkdJYo4b5N1TkmmjRa1oLWZaKsMP8uXYl9OGHrJygzao49m07V4vtATGrG
+ 4Ynie/vNBf6wX0JkHMmdbIWaZ8V/mYSCijeNyjfWvn1norhCq7i8oQN7mPaZp6tzgPxe
+ stWuAR49Ih9VPIO80I3wTRxbHQRgGu+nj0XeG/1jTNue5HZxzt0B3h3vqUg9EkZYA3ZX
+ b2048F7qcqJPVgScfWEsjWsyam7cNKDAgf/J1idUoePWlhBmCojguUco4oZppdWxpYR1
+ Zzx8Vj/ZQtGdUI17wgPnVzjlY6bXTeuULqtbwZIn2NeO7j7+27db45Xl1zmvbvhD6iig
+ 8faQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797229323; x=1797834123;
+ d=1e100.net; s=20260707; t=1797229501; x=1797834301;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
  bh=5IGF0sZDcXkotbI2EG4IFOYQp+bmVHTZKn4iPmz0Cnw=;
- b=FwQYMcLOK9qJpDHHNBjVx3Xi/ptQXQ7zFJMf1vLyGMDrz0hwOheHwlGExZTbMSsmSS
- oUOGwx8arMo+07WLze13Js79z+BVpbdnE/pZfLW5ApMmpId8TZLn37eeUne0TVjFsvPE
- EcfH+E2NoHf4OqNeVR4iqzZYSU/Mfrp6x6pswWgXxqJeb5wYQzQzf/ZOD6Y2juxY78sZ
- 3vkimLhowueXudTi7iYnz/mWYdZeXLpXLc/CPIZf1JFJSnxMd2yuOLKIWlItskCZgcJa
- 1OhPFoV87yZ9raNsFIvzmW7lrfE3HUhc3vYuwChy+R5d+C29vlxGfq/m4hF7/+LgtuF/
- EJeQ==
-X-Gm-Message-State: AB4q+uFNkezr9icjpRDPNsRb9dpoOrd8HFRPY+zCkssQrrLbgFCzIYnt
- mUtkFUhqYpFBYQpFScwQMGJ7PQ6ywr5xXo5Qm/9wBxlk2HxZu1mJfHod1wgL0YzN
-X-Gm-Gg: AZFdTZfVbsL5nc57inpWTnkJHmmtnyhFoSJo6X2LPI7trrzwO4vzKwA8ocQlcUlzGeC
- ALDqtNktYzerY5fIgTaaUvwtkQgYGf1LJMRLfqXeqGaZz+Ojo5mBOYfsiZBqBsxteropTcKoCPx
- DEHH68xM1AFEFjcIgtuY+oOwtywvnJLm7zNex4bAAYeexaUFTg34BpVKet7Hwt7pPQTXFmGr21J
- zIpqb8weWjQuIREcNtrnxE0mS9Wq6bg6jpqjbemK1Smr9aISZqlZlaKfS8Vh9dcz35KVNZtwkhs
- kVtWkYcCn3bHhnsrXeRDC3H6rT3c2mpcAKnqntcww+F0aobcGFYaEuwzsFjo+UlZi4xHzqh+r8C
- 47ak8Pacm43LpBm496mCbDk5SdhPIlZ+LVorTP9cwAaK7m6k6AOcsgQDOA4KElfc8zxp4tktUn3
- TSKEcFZNod4s+sBbChMgrId6Zvi4IvbwctMGQfgqk+hzz0bvZ1nTqbbd0MAHLGX+z3taKo8x9sE
- tNfamhZ9O3cIK09lpRbZteM7y3r9rQQK21qYRwA6xrp9Pp3nfRYjubTkWPjs3wrxuWWofqNZvRT
- utc+Y96N28N6l3qoiY2ChG1vTvzMzrXapZbM/a9zZFJ6QM/FFgq9z6mEtpnHNBdEePHpydwQzo6
- CEKT3ug==
-X-Received: by 2002:a17:90b:4a46:b0:3b0:abb7:3fdc with SMTP id
- 98e67ed59e1d1-3b8ea01166emr3996888a91.60.1797229323102; 
- Sun, 13 Dec 2026 22:22:03 -0800 (PST)
+ b=1ndCev2rx7hQSOUT1+yPTDkinnOtXFSGm9t/f+ne+7o8iJNR2epHtc//xFXG9eQ7ZL
+ a5Oi4Ghx9ecm/bHzqq5pjsFyQRFpbQmrlQc7kWIBDNobRt+qW0XFdy0oi86h9ox8ViSg
+ MevTMiwsC5fGpY0UpJ3JbO989P3GAlRF2EQfGcWhMa7wyxbI4xhp3/DgdYHCFcFK7J+e
+ s6mLE8UmhQRimB7yyXCiBFXrrlgZG/DSB4K57x8d6MjACByVsfTS8Jxwxl1flmFqhuUb
+ d+ESYUak/PPhjfAtLO2aj8nIT0nVQcVWrIU5aCHZT5WcfNGrunSOeqmBp5KQfOGBQkMJ
+ T3fw==
+X-Gm-Message-State: AB4q+uFZ8Nkjt+QZdfiF/NWUzTAd8NjtPDQPefvPQImDtJ0MaiYF8p1O
+ 7RBxTgLVznE0RWBHTwHrfCDNlqeSR7wUm5Szfefmq+fSDSJvd5OPGQJsYUD+mIjy
+X-Gm-Gg: AZFdTZcaqLEurr3BJ/8tyd1zWX5j0Oh53L26B7MbGSeWiA8wqcYMIaTWIxp1Fivt5FH
+ wusbaAEtqwsd8qbS5F6e6BJJB+8FATQsNZw8au5ZIU8ZI3+haX459ONYJvQutlSpdB/p1R2ZWtG
+ bTstLX4btzF5yPqLWC6bf+x/pqsPgzojbsCsb9tUp8GsS7wNU6lfLrH/IwqKjq/Oe8BYqbwY2Ll
+ g84zFu5WDWc/lhZ+6g+k0cNXOeZPmHav7fEnOYCiYdoCPnNqzGry91BzLtFQk+/mLb0nnDzUYuB
+ nFENdiJnBHiWYZ0AEYfe/vvumvhuBZM+YPPJpWfy7hCAMohlnn6x3XTyuAvn4ejhErjOf4ajn72
+ RUt0l4cxdeEsTjDRCbBdD9wNNVsDTDZrK15rCIu7vQ/0DsTL0ifLsFUPgDpH1454mIrvCN9fwKV
+ P/jzLfB860qWz6GEywscepkHTcWeOjM3o2FKYsTAwrKQcy+fxcyvBOlu9D8Q4FxTozvecPTsq1s
+ iR5pnGvyVS644VkCs90CvbmqocWTwnmYEHW9s1CiMmB9FQ+FeLu06oqSDX0nEHc0OLlxGvA/MC6
+ Nz8EhRo42I4bVlpxPZnTLNoBC6ByeYszx8RdjEIymcjbzmpkaKuQ/jSocJUZC47MuNhtsU6yQNK
+ Cfhi10Q==
+X-Received: by 2002:a17:902:c941:b0:2e9:4175:3079 with SMTP id
+ d9443c01a7336-2f4a93e8d96mr43313285ad.21.1797229500738; 
+ Sun, 13 Dec 2026 22:25:00 -0800 (PST)
 Received: from amiya73TMT9m.aristanetworks.com ([49.207.232.16])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8ea45646ac4sm2591103b3a.45.2026.12.13.22.22.01
+ d9443c01a7336-2f4b3b9d813sm32357765ad.69.2026.12.13.22.24.58
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Sun, 13 Dec 2026 22:22:02 -0800 (PST)
+ Sun, 13 Dec 2026 22:25:00 -0800 (PST)
 From: Amiya Ranjan Mohakud <amiyaranjan.mohakud@gmail.com>
 To: dev@dpdk.org
 Cc: stable@dpdk.org,
 	Amiya Ranjan Mohakud <amiyaranjan.mohakud@gmail.com>
 Subject: [PATCH] net/mana: fix null dereference on VF removal
-Date: Mon, 14 Dec 2026 11:51:56 +0530
-Message-ID: <20261214062156.33452-1-amiyaranjan.mohakud@gmail.com>
+Date: Mon, 14 Dec 2026 11:54:54 +0530
+Message-ID: <20261214062454.33481-1-amiyaranjan.mohakud@gmail.com>
 X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
