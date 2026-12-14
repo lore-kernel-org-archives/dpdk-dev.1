@@ -2,50 +2,50 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EE07606A329
-	for <dpdk-dev@archiver.kernel.org>; Mon, 14 Dec 2026 10:13:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1344D606A32F
+	for <dpdk-dev@archiver.kernel.org>; Mon, 14 Dec 2026 10:13:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=Xm+5xAH6
+	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=NEOvTLGw
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 1F4D2400A3;
+	by mails.dpdk.org (Postfix) with ESMTP id ED946400A7;
 	Mon, 14 Dec 2026 11:12:59 +0100 (CET)
 Received: from inva129.nxp.com (inva129.nxp.com [92.121.32.54])
- by mails.dpdk.org (Postfix) with ESMTPS id 28B1F40051;
- Mon, 14 Dec 2026 11:12:53 +0100 (CET)
+ by mails.dpdk.org (Postfix) with ESMTPS id 316CA40024;
+ Mon, 14 Dec 2026 11:12:54 +0100 (CET)
 Received: from localhost (localhost [127.0.0.1])
- by inva129.nxp.com (Postfix) with ESMTP id 04CC76000094;
- Mon, 14 Dec 2026 11:12:53 +0100 (CET)
+ by inva129.nxp.com (Postfix) with ESMTP id 0E1E46000087;
+ Mon, 14 Dec 2026 11:12:54 +0100 (CET)
 X-Virus-Scanned: amavis at nxp.com
 Received: from inva129.nxp.com ([127.0.0.1])
  by localhost (inva129.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 93D8gvpyjP_3; Mon, 14 Dec 2026 11:12:52 +0100 (CET)
+ id Hr7KCAVLrDKT; Mon, 14 Dec 2026 11:12:52 +0100 (CET)
 Received: from aprdc01srsp001v.ap-rdc01.nxp.com
  (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
- by inva129.nxp.com (Postfix) with ESMTP id 34B9260000B4;
+ by inva129.nxp.com (Postfix) with ESMTP id 3493B600009B;
  Mon, 14 Dec 2026 11:12:52 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 inva129.nxp.com 34B9260000B4
+DKIM-Filter: OpenDKIM Filter v2.11.0 inva129.nxp.com 3493B600009B
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
  s=nselector2; t=1797243172;
- bh=t4vSEeP9cMoTFzLaTacGeFVYXwQEJSNwMgHKSC0aX40=;
+ bh=b/mAeyf+PR2nF6LbqkQn/I081Xzp4Y9Za2NGLJ3Sszg=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=Xm+5xAH69t0meeU9kcXXdraRDz9IxrhOh/f+/WqIP2nxOMYkGE3C+AsfLgFkdjpGC
- bKCG/D6xP4KqqVzyi++BlncsE2FQOesKrm12xvArnt0AsNuwHSNHnMhK8ty2SG13/n
- O/pAjD4pfqdv01Gm+5LMtTL84qKX4A5zJ+NbITtMVTGAnixHBnIrh+f351+MEKU1kj
- /1Zuw1GEURmFM2mjDrYtsvVZFv+TpZQ34YqLgnrQr5JeNO7odBHiqSSYkV/yMCMZH7
- 2+m5Yy4Nq8KqTwxkQ0WZ6YD0VieZZI5f8LvRExfhNeKM/rbgmRZd4QT1FcNA7zpQyc
- OH++pwG2qyROA==
+ b=NEOvTLGwYVhc3H/cu5ybDDGNgH4QGwDev5bqxhCA98HiBLtkNZad7NQunD780pw34
+ xJW29/PQWvsZMFPFwTcoRm2zFWHSEmBIis8nT2EV63Scs91UELaa4NwS93WMD2Tlv5
+ zLYlYbAsaFEHJcvzUi2Vy7TxgtqrsJK4r4C1qAITwIW0I/SSqqUQyMrDvvOD6+h30I
+ xQYJYx2AS67PMAlb7eQmSkQDhMOU5tBwNBO3ZFvPca6ls4lwexNx+40sQ4hD1jJyqA
+ coWkJ4VrRQBYi4jWhCi/2xSsQHRJJ5IwgftXSz/IwBPQyXfM5MD25XxJ5O34RHe0J5
+ qBTXvIqINT7YA==
 Received: from lsv031405.swis.in-blr01.nxp.com
  (lsv031405.swis.in-blr01.nxp.com [92.120.147.93])
- by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 580B41800079;
+ by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id AB1D018000AD;
  Mon, 14 Dec 2026 18:12:51 +0800 (+08)
 From: Prashant Gupta <prashant.gupta_3@nxp.com>
 To: stephen@networkplumber.org,
 	dev@dpdk.org
 Cc: jun.yang@nxp.com,
 	stable@dpdk.org
-Subject: [PATCH v3-S1 5/6] net/dpaa2: fix Rx VLAN metadata decoding
-Date: Mon, 14 Dec 2026 15:42:47 +0530
-Message-ID: <20261214101248.940244-6-prashant.gupta_3@nxp.com>
+Subject: [PATCH v3-S1 6/6] net/dpaa2: fix scatter-gather conversion in event Rx
+Date: Mon, 14 Dec 2026 15:42:48 +0530
+Message-ID: <20261214101248.940244-7-prashant.gupta_3@nxp.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261214101248.940244-1-prashant.gupta_3@nxp.com>
 References: <20261211130356.88574-1-prashant.gupta_3@nxp.com>
@@ -71,168 +71,68 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jun Yang <jun.yang@nxp.com>
 
-The Rx parser reads the VLAN TCI from the first segment before the
-scatter/gather chain is built, so it cannot read a TCI that spans
-segments. It also leaves the outer QinQ TCI unset and can misclassify
-single-tagged VLAN frames as QinQ by combining L2 packet type encodings.
+Parallel, atomic and ordered event Rx callbacks use the single-buffer
+converter for all descriptors, treating the scatter-gather table as
+packet data. Select the existing converter by FD format so SG frames
+are delivered as mbuf chains.
 
-Build the chain before parsing and read TCIs with rte_pktmbuf_read().
-Populate both TCIs for QinQ and select a single L2 packet type. When
-the VXLAN soft parser reuses the last VLAN offset, locate the final
-TCI using the outer EtherType offset.
-
-Fixes: 2375f8792bf2 ("net/dpaa2: support VLAN TCI population from HW parser")
+Fixes: b677d4c6d281 ("net/dpaa2: add API for event Rx adapter")
+Fixes: 2d3788631862 ("net/dpaa2: support atomic queues")
+Fixes: 16c4a3c46ab7 ("bus/fslmc: add enqueue response read in qbman")
 Cc: stable@dpdk.org
 
 Signed-off-by: Jun Yang <jun.yang@nxp.com>
 ---
- drivers/net/dpaa2/dpaa2_rxtx.c | 90 +++++++++++++++++++++++++---------
- 1 file changed, 67 insertions(+), 23 deletions(-)
+ drivers/net/dpaa2/dpaa2_rxtx.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/net/dpaa2/dpaa2_rxtx.c b/drivers/net/dpaa2/dpaa2_rxtx.c
-index a3f066d193..219928fd65 100644
+index 219928fd65..2e1d16acf2 100644
 --- a/drivers/net/dpaa2/dpaa2_rxtx.c
 +++ b/drivers/net/dpaa2/dpaa2_rxtx.c
-@@ -9,6 +9,7 @@
- #include <net/if.h>
- 
- #include <eal_export.h>
-+#include <rte_ether.h>
- #include <rte_mbuf.h>
- #include <ethdev_driver.h>
- #include <rte_malloc.h>
-@@ -175,12 +176,64 @@ dpaa2_dev_rx_parse_new(struct rte_mbuf *m, const struct qbman_fd *fd,
- 		frc, m->packet_type, m->ol_flags);
+@@ -1044,6 +1044,15 @@ dpaa2_dev_prefetch_rx_channel(void *queue, struct rte_mbuf **bufs,
+ 	return dpaa2_dev_prefetch_rx_common(queue, bufs, nb_pkts, true);
  }
  
-+/* PSR flag indices start at the most significant bit of the FAFE slot. */
-+#define FAF_SP_VXLAN_PRESENT \
-+	RTE_BIT64(63 - 8 * DPAA2_FAFE_PSR_OFFSET - FAF_VXLAN_FRAM)
-+
-+static __rte_noinline uint32_t
-+dpaa2_dev_rx_parse_vlan(struct rte_mbuf *mbuf, const struct dpaa2_annot_hdr *annotation)
++static __rte_always_inline struct rte_mbuf *
++dpaa2_event_rx_fd_to_mbuf(const struct qbman_fd *fd, int port_id)
 +{
-+	uint32_t outer_offset = VLAN_TCI_OFFSET_1(annotation->word5) >> 16;
-+	bool qinq = annotation->word3 & L2_VLAN_N_PRESENT;
-+	rte_be16_t tci_buf;
-+	uint16_t outer_tci;
-+	uint32_t tci_end;
-+	const uint8_t *tci;
++	if (unlikely(DPAA2_FD_GET_FORMAT(fd) == qbman_fd_sg))
++		return eth_sg_fd_to_mbuf(fd, port_id);
 +
-+	if (qinq) {
-+		/* The VXLAN soft parser stores inner MAC data in the last TCI offset. */
-+		if (annotation->word3 & FAF_SP_VXLAN_PRESENT)
-+			tci_end = LAST_ETYPE_OFFSET(annotation->word5);
-+		else
-+			tci_end = (VLAN_TCI_OFFSET_N(annotation->word5) >> 8) + sizeof(tci_buf);
-+
-+		if (tci_end < outer_offset + RTE_VLAN_HLEN + sizeof(tci_buf))
-+			goto invalid_vlan;
-+	} else {
-+		tci_end = outer_offset + sizeof(tci_buf);
-+	}
-+	if (tci_end > mbuf->pkt_len)
-+		goto invalid_vlan;
-+
-+	tci = rte_pktmbuf_read(mbuf, outer_offset, sizeof(tci_buf), &tci_buf);
-+	if (!tci)
-+		goto invalid_vlan;
-+	outer_tci = (tci[0] << 8) | tci[1];
-+
-+	if (qinq) {
-+		tci = rte_pktmbuf_read(mbuf, tci_end - sizeof(tci_buf), sizeof(tci_buf), &tci_buf);
-+		if (!tci)
-+			goto invalid_vlan;
-+		mbuf->vlan_tci_outer = outer_tci;
-+		mbuf->vlan_tci = (tci[0] << 8) | tci[1];
-+		mbuf->ol_flags |= RTE_MBUF_F_RX_VLAN | RTE_MBUF_F_RX_QINQ;
-+		return RTE_PTYPE_L2_ETHER_QINQ;
-+	}
-+
-+	mbuf->vlan_tci = outer_tci;
-+	mbuf->ol_flags |= RTE_MBUF_F_RX_VLAN;
-+	return RTE_PTYPE_L2_ETHER_VLAN;
-+
-+invalid_vlan:
-+	DPAA2_PMD_DP_DEBUG("Invalid Rx VLAN header or parser offset");
-+	return RTE_PTYPE_UNKNOWN;
++	return eth_fd_to_mbuf(fd, port_id);
 +}
 +
- static inline uint32_t __rte_hot
- dpaa2_dev_rx_parse_slow(struct rte_mbuf *mbuf,
- 			struct dpaa2_annot_hdr *annotation)
- {
- 	uint32_t pkt_type = RTE_PTYPE_UNKNOWN;
--	uint16_t *vlan_tci;
+ void __rte_hot
+ dpaa2_dev_process_parallel_event(struct qbman_swp *swp,
+ 				 const struct qbman_fd *fd,
+@@ -1062,7 +1071,7 @@ dpaa2_dev_process_parallel_event(struct qbman_swp *swp,
+ 	ev->queue_id = rxq->ev.queue_id;
+ 	ev->priority = rxq->ev.priority;
  
- 	DPAA2_PMD_DP_DEBUG("(slow parse)annotation(3)=0x%" PRIx64 "\t"
- 			"(4)=0x%" PRIx64 "\t",
-@@ -193,32 +246,22 @@ dpaa2_dev_rx_parse_slow(struct rte_mbuf *mbuf,
- 	}
- #endif
+-	ev->mbuf = eth_fd_to_mbuf(fd, rxq->eth_data->port_id);
++	ev->mbuf = dpaa2_event_rx_fd_to_mbuf(fd, rxq->eth_data->port_id);
  
--	if (BIT_ISSET_AT_POS(annotation->word3, L2_VLAN_1_PRESENT)) {
--		vlan_tci = rte_pktmbuf_mtod_offset(mbuf, uint16_t *,
--			(VLAN_TCI_OFFSET_1(annotation->word5) >> 16));
--		mbuf->vlan_tci = rte_be_to_cpu_16(*vlan_tci);
--		mbuf->ol_flags |= RTE_MBUF_F_RX_VLAN;
--		pkt_type |= RTE_PTYPE_L2_ETHER_VLAN;
--	} else if (BIT_ISSET_AT_POS(annotation->word3, L2_VLAN_N_PRESENT)) {
--		vlan_tci = rte_pktmbuf_mtod_offset(mbuf, uint16_t *,
--			(VLAN_TCI_OFFSET_1(annotation->word5) >> 16));
--		mbuf->vlan_tci = rte_be_to_cpu_16(*vlan_tci);
--		mbuf->ol_flags |= RTE_MBUF_F_RX_VLAN | RTE_MBUF_F_RX_QINQ;
--		pkt_type |= RTE_PTYPE_L2_ETHER_QINQ;
--	}
-+	if (annotation->word3 & (L2_VLAN_1_PRESENT | L2_VLAN_N_PRESENT))
-+		pkt_type = dpaa2_dev_rx_parse_vlan(mbuf, annotation);
+ 	qbman_swp_dqrr_consume(swp, dq);
+ }
+@@ -1087,7 +1096,7 @@ dpaa2_dev_process_atomic_event(struct qbman_swp *swp __rte_unused,
+ 	ev->queue_id = rxq->ev.queue_id;
+ 	ev->priority = rxq->ev.priority;
  
- 	if (BIT_ISSET_AT_POS(annotation->word3, L2_ARP_PRESENT)) {
--		pkt_type |= RTE_PTYPE_L2_ETHER_ARP;
-+		pkt_type = RTE_PTYPE_L2_ETHER_ARP;
- 		goto parse_done;
- 	} else if (BIT_ISSET_AT_POS(annotation->word3, L2_ETH_MAC_PRESENT)) {
--		pkt_type |= RTE_PTYPE_L2_ETHER;
-+		if (!pkt_type)
-+			pkt_type = RTE_PTYPE_L2_ETHER;
- 	} else {
- 		goto parse_done;
- 	}
+-	ev->mbuf = eth_fd_to_mbuf(fd, rxq->eth_data->port_id);
++	ev->mbuf = dpaa2_event_rx_fd_to_mbuf(fd, rxq->eth_data->port_id);
  
- 	if (BIT_ISSET_AT_POS(annotation->word3, L2_MPLS_1_PRESENT |
- 				L2_MPLS_N_PRESENT))
--		pkt_type |= RTE_PTYPE_L2_ETHER_MPLS;
-+		pkt_type = RTE_PTYPE_L2_ETHER_MPLS;
+ 	dqrr_index = qbman_get_dqrr_idx(dq);
+ 	*dpaa2_seqn(ev->mbuf) = dqrr_index + 1;
+@@ -1114,7 +1123,7 @@ dpaa2_dev_process_ordered_event(struct qbman_swp *swp,
+ 	ev->queue_id = rxq->ev.queue_id;
+ 	ev->priority = rxq->ev.priority;
  
- 	if (BIT_ISSET_AT_POS(annotation->word4, L3_IPV4_1_PRESENT |
- 			     L3_IPV4_N_PRESENT)) {
-@@ -366,12 +409,6 @@ eth_sg_fd_to_mbuf(const struct qbman_fd *fd,
- 	first_seg->nb_segs = 1;
- 	first_seg->next = NULL;
- 	first_seg->port = port_id;
--	if (dpaa2_svr_family == SVR_LX2160A)
--		dpaa2_dev_rx_parse_new(first_seg, fd, hw_annot_addr);
--	else
--		first_seg->packet_type =
--			dpaa2_dev_rx_parse(first_seg, hw_annot_addr);
--
- 	rte_mbuf_refcnt_set(first_seg, 1);
- #ifdef RTE_LIBRTE_MEMPOOL_DEBUG
- 	rte_mempool_check_cookies(rte_mempool_from_obj((void *)first_seg),
-@@ -397,6 +434,13 @@ eth_sg_fd_to_mbuf(const struct qbman_fd *fd,
- 		next_seg->next = NULL;
- 		cur_seg = next_seg;
- 	}
-+
-+	/* VLAN TCI reads may span two mbuf segments. */
-+	if (dpaa2_svr_family == SVR_LX2160A)
-+		dpaa2_dev_rx_parse_new(first_seg, fd, hw_annot_addr);
-+	else
-+		first_seg->packet_type = dpaa2_dev_rx_parse(first_seg, hw_annot_addr);
-+
- 	temp = DPAA2_INLINE_MBUF_FROM_BUF(fd_addr,
- 		rte_dpaa2_bpid_info[DPAA2_GET_FD_BPID(fd)].meta_data_size);
- 	rte_mbuf_refcnt_set(temp, 1);
+-	ev->mbuf = eth_fd_to_mbuf(fd, rxq->eth_data->port_id);
++	ev->mbuf = dpaa2_event_rx_fd_to_mbuf(fd, rxq->eth_data->port_id);
+ 
+ 	*dpaa2_seqn(ev->mbuf) = DPAA2_ENQUEUE_FLAG_ORP;
+ 	*dpaa2_seqn(ev->mbuf) |= qbman_result_DQ_odpid(dq) << DPAA2_EQCR_OPRID_SHIFT;
 -- 
 2.43.0
 
