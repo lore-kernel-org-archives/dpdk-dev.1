@@ -2,93 +2,88 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 172D1606A31D
-	for <dpdk-dev@archiver.kernel.org>; Mon, 14 Dec 2026 13:55:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97B8E606A31D
+	for <dpdk-dev@archiver.kernel.org>; Mon, 14 Dec 2026 15:38:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0XQCKxKJ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SxqcaO/l
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id ED37B401E1;
-	Mon, 14 Dec 2026 14:52:48 +0100 (CET)
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com
- [209.85.218.41])
- by mails.dpdk.org (Postfix) with ESMTPS id CF663400D2
- for <dev@dpdk.org>; Mon, 14 Dec 2026 12:38:42 +0100 (CET)
-Received: by mail-ej1-f41.google.com with SMTP id
- a640c23a62f3a-c55b2b09e44so484367366b.0
- for <dev@dpdk.org>; Mon, 14 Dec 2026 03:38:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797248322; cv=none;
+	by mails.dpdk.org (Postfix) with ESMTP id AC172401DC;
+	Mon, 14 Dec 2026 16:38:25 +0100 (CET)
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com
+ [209.85.215.175])
+ by mails.dpdk.org (Postfix) with ESMTPS id 40C35400D2
+ for <dev@dpdk.org>; Mon, 14 Dec 2026 16:38:24 +0100 (CET)
+Received: by mail-pg1-f175.google.com with SMTP id
+ 41be03b00d2f7-ce12f7fb764so1299516a12.2
+ for <dev@dpdk.org>; Mon, 14 Dec 2026 07:38:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797262702; cv=none;
  d=google.com; s=arc-20260327;
- b=NOAiOV/KYXn7BIyiM+V/9PMIAjWLbxzYb7b7QncHcDx5NH8iLDUjdZGVirFC0LRlf1
- BxJBv34hPgen6RYhDo11bWAVQYL/4RISTwhliNR70kxPgiOefe/nuUrflWE61HfdJ7Fb
- VjNW+EX8c0UbEuDuvKwgJp2+YQ3dV77T3RopLK7OwT0MOxj5Sw4TcezqTXfTHKfbnmzY
- OkfxR+WH+z1+v3c6tyYXYwURItttEE3UGOxEcQaBXmoHpIfNfrWxBimZonbdjoZHijvC
- is8XXShUetkEOQmhFbn15zNd3L+yaDM/aztAYncWngtjdyQykCJ6XZD9n418TTiM+LoL
- khUA==
+ b=h9jbcV6+Lq4DLTgA4CgvzCF4Rh1/1tm5IP7NuILWKf2x/XGwuDLG4/RG3yj1d3lxa6
+ YJnOHbg2GXhJM2NuCGtv9ieICR0ILieozeQh0//BpCex/fwMLyzOpjxhoS6+U5CPLQlU
+ VAeAZmJBkesD9cfnYNXV1+Zp3zH2ZYdKTth8Uyku1GUqsDuGQMKp9ErgvamftbZpZIUZ
+ q5jwv75/7HaM7eGU65aXk/aKYZ+oNGx+sNV0jidMJm+xoFiFcOt7cCcvdLx2J3pMKl0i
+ ChzOW9GAfwHBN1O3igxkBd+Pux4uc1fQIyCdJr6nIQ7yQp2Dwr3rf0HnmPOCRxTNk0FV
+ tyyA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=YRLbhOhEGLwjmKzTHLisl3x/rJeCAPBzWEmSSpt18HY=;
- fh=hBS5T9suD94biX8hNVkBNMRRRABAfebOtVGGCORvsyg=;
- b=JuJtwtPE6zQ5kZwOYvAcKXzJIUX5GC/OQ4OU31gGhssA9RI7GmFHaz9SmDp6YvT4C2
- vcQD7uY+2Wvvsf5FyR2PQsHamHdd8aQmvCfD8Ir6ZO3W0+t9D3oi+N3A7DCal3yRFFpD
- mEmoZRjMNYudGJN7M/YFJuHcxjVvzn6HSNAZYflkcXDYLqFJfiS8XoXJd+P6K1O0uw3M
- qxf3gpZYfO+0Bi8qjs2SncTO4sd52Sq5ypKgdCKLOvnf6FRqq7iU/WtISdUuZ+Abzuj/
- wZjUOtY8BJyECTuzAWLip+gC7Wb2aVtVJCoPpK36dGE/kj/ENyNNPhTQSIw64rUk/efC
- a4iw==; darn=dpdk.org
+ h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+ bh=B3g1YWpLpoS7F5/fHcT5mMXFCktlD8PBh2QfToZH7b8=;
+ fh=Y16Oarajr9wihkM0Po41QU96qNthFbWrhqw9eW2Xt7M=;
+ b=IcQw6mdyXQw/5yhn7VvRm6lrAAXhCxNFRYz7HCyCJvUIHYQmsINiJss9hAgF/qMELS
+ JMCTUjed17Fwvqd4wmp7DxL7ivGrFFL/ACuVF0q6fnmcBjchzm5QKPOefj8/uPPR6ejt
+ PhVuLQxCm9Qq7STCKnyUXu4LDLwsbGNv+6TUnJ0RrT2rPPFauPv141maEM2zIkwG+qdi
+ QR/Xemvx8vSD087vl/CE7NF7hUl1tafxhBDl4ZQzonPZqh+u7XpGY3zfyNhq9x/zeN+2
+ hmwC9dhu7zdlRHJhKHhG+SwTkeWl8yua7L7f2L3ZSSZ9BZIyTh5ydCMXjtQkOmlwc8sN
+ aSow==; darn=dpdk.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797248322; x=1797853122; darn=dpdk.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=YRLbhOhEGLwjmKzTHLisl3x/rJeCAPBzWEmSSpt18HY=;
- b=0XQCKxKJQQ+n3svtqbeeBH6xiXocP2v+QOgL7PRA6dTO645tJ5wcX9Qmr3Ir2uY8dJ
- AOioTeZHfvdL+KkeLR35unCdo0p917deLK2PZNk0/plDhHQX71jtxtvcsU3j6yHtVYfA
- jFJN+42xmDNiELU0nJnP9a5MwwUmSVW7YI8mzkkZ5FN6Olx1TojByWoop68FCigZWbn6
- W0KGDi3ZbNySRN9o+/QNqhB5ZFaq72L3rDHzfAixp51s7rNWTgq7qrnMGs4qu5GOKB5l
- wphntLxafgGlRW6EMtAeJcKLjnEfObGQrO9gmGAaryOQGUp2rJ35X4lwEfIebm9QzQwu
- F+Aw==
+ d=gmail.com; s=20260707; t=1797262702; x=1797867502; darn=dpdk.org;
+ h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=B3g1YWpLpoS7F5/fHcT5mMXFCktlD8PBh2QfToZH7b8=;
+ b=SxqcaO/l9dj/QwZD3eE7zz3yFuiT9AYmn9upgEvS/+rY60myGiVOILBD93CXiGIzXf
+ UzfgLkWYhmC6NbLEDL9z6s/s4YJkFtbpqIGxZSQCMISa6UwG1Wrrgwy8GsBsobjei7AR
+ DtHiWNVEv+2mGdociOB9SlRvdykNam9pAPZxK1OHTfZTDdv09/PmTgw0hLSTJZqq/unL
+ qebDZ0048KlmoBxlC9+L4dJkxl7eZRBfT7RcUJtU8ZYRDp++VeY+TCCy623d5bl2C9NL
+ srLV6fCaRFlcjRrxDIG71hlcAL7gbYhw6dBAj7k4+JsVgPGujXGJSIXEz8aTwZ89bxsj
+ OfAg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797248322; x=1797853122;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=YRLbhOhEGLwjmKzTHLisl3x/rJeCAPBzWEmSSpt18HY=;
- b=kN2fg2W8A5HebkhCq0sB5TwFNDJMripdKid5G/VQlbmyJblBScHSHnFsHsBcw4OacT
- wxVRzfeaIj9F5U4iuJCL56X/5L4IMWDy80jsZhnblxg/73q9xdQt7pdFc9j0pYviqTwF
- 87CtkA34SZNB5GNJmT6HhLnc3D9dGXURpCr3+kegug2fzZhDwmkN3DJivtIxwhYzo/Fy
- LGLvuCTUOREwQJYMjpVcsG/QOmJT9Cna0XgERUgqqOJrxFx8ZLJ3vVVb1YNJdu1tR5Jf
- wQunSdzPnWcZMDZo6kOJyLd5yZHAvA7W2ybMTVUf5XDT0SUCsKRbEFtMHq9ZsM2mjUNT
- n2Bw==
-X-Gm-Message-State: AB4q+uHfoaK7rUQMJqKAg0tndkdnfzS5OX31oXUmL4W9Jyl0haLoGQ/K
- U3buRaZdJc9EKmdMxgyye1vSB6Hoe2qB19cGxXSeKGRGsB6TJbvJAiUS37yA2uHcO/QqEWXoCZQ
- hgXYEieTQ5xP8x+SaC1y1k9y7vR4KEAs=
-X-Gm-Gg: AZFdTZcbb+YLcC2fxLt0V2+vpYURhfY/rAwoRZbVBGBmHatSeKo6mEyzeDndVKE5yR9
- aSb/FoWwqKF3BYJ6WAyG1e8UUnMp0Jz8fa7+Dz051ZYeAJYHsZrw9t5Ey9j/HFaPIscsUArlA/r
- G9DfU68G9DNRBPb9RXiTCfN/pNO7zqyrNpbn9lhkA7UDWtzzek26Of7pdcVfbB5PqPYS2GbHFQm
- Y0WlPXcFwHQ6YOse4mymYw6vbw2slYN1xhBSSfdqz8O/pDom+T5gS616esgAdYV6uXJ+Y6NEiZ2
- 7TOp9p0REBSRZW36L2nx58rPsw2OWf65DKKyuj+LgYmjm4YadU1vKGMR/PhlfDYLEdPvqrvhPyo
- Ckra4Rg6tJs929e3nTIQATox8B7gJgj6Sw4Rw7ZX1USooR4egl7a7HmmaweFUOCXAy8QF4dhCqp
- VpPsowS4lFKxU+8g==
-X-Received: by 2002:a17:907:3d8d:b0:c29:4fcb:2886 with SMTP id
- a640c23a62f3a-c55f3be89a2mr377941166b.39.1797248322114; Mon, 14 Dec 2026
- 03:38:42 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797262702; x=1797867502;
+ h=content-type:cc:to:subject:message-id:date:from:mime-version
+ :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=B3g1YWpLpoS7F5/fHcT5mMXFCktlD8PBh2QfToZH7b8=;
+ b=FLIbnCh1Cw6VTCI5HD54xmmQaN+cF8k+R1Jkzb8e0lK8Au5HoxGLtC0v0/x5tOhcoj
+ WCiUDJOrNVZTO+rSLN4moUP+9Ia9rISP26rci+IXBcWT2jT9ngi7AORjQ0nQ2h+WEWFg
+ Kmy7o8kxOpUmUo8HYR2RS51BV7I/FP8a4P+J7o3yogdxVkIgvaZGbjFDWQkk6r49Xx+c
+ gz8rfgZb6EzMT50k0keR4ejVKlWy1OmYeHdWI9S3S4UM+RpAPddznQxIcmsAvijqcsgr
+ wQlc+e5VXHi8NU9LY2qZ3b2ctn1vKi9wnR7Qom8REKS5L2GTkQ1B9PwG+EFsNpI/TEb9
+ QuZQ==
+X-Gm-Message-State: AB4q+uHhu5NzKffVuWtAnvfcUYcWz9eg8e42ebRHfqwzVr/1ftJicVxT
+ GFYs69x3QyDO8nTydUGW3cnXYr/2yO9ezFtGDhczJ+FahkHexnBU67AAbEgv1bGrAcwcFsjB+Xs
+ Hz1TH6txEiWE5iv9GE1iVCOm4jCnZg3nmNQ==
+X-Gm-Gg: AZFdTZelPHCD33A6U7vz7QVhEs4cS2bYfmFmHaNU2FPaWWRVL43sb7/nsQxgYevDiNb
+ 2z1hlTMOFmBcAmE2l5IaiVhhgPUPXsv729YB0u6BUnHchZJrEtLl07R0dBytpviUQO/6HVRvyCX
+ tFkA/FhyquGIv1NMUhrc+Kj+Ze1s6lXZ1x89ZKZyVOk5tOoxxOXnlR7ik251fXgt+hj6tK24xAn
+ O5WTxv6q8SQsG8mmT5tZD+ERgnVz7lUATy0bg4ATJ1rNlpYsWJKB1WemrEc8rMTVw+itrAe7r3o
+ AJjfm75brMwqI13ks2xxzc3mjDb0HfeR/sf7dTEOO9RwD8b3Mk3DUETDI4/2ese0l1ryb6YSQQJ
+ nRgycCSGuTDXOzJFYIFx0kNU9iGlueFJc7HJWRGdtXprlk/1cds6FVDPetrH4xflezp03TNZmtE
+ OkPbKy4hmIEMk=
+X-Received: by 2002:a17:903:2c08:b0:2e9:8bd4:577d with SMTP id
+ d9443c01a7336-2f49f5abf16mr56793115ad.37.1797262702319; Mon, 14 Dec 2026
+ 07:38:22 -0800 (PST)
+Received: from 313336824172 named unknown by gmailapi.google.com with
+ HTTPREST; Mon, 14 Dec 2026 07:38:21 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261116171857.5306-1-ms.bulatov7@gmail.com>
- <20261119181527.5195-1-ms.bulatov7@gmail.com>
-In-Reply-To: <20261119181527.5195-1-ms.bulatov7@gmail.com>
-From: =?UTF-8?B?0JzQsNGA0Log0JHRg9C70LDRgtC+0LI=?= <ms.bulatov7@gmail.com>
-Date: Mon, 14 Dec 2026 14:38:30 +0300
-X-Gm-Features: Aa3M54rMsmVnlq8B-jbiefz6gzAE1lSC7BZtOw8vXPHkLU7VBlLcx1DKCZkp4dU
-Message-ID: <CAEyM3Y0HQHaFtX6183i9Awh0KfoL0vXmYoRA89iahC5PKzYiBw@mail.gmail.com>
-Subject: Re: [PATCH v3] net/nfp: fix uninit local var in
- nfp_pre_tun_table_check_del
-To: Chaoyong He <chaoyong.he@corigine.com>, 
- =?UTF-8?Q?Niklas_S=C3=B6derlund?= <niklas.soderlund@corigine.com>
-Cc: dev@dpdk.org, stable@dpdk.org
+From: Girish Kumar <2girishkumar@gmail.com>
+Date: Mon, 14 Dec 2026 07:38:21 -0800
+X-Gm-Features: Aa3M54pS5hZ4YXYqlt6sNernwgrcua1qLcnW8qIlg85ogglUwBvDEIBnMRPeVrY
+Message-ID: <CANxMjWTbntHgVkkDJOaaiebHyiMMtsONUZQOCiiQgd+nyyzwZg@mail.gmail.com>
+Subject: [PATCH] kernel/freebsd/nic_uio: add write-combining for BAR mmap
+To: dev@dpdk.org
+Cc: bruce.richardson@intel.com
 Content-Type: text/plain; charset="UTF-8"
-X-Mailman-Approved-At: Mon, 14 Dec 2026 14:52:31 +0100
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -98,75 +93,386 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
-Gentle ping on this patch.
-Let me know if you need any changes or additional information.
-Thanks,
-Mark.
+AWS ENA LLQ (and similar PMDs) need write-combining on the memory BAR
+used for descriptor/header push. Linux provides this via igb_uio
+wc_activate=1 and resourceN_wc. FreeBSD nic_uio previously mapped BARs
+with default attributes only, so LLQ suffered poor PCI push performance.
 
-On Thu, 19 Nov 2026 at 21:15, Mark Bulatov <ms.bulatov7@gmail.com> wrote:
->
-> find_entry is left uninitialized if no pre-tunnel slot is in
-> use, and is NULL if no slot matches this representor's MAC.
-> Either case is then dereferenced when computing nfp_mac_idx.
->
-> Initialize find_entry and fail the delete if no entry is found.
->
-> Found by Linux Verification Center (linuxtesting.org) with SVACE.
->
-> Fixes: d3c33bdf1f18 ("net/nfp: prepare for IPv4 UDP tunnel decap flow action")
-> Cc: stable@dpdk.org
->
-> Signed-off-by: Mark Bulatov <ms.bulatov7@gmail.com>
-> ---
-> v3 changes: The check was moved to a higher level, and
-> the description was corrected.
->
-> v2 link:
-> https://patches.dpdk.org/project/dpdk/patch/20261116171857.5306-1-ms.bulatov7@gmail.com/
-> v2 changes: Correction of the Fixes tag and addition of find_entry
-> initialization at the point of declaration
->
-> v1 link:
-> https://patches.dpdk.org/project/dpdk/patch/20261113142207.5537-1-ms.bulatov7@gmail.com/
->
->  drivers/net/nfp/flower/nfp_flower_flow.c | 8 +++++++-
->  1 file changed, 7 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/net/nfp/flower/nfp_flower_flow.c b/drivers/net/nfp/flower/nfp_flower_flow.c
-> index ad0fe9a8ef..9dbf9b934a 100644
-> --- a/drivers/net/nfp/flower/nfp_flower_flow.c
-> +++ b/drivers/net/nfp/flower/nfp_flower_flow.c
-> @@ -3793,7 +3793,7 @@ nfp_pre_tun_table_check_del(struct nfp_flower_representor *repr,
->         uint16_t nfp_mac_idx;
->         struct nfp_flow_priv *priv;
->         struct nfp_pre_tun_entry *entry;
-> -       struct nfp_pre_tun_entry *find_entry;
-> +       struct nfp_pre_tun_entry *find_entry = NULL;
->         struct nfp_fl_rule_metadata *nfp_flow_meta;
->
->         priv = repr->app_fw_flower->flow_priv;
-> @@ -3827,6 +3827,12 @@ nfp_pre_tun_table_check_del(struct nfp_flower_representor *repr,
->                 }
->         }
->
-> +       if (find_entry == NULL) {
-> +               PMD_DRV_LOG(ERR, "Pre-tunnel table entry not found.");
-> +               ret = -EINVAL;
-> +               goto free_entry;
-> +       }
-> +
->         nfp_flow_meta = nfp_flow->payload.meta;
->         nfp_mac_idx = (find_entry->mac_index << 8) |
->                         NFP_FLOWER_CMSG_PORT_TYPE_OTHER_PORT |
-> --
-> 2.39.5
->
+Add hw.nic_uio.wc_activate and hw.nic_uio.wc_bar_mask (fail-closed
+defaults of 0; mask 0 selects no BARs) to enable
+VM_MEMATTR_WRITE_COMBINING on selected prefetchable memory BARs via
+pmap_change_attr and *memattr in d_mmap, matching FreeBSD ena(4). WC
+requires activate != 0, the BAR bit set in the mask, and
+PCIM_BAR_MEM_PREFETCH; I/O and non-prefetchable BARs are never remapped.
+Compat wrapper for pmap_change_attr void* vs vm_offset_t keyed at
+__FreeBSD_version >= 1600016 (FreeBSD src dfb804eb57f1 /
+68d2339bc6af). For ENA LLQ both wc_activate=1 and wc_bar_mask=0x4 are
+required.
+
+Testing:
+Tested on a c5n.xlarge instance running FreeBSD 14.5-RELEASE amd64 with
+ENA bound to nic_uio and LLQ active ("Placement policy: Low latency" was
+logged in every run). testpmd ran in txonly mode with
+--txonly-multi-flow; packets per second were counted at the receiver as
+delivered traffic, mean of 3 runs of 30 s each.
+
+Write-combining off vs on (wc_activate=1, wc_bar_mask=0x4):
+* 1 core, 1 txq, 64B:   568k -> 818k pps (1.44x)
+* 1 core, 1 txq, 1500B: 561k -> 704k pps (1.25x)
+* 3 cores, 3 txq: 1.64M -> 1.80M pps (64B), 1.59M -> 1.80M pps (1500B);
+  with WC on, 3 cores hit the instance PPS allowance of about 1.8 Mpps.
+
+Signed-off-by: Girish Kumar <2girishkumar@gmail.com>
+---
+ .mailmap                               |   1 +
+ doc/guides/freebsd_gsg/build_dpdk.rst  |  28 ++++++
+ doc/guides/nics/ena.rst                |  37 ++++++--
+ doc/guides/rel_notes/release_27_03.rst |  11 +++
+ kernel/freebsd/nic_uio/nic_uio.c       | 119 +++++++++++++++++++++++--
+ 5 files changed, 182 insertions(+), 14 deletions(-)
+
+diff --git a/.mailmap b/.mailmap
+index a0096fb9..6171ba6e 100644
+--- a/.mailmap
++++ b/.mailmap
+@@ -555,6 +555,7 @@ Gerald Rogers <gerald.rogers@intel.com>
+ Gerry Gribbon <ggribbon@nvidia.com>
+ Ghalem Boudour <ghalem.boudour@6wind.com>
+ Gilad Berman <giladb@mellanox.com>
++Girish Kumar <2girishkumar@gmail.com>
+ Girish Nandibasappa <girish.nandibasappa@amd.com>
+ Gong Deli <gnnnnng@gmail.com>
+ Gordon Noonan <gordon.noonan@intel.com>
+diff --git a/doc/guides/freebsd_gsg/build_dpdk.rst
+b/doc/guides/freebsd_gsg/build_dpdk.rst
+index 9dafa64e..e6443978 100644
+--- a/doc/guides/freebsd_gsg/build_dpdk.rst
++++ b/doc/guides/freebsd_gsg/build_dpdk.rst
+@@ -163,6 +163,34 @@ running kernel prior to running any DPDK
+application, e.g. using::
+
+     kldload nic_uio
+
++Some devices (notably AWS ENA with Low Latency Queues) need
+write-combining (WC)
++on a PCI memory BAR so that descriptor/header push uses WC/PAT correctly.
++Enable this **before** loading ``nic_uio``. Defaults are fail-closed: both
++tunables default to ``0``, so WC is off and ``wc_bar_mask=0`` selects **no**
++BARs. Non-prefetchable / I/O BARs are never remapped even if their mask bit
++is set::
++
++    kenv hw.nic_uio.wc_activate=1
++    kenv hw.nic_uio.wc_bar_mask=0x4   # required for ENA LLQ (BAR 2)
++    kldload nic_uio
++
++Semantics:
++
++* ``hw.nic_uio.wc_activate`` defaults to ``0`` (master off; no WC).
++* ``hw.nic_uio.wc_bar_mask`` defaults to ``0`` (selects no BARs). WC is
++  attempted only when ``wc_activate != 0``, the bit ``(1 << bar)`` is set in
++  the mask, and the BAR is **prefetchable memory**
++  (``PCIM_BAR_MEM_PREFETCH``).
++* I/O BARs and non-prefetchable memory BARs (control/register space such as
++  ENA BAR0) are always rejected. An explicit mask bit cannot WC a
++  non-prefetchable BAR.
++* For AWS ENA LLQ both ``wc_activate=1`` **and** ``wc_bar_mask=0x4`` (BAR 2)
++  are **required**.
++
++These values may also be placed in ``/boot/loader.conf`` before
++``nic_uio_load``. Supported on ``i386`` / ``amd64`` / ``aarch64`` only
++(same arch gate as FreeBSD ``ena(4)``).
++
+ .. note::
+
+     If the ports to be used are currently bound to a existing kernel driver
+diff --git a/doc/guides/nics/ena.rst b/doc/guides/nics/ena.rst
+index d829e885..4ce52cf5 100644
+--- a/doc/guides/nics/ena.rst
++++ b/doc/guides/nics/ena.rst
+@@ -175,18 +175,24 @@ ENA Configuration Parameters
+ Building DPDK
+ -------------
+
+-See :doc:`/linux_gsg/build_dpdk` for instructions.
++See :doc:`/linux_gsg/build_dpdk` for Linux instructions, or
++:doc:`/freebsd_gsg/build_dpdk` when building on FreeBSD.
+
+ By default the ENA PMD library will be built into the DPDK library.
+
+-For configuring and using UIO and VFIO frameworks,
+-please also refer the :doc:`/linux_gsg/index`.
++For configuring and using UIO and VFIO frameworks on Linux,
++please also refer the :doc:`/linux_gsg/index`. On FreeBSD use ``nic_uio``
++as described in the FreeBSD Getting Started Guide.
+
+ Supported Operating Systems
+ ---------------------------
+
+-Any Linux distribution fulfilling the conditions described in
+-:doc:`/linux_gsg/sys_reqs` or refer to :doc:`/rel_notes/index`.
++Primary documentation and CI focus is Linux (see
++:doc:`/linux_gsg/sys_reqs` and :doc:`/rel_notes/index`). The ENA PMD also
++builds on FreeBSD; LLQ with write-combining works via the ``nic_uio``
++tunables described under Prerequisites below (see also the FreeBSD GSG
++and `AWS ENA PMD documentation
++<https://github.com/amzn/amzn-drivers/tree/master/userspace/dpdk/README.md>`_).
+
+ Prerequisites
+ -------------
+@@ -194,14 +200,25 @@ Prerequisites
+ #. Prepare the system as recommended by DPDK suite.  This includes environment
+    variables, hugepages configuration, tool-chains and configuration.
+
+-#. ENA PMD can operate with ``vfio-pci`` (*), ``igb_uio``, or
+``uio_pci_generic`` driver.
++#. ENA PMD can operate with ``vfio-pci`` (*), ``igb_uio``, or
+``uio_pci_generic``
++   on Linux. On FreeBSD, bind with ``nic_uio`` (see FreeBSD GSG); LLQ WC
++   uses the tunables below.
+
+    (*) ENAv2 hardware supports Low Latency Queue v2 (LLQv2). This feature
+    reduces the latency of the packets by pushing the header directly through
+    the PCI to the device, before the DMA is even triggered. For proper work
+    kernel PCI driver must support write-combining (WC).
+    In DPDK ``igb_uio`` it must be enabled by loading module with
+-   ``wc_activate=1`` flag (example below). However, mainline's vfio-pci
++   ``wc_activate=1`` flag (example below). On FreeBSD, enable WC in
++   ``nic_uio`` with **both**::
++
++      kenv hw.nic_uio.wc_activate=1
++      kenv hw.nic_uio.wc_bar_mask=0x4
++
++   before ``kldload nic_uio``. Both ``wc_activate=1`` and
++   ``wc_bar_mask=0x4`` (BAR 2) are **required** for ENA LLQ. Defaults are
++   fail-closed (mask ``0`` selects no BARs); only prefetchable memory BARs
++   are eligible for WC. However, mainline's vfio-pci
+    driver in kernel doesn't have WC support yet (planned to be added).
+    If vfio-pci is used user should follow `AWS ENA PMD documentation
+    <https://github.com/amzn/amzn-drivers/tree/master/userspace/dpdk/README.md>`_.
+@@ -209,6 +226,12 @@ Prerequisites
+ #. For ``igb_uio``:
+    Insert ``igb_uio`` kernel module using the command ``modprobe uio;
+insmod igb_uio.ko wc_activate=1``
+
++#. For FreeBSD ``nic_uio``:
++   Set ``kenv hw.nic_uio.wc_activate=1`` and
++   ``kenv hw.nic_uio.wc_bar_mask=0x4`` (ENA LLQ BAR 2), then
++   ``kldload nic_uio``. Both tunables are required. See the FreeBSD
++   Getting Started Guide.
++
+ #. For ``vfio-pci``:
+    Insert ``vfio-pci`` kernel module using the command ``modprobe vfio-pci``
+    Please make sure that ``IOMMU`` is enabled in your system,
+diff --git a/doc/guides/rel_notes/release_27_03.rst
+b/doc/guides/rel_notes/release_27_03.rst
+index a91813fa..45f67c48 100644
+--- a/doc/guides/rel_notes/release_27_03.rst
++++ b/doc/guides/rel_notes/release_27_03.rst
+@@ -55,6 +55,17 @@ New Features
+      Also, make sure to start the actual text at the margin.
+      =======================================================
+
++* **FreeBSD nic_uio: add optional write-combining for PCI BAR mmap (ENA LLQ).**
++
++  Added ``hw.nic_uio.wc_activate`` and ``hw.nic_uio.wc_bar_mask`` tunables so
++  selected **prefetchable** memory BARs can be mapped with
++  ``VM_MEMATTR_WRITE_COMBINING``, matching FreeBSD ``ena(4)`` and Linux
++  ``igb_uio`` ``wc_activate=1``. Defaults are fail-closed (both default to
++  ``0``; mask ``0`` selects no BARs). WC requires activate, a mask bit, and
++  a prefetchable memory BAR; I/O and non-prefetchable BARs are never
++  remapped. For ENA LLQ both ``wc_activate=1`` and ``wc_bar_mask=0x4`` are
++  required.
++
+
+ Removed Items
+ -------------
+diff --git a/kernel/freebsd/nic_uio/nic_uio.c b/kernel/freebsd/nic_uio/nic_uio.c
+index 00438928..e205637c 100644
+--- a/kernel/freebsd/nic_uio/nic_uio.c
++++ b/kernel/freebsd/nic_uio/nic_uio.c
+@@ -19,6 +19,7 @@ __FBSDID("$FreeBSD$");
+ #include <dev/pci/pcivar.h> /* For pci_get macros! */
+ #include <dev/pci/pcireg.h> /* The softc holds our per-instance data. */
+ #include <vm/vm.h>
++#include <vm/pmap.h>
+ #include <vm/uma.h>
+ #include <vm/vm_object.h>
+ #include <vm/vm_page.h>
+@@ -31,6 +32,18 @@ __FBSDID("$FreeBSD$");
+ static device_t detached_devices[MAX_DETACHED_DEVICES] = {};
+ static int num_detached = 0;
+
++/*
++ * Write-combining (WC) for PCI memory BARs (ENA LLQ, etc.).
++ * Fail-closed: both tunables default to 0 (BSS). WC only when
++ * wc_activate != 0, the corresponding wc_bar_mask bit is set, and the
++ * BAR is prefetchable memory (PCIM_BAR_MEM_PREFETCH). Mask 0 selects
++ * no BARs. ENA LLQ requires wc_activate=1 and wc_bar_mask=0x4 (BAR2).
++ */
++static int nic_uio_wc_activate;
++static int nic_uio_wc_bar_mask;
++TUNABLE_INT("hw.nic_uio.wc_activate", &nic_uio_wc_activate);
++TUNABLE_INT("hw.nic_uio.wc_bar_mask", &nic_uio_wc_bar_mask);
++
+ struct nic_uio_softc {
+ 	device_t        dev_t;
+ 	struct cdev     *my_cdev;
+@@ -38,6 +51,7 @@ struct nic_uio_softc {
+ 	struct resource *bar_res[MAX_BARS];
+ 	u_long           bar_start[MAX_BARS];
+ 	u_long           bar_size[MAX_BARS];
++	int              bar_wc[MAX_BARS];
+ };
+
+ /* Function prototypes */
+@@ -87,11 +101,92 @@ DRIVER_MODULE(nic_uio, pci, nic_uio_driver,
+nic_uio_devclass, nic_uio_modevent,
+ DRIVER_MODULE(nic_uio, pci, nic_uio_driver, nic_uio_modevent, 0);
+ #endif
+
++/*
++ * Compat: FreeBSD 16+ (>= 1600016) takes void *; 14/15 need vm_offset_t.
++ */
++static inline int
++nic_uio_pmap_change_attr(void *va, vm_size_t len, int mode)
++{
++#if __FreeBSD_version >= 1600016
++	return pmap_change_attr(va, len, mode);
++#else
++	return pmap_change_attr((vm_offset_t)va, len, mode);
++#endif
++}
++
++/* Non-zero if WC should be attempted for this BAR (config dword given). */
++static int
++nic_uio_wc_wanted(unsigned int bar, uint32_t bar_val)
++{
++
++	if (!nic_uio_wc_activate)
++		return 0;
++	if ((nic_uio_wc_bar_mask & (1U << bar)) == 0)
++		return 0;
++	if (PCI_BAR_IO(bar_val))
++		return 0;
++	if ((bar_val & PCIM_BAR_MEM_PREFETCH) == 0)
++		return 0;
++	return 1;
++}
++
++static void
++nic_uio_try_enable_wc(struct nic_uio_softc *sc, unsigned int bar)
++{
++#if defined(__i386) || defined(__amd64) || defined(__aarch64__)
++	int error;
++
++	error = nic_uio_pmap_change_attr(
++	    rman_get_virtual(sc->bar_res[bar]),
++	    rman_get_size(sc->bar_res[bar]),
++	    VM_MEMATTR_WRITE_COMBINING);
++	if (error == 0) {
++		sc->bar_wc[bar] = 1;
++		device_printf(sc->dev_t,
++		    "Enabled write-combining on BAR %u\n", bar);
++	} else {
++		device_printf(sc->dev_t,
++		    "Failed to enable write-combining on BAR %u: %d\n",
++		    bar, error);
++	}
++#else
++	device_printf(sc->dev_t,
++	    "Write-combining not supported on this architecture\n");
++#endif
++}
++
+ static int
+ nic_uio_mmap(struct cdev *cdev, vm_ooffset_t offset, vm_paddr_t *paddr,
+ 		int prot, vm_memattr_t *memattr)
+ {
++	struct nic_uio_softc *sc = cdev->si_drv1;
++	int i;
++
+ 	*paddr = offset;
++
++	/*
++	 * Match kernel mapping attribute (PAT aliasing). WC only on arches
++	 * that define VM_MEMATTR_WRITE_COMBINING (ena(4) arch macros).
++	 */
++#if defined(__i386) || defined(__amd64) || defined(__aarch64__)
++	if (sc != NULL) {
++		for (i = 0; i < MAX_BARS; i++) {
++			if (sc->bar_res[i] == NULL || !sc->bar_wc[i])
++				continue;
++			if (offset >= (vm_ooffset_t)sc->bar_start[i] &&
++			    offset < (vm_ooffset_t)(sc->bar_start[i] +
++				sc->bar_size[i])) {
++				*memattr = VM_MEMATTR_WRITE_COMBINING;
++				break;
++			}
++		}
++	}
++#else
++	(void)sc;
++	(void)i;
++	(void)memattr;
++#endif
++
+ 	return 0;
+ }
+
+@@ -106,19 +201,27 @@ nic_uio_mmap_single(struct cdev *cdev,
+vm_ooffset_t *offset, vm_size_t size,
+ 	 */
+ 	unsigned bar = *offset/PAGE_SIZE;
+ 	struct nic_uio_softc *sc = cdev->si_drv1;
++	uint32_t bar_val;
+
+ 	if (bar >= MAX_BARS)
+ 		return EINVAL;
+
+ 	if (sc->bar_res[bar] == NULL) {
+ 		sc->bar_id[bar] = PCIR_BAR(bar);
++		bar_val = pci_read_config(sc->dev_t, sc->bar_id[bar], 4);
+
+-		if (PCI_BAR_IO(pci_read_config(sc->dev_t, sc->bar_id[bar], 4)))
+-			sc->bar_res[bar] = bus_alloc_resource_any(sc->dev_t, SYS_RES_IOPORT,
+-					&sc->bar_id[bar], RF_ACTIVE);
+-		else
+-			sc->bar_res[bar] = bus_alloc_resource_any(sc->dev_t, SYS_RES_MEMORY,
+-					&sc->bar_id[bar], RF_ACTIVE);
++		if (PCI_BAR_IO(bar_val)) {
++			sc->bar_res[bar] = bus_alloc_resource_any(sc->dev_t,
++					SYS_RES_IOPORT, &sc->bar_id[bar],
++					RF_ACTIVE);
++		} else {
++			sc->bar_res[bar] = bus_alloc_resource_any(sc->dev_t,
++					SYS_RES_MEMORY, &sc->bar_id[bar],
++					RF_ACTIVE);
++			if (sc->bar_res[bar] != NULL &&
++			    nic_uio_wc_wanted(bar, bar_val))
++				nic_uio_try_enable_wc(sc, bar);
++		}
+ 	}
+ 	if (sc->bar_res[bar] == NULL)
+ 		return ENXIO;
+@@ -225,8 +328,10 @@ nic_uio_attach(device_t dev)
+ 		return ENXIO;
+ 	sc->my_cdev->si_drv1 = sc;
+
+-	for (i = 0; i < MAX_BARS; i++)
++	for (i = 0; i < MAX_BARS; i++) {
+ 		sc->bar_res[i] = NULL;
++		sc->bar_wc[i] = 0;
++	}
+
+ 	pci_enable_busmaster(dev);
+
+-- 
+2.47.3
