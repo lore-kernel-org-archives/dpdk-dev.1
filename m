@@ -2,50 +2,50 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1344D606A32F
-	for <dpdk-dev@archiver.kernel.org>; Mon, 14 Dec 2026 10:13:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CC86606A31D
+	for <dpdk-dev@archiver.kernel.org>; Mon, 14 Dec 2026 10:13:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=NEOvTLGw
+	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=kJkuL9Ui
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id ED946400A7;
-	Mon, 14 Dec 2026 11:12:59 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id 2A759400B7;
+	Mon, 14 Dec 2026 11:13:01 +0100 (CET)
 Received: from inva129.nxp.com (inva129.nxp.com [92.121.32.54])
- by mails.dpdk.org (Postfix) with ESMTPS id 316CA40024;
+ by mails.dpdk.org (Postfix) with ESMTPS id 7922F40024;
  Mon, 14 Dec 2026 11:12:54 +0100 (CET)
 Received: from localhost (localhost [127.0.0.1])
- by inva129.nxp.com (Postfix) with ESMTP id 0E1E46000087;
+ by inva129.nxp.com (Postfix) with ESMTP id 562A9600009B;
  Mon, 14 Dec 2026 11:12:54 +0100 (CET)
 X-Virus-Scanned: amavis at nxp.com
 Received: from inva129.nxp.com ([127.0.0.1])
  by localhost (inva129.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Hr7KCAVLrDKT; Mon, 14 Dec 2026 11:12:52 +0100 (CET)
+ id Cf979DZ2p1gT; Mon, 14 Dec 2026 11:12:51 +0100 (CET)
 Received: from aprdc01srsp001v.ap-rdc01.nxp.com
  (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
- by inva129.nxp.com (Postfix) with ESMTP id 3493B600009B;
- Mon, 14 Dec 2026 11:12:52 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 inva129.nxp.com 3493B600009B
+ by inva129.nxp.com (Postfix) with ESMTP id 80BFA60000B2;
+ Mon, 14 Dec 2026 11:12:51 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 inva129.nxp.com 80BFA60000B2
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
- s=nselector2; t=1797243172;
- bh=b/mAeyf+PR2nF6LbqkQn/I081Xzp4Y9Za2NGLJ3Sszg=;
+ s=nselector2; t=1797243171;
+ bh=WvH1UdmoxKyEhDKx0f7tu4uyNqv/yM6fay9/+vlXRSs=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=NEOvTLGwYVhc3H/cu5ybDDGNgH4QGwDev5bqxhCA98HiBLtkNZad7NQunD780pw34
- xJW29/PQWvsZMFPFwTcoRm2zFWHSEmBIis8nT2EV63Scs91UELaa4NwS93WMD2Tlv5
- zLYlYbAsaFEHJcvzUi2Vy7TxgtqrsJK4r4C1qAITwIW0I/SSqqUQyMrDvvOD6+h30I
- xQYJYx2AS67PMAlb7eQmSkQDhMOU5tBwNBO3ZFvPca6ls4lwexNx+40sQ4hD1jJyqA
- coWkJ4VrRQBYi4jWhCi/2xSsQHRJJ5IwgftXSz/IwBPQyXfM5MD25XxJ5O34RHe0J5
- qBTXvIqINT7YA==
+ b=kJkuL9Uijbohkt3xz+xKIynK4fb4+hu1AqUxHZS0JNnYQz7AW/tFywU5JXTc7wsW9
+ PKgrS3TtKt76eWCUGztG0t7FiGZGWrBIlHQr7c14H/e0F3eFAggfpTxoowuDDwf1FE
+ 6kOoq68C2j+PjLR7riS0lPpl8+bjboBRloNghg3Xdbmq5qpp7+VJsOtfcPa+OwCJic
+ dyO14UbRCuaDuXX8MUgAYIB+zGn7m4MUFnw7X1S2mJ0e7eP/Djqww61Zwk5eXGSgcQ
+ a9FPWTGPDrKIVzeJV07jz2JA7TWp4rbNAAYInnq2myMONST27xMEfOMMgGbEpfJ+F1
+ Mar0Q0zHOh1Ig==
 Received: from lsv031405.swis.in-blr01.nxp.com
  (lsv031405.swis.in-blr01.nxp.com [92.120.147.93])
- by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id AB1D018000AD;
- Mon, 14 Dec 2026 18:12:51 +0800 (+08)
+ by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id A0B7E18000A6;
+ Mon, 14 Dec 2026 18:12:50 +0800 (+08)
 From: Prashant Gupta <prashant.gupta_3@nxp.com>
 To: stephen@networkplumber.org,
 	dev@dpdk.org
 Cc: jun.yang@nxp.com,
 	stable@dpdk.org
-Subject: [PATCH v3-S1 6/6] net/dpaa2: fix scatter-gather conversion in event Rx
-Date: Mon, 14 Dec 2026 15:42:48 +0530
-Message-ID: <20261214101248.940244-7-prashant.gupta_3@nxp.com>
+Subject: [PATCH v3-S1 3/6] net/dpaa2: fix annotation prefetch in event Rx
+Date: Mon, 14 Dec 2026 15:42:45 +0530
+Message-ID: <20261214101248.940244-4-prashant.gupta_3@nxp.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261214101248.940244-1-prashant.gupta_3@nxp.com>
 References: <20261211130356.88574-1-prashant.gupta_3@nxp.com>
@@ -71,68 +71,91 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jun Yang <jun.yang@nxp.com>
 
-Parallel, atomic and ordered event Rx callbacks use the single-buffer
-converter for all descriptors, treating the scatter-gather table as
-packet data. Select the existing converter by FD format so SG frames
-are delivered as mbuf chains.
+The event Rx callbacks use the frame IOVA as a CPU address, so the
+prefetch targets the wrong address in IOVA-as-PA mode.
 
-Fixes: b677d4c6d281 ("net/dpaa2: add API for event Rx adapter")
-Fixes: 2d3788631862 ("net/dpaa2: support atomic queues")
+Translate the IOVA before prefetching annotation word3. Skip this
+prefetch on LX2160A, as the polling path does. Force-inline the
+next-packet prefetch wrapper to avoid an extra call per packet.
+
+Fixes: 8fc28889bd44 ("net/dpaa2: prefetch the annotation in event processing")
 Fixes: 16c4a3c46ab7 ("bus/fslmc: add enqueue response read in qbman")
 Cc: stable@dpdk.org
 
 Signed-off-by: Jun Yang <jun.yang@nxp.com>
 ---
- drivers/net/dpaa2/dpaa2_rxtx.c | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ drivers/net/dpaa2/dpaa2_rxtx.c | 28 ++++++++++++++--------------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
 diff --git a/drivers/net/dpaa2/dpaa2_rxtx.c b/drivers/net/dpaa2/dpaa2_rxtx.c
-index 219928fd65..2e1d16acf2 100644
+index 7d0e2c6a39..a3f066d193 100644
 --- a/drivers/net/dpaa2/dpaa2_rxtx.c
 +++ b/drivers/net/dpaa2/dpaa2_rxtx.c
-@@ -1044,6 +1044,15 @@ dpaa2_dev_prefetch_rx_channel(void *queue, struct rte_mbuf **bufs,
- 	return dpaa2_dev_prefetch_rx_common(queue, bufs, nb_pkts, true);
+@@ -572,23 +572,23 @@ eth_mbuf_to_sg_fd(struct rte_mbuf *mbuf,
+ 	return 0;
  }
  
-+static __rte_always_inline struct rte_mbuf *
-+dpaa2_event_rx_fd_to_mbuf(const struct qbman_fd *fd, int port_id)
+-static inline void
+-dpaa2_dev_prefetch_next_psr(const struct qbman_result *dq)
++static __rte_always_inline void
++dpaa2_annotation_prefetch(const struct qbman_fd *fd)
+ {
+-	const struct qbman_fd *fd;
+ 	const struct dpaa2_annot_hdr *annotation;
+ 	uint64_t annot_iova;
+ 
+-	dq++;
+-
+-	fd = qbman_result_DQ_fd(dq);
+ 	annot_iova = DPAA2_GET_FD_ADDR(fd) + DPAA2_FD_PTA_SIZE;
+ 	annotation = DPAA2_IOVA_TO_VADDR(annot_iova);
+-
+-	/** Prefetch from word3 to parse next header.*/
+ 	rte_prefetch0(&annotation->word3);
+ }
+ 
++static __rte_always_inline void
++dpaa2_dev_prefetch_next_psr(const struct qbman_result *dq)
 +{
-+	if (unlikely(DPAA2_FD_GET_FORMAT(fd) == qbman_fd_sg))
-+		return eth_sg_fd_to_mbuf(fd, port_id);
-+
-+	return eth_fd_to_mbuf(fd, port_id);
++	dpaa2_annotation_prefetch(qbman_result_DQ_fd(dq + 1));
 +}
 +
- void __rte_hot
- dpaa2_dev_process_parallel_event(struct qbman_swp *swp,
- 				 const struct qbman_fd *fd,
-@@ -1062,7 +1071,7 @@ dpaa2_dev_process_parallel_event(struct qbman_swp *swp,
- 	ev->queue_id = rxq->ev.queue_id;
- 	ev->priority = rxq->ev.priority;
+ static void
+ eth_mbuf_to_fd(struct rte_mbuf *mbuf,
+ 	       struct qbman_fd *fd,
+@@ -1007,8 +1007,8 @@ dpaa2_dev_process_parallel_event(struct qbman_swp *swp,
+ 				 struct dpaa2_queue *rxq,
+ 				 struct rte_event *ev)
+ {
+-	rte_prefetch0((void *)(size_t)(DPAA2_GET_FD_ADDR(fd) +
+-		DPAA2_FD_PTA_SIZE + 16));
++	if (dpaa2_svr_family != SVR_LX2160A)
++		dpaa2_annotation_prefetch(fd);
  
--	ev->mbuf = eth_fd_to_mbuf(fd, rxq->eth_data->port_id);
-+	ev->mbuf = dpaa2_event_rx_fd_to_mbuf(fd, rxq->eth_data->port_id);
+ 	ev->flow_id = rxq->ev.flow_id;
+ 	ev->sub_event_type = rxq->ev.sub_event_type;
+@@ -1032,8 +1032,8 @@ dpaa2_dev_process_atomic_event(struct qbman_swp *swp __rte_unused,
+ {
+ 	uint8_t dqrr_index;
  
- 	qbman_swp_dqrr_consume(swp, dq);
- }
-@@ -1087,7 +1096,7 @@ dpaa2_dev_process_atomic_event(struct qbman_swp *swp __rte_unused,
- 	ev->queue_id = rxq->ev.queue_id;
- 	ev->priority = rxq->ev.priority;
+-	rte_prefetch0((void *)(size_t)(DPAA2_GET_FD_ADDR(fd) +
+-		DPAA2_FD_PTA_SIZE + 16));
++	if (dpaa2_svr_family != SVR_LX2160A)
++		dpaa2_annotation_prefetch(fd);
  
--	ev->mbuf = eth_fd_to_mbuf(fd, rxq->eth_data->port_id);
-+	ev->mbuf = dpaa2_event_rx_fd_to_mbuf(fd, rxq->eth_data->port_id);
+ 	ev->flow_id = rxq->ev.flow_id;
+ 	ev->sub_event_type = rxq->ev.sub_event_type;
+@@ -1059,8 +1059,8 @@ dpaa2_dev_process_ordered_event(struct qbman_swp *swp,
+ 				struct dpaa2_queue *rxq,
+ 				struct rte_event *ev)
+ {
+-	rte_prefetch0((void *)(size_t)(DPAA2_GET_FD_ADDR(fd) +
+-		DPAA2_FD_PTA_SIZE + 16));
++	if (dpaa2_svr_family != SVR_LX2160A)
++		dpaa2_annotation_prefetch(fd);
  
- 	dqrr_index = qbman_get_dqrr_idx(dq);
- 	*dpaa2_seqn(ev->mbuf) = dqrr_index + 1;
-@@ -1114,7 +1123,7 @@ dpaa2_dev_process_ordered_event(struct qbman_swp *swp,
- 	ev->queue_id = rxq->ev.queue_id;
- 	ev->priority = rxq->ev.priority;
- 
--	ev->mbuf = eth_fd_to_mbuf(fd, rxq->eth_data->port_id);
-+	ev->mbuf = dpaa2_event_rx_fd_to_mbuf(fd, rxq->eth_data->port_id);
- 
- 	*dpaa2_seqn(ev->mbuf) = DPAA2_ENQUEUE_FLAG_ORP;
- 	*dpaa2_seqn(ev->mbuf) |= qbman_result_DQ_odpid(dq) << DPAA2_EQCR_OPRID_SHIFT;
+ 	ev->flow_id = rxq->ev.flow_id;
+ 	ev->sub_event_type = rxq->ev.sub_event_type;
 -- 
 2.43.0
 
