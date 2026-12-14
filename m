@@ -2,97 +2,90 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8E58606A327
-	for <dpdk-dev@archiver.kernel.org>; Mon, 14 Dec 2026 13:54:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E4DD606A31D
+	for <dpdk-dev@archiver.kernel.org>; Mon, 14 Dec 2026 13:54:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jof7oovv
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ey1AIQUF
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 19928401DD;
-	Mon, 14 Dec 2026 14:52:47 +0100 (CET)
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com
- [209.85.218.52])
- by mails.dpdk.org (Postfix) with ESMTPS id 835E640034
- for <dev@dpdk.org>; Mon, 14 Dec 2026 12:10:04 +0100 (CET)
-Received: by mail-ej1-f52.google.com with SMTP id
- a640c23a62f3a-c553eed3da8so424215766b.1
- for <dev@dpdk.org>; Mon, 14 Dec 2026 03:10:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797246604; cv=none;
+	by mails.dpdk.org (Postfix) with ESMTP id 126F0401E4;
+	Mon, 14 Dec 2026 14:52:48 +0100 (CET)
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com
+ [209.85.218.41])
+ by mails.dpdk.org (Postfix) with ESMTPS id C5290400D2
+ for <dev@dpdk.org>; Mon, 14 Dec 2026 12:36:40 +0100 (CET)
+Received: by mail-ej1-f41.google.com with SMTP id
+ a640c23a62f3a-c5552e47aa3so425294466b.3
+ for <dev@dpdk.org>; Mon, 14 Dec 2026 03:36:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797248200; cv=none;
  d=google.com; s=arc-20260327;
- b=rjN06ymucVjBA/0fjf0uJ4D/c4Vip4M0cMH3IYTcc+IklsCBisnWPFygv/8X27SS0n
- 5I7r9MtATxgmZxYAnlUpMToVsI74EhDKRtlNlFFby6Wd9fRyiviT7wGvaoO92m7wmr3n
- 7smqjXxOtrBiSdPSZ8FDHJ0sqUoGrMk0NMwnhXS0KKc/HcCoWJbr+egAyW8OMhi+10PH
- HW5YFKUtb6/2fG74Xli7WPoNor/saHlAmMtVqzwAvMuIDUjUbRNbRNihOMLkqsuEeZwP
- azWf3P5RGvMpj9AjDWaYgMNpCrLzKZkY/69axzBgKqVZrBvdLOVtrShVR53QZH1yh42U
- t59A==
+ b=YNCiPdEcJlIjS5o4tdjW5GUrZ4gHGPFQCYQmaw+lN8UmvW9k0gTqPuj/nZ5+VQCovL
+ q52zbHOROIdUIrqOoh4aZE0waMHiiYJ4Ojx4F/srGqu1S3msdW8tIJj/ziN4C1/MGaDJ
+ 69yrZnbweU638miD8JJtKT9jk9XA/CZA7l66VwTpTBges0fKiTFfVzMDSSQ5RY1rxCEU
+ 52lESvzCwT5LNLjDgQwA1LbcbiWZ4QIsUbHWBLEZfSACi3jf8/LAIkILsvU5iKd4QMPl
+ UApgcJ0NbF3+auVvLvCesvJWEPSqwt9D1hJ9k6g/2K5ofs6/UZxJ9Yj/2FudcHTm+QpV
+ w8Xw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=IzetcuO8aX+T5qNsxW/fpJn7EFz+8zn3OqkqE3eBLcg=;
- fh=vmJgiWSk2kU7yIUyW5f7RWFqzGai8qj/WuLOP3Seho8=;
- b=QYHqWSBoOvNAPKjfD0n90NF/GuoU65uf1dL/M7aXN84DvddGjKVSsIxAoapH75GkA0
- 44njUk56Jf5rvPAXhDZRqCb0nouOTZLDASRfW69qz5+Xak8Tt4lGxE4XtGu258TL3PwQ
- sYo7/VEfDsOgo1SGjD6Cn7Mba18XCx+MtniHVdatCAdXDtSf/RrDR43c3l2yyL3iStDY
- 9qqF0RaI1/RNCbaXwZ1+fSLP3ZO0DAw3xYM1vKz+pYdutRhPJIvwtq9Xqn21vnsDWqN0
- Q+T/nicMIbWPCHmRDt3BHC69IzOEs/BcDGZA7Ki1xub1b3D4ufyMpQxK31+nElcf9CSS
- nYeQ==; darn=dpdk.org
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=UejhuQyD8RP0LTbPY/plFEmN+GLXKFyha7sjGEPfIsA=;
+ fh=hBS5T9suD94biX8hNVkBNMRRRABAfebOtVGGCORvsyg=;
+ b=fBFK7c3QjedUljKasVx024x/p1C0pudgZoA3qDwZyuwIxPJUTDPvAP1EWmUUvSpb+B
+ O1D8H37VpcaBHtd+ORwacP8dmJLzSlmW6bBtiv+h6trL0KksLNfcFTr65SiKB/EA9IEl
+ UI4KziOuIp1I0929omsu6ku+IOeyP9cCDWcC23uTSXe13ONKm7Y/cobhs1YrVQeIiX1U
+ zbybAozzcpXloMSj8fAQlksguWPyyokqbQdBI17RDFemLG2Ef73TMRJ61GyUuggnWa3A
+ ygLHRoUC9ektVJMWOXaDziyVXQaAOnipsA9FdGD/BUa4SX6COxO5aHXn4FKSrp/FtRtz
+ +aEA==; darn=dpdk.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797246604; x=1797851404; darn=dpdk.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=IzetcuO8aX+T5qNsxW/fpJn7EFz+8zn3OqkqE3eBLcg=;
- b=Jof7oovvXKn6eRDXFnP7vFCZyIrN+ms66ViwyqFaqw/ny69yS9K/BUVwxKnS8k0vPR
- Hz98+gJOrjFO0HM8Q+SaMi3gasXS9qFlY2mxBh3UIRatSQq+QDw5EWToVm+Ip7Gt6b7T
- Mfc9dyvTHq5hdfjTIQRFpxjSuwWlJKEyqTy6ObTBOc/Fdr1/rNezTTGDtX4aPvF/fRVv
- wHozmYUHYndoxLjlTUEQbCDctLN15RKI5BYu2YPLQmV98350QC2WfOptIn9HoeBXz/no
- RKvcqySTQO8da83BcGxPFHaDwOzMlZ4Sc8Buz5E+zPknaQeA58Qmp3pToK70GVehegwR
- pVeA==
+ d=gmail.com; s=20260707; t=1797248200; x=1797853000; darn=dpdk.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=UejhuQyD8RP0LTbPY/plFEmN+GLXKFyha7sjGEPfIsA=;
+ b=Ey1AIQUF/giCatENJnxrHgbzwHeMojEaI1gwMU2N6nvaZnTiEiX8pV0fG+tdhktuAz
+ HfngrLHr5mYQHuElYDgYBmj7GjoVCdoM8vXMG7FKqF+U65z0HLRc+Qqri25+edi8W7v/
+ 01MOmiVXkU3ibDDiAUcQDl3Rbpik4naINb6AGjx9Z2DU7jTnkHynlJ9AmmCmlrnyEpXJ
+ el/2Z+/O8ITW48uGJIikAubrr5k3h9rvoK7gT7i/gvjn1wlwB4HpmrzVxoz28zXkK7oq
+ 9Jre+kNrt8SR/5iuf0WXx2m7UENDvLBZCu11CGAzCxQzWIaAuTSnc4mfi/e/kk3Nzb9w
+ YUMQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797246604; x=1797851404;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=IzetcuO8aX+T5qNsxW/fpJn7EFz+8zn3OqkqE3eBLcg=;
- b=edSqLy4W5xz8hwBQE8YEKfc/yqUNb5W60oRI2jdKylG/VG4QZ2ue+IgDcFGIw8PEpc
- bYp02DrCdxuxyB24lNv7Lp/iZvYDe5yxHoDT279beg/EUh3jbFdxfaH/Lt7XH59dMSAW
- su7a2V3mH1iLQl8/xmy6I25cNWMOAS+HDWT+UFXGSxEBRhbaiNVwc6PVzGkZnhv9CcSj
- q2uEJKibZORxUjTqklwvQZuhzsZvnF99iqZMQ5/mWIIzUyOc12g8fdnc0BQFH0Z65GzH
- J6ydKaxu15uEi6iQmq+UghhJ12B1zpWKhPp1QLlLbPIFu0FyzrPsg6vpFcJ9WekgewLL
- kgzw==
-X-Forwarded-Encrypted: i=1;
- AL+hErFQ7oqqHx3S8s79r4j8WMYbZ9Vpu6l/qtlnqcfHVnpUj0HodIva8ksDRcKqsW15//nZ0sI=@dpdk.org
-X-Gm-Message-State: AB4q+uGjv4ECpLfdTmwIPdyJB+qi2ncIJZTqEgoy0XHvs8JOoM5nIbrh
- D2DsUa5zQsRoClJElrQdMUoKBJqrkahQBxTY4LMSd9dflqv4ibjWWEMppYYW2NypLTtTiN+hoI2
- qsvLiwADVrdxH2XLunGCjF/m0GFrZ5Nc=
-X-Gm-Gg: AZFdTZf4rBp+awxDYJJVUSY/HdiNv6VHJEi3n8FV2FFW4EulsHyDoIT3Vju3bqTN0O5
- wB5ZuQpZr9WSY7Jn+5dVSBB95mVt7ICFc5/vwZf7cgqZ5SkHO3XP/1fHTPGBpSPThOYrZ4H4XjZ
- IjJdrABxxdLGERWTKwPVi0pCfb5z/9+qc9RsOPP44VWlOFFXydBuKCLpZEnJLFdoACcDvPfufWJ
- HDyfQoC4UXnkAP9jCEg250fHcaTzT+IVAhufbq1nIjHPspJcyGO3bxYN6+n+JNdAOM6MHTyyXMK
- 6VPGRxJRE7UUjVpiZo1XPMjp8cLDcbzhnk2SByvADfJYoT4ks1gzOKa0pTGc9n48xQ/KSNR7Jof
- HEfzxLokoe2egW0x5TZsBVnw3Rvoyi8iMivxl5C3djKVkWY+RrQYJpmiIbF9UfUL3LDzMHPMXxK
- fgfrBzc54Lyg67KYaGN2RqAvxl0aeup8QEVA==
-X-Received: by 2002:a17:907:da4:b0:c55:5357:606e with SMTP id
- a640c23a62f3a-c55f39b63f6mr348377566b.32.1797246603616; Mon, 14 Dec 2026
- 03:10:03 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797248200; x=1797853000;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=UejhuQyD8RP0LTbPY/plFEmN+GLXKFyha7sjGEPfIsA=;
+ b=Lob9/GAwGu0YMkh71pA4wW/VEYiMPNTivvWdonXvM4kZ7Q2b3KqFa2I00PjiuFJHE5
+ l1eT55uWDVOFwpPVeIOdk1fLxeZFz0KG2BHC2rWwtPq1BlkUUAwwbNnwS9l4O0ci1Akv
+ eFf4LhDGXkawfwa7uQTLsIp2VUqKC3QHenzKuLf9b2mUB7kLMsAhzS8K8eVVHSA+cdSu
+ S0J82zmNHkWnqnqR/GrM+kmr5l+6CMr+jB+a/aV7wwlVPa6dHb/wxkS1+KcHZFRBbdJw
+ YtHILp+lnWKYKSZY5/rDFcnJqUO6c7bHBIV2AobV3JGNL99sCpG0EjIehlxM2ieXz9Pg
+ /Dww==
+X-Gm-Message-State: AB4q+uHTvRPJ0dHu9B4hq7AOEL8bVi4F+m0FFLTMSAvRKj0VVwtlzs+L
+ 0Nafi6nL6QA2vJb/2DAjPsPlQelM3eX5b7s7NulEMQwx39pEyZZKNw+U3tcPEexXn0wxj/ofNsK
+ zWroIgnd1gUnKzyROuxGERwAtk5Dv2tk=
+X-Gm-Gg: AZFdTZf9ts+vGlXqnhI7hU5pYO8o6Fm6GFDtGTXDUPR8yRNBsq78HPKnj3abwCemenz
+ fDYWMxODF5CTlxEcFRD6asbUplFKpTuw68KQEvWcMiZLMcMBf/HlPCCI2qTjyk5RRkc+EGRP4RP
+ TBpn9GZ5HK8XGJHTf9JCadQTkBypd6lIz4NtYSOXQeKTmVNt02crKfBFTUqKJqoRvhVfiOBVquS
+ 82yYbFqsCmEF8/3wtyiTUAOhV+yK4LszTC1igvj9JJuL2n9O9FnfWStqhA0SdASltIT5f0dV69w
+ t9JdI7bt3kY2kZF+wdzt8njtTe56dfdKGsov1GAchlgFASCWCwl2xFVnMP0vYERQTFGAIZVzQ8/
+ jZKbiSf14YYhocEyfWiLG4ouoCgUX7115U0JJgyqkdJpjbcxqPbZr5Hsxd7KoUBdAiLt0ETy/q1
+ mOGiZENJdvqt3J
+X-Received: by 2002:a05:6938:e08a:b0:c56:b19:435b with SMTP id
+ a640c23a62f3a-c560b1984f6mr156416766b.46.1797248200067; Mon, 14 Dec 2026
+ 03:36:40 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261113143429.6366-1-ms.bulatov7@gmail.com>
- <CAEyM3Y0WgRTmaD0G-=cdcjRyYB4ru9dyU=vLqb_9taXUizVPgw@mail.gmail.com>
- <20261209084917.65ecaca0@phoenix.local>
-In-Reply-To: <20261209084917.65ecaca0@phoenix.local>
+References: <20261116172037.5347-1-ms.bulatov7@gmail.com>
+In-Reply-To: <20261116172037.5347-1-ms.bulatov7@gmail.com>
 From: =?UTF-8?B?0JzQsNGA0Log0JHRg9C70LDRgtC+0LI=?= <ms.bulatov7@gmail.com>
-Date: Mon, 14 Dec 2026 14:09:50 +0300
-X-Gm-Features: Aa3M54oo4fvdwJZegRozZNNxcOIjJpeDghvOlMFDBX9WrtzW5zVImwxXAFNyvX4
-Message-ID: <CAEyM3Y0=DCfJ-ufdHPp4Csiajmk1WKjreRLw2vk98X+7YFv+dQ@mail.gmail.com>
-Subject: Re: [PATCH 25.11] table: fix no cast overflow
-To: Stephen Hemminger <stephen@networkplumber.org>
-Cc: Cristian Dumitrescu <cristian.dumitrescu@intel.com>, dev@dpdk.org,
- stable@dpdk.org
+Date: Mon, 14 Dec 2026 14:36:26 +0300
+X-Gm-Features: Aa3M54oEiWw5R8_44l9lyHoIAKKorJaK8M2J-LTMbAb_LDe_f1FJa2EeQnWUfqA
+Message-ID: <CAEyM3Y15jV-CWGSDR1-U5ZfLd56DMo96orFD-BjrX7PeGzsm6g@mail.gmail.com>
+Subject: Re: [PATCH v2] net/nfp: fix wrong argument order in nfp_encode_basic
+To: Chaoyong He <chaoyong.he@corigine.com>, 
+ =?UTF-8?Q?Niklas_S=C3=B6derlund?= <niklas.soderlund@corigine.com>
+Cc: dev@dpdk.org, stable@dpdk.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 X-Mailman-Approved-At: Mon, 14 Dec 2026 14:52:31 +0100
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
@@ -103,120 +96,90 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-I have incorporated all feedback into the new version of the patch:
-[PATCH 25.11 v2] table: fix overflow issue during table lookups
-(submitted on December 10, 2026). I also submitted the patch for
-the 25.11 version, as this code is no longer present in the `main`
-branch (b9f15a731fdaedecdbf68859448aa73f5f152688). However,
-I do not see the new version of the patch in the general Patchwork
-list. Could you please clarify if anything else is required on my part,
-or should I simply wait for the patch to be accepted?
+Hi,
+Gentle ping on this patch.
+Let me know if you need any changes or additional information.
+Thanks,
+Mark.
 
-The same applies to all other patches I submitted on 2026-12-10.
-I have applied all requested changes based on the feedback
-received, but they do not appear in the Patchwork list.
-
-[PATCH v2] table: fix overflow of 32-bit fields
-[PATCH v2] net/qede/base: fix division by zero
-
-On Wed, 9 Dec 2026 at 19:49, Stephen Hemminger
-<stephen@networkplumber.org> wrote:
+On Mon, 16 Nov 2026 at 20:20, Mark Bulatov <ms.bulatov7@gmail.com> wrote:
 >
-> On Wed, 9 Dec 2026 11:36:26 +0300
-> =D0=9C=D0=B0=D1=80=D0=BA =D0=91=D1=83=D0=BB=D0=B0=D1=82=D0=BE=D0=B2 <ms.b=
-ulatov7@gmail.com> wrote:
+> The function nfp_encode_basic_qdr() takes cpp_tgt as its second argument
+> and dest_island as its third. However, the implementation of this function
+> implies the opposite: dest_island should be the second argument, and
+> cpp_tgt the third.
 >
-> > Hi,
-> > Gentle ping on this patch. Please let me know if any changes or further
-> > information are needed (I will fix the tags "Fixes" and the "From" fiel=
-d in
-> > version 2 of the patch).
-> > Thanks,
-> > Mark.
+> nfp_encode_basic_qdr() takes dest_island as its second argument and
+> cpp_tgt as its third, but all callers in nfp_encode_basic() pass them
+> in the opposite order. As a result nfp_decode_basic() gets the island
+> ID as the target, and the island check compares against NFP_CPP_TARGET_QDR
+> instead of the requested island.
 >
-> This patch dos not apply to current DPDK and was not valid.
+> Fix this by swapping the arguments.
 >
-> AI review:
-> Review: [PATCH 25.11] table: fix no cast overflow
-> Checked against v25.11 lib/table/rte_table_hash_key{8,16,32}.c
+> Found by Linux Verification Center (linuxtesting.org) with SVACE.
 >
-> Error
+> Fixes: e6858e7e7cd3 ("net/nfp: move shared target logic to own file")
+> Cc: stable@dpdk.org
 >
-> 1. The patch changes nothing. In all three create_ext functions:
+> Signed-off-by: Mark Bulatov <ms.bulatov7@gmail.com>
+> ---
+> v2 changes: Correction of the 'Fixes' tag and description
 >
->         uint64_t bucket_size, stack_size, total_size;
->         uint32_t n_buckets_ext, i;
->         ...
->         total_size =3D sizeof(struct rte_table_hash) +
->                 (p->n_buckets + n_buckets_ext) * bucket_size + stack_size=
-;
+> v1 link:
+> https://patches.dpdk.org/project/dpdk/patch/20261113142823.5918-1-ms.bulatov7@gmail.com/
 >
->    bucket_size is uint64_t, so the multiplication is already done in
->    64 bits by the usual arithmetic conversions. The cast added here is
->    on an operand that gets converted anyway. Same object code before
->    and after.
+>  drivers/net/nfp/nfpcore/nfp_target.c | 8 ++++----
+>  1 file changed, 4 insertions(+), 4 deletions(-)
 >
->    The commit message says the sum fits in 32 bits (true: n_buckets
->    <=3D 2^31, n_buckets_ext <=3D 2^30 + 3) and the multiply overflows
->    (false). This is an SVACE false positive.
+> diff --git a/drivers/net/nfp/nfpcore/nfp_target.c b/drivers/net/nfp/nfpcore/nfp_target.c
+> index 0e7a5cbb05..239ffff869 100644
+> --- a/drivers/net/nfp/nfpcore/nfp_target.c
+> +++ b/drivers/net/nfp/nfpcore/nfp_target.c
+> @@ -728,7 +728,7 @@ nfp_encode_basic(uint64_t *addr,
+>                          * address but we can verify if the existing contents
+>                          * will point to a valid island.
+>                          */
+> -                       return nfp_encode_basic_qdr(*addr, cpp_tgt, dest_island,
+> +                       return nfp_encode_basic_qdr(*addr, dest_island, cpp_tgt,
+>                                         mode, addr40, isld1, isld0);
+>                 }
 >
-> 2. The real 32-bit overflow is a few lines further down and is not
->    touched. struct rte_table_hash has
+> @@ -741,7 +741,7 @@ nfp_encode_basic(uint64_t *addr,
+>                 return 0;
+>         case 1:
+>                 if (cpp_tgt == NFP_CPP_TARGET_QDR && addr40 == 0) {
+> -                       return nfp_encode_basic_qdr(*addr, cpp_tgt, dest_island,
+> +                       return nfp_encode_basic_qdr(*addr, dest_island, cpp_tgt,
+>                                         mode, addr40, isld1, isld0);
+>                 }
 >
->         uint32_t n_buckets;
->         uint32_t bucket_size;
+> @@ -763,7 +763,7 @@ nfp_encode_basic(uint64_t *addr,
+>                 if (cpp_tgt == NFP_CPP_TARGET_QDR && addr40 == 0) {
+>                         /* iid<0> = addr<30> = channel<0> */
+>                         /* channel<1> = addr<31> = Index */
+> -                       return nfp_encode_basic_qdr(*addr, cpp_tgt, dest_island,
+> +                       return nfp_encode_basic_qdr(*addr, dest_island, cpp_tgt,
+>                                         mode, addr40, isld1, isld0);
+>                 }
 >
->    and every index into f->memory[] is uint32_t * uint32_t:
+> @@ -786,7 +786,7 @@ nfp_encode_basic(uint64_t *addr,
+>                          * iid<1> = addr<30> = channel<0>
+>                          * channel<1> = addr<31> = Index
+>                          */
+> -                       return nfp_encode_basic_qdr(*addr, cpp_tgt, dest_island,
+> +                       return nfp_encode_basic_qdr(*addr, dest_island, cpp_tgt,
+>                                         mode, addr40, isld1, isld0);
+>                 }
 >
->         f->stack =3D (uint32_t *)
->                 &f->memory[(p->n_buckets + n_buckets_ext) * f->bucket_siz=
-e];
+> --
+> 2.39.5
 >
->         bucket =3D ... &f->memory[bucket_index * f->bucket_size];
->
->         bucket =3D ... &f->memory[(f->n_buckets + bucket_index) *
->                         f->bucket_size];
->
->    plus the lookup macros and the lru create loop. total_size is
->    computed in 64 bits and the allocation succeeds, but once the
->    bucket array passes 4 GB (e.g. key32, 2^24 buckets of 256 bytes)
->    these offsets wrap and stack/buckets alias low memory in the
->    table. key8 line 418, key16 line 431, key32 line 441 for the
->    stack pointer; the bucket lookups are in add/delete/lookup.
->
->    If the goal is to fix overflow here, fix those. Either make the
->    offset 64-bit:
->
->         &f->memory[(size_t)bucket_index * f->bucket_size]
->
->    at each site (a small inline helper taking f and index would
->    avoid repeating it), or reject tables that need more than
->    UINT32_MAX bytes of buckets in create:
->
->         if ((uint64_t)(p->n_buckets + n_buckets_ext) * bucket_size >
->             UINT32_MAX) {
->                 TABLE_LOG(ERR, "%s: table %s too large", __func__, p->nam=
-e);
->                 return NULL;
->         }
->
->    (and the equivalent for n_buckets * bucket_size in create_lru).
->    The second is the smaller change and does not touch the fast path.
->
-> Info
->
-> - Fixes: tags use 10 character hashes; DPDK wants 12.
-> - Subject prefix "[PATCH 25.11]" sent to dev@: this code is the same
->   on main. A fix goes to main first and is backported from there.
-> - The commit message should state the conditions under which the
->   bug triggers (table size), not only the tool that reported it.
->
-> Recommend: reject as is; resubmit against main fixing the f->memory
-> index arithmetic.
