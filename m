@@ -2,51 +2,53 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85BE8606A31D
-	for <dpdk-dev@archiver.kernel.org>; Mon, 14 Dec 2026 06:51:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6331606A31D
+	for <dpdk-dev@archiver.kernel.org>; Mon, 14 Dec 2026 06:51:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ibSQP5bC
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QrTgAtAD
 Received: from mails.dpdk.org (localhost [127.0.0.1])
-	by mails.dpdk.org (Postfix) with ESMTP id 0301E402CB;
-	Mon, 14 Dec 2026 07:51:00 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id AEDAF4067B;
+	Mon, 14 Dec 2026 07:51:01 +0100 (CET)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
- by mails.dpdk.org (Postfix) with ESMTPS id B8176400D5
- for <dev@dpdk.org>; Mon, 14 Dec 2026 07:50:58 +0100 (CET)
+ by mails.dpdk.org (Postfix) with ESMTPS id 6F80E400D5
+ for <dev@dpdk.org>; Mon, 14 Dec 2026 07:50:59 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797231059; x=1828767059;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=UynGuhf5JZHrJgFArknZNIsNid+yl39lw2e408Tcf6I=;
- b=ibSQP5bCz94onKIM4gxvgrbE1HhMEWH3f1AUMzXRtqqrGf2bUwULzWR6
- 9Wc8aTU2RldW0LN9mWOv2A0fQ1810WstblKb4//DqIdJgU6ndoQnMI9zL
- 4Nf5PnXbGgNOU3NPqTqRhE5o0IDYN4HtaOuOSlbiO2uN7GboMJ1e0odju
- a6mO9mReLUL5nwxbzPNZu8+y/xxqj1+7hntfDKJ0iHTA0VRY2UD6MlIDj
- pui1t2OkoN5hLnBMwaLU86A1eMoxMKF0DUZy44BGb1P4od6qhba8ImBnw
- 3/k3oEPuI0nfjxxFLtNF1YDVUn4LVnnpqJ7Cfg3XNSfW3QTxLuky7HmEx A==;
-X-CSE-ConnectionGUID: QsrFRyyLRBa2IGVoGaKD4Q==
-X-CSE-MsgGUID: NjB17bevRTqfOuDlEBJ9UA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6356893"
+ t=1797231060; x=1828767060;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=nDAyEgwy3q3vw/FMdvmiQDntVPBRzV9m11ghhjHxxoQ=;
+ b=QrTgAtADtYhflI9ojENKz2foeuVAXnbDeK+qRWygXKCVbXTv6bcfVY1l
+ j87nMLZxWqg3NfEbpFYzr2eeYjrlP9d8fjzj+DQWM/pwELvwGaYnES4Bz
+ nWgPkB/ynT5sG3XRoo2zJPDGtalkvxhaSbIJ9f/jn/iYRM58LchCVW4b0
+ HW7LyOTeSfPpOdJYJ/j56WqrcKOxlA0N5p2WQrsbiy++w8puQuJF0W6Ni
+ ifBpoV2DIAoL3PXrsi3DDCEpVcxQHXNLQ66sGNNI+68j5JC9BoSQq403p
+ SewnJouRIl58lIXnTT+OcHo4mVu8QgxVH1QVRJc/7RPjKM6pgty7xpjvR g==;
+X-CSE-ConnectionGUID: YM3IRPmDQDGQH3Zd1XWUHg==
+X-CSE-MsgGUID: dm1S08w5S8C1X3uRUyc0LQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6356894"
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6356893"
+   d="scan'208";a="6356894"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 13 Dec 2026 22:50:57 -0800
-X-CSE-ConnectionGUID: 6RK1q4dqRqeHOAXGoGFDqg==
-X-CSE-MsgGUID: zQ5oWgrxRbebPt4pNxKbuQ==
+ 13 Dec 2026 22:50:59 -0800
+X-CSE-ConnectionGUID: suWVFkW2QX2IYohC3rwVvQ==
+X-CSE-MsgGUID: 7vxMkX5USPyMb8RKMlfQAw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="16348807"
+   d="scan'208";a="16348812"
 Received: from gnrd03.iind.intel.com ([10.190.213.135])
- by orviesa004.jf.intel.com with ESMTP; 13 Dec 2026 22:50:56 -0800
+ by orviesa004.jf.intel.com with ESMTP; 13 Dec 2026 22:50:58 -0800
 From: Soumyadeep Hore <soumyadeep.hore@intel.com>
 To: dev@dpdk.org, bruce.richardson@intel.com, rajesh3.kumar@intel.com,
  aman.deep.singh@intel.com
 Cc: manoj.kumar.subbarao@intel.com
-Subject: [PATCH v1] app/testpmd: support vector Rx in ieee1588 mode
-Date: Mon, 14 Dec 2026 12:20:48 +0530
-Message-ID: <20261214065050.2451716-1-soumyadeep.hore@intel.com>
+Subject: [PATCH v1] examples/ptpclient: support vector Rx paths
+Date: Mon, 14 Dec 2026 12:20:49 +0530
+Message-ID: <20261214065050.2451716-2-soumyadeep.hore@intel.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261214065050.2451716-1-soumyadeep.hore@intel.com>
+References: <20261214065050.2451716-1-soumyadeep.hore@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -66,144 +68,165 @@ X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The ieee1588 forwarding mode received one packet per call. Vector Rx
-paths process descriptors in groups and return no packet for such
-small bursts, so on a port using a vector Rx path with timestamp
-offload (e.g. ice AVX2/AVX512) no PTP packet was received.
+The application received one packet per rte_eth_rx_burst() call.
+Vector Rx paths process descriptors in groups and return no packet
+for such small bursts, so on a port using a vector Rx path with
+timestamp offload (e.g. ice AVX2/AVX512) no PTP frame was received
+and no T1-T4 timestamps were printed.
 
-Receive bursts of the configured size and forward the packets one by
-one, so that each Tx timestamp is still checked.
+Receive packets in bursts of 32 instead.
 
-With bursts, the per-queue value returned by
-rte_eth_timesync_read_rx_timestamp() may belong to a later PTP packet
-of the same burst. When the Rx timestamp offload is enabled, report
-the per-packet mbuf timestamp instead.
+With bursts, several PTP frames can be received in a single call,
+and the per-queue value returned by
+rte_eth_timesync_read_rx_timestamp() may then belong to a later
+frame than the SYNC message. When the Rx timestamp offload is
+enabled, take the SYNC receive time from the per-packet mbuf
+timestamp field instead.
 
 Signed-off-by: Soumyadeep Hore <soumyadeep.hore@intel.com>
 ---
- app/test-pmd/ieee1588fwd.c | 53 +++++++++++++++++++++++++++-----------
- 1 file changed, 38 insertions(+), 15 deletions(-)
+ doc/guides/sample_app_ug/ptpclient.rst |  7 +++-
+ examples/ptpclient/ptpclient.c         | 52 +++++++++++++++++++-------
+ 2 files changed, 44 insertions(+), 15 deletions(-)
 
-diff --git a/app/test-pmd/ieee1588fwd.c b/app/test-pmd/ieee1588fwd.c
-index afea7735c7..6e09a421e2 100644
---- a/app/test-pmd/ieee1588fwd.c
-+++ b/app/test-pmd/ieee1588fwd.c
-@@ -6,9 +6,15 @@
+diff --git a/doc/guides/sample_app_ug/ptpclient.rst b/doc/guides/sample_app_ug/ptpclient.rst
+index 8d802ac08b..83ebc154a7 100644
+--- a/doc/guides/sample_app_ug/ptpclient.rst
++++ b/doc/guides/sample_app_ug/ptpclient.rst
+@@ -154,8 +154,11 @@ The main work of the application is done within the loop:
+     :end-before: >8 End of read packets from RX queues.
+     :dedent: 2
+ 
+-Packets are received one by one on the RX ports and, if required, PTP response
++Packets are received in bursts on the RX ports and, if required, PTP response
+ packets are transmitted on the TX ports.
++When the Rx timestamp offload is available, the SYNC receive time is taken
++from the per-packet mbuf timestamp field, so that it stays correct when several
++PTP frames are received in the same burst.
+ 
+ If the offload flags in the mbuf indicate that the packet is a PTP packet then
+ the packet is parsed to determine which type:
+@@ -164,7 +167,7 @@ the packet is parsed to determine which type:
+     :language: c
+     :start-after: Packet is parsed to determine which type. 8<
+     :end-before: >8 End of packet is parsed to determine which type.
+-    :dedent: 3
++    :dedent: 4
+ 
+ 
+ All packets are freed explicitly using ``rte_pktmbuf_free()``.
+diff --git a/examples/ptpclient/ptpclient.c b/examples/ptpclient/ptpclient.c
+index 59ce892742..7eb687eb49 100644
+--- a/examples/ptpclient/ptpclient.c
++++ b/examples/ptpclient/ptpclient.c
+@@ -16,8 +16,10 @@
  #include <rte_cycles.h>
- #include <rte_ethdev.h>
- #include <rte_flow.h>
+ #include <rte_lcore.h>
+ #include <rte_mbuf.h>
 +#include <rte_mbuf_dyn.h>
+ #include <rte_ip.h>
+ #include <rte_ptp.h>
 +#include <rte_time.h>
+ #include <limits.h>
+ #include <sys/time.h>
+ #include <getopt.h>
+@@ -30,6 +32,7 @@ static volatile bool force_quit;
  
- #include "testpmd.h"
+ #define NUM_MBUFS            8191
+ #define MBUF_CACHE_SIZE       250
++#define BURST_SIZE             32
  
-+/* Rx timestamp mbuf dynamic field, registered by PMDs with timestamp offload. */
+ #define NSEC_PER_SEC        1000000000L
+ #define KERNEL_TIME_ADJUST_LIMIT  20000
+@@ -39,6 +42,10 @@ uint32_t ptp_enabled_port_mask;
+ uint8_t ptp_enabled_port_nb;
+ static uint8_t ptp_enabled_ports[RTE_MAX_ETHPORTS];
+ 
++/* Rx timestamp mbuf dynamic field, valid when timestamp offload is enabled. */
 +static int rx_tstamp_offset = -1;
 +static uint64_t rx_tstamp_flag;
 +
- /**
-  * The structure of a PTP V2 packet.
-  *
-@@ -34,7 +40,7 @@ struct ptpv2_msg {
- /*
-  * Forwarding of IEEE1588 Precise Time Protocol (PTP) packets.
-  *
-- * In this mode, packets are received one by one and are expected to be
-+ * In this mode, packets are received in bursts and are expected to be
-  * PTP V2 L2 Ethernet frames (with the specific Ethernet type "0x88F7")
-  * containing PTP "sync" messages (version 2 at offset 1, and message ID
-  * 0 at offset 0).
-@@ -52,14 +58,20 @@ struct ptpv2_msg {
-  */
- 
- static void
--port_ieee1588_rx_timestamp_check(portid_t pi, uint32_t index)
-+port_ieee1588_rx_timestamp_check(portid_t pi, const struct rte_mbuf *mb)
- {
- 	struct timespec timestamp = {0, 0};
-+	/* For i40e we need the timesync register index, ignored by other PMDs. */
-+	uint32_t index = mb->timesync & 0x3;
- 
- 	if (rte_eth_timesync_read_rx_timestamp(pi, &timestamp, index) < 0) {
- 		printf("Port %u RX timestamp registers not valid\n", pi);
- 		return;
- 	}
-+	/* The per-queue value may belong to a later PTP packet of the burst. */
-+	if (rx_tstamp_offset >= 0 && (mb->ol_flags & rx_tstamp_flag) != 0)
-+		timestamp = rte_ns_to_timespec(*RTE_MBUF_DYNFIELD(mb,
-+				rx_tstamp_offset, const rte_mbuf_timestamp_t *));
- 	printf("Port %u RX timestamp value %ju s %lu ns\n",
- 		pi, (uintmax_t)timestamp.tv_sec, timestamp.tv_nsec);
- }
-@@ -90,20 +102,12 @@ port_ieee1588_tx_timestamp_check(portid_t pi)
- }
- 
- static bool
--ieee1588_packet_fwd(struct fwd_stream *fs)
-+ieee1588_fwd_one(struct fwd_stream *fs, struct rte_mbuf *mb)
- {
--	struct rte_mbuf  *mb;
- 	struct rte_ether_hdr *eth_hdr;
- 	struct rte_ether_addr addr;
- 	struct ptpv2_msg *ptp_hdr;
- 	uint16_t eth_type;
--	uint32_t timesync_index;
--
--	/*
--	 * Receive 1 packet at a time.
--	 */
--	if (common_fwd_stream_receive(fs, &mb, 1) == 0)
--		return false;
- 
- 	/*
- 	 * Check that the received packet is a PTP packet that was detected
-@@ -169,11 +173,8 @@ ieee1588_packet_fwd(struct fwd_stream *fs)
- 		return false;
+ static const struct rte_ether_addr ether_multicast = {
+ 	.addr_bytes = {0x01, 0x1b, 0x19, 0x0, 0x0, 0x0}
+ };
+@@ -155,8 +162,16 @@ port_init(uint16_t port, struct rte_mempool *mp)
+ 		return retval;
  	}
  
--	/* For i40e we need the timesync register index. It is ignored for the
--	 * other PMDs. */
--	timesync_index = mb->timesync & 0x3;
- 	/* Read and check the RX timestamp. */
--	port_ieee1588_rx_timestamp_check(fs->rx_port, timesync_index);
-+	port_ieee1588_rx_timestamp_check(fs->rx_port, mb);
+-	if (dev_info.rx_offload_capa & RTE_ETH_RX_OFFLOAD_TIMESTAMP)
++	if (dev_info.rx_offload_capa & RTE_ETH_RX_OFFLOAD_TIMESTAMP) {
+ 		port_conf.rxmode.offloads |= RTE_ETH_RX_OFFLOAD_TIMESTAMP;
++		retval = rte_mbuf_dyn_rx_timestamp_register(&rx_tstamp_offset,
++				&rx_tstamp_flag);
++		if (retval != 0) {
++			printf("Cannot register Rx timestamp field: %s\n",
++				rte_strerror(rte_errno));
++			return retval;
++		}
++	}
  
- 	/* Swap dest and src mac addresses. */
- 	rte_ether_addr_copy(&eth_hdr->dst_addr, &addr);
-@@ -194,11 +195,33 @@ ieee1588_packet_fwd(struct fwd_stream *fs)
- 	return true;
+ 	if (dev_info.tx_offload_capa & RTE_ETH_TX_OFFLOAD_MBUF_FAST_FREE)
+ 		port_conf.txmode.offloads |=
+@@ -330,9 +345,20 @@ parse_sync(struct ptpv2_time_receiver_ordinary *ptp, uint16_t rx_tstamp_idx)
+ 			ptp_hdr->source_port_id.clock_id,
+ 			8) == 0) {
+ 
+-		if (ptp->ptpset == 1)
++		if (ptp->ptpset == 1) {
++			/* Always read: some NICs latch until the register is read. */
+ 			rte_eth_timesync_read_rx_timestamp(ptp->portid,
+ 					&ptp->tstamp2, rx_tstamp_idx);
++			/*
++			 * The per-packet timestamp stays correct when several PTP
++			 * frames arrive in one burst; the per-queue latch does not.
++			 */
++			if (rx_tstamp_offset >= 0 &&
++					(ptp->m->ol_flags & rx_tstamp_flag) != 0)
++				ptp->tstamp2 = rte_ns_to_timespec(
++					*RTE_MBUF_DYNFIELD(ptp->m, rx_tstamp_offset,
++						rte_mbuf_timestamp_t *));
++		}
+ 	}
+ 
  }
- 
-+static bool
-+ieee1588_packet_fwd(struct fwd_stream *fs)
-+{
-+	struct rte_mbuf *pkts_burst[MAX_PKT_BURST];
+@@ -570,8 +596,8 @@ static void
+ lcore_main(void)
+ {
+ 	uint16_t portid;
+-	unsigned nb_rx;
+-	struct rte_mbuf *m;
 +	uint16_t nb_rx, i;
-+	bool fwd = false;
-+
-+	/* Vector Rx paths may return nothing for small bursts. */
-+	nb_rx = common_fwd_stream_receive(fs, pkts_burst, nb_pkt_per_burst);
-+
-+	/* Forward one by one so that each Tx timestamp can be checked. */
-+	for (i = 0; i < nb_rx; i++)
-+		fwd |= ieee1588_fwd_one(fs, pkts_burst[i]);
-+
-+	return fwd;
-+}
-+
- static int
- port_ieee1588_fwd_begin(portid_t pi)
- {
- 	int ret;
++	struct rte_mbuf *bufs[BURST_SIZE];
  
-+	rx_tstamp_offset = rte_mbuf_dynfield_lookup(
-+			RTE_MBUF_DYNFIELD_TIMESTAMP_NAME, NULL);
-+	ret = rte_mbuf_dynflag_lookup(RTE_MBUF_DYNFLAG_RX_TIMESTAMP_NAME, NULL);
-+	rx_tstamp_flag = ret >= 0 ? RTE_BIT64(ret) : 0;
-+
- 	ret = rte_eth_timesync_enable(pi);
- 	if (ret)
- 		printf("Port %u enable PTP failed, ret = %d\n", pi, ret);
+ 	printf("\nCore %u Waiting for SYNC packets. [Ctrl+C to quit]\n",
+ 			rte_lcore_id());
+@@ -583,17 +609,17 @@ lcore_main(void)
+ 		for (portid = 0; portid < ptp_enabled_port_nb; portid++) {
+ 
+ 			portid = ptp_enabled_ports[portid];
+-			nb_rx = rte_eth_rx_burst(portid, 0, &m, 1);
++			/* Vector Rx paths may return nothing for small bursts. */
++			nb_rx = rte_eth_rx_burst(portid, 0, bufs, BURST_SIZE);
+ 
+-			if (likely(nb_rx == 0))
+-				continue;
++			for (i = 0; i < nb_rx; i++) {
++				/* Packet is parsed to determine which type. 8< */
++				if (bufs[i]->ol_flags & RTE_MBUF_F_RX_IEEE1588_PTP)
++					parse_ptp_frames(portid, bufs[i]);
++				/* >8 End of packet is parsed to determine which type. */
+ 
+-			/* Packet is parsed to determine which type. 8< */
+-			if (m->ol_flags & RTE_MBUF_F_RX_IEEE1588_PTP)
+-				parse_ptp_frames(portid, m);
+-			/* >8 End of packet is parsed to determine which type. */
+-
+-			rte_pktmbuf_free(m);
++				rte_pktmbuf_free(bufs[i]);
++			}
+ 		}
+ 		/* >8 End of read packets from RX queues. */
+ 	}
 -- 
 2.43.0
 
