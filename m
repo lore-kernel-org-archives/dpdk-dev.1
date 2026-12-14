@@ -2,100 +2,41 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12819606A31D
-	for <dpdk-dev@archiver.kernel.org>; Tue, 15 Dec 2026 10:20:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 030B8606A322
+	for <dpdk-dev@archiver.kernel.org>; Tue, 15 Dec 2026 10:20:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SysM1Tg2
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=amicon.ru header.i=@amicon.ru header.a=rsa-sha256 header.s=mail header.b=fkEnbL45
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 6C537401CD;
-	Tue, 15 Dec 2026 11:20:36 +0100 (CET)
-Received: from mail-yx2-f11.google.com (mail-yx2-f11.google.com
- [74.125.224.139])
- by mails.dpdk.org (Postfix) with ESMTPS id E2DE7400D2
- for <dev@dpdk.org>; Mon, 14 Dec 2026 15:12:50 +0100 (CET)
-Received: by mail-yx2-f11.google.com with SMTP id
- 956f58d0204a3-67da3aca3b8so1333993d50.1
- for <dev@dpdk.org>; Mon, 14 Dec 2026 06:12:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797257570; cv=none;
- d=google.com; s=arc-20260327;
- b=chcLXwNzFgX/j1UD+KQXxtyAtfxoDUF/eFqLR5bNc+ZVb4gzZ7ez60L6oSKk+6KNkX
- MzwVJxfnTtL3O/8oXFcRBt36xsYUAkfqyxLzFnYwYRrffhQXKZJ4skfO92AK+t0JvBkJ
- 5qzj8/C112BLEHvswnxysrFVk/XjqISEqFAlibgrRY2D8hm2oBtZWJUB3tNxyVW0C0R0
- pImnJchHXphAWnUQAtahXBu3+aHtI5DrpDRQhyTc9petBIE7GXalHm3HjpmJJez5DGEf
- fZnBuCX2YbbAYQrB09JFdSPPnwYAuUy/WPVNmDw03BK+LAOEXsBdVm4Dwaz5iThBVJ5s
- xG5g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :mime-version:references:in-reply-to:dkim-signature;
- bh=Npc4xwts4TrcJQyr0+2yrS3JyUP4PtBPBpCo1a1H0dA=;
- fh=dgvedikv7i6mfzwR6AfnX+CFYZRT+pT3s6iGXanVQ8o=;
- b=C2EhenGVUMkhGWsoUvTCgpw6slQBm3r++7QhfESl7KwzNGNr73NNNwn1vUqLFZUseQ
- /QfFNmpyxtqVHKH9vl1AQC8aNe9jy2DI8fl/KSkhZ7aEwnpxtvKxboQC7lou6PC/roNV
- l2LifzryeqUC9oWfFeEZzoP5VGtsd6PQrzvUKWUmLnZ39a1ruzKIiLRPwp420BtuMwKs
- uP7qGUztG2nHzcyFpPCkv9fzIzJ2vq9tN1zZOAckLSURF196TtispH/3/Y2bbshDjesl
- AsQxWwj0fgris1LbKVX3RNN4p5oaSViUcSzFb+iZzLtuh/quwafq52hq+1OKxfvYo8iV
- 8rkw==; darn=dpdk.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797257570; x=1797862370; darn=dpdk.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:mime-version:references:in-reply-to:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=Npc4xwts4TrcJQyr0+2yrS3JyUP4PtBPBpCo1a1H0dA=;
- b=SysM1Tg2WlTXxVipAwduvO8fSc/6gxPcxKd7DOxP6kAm96qA660CbGrRcpNfq8WmCu
- klHG9IOSsJ1Mv2qGkJetedzuPipGpTAgSX6DY47JiLJRTHYZY8jJmX/KyCXjWBb8ClhH
- HJt08MSu7ERjS3TaD5ECaNiNLfQA9ymQhdF6XkSi9oFab3zqsx6IjMCSLJ6fdtzuA2Qu
- shpugdMf6VrjZ3Mk4LlnA3RfbFM+jCBrEtJvCtX8yJHvaLudzu/ILrFLVWPGRiJeBSwA
- 5ADqnA8KSAXkqJD6c7GtbOBbd3PQ9sf+iqQjxP3GaUiwLcw7yYByk3lwOTYEJl8jUuHz
- gWKA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797257570; x=1797862370;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:mime-version:references:in-reply-to:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=Npc4xwts4TrcJQyr0+2yrS3JyUP4PtBPBpCo1a1H0dA=;
- b=Jpj1Ek7y+9dg4nFmKu7ay0SXH0YAx9rcnIgatENz2tMkhtYMLgF8bvIipQ/TAjVPKm
- YM9XmT/kf/znwK3pzllIUc9CLQoBUNV5HxkX3pZpPmd5h54s5DBDmfc02R0HuA4rT2Rg
- oOcf7G4uVk7Z/wfbG0tX5s2RwQI6oflTrWSQjdWMTL0MisCKaFAqywnAPtvI8GS9vq2t
- iQPY7PIjqy3FHT0qdFdBmW5ITDzXb18Mrgv5Tz4CO2ZQOk8THxq2edj866x0MzJ4Sets
- hd9IOSAJirirWhrMRiWxfF+jd4cKWE1orjwt2xwF7eAuFU8pZZtBcQ5v36Zd0Dti3uH7
- jHPw==
-X-Forwarded-Encrypted: i=1;
- AL+hErGDpiECij7DYqXAnGmY3I1i9jwtaa3LGIAnlfKcOIf9ZCPXHIKC2TcPN/Seucy73OftLcg=@dpdk.org
-X-Gm-Message-State: AB4q+uGFEot1c34156zzwLu/rHdRSjz6PIypx4+UjjUS1RMnoc7G7GwY
- sanpvDAj2uu9xFRDtEBRHS1C9ifLw1pmqrv7gXpul/htMjxvxKxIPQ0rpNd446KGj8oeS2Mt4dr
- CEtX16fOBj2sQeFgqArskbJ22HfIDz8E=
-X-Gm-Gg: AZFdTZcXU6KlvJzJlONgICs9BKRMUNgX6fl93VPGfqQGxU9hVGxP5Uw1ur9i3Z3FHT5
- qFBAwpD52vimDTreoAXFqkGSlC6ZeRNJYpumynkJ4q9b4Kv86RkriO2OynggV+rWZETjlQyXZdl
- I2f1CaXNPrMZm/fBROZ6IJqw4RpZ32bQU8kvn1CtE/c0eHUxWIngOLykzy7+cKfYy+E6qQxZyer
- V/edXGMUIKR2JtkzK8eJm5+56mJkeovv9KkVlqb1g4cTHYDqX6zdCqolKYxvrZ1Q4FH0azPMgQj
- 1TxboMJGRYPRNaY7saSYUZJSV8GuLSiNLn9p5cuUSU/g2JcxVzza2B4f5FoIAV5OVNsh/ekRYs9
- Mt/FSNwn0Fg+02bHxDJOQA+tWAy00aSmZfhN3zYcPcKDlh3Ja9xBSlXrle1o5Om684B+aY4Dep4
- AqxHWdye19HEB6
-X-Received: by 2002:a05:690e:1699:b0:67d:c7c7:f8f3 with SMTP id
- 956f58d0204a3-68064511dd4mr2901177d50.40.1797257568182; Mon, 14 Dec 2026
- 06:12:48 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST; 
- Mon, 14 Dec 2026 06:12:47 -0800
-In-Reply-To: <98CBD80474FA8B44BF855DF32C47DC35F65B97@smartserver.smartshare.dk>
-References: <CABXoRw_m9z=fzwQ=FfKPruqR1x0NvO7XX5xncd6SJJOfM+rWMQ@mail.gmail.com>
- <98CBD80474FA8B44BF855DF32C47DC35F65B97@smartserver.smartshare.dk>
+	by mails.dpdk.org (Postfix) with ESMTP id 3816D401DA;
+	Tue, 15 Dec 2026 11:20:37 +0100 (CET)
+Received: from pmg.amicon.ru (unknown [77.108.111.100])
+ by mails.dpdk.org (Postfix) with ESMTPS id 75C7A400D2;
+ Mon, 14 Dec 2026 15:27:55 +0100 (CET)
+Received: from pmg.amicon.ru (localhost.localdomain [127.0.0.1])
+ by pmg.amicon.ru (Proxmox) with ESMTP id 7B355101B2E;
+ Mon, 14 Dec 2026 17:27:54 +0300 (MSK)
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+DKIM-Signature: v=1; a=rsa-sha256; d=amicon.ru; s=mail; c=simple/simple;
+ t=1797258474; h=from:subject:to:date:message-id;
+ bh=QM4B4yW/el1UfwvY7ygTCXMt9obnZ8lszi05gxQlkS4=;
+ b=fkEnbL45DBxDSDJwkRpnWSAwfhRuzc23uESqEpsDDpWUmwuBfVWmB6ufdA3eGKSGvMuALDRFVQm
+ CszVLnrpFGkOR5F8+/5B5UdQLfVwgKaVNybDVZfmUEDH/NL13Q0l07lvxpIGv4Qkm8RAGirS8KPpW
+ qmo5wmB/U4LytFRaHzD21Dg2LYwO1J5VOygJgnUe8MhbuWiSNHyd/yYKqgjOGqgwja3NCPnoqutYf
+ lqN2wHC6TiDW8r3o0BK9rxaWA+d+j+ooaRUlIm9dWypSM1WyYKuoyzR1stdKqE3++zh9BnNJ0mo1F
+ Ick7iTr1Kv71jLYEGKT/ZEdUr+3k7DwCrNUA==
+From: Artem Novikov <naa@amicon.ru>
+To: <bruce.richardson@intel.com>
+CC: <dev@dpdk.org>, <stable@dpdk.org>, <rrv@amicon.ru>, <abaranov@amicon.ru>, 
+ <sdl.dpdk@linuxtesting.org>, Artem Novikov <naa@amicon.ru>
+Subject: [PATCH v2 1/2] net/e1000: propagate VF mailbox errors
+Date: Mon, 14 Dec 2026 17:27:44 +0300
+Message-ID: <20261214142745.491533-1-naa@amicon.ru>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261210082754.12413-1-naa@amicon.ru>
+References: <20261210082754.12413-1-naa@amicon.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: sugarbliss <sugarbliss1206@gmail.com>
-Date: Mon, 14 Dec 2026 06:12:47 -0800
-X-Gm-Features: Aa3M54oDT6F7s8-nGgls4r8wLYHXXz-pZL4RbU1zmCq8UK-3MUhhlc1eAci6bQ8
-Message-ID: <CABXoRw9jVQfeYOG7ONjjfUsfe3faaN5Y92E8tOeJH7HKG6YTYw@mail.gmail.com>
-Subject: RE: [RFC] rte_mbuf_prefetch_part2() is a no-op on Kunpeng 920 with
- RTE_CACHE_LINE_SIZE=128
-To: mb@smartsharesystems.com, dev@dpdk.org
-Cc: wathsala.vithanage@arm.com, bruce.richardson@intel.com, 
- thomas@monjalon.net, david.marchand@redhat.com, fengchengwen@huawei.com, 
- olivier.matz@6wind.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 X-Mailman-Approved-At: Tue, 15 Dec 2026 11:20:34 +0100
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
@@ -106,174 +47,439 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Morten,
+e1000_write_msg_read_ack() discards failures returned by both
+write_posted() and read_posted(). It also does not verify whether the PF
+acknowledged or rejected the request. Since its callers and the
+multicast callback return void, these failures cannot reach the PMD.
 
-Thanks for the detailed proposal.
+As a result, igbvf may report a successful port start when application
+of the requested maximum receive packet length was not confirmed. The
+multicast address API may likewise report success when the PF did not
+acknowledge the VF multicast filter update.
 
-The cache-level-specific line sizes with cascading defaults look like
-a good approach to preserve existing behavior without introducing
-runtime overhead.
+Return the mailbox status from e1000_write_msg_read_ack() and require an
+ACK response without NACK. Propagate maximum receive packet length
+failures through VF Rx initialization. Make the multicast callback
+return status and propagate it through the common wrapper. Convert base
+driver errors to -EIO at the PMD boundary.
 
-I'll prepare a patch following your proposal and validate it on Kunpeng 920=
-.
+Advertise the same frame limit that the PF uses for SET_LPE. The
+mailbox request already includes Ethernet and VLAN overhead.
 
-Thanks!
+Found by Linux Verification Center (linuxtesting.org) with SVACE.
 
-On Mon, 14 Dec 2026 13:00:39 +0100, "Morten Br=C3=B8rup"
-<mb@smartsharesystems.com> wrote:
-> > From: sugarbliss [mailto:sugarbliss1206@gmail.com]
-> > Sent: Monday, 14 December 2026 11.15
-> >
-> > Hello DPDK developers,
-> >
-> > I would like to clarify the intended semantics of
-> > rte_mbuf_prefetch_part1() and rte_mbuf_prefetch_part2() on platforms
-> > where cache-line sizes differ across cache levels.
-> >
-> > Platform and source versions
-> > ----------------------------
-> >
-> > - Hardware: HiSilicon Kunpeng 920 7270Z (TSV110; MIDR implementer
-> > 0x48, part number 0xd01).
-> > - Cache-line sizes: L1 data cache 64 bytes, L2 64 bytes, and L3
-> > 128 bytes.
-> > - Project source under review: DPDK 24.0-based tree. For comparison,
-> > I also checked upstream v24.03, v26.11, and the current main branch
-> > (27.03.0-rc0); the helper logic described below is unchanged.
-> > - Build environment: openEuler 22.03 LTS SP1, GCC 10.3.1.
-> > - I have not run a performance benchmark for this change. This is
-> > currently a source/configuration-level observation; I cannot claim
-> > a measured throughput or latency improvement or regression.
-> >
-> > Relevant history
-> > ----------------
-> >
-> > The mbuf prefetch helpers were introduced in 2016 by commit
-> > e89880957f47 ("mbuf: add prefetch helpers"). The commit message
-> > specifically cites 128-byte cache-line architectures such as Power8
-> > and explains that drivers should not assume that the second 64-byte
-> > part must always be prefetched separately.
-> >
-> > The HiSilicon ARM configuration setting RTE_CACHE_LINE_SIZE to 128
-> > was added in 2021 by commit 7cf32a22b240 ("config/arm: add Hisilicon
-> > kunpeng"). The setting was added at implementer_hisilicon scope,
-> > covering the Kunpeng 920 and Kunpeng 930 configurations in that patch.
-> >
-> > There was also an explicit discussion during the March 2021 review:
-> > https://mails.dpdk.org/archives/dev/2021-March/203064.html
-> >
-> > In that discussion, the hardware was described as having 64-byte
-> > L1/L2 cache lines and a 128-byte L3 cache line. The explanation given
-> > was that RTE_CACHE_LINE_SIZE is not defined for a particular cache
-> > level, and data can be prefetched into different cache levels using
-> > different APIs. Therefore, the 128-byte setting should not be
-> > described as an explicit L3-only setting; it is the DPDK configuration
-> > value selected for the HiSilicon implementation.
-> >
-> > Observed behavior
-> > -----------------
-> >
-> > On ARM64, rte_prefetch0() uses the PRFM PLDL1KEEP hint, which targets
-> > the L1 data cache:
-> >
-> > static inline void rte_prefetch0(const volatile void *p)
-> > {
-> > asm volatile ("PRFM PLDL1KEEP, [%0]" : : "r" (p));
-> > }
-> >
-> > However, rte_mbuf_prefetch_part2() is compiled as a no-op whenever
-> > RTE_CACHE_LINE_SIZE is not 64:
-> >
-> > static inline void
-> > rte_mbuf_prefetch_part2(struct rte_mbuf *m)
-> > {
-> > #if RTE_CACHE_LINE_SIZE =3D=3D 64
-> > rte_prefetch0(RTE_PTR_ADD(m, RTE_CACHE_LINE_MIN_SIZE));
-> > #else
-> > RTE_SET_USED(m);
-> > #endif
-> > }
-> >
-> > Consequently, with the HiSilicon configuration
-> > (RTE_CACHE_LINE_SIZE=3D128), part2 issues no second explicit L1 prefetc=
-h
-> > for the next 64-byte portion of the mbuf. The question is whether the
-> > single prefetch in part1 is intended to be sufficient for both
-> > portions on this platform, given that its L1D line size is 64 bytes.
-> >
-> > Questions
-> > ---------
-> >
-> > 1. Is the current helper intentionally assuming that
-> > RTE_CACHE_LINE_SIZE matches the cache-line size of the cache level
-> > targeted by rte_prefetch0()? If not, what is the intended
-> > interpretation of the part1/part2 comments and behavior?
-> >
-> > 2. What would be the preferred way to make these helpers account for
-> > the cache level they target, without introducing an inappropriate
-> > assumption for generic ARM64 builds? For example, should the helper
-> > use a separate L1D cache-line configuration, or should a generic
-> > build choose a conservative policy or select the behavior once at
-> > initialization? An unconditional second 64-byte prefetch may be
-> > likely cheap but is not free on platforms with a 128-byte L1D line,
-> > so I would appreciate guidance on the preferred trade-off.
-> >
-> > I would appreciate your feedback on the intended API semantics and
-> > the most appropriate direction for a portable implementation.
->
-> I propose the following approach:
->
-> 1. In the CPU implementation specifications, config/$arch/meson.build, in=
- addition to 'RTE_CACHE_LINE_SIZE' (last level cache), add optional line si=
-ze flags specific to the cache level:
->
-> RTE_CACHE0_LINE_SIZE // L1D cache line size
-> RTE_CACHE1_LINE_SIZE // L2D cache line size
-> RTE_CACHE2_LINE_SIZE // L3D cache line size
->
-> 2. Automatically set these values to default values, if not set in the CP=
-U implementation specifications.
->
-> /* 2nd level cache (L3D) line size */
-> #ifndef RTE_CACHE2_LINE_SIZE
-> #define RTE_CACHE2_LINE_SIZE RTE_CACHE_LINE_SIZE
-> #endif
->
-> /* 1st level cache (L2D) line size */
-> #ifndef RTE_CACHE1_LINE_SIZE
-> #define RTE_CACHE1_LINE_SIZE RTE_CACHE2_LINE_SIZE
-> #endif
->
-> /* 0th level cache (L1D) line size */
-> #ifndef RTE_CACHE0_LINE_SIZE
-> #define RTE_CACHE0_LINE_SIZE RTE_CACHE1_LINE_SIZE
-> #endif
->
-> 3. Update rte_mbuf_prefetch_part2() to consider the cache line size of th=
-e cache level being prefetched into:
->
-> static inline void
-> rte_mbuf_prefetch_part2(struct rte_mbuf *m)
-> {
-> - #if RTE_CACHE_LINE_SIZE =3D=3D 64
-> + #if RTE_CACHE_LINE0_SIZE =3D=3D 64
-> rte_prefetch0(RTE_PTR_ADD(m, RTE_CACHE_LINE_MIN_SIZE));
-> #else
-> RTE_SET_USED(m);
-> #endif
-> }
->
-> 4. In the Kunpeng 920 definition, add:
-> + # 128-byte cache lines for last level cache (L3D)
-> ['RTE_CACHE_LINE_SIZE', 128],
-> + # 64-byte cache lines for 1st level cache (L2D) and below (L1D)
-> + ['RTE_CACHE_LINE1_SIZE', 64],
->
-> -Morten
+Fixes: 8a5eeb9c056f ("e1000: update base driver")
+Cc: stable@dpdk.org
+
+Signed-off-by: Andrey Baranov <abaranov@amicon.ru>
+Signed-off-by: Artem Novikov <naa@amicon.ru>
+---
+v2: Add Andrey Baranov's Signed-off-by. No code changes.
+
+ drivers/net/intel/e1000/base/e1000_82575.h   |  2 +-
+ drivers/net/intel/e1000/base/e1000_api.c     | 13 ++++---
+ drivers/net/intel/e1000/base/e1000_api.h     |  4 +--
+ drivers/net/intel/e1000/base/e1000_hw.h      |  3 +-
+ drivers/net/intel/e1000/base/e1000_ich8lan.c | 14 ++++----
+ drivers/net/intel/e1000/base/e1000_mac.c     | 15 ++++----
+ drivers/net/intel/e1000/base/e1000_mac.h     |  4 +--
+ drivers/net/intel/e1000/base/e1000_vf.c      | 38 ++++++++++++++------
+ drivers/net/intel/e1000/base/e1000_vf.h      |  5 +--
+ drivers/net/intel/e1000/em_ethdev.c          |  6 +++-
+ drivers/net/intel/e1000/igb_ethdev.c         | 10 ++++--
+ drivers/net/intel/e1000/igb_pf.c             |  4 +--
+ drivers/net/intel/e1000/igb_rxtx.c           |  6 ++--
+ 13 files changed, 79 insertions(+), 45 deletions(-)
+
+diff --git a/drivers/net/intel/e1000/base/e1000_82575.h b/drivers/net/intel/e1000/base/e1000_82575.h
+index e2364606d5..4aed1e8d5c 100644
+--- a/drivers/net/intel/e1000/base/e1000_82575.h
++++ b/drivers/net/intel/e1000/base/e1000_82575.h
+@@ -345,7 +345,7 @@ enum e1000_promisc_type {
+ };
+ 
+ void e1000_vfta_set_vf(struct e1000_hw *, u16, bool);
+-void e1000_rlpml_set_vf(struct e1000_hw *, u16);
++s32 e1000_rlpml_set_vf(struct e1000_hw *hw, u16 max_size);
+ s32 e1000_promisc_set_vf(struct e1000_hw *, enum e1000_promisc_type type);
+ void e1000_write_vfta_i350(struct e1000_hw *hw, u32 offset, u32 value);
+ u16 e1000_rxpbs_adjust_82580(u32 data);
+diff --git a/drivers/net/intel/e1000/base/e1000_api.c b/drivers/net/intel/e1000/base/e1000_api.c
+index 19ba8b575b..83a26b7788 100644
+--- a/drivers/net/intel/e1000/base/e1000_api.c
++++ b/drivers/net/intel/e1000/base/e1000_api.c
+@@ -615,12 +615,15 @@ void e1000_write_vfta(struct e1000_hw *hw, u32 offset, u32 value)
+  *  Updates the Multicast Table Array.
+  *  The caller must have a packed mc_addr_list of multicast addresses.
+  **/
+-void e1000_update_mc_addr_list(struct e1000_hw *hw, u8 *mc_addr_list,
+-			       u32 mc_addr_count)
++s32
++e1000_update_mc_addr_list(struct e1000_hw *hw, u8 *mc_addr_list,
++			 u32 mc_addr_count)
+ {
+-	if (hw->mac.ops.update_mc_addr_list)
+-		hw->mac.ops.update_mc_addr_list(hw, mc_addr_list,
+-						mc_addr_count);
++	if (hw->mac.ops.update_mc_addr_list != NULL)
++		return hw->mac.ops.update_mc_addr_list(hw, mc_addr_list,
++						       mc_addr_count);
++
++	return E1000_SUCCESS;
+ }
+ 
+ /**
+diff --git a/drivers/net/intel/e1000/base/e1000_api.h b/drivers/net/intel/e1000/base/e1000_api.h
+index 1f81f49bd5..059d634db0 100644
+--- a/drivers/net/intel/e1000/base/e1000_api.h
++++ b/drivers/net/intel/e1000/base/e1000_api.h
+@@ -41,8 +41,8 @@ s32 e1000_disable_pcie_primary(struct e1000_hw *hw);
+ void e1000_config_collision_dist(struct e1000_hw *hw);
+ int e1000_rar_set(struct e1000_hw *hw, u8 *addr, u32 index);
+ u32 e1000_hash_mc_addr(struct e1000_hw *hw, u8 *mc_addr);
+-void e1000_update_mc_addr_list(struct e1000_hw *hw, u8 *mc_addr_list,
+-			       u32 mc_addr_count);
++s32 e1000_update_mc_addr_list(struct e1000_hw *hw, u8 *mc_addr_list,
++			     u32 mc_addr_count);
+ s32 e1000_setup_led(struct e1000_hw *hw);
+ s32 e1000_cleanup_led(struct e1000_hw *hw);
+ s32 e1000_check_reset_block(struct e1000_hw *hw);
+diff --git a/drivers/net/intel/e1000/base/e1000_hw.h b/drivers/net/intel/e1000/base/e1000_hw.h
+index 335a018776..033e9a3db0 100644
+--- a/drivers/net/intel/e1000/base/e1000_hw.h
++++ b/drivers/net/intel/e1000/base/e1000_hw.h
+@@ -756,7 +756,8 @@ struct e1000_mac_operations {
+ 	s32  (*get_link_up_info)(struct e1000_hw *, u16 *, u16 *);
+ 	s32  (*led_on)(struct e1000_hw *);
+ 	s32  (*led_off)(struct e1000_hw *);
+-	void (*update_mc_addr_list)(struct e1000_hw *, u8 *, u32);
++	s32  (*update_mc_addr_list)(struct e1000_hw *hw, u8 *mc_addr_list,
++				   u32 mc_addr_count);
+ 	s32  (*reset_hw)(struct e1000_hw *);
+ 	s32  (*init_hw)(struct e1000_hw *);
+ 	s32  (*set_eee)(struct e1000_hw *, bool, bool, bool);
+diff --git a/drivers/net/intel/e1000/base/e1000_ich8lan.c b/drivers/net/intel/e1000/base/e1000_ich8lan.c
+index ed86c24af6..cb22a78df5 100644
+--- a/drivers/net/intel/e1000/base/e1000_ich8lan.c
++++ b/drivers/net/intel/e1000/base/e1000_ich8lan.c
+@@ -51,9 +51,8 @@ STATIC bool e1000_check_mng_mode_pchlan(struct e1000_hw *hw);
+ STATIC int  e1000_rar_set_pch2lan(struct e1000_hw *hw, u8 *addr, u32 index);
+ STATIC int  e1000_rar_set_pch_lpt(struct e1000_hw *hw, u8 *addr, u32 index);
+ STATIC s32 e1000_sw_lcd_config_ich8lan(struct e1000_hw *hw);
+-STATIC void e1000_update_mc_addr_list_pch2lan(struct e1000_hw *hw,
+-					      u8 *mc_addr_list,
+-					      u32 mc_addr_count);
++static s32 e1000_update_mc_addr_list_pch2lan(struct e1000_hw *hw,
++					   u8 *mc_addr_list, u32 mc_addr_count);
+ STATIC s32  e1000_check_reset_block_ich8lan(struct e1000_hw *hw);
+ STATIC s32  e1000_phy_hw_reset_ich8lan(struct e1000_hw *hw);
+ STATIC s32  e1000_set_lplu_state_pchlan(struct e1000_hw *hw, bool active);
+@@ -2194,9 +2193,9 @@ STATIC int e1000_rar_set_pch_lpt(struct e1000_hw *hw, u8 *addr, u32 index)
+  *  Updates entire Multicast Table Array of the PCH2 MAC and PHY.
+  *  The caller must have a packed mc_addr_list of multicast addresses.
+  **/
+-STATIC void e1000_update_mc_addr_list_pch2lan(struct e1000_hw *hw,
+-					      u8 *mc_addr_list,
+-					      u32 mc_addr_count)
++static s32
++e1000_update_mc_addr_list_pch2lan(struct e1000_hw *hw, u8 *mc_addr_list,
++				 u32 mc_addr_count)
+ {
+ 	u16 phy_reg = 0;
+ 	int i;
+@@ -2208,7 +2207,7 @@ STATIC void e1000_update_mc_addr_list_pch2lan(struct e1000_hw *hw,
+ 
+ 	ret_val = hw->phy.ops.acquire(hw);
+ 	if (ret_val)
+-		return;
++		return E1000_SUCCESS;
+ 
+ 	ret_val = e1000_enable_phy_wakeup_reg_access_bm(hw, &phy_reg);
+ 	if (ret_val)
+@@ -2227,6 +2226,7 @@ STATIC void e1000_update_mc_addr_list_pch2lan(struct e1000_hw *hw,
+ 
+ release:
+ 	hw->phy.ops.release(hw);
++	return E1000_SUCCESS;
+ }
+ 
+ /**
+diff --git a/drivers/net/intel/e1000/base/e1000_mac.c b/drivers/net/intel/e1000/base/e1000_mac.c
+index f794e24b75..c7fa52c0b8 100644
+--- a/drivers/net/intel/e1000/base/e1000_mac.c
++++ b/drivers/net/intel/e1000/base/e1000_mac.c
+@@ -97,17 +97,17 @@ bool e1000_null_mng_mode(struct e1000_hw E1000_UNUSEDARG *hw)
+ }
+ 
+ /**
+- *  e1000_null_update_mc - No-op function, return void
++ *  e1000_null_update_mc - No-op function, returns 0
+  *  @hw: pointer to the HW structure
+  *  @h: dummy variable
+  *  @a: dummy variable
+  **/
+-void e1000_null_update_mc(struct e1000_hw E1000_UNUSEDARG *hw,
+-			  u8 E1000_UNUSEDARG *h, u32 E1000_UNUSEDARG a)
++s32
++e1000_null_update_mc(struct e1000_hw *hw, u8 *h, u32 a)
+ {
+ 	DEBUGFUNC("e1000_null_update_mc");
+ 	UNREFERENCED_3PARAMETER(hw, h, a);
+-	return;
++	return E1000_SUCCESS;
+ }
+ 
+ /**
+@@ -590,8 +590,9 @@ static void e1000_i21x_mta_workaround(struct e1000_hw *hw)
+  *  Updates entire Multicast Table Array.
+  *  The caller must have a packed mc_addr_list of multicast addresses.
+  **/
+-void e1000_update_mc_addr_list_generic(struct e1000_hw *hw,
+-				       u8 *mc_addr_list, u32 mc_addr_count)
++s32
++e1000_update_mc_addr_list_generic(struct e1000_hw *hw, u8 *mc_addr_list,
++				  u32 mc_addr_count)
+ {
+ 	u32 hash_value, hash_bit, hash_reg;
+ 	int i;
+@@ -618,6 +619,8 @@ void e1000_update_mc_addr_list_generic(struct e1000_hw *hw,
+ 	E1000_WRITE_FLUSH(hw);
+ 	if (hw->mac.type == e1000_i210 || hw->mac.type == e1000_i211)
+ 		e1000_i21x_mta_workaround(hw);
++
++	return E1000_SUCCESS;
+ }
+ 
+ /**
+diff --git a/drivers/net/intel/e1000/base/e1000_mac.h b/drivers/net/intel/e1000/base/e1000_mac.h
+index 0b56178e5d..7d0cbf08f4 100644
+--- a/drivers/net/intel/e1000/base/e1000_mac.h
++++ b/drivers/net/intel/e1000/base/e1000_mac.h
+@@ -11,7 +11,7 @@ void e1000_null_mac_generic(struct e1000_hw *hw);
+ s32  e1000_null_ops_generic(struct e1000_hw *hw);
+ s32  e1000_null_link_info(struct e1000_hw *hw, u16 *s, u16 *d);
+ bool e1000_null_mng_mode(struct e1000_hw *hw);
+-void e1000_null_update_mc(struct e1000_hw *hw, u8 *h, u32 a);
++s32  e1000_null_update_mc(struct e1000_hw *hw, u8 *h, u32 a);
+ void e1000_null_write_vfta(struct e1000_hw *hw, u32 a, u32 b);
+ int  e1000_null_rar_set(struct e1000_hw *hw, u8 *h, u32 a);
+ s32  e1000_blink_led_generic(struct e1000_hw *hw);
+@@ -37,7 +37,7 @@ s32  e1000_get_speed_and_duplex_fiber_serdes_generic(struct e1000_hw *hw,
+ s32  e1000_id_led_init_generic(struct e1000_hw *hw);
+ s32  e1000_led_on_generic(struct e1000_hw *hw);
+ s32  e1000_led_off_generic(struct e1000_hw *hw);
+-void e1000_update_mc_addr_list_generic(struct e1000_hw *hw,
++s32  e1000_update_mc_addr_list_generic(struct e1000_hw *hw,
+ 				       u8 *mc_addr_list, u32 mc_addr_count);
+ int e1000_rar_set_generic(struct e1000_hw *hw, u8 *addr, u32 index);
+ s32  e1000_set_default_fc_generic(struct e1000_hw *hw);
+diff --git a/drivers/net/intel/e1000/base/e1000_vf.c b/drivers/net/intel/e1000/base/e1000_vf.c
+index 488ac3a94b..44833a7267 100644
+--- a/drivers/net/intel/e1000/base/e1000_vf.c
++++ b/drivers/net/intel/e1000/base/e1000_vf.c
+@@ -18,7 +18,8 @@ STATIC s32 e1000_get_link_up_info_vf(struct e1000_hw *hw, u16 *speed,
+ 				     u16 *duplex);
+ STATIC s32 e1000_init_hw_vf(struct e1000_hw *hw);
+ STATIC s32 e1000_reset_hw_vf(struct e1000_hw *hw);
+-STATIC void e1000_update_mc_addr_list_vf(struct e1000_hw *hw, u8 *, u32);
++static s32 e1000_update_mc_addr_list_vf(struct e1000_hw *hw,
++				       u8 *mc_addr_list, u32 mc_addr_count);
+ STATIC int  e1000_rar_set_vf(struct e1000_hw *, u8 *, u32);
+ STATIC s32 e1000_read_mac_addr_vf(struct e1000_hw *);
+ 
+@@ -353,15 +354,28 @@ STATIC u32 e1000_hash_mc_addr_vf(struct e1000_hw *hw, u8 *mc_addr)
+ 	return hash_value;
+ }
+ 
+-STATIC void e1000_write_msg_read_ack(struct e1000_hw *hw,
+-				     u32 *msg, u16 size)
++static s32
++e1000_write_msg_read_ack(struct e1000_hw *hw, u32 *msg, u16 size)
+ {
+ 	struct e1000_mbx_info *mbx = &hw->mbx;
+ 	u32 retmsg[E1000_VFMAILBOX_SIZE];
+-	s32 retval = mbx->ops.write_posted(hw, msg, size, 0);
++	s32 retval;
+ 
+-	if (!retval)
+-		mbx->ops.read_posted(hw, retmsg, E1000_VFMAILBOX_SIZE, 0);
++	retval = mbx->ops.write_posted(hw, msg, size, 0);
++	if (retval != E1000_SUCCESS)
++		return retval;
++
++	retval = mbx->ops.read_posted(hw, retmsg, E1000_VFMAILBOX_SIZE, 0);
++	if (retval != E1000_SUCCESS)
++		return retval;
++
++	if ((retmsg[0] & E1000_VT_MSGTYPE_NACK) != 0)
++		return -E1000_ERR_MBX;
++
++	if ((retmsg[0] & E1000_VT_MSGTYPE_ACK) == 0)
++		return -E1000_ERR_MBX;
++
++	return E1000_SUCCESS;
+ }
+ 
+ /**
+@@ -373,8 +387,9 @@ STATIC void e1000_write_msg_read_ack(struct e1000_hw *hw,
+  *  Updates the Multicast Table Array.
+  *  The caller must have a packed mc_addr_list of multicast addresses.
+  **/
+-void e1000_update_mc_addr_list_vf(struct e1000_hw *hw,
+-				  u8 *mc_addr_list, u32 mc_addr_count)
++static s32
++e1000_update_mc_addr_list_vf(struct e1000_hw *hw, u8 *mc_addr_list,
++			    u32 mc_addr_count)
+ {
+ 	u32 msgbuf[E1000_VFMAILBOX_SIZE] = {0};
+ 	u16 *hash_list = (u16 *)&msgbuf[1];
+@@ -410,7 +425,7 @@ void e1000_update_mc_addr_list_vf(struct e1000_hw *hw,
+ 		mc_addr_list += ETH_ADDR_LEN;
+ 	}
+ 
+-	e1000_write_msg_read_ack(hw, msgbuf, E1000_VFMAILBOX_SIZE);
++	return e1000_write_msg_read_ack(hw, msgbuf, E1000_VFMAILBOX_SIZE);
+ }
+ 
+ /**
+@@ -436,14 +451,15 @@ void e1000_vfta_set_vf(struct e1000_hw *hw, u16 vid, bool set)
+  *  @hw: pointer to the HW structure
+  *  @max_size: value to assign to max frame size
+  **/
+-void e1000_rlpml_set_vf(struct e1000_hw *hw, u16 max_size)
++s32
++e1000_rlpml_set_vf(struct e1000_hw *hw, u16 max_size)
+ {
+ 	u32 msgbuf[2];
+ 
+ 	msgbuf[0] = E1000_VF_SET_LPE;
+ 	msgbuf[1] = max_size;
+ 
+-	e1000_write_msg_read_ack(hw, msgbuf, 2);
++	return e1000_write_msg_read_ack(hw, msgbuf, 2);
+ }
+ 
+ /**
+diff --git a/drivers/net/intel/e1000/base/e1000_vf.h b/drivers/net/intel/e1000/base/e1000_vf.h
+index 4bec21c935..ae37fbb6fb 100644
+--- a/drivers/net/intel/e1000/base/e1000_vf.h
++++ b/drivers/net/intel/e1000/base/e1000_vf.h
+@@ -173,7 +173,8 @@ struct e1000_mac_operations {
+ 	void (*clear_vfta)(struct e1000_hw *);
+ 	s32  (*get_bus_info)(struct e1000_hw *);
+ 	s32  (*get_link_up_info)(struct e1000_hw *, u16 *, u16 *);
+-	void (*update_mc_addr_list)(struct e1000_hw *, u8 *, u32);
++	s32  (*update_mc_addr_list)(struct e1000_hw *hw, u8 *mc_addr_list,
++				   u32 mc_addr_count);
+ 	s32  (*reset_hw)(struct e1000_hw *);
+ 	s32  (*init_hw)(struct e1000_hw *);
+ 	s32  (*setup_link)(struct e1000_hw *);
+@@ -261,6 +262,6 @@ enum e1000_promisc_type {
+ /* These functions must be implemented by drivers */
+ s32  e1000_read_pcie_cap_reg(struct e1000_hw *hw, u32 reg, u16 *value);
+ void e1000_vfta_set_vf(struct e1000_hw *, u16, bool);
+-void e1000_rlpml_set_vf(struct e1000_hw *, u16);
++s32 e1000_rlpml_set_vf(struct e1000_hw *hw, u16 max_size);
+ s32 e1000_promisc_set_vf(struct e1000_hw *, enum e1000_promisc_type);
+ #endif /* _E1000_VF_H_ */
+diff --git a/drivers/net/intel/e1000/em_ethdev.c b/drivers/net/intel/e1000/em_ethdev.c
+index 80029aa87b..4249b31124 100644
+--- a/drivers/net/intel/e1000/em_ethdev.c
++++ b/drivers/net/intel/e1000/em_ethdev.c
+@@ -2015,6 +2015,7 @@ eth_em_set_mc_addr_list(struct rte_eth_dev *dev,
+ 			uint32_t nb_mc_addr)
+ {
+ 	struct e1000_hw *hw;
++	s32 ret;
+ 
+ 	/*
+ 	 * This function calls into the base driver, which in turn will use
+@@ -2025,7 +2026,10 @@ eth_em_set_mc_addr_list(struct rte_eth_dev *dev,
+ 		return -E_RTE_SECONDARY;
+ 
+ 	hw = E1000_DEV_PRIVATE_TO_HW(dev->data->dev_private);
+-	e1000_update_mc_addr_list(hw, (u8 *)mc_addr_set, nb_mc_addr);
++	ret = e1000_update_mc_addr_list(hw, (u8 *)mc_addr_set, nb_mc_addr);
++	if (ret != E1000_SUCCESS)
++		return -EIO;
++
+ 	return 0;
+ }
+ 
+diff --git a/drivers/net/intel/e1000/igb_ethdev.c b/drivers/net/intel/e1000/igb_ethdev.c
+index c65a468b26..e41651ddb0 100644
+--- a/drivers/net/intel/e1000/igb_ethdev.c
++++ b/drivers/net/intel/e1000/igb_ethdev.c
+@@ -2428,7 +2428,9 @@ eth_igbvf_infos_get(struct rte_eth_dev *dev, struct rte_eth_dev_info *dev_info)
+ 	struct e1000_hw *hw = E1000_DEV_PRIVATE_TO_HW(dev->data->dev_private);
+ 
+ 	dev_info->min_rx_bufsize = 256; /* See BSIZE field of RCTL register. */
+-	dev_info->max_rx_pktlen  = 0x3FFF; /* See RLPML register. */
++	dev_info->max_rx_pktlen = RTE_ETHER_MAX_JUMBO_FRAME_LEN;
++	dev_info->max_mtu = dev_info->max_rx_pktlen -
++			E1000_ETH_OVERHEAD - VLAN_TAG_SIZE;
+ 	dev_info->max_mac_addrs = hw->mac.rar_entry_count;
+ 	dev_info->tx_offload_capa = RTE_ETH_TX_OFFLOAD_VLAN_INSERT |
+ 				RTE_ETH_TX_OFFLOAD_IPV4_CKSUM  |
+@@ -4799,6 +4801,7 @@ eth_igb_set_mc_addr_list(struct rte_eth_dev *dev,
+ 			 uint32_t nb_mc_addr)
+ {
+ 	struct e1000_hw *hw;
++	s32 ret;
+ 
+ 	/*
+ 	 * This function calls into the base driver, which in turn will use
+@@ -4809,7 +4812,10 @@ eth_igb_set_mc_addr_list(struct rte_eth_dev *dev,
+ 		return -E_RTE_SECONDARY;
+ 
+ 	hw = E1000_DEV_PRIVATE_TO_HW(dev->data->dev_private);
+-	e1000_update_mc_addr_list(hw, (u8 *)mc_addr_set, nb_mc_addr);
++	ret = e1000_update_mc_addr_list(hw, (u8 *)mc_addr_set, nb_mc_addr);
++	if (ret != E1000_SUCCESS)
++		return -EIO;
++
+ 	return 0;
+ }
+ 
+diff --git a/drivers/net/intel/e1000/igb_pf.c b/drivers/net/intel/e1000/igb_pf.c
+index e7f77e69da..8b228207fe 100644
+--- a/drivers/net/intel/e1000/igb_pf.c
++++ b/drivers/net/intel/e1000/igb_pf.c
+@@ -399,11 +399,9 @@ igb_vf_set_rlpml(struct rte_eth_dev *dev, uint32_t vf, uint32_t *msgbuf)
+ {
+ 	struct e1000_hw *hw = E1000_DEV_PRIVATE_TO_HW(dev->data->dev_private);
+ 	uint16_t rlpml = msgbuf[1] & E1000_VMOLR_RLPML_MASK;
+-	uint32_t max_frame = rlpml + RTE_ETHER_HDR_LEN + RTE_ETHER_CRC_LEN;
+ 	uint32_t vmolr;
+ 
+-	if (max_frame < RTE_ETHER_MIN_LEN ||
+-			max_frame > RTE_ETHER_MAX_JUMBO_FRAME_LEN)
++	if (rlpml < RTE_ETHER_MIN_LEN || rlpml > RTE_ETHER_MAX_JUMBO_FRAME_LEN)
+ 		return -1;
+ 
+ 	vmolr = E1000_READ_REG(hw, E1000_VMOLR(vf));
+diff --git a/drivers/net/intel/e1000/igb_rxtx.c b/drivers/net/intel/e1000/igb_rxtx.c
+index ef531f1cd4..b5dafd2d45 100644
+--- a/drivers/net/intel/e1000/igb_rxtx.c
++++ b/drivers/net/intel/e1000/igb_rxtx.c
+@@ -2633,8 +2633,10 @@ eth_igbvf_rx_init(struct rte_eth_dev *dev)
+ 	hw = E1000_DEV_PRIVATE_TO_HW(dev->data->dev_private);
+ 
+ 	/* setup MTU */
+-	max_len = dev->data->mtu + E1000_ETH_OVERHEAD;
+-	e1000_rlpml_set_vf(hw, (uint16_t)(max_len + VLAN_TAG_SIZE));
++	max_len = dev->data->mtu + E1000_ETH_OVERHEAD + VLAN_TAG_SIZE;
++	ret = e1000_rlpml_set_vf(hw, (uint16_t)max_len);
++	if (ret != E1000_SUCCESS)
++		return -EIO;
+ 
+ 	/* Configure and enable each RX queue. */
+ 	rctl_bsize = 0;
+
