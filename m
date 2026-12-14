@@ -2,100 +2,97 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E3C2606A31D
-	for <dpdk-dev@archiver.kernel.org>; Mon, 14 Dec 2026 13:54:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8E58606A327
+	for <dpdk-dev@archiver.kernel.org>; Mon, 14 Dec 2026 13:54:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s8oRcJ2v
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jof7oovv
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 382CC401D9;
-	Mon, 14 Dec 2026 14:52:46 +0100 (CET)
-Received: from mail-yx2-f6.google.com (mail-yx2-f6.google.com [74.125.224.134])
- by mails.dpdk.org (Postfix) with ESMTPS id 0EF0140034
- for <dev@dpdk.org>; Mon, 14 Dec 2026 11:15:09 +0100 (CET)
-Received: by mail-yx2-f6.google.com with SMTP id
- 956f58d0204a3-67a1a96329cso1038086d50.1
- for <dev@dpdk.org>; Mon, 14 Dec 2026 02:15:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797243308; cv=none;
+	by mails.dpdk.org (Postfix) with ESMTP id 19928401DD;
+	Mon, 14 Dec 2026 14:52:47 +0100 (CET)
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com
+ [209.85.218.52])
+ by mails.dpdk.org (Postfix) with ESMTPS id 835E640034
+ for <dev@dpdk.org>; Mon, 14 Dec 2026 12:10:04 +0100 (CET)
+Received: by mail-ej1-f52.google.com with SMTP id
+ a640c23a62f3a-c553eed3da8so424215766b.1
+ for <dev@dpdk.org>; Mon, 14 Dec 2026 03:10:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797246604; cv=none;
  d=google.com; s=arc-20260327;
- b=oJOhveaC2G1oVibx4WVxFh+ketjAhWwKPeRtUwlxKUL7BtRis0BSOvx1o3polpKAp+
- CsI7A30Vk0jPxYyB2fDEY/8N2v7TOCjLOC2L6gBq4hKzNVBm7GzxJsi/1vjTIzKQ66vf
- wwF5wgrvE/aPlZ/OQERtXsQqjqoByK9rCDp67/jT/rPDx/uk7WgUpbsSiMorX/hggmul
- 4Gpv/+Q6ZKiWOX8v9A3QX8+K/DDWUXn4KbPvCR2YPrEDFYmaZlpo/Z06vN9nE1j4gBwW
- m7/CNuyhQ5a0++ouOu5dxG6yHlOlt9A7B+Q6ecgyfPgLds//4ZbL8PlN60fbQu8zUf77
- XFBQ==
+ b=rjN06ymucVjBA/0fjf0uJ4D/c4Vip4M0cMH3IYTcc+IklsCBisnWPFygv/8X27SS0n
+ 5I7r9MtATxgmZxYAnlUpMToVsI74EhDKRtlNlFFby6Wd9fRyiviT7wGvaoO92m7wmr3n
+ 7smqjXxOtrBiSdPSZ8FDHJ0sqUoGrMk0NMwnhXS0KKc/HcCoWJbr+egAyW8OMhi+10PH
+ HW5YFKUtb6/2fG74Xli7WPoNor/saHlAmMtVqzwAvMuIDUjUbRNbRNihOMLkqsuEeZwP
+ azWf3P5RGvMpj9AjDWaYgMNpCrLzKZkY/69axzBgKqVZrBvdLOVtrShVR53QZH1yh42U
+ t59A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
- bh=QWM11ydMJJ7CbphGQaLyjVWHreJpm58XSkcnZiwS3AA=;
- fh=cpVLGEkNwCWho9ATzSCiLyN3NXMUY6i/tCZQ5+kwDc0=;
- b=aPql3eF4kLpaSCcZ8aPnhlj8AssYc7wMNZR7tNG6cnhh6/4BSAdHUVoGMfYd5if37u
- Z2jGNRLNLvAXrt8n1TASeI0YVaO/ou7kDKqouy0LA/3IFwI7Z9kPxhaGfrchpmN5Hd3q
- rDO8CUcjPrQNRGq6yoSVLv9/UzJdVff9nVUfXxgMROm7yPcbXK38iOObjOxwl0l1ML9Z
- dSNAgOiOVVrSwXB4Bu5BdC8AVYIbbcalt3wWUjGmBEDgiBb7Y6wUTZ2DrdU/AdJa6+hm
- l+4Ta8sSBsypVX1/8CO4AgZzTGGUd/DP5ARotdXUzS3bZPIvBA+XRMvKnE/yI/m87FC7
- C8gg==; darn=dpdk.org
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=IzetcuO8aX+T5qNsxW/fpJn7EFz+8zn3OqkqE3eBLcg=;
+ fh=vmJgiWSk2kU7yIUyW5f7RWFqzGai8qj/WuLOP3Seho8=;
+ b=QYHqWSBoOvNAPKjfD0n90NF/GuoU65uf1dL/M7aXN84DvddGjKVSsIxAoapH75GkA0
+ 44njUk56Jf5rvPAXhDZRqCb0nouOTZLDASRfW69qz5+Xak8Tt4lGxE4XtGu258TL3PwQ
+ sYo7/VEfDsOgo1SGjD6Cn7Mba18XCx+MtniHVdatCAdXDtSf/RrDR43c3l2yyL3iStDY
+ 9qqF0RaI1/RNCbaXwZ1+fSLP3ZO0DAw3xYM1vKz+pYdutRhPJIvwtq9Xqn21vnsDWqN0
+ Q+T/nicMIbWPCHmRDt3BHC69IzOEs/BcDGZA7Ki1xub1b3D4ufyMpQxK31+nElcf9CSS
+ nYeQ==; darn=dpdk.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797243308; x=1797848108; darn=dpdk.org;
- h=content-type:cc:to:subject:message-id:date:from:mime-version:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=QWM11ydMJJ7CbphGQaLyjVWHreJpm58XSkcnZiwS3AA=;
- b=s8oRcJ2vpM4n8YaV95H1hsZixkzC53QxczJfX4MPszgE7bQStYAzjn7xI0vF+QxltO
- XiyOlprLOv0tJ5QUtxx5FrAc2vfh7hQ2h4cnw8996Rnza+WaMu9twQvmmf8cIQhXNqFF
- w7Ts+x5pW0PDCvd+1iJ64jCKLCbShr/XTwACplYgTygDneAfZ+JAyZyLLKikEeOY2w78
- GrE9Zb8GtzfiSX31tw9zW9e5gyDPlG7zfH8hn/qoyuEVRSlBYgu6Ev4Vr3zcWXd8R994
- AwJMI2rBrI3q957HUY6T+VmTKdr6r0JZ+25niD1yTwaQ09j54Sh4PsrterUbuq8pQqfO
- c/Og==
+ d=gmail.com; s=20260707; t=1797246604; x=1797851404; darn=dpdk.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=IzetcuO8aX+T5qNsxW/fpJn7EFz+8zn3OqkqE3eBLcg=;
+ b=Jof7oovvXKn6eRDXFnP7vFCZyIrN+ms66ViwyqFaqw/ny69yS9K/BUVwxKnS8k0vPR
+ Hz98+gJOrjFO0HM8Q+SaMi3gasXS9qFlY2mxBh3UIRatSQq+QDw5EWToVm+Ip7Gt6b7T
+ Mfc9dyvTHq5hdfjTIQRFpxjSuwWlJKEyqTy6ObTBOc/Fdr1/rNezTTGDtX4aPvF/fRVv
+ wHozmYUHYndoxLjlTUEQbCDctLN15RKI5BYu2YPLQmV98350QC2WfOptIn9HoeBXz/no
+ RKvcqySTQO8da83BcGxPFHaDwOzMlZ4Sc8Buz5E+zPknaQeA58Qmp3pToK70GVehegwR
+ pVeA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797243308; x=1797848108;
- h=content-type:cc:to:subject:message-id:date:from:mime-version
- :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=QWM11ydMJJ7CbphGQaLyjVWHreJpm58XSkcnZiwS3AA=;
- b=FewSBg1uptPvlpw7K6UA8PWcFyjsVe+TgmFumVGK2WwIX6XNu505n5NfxFUBSQ7YpE
- Aqo7SuC68H8OTq2qx2BHILBHZ6wNzSX6uoDVThhHVQPKHV8a67Jg4q7CzvDxXe2xrACs
- 01tZfBkmSAP/Vh0kyr6XP+0oBAn5KC7G1nchQcPCKaU4Tco7YPwbsx4hj+wuMsNmBCup
- uKF6KZ1/Oe8b4z+8e2OKCxSFE4g6s8XKp5iYxoBf5GrHVB/GeEUJB7mYyDuKXfozILXt
- uGvclG9WGr0X7ZCC9yHxfgQzLFGKrCRTZDX3eBL7UpKvTx64KUgy0OjELTSw2t9UMZ6z
- JLmQ==
-X-Gm-Message-State: AB4q+uH0cineyoN7lUNWiyroCS8QIpRd2hSBz68AFkS7jTJktYP3/jnT
- FDRyaqR2MRVWmdpNgQSKBRCrMdDSeE6wslHj+Z1SU1i3FcyU9iNEZ7NoagZm1tYFirFVwLtSJSQ
- BPt11/kQJjDX+iKrL+2SqOIWP/xGa5i+KCi7dxvs=
-X-Gm-Gg: AZFdTZewOaQxuxiHFPTXGtsr32ymuxJBgOHDzTlwR0RExIYr2XCGx/trsE+iTsT/sx4
- daMvcyNzuf5OB2EKE9N8j2w3mxqWom4LotRVIp6yeaFxoTtWTM+OXSZh10ePHH6gXz8aQBU1BN+
- KdONZFt5QVddUdhAHy2xTSlQYoa4gvv6HQCINpDm1KM8OwLxUahP5N6GGyBiEyiBaJ5c8hnpVqF
- in4WMe2cSyAOPNBq4ul4/4bWyh8zjhLsO50z7MEaTzfgsW708WAGaWqCOYX0XvNiw7bV9lH8QhL
- PtrKLDLRLOh36EgaonDx+CO9VeI1JY63ODIyWCIS0fiB5AxFghbvbJa2NgTd4rk+TqpIl1pDXQh
- JCobxuuhR21xC0aaBA+KaxkMh/JwFLuxZGDvrTrDw/+mxQRsWXIrrg6wDe5zls5lmL9W1OBNeLp
- 90qKbdUNGa+FOA
-X-Received: by 2002:a05:690e:4147:b0:67d:c50e:566d with SMTP id
- 956f58d0204a3-68067e136d0mr1968236d50.19.1797243307838; Mon, 14 Dec 2026
- 02:15:07 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST; 
- Mon, 14 Dec 2026 04:15:07 -0600
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST; 
- Mon, 14 Dec 2026 02:13:10 -0800
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST; 
- Mon, 14 Dec 2026 02:10:27 -0800
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST; 
- Mon, 14 Dec 2026 04:01:36 -0600
+ d=1e100.net; s=20260707; t=1797246604; x=1797851404;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=IzetcuO8aX+T5qNsxW/fpJn7EFz+8zn3OqkqE3eBLcg=;
+ b=edSqLy4W5xz8hwBQE8YEKfc/yqUNb5W60oRI2jdKylG/VG4QZ2ue+IgDcFGIw8PEpc
+ bYp02DrCdxuxyB24lNv7Lp/iZvYDe5yxHoDT279beg/EUh3jbFdxfaH/Lt7XH59dMSAW
+ su7a2V3mH1iLQl8/xmy6I25cNWMOAS+HDWT+UFXGSxEBRhbaiNVwc6PVzGkZnhv9CcSj
+ q2uEJKibZORxUjTqklwvQZuhzsZvnF99iqZMQ5/mWIIzUyOc12g8fdnc0BQFH0Z65GzH
+ J6ydKaxu15uEi6iQmq+UghhJ12B1zpWKhPp1QLlLbPIFu0FyzrPsg6vpFcJ9WekgewLL
+ kgzw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFQ7oqqHx3S8s79r4j8WMYbZ9Vpu6l/qtlnqcfHVnpUj0HodIva8ksDRcKqsW15//nZ0sI=@dpdk.org
+X-Gm-Message-State: AB4q+uGjv4ECpLfdTmwIPdyJB+qi2ncIJZTqEgoy0XHvs8JOoM5nIbrh
+ D2DsUa5zQsRoClJElrQdMUoKBJqrkahQBxTY4LMSd9dflqv4ibjWWEMppYYW2NypLTtTiN+hoI2
+ qsvLiwADVrdxH2XLunGCjF/m0GFrZ5Nc=
+X-Gm-Gg: AZFdTZf4rBp+awxDYJJVUSY/HdiNv6VHJEi3n8FV2FFW4EulsHyDoIT3Vju3bqTN0O5
+ wB5ZuQpZr9WSY7Jn+5dVSBB95mVt7ICFc5/vwZf7cgqZ5SkHO3XP/1fHTPGBpSPThOYrZ4H4XjZ
+ IjJdrABxxdLGERWTKwPVi0pCfb5z/9+qc9RsOPP44VWlOFFXydBuKCLpZEnJLFdoACcDvPfufWJ
+ HDyfQoC4UXnkAP9jCEg250fHcaTzT+IVAhufbq1nIjHPspJcyGO3bxYN6+n+JNdAOM6MHTyyXMK
+ 6VPGRxJRE7UUjVpiZo1XPMjp8cLDcbzhnk2SByvADfJYoT4ks1gzOKa0pTGc9n48xQ/KSNR7Jof
+ HEfzxLokoe2egW0x5TZsBVnw3Rvoyi8iMivxl5C3djKVkWY+RrQYJpmiIbF9UfUL3LDzMHPMXxK
+ fgfrBzc54Lyg67KYaGN2RqAvxl0aeup8QEVA==
+X-Received: by 2002:a17:907:da4:b0:c55:5357:606e with SMTP id
+ a640c23a62f3a-c55f39b63f6mr348377566b.32.1797246603616; Mon, 14 Dec 2026
+ 03:10:03 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: sugarbliss <sugarbliss1206@gmail.com>
-Date: Mon, 14 Dec 2026 04:15:07 -0600
-X-Gm-Features: Aa3M54q4gnAMNAqDGoKpxTownOMQI8wTnsW5vMW9pPfSka3nVW0pzSjo4WIA0gc
-Message-ID: <CABXoRw_m9z=fzwQ=FfKPruqR1x0NvO7XX5xncd6SJJOfM+rWMQ@mail.gmail.com>
-Subject: [RFC] rte_mbuf_prefetch_part2() is a no-op on Kunpeng 920 with
- RTE_CACHE_LINE_SIZE=128
-To: dev@dpdk.org
-Cc: =?UTF-8?Q?Morten_Br=C3=B8rup?= <mb@smartsharesystems.com>, 
- Wathsala Vithanage <wathsala.vithanage@arm.com>,
- Bruce Richardson <bruce.richardson@intel.com>, 
- Thomas Monjalon <thomas@monjalon.net>,
- David Marchand <david.marchand@redhat.com>, 
- Xingui Yang <yangxingui@huawei.com>, Chengwen Feng <fengchengwen@huawei.com>, 
- Olivier Matz <olivier.matz@6wind.com>
+References: <20261113143429.6366-1-ms.bulatov7@gmail.com>
+ <CAEyM3Y0WgRTmaD0G-=cdcjRyYB4ru9dyU=vLqb_9taXUizVPgw@mail.gmail.com>
+ <20261209084917.65ecaca0@phoenix.local>
+In-Reply-To: <20261209084917.65ecaca0@phoenix.local>
+From: =?UTF-8?B?0JzQsNGA0Log0JHRg9C70LDRgtC+0LI=?= <ms.bulatov7@gmail.com>
+Date: Mon, 14 Dec 2026 14:09:50 +0300
+X-Gm-Features: Aa3M54oo4fvdwJZegRozZNNxcOIjJpeDghvOlMFDBX9WrtzW5zVImwxXAFNyvX4
+Message-ID: <CAEyM3Y0=DCfJ-ufdHPp4Csiajmk1WKjreRLw2vk98X+7YFv+dQ@mail.gmail.com>
+Subject: Re: [PATCH 25.11] table: fix no cast overflow
+To: Stephen Hemminger <stephen@networkplumber.org>
+Cc: Cristian Dumitrescu <cristian.dumitrescu@intel.com>, dev@dpdk.org,
+ stable@dpdk.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailman-Approved-At: Mon, 14 Dec 2026 14:52:31 +0100
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
@@ -113,100 +110,113 @@ X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello DPDK developers,
+I have incorporated all feedback into the new version of the patch:
+[PATCH 25.11 v2] table: fix overflow issue during table lookups
+(submitted on December 10, 2026). I also submitted the patch for
+the 25.11 version, as this code is no longer present in the `main`
+branch (b9f15a731fdaedecdbf68859448aa73f5f152688). However,
+I do not see the new version of the patch in the general Patchwork
+list. Could you please clarify if anything else is required on my part,
+or should I simply wait for the patch to be accepted?
 
-I would like to clarify the intended semantics of
-rte_mbuf_prefetch_part1() and rte_mbuf_prefetch_part2() on platforms
-where cache-line sizes differ across cache levels.
+The same applies to all other patches I submitted on 2026-12-10.
+I have applied all requested changes based on the feedback
+received, but they do not appear in the Patchwork list.
 
-Platform and source versions
-----------------------------
+[PATCH v2] table: fix overflow of 32-bit fields
+[PATCH v2] net/qede/base: fix division by zero
 
-- Hardware: HiSilicon Kunpeng 920 7270Z (TSV110; MIDR implementer
-  0x48, part number 0xd01).
-- Cache-line sizes: L1 data cache 64 bytes, L2 64 bytes, and L3
-  128 bytes.
-- Project source under review: DPDK 24.0-based tree. For comparison,
-  I also checked upstream v24.03, v26.11, and the current main branch
-  (27.03.0-rc0); the helper logic described below is unchanged.
-- Build environment: openEuler 22.03 LTS SP1, GCC 10.3.1.
-- I have not run a performance benchmark for this change. This is
-  currently a source/configuration-level observation; I cannot claim
-  a measured throughput or latency improvement or regression.
-
-Relevant history
-----------------
-
-The mbuf prefetch helpers were introduced in 2016 by commit
-e89880957f47 ("mbuf: add prefetch helpers"). The commit message
-specifically cites 128-byte cache-line architectures such as Power8
-and explains that drivers should not assume that the second 64-byte
-part must always be prefetched separately.
-
-The HiSilicon ARM configuration setting RTE_CACHE_LINE_SIZE to 128
-was added in 2021 by commit 7cf32a22b240 ("config/arm: add Hisilicon
-kunpeng"). The setting was added at implementer_hisilicon scope,
-covering the Kunpeng 920 and Kunpeng 930 configurations in that patch.
-
-There was also an explicit discussion during the March 2021 review:
-https://mails.dpdk.org/archives/dev/2021-March/203064.html
-
-In that discussion, the hardware was described as having 64-byte
-L1/L2 cache lines and a 128-byte L3 cache line. The explanation given
-was that RTE_CACHE_LINE_SIZE is not defined for a particular cache
-level, and data can be prefetched into different cache levels using
-different APIs. Therefore, the 128-byte setting should not be
-described as an explicit L3-only setting; it is the DPDK configuration
-value selected for the HiSilicon implementation.
-
-Observed behavior
------------------
-
-On ARM64, rte_prefetch0() uses the PRFM PLDL1KEEP hint, which targets
-the L1 data cache:
-
-    static inline void rte_prefetch0(const volatile void *p)
-    {
-        asm volatile ("PRFM PLDL1KEEP, [%0]" : : "r" (p));
-    }
-
-However, rte_mbuf_prefetch_part2() is compiled as a no-op whenever
-RTE_CACHE_LINE_SIZE is not 64:
-
-    static inline void
-    rte_mbuf_prefetch_part2(struct rte_mbuf *m)
-    {
-    #if RTE_CACHE_LINE_SIZE == 64
-        rte_prefetch0(RTE_PTR_ADD(m, RTE_CACHE_LINE_MIN_SIZE));
-    #else
-        RTE_SET_USED(m);
-    #endif
-    }
-
-Consequently, with the HiSilicon configuration
-(RTE_CACHE_LINE_SIZE=128), part2 issues no second explicit L1 prefetch
-for the next 64-byte portion of the mbuf. The question is whether the
-single prefetch in part1 is intended to be sufficient for both
-portions on this platform, given that its L1D line size is 64 bytes.
-
-Questions
----------
-
-1. Is the current helper intentionally assuming that
-   RTE_CACHE_LINE_SIZE matches the cache-line size of the cache level
-   targeted by rte_prefetch0()? If not, what is the intended
-   interpretation of the part1/part2 comments and behavior?
-
-2. What would be the preferred way to make these helpers account for
-   the cache level they target, without introducing an inappropriate
-   assumption for generic ARM64 builds? For example, should the helper
-   use a separate L1D cache-line configuration, or should a generic
-   build choose a conservative policy or select the behavior once at
-   initialization? An unconditional second 64-byte prefetch may be
-   likely cheap but is not free on platforms with a 128-byte L1D line,
-   so I would appreciate guidance on the preferred trade-off.
-
-I would appreciate your feedback on the intended API semantics and
-the most appropriate direction for a portable implementation.
-
-Best regards
+On Wed, 9 Dec 2026 at 19:49, Stephen Hemminger
+<stephen@networkplumber.org> wrote:
+>
+> On Wed, 9 Dec 2026 11:36:26 +0300
+> =D0=9C=D0=B0=D1=80=D0=BA =D0=91=D1=83=D0=BB=D0=B0=D1=82=D0=BE=D0=B2 <ms.b=
+ulatov7@gmail.com> wrote:
+>
+> > Hi,
+> > Gentle ping on this patch. Please let me know if any changes or further
+> > information are needed (I will fix the tags "Fixes" and the "From" fiel=
+d in
+> > version 2 of the patch).
+> > Thanks,
+> > Mark.
+>
+> This patch dos not apply to current DPDK and was not valid.
+>
+> AI review:
+> Review: [PATCH 25.11] table: fix no cast overflow
+> Checked against v25.11 lib/table/rte_table_hash_key{8,16,32}.c
+>
+> Error
+>
+> 1. The patch changes nothing. In all three create_ext functions:
+>
+>         uint64_t bucket_size, stack_size, total_size;
+>         uint32_t n_buckets_ext, i;
+>         ...
+>         total_size =3D sizeof(struct rte_table_hash) +
+>                 (p->n_buckets + n_buckets_ext) * bucket_size + stack_size=
+;
+>
+>    bucket_size is uint64_t, so the multiplication is already done in
+>    64 bits by the usual arithmetic conversions. The cast added here is
+>    on an operand that gets converted anyway. Same object code before
+>    and after.
+>
+>    The commit message says the sum fits in 32 bits (true: n_buckets
+>    <=3D 2^31, n_buckets_ext <=3D 2^30 + 3) and the multiply overflows
+>    (false). This is an SVACE false positive.
+>
+> 2. The real 32-bit overflow is a few lines further down and is not
+>    touched. struct rte_table_hash has
+>
+>         uint32_t n_buckets;
+>         uint32_t bucket_size;
+>
+>    and every index into f->memory[] is uint32_t * uint32_t:
+>
+>         f->stack =3D (uint32_t *)
+>                 &f->memory[(p->n_buckets + n_buckets_ext) * f->bucket_siz=
+e];
+>
+>         bucket =3D ... &f->memory[bucket_index * f->bucket_size];
+>
+>         bucket =3D ... &f->memory[(f->n_buckets + bucket_index) *
+>                         f->bucket_size];
+>
+>    plus the lookup macros and the lru create loop. total_size is
+>    computed in 64 bits and the allocation succeeds, but once the
+>    bucket array passes 4 GB (e.g. key32, 2^24 buckets of 256 bytes)
+>    these offsets wrap and stack/buckets alias low memory in the
+>    table. key8 line 418, key16 line 431, key32 line 441 for the
+>    stack pointer; the bucket lookups are in add/delete/lookup.
+>
+>    If the goal is to fix overflow here, fix those. Either make the
+>    offset 64-bit:
+>
+>         &f->memory[(size_t)bucket_index * f->bucket_size]
+>
+>    at each site (a small inline helper taking f and index would
+>    avoid repeating it), or reject tables that need more than
+>    UINT32_MAX bytes of buckets in create:
+>
+>         if ((uint64_t)(p->n_buckets + n_buckets_ext) * bucket_size >
+>             UINT32_MAX) {
+>                 TABLE_LOG(ERR, "%s: table %s too large", __func__, p->nam=
+e);
+>                 return NULL;
+>         }
+>
+>    (and the equivalent for n_buckets * bucket_size in create_lru).
+>    The second is the smaller change and does not touch the fast path.
+>
+> Info
+>
+> - Fixes: tags use 10 character hashes; DPDK wants 12.
+> - Subject prefix "[PATCH 25.11]" sent to dev@: this code is the same
+>   on main. A fix goes to main first and is backported from there.
+> - The commit message should state the conditions under which the
+>   bug triggers (table size), not only the tool that reported it.
+>
+> Recommend: reject as is; resubmit against main fixing the f->memory
+> index arithmetic.
