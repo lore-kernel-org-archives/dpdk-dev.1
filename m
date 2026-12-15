@@ -2,31 +2,32 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D46C606A32D
-	for <dpdk-dev@archiver.kernel.org>; Tue, 15 Dec 2026 02:20:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C275C606A31D
+	for <dpdk-dev@archiver.kernel.org>; Tue, 15 Dec 2026 02:20:32 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id C583840193;
-	Tue, 15 Dec 2026 03:20:16 +0100 (CET)
-Received: from out28-197.mail.aliyun.com (out28-197.mail.aliyun.com
- [115.124.28.197])
- by mails.dpdk.org (Postfix) with ESMTPS id 4B3CC400FD;
+	by mails.dpdk.org (Postfix) with ESMTP id C06F0401BE;
+	Tue, 15 Dec 2026 03:20:17 +0100 (CET)
+Received: from out28-134.mail.aliyun.com (out28-134.mail.aliyun.com
+ [115.124.28.134])
+ by mails.dpdk.org (Postfix) with ESMTPS id A27A1400FE;
  Tue, 15 Dec 2026 03:20:14 +0100 (CET)
-X-Alimail-AntiSpam: AC=CONTINUE; BC=0.1550961|-1; CH=green; DM=|CONTINUE|false|;
- DS=CONTINUE|ham_social|0.0229817-0.00903893-0.967979;
- FP=11706116084263956100|0|0|0|0|-1|-1|-1;
- HT=maildocker-contentspam033024159255; MF=dimon.zhao@nebula-matrix.com; NM=1;
- PH=DS; RN=5; RT=5; SR=0; TI=SMTPD_---.kO21O0L_1797301210; 
+X-Alimail-AntiSpam: AC=SUSPECT; BC=0.6051963|-1; BR=01201311R881b1; CH=blue;
+ DM=|SUSPECT|false|;
+ DS=CONTINUE|ham_regular_dialog|0.0103412-0.00152149-0.988137;
+ FP=3413718731585203335|0|0|0|0|-1|-1|-1; HT=maildocker-contentspam033024148021;
+ MF=dimon.zhao@nebula-matrix.com; NM=1; PH=DS; RN=5; RT=5; SR=0;
+ TI=SMTPD_---.kO21O.i_1797301209; 
 Received: from
  dimonzhao-1.NEBULA-MATRIX.COM(mailfrom:dimon.zhao@nebula-matrix.com
- fp:SMTPD_---.kO21O0L_1797301210 cluster:ay29) by smtp.aliyun-inc.com;
+ fp:SMTPD_---.kO21O.i_1797301209 cluster:ay29) by smtp.aliyun-inc.com;
  Tue, 15 Dec 2026 10:20:10 +0800
 From: Dimon Zhao <dimon.zhao@nebula-matrix.com>
 To: dev@dpdk.org
 Cc: Dimon Zhao <dimon.zhao@nebula-matrix.com>, stable@dpdk.org,
  Leon Yu <leon.yu@nebula-matrix.com>, Sam Chen <sam.chen@nebula-matrix.com>
-Subject: [PATCH v1 2/2] net/nbl: fix mailbox leak on channel setup failure
-Date: Tue, 15 Dec 2026 10:19:58 +0800
-Message-ID: <20261215021958.866961-3-dimon.zhao@nebula-matrix.com>
+Subject: [PATCH v1 1/2] net/nbl: fix Rx doorbell tail encoding
+Date: Tue, 15 Dec 2026 10:19:57 +0800
+Message-ID: <20261215021958.866961-2-dimon.zhao@nebula-matrix.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261215021958.866961-1-dimon.zhao@nebula-matrix.com>
 References: <20261215021958.866961-1-dimon.zhao@nebula-matrix.com>
@@ -49,30 +50,42 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If state bitmap initialization fails, channel setup frees the
-channel manager but leaks the allocated mailbox information.
+The existing Leonis Rx doorbell format uses bits 16 to 30 for the
+producer index and bit 31 for the wrap flag. At queue startup, the
+driver incorrectly ORs the wrap flag into bit 0 of the tail value.
+This can corrupt the producer index and leaves the wrap bit clear.
 
-Free the mailbox on the bitmap initialization failure path.
+Shift the wrap flag to bit 15 of the tail value before encoding the
+doorbell.
 
-Fixes: a1c5ffa13b2c ("net/nbl: add channel layer")
+Fixes: edeb40df98cb ("net/nbl: support device start and stop")
 Cc: stable@dpdk.org
 Signed-off-by: Dimon Zhao <dimon.zhao@nebula-matrix.com>
 ---
- drivers/net/nbl/nbl_hw/nbl_channel.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/net/nbl/nbl_hw/nbl_txrx.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/nbl/nbl_hw/nbl_channel.c b/drivers/net/nbl/nbl_hw/nbl_channel.c
-index 52ad71c833..c08269ff3d 100644
---- a/drivers/net/nbl/nbl_hw/nbl_channel.c
-+++ b/drivers/net/nbl/nbl_hw/nbl_channel.c
-@@ -954,6 +954,7 @@ static int nbl_chan_setup_chan_mgt(struct nbl_adapter *adapter,
- 	return 0;
+diff --git a/drivers/net/nbl/nbl_hw/nbl_txrx.c b/drivers/net/nbl/nbl_hw/nbl_txrx.c
+index 34e62fbb68..c488bb7052 100644
+--- a/drivers/net/nbl/nbl_hw/nbl_txrx.c
++++ b/drivers/net/nbl/nbl_hw/nbl_txrx.c
+@@ -445,11 +445,13 @@ static void nbl_res_txrx_update_rx_ring(void *priv, u16 index)
+ 	struct nbl_resource_mgt *res_mgt = (struct nbl_resource_mgt *)priv;
+ 	const struct nbl_hw_ops *hw_ops = NBL_RES_MGT_TO_HW_OPS(res_mgt);
+ 	struct nbl_res_rx_ring *rx_ring = NBL_RES_MGT_TO_RX_RING(res_mgt, index);
++	u16 tail_ptr;
++
++	tail_ptr = rx_ring->next_to_use |
++		   ((u16)!!(rx_ring->avail_used_flags & NBL_PACKED_DESC_F_AVAIL_BIT) << 15);
  
- state_bitmap_init_fail:
-+	rte_free(mailbox);
- alloc_mailbox_fail:
- 	rte_free(*chan_mgt_leonis);
- alloc_channel_mgt_leonis_fail:
+ 	hw_ops->update_tail_ptr(NBL_RES_MGT_TO_HW_PRIV(res_mgt),
+-				 rx_ring->notify_qid,
+-				 ((!!(rx_ring->avail_used_flags & NBL_PACKED_DESC_F_AVAIL_BIT)) |
+-				 rx_ring->next_to_use));
++				 rx_ring->notify_qid, tail_ptr);
+ }
+ 
+ static inline void nbl_fill_rx_ring(struct nbl_res_rx_ring *rxq,
 -- 
 2.53.0
 
