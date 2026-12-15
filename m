@@ -2,72 +2,72 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAF20606A31D
-	for <dpdk-dev@archiver.kernel.org>; Tue, 15 Dec 2026 10:21:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEE99606A31D
+	for <dpdk-dev@archiver.kernel.org>; Tue, 15 Dec 2026 10:21:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oj7eORvm
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x5bxVwQ0
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 7DDD54022E;
-	Tue, 15 Dec 2026 11:20:41 +0100 (CET)
-Received: from mail-pj2-f1.google.com (mail-pj2-f1.google.com [74.125.227.129])
- by mails.dpdk.org (Postfix) with ESMTPS id E9B6B400FE
- for <dev@dpdk.org>; Tue, 15 Dec 2026 02:54:26 +0100 (CET)
-Received: by mail-pj2-f1.google.com with SMTP id
- d9443c01a7336-2f1a3901066so1118655ad.1
- for <dev@dpdk.org>; Mon, 14 Dec 2026 17:54:26 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 51D4E40235;
+	Tue, 15 Dec 2026 11:20:42 +0100 (CET)
+Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
+ by mails.dpdk.org (Postfix) with ESMTPS id E76B8400FD
+ for <dev@dpdk.org>; Tue, 15 Dec 2026 02:54:29 +0100 (CET)
+Received: by mail-pj2-f4.google.com with SMTP id
+ d9443c01a7336-2f04824c47bso682335ad.1
+ for <dev@dpdk.org>; Mon, 14 Dec 2026 17:54:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797299665; x=1797904465; darn=dpdk.org;
+ d=gmail.com; s=20260707; t=1797299668; x=1797904468; darn=dpdk.org;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=1t3aUbcpCY/Ro/3y6lu0HLLvB7MDGcJfZzqz3qdxNPo=;
- b=oj7eORvmCxKyYNcwspZ7cPY3od1hEA+l0sda3tPK9UNT5OV7Na1z6JWBfArDzogUYL
- fJ9qhYXiagLrKOikEJ3aBYSVV8AFHQ3C6/LtgbFaskMT0JRlmYOiPQL9ubXwVHvt2rqu
- F86SknJ6Pkjmftn0PordS9lp36RkIpzScfcazQ6Tik6NBHdnaDozKGzyXpzowiFidvlj
- y4bihmeFEq4/3cP1DqH0Znq2NKcFvaME5JcWmX/fF2CY0PMJt7Re0oaio9lnbuPzVzU3
- yGmvBgS9IWR9oak4TUILBh+5nsX2popsiN2qbms41L/gwrqOgvWDG1fBA4/8Xe4b6qWa
- xUHg==
+ bh=JYrO4dO7P2DVt8DF71k9lkA9RdLBe7wlhKCESzAJh48=;
+ b=x5bxVwQ0t3pR+YfzR1NIvkHs5uvAtW1SmSeM7vjQ4Tuwi5OjwhxD5xwlZTd80XoMCR
+ wiXf6Fxwp9l264M2Pqzz8c5aS/P3Emazby5Ee1NVeYoeomPCcwuaNdNsItylKgeheL7Q
+ fyfLaEZaKcWvtqLbdjc9mLlSGbUO3Vf1A0h3uZMAAd+0uLVPqXXuvInm1L1QtRYbltEI
+ VKOEFTEW9f7fZrhYpLqPh6RYZ6u5/mribZzG6dW/NLx5YEG+ZP0JJDzepQ5VWdhcCRpc
+ 8WNei+Kwbh/ypvXQ9P7mP/dLH/xe4nF/7kesgwNLgvoyJIUH3SVqlEmmX8y/VOUfatrn
+ WBeQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797299665; x=1797904465;
+ d=1e100.net; s=20260707; t=1797299668; x=1797904468;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=1t3aUbcpCY/Ro/3y6lu0HLLvB7MDGcJfZzqz3qdxNPo=;
- b=p8XlcCOzvqXYZ1mJvV2siu/+kP4dHnroAh69lgZ+mIrnLvdKrc/bVZru7o4LRvwzE4
- BHzwfARdPzAboDx3Iy7ClJsuFujphZSoL5v/5NDymQ2KhFZgcdFejRztGXaT8lq0gy6n
- PJEQ6ZA4smZvgh1oRysga8ClMzxyXahA1okRBkh98bJ2e39jI7DttkUStyLM3qvv670m
- 6nYixXqnvruQ5Gmbj9erBiCK6bZS+BTiCRkIokqJLP0DBsWw/Y10+5+uhs7+7vOcqtj2
- 4qLc/PeoMu6K/8WYJJ1YQUwYz1dDm/ovUSvVLtfLtiGDl5aAXcHqEZF2bGfrKgC3DX4j
- +nDg==
-X-Gm-Message-State: AB4q+uF53Nc/oEROHCPEi2RXvHeGjE8I9t7mrcCjWYmQqzzuxsDHz//0
- UPclWvdt1lI/nwQ4Na9uaO5q9VDjT+2JZpAYLCLViW0fRi6+2qZb/BYV
-X-Gm-Gg: AZFdTZdqnr1eWbPC8IIZDFpKZwKAe00s865dp7PH3ij81MZdimCXKRgalY1jyIrU80V
- VlUOdl+UQpgDyTZVZB0OQcFwX5SPg2QfRKrXjL6qv3NLZPvjD6dzO936UtTPmwk23RIv/Jj/sDB
- 9d/7ux5LUMJN2nosxPxxpX5Y6jcois7sZoDqcT+oe/TzSIEQdm2s5DVLxD4oIIPBL/chbs4UT0a
- psyEjR8kN5AP88ECcocH94VSib9PPqN4Mg0ak9Z1+wAytJv5+/o3ZCPUaUudAIdf0sEklvfJLjn
- O0H8YLXwUBlH4gM76TqNGLyOs8pG0KXlkQeEAigsaT5F6Unu2z8bgYZeQ+96MKNWJ54gEvEYVlO
- sgphZD4Qk9uz+PuGsBeJbHkr5kvgxBcoMZqXmZEW0mU2dgJYQfbSvRUoKBJXzd7cdKdcolcnMlo
- yRQrzrY24c4xTbFAwaqdKICbuep4VZGLJ99GZEbmMCvkhB+OTrNyjcfZ6xxvsP8OmxljiyxUHKK
- T+rpppqRpN/pqulflqY3EgKYR1yK+7TBJtFroUU67H7oewXTBt/lvcls6bnslH4EVR+B14B4K49
- AdTKF1y4yPDQo/+5tpFWjd3XHiMbO8NI77FZuJUZV1Pf1wXGPK3hxTJU5R4xBCltS3C0Uwn+7Tn
- aWDSaVZQRrZQNNPw=
-X-Received: by 2002:a17:903:1103:b0:2ed:697:884b with SMTP id
- d9443c01a7336-2f4a92968bfmr65953795ad.12.1797299665345; 
- Mon, 14 Dec 2026 17:54:25 -0800 (PST)
+ bh=JYrO4dO7P2DVt8DF71k9lkA9RdLBe7wlhKCESzAJh48=;
+ b=sUMVS4aMNuvQp028tNPg5JCbhynjUGvWs129DcykCzUjVPUcMXGPoFJ8koupuK8AJl
+ X76tLq6sQOmqX85QbGvSOzmuvdeHHhhyIAjtczCqCW50yMyRvJRdgYxPs3kHntMYIBkN
+ ei1XFOFkLHZjHMCsuv9SN0RJsTS7A5NqmvqF12FyukwrFKVMYQ3iC6Q6Ew9dRVP3wgW5
+ hfJTCEa0LYHz17X7KXnJ7sMi1dyoXK4lHcjtFfhBkyjzQ0tcbn0R1kmnNbXputobDPuq
+ 6R83FlaxBFhHlaW1Gl/Px2SNIJL/6oj0Wt7udIxnrAyLTozolBjDmJNlEtYzK7D4mxFr
+ 26+A==
+X-Gm-Message-State: APuU4Z8KW0lyEEH2r38Do9Viuc3hEu+7IvfGEJqTGB0+9GmGe+Fto+mR
+ vsYVW6Z4Zr1fwZVoI7AKAJZ86TTBHSyYhJPjfNu1NeK0YQ9kQ15HyR0+
+X-Gm-Gg: AZFdTZdEU0t7izdWsAkbnFFwEwIvSSudcfmXgUuoJ7c2ihIF2fG5LMinmBTDdmkA2nA
+ FoWVngkv8EDobkZ8Sjor1hDcwIyizHyZ7PK8A95y4eD64QNgUhCIr+wylsK1fqiFuP+p0vbMXeo
+ b8QQ7hu0cRJVlnubLx8Qcyid1PiU8h8edtjQgWBqebf3oZewaoH7/uTzAHArWTB0xil3pTm3f1O
+ XHYySzKvBIs2HuGdkdmeo7aeFcm/5oNOHiyqTRYLOYpdchAEkXvGzRw2c2zssEVMeMizbkyshys
+ WEST66qSzUAySg5OVDL1ujvXqgWIdZrK9o/c6r4yzJ+gwJwqa5fQ+zJmp6BeogYqD4RUSh1Gonb
+ /OFlfafhZ2TSrV+Iw7VDfZ7v6y6sb+BpzcDtRm+0Qy9OwiAh0v19bzA9FCuInCV6QzdwcZsuS7Q
+ /7t0MrtzSBd0RifZDmbjiDp/brvErrQ6ok4OXrdcnrDrn109aEk2zuiBcM7WzA43h4kK3PB/hoZ
+ j9vBAgE6dcIKc8XEwSihE6X9ZE0IbNZj1WiaLWqj4J6wGS90vTUqL+p4pWnky3eFnHMitpn69ld
+ Ia2Eo0ETfG8aXNv3Xv/u24Z2b2+1QiuGF7hORDxY9wXRUFih4btgutZ1l3rFd4xYjQKnKJBaIR6
+ mJPAwyoHAi/W1/q8=
+X-Received: by 2002:a17:903:178b:b0:2ea:8265:7320 with SMTP id
+ d9443c01a7336-2f4a9521094mr73045755ad.56.1797299668341; 
+ Mon, 14 Dec 2026 17:54:28 -0800 (PST)
 Received: from [10.10.4.101] ([111.196.132.39])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f509b9adbdsm1991955ad.49.2026.12.14.17.54.23
+ d9443c01a7336-2f509b9adbdsm1991955ad.49.2026.12.14.17.54.25
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 17:54:25 -0800 (PST)
+ Mon, 14 Dec 2026 17:54:28 -0800 (PST)
 From: Mingyang Wang <sugarbliss1206@gmail.com>
 To: mb@smartsharesystems.com, wathsala.vithanage@arm.com,
  bruce.richardson@intel.com, thomas@monjalon.net
 Cc: dev@dpdk.org, david.marchand@redhat.com, yangxingui@huawei.com,
  fengchengwen@huawei.com, olivier.matz@6wind.com
-Subject: [PATCH 1/4] eal: add per-level cache line size macros
-Date: Tue, 15 Dec 2026 09:53:36 +0800
-Message-Id: <20261215015339.3359462-2-sugarbliss1206@gmail.com>
+Subject: [PATCH 2/4] mbuf: use L1D cache line size for part2 prefetch
+Date: Tue, 15 Dec 2026 09:53:37 +0800
+Message-Id: <20261215015339.3359462-3-sugarbliss1206@gmail.com>
 X-Mailer: git-send-email 2.33.0
 In-Reply-To: <20261215015339.3359462-1-sugarbliss1206@gmail.com>
 References: <98CBD80474FA8B44BF855DF32C47DC35F65B97@smartserver.smartshare.dk>
@@ -94,53 +94,54 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Allow platforms to specify different cache line sizes for the levels
-targeted by rte_prefetch0(), rte_prefetch1() and rte_prefetch2().
+Both mbuf prefetch helpers use rte_prefetch0(). On platforms with
+64-byte L1D lines and 128-byte outer cache lines, checking the global
+line size skips the prefetch for the second half of the mbuf.
 
-Default the L3 line size to RTE_CACHE_LINE_SIZE and let each inner
-level inherit from the next outer level unless explicitly configured.
+Use the configured L1D line size to decide whether to issue it.
 
 Suggested-by: Morten Brørup <mb@smartsharesystems.com>
 Signed-off-by: Mingyang Wang <sugarbliss1206@gmail.com>
 ---
- .mailmap            |  1 +
- config/rte_config.h | 11 +++++++++++
- 2 files changed, 12 insertions(+)
+ lib/mbuf/rte_mbuf.h | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/.mailmap b/.mailmap
-index a0096fb..0d0203b 100644
---- a/.mailmap
-+++ b/.mailmap
-@@ -1169,6 +1169,7 @@ Minghuan Lian <minghuan.lian@nxp.com>
- Mingjin Ye <mingjinx.ye@intel.com>
- Mingshan Zhang <mingshan.zhang@intel.com>
- Mingxia Liu <mingxia.liu@intel.com>
-+Mingyang Wang <sugarbliss1206@gmail.com>
- Miroslaw Walukiewicz <miroslaw.walukiewicz@intel.com>
- Mit Matelske <mit@pt.net>
- Mitch Williams <mitch.a.williams@intel.com>
-diff --git a/config/rte_config.h b/config/rte_config.h
-index c2593d1..69ac3d6 100644
---- a/config/rte_config.h
-+++ b/config/rte_config.h
-@@ -39,6 +39,17 @@
- /****** library defines ********/
- 
- /* EAL defines */
-+/* Line sizes for L3, L2 and L1 data prefetches, respectively. */
-+#ifndef RTE_CACHE2_LINE_SIZE
-+#define RTE_CACHE2_LINE_SIZE RTE_CACHE_LINE_SIZE
-+#endif
-+#ifndef RTE_CACHE1_LINE_SIZE
-+#define RTE_CACHE1_LINE_SIZE RTE_CACHE2_LINE_SIZE
-+#endif
-+#ifndef RTE_CACHE0_LINE_SIZE
-+#define RTE_CACHE0_LINE_SIZE RTE_CACHE1_LINE_SIZE
-+#endif
-+
- #define RTE_CACHE_GUARD_LINES 1
- #define RTE_MAX_HEAPS 32
- #define RTE_MAX_LCORE_VAR 131072
+diff --git a/lib/mbuf/rte_mbuf.h b/lib/mbuf/rte_mbuf.h
+index ad72328..727c5b0 100644
+--- a/lib/mbuf/rte_mbuf.h
++++ b/lib/mbuf/rte_mbuf.h
+@@ -101,8 +101,8 @@ int rte_get_tx_ol_flag_list(uint64_t mask, char *buf, size_t buflen);
+  * Prefetch the first part of the mbuf
+  *
+  * The first 64 bytes of the mbuf corresponds to fields that are used early
+- * in the receive path. If the cache line of the architecture is higher than
+- * 64B, the second part will also be prefetched.
++ * in the receive path. With a 128-byte L1D cache line, one prefetch
++ * targets both parts.
+  *
+  * @param m
+  *   The pointer to the mbuf.
+@@ -117,9 +117,8 @@ rte_mbuf_prefetch_part1(struct rte_mbuf *m)
+  * Prefetch the second part of the mbuf
+  *
+  * The next 64 bytes of the mbuf corresponds to fields that are used in the
+- * transmit path. If the cache line of the architecture is higher than 64B,
+- * this function does nothing as it is expected that the full mbuf is
+- * already in cache.
++ * transmit path. Skip the second prefetch if the configured L1D cache
++ * line covers both parts.
+  *
+  * @param m
+  *   The pointer to the mbuf.
+@@ -127,7 +126,7 @@ rte_mbuf_prefetch_part1(struct rte_mbuf *m)
+ static inline void
+ rte_mbuf_prefetch_part2(struct rte_mbuf *m)
+ {
+-#if RTE_CACHE_LINE_SIZE == 64
++#if RTE_CACHE0_LINE_SIZE == 64
+ 	rte_prefetch0(RTE_PTR_ADD(m, RTE_CACHE_LINE_MIN_SIZE));
+ #else
+ 	RTE_SET_USED(m);
 -- 
 2.33.0
 
