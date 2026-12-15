@@ -2,63 +2,63 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88DB3606A327
-	for <dpdk-dev@archiver.kernel.org>; Tue, 15 Dec 2026 07:49:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FD8B606A31D
+	for <dpdk-dev@archiver.kernel.org>; Tue, 15 Dec 2026 07:49:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MZTeKQrk
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ujlm/vlA
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 4827B401C2;
-	Tue, 15 Dec 2026 08:49:05 +0100 (CET)
-Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com
- [209.85.210.69])
- by mails.dpdk.org (Postfix) with ESMTPS id 10BAE40169
- for <dev@dpdk.org>; Tue, 15 Dec 2026 08:49:04 +0100 (CET)
-Received: by mail-ot1-f69.google.com with SMTP id
- 46e09a7af769-8628955a085so424695a34.3
- for <dev@dpdk.org>; Mon, 14 Dec 2026 23:49:03 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 3B8F0401D3;
+	Tue, 15 Dec 2026 08:49:08 +0100 (CET)
+Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com
+ [209.85.160.72])
+ by mails.dpdk.org (Postfix) with ESMTPS id 4E46B401CE
+ for <dev@dpdk.org>; Tue, 15 Dec 2026 08:49:06 +0100 (CET)
+Received: by mail-oa1-f72.google.com with SMTP id
+ 586e51a60fabf-458326d2d9aso543640fac.2
+ for <dev@dpdk.org>; Mon, 14 Dec 2026 23:49:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797320943; x=1797925743; darn=dpdk.org;
- h=content-type:cc:from:subject:message-id:references:mime-version
+ d=google.com; s=20260707; t=1797320945; x=1797925745; darn=dpdk.org;
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=8cDUetk1nnuZDpE/cKaKcIUBZQuRBsu2UYTMYAFk9l0=;
- b=MZTeKQrk40ZLiW/jOqtDPNoBKKWcpCQu0iCBZcTTeGrc7z/oHvi5ijIszChBvFpAqs
- PxSUI+9fgnW12xp47Txl0eB0uOXc+WxBTMvchC/CJkXW1PPzZjKobSy8sfquapwLffDh
- 7lXu3i1n7q+nNEsddNfeceq7LeZ/aaSQYUuKkw2e46nyeAyjONrQDKKFgU4iLZqiGv+a
- zeobhs3NKaTw8sM0j+3XiJU2otzViLQ8VdrnR1R1AvylpA0rGM2xYQIW7ohiyi+KPLq1
- b3ckA61/05XnqNY0L16o/vVDO826aNMvdS2zIL/WkVhAhKgzl0Ep8mN4xjCp44yWxYzT
- qpag==
+ :content-type; bh=/bg9stI0Z7h2SzpUd8y45PXM235/AmA4ifkPsUJ76Ug=;
+ b=Ujlm/vlAi5d6P33AslghrlcTEniEvKco53ctx1NlnODOpvSg02hcr33j49PayBvMdS
+ mvM62BMBidllNjKI2mThXZQtHhC+i84Hzy8Eq0Xwk+jyJx7mfpLJuKCV8IiY7zPyXz1u
+ cI+0nBwugNPBQ9BMDm/j2TZHnkM0g8CxYHQ24MFYA9ZSH5HHBDPUhA3/Nbr6oxzTk3fM
+ h5B957XqsyesDKbRNY3VU89H2neB0S1JpJEYlcleurvMDulwEWKrcFk4LzNdWHAxUQrt
+ Nq7UmrWsKRakRPSpfSKXtgrR6doxvTqswBwfCD+mKo3W/ctZLyEBwj2XJa0W6IGkhmOW
+ PQNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797320943; x=1797925743;
- h=content-type:cc:from:subject:message-id:references:mime-version
+ d=1e100.net; s=20260707; t=1797320945; x=1797925745;
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=8cDUetk1nnuZDpE/cKaKcIUBZQuRBsu2UYTMYAFk9l0=;
- b=CRtzubjRHJwthab8euBgBnY4CvmVAJ4JZT1HCapJLalQC5nK79zAwSd5R2WO9tHm8p
- 1jqlNWqmLAu0g+TfVs0poR3mTFCBKJ2bsVks1ii+tns7Q7O5zIHrJ/iAiFmxyCycOxxH
- bt44U5AMwQGUaexjU8jiIyEjKOTvXsPADhxAX0z+WN+aPUaD/3BT856hU7GcsB1g8oMF
- 7d3TmFRzF3zdLXV4wkSdRUa2x7cRrPVxEFhaIn9/Sysk/A3ksWpSixC7yECu81pqfU6h
- v260wf697clZak0pWi7qDWtHSZzCA+LOwcPxrDWJ2zKqRMzE/VkquhPSoscttjLdcl/F
- NljQ==
-X-Gm-Message-State: APuU4Z/bS3w9sbGHKzucycfIPcCL/kgkxUJcuZCBWpB3OmjBYiXJMl6T
- 7DV5l1JeeDNerLLNANjVGtzQ7QmLZn+dBP3i/u2n8UVF7Po93DrkPt/LV59EsRzf3RnKEJYTgDD
- UwuZXmuf50GwxZppqmvA3rbtFRC/NUyRXEaWmj2gHPbBHNJsogRRwZifh4DkRsk8Sf3c1TqOkP2
- O3oLKORHPeoiDThgcd9FDf+el1zjBZBG7UgA==
-X-Received: from ilbdf10.prod.google.com
- ([2002:a05:6e02:3e0a:b0:53b:d747:38b5])
+ bh=/bg9stI0Z7h2SzpUd8y45PXM235/AmA4ifkPsUJ76Ug=;
+ b=xF+oHCyj9qsF4Ke8p7VtTD5hY2AFCcPsj8GhbuRqCkIqmnSIjf53lc1lfjKNI8E8iA
+ cb9usSR6pwIvzDRW4P7dpEPChU77+KZQxA/RoFqOrmNlepuwqQtfynI4mquat5WREprn
+ aHDaQXtkcATneZ71yqjFjY0CkmhDF6HEODFzlleD366aipwxKVFK7Qt9sqAg9J9eEJ5m
+ 2YEODnGkC5kU37hmzy9rtZTO7YK9iZ6KFLthpCUpWlNRiRPt62tePPFOU9IKqqvlBHx3
+ MIRdHdu09UgLGXARypFWoHUGqUIMfSOfiu8eU/fZjC8TKkCFumnPFmnzMEnODeSoMUXj
+ QOUA==
+X-Gm-Message-State: AB4q+uF1E5anPmWemKjazHawds/3CTVUn6j76/7d+3XKGv1gAAg5en6Y
+ iO4W4eNI8En7Nfu/MfdbStGwm6LQHD2dS5trq8104Q1nVvOoZ5HFfXAiLs+BciLP9rcFLYUwImU
+ fFxV/I5TUW7CNzQ==
+X-Received: from oabk21.prod.google.com ([2002:a05:6870:1495:b0:492:699e:7b14])
  (user=joshwash job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:83d2:10b0:71b:bfbd:c632 with SMTP id
- 006d021491bc7-71df9eba706mr777031eaf.13.1797320942388; 
- Mon, 14 Dec 2026 23:49:02 -0800 (PST)
-Date: Mon, 14 Dec 2026 23:48:46 -0800
-In-Reply-To: <20261203232637.1044501-1-joshwash@google.com>
+ 2002:a05:6871:4406:b0:4a7:4cd7:5277 with SMTP id
+ 586e51a60fabf-4fef5753d95mr8446313fac.44.1797320944671; 
+ Mon, 14 Dec 2026 23:49:04 -0800 (PST)
+Date: Mon, 14 Dec 2026 23:48:47 -0800
+In-Reply-To: <20261215074900.3062105-1-joshwash@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261203232637.1044501-1-joshwash@google.com>
+ <20261215074900.3062105-1-joshwash@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261215074900.3062105-1-joshwash@google.com>
-Subject: [PATCH v3 00/12] net/gve: stability fixes and DQO scattered Rx support
+Message-ID: <20261215074900.3062105-2-joshwash@google.com>
+Subject: [PATCH v3 01/12] net/gve: disable queue start and stop
 From: Joshua Washington <joshwash@google.com>
-Cc: dev@dpdk.org, Joshua Washington <joshwash@google.com>
+To: Joshua Washington <joshwash@google.com>, Junfeng Guo <junfengg@nvidia.com>
+Cc: dev@dpdk.org, Mark Blasko <blasko@google.com>, stable@dpdk.org
 Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
@@ -69,98 +69,79 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MISSING_HEADERS,SPF_HELO_NONE,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This patch series collects 11 bug fixes followed by DQO scattered Rx
-support for the GVE PMD:
+From: Mark Blasko <blasko@google.com>
 
-Fixes (patches 01-11):
-- Disable per-queue start/stop ops until individual queue lifecycle
-  commands are supported, preventing device/driver ring desync.
-- Free partially received GQI Rx chains on queue teardown and avoid
-  allocating an extra unposted mbuf in GQI Rx queue setup.
-- Guard against integer underflow in GQI Rx when frag_size < GVE_RX_PAD
-  and against integer truncation / descriptor bounds violations in GQI
-  QPL Tx.
-- Stop counting normal ring-exhaustion backpressure as oerrors in DQO
-  Tx.
-- Disable unsupported TCP LRO/RSC offload and drop multi-segment Rx
-  packets when scatter is disabled in DQO.
-- Reject non-power-of-2 ring sizes in DQO Rx/Tx setup, handle RSS
-  allocation failures cleanly without corrupting cached state, and
-  reject unsupported flow attributes and item masks.
+Stopping a single Rx or Tx queue only resets the software state of the
+queue. The queue is never destroyed on the device, and starting it again
+does not create it on the device either, so the device keeps its stale
+position in the ring and may keep using buffers that have already been
+released. Afterwards, the device and driver no longer agree on which
+descriptors are valid. On DQO Tx queues, this makes the device process
+zeroed descriptors, which it treats as malicious driver behavior,
+disabling the queue.
 
-Feature (patch 12):
-- Add scattered Rx offload support for the DQO descriptor format.
+Fixing this requires creating and destroying individual queues on the
+device. Until that is supported, remove the queue start and stop ops,
+so that applications get -ENOTSUP instead of a broken queue. All queues
+are still started and stopped along with the device.
 
-Changes in v3:
-  - Bound frag_size against rxq->rx_buf_len in GQI Rx before subtracting
-    GVE_RX_PAD (patch 03).
-  - Check DQO Rx buffer sizes against the configured port MTU rather than
-    max_mtu at queue setup, port start, and MTU updates, and update the
-    scattered Rx documentation accordingly (patches 07 and 12).
-  - Document the unconditional rx_tail update in the commit message for
-    patch 07.
-  - Update the stale RSS cache comment in gve_dev_configure() and remove
-    redundant NULL/size checks across RSS helpers (patch 09).
-  - Deduplicate flow item mask validation across protocol parsers using a
-    shared helper (patch 10).
+Fixes: b044845bb015 ("net/gve: support queue start/stop")
+Cc: stable@dpdk.org
 
-Changes in v2:
-  - Patch 07/12: Guard against NULL rxm / duplicate rx_buf_id in
-    gve_rx_burst_dqo() before pushing to completed_buf_list or
-    dereferencing rxm.
-  - Patch 07/12: Remove redundant rxq->ctx cleanup in
-    gve_release_rxq_mbufs() already handled by patch 02/12.
-  - Patch 09/12: Zero gve_rss_conf up front and clean up via
-    gve_free_rss_config() on allocation failure in gve_init_rss_config().
-  - Patch 10/12: Enforce full-field masks (all-0s or all-1s per field)
-    across all supported flow item parsers, rejecting partial masks.
-  - Patch 12/12: Replace dead RTE_MAX(mtu, priv->max_mtu) with
-    priv->max_mtu for DQO in gve_rx_check_scatter() and log "Max MTU"
-    for DQO.
-  - Patch 12/12: Validate frag_len <= rxq->rx_buf_len in
-    gve_rx_seg_invalid_dqo().
+Suggested-by: Joshua Washington <joshwash@google.com>
+Signed-off-by: Mark Blasko <blasko@google.com>
+Signed-off-by: Joshua Washington <joshwash@google.com>
+---
+ doc/guides/nics/features/gve.ini | 1 -
+ drivers/net/gve/gve_ethdev.c     | 8 --------
+ 2 files changed, 9 deletions(-)
 
-Jasper Tran O'Leary (7):
-  net/gve: disable unsupported TCP LRO offload
-  net/gve: drop multi-seg Rx packets if scatter is off
-  net/gve: reject non-power-of-2 ring sizes on DQO
-  net/gve: properly handle RSS realloc failures
-  net/gve: reject unsupported flow attributes and item masks
-  net/gve: fix mbuf leak on GQI Rx queue start
-  net/gve: support scattered Rx for DQO
-
-Joshua Washington (3):
-  net/gve: fix integer underflow in GQI Rx path
-  net/gve: fix integer truncation in GQI QPL Tx path
-  net/gve: do not count unsent DQO Tx packets as oerrors
-
-Mark Blasko (2):
-  net/gve: disable queue start and stop
-  net/gve: free partially received GQI Rx packet
-
- doc/guides/nics/features/gve.ini       |   3 +-
- doc/guides/nics/gve.rst                |  16 ++
- doc/guides/rel_notes/release_27_03.rst |   4 +
- drivers/net/gve/base/gve_adminq.c      |   4 -
- drivers/net/gve/gve_ethdev.c           |  89 ++++---
- drivers/net/gve/gve_ethdev.h           |  18 +-
- drivers/net/gve/gve_flow_rule.c        | 320 ++++++++++++++++++++-----
- drivers/net/gve/gve_rss.c              |  69 ++----
- drivers/net/gve/gve_rss.h              |   7 +-
- drivers/net/gve/gve_rx.c               |  54 +++--
- drivers/net/gve/gve_rx_dqo.c           | 167 ++++++++++---
- drivers/net/gve/gve_tx.c               |  59 +++--
- drivers/net/gve/gve_tx_dqo.c           |  25 +-
- 13 files changed, 609 insertions(+), 226 deletions(-)
-
+diff --git a/doc/guides/nics/features/gve.ini b/doc/guides/nics/features/gve.ini
+index 5566511b6b..909858d8f0 100644
+--- a/doc/guides/nics/features/gve.ini
++++ b/doc/guides/nics/features/gve.ini
+@@ -5,7 +5,6 @@
+ ;
+ [Features]
+ Speed capabilities   = Y
+-Queue start/stop     = Y
+ MTU update           = Y
+ Scattered Rx         = P
+ TSO                  = Y
+diff --git a/drivers/net/gve/gve_ethdev.c b/drivers/net/gve/gve_ethdev.c
+index 8ee52fdd47..e71f97646f 100644
+--- a/drivers/net/gve/gve_ethdev.c
++++ b/drivers/net/gve/gve_ethdev.c
+@@ -1477,10 +1477,6 @@ static const struct eth_dev_ops gve_eth_dev_ops = {
+ 	.tx_queue_setup       = gve_tx_queue_setup,
+ 	.rx_queue_release     = gve_rx_queue_release,
+ 	.tx_queue_release     = gve_tx_queue_release,
+-	.rx_queue_start       = gve_rx_queue_start,
+-	.tx_queue_start       = gve_tx_queue_start,
+-	.rx_queue_stop        = gve_rx_queue_stop,
+-	.tx_queue_stop        = gve_tx_queue_stop,
+ 	.flow_ops_get         = gve_flow_ops_get,
+ 	.link_update          = gve_link_update,
+ 	.stats_get            = gve_dev_stats_get,
+@@ -1505,10 +1501,6 @@ static const struct eth_dev_ops gve_eth_dev_ops_dqo = {
+ 	.tx_queue_setup       = gve_tx_queue_setup_dqo,
+ 	.rx_queue_release     = gve_rx_queue_release_dqo,
+ 	.tx_queue_release     = gve_tx_queue_release_dqo,
+-	.rx_queue_start       = gve_rx_queue_start_dqo,
+-	.tx_queue_start       = gve_tx_queue_start_dqo,
+-	.rx_queue_stop        = gve_rx_queue_stop_dqo,
+-	.tx_queue_stop        = gve_tx_queue_stop_dqo,
+ 	.flow_ops_get         = gve_flow_ops_get,
+ 	.link_update          = gve_link_update,
+ 	.stats_get            = gve_dev_stats_get,
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
