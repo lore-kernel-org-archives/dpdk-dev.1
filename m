@@ -2,66 +2,66 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49415606A31D
-	for <dpdk-dev@archiver.kernel.org>; Tue, 15 Dec 2026 07:49:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A7CF606A31D
+	for <dpdk-dev@archiver.kernel.org>; Tue, 15 Dec 2026 07:49:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=K5pWSeKu
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WeL6Rzbz
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 6D95F401E3;
-	Tue, 15 Dec 2026 08:49:17 +0100 (CET)
-Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com
- [209.85.160.72])
- by mails.dpdk.org (Postfix) with ESMTPS id EF5E9401EF
- for <dev@dpdk.org>; Tue, 15 Dec 2026 08:49:15 +0100 (CET)
-Received: by mail-oa1-f72.google.com with SMTP id
- 586e51a60fabf-45a07949855so455188fac.2
- for <dev@dpdk.org>; Mon, 14 Dec 2026 23:49:15 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 9680640205;
+	Tue, 15 Dec 2026 08:49:21 +0100 (CET)
+Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com
+ [209.85.161.71])
+ by mails.dpdk.org (Postfix) with ESMTPS id 5DA1E401F8
+ for <dev@dpdk.org>; Tue, 15 Dec 2026 08:49:18 +0100 (CET)
+Received: by mail-oo1-f71.google.com with SMTP id
+ 006d021491bc7-71ad76c01c1so684127eaf.3
+ for <dev@dpdk.org>; Mon, 14 Dec 2026 23:49:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797320955; x=1797925755; darn=dpdk.org;
+ d=google.com; s=20260707; t=1797320957; x=1797925757; darn=dpdk.org;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=wJUh1wuaZPNcFLF1pkOxdnJZvgFA0dJqhNlmWUhnwa4=;
- b=K5pWSeKuQGiHwrU356gxxE4Rq5qH/cgNEVk8XfGU4NUVzagK2rbpo2rrxu8ha07bSS
- TeP/QdY/L2fHP8T7vgdjGmiYguhAMsLpR0c+U47bcsW9Fp152hqhzdegedE36v/x7Un2
- WAmhwYRMWSpGcF4qvOtIeIZCqHdMIVmh2iavMbgkSlyxju0oVuDZ7At+PWkIVuEOMCio
- W7SGI6SI0Fj/6Si6lC+q69JnpL+gkTAi0GyEUaf5Hq7o3WHNNKwe9/F2PtxpQfbxrE8/
- uzxGrNO/ww0RwOcIDGL1fJtIve+muiLB6ZIGrX3C/qHxzdVd2b8da6SOxwW6VNamZ1zM
- LpBQ==
+ :content-type; bh=1Kxo9GaEwEVRk/6SReCT0QmYrjqDCr9WkQfEzryCXI0=;
+ b=WeL6Rzbzvo+puemvhwu9tonmbmAbMvoGsZ8Gs2MZw8f+pQY0XJxaEzpba2KCU5qYzJ
+ c6cWgOko2TpLMglvCgoM9+qLWvJLEDFwT85cemrM9FsaEvq4axxclnuVmAfwIqi3ket4
+ CVBJIIUby+e8l6DZsyA7gy4JdCGwYkcMbBGk2jKpMRY5wBSsigGmWvHQcvZQgjm/fgFB
+ tVRqF1+hwsfCBm9KsFPHXIFMrBs9sHtHwvRMpBDS5NomTnSafX0+XJWkjmy3qVWqmiLv
+ +8dlE4cFf41b9aXFoU5C2lms4+h8oToZIK6TfZA06h0r9OxpQc9fwOYrfO8lA10pvCIe
+ cKoA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797320955; x=1797925755;
+ d=1e100.net; s=20260707; t=1797320957; x=1797925757;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=wJUh1wuaZPNcFLF1pkOxdnJZvgFA0dJqhNlmWUhnwa4=;
- b=R5lzSkKmHDgrxiQLoOW1Pjzo9DaI7Crq2ndhjUR+Mcps19sSQXXWBwqnpXUo3d6M/Y
- S7i4sdOxl8FZVid2/4k/ezj9XWEEJ2MqNT222KcsBbMBn8JW78+pKmFmmuZ6upJKU62/
- 6CEhsuw72VBdluTeSCmtQo1TlF/L2TerJvfApRahNH3dowCMCmcsTOjNZ4syS1KkgfDu
- xtJfsumPAcLgS7jnBQGU9/hPsxG40lC8ED8PRYk98QfGusLOIc4RML55o67O/8SAeICt
- vFLf/O7yDxeefziRM7GxKfhm8+N6ssb5BKNLsWQ96DO2v/h87MvwoDSmRgmD2ZWrC02d
- 94uQ==
-X-Gm-Message-State: APuU4Z8XehGlVpyZEM3nO8FGuxr3uX0IaEdQbmPHbkxIM3j6FJNrvwBL
- GHJqLDBmdPyrcJystf0fz144PQwRxXzWt7k+VobcsNY0+7dpWHMfXsFbR45KN9b9W56tjbDc6Ib
- TsKuMYh305f9uWQ==
-X-Received: from iljm11.prod.google.com ([2002:a05:6e02:deb:b0:54f:e332:65c0])
+ bh=1Kxo9GaEwEVRk/6SReCT0QmYrjqDCr9WkQfEzryCXI0=;
+ b=PZ/zV/crclSIg5RppeCP5VrcP7lpc04rB9xm7txJtMfPKA/LKmSnr96oA9yS+gySAC
+ PicKEX3wp7uzNztINS+AF1RbWCsnboZi7yac16EcoNYw84ToQIMauJCa1tLcTOfi/zeX
+ bzDxEqcZYR5rC3oQ1lJ9Vm330LdSqRN8F3mufsc764lTp0f+AVWvrZ7ZnwLwQFok5YOt
+ RhrkSCpk+CMUuAbAO6ivZDnHwMitw+xfUz+MdUcbtm1V/z8i4RVUBeikFtkQVBqeyNHF
+ dvp3xncrEe9jsWIr6LM7FCNSGCoJjNQHhis7BUSDFs5pBIhrMRt9AEHlgs/nekL+DioF
+ 6Ysw==
+X-Gm-Message-State: APuU4Z/T81SieLmVb0MBL7n+Bc8fmMwKP9tF3wJQXuLK1rOaa7lwIJeR
+ odQNH6bygEbbfiBQUbOL02M8n9EkMGNKd1WJxe66UjiE7ueo/gPEREpMiChut2c/j7DgoANo4rY
+ 32KkAkhBYjRy02Q==
+X-Received: from ilbdv22-n1.prod.google.com
+ ([2002:a05:6e02:4016:10b0:547:8b66:16bf])
  (user=joshwash job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:1342:b0:71b:b200:2697 with SMTP id
- 006d021491bc7-71c62362432mr7952232eaf.24.1797320954536; 
- Mon, 14 Dec 2026 23:49:14 -0800 (PST)
-Date: Mon, 14 Dec 2026 23:48:51 -0800
+ 2002:a05:6820:1f13:b0:71b:e27c:8b6f with SMTP id
+ 006d021491bc7-71c62393607mr6785799eaf.21.1797320956885; 
+ Mon, 14 Dec 2026 23:49:16 -0800 (PST)
+Date: Mon, 14 Dec 2026 23:48:52 -0800
 In-Reply-To: <20261215074900.3062105-1-joshwash@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261203232637.1044501-1-joshwash@google.com>
  <20261215074900.3062105-1-joshwash@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261215074900.3062105-6-joshwash@google.com>
-Subject: [PATCH v3 05/12] net/gve: do not count unsent DQO Tx packets as
- oerrors
+Message-ID: <20261215074900.3062105-7-joshwash@google.com>
+Subject: [PATCH v3 06/12] net/gve: disable unsupported TCP LRO offload
 From: Joshua Washington <joshwash@google.com>
 To: Joshua Washington <joshwash@google.com>, Junfeng Guo <junfengg@nvidia.com>,
- Jeroen de Borst <jeroendb@google.com>, Rushil Gupta <rushilg@google.com>
-Cc: dev@dpdk.org, stable@dpdk.org, 
- "Jasper Tran O'Leary" <jtranoleary@google.com>
+ Xiaoyun Li <xiaoyun.li@intel.com>
+Cc: dev@dpdk.org, "Jasper Tran O'Leary" <jtranoleary@google.com>,
+ stable@dpdk.org
 Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
@@ -80,37 +80,75 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In DPDK, unsent packets in a burst due to ring exhaustion are returned
-to the application. Such packets should not be counted as errors, as
-they were not dropped, and the packets themselves have no errors.
-gve_tx_burst_dqo() erroneously counts such packets as oerrors,
-artificially inflating the statistic.
+From: Jasper Tran O'Leary <jtranoleary@google.com>
 
-Count only packets actually dropped and freed by the driver
-(nb_tx - nb_sent) in errors.
+Currently, the driver advertises TCP large receive offload (LRO) on DQO
+devices and enables hardware receive side coalescing (RSC) when
+requested, even though the receive datapath does not yet handle
+coalesced packets.
 
-Fixes: 98e3bbc9159b ("net/gve: support basic stats for DQO")
+Stop advertising TCP LRO and leave hardware RSC disabled until full LRO
+support is implemented.
+
+Fixes: 71dea04cdf9a ("net/gve: support device info and configure")
 Cc: stable@dpdk.org
 
+Signed-off-by: Jasper Tran O'Leary <jtranoleary@google.com>
 Signed-off-by: Joshua Washington <joshwash@google.com>
-Reviewed-by: Jasper Tran O'Leary <jtranoleary@google.com>
 ---
- drivers/net/gve/gve_tx_dqo.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/gve/base/gve_adminq.c | 1 -
+ drivers/net/gve/gve_ethdev.c      | 6 +-----
+ drivers/net/gve/gve_ethdev.h      | 1 -
+ 3 files changed, 1 insertion(+), 7 deletions(-)
 
-diff --git a/drivers/net/gve/gve_tx_dqo.c b/drivers/net/gve/gve_tx_dqo.c
-index 72730eb1c5..db432fd2f6 100644
---- a/drivers/net/gve/gve_tx_dqo.c
-+++ b/drivers/net/gve/gve_tx_dqo.c
-@@ -480,7 +480,7 @@ gve_tx_burst_dqo(void *tx_queue, struct rte_mbuf **tx_pkts, uint16_t nb_pkts)
- 
- 		txq->stats.packets += nb_sent;
- 		txq->stats.bytes += bytes;
--		txq->stats.errors += nb_pkts - nb_sent;
-+		txq->stats.errors += nb_tx - nb_sent;
+diff --git a/drivers/net/gve/base/gve_adminq.c b/drivers/net/gve/base/gve_adminq.c
+index 65e865939f..893763f3a3 100644
+--- a/drivers/net/gve/base/gve_adminq.c
++++ b/drivers/net/gve/base/gve_adminq.c
+@@ -799,7 +799,6 @@ static int gve_adminq_create_rx_queue(struct gve_priv *priv, u32 queue_index)
+ 			cpu_to_be16(rxq->rx_buf_len);
+ 		cmd.create_rx_queue.rx_buff_ring_size =
+ 			cpu_to_be16(rxq->nb_rx_desc);
+-		cmd.create_rx_queue.enable_rsc = !!(priv->enable_rsc);
  	}
  
- 	return nb_tx;
+ 	return gve_adminq_issue_cmd(priv, &cmd);
+diff --git a/drivers/net/gve/gve_ethdev.c b/drivers/net/gve/gve_ethdev.c
+index e71f97646f..39921c14c8 100644
+--- a/drivers/net/gve/gve_ethdev.c
++++ b/drivers/net/gve/gve_ethdev.c
+@@ -255,9 +255,6 @@ gve_dev_configure(struct rte_eth_dev *dev)
+ 		priv->rss_config.alg = GVE_RSS_HASH_TOEPLITZ;
+ 	}
+ 
+-	if (dev->data->dev_conf.rxmode.offloads & RTE_ETH_RX_OFFLOAD_TCP_LRO)
+-		priv->enable_rsc = 1;
+-
+ 	if (dev->data->dev_conf.rxmode.offloads & RTE_ETH_RX_OFFLOAD_TIMESTAMP) {
+ 		err = rte_mbuf_dyn_rx_timestamp_register(&priv->mbuf_timestamp_offset,
+ 							 &priv->mbuf_timestamp_mask);
+@@ -968,8 +965,7 @@ gve_dev_info_get(struct rte_eth_dev *dev, struct rte_eth_dev_info *dev_info)
+ 		dev_info->rx_offload_capa |=
+ 				RTE_ETH_RX_OFFLOAD_IPV4_CKSUM   |
+ 				RTE_ETH_RX_OFFLOAD_UDP_CKSUM	|
+-				RTE_ETH_RX_OFFLOAD_TCP_CKSUM	|
+-				RTE_ETH_RX_OFFLOAD_TCP_LRO;
++				RTE_ETH_RX_OFFLOAD_TCP_CKSUM;
+ 	}
+ 
+ 	dev_info->default_rxconf = (struct rte_eth_rxconf) {
+diff --git a/drivers/net/gve/gve_ethdev.h b/drivers/net/gve/gve_ethdev.h
+index 0370dc1479..f13ce31223 100644
+--- a/drivers/net/gve/gve_ethdev.h
++++ b/drivers/net/gve/gve_ethdev.h
+@@ -350,7 +350,6 @@ struct gve_priv {
+ 	uint16_t default_tx_num_queues; /* default num tx queues to set up */
+ 	uint16_t default_rx_num_queues; /* default num rx queues to set up */
+ 	enum gve_queue_format queue_format; /* see enum gve_queue_format */
+-	uint8_t enable_rsc;
+ 
+ 	uint16_t max_nb_txq;
+ 	uint16_t max_nb_rxq;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
