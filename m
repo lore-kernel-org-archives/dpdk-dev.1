@@ -2,77 +2,97 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A197606A31D
-	for <dpdk-dev@archiver.kernel.org>; Tue, 15 Dec 2026 01:08:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23143606A31D
+	for <dpdk-dev@archiver.kernel.org>; Tue, 15 Dec 2026 01:10:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tZG9BKyQ
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YxacVu2r
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 69030400FE;
-	Tue, 15 Dec 2026 02:08:29 +0100 (CET)
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com
- [209.85.216.42])
- by mails.dpdk.org (Postfix) with ESMTPS id 5E0B7400FD
- for <dev@dpdk.org>; Tue, 15 Dec 2026 02:08:27 +0100 (CET)
-Received: by mail-pj1-f42.google.com with SMTP id
- 98e67ed59e1d1-3b83df6b9baso63017a91.3
- for <dev@dpdk.org>; Mon, 14 Dec 2026 17:08:27 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 7EEC5400FE;
+	Tue, 15 Dec 2026 02:10:37 +0100 (CET)
+Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com
+ [209.85.219.54])
+ by mails.dpdk.org (Postfix) with ESMTPS id EFA78400FD
+ for <dev@dpdk.org>; Tue, 15 Dec 2026 02:10:35 +0100 (CET)
+Received: by mail-qv1-f54.google.com with SMTP id
+ 6a1803df08f44-92106d5371dso1361506d6.1
+ for <dev@dpdk.org>; Mon, 14 Dec 2026 17:10:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797297035; cv=none;
+ d=google.com; s=arc-20260327;
+ b=dRxLLqOFLPE7ej1+a8fbgLmHpNgaMN+lQQl4c5XcENXO1by+HbmNT69z9XwlcEebSF
+ /33fwLcCZo0vEv5iGdTDhUdJfQZmpGtiL2YltEOTO933hL6mVNZnflX/e0v0sfc+Dble
+ neWxZApSbtAlryXmDZdifwQhAeKtmBXPrRaClhIgcLQAh+JxNCU6gZyZbZGc8lPlQbMf
+ BJtU5OIp7t6kM4Xo1HjbmANYEQN+ztWvaM6sOMUJ+qKnYbVs2cK5AAR7cymG+djrdxcL
+ VgdkR+jirZ+KMWGQWmYVf92qCFtZkupbXpaX3UcALEA1IF7OmDR16WhS0xB+BJxmAM7J
+ Nz0g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=CiqKtE8RNOBK9/ESJbzP7l8wt+tridpD7GmEbzSZjuQ=;
+ fh=dn/6kUFXH01gaBgQdcF0CzzNoSosoeq3JabhA3KY99k=;
+ b=TMZ0t0N1jmRnXBJsFCw+xPwKnDkgcJlqqvXqolD9XUh3FxKE5askgsY5TayakqAiWn
+ he1J7qgS2aV8REcScI9MH736YKbSmjSGXTDpRMJcsconFjgsUfpmpd5Kp274CIky4c+D
+ LQLxz5DQCux7f2LRyUWJOl95kymClR9sjKt7CemJiKRM2BFg43YXmG7SQmCwu/QVz9I4
+ Q38GFh0l0AQvk/nS3j9CdoikhhylCJ9voryQqZZ+9ScDKlgEnvllZem3H2knfb1ahYSY
+ BErM6U6EHw42MRqgGRtyTwJ+xIzTaWQFsMfZfq01XIlqQeIg4ubQAl/IuNo+/zlROi3+
+ BtOA==; darn=dpdk.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797296906;
- x=1797901706; darn=dpdk.org; 
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+ d=google.com; s=20260707; t=1797297035; x=1797901835; darn=dpdk.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=8qx27mwpa2iNKJEI+AVchirlJF8Cu6toxU9TKz79TwU=;
- b=tZG9BKyQOEApUGRpTDO+DEQqF8AvuTaxXIThyALGnJqzLTKyh7UD1utblRCPsrsRmW
- ArY4Qa0IENV+anM1WX3gZsnOP0YatnPVjPB1gtAfQax4+hIYT/rVs5OcmNwBWbUa1B7J
- 71VBwWaFFz+6OoSdPRjUlofMOavheVht8Aq604oZFbXTI2lhvdcq9q+svn5xrKeOi5jF
- EDC/8vuwxscaTTg4DOnelyPdu00LBQCkxe5NuJRdAXqBy3gbk3A+9ijsRFrD5j3BqqfB
- o0uNdv98rH2/p2VAVOV5lcOKaZD1DK7/+H53V95K/7Uej2CsgBcxs/AUNLVeLUoa/eVB
- rjPg==
+ bh=CiqKtE8RNOBK9/ESJbzP7l8wt+tridpD7GmEbzSZjuQ=;
+ b=YxacVu2rYJQRu3cDy/tOzSo5HulDfCTpLcv3I2cGi+kNfoIa3MDBGcIwI1frm8sgfl
+ T/wrB3+qhLGCErK+Vxs57d+YFyMOs9TIIZ1OekUxlVDRSYho9AAMwgDaoys+T/qtwQ+t
+ QxL6LxOACjYZ3PcRtTjrIVruHoKYmZgtl1Wbqj20b+4JrwjxY59tr90jE3v1gGlDzlfx
+ 24qKx55TqVzmDLTLhJzR/hbXG89K43xesLy8Dwuz5hP9DDl5UKcAarks9JlZxGHP5KIW
+ eT3lNtU72RXHOCk9qcJIwl9cSN9l4KXtyEM29h6aohf6Eo5aHeFOU/d5z/hUZCu54Q25
+ SUmw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797296906; x=1797901706;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+ d=1e100.net; s=20260707; t=1797297035; x=1797901835;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=8qx27mwpa2iNKJEI+AVchirlJF8Cu6toxU9TKz79TwU=;
- b=vZy90CLqUHpl6lZPKvX7TVZdDYKHzSJDdLBLb3zcj6jl6F0sooGD1wWFhlZ2CIj8Jf
- 7YATkpnu7tp7705bHH6rnbBuI5egTANV0yM1K727+YIFDfBmhnSsX4FU1DZpmGiQZecq
- zxrGuoiPyJPhkyMF1qKC1XffUvdHThKssMXoIVyZGv/ymJt2rMAcEjv793JwcPLCUS3c
- 0yBz3EQY4OBzJw7UOUFktiq+8UZUG3ZPCMUURcLUcLK9ufUaMFn6HdYN8jBQsF0KCh4s
- 3mGu1TEtmTo74ys8d1C1mgLZgolU5wrRcucFh0IzaQ4k/e/RnxJg2gjzQhXFYnIXi4Ta
- RN2Q==
-X-Gm-Message-State: AB4q+uFyacwE9CQlNKq92NIGFrH0bQGgZUrjlMwAelsXZf8lY2K9hlsh
- W7na2rvSlBrxdqiegQ5/otxDwlrvHD3XorinMpZQQkTrB7dttToSkn/UglFHdX5EB5Q=
-X-Gm-Gg: AZFdTZdAcgzlq1OcCAZMXfe+UGy/PmJ70O4Mp1eLp+sdne1+G606vQ6Zw9bpEXEvjJz
- Y3chkeX3vOlGbdv0jb5W5Ei33p6XsQZBFfCMCU9Ynu/mLHwst14vrqk8IopkXXeGorEZvcLrK9S
- iY/yOk7vG1+xwUHgF0dDW/Z+3SLIEHH9qw2MC4ba5WLbIGsyBmtb4J7vHmmUdCeXtZ8U9W6xJWD
- Q/rduU7hdFV316j8GskoBUIKqmL3LH+YA8QsBqdxWGytoTg/NzSkGndAME0/UHNqmYiqKMjB26B
- kZzZurKwhRlz6/fssPl2PCrrbU1VUP7yj4S8/AR+89+7wdT9INOmf+JlNsU6vhaROwZx0rGI98T
- m6Jy8Fl880FLA5h96nNIfhOAfNHEixbe0HytDvigV68Ag5MT+olTJTGiM6cXMo90kn+J46KD7uf
- D+ZH6LSzGsS6ftpvQhhae9IyB1MK09wpTAJxiZClZdnIg4L6ct10qPwbCcAvDOVdRbEcerMP1Nf
- DqNWQafGzuikx6rBfsoefmv1K7P/kZRdhO4bmq9ou69aBGodq18cTjr7OF8ruqHSWEIDFNWwOAU
- 2dOv1kHEshdU4UbYaPwcRUFtwdt20lzvHpMlMJrRtZzoUgRIv0ugRSe1aOZ5VbKE2wCR5cI=
-X-Received: by 2002:a17:90b:2e0c:b0:3b4:ca86:8bc4 with SMTP id
- 98e67ed59e1d1-3b8e9fecc17mr6642342a91.46.1797296905591; 
- Mon, 14 Dec 2026 17:08:25 -0800 (PST)
-Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b9351d7715sm244895a91.3.2026.12.14.17.08.24
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 17:08:25 -0800 (PST)
-Date: Mon, 14 Dec 2026 17:08:23 -0800
-From: Stephen Hemminger <stephen@networkplumber.org>
-To: Amiya Ranjan Mohakud <amiyaranjan.mohakud@gmail.com>
-Cc: dev@dpdk.org, longli@microsoft.com, weh@microsoft.com, stable@dpdk.org
-Subject: Re: [PATCH] net/mana: fix null dereference on VF removal
-Message-ID: <20261214170823.55a304ec@phoenix.local>
-In-Reply-To: <20261214055653.33015-1-amiyaranjan.mohakud@gmail.com>
-References: <20261214055653.33015-1-amiyaranjan.mohakud@gmail.com>
+ bh=CiqKtE8RNOBK9/ESJbzP7l8wt+tridpD7GmEbzSZjuQ=;
+ b=EvJppB94CgWs9Xjn4fyRW6o+pELp0lSZxYwJ/NQDKWWvF7WOyIkYI5UfUtJavwtBaf
+ NxqJs9BlUv5Qymdt2iC5iLgutFtYPQiZDe/BGJQ6C/dioCf3gAimf3YY7tP38K32eby2
+ HC+Y4O+6KAJhqPhlz31MTziS+L+82vtZ/mFRSr+qTvoRuNJKOJ6rkug4fSEz29OeCL6n
+ rccssLpyruZXfQnds1G87oBDKDwE4kme4jNUVtfodNcAi9h0be02SCUzM0AWY+ZmCfpi
+ HbzHMouu4WUjgOLx11GxBlc3oxmxPoQxPQ0uE4DNvGcFQ78UfnqaQofgKh+cRVBdKA2d
+ U0qA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFzGaz0VeaOrIdvJkLu7vHO0QVQvhli1Dz4juks9VqVRSj//m7dqB5QCsVNgHuogFHLS34=@dpdk.org
+X-Gm-Message-State: AB4q+uEbfttgfhmwrwd0lraHE8Umd/QZ5fOXYUiYlz2zWK52Kz9jlO51
+ QwywwgAqqRP9JColYW7krW3iZkuWjaHktEr+5koDGEtRP5b/HiB/2iHFQIialqNAWtzxRPmolia
+ gCJljHiE3Oo4vt3fEvzlQYyFDywJfB74eimKBFrtK
+X-Gm-Gg: AZFdTZf/P039lg9x9iDi6aUZx6Kj51wgtEsW/sgn0dnIonnwWKAH14d0lExinnyJjtu
+ YhMg/mh6pb0FpZR3xToWdBz5kbU1Ww3K2zOb7dVwNi9sJUBVGKXMiFbDUSMajJvOzml/u7bQeWh
+ UzErzAM/32yVamez6j8gVMuHC/S783kYGZ+VevVDSt7G4zA4dX0E0bgdmo22NrSATnx8QuoIGbp
+ wbN2/w9U5QAxjCCjnhsLVZSA5nTdEoYeG38Pl5W4m89rnUnaWCDepEBKSNK4ahVsYbL7sDZwUK4
+ 6Hux/RQ4UjOv3+25auZhEbKKmkn3GfydPQqUttF9ORCVMXHARd0EZeCrgyprmPr3qZI51vUZeeV
+ 1ljHObrEDBII9QlKyT5LuyY+YGMiBnLp9IcRLIDxrUbEF9nybsDyDk2Ikh/4iGjshWjaIRwxzN/
+ wy7cTk98IOr1AQ71cN3D0kiMu0109eDKC21ze3jjUn7dsq
+X-Received: by 2002:a05:6214:761:b0:923:cdb0:d6c8 with SMTP id
+ 6a1803df08f44-9242313aa35mr14458686d6.33.1797297034280; Mon, 14 Dec 2026
+ 17:10:34 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <20261203232637.1044501-1-joshwash@google.com>
+ <20261211193006.1489420-1-joshwash@google.com>
+ <20261212100752.198f21b4@phoenix.local>
+In-Reply-To: <20261212100752.198f21b4@phoenix.local>
+From: "Jasper Tran O'Leary" <jtranoleary@google.com>
+Date: Mon, 14 Dec 2026 17:10:23 -0800
+X-Gm-Features: Aa3M54rAwQOvVQHOLz4YNbnxwPYigEw-kQX5Ll2pnXnfMWeU4BIEfT47286ErcU
+Message-ID: <CAAESxLLQZoAUyFt+_dWWTqTc5KQ8EmzFN_hJRVVaBdvxYaOHmg@mail.gmail.com>
+Subject: Re: [PATCH v2 00/12] net/gve: stability fixes and DQO scattered Rx
+ support
+To: Stephen Hemminger <stephen@networkplumber.org>
+Cc: Joshua Washington <joshwash@google.com>, dev@dpdk.org, blasko@google.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -82,96 +102,124 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 14 Dec 2026 11:26:53 +0530
-Amiya Ranjan Mohakud <amiyaranjan.mohakud@gmail.com> wrote:
+On Sat, Dec 12, 2026 at 10:07=E2=80=AFAM Stephen Hemminger
+<stephen@networkplumber.org> wrote:
 
-> When a MANA PCI device is removed (e.g. VF hotplug via net_netvsc),
-> mana_pci_remove() frees the shared memzone and sets mana_shared_data
-> to NULL. If a delayed callback such as hn_remove_delayed() fires
-> after this point and calls rte_eth_dev_stop() -> mana_dev_stop() ->
-> mana_mp_req_on_rxtx(), the function dereferences the now-NULL
-> mana_shared_data pointer at the secondary_cnt check, causing a
-> segfault.
-> 
-> Add a NULL guard on mana_shared_data before accessing secondary_cnt.
-> 
-> Fixes: 57aa3ec91ecf ("net/mana: fix multi-process tracking")
-> Cc: stable@dpdk.org
-> 
-> Signed-off-by: Amiya Ranjan Mohakud <amiyaranjan.mohakud@gmail.com>
-> ---
+> [PATCH v2 07/12] net/gve: drop multi-seg Rx packets if scatter is off
+>
+> Warning: queue setup rejects DQO buffers against the device max MTU
+>
+>         rx_buf_len =3D gve_rx_buf_len_dqo(pool);
+>         if (gve_rx_dqo_needs_scatter(hw->max_mtu, rx_buf_len)) {
+>
+> The end-of-packet check added in this same patch already drops any
+> frame the device splits across buffers, which fixes the corrupt mbuf
+> problem by itself. Rejecting setup on hw->max_mtu turns a working
+> config into a hard failure: on a jumbo VPC (max_mtu 8896) the default
+> 2 KB mempool can no longer set up a DQO queue, even with port MTU
+> 1500. As a stable backport without 12/12 there is no way out other
+> than 9 KB mbufs. GQI handles the same device behaviour by checking
+> dev->data->mtu and dropping oversize chains; DQO should do the same:
+>
+>         if (gve_rx_dqo_needs_scatter(dev->data->mtu, rx_buf_len)) {
+>
+> and leave frames above the port MTU to the !is_eop drop path.
 
-TLDR; yes this is real bug but fix is wrong.
+Good catch, especially for stable backports. Will switch this to
+dev->data->mtu in v3 to match GQI.
 
-AI analysis
+> Warning: unrelated rx_tail fix not described in the commit message
+>
+>         +       rxq->rx_tail =3D rx_id;
+>                 if (nb_rx > 0) {
+>         -               rxq->rx_tail =3D rx_id;
+>
+> Before this, a burst that consumed only error completions flipped
+> cur_gen_bit and cleared sw_ring[] slots but did not save rx_tail, so
+> the next burst reprocessed the same descriptors with NULL rxm. That
+> is a real bug fix; say so in the commit message.
 
-Subject: Re: [PATCH] net/mana: fix null dereference on VF removal
+Will describe this fix in the commit message in v3.
 
-Warning
+> [PATCH v2 12/12] net/gve: support scattered Rx for DQO
+>
+> Warning: mtu_set ignores the requested MTU on DQO
+>
+>         +       check_mtu =3D gve_is_gqi(priv) ? mtu : priv->max_mtu;
+>
+> Same issue as 07/12 at port start and rte_eth_dev_set_mtu(): with
+> scatter off, lowering the MTU to a value that fits the buffers still
+> fails because the check uses max_mtu. Use mtu for both formats:
+>
+>         needs_scatter =3D gve_is_gqi(priv) ?
+>                 gve_rx_gqi_needs_scatter(mtu, rxq->rx_buf_len) :
+>                 gve_rx_dqo_needs_scatter(mtu, rxq->rx_buf_len);
+>
+> and drop the "Max MTU" special case in the log message and the
+> matching limitation text in gve.rst.
 
-The NULL check hides the symptom; the bug is that mana_pci_remove()
-never tears down its ports.
+Will update gve_rx_check_scatter() to use mtu for both formats, remove
+the "Max MTU" log special case, and update the limitations section in
+gve.rst in v3.
 
-mana_pci_probe_mac() names ports "%s_port%d" (mana.c:2180), but
-mana_pci_remove() ends with rte_eth_dev_pci_generic_remove(), which
-looks up rte_eth_dev_allocated(pci_dev->device.name). That name never
-matches a mana port, so generic_remove returns 0 without calling
-mana_dev_uninit() or releasing anything.
+> [PATCH v2 03/12] net/gve: fix integer underflow in GQI Rx path
+>
+> Info: the QPL copy is still unbounded above (pre-existing)
+>
+>         gve_rx_mbuf(rxq, rxe, frag_size, rx_id);
+>
+> frag_size comes from the descriptor and is copied from the QPL page
+> into the mbuf with no check against rxq->rx_buf_len. The commit
+> targets the same out-of-bounds copy; 12/12 adds this bound for DQO.
+> Consider in the same check:
+>
+>         if (unlikely(frag_size > rxq->rx_buf_len)) {
 
-When the PCI remove runs first (EAL hotplug / rte_dev_remove() before
-the netvsc alarm fires), the result is: memzone freed,
-mana_shared_data NULL, and every mana port still valid, possibly
-started, with its queues, MRs, interrupt handler and ib_ctx still
-in place. hn_remove_delayed() then stops a port that should no longer
-exist. The netvsc path itself does stop -> close -> rte_dev_remove(),
-so it cannot hit this unless the PCI remove ran first; the commit
-message should give the actual ordering.
+Will add the frag_size > rxq->rx_buf_len check before subtracting
+GVE_RX_PAD in v3.
 
-With this patch stop no longer crashes, but the port is still alive
-after its device is gone. The reset thread (mana.c:1469, 1719) also
-calls mana_mp_req_on_rxtx() and can run in the same window.
+> [PATCH v2 09/12] net/gve: properly handle RSS realloc failures
+>
+> Info: comment in gve_dev_configure() is now wrong
+>
+>         /* Reset RSS RETA in case number of queues changed, but don't fai=
+l
+>          * configure if the cache cannot be updated.
+>          */
+>
+> configure now fails on -ENOMEM from gve_init_rss_config_from_priv()
+> (and already failed on configure_rss errors). Update or drop it.
 
-Fix the teardown order in mana_pci_remove(): release the ports of
-this device before dropping the counters and freeing the memzone.
-Something like:
+Will update the comment to clarify that RETA reset is only skipped if
+refreshing the RSS cache from the device fails.
 
-	uint16_t port_id;
+> Info: gve_configure_rss_adminq() repeats the NULL/size checks that
+> gve_adminq_configure_rss() now does, and gve_update_priv_rss_config()
+> checks for priv =3D=3D NULL on an internal helper. One check is enough.
 
-	RTE_ETH_FOREACH_DEV_OF(port_id, &pci_dev->device) {
-		struct rte_eth_dev *eth_dev = &rte_eth_devices[port_id];
+Will remove the duplicate checks in v3.
 
-		if (eth_dev->data->dev_started)
-			rte_eth_dev_stop(port_id);
-		mana_dev_uninit(eth_dev);
-		rte_eth_dev_release_port(eth_dev);
-	}
+> [PATCH v2 10/12] net/gve: reject unsupported flow attributes and item mas=
+ks
+>
+> Info: the supported/partial mask block is copied into seven parsers.
+> gve_flow_field_mask_is_full() already handles any field size, so the
+> IPv4, port and SPI checks can use it too:
+>
+>         !gve_flow_field_mask_is_full(&mask->hdr.src_port,
+>                                      sizeof(mask->hdr.src_port))
+>
+> and the rte_flow_error_set() calls can move into one helper that
+> takes the item, its default mask and size.
 
-	rte_spinlock_lock(&mana_shared_data_lock);
-	... existing counter/memzone teardown ...
-	rte_spinlock_unlock(&mana_shared_data_lock);
-
-	return 0;
-
-and drop the rte_eth_dev_pci_generic_remove() call. Then
-mana_shared_data cannot be NULL while a port exists and the guard
-is not needed. Check the return value of mana_dev_uninit() if you
-want to report it.
-
-Fixes: should point at the commit that added the per-port naming /
-multi-port probe, not only 57aa3ec91ecf, which made the NULL
-visible.
-
-Info
-
-As written the guard is a TOCTOU. mana_shared_data is cleared under
-mana_shared_data_lock and the memzone is freed on another thread
-(the hotplug thread vs. the alarm thread). An unlocked load followed
-by a dereference can still use a freed memzone. Another reason to fix
-the lifetime and not add the check.
+Will move the mask validation and rte_flow_error_set() calls into a
+shared helper in v3 (using scalar helpers for packed header fields to
+avoid -Waddress-of-packed-member warnings, and
+gve_flow_field_mask_is_full() for IPv6 addresses).
