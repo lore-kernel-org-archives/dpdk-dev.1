@@ -2,79 +2,54 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2111606A31F
-	for <dpdk-dev@archiver.kernel.org>; Tue, 15 Dec 2026 16:37:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12BB0606A31D
+	for <dpdk-dev@archiver.kernel.org>; Tue, 15 Dec 2026 17:45:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FZVSQo/z
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eA9/M/s6
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 286CD401BC;
-	Tue, 15 Dec 2026 17:37:23 +0100 (CET)
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com
- [209.85.215.180])
- by mails.dpdk.org (Postfix) with ESMTPS id 3F87E401BC
- for <dev@dpdk.org>; Tue, 15 Dec 2026 17:37:22 +0100 (CET)
-Received: by mail-pg1-f180.google.com with SMTP id
- 41be03b00d2f7-ce3cb325425so252263a12.1
- for <dev@dpdk.org>; Tue, 15 Dec 2026 08:37:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797352640;
- x=1797957440; darn=dpdk.org; 
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=KflMGCaAXSNEq8dcgPQoGoEErNVeR0QtjYDN2n/Se7o=;
- b=FZVSQo/zDjziCsXyy9D6OwdhlefDtrB+ygDOaM/uKqnrU2ph+1SDk3II+ihxMqX7B9
- HFpSOYryl+YOpY/dRbyo86VOjyyvr311lcJN0QuY/Pqcdhr3aaglreY+jGZOP5SuErAP
- 0Sx3GrKf4O7s2TaPSNsWt/gJQ4e2YrVAuT9LyHTepp+tZoIz0D/ppm68/yXA1nXktaEQ
- qeuzGrHlpY2YYUpndkoyD4B5RxyoNyXIOvi6hT+9oJFAtdOzYtHVFNA77dDC6vqmNkV7
- nKJai+1H8QyCIV+61vU9aLZET4JInpnhyt1OHgqbFL6ytkFW4ORqehH0wAoVRhOaUAR/
- VADQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797352640; x=1797957440;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=KflMGCaAXSNEq8dcgPQoGoEErNVeR0QtjYDN2n/Se7o=;
- b=S62sGwUCvb+pzkdWuYBr+f5J4U9f153NnHndPA7oHS4Oe4IxHB4RG0euyTdqoem4fu
- gEsecbIbub0M4BjMb88k6X1u1dYfqqAQm+WJzKYPuLlFLNfB3yeLIOmvg2KG4vh7Or4b
- iypbtH/C+JQIklUYbVYWYHfmA05IUZtEALgncJVr0nCg9KLJs0MJ05wC/PdDnoroHK5+
- /Y7nBWffpSYWNXN3oXQdBaiDpdXgBWIJ2zwp2SxOLRvSOrLawYy/lmz8K1ZbCoRekyTX
- Kfx6ftPA2sd9kyqrK9fFQmZnMrK5TZF1DaW7twDifOgTcIQ+tulPTfzZkScVU7SUqADo
- Wp2Q==
-X-Gm-Message-State: AB4q+uEb/5fYQqg/zdyYmNMFrVQ88faJV6qkxBc4kp1i3I9YxL6uCm24
- qm+m4AsHvz/elQ2Hf3npSRCv3FH284YSDnMoTotKU32m33C8C53fwAgrKDS8h3GJqXg=
-X-Gm-Gg: AZFdTZco/vUlypoxDMnBsdqv1yatZxT3V5JQ2eJZuU1TFBsjQoXzYJpyPpJTzaPxb6o
- LGUMbwtmX0+mQO8qBIppp3ObpEHRKib7H6lterp0n+nxO+WA0a3Hyam9GpV9qWBJra50T3A84yw
- IwM723gft1Bm3cQlQX5acZKlu48xQRtlowq7SoIg608NNN+fTXuYf7hh65GS3iTjWHS97to6kDu
- b7qeNWi6INf9ILmFp/laSMzb32DvcSjN/h3z63qopZzvspYF+1eARoQJ36At8As0P7jDMqCWOaW
- wUHH6i7sbkgzSM8P8GN3XAxB9YczVQ0yf9l+SqCslzA8C4gHb5oyF9haEvMg6SWq0SFDL7Cux0o
- Rr5AhRWu/3OZnw2Wi/Gmkt+78G3b8EVZjt+jxmE36SOKwmJ5LOvlsiRJKzX1UujwW1Qzr/H8ieK
- 1slCw0VmFzUPv86/H8VF521IQivC3PtGiDTaPgC3wTEoT94xOV+lsEHqgfc69mwpmzF3efBFhso
- QSfGdu5nT87A9acksX2FxaG1rcRakALYvf4DkHL25g+eXMzu9lpW0owVN2Kbcy/EpFRbD0XOoIG
- X4eOL2x+KSHZNyJF2jZfpwtDDIgWT8wEGiYvD6JvOjAjLF4WFxdhcdt72XBX3h2yS0w4fOo=
-X-Received: by 2002:a17:90b:5246:b0:3b9:4632:acb4 with SMTP id
- 98e67ed59e1d1-3b94632af18mr1174a91.27.1797352640400; 
- Tue, 15 Dec 2026 08:37:20 -0800 (PST)
-Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
- by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8ef7a598d4fsm2604182b3a.47.2026.12.15.08.37.19
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 08:37:20 -0800 (PST)
-Date: Tue, 15 Dec 2026 08:37:18 -0800
-From: Stephen Hemminger <stephen@networkplumber.org>
-To: Robin Jarry <rjarry@redhat.com>
-Cc: dev@dpdk.org, Bruce Richardson <bruce.richardson@intel.com>, Konstantin
- Ananyev <konstantin.ananyev@huawei.com>, Jerin Jacob <jerinj@marvell.com>,
- David Marchand <david.marchand@redhat.com>, stable@dpdk.org
-Subject: Re: [RFC PATCH dpdk] eal/x86: force plain mov for I/O memory access
-Message-ID: <20261215083718.49aec2fe@phoenix.local>
-In-Reply-To: <20261215131720.1103026-1-rjarry@redhat.com>
-References: <20261215131720.1103026-1-rjarry@redhat.com>
+	by mails.dpdk.org (Postfix) with ESMTP id 6C752401BC;
+	Tue, 15 Dec 2026 18:45:22 +0100 (CET)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+ by mails.dpdk.org (Postfix) with ESMTPS id 960EE40169
+ for <dev@dpdk.org>; Tue, 15 Dec 2026 18:45:20 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797356721; x=1828892721;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=mzLW6fPZTXdmiwaJwjTicRONDQyuFOlw+m+8kYnGZkY=;
+ b=eA9/M/s61Rh9Fnf2vRm32izU4/67wR841uVZngx0hNqEbA4hEFuSEVKi
+ f3hrHHrEq+uR7aSrTksCtQVLWpGyjdQgf+aIY8K3Rr1POVrYtn5pmFmDd
+ ucrD3Qq2tP4Rg0P0ollAivICozLWtjYY6thX/TJ/UDvMD1lnq18tdxFgn
+ 6xLAm6HfwTEaB//espMQ6G6Hl1UkIPPAS1rdvB8Pkfw5EO7gJ8EOST9Xp
+ U+Xu0sOzfWWGOTA3ntveTlJEnpAscPtl4cilugzlI/w2KLbdOBffoSOvK
+ +q2DWZoK7kEYkMVhzpPMTkklY3GnbYLoEZwdImY82metnQPVNHxL3few8 w==;
+X-CSE-ConnectionGUID: i5IT/l90SzqvfamX1vVxNg==
+X-CSE-MsgGUID: dC1dU8xvQlW2e9Uw6jqQ0g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="143703"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="143703"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+ by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 09:45:19 -0800
+X-CSE-ConnectionGUID: P7tNMDDoQLWXQ0MUuq7CZg==
+X-CSE-MsgGUID: 7ji6DgoPR0+VjHUZDhsnJw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="17756815"
+Received: from silpixa00401120.ir.intel.com ([10.20.224.208])
+ by fmviesa010.fm.intel.com with ESMTP; 15 Dec 2026 09:45:17 -0800
+From: Bruce Richardson <bruce.richardson@intel.com>
+To: dev@dpdk.org
+Cc: Bruce Richardson <bruce.richardson@intel.com>
+Subject: [PATCH v2] net/ice: enable DDP loading from FreeBSD kernel module
+Date: Tue, 15 Dec 2026 17:47:37 +0000
+Message-ID: <20261215174737.28126-1-bruce.richardson@intel.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261119163945.3180334-1-bruce.richardson@intel.com>
+References: <20261119163945.3180334-1-bruce.richardson@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -84,116 +59,374 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 15 Dec 2026 14:17:20 +0100
-Robin Jarry <rjarry@redhat.com> wrote:
+On FreeBSD, the DDP package can be contained inside a kernel module
+called "ice_ddp.ko", rather than as a .pkg file in /lib/firmware as on
+linux. Add support for loading from the kmod as a final fallback option
+for BSD systems only.
 
-> An application built with clang 22 and -march=x86-64-v3 crashes with
-> SIGILL when probing an igb device emulated by QEMU/KVM:
-> 
->   Program terminated with signal SIGILL, Illegal instruction.
->   e1000_release_swfw_sync_82575 (mask=2) at e1000_82575.c:1041
->   1041            swfw_sync &= (u32)~mask;
->   igb_reset_swfw_lock () at igb_ethdev.c:668
->   eth_igb_dev_init () at igb_ethdev.c:828
-> 
-> The compiler merges the register read with the operation that follows
-> it into a single BMI1 instruction:
-> 
->   andn   0x5b5c(%rax),%ecx,%eax
-> 
-> The CPU supports this instruction and it works on regular memory.
-> However, the registers of an emulated device are not backed by memory.
-> Accessing them exits to KVM, which must decode and emulate the
-> instruction. The KVM emulator only supports a subset of the x86
-> instruction set [1]. It knows nothing about andn and, depending on the
-> kernel version, supports either no VEX encoded instruction at all or
-> only a few moves. When it fails to decode an instruction, KVM injects
-> an invalid opcode exception, which the guest kernel reports as SIGILL
-> with si_code ILL_ILLOPN. Devices whose registers are directly mapped in
-> the guest do not have this problem.
-> 
-> The compiler is not at fault. A volatile access guarantees that the
-> access occurs once and with the proper size, not which instruction
-> performs it.
+Signed-off-by: Bruce Richardson <bruce.richardson@intel.com>
+---
+V2:
+* fix function name error causing build errors
+---
+ doc/guides/nics/ice.rst              |   4 +
+ drivers/net/intel/ice/ice_ddp_kmod.c | 264 +++++++++++++++++++++++++++
+ drivers/net/intel/ice/ice_ethdev.c   |  14 +-
+ drivers/net/intel/ice/ice_ethdev.h   |   3 +
+ drivers/net/intel/ice/meson.build    |   1 +
+ 5 files changed, 282 insertions(+), 4 deletions(-)
+ create mode 100644 drivers/net/intel/ice/ice_ddp_kmod.c
 
+diff --git a/doc/guides/nics/ice.rst b/doc/guides/nics/ice.rst
+index dab3aa53fb..84a7a0be8c 100644
+--- a/doc/guides/nics/ice.rst
++++ b/doc/guides/nics/ice.rst
+@@ -102,6 +102,10 @@ During initialization, the driver searches in the following paths in order:
+ ``CUSTOMIZED_PATH``, ``/lib/firmware/updates/intel/ice/ddp`` and ``/lib/firmware/intel/ice/ddp``.
+ The device-specific DDP package has a higher loading priority than default DDP package, ``ice.pkg``.
+ 
++On FreeBSD, if no package file is found in the above paths,
++the driver uses the package embedded in the ``ice_ddp.ko`` kernel module,
++which is the package used by the FreeBSD kernel ice driver.
++
+ .. note::
+ 
+    Windows support: DDP packages are not supported on Windows.
+diff --git a/drivers/net/intel/ice/ice_ddp_kmod.c b/drivers/net/intel/ice/ice_ddp_kmod.c
+new file mode 100644
+index 0000000000..f61e08f609
+--- /dev/null
++++ b/drivers/net/intel/ice/ice_ddp_kmod.c
+@@ -0,0 +1,264 @@
++/* SPDX-License-Identifier: BSD-3-Clause
++ * Copyright(c) 2026 Intel Corporation
++ */
++
++#include <stddef.h>
++
++#include "ice_ethdev.h"
++
++#ifndef RTE_EXEC_ENV_FREEBSD
++
++/* fallback for Linux and Windows, where DDP can't be read from the kernel module */
++int
++ice_ddp_read_kmod(void **buf, size_t *bufsz)
++{
++	*buf = NULL;
++	*bufsz = 0;
++	return -1;
++}
++
++#else /* RTE_EXEC_ENV_FREEBSD */
++
++#include <elf.h>
++#include <fcntl.h>
++#include <stdalign.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <unistd.h>
++#include <sys/param.h>
++#include <sys/linker.h>
++#include <sys/mman.h>
++#include <sys/stat.h>
++#include <sys/sysctl.h>
++
++#include <rte_byteorder.h>
++#include <rte_common.h>
++
++/* symbols generated by the FreeBSD build for firmware images listed in FIRMWS */
++#define ICE_KMOD_FW_SYM_PREFIX "_binary_"
++#define ICE_KMOD_FW_SYM_START "_start"
++#define ICE_KMOD_FW_SYM_END "_end"
++
++#if RTE_BYTE_ORDER == RTE_LITTLE_ENDIAN
++#define ICE_KMOD_ELFDATA ELFDATA2LSB
++#else
++#define ICE_KMOD_ELFDATA ELFDATA2MSB
++#endif
++
++/* Find the module file, preferring the one the kernel loaded so both use the same package. */
++static int
++ice_kmod_find_path(const char *kmod, char *path, size_t len)
++{
++	const int fileid = kldfind(kmod);
++
++	if (fileid >= 0) {
++		struct kld_file_stat stat = { .version = sizeof(stat) };
++
++		if (kldstat(fileid, &stat) == 0 && strlcpy(path, stat.pathname, len) < len)
++			return 0;
++	}
++
++	/* not loaded, so search the kernel module path */
++	char module_path[MAXPATHLEN];
++	size_t module_path_len = sizeof(module_path);
++
++	if (sysctlbyname("kern.module_path", module_path, &module_path_len, NULL, 0) != 0)
++		return -1;
++	module_path[sizeof(module_path) - 1] = '\0';
++
++	char *saveptr;
++
++	for (const char *dir = strtok_r(module_path, ";", &saveptr); dir != NULL;
++			dir = strtok_r(NULL, ";", &saveptr)) {
++		const int n = snprintf(path, len, "%s/%s.ko", dir, kmod);
++
++		if (n > 0 && (size_t)n < len && access(path, R_OK) == 0)
++			return 0;
++	}
++	return -1;
++}
++
++/* Get a section header by index, checking its data lies within the file. */
++static const Elf64_Shdr *
++ice_kmod_get_sect_hdr(const uint8_t *img, size_t img_len, const Elf64_Ehdr *eh, unsigned int idx)
++{
++	if (idx == SHN_UNDEF || idx >= SHN_LORESERVE || idx >= eh->e_shnum)
++		return NULL;
++
++	const Elf64_Shdr *sh = (const Elf64_Shdr *)(img + eh->e_shoff) + idx;
++
++	if (sh->sh_type != SHT_NOBITS &&
++			(sh->sh_offset > img_len || sh->sh_size > img_len - sh->sh_offset))
++		return NULL;
++	return sh;
++}
++
++/* Get the file offset of a symbol's data, checking it lies within its section. */
++static int
++ice_kmod_sym_offset(const uint8_t *img, size_t img_len, const Elf64_Ehdr *eh,
++		const Elf64_Sym *sym, const Elf64_Shdr **sec, uint64_t *off)
++{
++	*sec = ice_kmod_get_sect_hdr(img, img_len, eh, sym->st_shndx);
++	if (*sec == NULL || (*sec)->sh_type == SHT_NOBITS)
++		return -1;
++
++	/* symbol values are section relative in relocatable objects, addresses otherwise */
++	const uint64_t base = eh->e_type == ET_REL ? 0 : (*sec)->sh_addr;
++
++	if (sym->st_value < base || sym->st_value - base > (*sec)->sh_size)
++		return -1;
++	*off = (*sec)->sh_offset + (sym->st_value - base);
++	return 0;
++}
++
++/* Copy out the single firmware image embedded in a kernel module file. */
++static int
++ice_kmod_extract_fw(const uint8_t *img, size_t img_len, void **buf, size_t *bufsz)
++{
++	const Elf64_Ehdr *eh = (const Elf64_Ehdr *)img;
++
++	/* check for a native 64-bit ELF file with section headers inside the file */
++	if (img_len < sizeof(*eh) || memcmp(eh->e_ident, ELFMAG, SELFMAG) != 0 ||
++			eh->e_ident[EI_CLASS] != ELFCLASS64 ||
++			eh->e_ident[EI_DATA] != ICE_KMOD_ELFDATA ||
++			eh->e_shentsize != sizeof(Elf64_Shdr) ||
++			eh->e_shoff % alignof(Elf64_Shdr) != 0 ||
++			eh->e_shoff > img_len ||
++			eh->e_shnum > (img_len - eh->e_shoff) / sizeof(Elf64_Shdr))
++		return -1;
++
++	/* find the symbol table and its string table */
++	const Elf64_Shdr *symtab = NULL;
++
++	for (unsigned int i = 1; i < eh->e_shnum; i++) {
++		const Elf64_Shdr *sh = (const Elf64_Shdr *)(img + eh->e_shoff) + i;
++
++		if (sh->sh_type == SHT_SYMTAB) {
++			symtab = ice_kmod_get_sect_hdr(img, img_len, eh, i);
++			break;
++		}
++	}
++	if (symtab == NULL || symtab->sh_entsize != sizeof(Elf64_Sym) ||
++			symtab->sh_offset % alignof(Elf64_Sym) != 0)
++		return -1;
++
++	const Elf64_Shdr *strtab = ice_kmod_get_sect_hdr(img, img_len, eh, symtab->sh_link);
++
++	if (strtab == NULL || strtab->sh_type != SHT_STRTAB)
++		return -1;
++
++	const Elf64_Sym *syms = (const Elf64_Sym *)(img + symtab->sh_offset);
++	const size_t nb_syms = symtab->sh_size / sizeof(Elf64_Sym);
++	const char *strs = (const char *)(img + strtab->sh_offset);
++	const size_t prefix_len = strlen(ICE_KMOD_FW_SYM_PREFIX);
++	const size_t start_len = strlen(ICE_KMOD_FW_SYM_START);
++	const size_t end_len = strlen(ICE_KMOD_FW_SYM_END);
++	const Elf64_Sym *start = NULL;
++	const Elf64_Sym *end = NULL;
++	const char *start_name = NULL;
++	size_t fw_name_len = 0;
++
++	/* find the image start symbol, which must be unique */
++	for (size_t i = 0; i < nb_syms; i++) {
++		if (syms[i].st_name >= strtab->sh_size)
++			continue;
++
++		const char *name = strs + syms[i].st_name;
++		const size_t max_len = strtab->sh_size - syms[i].st_name;
++		const size_t len = strnlen(name, max_len);
++
++		if (len == max_len || len <= prefix_len + start_len ||
++				strncmp(name, ICE_KMOD_FW_SYM_PREFIX, prefix_len) != 0 ||
++				strcmp(name + len - start_len, ICE_KMOD_FW_SYM_START) != 0)
++			continue;
++		if (start != NULL) {
++			PMD_INIT_LOG(ERR, "Multiple firmware images in kernel module, cannot choose one");
++			return -1;
++		}
++		start = &syms[i];
++		start_name = name;
++		fw_name_len = len - start_len;
++	}
++	if (start == NULL)
++		return -1;
++
++	/* find the matching image end symbol */
++	for (size_t i = 0; i < nb_syms; i++) {
++		if (syms[i].st_name >= strtab->sh_size)
++			continue;
++
++		const char *name = strs + syms[i].st_name;
++
++		if (strnlen(name, strtab->sh_size - syms[i].st_name) == fw_name_len + end_len &&
++				strncmp(name, start_name, fw_name_len) == 0 &&
++				strcmp(name + fw_name_len, ICE_KMOD_FW_SYM_END) == 0) {
++			end = &syms[i];
++			break;
++		}
++	}
++	if (end == NULL)
++		return -1;
++
++	/* the image is the data between the two symbols, in the same section */
++	const Elf64_Shdr *start_sec, *end_sec;
++	uint64_t start_off, end_off;
++
++	if (ice_kmod_sym_offset(img, img_len, eh, start, &start_sec, &start_off) < 0 ||
++			ice_kmod_sym_offset(img, img_len, eh, end, &end_sec, &end_off) < 0 ||
++			start_sec != end_sec || end_off <= start_off)
++		return -1;
++
++	/* copy the image, as the caller unmaps the file */
++	*bufsz = end_off - start_off;
++	*buf = malloc(*bufsz);
++	if (*buf == NULL) {
++		*bufsz = 0;
++		return -1;
++	}
++	memcpy(*buf, img + start_off, *bufsz);
++	return 0;
++}
++
++/* Read the DDP package from the ice_ddp kernel module into a malloc'd buffer. */
++int
++ice_ddp_read_kmod(void **buf, size_t *bufsz)
++{
++	char path[MAXPATHLEN];
++	struct stat st;
++	void *img;
++	int ret = -1;
++
++	*buf = NULL;
++	*bufsz = 0;
++
++	if (ice_kmod_find_path(ICE_PKG_KMOD_NAME, path, sizeof(path)) < 0) {
++		PMD_INIT_LOG(DEBUG, "Cannot find kernel module " ICE_PKG_KMOD_NAME);
++		return -1;
++	}
++
++	const int fd = open(path, O_RDONLY);
++
++	if (fd < 0) {
++		PMD_INIT_LOG(DEBUG, "Cannot open kernel module %s", path);
++		return -1;
++	}
++	if (fstat(fd, &st) < 0 || st.st_size <= 0)
++		goto out;
++
++	img = mmap(NULL, st.st_size, PROT_READ, MAP_PRIVATE, fd, 0);
++	if (img == MAP_FAILED)
++		goto out;
++
++	ret = ice_kmod_extract_fw(img, st.st_size, buf, bufsz);
++	if (ret < 0)
++		PMD_INIT_LOG(DEBUG, "Cannot extract DDP package from kernel module %s", path);
++	else
++		PMD_INIT_LOG(DEBUG, "Read DDP package from kernel module %s", path);
++	munmap(img, st.st_size);
++out:
++	close(fd);
++	return ret;
++}
++
++#endif /* RTE_EXEC_ENV_FREEBSD */
+diff --git a/drivers/net/intel/ice/ice_ethdev.c b/drivers/net/intel/ice/ice_ethdev.c
+index 3de9840e7c..5e66382516 100644
+--- a/drivers/net/intel/ice/ice_ethdev.c
++++ b/drivers/net/intel/ice/ice_ethdev.c
+@@ -2132,10 +2132,16 @@ int ice_load_pkg(struct ice_adapter *adapter, bool use_dsn, uint64_t dsn)
+ 		goto load_fw;
+ 
+ 	strlcpy(pkg_file, ICE_PKG_FILE_DEFAULT, ICE_MAX_PKG_FILENAME_SIZE);
+-	if (ice_firmware_read(pkg_file, &buf, &bufsz) < 0) {
+-		PMD_INIT_LOG(ERR, "Failed to load default DDP package " ICE_PKG_FILE_DEFAULT);
+-		return -1;
+-	}
++	if (ice_firmware_read(pkg_file, &buf, &bufsz) == 0)
++		goto load_fw;
++
++	/* use the same package as the kernel driver, on OSes providing it as a module */
++	strlcpy(pkg_file, ICE_PKG_KMOD_NAME " kernel module", ICE_MAX_PKG_FILENAME_SIZE);
++	if (ice_ddp_read_kmod(&buf, &bufsz) == 0)
++		goto load_fw;
++
++	PMD_INIT_LOG(ERR, "Failed to load default DDP package " ICE_PKG_FILE_DEFAULT);
++	return -1;
+ 
+ load_fw:
+ 	PMD_INIT_LOG(DEBUG, "DDP package name: %s", pkg_file);
+diff --git a/drivers/net/intel/ice/ice_ethdev.h b/drivers/net/intel/ice/ice_ethdev.h
+index 7a3d164143..bd6b1991b0 100644
+--- a/drivers/net/intel/ice/ice_ethdev.h
++++ b/drivers/net/intel/ice/ice_ethdev.h
+@@ -53,6 +53,7 @@
+ #define ICE_PKG_FILE_SEARCH_PATH_DEFAULT "/lib/firmware/intel/ice/ddp/"
+ #define ICE_PKG_FILE_SEARCH_PATH_UPDATES "/lib/firmware/updates/intel/ice/ddp/"
+ #define ICE_PKG_FILE_CUSTOMIZED_PATH "/sys/module/firmware_class/parameters/path"
++#define ICE_PKG_KMOD_NAME "ice_ddp"
+ #define ICE_MAX_PKG_FILENAME_SIZE   256
+ 
+ #define MAX_ACL_NORMAL_ENTRIES    256
+@@ -752,6 +753,8 @@ struct ice_vsi_vlan_pvid_info {
+ bool is_ice_supported(struct rte_eth_dev *dev);
+ int
+ ice_load_pkg(struct ice_adapter *adapter, bool use_dsn, uint64_t dsn);
++int
++ice_ddp_read_kmod(void **buf, size_t *bufsz);
+ struct ice_vsi *
+ ice_setup_vsi(struct ice_pf *pf, enum ice_vsi_type type);
+ int
+diff --git a/drivers/net/intel/ice/meson.build b/drivers/net/intel/ice/meson.build
+index 00077be30a..d776276612 100644
+--- a/drivers/net/intel/ice/meson.build
++++ b/drivers/net/intel/ice/meson.build
+@@ -8,6 +8,7 @@ sources = files(
+         'ice_dcf_ethdev.c',
+         'ice_dcf_parent.c',
+         'ice_dcf_sched.c',
++        'ice_ddp_kmod.c',
+         'ice_diagnose.c',
+         'ice_ethdev.c',
+         'ice_fdir_filter.c',
+-- 
+2.56.1
 
-AI review mentions some details of interest:
-
-Review: [RFC PATCH dpdk] eal/x86: force plain mov for I/O memory access
-
-The approach is right. Instruction selection for MMIO has to be fixed
-in the accessor, the same way Linux readl()/writel() and the DPDK arm64
-accessors already do it. More barriers or a KVM fix would not solve it.
-
-Checked against main: the patch applies cleanly. The codegen claim
-reproduces with a standalone copy of the accessor plus the e1000 swfw
-pattern, at -O2 -march=x86-64-v3:
-
-  clang 18, plain volatile:  andnl 23388(%rdi),%esi,%eax
-  clang 18, asm accessor:    movl 23388(%rdi),%eax ; andnl %eax,%esi,%eax
-  gcc 13 folds neither at -O2.
-
-e1000/igb and vmxnet3 do every register access through
-rte_read32/rte_write32 (E1000_PCI_REG*, VMXNET3_PCI_REG*), so the
-devices QEMU emulates are covered.
-
-Warning
-
-32-bit x86 rte_read64_relaxed/rte_write64_relaxed fall back to a plain
-volatile access, which reintroduces the bug class this patch fixes.
-gcc 13 -m32 -O2 output for the 64-bit store:
-
-  -march=i686           movl %edx,(%eax) ; movl %ecx,4(%eax)
-  -march=i686 -msse2    movq %xmm0,(%eax)
-  -march=x86-64-v3      vmovq %xmm0,(%eax)
-
-KVM cannot emulate a VEX store, so the last case faults the same way.
-i686 has no atomic 64-bit MMIO through general purpose registers, so
-split the access explicitly (lo then hi, as Linux
-io-64-nonatomic-lo-hi.h does). This also makes the order
-deterministic: today gcc reads hi first and writes lo first.
-
-  #else
-  /* No 64-bit GPRs: split into two 32-bit accesses, low word first. */
-  static __rte_always_inline uint64_t
-  rte_read64_relaxed(const volatile void *addr)
-  {
-  	uint32_t lo = rte_read32_relaxed(addr);
-  	uint32_t hi = rte_read32_relaxed((const volatile uint8_t *)addr + 4);
-
-  	return ((uint64_t)hi << 32) | lo;
-  }
-
-  static __rte_always_inline void
-  rte_write64_relaxed(uint64_t value, volatile void *addr)
-  {
-  	rte_write32_relaxed((uint32_t)value, addr);
-  	rte_write32_relaxed((uint32_t)(value >> 32),
-  			    (volatile uint8_t *)addr + 4);
-  }
-  #endif
-
-Info
-
-Once RTE_NATIVE_IO_RELAXED exists, arm64 (rte_io_64.h) can define it in
-place of RTE_OVERRIDE_IO_H and drop its copies of the non-relaxed
-accessors. That is a follow-up, not something for this patch.
-
-The rte_compiler_barrier() that 4d0b1e252a58 added in
-e1000_id_led_init_generic() (base/e1000_mac.c:1879) is no longer
-needed. Drop it in a follow-up, or leave it if base code churn matters.
-
-rte_write32_wc_relaxed() still uses movdiri when the CPU flag is set,
-and KVM cannot emulate movdiri either. In practice only passthrough
-devices with WC BARs reach this, so it is out of scope. Mentioning it
-in the comment block would stop the next person from wondering.
-
-The commit message is long for what the patch does. The "more
-barriers" and "fixing KVM" paragraphs can each be cut to two or three
-lines, and the reasoning will still hold for the non-RFC version.
