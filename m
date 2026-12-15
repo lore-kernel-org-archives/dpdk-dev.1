@@ -2,65 +2,66 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 363AD606A31D
-	for <dpdk-dev@archiver.kernel.org>; Tue, 15 Dec 2026 07:49:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A304D606A31D
+	for <dpdk-dev@archiver.kernel.org>; Tue, 15 Dec 2026 07:49:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ge+dQ04X
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=m8c/4T0d
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 0F4E0401CD;
-	Tue, 15 Dec 2026 08:49:11 +0100 (CET)
-Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com
- [209.85.160.72])
- by mails.dpdk.org (Postfix) with ESMTPS id 6905F401D8
- for <dev@dpdk.org>; Tue, 15 Dec 2026 08:49:08 +0100 (CET)
-Received: by mail-oa1-f72.google.com with SMTP id
- 586e51a60fabf-4a68926c8c4so424658fac.0
- for <dev@dpdk.org>; Mon, 14 Dec 2026 23:49:08 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 684C0401EC;
+	Tue, 15 Dec 2026 08:49:15 +0100 (CET)
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com
+ [209.85.167.197])
+ by mails.dpdk.org (Postfix) with ESMTPS id 3CCE2401DD
+ for <dev@dpdk.org>; Tue, 15 Dec 2026 08:49:11 +0100 (CET)
+Received: by mail-oi1-f197.google.com with SMTP id
+ 5614622812f47-4f8281066c4so420550b6e.2
+ for <dev@dpdk.org>; Mon, 14 Dec 2026 23:49:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797320947; x=1797925747; darn=dpdk.org;
+ d=google.com; s=20260707; t=1797320950; x=1797925750; darn=dpdk.org;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=U5w7cvzzBZuEbne+IwNYyS0W1y3PJmP9y3Kh7aWMR/I=;
- b=Ge+dQ04Xa1bTMdFA76e/rBvZN/EsMM53eZix5YxCqDlZCmrImfeI7nnCFpXN3MUNt6
- 0BQCdECKh0SCsU4bxBDFB2Wwr1I4M1qJdIjipnrQvX3Nga+3okMoDi3GG6EK6I+ym1R/
- AYkzSVfRvA9W7MXxuv2EpU72DKKhQ7grxrlM7umXdBVJA+23rg9chCPed2eMagqSaQBo
- 0IpvVlID5y7O8dfTGZyz/idpdv53Xobml1tb/u0Gjv/O6OLmL9xRq9yTNLDS6yy1uHrs
- vgXalT4jt7NwvDSSbZjaSCz9HXLKdAVDxLdheeIIMF6QjMdRuxj2NQGRtaKXaYD81Yo3
- KDdg==
+ :content-type; bh=DCPRDA1bCCYtndnvTzF6LeePeAu8bgWkI4/t6Vqw29U=;
+ b=m8c/4T0dpqnPeleCrSik8R6R7ZAUzZpOrFX6KYj/hKGSO3HamEkJIDIsvFzFw2lgwR
+ 0t32AJ9vCWdPBMHyurPIYMMRmobgjcDsK41c8T1zvIQ/C9mQB9cz0MOt/jXmOokmneDZ
+ 2o9XCMiED0mbdgV9yXwKQUjvhVs7Mxx1NjivvF++Rzg5YR1DNxFNS+27c2Ni4bjN5NvM
+ BeVl1QvpkHLKcx8hvE4BaqQQ/BhP6Uh22b/5IXlF1+M88nqOiYPpXU0xD1goXN5ezsVo
+ u3o2r0vNC3UFZT2A00+H4I95zGAlmNpZQOLnd8NULMwdHFMgnL2wD5PbF9twGUV47Y09
+ J6Jg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797320947; x=1797925747;
+ d=1e100.net; s=20260707; t=1797320950; x=1797925750;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=U5w7cvzzBZuEbne+IwNYyS0W1y3PJmP9y3Kh7aWMR/I=;
- b=RqUjB3NGOAN3hDOad5+AALczhDBjcJv6M9lB+P64Z371K8YXIq5JUbhH8wIbxAj2qA
- 8+hmZGEJXf7GJVUreIamJMdTuYLB/GKLclUWWKEQVfxMC9z1k4jD1zAogdd8WSIjwMjq
- ZP1bY/C+3nVNKRY65W2Cddi9p+770axvcI6gHepw/iAj59xJFxTbBTjKUQmoX40v4SHr
- 2iH5P0fPV3KAnk1BWl522FGO6wYlxrhBHQrbq2JwsrRKqRYgmE9HvF2HKQqu/WB4MtAb
- BJuas8TCX1rbqo5ZNoVoyCuAiU0jdT3QSOmHbYvmzToKt2OB7dDqG0tNDcw645skuxiU
- /ymg==
-X-Gm-Message-State: AB4q+uEO+KkIZT7tE0u7xJy3dJ7rfQO7/Vwe94e1p7/vErXwcN9I5Skf
- Efi/Gzh8pG2WHCkDdpMOIbe+/WcoSkK+QrlHUSRZsDB+4XJ10htLUGOMXkL/bjVFBA74SGdWw4/
- B0YpIpmCwqtwAUQ==
-X-Received: from oacw8-n1.prod.google.com
- ([2002:a05:6870:4248:10b0:4ad:9384:2faa])
+ bh=DCPRDA1bCCYtndnvTzF6LeePeAu8bgWkI4/t6Vqw29U=;
+ b=J9Iqb65Rqi/4KQK9y2l13+VIGCR3pr0e2QXewwVkh7aSLBVVCogOu1YyQ8V0lGCZ/n
+ HZ5310poNEDnB8CUeEcJSzBuNCFKuvlAIIpCDkaO3VSdm2Lp4dgykX64cRHME4ukCQEh
+ adRHIJgQQwPsxQ7UNTPPdL7jwgVhaO3cgLLU5zkfYvNhiQJ0c3acub5NCpGi7OiCdo7x
+ 54fiiL0pFJ9FtMTYNFGNnBsaX1Zo471czZCM7Z7vkXTFmJnpz7yaGT5Z8XQaZv/ykWBc
+ Ep8U4m07GLlPcOK1c7zp1h4yW4/mhQhHGhmW4JrEGGp8D3rr+KPD+o+0RG9K1YLzZqSj
+ bmuw==
+X-Gm-Message-State: APuU4Z/16ZRdItbrrrWAwSWNLUAJoFXu/KrqdZeLmDP1I8J9XhqRkbsS
+ yGThCG2Zkr0qFohTETB4LiKWAvqdJzx2snLXyruL/PVezSC3f4HsHWgNiZgOiY/qU8Bi6uEJ1HC
+ F2ZvgOAmw+G+ZLg==
+X-Received: from oiks17-n1.prod.google.com
+ ([2002:a05:6808:a611:10b0:4e8:4d95:8ae8])
  (user=joshwash job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6870:1e8a:b0:49d:c9ed:21f2 with SMTP id
- 586e51a60fabf-50661e2f66bmr1332923fac.18.1797320947074; 
- Mon, 14 Dec 2026 23:49:07 -0800 (PST)
-Date: Mon, 14 Dec 2026 23:48:48 -0800
+ 2002:a05:6808:6787:b0:571:75b2:5ee6 with SMTP id
+ 5614622812f47-57feddb61b9mr9985369b6e.63.1797320949808; 
+ Mon, 14 Dec 2026 23:49:09 -0800 (PST)
+Date: Mon, 14 Dec 2026 23:48:49 -0800
 In-Reply-To: <20261215074900.3062105-1-joshwash@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261203232637.1044501-1-joshwash@google.com>
  <20261215074900.3062105-1-joshwash@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261215074900.3062105-3-joshwash@google.com>
-Subject: [PATCH v3 02/12] net/gve: free partially received GQI Rx packet
+Message-ID: <20261215074900.3062105-4-joshwash@google.com>
+Subject: [PATCH v3 03/12] net/gve: fix integer underflow in GQI Rx path
 From: Joshua Washington <joshwash@google.com>
-To: Joshua Washington <joshwash@google.com>, Junfeng Guo <junfengg@nvidia.com>,
- Rushil Gupta <rushilg@google.com>, Jeroen de Borst <jeroendb@google.com>
-Cc: dev@dpdk.org, Mark Blasko <blasko@google.com>, stable@dpdk.org
+To: Joshua Washington <joshwash@google.com>, Xiaoyun Li <xiaoyun.li@intel.com>,
+ Junfeng Guo <junfengg@nvidia.com>
+Cc: dev@dpdk.org, stable@dpdk.org, 
+ "Jasper Tran O'Leary" <jtranoleary@google.com>
 Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
@@ -79,46 +80,63 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mark Blasko <blasko@google.com>
+In gve_rx(), GVE_RX_PAD is unconditionally subtracted from frag_size on
+the first fragment of a packet without verifying that frag_size is at
+least GVE_RX_PAD, and frag_size is not bounded against rxq->rx_buf_len.
+If the descriptor reports a length smaller than GVE_RX_PAD (causing
+uint16_t underflow) or larger than rxq->rx_buf_len, gve_rx_mbuf()
+performs an out-of-bounds copy in QPL mode or reports a data_len beyond
+the mbuf buffer.
 
-A GQI Rx burst can return while a packet spanning multiple descriptors
-is only partially received. The fragments received so far are detached
-from the software ring and kept in the queue's reassembly context
-until the last fragment arrives.
+Check that frag_size <= rxq->rx_buf_len on every fragment and that
+frag_size >= GVE_RX_PAD on the first fragment before subtracting. If
+invalid, log an error, mark the packet to be dropped, increment
+rxq->stats.errors, and jump to drop_frag.
 
-Releasing the queue's mbufs, as done when the device is stopped,
-only freed the mbufs still in the software ring. The partial
-packet was leaked, and the reassembly context was left populated, so
-the first packet received after a restart was treated as a continuation
-of the stale packet: it was appended to it, or dropped if the stale
-packet had an error.
-
-Free the partial packet and clear the reassembly context when releasing
-the queue's mbufs.
-
-Fixes: 496d4d2c8b54 ("net/gve: support jumbo frame for GQI")
+Fixes: a46583cf43c8 ("net/gve: support Rx/Tx")
 Cc: stable@dpdk.org
 
-Signed-off-by: Mark Blasko <blasko@google.com>
 Signed-off-by: Joshua Washington <joshwash@google.com>
+Reviewed-by: Jasper Tran O'Leary <jtranoleary@google.com>
 ---
- drivers/net/gve/gve_rx.c | 3 +++
- 1 file changed, 3 insertions(+)
+Changes in v3:
+- Bound frag_size against rxq->rx_buf_len before subtracting
+  GVE_RX_PAD in gve_rx().
+---
+ drivers/net/gve/gve_rx.c | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/net/gve/gve_rx.c b/drivers/net/gve/gve_rx.c
-index 31c187ca83..8e7557e774 100644
+index 8e7557e774..9c7b9733fc 100644
 --- a/drivers/net/gve/gve_rx.c
 +++ b/drivers/net/gve/gve_rx.c
-@@ -278,6 +278,9 @@ gve_release_rxq_mbufs(struct gve_rx_queue *rxq)
- {
- 	uint16_t i;
+@@ -156,8 +156,25 @@ gve_rx(struct gve_rx_queue *rxq, volatile struct gve_rx_desc *rxd, uint16_t rx_i
+ 		goto drop_frag;
+ 	}
  
-+	rte_pktmbuf_free(rxq->ctx.mbuf_head);
-+	gve_rx_ctx_clear(&rxq->ctx);
+-	if (is_first_frag)
++	if (unlikely(frag_size > rxq->rx_buf_len)) {
++		PMD_DRV_DP_LOG(ERR,
++			       "Rx fragment size (%u) exceeds buffer length (%u)",
++			       frag_size, rxq->rx_buf_len);
++		ctx->drop_pkt = true;
++		rxq->stats.errors++;
++		goto drop_frag;
++	}
 +
- 	for (i = 0; i < rxq->nb_rx_desc; i++) {
- 		if (rxq->sw_ring[i]) {
- 			rte_pktmbuf_free_seg(rxq->sw_ring[i]);
++	if (is_first_frag) {
++		if (unlikely(frag_size < GVE_RX_PAD)) {
++			PMD_DRV_DP_LOG(ERR, "Rx fragment size (%u) smaller than padding (%u)",
++				       frag_size, GVE_RX_PAD);
++			ctx->drop_pkt = true;
++			rxq->stats.errors++;
++			goto drop_frag;
++		}
+ 		frag_size -= GVE_RX_PAD;
++	}
+ 
+ 	rxe = rxq->sw_ring[rx_id];
+ 	gve_rx_mbuf(rxq, rxe, frag_size, rx_id);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
