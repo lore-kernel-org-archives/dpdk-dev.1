@@ -2,42 +2,53 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C45B606A31D
-	for <dpdk-dev@archiver.kernel.org>; Tue, 15 Dec 2026 08:07:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5165A606A324
+	for <dpdk-dev@archiver.kernel.org>; Tue, 15 Dec 2026 08:08:12 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=aJkedTYU
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id BFA35401C5;
-	Tue, 15 Dec 2026 09:07:51 +0100 (CET)
-Received: from dkmailrelay1.smartsharesystems.com
- (smartserver.smartsharesystems.com [77.243.40.215])
- by mails.dpdk.org (Postfix) with ESMTPS id E930F40169
- for <dev@dpdk.org>; Tue, 15 Dec 2026 09:07:49 +0100 (CET)
-Received: from smartserver.smartsharesystems.com
- (smartserver.smartsharesys.local [192.168.4.10])
- by dkmailrelay1.smartsharesystems.com (Postfix) with ESMTP id BFD6E20CAB;
- Tue, 15 Dec 2026 09:07:48 +0100 (CET)
-Subject: RE: [PATCH 3/4] config/arm: set L2 cache line size for Kunpeng 920
+	by mails.dpdk.org (Postfix) with ESMTP id 0AA24401E1;
+	Tue, 15 Dec 2026 09:08:11 +0100 (CET)
+Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com
+ [113.46.200.221])
+ by mails.dpdk.org (Postfix) with ESMTPS id C5585401D4
+ for <dev@dpdk.org>; Tue, 15 Dec 2026 09:08:09 +0100 (CET)
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+ c=relaxed/relaxed; q=dns/txt; h=From;
+ bh=btUlpAlxgBDEK8sD5MIwjByl4TiXY2K023zVIVOvlFI=;
+ b=aJkedTYUcbr9I0Jq2AG2P5LqnO9lJ3XFVqDC4WrRnvgt0dZWWlhbE4HBFl85jSjLdjGqjE5HO
+ hF24cPfeGcf13LMQq86lcK7k/4PUUGvyUDoJV+NICEu8qt2p1bb2gv0nCSeV01Kar4du+7h5qNg
+ MRp7QKx0qH6XpCeCiTvheDQ=
+Received: from mail.maildlp.com (unknown [172.19.162.223])
+ by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jpV4V6HHRzRhrV;
+ Tue, 15 Dec 2026 16:06:34 +0800 (CST)
+Received: from kwepemo500009.china.huawei.com (unknown [7.202.194.199])
+ by mail.maildlp.com (Postfix) with ESMTPS id 5376540577;
+ Tue, 15 Dec 2026 16:08:07 +0800 (CST)
+Received: from [10.67.121.161] (10.67.121.161) by
+ kwepemo500009.china.huawei.com (7.202.194.199) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 15 Dec 2026 16:08:06 +0800
+Message-ID: <7f6e99c8-cbd6-44fe-8fc0-0ae6615b5b71@huawei.com>
+Date: Tue, 15 Dec 2026 16:08:06 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="UTF-8"
-Content-Transfer-Encoding: base64
-Date: Tue, 15 Dec 2026 09:07:48 +0100
-Content-class: urn:content-classes:message
-Message-ID: <98CBD80474FA8B44BF855DF32C47DC35F65BA0@smartserver.smartshare.dk>
-In-Reply-To: <20261215015339.3359462-4-sugarbliss1206@gmail.com>
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-Thread-Topic: [PATCH 3/4] config/arm: set L2 cache line size for Kunpeng 920
-Thread-Index: Ad2MNzsN5tWTNuYoQWGJnAfewWbeOQAMsxzw
-X-MimeOLE: Produced By Microsoft Exchange V6.5
-References: <98CBD80474FA8B44BF855DF32C47DC35F65B97@smartserver.smartshare.dk>
- <20261215015339.3359462-1-sugarbliss1206@gmail.com>
- <20261215015339.3359462-4-sugarbliss1206@gmail.com>
-From: =?UTF-8?B?TW9ydGVuIEJyw7hydXA=?= <mb@smartsharesystems.com>
-To: "Mingyang Wang" <sugarbliss1206@gmail.com>, <wathsala.vithanage@arm.com>,
- <bruce.richardson@intel.com>, <thomas@monjalon.net>
-Cc: <dev@dpdk.org>, <david.marchand@redhat.com>, <yangxingui@huawei.com>,
- <fengchengwen@huawei.com>, <olivier.matz@6wind.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 02/19] ethdev: validate flow rule basics before calling
+ driver
+To: Stephen Hemminger <stephen@networkplumber.org>, <dev@dpdk.org>
+CC: Bruce Richardson <bruce.richardson@intel.com>, Ori Kam <orika@nvidia.com>, 
+ Thomas Monjalon <thomas@monjalon.net>, Andrew Rybchenko
+ <andrew.rybchenko@oktetlabs.ru>
+References: <20261211183019.955767-1-stephen@networkplumber.org>
+ <20261211183019.955767-3-stephen@networkplumber.org>
+Content-Language: en-US
+From: fengchengwen <fengchengwen@huawei.com>
+In-Reply-To: <20261211183019.955767-3-stephen@networkplumber.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+ kwepemo500009.china.huawei.com (7.202.194.199)
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -47,31 +58,30 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PiBGcm9tOiBNaW5neWFuZyBXYW5nIFttYWlsdG86c3VnYXJibGlzczEyMDZAZ21haWwuY29tXQ0K
-PiBTZW50OiBUdWVzZGF5LCAxNSBEZWNlbWJlciAyMDI2IDAyLjU0DQo+IA0KPiBLdW5wZW5nIDky
-MCAocGFydCAweGQwMSkgaGFzIDY0LWJ5dGUgTDFEIGFuZCBMMiBsaW5lcyBhbmQgMTI4LWJ5dGUN
-Cj4gTDMgbGluZXMuIFNldCB0aGUgTDIgbGluZSBzaXplIGFuZCBsZXQgTDFEIGluaGVyaXQgaXQs
-IGtlZXBpbmcgdGhlDQo+IGdsb2JhbCBjYWNoZSBsaW5lIHNpemUgdW5jaGFuZ2VkIGZvciBhbGln
-bm1lbnQuDQo+IA0KPiBTdWdnZXN0ZWQtYnk6IE1vcnRlbiBCcsO4cnVwIDxtYkBzbWFydHNoYXJl
-c3lzdGVtcy5jb20+DQo+IFNpZ25lZC1vZmYtYnk6IE1pbmd5YW5nIFdhbmcgPHN1Z2FyYmxpc3Mx
-MjA2QGdtYWlsLmNvbT4NCj4gLS0tDQo+ICBjb25maWcvYXJtL21lc29uLmJ1aWxkIHwgMSArDQo+
-ICAxIGZpbGUgY2hhbmdlZCwgMSBpbnNlcnRpb24oKykNCj4gDQo+IGRpZmYgLS1naXQgYS9jb25m
-aWcvYXJtL21lc29uLmJ1aWxkIGIvY29uZmlnL2FybS9tZXNvbi5idWlsZA0KPiBpbmRleCA1ZTdm
-OWQ5Li4yNmQxMDdlIDEwMDY0NA0KPiAtLS0gYS9jb25maWcvYXJtL21lc29uLmJ1aWxkDQo+ICsr
-KyBiL2NvbmZpZy9hcm0vbWVzb24uYnVpbGQNCj4gQEAgLTIzMiw2ICsyMzIsNyBAQCBpbXBsZW1l
-bnRlcl9oaXNpbGljb24gPSB7DQo+ICAgICAgICAgICAgICAnbWNwdSc6ICd0c3YxMTAnLA0KPiAg
-ICAgICAgICAgICAgJ2ZsYWdzJzogWw0KPiAgICAgICAgICAgICAgICAgIFsnUlRFX01BQ0hJTkUn
-LCAnIkt1bnBlbmcgOTIwIiddLA0KPiArICAgICAgICAgICAgICAgIFsnUlRFX0NBQ0hFMV9MSU5F
-X1NJWkUnLCA2NF0sDQo+ICAgICAgICAgICAgICAgICAgWydSVEVfQVJNX0ZFQVRVUkVfQVRPTUlD
-UycsIHRydWVdLA0KPiAgICAgICAgICAgICAgICAgIFsnUlRFX01BWF9MQ09SRScsIDI1Nl0sDQo+
-ICAgICAgICAgICAgICAgICAgWydSVEVfTUFYX05VTUFfTk9ERVMnLCA4XQ0KPiAtLQ0KPiAyLjMz
-LjANCg0KQXNzdW1pbmcgdGhlIGRhdGEgY2FjaGUgc2l6ZXMgbWVudGlvbmVkIGluIHRoZSBwYXRj
-aCBkZXNjcmlwdGlvbiBhcmUgY29ycmVjdCwNCkFja2VkLWJ5OiBNb3J0ZW4gQnLDuHJ1cCA8bWJA
-c21hcnRzaGFyZXN5c3RlbXMuY29tPg0KDQo=
+Acked-by: Chengwen Feng <fengchengwen@huawei.com>
+
+On 12/12/2026 2:28 AM, Stephen Hemminger wrote:
+> The ethdev layer had almost no validation of flow rules and that
+> forced extra checks and potential bugs in drivers.
+> 
+> Do the device independent checks once in rte_flow_validate(),
+> and rte_flow_create() before the rule reaches the driver:
+> 
+>  - attr, pattern and actions must be present
+>  - item and action types must be known
+>  - at least one direction attribute, unless the rule is a transfer rule
+>    where ingress and egress do not apply
+>  - reserved attribute bits must be zero
+>  - check that pattern and action list are END terminated.
+>  - add upper bounds on actions and patterns to allow for validation.
+>    (see RTE_FLOW_MAX_PATTERN and RTE_FLOW_MAX_ACTION in rte_config.h)
+> 
+> Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
+
