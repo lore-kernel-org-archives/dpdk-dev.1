@@ -2,76 +2,79 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5807D606A31D
-	for <dpdk-dev@archiver.kernel.org>; Tue, 15 Dec 2026 10:21:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D842A606A31D
+	for <dpdk-dev@archiver.kernel.org>; Tue, 15 Dec 2026 10:21:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PtFukhA8
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ihZe1+K4
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id C928640204;
-	Tue, 15 Dec 2026 11:20:39 +0100 (CET)
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com
- [209.85.216.51])
- by mails.dpdk.org (Postfix) with ESMTPS id 67A3C400D9
- for <dev@dpdk.org>; Mon, 14 Dec 2026 18:22:22 +0100 (CET)
-Received: by mail-pj1-f51.google.com with SMTP id
- 98e67ed59e1d1-3b413d04c93so2210612a91.1
- for <dev@dpdk.org>; Mon, 14 Dec 2026 09:22:22 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id ACF4F4021E;
+	Tue, 15 Dec 2026 11:20:40 +0100 (CET)
+Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com
+ [74.125.227.139])
+ by mails.dpdk.org (Postfix) with ESMTPS id 78000400FD
+ for <dev@dpdk.org>; Tue, 15 Dec 2026 02:54:24 +0100 (CET)
+Received: by mail-pj2-f11.google.com with SMTP id
+ d9443c01a7336-2efb7c0225bso614575ad.1
+ for <dev@dpdk.org>; Mon, 14 Dec 2026 17:54:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797268941; x=1797873741; darn=dpdk.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=eVy7aQ2nZDYly5SYYh2pIDoXWYaPqtsQYKHHGhF4pJI=;
- b=PtFukhA86Bm0S/U8ntE36zQml5ouIsch4sQ5FG8UG0N18wlWqsl2aANE6714NszR66
- JF9Xj+X5eoLeDRPLQOSPnN1o/c+02WgHh5BcoXUpbkDfpZAzPUeM/+9WVxnUstlr7Zdh
- g0EmXGQ65KrJqrwkO4MAM7STXBByrl75HKGxmKo16An/fx9jZTwwBqfPW0wDVl4tgKCe
- eYWvGYEFPMWLDkRv4URcIHq2YoDTGgVEsL30nmdH0+g4RY9tjqkFUXUKNRmUxvJ0krz9
- LpbmBJRX60rzJAjN2jkU4bsx1MD3vdA8XdfmfcUo5mSR3ANs7DBQAqhk3SKy0aOqUJgH
- NZIw==
+ d=gmail.com; s=20260707; t=1797299663; x=1797904463; darn=dpdk.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=iw9j3c7vc1DJPvI6ke/YEpE3ejvlYbS5P2PG0c4wj8U=;
+ b=ihZe1+K4/BnJqWtvw0K5LtKMaZqd613b+6sT0lM+eGyVB8QZGSNgNkaAU89J9W1YKw
+ mK4EPX63xAeVtM3T5MzlOysT4iYPMsMZ9vImL84d5cZdyHj49D5VhzLuYayb/4eF1ZAE
+ HO54+vWfQ5nKu20nqjIhRjlKOcZtUtw/GYwdGwpt/Hl6gYt30eINt+Mcb54L0buVokTB
+ uaXlqV+kNiseHI0F7mLVv+HLOExyeBJ0RenGu24y0kYO1cVovDCj3yzvUfOJr1OGCHjJ
+ ZPX8ANMc2RISy+nJfvNShZeru31d5wiJ7/J6WZnfwbkjcius3OUG87ncCCet8uNcP2db
+ vZSg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797268941; x=1797873741;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=eVy7aQ2nZDYly5SYYh2pIDoXWYaPqtsQYKHHGhF4pJI=;
- b=RUXIYOw2Ldg9fZF4mJf7yoGgciD0OegXY+3VM1CLq2rTQlsyc81D2IcTYYLfoZX2sI
- HN8EXnwOu8E+NXtP00Q3xsYz7PlCXvEECbyoDYfsNP+iBbN3a2Wu76MBhPoMnP6i+0x1
- 39/4pqaVkE4xwXJvBexnIYegHY9UaUsvmCLaOUaoYqfd8w57UR+sczPLC21esrcTj6ju
- +zMTB+5Nv0l3vNiLDGV4yqeOLkM/1/ef1TYgE7mM2flLw3CgBpEuYCawTqtpxXUZC39C
- q3eYRv2V5h2LLny3UJEcqtSBlnQqyM99I8ALEWjewWzT+g3YyPugSBZdqKQOWSKbXlS4
- GE/A==
-X-Gm-Message-State: AB4q+uHxUoYvzhlyi5NBgIiVu18TGtC+deAe8Tex/6bw7qgsbgxXHrUC
- ZCmWsiiHngUooKohUo4et8XOWMyi/joWu14CsGJB9vqA6yzAlXoMtFtf
-X-Gm-Gg: AZFdTZdYRpLQySRPmmN0QUq5XZFIecivhlXBPpDfuFIxy4wK8/RYeP7CCH5HFG4Oplt
- oGuzQCRJSLTaLcBw6NzFI8WAQZANXoTZOcocuzl0i12lLnBqcBe/5jFWYcBQU8S55iVtCb5fhep
- NQQECMvZtKrvEY6hpKNB704RgJPXfvYBrlei9LNBqKtIMCgbX4N6aAp12QklGzQD3ugMQDVm3Kp
- 3LAVh9z+g9oQl1rhpeVnQg3FJs6HqRGo2K+mU6+pNQWB0oX0ngwkikUZvSnZGLtbXPFDKl1rbuJ
- xB+L/EexdAK6rQj7drih8OUXdS4nrn7b1u1OuxmcRYQvk4ad4hqtvAHRlDSxGEA03wht1VbBetN
- B/vlEAE16j6ICF4q/YIsk4fIptkyZeS1RxhEzVBVnnphP8vfgPBa9F1SNv5nSaXLa9Oh8ytVuhF
- egSAUifk0AGZGyo0HTwM2icP90svfh2d3aF+YcExJWlRbJZwRk0J2kzhHP5C5cQzhcipS4/N1mi
- Ed742i6BGYKM1u1YPf5rtWbarDYss1mjII1Z5TdO3AXkqna8VavrRToD8MqNTTF8LFhkGQEBp60
- Pvrny1QCEDSNcdzAqmG9tNr5cusd49yXqZxmDSk7PepV5Z2/bUDLFxCnuPj9O6+fj/5gag==
-X-Received: by 2002:a17:90b:4987:b0:3ac:9e76:aa97 with SMTP id
- 98e67ed59e1d1-3b8e9d2be69mr5545096a91.6.1797268940771; 
- Mon, 14 Dec 2026 09:22:20 -0800 (PST)
-Received: from localhost.localdomain ([188.254.126.3])
+ d=1e100.net; s=20260707; t=1797299663; x=1797904463;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=iw9j3c7vc1DJPvI6ke/YEpE3ejvlYbS5P2PG0c4wj8U=;
+ b=bD18cmyVQLTJE1sg0GFN7dVBk2SQCp5Jc+/Jpi87XWxS6o6MWh9hreT0ziYxleE3Ec
+ 7/4PE/aM8/8PsO0cgYjs2qFlPfRmRyGpqXNi3hg6yrRwKBP9NG0kTZ/DCozEiXtKIgjr
+ eWke/nZ2wQ3GuQXhM4in4kUWMP6Ic4oEICp3H1GuXGtm6786EoW7K9UJujHSfu9EeR77
+ QPHeMZNMGh1JRX9KFdmkDCsniLwCsDnTmlxB+h1SqBFM9y4wT/y5CUPn66hVL2OjWmjr
+ DgQ/Mf3qu063WO3ydK+ze/oncXCYqZpxhrs8Xy7oAC1ZXKN3HdmofM1WfTC9RLtBVwsf
+ p1ew==
+X-Gm-Message-State: AB4q+uG1A1Xp2tiqBRnHrltjUCVeTgu5Y3M3/ShIG4JyDiDHdS1oUfRR
+ iwnksqi8/ZpBZiDAYPUkjgm6kd0w5R57pGgKidf2pXqif+ClUNYiMAGA
+X-Gm-Gg: AZFdTZeSACygKZVGzmWEJ4E//qFiawTHn+n8eUWc7EGvxvRiF2F9GPeR28ivPlKC7Tb
+ RuHlhA+cWPlESzUFOaW354/NbsjkzRzflWrVsuxuIEUJ5tPRb8QDKg8DuLQ0GoJKc4vSr9/pIsI
+ SaFVuw/lKRZlRMX0xA/dHtNqQ2CmcyeTobqUEXNSr6a00h4gFyhxRKiSyzELm7AIYAhmY6rzrsp
+ Mbdbrqm5xWNMy9QxCpiyZuOLjbxeqYaI3mCHgaSLzS8Ty+FvyvRoP+yrtcitP16QxODKthByMme
+ A0LurqayovECJCXmyFH3RteP+aWV9pwHlQPcZzERzkAcOc97hlisqWch1KAz5y5jnywgbDUwLxY
+ fRmsfFsg6STxTJ+l9Keb7SO/30wAU3HdZfg9HrMpxD/OxDETUkiUxjnALnoY2CH4PFCDKjh3QL7
+ Blj24eZVVBTuvxCxrw0XGxrntqRlMxtwP7Q0PuWKB1oMY81NdxEZUTz9wbrrzp0XPRxoAk7sbsH
+ d7pEYdMo0MYbQ2+tJd2i8XoX2bhZLjcw3Fhy1stHh0ATgafWI6OA4pPBXGM1gpCQ/FfOrPJWcP/
+ 8U5QQNCTaX4RgOBlLest8Zg/UbzbqcciOnMu7LjC3TzaO51pKKgVfMS8B7rAeOrXpq+m+AMNjPX
+ vA+t1dG3V2U1APcE=
+X-Received: by 2002:a17:902:e74f:b0:2e9:6333:fba8 with SMTP id
+ d9443c01a7336-2f504126425mr5090385ad.16.1797299662754; 
+ Mon, 14 Dec 2026 17:54:22 -0800 (PST)
+Received: from [10.10.4.101] ([111.196.132.39])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b92b5ed397sm1013467a91.8.2026.12.14.09.22.14
+ d9443c01a7336-2f509b9adbdsm1991955ad.49.2026.12.14.17.54.19
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 09:22:20 -0800 (PST)
-From: Mark Bulatov <ms.bulatov7@gmail.com>
-To: Long Wu <long.wu@corigine.com>, Chaoyong He <chaoyong.he@corigine.com>,
- Peng Zhang <peng.zhang@corigine.com>
-Cc: dev@dpdk.org, stable@dpdk.org, Mark Bulatov <ms.bulatov7@gmail.com>,
- Alexey Simakov <bigalex934@gmail.com>
-Subject: [PATCH v2] net/nfp: fix bad copy paste
-Date: Mon, 14 Dec 2026 20:22:00 +0300
-Message-Id: <20261214172200.5977-1-ms.bulatov7@gmail.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261111165515.6157-1-ms.bulatov7@gmail.com>
-References: <20261111165515.6157-1-ms.bulatov7@gmail.com>
+ Mon, 14 Dec 2026 17:54:22 -0800 (PST)
+From: Mingyang Wang <sugarbliss1206@gmail.com>
+To: mb@smartsharesystems.com, wathsala.vithanage@arm.com,
+ bruce.richardson@intel.com, thomas@monjalon.net
+Cc: dev@dpdk.org, david.marchand@redhat.com, yangxingui@huawei.com,
+ fengchengwen@huawei.com, olivier.matz@6wind.com
+Subject: [PATCH 0/4] mbuf: use L1D cache line size for part2 prefetch
+Date: Tue, 15 Dec 2026 09:53:35 +0800
+Message-Id: <20261215015339.3359462-1-sugarbliss1206@gmail.com>
+X-Mailer: git-send-email 2.33.0
+In-Reply-To: <98CBD80474FA8B44BF855DF32C47DC35F65B97@smartserver.smartshare.dk>
+References: <98CBD80474FA8B44BF855DF32C47DC35F65B97@smartserver.smartshare.dk>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Tue, 15 Dec 2026 11:20:34 +0100
 X-BeenThere: dev@dpdk.org
@@ -83,50 +86,45 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The nfp_net_flow_merge_ipv6() function contains two blocks: the first
-iterates over ipv6->src_ipv6_mask, and the second over ipv6->src_ipv6.
-However, in the first block, ipv6->src_ipv6 is passed as an argument
-to sizeof() instead of ipv6->src_ipv6_mask.
+On Kunpeng, rte_prefetch0() targets L1D, where cache lines are 64
+bytes. The global cache line size is 128 bytes, so the current mbuf
+helper skips the prefetch for the second 64 bytes.
 
-Fixing this by replacing ipv6->src_ipv6 with ipv6->src_ipv6_mask.
+Following Morten Brørup's suggestion, let each cache level inherit its
+line size from the next outer level, starting with RTE_CACHE_LINE_SIZE.
+Use the configured L1D line size in rte_mbuf_prefetch_part2().
 
-Found by Linux Verification Center (linuxtesting.org) with SVACE.
+Patch 3 configures Kunpeng 920 (0xd01). The test machine reports part
+0xd02 (MIDR_EL1 0x480fd020), which DPDK maps to Kunpeng 930. Linux
+reports 64/64/128-byte L1D/L2/L3 lines on this machine, so patch 4
+configures that part separately.
 
-Fixes: 9f27cb889246 ("net/nfp: support IPv6 flow item")
-Cc: stable@dpdk.org
+Tested on 0xd02 with GCC 10.3.1. Calling both helpers now generates
+two PRFM PLDL1KEEP instructions for m and m + 64 in the native build.
+The Kunpeng 920 build also emits two, while generic Armv8-A retains
+one. The native mbuf size and alignment remain 128 bytes.
+Both prefetch_autotest and mbuf_autotest passed.
 
-Signed-off-by: Alexey Simakov <bigalex934@gmail.com>
-Signed-off-by: Mark Bulatov <ms.bulatov7@gmail.com>
----
-v2 changes: Correction of the 'Fixes' tag
+Mingyang Wang (4):
+  eal: add per-level cache line size macros
+  mbuf: use L1D cache line size for part2 prefetch
+  config/arm: set L2 cache line size for Kunpeng 920
+  config/arm: set L2 cache line size for Kunpeng 930
 
-v1 link:
-https://patches.dpdk.org/project/dpdk/patch/20261111165515.6157-1-ms.bulatov7@gmail.com/
+ .mailmap               |  1 +
+ config/arm/meson.build |  2 ++
+ config/rte_config.h    | 11 +++++++++++
+ lib/mbuf/rte_mbuf.h    | 11 +++++------
+ 4 files changed, 19 insertions(+), 6 deletions(-)
 
- drivers/net/nfp/nfp_net_flow.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/net/nfp/nfp_net_flow.c b/drivers/net/nfp/nfp_net_flow.c
-index 0e5003ebe3..80b4db1f4f 100644
---- a/drivers/net/nfp/nfp_net_flow.c
-+++ b/drivers/net/nfp/nfp_net_flow.c
-@@ -296,7 +296,7 @@ nfp_net_flow_merge_ipv6(struct rte_flow *nfp_flow,
- 	ipv6 = (struct nfp_net_cmsg_match_v6 *)nfp_flow->payload.match_data;
- 
- 	ipv6->l4_protocol_mask = mask->hdr.proto;
--	for (i = 0; i < sizeof(ipv6->src_ipv6); i += 4) {
-+	for (i = 0; i < sizeof(ipv6->src_ipv6_mask); i += 4) {
- 		ipv6->src_ipv6_mask[i] = mask->hdr.src_addr.a[i + 3];
- 		ipv6->src_ipv6_mask[i + 1] = mask->hdr.src_addr.a[i + 2];
- 		ipv6->src_ipv6_mask[i + 2] = mask->hdr.src_addr.a[i + 1];
 -- 
-2.39.5
+2.33.0
 
