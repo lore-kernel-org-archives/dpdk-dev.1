@@ -2,50 +2,55 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9369606A321
-	for <dpdk-dev@archiver.kernel.org>; Tue, 15 Dec 2026 08:08:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E3E6606A321
+	for <dpdk-dev@archiver.kernel.org>; Tue, 15 Dec 2026 08:13:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=wZ+d88sZ
+	dkim=pass (1024-bit key, unprotected) header.d=infotecs.ru header.i=@infotecs.ru header.a=rsa-sha256 header.s=mx header.b=H8cgVgUJ
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id A731D401DE;
-	Tue, 15 Dec 2026 09:08:34 +0100 (CET)
-Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com
- [113.46.200.219])
- by mails.dpdk.org (Postfix) with ESMTPS id 87615401DE
- for <dev@dpdk.org>; Tue, 15 Dec 2026 09:08:33 +0100 (CET)
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
- c=relaxed/relaxed; q=dns/txt; h=From;
- bh=CoOKjjkAjJCX621Rc2lOu49lVfUGoeREajtn9fYk7sw=;
- b=wZ+d88sZxvDILTEh6XOEvOEaRsmGNhKDf9G5jHwnbUYNwPOqmMcAuglzNR77G0WohYLN73BVn
- uTiDuaVvEG67YW6fgyHh56AUH12++eX+FnmuEyjNpH9O6Lc/SJ1KTrhL+agX74yctioxTUtpSGC
- 5CJscbvgjG84w9vVdIEeDB4=
-Received: from mail.maildlp.com (unknown [172.19.163.104])
- by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jpV4z5tPKz1prkd;
- Tue, 15 Dec 2026 16:06:59 +0800 (CST)
-Received: from kwepemo500009.china.huawei.com (unknown [7.202.194.199])
- by mail.maildlp.com (Postfix) with ESMTPS id 788034056E;
- Tue, 15 Dec 2026 16:08:31 +0800 (CST)
-Received: from [10.67.121.161] (10.67.121.161) by
- kwepemo500009.china.huawei.com (7.202.194.199) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 15 Dec 2026 16:08:31 +0800
-Message-ID: <8d22e490-5602-4889-bfec-4a9d14d4a053@huawei.com>
-Date: Tue, 15 Dec 2026 16:08:30 +0800
+	by mails.dpdk.org (Postfix) with ESMTP id CCFF6401D2;
+	Tue, 15 Dec 2026 09:13:00 +0100 (CET)
+Received: from mx0.infotecs.ru (mx0.infotecs.ru [91.244.183.115])
+ by mails.dpdk.org (Postfix) with ESMTPS id 969A9401C5;
+ Tue, 15 Dec 2026 09:12:59 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx0.infotecs.ru 5B4E52C0AF8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=infotecs.ru; s=mx;
+ t=1797322378; bh=quhTkCIh/Scdf3JENv+1f81XxnmZ34meKuXblZwx1Vc=;
+ h=From:To:CC:Subject:Date:From;
+ b=H8cgVgUJtoWtwr8Uk8ySkRB4Z9zJrRTEWkt+fzTGJkQvdluGQ7hGj9KGuK/sFhYb7
+ 3TMs3mPbeaRNGj1MD3CTeAt1P4rVeJPxTX2u/huhPuc2rzs2xzdRWOkyf52eCMxLbk
+ Yu4mWQUm2t36uDUS+808SEfajhWeGatp9WO7C3Jo=
+Received: from mx0.infotecs-nt (localhost [127.0.0.1])
+ by mx0.infotecs.ru (Postfix) with ESMTP id 5B4E52C0AF8;
+ Tue, 15 Dec 2026 11:12:58 +0300 (MSK)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx0.infotecs-nt 245CA2C0A71
+Received: from msk-exch-02.infotecs-nt (msk-exch-02.infotecs-nt [10.0.7.192])
+ by mx0.infotecs-nt (Postfix) with ESMTP id 245CA2C0A71;
+ Tue, 15 Dec 2026 11:12:58 +0300 (MSK)
+From: Evgeny Sokolov <Evgeny.Sokolov@infotecs.ru>
+To: Kishore Padmanabha <kishore.padmanabha@broadcom.com>, Ajit Khaparde
+ <ajit.khaparde@broadcom.com>
+CC: <dev@dpdk.org>, <stable@dpdk.org>, <stuart.schacher@broadcom.com>, Evgeny
+ Sokolov <Evgeny.Sokolov@infotecs.ru>
+Subject: [PATCH] Adding type casts for the case when the int size is 16 bits
+Date: Tue, 15 Dec 2026 08:12:55 +0000
+Message-ID: <20261215081255.835496-1-Evgeny.Sokolov@infotecs.ru>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 16/19] net/hns3: remove redundant flow argument checks
-To: Stephen Hemminger <stephen@networkplumber.org>, <dev@dpdk.org>
-CC: Xingui Yang <yangxingui@huawei.com>
-References: <20261211183019.955767-1-stephen@networkplumber.org>
- <20261211183019.955767-17-stephen@networkplumber.org>
-Content-Language: en-US
-From: fengchengwen <fengchengwen@huawei.com>
-In-Reply-To: <20261211183019.955767-17-stephen@networkplumber.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- kwepemo500009.china.huawei.com (7.202.194.199)
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: msk-exch-02.infotecs-nt (10.0.7.192) To
+ msk-exch-02.infotecs-nt (10.0.7.192)
+X-EXCLAIMER-MD-CONFIG: 208ac3cd-1ed4-4982-a353-bdefac89ac0a
+X-KSMG-AntiPhishing: NotDetected
+X-KSMG-AntiSpam-Interceptor-Info: not scanned
+X-KSMG-AntiSpam-Status: not scanned, disabled by settings
+X-KSMG-AntiVirus: Kaspersky Secure Mail Gateway, version 3.0.0.9059,
+ bases: 2026/12/15 06:00:00 #29111564
+X-KSMG-AntiVirus-Status: NotDetected, skipped
+X-KSMG-LinksScanning: NotDetected
+X-KSMG-Message-Action: skipped
+X-KSMG-Rule-ID: 8
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -55,17 +60,65 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Acked-by: Chengwen Feng <fengchengwen@huawei.com>
+Found by InfoTeCS on behalf of Linux Verification Center (linuxtesting.org) with SVACE.
 
-On 12/12/2026 2:28 AM, Stephen Hemminger wrote:
-> The checking of flow API args is now done in ethdev.
-> 
-> Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
+Signed-off-by: Sokolov Evgeny <Evgeny.Sokolov@infotecs.ru>
+Cc: stable@dpdk.org
+Cc: stuart.schacher@broadcom.com
+---
+ drivers/net/bnxt/tf_ulp/bnxt_tf_pmd_shim.c | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+ mode change 100644 => 100755 drivers/net/bnxt/tf_ulp/bnxt_tf_pmd_shim.c
+
+diff --git a/drivers/net/bnxt/tf_ulp/bnxt_tf_pmd_shim.c b/drivers/net/bnxt/tf_ulp/bnxt_tf_pmd_shim.c
+old mode 100644
+new mode 100755
+index 81e335da59..c4ae5b1b89
+--- a/drivers/net/bnxt/tf_ulp/bnxt_tf_pmd_shim.c
++++ b/drivers/net/bnxt/tf_ulp/bnxt_tf_pmd_shim.c
+@@ -502,13 +502,13 @@ bnxt_pmd_global_reg_hndl_to_data(uint64_t handle, uint16_t *port,
+ 				 uint8_t *upar_id, uint8_t *type,
+ 				 uint16_t *udp_port)
+ {
+-	*type    = (handle >> ULP_GLOBAL_TUNNEL_TYPE_SHIFT) &
++	*type    = ((uint64_t)handle >> ULP_GLOBAL_TUNNEL_TYPE_SHIFT) &
+ 		   ULP_GLOBAL_TUNNEL_TYPE_MASK;
+-	*upar_id = (handle >> ULP_GLOBAL_TUNNEL_UPARID_SHIFT) &
++	*upar_id = ((uint64_t)handle >> ULP_GLOBAL_TUNNEL_UPARID_SHIFT) &
+ 		   ULP_GLOBAL_TUNNEL_UPARID_MASK;
+-	*port    = (handle >> ULP_GLOBAL_TUNNEL_PORT_ID_SHIFT) &
++	*port    = ((uint64_t)handle >> ULP_GLOBAL_TUNNEL_PORT_ID_SHIFT) &
+ 		   ULP_GLOBAL_TUNNEL_PORT_ID_MASK;
+-	*udp_port = (handle >> ULP_GLOBAL_TUNNEL_UDP_PORT_SHIFT) &
++	*udp_port = ((uint64_t)handle >> ULP_GLOBAL_TUNNEL_UDP_PORT_SHIFT) &
+ 		   ULP_GLOBAL_TUNNEL_UDP_PORT_MASK;
+ }
+ 
+@@ -519,13 +519,13 @@ bnxt_pmd_global_reg_data_to_hndl(uint16_t port_id, uint8_t upar_id,
+ 				 uint64_t *handle)
+ {
+ 	*handle = 0;
+-	*handle	|=  (udp_port & ULP_GLOBAL_TUNNEL_UDP_PORT_MASK);
++	*handle	|=  ((uint64_t)udp_port & ULP_GLOBAL_TUNNEL_UDP_PORT_MASK);
+ 	*handle	<<= ULP_GLOBAL_TUNNEL_UDP_PORT_SHIFT;
+-	*handle	|=  (port_id & ULP_GLOBAL_TUNNEL_PORT_ID_MASK) <<
++	*handle	|=  ((uint64_t)port_id & ULP_GLOBAL_TUNNEL_PORT_ID_MASK) <<
+ 		ULP_GLOBAL_TUNNEL_PORT_ID_SHIFT;
+-	*handle	|= (upar_id & ULP_GLOBAL_TUNNEL_UPARID_MASK) <<
++	*handle	|= ((uint64_t)upar_id & ULP_GLOBAL_TUNNEL_UPARID_MASK) <<
+ 		ULP_GLOBAL_TUNNEL_UPARID_SHIFT;
+-	*handle |= (type & ULP_GLOBAL_TUNNEL_TYPE_MASK);
++	*handle |= ((uint64_t)type & ULP_GLOBAL_TUNNEL_TYPE_MASK);
+ }
+ 
+ /* Sets or resets the tunnel ports.
+-- 
+2.47.3
 
