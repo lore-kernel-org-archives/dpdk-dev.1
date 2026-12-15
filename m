@@ -2,76 +2,76 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D842A606A31D
-	for <dpdk-dev@archiver.kernel.org>; Tue, 15 Dec 2026 10:21:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAF20606A31D
+	for <dpdk-dev@archiver.kernel.org>; Tue, 15 Dec 2026 10:21:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ihZe1+K4
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oj7eORvm
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id ACF4F4021E;
-	Tue, 15 Dec 2026 11:20:40 +0100 (CET)
-Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com
- [74.125.227.139])
- by mails.dpdk.org (Postfix) with ESMTPS id 78000400FD
- for <dev@dpdk.org>; Tue, 15 Dec 2026 02:54:24 +0100 (CET)
-Received: by mail-pj2-f11.google.com with SMTP id
- d9443c01a7336-2efb7c0225bso614575ad.1
- for <dev@dpdk.org>; Mon, 14 Dec 2026 17:54:24 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 7DDD54022E;
+	Tue, 15 Dec 2026 11:20:41 +0100 (CET)
+Received: from mail-pj2-f1.google.com (mail-pj2-f1.google.com [74.125.227.129])
+ by mails.dpdk.org (Postfix) with ESMTPS id E9B6B400FE
+ for <dev@dpdk.org>; Tue, 15 Dec 2026 02:54:26 +0100 (CET)
+Received: by mail-pj2-f1.google.com with SMTP id
+ d9443c01a7336-2f1a3901066so1118655ad.1
+ for <dev@dpdk.org>; Mon, 14 Dec 2026 17:54:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797299663; x=1797904463; darn=dpdk.org;
+ d=gmail.com; s=20260707; t=1797299665; x=1797904465; darn=dpdk.org;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=iw9j3c7vc1DJPvI6ke/YEpE3ejvlYbS5P2PG0c4wj8U=;
- b=ihZe1+K4/BnJqWtvw0K5LtKMaZqd613b+6sT0lM+eGyVB8QZGSNgNkaAU89J9W1YKw
- mK4EPX63xAeVtM3T5MzlOysT4iYPMsMZ9vImL84d5cZdyHj49D5VhzLuYayb/4eF1ZAE
- HO54+vWfQ5nKu20nqjIhRjlKOcZtUtw/GYwdGwpt/Hl6gYt30eINt+Mcb54L0buVokTB
- uaXlqV+kNiseHI0F7mLVv+HLOExyeBJ0RenGu24y0kYO1cVovDCj3yzvUfOJr1OGCHjJ
- ZPX8ANMc2RISy+nJfvNShZeru31d5wiJ7/J6WZnfwbkjcius3OUG87ncCCet8uNcP2db
- vZSg==
+ bh=1t3aUbcpCY/Ro/3y6lu0HLLvB7MDGcJfZzqz3qdxNPo=;
+ b=oj7eORvmCxKyYNcwspZ7cPY3od1hEA+l0sda3tPK9UNT5OV7Na1z6JWBfArDzogUYL
+ fJ9qhYXiagLrKOikEJ3aBYSVV8AFHQ3C6/LtgbFaskMT0JRlmYOiPQL9ubXwVHvt2rqu
+ F86SknJ6Pkjmftn0PordS9lp36RkIpzScfcazQ6Tik6NBHdnaDozKGzyXpzowiFidvlj
+ y4bihmeFEq4/3cP1DqH0Znq2NKcFvaME5JcWmX/fF2CY0PMJt7Re0oaio9lnbuPzVzU3
+ yGmvBgS9IWR9oak4TUILBh+5nsX2popsiN2qbms41L/gwrqOgvWDG1fBA4/8Xe4b6qWa
+ xUHg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797299663; x=1797904463;
+ d=1e100.net; s=20260707; t=1797299665; x=1797904465;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=iw9j3c7vc1DJPvI6ke/YEpE3ejvlYbS5P2PG0c4wj8U=;
- b=bD18cmyVQLTJE1sg0GFN7dVBk2SQCp5Jc+/Jpi87XWxS6o6MWh9hreT0ziYxleE3Ec
- 7/4PE/aM8/8PsO0cgYjs2qFlPfRmRyGpqXNi3hg6yrRwKBP9NG0kTZ/DCozEiXtKIgjr
- eWke/nZ2wQ3GuQXhM4in4kUWMP6Ic4oEICp3H1GuXGtm6786EoW7K9UJujHSfu9EeR77
- QPHeMZNMGh1JRX9KFdmkDCsniLwCsDnTmlxB+h1SqBFM9y4wT/y5CUPn66hVL2OjWmjr
- DgQ/Mf3qu063WO3ydK+ze/oncXCYqZpxhrs8Xy7oAC1ZXKN3HdmofM1WfTC9RLtBVwsf
- p1ew==
-X-Gm-Message-State: AB4q+uG1A1Xp2tiqBRnHrltjUCVeTgu5Y3M3/ShIG4JyDiDHdS1oUfRR
- iwnksqi8/ZpBZiDAYPUkjgm6kd0w5R57pGgKidf2pXqif+ClUNYiMAGA
-X-Gm-Gg: AZFdTZeSACygKZVGzmWEJ4E//qFiawTHn+n8eUWc7EGvxvRiF2F9GPeR28ivPlKC7Tb
- RuHlhA+cWPlESzUFOaW354/NbsjkzRzflWrVsuxuIEUJ5tPRb8QDKg8DuLQ0GoJKc4vSr9/pIsI
- SaFVuw/lKRZlRMX0xA/dHtNqQ2CmcyeTobqUEXNSr6a00h4gFyhxRKiSyzELm7AIYAhmY6rzrsp
- Mbdbrqm5xWNMy9QxCpiyZuOLjbxeqYaI3mCHgaSLzS8Ty+FvyvRoP+yrtcitP16QxODKthByMme
- A0LurqayovECJCXmyFH3RteP+aWV9pwHlQPcZzERzkAcOc97hlisqWch1KAz5y5jnywgbDUwLxY
- fRmsfFsg6STxTJ+l9Keb7SO/30wAU3HdZfg9HrMpxD/OxDETUkiUxjnALnoY2CH4PFCDKjh3QL7
- Blj24eZVVBTuvxCxrw0XGxrntqRlMxtwP7Q0PuWKB1oMY81NdxEZUTz9wbrrzp0XPRxoAk7sbsH
- d7pEYdMo0MYbQ2+tJd2i8XoX2bhZLjcw3Fhy1stHh0ATgafWI6OA4pPBXGM1gpCQ/FfOrPJWcP/
- 8U5QQNCTaX4RgOBlLest8Zg/UbzbqcciOnMu7LjC3TzaO51pKKgVfMS8B7rAeOrXpq+m+AMNjPX
- vA+t1dG3V2U1APcE=
-X-Received: by 2002:a17:902:e74f:b0:2e9:6333:fba8 with SMTP id
- d9443c01a7336-2f504126425mr5090385ad.16.1797299662754; 
- Mon, 14 Dec 2026 17:54:22 -0800 (PST)
+ bh=1t3aUbcpCY/Ro/3y6lu0HLLvB7MDGcJfZzqz3qdxNPo=;
+ b=p8XlcCOzvqXYZ1mJvV2siu/+kP4dHnroAh69lgZ+mIrnLvdKrc/bVZru7o4LRvwzE4
+ BHzwfARdPzAboDx3Iy7ClJsuFujphZSoL5v/5NDymQ2KhFZgcdFejRztGXaT8lq0gy6n
+ PJEQ6ZA4smZvgh1oRysga8ClMzxyXahA1okRBkh98bJ2e39jI7DttkUStyLM3qvv670m
+ 6nYixXqnvruQ5Gmbj9erBiCK6bZS+BTiCRkIokqJLP0DBsWw/Y10+5+uhs7+7vOcqtj2
+ 4qLc/PeoMu6K/8WYJJ1YQUwYz1dDm/ovUSvVLtfLtiGDl5aAXcHqEZF2bGfrKgC3DX4j
+ +nDg==
+X-Gm-Message-State: AB4q+uF53Nc/oEROHCPEi2RXvHeGjE8I9t7mrcCjWYmQqzzuxsDHz//0
+ UPclWvdt1lI/nwQ4Na9uaO5q9VDjT+2JZpAYLCLViW0fRi6+2qZb/BYV
+X-Gm-Gg: AZFdTZdqnr1eWbPC8IIZDFpKZwKAe00s865dp7PH3ij81MZdimCXKRgalY1jyIrU80V
+ VlUOdl+UQpgDyTZVZB0OQcFwX5SPg2QfRKrXjL6qv3NLZPvjD6dzO936UtTPmwk23RIv/Jj/sDB
+ 9d/7ux5LUMJN2nosxPxxpX5Y6jcois7sZoDqcT+oe/TzSIEQdm2s5DVLxD4oIIPBL/chbs4UT0a
+ psyEjR8kN5AP88ECcocH94VSib9PPqN4Mg0ak9Z1+wAytJv5+/o3ZCPUaUudAIdf0sEklvfJLjn
+ O0H8YLXwUBlH4gM76TqNGLyOs8pG0KXlkQeEAigsaT5F6Unu2z8bgYZeQ+96MKNWJ54gEvEYVlO
+ sgphZD4Qk9uz+PuGsBeJbHkr5kvgxBcoMZqXmZEW0mU2dgJYQfbSvRUoKBJXzd7cdKdcolcnMlo
+ yRQrzrY24c4xTbFAwaqdKICbuep4VZGLJ99GZEbmMCvkhB+OTrNyjcfZ6xxvsP8OmxljiyxUHKK
+ T+rpppqRpN/pqulflqY3EgKYR1yK+7TBJtFroUU67H7oewXTBt/lvcls6bnslH4EVR+B14B4K49
+ AdTKF1y4yPDQo/+5tpFWjd3XHiMbO8NI77FZuJUZV1Pf1wXGPK3hxTJU5R4xBCltS3C0Uwn+7Tn
+ aWDSaVZQRrZQNNPw=
+X-Received: by 2002:a17:903:1103:b0:2ed:697:884b with SMTP id
+ d9443c01a7336-2f4a92968bfmr65953795ad.12.1797299665345; 
+ Mon, 14 Dec 2026 17:54:25 -0800 (PST)
 Received: from [10.10.4.101] ([111.196.132.39])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f509b9adbdsm1991955ad.49.2026.12.14.17.54.19
+ d9443c01a7336-2f509b9adbdsm1991955ad.49.2026.12.14.17.54.23
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 17:54:22 -0800 (PST)
+ Mon, 14 Dec 2026 17:54:25 -0800 (PST)
 From: Mingyang Wang <sugarbliss1206@gmail.com>
 To: mb@smartsharesystems.com, wathsala.vithanage@arm.com,
  bruce.richardson@intel.com, thomas@monjalon.net
 Cc: dev@dpdk.org, david.marchand@redhat.com, yangxingui@huawei.com,
  fengchengwen@huawei.com, olivier.matz@6wind.com
-Subject: [PATCH 0/4] mbuf: use L1D cache line size for part2 prefetch
-Date: Tue, 15 Dec 2026 09:53:35 +0800
-Message-Id: <20261215015339.3359462-1-sugarbliss1206@gmail.com>
+Subject: [PATCH 1/4] eal: add per-level cache line size macros
+Date: Tue, 15 Dec 2026 09:53:36 +0800
+Message-Id: <20261215015339.3359462-2-sugarbliss1206@gmail.com>
 X-Mailer: git-send-email 2.33.0
-In-Reply-To: <98CBD80474FA8B44BF855DF32C47DC35F65B97@smartserver.smartshare.dk>
+In-Reply-To: <20261215015339.3359462-1-sugarbliss1206@gmail.com>
 References: <98CBD80474FA8B44BF855DF32C47DC35F65B97@smartserver.smartshare.dk>
+ <20261215015339.3359462-1-sugarbliss1206@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -86,45 +86,61 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Kunpeng, rte_prefetch0() targets L1D, where cache lines are 64
-bytes. The global cache line size is 128 bytes, so the current mbuf
-helper skips the prefetch for the second 64 bytes.
+Allow platforms to specify different cache line sizes for the levels
+targeted by rte_prefetch0(), rte_prefetch1() and rte_prefetch2().
 
-Following Morten Brørup's suggestion, let each cache level inherit its
-line size from the next outer level, starting with RTE_CACHE_LINE_SIZE.
-Use the configured L1D line size in rte_mbuf_prefetch_part2().
+Default the L3 line size to RTE_CACHE_LINE_SIZE and let each inner
+level inherit from the next outer level unless explicitly configured.
 
-Patch 3 configures Kunpeng 920 (0xd01). The test machine reports part
-0xd02 (MIDR_EL1 0x480fd020), which DPDK maps to Kunpeng 930. Linux
-reports 64/64/128-byte L1D/L2/L3 lines on this machine, so patch 4
-configures that part separately.
+Suggested-by: Morten Brørup <mb@smartsharesystems.com>
+Signed-off-by: Mingyang Wang <sugarbliss1206@gmail.com>
+---
+ .mailmap            |  1 +
+ config/rte_config.h | 11 +++++++++++
+ 2 files changed, 12 insertions(+)
 
-Tested on 0xd02 with GCC 10.3.1. Calling both helpers now generates
-two PRFM PLDL1KEEP instructions for m and m + 64 in the native build.
-The Kunpeng 920 build also emits two, while generic Armv8-A retains
-one. The native mbuf size and alignment remain 128 bytes.
-Both prefetch_autotest and mbuf_autotest passed.
-
-Mingyang Wang (4):
-  eal: add per-level cache line size macros
-  mbuf: use L1D cache line size for part2 prefetch
-  config/arm: set L2 cache line size for Kunpeng 920
-  config/arm: set L2 cache line size for Kunpeng 930
-
- .mailmap               |  1 +
- config/arm/meson.build |  2 ++
- config/rte_config.h    | 11 +++++++++++
- lib/mbuf/rte_mbuf.h    | 11 +++++------
- 4 files changed, 19 insertions(+), 6 deletions(-)
-
+diff --git a/.mailmap b/.mailmap
+index a0096fb..0d0203b 100644
+--- a/.mailmap
++++ b/.mailmap
+@@ -1169,6 +1169,7 @@ Minghuan Lian <minghuan.lian@nxp.com>
+ Mingjin Ye <mingjinx.ye@intel.com>
+ Mingshan Zhang <mingshan.zhang@intel.com>
+ Mingxia Liu <mingxia.liu@intel.com>
++Mingyang Wang <sugarbliss1206@gmail.com>
+ Miroslaw Walukiewicz <miroslaw.walukiewicz@intel.com>
+ Mit Matelske <mit@pt.net>
+ Mitch Williams <mitch.a.williams@intel.com>
+diff --git a/config/rte_config.h b/config/rte_config.h
+index c2593d1..69ac3d6 100644
+--- a/config/rte_config.h
++++ b/config/rte_config.h
+@@ -39,6 +39,17 @@
+ /****** library defines ********/
+ 
+ /* EAL defines */
++/* Line sizes for L3, L2 and L1 data prefetches, respectively. */
++#ifndef RTE_CACHE2_LINE_SIZE
++#define RTE_CACHE2_LINE_SIZE RTE_CACHE_LINE_SIZE
++#endif
++#ifndef RTE_CACHE1_LINE_SIZE
++#define RTE_CACHE1_LINE_SIZE RTE_CACHE2_LINE_SIZE
++#endif
++#ifndef RTE_CACHE0_LINE_SIZE
++#define RTE_CACHE0_LINE_SIZE RTE_CACHE1_LINE_SIZE
++#endif
++
+ #define RTE_CACHE_GUARD_LINES 1
+ #define RTE_MAX_HEAPS 32
+ #define RTE_MAX_LCORE_VAR 131072
 -- 
 2.33.0
 
