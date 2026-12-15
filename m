@@ -2,77 +2,83 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AE53606A31F
-	for <dpdk-dev@archiver.kernel.org>; Tue, 15 Dec 2026 14:58:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F281606A31D
+	for <dpdk-dev@archiver.kernel.org>; Tue, 15 Dec 2026 15:01:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=muBoFFeU
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=UOm+UbRd
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id ACA8D40190;
-	Tue, 15 Dec 2026 15:58:50 +0100 (CET)
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com
- [209.85.214.177])
- by mails.dpdk.org (Postfix) with ESMTPS id 510B640169
- for <dev@dpdk.org>; Tue, 15 Dec 2026 15:58:49 +0100 (CET)
-Received: by mail-pl1-f177.google.com with SMTP id
- d9443c01a7336-2efe591a1f6so3773015ad.2
- for <dev@dpdk.org>; Tue, 15 Dec 2026 06:58:49 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 638EE40206;
+	Tue, 15 Dec 2026 16:01:01 +0100 (CET)
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com
+ [209.85.214.171])
+ by mails.dpdk.org (Postfix) with ESMTPS id B611D401BC
+ for <dev@dpdk.org>; Tue, 15 Dec 2026 16:00:59 +0100 (CET)
+Received: by mail-pl1-f171.google.com with SMTP id
+ d9443c01a7336-2f11330e550so5683055ad.0
+ for <dev@dpdk.org>; Tue, 15 Dec 2026 07:00:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797346728;
- x=1797951528; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797346858;
+ x=1797951658; darn=dpdk.org; 
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=Cb4hyDiFqZyOfaq9rBgmB22pAwma0kPsXXfdZX297LE=;
- b=muBoFFeUJW0EvqG0xOmxZ0/ijYWRjy5s3S3at6lFtNsWy9mJRsYW4Q9QILKK2iIuKr
- LFtBWKtALPY8oONbu45t+dseBNqVyLhRJUNcQl6sAv27VJGmz/9Q6FD4HqSOMblhr9Am
- k9a8P/CIqGd24JXYv3jVqGKjCTsNUydeJGDCAM5dxcK0gpXg6nyH+m2CZzIBuPDSNib5
- ktVVaKueFHXUCUaD3IGNOH465RYWO8W/FZ/nqsiy9FKCqkwMrb7nfua/J7ay9v5LdA80
- LCTG4KvQr5CgkkvymfuBczAePi58dm0iQcV/XgJmL7yrVqvCr0Hs3qqor0wbaomdHHxp
- R5yg==
+ bh=5Tl+7jb7vwMWjqqU+0GEW7YCw4W+NCwHh0ZW8xt4pGg=;
+ b=UOm+UbRdzxduJD4IQ5Dn7b6YscBj9ZhGf9g2RezDDqMp9m0dWnpJosQy8jcP29ba0K
+ Ccpu+ZNRREvRCsXg+g2qKF9GqYN8LaUQsqAY1QSMJr/CY1JpPYmb4iRCsiqN4KHzWCKe
+ MyRAIZm82GTyrtMnPFBHC1594nSX9JonbSXvrHWXgySGJ+zYW6cEmd+UjwJImpVTMFWh
+ 70NG0Jd4dcdPntre4Gkn809VM3Pc6O6TS3PBi2fwsl25iUemGhRYViNc0eKQhnslFHzn
+ AWIJhuDVePcQCzm6WFdYQ30R6sl0miFBfxwWzuEdTYDjUIkaZFJ5uhT5YyQ12v/i2SRj
+ OOpg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797346728; x=1797951528;
+ d=1e100.net; s=20260707; t=1797346858; x=1797951658;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=Cb4hyDiFqZyOfaq9rBgmB22pAwma0kPsXXfdZX297LE=;
- b=nPi3hHNAuXOHKG0tTUhNbiA13mAh55jkQP2ngGuMkJ9V6TmstI9dQleWygTKA9kO6X
- xs0gFjJeTEUVMRzohcB8Qw3zMDv+O/oK7IZ1wyw3QtWckotHM8T/Br6niNeZInD0mBoW
- DLxNZNLZMZE0EFUqMeI8TaDKC7+XsGRrWsC/4Bsy5UYQP1a7FCbi1yAW4FM0CX1qZRwf
- /B9Ej+yuDRS15Lf5OGvfaQ4IymJYToAn7Yuw0bKRFtyAzc6mzNC7Fden4r+BtCq9y+L5
- zEb8wXCdZc40B/+nTaY+ARSQYi2vRwBpNBNQXgXnIdJY4hAjWM5htGYObsIzQqUJl7w+
- 9SMA==
-X-Gm-Message-State: AB4q+uHGQGxmWaxVnFTdT8NwyR4DI0FknERnfIk3ghx40tfVquPpS05b
- V7VecvwYunno/9wlqrnXh8Bj8k6Vdxjak/gnh5TjvUdL395/9pLuBVKfUyzDHIL1v2E=
-X-Gm-Gg: AZFdTZe+IK4CIQ868k+8Vrr1FtX7mDndA3Y1neJGIBv8hIn6kLTK0zqe//0nfY3fEDk
- R+NkldXyfGpmrZxEoImH1OqHhxBI5RjqQvXD9xUUfHtcYe8z6l2usKXvAvULEfIKmSwZpwtfeNi
- k7ltFwZmf/wSugPaRMWygp9H0mhCWtWIns1KvzwwjUo3bm5XR8BPTy1yeg9QUOmdmtxmrCs0jGu
- AKlUM3Fpn7TXqMxy0FPxWFjylulKC2rgiYyeDjkZsVQaprbHSFXPs+zuIFvl+Sxuw+WcXZaMPme
- 9W71Nyh/lSkHoMZX1uTfR4IgTAZzGpAim0BrRVc0xGMGaxXw830sW1PmbndMXwWwxJJ8pTBunfj
- g/ENSGw6XUwlDaW4sSDMNJR1ok3KBk3ci7L1lehTxqc+abE3Y2ajZc67ydpa799XSS2/25Jhk/f
- Pyam4qIpMlbkgJjsVSEo3zXm3kXgml6FNIiUKMDQODAquogD8PjZlwJ/fYcP4V0BmPKHvPzX5t/
- thQibfVdyD80xp9eaTQlKeuO4iMgzKsQ7lw0ugs6KfOE8XwioPZTZYEoT+pAeYD4ZdUIyYEzwSy
- vzhMi4Zwn+Qzgpzhj7sfwurGl4DFtEBKmZWyDBrjZAcyOoLEqfpYjiKod7BqW9PLgt2aR+4=
-X-Received: by 2002:a17:903:3885:b0:2f0:3382:cf52 with SMTP id
- d9443c01a7336-2f4a9296853mr92918505ad.15.1797346727607; 
- Tue, 15 Dec 2026 06:58:47 -0800 (PST)
+ bh=5Tl+7jb7vwMWjqqU+0GEW7YCw4W+NCwHh0ZW8xt4pGg=;
+ b=OZJf1Be/m/ATX564e+sMXUS0ywXBbiBOHKo2bho+90uKUIope++SJb409NlTEwZcCs
+ Tk/gmvvIv9V0Qh/Uj3aqKma07n8RB3doyJ0R2XA4gA5wdTWFbtNhSe72EBDaXCHD5QA7
+ LHeMl8yHeV7Kec5MOtveUu+T/Z4tgiLUgKIBOXzV3F04/n+qwOaujh6xbD2xNbX2PYJQ
+ DmqZaW97XZj8AWohzFdybECI9cD5QGSqy8B8aL+JMPNzkxvAB8EKu2O2EKoJcSW4rq2d
+ EIHH1AtILDUWbzQo8neSWr3ujvotx8Wo4iE++hMUMpT5clBwMjsIs4xn5QBVRutdcbJa
+ y4ng==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFmP+meytTGC4dESp5mjmHbNhZ2K6joib+HoqHZTRjzQYDQO2l4zq5MlcvGa0mTrqh3H3o=@dpdk.org
+X-Gm-Message-State: AB4q+uHc2DGUu0H/pCDh6PX8Ycr58WtZcW6MTE5Nx5qf8Z2wxtibCAME
+ g28Faz88YFlJgwZrVMTz7DYu04bdcX96c+cMFKYKON+viq8zd+6cfIQdCoKtW0q+vRg=
+X-Gm-Gg: AZFdTZeOq4GXR8akJjAQORtpzHtroKDN+N20qFHSZ08hXYdG5UyuCxRF6vC5OqS39Rs
+ OQcKegVhcl/oDC54kUHAZdbHEVQaA7oOg+C8LsM1zrbL7OrRSptn/Qpt7YdOMNeTfOd2/5+vJWL
+ W3SOj9I3ExAjBaZBq/jfPRUPg8a74WwbU0JVqgIvZDynMtPlf01h5ZEuRs1JLOQn+EulL1C778u
+ q2YmcTnftB+AZa1x/c1kPESKjLl9/vOIK+S5uNx6DVTHGsA9vTntV3jMaoHuebCuJ4NOB7/oxPl
+ pHuBAqu1uIlHN/lI6UOVw/f0jKB3FaI35/LagvzOdlDwwuP5rcSKatitdr+2d6KHn7gEDP37dLH
+ rC9zDaSaCdYKzyBwlT4Qml1432ueO6iiyEBLjKsHfPzBijty1NYF6uw4ud199Xo0Yx6i+TStcp+
+ c9z29InSJgPsaCjGtuA118uVkZs5Lm5JcKCe3hfuFU9jug9WJlPHRJHQ+uNMCcmj9jij5EGNkwj
+ 3SNq010NKr47wZxvlyll7qPpto4K/Vs7NLPZY49Xiyuq+HiNhyuaAm1ZsGOEZcnsDVkEnCCwbB7
+ CKBG0Ec1hoiHS6Rg26J1j5CTHVWjunXB02flR+HbJsgjuxEfnYUlw8bzMAdMqg0R0AS6pzITkTE
+ liYChAC95xJaB+190
+X-Received: by 2002:a17:903:1ae4:b0:2f4:9ac7:e723 with SMTP id
+ d9443c01a7336-2f5047c8573mr23944535ad.42.1797346857962; 
+ Tue, 15 Dec 2026 07:00:57 -0800 (PST)
 Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f509cc438csm22160705ad.58.2026.12.15.06.58.46
+ d9443c01a7336-2f509b9b3c8sm25312755ad.42.2026.12.15.07.00.57
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 06:58:47 -0800 (PST)
-Date: Tue, 15 Dec 2026 06:58:45 -0800
+ Tue, 15 Dec 2026 07:00:57 -0800 (PST)
+Date: Tue, 15 Dec 2026 07:00:55 -0800
 From: Stephen Hemminger <stephen@networkplumber.org>
-To: Radu Nicolau <radu.nicolau@intel.com>
-Cc: dev@dpdk.org, Kai Ji <kai.ji@intel.com>
-Subject: Re: [PATCH] crypto/ipsec_mb: small performance improvement
-Message-ID: <20261215065845.7bc16254@phoenix.local>
-In-Reply-To: <20261208122927.140035-1-radu.nicolau@intel.com>
-References: <20261208122927.140035-1-radu.nicolau@intel.com>
+To: =?UTF-8?B?0JzQsNGA0Log0JHRg9C70LDRgtC+0LI=?= <ms.bulatov7@gmail.com>
+Cc: Chaoyong He <chaoyong.he@corigine.com>, Niklas =?UTF-8?B?U8O2ZGVybHVu?=
+ =?UTF-8?B?ZA==?= <niklas.soderlund@corigine.com>, dev@dpdk.org,
+ stable@dpdk.org
+Subject: Re: [PATCH v2] net/nfp: fix wrong argument order in nfp_encode_basic
+Message-ID: <20261215070055.360e0284@phoenix.local>
+In-Reply-To: <CAEyM3Y15jV-CWGSDR1-U5ZfLd56DMo96orFD-BjrX7PeGzsm6g@mail.gmail.com>
+References: <20261116172037.5347-1-ms.bulatov7@gmail.com>
+ <CAEyM3Y15jV-CWGSDR1-U5ZfLd56DMo96orFD-BjrX7PeGzsm6g@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -82,76 +88,21 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue,  8 Dec 2026 12:29:23 +0000
-Radu Nicolau <radu.nicolau@intel.com> wrote:
+On Mon, 14 Dec 2026 14:36:26 +0300
+=D0=9C=D0=B0=D1=80=D0=BA =D0=91=D1=83=D0=BB=D0=B0=D1=82=D0=BE=D0=B2 <ms.bul=
+atov7@gmail.com> wrote:
 
-> Merge if statement into the switch statement below,
-> gaining ~10 cycles per packet.
-> 
-> Using __rte_always_inline gained ~5 cycles on each case.
-> 
-> Signed-off-by: Radu Nicolau <radu.nicolau@intel.com>
-> ---
+> Hi,
+> Gentle ping on this patch.
+> Let me know if you need any changes or additional information.
+> Thanks,
+> Mark.
 
-You could use flag to see if/why compiler doesn't inline.
-Other parts are good. AI analysis below
-
-Subject: Re: [PATCH] crypto/ipsec_mb: small performance improvement
-
-On Tue,  8 Dec 2026 12:29:23 +0000
-Radu Nicolau <radu.nicolau@intel.com> wrote:
-
-> Merge if statement into the switch statement below,
-> gaining ~10 cycles per packet.
->
-> Using __rte_always_inline gained ~5 cycles on each case.
-
-The restructuring of set_mb_job_params() looks correct. Moving the
-m_offset adjustment into the cipher_mode switch is equivalent: the
-only modes rewritten into job->cipher_mode before the switch are the
-GCM/CHACHA20 SGL variants, which were never in the shift list, and
-the SM4_GCM s_offset change matches the old job->src += offset for
-the linear case (SGL paths overwrite job->src later anyway).
-
-Warning: __rte_always_inline is not justified
-
-Needing always_inline means the compiler made a different decision,
-and the patch gives no evidence about why.
-
-- set_mb_job_params() and set_sec_mb_job_params() are static with a
-  single caller each (aesni_mb_dequeue_burst). GCC already inlines
-  static called-once functions at -O2. If that is not happening,
-  show the -fopt-info-inline-missed (or clang -Rpass-missed=inline)
-  output; that points at a heuristic limit, which is the real
-  problem to discuss.
-
-- post_process_mb_job() is ~120 lines with three call sites, two of
-  which are in the IMB_FLUSH_BURST paths. Forcing it inline copies
-  it into cold code and grows the hot loop's I-cache footprint. A
-  5 cycle gain in a microbenchmark can easily turn into a loss
-  under a real workload.
-
-- Forced inlining also defeats -O2 vs -Os and LTO tuning by
-  distributions and users.
-
-Please drop the __rte_always_inline hunks, or split them into a
-separate patch with data justifying each one.
-
-Info: performance claims need numbers
-
-"~10 cycles" and "~5 cycles" without context cannot be checked.
-Please include compiler and version, CPU, ipsec_mb version, the
-dpdk-test-crypto-perf command line, algorithm and packet size, and
-before/after numbers with run-to-run variance. The old if chain was
-a few compares on a const local; a 10 cycle gain from folding it
-into the switch is surprising and may be layout or noise.
-
-Subject would be better as something like:
-  crypto/ipsec_mb: set job buffer pointers after cipher setup
+Patch is one of the 80 patches in next-net waiting for merge to main.
+That won't likely happen for a few weeks
