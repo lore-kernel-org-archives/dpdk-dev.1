@@ -2,65 +2,154 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF5D8606A31D
-	for <dpdk-dev@archiver.kernel.org>; Tue, 15 Dec 2026 10:44:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE2C1606A31D
+	for <dpdk-dev@archiver.kernel.org>; Tue, 15 Dec 2026 10:45:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=E78bNdr2
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eGO906sQ
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 2308640220;
-	Tue, 15 Dec 2026 11:44:18 +0100 (CET)
-Received: from us-smtp-delivery-124.mimecast.com
- (us-smtp-delivery-124.mimecast.com [170.10.129.124])
- by mails.dpdk.org (Postfix) with ESMTPS id 14B9840205
- for <dev@dpdk.org>; Tue, 15 Dec 2026 11:44:15 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1797331455;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=4uOuLzTE1klrxfIhfd0OuapqFqgLa7Y4ykxbTrav8R8=;
- b=E78bNdr2+Wmwie0eNZcIexc+fo0QqWFEry3RUs7aSHSorZivdnW4+nSOp/n5DMCob/SipW
- dmZKXjqbcLd4U5kCD/DZLvIWQs6LHt7IXEMvhOUYsG5gP5CsdEvSwwIIe5tuudrpp5i9kA
- 8r63hZf1SLwmDmltAFMCmZgvexMFVO0=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-631-Rt6dPevoNyeDaD6puBdDsw-1; Tue,
- 15 Dec 2026 10:44:11 +0000
-X-MC-Unique: Rt6dPevoNyeDaD6puBdDsw-1
-X-Mimecast-MFC-AGG-ID: Rt6dPevoNyeDaD6puBdDsw_1797331450
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 145561956059; Tue, 15 Dec 2026 10:44:10 +0000 (UTC)
-Received: from ringo.home (headnet03.pony-001.prod.rdu2.dc.redhat.com
- [10.4.224.30])
- by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 9FA7C30010F6; Tue, 15 Dec 2026 10:44:08 +0000 (UTC)
-From: Robin Jarry <rjarry@redhat.com>
-To: dev@dpdk.org, Jerin Jacob <jerinj@marvell.com>,
- Kiran Kumar K <kirankumark@marvell.com>,
- Nithin Dabilpuram <ndabilpuram@marvell.com>,
- Zhirun Yan <yanzhirun_163@163.com>
-Subject: [PATCH dpdk v2 4/4] test/graph: add per-object enqueue performance
- tests
-Date: Tue, 15 Dec 2026 11:43:43 +0100
-Message-ID: <20261215104338.1057683-10-rjarry@redhat.com>
-In-Reply-To: <20261215104338.1057683-6-rjarry@redhat.com>
-References: <20260205092630.100488-6-rjarry@redhat.com>
- <20261215104338.1057683-6-rjarry@redhat.com>
+	by mails.dpdk.org (Postfix) with ESMTP id 950F040169;
+	Tue, 15 Dec 2026 11:45:35 +0100 (CET)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+ by mails.dpdk.org (Postfix) with ESMTPS id 536A7400FE
+ for <dev@dpdk.org>; Tue, 15 Dec 2026 11:45:34 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797331534; x=1828867534;
+ h=date:from:to:cc:subject:message-id:references:
+ content-transfer-encoding:in-reply-to:mime-version;
+ bh=o/wOA1bZYpEboSb4A4YYlU+F3BAOjZh9lGWFKbDEzPQ=;
+ b=eGO906sQ9cx3NY30PlNJawukh+IMIUv0hqvykMIOiHZmPBoEeMupijD7
+ aHChP8cdd3Ehb30Vm//i/Vu9ZxsNU5VEU+YVeeqqpljcmfRyPr1mke4lE
+ dt9TZIzAF7wY786lSBkAM7cW8PFbEKbMNomEJrN/Gvlg1OT3HNKnGAAhE
+ 241TnmDaGJ7ncKAG/Y2NN595rCWqiRH/YhQNL/c6NTXdzOwcVormTPwIt
+ HY4BKbURQhpjkPDXSIj/s2u3Zp+nxGFJasfbJBB8yvu+r/lAoWCc+/NMf
+ e9aMUSPNe9ODKgUWVRRNI+zDodz8RMvOBlZ8ihMU0Da8PWjFrtlnoEfRa A==;
+X-CSE-ConnectionGUID: dWy+H+b9TwO0G+6xskXLcQ==
+X-CSE-MsgGUID: Y3Y1vxuBRYS+pTpFn47b+Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6403444"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6403444"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+ by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 02:45:33 -0800
+X-CSE-ConnectionGUID: +5vm0NB2QhSpXvWsC2caAQ==
+X-CSE-MsgGUID: JJTrdygKQvKspz7qCfVdeQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="16774222"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+ by orviesa005.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 02:45:33 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 15 Dec 2026 02:45:32 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Tue, 15 Dec 2026 02:45:32 -0800
+Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.46) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 15 Dec 2026 02:45:31 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=oXNcm1yrMA6tQYYI1Xtwjq5qnh7CeT3HTef10vM4uC5WUUoC5whiwta2jeqFvCXjvwmJuelrZnQUgpxhBkHx8zpwGPMtPnJyXwWjrNqX7mJGQ0MPlqNdPz16Bf2BEXmKZEO/iG5NtyrLJ5Fhus+zTvErDdffnmkqSauDbxo7N3Y1tvx34ccPTxpgVKjUaYk1hdNA4JcJg9lhGWyvjC1+GlZp4alvQSZJAC0Bnge+2rwUVeh7IyLl4Uc8vFYghXXh6so5gFHg+cOZnUR0Ulvs/LGNsTuZxGbI5I8mmD6HoAg3nUnvn7zK6LN/jdFXUM0gwlJr5mXfgYr9DAg4LFxnig==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=8aQ7x7nAMXTLu1B+CEN4g6d9gMs/1Alzk7Iu/osCzNE=;
+ b=sz3r1UeoUYjVoBRgrnPbVVkcbo4EHb1j5hKl3vYcCxqSbl/Qe4kp5IippQ0h5hm7a1a1DJIdK4hM1KWTfONeJ3nLN6+3CrvfNLEUukbP1X4yKfuC+CJPdT5lMDO17r9Lg0t6KbkuEu3GQanVn330YjFT1GQt43HtcZHpAV4BpGP0VDXcxpkXshqw2wo0uPds5DZm8YjrDBnLcK+1tKs34Q8RDZS+m2ZNoBgwfpREiiDdYCfMdd3epwCTnSehWnX4UvN+f6q1N7p6W9OztJIAU6pTa2dWZmo1/g15nMR99jTCDwqPorhylgVlbA5IPsOfvwZNq9uTOh6xUaBHAfRkOg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from SN7PR11MB8066.namprd11.prod.outlook.com (2603:10b6:806:2df::18)
+ by DSWPR11MB9931.namprd11.prod.outlook.com (2603:10b6:8:3a4::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 15 Dec
+ 2026 10:45:24 +0000
+Received: from SN7PR11MB8066.namprd11.prod.outlook.com
+ ([fe80::983e:d43f:94ff:21f9]) by SN7PR11MB8066.namprd11.prod.outlook.com
+ ([fe80::983e:d43f:94ff:21f9%5]) with mapi id 15.21.0688.013; Tue, 15 Dec 2026
+ 10:45:23 +0000
+Date: Tue, 15 Dec 2026 10:45:17 +0000
+From: Bruce Richardson <bruce.richardson@intel.com>
+To: Morten =?iso-8859-1?Q?Br=F8rup?= <mb@smartsharesystems.com>
+CC: fengchengwen <fengchengwen@huawei.com>, Mingyang Wang
+ <sugarbliss1206@gmail.com>, <wathsala.vithanage@arm.com>,
+ <thomas@monjalon.net>, <dev@dpdk.org>, <david.marchand@redhat.com>,
+ <yangxingui@huawei.com>, <olivier.matz@6wind.com>
+Subject: Re: [PATCH 1/4] eal: add per-level cache line size macros
+Message-ID: <ayEaPcqDXTCT4hxw@bricha3-mobl1.ger.corp.intel.com>
+References: <98CBD80474FA8B44BF855DF32C47DC35F65B97@smartserver.smartshare.dk>
+ <20261215015339.3359462-1-sugarbliss1206@gmail.com>
+ <20261215015339.3359462-2-sugarbliss1206@gmail.com>
+ <aee074d5-edd6-40db-868a-423e6a2f287e@huawei.com>
+ <98CBD80474FA8B44BF855DF32C47DC35F65B9D@smartserver.smartshare.dk>
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <98CBD80474FA8B44BF855DF32C47DC35F65B9D@smartserver.smartshare.dk>
+X-ClientProxiedBy: DUZP250CA0023.EURP250.PROD.OUTLOOK.COM
+ (2603:10a6:10:5ba::12) To SN7PR11MB8066.namprd11.prod.outlook.com
+ (2603:10b6:806:2df::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 3OzUX-GE3NM9beUzY0-fA6OIsImejdFdDN3Cya-iZUQ_1797331450
-X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-content-type: text/plain; charset="US-ASCII"; x-default=true
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN7PR11MB8066:EE_|DSWPR11MB9931:EE_
+X-MS-Office365-Filtering-Correlation-Id: 375f2b76-41e3-4c09-df86-08df5a98852d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|23010399003|1800799024|366016|11063799006|4143699003|56012099006|6133799003|18002099003|22082099003|261102123227099003|261022105027099003|261026140227099003|261026121527099003|261028144727099003|261022115727099003|261022075727099003|261026130827099003|261021130227099003|261021123027099003|261021135927099003|261022113327099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info: cP6XDVaklCuLdjGdmfeTEb3w8xpqRScx4jPxnVDDKGfPqHG7VW4h9EMfraGsPSknO3GNdP1UOMOsg5+S6eqOa6o3j8XSuL79aR5yNTY16BW/7hsQQh1yvRQ0GT1YigD+ltKpOMw4FaoMQV5KMkME+x+VnALcAaFxTOL1x48yOHlufGlw6+1Da1j09u1lp9MKWTv2jxp2EVwHBAvEI5S5HpKC2gZuD7yfsKxHsi51hUVGfqXhPSxU5IBt0DW+u/rWTs7OL1RgD0w+cEDuUQBFX3I0WP4Z2coaasx2alkfZm5R3pBFN1HZicYzLnJ3FcJ7G0HsVQOdTZJXVCFY8zxvPEXo1sX3GWwXTGdHigv4mp3icoFFM2p8rEALuBfRXLrAh6/PSxRT1MIBsn3pwXfbXxkCvgHrUR2+5dcuEVmaOrGnc/sriMoIQtUksr7w9a1JT66piiBaNWkeITFpgsX1bDUpp/cFZQCh4CjXS4A66njYm9vF1QPYBAybNvxlas/aayc8JqaT0nlnMygPHZczFk0KmsPYxvflswZUw1URZRcw0zquJ2MP/Tv+ollllIo03auj2SiLoBukGfKhCCF7EL7/xKIT3I4A2rtYfKg752WA1invDux6qrIT/j0fnrmhOdTmk5VSxcXi5HveVfQgo4h7jkm2ZQMHq4oepudfP+4=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:SN7PR11MB8066.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(23010399003)(1800799024)(366016)(11063799006)(4143699003)(56012099006)(6133799003)(18002099003)(22082099003)(261102123227099003)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022115727099003)(261022075727099003)(261026130827099003)(261021130227099003)(261021123027099003)(261021135927099003)(261022113327099003)(261021121427099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?ybRgK/1AE3zjezQP5Qjfz+W6OkgpBNAgGCE0ERqoPSP1je78qkaMMQW0u5?=
+ =?iso-8859-1?Q?awSrh3PEguRNBEvElDtnLLM2QghhVX07fZ0NEyHOpJ4Q1YNMyshfXhhWVm?=
+ =?iso-8859-1?Q?qIIUuU24RQj85ub1cTbCJhI+oUx3bG4NlF4GEH2ZHoZh37lwjnGoyZLWeV?=
+ =?iso-8859-1?Q?whoCFy8YsE6WPJbEzpBjD8P8t8ewMeWZe9cK5DUvUfg6u7E9zp+QS2kCfr?=
+ =?iso-8859-1?Q?lO4k9qKkqZnGI/gbzVho/4epMtpnzWE3TdtpWOauvEB3Tf3gbVNuc9nwlr?=
+ =?iso-8859-1?Q?/AL+Df2QKHmaFb6WA6nEQLlrWV8uzwfoLNXq428RqZ0FoWR63WmOvilUHY?=
+ =?iso-8859-1?Q?qkI4tV708r/o7oSAEoKv+yo+bHa39bESaup3EAFyVqrliOmaT8kBuJsyrC?=
+ =?iso-8859-1?Q?TMkHoIFY+1dbAEBJcheAapYgNFxMCoJiqodgQEWYoVvnOitFO32Yp/sLmF?=
+ =?iso-8859-1?Q?aj3F7OwQMTXuDyKQnFfRHHHVAyYjJFk0yf16YkdL25/CMhoZ0mRgKiqGKX?=
+ =?iso-8859-1?Q?ziGg8YrzXCvoc4Zq/mMqHrvhK19Ld7il6hhDpFX1wN0RmI6y+RMdWYKqUM?=
+ =?iso-8859-1?Q?bQ1vvxy24xmgfYImeXzSpyifDctm8IL1PGpLsPgeYrdixMYKQfoizwO/LF?=
+ =?iso-8859-1?Q?5JNWb2WoBLPEjiPwqgSxTXHcAg/wK7jLadR0lraICWZLNlfQiaBHB0pVHC?=
+ =?iso-8859-1?Q?VTOHf9lghL6qC8mOUh769E4LPze7BAndg9HjsMOjZQQzpsio5NfCHQZ2tW?=
+ =?iso-8859-1?Q?Bkhf9lNBOX69scKo2CksBGZjZqYoCUHBZafyr9Hg7LN48alw3bRA8CGYPS?=
+ =?iso-8859-1?Q?CJ1c8BitKn19Fmw8LAUe7uxCytItlgXdnzSKWwNtSElalDcjBqzGgr/bvW?=
+ =?iso-8859-1?Q?EWrRTrodrZpvRdYdG+pjsRoIUNN1PSCKJR0SreAOhj4x82XqfDFhyga/YZ?=
+ =?iso-8859-1?Q?53zO/ZItK9P07q51VlF22d/5RyWnvTFi9Gz11MdisP162yL+ztCaAIar8t?=
+ =?iso-8859-1?Q?w0GJLlEbkatSDy6rp0LFCoZnJp/lUAS7a7CsdXrdwDBn+MrqvH2te61++G?=
+ =?iso-8859-1?Q?sD9ol4fIJ+uK9j6onoF/14ccpZ+YrhkPdxrHM0gxpO3QzYPX+vyKaSKJmF?=
+ =?iso-8859-1?Q?08sg5oHjzOju9ntOnlnDEwA+9oCTC17mrXXWTB4ydCqx/2thAZaLM9/qnE?=
+ =?iso-8859-1?Q?vtNuV4VYAkgUvm657zuS/vqORNkUa56n11TOIhQySmRRCJUN5fTJ5NTUKL?=
+ =?iso-8859-1?Q?JR16m14Is5EXyQFMTxy9c92Pr/GAqtgCc1hovQxgTlqoKpuQcR6Gk7Xo2N?=
+ =?iso-8859-1?Q?o0TOu+HmM29P0EpQoxYjLE0BJCjfJ9fDanxoqFHhOpHhE5FGvtSXlcS2RI?=
+ =?iso-8859-1?Q?vyjbSDsRbGbJl/uvvOriDHwQhfYkF40N7sqiktxMTAB6wPohMXDeHzniGg?=
+ =?iso-8859-1?Q?0vOAwCHiGCTHJmZrkIzvMBov/koTdE11rUiQ4/6g9HrKZcdVpktDZ2jfNN?=
+ =?iso-8859-1?Q?R+5chcDv2L6T2zvHWMk8Num/jrONLuTDj2BLI4UD9bGOvQbJ3zyctxCu+v?=
+ =?iso-8859-1?Q?Qpt7U8QMs/owXT64PJREZ8kyqyrgjEMk5x2SGjplsk+JiUFeVDQge9jg1G?=
+ =?iso-8859-1?Q?mZXPpwGOBQFgnr67Gi6oV2O5qXrjqhGTQCAN9aaAdywWkpczkxZMRmjXkg?=
+ =?iso-8859-1?Q?kPG07g2zV5W/0Z3U6co6wjoXtVa98S1NSG4uxxaPmovv5p9QRw2wy0XnJm?=
+ =?iso-8859-1?Q?a2oHAryDRNFPG8Hx+7Z1eYdz7QzcyrTBcGZrWwBN/9FwfHyLm4d31FLkCK?=
+ =?iso-8859-1?Q?2VXfALoKzRwzccZ1lram6fmQWED74+g=3D?=
+X-Exchange-RoutingPolicyChecked: EDi3/BaDDr8R4g6E8Oh++41gLfwVZx6SLZFwkNtOVDCgXfolaCqoHRCrVQj8KYQ2tYzUNozoo8RM+uQY55FuWnMRK97Z0aEPTeXzl+ksSE+NCosG5ApkRNSPu/R2biEyM5u1mRkwrV1Dn1jQcbrvk72Alyhkc0FtOyCQ/Vfj+M2cp6cT+38rVujR0dHxHbE2/x0GRlCmyNwwYHI2YxBVoQTi6z0y0/LVaDT0lwdnVocsjLtn1fhkdWlUUnc6g7KAsYm5/FRtIeYOf+xH53MzTtW1d3W1JvTqb3pbWwgmDjm6+J2CSSF4sqWRqEjGaOk3vPTFr9HpkICaOam91cH6RQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 375f2b76-41e3-4c09-df86-08df5a98852d
+X-MS-Exchange-CrossTenant-AuthSource: SN7PR11MB8066.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 10:45:22.8051 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 4sa4pm0XZpHjXDv1Goe1VJdb71RezvYc1+1jXWO52ZCUMuID4BNx+IiYmoIAtXuqZUn4rJfdY7v4CPhuV4jwks0nO7aDw6G4OVZcBfwIxqY=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSWPR11MB9931
+X-OriginatorOrg: intel.com
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -70,451 +159,43 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The existing perf tests split the objects of each worker into
-proportional blocks per next node. They only exercise home run and
-bulk copies, and cannot show how an enqueue strategy behaves when
-consecutive objects go to different edges.
+On Tue, Dec 15, 2026 at 08:42:55AM +0100, Morten Brørup wrote:
+> > > +/* Line sizes for L3, L2 and L1 data prefetches, respectively. */
+> > > +#ifndef RTE_CACHE2_LINE_SIZE
+> > > +#define RTE_CACHE2_LINE_SIZE RTE_CACHE_LINE_SIZE
+> > > +#endif
+> > > +#ifndef RTE_CACHE1_LINE_SIZE
+> > > +#define RTE_CACHE1_LINE_SIZE RTE_CACHE2_LINE_SIZE
+> > > +#endif
+> > > +#ifndef RTE_CACHE0_LINE_SIZE
+> > > +#define RTE_CACHE0_LINE_SIZE RTE_CACHE1_LINE_SIZE
+> > > +#endif
+> > 
+> > I suggest naming them starting from L1 for consistency with Linux
+> > kernel and existing DPDK convention (e.g. L1_CACHE_BYTES in
+> > cxgbe_compat.h).
+> > 
+> > - RTE_CACHE_L1_LINE_SIZE for rte_prefetch0()
+> > - RTE_CACHE_L2_LINE_SIZE for rte_prefetch1()
+> > - RTE_CACHE_L3_LINE_SIZE for rte_prefetch2()
+> 
+> I prefer 0, 1, 2, to align with existing DPDK public APIs rte_prefetch0(), rte_prefetch1(), rte_prefetch2().
+> 
+> Similarly, I proposed RTE_CACHE[N]_LINE_SIZE, like the rte_prefetch[N]() names.
+> 
+> Using 0-based offsets in some public APIs and 1-based offsets in other would be very confusing.
+> Why someone chose 0-based offsets to begin with, I don't know. But now we are stuck with it.
+> 
+I agree that mixing 0-based and 1-based is weird, but in this case I think
+it's still better to name these according to the actual cache names. On all
+CPUs I'm aware of, the first cache is the L1 cache, so let's use L1 in the
+name, and have the name match the cache-name.
 
-Add worker nodes that pick the next edge of each object from a fixed
-sequence, implemented three ways: rte_node_enqueue_x1() for every
-object, the legacy speculation pattern, and the deferred enqueue API.
-Run them on home run, tree and fan-out topologies, with the edge
-changing on every object or every 8 objects.
-
-Median cycles per object on an isolated core:
-
-  topology               enqueue_x1   speculation   deferred
-  home run                    49.90          8.95       7.57
-  home run, multi sink        44.79         16.83      12.59
-  tree                        32.23         31.79      25.94
-  tree, runs of 8             48.55         25.24      13.71
-  fanout 4                     5.17          8.45       7.18
-  fanout 4, runs of 8          9.91          8.39       3.27
-  fanout 6                     7.02          8.49       8.25
-
-Signed-off-by: Robin Jarry <rjarry@redhat.com>
----
-
-Notes:
-    v2:
-    
-    * new patch.
-
- app/test/test_graph_perf.c | 340 ++++++++++++++++++++++++++++++++++++-
- 1 file changed, 338 insertions(+), 2 deletions(-)
-
-diff --git a/app/test/test_graph_perf.c b/app/test/test_graph_perf.c
-index 8801714453db..a551c970474a 100644
---- a/app/test/test_graph_perf.c
-+++ b/app/test/test_graph_perf.c
-@@ -32,6 +32,9 @@ test_graph_perf_func(void)
- #define TEST_GRAPH_SRC_NAME	     "test_graph_perf_source"
- #define TEST_GRAPH_SRC_BRST_ONE_NAME "test_graph_perf_source_one"
- #define TEST_GRAPH_WRK_NAME	     "test_graph_perf_worker"
-+#define TEST_GRAPH_WRK_SPEC_NAME     "test_graph_perf_worker_spec"
-+#define TEST_GRAPH_WRK_NAIVE_NAME    "test_graph_perf_worker_naive"
-+#define TEST_GRAPH_WRK_DEFERRED_NAME "test_graph_perf_worker_deferred"
- #define TEST_GRAPH_SNK_NAME	     "test_graph_perf_sink"
- 
- #define SOURCES(map)	     RTE_DIM(map)
-@@ -41,11 +44,16 @@ test_graph_perf_func(void)
- 
- #define MAX_EDGES_PER_NODE 7
- 
-+/* Length of the per node interleaved edge sequence (power of 2). */
-+#define TEST_SEQ_SZ 128
-+
- struct test_node_data {
- 	uint8_t node_id;
- 	uint8_t is_sink;
- 	uint8_t next_nodes[MAX_EDGES_PER_NODE];
- 	uint8_t next_percentage[MAX_EDGES_PER_NODE];
-+	/* Next edge of each object, interleaved according to percentages. */
-+	uint8_t edge_seq[TEST_SEQ_SZ];
- };
- 
- struct test_graph_perf {
-@@ -59,6 +67,11 @@ struct graph_lcore_data {
- 	rte_graph_t graph_id;
- };
- 
-+/* Worker node cloned by graph_init(), reset to default in graph_fini(). */
-+static const char *test_wrk_name = TEST_GRAPH_WRK_NAME;
-+/* Consecutive objects sent to the same edge, reset to 1 in graph_fini(). */
-+static uint16_t test_seq_run = 1;
-+
- static struct test_node_data *
- graph_get_node_data(struct test_graph_perf *graph_data, rte_node_t id)
- {
-@@ -225,6 +238,200 @@ static struct rte_node_register test_graph_perf_worker = {
- 
- RTE_NODE_REGISTER(test_graph_perf_worker);
- 
-+/*
-+ * Build a sequence of next edges where objects are spread over the edges
-+ * according to their percentages, but interleaved instead of contiguous.
-+ */
-+static int
-+test_node_seq_ctx_init(const struct rte_graph *graph, struct rte_node *node)
-+{
-+	struct test_graph_perf *graph_data;
-+	struct test_node_data *node_data;
-+	const struct rte_memzone *mz;
-+	uint16_t h, cum;
-+	uint8_t e;
-+	int i;
-+
-+	RTE_SET_USED(graph);
-+
-+	mz = rte_memzone_lookup(TEST_GRAPH_PERF_MZ);
-+	if (mz == NULL)
-+		return -ENOMEM;
-+	graph_data = mz->addr;
-+	node_data = graph_get_node_data(graph_data, node->id);
-+	if (node_data == NULL)
-+		return -ENOENT;
-+
-+	for (i = 0; i < TEST_SEQ_SZ; i++) {
-+		/* 37 is odd, i * 37 mod TEST_SEQ_SZ is a permutation */
-+		h = (((i / test_seq_run) * 37) & (TEST_SEQ_SZ - 1)) * 100 /
-+			TEST_SEQ_SZ;
-+		e = 0;
-+		cum = node_data->next_percentage[0];
-+		while (h >= cum && e < node->nb_edges - 1)
-+			cum += node_data->next_percentage[++e];
-+		node_data->edge_seq[i] = e;
-+	}
-+	node->ctx_ptr = node_data->edge_seq;
-+	/* Speculated next edge for the spec worker */
-+	node->ctx[8] = 0;
-+
-+	return 0;
-+}
-+
-+#define SEQ(seq, i) ((seq)[(i) & (TEST_SEQ_SZ - 1)])
-+
-+/*
-+ * Worker node using the speculative enqueue pattern that built-in nodes
-+ * used before the deferred enqueue API.
-+ */
-+static uint16_t
-+test_perf_node_worker_spec(struct rte_graph *graph, struct rte_node *node,
-+			   void **objs, uint16_t nb_objs)
-+{
-+	const uint8_t *seq = node->ctx_ptr;
-+	uint16_t held = 0, last_spec = 0;
-+	rte_edge_t next_index, n[4];
-+	void **to_next, **from;
-+	uint16_t i, k;
-+
-+	next_index = node->ctx[8];
-+	from = objs;
-+	to_next = rte_node_next_stream_get(graph, node, next_index, nb_objs);
-+
-+	for (i = 0; i + 4 <= nb_objs; i += 4) {
-+		for (k = 0; k < 4; k++)
-+			n[k] = SEQ(seq, i + k);
-+
-+		if (likely(next_index == n[0] && n[0] == n[1] &&
-+			   n[1] == n[2] && n[2] == n[3])) {
-+			last_spec += 4;
-+			continue;
-+		}
-+
-+		/* Copy things successfully speculated till now */
-+		rte_memcpy(to_next, from, last_spec * sizeof(from[0]));
-+		from += last_spec;
-+		to_next += last_spec;
-+		held += last_spec;
-+		last_spec = 0;
-+
-+		for (k = 0; k < 4; k++) {
-+			if (next_index == n[k]) {
-+				*to_next++ = from[k];
-+				held++;
-+			} else {
-+				rte_node_enqueue_x1(graph, node, n[k], from[k]);
-+			}
-+		}
-+		from += 4;
-+
-+		/* Change speculation if last two are same */
-+		if (next_index != n[3] && n[2] == n[3]) {
-+			rte_node_next_stream_put(graph, node, next_index, held);
-+			held = 0;
-+			next_index = n[3];
-+			to_next = rte_node_next_stream_get(graph, node,
-+							   next_index, nb_objs);
-+		}
-+	}
-+
-+	for (; i < nb_objs; i++) {
-+		n[0] = SEQ(seq, i);
-+		if (likely(next_index == n[0])) {
-+			last_spec++;
-+			continue;
-+		}
-+		rte_memcpy(to_next, from, last_spec * sizeof(from[0]));
-+		from += last_spec;
-+		to_next += last_spec;
-+		held += last_spec;
-+		last_spec = 0;
-+
-+		rte_node_enqueue_x1(graph, node, n[0], from[0]);
-+		from++;
-+	}
-+
-+	/* Home run */
-+	if (likely(last_spec == nb_objs)) {
-+		rte_node_next_stream_move(graph, node, next_index);
-+		return nb_objs;
-+	}
-+
-+	held += last_spec;
-+	rte_memcpy(to_next, from, last_spec * sizeof(from[0]));
-+	rte_node_next_stream_put(graph, node, next_index, held);
-+	node->ctx[8] = next_index;
-+
-+	return nb_objs;
-+}
-+
-+static struct rte_node_register test_graph_perf_worker_spec = {
-+	.name = TEST_GRAPH_WRK_SPEC_NAME,
-+	.process = test_perf_node_worker_spec,
-+	.init = test_node_seq_ctx_init,
-+};
-+
-+RTE_NODE_REGISTER(test_graph_perf_worker_spec);
-+
-+/* Worker node enqueuing every object with rte_node_enqueue_x1(). */
-+static uint16_t
-+test_perf_node_worker_naive(struct rte_graph *graph, struct rte_node *node,
-+			    void **objs, uint16_t nb_objs)
-+{
-+	const uint8_t *seq = node->ctx_ptr;
-+	uint16_t i;
-+
-+	for (i = 0; i < nb_objs; i++)
-+		rte_node_enqueue_x1(graph, node, SEQ(seq, i), objs[i]);
-+
-+	return nb_objs;
-+}
-+
-+static struct rte_node_register test_graph_perf_worker_naive = {
-+	.name = TEST_GRAPH_WRK_NAIVE_NAME,
-+	.process = test_perf_node_worker_naive,
-+	.init = test_node_seq_ctx_init,
-+};
-+
-+RTE_NODE_REGISTER(test_graph_perf_worker_naive);
-+
-+/* Worker node using rte_node_deferred_enqueue(). */
-+static uint16_t
-+test_perf_node_worker_deferred(struct rte_graph *graph, struct rte_node *node,
-+			     void **objs, uint16_t nb_objs)
-+{
-+	const uint8_t *seq = node->ctx_ptr;
-+	struct rte_node_deferred d;
-+	uint16_t i;
-+
-+	RTE_SET_USED(objs);
-+
-+	rte_node_deferred_init(&d);
-+	for (i = 0; i + 4 <= nb_objs; i += 4) {
-+		rte_node_deferred_enqueue(graph, node, &d, SEQ(seq, i), i);
-+		rte_node_deferred_enqueue(graph, node, &d, SEQ(seq, i + 1),
-+					  i + 1);
-+		rte_node_deferred_enqueue(graph, node, &d, SEQ(seq, i + 2),
-+					  i + 2);
-+		rte_node_deferred_enqueue(graph, node, &d, SEQ(seq, i + 3),
-+					  i + 3);
-+	}
-+	for (; i < nb_objs; i++)
-+		rte_node_deferred_enqueue(graph, node, &d, SEQ(seq, i), i);
-+	rte_node_deferred_flush(graph, node, &d);
-+
-+	return nb_objs;
-+}
-+
-+static struct rte_node_register test_graph_perf_worker_deferred = {
-+	.name = TEST_GRAPH_WRK_DEFERRED_NAME,
-+	.process = test_perf_node_worker_deferred,
-+	.init = test_node_seq_ctx_init,
-+};
-+
-+RTE_NODE_REGISTER(test_graph_perf_worker_deferred);
-+
- /* Last node in graph a.k.a sink node */
- static uint16_t
- test_perf_node_sink(struct rte_graph *graph, struct rte_node *node, void **objs,
-@@ -398,8 +605,7 @@ graph_init(const char *gname, uint8_t nb_srcs, uint8_t nb_sinks,
- 
- 			/* Clone a worker node */
- 			snprintf(nname, sizeof(nname), "%d-%d", i, j);
--			node_map[i][j] =
--				graph_node_get(TEST_GRAPH_WRK_NAME, nname);
-+			node_map[i][j] = graph_node_get(test_wrk_name, nname);
- 			if (node_map[i][j] == RTE_NODE_ID_INVALID) {
- 				printf("Failed to create node[%s]\n", nname);
- 				graph_data->nb_nodes++;
-@@ -683,6 +889,8 @@ graph_fini(void)
- 	rte_graph_destroy(graph_data->graph_id);
- 	free(graph_data->node_data);
- 	rte_memzone_free(rte_memzone_lookup(TEST_GRAPH_PERF_MZ));
-+	test_wrk_name = TEST_GRAPH_WRK_NAME;
-+	test_seq_run = 1;
- }
- 
- static int
-@@ -979,6 +1187,96 @@ graph_init_parallel_tree(void)
- 			  snk_map, edge_map, 0);
- }
- 
-+/* Graph Topology
-+ * nodes per stage:	1
-+ * stages:		1
-+ * src:			1
-+ * sink:		4
-+ */
-+static inline int
-+graph_init_fanout4(void)
-+{
-+	uint8_t edge_map[][1][1] = { { {100} } };
-+	uint8_t src_map[][1] = { {100} };
-+	uint8_t snk_map[][4] = { {25, 25, 25, 25} };
-+
-+	return graph_init("graph_fanout", SOURCES(src_map), SINKS(snk_map),
-+			  STAGES(edge_map), NODES_PER_STAGE(edge_map), src_map,
-+			  snk_map, edge_map, 0);
-+}
-+
-+/* Graph Topology
-+ * nodes per stage:	1
-+ * stages:		1
-+ * src:			1
-+ * sink:		6 (more than RTE_NODE_STREAM_SLOTS_MAX)
-+ */
-+static inline int
-+graph_init_fanout6(void)
-+{
-+	uint8_t edge_map[][1][1] = { { {100} } };
-+	uint8_t src_map[][1] = { {100} };
-+	uint8_t snk_map[][6] = { {16, 16, 17, 17, 17, 17} };
-+
-+	return graph_init("graph_fanout", SOURCES(src_map), SINKS(snk_map),
-+			  STAGES(edge_map), NODES_PER_STAGE(edge_map), src_map,
-+			  snk_map, edge_map, 0);
-+}
-+
-+/* Same as fanout4/tree with runs of 8 objects to the same edge. */
-+static inline int
-+graph_init_fanout4_r8(void)
-+{
-+	test_seq_run = 8;
-+	return graph_init_fanout4();
-+}
-+
-+static inline int
-+graph_init_tree_r8(void)
-+{
-+	test_seq_run = 8;
-+	return graph_init_tree();
-+}
-+
-+/*
-+ * Same topology as graph_init_<topo>() with workers cloned from <wrk>.
-+ * These workers send objects interleaved across their edges.
-+ */
-+#define GRAPH_PERF_WRK_CASE(topo, wrk, name) \
-+static int \
-+graph_init_##topo##_##wrk(void) \
-+{ \
-+	test_wrk_name = name; \
-+	return graph_init_##topo(); \
-+} \
-+static int \
-+graph_##topo##_##wrk(void) \
-+{ \
-+	return measure_perf(); \
-+}
-+
-+GRAPH_PERF_WRK_CASE(hr, naive, TEST_GRAPH_WRK_NAIVE_NAME)
-+GRAPH_PERF_WRK_CASE(hr, spec, TEST_GRAPH_WRK_SPEC_NAME)
-+GRAPH_PERF_WRK_CASE(hr, deferred, TEST_GRAPH_WRK_DEFERRED_NAME)
-+GRAPH_PERF_WRK_CASE(hr_multi_snk, naive, TEST_GRAPH_WRK_NAIVE_NAME)
-+GRAPH_PERF_WRK_CASE(hr_multi_snk, spec, TEST_GRAPH_WRK_SPEC_NAME)
-+GRAPH_PERF_WRK_CASE(hr_multi_snk, deferred, TEST_GRAPH_WRK_DEFERRED_NAME)
-+GRAPH_PERF_WRK_CASE(tree, naive, TEST_GRAPH_WRK_NAIVE_NAME)
-+GRAPH_PERF_WRK_CASE(tree, spec, TEST_GRAPH_WRK_SPEC_NAME)
-+GRAPH_PERF_WRK_CASE(tree, deferred, TEST_GRAPH_WRK_DEFERRED_NAME)
-+GRAPH_PERF_WRK_CASE(tree_r8, naive, TEST_GRAPH_WRK_NAIVE_NAME)
-+GRAPH_PERF_WRK_CASE(tree_r8, spec, TEST_GRAPH_WRK_SPEC_NAME)
-+GRAPH_PERF_WRK_CASE(tree_r8, deferred, TEST_GRAPH_WRK_DEFERRED_NAME)
-+GRAPH_PERF_WRK_CASE(fanout4, naive, TEST_GRAPH_WRK_NAIVE_NAME)
-+GRAPH_PERF_WRK_CASE(fanout4, spec, TEST_GRAPH_WRK_SPEC_NAME)
-+GRAPH_PERF_WRK_CASE(fanout4, deferred, TEST_GRAPH_WRK_DEFERRED_NAME)
-+GRAPH_PERF_WRK_CASE(fanout4_r8, naive, TEST_GRAPH_WRK_NAIVE_NAME)
-+GRAPH_PERF_WRK_CASE(fanout4_r8, spec, TEST_GRAPH_WRK_SPEC_NAME)
-+GRAPH_PERF_WRK_CASE(fanout4_r8, deferred, TEST_GRAPH_WRK_DEFERRED_NAME)
-+GRAPH_PERF_WRK_CASE(fanout6, naive, TEST_GRAPH_WRK_NAIVE_NAME)
-+GRAPH_PERF_WRK_CASE(fanout6, spec, TEST_GRAPH_WRK_SPEC_NAME)
-+GRAPH_PERF_WRK_CASE(fanout6, deferred, TEST_GRAPH_WRK_DEFERRED_NAME)
-+
- /** Graph Creation cheat sheet
-  *  edge_map -> dictates graph flow from worker stage 0 to worker stage n-1.
-  *  src_map  -> dictates source nodes enqueue percentage to worker stage 0.
-@@ -1189,6 +1487,44 @@ static struct unit_test_suite graph_perf_testsuite = {
- 			     graph_parallel_tree_5s_4n_4src_4snk),
- 		TEST_CASE_ST(graph_init_diamond, graph_fini,
- 			     graph_diamond_1src_1snk),
-+		TEST_CASE_ST(graph_init_hr_naive, graph_fini, graph_hr_naive),
-+		TEST_CASE_ST(graph_init_hr_spec, graph_fini, graph_hr_spec),
-+		TEST_CASE_ST(graph_init_hr_deferred, graph_fini, graph_hr_deferred),
-+		TEST_CASE_ST(graph_init_hr_multi_snk_naive, graph_fini,
-+			     graph_hr_multi_snk_naive),
-+		TEST_CASE_ST(graph_init_hr_multi_snk_spec, graph_fini,
-+			     graph_hr_multi_snk_spec),
-+		TEST_CASE_ST(graph_init_hr_multi_snk_deferred, graph_fini,
-+			     graph_hr_multi_snk_deferred),
-+		TEST_CASE_ST(graph_init_tree_naive, graph_fini,
-+			     graph_tree_naive),
-+		TEST_CASE_ST(graph_init_tree_spec, graph_fini, graph_tree_spec),
-+		TEST_CASE_ST(graph_init_tree_deferred, graph_fini,
-+			     graph_tree_deferred),
-+		TEST_CASE_ST(graph_init_tree_r8_naive, graph_fini,
-+			     graph_tree_r8_naive),
-+		TEST_CASE_ST(graph_init_tree_r8_spec, graph_fini,
-+			     graph_tree_r8_spec),
-+		TEST_CASE_ST(graph_init_tree_r8_deferred, graph_fini,
-+			     graph_tree_r8_deferred),
-+		TEST_CASE_ST(graph_init_fanout4_naive, graph_fini,
-+			     graph_fanout4_naive),
-+		TEST_CASE_ST(graph_init_fanout4_spec, graph_fini,
-+			     graph_fanout4_spec),
-+		TEST_CASE_ST(graph_init_fanout4_deferred, graph_fini,
-+			     graph_fanout4_deferred),
-+		TEST_CASE_ST(graph_init_fanout4_r8_naive, graph_fini,
-+			     graph_fanout4_r8_naive),
-+		TEST_CASE_ST(graph_init_fanout4_r8_spec, graph_fini,
-+			     graph_fanout4_r8_spec),
-+		TEST_CASE_ST(graph_init_fanout4_r8_deferred, graph_fini,
-+			     graph_fanout4_r8_deferred),
-+		TEST_CASE_ST(graph_init_fanout6_naive, graph_fini,
-+			     graph_fanout6_naive),
-+		TEST_CASE_ST(graph_init_fanout6_spec, graph_fini,
-+			     graph_fanout6_spec),
-+		TEST_CASE_ST(graph_init_fanout6_deferred, graph_fini,
-+			     graph_fanout6_deferred),
- 		TEST_CASES_END(), /**< NULL terminate unit test array */
- 	},
- };
--- 
-2.56.1
-
+/Bruce
