@@ -2,52 +2,146 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51EB2606A320
-	for <dpdk-dev@archiver.kernel.org>; Wed, 16 Dec 2026 12:37:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FE18606A322
+	for <dpdk-dev@archiver.kernel.org>; Wed, 16 Dec 2026 15:54:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=h-partners.com header.i=@h-partners.com header.a=rsa-sha256 header.s=dkim header.b=cwRtAm1h
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BQ6akea5
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 6F9DC40619;
-	Wed, 16 Dec 2026 13:36:45 +0100 (CET)
-Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com
- [113.46.200.219])
- by mails.dpdk.org (Postfix) with ESMTPS id B822C40284
- for <dev@dpdk.org>; Wed, 16 Dec 2026 13:36:38 +0100 (CET)
-dkim-signature: v=1; a=rsa-sha256; d=h-partners.com; s=dkim;
- c=relaxed/relaxed; q=dns/txt; h=From;
- bh=+twGzu6wK9PS3Va/hwac2JtEoNNY31yUwfgK0krQT6E=;
- b=cwRtAm1hsvZT9kPahLsRqsyl76NvzOqmB6Cmgqdu85rn1ZdPsQBLko1PN5oSFbBOeRRSPfOwU
- 26uOkYRaJBRhv0Ehlt+nLSRjU+rxsTq6/mnv1OKKVtUw9Eco3rkp79TouUgQdmHhx3Od8aLviVi
- K6PSAZlh6Q1lYQ5YMzWTs3Y=
-Received: from mail.maildlp.com (unknown [172.19.162.223])
- by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jqCzp6h34z1psBB;
- Wed, 16 Dec 2026 20:35:02 +0800 (CST)
-Received: from dggpemr100003.china.huawei.com (unknown [7.185.36.150])
- by mail.maildlp.com (Postfix) with ESMTPS id 6003F4057B;
- Wed, 16 Dec 2026 20:36:35 +0800 (CST)
-Received: from localhost.localdomain (10.50.163.32) by
- dggpemr100003.china.huawei.com (7.185.36.150) with Microsoft SMTP Server
+	by mails.dpdk.org (Postfix) with ESMTP id B4FD740245;
+	Wed, 16 Dec 2026 16:54:39 +0100 (CET)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+ by mails.dpdk.org (Postfix) with ESMTPS id 8211940240
+ for <dev@dpdk.org>; Wed, 16 Dec 2026 16:54:37 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797436479; x=1828972479;
+ h=date:from:to:cc:subject:message-id:references:
+ in-reply-to:mime-version;
+ bh=Eua21MRJ7zTh49X7oG1RlGO5cW6B68u4E3FoUf5KlPQ=;
+ b=BQ6akea5eGMHewrPHJ6BHP7kiyPdKmdJFmzoA8tvouZTR2h1vK2V2x7s
+ CA8hLvrXZNbziYG9PfmabCoI3OUm1BnD1hXwPiQ9YwUFbCSPaDUDI2ILI
+ L2W39Ird7Er9LZMXoSgPUD3F07w/Eu5n5nqh0xWyqxfrt6Fio+aGVca0t
+ Z77S/0ZbD79iPOYeTGxTsUwpbhrVqOla0zM9b/kTMhn6UiJTOC1dAPQe5
+ Wi5JAXIGcY2oxBK6wMHqfigusH94q1bo0We1G0GWJMUxM8R4NBoWjsO95
+ ucLnFvEqSFc4x6mkaIBudyYqqE2yjxKiu/EDEpWnP3hWyQjJcOr/Iw2s5 Q==;
+X-CSE-ConnectionGUID: k1QXxh2uQzuV/MVlb1MIDw==
+X-CSE-MsgGUID: 32ogxTSZQcKwczWbDhpukw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6475767"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6475767"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+ by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 07:54:36 -0800
+X-CSE-ConnectionGUID: Nj3MY8KOQ6u4w09Yerl78w==
+X-CSE-MsgGUID: ajj73WEFTGukbyZSvkt6Vw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17444707"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+ by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 07:54:36 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 16 Dec 2026 20:36:34 +0800
-From: Shuaisong Yang <yangshuaisong@h-partners.com>
-To: Anatoly Burakov <anatoly.burakov@intel.com>, Sivaprasad Tummala
- <sivaprasad.tummala@amd.com>
-CC: <dev@dpdk.org>, <stephen@networkplumber.org>,
- <yangshuaisong@h-partners.com>, <tangchengchang@huawei.com>,
- <liuyonglong@huawei.com>, <fengchengwen@huawei.com>
-Subject: [PATCH v5 9/9] power: add uncore frequency telemetry
-Date: Wed, 16 Dec 2026 20:36:23 +0800
-Message-ID: <20261216123623.3280901-10-yangshuaisong@h-partners.com>
-X-Mailer: git-send-email 2.33.0
-In-Reply-To: <20261216123623.3280901-1-yangshuaisong@h-partners.com>
-References: <20261209123044.490276-1-yangshuaisong@h-partners.com>
- <20261216123623.3280901-1-yangshuaisong@h-partners.com>
+ 15.2.2562.58; Wed, 16 Dec 2026 07:54:35 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Wed, 16 Dec 2026 07:54:35 -0800
+Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.12) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 16 Dec 2026 07:54:34 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=kAwFrTQn96ZTDU8H87PYIJ9zoNvENDlGXfBsIU9mzfiRKcLoUcNKP26k72v6lfM5jZsjmCdzXLtGLCI9gxNOMTJzGSRt3rwyWUDcsVwUH7QesXqgc0eMWX8WFnxnEPDSVxhPJ6mj7pSnt6arZHM/B1F+fxl5dzRuDGFsjI9jB9QjFCjDxzbnCstobgJdZ1ohPxlaKDdQl8uWA9CBQ7AN+QacXoScqu9eGfTs4Xq14hM7TlDHaH8U+yUUA5YyeSwuR/T/hNgzaJfelxkKWcBObxlSP4+OGWOh9YfNJrubjw7lAw3+PdbZaStcYFaMeWccvlCi7BR4bTuHIfDSuMnXPQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Eua21MRJ7zTh49X7oG1RlGO5cW6B68u4E3FoUf5KlPQ=;
+ b=a74oCBr2TzXUQ0zotW/V1eBnY673cOVHvSgEvT8ZCeDrJK8kcg65+OXAfg018W9s3TgluOuYXIvrJgxp6JpVIRool4CDemMJGFZJPzX+cRbzlztspUAxjPR1sBav5dNFfGIRyRi5UJGirc2T99WdlWR349CysO4n8F3l2jLmttCgZHMtn0cW3mNYit02aEqknJp3O1Sjwcc+cSOq0c6mEuhxZOAUM1JUGvzyXt5P8DOlwdYOWdVTvX9YZmFveWszEEn5JjvfbFBpWltP7Ww+Lt2u9knON2yGYpT0IR8+OGGqEJlrZcojPJx78FMwfbna38AuA82aQhhg8wR3iySZFg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from SN7PR11MB8066.namprd11.prod.outlook.com (2603:10b6:806:2df::18)
+ by DM3PPFED6629EA1.namprd11.prod.outlook.com (2603:10b6:f:fc00::f5c)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Wed, 16 Dec
+ 2026 15:54:30 +0000
+Received: from SN7PR11MB8066.namprd11.prod.outlook.com
+ ([fe80::983e:d43f:94ff:21f9]) by SN7PR11MB8066.namprd11.prod.outlook.com
+ ([fe80::983e:d43f:94ff:21f9%5]) with mapi id 15.21.0688.013; Wed, 16 Dec 2026
+ 15:54:30 +0000
+Date: Wed, 16 Dec 2026 15:54:25 +0000
+From: Bruce Richardson <bruce.richardson@intel.com>
+To: Kevin Bowling <kevin.bowling@kev009.com>
+CC: <dev@dpdk.org>, Thomas Monjalon <thomas@monjalon.net>
+Subject: Re: [PATCH RESEND 2/3] kernel/freebsd: add single-vector MSI-X support
+Message-ID: <ayK0Mapkrr2_0YaD@bricha3-mobl1.ger.corp.intel.com>
+References: <20261101232154.94354-1-kevin.bowling@kev009.com>
+ <20261101232154.94354-3-kevin.bowling@kev009.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261101232154.94354-3-kevin.bowling@kev009.com>
+X-ClientProxiedBy: DUZPR01CA0338.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:4b8::8) To SN7PR11MB8066.namprd11.prod.outlook.com
+ (2603:10b6:806:2df::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
- dggpemr100003.china.huawei.com (7.185.36.150)
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN7PR11MB8066:EE_|DM3PPFED6629EA1:EE_
+X-MS-Office365-Filtering-Correlation-Id: bea3ede5-8cd8-4746-2ed5-08df5b8cdef5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|23010399003|376014|1800799024|18002099003|22082099003|10067099003|261028144727099003|261022105027099003|261022075727099003|261021121427099003|261021123027099003|261026140227099003|261026121527099003|261102123227099003|261021135927099003|261009220027099003|261009221727099003|261009221227099003|261009223327099003|261009223027099003|56012099006|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info: sUH84V3XsSeJqehLzS2u3NELvvBhvzZ3Ul5RsMFUQolaxGYhSmI1egFqtauP91E8aZVAS6/8yGc5N6LfiyXWirYO7Oz7ls+bAFTFMmsQj7EcraSNqa/WdH9cdNRtIQOeqWYYAVK0wSm7EihukILtO43wq0i3ZbyDF88moNL1SAsKh9Q8VlzUiRTwd4Pgt079FqWpISJiLIxegm+6wcWNr/dAsrLvTX1nYDTFR2BXKMespapBCAxREgeXqoUgYsQRxLuUd4TQM+DgJZR2evaOA44yZy5mPqoeF9LxzX78/MbhjRjk8PFCPO6GIGxvNpgib5s38nX2MLYsvHqOkpXWKFJXrYFBxKCHsLDlvMJD9nfGXL0o5BNzW4J1Tx1vGJObnMbzAs8fVxqe9JbhfOPbf/OFvoA3BZTu/R7N/+STlz2VOSymq545TiPrO0HyTJbkXiNyqVsHpoxqRrGrYQrGYQyZNkJq0J1BgbPmtmNp+9gXec2KwODf5/xwJty/wRjPUYp3C0kL8eVAg/D6bpfEWQ2lZ2C3Y2pByJEiX5bnTHXf226XKhI31XcpOM/fduN49mUlOxxQTz18n6PjzJIuGvXm5DsDH6or6bbrBPOXZ+yWioOxYlQR0n+hs2qWU7QdKU8/XkHqu6RJEDpYXvuvwgIyR17NcOstaUX0zsE5Ztw=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:SN7PR11MB8066.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(18002099003)(22082099003)(10067099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021121427099003)(261021123027099003)(261026140227099003)(261026121527099003)(261102123227099003)(261021135927099003)(261009220027099003)(261009221727099003)(261009221227099003)(261009223327099003)(261009223027099003)(56012099006)(11063799006)(4143699003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?BSrwYhn3kBAcwOQdUZ8VyMqC+t82dvzh/S+oudtzD3EbjYE5wUq1eJIKbBPp?=
+ =?us-ascii?Q?nH8KaLeIpedpcVT0KG0f2Yj7MhdVlMIRP6p7q3JHeeX2A5oZXiRtR0AS4ksx?=
+ =?us-ascii?Q?5GmX/2ARFEWJYntQSQnYUvXTOHofJc7e0zkrHsiS/ZPv3nlazSmMfQmJUo4D?=
+ =?us-ascii?Q?EDGyWDiTKNHgIpTMY1WIk0UNHTnr+CvebuubJwxxGL+LWEZCJORc2FJB78+X?=
+ =?us-ascii?Q?7fBG5XoXf9B3FooSoB63ky3S4MQZhystmN4Fpk6px4c4i+sU0R5D+WM2zaRG?=
+ =?us-ascii?Q?zrHDlmNONi1waCL4p3LHyj03py3v1XrysFN0CJo3GV3kjsPAHMfKpGladGR0?=
+ =?us-ascii?Q?L7w+tlX95/KEZT2iqZ92kXjOItCm2JqjH7+TfuQgvtHIpr9f5tBE2avdejFF?=
+ =?us-ascii?Q?mjJW2p/vY9Fv7Hair3sBOubVWEK9lz0rKfK5h18TgIe8aGCkmy5ZaiNO8cwJ?=
+ =?us-ascii?Q?D0UUXqEmMVgn27ptIe8qylVZSm9far+TWXX+nQiZbj1IkfKrgrT9qpbxaYRI?=
+ =?us-ascii?Q?VDLWJqrdqXn9cRSFRFep1d28TBC67J5NDmioWjOH3gtrOcrTaAlqf74m2Zd1?=
+ =?us-ascii?Q?R4LpfTL3bfywCW/M1nns98lps29M6dPS6HhwyzlCIas+JIrFkeIk6Sn35ogL?=
+ =?us-ascii?Q?5HKP1/mj2RF0Me4Neb6w3+wIXKL0yKSEZwpSPl9yIkdb8BFO7s8JGNZ1Qilo?=
+ =?us-ascii?Q?OkYUpr7IklE7ImOSK2XTgprvWo0fpoVMDLkBtO/yQ3hnITPMDovvGHdXXGk0?=
+ =?us-ascii?Q?lmZVLdAtm0cctR7qw1cn224NgPwyj/HKFxUBom4DlQ7/E9nz96Cj/uZYbL5E?=
+ =?us-ascii?Q?jUL7Xilz1YdO3A6yqis15Z9yO247wOkmM+6eGrI+ai46vKSocxtH7igKUBx2?=
+ =?us-ascii?Q?QTl1+oIh5I4Rmb3OS3cIT8qD+fX2e4YwP/22ZTUlz0WjR9/xJPM38ollRDIP?=
+ =?us-ascii?Q?EZ/w7SXpGrYT8ZVWo2hlasdyL/hHtPgm8Cn/fFfpKZVXnXBTyYtMYuQP4C7o?=
+ =?us-ascii?Q?fg+jMQCEYqMrN6I9RfALe25JdJSX+MSWXcLOLQ8N3ituLnRUhoHcvXMOaeoU?=
+ =?us-ascii?Q?UMZyQJYze+R5ibQ+G3YPqLRzDEVlThu7TaYlyUaItUV+ijmHHDOSkpUS0P1g?=
+ =?us-ascii?Q?4gQLheTrm5pykUGYTZ5XW0dR+An7ItFySBm+CvhZzjFg/tVD1qlDaRtzcDhc?=
+ =?us-ascii?Q?7GevkGyAuKvxmJcIvMy5U+7XYAxCycWL+Vjue3nGVC01wQq+euZOQ3bSq02+?=
+ =?us-ascii?Q?ddLLiVrhz/Gf0GX/kU5nlwtbJbY2KFHtMhP5FnH+l0aa+VZybX0gL/cHjbB3?=
+ =?us-ascii?Q?qYTT4eldI8E8zwq4kZsAJFuo5xCUKEQPc0kNaqMhyuQPyBNkpGYAMWuQQrt7?=
+ =?us-ascii?Q?MNoztrHtNiJrrJtwBBc8BktKYb5bFARBDJZl2UQhBAFFQPb9nezRvFG+xarZ?=
+ =?us-ascii?Q?Asgr+7Twm9TnD8qM7S+TMeuBkNwCHeSnWOiYIscGMU2CU744JaTWTKOCCsAj?=
+ =?us-ascii?Q?Jp1d8kr2lFubXiuCTv7Mt/Ls/h/YiiM52yzxO4fjY6gizF0fYZmFt1GncRpZ?=
+ =?us-ascii?Q?gX8BVkFgAjpTOh7tryPG2OPt38g6L6zOd9jC6LWMYg49GXBGLL0OyjGUUmbD?=
+ =?us-ascii?Q?y8xVaGU36C30wyBlxjqk3gFz3hcba53Fn1uyTxO80/INhNB6pFFyeoxjC1AJ?=
+ =?us-ascii?Q?do2RiY+RjPhzTyt3Tp8eE5hRpP3bQDgvHhImorrcSwXBQh5iY+aeWqnM5yNN?=
+ =?us-ascii?Q?a+mKeQ2BTnlSr20iJXxoGk9Zfq3iGCQ=3D?=
+X-Exchange-RoutingPolicyChecked: Em0CJtiY9tPusZEvRleI4e8+bQQYtt2Y1/kYE9J9s5IPe5/l4lQspqXLpCtSJuiMctMRQ8Eyr53Ottz3Z54tS4I9qTncGPN/HJKb1vcv/k0vc+6v3jTEJRLCZQGAdPksXX/x/fkx7xUOGn3V4tARa7fBVDk6rM8tlXTz+/UV1paPlcyGmtt22KMk3jpMK7cP5I8bt2c8x+eFbGGIBpyIz5jJI232NQcWIM488TEWkPsxY7bGSSdNSNzC2Fo9bO1XlHVt5669RVG7Yq5TX0HztPEEF6UX+fgilBsOveSKcrKD1AD+qGfcwo2Fi4JjmQnyyZnKPhZGAT2LEsGnAVq6pg==
+X-MS-Exchange-CrossTenant-Network-Message-Id: bea3ede5-8cd8-4746-2ed5-08df5b8cdef5
+X-MS-Exchange-CrossTenant-AuthSource: SN7PR11MB8066.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 15:54:30.6999 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: aJbs7c0gPRZLTaZYmTuuZZffOh1JgbjMwuAFUy30xs3GbFn8Qvqvaudd3/2KdQfuZ7ymssbMab2ziIAA0FyW124XqQDeXZUENOnU9pcDNUI=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM3PPFED6629EA1
+X-OriginatorOrg: intel.com
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,293 +151,71 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Huisong Li <lihuisong@huawei.com>
+On Sun, Nov 01, 2026 at 04:21:52PM -0700, Kevin Bowling wrote:
+> Add an optional interrupt interface to the FreeBSD UIO module. A writable
+> file may reserve MSI-X vector zero, enable or disable its kernel handler,
+> and receive a cumulative 32-bit event count through read and EVFILT_READ.
+> Device-specific interrupt acknowledgment remains the PMD's responsibility.
+> 
+> One open file description owns the vector; other opens can still map
+> BARs. Serialize BAR allocation and IRQ lifecycle operations, preserve
+> pending events across failed copyout, and release the handler and vector
+> when the owner's last reference closes. Refuse detach while device files
+> remain open and publish initialized device state atomically.
+> 
+> Enable bus mastering on the first writable open and disable it on the
+> last writable close, including process exit. Preserve DMA across temporary
+> BAR-mapping opens, duplicated descriptors, and secondary processes.
+> Read-only opens neither enable DMA nor retain it after the last writer
+> exits. Disable bus mastering before publishing or detaching the device.
+> 
+> Use PCI interrupt setup and teardown to unmask and mask the MSI-X vector.
+> Support control events only; MSI, INTx, and per-queue Rx interrupts are
+> outside this interface.
+> 
+> Add a hardware lifecycle regression covering ioctl permissions, mapping
+> and descriptor lifetime, ownership transfer, fork, and SIGKILL. Document
+> that applications must retain a writable descriptor while using DMA.
+> 
+> Signed-off-by: Kevin Bowling <kevin.bowling@kev009.com>
+> ---
+>  MAINTAINERS                           |   1 +
+>  app/test/test_nic_uio.py              | 140 ++++++++++
 
-The uncore power management API exposes frequency information that is
-useful for runtime monitoring, but currently can only be queried through
-application code calling the API directly. This makes it inconvenient
-for operators to inspect uncore frequency status on a running DPDK
-application.
+Not sure about this new file.
+Can you explain more the reason for implementing the testing using a python
+script. This does not integrate with our existing unit tests, and I would
+worry it becomes unmaintained quickly since it's very BSD specific, and
+needs to be manually run.
 
-Add telemetry endpoints to the power library so that uncore frequency
-information can be queried externally via the standard DPDK telemetry
-interface (e.g. dpdk-telemetry tool), without writing dedicated
-application code.
-
-Three commands are registered:
-- /power/uncore/topology: returns the number of packages and the number
-  of dies on each package.
-- /power/uncore/curr_freq: returns the current frequency index for a
-  given package and die.
-- /power/uncore/avail_freqs: returns the available frequencies for a
-  given package and die.
-
-The topology command takes no parameters and can be used to discover
-the valid package and die IDs. The other two commands take "pkg,die"
-as parameters and require the uncore power environment to be
-initialized.
-
-Documentation is updated to describe the new telemetry commands.
-
-Signed-off-by: Huisong Li <lihuisong@huawei.com>
-Signed-off-by: Shuaisong Yang <yangshuaisong@h-partners.com>
----
- doc/guides/prog_guide/power_man.rst    |  29 +++++
- doc/guides/rel_notes/release_27_03.rst |   7 ++
- lib/power/meson.build                  |   3 +-
- lib/power/rte_power_telemetry.c        | 160 +++++++++++++++++++++++++
- 4 files changed, 198 insertions(+), 1 deletion(-)
- create mode 100644 lib/power/rte_power_telemetry.c
-
-diff --git a/doc/guides/prog_guide/power_man.rst b/doc/guides/prog_guide/power_man.rst
-index 40ba7850a7..cbb1d304be 100644
---- a/doc/guides/prog_guide/power_man.rst
-+++ b/doc/guides/prog_guide/power_man.rst
-@@ -302,6 +302,35 @@ Get Num Pkgs
- Get Num Dies
-   Get the number of dies on a given package.
+>  doc/guides/freebsd_gsg/build_dpdk.rst |  25 ++
+>  kernel/freebsd/nic_uio/meson.build    |   2 +-
+>  kernel/freebsd/nic_uio/nic_uio.c      | 364 +++++++++++++++++++++++---
+>  kernel/freebsd/nic_uio/nic_uio.h      |  33 +++
+>  6 files changed, 531 insertions(+), 34 deletions(-)
+>  create mode 100644 app/test/test_nic_uio.py
+>  create mode 100644 kernel/freebsd/nic_uio/nic_uio.h
+>
  
-+Uncore Telemetry
-+~~~~~~~~~~~~~~~~
-+
-+The power library provides telemetry commands to query the uncore
-+topology and uncore frequency information.
-+The uncore power management environment must be initialized before using
-+these commands. Except for the topology command, the parameters are
-+specified as a comma-separated pair ``pkg,die`` (e.g. ``0,0``).
-+
-+#. Get the number of packages and the number of dies on each package::
-+
-+     --> /power/uncore/topology
-+     {"/power/uncore/topology": {"num_pkgs": 2, "pkg_0_dies": 1, "pkg_1_dies": 1}}
-+
-+#. Get the current frequency index for a given package and die::
-+
-+     --> /power/uncore/curr_freq,0,0
-+     {"/power/uncore/curr_freq": {"pkg": 0, "die": 0, "curr_freq_idx": 3}}
-+
-+#. Get the available frequencies for a given package and die::
-+
-+     --> /power/uncore/avail_freqs,0,0
-+     {"/power/uncore/avail_freqs": {"pkg": 0, "die": 0, "num_freqs": 4,
-+      "freq_0": 1800000000, "freq_1": 2000000000,
-+      "freq_2": 2200000000, "freq_3": 2400000000}}
-+
-+For more information on how to use the Telemetry interface, see
-+the :doc:`../howto/telemetry`.
-+
- References
- ----------
- 
-diff --git a/doc/guides/rel_notes/release_27_03.rst b/doc/guides/rel_notes/release_27_03.rst
-index e124891cf0..8d465e7027 100644
---- a/doc/guides/rel_notes/release_27_03.rst
-+++ b/doc/guides/rel_notes/release_27_03.rst
-@@ -60,6 +60,13 @@ New Features
-   Added the ``hisi_uncore`` driver for managing uncore frequency on
-   Hisilicon platforms via the Linux devfreq sysfs interface.
- 
-+* **Added uncore frequency telemetry.**
-+
-+  Added ``/power/uncore/topology``, ``/power/uncore/curr_freq`` and
-+  ``/power/uncore/avail_freqs`` telemetry commands to query the uncore
-+  topology (number of packages and dies), the current frequency index
-+  and the available frequencies of a given uncore package and die.
-+
- Removed Items
- -------------
- 
-diff --git a/lib/power/meson.build b/lib/power/meson.build
-index d89fb55514..292d31bf8a 100644
---- a/lib/power/meson.build
-+++ b/lib/power/meson.build
-@@ -20,6 +20,7 @@ sources = files(
-         'rte_power_pmd_mgmt.c',
-         'rte_power_qos.c',
-         'rte_power_uncore.c',
-+        'rte_power_telemetry.c',
- )
- headers = files(
-         'rte_power_cpufreq.h',
-@@ -33,4 +34,4 @@ driver_sdk_headers = files(
-         'power_uncore_ops.h',
- )
- 
--deps += ['timer', 'ethdev']
-+deps += ['timer', 'ethdev', 'telemetry']
-diff --git a/lib/power/rte_power_telemetry.c b/lib/power/rte_power_telemetry.c
-new file mode 100644
-index 0000000000..789b0635d4
---- /dev/null
-+++ b/lib/power/rte_power_telemetry.c
-@@ -0,0 +1,160 @@
-+/* SPDX-License-Identifier: BSD-3-Clause
-+ * Copyright(c) 2026 Huawei Technologies Co., Ltd
-+ */
-+
-+#include <ctype.h>
-+#include <errno.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+
-+#include <rte_telemetry.h>
-+#include <rte_power_uncore.h>
-+
-+#include "power_common.h"
-+
-+static int
-+parse_uncore_param(const char *params, unsigned int *pkg, unsigned int *die)
-+{
-+	unsigned long pkg_id, die_id;
-+	char *end = NULL;
-+
-+	if (params == NULL || params[0] == '\0' || !isdigit((unsigned char)params[0]))
-+		return -EINVAL;
-+
-+	pkg_id = strtoul(params, &end, 0);
-+	if (end == NULL || *end != ',')
-+		return -EINVAL;
-+	die_id = strtoul(end + 1, &end, 0);
-+	if (*end != '\0')
-+		return -EINVAL;
-+
-+	if (pkg_id > UINT_MAX || die_id > UINT_MAX)
-+		return -EINVAL;
-+
-+	*pkg = (unsigned int)pkg_id;
-+	*die = (unsigned int)die_id;
-+
-+	return 0;
-+}
-+
-+static int
-+handle_power_uncore_curr_freq(const char *cmd __rte_unused, const char *params,
-+		struct rte_tel_data *d)
-+{
-+	unsigned int pkg, die, curr_idx;
-+	int ret;
-+
-+	if (rte_power_get_uncore_env() == RTE_UNCORE_PM_ENV_NOT_SET)
-+		return -EINVAL;
-+
-+	ret = parse_uncore_param(params, &pkg, &die);
-+	if (ret != 0)
-+		return ret;
-+
-+	if (pkg >= rte_power_uncore_get_num_pkgs())
-+		return -EINVAL;
-+	if (die >= rte_power_uncore_get_num_dies(pkg))
-+		return -EINVAL;
-+
-+	ret = rte_power_get_uncore_freq(pkg, die);
-+	if (ret < 0)
-+		return ret;
-+	curr_idx = (unsigned int)ret;
-+
-+	rte_tel_data_start_dict(d);
-+	rte_tel_data_add_dict_uint(d, "pkg", pkg);
-+	rte_tel_data_add_dict_uint(d, "die", die);
-+	rte_tel_data_add_dict_uint(d, "curr_freq_idx", curr_idx);
-+	return 0;
-+}
-+
-+static int
-+handle_power_uncore_avail_freqs(const char *cmd __rte_unused, const char *params,
-+		struct rte_tel_data *d)
-+{
-+	unsigned int pkg, die, i;
-+	uint32_t *freqs;
-+	char key[16];
-+	int num_freqs;
-+	int ret;
-+
-+	if (rte_power_get_uncore_env() == RTE_UNCORE_PM_ENV_NOT_SET)
-+		return -EINVAL;
-+
-+	ret = parse_uncore_param(params, &pkg, &die);
-+	if (ret != 0)
-+		return ret;
-+
-+	if (pkg >= rte_power_uncore_get_num_pkgs())
-+		return -EINVAL;
-+	if (die >= rte_power_uncore_get_num_dies(pkg))
-+		return -EINVAL;
-+
-+	num_freqs = rte_power_uncore_get_num_freqs(pkg, die);
-+	if (num_freqs <= 0)
-+		return -EINVAL;
-+
-+	freqs = malloc(sizeof(uint32_t) * num_freqs);
-+	if (freqs == NULL)
-+		return -ENOMEM;
-+
-+	if (rte_power_uncore_freqs(pkg, die, freqs, num_freqs) != num_freqs) {
-+		free(freqs);
-+		return -EINVAL;
-+	}
-+
-+	rte_tel_data_start_dict(d);
-+	rte_tel_data_add_dict_uint(d, "pkg", pkg);
-+	rte_tel_data_add_dict_uint(d, "die", die);
-+	rte_tel_data_add_dict_uint(d, "num_freqs", num_freqs);
-+
-+	for (i = 0; i < (unsigned int)num_freqs; i++) {
-+		snprintf(key, sizeof(key), "freq_%u", i);
-+		rte_tel_data_add_dict_uint(d, key, freqs[i]);
-+	}
-+
-+	free(freqs);
-+	return 0;
-+}
-+
-+static int
-+handle_power_uncore_topology(const char *cmd __rte_unused,
-+		const char *params __rte_unused,
-+		struct rte_tel_data *d)
-+{
-+	unsigned int num_pkgs, num_dies, i;
-+	char key[16];
-+
-+	if (rte_power_get_uncore_env() == RTE_UNCORE_PM_ENV_NOT_SET)
-+		return -EINVAL;
-+
-+	num_pkgs = rte_power_uncore_get_num_pkgs();
-+	if (num_pkgs == 0)
-+		return -EINVAL;
-+
-+	rte_tel_data_start_dict(d);
-+	rte_tel_data_add_dict_uint(d, "num_pkgs", num_pkgs);
-+
-+	for (i = 0; i < num_pkgs; i++) {
-+		num_dies = rte_power_uncore_get_num_dies(i);
-+		if (num_dies == 0)
-+			return -EINVAL;
-+		snprintf(key, sizeof(key), "pkg_%u_dies", i);
-+		rte_tel_data_add_dict_uint(d, key, num_dies);
-+	}
-+
-+	return 0;
-+}
-+
-+RTE_INIT(power_uncore_init_telemetry)
-+{
-+	rte_telemetry_register_cmd("/power/uncore/topology", handle_power_uncore_topology,
-+			"Returns the number of packages and the number of dies "
-+			"on each package. No parameters.");
-+	rte_telemetry_register_cmd("/power/uncore/curr_freq", handle_power_uncore_curr_freq,
-+			"Returns the current frequency index of an uncore domain. "
-+			"Parameters: int pkg, int die");
-+	rte_telemetry_register_cmd("/power/uncore/avail_freqs", handle_power_uncore_avail_freqs,
-+			"Returns the available frequencies of an uncore domain. "
-+			"Parameters: int pkg, int die");
-+}
--- 
-2.45.1.windows.1
+<snip>
 
+> -int
+> -nic_uio_open(struct cdev *dev, int oflags, int devtype, struct thread *td)
+> +static void
+> +nic_uio_irq_disable(struct nic_uio_softc *sc)
+> +{
+> +	sx_assert(&sc->lock, SA_XLOCKED);
+> +	if (sc->irq_cookie != NULL) {
+> +		bus_teardown_intr(sc->dev_t, sc->irq, sc->irq_cookie);
+
+AI review flags that the return value of this call should probably be
+checked and errors propagated back.
+
+/Bruce
