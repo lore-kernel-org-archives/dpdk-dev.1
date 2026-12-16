@@ -2,80 +2,81 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AB84606A321
-	for <dpdk-dev@archiver.kernel.org>; Wed, 16 Dec 2026 18:02:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12256606A32F
+	for <dpdk-dev@archiver.kernel.org>; Wed, 16 Dec 2026 18:17:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D25qPLj2
+	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=nW2fOW5X
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 374A940245;
-	Wed, 16 Dec 2026 19:02:30 +0100 (CET)
-Received: from mail-pf1-x431.google.com (mail-pf1-x431.google.com
- [IPv6:2607:f8b0:4864:20::431])
- by mails.dpdk.org (Postfix) with ESMTPS id 597B140240
- for <dev@dpdk.org>; Wed, 16 Dec 2026 19:02:29 +0100 (CET)
-Received: by mail-pf1-x431.google.com with SMTP id
- d2e1a72fcca58-8a4c72951b8so1362892b3a.3
- for <dev@dpdk.org>; Wed, 16 Dec 2026 10:02:29 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 4D18940245;
+	Wed, 16 Dec 2026 19:17:53 +0100 (CET)
+Received: from mail-pl1-x62c.google.com (mail-pl1-x62c.google.com
+ [IPv6:2607:f8b0:4864:20::62c])
+ by mails.dpdk.org (Postfix) with ESMTPS id 8188E40240
+ for <dev@dpdk.org>; Wed, 16 Dec 2026 19:17:52 +0100 (CET)
+Received: by mail-pl1-x62c.google.com with SMTP id
+ d9443c01a7336-2f53ee71e36so457375ad.2
+ for <dev@dpdk.org>; Wed, 16 Dec 2026 10:17:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797444148; x=1798048948; darn=dpdk.org;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797445071;
+ x=1798049871; darn=dpdk.org; 
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=UHfbS4hPHfsi/rEpDieW9TNHTGa1aPBIxEWLc2vzqfg=;
- b=D25qPLj2cthCuS3mjVF59n6kDEU/PZBeti4XmlR+D8EXFuB8ehsqso4Xdg03ILR+QQ
- 76wvztlLnz9TTkD3AMtbYGhorT9eCQ+7mwgzmUI6tzXRRQJUjF8yr0SXlls6/vC8Rqs1
- w4KwUVxK/YSQ3SDxFHqQohFG8RGoqYO/r0XgGc/6cQor3c5k83GJNL9w7k5mK+4c9u2v
- 01eTjWhgZzNckQZXLVWyAs0WpZxLOxI1wnGMSOAb5lDWdTrmxtswwE0bVWh2Wb7En4cb
- lNe47URx+XdMhXXdGQ1fXsJ2eqaDm/dsM/sj6/8g7f09aogsKHwV3UBg083+Ke81+lC3
- 6nzQ==
+ bh=okN0B1UJ3eGUXW1kmyCIyd3MpeWCEI9N13HSJBywqHk=;
+ b=nW2fOW5XT1lKDDsqeIGrHaqAKEEpUJmoo+5ZLVVO0rotq0uTCG4olRQrf0gDRLPGWw
+ 86sYhjTzM08KfrRFCiBZimP3WsvXc9Llotf5INw2OJHelNSrX312yqVS269TfMmlVXo9
+ x8gz9R1S+f+6k2oj3dIQVZ4Sy3ABOlUHC1ojOEadZIaiQCpxLLonYvhHyL3xeEBlmFDF
+ nBJ3bFmlBg+uIYZRX5hsZjN3mD8Q0o4WdI8z6UetZqc1ns01pddvOsxualLLPU4+1Iw4
+ 6AuxE00/oFdk+SqcWhXhgUzt5ImwV9QN9lvdlGQNGQcveV82L9II9ZUkXVDcXyn9Op1p
+ DqcQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797444148; x=1798048948;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
+ d=1e100.net; s=20260707; t=1797445071; x=1798049871;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=UHfbS4hPHfsi/rEpDieW9TNHTGa1aPBIxEWLc2vzqfg=;
- b=TQDL/MKTBS+r/LfpbRQj8h6bNNTXJ0fCFfMFbbc1cbK82AG8MgjomXiQ70rO7Gb3Co
- c2x+zyojMK6gzhGYp07hQ5RHbk5cNaNQunQmXJVQHfoT2r3n/z9TmRZqMrCqXrM2Dltl
- X5hwQrPwwVRXXJGbCa25lqvrR2GsqQL/aCOCn3OME/A+Dc4wt2md4xp3+UynRkPz3Oh0
- n+nJNL2xiJ3vm02+kQynLhCXC5J9RORsGhlzBzWQ2bV+N+OSBpCCBQeewgxkZHs4mDm3
- 8yqlCTm8gTK92AXHvsdjIDf2D82JqvRgObXlg+CJbNF2YL8pmaiLN8Na3AelUixBYT9w
- JDXg==
-X-Forwarded-Encrypted: i=1;
- AL+hErGvGQFLGfXNpzGxSrKxBtN+mq8iVZi7vIYQcUpt0CJ13i/kNTSulCgnYZA3q+E/MrtdHoo=@dpdk.org
-X-Gm-Message-State: AB4q+uECJAtjkhOH/dcfLr7ft/MpDDeU1OvQcyyyfDz+/DJouG0ymFv5
- AFrjMxSoUtkFzBHau+dnArxxmZgW6LHCaBx/qzpCB+VA0VP1rtkmeejj
-X-Gm-Gg: AZFdTZeGaLNPVOqZzT62pfXf1kr3UUh88bRSyuuzepDDb4kbCGQcdBc8z0EeI4eSQ8/
- 5zcEEYW+Ix6Saan8O5NTGjO2QvTeX/RefKD/n7kZzAEDJlU2CcdXc7G6qShNFRKygfrpTitA2k+
- /yL6TPD793PfhGoiG1xboRMYPd3xH6sLzOYvJle5vcH/KburhL3q1raLpkawE7tgRy8wun/fafc
- IT2QbG9NKH1YBsZGfKSTOo852FIuw5Qb6f4l/gcjGvswScOjgIatAblbPd7L5TvU0qMfL24AMLE
- tG5c6DB2Hv7GiKQL5rL2J/jjPjkflgMUWCQjR9n2jQsTedIYwkZYIHx17gp26dbgbgRJlX3aegK
- j4Nafi5TX6Ih0a8m8tHISgVUcRaDbRzjfiFQDlX+Keh7i27U/lwMwq+rvjlbZGi8PAagbfWDUJa
- WfUpArtk+OSC4UjXySnRA5JSdoPjDmSqOXWLTRrIVcEsHsbCSTXKQx37o/qiVcKbCFY3M25MI6N
- memXYUaeT/nMRe9lFfUOcSLWLRRvq/UvcLHXSdMd3A/OsUrgRGImlTm0SUQ+8S4bYswOuePCZt+
- wzR2u8ldFFiY1ovAEpvU12yG2anFklzLBLQmY7h0gglBk8ZB0VIhlc+KIEEiqTCtHZEiDn+gRJy
- oUOqCPEGYRBht1sH4yOZk1DGS5eRu1Yrk9hoP5b/Zqg==
-X-Received: by 2002:a17:90b:3d83:b0:3a4:f8da:2478 with SMTP id
- 98e67ed59e1d1-3b94c9cad0cmr2345905a91.29.1797444147501; 
- Wed, 16 Dec 2026 10:02:27 -0800 (PST)
-Received: from matrix (c-73-222-131-163.hsd1.ca.comcast.net. [73.222.131.163])
+ bh=okN0B1UJ3eGUXW1kmyCIyd3MpeWCEI9N13HSJBywqHk=;
+ b=VJYW/nX9EP8RGLJ8/HrzLTTWM8WgzNi0166OjmJeA1xSsAS4qliPlVIY3sJr4iy22W
+ XzmiyOZEZ+9uzGk1VvdTq/lZHDEmmv9+IeFkWqTmR4fcZov7R5YmREyOBBd2uw7qG4Fw
+ UMpM1AiroW/Ulu9spHwvzgyVq2ikfybuwIN19b/onJMLJHDFcdTXPuUGX5no+2d46M5x
+ +KorOZC/wM6lPIfwuIO+bl89XutDlOIXrMtZ3sDy4bgweMjufm5AhNmyBAp1ph/J7gNj
+ R/UWfDWsf/qxm0u/5AsJ/oHSOOH8GnKijsJL57t44TbPCrtZNEmL941mUbZUk+QOG3/o
+ 3qJg==
+X-Gm-Message-State: AB4q+uE5kdhwI87cs+PxdsLsmnXd6EPdxIOvnfU01CZQXTkl0/GrDkjJ
+ CUVfnh1RJAHnhPVqQaLE+5/cCFsl1zHoxlRpZ7WZ6XtYT/3vD/mTpOs0IuVmzWbZfrOJbzcVltF
+ kb5MRU3Q=
+X-Gm-Gg: AZFdTZfGBiY/Tkz/fun5n0bg51LW7IETDWGzPBaoNvXMKu3Lj7ukEP1COEy3I9/V8y3
+ /fXgPhQuyKzxMSG5EEGllK6Fc4Ws9nuV3zKMpF3nmiRy/0rOrptY7LGBEGh0huyhxuPkxtoRU5c
+ w9xW+8Bt9w5JiQV2260urlsYm5OZfVSJSd0pcYcyi5DOkUrRDrDYdiNqEVL48dt3bB+N5QQWRn5
+ GvXAlCREW5oqfslxlv8lpg2vn6c7fu3llnuK+43rDYg9rZZX0qbRtSrjoxCvmF0LGDh32kLslW/
+ wW06vPeYLwCwgJH/fWqhypmSLVLeZnYxVtCKURNF84kNwsMBjf8hrUh8v/704EqV/Qo27TbnIcR
+ WDbf/IBbQYYEGwhtXrlPxr/hHx8xXvyLRY7JP+4g7tUqEETa46WUkN7cubAoSKyanssCMmShWFB
+ Pws++TTAj37a/hzltFVR2w1PdYxP4yf4aqdEU8C27r9DbNWOxHAzq2DnpZk9AzHGEms0bwDlvXE
+ 1A/hBmdia56I61BGc1jIwlDfcx7HKeo7AhdB5crwk4sBd38b1a4ncgYebnukAAyuF65Asg8QgdT
+ zIHj5+zSte31xhSmGcXu1N8ARMVD2adC29c3gNeeYQc7b4pJgI8bohNUvXXOkt8Cl3kEqABazNc
+ pkmixPWYtI4746//Z
+X-Received: by 2002:a17:902:e550:b0:2f5:30b9:108c with SMTP id
+ d9443c01a7336-2f530b913demr23260555ad.32.1797445070799; 
+ Wed, 16 Dec 2026 10:17:50 -0800 (PST)
+Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b945e3cea7sm3772489a91.1.2026.12.16.10.02.26
+ d9443c01a7336-2f509cc6895sm53548475ad.64.2026.12.16.10.17.50
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 10:02:27 -0800 (PST)
-Date: Wed, 16 Dec 2026 10:01:55 -0800
-From: Kumar Sanghvi <divinekumar@gmail.com>
-To: Bruce Richardson <bruce.richardson@intel.com>
-Cc: Thomas Monjalon <thomas@monjalon.net>, dev@dpdk.org, ksanghvi@zscaler.com
-Subject: Re: [PATCH] kernel/freebsd: add NUMA domain selection for contigmem
-Message-ID: <ayLSEw+xXLQWu27W@matrix>
-References: <20261024174117.804304-1-divinekumar@gmail.com>
- <ayJynG76BVe3e27M@bricha3-mobl1.ger.corp.intel.com>
+ Wed, 16 Dec 2026 10:17:50 -0800 (PST)
+Date: Wed, 16 Dec 2026 09:46:30 -0800
+From: Stephen Hemminger <stephen@networkplumber.org>
+To: Dimon Zhao <dimon.zhao@nebula-matrix.com>
+Cc: dev@dpdk.org
+Subject: Re: [PATCH v3 0/2] net/nbl: update Leonis mailbox writes and Rx
+ startup encoding
+Message-ID: <20261216094630.345d2889@phoenix.local>
+In-Reply-To: <20261216031631.1723200-1-dimon.zhao@nebula-matrix.com>
+References: <20261215035002.930103-2-dimon.zhao@nebula-matrix.com>
+ <20261216031631.1723200-1-dimon.zhao@nebula-matrix.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayJynG76BVe3e27M@bricha3-mobl1.ger.corp.intel.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -85,72 +86,43 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wednesday, December 12/16/26, 2026 at 11:14:36 +0000, Bruce Richardson wrote:
-> Thanks for the patch, and agree that NUMA awareness in contigmem is
-> something that is needed. [Note that there was a previous suggested patch
-> to add this too [1], but it was never followed up sadly]
+On Wed, 16 Dec 2026 11:16:28 +0800
+Dimon Zhao <dimon.zhao@nebula-matrix.com> wrote:
 
-Thanks for the review, and for the pointer to Jake's patch.
-
+> Flush posted writes once per Leonis mailbox queue configuration
+> table. Keep the 400 us wait after the queue control update and the
+> original mailbox doorbell delays.
 > 
-> While that
-> makes sense right now in DPDK, I am currently working on a patchset for
-> FreeBSD to add in multi-instance support for DPDK. If we consider
-> multi-instance and NUMA together, we need a setup where we can allocate
-> memory for one process on one NUMA domain, and memory for other processes
-> on a different NUMA domain.
-
-That makes sense, and I'm happy to rework this into a more complete
-solution rather than add a single-domain setting that would need to be
-replaced later.
-
-Multi-instance with per-domain memory is also our use case, with
-several DPDK instances per host on dual-socket systems, and NUMA-aware
-multi-instance support in contigmem has been on our list for upstream
-work. So I'd be glad to help with your multi-instance patchset, whether
-by reviewing, testing on dual-socket hardware, or contributing patches
-for the contigmem side.
-
-Which direction are you taking for multi-instance: buffer ranges on a
-single device, or one device per instance? If your patches are
-available somewhere, even as work in progress, I'd like to align the
-NUMA support with them.
-
-
-> I think rather than just one parameter giving the domain
-> for allocation, we need to add support for allocating a number of buffers
-> per domain. For example, as well as supporting "hw.contigmem.num_buffers",
-> we should also support setting "hw.contigmem.num_bufs_domX" per numa
-> domain.
+> Place the Rx startup wrap flag in bit 15 of the tail field. Initial
+> provisioning leaves the producer index and wrap flag at zero, so
+> startup still writes the queue ID alone.
 > 
-> That would likely in turn lead to more settings being reported out to DPDK,
-> such as the memory domain per buffer - or perhaps alternatively multiple
-> contigmem nodes, one per domain (backward compatibilty being a possible
-> concern here).
+> Tested on Leonis M18120 with firmware 1.5.19 (build 20261118).
+> The tests covered both PFs in coexistence mode, native PF1, and
+> a native VF from each PF. Native mailbox queue bring-up and reset
+> were exercised twice per configuration, with zero mailbox timeouts.
 > 
-> What do you think?
+> Changes in v3
+> - Describe the Rx startup tail change as an encoding cleanup and
+>   explain why both expressions write the queue ID alone at startup.
+> 
+> Changes in v2
+> - Flush the mailbox configuration writes once per table and retain
+>   the wait for queue state changes.
+> - Include the Rx startup tail encoding and explain the initial
+>   doorbell value.
+> - Keep Tx and Rx runtime doorbell notifications in the Draco
+>   datapath series.
+> 
+> Dimon Zhao (2):
+>   net/nbl: flush Leonis mailbox writes once per table
+>   net/nbl: align Leonis Rx startup tail encoding
 
-I see two possible directions:
 
-- A single device with per-domain buffer counts (num_bufs_dom<N>, or a
-  socket-mem style string as you suggested on Jake's patch), plus a
-  read-only hw.contigmem.domain.<i> next to hw.contigmem.physaddr.<i>.
-  The existing sysctls and buffer numbering stay the same, so the
-  current EAL keeps working, and a follow-up EAL change would set the
-  memseg socket_id from it, together with real lcore socket IDs
-  (eal_cpu_socket_id() currently returns 0 on FreeBSD).
-
-- Multiple contigmem devices, which may fit multi-instance more
-  naturally, since each process could own its device and buffers, at
-  the cost of a new naming scheme and EAL changes to select the device.
-
-
-Thanks,
-Kumar.
+Applied to next-net
