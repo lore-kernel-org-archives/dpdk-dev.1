@@ -2,80 +2,79 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B39D606A31D
-	for <dpdk-dev@archiver.kernel.org>; Wed, 16 Dec 2026 17:04:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C081D606A31D
+	for <dpdk-dev@archiver.kernel.org>; Wed, 16 Dec 2026 17:26:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=DWVV1pGM
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=s85NNPql
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id CCA9D40245;
-	Wed, 16 Dec 2026 18:04:12 +0100 (CET)
-Received: from mail-pl1-x62e.google.com (mail-pl1-x62e.google.com
- [IPv6:2607:f8b0:4864:20::62e])
- by mails.dpdk.org (Postfix) with ESMTPS id 521A540240
- for <dev@dpdk.org>; Wed, 16 Dec 2026 18:04:11 +0100 (CET)
-Received: by mail-pl1-x62e.google.com with SMTP id
- d9443c01a7336-2f045b921caso14028815ad.3
- for <dev@dpdk.org>; Wed, 16 Dec 2026 09:04:11 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id C3E354028E;
+	Wed, 16 Dec 2026 18:26:06 +0100 (CET)
+Received: from mail-pg1-x532.google.com (mail-pg1-x532.google.com
+ [IPv6:2607:f8b0:4864:20::532])
+ by mails.dpdk.org (Postfix) with ESMTPS id 361CC40245
+ for <dev@dpdk.org>; Wed, 16 Dec 2026 18:26:05 +0100 (CET)
+Received: by mail-pg1-x532.google.com with SMTP id
+ 41be03b00d2f7-ce1b6a65227so993476a12.1
+ for <dev@dpdk.org>; Wed, 16 Dec 2026 09:26:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797440649;
- x=1798045449; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797441963;
+ x=1798046763; darn=dpdk.org; 
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=cIXS9XA9GxXCa8eCH7XpTxEg4gu/20hDKl4/B80aQVA=;
- b=DWVV1pGMcGuukLTkulRKxH7tPkdC2rD1lBR3NnjroVN1VRCfewuJJ4SXCMV5Ke4Vtd
- Rgaty/fstp6tnXfeIqUhVJKFfCW0OnrJ9xASB5TiHB/2sejuZy4Ev/5ZDZNPPz+Y2Cs/
- RJHzuaf8hdhyRyKVVUq4VijRQXQ2Sq23pfWukMgzXhTuqFdH3HDmfeXZNkcIEkddGmzx
- /gsqGH6e0BRH/u4WwmRrJgYHnR2JEbAwDLBD21dh4TVK4OSBJc3GEzZY8BEMhZAEVlqY
- S9VpTDhL2ZNQpsdWTCFeOj41oCnaSKuxSjHAgD25pDVV4lMRnnw8m6gN3iz5vLQ/BCpK
- KMzA==
+ bh=fNgafP/qWwAePbXuy2IpTdUj72snqanFHsqWgZhZWEE=;
+ b=s85NNPqlRHdENH92fYmknJ70afeeQezNPupamdu1h5yN3STW8QaQc2kzu0fHfpezEh
+ DYZifjXJDk9aYTJO+2IzM97HIFlfHSQ/zXg78Bff82iZzbxKwawfeFRjqLGjtwiYB0Na
+ C3WOfttHWyEwVCWAH9/uafpNmpNhHbkOrViiRyIjucxJr/wUqYO4/ffsO/pE0WGQ3ZnA
+ EXzoH7OzWWHDasOvDg8fHdP7COWw5Pii8sfxNOTsmqMsqVLW83jVrvRt/xxog1DrGKfx
+ NkO+v77CPBbs5C5Yz+WAPUlgXtgxJWnjrMpA4PnEV0Xt3dXY1mLtYmfZQj7auq9963Nb
+ Miyg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797440649; x=1798045449;
+ d=1e100.net; s=20260707; t=1797441963; x=1798046763;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=cIXS9XA9GxXCa8eCH7XpTxEg4gu/20hDKl4/B80aQVA=;
- b=VTOdx9DftVCQdLgsl9K7pqoBIWb7mjq3SNK6HfPxZ7VXkck23tD/tmz37sVw0D+U/s
- 80ndfvLgkJwQxkt+jahu0qV38uCUFVoOgDdFQJAjFn45A2ZllhjVxXSRrMh+d9MeOMN/
- Xm661/+MHZSi2XChmdz9yThTYbbv0urhOr5EtPDsaT+kloPqmk61Ee2inn0yn3QtZmT/
- rPOUxldp6tQ5pEXXYMDABwXxL38pIiVxEyYN2AE15mtt07VPDJ15zcX8Wk9NYQq3OfdB
- FoHWpvflSks0dnnNjx2NRpufR78ccOv+UkM5iQD6+3A7Fr16GAf1X5FmKWJflYgyQUtc
- XH1Q==
-X-Gm-Message-State: AB4q+uE+2XHOOsRYXt/63UmFko/lGeUfIkRKG4U33wvOsbFDgCORMIW3
- LbiLICt+vrgfbpEm6gjVZpdDDsk1IqfnP2AWUgesgZG3E+M9TgCAQX2s9l5N+prvCmM=
-X-Gm-Gg: AZFdTZeZ+bwzQBzE3vgFeDzC8ZoCepXTZpz3nC8TEkcpr7MBTiPLXGjaFja0w68Qgd/
- qq8kA+0iL+5/Dd6UF0Lx6j8rHxKmL2eIFH6QLi6OTEFxd94JIFg5kdNX2nUZPSKOY4wGRrt/5tQ
- HQUZgxC75TI3yML/8KQhuhqK8ByE+yfbDuCWWLHDN2I1KhAzQXijbfNlvIFBL3c3qOS5mfm4GY4
- NZPlbNawQ/rVGsOslTreS8szK6UjNDkfGnVoNo/Sko2r5j0d12yK2Pt31tHElYwI6lsk+/YaLL2
- /lVr1Eyam4LlIpU/uz0zlLODZsn+1wmBtRqFQnoQ95OCq/gdfNIufYFv0qtKXT/tx0L2yndnMFS
- 3CPvEh96TcFrF25PjdSplwlG9hx1NmwyPrg+8uGpjf92osMs6p6xa1VP6iXMDJ/ljgIrJHkL2d5
- 6eYUccg5luDNgTv8SvKwHaMbVy+k+DKd86wdp3aJTt9DZRA4oO0IzWtc1qfOwrq9F6l9W95PL4k
- V6qhHJO5pO5VM02r53oAOoFouCYOgMTAECa0i6jcfjH2E46svT9T8HEaVRbR9DnPnr6nIfYyobi
- XDv8No7Fz/EVW7E5XoW0k8dDJF8MkLS6na8NZKSmouwS6TiodtANB/+JdRNiTSL9CuyEBg9vbmk
- ToVMDnSwKSF6G7mjt
-X-Received: by 2002:a17:903:240d:b0:2f4:984d:5757 with SMTP id
- d9443c01a7336-2f5211daae1mr30676885ad.2.1797440649255; 
- Wed, 16 Dec 2026 09:04:09 -0800 (PST)
+ bh=fNgafP/qWwAePbXuy2IpTdUj72snqanFHsqWgZhZWEE=;
+ b=J+mkosBya+oB8Ph5dRwJbSIiAAiTzUe3Db6N698t/WdiNyuXTYsB9hPgOWQxWQGh3Q
+ Up7LPI7GsbPC0vcsNFRygaWizirvWmmBtKkPW4JqKuuK90d1CDtJ7goYYkvphUSu4xbA
+ is8FtaJaI7QqlalkBzeiz+SopmIWBI/KpbQ8NSOCpeGKyTBEVBvLm9LdD28NAenbPSO2
+ vzbjPzdpt15a7oRPtq9DaeuWvHBJ+O5MNZMhnTD7n+zkRsohxCoMpFXgMzDl9hOYOD/a
+ OCsEux/7mRFdw0gztOfhnYzq+6mMTqc6SfLvFvHAIm9Cv2QydsS68i19Hn60YO8tvk4S
+ UEXg==
+X-Gm-Message-State: AB4q+uFUfBpUbdNCSlYjBnfJwGcbLcy3/h0oXjIAb41uc+n9tmtpn0/V
+ hOWI71r4qfkO9h/VFA0gIGzQAhJ7EdaAX4dLj9OQTiZbHgXHjb49QbmgRrpCapXAfSg=
+X-Gm-Gg: AZFdTZdToDuev+Z+Ulw4U8yNzMjtDRw/Sv4kueflsuY1P3fkBK9kWjTs1pA3H+ON5t1
+ l8JIDTHakZM9pOSQOxnVyyvZOOP5Av3lSfjIJgOnOWPaHxhkFXZB2Uxry90MtXDKz5v6XwoYhdP
+ QBU/aH3IEFElx/Oj/QDbOcfvw3rVMI2vwO4cZLPWTLaOpirCiU94i8zkKjJDDrHgrefX1viMEBR
+ WD9r2CuLzSXQtYOdU02WFAjwXgaT6Re9gpcT+5zPux3vCGk2yrS0Vki/qtAWT/Ib/6htBM/mVRs
+ CQdCiRtP7mZi5FZ5HMYOCvVIadw5DWqKx3xHC7Vx+OyqQeZtbh42PjUSIbs6gaBFyBpgBOcNgyi
+ x2lz2XbfThWK95ptR9lPKi1bbHLcvguo/HfoyZcT4kubPSYeq8i9jnj3SrwZbO+TfQF7afJRHX7
+ FoFQaaP2EbS7MfVhtmXJ6TzCP2fvpiVDITmSOJRtloa5z5JjLafIhJ6tmPglRKPl1u5n9dthOMM
+ vcRM7qEvpaiq7Mcsb3jyb2Ao5nBKRJBrjWZZVEIqxMp74mvoweatO16sGH9SDDeB6dF1D8pJKvO
+ iozHtaUSQfD8ip+N97IoqM+dowLTTOnYodrEsl6abRziadXJIHVKHRlN/0yMeo+Gp/+ZwQyMWS8
+ xjS9UJjaKwjigF7PP8PD1XNrOAgBtoWoWdt1Isw==
+X-Received: by 2002:a17:90b:4c43:b0:3b9:3017:2b59 with SMTP id
+ 98e67ed59e1d1-3b94c9e5f54mr2765010a91.59.1797441963413; 
+ Wed, 16 Dec 2026 09:26:03 -0800 (PST)
 Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f509cfc4c0sm52420395ad.72.2026.12.16.09.04.08
+ d2e1a72fcca58-8ef79be2b51sm5917737b3a.28.2026.12.16.09.26.02
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 09:04:08 -0800 (PST)
-Date: Wed, 16 Dec 2026 09:04:06 -0800
+ Wed, 16 Dec 2026 09:26:03 -0800 (PST)
+Date: Wed, 16 Dec 2026 09:26:01 -0800
 From: Stephen Hemminger <stephen@networkplumber.org>
-To: Radu Nicolau <radu.nicolau@intel.com>
-Cc: <dev@dpdk.org>, Kai Ji <kai.ji@intel.com>
-Subject: Re: [PATCH] crypto/ipsec_mb: small performance improvement
-Message-ID: <20261216090406.34b96391@phoenix.local>
-In-Reply-To: <f0a69f44-2e12-48f3-8cc8-ec14108f74f8@intel.com>
-References: <20261208122927.140035-1-radu.nicolau@intel.com>
- <20261215065845.7bc16254@phoenix.local>
- <f0a69f44-2e12-48f3-8cc8-ec14108f74f8@intel.com>
+To: Amiya Ranjan Mohakud <amiyaranjan.mohakud@gmail.com>
+Cc: dev@dpdk.org, longli@microsoft.com, weh@microsoft.com, stable@dpdk.org
+Subject: Re: [PATCH v2] net/mana: fix port teardown in PCI remove
+Message-ID: <20261216092601.411498e4@phoenix.local>
+In-Reply-To: <20261216114109.82220-1-amiyaranjan.mohakud@gmail.com>
+References: <20261214062156.33452-1-amiyaranjan.mohakud@gmail.com>
+ <20261216114109.82220-1-amiyaranjan.mohakud@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -92,210 +91,103 @@ X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 16 Dec 2026 11:01:43 +0000
-Radu Nicolau <radu.nicolau@intel.com> wrote:
+On Wed, 16 Dec 2026 17:11:09 +0530
+Amiya Ranjan Mohakud <amiyaranjan.mohakud@gmail.com> wrote:
 
-> On 15-Dec-26 2:58 PM, Stephen Hemminger wrote:
-> > On Tue,  8 Dec 2026 12:29:23 +0000
-> > Radu Nicolau <radu.nicolau@intel.com> wrote:
-> > =20
-> >> Merge if statement into the switch statement below,
-> >> gaining ~10 cycles per packet.
-> >>
-> >> Using __rte_always_inline gained ~5 cycles on each case.
-> >>
-> >> Signed-off-by: Radu Nicolau <radu.nicolau@intel.com>
-> >> --- =20
-> > You could use flag to see if/why compiler doesn't inline.
-> > Other parts are good. AI analysis below =20
->=20
-> I broke down the patch as run some analysis on the inline changes. We=20
-> have the reason gcc doesn't inline, and measurements for=20
-> both=C2=A0set_mb_job_params and=C2=A0post_process_mb_job.
->=20
-> gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
-> Copyright (C) 2023 Free Software Foundation, Inc.
-> This is free software; see the source for copying conditions. There is NO
-> warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOS=
-E.
->=20
->=20
->=20
-> ../drivers/crypto/ipsec_mb/pmd_aesni_mb.c:2858:14: missed:=C2=A0 =C2=A0wi=
-ll not=20
-> early inline: aesni_mb_dequeue_burst/7321->set_mb_job_params/7304,=20
-> growth 901 exceeds --param early-inlining-insns
-> ../drivers/crypto/ipsec_mb/pmd_aesni_mb.c:2858:14: missed:=C2=A0 =C2=A0no=
-t=20
-> inlinable: aesni_mb_dequeue_burst/7321 -> set_mb_job_params/7304,=20
-> --param max-inline-insns-single limit reached
-> ../drivers/crypto/ipsec_mb/pmd_aesni_mb.c:1959:27: missed:=C2=A0 =C2=A0no=
-t=20
-> inlinable: set_mb_job_params/7304 ->=20
-> aesni_mb_digest_appended_in_src/7303, --param max-inline-insns-auto=20
-> limit reached
-> ../drivers/crypto/ipsec_mb/pmd_aesni_mb.c:2858:14: missed:=C2=A0 =C2=A0no=
-t=20
-> inlinable: aesni_mb_dequeue_burst/7321 -> set_mb_job_params/7304,=20
-> --param large-function-growth limit reached
-> ../drivers/crypto/ipsec_mb/pmd_aesni_mb.c:2858:14: missed:=C2=A0 =C2=A0no=
-t=20
-> inlinable: aesni_mb_dequeue_burst/7321 -> set_mb_job_params/7304,=20
-> --param large-function-growth limit reached
->=20
->=20
-> ../drivers/crypto/ipsec_mb/pmd_aesni_mb.c:2900:10: missed:=C2=A0 =C2=A0wi=
-ll not=20
-> early inline: aesni_mb_dequeue_burst/7321->post_process_mb_job/7310,=20
-> call is cold and code would grow at least by 195
-> ../drivers/crypto/ipsec_mb/pmd_aesni_mb.c:2882:9: missed:=C2=A0 =C2=A0wil=
-l not=20
-> early inline: aesni_mb_dequeue_burst/7321->post_process_mb_job/7310,=20
-> call is cold and code would grow at least by 195
-> ../drivers/crypto/ipsec_mb/pmd_aesni_mb.c:2793:10: missed:=C2=A0 =C2=A0wi=
-ll not=20
-> early inline: aesni_mb_dequeue_burst/7321->post_process_mb_job/7310,=20
-> call is cold and code would grow at least by 195
-> ../drivers/crypto/ipsec_mb/pmd_aesni_mb.c:2900:10: missed:=C2=A0 =C2=A0no=
-t=20
-> inlinable: aesni_mb_dequeue_burst/7321 -> post_process_mb_job/7310,=20
-> --param max-inline-insns-single limit reached
-> ../drivers/crypto/ipsec_mb/pmd_aesni_mb.c:2882:9: missed:=C2=A0 =C2=A0not=
-=20
-> inlinable: aesni_mb_dequeue_burst/7321 -> post_process_mb_job/7310,=20
-> --param max-inline-insns-single limit reached
-> ../drivers/crypto/ipsec_mb/pmd_aesni_mb.c:2793:10: missed:=C2=A0 =C2=A0no=
-t=20
-> inlinable: aesni_mb_dequeue_burst/7321 -> post_process_mb_job/7310,=20
-> --param max-inline-insns-single limit reached
-> ../drivers/crypto/ipsec_mb/pmd_aesni_mb.c:2435:5: missed:=C2=A0 =C2=A0not=
-=20
-> inlinable: post_process_mb_job/7310 ->=20
-> aesni_mb_digest_appended_in_src/7303, --param max-inline-insns-auto=20
-> limit reached
->=20
->=20
->=20
-> ./build/app/dpdk-test-crypto-perf --no-pci -l 15-20=C2=A0 --vdev=20
-> crypto_aesni_mb -- \
-> --devtype crypto_aesni_mb --ptest throughput --optype cipher-only \
-> --cipher-algo aes-cbc --cipher-op decrypt --cipher-key-sz 16=20
-> --cipher-iv-sz 16 \
-> --buffer-sz 64 --burst-sz 32 --total-ops 500000000
->=20
->=20
-> Reference:
->  =C2=A0 =C2=A0 lcore id=C2=A0 =C2=A0 Buf Size=C2=A0 Burst Size=C2=A0 =C2=
-=A0 Enqueued=C2=A0 =C2=A0 Dequeued Failed=20
-> Enq=C2=A0 Failed Deq=C2=A0 =C2=A0 =C2=A0 =C2=A0 MOps=C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 Gbps=C2=A0 Cycles/Buf
->=20
->  =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 18=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-64=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 32=C2=A0 =C2=A0500000000=C2=A0 =C2=A05=
-00000000 =C2=A0 =C2=A0 =C2=A00=C2=A0 =C2=A0=20
->  =C2=A0 =C2=A0 =C2=A0 =C2=A00=C2=A0 =C2=A012.308145=C2=A0 =C2=A0 6.301770=
-=C2=A0 =C2=A0 =C2=A0 194.99
->  =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 17=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-64=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 32=C2=A0 =C2=A0500000000=C2=A0 =C2=A05=
-00000000 =C2=A0 =C2=A0 =C2=A00=C2=A0 =C2=A0=20
->  =C2=A0 =C2=A0 =C2=A0 =C2=A00=C2=A0 =C2=A012.280365=C2=A0 =C2=A0 6.287547=
-=C2=A0 =C2=A0 =C2=A0 195.43
->  =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 16=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-64=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 32=C2=A0 =C2=A0500000000=C2=A0 =C2=A05=
-00000000 =C2=A0 =C2=A0 =C2=A00=C2=A0 =C2=A0=20
->  =C2=A0 =C2=A0 =C2=A0 =C2=A00=C2=A0 =C2=A012.281104=C2=A0 =C2=A0 6.287925=
-=C2=A0 =C2=A0 =C2=A0 195.42
->  =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 20=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-64=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 32=C2=A0 =C2=A0500000000=C2=A0 =C2=A05=
-00000000 =C2=A0 =C2=A0 =C2=A00=C2=A0 =C2=A0=20
->  =C2=A0 =C2=A0 =C2=A0 =C2=A00=C2=A0 =C2=A012.257753=C2=A0 =C2=A0 6.275970=
-=C2=A0 =C2=A0 =C2=A0 195.79
->  =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 19=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-64=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 32=C2=A0 =C2=A0500000000=C2=A0 =C2=A05=
-00000000 =C2=A0 =C2=A0 =C2=A00=C2=A0 =C2=A0=20
->  =C2=A0 =C2=A0 =C2=A0 =C2=A00=C2=A0 =C2=A012.257530=C2=A0 =C2=A0 6.275855=
-=C2=A0 =C2=A0 =C2=A0 195.80
-> Average Cycles/Buf 195.486
->=20
->=20
-> __rte_always_inline set_mb_job_params
->  =C2=A0 =C2=A0 lcore id=C2=A0 =C2=A0 Buf Size=C2=A0 Burst Size=C2=A0 =C2=
-=A0 Enqueued=C2=A0 =C2=A0 Dequeued Failed=20
-> Enq=C2=A0 Failed Deq=C2=A0 =C2=A0 =C2=A0 =C2=A0 MOps=C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 Gbps=C2=A0 Cycles/Buf
->=20
->  =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 17=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-64=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 32=C2=A0 =C2=A0500000000=C2=A0 =C2=A05=
-00000000 =C2=A0 =C2=A0 =C2=A00=C2=A0 =C2=A0=20
->  =C2=A0 =C2=A0 =C2=A0 =C2=A00=C2=A0 =C2=A012.873163=C2=A0 =C2=A0 6.591059=
-=C2=A0 =C2=A0 =C2=A0 186.43
->  =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 18=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-64=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 32=C2=A0 =C2=A0500000000=C2=A0 =C2=A05=
-00000000 =C2=A0 =C2=A0 =C2=A00=C2=A0 =C2=A0=20
->  =C2=A0 =C2=A0 =C2=A0 =C2=A00=C2=A0 =C2=A012.844483=C2=A0 =C2=A0 6.576375=
-=C2=A0 =C2=A0 =C2=A0 186.85
->  =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 19=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-64=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 32=C2=A0 =C2=A0500000000=C2=A0 =C2=A05=
-00000000 =C2=A0 =C2=A0 =C2=A00=C2=A0 =C2=A0=20
->  =C2=A0 =C2=A0 =C2=A0 =C2=A00=C2=A0 =C2=A012.801747=C2=A0 =C2=A0 6.554495=
-=C2=A0 =C2=A0 =C2=A0 187.47
->  =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 20=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-64=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 32=C2=A0 =C2=A0500000000=C2=A0 =C2=A05=
-00000000 =C2=A0 =C2=A0 =C2=A00=C2=A0 =C2=A0=20
->  =C2=A0 =C2=A0 =C2=A0 =C2=A00=C2=A0 =C2=A012.696605=C2=A0 =C2=A0 6.500662=
-=C2=A0 =C2=A0 =C2=A0 189.03
->  =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 16=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-64=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 32=C2=A0 =C2=A0500000000=C2=A0 =C2=A05=
-00000000 =C2=A0 =C2=A0 =C2=A00=C2=A0 =C2=A0=20
->  =C2=A0 =C2=A0 =C2=A0 =C2=A00=C2=A0 =C2=A012.690235=C2=A0 =C2=A0 6.497400=
-=C2=A0 =C2=A0 =C2=A0 189.12
-> Average Cycles/Buf 187.78 - 7.706 cycles or 3.94% improvement
->=20
->=20
-> __rte_always_inline set_mb_job_params and post_process_mb_job
->  =C2=A0 =C2=A0 lcore id=C2=A0 =C2=A0 Buf Size=C2=A0 Burst Size=C2=A0 =C2=
-=A0 Enqueued=C2=A0 =C2=A0 Dequeued Failed=20
-> Enq=C2=A0 Failed Deq=C2=A0 =C2=A0 =C2=A0 =C2=A0 MOps=C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 Gbps=C2=A0 Cycles/Buf
->=20
->  =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 18=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-64=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 32=C2=A0 =C2=A0500000000=C2=A0 =C2=A05=
-00000000 =C2=A0 =C2=A0 =C2=A00=C2=A0 =C2=A0=20
->  =C2=A0 =C2=A0 =C2=A0 =C2=A00=C2=A0 =C2=A013.265975=C2=A0 =C2=A0 6.792179=
-=C2=A0 =C2=A0 =C2=A0 180.91
->  =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 17=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-64=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 32=C2=A0 =C2=A0500000000=C2=A0 =C2=A05=
-00000000 =C2=A0 =C2=A0 =C2=A00=C2=A0 =C2=A0=20
->  =C2=A0 =C2=A0 =C2=A0 =C2=A00=C2=A0 =C2=A013.246810=C2=A0 =C2=A0 6.782367=
-=C2=A0 =C2=A0 =C2=A0 181.18
->  =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 16=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-64=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 32=C2=A0 =C2=A0500000000=C2=A0 =C2=A05=
-00000000 =C2=A0 =C2=A0 =C2=A00=C2=A0 =C2=A0=20
->  =C2=A0 =C2=A0 =C2=A0 =C2=A00=C2=A0 =C2=A013.224757=C2=A0 =C2=A0 6.771075=
-=C2=A0 =C2=A0 =C2=A0 181.48
->  =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 20=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-64=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 32=C2=A0 =C2=A0500000000=C2=A0 =C2=A05=
-00000000 =C2=A0 =C2=A0 =C2=A00=C2=A0 =C2=A0=20
->  =C2=A0 =C2=A0 =C2=A0 =C2=A00=C2=A0 =C2=A013.182590=C2=A0 =C2=A0 6.749486=
-=C2=A0 =C2=A0 =C2=A0 182.06
->  =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 19=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-64=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 32=C2=A0 =C2=A0500000000=C2=A0 =C2=A05=
-00000000 =C2=A0 =C2=A0 =C2=A00=C2=A0 =C2=A0=20
->  =C2=A0 =C2=A0 =C2=A0 =C2=A00=C2=A0 =C2=A013.151197=C2=A0 =C2=A0 6.733413=
-=C2=A0 =C2=A0 =C2=A0 182.49
-> Average Cycles/Buf 181.624 - additional 6.156 cycles or 3.28% improvement
->=20
-> Total vs Reference: ~14 cycles or 7% improvement
->=20
+> mana_pci_probe_mac() registers each port as "<pci_name>_port<N>",
+> but mana_pci_remove() calls rte_eth_dev_pci_generic_remove() which
+> looks up rte_eth_dev_allocated(pci_dev->device.name). That bare PCI
+> name never matches a mana port name, so generic_remove returns 0
+> without calling mana_dev_uninit() or releasing any port.
+> 
+> As a result mana_pci_remove() frees the shared memzone and sets
+> mana_shared_data to NULL while every mana port is still alive with
+> its queues, MRs, interrupt handler and ib_ctx in place. When
+> hn_remove_delayed() fires later via EAL alarm and calls
+> rte_eth_dev_stop() -> mana_dev_stop() -> mana_mp_req_on_rxtx(),
+> the NULL mana_shared_data pointer is dereferenced, causing a crash.
+> 
+> Fix by iterating all ports of the PCI device with
+> RTE_ETH_FOREACH_DEV_OF() and explicitly stopping, uninitializing,
+> and releasing each one before the shared data teardown, following
+> the pattern used by other multi-port drivers such as bnxt. Remove
+> the rte_eth_dev_pci_generic_remove() call since the ports are now
+> properly cleaned up.
+> 
+> Fixes: 517ed6e2d590 ("net/mana: add basic driver with build environment")
+> Cc: stable@dpdk.org
+> 
+> Signed-off-by: Amiya Ranjan Mohakud <amiyaranjan.mohakud@gmail.com>
+> ---
 
-It looks like Gcc thinks post_prcess__mb_job is a cold function.
+Still see error/warning from AI feedback
 
-AI suggests: Cheaper alternative worth one run: __rte_hot on
-aesni_mb_dequeue_burst() may fix the cold guess without forcing.
-Moving the rare paths out of set_mb_job_params() (SGL, digest appended
-in src) would shrink it under the limits so GCC inlines it on its own.
-I haven=E2=80=99t tested either.
+Subject: Re: [PATCH v2] net/mana: fix port teardown in PCI remove
 
-My suggestion would be that the long term doing more of a burst pattern
-would could be the biggest win.
+This is the right direction. One problem: the new loop runs the same
+way in primary and secondary processes.
 
+Error
+
+Secondary process now tears down the primary's port.
+
+rte_eal_cleanup() in a secondary calls rte_bus_generic_cleanup(),
+which unplugs every probed device. So mana_pci_remove() runs in every
+secondary on exit. Before this patch generic_remove matched nothing
+and did nothing. With the loop, a secondary does:
+
+  rte_eth_dev_stop()  - mana_dev_secondary_ops has no dev_stop, so
+                        it returns -ENOTSUP and logs an error on every
+                        secondary exit while the port is started.
+  mana_dev_uninit()   - dev_private is the primary's priv in shared
+                        memory. mana_join_reset_thread() joins a thread
+                        of another process. mana_dev_close() frees the
+                        primary's MRs, uninstalls its interrupt handler
+                        and calls ibv_dealloc_pd()/ibv_close_device()
+                        on pointers that are only valid in the primary.
+                        mana_dev_free_resources() destroys the
+                        primary's mutexes and condvar.
+
+A secondary exiting while the primary keeps running will crash, or
+corrupt the primary's port.
+
+In the secondary, only release what the secondary owns: the doorbell
+mapping and process_private. rte_eth_dev_release_port() sets
+process_private to NULL without freeing it.
+
+	RTE_ETH_FOREACH_DEV_OF(port_id, &pci_dev->device) {
+		struct rte_eth_dev *eth_dev = &rte_eth_devices[port_id];
+
+		if (rte_eal_process_type() == RTE_PROC_PRIMARY) {
+			ret = rte_eth_dev_stop(port_id);
+			if (ret)
+				DRV_LOG(ERR, "port %u stop failed: %d",
+					port_id, ret);
+			ret = mana_dev_uninit(eth_dev);
+			if (ret)
+				DRV_LOG(ERR, "port %u uninit failed: %d",
+					port_id, ret);
+		} else {
+			mana_dev_secondary_uninit(eth_dev);
+		}
+		rte_eth_dev_release_port(eth_dev);
+	}
+
+static void
+mana_dev_secondary_uninit(struct rte_eth_dev *dev)
+{
+	struct mana_process_priv *priv = dev->process_private;
+
+	if (priv == NULL)
+		return;
+
+	if (priv->db_page != NULL)
+		munmap(priv->db_page, rte_mem_page_size());
+	rte_free(priv);
+	dev->process_private = NULL;
+}
+
+Info
+
+The dev_started check is not needed. rte_eth_dev_stop() returns 0
+when the port is already stopped.
