@@ -2,43 +2,42 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15CB2606A31D
-	for <dpdk-dev@archiver.kernel.org>; Wed, 16 Dec 2026 12:37:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0254606A31D
+	for <dpdk-dev@archiver.kernel.org>; Wed, 16 Dec 2026 12:37:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=h-partners.com header.i=@h-partners.com header.a=rsa-sha256 header.s=dkim header.b=pqwdrLQL
+	dkim=pass (1024-bit key) header.d=h-partners.com header.i=@h-partners.com header.a=rsa-sha256 header.s=dkim header.b=K/YkA54V
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 74D69402CE;
-	Wed, 16 Dec 2026 13:36:41 +0100 (CET)
-Received: from canpmsgout12.his.huawei.com (canpmsgout12.his.huawei.com
- [113.46.200.227])
- by mails.dpdk.org (Postfix) with ESMTPS id 444464027D
+	by mails.dpdk.org (Postfix) with ESMTP id 44933402DD;
+	Wed, 16 Dec 2026 13:36:42 +0100 (CET)
+Received: from canpmsgout10.his.huawei.com (canpmsgout10.his.huawei.com
+ [113.46.200.225])
+ by mails.dpdk.org (Postfix) with ESMTPS id 7A88D40292
  for <dev@dpdk.org>; Wed, 16 Dec 2026 13:36:36 +0100 (CET)
 dkim-signature: v=1; a=rsa-sha256; d=h-partners.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=2dkUY5fgoJKBRgWQ2JZMQZDqGOp8XRKZJCC29fsWRoE=;
- b=pqwdrLQLblZf/iPUmA4baOGLyZabOV94/JyrReflLdjgxT5JJWYCSbkUoFZ7ErSvtip7kHlQa
- Vose9c3jW/KV8XyPpBqOM+84Vcvdc3ZeQwRb13j1s3arvyxUFrh/EykC1DA96mA5nAxG52caCJK
- WrSHZdH3jNMzYlw9QNiyxvI=
-Received: from mail.maildlp.com (unknown [172.19.162.92])
- by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jqCzc46NTznTbL;
- Wed, 16 Dec 2026 20:34:52 +0800 (CST)
+ bh=PwsO7DcGYQVKJ4QaddlFthTXLQGltL4tnniwszEG+q4=;
+ b=K/YkA54VOGg916i5SVrcllXgUWUw8FTjAFfxM1oeirCqZBub1/v9WI1DFZ6CJTlTlVMrAnPjY
+ Frtj86RC2DYaag+oHidg5Br/RkF8iCkRSAqstmyt8RIvgC7NMm5Y0fVItU4oxBwC4hemYpf7C6W
+ QvjmIbj+YRtickihYo6fuws=
+Received: from mail.maildlp.com (unknown [172.19.163.214])
+ by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jqCzn25Yxz1K9BM;
+ Wed, 16 Dec 2026 20:35:01 +0800 (CST)
 Received: from dggpemr100003.china.huawei.com (unknown [7.185.36.150])
- by mail.maildlp.com (Postfix) with ESMTPS id 4365F40586;
- Wed, 16 Dec 2026 20:36:32 +0800 (CST)
+ by mail.maildlp.com (Postfix) with ESMTPS id B452C4057C;
+ Wed, 16 Dec 2026 20:36:33 +0800 (CST)
 Received: from localhost.localdomain (10.50.163.32) by
  dggpemr100003.china.huawei.com (7.185.36.150) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 16 Dec 2026 20:36:31 +0800
+ 15.2.2562.56; Wed, 16 Dec 2026 20:36:33 +0800
 From: Shuaisong Yang <yangshuaisong@h-partners.com>
 To: Anatoly Burakov <anatoly.burakov@intel.com>, Sivaprasad Tummala
  <sivaprasad.tummala@amd.com>
 CC: <dev@dpdk.org>, <stephen@networkplumber.org>,
  <yangshuaisong@h-partners.com>, <tangchengchang@huawei.com>,
  <liuyonglong@huawei.com>, <fengchengwen@huawei.com>
-Subject: [PATCH v5 5/9] examples/l3fwd-power: add rollback and best-effort
- deinit
-Date: Wed, 16 Dec 2026 20:36:19 +0800
-Message-ID: <20261216123623.3280901-6-yangshuaisong@h-partners.com>
+Subject: [PATCH v5 7/9] power: add detect callback for uncore driver
+Date: Wed, 16 Dec 2026 20:36:21 +0800
+Message-ID: <20261216123623.3280901-8-yangshuaisong@h-partners.com>
 X-Mailer: git-send-email 2.33.0
 In-Reply-To: <20261216123623.3280901-1-yangshuaisong@h-partners.com>
 References: <20261209123044.490276-1-yangshuaisong@h-partners.com>
@@ -67,160 +66,80 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Huisong Li <lihuisong@huawei.com>
 
-Make the deinitialization path best-effort: power_uncore_uninit(),
-power_cpufreq_uninit() and deinit_power_library() now return void
-and continue the cleanup on intermediate failures instead of
-aborting it.
+The automatic uncore driver detection currently probes drivers by
+calling their init() and exit() callbacks on package 0 and die 0,
+which may have side effects on the system.
 
-init_power_library() is also updated to roll back the cpufreq
-library and the uncore units when a later initialization step
-fails.
+Add an optional detect() callback to struct rte_power_uncore_ops so
+a driver can check platform support, e.g. sysfs entries or device
+nodes, without a full initialization. power_uncore_probe_driver()
+uses detect() when available and falls back to the existing
+init/exit probing for drivers without one.
 
 Signed-off-by: Huisong Li <lihuisong@huawei.com>
 Signed-off-by: Shuaisong Yang <yangshuaisong@h-partners.com>
 ---
- examples/l3fwd-power/main.c | 67 +++++++++++++------------------------
- 1 file changed, 23 insertions(+), 44 deletions(-)
+ lib/power/power_uncore_ops.h | 17 +++++++++++++++++
+ lib/power/rte_power_uncore.c | 11 ++++++++---
+ 2 files changed, 25 insertions(+), 3 deletions(-)
 
-diff --git a/examples/l3fwd-power/main.c b/examples/l3fwd-power/main.c
-index 857b885f43..b6430f0c78 100644
---- a/examples/l3fwd-power/main.c
-+++ b/examples/l3fwd-power/main.c
-@@ -2289,34 +2289,26 @@ power_uncore_init(void)
- 	return ret;
- }
+diff --git a/lib/power/power_uncore_ops.h b/lib/power/power_uncore_ops.h
+index 025a55cb97..e3c8f0b741 100644
+--- a/lib/power/power_uncore_ops.h
++++ b/lib/power/power_uncore_ops.h
+@@ -183,11 +183,28 @@ typedef unsigned int (*rte_power_uncore_get_num_pkgs_t)(void);
+ typedef unsigned int (*rte_power_uncore_get_num_dies_t)(unsigned int pkg);
+ typedef void (*rte_power_uncore_driver_cb_t)(void);
  
--static int
-+static void
- power_uncore_uninit(void)
- {
- 	unsigned int max_pkg, max_die, die, pkg;
--	int ret, res = 0;
-+	int ret;
++/**
++ * Detect if the current platform supports this uncore frequency management driver.
++ *
++ * This callback is used during automatic driver detection to check whether
++ * the platform has the necessary hardware/software support (e.g., sysfs
++ * entries, device nodes) without performing a full initialization that may
++ * have side effects.
++ *
++ * This function should NOT be called in the fast path.
++ *
++ * @return
++ *  - 0 on success, the platform supports this driver.
++ *  - Negative on error, the platform does not support this driver.
++ */
++typedef int (*rte_power_uncore_detect_t)(void);
++
+ /** Structure defining uncore power operations structure */
+ struct rte_power_uncore_ops {
+ 	RTE_TAILQ_ENTRY(rte_power_uncore_ops) next;     /**< Next in list. */
+ 	char name[RTE_POWER_UNCORE_DRIVER_NAMESZ];      /**< power mgmt driver. */
+ 	rte_power_uncore_driver_cb_t cb;                /**< Driver specific callbacks. */
++	rte_power_uncore_detect_t detect;               /**< Detect platform support. */
+ 	rte_power_uncore_init_t init;                   /**< Initialize power management. */
+ 	rte_power_uncore_exit_t exit;                   /**< Exit power management. */
+ 	rte_power_uncore_get_num_pkgs_t get_num_pkgs;
+diff --git a/lib/power/rte_power_uncore.c b/lib/power/rte_power_uncore.c
+index cd2b2a51d5..1ec029702b 100644
+--- a/lib/power/rte_power_uncore.c
++++ b/lib/power/rte_power_uncore.c
+@@ -66,11 +66,16 @@ power_uncore_probe_driver(void)
+ 	int ret;
  
- 	if (enabled_uncore == -1)
--		return 0;
-+		return;
- 
- 	max_pkg = rte_power_uncore_get_num_pkgs();
--	if (max_pkg == 0)
--		return -1;
- 	for (pkg = 0; pkg < max_pkg; pkg++) {
- 		max_die = rte_power_uncore_get_num_dies(pkg);
--		if (max_die == 0)
--			return -1;
- 		for (die = 0; die < max_die; die++) {
- 			ret = rte_power_uncore_exit(pkg, die);
--			if (ret < 0) {
-+			if (ret < 0)
- 				RTE_LOG(ERR, L3FWD_POWER,
- 					"Failed to exit uncore for pkg %02u die %02u, ret = %d.\n",
- 					pkg, die, ret);
--				res = -1;
--			}
- 		}
- 	}
--
--	return res;
- }
- 
- static int power_cpufreq_init(void)
-@@ -2373,27 +2365,23 @@ static int power_cpufreq_init(void)
- 	return ret;
- }
- 
--static int power_cpufreq_uninit(void)
-+static void power_cpufreq_uninit(void)
- {
- 	unsigned int lcore_id;
--	int ret, res = 0;
-+	int ret;
- 
- 	/* only legacy mode relies on the initialization of cpufreq library */
- 	if (app_mode != APP_MODE_LEGACY)
--		return 0;
-+		return;
- 
- 	RTE_LCORE_FOREACH(lcore_id) {
- 		/* deinit power management library */
- 		ret = rte_power_exit(lcore_id);
--		if (ret != 0) {
-+		if (ret != 0)
- 			RTE_LOG(ERR, L3FWD_POWER,
- 				"uninit cpufreq on core-%u failed, ret = %d.\n",
- 				lcore_id, ret);
--			res = ret;
--		}
- 	}
--
--	return res;
- }
- 
- static int
-@@ -2476,39 +2464,31 @@ init_power_library(void)
- 	}
- 
- 	ret = power_uncore_init();
--	if (ret != 0)
-+	if (ret != 0) {
-+		RTE_LOG(ERR, L3FWD_POWER,
-+			"Initialize power uncore failed, ret = %d.\n", ret);
-+		power_cpufreq_uninit();
- 		return ret;
-+	}
- 
- 	ret = power_qos_init();
--	if (ret != 0)
-+	if (ret != 0) {
- 		RTE_LOG(ERR, L3FWD_POWER,
- 			"Initialize power QoS lib failed, ret = %d.\n", ret);
-+		power_uncore_uninit();
-+		power_cpufreq_uninit();
-+		return ret;
-+	}
- 
--	return ret;
-+	return 0;
- }
- 
--static int
-+static void
- deinit_power_library(void)
- {
--	int ret = 0;
--
--	ret = power_cpufreq_uninit();
--	if (ret != 0) {
--		RTE_LOG(ERR, L3FWD_POWER,
--			"Uninit cpufreq lib failed, ret = %d.\n", ret);
--		return ret;
--	}
--
--	ret = power_uncore_uninit();
--	if (ret != 0) {
--		RTE_LOG(ERR, L3FWD_POWER, "Uninit power uncore failed, ret = %d.\n",
--			ret);
--		return ret;
--	}
--
- 	power_qos_uninit();
--
--	return ret;
-+	power_uncore_uninit();
-+	power_cpufreq_uninit();
- }
- 
- static void
-@@ -3114,8 +3094,7 @@ main(int argc, char **argv)
- 		rte_eth_dev_close(portid);
- 	}
- 
--	if (deinit_power_library())
--		rte_exit(EXIT_FAILURE, "deinit_power_library failed\n");
-+	deinit_power_library();
- 
- 	if (rte_eal_cleanup() < 0)
- 		RTE_LOG(ERR, L3FWD_POWER, "EAL cleanup failed\n");
+ 	global_uncore_ops = NULL;
+-	/* Use package-0 and die-0 to probe uncore driver. */
+ 	RTE_TAILQ_FOREACH(ops, &uncore_ops_list, next) {
+-		ret = ops->init(0, 0);
++		if (ops->detect) {
++			ret = ops->detect();
++		} else {
++			/* Use package-0 and die-0 to probe uncore driver. */
++			ret = ops->init(0, 0);
++			if (ret == 0)
++				ops->exit(0, 0);
++		}
+ 		if (ret == 0) {
+-			ops->exit(0, 0);
+ 			env = power_uncore_driver_name2env(ops->name);
+ 			if (env == UINT32_MAX)
+ 				continue;
 -- 
 2.45.1.windows.1
 
