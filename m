@@ -2,31 +2,32 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 077AE606A31F
-	for <dpdk-dev@archiver.kernel.org>; Wed, 16 Dec 2026 03:16:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3215D606A31D
+	for <dpdk-dev@archiver.kernel.org>; Wed, 16 Dec 2026 03:16:54 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 4950040240;
-	Wed, 16 Dec 2026 04:16:46 +0100 (CET)
-Received: from out28-76.mail.aliyun.com (out28-76.mail.aliyun.com
- [115.124.28.76])
- by mails.dpdk.org (Postfix) with ESMTPS id 8AC3840051
- for <dev@dpdk.org>; Wed, 16 Dec 2026 04:16:43 +0100 (CET)
-X-Alimail-AntiSpam: AC=CONTINUE; BC=0.08708182|-1; CH=green;
- DM=|CONTINUE|false|; DS=CONTINUE|ham_alarm|0.0974845-0.00285713-0.899658;
- FP=15730505143355451079|2|2|2|0|-1|-1|-1;
- HT=maildocker-contentspam033037034184; MF=dimon.zhao@nebula-matrix.com; NM=1;
- PH=DS; RN=4; RT=4; SR=0; TI=SMTPD_---.kP.frQ7_1797390999; 
+	by mails.dpdk.org (Postfix) with ESMTP id 1E3F54024C;
+	Wed, 16 Dec 2026 04:16:49 +0100 (CET)
+Received: from out28-136.mail.aliyun.com (out28-136.mail.aliyun.com
+ [115.124.28.136])
+ by mails.dpdk.org (Postfix) with ESMTPS id 1169340249
+ for <dev@dpdk.org>; Wed, 16 Dec 2026 04:16:46 +0100 (CET)
+X-Alimail-AntiSpam: AC=SUSPECT; BC=0.6728991|-1; BR=01201311R211b1; CH=blue;
+ DM=|SUSPECT|false|;
+ DS=CONTINUE|ham_system_inform|0.0425766-0.00290958-0.954514;
+ FP=1107871341504867463|4|2|2|0|-1|-1|-1; HT=maildocker-contentspam033071069091;
+ MF=dimon.zhao@nebula-matrix.com; NM=1; PH=DS; RN=4; RT=4; SR=0;
+ TI=SMTPD_---.kP.frQj_1797390999; 
 Received: from
  dimonzhao-1.NEBULA-MATRIX.COM(mailfrom:dimon.zhao@nebula-matrix.com
- fp:SMTPD_---.kP.frQ7_1797390999 cluster:ay29) by smtp.aliyun-inc.com;
- Wed, 16 Dec 2026 11:16:39 +0800
+ fp:SMTPD_---.kP.frQj_1797390999 cluster:ay29) by smtp.aliyun-inc.com;
+ Wed, 16 Dec 2026 11:16:40 +0800
 From: Dimon Zhao <dimon.zhao@nebula-matrix.com>
 To: dev@dpdk.org
 Cc: Dimon Zhao <dimon.zhao@nebula-matrix.com>,
  Leon Yu <leon.yu@nebula-matrix.com>, Sam Chen <sam.chen@nebula-matrix.com>
-Subject: [PATCH v3 1/2] net/nbl: flush Leonis mailbox writes once per table
-Date: Wed, 16 Dec 2026 11:16:29 +0800
-Message-ID: <20261216031631.1723200-2-dimon.zhao@nebula-matrix.com>
+Subject: [PATCH v3 2/2] net/nbl: align Leonis Rx startup tail encoding
+Date: Wed, 16 Dec 2026 11:16:30 +0800
+Message-ID: <20261216031631.1723200-3-dimon.zhao@nebula-matrix.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216031631.1723200-1-dimon.zhao@nebula-matrix.com>
 References: <20261215035002.930103-2-dimon.zhao@nebula-matrix.com>
@@ -50,67 +51,41 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Write the mailbox queue configuration DWORDs in order to the same
-PCIe function. Read back the first configuration register after the
-last write to flush the whole batch.
+The Rx startup expression puts the packed ring wrap flag in bit 0
+of the tail field. Move it to bit 15 of the 16-bit tail, which maps
+to bit 31 of the doorbell.
 
-The last DWORD contains the queue reset and enable bits. Keep the
-existing 400 us delay after the readback to give the device time to
-apply the queue state before reprogramming or using the queue. The
-mailbox doorbell issues one write followed by the existing 400 us
-and 200 us delays.
-
-Tested on Leonis M18120 with firmware 1.5.19 (build 20261118) and
-nbl_core 26.09-2.97. Probed the native PF1 and one VF from each PF
-twice to exercise mailbox queue reset and bring-up. PF/VF mailbox
-requests completed with zero timeouts. Both PFs also passed
-coexistence tests. Each of the five configurations forwarded 8192
-packets per run with 1024 descriptors per queue in single-queue
-and four-queue RSS tests.
+This is an encoding cleanup. The only caller runs after initial Rx
+buffer allocation fills the entire ring, resets the producer index
+to zero and clears the AVAIL bit used for the wrap flag. Both
+expressions therefore write the queue ID alone at startup.
 
 Signed-off-by: Dimon Zhao <dimon.zhao@nebula-matrix.com>
 ---
- .../net/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.c  | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ drivers/net/nbl/nbl_hw/nbl_txrx.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.c b/drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.c
-index 9e89a3be5f..3c2ce9fa5d 100644
---- a/drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.c
-+++ b/drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.c
-@@ -21,7 +21,6 @@ static inline void nbl_mbx_wr32(void *priv, u64 reg, u32 value)
- 	struct nbl_hw_mgt *hw_mgt = (struct nbl_hw_mgt *)priv;
- 
- 	rte_write32(rte_cpu_to_le_32(value), ((hw_mgt)->mailbox_bar_hw_addr + (reg)));
--	rte_delay_us(NBL_DELAY_MIN_TIME_FOR_REGS);
- }
- 
- static void nbl_hw_read_mbx_regs(struct nbl_hw_mgt *hw_mgt, u64 reg,
-@@ -41,11 +40,15 @@ static void nbl_hw_write_mbx_regs(struct nbl_hw_mgt *hw_mgt, u64 reg,
- {
- 	u32 i = 0;
- 
--	if (len % 4)
-+	if (!len || len % sizeof(u32))
- 		return;
- 
--	for (i = 0; i < len / 4; i++)
-+	for (i = 0; i < len / sizeof(u32); i++)
- 		nbl_mbx_wr32(hw_mgt, reg + i * sizeof(u32), *(u32 *)(data + i * sizeof(u32)));
+diff --git a/drivers/net/nbl/nbl_hw/nbl_txrx.c b/drivers/net/nbl/nbl_hw/nbl_txrx.c
+index 34e62fbb68..c488bb7052 100644
+--- a/drivers/net/nbl/nbl_hw/nbl_txrx.c
++++ b/drivers/net/nbl/nbl_hw/nbl_txrx.c
+@@ -445,11 +445,13 @@ static void nbl_res_txrx_update_rx_ring(void *priv, u16 index)
+ 	struct nbl_resource_mgt *res_mgt = (struct nbl_resource_mgt *)priv;
+ 	const struct nbl_hw_ops *hw_ops = NBL_RES_MGT_TO_HW_OPS(res_mgt);
+ 	struct nbl_res_rx_ring *rx_ring = NBL_RES_MGT_TO_RX_RING(res_mgt, index);
++	u16 tail_ptr;
 +
-+	/* Flush the table writes before waiting for the queue state change. */
-+	nbl_mbx_rd32(hw_mgt, reg);
-+	rte_delay_us(NBL_DELAY_MIN_TIME_FOR_REGS);
++	tail_ptr = rx_ring->next_to_use |
++		   ((u16)!!(rx_ring->avail_used_flags & NBL_PACKED_DESC_F_AVAIL_BIT) << 15);
+ 
+ 	hw_ops->update_tail_ptr(NBL_RES_MGT_TO_HW_PRIV(res_mgt),
+-				 rx_ring->notify_qid,
+-				 ((!!(rx_ring->avail_used_flags & NBL_PACKED_DESC_F_AVAIL_BIT)) |
+-				 rx_ring->next_to_use));
++				 rx_ring->notify_qid, tail_ptr);
  }
  
- static void nbl_hw_update_tail_ptr(void *priv, u16 notify_qid, u16 tail_ptr)
-@@ -135,6 +138,7 @@ static void nbl_hw_update_mailbox_queue_tail_ptr(void *priv, u16 tail_ptr, u8 tx
- 
- 	rte_wmb();
- 	nbl_mbx_wr32(hw_mgt, NBL_MAILBOX_NOTIFY_ADDR, value);
-+	rte_delay_us(NBL_DELAY_MIN_TIME_FOR_REGS);
- 	rte_delay_us(NBL_NOTIFY_DELAY_MIN_TIME_FOR_REGS);
- }
- 
+ static inline void nbl_fill_rx_ring(struct nbl_res_rx_ring *rxq,
 -- 
 2.53.0
 
