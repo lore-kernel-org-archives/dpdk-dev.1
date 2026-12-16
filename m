@@ -2,53 +2,52 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0516E606A31D
-	for <dpdk-dev@archiver.kernel.org>; Wed, 16 Dec 2026 11:16:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A476C606A68E
+	for <dpdk-dev@archiver.kernel.org>; Wed, 16 Dec 2026 12:13:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RrTqeqS2
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TWhoLlZL
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 105FF4027E;
-	Wed, 16 Dec 2026 12:16:19 +0100 (CET)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
- by mails.dpdk.org (Postfix) with ESMTPS id BE47340243
- for <dev@dpdk.org>; Wed, 16 Dec 2026 12:16:16 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id A637B40240;
+	Wed, 16 Dec 2026 13:12:59 +0100 (CET)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+ by mails.dpdk.org (Postfix) with ESMTPS id 42B2840221;
+ Wed, 16 Dec 2026 13:12:57 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797419777; x=1828955777;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=+vzbDkoMX6ESMM9ggNo/gLE4KE3xIYr3ymmtNGJw6oc=;
- b=RrTqeqS2iGlh9rlSDELf7NK+r1jrA1jPK97xMk7DOMoAzdrGaqwhddPL
- hqc8wq1EFu71GGx943X7hKqN/Seqa/8XqTzQalsxIIX6pF8uJyf3WAvXd
- HgllwC8M85fHLY6qDI3Pi2C0rdVi/+ju0nzsknRwxA7Y/kaXQbIc9NZwi
- Zd5mrSGmMneqgM6QVMHhif85z5j9W1zdyL7Zu4lqVrUl5jmzW3af3wDyy
- xQzagsygIX1M3ibc5yahexhPMrytK19Dz5ch+RIGQ7A86tY00dF9xRmWi
- JmgzMf/sFTB3/DBwE+R0qVTihil+nzotZ6OqC4QDOsDRs9Wru4uBZcG0m w==;
-X-CSE-ConnectionGUID: O0C+uLPVST+wCf4k/JJu/g==
-X-CSE-MsgGUID: EQ38IsWMQrO0TM3jaOi6nw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6523375"
+ t=1797423179; x=1828959179;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=I74uRHWUM4HDvSKze0BvJ2sK1aw4eopkhYtHahX1+zM=;
+ b=TWhoLlZLwwhdHFnl5J5xcLDnDskVYsATFkQzWV4nEG1H3VzEJ2nQydDm
+ nkIhbzzovPaaL/xo3U9nlN7MBJQ6bJW/ebAn/4mmaW2kPQjuFJGCs+FcW
+ kUu/PA4+E0dDHgQzq1JSn4Gn4SOcvyoJJJ22ZU10ageCEFskm0k65dU+p
+ YZA9SopzxA3ro9RCfV2I6AQ83DwNTX9YBoiwvf09SjN3/HgT0yvDPac8v
+ 4WWfeP7d6JLTQ6o/R10ejIWqiEU/5bitFOn80kQPiYw7MVV+iDsiD2NSb
+ d3elUMdYXonfAtslLnjIzUcPQI7LGaFPkHszok7h4NsTk8dz+tsQ56UdQ w==;
+X-CSE-ConnectionGUID: yV+DVA+WSoOXWTcaBBgYwQ==
+X-CSE-MsgGUID: Wqg/6W7MQDWkhWqxYxmEFQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6401180"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6523375"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
- by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 03:16:16 -0800
-X-CSE-ConnectionGUID: VR6RyhL6RnKSwXp9ouUwXg==
-X-CSE-MsgGUID: U8slDK6+S+y7/ArDdWXlEw==
+   d="scan'208";a="6401180"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+ by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 04:12:56 -0800
+X-CSE-ConnectionGUID: xmtHxosEQiuEqZXNWcQiXw==
+X-CSE-MsgGUID: CywaK6ptQf6tVvUDG2AdcQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="19041779"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17124629"
 Received: from silpixa00401749.ir.intel.com ([10.20.224.233])
- by fmviesa011.fm.intel.com with ESMTP; 16 Dec 2026 03:16:15 -0800
+ by orviesa005.jf.intel.com with ESMTP; 16 Dec 2026 04:12:55 -0800
 From: Radu Nicolau <radu.nicolau@intel.com>
 To: dev@dpdk.org
-Cc: stephen@networkplumber.org, Radu Nicolau <radu.nicolau@intel.com>,
- Kai Ji <kai.ji@intel.com>
-Subject: [PATCH v2 2/2] crypto/ipsec_mb: inline functions
-Date: Wed, 16 Dec 2026 11:15:52 +0000
-Message-ID: <20261216111611.492617-2-radu.nicolau@intel.com>
+Cc: Radu Nicolau <radu.nicolau@intel.com>, stable@dpdk.org,
+ Kai Ji <kai.ji@intel.com>,
+ Nithinsen Kaithakadan <nkaithakadan@marvell.com>,
+ Akhil Goyal <gakhil@marvell.com>
+Subject: [PATCH] app/crypto-perf: fix wrong length for some algorithms
+Date: Wed, 16 Dec 2026 12:12:47 +0000
+Message-ID: <20261216121252.526442-1-radu.nicolau@intel.com>
 X-Mailer: git-send-email 2.52.0
-In-Reply-To: <20261216111611.492617-1-radu.nicolau@intel.com>
-References: <20261208122927.140035-1-radu.nicolau@intel.com>
- <20261216111611.492617-1-radu.nicolau@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -68,47 +67,68 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use __rte_always_inline on functions on the critical path.
-Small performance improvement noted especially for bursts of small pachets.
-Every instance was evaluated for measurable performance improvement.
+The NIA4/5/6 and NEA4/5/6 algorithms require length to be in bits
+
+Fixes: 6e928dcd68ab ("cryptodev: add 256-NxA4/5/6 algorithms")
+Cc: stable@dpdk.org
 
 Signed-off-by: Radu Nicolau <radu.nicolau@intel.com>
-Acked-by: Kai Ji <kai.ji@intel.com>
 ---
- drivers/crypto/ipsec_mb/pmd_aesni_mb.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ app/test-crypto-perf/cperf_ops.c | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/crypto/ipsec_mb/pmd_aesni_mb.c b/drivers/crypto/ipsec_mb/pmd_aesni_mb.c
-index f8fac82c6d..a084bde36c 100644
---- a/drivers/crypto/ipsec_mb/pmd_aesni_mb.c
-+++ b/drivers/crypto/ipsec_mb/pmd_aesni_mb.c
-@@ -1819,7 +1819,7 @@ aesni_mb_digest_appended_in_src(struct rte_crypto_op *op, IMB_JOB *job,
-  * - -1 if invalid session or errors allocating SGL linear buffer,
-  *   IMB_JOB will not be filled
-  */
--static inline int
-+static __rte_always_inline int
- set_mb_job_params(IMB_JOB *job, struct ipsec_mb_qp *qp,
- 		struct rte_crypto_op *op, uint8_t *digest_idx,
- 		IMB_MGR *mb_mgr, pid_t pid)
-@@ -2223,7 +2223,7 @@ set_mb_job_params(IMB_JOB *job, struct ipsec_mb_qp *qp,
-  * IMB_JOB job structure for submission to the multi buffer library for
-  * processing.
-  */
--static inline int
-+static __rte_always_inline int
- set_sec_mb_job_params(IMB_JOB *job, struct ipsec_mb_qp *qp,
- 			struct rte_crypto_op *op, uint8_t *digest_idx)
- {
-@@ -2368,7 +2368,7 @@ post_process_sgl_linear(struct rte_crypto_op *op, IMB_JOB *job,
-  * - Returns processed crypto operation.
-  * - Returns NULL on invalid job
-  */
--static inline struct rte_crypto_op *
-+static __rte_always_inline struct rte_crypto_op *
- post_process_mb_job(struct ipsec_mb_qp *qp, IMB_JOB *job)
- {
- 	struct rte_crypto_op *op = (struct rte_crypto_op *)job->user_data;
+diff --git a/app/test-crypto-perf/cperf_ops.c b/app/test-crypto-perf/cperf_ops.c
+index 1c8d1e263a..a0ecc54ee7 100644
+--- a/app/test-crypto-perf/cperf_ops.c
++++ b/app/test-crypto-perf/cperf_ops.c
+@@ -608,7 +608,10 @@ cperf_set_ops_cipher(struct rte_crypto_op **ops,
+ 
+ 		if (options->cipher_algo == RTE_CRYPTO_CIPHER_SNOW3G_UEA2 ||
+ 				options->cipher_algo == RTE_CRYPTO_CIPHER_KASUMI_F8 ||
+-				options->cipher_algo == RTE_CRYPTO_CIPHER_ZUC_EEA3)
++				options->cipher_algo == RTE_CRYPTO_CIPHER_ZUC_EEA3 ||
++				options->cipher_algo == RTE_CRYPTO_CIPHER_SNOW5G_NEA4 ||
++				options->cipher_algo == RTE_CRYPTO_CIPHER_AES_NEA5 ||
++				options->cipher_algo == RTE_CRYPTO_CIPHER_ZUC_NEA6)
+ 			sym_op->cipher.data.length <<= 3;
+ 
+ 		sym_op->cipher.data.offset = 0;
+@@ -707,7 +710,10 @@ cperf_set_ops_auth(struct rte_crypto_op **ops,
+ 
+ 		if (options->auth_algo == RTE_CRYPTO_AUTH_SNOW3G_UIA2 ||
+ 				options->auth_algo == RTE_CRYPTO_AUTH_KASUMI_F9 ||
+-				options->auth_algo == RTE_CRYPTO_AUTH_ZUC_EIA3)
++				options->auth_algo == RTE_CRYPTO_AUTH_ZUC_EIA3 ||
++				options->auth_algo == RTE_CRYPTO_AUTH_SNOW5G_NIA4 ||
++				options->auth_algo == RTE_CRYPTO_AUTH_AES_NIA5 ||
++				options->auth_algo == RTE_CRYPTO_AUTH_ZUC_NIA6)
+ 			sym_op->auth.data.length <<= 3;
+ 
+ 		sym_op->auth.data.offset = 0;
+@@ -767,7 +773,10 @@ cperf_set_ops_cipher_auth(struct rte_crypto_op **ops,
+ 
+ 		if (options->cipher_algo == RTE_CRYPTO_CIPHER_SNOW3G_UEA2 ||
+ 				options->cipher_algo == RTE_CRYPTO_CIPHER_KASUMI_F8 ||
+-				options->cipher_algo == RTE_CRYPTO_CIPHER_ZUC_EEA3)
++				options->cipher_algo == RTE_CRYPTO_CIPHER_ZUC_EEA3 ||
++				options->cipher_algo == RTE_CRYPTO_CIPHER_SNOW5G_NEA4 ||
++				options->cipher_algo == RTE_CRYPTO_CIPHER_AES_NEA5 ||
++				options->cipher_algo == RTE_CRYPTO_CIPHER_ZUC_NEA6)
+ 			sym_op->cipher.data.length <<= 3;
+ 
+ 		sym_op->cipher.data.offset = 0;
+@@ -817,7 +826,10 @@ cperf_set_ops_cipher_auth(struct rte_crypto_op **ops,
+ 
+ 		if (options->auth_algo == RTE_CRYPTO_AUTH_SNOW3G_UIA2 ||
+ 				options->auth_algo == RTE_CRYPTO_AUTH_KASUMI_F9 ||
+-				options->auth_algo == RTE_CRYPTO_AUTH_ZUC_EIA3)
++				options->auth_algo == RTE_CRYPTO_AUTH_ZUC_EIA3 ||
++				options->auth_algo == RTE_CRYPTO_AUTH_SNOW5G_NIA4 ||
++				options->auth_algo == RTE_CRYPTO_AUTH_AES_NIA5 ||
++				options->auth_algo == RTE_CRYPTO_AUTH_ZUC_NIA6)
+ 			sym_op->auth.data.length <<= 3;
+ 
+ 		sym_op->auth.data.offset = 0;
 -- 
 2.52.0
 
