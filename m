@@ -2,79 +2,80 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C081D606A31D
-	for <dpdk-dev@archiver.kernel.org>; Wed, 16 Dec 2026 17:26:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AB84606A321
+	for <dpdk-dev@archiver.kernel.org>; Wed, 16 Dec 2026 18:02:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=s85NNPql
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D25qPLj2
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id C3E354028E;
-	Wed, 16 Dec 2026 18:26:06 +0100 (CET)
-Received: from mail-pg1-x532.google.com (mail-pg1-x532.google.com
- [IPv6:2607:f8b0:4864:20::532])
- by mails.dpdk.org (Postfix) with ESMTPS id 361CC40245
- for <dev@dpdk.org>; Wed, 16 Dec 2026 18:26:05 +0100 (CET)
-Received: by mail-pg1-x532.google.com with SMTP id
- 41be03b00d2f7-ce1b6a65227so993476a12.1
- for <dev@dpdk.org>; Wed, 16 Dec 2026 09:26:05 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 374A940245;
+	Wed, 16 Dec 2026 19:02:30 +0100 (CET)
+Received: from mail-pf1-x431.google.com (mail-pf1-x431.google.com
+ [IPv6:2607:f8b0:4864:20::431])
+ by mails.dpdk.org (Postfix) with ESMTPS id 597B140240
+ for <dev@dpdk.org>; Wed, 16 Dec 2026 19:02:29 +0100 (CET)
+Received: by mail-pf1-x431.google.com with SMTP id
+ d2e1a72fcca58-8a4c72951b8so1362892b3a.3
+ for <dev@dpdk.org>; Wed, 16 Dec 2026 10:02:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797441963;
- x=1798046763; darn=dpdk.org; 
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+ d=gmail.com; s=20260707; t=1797444148; x=1798048948; darn=dpdk.org;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=fNgafP/qWwAePbXuy2IpTdUj72snqanFHsqWgZhZWEE=;
- b=s85NNPqlRHdENH92fYmknJ70afeeQezNPupamdu1h5yN3STW8QaQc2kzu0fHfpezEh
- DYZifjXJDk9aYTJO+2IzM97HIFlfHSQ/zXg78Bff82iZzbxKwawfeFRjqLGjtwiYB0Na
- C3WOfttHWyEwVCWAH9/uafpNmpNhHbkOrViiRyIjucxJr/wUqYO4/ffsO/pE0WGQ3ZnA
- EXzoH7OzWWHDasOvDg8fHdP7COWw5Pii8sfxNOTsmqMsqVLW83jVrvRt/xxog1DrGKfx
- NkO+v77CPBbs5C5Yz+WAPUlgXtgxJWnjrMpA4PnEV0Xt3dXY1mLtYmfZQj7auq9963Nb
- Miyg==
+ bh=UHfbS4hPHfsi/rEpDieW9TNHTGa1aPBIxEWLc2vzqfg=;
+ b=D25qPLj2cthCuS3mjVF59n6kDEU/PZBeti4XmlR+D8EXFuB8ehsqso4Xdg03ILR+QQ
+ 76wvztlLnz9TTkD3AMtbYGhorT9eCQ+7mwgzmUI6tzXRRQJUjF8yr0SXlls6/vC8Rqs1
+ w4KwUVxK/YSQ3SDxFHqQohFG8RGoqYO/r0XgGc/6cQor3c5k83GJNL9w7k5mK+4c9u2v
+ 01eTjWhgZzNckQZXLVWyAs0WpZxLOxI1wnGMSOAb5lDWdTrmxtswwE0bVWh2Wb7En4cb
+ lNe47URx+XdMhXXdGQ1fXsJ2eqaDm/dsM/sj6/8g7f09aogsKHwV3UBg083+Ke81+lC3
+ 6nzQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797441963; x=1798046763;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+ d=1e100.net; s=20260707; t=1797444148; x=1798048948;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=fNgafP/qWwAePbXuy2IpTdUj72snqanFHsqWgZhZWEE=;
- b=J+mkosBya+oB8Ph5dRwJbSIiAAiTzUe3Db6N698t/WdiNyuXTYsB9hPgOWQxWQGh3Q
- Up7LPI7GsbPC0vcsNFRygaWizirvWmmBtKkPW4JqKuuK90d1CDtJ7goYYkvphUSu4xbA
- is8FtaJaI7QqlalkBzeiz+SopmIWBI/KpbQ8NSOCpeGKyTBEVBvLm9LdD28NAenbPSO2
- vzbjPzdpt15a7oRPtq9DaeuWvHBJ+O5MNZMhnTD7n+zkRsohxCoMpFXgMzDl9hOYOD/a
- OCsEux/7mRFdw0gztOfhnYzq+6mMTqc6SfLvFvHAIm9Cv2QydsS68i19Hn60YO8tvk4S
- UEXg==
-X-Gm-Message-State: AB4q+uFUfBpUbdNCSlYjBnfJwGcbLcy3/h0oXjIAb41uc+n9tmtpn0/V
- hOWI71r4qfkO9h/VFA0gIGzQAhJ7EdaAX4dLj9OQTiZbHgXHjb49QbmgRrpCapXAfSg=
-X-Gm-Gg: AZFdTZdToDuev+Z+Ulw4U8yNzMjtDRw/Sv4kueflsuY1P3fkBK9kWjTs1pA3H+ON5t1
- l8JIDTHakZM9pOSQOxnVyyvZOOP5Av3lSfjIJgOnOWPaHxhkFXZB2Uxry90MtXDKz5v6XwoYhdP
- QBU/aH3IEFElx/Oj/QDbOcfvw3rVMI2vwO4cZLPWTLaOpirCiU94i8zkKjJDDrHgrefX1viMEBR
- WD9r2CuLzSXQtYOdU02WFAjwXgaT6Re9gpcT+5zPux3vCGk2yrS0Vki/qtAWT/Ib/6htBM/mVRs
- CQdCiRtP7mZi5FZ5HMYOCvVIadw5DWqKx3xHC7Vx+OyqQeZtbh42PjUSIbs6gaBFyBpgBOcNgyi
- x2lz2XbfThWK95ptR9lPKi1bbHLcvguo/HfoyZcT4kubPSYeq8i9jnj3SrwZbO+TfQF7afJRHX7
- FoFQaaP2EbS7MfVhtmXJ6TzCP2fvpiVDITmSOJRtloa5z5JjLafIhJ6tmPglRKPl1u5n9dthOMM
- vcRM7qEvpaiq7Mcsb3jyb2Ao5nBKRJBrjWZZVEIqxMp74mvoweatO16sGH9SDDeB6dF1D8pJKvO
- iozHtaUSQfD8ip+N97IoqM+dowLTTOnYodrEsl6abRziadXJIHVKHRlN/0yMeo+Gp/+ZwQyMWS8
- xjS9UJjaKwjigF7PP8PD1XNrOAgBtoWoWdt1Isw==
-X-Received: by 2002:a17:90b:4c43:b0:3b9:3017:2b59 with SMTP id
- 98e67ed59e1d1-3b94c9e5f54mr2765010a91.59.1797441963413; 
- Wed, 16 Dec 2026 09:26:03 -0800 (PST)
-Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
+ bh=UHfbS4hPHfsi/rEpDieW9TNHTGa1aPBIxEWLc2vzqfg=;
+ b=TQDL/MKTBS+r/LfpbRQj8h6bNNTXJ0fCFfMFbbc1cbK82AG8MgjomXiQ70rO7Gb3Co
+ c2x+zyojMK6gzhGYp07hQ5RHbk5cNaNQunQmXJVQHfoT2r3n/z9TmRZqMrCqXrM2Dltl
+ X5hwQrPwwVRXXJGbCa25lqvrR2GsqQL/aCOCn3OME/A+Dc4wt2md4xp3+UynRkPz3Oh0
+ n+nJNL2xiJ3vm02+kQynLhCXC5J9RORsGhlzBzWQ2bV+N+OSBpCCBQeewgxkZHs4mDm3
+ 8yqlCTm8gTK92AXHvsdjIDf2D82JqvRgObXlg+CJbNF2YL8pmaiLN8Na3AelUixBYT9w
+ JDXg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGvGQFLGfXNpzGxSrKxBtN+mq8iVZi7vIYQcUpt0CJ13i/kNTSulCgnYZA3q+E/MrtdHoo=@dpdk.org
+X-Gm-Message-State: AB4q+uECJAtjkhOH/dcfLr7ft/MpDDeU1OvQcyyyfDz+/DJouG0ymFv5
+ AFrjMxSoUtkFzBHau+dnArxxmZgW6LHCaBx/qzpCB+VA0VP1rtkmeejj
+X-Gm-Gg: AZFdTZeGaLNPVOqZzT62pfXf1kr3UUh88bRSyuuzepDDb4kbCGQcdBc8z0EeI4eSQ8/
+ 5zcEEYW+Ix6Saan8O5NTGjO2QvTeX/RefKD/n7kZzAEDJlU2CcdXc7G6qShNFRKygfrpTitA2k+
+ /yL6TPD793PfhGoiG1xboRMYPd3xH6sLzOYvJle5vcH/KburhL3q1raLpkawE7tgRy8wun/fafc
+ IT2QbG9NKH1YBsZGfKSTOo852FIuw5Qb6f4l/gcjGvswScOjgIatAblbPd7L5TvU0qMfL24AMLE
+ tG5c6DB2Hv7GiKQL5rL2J/jjPjkflgMUWCQjR9n2jQsTedIYwkZYIHx17gp26dbgbgRJlX3aegK
+ j4Nafi5TX6Ih0a8m8tHISgVUcRaDbRzjfiFQDlX+Keh7i27U/lwMwq+rvjlbZGi8PAagbfWDUJa
+ WfUpArtk+OSC4UjXySnRA5JSdoPjDmSqOXWLTRrIVcEsHsbCSTXKQx37o/qiVcKbCFY3M25MI6N
+ memXYUaeT/nMRe9lFfUOcSLWLRRvq/UvcLHXSdMd3A/OsUrgRGImlTm0SUQ+8S4bYswOuePCZt+
+ wzR2u8ldFFiY1ovAEpvU12yG2anFklzLBLQmY7h0gglBk8ZB0VIhlc+KIEEiqTCtHZEiDn+gRJy
+ oUOqCPEGYRBht1sH4yOZk1DGS5eRu1Yrk9hoP5b/Zqg==
+X-Received: by 2002:a17:90b:3d83:b0:3a4:f8da:2478 with SMTP id
+ 98e67ed59e1d1-3b94c9cad0cmr2345905a91.29.1797444147501; 
+ Wed, 16 Dec 2026 10:02:27 -0800 (PST)
+Received: from matrix (c-73-222-131-163.hsd1.ca.comcast.net. [73.222.131.163])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8ef79be2b51sm5917737b3a.28.2026.12.16.09.26.02
+ 98e67ed59e1d1-3b945e3cea7sm3772489a91.1.2026.12.16.10.02.26
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 09:26:03 -0800 (PST)
-Date: Wed, 16 Dec 2026 09:26:01 -0800
-From: Stephen Hemminger <stephen@networkplumber.org>
-To: Amiya Ranjan Mohakud <amiyaranjan.mohakud@gmail.com>
-Cc: dev@dpdk.org, longli@microsoft.com, weh@microsoft.com, stable@dpdk.org
-Subject: Re: [PATCH v2] net/mana: fix port teardown in PCI remove
-Message-ID: <20261216092601.411498e4@phoenix.local>
-In-Reply-To: <20261216114109.82220-1-amiyaranjan.mohakud@gmail.com>
-References: <20261214062156.33452-1-amiyaranjan.mohakud@gmail.com>
- <20261216114109.82220-1-amiyaranjan.mohakud@gmail.com>
+ Wed, 16 Dec 2026 10:02:27 -0800 (PST)
+Date: Wed, 16 Dec 2026 10:01:55 -0800
+From: Kumar Sanghvi <divinekumar@gmail.com>
+To: Bruce Richardson <bruce.richardson@intel.com>
+Cc: Thomas Monjalon <thomas@monjalon.net>, dev@dpdk.org, ksanghvi@zscaler.com
+Subject: Re: [PATCH] kernel/freebsd: add NUMA domain selection for contigmem
+Message-ID: <ayLSEw+xXLQWu27W@matrix>
+References: <20261024174117.804304-1-divinekumar@gmail.com>
+ <ayJynG76BVe3e27M@bricha3-mobl1.ger.corp.intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayJynG76BVe3e27M@bricha3-mobl1.ger.corp.intel.com>
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -84,110 +85,72 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 16 Dec 2026 17:11:09 +0530
-Amiya Ranjan Mohakud <amiyaranjan.mohakud@gmail.com> wrote:
+On Wednesday, December 12/16/26, 2026 at 11:14:36 +0000, Bruce Richardson wrote:
+> Thanks for the patch, and agree that NUMA awareness in contigmem is
+> something that is needed. [Note that there was a previous suggested patch
+> to add this too [1], but it was never followed up sadly]
 
-> mana_pci_probe_mac() registers each port as "<pci_name>_port<N>",
-> but mana_pci_remove() calls rte_eth_dev_pci_generic_remove() which
-> looks up rte_eth_dev_allocated(pci_dev->device.name). That bare PCI
-> name never matches a mana port name, so generic_remove returns 0
-> without calling mana_dev_uninit() or releasing any port.
+Thanks for the review, and for the pointer to Jake's patch.
+
 > 
-> As a result mana_pci_remove() frees the shared memzone and sets
-> mana_shared_data to NULL while every mana port is still alive with
-> its queues, MRs, interrupt handler and ib_ctx in place. When
-> hn_remove_delayed() fires later via EAL alarm and calls
-> rte_eth_dev_stop() -> mana_dev_stop() -> mana_mp_req_on_rxtx(),
-> the NULL mana_shared_data pointer is dereferenced, causing a crash.
+> While that
+> makes sense right now in DPDK, I am currently working on a patchset for
+> FreeBSD to add in multi-instance support for DPDK. If we consider
+> multi-instance and NUMA together, we need a setup where we can allocate
+> memory for one process on one NUMA domain, and memory for other processes
+> on a different NUMA domain.
+
+That makes sense, and I'm happy to rework this into a more complete
+solution rather than add a single-domain setting that would need to be
+replaced later.
+
+Multi-instance with per-domain memory is also our use case, with
+several DPDK instances per host on dual-socket systems, and NUMA-aware
+multi-instance support in contigmem has been on our list for upstream
+work. So I'd be glad to help with your multi-instance patchset, whether
+by reviewing, testing on dual-socket hardware, or contributing patches
+for the contigmem side.
+
+Which direction are you taking for multi-instance: buffer ranges on a
+single device, or one device per instance? If your patches are
+available somewhere, even as work in progress, I'd like to align the
+NUMA support with them.
+
+
+> I think rather than just one parameter giving the domain
+> for allocation, we need to add support for allocating a number of buffers
+> per domain. For example, as well as supporting "hw.contigmem.num_buffers",
+> we should also support setting "hw.contigmem.num_bufs_domX" per numa
+> domain.
 > 
-> Fix by iterating all ports of the PCI device with
-> RTE_ETH_FOREACH_DEV_OF() and explicitly stopping, uninitializing,
-> and releasing each one before the shared data teardown, following
-> the pattern used by other multi-port drivers such as bnxt. Remove
-> the rte_eth_dev_pci_generic_remove() call since the ports are now
-> properly cleaned up.
+> That would likely in turn lead to more settings being reported out to DPDK,
+> such as the memory domain per buffer - or perhaps alternatively multiple
+> contigmem nodes, one per domain (backward compatibilty being a possible
+> concern here).
 > 
-> Fixes: 517ed6e2d590 ("net/mana: add basic driver with build environment")
-> Cc: stable@dpdk.org
-> 
-> Signed-off-by: Amiya Ranjan Mohakud <amiyaranjan.mohakud@gmail.com>
-> ---
+> What do you think?
 
-Still see error/warning from AI feedback
+I see two possible directions:
 
-Subject: Re: [PATCH v2] net/mana: fix port teardown in PCI remove
+- A single device with per-domain buffer counts (num_bufs_dom<N>, or a
+  socket-mem style string as you suggested on Jake's patch), plus a
+  read-only hw.contigmem.domain.<i> next to hw.contigmem.physaddr.<i>.
+  The existing sysctls and buffer numbering stay the same, so the
+  current EAL keeps working, and a follow-up EAL change would set the
+  memseg socket_id from it, together with real lcore socket IDs
+  (eal_cpu_socket_id() currently returns 0 on FreeBSD).
 
-This is the right direction. One problem: the new loop runs the same
-way in primary and secondary processes.
+- Multiple contigmem devices, which may fit multi-instance more
+  naturally, since each process could own its device and buffers, at
+  the cost of a new naming scheme and EAL changes to select the device.
 
-Error
 
-Secondary process now tears down the primary's port.
-
-rte_eal_cleanup() in a secondary calls rte_bus_generic_cleanup(),
-which unplugs every probed device. So mana_pci_remove() runs in every
-secondary on exit. Before this patch generic_remove matched nothing
-and did nothing. With the loop, a secondary does:
-
-  rte_eth_dev_stop()  - mana_dev_secondary_ops has no dev_stop, so
-                        it returns -ENOTSUP and logs an error on every
-                        secondary exit while the port is started.
-  mana_dev_uninit()   - dev_private is the primary's priv in shared
-                        memory. mana_join_reset_thread() joins a thread
-                        of another process. mana_dev_close() frees the
-                        primary's MRs, uninstalls its interrupt handler
-                        and calls ibv_dealloc_pd()/ibv_close_device()
-                        on pointers that are only valid in the primary.
-                        mana_dev_free_resources() destroys the
-                        primary's mutexes and condvar.
-
-A secondary exiting while the primary keeps running will crash, or
-corrupt the primary's port.
-
-In the secondary, only release what the secondary owns: the doorbell
-mapping and process_private. rte_eth_dev_release_port() sets
-process_private to NULL without freeing it.
-
-	RTE_ETH_FOREACH_DEV_OF(port_id, &pci_dev->device) {
-		struct rte_eth_dev *eth_dev = &rte_eth_devices[port_id];
-
-		if (rte_eal_process_type() == RTE_PROC_PRIMARY) {
-			ret = rte_eth_dev_stop(port_id);
-			if (ret)
-				DRV_LOG(ERR, "port %u stop failed: %d",
-					port_id, ret);
-			ret = mana_dev_uninit(eth_dev);
-			if (ret)
-				DRV_LOG(ERR, "port %u uninit failed: %d",
-					port_id, ret);
-		} else {
-			mana_dev_secondary_uninit(eth_dev);
-		}
-		rte_eth_dev_release_port(eth_dev);
-	}
-
-static void
-mana_dev_secondary_uninit(struct rte_eth_dev *dev)
-{
-	struct mana_process_priv *priv = dev->process_private;
-
-	if (priv == NULL)
-		return;
-
-	if (priv->db_page != NULL)
-		munmap(priv->db_page, rte_mem_page_size());
-	rte_free(priv);
-	dev->process_private = NULL;
-}
-
-Info
-
-The dev_started check is not needed. rte_eth_dev_stop() returns 0
-when the port is already stopped.
+Thanks,
+Kumar.
