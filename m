@@ -2,42 +2,43 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88775606A31D
-	for <dpdk-dev@archiver.kernel.org>; Wed, 16 Dec 2026 12:36:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A828606A31D
+	for <dpdk-dev@archiver.kernel.org>; Wed, 16 Dec 2026 12:36:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=h-partners.com header.i=@h-partners.com header.a=rsa-sha256 header.s=dkim header.b=kw03qDMH
+	dkim=pass (1024-bit key) header.d=h-partners.com header.i=@h-partners.com header.a=rsa-sha256 header.s=dkim header.b=oR+vIDaZ
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 30EC140298;
+	by mails.dpdk.org (Postfix) with ESMTP id E022E402BF;
 	Wed, 16 Dec 2026 13:36:37 +0100 (CET)
-Received: from canpmsgout08.his.huawei.com (canpmsgout08.his.huawei.com
- [113.46.200.223])
- by mails.dpdk.org (Postfix) with ESMTPS id 6983F40221
+Received: from canpmsgout12.his.huawei.com (canpmsgout12.his.huawei.com
+ [113.46.200.227])
+ by mails.dpdk.org (Postfix) with ESMTPS id 7516F4027D
  for <dev@dpdk.org>; Wed, 16 Dec 2026 13:36:33 +0100 (CET)
 dkim-signature: v=1; a=rsa-sha256; d=h-partners.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=bWU4dTtgm1HkTxvbJ5m99NIFqZIu6MJJiLIvjSPEmMY=;
- b=kw03qDMH8PS+Dl2VZ6xA82N1Sw/zVhuQRt7rCVUulbI7vcy6mne3nD9XSsIbDoPp6rWBSv8JP
- cJVlvdMzFO2WMs4wJi1o8EjxHRiBq8/5bBn7dh+8m+TXQEB9Fw1T0GEi8KO/JC7YJZu2jY1XIId
- YcAQO9/ETL8mWPZ8Wx9KNLM=
+ bh=UkvjJzmKFTtTRxyqnkgIWefqm/52S6/qu4tSRC2GLNg=;
+ b=oR+vIDaZOf9kGMPEFGRQLlR3PmSr7JNywpLYnjX2N2EznmIlXU30U7E9BzzVBpoaEe9fnLcBR
+ AGvMH+4hquPBdKeMB85WvmHaOtaRzDJeNxKeMjnxmXgfRXf2R99eWIWJjhVvmO+FMYHBEZU6iO1
+ LG7MsVMD/qrBFTrNsdKPNWE=
 Received: from mail.maildlp.com (unknown [172.19.163.200])
- by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jqCzb36PLzmV64;
- Wed, 16 Dec 2026 20:34:51 +0800 (CST)
+ by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jqCzZ2mBPznTZn;
+ Wed, 16 Dec 2026 20:34:50 +0800 (CST)
 Received: from dggpemr100003.china.huawei.com (unknown [7.185.36.150])
- by mail.maildlp.com (Postfix) with ESMTPS id C9D2D4055B;
+ by mail.maildlp.com (Postfix) with ESMTPS id 160E54055B;
  Wed, 16 Dec 2026 20:36:30 +0800 (CST)
 Received: from localhost.localdomain (10.50.163.32) by
  dggpemr100003.china.huawei.com (7.185.36.150) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 16 Dec 2026 20:36:30 +0800
+ 15.2.2562.56; Wed, 16 Dec 2026 20:36:29 +0800
 From: Shuaisong Yang <yangshuaisong@h-partners.com>
 To: Anatoly Burakov <anatoly.burakov@intel.com>, Sivaprasad Tummala
  <sivaprasad.tummala@amd.com>
 CC: <dev@dpdk.org>, <stephen@networkplumber.org>,
  <yangshuaisong@h-partners.com>, <tangchengchang@huawei.com>,
  <liuyonglong@huawei.com>, <fengchengwen@huawei.com>
-Subject: [PATCH v5 3/9] examples/l3fwd-power: extract functions for power QoS
-Date: Wed, 16 Dec 2026 20:36:17 +0800
-Message-ID: <20261216123623.3280901-4-yangshuaisong@h-partners.com>
+Subject: [PATCH v5 2/9] examples/l3fwd-power: extract functions for cpufreq
+ library
+Date: Wed, 16 Dec 2026 20:36:16 +0800
+Message-ID: <20261216123623.3280901-3-yangshuaisong@h-partners.com>
 X-Mailer: git-send-email 2.33.0
 In-Reply-To: <20261216123623.3280901-1-yangshuaisong@h-partners.com>
 References: <20261209123044.490276-1-yangshuaisong@h-partners.com>
@@ -66,165 +67,165 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Huisong Li <lihuisong@huawei.com>
 
-Extract the power QoS initialization and deinitialization from
-init_power_library() and deinit_power_library() into dedicated
-power_qos_init() and power_qos_uninit() helpers.
-
-power_qos_init() also gains a rollback path which restores the CPU
-resume latency of the cores that were already configured when a
-later step fails.
+Extract the legacy mode cpufreq initialization and deinitialization
+from init_power_library() and deinit_power_library() into dedicated
+power_cpufreq_init() and power_cpufreq_uninit() helpers, so each
+power management sub-library has its own setup and teardown
+functions.
 
 Signed-off-by: Huisong Li <lihuisong@huawei.com>
 Signed-off-by: Shuaisong Yang <yangshuaisong@h-partners.com>
 ---
- examples/l3fwd-power/main.c | 109 ++++++++++++++++++++++++------------
- 1 file changed, 72 insertions(+), 37 deletions(-)
+ examples/l3fwd-power/main.c | 121 ++++++++++++++++++++++++++----------
+ 1 file changed, 87 insertions(+), 34 deletions(-)
 
 diff --git a/examples/l3fwd-power/main.c b/examples/l3fwd-power/main.c
-index dc0002982a..03d8b3f5e1 100644
+index 8f1a398c96..dc0002982a 100644
 --- a/examples/l3fwd-power/main.c
 +++ b/examples/l3fwd-power/main.c
-@@ -2369,11 +2369,77 @@ static int power_cpufreq_uninit(void)
+@@ -2291,37 +2291,96 @@ power_uncore_uninit(void)
+ 	return res;
  }
  
- static int
+-static int
 -init_power_library(void)
-+power_qos_init(void)
++static int power_cpufreq_init(void)
  {
 +	int lcore_init[RTE_MAX_LCORE] = {0};
+ 	enum power_management_env env;
  	unsigned int lcore_id;
- 	int ret;
+-	int ret = 0;
++	int ret, res;
  
-+	if (cpu_resume_latency == -1)
+ 	/* only legacy mode relies on the initialization of cpufreq library */
+-	if (app_mode == APP_MODE_LEGACY) {
+-		RTE_LCORE_FOREACH(lcore_id) {
+-			/* init power management library */
+-			ret = rte_power_init(lcore_id);
+-			if (ret) {
+-				RTE_LOG(ERR, L3FWD_POWER,
+-					"Library initialization failed on core %u\n",
+-					lcore_id);
+-				return ret;
+-			}
+-			/* we're not supporting the VM channel mode */
+-			env = rte_power_get_env();
+-			if (env != PM_ENV_ACPI_CPUFREQ &&
+-					env != PM_ENV_PSTATE_CPUFREQ &&
+-					env != PM_ENV_AMD_PSTATE_CPUFREQ &&
+-					env != PM_ENV_CPPC_CPUFREQ) {
+-				RTE_LOG(ERR, L3FWD_POWER,
+-					"Only ACPI and PSTATE mode are supported\n");
+-				return -1;
+-			}
++	if (app_mode != APP_MODE_LEGACY)
 +		return 0;
 +
 +	RTE_LCORE_FOREACH(lcore_id) {
-+		/* Back old CPU resume latency. */
-+		ret = rte_power_qos_get_cpu_resume_latency(lcore_id);
-+		if (ret < 0) {
-+			RTE_LOG(ERR, L3FWD_POWER,
-+				"Failed to get cpu resume latency on lcore-%u, ret=%d.\n",
-+				lcore_id, ret);
-+			goto uninit_qos;
-+		}
-+		resume_latency_bk[lcore_id] = ret;
-+
-+		/*
-+		 * Set the cpu resume latency of the worker lcore based
-+		 * on user's request. If set strict latency (0), just
-+		 * allow the CPU to enter the shallowest idle state to
-+		 * improve performance.
-+		 */
-+		ret = rte_power_qos_set_cpu_resume_latency(lcore_id, cpu_resume_latency);
++		/* init power management library */
++		ret = rte_power_init(lcore_id);
 +		if (ret != 0) {
 +			RTE_LOG(ERR, L3FWD_POWER,
-+				"Failed to set cpu resume latency on lcore-%u, ret=%d.\n",
-+				lcore_id, ret);
-+			goto uninit_qos;
++				"Library initialization failed on core %u\n",
++				lcore_id);
++			goto uninit_cpufreq;
++		}
++
++		/* we're not supporting the VM channel mode */
++		env = rte_power_get_env();
++		if (env != PM_ENV_ACPI_CPUFREQ &&
++				env != PM_ENV_PSTATE_CPUFREQ &&
++				env != PM_ENV_AMD_PSTATE_CPUFREQ &&
++				env != PM_ENV_CPPC_CPUFREQ) {
++			RTE_LOG(ERR, L3FWD_POWER,
++				"Only ACPI and PSTATE mode are supported\n");
++			rte_power_exit(lcore_id);
++			ret = -1;
++			goto uninit_cpufreq;
 +		}
 +		lcore_init[lcore_id] = 1;
 +	}
 +
 +	return 0;
 +
-+uninit_qos:
++uninit_cpufreq:
 +	RTE_LCORE_FOREACH(lcore_id) {
++		/* deinit power management library */
 +		if (lcore_init[lcore_id] == 0)
 +			break;
 +
-+		/* Restore the original value. */
-+		rte_power_qos_set_cpu_resume_latency(lcore_id,
-+						     resume_latency_bk[lcore_id]);
++		res = rte_power_exit(lcore_id);
++		if (res != 0)
++			RTE_LOG(ERR, L3FWD_POWER,
++				"uninit cpufreq on core-%u failed, ret = %d.\n",
++				lcore_id, res);
 +	}
 +
 +	return ret;
 +}
 +
-+static void
-+power_qos_uninit(void)
++static int power_cpufreq_uninit(void)
 +{
 +	unsigned int lcore_id;
++	int ret, res = 0;
 +
-+	if (cpu_resume_latency == -1)
-+		return;
++	/* only legacy mode relies on the initialization of cpufreq library */
++	if (app_mode != APP_MODE_LEGACY)
++		return 0;
 +
 +	RTE_LCORE_FOREACH(lcore_id) {
-+		/* Restore the original value. */
-+		rte_power_qos_set_cpu_resume_latency(lcore_id,
-+						     resume_latency_bk[lcore_id]);
-+	}
++		/* deinit power management library */
++		ret = rte_power_exit(lcore_id);
++		if (ret != 0) {
++			RTE_LOG(ERR, L3FWD_POWER,
++				"uninit cpufreq on core-%u failed, ret = %d.\n",
++				lcore_id, ret);
++			res = ret;
+ 		}
+ 	}
+ 
++	return res;
 +}
 +
 +static int
 +init_power_library(void)
 +{
++	unsigned int lcore_id;
 +	int ret;
 +
- 	ret = power_cpufreq_init();
- 	if (ret != 0) {
- 		RTE_LOG(ERR, L3FWD_POWER,
-@@ -2385,34 +2451,10 @@ init_power_library(void)
++	ret = power_cpufreq_init();
++	if (ret != 0) {
++		RTE_LOG(ERR, L3FWD_POWER,
++			"Initialize cpufreq lib failed, ret = %d.\n", ret);
++		return ret;
++	}
++
+ 	ret = power_uncore_init();
  	if (ret != 0)
  		return ret;
- 
--	if (cpu_resume_latency != -1) {
--		RTE_LCORE_FOREACH(lcore_id) {
--			/* Back old CPU resume latency. */
--			ret = rte_power_qos_get_cpu_resume_latency(lcore_id);
--			if (ret < 0) {
--				RTE_LOG(ERR, L3FWD_POWER,
--					"Failed to get cpu resume latency on lcore-%u, ret=%d.\n",
--					lcore_id, ret);
--				return ret;
--			}
--			resume_latency_bk[lcore_id] = ret;
--
--			/*
--			 * Set the cpu resume latency of the worker lcore based
--			 * on user's request. If set strict latency (0), just
--			 * allow the CPU to enter the shallowest idle state to
--			 * improve performance.
--			 */
--			ret = rte_power_qos_set_cpu_resume_latency(lcore_id,
--							cpu_resume_latency);
--			if (ret != 0) {
--				RTE_LOG(ERR, L3FWD_POWER,
--					"Failed to set cpu resume latency on lcore-%u, ret=%d.\n",
--					lcore_id, ret);
--				return ret;
--			}
--		}
--	}
-+	ret = power_qos_init();
-+	if (ret != 0)
-+		RTE_LOG(ERR, L3FWD_POWER,
-+			"Initialize power QoS lib failed, ret = %d.\n", ret);
- 
- 	return ret;
- }
-@@ -2420,7 +2462,6 @@ init_power_library(void)
- static int
- deinit_power_library(void)
- {
--	unsigned int lcore_id, max_pkg, max_die, die, pkg;
+@@ -2364,17 +2423,11 @@ deinit_power_library(void)
+ 	unsigned int lcore_id, max_pkg, max_die, die, pkg;
  	int ret = 0;
  
- 	ret = power_cpufreq_uninit();
-@@ -2437,13 +2478,7 @@ deinit_power_library(void)
- 		return ret;
+-	if (app_mode == APP_MODE_LEGACY) {
+-		RTE_LCORE_FOREACH(lcore_id) {
+-			/* deinit power management library */
+-			ret = rte_power_exit(lcore_id);
+-			if (ret) {
+-				RTE_LOG(ERR, L3FWD_POWER,
+-					"Library deinitialization failed on core %u\n",
+-					lcore_id);
+-				return ret;
+-			}
+-		}
++	ret = power_cpufreq_uninit();
++	if (ret != 0) {
++		RTE_LOG(ERR, L3FWD_POWER,
++			"Uninit cpufreq lib failed, ret = %d.\n", ret);
++		return ret;
  	}
  
--	if (cpu_resume_latency != -1) {
--		RTE_LCORE_FOREACH(lcore_id) {
--			/* Restore the original value. */
--			rte_power_qos_set_cpu_resume_latency(lcore_id,
--						resume_latency_bk[lcore_id]);
--		}
--	}
-+	power_qos_uninit();
- 
- 	return ret;
- }
+ 	ret = power_uncore_uninit();
 -- 
 2.45.1.windows.1
 
