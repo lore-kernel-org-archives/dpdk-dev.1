@@ -2,148 +2,147 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30EAA606A69A
-	for <dpdk-dev@archiver.kernel.org>; Wed, 16 Dec 2026 20:09:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DD2B606A6A1
+	for <dpdk-dev@archiver.kernel.org>; Wed, 16 Dec 2026 20:15:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SJ1TDuSC
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IxS0HYp0
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 21B1040245;
-	Wed, 16 Dec 2026 21:09:20 +0100 (CET)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
- by mails.dpdk.org (Postfix) with ESMTPS id B47D240240
- for <dev@dpdk.org>; Wed, 16 Dec 2026 21:09:17 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	by mails.dpdk.org (Postfix) with ESMTP id 7A96D40245;
+	Wed, 16 Dec 2026 21:15:10 +0100 (CET)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+ by mails.dpdk.org (Postfix) with ESMTPS id 81CD040240
+ for <dev@dpdk.org>; Wed, 16 Dec 2026 21:15:08 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797451758; x=1828987758;
+ t=1797452109; x=1828988109;
  h=date:from:to:cc:subject:message-id:references:
  in-reply-to:mime-version;
- bh=JjxCY6K8/vasmsOfPHvnv6JpIouqTTk8iwlp3cZpt/o=;
- b=SJ1TDuSC/RPpB9PeCOmF5dvXr1/0vXGXHuPn8c4xpaA1l3nHWz5Ydoz6
- NmiXysnxGtHEp0xmG+jov5n3+YEDMb/niGReFYcY/gx7jsGgMXDazrUSv
- v7aQc9aZwZJU9aGNYqKddXwbiyWKh1+8CvhiWitMvMq/5sW1+Kq2nbj2h
- AEOQwyGc2by7c7QB/YUvux2xtLzdR6nvKAGYgC+/xuNJKXocZb19i7GaF
- pGpNbYkeuMrppjZ9JvErPXBluvbmOXE+gsGaFw9kNMhoQTPTyd2dcJH4X
- FxoRSDUgLirAusqdT+L/XJncEM/gGGquAKW+F5aetZydXt1AQJBxEIUih A==;
-X-CSE-ConnectionGUID: EpZsvkVnToKs+HuZ8nzGAQ==
-X-CSE-MsgGUID: 8H2w7rvSRoiB8k8Vlv2RKg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="157911"
+ bh=aQMAOqlh5Y9oeh3/ZfrERh8ZQFBe9cuZ1EzxcXNXQuU=;
+ b=IxS0HYp0XI3dFPpEa+isLGPfxgujII85eW9yxIiU2Dgo8oKzwVnjrC0V
+ wEgC2cxcHrTCxE0jp6R7+My4cU2+oKjB93/sYgaMQXFX27pB4SbJYiZ6u
+ UVP5O5VP/PMy3YyFgnqfpGX0nfKvfWYqBX0DImI/9XN6j281scFP7XkV2
+ yNwj8+QN3xFeM2COZHh9xhiTQ1gIp7BnuA2dl6Gk9vlLiTf2oyDkQXRwf
+ NqrYTWolIY/Y7THhoCh1tgL6DIcXaqWiwJQKF5BK1N7czKvaAxseNgmNr
+ u84xS37cppX5DPmNf2NLMbbYNtIpM6SKPMHkkdtKnEWsgMJ785WSVqakI A==;
+X-CSE-ConnectionGUID: h6tfZQllS+azKGN4dKmPRg==
+X-CSE-MsgGUID: INqA3Y/0QHyy7RlSPe29Cg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6560001"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="157911"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
- by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 12:09:15 -0800
-X-CSE-ConnectionGUID: Hap8RP6ySwS2URZ6ZupXTg==
-X-CSE-MsgGUID: fHA1ucWcSHKiHVGawK3bqA==
+   d="scan'208";a="6560001"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+ by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 12:14:15 -0800
+X-CSE-ConnectionGUID: n1Jg3j7wRweFTWEU4BPEMg==
+X-CSE-MsgGUID: vDqNee6xQaWDWWMME8mO5A==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17531209"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17612281"
 Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
- by orviesa007.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 12:09:16 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ by orviesa001.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 12:14:14 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
  fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 12:09:14 -0800
+ 15.2.2562.58; Wed, 16 Dec 2026 12:14:13 -0800
 Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Wed, 16 Dec 2026 12:09:14 -0800
-Received: from CY3PR05CU001.outbound.protection.outlook.com (40.93.201.65) by
+ 15.2.2562.58 via Frontend Transport; Wed, 16 Dec 2026 12:14:13 -0800
+Received: from BL2PR02CU003.outbound.protection.outlook.com (52.101.52.70) by
  edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 12:09:14 -0800
+ 15.2.2562.58; Wed, 16 Dec 2026 12:14:13 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=EcnxNk3YrM/JjjQBfUGimMOzNyOtACcHsPUahiHnmUWDhCHJxbm2jp4kyPIQYYdWOBn6YtjSLqOOU5hacz2QR2J4dCUc/yqeB0S31wrlAgTwqy4v3mX4YRz7D3LriS3Z0V0oaGE3mAnFwMFt/qh2f1isqAaaOW6izKSdT/Rqc2ziScVpVYBP943WuhXcjW4BavdWz3mAp9VkcqfW8pylL1agUlBXh7+XwHc130aoeBh3XpxuclrDqeaxUxBTpzJswEKRCCGTVw+2LY8XmlUiOH0JebCg85WJjsiDd/OA2NU6rewrl2zfodUdI9M8FWkeJc8TbD23yn60XJcxD0G9nQ==
+ b=gjmV0uRE5VqK9/cQDt+lad8OdIo3upQsmYsgxIiap/pFrZxU7f5Atm2NoEA/m+iJSZ/WY6nYLQqz4Uo9tbLrDMFSsdXcctLN7PoOMXRCYWi6b6qqAIohIEDCCMHXbjseo+ewKN0zzLuf+d6C4E8yrmtj99AfhO6659WOA9HvIckoAr4HvI9dElUy6rZ3w0i0rqp04ijudKQaN1H1sfhqSNzQ0Fs2YJQDI7Dp5QNG60RdqDh9sNDoZCkOSFjs+jr2UEO8xiVV9nEiC7a/gnykn+qg5bT1FA0QF1denQGaYwMFyu+41wFHDxdbDzrHm9F81KICGRYb5RO2N1BBA6Rckg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=erEQlr3f0uLLxr7o1OR29vVfkrOXk2bsPLDMb0CI0Ec=;
- b=ffHvVfswNw5J/uWpDxFIuivxyloWViDPmXJGqIoMRl/fXYBTLFkl1pzbtzU3UkB7A46qNAVEgO8PuowYVV8BWPEuGE6zRqm9FTtN5NlW29EZ1KvlqRKR6tOAacuS9WO6XwZdJFqybUa9dHv7TRwtbgp21SGK/pIdgoSC5P6TWeHDRtC9PlFXq3+3/gzAh3uS5iGYAtGxrXa9jeEFwoMIDtCoUmcOjTiLXp2Kob6wRhnH8XUUR3d0kEJ1guOxsAfU7nCAkiRU8vguR3O/95td5N+R5PRL2OR42ApXGT1jiJ4mIkIeLfGFfrGmVm//rCeccrPQZux4Nuc9Bfc8JDQZvg==
+ bh=aQMAOqlh5Y9oeh3/ZfrERh8ZQFBe9cuZ1EzxcXNXQuU=;
+ b=Q4rEQLSHZNI/XRjiwAt+XBQ8PtN0+tA4vVaEG+B8fPCvUJip58zKAIUzsoyrSWOUXKBGIl8W5/xmn5SamI7aBJYpvW8RdnLnoAANCfcoZWzLXWzTrh6fYrMFIiYRR4F4Vc+quuY3SRkoWsYGQwJz6RSvDvpe12IuS2tE8uYrhcqu7EX9+YmhnKxxB6DFsZg2aBWYv7NQ/aDf5T+o3smjEtLkSwG8vT205H7lu1U5Pwg91n3PxMOwCb5cxpRzWqASZ7fcyhl9XLkhlFixnTI3mCakoYUwDXVuNW9k/OmOyuMHaswTL7GZOAMwf/B8LsAVwfGcOshDFliuOOz4JxCIgQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
 Received: from SN7PR11MB8066.namprd11.prod.outlook.com (2603:10b6:806:2df::18)
- by PH8PR11MB6928.namprd11.prod.outlook.com (2603:10b6:510:224::12)
+ by CO1PR11MB4818.namprd11.prod.outlook.com (2603:10b6:303:93::24)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
- 2026 20:09:07 +0000
+ 2026 20:14:09 +0000
 Received: from SN7PR11MB8066.namprd11.prod.outlook.com
  ([fe80::983e:d43f:94ff:21f9]) by SN7PR11MB8066.namprd11.prod.outlook.com
  ([fe80::983e:d43f:94ff:21f9%5]) with mapi id 15.21.0688.013; Wed, 16 Dec 2026
- 20:09:07 +0000
-Date: Wed, 16 Dec 2026 20:09:01 +0000
+ 20:14:09 +0000
+Date: Wed, 16 Dec 2026 20:14:04 +0000
 From: Bruce Richardson <bruce.richardson@intel.com>
-To: Kumar Sanghvi <divinekumar@gmail.com>
-CC: Thomas Monjalon <thomas@monjalon.net>, <dev@dpdk.org>,
- <ksanghvi@zscaler.com>
-Subject: Re: [PATCH] kernel/freebsd: add NUMA domain selection for contigmem
-Message-ID: <ayLv3bByaGAbEcYp@bricha3-mobl1.ger.corp.intel.com>
-References: <20261024174117.804304-1-divinekumar@gmail.com>
- <ayJynG76BVe3e27M@bricha3-mobl1.ger.corp.intel.com>
- <ayLSEw+xXLQWu27W@matrix>
+To: Kevin Bowling <kevin.bowling@kev009.com>
+CC: <dev@dpdk.org>, Thomas Monjalon <thomas@monjalon.net>, Harman Kalra
+ <hkalra@marvell.com>, Anatoly Burakov <anatoly.burakov@intel.com>, Chenbo Xia
+ <chenbox@nvidia.com>, Nipun Gupta <nipun.gupta@amd.com>
+Subject: Re: [PATCH RESEND 0/3] FreeBSD: add MSI-X control interrupts to
+ nic_uio
+Message-ID: <ayLxDAplKXT1LioN@bricha3-mobl1.ger.corp.intel.com>
+References: <20261101232154.94354-1-kevin.bowling@kev009.com>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ayLSEw+xXLQWu27W@matrix>
-X-ClientProxiedBy: DU7P195CA0014.EURP195.PROD.OUTLOOK.COM
- (2603:10a6:10:54d::25) To SN7PR11MB8066.namprd11.prod.outlook.com
+In-Reply-To: <20261101232154.94354-1-kevin.bowling@kev009.com>
+X-ClientProxiedBy: DUZPR01CA0223.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:4b4::10) To SN7PR11MB8066.namprd11.prod.outlook.com
  (2603:10b6:806:2df::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN7PR11MB8066:EE_|PH8PR11MB6928:EE_
-X-MS-Office365-Filtering-Correlation-Id: bb64db44-7930-4960-fed3-08df5bb0704b
-X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+X-MS-TrafficTypeDiagnostic: SN7PR11MB8066:EE_|CO1PR11MB4818:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5755285d-2546-4967-d5bd-08df5bb12487
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|376014|366016|23010399003|4143699003|56012099006|11063799006|3023799007|22082099003|18002099003|261026140227099003|261028144727099003|261021121427099003|261022105027099003|261026121527099003|261102130727099003|261102123227099003|10067099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info: nkjbQ3n8JkIVYtVfg1A5KgtG7six+NUXDfEBwyfTrxIy9leC69fCZOBPRYtBSSlz1p1MJ7HOoP0jUavCPJq+v2BtGpzCQbP16b0fYRQ8FVfEgT5dCz9gxOfRecEI8ir/hcSIuYBxAv2OXagd3nJ/xXMHJ8KNMACfjgtdbh5ZtgkazA3G5rKD+1nNhs06MORDlhJhxah2Ry9WTGqqPaNIQF0ACNi4G50k5vNGbO+HDRuUt0CbULHBaD9zLhgyYhTUy6AwQTJiwxe4yCkwNPh6zGxv2pGcYCwo6UD8sAOxPql1+IUOIZ2i6I8XGgjzkYC8X+TUa6Wwdti7m70Nais2W+hx4TUr1bleHWTrqSX4hNflZi18XrK9Kz1O4IFupHlbTLBm0qzCHrPEhWIiHPpJNE6sA5ul8JaLqhXnPfGlokC8Qu6jeZuGCrFPawVQ9egC6yFzdOpm07QkIpoVm1yoc14/Sh7duLwJ1cmd67c/2k5Yi7KZ3NOiP/TrokAHr3o3QEwn6vRJbxTf6sipb1hnpU42nCy0LJncGqc8PurZUPOS3D+Kq9dImoJytwI3leVXAMu/oIjvOLUPzou1shp62IrLXxrOooRX6br2zjhat/ret/iB7mIvkTbZTtfDMu2U3SWsiep/rOY3nirQpTCE35wUc03SiK/fBaPK6D96P+w=
+ ARA:13230040|1800799024|376014|366016|23010399003|22082099003|18002099003|261021130227099003|10067099003|261021123027099003|261026121527099003|261021135927099003|261021121427099003|261022075727099003|261026140227099003|261022113327099003|261022115727099003|261026130827099003|261028144727099003|261102123227099003|261022105027099003|6133799003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info: YfRHCSbXTjSqNXisvxxq82WJ1Jd1fELpU8CDYfEbrn1OhkVOe5jhrIZn6zl8gLb2LkoNdDA1buDzv5pzGQHnQSmiWhYT64NaYAEWmwHe9R0EWwXkqAD7gbmdpe4jeTvWitv5RoZkyJiGjpGhmxpzR1SK4M4SiJkTjiQ3s6LULBjXe1vPTeU0jNaCQGvX2e4ceg+g7g9E3A+zcvdgy1NTSPWXjxOeqcPon1Sj0Yxx5sXYSQZJ120Ewfif6JEEPzEJijLrPKv4cuLQUswfxFhI5s7efVj0CVcIT5mYpgKAtgngM4oVyMIRG3vVG60UR/uAhidZjt2zWzuHpKvBFL/QVcif476wMBJwNYH+HY4sgb7dpIZWFRY22DBNoEkAgiym3eO2rmHy7+3AsK2YfveflJlvto8Ug0xaDwSMVcMHGqjciGcWMzFJp1dRgDl4crkzxg2OUFREAp6H8pBfxx1WPOA/jbYbKHi5KYWUsIb8auavNObDHKHf7PWD3y21k0ZHZeC9t/DVToDSZ9Z8qKiiiMnC7WbWu4ZDX1m2LC+1h7TpqHFLHj8SMPmJ2PM5DsNDqABlpsgz4R7tTTT2Jxsby6cxwf7ykchG5L+tnGuMGGjBTLjABqwW5E6FQWGyktHMofkbzpSSuIWgiFh/Is5vbHPrw7/n9sCXsLrQaFNlzGA=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:SN7PR11MB8066.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(4143699003)(56012099006)(11063799006)(3023799007)(22082099003)(18002099003)(261026140227099003)(261028144727099003)(261021121427099003)(261022105027099003)(261026121527099003)(261102130727099003)(261102123227099003)(10067099003)(261022075727099003);
+ SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(22082099003)(18002099003)(261021130227099003)(10067099003)(261021123027099003)(261026121527099003)(261021135927099003)(261021121427099003)(261022075727099003)(261026140227099003)(261022113327099003)(261022115727099003)(261026130827099003)(261028144727099003)(261102123227099003)(261022105027099003)(6133799003)(56012099006)(11063799006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?07BH21DmlXHLT91FMlIein0eF+7vJRx9tgtck2LhstN4UAKA7TkBbaZFEz//?=
- =?us-ascii?Q?aTwSQls0d9hX1VNSCBwqs0h0zNf+YX5zOIfbyEA9yxUajkjzsCbsObB9p5co?=
- =?us-ascii?Q?QtrRMELEwAkijndsHz45q6J0CCE1toSCvq4GcJ6E0UuWjZTQA+23IGWxd5oc?=
- =?us-ascii?Q?DkpEiQ2iFP0ypuq39ErhYmFeok40Vk+5VTABdwvySuvvgCzfesb38mP07BNi?=
- =?us-ascii?Q?SNupuCVT7friPkR+qdRUgnnyCXXstssXi1FF55LOy0qN12RaFNZ3zwwD0nYu?=
- =?us-ascii?Q?kF4rQ4sTMrciQc43RuTGMZvtcn61u0Kv6FgOfY4tsSazHKUmJohB3Q4Bv3Mq?=
- =?us-ascii?Q?Ck19hTkOv/8CVq+r9BQw54RzQafah6fXowQwGVMMI9LGIXCmCMGRage1N4gE?=
- =?us-ascii?Q?fYGhRcYxM6Qk6y/V5aCh8Uit2O8tUMv9bH4vitY8634ep+mtPQBtvmyeJvEX?=
- =?us-ascii?Q?FmdYjGsNa5uWZYNb/CWzalfhFP99lpwll77bZ26UTUFJwZgn3lPuhcRqX6V9?=
- =?us-ascii?Q?CcZAlO/UXQADadyjrtM70yvLIvZUhb1eqbGToRYw5kNNsX6sA9OAf2KroEhf?=
- =?us-ascii?Q?5x7tdDkDU0HFSBTWVa7XA34SEmM9xhhQHHDP/HnwWzQcmK7ADCYmGE33Fj8x?=
- =?us-ascii?Q?XyCt3umGItroG33NUlyA3Ih9C2nCUcdsa4e4HzxDRFH10TNNpp2Ngr3ZliZ8?=
- =?us-ascii?Q?idAAUFjmunJn04RtmnJiXhtCpJxnyUu7l7KTP85ogiiZOSjHncXQ4DwdN5E5?=
- =?us-ascii?Q?wOED5NKCZNJflBXPO+PB5hVDmCjpGYJ1PACJnt9hJCW0OEOLKpGlhJDqGAng?=
- =?us-ascii?Q?VpJYzyUSW6z0dZU+YYF2WGW8ihzmwAqwFnHTjypmpeHPUwfOzRlQEs0dQC2B?=
- =?us-ascii?Q?JwjrQ4JGZi1m/eplrkZDdQyAfpzZjm/uwxCiPbaDlk7V0zbhXeAAPobL6+b9?=
- =?us-ascii?Q?QeawFxzRsu+5QyCKpeijgOhTLeH21TRzVqm1kHb4bF+SxTCmpsqknorl5UTd?=
- =?us-ascii?Q?tMxvIIRgDqTSQbgaBi5Lc+t2buILTxGPhDh3mSLyHoi91b0JsIOYeT51ibxR?=
- =?us-ascii?Q?DiS1WoQFA99rwPJudfQHIcJorykz3LK+iAEUvhR9L54o9HX6Ma6Iufr3ljwu?=
- =?us-ascii?Q?uIJyo+0wGHF7EywY+0y47VRg/lwJidqU/QvMd182ovgZPtyzlCsAmr6QiQNk?=
- =?us-ascii?Q?7/eDrP3XL7Gq41rScE6Wvc6lxFb+2O3Or2PmwvgfwpPvE0eMPkm0CCid6rlh?=
- =?us-ascii?Q?iFUS7c9PUtPa7H6sEOcFSOV8cnYDk6FK/Lg0JpgmFZjrocA1wBGC1hcg3IUw?=
- =?us-ascii?Q?5+Lh9UBYwuF+hiTWIM3QzAgMBWrkPwS7et4ISeqM96RibC9EwZVy1lp2Ie9l?=
- =?us-ascii?Q?IrRMAnzu7KR+XoFeUNsA5kM2Bkyq9Tr4GpWJ2kihDjlVGviOOK2PXYiiZ4U/?=
- =?us-ascii?Q?eNV+lAAKI0aCo8cmZT16C2NuSqC/Ei/eyfJ3buxR30LO96v/gdqYlwC6bNGa?=
- =?us-ascii?Q?SnC4Qe/K+/lGwZMGbjBgUygJbYEDb1AjNqwKInSoZGmDJN69984DAuPekYeT?=
- =?us-ascii?Q?rmPx24OJIpk1aM1uaBYEV89Cwy9GENsONJF8FCaysg4QyxZjIOLJEXeTsheT?=
- =?us-ascii?Q?zrx/Mpj+r2kbdV0hP66enFVF9QGNOUmNEU5cvMNrRlnWFr+IYwhbXYE2MUUI?=
- =?us-ascii?Q?PZpEy/bc6Xw45MkQQJUGnzGqYezcw5TR7kBdPNUHZQLneLQNY0h2FmGSoZ3Y?=
- =?us-ascii?Q?jO9DPXMB/nw22umQATTFTo8D4KuGyUs=3D?=
-X-Exchange-RoutingPolicyChecked: jgg+WqOmJTPlZv7l6zDLfIPhGjPtfZEqGshABBLORmbrml0lu3bJ4nrLBbZmJsgyrKoJ03CHpLaKEMHkW8fXyqib3HdkzFXtELpdEpqPRQewaBqR5XmAAMMIXLDwv3qNWy7uSAfw+Ad6d5q3OeNI5DZdMvsJ5x4BebhjFhyMtkhjIdPystes3j0RDuhv4HtcUMH0OTMFPZGPftT51+wouaGKjLstrQjo8rV1Ikn6bdhNKOjMniHnT4fZygJ6Lgf7hVIpPvl4t6V1urHsJ/e5s/+lBu0oHFLe7Kie/DG4ZBN9bHWoZi+axfNnjFrhVuajrs0+KA5JCSiq5li9FPQYBA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: bb64db44-7930-4960-fed3-08df5bb0704b
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?NeuLmh6xL2K69sjWZ1PrcxyALPtk+7hD1mulsrq4ihYL9qqOC6ov/LSrzcE7?=
+ =?us-ascii?Q?wVOIN3XDm/HofJyeM+SSQk2TK+aTEQJIb4ruywfXcNOd3oRvYGocJTwvTUhl?=
+ =?us-ascii?Q?9p9V/nZPYBTJMN7oeTFqquQv5eEid0iTfWNtoN2jkIfCFk0ndHcHhQ+9YQqu?=
+ =?us-ascii?Q?lUozZk81Pyqfob1jBOzht3QdO3GcxFvS2EZrlG1m2BEfYe3z7rIBykolNNKy?=
+ =?us-ascii?Q?2esJ7g1zfCqm8Pnw+fJZlD7v0aBuJ7nL0NPJHdzQVdj25wY/J3oeETvAl9vK?=
+ =?us-ascii?Q?iUUvXWItcvElE9t+mYcb2faqw6eiS+NzzCjDvQTdUm5dtsRTkyVC9Vl2xk3D?=
+ =?us-ascii?Q?hHPDyt2ZVAgNwJRO7zCtT9ej31KTkPUfejVRawtW2NgBoayxqdBBMnKz8HOA?=
+ =?us-ascii?Q?A+xvBD4qnn+dIzTBWcA3n+hvmH/ToFQIRZL+0zhOLfgRfRvI1NWllG28vx6t?=
+ =?us-ascii?Q?FJLCqIvFw58aDbt8p6QmzOxxg/+g5mLibmUwkB0G1cSCf2NW5tgyGNtAwX/k?=
+ =?us-ascii?Q?df9LvmQ3K0bJ3JgEI3aR2/xMUJ++2jh1njR++myxd6F2ltbxYo1eZYEeqrIW?=
+ =?us-ascii?Q?V8uxOMSI1qid5j6AiVGb+ITxxhFVwBC8XMTwDcwFbC0j2BEzXzCmvLFhLKmc?=
+ =?us-ascii?Q?KBmeTKdSUdykgBWxW0l1aNAWFcK7IWeR6Ll1yL/aVQFuTIyiJZYg31/4BOYU?=
+ =?us-ascii?Q?nDtpsh1jEmLMOmWSI0KvsfSMxiT38C33AvDIMJaNcJx6NLR8HcEgE8KCbpKB?=
+ =?us-ascii?Q?SMncNHlStTbgIuMD9HrovEpfE2eDDLPpeVadn18T2aS9NxaXZugFYG+la6bp?=
+ =?us-ascii?Q?KCWGn1nYLHnpD3YXeYCS/hEXb2UStZ0FGVwHY7yKvHCnIMfCS7vWKvvkmOwp?=
+ =?us-ascii?Q?OgD4/55WwDyyg/PZGC9gchMuV+kfD9MF1CgXfFuNpNYrisTNbqu9s/jt4dMZ?=
+ =?us-ascii?Q?+HPUfnzXgakGnI5sVOZjb9ufFDovpJQ+gVOd0oGhyv9uAMyMHa6AbCrazC41?=
+ =?us-ascii?Q?8MYrjM5OlzJmFMDyR/10ul3UpXEUB4Lth4kHFq8vUH8aUgzObSdpOUkc8q1v?=
+ =?us-ascii?Q?cvIi1azCq4Hllg/yosihIwCT6LhNZlo19uvEfeE5oRkYUjErIO/YSYj7JM/z?=
+ =?us-ascii?Q?npKugXEb9+FszNcKa5jYsKFN9Sf0YCqp7i/XC9hRDapBOTLT6ERbyOxzrYLT?=
+ =?us-ascii?Q?qa5BktFced0i3wHCQ/YVSLs2S+nyat3kuPWze7s78z2YA+JaxUHsTaWhfzS4?=
+ =?us-ascii?Q?6xpvJjK994AyllSlkUCmcP4ha98JEVKDAJETEB0VPznP6XwjlokKIV81sszC?=
+ =?us-ascii?Q?U2Ks+AbOoKlIofeIHA+DQtS+ob4E4tHGZda7Rq3laxS3Kd8Uhim21Ii3NUZV?=
+ =?us-ascii?Q?ATAOPaF0e9ONpcqwvIfPzMpafthqs55iqlrH3KlOxTMlcvlzlOE+vHxpfxcz?=
+ =?us-ascii?Q?9ksZTdL/PPT8DKByi8zE1vjR5ZzwDkqy1xQ+Ps7l7BkfFUtejBbTfDzsR1cJ?=
+ =?us-ascii?Q?4xGihDqL1cZVOmuLuWEDpVUFlhm7A1a7Jov4/fyhb9krOfl7xYHVo9Eo5RPe?=
+ =?us-ascii?Q?Dj59jE9gRUnIgMaq97uRxTrSuGkd1PVXxufyGxV/4setLs7BVXvQ9HoEzsNJ?=
+ =?us-ascii?Q?b7IzoIF6idMaSUpaFoRcRcqd17IqjUx60vArQTq6mmufTLbbW96TYyfMtKYI?=
+ =?us-ascii?Q?Wmh7LzadHv+z3W6ctR4gLI07auGQlJy/A1CqH4NNv/8ceue5oVSDzyDwaFBG?=
+ =?us-ascii?Q?zUVT/2VTBhbVsehH55QACusumPLYogI=3D?=
+X-Exchange-RoutingPolicyChecked: SrBpXvT/5g/x8wyXBwhEJ3uuK7ZUsnaEIdepMrHmojVgJFh9mnqdaohhjGXjmeaE+bNrjZgPshkmk1QMouKR0GVycjBDVIllex4H2T8hgemEW/9ZPd7AjjzZ1DTGa9zBXt0bReHbokiYELl4qRXsf7RSXo1SeV1YFSLjLk0entFYASvCFg2XQ/7tovBW0R8K8Ywp3ooU5pUw5yQ/htlKFsfhgAjkc+CNXIstWeR4xxZIyhiO7kYybE7x/9U+KU9rW8RcP+BP2rxt947omYJDs+kNrCv+83xS5nrw9MkGfl5EccFu4PNqsTn86PvrA3y7zSUjrb2XsICWHdWXLPpcBA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5755285d-2546-4967-d5bd-08df5bb12487
 X-MS-Exchange-CrossTenant-AuthSource: SN7PR11MB8066.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 20:09:06.8449 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 20:14:09.2555 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ITussHwJBwx6XZRpO/MVrd2PUvq97Ffi2u2kTfKDcnNPdACrZSmsCJKJKBlFiSkZ4xAJy6pNrLmAAX//DrOqsoFfrLTUS8YGpMKSTF96TmA=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR11MB6928
+X-MS-Exchange-CrossTenant-UserPrincipalName: lZhfq0VUQIWFKZBL/wAYjVX+KlTBocqwwdooVfNKp48TuCdmOBMbMbqi5gRicZwJANS0ZqLxkoM+XTon3ffuLwmbf8p6wVawUGkHXVCL248=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CO1PR11MB4818
 X-OriginatorOrg: intel.com
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
@@ -154,114 +153,78 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 10:01:55AM -0800, Kumar Sanghvi wrote:
-> On Wednesday, December 12/16/26, 2026 at 11:14:36 +0000, Bruce Richardson wrote:
-> > Thanks for the patch, and agree that NUMA awareness in contigmem is
-> > something that is needed. [Note that there was a previous suggested patch
-> > to add this too [1], but it was never followed up sadly]
+On Sun, Nov 01, 2026 at 04:21:50PM -0700, Kevin Bowling wrote:
+> Resending unchanged after subscribing to the mailing lists.
 > 
-> Thanks for the review, and for the pointer to Jake's patch.
+> FreeBSD nic_uio currently supplies BAR mappings without interrupt
+> delivery. This series adds an optional single-vector MSI-X interface and
+> connects it to the FreeBSD kqueue dispatcher for AdminQ and link events.
 > 
-> > 
-> > While that
-> > makes sense right now in DPDK, I am currently working on a patchset for
-> > FreeBSD to add in multi-instance support for DPDK. If we consider
-> > multi-instance and NUMA together, we need a setup where we can allocate
-> > memory for one process on one NUMA domain, and memory for other processes
-> > on a different NUMA domain.
+> The first patch fixes a pre-existing dispatch cleanup bug and is suitable
+> for stable backport. The second implements the module interface with
+> serialized IRQ/resource lifetime, writable-only control ioctls, and bus
+> mastering tied to writable open file descriptions. The third integrates
+> the interface with EAL. Both EAL and hardware lifecycle tests are included.
 > 
-> That makes sense, and I'm happy to rework this into a more complete
-> solution rather than add a single-domain setting that would need to be
-> replaced later.
+> The series is based directly on main at c981dcfe134e. Older applications
+> retain BAR-only operation; older modules remain usable with PMDs that
+> support polling fallback. The separate iavf polling fix in PR #125 was
+> present in the hardware-tested application but is not part of this series:
+> https://github.com/DPDK/dpdk/pull/125
 > 
-> Multi-instance with per-domain memory is also our use case, with
-> several DPDK instances per host on dual-socket systems, and NUMA-aware
-> multi-instance support in contigmem has been on our list for upstream
-> work. So I'd be glad to help with your multi-instance patchset, whether
-> by reviewing, testing on dual-socket hardware, or contributing patches
-> for the contigmem side.
+> The polling fix was sent first in a separate thread:
+> Message-ID: <20261101232140.94324-1-kevin.bowling@kev009.com>
 > 
-> Which direction are you taking for multi-instance: buffer ranges on a
-> single device, or one device per instance? If your patches are
-> available somewhere, even as work in progress, I'd like to align the
-> NUMA support with them.
+> Validation includes Clang 21/GCC 14 static and shared EAL, PCI and iavf
+> builds with -Werror; normal and INVARIANTS/WITNESS module builds; and the
+> FreeBSD interrupt and alarm tests. E810 VF hardware tests on FreeBSD
+> 16-CURRENT cover 300 software interrupts, 60 masked/pending deliveries,
+> ownership and descriptor lifetime, and three active-traffic SIGKILL cases
+> including both primary/secondary exit orders. Bus mastering is checked
+> after the final writer exits; reopening needs no external PCI reset.
+> Follow-up current-DPDK runs deliver exactly 4,512 frames across 45 queue
+> restarts and 21 device resets. Older polling-application runs deliver
+> exactly 2,688 frames across 36 queue restarts.
 > 
-
-For the multi-instance support, the prototype I have working so far is
-based around changing EAL and its locking rather than changing the
-contigmem kernel driver. Basically, the idea is to allow use of -m (later
-potentially --socket-mem) to limit the memory used by each individual
-process, and to use per-buffer locking on contigmem itself. So, for
-example, with a buffer size of 1G, passing -m 512, causes the DPDK instance
-to use and put a lock on only the first buffer (actually first byte) of
-/dev/contigmem. Any second process that starts up sees this lock and only
-starts mapping buffers from the second buffer/page of /dev/contigmem.
-Otherwise everything pretty much stays as before.
-
+> Checkpatch has no errors. Its eight negative-errno warnings concern
+> positive errno returns required by FreeBSD cdev methods. Full-tree builds
+> encounter an existing contigmem SYSCTL_NODE_CHILDREN API mismatch; focused
+> builds pass. Optional Clang C11 atomics encounter existing EAL type errors;
+> validation uses the default non-stdatomic configuration.
 > 
-> > I think rather than just one parameter giving the domain
-> > for allocation, we need to add support for allocating a number of buffers
-> > per domain. For example, as well as supporting "hw.contigmem.num_buffers",
-> > we should also support setting "hw.contigmem.num_bufs_domX" per numa
-> > domain.
-> > 
-> > That would likely in turn lead to more settings being reported out to DPDK,
-> > such as the memory domain per buffer - or perhaps alternatively multiple
-> > contigmem nodes, one per domain (backward compatibilty being a possible
-> > concern here).
-> > 
-> > What do you think?
+> Scope is one control-event vector, not per-queue Rx, MSI or INTx. There is
+> no IOMMU isolation or guarantee of draining transactions already issued
+> before PCI bus mastering is cleared. Hardware coverage is E810/FreeBSD
+> 16-CURRENT.
 > 
-> I see two possible directions:
+> GitHub review and CI:
+> https://github.com/DPDK/dpdk/pull/126
 > 
-> - A single device with per-domain buffer counts (num_bufs_dom<N>, or a
->   socket-mem style string as you suggested on Jake's patch), plus a
->   read-only hw.contigmem.domain.<i> next to hw.contigmem.physaddr.<i>.
->   The existing sysctls and buffer numbering stay the same, so the
->   current EAL keeps working, and a follow-up EAL change would set the
->   memseg socket_id from it, together with real lcore socket IDs
->   (eal_cpu_socket_id() currently returns 0 on FreeBSD).
-> 
-> - Multiple contigmem devices, which may fit multi-instance more
->   naturally, since each process could own its device and buffers, at
->   the cost of a new naming scheme and EAL changes to select the device.
+> Kevin Bowling (3):
+>   eal/freebsd: fix active interrupt source cleanup
+>   kernel/freebsd: add single-vector MSI-X support
+>   eal/freebsd: support UIO MSI-X interrupts
 > 
 
-For simplicity - as I took the simplest possible approach for
-multi-instance above - I would tend towards keeping the single contigmem,
-and making the following changes:
-* for input settings add num_buffers_domX sysctl values to allow specifying
-  per-domain counts rather than a global one.
-* for output settings, have the kernel module export hw.contigmem.domain.X
-  for each buffer (like hw.contigmem.physaddr.X which we have now)
+Thanks for the patches. This seems a good addition to FreeBSD support in
+DPDK, and closes an important delta vs our Linux support. I've made a
+number of per-patch comments, and passed on information from AI reviews on
+each patch individually.
 
-That should keep the kmod changes to a minimum. Within EAL then, we just
-need to read the new NUMA domain settings, and take that into account when
-choosing the buffers, rather than just taking the next available ones from
-/dev/contigmem (assuming a multi-instance scheme like I propose).
-
-For my current prototypes, I hope to send out the patches for review after
-the Christmas and New Year break, e.g. second week of Jan. However, I'm
-open to having other designs proposed too - I only looked into
-multi-instance as I needed it for some debugging one day.
-
-The big question in all designs is how much we need to keep compatibility.
-Are there any cases where we do need to have DPDK apps built against DPDK today
-running alongside DPDK apps linked with a future DPDK which supports
-multi-instance and NUMA? All thoughts on that point welcome!
+At a high level, though, my main concern would be around the testing
+changes in this set. Rather than have a new test_interrupts file for
+FreeBSD and a separate testing script, I would prefer to see more of the
+interrupt tests for Linux adjusted to run on BSD. I'd also like to see any
+new tests that are added for new scenarios make compatible with both
+operating systems. If we need separate per-OS tests, then we may have a
+problem with the abstractions in our implementation that makes it difficult
+for cross-platform apps to use the APIs.
 
 /Bruce
-
-PS: Overall the best longer term design for BSD memory management would be
-to largely overhaul it to be much closer to Linux, such that we get memory
-mapping on demand from the apps - i.e. no need for explicit limiting memory
-via -m.  That's a bigger job, I expect, and one I haven't looked into (or
-asked AI's to investigate yet). In an ideal world, other than different
-device nodes for mapping, we should have commonality between linux and bsd.
