@@ -2,156 +2,147 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9594D606A320
-	for <dpdk-dev@archiver.kernel.org>; Wed, 16 Dec 2026 11:01:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C468C606A31D
+	for <dpdk-dev@archiver.kernel.org>; Wed, 16 Dec 2026 11:15:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jR50/1kr
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j9k4/mCP
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 1787B40243;
-	Wed, 16 Dec 2026 12:01:54 +0100 (CET)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
- by mails.dpdk.org (Postfix) with ESMTPS id 5656940221
- for <dev@dpdk.org>; Wed, 16 Dec 2026 12:01:51 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id F186D40240;
+	Wed, 16 Dec 2026 12:15:20 +0100 (CET)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+ by mails.dpdk.org (Postfix) with ESMTPS id 62F3F40221
+ for <dev@dpdk.org>; Wed, 16 Dec 2026 12:15:18 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797418913; x=1828954913;
- h=message-id:date:subject:to:cc:references:from:
- in-reply-to:content-transfer-encoding:mime-version;
- bh=0Z+Crp2OxTw2fzb+GkW+Ilhn2GNfQYBkAkdptKfP1sY=;
- b=jR50/1krEgazhCosOKVCdtVPnJXXxKFJ+z6K4tFGzNUbSB0kL/5x5pn+
- q2EaZae9Lrh3/3Tc8TD78kH21PC54fx9GN/V2Mr/sjv4dVhhWtGcO8Ro/
- 3+9o5toNcBCcMnO38IrlO+nidQZwYt4FwdxO7ugMG70BDRmA8uJmDscRg
- 7schdjMVhdokxSA3BYMtq+mm7iU6Pw6Kqpk1jNFIwOS6Xw+iAFfr1KPpx
- qLAyPCKyEf3jwc0ySfsqq+Cg+alB42COO1QvzIRmOyo9aNVitsX7Qw8ci
- Di+ZTCrzzcx1EfZ4qd6mn6yTHQmam6VcpDBjHKfAQXYkErvs8W0iRf7u7 A==;
-X-CSE-ConnectionGUID: DqElYOtbQzqQxbYpokpbbQ==
-X-CSE-MsgGUID: nNMvW2o4QZetazHy0k8BtA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6573559"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6573559"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
- by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 03:01:50 -0800
-X-CSE-ConnectionGUID: 3J3C9F5JTKqRAv9QGRVtGg==
-X-CSE-MsgGUID: X0pVZvXiQWy41JF1EbGOjQ==
+ t=1797419718; x=1828955718;
+ h=date:from:to:cc:subject:message-id:references:
+ in-reply-to:mime-version;
+ bh=vbsqE05JOffOn4JqZPil+oDeqYchgCumfXPGYpbghYw=;
+ b=j9k4/mCPByIhSqapiwMuF9EV5KJ/R8nyopZYhdd2ytGLKAhadbLtiXWg
+ lVICPQVx0XLtlBKfzOsxvcz6bv1n2Xz16eKjhKG7ZjX62fS7knVwBqTpM
+ edYepqe/mbKIkolgSADX48m/tj0Zr8n+rldmUhiy1xFKViNFupjzN8RnD
+ NVDMfqgv9V9Xqtd8HWWu4mhMX03HaoZt89f4oNMZKTbBH2GocSV9UWVPy
+ 47TJId5zpbHmRdPburULpJP7pXgT/oow1loyz7heGODR7NwlXtaiwrPrs
+ 2UJn7ObAvnLsJHUzigFXQ3uJTcIkatT3uFyGs80LrqsuT4nB1JpM/LjDD A==;
+X-CSE-ConnectionGUID: RgYQBtMqStSG1P3WZdi8Uw==
+X-CSE-MsgGUID: n8+dZtUKQ7el/9rnXFu5hA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6419176"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6419176"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+ by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 03:15:15 -0800
+X-CSE-ConnectionGUID: SJ1U2XDKQQqv0/NSspPW8Q==
+X-CSE-MsgGUID: du9cDEIyRcK4gyiXaSJr6Q==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; d="scan'208";a="17107629"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
- by orviesa005.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 03:01:49 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="8842463"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+ by orviesa010.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 03:15:16 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 03:01:49 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ 15.2.2562.58; Wed, 16 Dec 2026 03:15:13 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Wed, 16 Dec 2026 03:01:49 -0800
-Received: from BL2PR02CU003.outbound.protection.outlook.com (52.101.52.26) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ 15.2.2562.58 via Frontend Transport; Wed, 16 Dec 2026 03:15:13 -0800
+Received: from BN8PR05CU002.outbound.protection.outlook.com (52.101.57.23) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 03:01:48 -0800
+ 15.2.2562.58; Wed, 16 Dec 2026 03:15:11 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XOnqXL5cm57q9/XR55SwVV1+qJ515dedX6neQQvBSj4KMBTvmuTzjlbGHhoT6PVmJ1jRZ7GB6Xa7ylVcY75codUe5i9HvY0vGbVErhMKp2mVfHefmQjWhF0JICfMdrh94XuHW//nix9yHaCFldE/qI8zKny4oyrVGklp9K7jeZavQ9CMxMJ8gs+a1gdnQu0UkOAbdP4oGDzExnEXJIKgmp6bSbaJjcD9oiwslNPK0z7tnixEX1XBlCheWc3rbDYY1X/h6cTSl4fNrf5OxhKzYYYaw4x0mIZ5JzpE1o4LKaV/IK7fGI3oClPAtzo/HwFDiz9ZpRvyQyY3ccN/EgYG4w==
+ b=q9SSs2FfDTsDusZYn5QdPLxOMJgGXBruCttl6q5GH28Z1zGpojsMTu4tMs0oHB/nnhmB9iPjzCt2efYYxEf5h2g1Rn0Bd3OceRPv9W0cNVwKqNR+BQXI+9LrUyn7x3lQVnm0dRUsRYSF0hFGfsqO49nGStKMoQB7SY1ZfJPOw/64L7iep7e7N9pQ0jZh0HiZCTWWaPKwNqz/9XUBFWvOgq2YdI5JQn3ck5xEpoGmoHm2wUAJ0BQGISDqYh8qQRoqr0eKM9XqEouftf8rDN6VwAZbrA/PhzHQWVCkgL9B9jW6sEsZo1W+KXENAqySe7obNFS6WOvBflPuEkiycXycew==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0Z+Crp2OxTw2fzb+GkW+Ilhn2GNfQYBkAkdptKfP1sY=;
- b=rjJr1A9CpKs1G4Bipdk841Uz8nawyA2zF6UKC5oqebJFpbvQOzhgvKm3jBmdvKgLYNgazWgkxJVaLh3PaAv1FtyD2SNEHYW0ftW+HjTSN0QB/YrxuwIkJ0cUVv0h8Kdu2gU1RmDQBfs88WWypDewjuAnl85eHVUYkrkTWmW0xtfdbQCB2z9p6P5c7YBwYPTE3L3AU9uQZNATNsL5Faq0Kv54vEEfM5q1dEhkCdI3oCfCYsqWSgSawse5l0se05AP20iCi1nizmcUNWUFpLeoLNT14UfN8u9NNNlQQlLptwIQoO/OlzLl/wkvHsfglEdc4pDb64z7Kinx0SdoN6prUw==
+ bh=vbsqE05JOffOn4JqZPil+oDeqYchgCumfXPGYpbghYw=;
+ b=qTa6tfnbe6NvF8mNSpHMnztMh3G0XQshXGLd72QEKnsX97KaesbcqUqXwGdG2SHr1n876D8XYi+QBLd/Fs5qKn9QGUTj7n5PX8s3A78xfyUT8NoO6elJtphT7G2Kh0cLzPbCP4RGZyAlVirXiQ7RSKMQogR0kCO1cGJrq/I51ebo2jlbkfB67ywSpmcgkPEk8DhCDvHv/63rqPTqQcmEjbJ/y4wEArYBpKGd70pGkgW0+8ePEwFh/C184gpdC3fsXpXjB7M0h+XuwXI2Mas2mI/Sn0Q/YU6wVMCMnrcNxsTWtdWgcq4344JWQxpMR3m1fPIzQrWJySjgoIU641p6TA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from BN9SPR01MB0003.namprd11.prod.outlook.com
- (2603:10b6:408:104::24) by FT1PR11MB268872.namprd11.prod.outlook.com
- (2603:10b6:170:3c::12) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Wed, 16 Dec
- 2026 11:01:46 +0000
-Received: from BN9SPR01MB0003.namprd11.prod.outlook.com
- ([fe80::1f0f:df8:65c2:5ac2]) by BN9SPR01MB0003.namprd11.prod.outlook.com
- ([fe80::1f0f:df8:65c2:5ac2%6]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
- 11:01:46 +0000
-Message-ID: <f0a69f44-2e12-48f3-8cc8-ec14108f74f8@intel.com>
-Date: Wed, 16 Dec 2026 11:01:43 +0000
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] crypto/ipsec_mb: small performance improvement
-To: Stephen Hemminger <stephen@networkplumber.org>
-CC: <dev@dpdk.org>, Kai Ji <kai.ji@intel.com>
-References: <20261208122927.140035-1-radu.nicolau@intel.com>
- <20261215065845.7bc16254@phoenix.local>
-Content-Language: en-US
-From: Radu Nicolau <radu.nicolau@intel.com>
-In-Reply-To: <20261215065845.7bc16254@phoenix.local>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: DUZPR01CA0150.eurprd01.prod.exchangelabs.com
- (2603:10a6:10:4bd::7) To BN9SPR01MB0003.namprd11.prod.outlook.com
- (2603:10b6:408:104::24)
+Received: from SN7PR11MB8066.namprd11.prod.outlook.com (2603:10b6:806:2df::18)
+ by PH8PR11MB7967.namprd11.prod.outlook.com (2603:10b6:510:25e::5)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
+ 2026 11:14:41 +0000
+Received: from SN7PR11MB8066.namprd11.prod.outlook.com
+ ([fe80::983e:d43f:94ff:21f9]) by SN7PR11MB8066.namprd11.prod.outlook.com
+ ([fe80::983e:d43f:94ff:21f9%5]) with mapi id 15.21.0688.013; Wed, 16 Dec 2026
+ 11:14:41 +0000
+Date: Wed, 16 Dec 2026 11:14:36 +0000
+From: Bruce Richardson <bruce.richardson@intel.com>
+To: Kumar Sanghvi <divinekumar@gmail.com>
+CC: Thomas Monjalon <thomas@monjalon.net>, <dev@dpdk.org>,
+ <ksanghvi@zscaler.com>
+Subject: Re: [PATCH] kernel/freebsd: add NUMA domain selection for contigmem
+Message-ID: <ayJynG76BVe3e27M@bricha3-mobl1.ger.corp.intel.com>
+References: <20261024174117.804304-1-divinekumar@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261024174117.804304-1-divinekumar@gmail.com>
+X-ClientProxiedBy: DU2PR04CA0173.eurprd04.prod.outlook.com
+ (2603:10a6:10:2b0::28) To SN7PR11MB8066.namprd11.prod.outlook.com
+ (2603:10b6:806:2df::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN9SPR01MB0003:EE_|FT1PR11MB268872:EE_
-X-MS-Office365-Filtering-Correlation-Id: a89dbb22-72de-42fb-2769-08df5b63f9e8
+X-MS-TrafficTypeDiagnostic: SN7PR11MB8066:EE_|PH8PR11MB7967:EE_
+X-MS-Office365-Filtering-Correlation-Id: 92f148ca-e628-45dc-0b7b-08df5b65c7fd
+X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|376014|366016|1800799024|22082099003|18002099003|10067099003|261021121427099003|261021135927099003|261028144727099003|261009223027099003|261102123227099003|261026140227099003|261022105027099003|261022075727099003|261026121527099003|5023799004|56012099006|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info: Pgfx7Uroo7jSxzwok3lZVc8fBmjtaEQSuiVO+LIUjFLH4xd/qDroKrtqUzQjZao4gXaLg/ExTn3v1EAQPwgbMRqQHV3APyfh+EflNrtfspCStWwx3F838bc6WEnIctVmbQi3Qdz7SQVfgTUMS9OHdt+Uaa3BL44tTeoY2x1YpcGlUBdm94Nu7jTB83to171LOFM3oVPvdM2rP0I1fF+linsB/75Zx1Wpnfyihj2Gwp7us4MXTenWYJ1BVWDZEEzsRxO/Qpl/eyp5IJrkFogNJPi0PL4HBzrcFuaINLEZuRX3ozqjGDagtnx/3wmjrgjo4ud6YkUzTBInUARbhuk7AP8Egs/7BoLRzY0bYsOGGFr+C2NIogZ48M26Y6krGqBMPAqqNsMpxxjPpeBj7o9J39U/RpNHmU7rZfThMWJ/HySqrlJazjWrIwJRNlujOf0hNljRhDmYE8OgE8VTz0KXIrfnT+2moYHN/qEWna8Autm4hrfD02mfwfwBpDrZfrpefUUkxx7/JVn+YDV+8J8Kc2oPJR00XAEUFLl8ePCPTBytAEIgZgBdGsf3KcdJsflQ7Ireqh+l9M0d1LxbqT8JNkZ5STTdR+T028zaRnS3nqZ5bmMSUi+V5pyHLlSGSEWyoAiSU2TJNmxjZNfC2811VVjucXPJamd9ZUaD1UGS/Zw=
+ ARA:13230040|376014|1800799024|366016|23010399003|18002099003|22082099003|10067099003|261021121427099003|261021135927099003|261021123027099003|261009223027099003|261102123227099003|261026140227099003|261026121527099003|261022105027099003|261022075727099003|261028144727099003|6133799003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info: 2KQAYOAJ50KKFNlluQq74hlGAXFm85SbY4xlOFCUrK7ELSZda9AWVoOd1t86g/UDmiICBCiwz5U6TgMNCIjQ54dNRMkrvupuJIabPLEmMs6hXA605GJ+0PqgIZvRQi+B57N1VQx57yWJNUS0aMkMxxMVF4kq8pZQ04beIb0+WbDKcy0nCBjR9CdOYbFgC7Og3SLQIgYK8qtPPGQA7DVaGukv9EH3RgOS8Zx1VxDxM8wsV8VfLselgj0CCRPJi/779mN0kVTs+k30ttuxwNW3lGI2030E86UoaAGgq4AkEJPpGRtJPUnM3HZjDTTPbLyXvILa7+eb/AL6DGs6LwV7YbseTxG+7yf11jnDTcyRA0WOks1BSw8eymnsIcL2IYbrJJCl81Kg/YfkIq3CAnxS8lW4XBDQGMoqyAsrBktYt8WIu3l2zwRgVU138ovipaDwLdCiODFaECTO/w1dPPDZ9fdXPzuW4pklsR8Cv4I3RFIp3Plpo7g7rdNJjR/8CBy5AjwFNEW29JEyhKsIdhYPjY9MEXJU8+E36rIRN0rubYUAFXt1gi3yppD1KqGXT0fsNHZQws9pI78hHS0KoIRSxpVIHcDG0ZB3KYRiqCqq+NsiyQISBVHjbnBwpKZW0MYo
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:BN9SPR01MB0003.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(376014)(366016)(1800799024)(22082099003)(18002099003)(10067099003)(261021121427099003)(261021135927099003)(261028144727099003)(261009223027099003)(261102123227099003)(261026140227099003)(261022105027099003)(261022075727099003)(261026121527099003)(5023799004)(56012099006)(11063799006)(4143699003);
+ IPV:NLI; SFV:NSPM; H:SN7PR11MB8066.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(10067099003)(261021121427099003)(261021135927099003)(261021123027099003)(261009223027099003)(261102123227099003)(261026140227099003)(261026121527099003)(261022105027099003)(261022075727099003)(261028144727099003)(6133799003)(56012099006)(11063799006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RFBlSzM1a1p0UlhFeVh4N2VKT2hkT2dWQzF5ZDlDN1JHWm5VdW5FK3NlVHNE?=
- =?utf-8?B?Sks0Z1RlUWxBZW5TYWU5K1Q5U3F4clVlME9aL3duREFjZVFOSGtGTFBCRzdy?=
- =?utf-8?B?NjRldUE4eThmQUdQOFlGQWR2a01TbGxrR2h1Nk5hQ0RkcmkrL1RRVnY2OXE1?=
- =?utf-8?B?OFZlZWZVNEV3eEM1ekpqMlJYT1hWaHBpa1ZVZ0VTTkxCVEo2dktzTitXTlQ5?=
- =?utf-8?B?S3BYYm5ZamZaMmFRbTEwVHVZWHVxSGVKK1dXdWlNWGIrdTdIVENiYlNhOGhV?=
- =?utf-8?B?a21ROVVXSG01T3ZpODdOdWlmMFNybysrcEpORGtGKzZFd2oxaWlBdjVHVjhi?=
- =?utf-8?B?aE5Qd1dmaU9YRGRUSzF1MURHd2RSQWV0dkM4LzNvZG81Sjd2QURYWUtQd3hp?=
- =?utf-8?B?eWVPRC80UGZnZS9MQXlaZzhLSnVPdzB4MkpYUncra3IxQWZHeDVJZnd0VktH?=
- =?utf-8?B?eFNwYjkzYk5FSGRxMzNrYkt5cVQ2bFE5ZDU5MVBJQWRUWEQzUElSQ3N0bzl6?=
- =?utf-8?B?cWxNY2VrOWUxaElhcHhPYXBvQ1piemc4L0VpV3VXTmlXU0lSVXdqYmprb3hM?=
- =?utf-8?B?T3hQcHBFWncyNzVIckd2VGdSaVhzNTUzWW5SbUhjcDFnSHBuVDNHei9sbWFI?=
- =?utf-8?B?SG0vT0RvRm9EQlNNeG51NVBlbHhIOElma0ticDNyYzdZSThFbm5Yb3JybWNT?=
- =?utf-8?B?eUdZckhEU3FMMDN6THJTcUYzc1ZVYjdCL0lQeGJjWTIybWZxMysrRlNoWXhN?=
- =?utf-8?B?QUIzL0VzQWhIMWU2S0xXNU80blA2QU9LT3ZyeDk4cjNoaHNEeEI0Q0VESU83?=
- =?utf-8?B?dTM0NHBZZW5oVmNsSVdtcWwzVUtpbnlQVkZSYTdxTFJjRGh0L1hzdHY0enlD?=
- =?utf-8?B?cUdVM2NaOFZwOWRkNXB5WEVBa1huZTA2d3VyL0JKSU45TGdiYWFEa29rckhz?=
- =?utf-8?B?RWRaS0EyNkhpOEFveFd5YkRHT2JNMTFNWnM5bEJpNjIxZW1XbllyY0xKby9M?=
- =?utf-8?B?cmZjMjE2U1BWTFlld016bTdOMmdMMTFiS1R2RERWK1JqWmRaeUovek15cVBr?=
- =?utf-8?B?eDJkZU4xcisySUFjM1hFdDlaYXovSUZYQzNVTWRtNnJMcDJpWUo5c01tVEg5?=
- =?utf-8?B?Tkx5bmF1NFhGd1ZIeDdEYkhVMFVtZmZpeHB0R1QwemwzekorSkc5U3NBcEc0?=
- =?utf-8?B?ayszOXlLRUxCS3FrRTVjRmR5cHJUYm1qMmlmUmR1a0hxelJkTjVWWFRKcTJD?=
- =?utf-8?B?NVhBVUQ2N1Bpa0VTN2FGaEhYb25XalRHZ2Q1M01oT05CZDZ3ZzZkTEgxY3FO?=
- =?utf-8?B?NUVCQmpnd1RnZnAvOWgxNjR5WG5zUyt6TXZiY1NtWVJCcWMzU01sazZlRFdI?=
- =?utf-8?B?WVBWbk5WREdINE9EQkxYZkJwbzZpTjBLajhQNEdldXFqQkdidmlQakxxMFlI?=
- =?utf-8?B?OHdJR1VreDhLUnF3b3pVSStmN0hOcVlLQzVJbFlnaEJjQ1ROdmFtMFpMTFpF?=
- =?utf-8?B?TDFoWXdyMFZYYnVoTjRFaXpVc2pvbHB5UzZ3VThJVDBpTCtteSthcGpjWDVx?=
- =?utf-8?B?V2NxS3BCK3J2WTdaekh2eWh4aXE1cmpDUXFwU3R3bXpLRm8yQzdBR2ZZN04y?=
- =?utf-8?B?S2lnTnY3WnR5M3o1VHRqcDdIUjlSZ2licTI4K1dIN210b1BpVWpSMVFDU2dC?=
- =?utf-8?B?OG9DaVFPQ3NKb3pETWFKN2xjSzJJUzgzaFFiSG15bld0SlJkUjZsSkxpZnNv?=
- =?utf-8?B?dVVEZHBlWVFNdWVIYTJITkg2cDUraDNXR0kwdlVIV0tLVDArZndIKzVEbTNk?=
- =?utf-8?B?NFhTck55dzY3Q2JmMVpqWVF1NFN0ck56VXVvZmZqcHVtMHU2UjBhaENUWThm?=
- =?utf-8?B?UXNZNUl3ak4yNmxxVjBQQk9KdkR2YTJnSmdQS2hrRGVuRWFjaVlzWGdCUEpx?=
- =?utf-8?B?ZEY4TnJtMDZWK1VadkZYcEd3SUEwb3FUVEx3Uy9ESnJCSEgvOW40ZTJXd2pB?=
- =?utf-8?B?VmFSUXNHRy9ORTI0dThWdmZidU5UdFYxaFZxSnh0d0VBWitKeW05L1grUklw?=
- =?utf-8?B?VnJ6WEFOZWsyWjdMWXUrMWprUzJzSXlIc0RLb0FZOTZMWWFRWDNRdG9JcGVE?=
- =?utf-8?B?bzJnZUNjTUlmbUh6RTNJTHlzZW1NaUl0amRRdEFBUTBlVEFJMUJxU1F0UEdC?=
- =?utf-8?B?Y0QrOTBqMnZzb2VmdWxyc2VuMVZGV20yRUZlNWlzQnpoU0Nud0Q5QnI5eW9S?=
- =?utf-8?B?VmFibS92di85cHBmMmxGRlNraTNMYys1eGFRRmRJUUduZ04reU9HNCtkQjg5?=
- =?utf-8?B?RFc2MnIrRkNKeFVLZktxNkpQZmVtelNwSy9QTVFPNEhXaUNtSit2UT09?=
-X-Exchange-RoutingPolicyChecked: XC6zi+V0q5peUX3G3zt9JSLApZT1s7+EN7zDWBLEi7jvrnMwJqtxavoKJ+vz/AP0YLiLV2CEf71F8e9Beump8o1G9qWN1atbDDK2T++po2lCvhizYtVxkv/FK6KHAJCCH2aZmIu5l+jJE5y8/rKssj7fzwB/SUYtB8pYsUQxpE2OeEnJo9US8Wv0lPKaz2Dh5vCGfxfktxuhbksWNviyDj1rHxsWBAAyQ91GebDXXW+pdjLZk6ZcPFqiM/QrVqHD1s6hhg6hh6kBD/A3xBIHWacg82dv5RbtCdpfKN6nBD7uHu2L+t6X0kwifnDBrgHhH/7UNdBhnAfCCLrEdddm1A==
-X-MS-Exchange-CrossTenant-Network-Message-Id: a89dbb22-72de-42fb-2769-08df5b63f9e8
-X-MS-Exchange-CrossTenant-AuthSource: BN9SPR01MB0003.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?cYdNR3H6LttwKpgrN+zXxdrI5RrOyXIK+lUTdUbE+DDPG28MBiPxG+JnKN9M?=
+ =?us-ascii?Q?y9yQxW5okobKaHumRZuP3+3TCKVmfH3RmvDbD46uujDdZ7VpZSNGVdL+lv+z?=
+ =?us-ascii?Q?Kh6u0Z26k7GkJLayGLP5c2sm27MsahZmrv+wCMP7CdsV1djNSRHCE2QMd38R?=
+ =?us-ascii?Q?h31YE1om+yXSZ5HXrQ2o6W9vCswYHCX2XzmjJnPveSJO6T1QPSNHJRNR4THP?=
+ =?us-ascii?Q?SDki5ZrtPCNrIzGSV8+IsjWNzN83VEwWJnI0M+lV1bGJOOpezQYP/kpQtbtS?=
+ =?us-ascii?Q?EBMNMTMu+HsksUTwxFLWwwwTN098rLUIcCNUZT5lDEweMKCDBO9w80FjffMp?=
+ =?us-ascii?Q?w49HXE8ZPhMdwBVo301jFhFk6lqVUiLmMebpt8iY7p4LdJg4swKSI9E27RJF?=
+ =?us-ascii?Q?y1Rx/AvcgVm2bVzs94vlvpIKO7WC/tHB493IpnP74I5mmlkaL6x40YrmzFmZ?=
+ =?us-ascii?Q?cTzvdl3z+sjeuQ7sHbHzNrHW4c616NMR+9RHTd/PCOchIpSJyItwFFGXTp6g?=
+ =?us-ascii?Q?6QIYUAfF4ocAd5yAdoEtE/Il36J4cj0JF4VWYG0kHf/upIBxb5COVlqQCG6u?=
+ =?us-ascii?Q?FW8BNSNUitEiim5R5eWgyXsdzqMSP4mD6YRgIPBgUpc1SDfWzZ/YXakJRhUu?=
+ =?us-ascii?Q?17UIWH+w9h0a1ejMu23lA/lxmo8v+TftVK+ITKHWQ0nA5QbmP+4BCUg8B8ff?=
+ =?us-ascii?Q?imZn0BGNpDf3BYeQNfEEoN3t9D6fKW1yihWIfCZolJzGU6zuwALa7hwuMfdz?=
+ =?us-ascii?Q?uf9VLGuLLpLeKniLlTy+4namxOaLpzgKnrYYQf954AHJGn1kv3zLOAGvDOZ1?=
+ =?us-ascii?Q?xXmP8qr2CBWCNcM4f6WFbZR04PNJGHNrHJJkImyJk0uCvaihsxqE5aU5309c?=
+ =?us-ascii?Q?bWYMNF5yzyjPqQxr+mtK15YdebHW7YZMSkBueE6F1kWClJZnqvl/G0IaV4cX?=
+ =?us-ascii?Q?po9V+Gr4AL1mr7UfTvZRjsN6QFKc2w20z9wJIAD8KV2A67XgvbDZHXcLK2kp?=
+ =?us-ascii?Q?SvhcqkMO2CRB5HLa52vVxhGtll/OBSxkMye/eTEJlZtisgL+kvPpIX/OuGtc?=
+ =?us-ascii?Q?ChWy5yItMoswP6f1Mz2t/OjUf3ZfDXCcNe/g77VG0ujqR1rFFM+WiMPnIRTK?=
+ =?us-ascii?Q?Tt2vHXL2OnkY+JSl2J6Euh/YgCB/QgyVrgOg+tusbWApOrnw6KoN6AR3KKXU?=
+ =?us-ascii?Q?+zHZ81jteNk0UPzYRqMljV9b4QCtzZxVwayaOB2BiKsCQWePrZePHiZPeBAI?=
+ =?us-ascii?Q?w3aIlKsryrMcUCun7Y0unwZ8DFbkmIkHGEmfNmeqWbt1b+lhQwvZXmN7iPFi?=
+ =?us-ascii?Q?d8XPhBIFQ7M7jIyp3dM8T7Kd8cqiGgLrp1DWSgAPn6fxEbWrYqGbfqIHrefd?=
+ =?us-ascii?Q?kT0L7Zx3U1NmVlRflCuxe7eORYjTvf5ItV+05Rt/Nxe4h+xNdG6UO2gaMJ5Y?=
+ =?us-ascii?Q?wb6vRBjnz3ah+K9UuzBr1K7PWuVv4sDHJnIjT5WreHV2ZevlhRqGLm2NbdXh?=
+ =?us-ascii?Q?0X55bwfSjiyIMWUSKR87oB9SCJEYOpteGZtvkvT2mi/RXa0WbOqCXNxVfm+N?=
+ =?us-ascii?Q?dSReRN+PeD9BZJDFmFuFG8mo7P0pgtll8UftvMpBYQviEbKh/YFfc52tVrtA?=
+ =?us-ascii?Q?YpPWqgiaTAfvDndljMg3UoC2C9G1/49sCOG4a1gY6y5uVoCfOx3YyUtMtO/x?=
+ =?us-ascii?Q?zTvRB+ym9d2Wrbn7F/ynG6SE9WVXmxykqtqlQvTsMvss/X4WcwQjwd3ypxXd?=
+ =?us-ascii?Q?K8287O9/RNZpDhfrYY2jkoPbkSQP0HI=3D?=
+X-Exchange-RoutingPolicyChecked: XR6W1MDWa9AdHk9uTxY89DSysRVWT6qFMRjhmRQ1q6l0LfNx0CIJXaG6eZzzf4z1ywNOGfhJBnAIaDyJNvv0TnlI4jWlqOBuEZ7/E7nshx7JKOwx+/wd1v0uu8IUO7RHV8bv63yuaLhas48IkWLsSBqfNBKntHQFc037hjDvjwmq4YHg+Mnh0O+rCDSwdwglKGwfMayrQ0ChWuTHAAiEENBnpsFCtSwU5dOOiTgUTDgSsPq0H4klxB9GX8ZqVrLgSIN8wEf7SZCYl3vQAaZYiUmgfgkDuumdEJTV77CYPzLQsGOMWwF0kSFSC82wf0yaf4ftjtOvEoJSnJ9OysHlow==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 92f148ca-e628-45dc-0b7b-08df5b65c7fd
+X-MS-Exchange-CrossTenant-AuthSource: SN7PR11MB8066.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 11:01:46.4714 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 11:14:41.7479 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Hc+P0g6Eu7mJcO4JBLuQMVtujQfjCmuTdl3HpzDXRUpbHhpdwGCg8Vc/RFrw7mL7TLBhONl6D5Wp7jOjGk8Pog==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: FT1PR11MB268872
+X-MS-Exchange-CrossTenant-UserPrincipalName: clfssD83Jb4RP4d5CDFBQnA5BF+qWUKtYIlMDG8pLwD8Cj3r0QMYRM5jeyNjqj3vY9g2PmdwT+Fbd+2XLXaaXyn4XFtZcsJFYbV0rNAEEYQ=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR11MB7967
 X-OriginatorOrg: intel.com
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
@@ -162,139 +153,232 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Sat, Oct 24, 2026 at 10:41:17AM -0700, Kumar Sanghvi wrote:
+> From: Kumar Sanghvi <ksanghvi@zscaler.com>
+> 
+> On multi-socket systems, DPDK applications pin their threads to cores
+> on the socket local to the NIC, but the FreeBSD EAL reports all lcores
+> and all contigmem memory as socket 0, so an application has no way to
+> ask for local buffers. Physical placement is decided entirely by
+> contigmem, which allocates its buffers at module load with
+> contigmalloc(). That uses a round-robin domain policy, so the buffers
+> can land on a remote domain, and every DMA transfer and packet copy
+> then crosses the inter-socket interconnect.
+> 
+> Add a hw.contigmem.numa_domain loader tunable. When it is set to a
+> domain number, every buffer is allocated from that domain with
+> contigmalloc_domainset(DOMAINSET_FIXED()).
+> 
+> The placement is strict. If the domain cannot provide a buffer, the
+> module load fails and the requested domain is reported, rather than
+> buffers being silently placed elsewhere. An out-of-range value also
+> fails the load. The default, -1, keeps the existing behaviour of
+> allocating from any domain.
+> 
+> The tunable takes effect only at module load and is exposed read-only
+> through sysctl. EAL socket reporting is unchanged.
+> 
+> Usage:
+>   kenv hw.contigmem.numa_domain=1
+>   kldload contigmem
+> 
+> Tested on FreeBSD 13.2, dual-socket Intel Xeon Gold 6442Y (Sapphire
+> Rapids, 2 x 24 cores) with Intel E810 25G NICs attached to socket 1.
+> A DPDK application on socket 1 received packets with a poll-mode
+> driver and copied them to three packet-processing applications, also
+> on socket 1, driven by httperf TCP traffic (1000 connections, 128 KB
+> objects). Measured with Intel PCM (pcm, pcm-memory, pcm-numa) at
+> steady state, default round-robin placement vs. all buffers in
+> domain 1:
+>   - remote memory bandwidth of the poll-mode thread:
+>     ~1800 MB/s -> ~0 MB/s
+>   - incoming UPI traffic: 2340 MB/s -> 77 MB/s (-97%)
+>   - power: 7 W lower (5 W CPU + 2 W DIMM)
+> 
+> Signed-off-by: Kumar Sanghvi <ksanghvi@zscaler.com>
+> ---
+>  .mailmap                               |  2 +-
+>  doc/guides/freebsd_gsg/build_dpdk.rst  | 23 +++++++++++++++++
+>  doc/guides/rel_notes/release_26_11.rst |  5 ++++
+>  kernel/freebsd/contigmem/contigmem.c   | 34 +++++++++++++++++++++++---
+>  4 files changed, 60 insertions(+), 4 deletions(-)
+> 
 
-On 15-Dec-26 2:58 PM, Stephen Hemminger wrote:
-> On Tue,  8 Dec 2026 12:29:23 +0000
-> Radu Nicolau <radu.nicolau@intel.com> wrote:
->
->> Merge if statement into the switch statement below,
->> gaining ~10 cycles per packet.
->>
->> Using __rte_always_inline gained ~5 cycles on each case.
->>
->> Signed-off-by: Radu Nicolau <radu.nicolau@intel.com>
->> ---
-> You could use flag to see if/why compiler doesn't inline.
-> Other parts are good. AI analysis below
+Thanks for the patch, and agree that NUMA awareness in contigmem is
+something that is needed. [Note that there was a previous suggested patch
+to add this too [1], but it was never followed up sadly]
 
-I broke down the patch as run some analysis on the inline changes. We 
-have the reason gcc doesn't inline, and measurements for 
-both set_mb_job_params and post_process_mb_job.
+My initial feedback on this particular patch is that I am concerned that it
+may lead us further down a road where backward compatibility becomes an
+issue, when we likely will need to expand on the support in future. In
+particular, the assumption with the implementation here is that we only
+want a single set of contigmem allocations from one numa node.  While that
+makes sense right now in DPDK, I am currently working on a patchset for
+FreeBSD to add in multi-instance support for DPDK. If we consider
+multi-instance and NUMA together, we need a setup where we can allocate
+memory for one process on one NUMA domain, and memory for other processes
+on a different NUMA domain.
 
-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
-Copyright (C) 2023 Free Software Foundation, Inc.
-This is free software; see the source for copying conditions. There is NO
-warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+Therefore, I think when adding NUMA support to contigmem we need a more
+complete solution. I think rather than just one parameter giving the domain
+for allocation, we need to add support for allocating a number of buffers
+per domain. For example, as well as supporting "hw.contigmem.num_buffers",
+we should also support setting "hw.contigmem.num_bufs_domX" per numa
+domain.
 
+That would likely in turn lead to more settings being reported out to DPDK,
+such as the memory domain per buffer - or perhaps alternatively multiple
+contigmem nodes, one per domain (backward compatibilty being a possible
+concern here).
 
+What do you think?
 
-../drivers/crypto/ipsec_mb/pmd_aesni_mb.c:2858:14: missed:   will not 
-early inline: aesni_mb_dequeue_burst/7321->set_mb_job_params/7304, 
-growth 901 exceeds --param early-inlining-insns
-../drivers/crypto/ipsec_mb/pmd_aesni_mb.c:2858:14: missed:   not 
-inlinable: aesni_mb_dequeue_burst/7321 -> set_mb_job_params/7304, 
---param max-inline-insns-single limit reached
-../drivers/crypto/ipsec_mb/pmd_aesni_mb.c:1959:27: missed:   not 
-inlinable: set_mb_job_params/7304 -> 
-aesni_mb_digest_appended_in_src/7303, --param max-inline-insns-auto 
-limit reached
-../drivers/crypto/ipsec_mb/pmd_aesni_mb.c:2858:14: missed:   not 
-inlinable: aesni_mb_dequeue_burst/7321 -> set_mb_job_params/7304, 
---param large-function-growth limit reached
-../drivers/crypto/ipsec_mb/pmd_aesni_mb.c:2858:14: missed:   not 
-inlinable: aesni_mb_dequeue_burst/7321 -> set_mb_job_params/7304, 
---param large-function-growth limit reached
+/Bruce
 
+[1] https://patches.dpdk.org/project/dpdk/patch/20250506174941.1141140-1-jfree@FreeBSD.org/
 
-../drivers/crypto/ipsec_mb/pmd_aesni_mb.c:2900:10: missed:   will not 
-early inline: aesni_mb_dequeue_burst/7321->post_process_mb_job/7310, 
-call is cold and code would grow at least by 195
-../drivers/crypto/ipsec_mb/pmd_aesni_mb.c:2882:9: missed:   will not 
-early inline: aesni_mb_dequeue_burst/7321->post_process_mb_job/7310, 
-call is cold and code would grow at least by 195
-../drivers/crypto/ipsec_mb/pmd_aesni_mb.c:2793:10: missed:   will not 
-early inline: aesni_mb_dequeue_burst/7321->post_process_mb_job/7310, 
-call is cold and code would grow at least by 195
-../drivers/crypto/ipsec_mb/pmd_aesni_mb.c:2900:10: missed:   not 
-inlinable: aesni_mb_dequeue_burst/7321 -> post_process_mb_job/7310, 
---param max-inline-insns-single limit reached
-../drivers/crypto/ipsec_mb/pmd_aesni_mb.c:2882:9: missed:   not 
-inlinable: aesni_mb_dequeue_burst/7321 -> post_process_mb_job/7310, 
---param max-inline-insns-single limit reached
-../drivers/crypto/ipsec_mb/pmd_aesni_mb.c:2793:10: missed:   not 
-inlinable: aesni_mb_dequeue_burst/7321 -> post_process_mb_job/7310, 
---param max-inline-insns-single limit reached
-../drivers/crypto/ipsec_mb/pmd_aesni_mb.c:2435:5: missed:   not 
-inlinable: post_process_mb_job/7310 -> 
-aesni_mb_digest_appended_in_src/7303, --param max-inline-insns-auto 
-limit reached
-
-
-
-./build/app/dpdk-test-crypto-perf --no-pci -l 15-20  --vdev 
-crypto_aesni_mb -- \
---devtype crypto_aesni_mb --ptest throughput --optype cipher-only \
---cipher-algo aes-cbc --cipher-op decrypt --cipher-key-sz 16 
---cipher-iv-sz 16 \
---buffer-sz 64 --burst-sz 32 --total-ops 500000000
-
-
-Reference:
-     lcore id    Buf Size  Burst Size    Enqueued    Dequeued Failed 
-Enq  Failed Deq        MOps        Gbps  Cycles/Buf
-
-           18          64          32   500000000   500000000      0    
-        0   12.308145    6.301770      194.99
-           17          64          32   500000000   500000000      0    
-        0   12.280365    6.287547      195.43
-           16          64          32   500000000   500000000      0    
-        0   12.281104    6.287925      195.42
-           20          64          32   500000000   500000000      0    
-        0   12.257753    6.275970      195.79
-           19          64          32   500000000   500000000      0    
-        0   12.257530    6.275855      195.80
-Average Cycles/Buf 195.486
-
-
-__rte_always_inline set_mb_job_params
-     lcore id    Buf Size  Burst Size    Enqueued    Dequeued Failed 
-Enq  Failed Deq        MOps        Gbps  Cycles/Buf
-
-           17          64          32   500000000   500000000      0    
-        0   12.873163    6.591059      186.43
-           18          64          32   500000000   500000000      0    
-        0   12.844483    6.576375      186.85
-           19          64          32   500000000   500000000      0    
-        0   12.801747    6.554495      187.47
-           20          64          32   500000000   500000000      0    
-        0   12.696605    6.500662      189.03
-           16          64          32   500000000   500000000      0    
-        0   12.690235    6.497400      189.12
-Average Cycles/Buf 187.78 - 7.706 cycles or 3.94% improvement
-
-
-__rte_always_inline set_mb_job_params and post_process_mb_job
-     lcore id    Buf Size  Burst Size    Enqueued    Dequeued Failed 
-Enq  Failed Deq        MOps        Gbps  Cycles/Buf
-
-           18          64          32   500000000   500000000      0    
-        0   13.265975    6.792179      180.91
-           17          64          32   500000000   500000000      0    
-        0   13.246810    6.782367      181.18
-           16          64          32   500000000   500000000      0    
-        0   13.224757    6.771075      181.48
-           20          64          32   500000000   500000000      0    
-        0   13.182590    6.749486      182.06
-           19          64          32   500000000   500000000      0    
-        0   13.151197    6.733413      182.49
-Average Cycles/Buf 181.624 - additional 6.156 cycles or 3.28% improvement
-
-Total vs Reference: ~14 cycles or 7% improvement
-
+> diff --git a/.mailmap b/.mailmap
+> index 6d9e262cfb..e1c99d2ba7 100644
+> --- a/.mailmap
+> +++ b/.mailmap
+> @@ -915,7 +915,7 @@ Krzysztof Witek <krzysztof.witek@6wind.com>
+>  Kuan Xu <kuanx.xu@intel.com>
+>  Kuba Kozak <kubax.kozak@intel.com>
+>  Kumar Amber <kumar.amber@intel.com>
+> -Kumar Sanghvi <kumaras@chelsio.com>
+> +Kumar Sanghvi <ksanghvi@zscaler.com> <kumaras@chelsio.com>
+>  Kumara Parameshwaran <kumaraparamesh92@gmail.com> <kparameshwar@vmware.com>
+>  Kyle Larose <klarose@sandvine.com>
+>  Kyo Liu <kyo.liu@nebula-matrix.com>
+> diff --git a/doc/guides/freebsd_gsg/build_dpdk.rst b/doc/guides/freebsd_gsg/build_dpdk.rst
+> index 9dafa64e84..509e06a6ac 100644
+> --- a/doc/guides/freebsd_gsg/build_dpdk.rst
+> +++ b/doc/guides/freebsd_gsg/build_dpdk.rst
+> @@ -107,6 +107,29 @@ Mapped buffers can be included in core dump using the following tunable::
+>     Buffers typically hold data processed by the application,
+>     like network packets, which may contain sensitive information.
+>  
+> +On multi-socket systems, the buffers can be allocated from a specific
+> +NUMA domain using the following tunable::
+> +
+> +   hw.contigmem.numa_domain=d
+> +
+> +Where d is a domain number from 0 to ``vm.ndomains`` - 1.
+> +Placing the buffers in the domain local to the NIC and to the cores
+> +running the DPDK application avoids cross-socket memory traffic.
+> +The default, -1, allocates buffers from any domain.
+> +The placement is strict: the module fails to load
+> +if the requested domain cannot provide all buffers
+> +or if the value is out of range.
+> +The tunable takes effect only when the module is loaded.
+> +The NUMA domain of a device can be found using
+> +``sysctl dev.<driver>.<unit>.%domain``,
+> +for example ``sysctl dev.ice.0.%domain``.
+> +
+> +.. note::
+> +
+> +   The FreeBSD EAL reports all lcores and all contigmem memory as socket 0.
+> +   This tunable changes only the physical placement of the buffers;
+> +   applications should keep requesting memory from socket 0 or ``SOCKET_ID_ANY``.
+> +
+>  The kernel environment variables can also be specified during boot by placing the
+>  following in ``/boot/loader.conf``:
+>  
+> diff --git a/doc/guides/rel_notes/release_26_11.rst b/doc/guides/rel_notes/release_26_11.rst
+> index be758a0c02..9e66c6907f 100644
+> --- a/doc/guides/rel_notes/release_26_11.rst
+> +++ b/doc/guides/rel_notes/release_26_11.rst
+> @@ -55,6 +55,11 @@ New Features
+>       Also, make sure to start the actual text at the margin.
+>       =======================================================
+>  
+> +* **Added NUMA domain selection to the FreeBSD contigmem module.**
+> +
+> +  Added the ``hw.contigmem.numa_domain`` tunable
+> +  to allocate contigmem buffers from a chosen NUMA domain.
+> +
+>  * **Added division round up macro.**
+>  
+>    Added the ``RTE_DIV_ROUND_UP`` macro in ``rte_common.h``
+> diff --git a/kernel/freebsd/contigmem/contigmem.c b/kernel/freebsd/contigmem/contigmem.c
+> index cb9298c9c6..441ce51644 100644
+> --- a/kernel/freebsd/contigmem/contigmem.c
+> +++ b/kernel/freebsd/contigmem/contigmem.c
+> @@ -20,6 +20,7 @@ __FBSDID("$FreeBSD$");
+>  #include <sys/sysctl.h>
+>  #include <sys/vmmeter.h>
+>  #include <sys/eventhandler.h>
+> +#include <sys/domainset.h>
+>  
+>  #include <machine/bus.h>
+>  
+> @@ -59,10 +60,14 @@ static struct contigmem_buffer contigmem_buffers[RTE_CONTIGMEM_MAX_NUM_BUFS];
+>  static struct cdev     *contigmem_cdev = NULL;
+>  static int              contigmem_refcnt;
+>  
+> +/* -1 = any domain (default) */
+> +static int contigmem_numa_domain = -1;
+> +
+>  TUNABLE_INT("hw.contigmem.num_buffers", &contigmem_num_buffers);
+>  TUNABLE_QUAD("hw.contigmem.buffer_size", &contigmem_buffer_size);
+>  TUNABLE_QUAD("hw.contigmem.buffer_size_MB", &contigmem_buffer_size_MB);
+>  TUNABLE_BOOL("hw.contigmem.coredump_enable", &contigmem_coredump_enable);
+> +TUNABLE_INT("hw.contigmem.numa_domain", &contigmem_numa_domain);
+>  
+>  static SYSCTL_NODE(_hw, OID_AUTO, contigmem, CTLFLAG_RD, 0, "contigmem");
+>  
+> @@ -77,6 +82,9 @@ SYSCTL_INT(_hw_contigmem, OID_AUTO, num_references, CTLFLAG_RD,
+>  	&contigmem_refcnt, 0, "Number of references to contigmem");
+>  SYSCTL_BOOL(_hw_contigmem, OID_AUTO, coredump_enable, CTLFLAG_RD,
+>  	&contigmem_coredump_enable, 0, "Include mapped buffers in core dump");
+> +SYSCTL_INT(_hw_contigmem, OID_AUTO, numa_domain, CTLFLAG_RD,
+> +	&contigmem_numa_domain, 0,
+> +	"NUMA domain for buffer allocation (-1 = any domain)");
+>  
+>  static SYSCTL_NODE(_hw_contigmem, OID_AUTO, physaddr, CTLFLAG_RD, 0,
+>  	"physaddr");
+> @@ -150,11 +158,31 @@ contigmem_load(void)
+>  		goto error;
+>  	}
+>  
+> +	if (contigmem_numa_domain < -1 ||
+> +			contigmem_numa_domain >= vm_ndomains) {
+> +		printf("contigmem: invalid numa_domain %d (valid: -1 to %d)\n",
+> +				contigmem_numa_domain, vm_ndomains - 1);
+> +		error = EINVAL;
+> +		goto error;
+> +	}
+> +
+>  	for (i = 0; i < contigmem_num_buffers; i++) {
+> -		addr = contigmalloc(contigmem_buffer_size, M_CONTIGMEM, M_ZERO,
+> -			0, BUS_SPACE_MAXADDR, contigmem_buffer_size, 0);
+> +		if (contigmem_numa_domain >= 0)
+> +			addr = contigmalloc_domainset(contigmem_buffer_size,
+> +				M_CONTIGMEM,
+> +				DOMAINSET_FIXED(contigmem_numa_domain),
+> +				M_ZERO, 0, BUS_SPACE_MAXADDR,
+> +				contigmem_buffer_size, 0);
+> +		else
+> +			addr = contigmalloc(contigmem_buffer_size, M_CONTIGMEM,
+> +				M_ZERO, 0, BUS_SPACE_MAXADDR,
+> +				contigmem_buffer_size, 0);
+>  		if (addr == NULL) {
+> -			printf("contigmalloc failed for buffer %d\n", i);
+> +			if (contigmem_numa_domain >= 0)
+> +				printf("contigmem: buffer %d: no contiguous memory in NUMA domain %d\n",
+> +						i, contigmem_numa_domain);
+> +			else
+> +				printf("contigmalloc failed for buffer %d\n", i);
+>  			error = ENOMEM;
+>  			goto error;
+>  		}
+> -- 
+> 2.50.1 (Apple Git-155)
+> 
