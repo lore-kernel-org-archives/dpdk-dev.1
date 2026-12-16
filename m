@@ -2,77 +2,78 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12256606A32F
-	for <dpdk-dev@archiver.kernel.org>; Wed, 16 Dec 2026 18:17:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73BFF606A33E
+	for <dpdk-dev@archiver.kernel.org>; Wed, 16 Dec 2026 18:18:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=nW2fOW5X
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=aYq46RJO
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 4D18940245;
-	Wed, 16 Dec 2026 19:17:53 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id 44BF5402C0;
+	Wed, 16 Dec 2026 19:17:55 +0100 (CET)
 Received: from mail-pl1-x62c.google.com (mail-pl1-x62c.google.com
  [IPv6:2607:f8b0:4864:20::62c])
- by mails.dpdk.org (Postfix) with ESMTPS id 8188E40240
- for <dev@dpdk.org>; Wed, 16 Dec 2026 19:17:52 +0100 (CET)
+ by mails.dpdk.org (Postfix) with ESMTPS id 82BEC402A4
+ for <dev@dpdk.org>; Wed, 16 Dec 2026 19:17:54 +0100 (CET)
 Received: by mail-pl1-x62c.google.com with SMTP id
- d9443c01a7336-2f53ee71e36so457375ad.2
- for <dev@dpdk.org>; Wed, 16 Dec 2026 10:17:52 -0800 (PST)
+ d9443c01a7336-2f53bb01f69so2107215ad.0
+ for <dev@dpdk.org>; Wed, 16 Dec 2026 10:17:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797445071;
- x=1798049871; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797445073;
+ x=1798049873; darn=dpdk.org; 
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=okN0B1UJ3eGUXW1kmyCIyd3MpeWCEI9N13HSJBywqHk=;
- b=nW2fOW5XT1lKDDsqeIGrHaqAKEEpUJmoo+5ZLVVO0rotq0uTCG4olRQrf0gDRLPGWw
- 86sYhjTzM08KfrRFCiBZimP3WsvXc9Llotf5INw2OJHelNSrX312yqVS269TfMmlVXo9
- x8gz9R1S+f+6k2oj3dIQVZ4Sy3ABOlUHC1ojOEadZIaiQCpxLLonYvhHyL3xeEBlmFDF
- nBJ3bFmlBg+uIYZRX5hsZjN3mD8Q0o4WdI8z6UetZqc1ns01pddvOsxualLLPU4+1Iw4
- 6AuxE00/oFdk+SqcWhXhgUzt5ImwV9QN9lvdlGQNGQcveV82L9II9ZUkXVDcXyn9Op1p
- DqcQ==
+ bh=73kcS1g2leFDphIqhGW/0ndHc12fQPlvdMqBRmeqSY8=;
+ b=aYq46RJO+kWo65pWb4/L+nkjLJP7tEReTSFFjzgcXdFa+yXH6c+KTtEJQpvwvyoIC+
+ C/1qSrthgPEWqtiMsRv9LRu3XQ00/iYqTUfqKDF51JDcy0GwyHZrgcybPPCgCt4BNVmb
+ JsdJ0BEDG19+e2w3vGPeqfNnUD88e/MOkcuB/Im3GlBLZ6CKeuwrDhSqlkHCVnMep1OY
+ 7fIN6xpcEg6Qjsg1ovY8wQ+6QDJvmbHAa4rcm5zj9HxJtR5PlQe4pkcMsga7kSTOaOAS
+ 23LgD9R3FPp/KxUa7WDTTlyAOX7ILpz4U15qpzOOU06fIlCtcB++HPJOeLh7B7f7Ak9K
+ ZhuQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797445071; x=1798049871;
+ d=1e100.net; s=20260707; t=1797445073; x=1798049873;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=okN0B1UJ3eGUXW1kmyCIyd3MpeWCEI9N13HSJBywqHk=;
- b=VJYW/nX9EP8RGLJ8/HrzLTTWM8WgzNi0166OjmJeA1xSsAS4qliPlVIY3sJr4iy22W
- XzmiyOZEZ+9uzGk1VvdTq/lZHDEmmv9+IeFkWqTmR4fcZov7R5YmREyOBBd2uw7qG4Fw
- UMpM1AiroW/Ulu9spHwvzgyVq2ikfybuwIN19b/onJMLJHDFcdTXPuUGX5no+2d46M5x
- +KorOZC/wM6lPIfwuIO+bl89XutDlOIXrMtZ3sDy4bgweMjufm5AhNmyBAp1ph/J7gNj
- R/UWfDWsf/qxm0u/5AsJ/oHSOOH8GnKijsJL57t44TbPCrtZNEmL941mUbZUk+QOG3/o
- 3qJg==
-X-Gm-Message-State: AB4q+uE5kdhwI87cs+PxdsLsmnXd6EPdxIOvnfU01CZQXTkl0/GrDkjJ
- CUVfnh1RJAHnhPVqQaLE+5/cCFsl1zHoxlRpZ7WZ6XtYT/3vD/mTpOs0IuVmzWbZfrOJbzcVltF
- kb5MRU3Q=
-X-Gm-Gg: AZFdTZfGBiY/Tkz/fun5n0bg51LW7IETDWGzPBaoNvXMKu3Lj7ukEP1COEy3I9/V8y3
- /fXgPhQuyKzxMSG5EEGllK6Fc4Ws9nuV3zKMpF3nmiRy/0rOrptY7LGBEGh0huyhxuPkxtoRU5c
- w9xW+8Bt9w5JiQV2260urlsYm5OZfVSJSd0pcYcyi5DOkUrRDrDYdiNqEVL48dt3bB+N5QQWRn5
- GvXAlCREW5oqfslxlv8lpg2vn6c7fu3llnuK+43rDYg9rZZX0qbRtSrjoxCvmF0LGDh32kLslW/
- wW06vPeYLwCwgJH/fWqhypmSLVLeZnYxVtCKURNF84kNwsMBjf8hrUh8v/704EqV/Qo27TbnIcR
- WDbf/IBbQYYEGwhtXrlPxr/hHx8xXvyLRY7JP+4g7tUqEETa46WUkN7cubAoSKyanssCMmShWFB
- Pws++TTAj37a/hzltFVR2w1PdYxP4yf4aqdEU8C27r9DbNWOxHAzq2DnpZk9AzHGEms0bwDlvXE
- 1A/hBmdia56I61BGc1jIwlDfcx7HKeo7AhdB5crwk4sBd38b1a4ncgYebnukAAyuF65Asg8QgdT
- zIHj5+zSte31xhSmGcXu1N8ARMVD2adC29c3gNeeYQc7b4pJgI8bohNUvXXOkt8Cl3kEqABazNc
- pkmixPWYtI4746//Z
-X-Received: by 2002:a17:902:e550:b0:2f5:30b9:108c with SMTP id
- d9443c01a7336-2f530b913demr23260555ad.32.1797445070799; 
- Wed, 16 Dec 2026 10:17:50 -0800 (PST)
+ bh=73kcS1g2leFDphIqhGW/0ndHc12fQPlvdMqBRmeqSY8=;
+ b=owQA8BFFnWpQe8+l4Cq8iIViZZdg0E9nv5XQY4vzCgEpE583WeMTchLnJafmvQtXGu
+ NpOq8aTR3/32FTXALMx/BSLvP33GoPUj9jFlqmFvVM9LzL0dfcWy0Mj+8R/2ff3BPyI7
+ r7LqabPFayGde4SZ1+4YGJR1R5ZexoM4J0IiQjMXcqVHDGcYaV7g+kbx8QiDAgdXgulU
+ y6EAXXVSVepRAY8BdXZNALIVvIpP/nCPL0iy3q8fxbPrZuKy7S6plJuYZC7pZdAqg+iM
+ NfksTCf7Gjc37PIWV2fwLBas2Z9aaeohl1QzJCSLU0O8Ep4JriervTMGwDimXuc7O8PG
+ RjGA==
+X-Gm-Message-State: AB4q+uESMfUHe+/RDBCFdce8e3zDsGnK5o7AbeBOiDMEdUVQ5sPcYo99
+ tKhJIpvmE/38kbdPR6XwbFBGjnduISiQkZAintyC2/QCGudB10GQqsHrrNdIUEib1H75XoKKQ7u
+ 99npcK1w=
+X-Gm-Gg: AZFdTZe/CljA1BnBi0TG+drDkakmmzZrQYNtPLnGQlEW78YVFiF6By2ybB8ZdyPFSUf
+ +Q7brCBaCuh4PB6YwznEYVWgQ9QJPIE1pV0Nu3yk6hRN7sUiPFTT9pWXiFFFtiBBCq30joQ9shz
+ nXEFCjD8UW9mL5ZrNVEiLMJf9sZWQ+FxvG/m+JaShw7YEtrGMnPL5I0bmET1XergcM9apqimrQ1
+ EiJwXFnJD6s3HoyLiSjFL5J0dNfea1OBWiRs3k/YG4hFSmj8tkb5mq3zxWO0ymxCtIAC2/DUR6i
+ 2h8dKxAe8okKsBXm7UO07IkObP03mzEGP+tBqgaO0c93cs+qYHZeGm6z8+eJkRoUMQfA1AOn4qU
+ vBqFh7Dg/5o67XnG4Nn3YMRNnIBlbxlpHN3PoiMV2hQdxb6GVv2LqYQoycBJuuAhBMiVnZUUOXr
+ r/4GqKVjwxU7a8bWfUFhKjjVhBhx/RSzfK3EPasshWon6EYBc6QtgZJvbpQPEZ1G2L/hM2fgrs8
+ 8hR7xznCPzt7OnApO8kaW/95LzmoHzg0FZrU/XN/+x521aPYJn2mEIRE1UesZg1ATrutV7t7t+Y
+ W5oqnUG5q2UgzWNROEnKFfEiaMlEJttbEFi1SzlucGuAW8fd1vQ3MnvHsvJG5kbja4QDAOThg/r
+ /TYiAjLJtco1EDy0F
+X-Received: by 2002:a17:902:d2ce:b0:2ed:2176:244f with SMTP id
+ d9443c01a7336-2f51fef9c98mr33223545ad.51.1797445072956; 
+ Wed, 16 Dec 2026 10:17:52 -0800 (PST)
 Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f509cc6895sm53548475ad.64.2026.12.16.10.17.50
+ d9443c01a7336-2f509cc6895sm53548475ad.64.2026.12.16.10.17.52
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 10:17:50 -0800 (PST)
-Date: Wed, 16 Dec 2026 09:46:30 -0800
+ Wed, 16 Dec 2026 10:17:52 -0800 (PST)
+Date: Wed, 16 Dec 2026 09:44:45 -0800
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: Dimon Zhao <dimon.zhao@nebula-matrix.com>
-Cc: dev@dpdk.org
-Subject: Re: [PATCH v3 0/2] net/nbl: update Leonis mailbox writes and Rx
- startup encoding
-Message-ID: <20261216094630.345d2889@phoenix.local>
-In-Reply-To: <20261216031631.1723200-1-dimon.zhao@nebula-matrix.com>
-References: <20261215035002.930103-2-dimon.zhao@nebula-matrix.com>
- <20261216031631.1723200-1-dimon.zhao@nebula-matrix.com>
+Cc: dev@dpdk.org, stable@dpdk.org, Leon Yu <leon.yu@nebula-matrix.com>, Sam
+ Chen <sam.chen@nebula-matrix.com>
+Subject: Re: [PATCH v2 1/1] net/nbl: fix mailbox leak on channel setup failure
+Message-ID: <20261216094445.66af942b@phoenix.local>
+In-Reply-To: <20261216014916.1651098-2-dimon.zhao@nebula-matrix.com>
+References: <20261215021958.866961-2-dimon.zhao@nebula-matrix.com>
+ <20261216014916.1651098-1-dimon.zhao@nebula-matrix.com>
+ <20261216014916.1651098-2-dimon.zhao@nebula-matrix.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
@@ -86,43 +87,24 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 16 Dec 2026 11:16:28 +0800
+On Wed, 16 Dec 2026 09:49:16 +0800
 Dimon Zhao <dimon.zhao@nebula-matrix.com> wrote:
 
-> Flush posted writes once per Leonis mailbox queue configuration
-> table. Keep the 400 us wait after the queue control update and the
-> original mailbox doorbell delays.
+> If state bitmap initialization fails, channel setup frees the
+> channel manager but leaks the allocated mailbox information.
 > 
-> Place the Rx startup wrap flag in bit 15 of the tail field. Initial
-> provisioning leaves the producer index and wrap flag at zero, so
-> startup still writes the queue ID alone.
+> Free the mailbox on the bitmap initialization failure path.
 > 
-> Tested on Leonis M18120 with firmware 1.5.19 (build 20261118).
-> The tests covered both PFs in coexistence mode, native PF1, and
-> a native VF from each PF. Native mailbox queue bring-up and reset
-> were exercised twice per configuration, with zero mailbox timeouts.
-> 
-> Changes in v3
-> - Describe the Rx startup tail change as an encoding cleanup and
->   explain why both expressions write the queue ID alone at startup.
-> 
-> Changes in v2
-> - Flush the mailbox configuration writes once per table and retain
->   the wait for queue state changes.
-> - Include the Rx startup tail encoding and explain the initial
->   doorbell value.
-> - Keep Tx and Rx runtime doorbell notifications in the Draco
->   datapath series.
-> 
-> Dimon Zhao (2):
->   net/nbl: flush Leonis mailbox writes once per table
->   net/nbl: align Leonis Rx startup tail encoding
-
+> Fixes: a1c5ffa13b2c ("net/nbl: add channel layer")
+> Cc: stable@dpdk.org
+> Signed-off-by: Dimon Zhao <dimon.zhao@nebula-matrix.com>
+> ---
 
 Applied to next-net
