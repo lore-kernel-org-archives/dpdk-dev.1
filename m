@@ -2,80 +2,81 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D20E0606A31D
-	for <dpdk-dev@archiver.kernel.org>; Thu, 17 Dec 2026 18:24:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DECD606A31D
+	for <dpdk-dev@archiver.kernel.org>; Thu, 17 Dec 2026 18:34:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hgxTs5qW
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=VNe9ve84
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 5F614402C4;
-	Thu, 17 Dec 2026 19:24:47 +0100 (CET)
-Received: from mail-pj1-x1035.google.com (mail-pj1-x1035.google.com
- [IPv6:2607:f8b0:4864:20::1035])
- by mails.dpdk.org (Postfix) with ESMTPS id 8572D402BF
- for <dev@dpdk.org>; Thu, 17 Dec 2026 19:24:45 +0100 (CET)
-Received: by mail-pj1-x1035.google.com with SMTP id
- 98e67ed59e1d1-3b532f8a51eso489544a91.1
- for <dev@dpdk.org>; Thu, 17 Dec 2026 10:24:45 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 532124061C;
+	Thu, 17 Dec 2026 19:34:22 +0100 (CET)
+Received: from mail-pf1-x435.google.com (mail-pf1-x435.google.com
+ [IPv6:2607:f8b0:4864:20::435])
+ by mails.dpdk.org (Postfix) with ESMTPS id B6F54402C4
+ for <dev@dpdk.org>; Thu, 17 Dec 2026 19:34:20 +0100 (CET)
+Received: by mail-pf1-x435.google.com with SMTP id
+ d2e1a72fcca58-8e62bd929acso716783b3a.1
+ for <dev@dpdk.org>; Thu, 17 Dec 2026 10:34:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797531884;
- x=1798136684; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797532459;
+ x=1798137259; darn=dpdk.org; 
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=eplbKTquQ8NN6g3BO14iFno/hirE4/DL+MZPEngrVpw=;
- b=hgxTs5qWWzCXaPkw5V5CKIDyRR5GqseW4aiW+EufTsQY5NqTKObR5nLN1IGqe0i4Gq
- Wbvx1bq79dycGHwfq3a6tntFsin8TdhEtmgvhisjST5upbRnsomroWZ8QL968in8ZzP8
- KU0wH54/H6kImKuIKs1M5qgU8N7KPJjyTHM7Z88/Ajm2TUT0sGKU1mPwEPSXYNJAI7S2
- NeJ+zxenWHJiiqLny8xVoA5pOYZBV751RC90yf+0kr/iZupQRqXwKUYKpkTc8/txA1BH
- PRhJHeUJy1ymqpQSBiVHHWTqkUdRj04UqmTBPd4zGaZYWEEO7+FKJZpz+soK4/4Hr4B1
- V/4A==
+ bh=YNzB9OQ3T4IeFe+E5WaaArRGrYlZQEHY40aqE1HWTeE=;
+ b=VNe9ve845znUPP+JhAzbJaK+r+WEgsBABGE0An+nu46R2j3+xfmD4kGwqqY0FjgGGC
+ GfH7hr7KNf/KYe73EVZ/ozJ4aNhCNcRosNTZCQFf05CN8L6DP/01kgrKSTxcGUxSfERU
+ qTgKZyw7FX0PcMCxbksn63yD10D1xRtM0GAdjGPikAi4SGTFMlXUbFatmmqpcJ6tXQRg
+ zUWXJIIixJ/dom1yVm8v5YaIoB+Nt7sZN8jz0rCkn6H6eP1kzEouTZYqHLBydl3CBrP2
+ DvrFTr6pSTtpdc1zKZsPYriKY1IvOMHEIOGvEdvTecsz4zXZtl6X/N/togkDJOMrHI3Z
+ Xuhg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797531884; x=1798136684;
+ d=1e100.net; s=20260707; t=1797532459; x=1798137259;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=eplbKTquQ8NN6g3BO14iFno/hirE4/DL+MZPEngrVpw=;
- b=WieIyvkauvL6kXmHcvkAX52HP91eRcx7U98/+1QjA6jvfKuQGQpYPpFATqMk4PoLBm
- kdG6pHgz71W256F8EOyJCOXhvKyzitn6JICUiHTUdfF92ZpenvECNwisE1wsCpiO0oYE
- fThejb7LAEE/I4s+mY3Whmaun9jwdXopthNLoQVzKnwMNBDSPhAkxQ2idm6PKZoT77eH
- H1Blp84vuwjEKF5jkE8fYkeNMTZmXUq2/ATblYMQ62w83D6gD+AeIgfv3tcQHBuRJXcx
- nhmb+a0bPaDJzoK8gMWcNmVjnTWlX18CnceJjT+v4bC+yKTxjkx4ALGwHMuCt6jfc7fj
- aZDg==
-X-Forwarded-Encrypted: i=1;
- AL+hErHUsjBdFRA0co3wJk/SLkk4A8fBuWS3FVtEK2MZ24sh8OEtr0bkllpfgisiBKqU/qyCFnw=@dpdk.org
-X-Gm-Message-State: AB4q+uFyTTqn9yjDL1ULKySM3c43c4hEzGL6J4xqw+HPaTTbUKTYWqIm
- oKCoSCV2Qxr61tcvF9qpNVkEoBIr0tuFYxE3XQtSENGOm163QPP4tLTG9nQKdKieUIQ=
-X-Gm-Gg: AZFdTZdxgh79u8MKiPibnh0h6tBe7o3Ssr/3qQhWy7x7dsFL7887ihwY1SnaPSbQbJc
- y5Md1KJp10jJjvP3zDtwW2ZecouutPizApDNy/mYJSmKsXth088e2RaG49k5FLIzdubKq3paQOT
- LLpu7HXiPs+MUs5sLPCOcs3MyukqYPaQN7zGYrzQrZdyjg4tWPd1BVeHXwe4xMEH1Lgmt565KX4
- q2PYYU1+NM7NeSjEH7F+fqGGp3yAQ5bUONh/+qduvTKlot69bq6J32ay6xt45+mSg3MfO/uAw3q
- qzSdVR1lHN7EpNaFe78fBte3xIWpjmGaR2GU9r6SD1Ua4qh3Nd5LFAyseKlmwr/x4rNiXtN4uOw
- ZVkVpBlvcBO8GD8QCMCkbFjfMFU02mmGQSgL2ZyHYAsO41IWIrwPWUmMrqM2GEn/O+X01jxWXxM
- VmvESATq4jHAa7IcTSwNEQY8kw9GrVk80THfkyMJX9jiZpz08iBORLgYO41ayFPGDxpHUCYYgu5
- yt+NDSLiQEINTXdIorSXoi9u14FaB9ShSCUm5fYNs9KEaSkmxiznSkAji8vDPAY3iLJK/My4pKC
- cXleO0F4kaNaZ5oaAltnFllSQZReGe24TDlIsMTOHs4LYekPm/eDkpw0pOmYIggRfqruIqm4lW/
- ZN6WYdO16/B33AslNWsDtU/OdCKXurg+dqh2c0Q==
-X-Received: by 2002:a17:90b:4d08:b0:3ac:83c1:2c0 with SMTP id
- 98e67ed59e1d1-3b9703195a0mr1942608a91.64.1797531883681; 
- Thu, 17 Dec 2026 10:24:43 -0800 (PST)
+ bh=YNzB9OQ3T4IeFe+E5WaaArRGrYlZQEHY40aqE1HWTeE=;
+ b=Sjrlp3RMkiIXt6wy9GXiUn1JK7/Elm24nFj8mesePd6Ug7yZhp7pZtNjtjYLDAX09x
+ ydRzAVNfe1CS5CxU1qg5NAgvs/4DztnDarb8FZSZCmnHRkeAwdERJUCavUzXBQZnLABm
+ XY2KghO2BW7jmZMjHGOg7O4e0V04D0zZR8Eo+Sm/FPoUuITz4cZpa4O4jT09bWmvE+ey
+ V3D+a6faegObqTyNF6QGiEN03r+U9+iVA1VgTfB2pW3bInAWrB2dXRpH21GibqRVPUiz
+ owlHKwe3zLtcHqzr6ryxb8KS0HsSSkRHnLBKl7eKFFE15Maeshr8In8kQWoYiW1YDLSa
+ 8UzQ==
+X-Gm-Message-State: AB4q+uEqBQOM9pvmQHRKajk1bAicS41G1aramBFHNpymbtDIxjeTkcLp
+ C2yERT8dpJ+7g9DnvVkDBA+zKBh8B8xnwM8KbPs3KQ8b5nIrQZEMzKbRbB970dIICog=
+X-Gm-Gg: AZFdTZe9yU6LJjn1YjsYNy/0D/8JtKZNGAGhzw0D1qv7DfeLJ1lRVlvrK0AuccvQqxi
+ 31pFgGVWTj98lXIcrsxCQAJtvmZoVkT5IgK085xgLvKnWEbza9RcgKctH8JqcTsGcExwZOd8kKd
+ GmxFbNr5VQKFgZscQ72sgCxkRNA5869V6g+6H2ZSM8o5L/LOegtg3KRaI6oOKweFederSBVP/bq
+ QqKlSiGtYxhi/7Xz4dvCLfHYaPHg6JFpu0Gq3KNh9RRik8ZRAc3Wpx9jBAHmoN4cBR+plFlrKqw
+ dAM4sQ/WLgXdCwHXEvwmbG7UoKbKMOOa7TU6RyPUiJjPh6xEEqZqYe/r52SPKeQiG6CUMuOuMdp
+ u3KeX7FDo8ciwPIz7R7Eqf4Lw2wPyY9hq/QUOmEZKCCiX8IGonfYR7l7MW7BEKHHcQo0hEfZ+Eu
+ C/NEZ8k0UAMt/sSDdbB3eC8i+iPUYF1J8R841uk7u6hFY4ZZfQ3NikEFUfdn5ov+vkmvuqY3EZ8
+ F1qHLH7ZYHDCKQXDAMCett54QVqnRKyCj8VbivxyO0Vt3adpRhllNePiCFhOf9hcYX60M3n2/Jb
+ 2xUI8wCVD40rqfMYSC5/Ntz6Z64BmTHJNbNW9/4pMbWvf4V3o2Z2HKyIcL7HrJF/lwlAZidQ17w
+ B7TiBG6NdOU/FQrPOBsdoRnC7oAFtBfN48yqCtA==
+X-Received: by 2002:a17:90b:2782:b0:3b4:ca86:8bc4 with SMTP id
+ 98e67ed59e1d1-3b9701a97b5mr2168583a91.46.1797532458944; 
+ Thu, 17 Dec 2026 10:34:18 -0800 (PST)
 Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f5095e3e88sm82190235ad.9.2026.12.17.10.24.43
+ 98e67ed59e1d1-3b9351d7715sm17351882a91.3.2026.12.17.10.34.18
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 10:24:43 -0800 (PST)
-Date: Thu, 17 Dec 2026 10:24:41 -0800
+ Thu, 17 Dec 2026 10:34:18 -0800 (PST)
+Date: Thu, 17 Dec 2026 10:34:16 -0800
 From: Stephen Hemminger <stephen@networkplumber.org>
-To: Liangxing Wang <wangliangxing@hygon.cn>
-Cc: <aman.deep.singh@intel.com>, <dev@dpdk.org>
-Subject: Re: [PATCH] app/testpmd: support peer MAC configuration in flowgen
-Message-ID: <20261217102441.302740d5@phoenix.local>
-In-Reply-To: <20261217092133.3261928-1-wangliangxing@hygon.cn>
-References: <20261217092133.3261928-1-wangliangxing@hygon.cn>
+To: Amiya Ranjan Mohakud <amiyaranjan.mohakud@gmail.com>
+Cc: dev@dpdk.org, longli@microsoft.com, weh@microsoft.com, stable@dpdk.org
+Subject: Re: [PATCH v3] net/mana: fix port teardown in PCI remove
+Message-ID: <20261217103416.0d89e780@phoenix.local>
+In-Reply-To: <CAL+mCpN2EHi5cvR1trsPmcGjnENB8yJk6NibX=7SsnKrkY0x4w@mail.gmail.com>
+References: <20261216114109.82220-1-amiyaranjan.mohakud@gmail.com>
+ <20261216182208.96761-1-amiyaranjan.mohakud@gmail.com>
+ <CAL+mCpP56B7qS_Hs23j9VwCC3W7hGW10GWMsag-m9NAe4RPPOA@mail.gmail.com>
+ <CAL+mCpN2EHi5cvR1trsPmcGjnENB8yJk6NibX=7SsnKrkY0x4w@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -85,75 +86,60 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 17 Dec 2026 17:21:33 +0800
-Liangxing Wang <wangliangxing@hygon.cn> wrote:
+On Thu, 17 Dec 2026 21:04:24 +0530
+Amiya Ranjan Mohakud <amiyaranjan.mohakud@gmail.com> wrote:
 
-> The flowgen forwarding engine uses a hard-coded destination MAC
-> address, ignoring the peer MAC address configured via --eth-peer.
-> 
-> Use the configured peer MAC address as the destination MAC
-> address, as in txonly mode.
-> 
-> When no peer MAC address is configured, the default destination
-> MAC address changes from 00:01:02:03:04:01 to 02:00:00:00:00:XX,
-> where XX is the low byte of the Tx port ID.
-> 
-> Signed-off-by: Liangxing Wang <wangliangxing@hygon.cn>
-> ---
+> AI suggestions:
+> -----------------------
+>=20
+> Netvsc owns the port lifecycle. hn_remove_delayed() is scheduled once per
+> port (one alarm per INTR_RMV event). Each alarm handles its own port:
+>=20
+> Alarm =E2=91=A0 (for port 0): stop port 0 =E2=86=92 close port 0 =E2=86=
+=92 rte_dev_remove =E2=86=92
+> mana_pci_remove
+> Alarm =E2=91=A1 (for port 1): stop port 1 =E2=86=92 close port 1 =E2=86=
+=92 rte_dev_remove (device
+> already gone)
+>=20
+> If mana_pci_remove releases all ports in alarm =E2=91=A0, it races with t=
+he data
+> path (the hn_recv_pkts crash you're seeing). If it releases only one port,
+> it's doing netvsc's job.
+>=20
+> The cleanest fix is to remove the port teardown loop entirely from
+> mana_pci_remove and let each hn_remove_delayed alarm handle its own port.
+> The NULL guard in mp.c protects against mana_shared_data being freed by
+> alarm =E2=91=A0's mana_pci_remove before alarm =E2=91=A1 stops port 1.
+>=20
+> Does it make sense @Stephen Hemminger?
+>=20
+> Thanks
+> Amiya
 
-Looks good but source address needs to follow same kind of change.
+Hard to say, what does matter more is that every PMD that does hotplugish
+kind of operations needs to do it the same. If we have removes happening
+in interrupt handler, alarm, and release it gets messy and hard
+to be safe.
 
-Subject: Re: [PATCH] app/testpmd: support peer MAC configuration in flowgen
+Claudes feedback is:
+The netvsc path does not hit this. hn_remove_delayed() only calls
+rte_dev_remove() after every port of the device is closed (see the
+all_eth_removed loop), so mana_pci_remove() finds no ports there and
+the v3 loop is a no-op. The alarms are serialized on the alarm
+thread.
 
-Applies cleanly to main and builds. The change is correct:
-fs->peer_addr is set to fs->tx_port in every fwd config path
-(config.c), and set_def_peer_eth_addrs() gives 02:00:00:00:00:XX
-as the commit message says.
+mana itself never removes the device. If mana_pci_remove() ran while
+hn_recv_pkts() was still using the VF, something else called
+rte_dev_remove() on a port owned by netvsc. Please send the
+backtrace of the remove and say how removal was triggered
+(testpmd --hot-plug-handling, app event callback, eal cleanup).
 
-Warning: source MAC is still hard-coded
-
-After this patch the destination follows --eth-peer but the source
-stays 00:01:02:03:04:00. The commit message says "as in txonly
-mode", but txonly uses the Tx port MAC for the source:
-
-	rte_ether_addr_copy(&ports[fs->tx_port].eth_addr,
-			    &eth_hdr.src_addr);
-
-When pointed at a real peer, flowgen still sends frames from a
-fake OUI address that switches and the peer will learn on that
-port. Since the default dst is already changing in this patch,
-fix the src as well and drop cfg_ether_src:
-
-	rte_ether_addr_copy(&peer_eth_addrs[fs->peer_addr],
-			    &eth_hdr->dst_addr);
-	rte_ether_addr_copy(&ports[fs->tx_port].eth_addr,
-			    &eth_hdr->src_addr);
-
-and say so in the commit message.
-
-Warning: documentation not updated
-
-The flowgen entry in doc/guides/testpmd_app_ug/testpmd_funcs.rst
-says nothing about MAC addresses. Add a sentence like the one for
-mac mode, e.g.:
-
-  * ``flowgen``: Multi-flow generation mode.
-    Originates a number of flows (with varying destination IP
-    addresses), and terminate receive traffic.
-    The destination Ethernet address is the peer address set by
-    ``--eth-peer``, ``--eth-peers-configfile`` or
-    ``set eth-peer``; the source is the Tx port address.
-
-Info: release note
-
-The default flowgen destination MAC changes, which anyone with a
-static FDB entry or capture filter on 00:01:02:03:04:01 will
-notice. A one-line entry under testpmd in the current release
-notes would help.
+The NULL guard does not fix that case; the port would still be live
+on a removed device. Keep v3.
