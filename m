@@ -2,76 +2,78 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 166AD606A323
-	for <dpdk-dev@archiver.kernel.org>; Thu, 17 Dec 2026 20:29:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70B0F606A31D
+	for <dpdk-dev@archiver.kernel.org>; Thu, 17 Dec 2026 20:29:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=L9aBBdzC
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=DHjVhmHU
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 9138740626;
-	Thu, 17 Dec 2026 21:28:53 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id D24714063D;
+	Thu, 17 Dec 2026 21:28:54 +0100 (CET)
 Received: from mail-pf1-x430.google.com (mail-pf1-x430.google.com
  [IPv6:2607:f8b0:4864:20::430])
- by mails.dpdk.org (Postfix) with ESMTPS id 176334061C
- for <dev@dpdk.org>; Thu, 17 Dec 2026 21:28:50 +0100 (CET)
+ by mails.dpdk.org (Postfix) with ESMTPS id 3956D40623
+ for <dev@dpdk.org>; Thu, 17 Dec 2026 21:28:52 +0100 (CET)
 Received: by mail-pf1-x430.google.com with SMTP id
- d2e1a72fcca58-8e9fb9ca464so562988b3a.3
- for <dev@dpdk.org>; Thu, 17 Dec 2026 12:28:50 -0800 (PST)
+ d2e1a72fcca58-8e1602a5d15so542743b3a.2
+ for <dev@dpdk.org>; Thu, 17 Dec 2026 12:28:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797539329;
- x=1798144129; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797539331;
+ x=1798144131; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=yksmhecgBVUVvsv8xB7/GqJR1+1S8IOsXBIXTZWc5dU=;
- b=L9aBBdzCOR4Wbwo5d5uA7/v0OK9uwVz5eOrT0uMEvQM+XBlLNojFnHFCQs64Rl8ziu
- K9b8tEOTjC1RYGR9OPpC9vdSzHG/GUt8l00K7gUZ/ADhZvJoreefzz2pSWKn6QzYo3cv
- wXeA/lK4fdGa2xASSi2EoThGJrlqgf5p6rHCtm01Od1O8Mzx/K7NBs1Sg3YU2P/b0hA7
- uZK0KtA+IkHiEa2aSXqiHaivD5+FmgUnVqTms19hRXABDw3ShhWSjbRj10EdT45TvekX
- ZPc+diiogsKCtNLowZy9ZNNIIF1r/kIKI/JfpAvxsFKOh/pT3FjSK5hCzrvSO10nG3aD
- ukfw==
+ bh=41HPqZ6JeypU76evg8FFrJTup6BZQ04OoNHxN+dUR/8=;
+ b=DHjVhmHUfAiTBCUZEgccOuzyG7mQKSa9FYV3H7RN36Em2tutypL+bIXgyOxn9D8UCU
+ xZ97wOx4zGcJ6fC2jx1x+0puCJvWwC2Dbb49pvMmajku7ALZuIv5AFkiUBeV7tNgpHkm
+ K85PAFBDEJ9cua+tpYsoYSMqKfcS3Kxd6w32oTLzviLv4Zh4fzy3EkWXo9gJnExSYRkH
+ 8rz97gaLLtA7pZ/jT/ZMhxkZIRa+sMee5n1g8INaX7RNMYww0gmXFKiSJFC0crvc+uYb
+ TF1P+Ou62i8S1J+MxuzXGVGKRBGhdS/A3f9zCRVHfXuVUMBfiKevv1SJ8VeojcDUm+ok
+ TxeA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797539329; x=1798144129;
+ d=1e100.net; s=20260707; t=1797539331; x=1798144131;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=yksmhecgBVUVvsv8xB7/GqJR1+1S8IOsXBIXTZWc5dU=;
- b=uo26QWP6G2BgOlFMkczpeDrExc/+1enuc44qJCelt4yHOZikg3E4WilxswVVHiB+9m
- hOvi83kmB2xrgXyITkck8/EbvbMU0gbnDxJ06WwIr6+90PDAb2IV96IovsC/WtuW9VJW
- L590OObeU2VpW2yMgcmBVjbw8nBahBaI0IMAj+N4xc0/0aoEnyx4clUuhHe1JTfdZb4b
- Eq46s4CfGGuFcDM5byfKwEKpMQkDV5Mu3kQ+/qO1x2IccYAQy7aXjnCkmkVz3TnTwscJ
- PXXI61poKtjRiJ1w3smTduoQ2XolW75YOXmMHkc72QE2/Hb0CwpGBQuJJKBRZ2GIO/lD
- EVzg==
-X-Gm-Message-State: AB4q+uE0ASxeH0l9CZvBLIhHeguBSpPgoLT0MPcLk9WW4kX9zEjdU1NL
- mSKBv7VZD5ECZUp+Nc9RgmobKo16OSA+mazT3uaML5QEyyJbnay9nslhBvAIKoMzz/tVXKrRnqC
- fhbmg0w0=
-X-Gm-Gg: AZFdTZdPyeZQJDHmRt09UNBYY1dBj9mRIiM4h2kAyj5/kHvX0hxKz9lOhvAm7XQiQSd
- AutV5EbAz1T35GZoK/8KaVwm/eI/Oan0fDDiNemGT9e46KcwgGrlPhYbUMtnVBqr4m66kUQX1AS
- 21E2pjNmdjz2CghPcTX4iB0LuUd8Q5EwoWGL3a/LIiClTYXGZbezCfRl7ThoJUaj4DngSntzgl4
- eHKsSsCmpzLnplmmVOOYTLNJzXi2kr+t47DZG5o/TYW31FMIk39zs0cEFEATyIvu42yzMmQHqxt
- qCzUrK2hJLXooEiDYcCN42h5VqINcYNexzZbrg+5Ni93tCYX2Ek9poS8z3lbEx/wRyO7wdvgFfz
- i5ca5hmfofZ++h5gJMnfkbRGr48MWn/2PvlwJNnkYsCblbi48Upbr9S0IJsVL8QufFeZXOgDh0W
- G4eGS1WKYoIxvTuZm0HCeZvZcJYNnQIuQpacAsS2KT5S0zGuKrZMOyRpBuxY0bI46AXqoIAAFnh
- QrdldIrJFP6RZ4GOUOsl4r3071M+FnnBdbUB9m8UTU9VCDfw00NRuYJwFzIZJIH1RZYymJ99yhm
- ZiZ1R5+47LKUF2OsfCzqMEMtff/ZgWXy/y8ssV9KvmHPAcQbpMMMY/vyk/pwZHP6ayT/oCCipmw
- QnjHdwOUCHAQ7hA==
-X-Received: by 2002:a05:6a00:4c94:b0:8e1:5a45:cfd1 with SMTP id
- d2e1a72fcca58-8f2123b19c8mr2478555b3a.46.1797539329457; 
- Thu, 17 Dec 2026 12:28:49 -0800 (PST)
+ bh=41HPqZ6JeypU76evg8FFrJTup6BZQ04OoNHxN+dUR/8=;
+ b=aMRTVDH8PFFng94p5+Rxil7gkVkFe2pTEigmy+QVypqlLmg6CyDSFGT7dOfIPjmGPo
+ 4S/XKmF+h1TEiu1vJhBdpLogDsY5GRIOkv/T2MOF4ylwWJWZ40uZR8f48zhYDiCkFulJ
+ rs4Br4fQ0NbBmyQtoGSMKCzjXHgcPvMbbaDpZhGRBTqZrSgO2JfanIfhO8yWWRlu+k8A
+ hb5I4Nqy3M9CCUEjAP14l9e5OnS9ibJnkiK0QbXBIjVq3yTeLUHkbVYW4zjgpGDkyZop
+ uLG11AMdheL3luf2t9mt2stY1t8JAbk2wNgTGtsqUDIQcbsQDW+1ngXrX4JwjCJ8V0Bh
+ upRw==
+X-Gm-Message-State: AB4q+uGuTAhg3T+HmzPmZMe/nYZ/o1JeW8kdaEQjmOiFvZPiS2jyL65m
+ tfIhh90609sQv9Awav75KCSrZue79+XbU65xcrdhx9m9Jdn3zmWbrcuJSiMiT7RpWKU9xUSKbCX
+ RRhrHQ0U=
+X-Gm-Gg: AZFdTZcTZJqZKWCityPAUsIbYlDB0kZb7cIKGM4KD1tfHxnBd4REeTtOBGaVd6DNSyF
+ HF6HHVzBt7jf+F8eyhnb1vCpfR52+4xTxC2vQy5x0pH9HdqF0iLJDjcOdDYUOErm+lgPb7f0/57
+ 4BAdO+ORZq/YV4KpDcKuYllEs++1EPmU72BqbH9aET8qeASvcjbDC5Ogee9b2FUs/VuEd56T4SI
+ xFNgrJEB9xQXc3kSnhdbFr8kAnn3Jj64D16cYLjBlO3NKtk/77d1+6Vr7BbauTt5CWDhz2al356
+ Vpvc+D44tVawC8JxnFqiPIPtmHSpQ25XW/szCegQPxtNEoNz6cpMVvRiQIr46H/GNA3VpAnQ22R
+ haA5nSKObYtWmf6/mY7X9eVgWxMjm9iUPxhDZDVvkiIJAu4ERjtb8g4O94AZg0E9t1f1/L3/86C
+ m/2RADHjTWM7hvm+JgUvIRl9vjGDzM5x3zET+Caeg0vrcjNa7SC28oUKTP8T2MQRdeZCavrtXdS
+ Trglhm7W0Zy0S0shJ81sGLcjTGXJbFgYCCGDiBnFkt63JBZj1vA+wftxk9e6m8AyQOEOyjSp4NU
+ qTRQHNUqFjhphXttGyJUmgHlyQ9U2k4p9oj6BoL9aaBhPsIV/579FbZHJUwO4pokS6dPFPXwUq+
+ ldBBGe8CXe5+XGA==
+X-Received: by 2002:a05:6a00:88f:b0:8e2:dd61:31bc with SMTP id
+ d2e1a72fcca58-8f210ee6d63mr2213006b3a.27.1797539330675; 
+ Thu, 17 Dec 2026 12:28:50 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8ef7a598d4fsm9285419b3a.47.2026.12.17.12.28.48
+ d2e1a72fcca58-8ef7a598d4fsm9285419b3a.47.2026.12.17.12.28.49
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 12:28:49 -0800 (PST)
+ Thu, 17 Dec 2026 12:28:50 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>, stable@dpdk.org,
  Nithin Dabilpuram <ndabilpuram@marvell.com>,
  Kiran Kumar K <kirankumark@marvell.com>,
  Sunil Kumar Kori <skori@marvell.com>, Satha Rao <skoteshwar@marvell.com>,
- Harman Kalra <hkalra@marvell.com>, Satheesh Paul <psatheesh@marvell.com>
-Subject: [PATCH v2 02/22] net/cnxk: fix flow error reporting arguments
-Date: Thu, 17 Dec 2026 12:27:14 -0800
-Message-ID: <20261217202845.1535754-3-stephen@networkplumber.org>
+ Harman Kalra <hkalra@marvell.com>, Akhil Goyal <gakhil@marvell.com>,
+ Satheesh Paul <psatheesh@marvell.com>, Jerin Jacob <jerinj@marvell.com>,
+ Rakesh Kudurumalla <rkudurumalla@marvell.com>
+Subject: [PATCH v2 03/22] net/cnxk: fix remaining flow error reporting
+Date: Thu, 17 Dec 2026 12:27:15 -0800
+Message-ID: <20261217202845.1535754-4-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217202845.1535754-1-stephen@networkplumber.org>
 References: <20261211183019.955767-1-stephen@networkplumber.org>
@@ -95,94 +97,251 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-cnxk_flow_validate_common() and cnxk_flow_create_common() pass bad
-arguments to rte_flow_error_set().
+The rest of the cnxk flow paths pass a bad error code to
+rte_flow_error_set(). The code is assigned to rte_errno so it must be
+positive, but these pass a negative errno, a negated literal, or a
+value that is only negative on some paths.
 
-Three calls pass a value where the error type belongs, leaving
-error->type outside enum rte_flow_error_type. The others get the code
-wrong: the code is assigned to rte_errno so it must be positive, but
-they pass -ENOMEM, a negative errno, or 0.
-
-Validation failure also returned an NPC_ERR_* value to the
-application, which is not an errno. Return the result of
-rte_flow_error_set() so it agrees with rte_errno.
+Worse, five of the representor ops report "Represented VF not active
+yet" and then return 0, so the application is told the operation
+succeeded. Return the failure instead. The same path in
+cnxk_rep_flow_create() is correct since it returns a NULL handle.
 
 Bugzilla ID: 2415
 
-Fixes: 8c009b4505e9 ("net/cnxk: support flow API")
 Fixes: d11278e35b23 ("net/cnxk: generalise flow operations")
-Fixes: c8647cd7f326 ("net/cnxk: add message on flow parsing failure")
+Fixes: aebe8cf310cc ("net/cnxk: create flow on representor ports")
+Fixes: 04fb6c74a1d4 ("net/cnxk: support remaining flow operations on representor")
+Fixes: 14598b31ed7c ("net/cnxk: add MACsec session and flow configuration")
+Fixes: 9d29cd6dc87d ("net/cnxk: support flow API on CN20K")
+Fixes: 58397fedc63b ("net/cnxk: support meter action to flow create")
 Cc: stable@dpdk.org
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/cnxk/cnxk_flow.c | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ drivers/net/cnxk/cn10k_flow.c       |  2 +-
+ drivers/net/cnxk/cn20k_flow.c       |  2 +-
+ drivers/net/cnxk/cnxk_flow.c        |  4 +--
+ drivers/net/cnxk/cnxk_flow_common.c |  4 +--
+ drivers/net/cnxk/cnxk_rep_flow.c    | 42 ++++++++++++++---------------
+ 5 files changed, 27 insertions(+), 27 deletions(-)
 
+diff --git a/drivers/net/cnxk/cn10k_flow.c b/drivers/net/cnxk/cn10k_flow.c
+index 02bc002507..685be75cbd 100644
+--- a/drivers/net/cnxk/cn10k_flow.c
++++ b/drivers/net/cnxk/cn10k_flow.c
+@@ -126,7 +126,7 @@ cn10k_flow_destroy(struct rte_eth_dev *eth_dev, struct rte_flow *rte_flow,
+ 	if (cnxk_eth_macsec_sess_get_by_sess(dev, (void *)flow) != NULL) {
+ 		rc = cnxk_mcs_flow_destroy(dev, (void *)flow);
+ 		if (rc < 0)
+-			rte_flow_error_set(error, rc, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
++			rte_flow_error_set(error, -rc, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
+ 					   "Failed to free mcs flow");
+ 		return rc;
+ 	}
+diff --git a/drivers/net/cnxk/cn20k_flow.c b/drivers/net/cnxk/cn20k_flow.c
+index ff6e220103..c116d78424 100644
+--- a/drivers/net/cnxk/cn20k_flow.c
++++ b/drivers/net/cnxk/cn20k_flow.c
+@@ -126,7 +126,7 @@ cn20k_flow_destroy(struct rte_eth_dev *eth_dev, struct rte_flow *rte_flow,
+ 	if (cnxk_eth_macsec_sess_get_by_sess(dev, (void *)flow) != NULL) {
+ 		rc = cnxk_mcs_flow_destroy(dev, (void *)flow);
+ 		if (rc < 0)
+-			rte_flow_error_set(error, rc, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
++			rte_flow_error_set(error, -rc, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
+ 					   "Failed to free mcs flow");
+ 		return rc;
+ 	}
 diff --git a/drivers/net/cnxk/cnxk_flow.c b/drivers/net/cnxk/cnxk_flow.c
-index d52c61fc3e..ae316bd666 100644
+index ae316bd666..457955f6d2 100644
 --- a/drivers/net/cnxk/cnxk_flow.c
 +++ b/drivers/net/cnxk/cnxk_flow.c
-@@ -892,15 +892,15 @@ cnxk_flow_validate_common(struct rte_eth_dev *eth_dev, const struct rte_flow_att
- 	sz = ROC_NPC_MAX_ACTION_COUNT + ROC_NPC_ITEM_TYPE_END + 1;
- 	free_allocs = plt_zmalloc(sz * sizeof(uint64_t), 0);
- 	if (!free_allocs) {
--		rte_flow_error_set(error, -ENOMEM, RTE_FLOW_ERROR_TYPE_ACTION_NUM, NULL,
--				   "Failed to map flow data");
-+		rte_flow_error_set(error, ENOMEM, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
-+				   "Failed to allocate flow data");
- 		return -ENOMEM;
- 	}
- 	rc = cnxk_map_flow_data(eth_dev, attr, pattern, actions, &in_attr, in_pattern, in_actions,
- 				&in_sample_action, &flowkey_cfg, &dst_pf_func, &npc_default_action,
- 				is_rep, free_allocs, flow_flags);
- 	if (rc) {
--		rte_flow_error_set(error, 0, RTE_FLOW_ERROR_TYPE_ACTION_NUM, NULL,
-+		rte_flow_error_set(error, -rc, RTE_FLOW_ERROR_TYPE_ACTION_NUM, NULL,
- 				   "Failed to map flow data");
- 		goto clean;
- 	}
-@@ -908,8 +908,8 @@ cnxk_flow_validate_common(struct rte_eth_dev *eth_dev, const struct rte_flow_att
- 	rc = roc_npc_flow_parse(npc, &in_attr, in_pattern, in_actions, &flow);
+@@ -1025,8 +1025,8 @@ cnxk_flow_destroy_common(struct rte_eth_dev *eth_dev, struct roc_npc_flow *flow,
  
- 	if (rc) {
--		rte_flow_error_set(error, 0, rc, NULL,
--				   "Flow validation failed");
-+		rc = rte_flow_error_set(error, EINVAL, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
-+					"Flow validation failed");
- 		goto clean;
+ 	rc = roc_npc_flow_destroy(npc, flow);
+ 	if (rc)
+-		rte_flow_error_set(error, rc, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
+-				   "Flow Destroy failed");
++		rc = rte_flow_error_set(error, EIO, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
++					"Flow Destroy failed");
+ 	return rc;
+ }
+ 
+diff --git a/drivers/net/cnxk/cnxk_flow_common.c b/drivers/net/cnxk/cnxk_flow_common.c
+index 14ac3b5b65..348bc964c8 100644
+--- a/drivers/net/cnxk/cnxk_flow_common.c
++++ b/drivers/net/cnxk/cnxk_flow_common.c
+@@ -166,7 +166,7 @@ cnxk_flow_create(struct rte_eth_dev *eth_dev, const struct rte_flow_attr *attr,
+ 			mtr = (const struct rte_flow_action_meter *)actions[i].conf;
+ 			rc = cnxk_mtr_configure(eth_dev, actions);
+ 			if (rc) {
+-				rte_flow_error_set(error, rc, RTE_FLOW_ERROR_TYPE_ACTION, NULL,
++				rte_flow_error_set(error, -rc, RTE_FLOW_ERROR_TYPE_ACTION, NULL,
+ 						   "Failed to configure mtr ");
+ 				return NULL;
+ 			}
+@@ -178,7 +178,7 @@ cnxk_flow_create(struct rte_eth_dev *eth_dev, const struct rte_flow_attr *attr,
+ 	    cnxk_eth_macsec_sess_get_by_sess(dev, actions[0].conf) != NULL) {
+ 		rc = cnxk_mcs_flow_configure(eth_dev, attr, pattern, actions, error, &mcs_flow);
+ 		if (rc) {
+-			rte_flow_error_set(error, rc, RTE_FLOW_ERROR_TYPE_ACTION, NULL,
++			rte_flow_error_set(error, -rc, RTE_FLOW_ERROR_TYPE_ACTION, NULL,
+ 					   "Failed to configure mcs flow");
+ 			return NULL;
+ 		}
+diff --git a/drivers/net/cnxk/cnxk_rep_flow.c b/drivers/net/cnxk/cnxk_rep_flow.c
+index 1b013ce598..ae68cea9de 100644
+--- a/drivers/net/cnxk/cnxk_rep_flow.c
++++ b/drivers/net/cnxk/cnxk_rep_flow.c
+@@ -580,7 +580,7 @@ cnxk_rep_flow_create(struct rte_eth_dev *eth_dev, const struct rte_flow_attr *at
+ 
+ 	/* If representor not representing any active VF, return 0 */
+ 	if (!rep_dev->is_vf_active) {
+-		rte_flow_error_set(error, -EAGAIN, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
++		rte_flow_error_set(error, EAGAIN, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
+ 				   "Represented VF not active yet");
+ 		return 0;
  	}
- clean:
-@@ -973,8 +973,8 @@ cnxk_flow_create_common(struct rte_eth_dev *eth_dev, const struct rte_flow_attr
- 	sz = ROC_NPC_MAX_ACTION_COUNT + ROC_NPC_ITEM_TYPE_END + 1;
- 	free_allocs = plt_zmalloc(sz * sizeof(uint64_t), 0);
- 	if (!free_allocs) {
--		rte_flow_error_set(error, -ENOMEM, RTE_FLOW_ERROR_TYPE_ACTION_NUM, NULL,
--				   "Failed to map flow data");
-+		rte_flow_error_set(error, ENOMEM, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
-+				   "Failed to allocate flow data");
- 		return NULL;
+@@ -592,19 +592,19 @@ cnxk_rep_flow_create(struct rte_eth_dev *eth_dev, const struct rte_flow_attr *at
+ 	if (!rc || adata.u.sval < 0) {
+ 		if (adata.u.sval < 0) {
+ 			rc = (int)adata.u.sval;
+-			rte_flow_error_set(error, adata.u.sval, RTE_FLOW_ERROR_TYPE_UNSPECIFIED,
++			rte_flow_error_set(error, -adata.u.sval, RTE_FLOW_ERROR_TYPE_UNSPECIFIED,
+ 					   NULL, "Failed to validate flow");
+ 			goto fail;
+ 		}
+ 
+ 		flow = adata.u.data;
+ 		if (!flow) {
+-			rte_flow_error_set(error, adata.u.sval, RTE_FLOW_ERROR_TYPE_UNSPECIFIED,
++			rte_flow_error_set(error, EINVAL, RTE_FLOW_ERROR_TYPE_UNSPECIFIED,
+ 					   NULL, "Failed to create flow");
+ 			goto fail;
+ 		}
+ 	} else {
+-		rte_flow_error_set(error, rc, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
++		rte_flow_error_set(error, -rc, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
+ 				   "Failed to create flow");
+ 		goto fail;
  	}
- 	memset(&in_sample_action, 0, sizeof(in_sample_action));
-@@ -983,7 +983,7 @@ cnxk_flow_create_common(struct rte_eth_dev *eth_dev, const struct rte_flow_attr
- 				&in_sample_action, &npc->flowkey_cfg_state, &dst_pf_func,
- 				&npc_default_action, is_rep, free_allocs, flow_flags);
- 	if (rc) {
--		rte_flow_error_set(error, rc, RTE_FLOW_ERROR_TYPE_ACTION_NUM, NULL,
-+		rte_flow_error_set(error, -rc, RTE_FLOW_ERROR_TYPE_ACTION_NUM, NULL,
- 				   "Failed to map flow data");
- 		goto clean;
- 	}
-@@ -991,7 +991,8 @@ cnxk_flow_create_common(struct rte_eth_dev *eth_dev, const struct rte_flow_attr
- 	flow = roc_npc_flow_create(npc, &in_attr, in_pattern, in_actions, dst_pf_func,
- 				   npc_default_action, &errcode);
- 	if (errcode != 0) {
--		rte_flow_error_set(error, errcode, errcode, NULL, roc_error_msg_get(errcode));
-+		rte_flow_error_set(error, EINVAL, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
-+				   roc_error_msg_get(errcode));
- 		goto clean;
+@@ -626,9 +626,9 @@ cnxk_rep_flow_validate(struct rte_eth_dev *eth_dev, const struct rte_flow_attr *
+ 
+ 	/* If representor not representing any active VF, return 0 */
+ 	if (!rep_dev->is_vf_active) {
+-		rte_flow_error_set(error, -EAGAIN, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
++		rte_flow_error_set(error, EAGAIN, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
+ 				   "Represented VF not active yet");
+-		return 0;
++		return -rte_errno;
  	}
  
+ 	if (rep_dev->native_repte)
+@@ -638,12 +638,12 @@ cnxk_rep_flow_validate(struct rte_eth_dev *eth_dev, const struct rte_flow_attr *
+ 	if (!rc || adata.u.sval < 0) {
+ 		if (adata.u.sval < 0) {
+ 			rc = (int)adata.u.sval;
+-			rte_flow_error_set(error, adata.u.sval, RTE_FLOW_ERROR_TYPE_UNSPECIFIED,
++			rte_flow_error_set(error, -adata.u.sval, RTE_FLOW_ERROR_TYPE_UNSPECIFIED,
+ 					   NULL, "Failed to validate flow");
+ 			goto fail;
+ 		}
+ 	} else {
+-		rte_flow_error_set(error, rc, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
++		rte_flow_error_set(error, -rc, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
+ 				   "Failed to validate flow");
+ 	}
+ 
+@@ -663,9 +663,9 @@ cnxk_rep_flow_destroy(struct rte_eth_dev *eth_dev, struct rte_flow *flow,
+ 
+ 	/* If representor not representing any active VF, return 0 */
+ 	if (!rep_dev->is_vf_active) {
+-		rte_flow_error_set(error, -EAGAIN, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
++		rte_flow_error_set(error, EAGAIN, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
+ 				   "Represented VF not active yet");
+-		return 0;
++		return -rte_errno;
+ 	}
+ 
+ 	if (rep_dev->native_repte)
+@@ -676,7 +676,7 @@ cnxk_rep_flow_destroy(struct rte_eth_dev *eth_dev, struct rte_flow *flow,
+ 		if (adata.u.sval < 0)
+ 			rc = adata.u.sval;
+ 
+-		rte_flow_error_set(error, rc, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
++		rte_flow_error_set(error, -rc, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
+ 				   "Failed to destroy flow");
+ 		goto fail;
+ 	}
+@@ -696,14 +696,14 @@ cnxk_rep_flow_query(struct rte_eth_dev *eth_dev, struct rte_flow *flow,
+ 
+ 	/* If representor not representing any active VF, return 0 */
+ 	if (!rep_dev->is_vf_active) {
+-		rte_flow_error_set(error, -EAGAIN, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
++		rte_flow_error_set(error, EAGAIN, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
+ 				   "Represented VF not active yet");
+-		return 0;
++		return -rte_errno;
+ 	}
+ 
+ 	if (action->type != RTE_FLOW_ACTION_TYPE_COUNT) {
+ 		rc = -ENOTSUP;
+-		rte_flow_error_set(error, rc, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
++		rte_flow_error_set(error, -rc, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
+ 				   "Only COUNT is supported in query");
+ 		goto fail;
+ 	}
+@@ -716,7 +716,7 @@ cnxk_rep_flow_query(struct rte_eth_dev *eth_dev, struct rte_flow *flow,
+ 		if (adata.u.sval < 0)
+ 			rc = adata.u.sval;
+ 
+-		rte_flow_error_set(error, rc, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
++		rte_flow_error_set(error, -rc, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
+ 				   "Failed to query the flow");
+ 		goto fail;
+ 	}
+@@ -737,9 +737,9 @@ cnxk_rep_flow_flush(struct rte_eth_dev *eth_dev, struct rte_flow_error *error)
+ 
+ 	/* If representor not representing any active VF, return 0 */
+ 	if (!rep_dev->is_vf_active) {
+-		rte_flow_error_set(error, -EAGAIN, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
++		rte_flow_error_set(error, EAGAIN, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
+ 				   "Represented VF not active yet");
+-		return 0;
++		return -rte_errno;
+ 	}
+ 
+ 	if (rep_dev->native_repte)
+@@ -750,7 +750,7 @@ cnxk_rep_flow_flush(struct rte_eth_dev *eth_dev, struct rte_flow_error *error)
+ 		if (adata.u.sval < 0)
+ 			rc = adata.u.sval;
+ 
+-		rte_flow_error_set(error, rc, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
++		rte_flow_error_set(error, -rc, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
+ 				   "Failed to destroy flow");
+ 		goto fail;
+ 	}
+@@ -770,9 +770,9 @@ cnxk_rep_flow_dev_dump(struct rte_eth_dev *eth_dev, struct rte_flow *flow, FILE
+ 
+ 	/* If representor not representing any active VF, return 0 */
+ 	if (!rep_dev->is_vf_active) {
+-		rte_flow_error_set(error, -EAGAIN, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
++		rte_flow_error_set(error, EAGAIN, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
+ 				   "Represented VF not active yet");
+-		return 0;
++		return -rte_errno;
+ 	}
+ 
+ 	if (rep_dev->native_repte)
+@@ -783,7 +783,7 @@ cnxk_rep_flow_dev_dump(struct rte_eth_dev *eth_dev, struct rte_flow *flow, FILE
+ 		if (adata.u.sval < 0)
+ 			rc = adata.u.sval;
+ 
+-		rte_flow_error_set(error, rc, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
++		rte_flow_error_set(error, -rc, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
+ 				   "Failed to destroy flow");
+ 		goto fail;
+ 	}
 -- 
 2.53.0
 
