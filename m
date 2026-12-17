@@ -2,51 +2,52 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15924606A323
-	for <dpdk-dev@archiver.kernel.org>; Thu, 17 Dec 2026 13:01:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 468D8606A31D
+	for <dpdk-dev@archiver.kernel.org>; Thu, 17 Dec 2026 13:21:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=h-partners.com header.i=@h-partners.com header.a=rsa-sha256 header.s=dkim header.b=bAJzuIBO
+	dkim=pass (1024-bit key, unprotected) header.d=h-partners.com header.i=@h-partners.com header.a=rsa-sha256 header.s=dkim header.b=NeIq7pF1
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 7B92E40656;
-	Thu, 17 Dec 2026 14:00:25 +0100 (CET)
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com
- [113.46.200.217])
- by mails.dpdk.org (Postfix) with ESMTPS id 2CDBE4063A
- for <dev@dpdk.org>; Thu, 17 Dec 2026 14:00:21 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id DD242402C4;
+	Thu, 17 Dec 2026 14:21:19 +0100 (CET)
+Received: from canpmsgout11.his.huawei.com (canpmsgout11.his.huawei.com
+ [113.46.200.226])
+ by mails.dpdk.org (Postfix) with ESMTPS id 74B3A402BF
+ for <dev@dpdk.org>; Thu, 17 Dec 2026 14:21:18 +0100 (CET)
 dkim-signature: v=1; a=rsa-sha256; d=h-partners.com; s=dkim;
  c=relaxed/relaxed; q=dns/txt; h=From;
- bh=wm5WG7VavWH6psgnBBRQM7v96Iiko05ukyOcDE7cesY=;
- b=bAJzuIBOcwc4Vxe0/oSJlnNwgXHCticzA2WC+GMwofetkS55zOWjRcoH96g/a1ou5iCxQ0Il0
- 4Y48/+M0kHze0vrHSOvmtvKP8M+tjyKQ7J0/uzLYMnnrAKHyRxK1lGlu5GiPrl9q/9q1rL3z+jN
- jhkaV62w/+G8aVmVoLhPWQ4=
-Received: from mail.maildlp.com (unknown [172.19.162.223])
- by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jqrSM08nzzcZyN;
- Thu, 17 Dec 2026 20:58:27 +0800 (CST)
+ bh=Ji21t5U3Vx6srnoFunQOT3ejZk0gjRIjjzsYQ/qeiCg=;
+ b=NeIq7pF1biuhOGsrQB8De0r1aZwlYS5OpzosNhEhwVVAPu70uayO+nHCJQUpDS5VV5PRTvY2M
+ r212IcF3agAYCJuyK9U7ffooiJ5nFQZhaTzTub2dWLq+/1OXCwu0OyhGTruwzySRRZJFeWOgQe4
+ +nt3mav8+KXRblnV7CzAMI8=
+Received: from mail.maildlp.com (unknown [172.19.163.200])
+ by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jqrwk3d1tzKm4Q;
+ Thu, 17 Dec 2026 21:19:34 +0800 (CST)
 Received: from dggpemr100003.china.huawei.com (unknown [7.185.36.150])
- by mail.maildlp.com (Postfix) with ESMTPS id 625A440577;
- Thu, 17 Dec 2026 21:00:13 +0800 (CST)
-Received: from localhost.localdomain (10.50.163.32) by
- dggpemr100003.china.huawei.com (7.185.36.150) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 17 Dec 2026 21:00:12 +0800
-From: Shuaisong Yang <yangshuaisong@h-partners.com>
-To: Anatoly Burakov <anatoly.burakov@intel.com>, Sivaprasad Tummala
- <sivaprasad.tummala@amd.com>
-CC: <dev@dpdk.org>, <stephen@networkplumber.org>,
- <yangshuaisong@h-partners.com>, <tangchengchang@huawei.com>,
- <liuyonglong@huawei.com>, <fengchengwen@huawei.com>
-Subject: [PATCH v6 7/9] power: add detect callback for uncore driver
-Date: Thu, 17 Dec 2026 20:59:48 +0800
-Message-ID: <20261217125950.1196893-8-yangshuaisong@h-partners.com>
-X-Mailer: git-send-email 2.33.0
-In-Reply-To: <20261217125950.1196893-1-yangshuaisong@h-partners.com>
-References: <20261216123623.3280901-1-yangshuaisong@h-partners.com>
- <20261217125950.1196893-1-yangshuaisong@h-partners.com>
+ by mail.maildlp.com (Postfix) with ESMTPS id 00FA240563;
+ Thu, 17 Dec 2026 21:21:09 +0800 (CST)
+Received: from [10.67.121.46] (10.67.121.46) by dggpemr100003.china.huawei.com
+ (7.185.36.150) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 17 Dec
+ 2026 21:21:08 +0800
+Message-ID: <06cc1125-9e80-4615-b5d5-acbd7ac7aeed@h-partners.com>
+Date: Thu, 17 Dec 2026 21:21:07 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 0/9] support uncore power management on Hisilicon
+ platforms
+CC: <stephen@networkplumber.org>, <tangchengchang@huawei.com>,
+ <liuyonglong@huawei.com>, Anatoly Burakov <anatoly.burakov@intel.com>,
+ Sivaprasad Tummala <sivaprasad.tummala@amd.com>
+References: <20261216123623.3280901-1-yangshuaisong@h-partners.com>
+ <20261217125950.1196893-1-yangshuaisong@h-partners.com>
+Content-Language: en-GB
+To: "dev@dpdk.org" <dev@dpdk.org>, Fengchengwen <fengchengwen@huawei.com>
+From: Shuaisong Yang <yangshuaisong@h-partners.com>
+In-Reply-To: <20261217125950.1196893-1-yangshuaisong@h-partners.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
  dggpemr100003.china.huawei.com (7.185.36.150)
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
@@ -57,89 +58,26 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Huisong Li <lihuisong@huawei.com>
+Hi all,
 
-The automatic uncore driver detection currently probes drivers by
-calling their init() and exit() callbacks on package 0 and die 0,
-which may have side effects on the system.
+v6 only fixes the -Werror=format-truncation build failure reported by
+the compilation CI on v5 [1]: the buffer holding the "pkg_%u_dies"
+telemetry key was 16 bytes, four bytes short of the longest possible
+key, so it is enlarged to 20 bytes. No functional change is
+introduced; v6 is otherwise identical to v5.
 
-Add an optional detect() callback to struct rte_power_uncore_ops so
-a driver can check platform support, e.g. sysfs entries or device
-nodes, without a full initialization. power_uncore_probe_driver()
-uses detect() when available and falls back to the existing
-init/exit probing for drivers without one.
+Chengwen, since you acked v5 and the delta is build-only, your
+Series-acked-by should still apply. Please let me know if you prefer
+to re-review.
 
-Signed-off-by: Huisong Li <lihuisong@huawei.com>
-Signed-off-by: Shuaisong Yang <yangshuaisong@h-partners.com>
----
- lib/power/power_uncore_ops.h | 17 +++++++++++++++++
- lib/power/rte_power_uncore.c | 11 ++++++++---
- 2 files changed, 25 insertions(+), 3 deletions(-)
+[1] https://patches.dpdk.org/project/dpdk/patch/20261216123623.3280901-10-yangshuaisong@h-partners.com/
 
-diff --git a/lib/power/power_uncore_ops.h b/lib/power/power_uncore_ops.h
-index 025a55cb97..e3c8f0b741 100644
---- a/lib/power/power_uncore_ops.h
-+++ b/lib/power/power_uncore_ops.h
-@@ -183,11 +183,28 @@ typedef unsigned int (*rte_power_uncore_get_num_pkgs_t)(void);
- typedef unsigned int (*rte_power_uncore_get_num_dies_t)(unsigned int pkg);
- typedef void (*rte_power_uncore_driver_cb_t)(void);
- 
-+/**
-+ * Detect if the current platform supports this uncore frequency management driver.
-+ *
-+ * This callback is used during automatic driver detection to check whether
-+ * the platform has the necessary hardware/software support (e.g., sysfs
-+ * entries, device nodes) without performing a full initialization that may
-+ * have side effects.
-+ *
-+ * This function should NOT be called in the fast path.
-+ *
-+ * @return
-+ *  - 0 on success, the platform supports this driver.
-+ *  - Negative on error, the platform does not support this driver.
-+ */
-+typedef int (*rte_power_uncore_detect_t)(void);
-+
- /** Structure defining uncore power operations structure */
- struct rte_power_uncore_ops {
- 	RTE_TAILQ_ENTRY(rte_power_uncore_ops) next;     /**< Next in list. */
- 	char name[RTE_POWER_UNCORE_DRIVER_NAMESZ];      /**< power mgmt driver. */
- 	rte_power_uncore_driver_cb_t cb;                /**< Driver specific callbacks. */
-+	rte_power_uncore_detect_t detect;               /**< Detect platform support. */
- 	rte_power_uncore_init_t init;                   /**< Initialize power management. */
- 	rte_power_uncore_exit_t exit;                   /**< Exit power management. */
- 	rte_power_uncore_get_num_pkgs_t get_num_pkgs;
-diff --git a/lib/power/rte_power_uncore.c b/lib/power/rte_power_uncore.c
-index cd2b2a51d5..1ec029702b 100644
---- a/lib/power/rte_power_uncore.c
-+++ b/lib/power/rte_power_uncore.c
-@@ -66,11 +66,16 @@ power_uncore_probe_driver(void)
- 	int ret;
- 
- 	global_uncore_ops = NULL;
--	/* Use package-0 and die-0 to probe uncore driver. */
- 	RTE_TAILQ_FOREACH(ops, &uncore_ops_list, next) {
--		ret = ops->init(0, 0);
-+		if (ops->detect) {
-+			ret = ops->detect();
-+		} else {
-+			/* Use package-0 and die-0 to probe uncore driver. */
-+			ret = ops->init(0, 0);
-+			if (ret == 0)
-+				ops->exit(0, 0);
-+		}
- 		if (ret == 0) {
--			ops->exit(0, 0);
- 			env = power_uncore_driver_name2env(ops->name);
- 			if (env == UINT32_MAX)
- 				continue;
--- 
-2.33.0
-
+Best regards,
+Shuaisong
