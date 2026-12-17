@@ -2,74 +2,76 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10B8E606A31D
-	for <dpdk-dev@archiver.kernel.org>; Thu, 17 Dec 2026 20:28:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 166AD606A323
+	for <dpdk-dev@archiver.kernel.org>; Thu, 17 Dec 2026 20:29:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=BxO4WbPl
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=L9aBBdzC
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 873284061F;
-	Thu, 17 Dec 2026 21:28:51 +0100 (CET)
-Received: from mail-pf1-x42f.google.com (mail-pf1-x42f.google.com
- [IPv6:2607:f8b0:4864:20::42f])
- by mails.dpdk.org (Postfix) with ESMTPS id 12C92402BF
+	by mails.dpdk.org (Postfix) with ESMTP id 9138740626;
+	Thu, 17 Dec 2026 21:28:53 +0100 (CET)
+Received: from mail-pf1-x430.google.com (mail-pf1-x430.google.com
+ [IPv6:2607:f8b0:4864:20::430])
+ by mails.dpdk.org (Postfix) with ESMTPS id 176334061C
  for <dev@dpdk.org>; Thu, 17 Dec 2026 21:28:50 +0100 (CET)
-Received: by mail-pf1-x42f.google.com with SMTP id
- d2e1a72fcca58-8b2f59de176so839049b3a.2
+Received: by mail-pf1-x430.google.com with SMTP id
+ d2e1a72fcca58-8e9fb9ca464so562988b3a.3
  for <dev@dpdk.org>; Thu, 17 Dec 2026 12:28:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797539328;
- x=1798144128; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797539329;
+ x=1798144129; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=y5Z1hZlNXGmUJ5Dce3S5wwtjPHN3NQTeXjzi5UTwdhs=;
- b=BxO4WbPlwzF4xEmQbYOfM1Jv/17p9B6rbYy220Z+QUlH6jA73SjLNMEVIAWhtO7rpG
- 4PtUtP8rbHl5Q6WNnL1uWyxEWJRjDDSADX5wR4TBOKjgnf76ZCx/sXH22ZIIHIeSid7/
- OQhoVeKHseYu5icoyGeCSl8x5Pt453uhBKKjHvbkw9vN+ROZePHBFta6dWjpL2FtTi9x
- q/pLQAYFUkAVxxNYJZIBBghU+XsnIOsSo5ko0YUrd9LlFj10iT5YERcEBcWxnUIcbKbX
- 68pYJ0pPX9C+Kl+BLl6/zQ/LgQPV+mnMUmxrFOK8f4jTemFTLRsDW+10v98Yzk4lf7TV
- 9Q5g==
+ bh=yksmhecgBVUVvsv8xB7/GqJR1+1S8IOsXBIXTZWc5dU=;
+ b=L9aBBdzCOR4Wbwo5d5uA7/v0OK9uwVz5eOrT0uMEvQM+XBlLNojFnHFCQs64Rl8ziu
+ K9b8tEOTjC1RYGR9OPpC9vdSzHG/GUt8l00K7gUZ/ADhZvJoreefzz2pSWKn6QzYo3cv
+ wXeA/lK4fdGa2xASSi2EoThGJrlqgf5p6rHCtm01Od1O8Mzx/K7NBs1Sg3YU2P/b0hA7
+ uZK0KtA+IkHiEa2aSXqiHaivD5+FmgUnVqTms19hRXABDw3ShhWSjbRj10EdT45TvekX
+ ZPc+diiogsKCtNLowZy9ZNNIIF1r/kIKI/JfpAvxsFKOh/pT3FjSK5hCzrvSO10nG3aD
+ ukfw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797539328; x=1798144128;
+ d=1e100.net; s=20260707; t=1797539329; x=1798144129;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=y5Z1hZlNXGmUJ5Dce3S5wwtjPHN3NQTeXjzi5UTwdhs=;
- b=oEbuOcE5Rh9S2Jq+0/Fok2AVNvBcg3vJCm1AlWfOjysLrbBBpdLFGTCnoJ6cjfZpqR
- sX1TLOiiYVXCWXlto8jCyQ8zQZD4k9bPSL7aVRP8hK47kBxjZ7gOBRK2lBn97hoY9Sdy
- 9U7+jPCtuIimprqJYyu4SfYqHa0MAoFw+xQtSbyQBMAchH9qNkltMjsfTP3BjFdOb+SV
- W1f+2uckVCAZo7U4esrvnGOtfyoJKQfLqWsf8okKPHlXE0EgFHKeZp3ox62wiXnVZY8w
- Qbir4HFfRjgSxH9hbGTL6OiuhDJ3tPCGYCI5RzOZLfEZdyBayF8t9Ywz3V3wOxYwl0TA
- RAbA==
-X-Gm-Message-State: AB4q+uF6h5ZgQbruOvAHiVq8gL4qbF/luzOQUKPpFHQJuFVqzX8H+5SO
- rU8UkAxmtaSkBmBBBXlzwkK+1meOKOmhaaXmf+uHzTaxY3y5wf0K4yFfIckyZrx3Yp3P73vfk/z
- m5VXn8a8=
-X-Gm-Gg: AZFdTZcj+ex/2gPorzcxz+0UKkKftz4XK0wbJwSvYvoGeBtMuxcMrnUgPg4SDN6Zkfv
- pmYBWGaSOtNQoiQwxOODBkbQbigJRlfBYkCuwTKcrvSabO3+Dj9tdmeZSqsKKyXiu4q4k/2EGTB
- WhBfBrPyaA4XjtwvymVig/bS26erBTFMeIqbW9mKUNA4t6rGCbqnkorwjxdNMwnYuAuNATGbUR7
- qo0tD1/jKid7jlUHuNmgjEBHZzDkjCrrs1tOJMudln5DoA5xiOKFLL/eLEHKyt/JenoLhP468jT
- RRNeHVZSu9CWpyDysBrm689gHBaHVj6z8K1n2T2C72HojUVct3lQSnDZCtBgfP+TGulqlHjf+Cv
- BcRbpTwt7enPFHyHz2OVW1FfnEq8vC+ggBk0ydRk8aFF2GFyhlDeL9+i9TqFOziY9CSPKy/Uu8V
- Z1vXcQSiBvEmmRyJV7us+M2MlIJISIW17E9vxWGAHf+t5WX+S8sz8hnx7agaymSsqjEvllO1Npm
- iw1RGWmOnJlUAlz8z+90O1hLAAN91xzyK0vV1QZU+W5ft35UHgMHu4epSb6eUzKITDm+9QkC4A/
- hUnFhNj1GxWuTmALS5LSTspVDGayLkh8A4dcXjgDAAyydxnqmqqjUTZPLoY5zofBYQQIXZQvQj9
- U5H7G6V60tnvBcw==
-X-Received: by 2002:a05:6a00:1c98:b0:8e9:301c:89d9 with SMTP id
- d2e1a72fcca58-8f212c97208mr2417231b3a.39.1797539328573; 
- Thu, 17 Dec 2026 12:28:48 -0800 (PST)
+ bh=yksmhecgBVUVvsv8xB7/GqJR1+1S8IOsXBIXTZWc5dU=;
+ b=uo26QWP6G2BgOlFMkczpeDrExc/+1enuc44qJCelt4yHOZikg3E4WilxswVVHiB+9m
+ hOvi83kmB2xrgXyITkck8/EbvbMU0gbnDxJ06WwIr6+90PDAb2IV96IovsC/WtuW9VJW
+ L590OObeU2VpW2yMgcmBVjbw8nBahBaI0IMAj+N4xc0/0aoEnyx4clUuhHe1JTfdZb4b
+ Eq46s4CfGGuFcDM5byfKwEKpMQkDV5Mu3kQ+/qO1x2IccYAQy7aXjnCkmkVz3TnTwscJ
+ PXXI61poKtjRiJ1w3smTduoQ2XolW75YOXmMHkc72QE2/Hb0CwpGBQuJJKBRZ2GIO/lD
+ EVzg==
+X-Gm-Message-State: AB4q+uE0ASxeH0l9CZvBLIhHeguBSpPgoLT0MPcLk9WW4kX9zEjdU1NL
+ mSKBv7VZD5ECZUp+Nc9RgmobKo16OSA+mazT3uaML5QEyyJbnay9nslhBvAIKoMzz/tVXKrRnqC
+ fhbmg0w0=
+X-Gm-Gg: AZFdTZdPyeZQJDHmRt09UNBYY1dBj9mRIiM4h2kAyj5/kHvX0hxKz9lOhvAm7XQiQSd
+ AutV5EbAz1T35GZoK/8KaVwm/eI/Oan0fDDiNemGT9e46KcwgGrlPhYbUMtnVBqr4m66kUQX1AS
+ 21E2pjNmdjz2CghPcTX4iB0LuUd8Q5EwoWGL3a/LIiClTYXGZbezCfRl7ThoJUaj4DngSntzgl4
+ eHKsSsCmpzLnplmmVOOYTLNJzXi2kr+t47DZG5o/TYW31FMIk39zs0cEFEATyIvu42yzMmQHqxt
+ qCzUrK2hJLXooEiDYcCN42h5VqINcYNexzZbrg+5Ni93tCYX2Ek9poS8z3lbEx/wRyO7wdvgFfz
+ i5ca5hmfofZ++h5gJMnfkbRGr48MWn/2PvlwJNnkYsCblbi48Upbr9S0IJsVL8QufFeZXOgDh0W
+ G4eGS1WKYoIxvTuZm0HCeZvZcJYNnQIuQpacAsS2KT5S0zGuKrZMOyRpBuxY0bI46AXqoIAAFnh
+ QrdldIrJFP6RZ4GOUOsl4r3071M+FnnBdbUB9m8UTU9VCDfw00NRuYJwFzIZJIH1RZYymJ99yhm
+ ZiZ1R5+47LKUF2OsfCzqMEMtff/ZgWXy/y8ssV9KvmHPAcQbpMMMY/vyk/pwZHP6ayT/oCCipmw
+ QnjHdwOUCHAQ7hA==
+X-Received: by 2002:a05:6a00:4c94:b0:8e1:5a45:cfd1 with SMTP id
+ d2e1a72fcca58-8f2123b19c8mr2478555b3a.46.1797539329457; 
+ Thu, 17 Dec 2026 12:28:49 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
  d2e1a72fcca58-8ef7a598d4fsm9285419b3a.47.2026.12.17.12.28.48
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 12:28:48 -0800 (PST)
+ Thu, 17 Dec 2026 12:28:49 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>, stable@dpdk.org,
- Christian Koue Muf <ckm@napatech.com>,
- Serhii Iliushyk <sil-plv@napatech.com>
-Subject: [PATCH v2 01/22] net/ntnic: do not set flow error on success
-Date: Thu, 17 Dec 2026 12:27:13 -0800
-Message-ID: <20261217202845.1535754-2-stephen@networkplumber.org>
+ Nithin Dabilpuram <ndabilpuram@marvell.com>,
+ Kiran Kumar K <kirankumark@marvell.com>,
+ Sunil Kumar Kori <skori@marvell.com>, Satha Rao <skoteshwar@marvell.com>,
+ Harman Kalra <hkalra@marvell.com>, Satheesh Paul <psatheesh@marvell.com>
+Subject: [PATCH v2 02/22] net/cnxk: fix flow error reporting arguments
+Date: Thu, 17 Dec 2026 12:27:14 -0800
+Message-ID: <20261217202845.1535754-3-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217202845.1535754-1-stephen@networkplumber.org>
 References: <20261211183019.955767-1-stephen@networkplumber.org>
@@ -93,30 +95,93 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-eth_flow_query() reports an error of "Success" before returning 0.
-Since rte_flow_error_set() assigns its code to rte_errno, this clears
-rte_errno on a successful query. The error struct is only meaningful
-when a call fails.
+cnxk_flow_validate_common() and cnxk_flow_create_common() pass bad
+arguments to rte_flow_error_set().
 
-Fixes: 75216f73259f ("net/ntnic: support flow query with count action")
+Three calls pass a value where the error type belongs, leaving
+error->type outside enum rte_flow_error_type. The others get the code
+wrong: the code is assigned to rte_errno so it must be positive, but
+they pass -ENOMEM, a negative errno, or 0.
+
+Validation failure also returned an NPC_ERR_* value to the
+application, which is not an errno. Return the result of
+rte_flow_error_set() so it agrees with rte_errno.
+
+Bugzilla ID: 2415
+
+Fixes: 8c009b4505e9 ("net/cnxk: support flow API")
+Fixes: d11278e35b23 ("net/cnxk: generalise flow operations")
+Fixes: c8647cd7f326 ("net/cnxk: add message on flow parsing failure")
 Cc: stable@dpdk.org
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/ntnic/ntnic_filter/ntnic_filter.c | 1 -
- 1 file changed, 1 deletion(-)
+ drivers/net/cnxk/cnxk_flow.c | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/net/ntnic/ntnic_filter/ntnic_filter.c b/drivers/net/ntnic/ntnic_filter/ntnic_filter.c
-index cace4f1f71..25556967f5 100644
---- a/drivers/net/ntnic/ntnic_filter/ntnic_filter.c
-+++ b/drivers/net/ntnic/ntnic_filter/ntnic_filter.c
-@@ -1353,7 +1353,6 @@ static int eth_flow_query(struct rte_eth_dev *eth_dev,
- 		return -1;
+diff --git a/drivers/net/cnxk/cnxk_flow.c b/drivers/net/cnxk/cnxk_flow.c
+index d52c61fc3e..ae316bd666 100644
+--- a/drivers/net/cnxk/cnxk_flow.c
++++ b/drivers/net/cnxk/cnxk_flow.c
+@@ -892,15 +892,15 @@ cnxk_flow_validate_common(struct rte_eth_dev *eth_dev, const struct rte_flow_att
+ 	sz = ROC_NPC_MAX_ACTION_COUNT + ROC_NPC_ITEM_TYPE_END + 1;
+ 	free_allocs = plt_zmalloc(sz * sizeof(uint64_t), 0);
+ 	if (!free_allocs) {
+-		rte_flow_error_set(error, -ENOMEM, RTE_FLOW_ERROR_TYPE_ACTION_NUM, NULL,
+-				   "Failed to map flow data");
++		rte_flow_error_set(error, ENOMEM, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
++				   "Failed to allocate flow data");
+ 		return -ENOMEM;
  	}
+ 	rc = cnxk_map_flow_data(eth_dev, attr, pattern, actions, &in_attr, in_pattern, in_actions,
+ 				&in_sample_action, &flowkey_cfg, &dst_pf_func, &npc_default_action,
+ 				is_rep, free_allocs, flow_flags);
+ 	if (rc) {
+-		rte_flow_error_set(error, 0, RTE_FLOW_ERROR_TYPE_ACTION_NUM, NULL,
++		rte_flow_error_set(error, -rc, RTE_FLOW_ERROR_TYPE_ACTION_NUM, NULL,
+ 				   "Failed to map flow data");
+ 		goto clean;
+ 	}
+@@ -908,8 +908,8 @@ cnxk_flow_validate_common(struct rte_eth_dev *eth_dev, const struct rte_flow_att
+ 	rc = roc_npc_flow_parse(npc, &in_attr, in_pattern, in_actions, &flow);
  
--	rte_flow_error_set(err, 0, RTE_FLOW_ERROR_TYPE_NONE, NULL, "Success");
- 	return 0;
- }
+ 	if (rc) {
+-		rte_flow_error_set(error, 0, rc, NULL,
+-				   "Flow validation failed");
++		rc = rte_flow_error_set(error, EINVAL, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
++					"Flow validation failed");
+ 		goto clean;
+ 	}
+ clean:
+@@ -973,8 +973,8 @@ cnxk_flow_create_common(struct rte_eth_dev *eth_dev, const struct rte_flow_attr
+ 	sz = ROC_NPC_MAX_ACTION_COUNT + ROC_NPC_ITEM_TYPE_END + 1;
+ 	free_allocs = plt_zmalloc(sz * sizeof(uint64_t), 0);
+ 	if (!free_allocs) {
+-		rte_flow_error_set(error, -ENOMEM, RTE_FLOW_ERROR_TYPE_ACTION_NUM, NULL,
+-				   "Failed to map flow data");
++		rte_flow_error_set(error, ENOMEM, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
++				   "Failed to allocate flow data");
+ 		return NULL;
+ 	}
+ 	memset(&in_sample_action, 0, sizeof(in_sample_action));
+@@ -983,7 +983,7 @@ cnxk_flow_create_common(struct rte_eth_dev *eth_dev, const struct rte_flow_attr
+ 				&in_sample_action, &npc->flowkey_cfg_state, &dst_pf_func,
+ 				&npc_default_action, is_rep, free_allocs, flow_flags);
+ 	if (rc) {
+-		rte_flow_error_set(error, rc, RTE_FLOW_ERROR_TYPE_ACTION_NUM, NULL,
++		rte_flow_error_set(error, -rc, RTE_FLOW_ERROR_TYPE_ACTION_NUM, NULL,
+ 				   "Failed to map flow data");
+ 		goto clean;
+ 	}
+@@ -991,7 +991,8 @@ cnxk_flow_create_common(struct rte_eth_dev *eth_dev, const struct rte_flow_attr
+ 	flow = roc_npc_flow_create(npc, &in_attr, in_pattern, in_actions, dst_pf_func,
+ 				   npc_default_action, &errcode);
+ 	if (errcode != 0) {
+-		rte_flow_error_set(error, errcode, errcode, NULL, roc_error_msg_get(errcode));
++		rte_flow_error_set(error, EINVAL, RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
++				   roc_error_msg_get(errcode));
+ 		goto clean;
+ 	}
  
 -- 
 2.53.0
