@@ -2,52 +2,85 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02633606A32C
-	for <dpdk-dev@archiver.kernel.org>; Thu, 17 Dec 2026 00:44:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A564606A31D
+	for <dpdk-dev@archiver.kernel.org>; Thu, 17 Dec 2026 04:38:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=tre4/kbl
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=02okeqSE
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 713D0402A4;
-	Thu, 17 Dec 2026 01:44:17 +0100 (CET)
-Received: from canpmsgout05.his.huawei.com (canpmsgout05.his.huawei.com
- [113.46.200.220])
- by mails.dpdk.org (Postfix) with ESMTPS id 4F78A4029E
- for <dev@dpdk.org>; Thu, 17 Dec 2026 01:44:14 +0100 (CET)
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
- c=relaxed/relaxed; q=dns/txt; h=From;
- bh=9KZUOuP+nYsh83Iv2zBg2zTHjaminA3C7xG9XM3QJaY=;
- b=tre4/kblSHBoVGJIh5UyOpfiZC745cCBXRoqDmSME3dlzQb2BW5vnnPDLnFDKiC0Skzr7/bF4
- rX1/bP9qxbVO/pBMrgWPRRDoDSPvZnQCUqcemJq9pbDqKAwwyDyeY+LVe1E4EZGhcUQPIzLUPYk
- mJdPqu0RIIsQuPFBYNLLLuU=
-Received: from mail.maildlp.com (unknown [172.19.163.0])
- by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jqX7G4PHNz12LJ1;
- Thu, 17 Dec 2026 08:42:34 +0800 (CST)
-Received: from kwepemo500009.china.huawei.com (unknown [7.202.194.199])
- by mail.maildlp.com (Postfix) with ESMTPS id BF0EB4058B;
- Thu, 17 Dec 2026 08:44:11 +0800 (CST)
-Received: from [10.67.121.161] (10.67.121.161) by
- kwepemo500009.china.huawei.com (7.202.194.199) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 17 Dec 2026 08:44:11 +0800
-Message-ID: <d4a06693-5d73-4664-a9b9-6dee708b524c@huawei.com>
-Date: Thu, 17 Dec 2026 08:44:10 +0800
+	by mails.dpdk.org (Postfix) with ESMTP id 4AF36402BF;
+	Thu, 17 Dec 2026 05:38:12 +0100 (CET)
+Received: from mail-qv1-xf31.google.com (mail-qv1-xf31.google.com
+ [IPv6:2607:f8b0:4864:20::f31])
+ by mails.dpdk.org (Postfix) with ESMTPS id D0826402A4
+ for <dev@dpdk.org>; Thu, 17 Dec 2026 05:38:10 +0100 (CET)
+Received: by mail-qv1-xf31.google.com with SMTP id
+ 6a1803df08f44-923e1902276so1941106d6.1
+ for <dev@dpdk.org>; Wed, 16 Dec 2026 20:38:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797482289; x=1798087089; darn=dpdk.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=pltWUxvUvKKKVCe5ZRbBNSZyl651cF0DdM/MIb92C6Y=;
+ b=02okeqSEA9b/OBlZnF8yowiaGpmYQZh1gY1DeMYLcnYafWh7n265ADYkshRGJ04n3m
+ tMDxexUwg8YfAFPa7JEftRlfc/HdoYWlR+Ikdp2v5aadkVolLjIbhVbyKKONXIDPrqvY
+ pP5/m1q648rpWx7yN7+dzWvSOf8nf29B/dgKVFW81HaCrIkwIeo/rNUJW0GLjYRU9DYj
+ uLc+mDg/z5YE7XFo2Bj/EgiTWIMQ2HMsRm076bQ4ygUAdymcdZ8quUzE8CkpaNuLKYBM
+ 9ml/LUUBuEvmYrjxmW2zvWEEK1zvQmQFt08UHDTUdzf4PLM3wj8bUkRZ+z463m9pZysf
+ CQOQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797482289; x=1798087089;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=pltWUxvUvKKKVCe5ZRbBNSZyl651cF0DdM/MIb92C6Y=;
+ b=hBQsEFGrijRwwOH8QBE0E8+TngVv1E0Wz+9/tYvme9u91L+v1RXdo9Qw9zAwX+Kipa
+ W+DBOXt8uau8vmZJ2swqroI5+fK/gTcetegCKWAC8r84UBa3SXWewN1PFpW9wkGce3DO
+ a3vJ09JDOp1k/pM/QY07PWz+AhrrbdtfQ4cu9afdh3ExVNqjr0JNR/n2YJlw6srlnOiI
+ Hg9m3J6/1mG7ifS/ru7zZ+mG/j8q5s8EQxBilnhL4VWwM6rPg/dAS0njFSzLUJn8k9L7
+ JNCF635byFf/VYi3bb8V9j5GWXBrNziatgKvQ+ggmbBIdklkxcEdwQPq0kYFtPMrFPmF
+ AI4A==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHL05ch35G6LWbRp9S+/VFK4IYl4uXyNVAqrgIbZDmBqauhQHWmUfvJ0/VpjoMtYaebetY=@dpdk.org
+X-Gm-Message-State: AB4q+uGAwz9DW4c+gwK72c7efRh0F2XQbZcBHNWv6ZCeQ0/UC85HInUB
+ bO+2hTcx1HIPeorvrOI2bIZVbxjLo3ADCpfmk6riC1HcpGby49MoC0ub
+X-Gm-Gg: AZFdTZcCQ+4rCatbI8MG+fh9t6HxHcd78+uhlIvyBrWwTjq6GDjmCITOURgc7It32od
+ rSaTM5DoawWqFT7fJ3Kg8Z34FBZcA1O8zDk+TtQuUoJItBc74x022cQPHV7YoNqn2yG7TIFN+5B
+ dZfDk6B7XAhv8CViRU46mpw4FR9PQcVDR0T40POVVPlGbX9Etg9dOUoj5ZxWp3JWRb5NiX5vmV0
+ oDVqNjqvgdI7rOzNSdtW0aAAqHmRLz1x9q0t1Se/FFKhbirmSr02SHt3gxm94NtekOMU79/es0D
+ 7iqUoeLpAqUOvb+D2ZqAn0WRWI8SYBsOO5907CTvT+8V/VgFUO6Ny4P7QkAAdgk+JuV5YDUMZd0
+ YLIlKhuwjka9S992wIdM6VT7cQYpBSjJeC1pJ+NIpF/w5WNlhjhfeLOSuCTQ8p+eVaCbHrVPB50
+ snTBRw3HICrkWeAlM/R4AAzR1RT9quhFfaVZcdGSUlMUncoHjKsPar48BucJYYtCvGUUuqE2iUv
+ nun+2QCX28nSC8Uvx8IJ+0DBpG5i7wbF69OgAbrQC2hGyBTTLKgdmOfy4nwXnSJT20x0lKeYD93
+ oLfTf96EVIGG/PwZMl1TxYCmhCugWUZhRT9umPYFZR8hHNcXcLaL/SW/1v8MbHq8YWH047neCUy
+ EaS4NT0bcVcSqNNl8/eWBua137XECLyNIUxk08dmj0uvJ4cq/Z85Re/ENM446m5Ls3gYerJcTvu
+ LEdQZL8pe5
+X-Received: by 2002:ad4:5d65:0:b0:921:d201:96ee with SMTP id
+ 6a1803df08f44-924535e6309mr12404496d6.52.1797482289389; 
+ Wed, 16 Dec 2026 20:38:09 -0800 (PST)
+Received: from
+ runnervm5g69j.myi1qxj4gkcuhal2k0jtpsjsne.bx.internal.cloudapp.net
+ ([172.174.127.144]) by smtp.gmail.com with ESMTPSA id
+ 6a1803df08f44-9243581c88bsm35057136d6.26.2026.12.16.20.38.07
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 16 Dec 2026 20:38:08 -0800 (PST)
+From: Girish Kumar <2girishkumar@gmail.com>
+To: stephen@networkplumber.org,
+	dev@dpdk.org
+Cc: bruce.richardson@intel.com
+Subject: Re: [PATCH] kernel/freebsd/nic_uio: add write-combining for BAR mmap
+Date: Thu, 17 Dec 2026 04:38:07 +0000
+Message-ID: <20261217043807.2389-1-2girishkumar@gmail.com>
+In-Reply-To: <20261215082247.7e554bf3@phoenix.local>
+References: <CANxMjWTbntHgVkkDJOaaiebHyiMMtsONUZQOCiiQgd+nyyzwZg@mail.gmail.com>
+ <20261214173624.1fbd36e0@phoenix.local>
+ <CANxMjWRjd5sxds=pDgX_wxc9B7LE6oCtC4WudcNiws+KrSv7QA@mail.gmail.com>
+ <20261215082247.7e554bf3@phoenix.local>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 0/9] support uncore power management on Hisilicon
- platforms
-To: Shuaisong Yang <yangshuaisong@h-partners.com>
-CC: <dev@dpdk.org>, <stephen@networkplumber.org>, <tangchengchang@huawei.com>, 
- <liuyonglong@huawei.com>
-References: <20261209123044.490276-1-yangshuaisong@h-partners.com>
- <20261216123623.3280901-1-yangshuaisong@h-partners.com>
-Content-Language: en-US
-From: fengchengwen <fengchengwen@huawei.com>
-In-Reply-To: <20261216123623.3280901-1-yangshuaisong@h-partners.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
- kwepemo500009.china.huawei.com (7.202.194.199)
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,95 +90,46 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-2.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Series-acked-by: Chengwen Feng <fengchengwen@huawei.com>
+On Tue, 15 Dec 2026 08:22:47 -0800
+Stephen Hemminger <stephen@networkplumber.org> wrote:
 
-On 12/16/2026 8:36 PM, Shuaisong Yang wrote:
-> This series reworks the uncore frequency handling of the l3fwd-power
-> sample and extends the power library with a Hisilicon uncore driver
-> and uncore frequency telemetry.
-> 
-> The first six patches restructure the power management code of
-> l3fwd-power: the uncore and cpufreq/QoS setup and cleanup paths are
-> extracted into dedicated helpers, the failure paths now roll back
-> the steps already taken, and the sample can set the frequency of a
-> specific package/die instead of applying the change to all of them.
-> 
-> The last three patches extend the power library:
-> 
-> - a detect callback is added to the uncore driver ops, letting a
->   driver report by itself whether it can manage the platform;
-> - a new Hisilicon uncore driver is added on top of the devfreq
->   sysfs interface of those platforms;
-> - the uncore frequency information is exposed through telemetry.
-> 
-> Changes in v2:
-> - Fix the driver list in drivers/power/meson.build: place the new
->   entry alphabetically and add the missing trailing comma, so the
->   series passes devtools/check-meson.py.
-> 
-> Changes in v3:
-> - Move the release notes updates from release_26_11.rst to
->   release_27_03.rst, since 26.11 has been released, and rebase
->   the series on top of current main (27.03-rc0).
-> 
-> Changes in v4:
-> - Add a new /power/uncore/topology telemetry command that returns
->   the number of packages and the number of dies on each package,
->   as suggested in the review, so the valid pkg,die pairs for the
->   other two commands can be discovered via telemetry directly.
-> 
-> Changes in v5:
-> - Use self-describing keys in the telemetry output: the per-package
->   die count is reported as "pkg_%u_dies" and each available
->   frequency as "freq_%u", instead of bare numeric keys. The key
->   buffers are enlarged accordingly and the programmer's guide
->   examples are updated.
-> - Rework the telemetry handlers so that every variable has a clear
->   type rule: indices and IDs use "unsigned int", frequency values
->   use "uint32_t", and return codes use "int" checked with "< 0",
->   like the existing uncore test code does.
-> 
-> Signed-off-by: Shuaisong Yang <yangshuaisong@h-partners.com>
-> 
-> Huisong Li (9):
->   examples/l3fwd-power: extract function to deinit uncore
->   examples/l3fwd-power: extract functions for cpufreq library
->   examples/l3fwd-power: extract functions for power QoS
->   examples/l3fwd-power: add rollback in uncore init
->   examples/l3fwd-power: add rollback and best-effort deinit
->   examples/l3fwd-power: set freq for specific uncore
->   power: add detect callback for uncore driver
->   power/hisi_uncore: support Hisilicon uncore driver
->   power: add uncore frequency telemetry
-> 
->  MAINTAINERS                                   |   4 +
->  doc/guides/prog_guide/power_man.rst           |  44 ++
->  doc/guides/rel_notes/release_27_03.rst        |  11 +
->  .../sample_app_ug/l3_forward_power_man.rst    |  13 +
->  drivers/power/hisi_uncore/hisi_uncore.c       | 693 ++++++++++++++++++
->  drivers/power/hisi_uncore/hisi_uncore.h       |  39 +
->  drivers/power/hisi_uncore/meson.build         |  17 +
->  drivers/power/meson.build                     |   1 +
->  examples/l3fwd-power/main.c                   | 567 ++++++++++----
->  lib/power/meson.build                         |   3 +-
->  lib/power/power_uncore_ops.h                  |  17 +
->  lib/power/rte_power_telemetry.c               | 160 +++++++
->  lib/power/rte_power_uncore.c                  |  14 +-
->  lib/power/rte_power_uncore.h                  |   3 +-
->  14 files changed, 1438 insertions(+), 148 deletions(-)
->  create mode 100644 drivers/power/hisi_uncore/hisi_uncore.c
->  create mode 100644 drivers/power/hisi_uncore/hisi_uncore.h
->  create mode 100644 drivers/power/hisi_uncore/meson.build
->  create mode 100644 lib/power/rte_power_telemetry.c
-> 
-> --
-> 2.33.0
+> What about virtio-pci? ... Is it smart enough to do write-combining?
 
+It doesn't need it. virtio rings are in host memory and notify is a
+single doorbell write, so there is nothing to combine. v3 also drops
+the igb_uio reference.
+
+> Why not make it WC the default.
+> Can't nic_uio be smart enough to do this automatically based on PCI
+> registers.
+
+Forcing WC from the kernel isn't safe for every PMD: posted writes
+can be reordered, so a doorbell may reach the device before its
+descriptor unless the PMD uses explicit barriers. PCI registers can't
+tell nic_uio whether a BAR holds push buffers or doorbells; only the
+PMD knows. That's why Linux makes WC opt-in via
+RTE_PCI_DRV_WC_ACTIVATE.
+
+For v4 I plan to have FreeBSD EAL honor RTE_PCI_DRV_WC_ACTIVATE, with
+no user knobs. EAL requests a WC mapping from nic_uio by setting a
+flag bit in the mmap offset, defined in a shared header
+(NIC_UIO_MAP_WC(bar)), similar to how VFIO encodes the region index
+in the offset and Linux exposes resourceN_wc. nic_uio grants it only
+on prefetchable memory BARs; an older nic_uio returns EINVAL and EAL
+falls back to an uncached mapping. ENA gets WC automatically (568k ->
+818k pps at 64B on one core); other PMDs are unchanged.
+
+An alternative is an explicit ioctl (e.g. NIC_UIO_SET_BAR_WC) before
+mmap. It reads clearer but adds an ioctl and per-BAR state. I prefer
+the offset flag; happy to go with the ioctl if you or Bruce prefer.
+
+v3 will be superseded by v4.
+
+Girish
