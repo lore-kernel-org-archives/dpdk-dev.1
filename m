@@ -2,47 +2,52 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02D77606B2B1
-	for <dpdk-dev@archiver.kernel.org>; Wed, 16 Dec 2026 22:26:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02633606A32C
+	for <dpdk-dev@archiver.kernel.org>; Thu, 17 Dec 2026 00:44:19 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=tre4/kbl
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 1262E40245;
-	Wed, 16 Dec 2026 23:26:57 +0100 (CET)
-Received: from inbox.dpdk.org (inbox.dpdk.org
- [IPv6:2001:4b98:dc0:51:216:3eff:feac:53b])
- by mails.dpdk.org (Postfix) with ESMTPS id DDCFC40240
- for <dev@dpdk.org>; Wed, 16 Dec 2026 23:26:55 +0100 (CET)
-Received: by inbox.dpdk.org (Postfix, from userid 33)
- id A57F74749E; Wed, 16 Dec 2026 23:26:55 +0100 (CET)
-From: bugzilla@dpdk.org
-To: dev@dpdk.org
-Subject: [DPDK/other Bug 2153] ip_frag: all IPV6 fragments have ID of zero
-Date: Wed, 16 Dec 2026 22:26:55 +0000
-X-Bugzilla-Reason: AssignedTo
-X-Bugzilla-Type: changed
-X-Bugzilla-Watch-Reason: None
-X-Bugzilla-Product: DPDK
-X-Bugzilla-Component: other
-X-Bugzilla-Version: 26.11
-X-Bugzilla-Keywords: 
-X-Bugzilla-Severity: normal
-X-Bugzilla-Who: stephen@networkplumber.org
-X-Bugzilla-Status: RESOLVED
-X-Bugzilla-Resolution: DUPLICATE
-X-Bugzilla-Priority: Normal
-X-Bugzilla-Assigned-To: konstantin.v.ananyev@yandex.ru
-X-Bugzilla-Target-Milestone: ---
-X-Bugzilla-Flags: 
-X-Bugzilla-Changed-Fields: assigned_to bug_status resolution
-Message-ID: <bug-2153-3-71Ewheufij@https.bugs.dpdk.org/>
-In-Reply-To: <bug-2153-3@https.bugs.dpdk.org/>
-References: <bug-2153-3@https.bugs.dpdk.org/>
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-X-Bugzilla-URL: https://bugs.dpdk.org/
-Auto-Submitted: auto-generated
-X-Auto-Response-Suppress: All
+	by mails.dpdk.org (Postfix) with ESMTP id 713D0402A4;
+	Thu, 17 Dec 2026 01:44:17 +0100 (CET)
+Received: from canpmsgout05.his.huawei.com (canpmsgout05.his.huawei.com
+ [113.46.200.220])
+ by mails.dpdk.org (Postfix) with ESMTPS id 4F78A4029E
+ for <dev@dpdk.org>; Thu, 17 Dec 2026 01:44:14 +0100 (CET)
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+ c=relaxed/relaxed; q=dns/txt; h=From;
+ bh=9KZUOuP+nYsh83Iv2zBg2zTHjaminA3C7xG9XM3QJaY=;
+ b=tre4/kblSHBoVGJIh5UyOpfiZC745cCBXRoqDmSME3dlzQb2BW5vnnPDLnFDKiC0Skzr7/bF4
+ rX1/bP9qxbVO/pBMrgWPRRDoDSPvZnQCUqcemJq9pbDqKAwwyDyeY+LVe1E4EZGhcUQPIzLUPYk
+ mJdPqu0RIIsQuPFBYNLLLuU=
+Received: from mail.maildlp.com (unknown [172.19.163.0])
+ by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jqX7G4PHNz12LJ1;
+ Thu, 17 Dec 2026 08:42:34 +0800 (CST)
+Received: from kwepemo500009.china.huawei.com (unknown [7.202.194.199])
+ by mail.maildlp.com (Postfix) with ESMTPS id BF0EB4058B;
+ Thu, 17 Dec 2026 08:44:11 +0800 (CST)
+Received: from [10.67.121.161] (10.67.121.161) by
+ kwepemo500009.china.huawei.com (7.202.194.199) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 17 Dec 2026 08:44:11 +0800
+Message-ID: <d4a06693-5d73-4664-a9b9-6dee708b524c@huawei.com>
+Date: Thu, 17 Dec 2026 08:44:10 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 0/9] support uncore power management on Hisilicon
+ platforms
+To: Shuaisong Yang <yangshuaisong@h-partners.com>
+CC: <dev@dpdk.org>, <stephen@networkplumber.org>, <tangchengchang@huawei.com>, 
+ <liuyonglong@huawei.com>
+References: <20261209123044.490276-1-yangshuaisong@h-partners.com>
+ <20261216123623.3280901-1-yangshuaisong@h-partners.com>
+Content-Language: en-US
+From: fengchengwen <fengchengwen@huawei.com>
+In-Reply-To: <20261216123623.3280901-1-yangshuaisong@h-partners.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
+ kwepemo500009.china.huawei.com (7.202.194.199)
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,27 +57,95 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-https://bugs.dpdk.org/show_bug.cgi?id=3D2153
+Series-acked-by: Chengwen Feng <fengchengwen@huawei.com>
 
-Stephen Hemminger (stephen@networkplumber.org) changed:
+On 12/16/2026 8:36 PM, Shuaisong Yang wrote:
+> This series reworks the uncore frequency handling of the l3fwd-power
+> sample and extends the power library with a Hisilicon uncore driver
+> and uncore frequency telemetry.
+> 
+> The first six patches restructure the power management code of
+> l3fwd-power: the uncore and cpufreq/QoS setup and cleanup paths are
+> extracted into dedicated helpers, the failure paths now roll back
+> the steps already taken, and the sample can set the frequency of a
+> specific package/die instead of applying the change to all of them.
+> 
+> The last three patches extend the power library:
+> 
+> - a detect callback is added to the uncore driver ops, letting a
+>   driver report by itself whether it can manage the platform;
+> - a new Hisilicon uncore driver is added on top of the devfreq
+>   sysfs interface of those platforms;
+> - the uncore frequency information is exposed through telemetry.
+> 
+> Changes in v2:
+> - Fix the driver list in drivers/power/meson.build: place the new
+>   entry alphabetically and add the missing trailing comma, so the
+>   series passes devtools/check-meson.py.
+> 
+> Changes in v3:
+> - Move the release notes updates from release_26_11.rst to
+>   release_27_03.rst, since 26.11 has been released, and rebase
+>   the series on top of current main (27.03-rc0).
+> 
+> Changes in v4:
+> - Add a new /power/uncore/topology telemetry command that returns
+>   the number of packages and the number of dies on each package,
+>   as suggested in the review, so the valid pkg,die pairs for the
+>   other two commands can be discovered via telemetry directly.
+> 
+> Changes in v5:
+> - Use self-describing keys in the telemetry output: the per-package
+>   die count is reported as "pkg_%u_dies" and each available
+>   frequency as "freq_%u", instead of bare numeric keys. The key
+>   buffers are enlarged accordingly and the programmer's guide
+>   examples are updated.
+> - Rework the telemetry handlers so that every variable has a clear
+>   type rule: indices and IDs use "unsigned int", frequency values
+>   use "uint32_t", and return codes use "int" checked with "< 0",
+>   like the existing uncore test code does.
+> 
+> Signed-off-by: Shuaisong Yang <yangshuaisong@h-partners.com>
+> 
+> Huisong Li (9):
+>   examples/l3fwd-power: extract function to deinit uncore
+>   examples/l3fwd-power: extract functions for cpufreq library
+>   examples/l3fwd-power: extract functions for power QoS
+>   examples/l3fwd-power: add rollback in uncore init
+>   examples/l3fwd-power: add rollback and best-effort deinit
+>   examples/l3fwd-power: set freq for specific uncore
+>   power: add detect callback for uncore driver
+>   power/hisi_uncore: support Hisilicon uncore driver
+>   power: add uncore frequency telemetry
+> 
+>  MAINTAINERS                                   |   4 +
+>  doc/guides/prog_guide/power_man.rst           |  44 ++
+>  doc/guides/rel_notes/release_27_03.rst        |  11 +
+>  .../sample_app_ug/l3_forward_power_man.rst    |  13 +
+>  drivers/power/hisi_uncore/hisi_uncore.c       | 693 ++++++++++++++++++
+>  drivers/power/hisi_uncore/hisi_uncore.h       |  39 +
+>  drivers/power/hisi_uncore/meson.build         |  17 +
+>  drivers/power/meson.build                     |   1 +
+>  examples/l3fwd-power/main.c                   | 567 ++++++++++----
+>  lib/power/meson.build                         |   3 +-
+>  lib/power/power_uncore_ops.h                  |  17 +
+>  lib/power/rte_power_telemetry.c               | 160 +++++++
+>  lib/power/rte_power_uncore.c                  |  14 +-
+>  lib/power/rte_power_uncore.h                  |   3 +-
+>  14 files changed, 1438 insertions(+), 148 deletions(-)
+>  create mode 100644 drivers/power/hisi_uncore/hisi_uncore.c
+>  create mode 100644 drivers/power/hisi_uncore/hisi_uncore.h
+>  create mode 100644 drivers/power/hisi_uncore/meson.build
+>  create mode 100644 lib/power/rte_power_telemetry.c
+> 
+> --
+> 2.33.0
 
-           What    |Removed                     |Added
-----------------------------------------------------------------------------
-           Assignee|dev@dpdk.org                |konstantin.v.ananyev@yandex
-                   |                            |.ru
-             Status|UNCONFIRMED                 |RESOLVED
-         Resolution|---                         |DUPLICATE
-
---- Comment #1 from Stephen Hemminger (stephen@networkplumber.org) ---
-Already filed. Lower number wins
-
-*** This bug has been marked as a duplicate of bug 2399 ***
-
---=20
-You are receiving this mail because:
-You are the assignee for the bug.=
