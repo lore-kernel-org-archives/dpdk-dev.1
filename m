@@ -2,85 +2,82 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A564606A31D
-	for <dpdk-dev@archiver.kernel.org>; Thu, 17 Dec 2026 04:38:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50566606A31D
+	for <dpdk-dev@archiver.kernel.org>; Thu, 17 Dec 2026 06:17:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=02okeqSE
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k+1loLy7
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 4AF36402BF;
-	Thu, 17 Dec 2026 05:38:12 +0100 (CET)
-Received: from mail-qv1-xf31.google.com (mail-qv1-xf31.google.com
- [IPv6:2607:f8b0:4864:20::f31])
- by mails.dpdk.org (Postfix) with ESMTPS id D0826402A4
- for <dev@dpdk.org>; Thu, 17 Dec 2026 05:38:10 +0100 (CET)
-Received: by mail-qv1-xf31.google.com with SMTP id
- 6a1803df08f44-923e1902276so1941106d6.1
- for <dev@dpdk.org>; Wed, 16 Dec 2026 20:38:10 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 69D5E402BF;
+	Thu, 17 Dec 2026 07:17:27 +0100 (CET)
+Received: from mail-pl1-x62e.google.com (mail-pl1-x62e.google.com
+ [IPv6:2607:f8b0:4864:20::62e])
+ by mails.dpdk.org (Postfix) with ESMTPS id 4337C402A4
+ for <dev@dpdk.org>; Thu, 17 Dec 2026 07:17:26 +0100 (CET)
+Received: by mail-pl1-x62e.google.com with SMTP id
+ d9443c01a7336-2f4f5bf835dso3355975ad.1
+ for <dev@dpdk.org>; Wed, 16 Dec 2026 22:17:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797482289; x=1798087089; darn=dpdk.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ d=gmail.com; s=20260707; t=1797488245; x=1798093045; darn=dpdk.org;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=pltWUxvUvKKKVCe5ZRbBNSZyl651cF0DdM/MIb92C6Y=;
- b=02okeqSEA9b/OBlZnF8yowiaGpmYQZh1gY1DeMYLcnYafWh7n265ADYkshRGJ04n3m
- tMDxexUwg8YfAFPa7JEftRlfc/HdoYWlR+Ikdp2v5aadkVolLjIbhVbyKKONXIDPrqvY
- pP5/m1q648rpWx7yN7+dzWvSOf8nf29B/dgKVFW81HaCrIkwIeo/rNUJW0GLjYRU9DYj
- uLc+mDg/z5YE7XFo2Bj/EgiTWIMQ2HMsRm076bQ4ygUAdymcdZ8quUzE8CkpaNuLKYBM
- 9ml/LUUBuEvmYrjxmW2zvWEEK1zvQmQFt08UHDTUdzf4PLM3wj8bUkRZ+z463m9pZysf
- CQOQ==
+ bh=JFJxsFP7Be/meDVn9etBERE/4y7mTka9+8ZvXfYekzY=;
+ b=k+1loLy7qU+lk0/NusYDLSgSDEpOELNMZ9Y6yQRNZS40cXN/rzFbmI5j0y6tgZo2jy
+ OyRBMgyoQTFpkT8YxYz6KP720JrhFUx08oUpGtAN5hK6wZ3+R5KW6JVBBcmiv05AdhHK
+ gdwK+TNBA+W7qD6hGHMJbhVWXk7RR0VaPvXvpf6hxyg+OdkMBw/WlFy+LZ2nKU7B6CR2
+ sUTDmMzBxwcO20jYh26qVaLMWWywO7yYbxlEYQoLXhp1wCs+DPWrBCol7UePogQRYqF7
+ XbHPkws7Z8RB1b/+wyk/jNZ6wIXOHZcBzrKPw10T4yvsfdd0woa1toEJpVsu4f8OWVBx
+ HCcg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797482289; x=1798087089;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ d=1e100.net; s=20260707; t=1797488245; x=1798093045;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=pltWUxvUvKKKVCe5ZRbBNSZyl651cF0DdM/MIb92C6Y=;
- b=hBQsEFGrijRwwOH8QBE0E8+TngVv1E0Wz+9/tYvme9u91L+v1RXdo9Qw9zAwX+Kipa
- W+DBOXt8uau8vmZJ2swqroI5+fK/gTcetegCKWAC8r84UBa3SXWewN1PFpW9wkGce3DO
- a3vJ09JDOp1k/pM/QY07PWz+AhrrbdtfQ4cu9afdh3ExVNqjr0JNR/n2YJlw6srlnOiI
- Hg9m3J6/1mG7ifS/ru7zZ+mG/j8q5s8EQxBilnhL4VWwM6rPg/dAS0njFSzLUJn8k9L7
- JNCF635byFf/VYi3bb8V9j5GWXBrNziatgKvQ+ggmbBIdklkxcEdwQPq0kYFtPMrFPmF
- AI4A==
+ bh=JFJxsFP7Be/meDVn9etBERE/4y7mTka9+8ZvXfYekzY=;
+ b=AEZWGv91oHfeduGxjRFkcPx05+F756+Yu90MKNZM975gN7KWwYjHOPhmL4pp0AErSw
+ 3tKSkbXEGGcn4tLtuWTBOtKScUNtgbUoqvRlMVzUl4mbgRsdV9yjimE+1n1tGN8usewp
+ CDCctJ/0O7jflogj3xaDTBJYfXqt5lXQR/18jZU/SdxTH0bwktlKUdI3jMXZOWh10nPI
+ AhSRmpIGvCvhmQBsbgJI+kp3Ya+2SeTIhkMdUm/RLKPKGVkNzFV4l49tPRyh2GwQQJjF
+ wHvRAXepbCvmJYUCbKxJyfxDdx4T8xRiRQ6EiZJXJUpBY+EjTieKZIwbQLFP9q8Lr8+4
+ dHLg==
 X-Forwarded-Encrypted: i=1;
- AL+hErHL05ch35G6LWbRp9S+/VFK4IYl4uXyNVAqrgIbZDmBqauhQHWmUfvJ0/VpjoMtYaebetY=@dpdk.org
-X-Gm-Message-State: AB4q+uGAwz9DW4c+gwK72c7efRh0F2XQbZcBHNWv6ZCeQ0/UC85HInUB
- bO+2hTcx1HIPeorvrOI2bIZVbxjLo3ADCpfmk6riC1HcpGby49MoC0ub
-X-Gm-Gg: AZFdTZcCQ+4rCatbI8MG+fh9t6HxHcd78+uhlIvyBrWwTjq6GDjmCITOURgc7It32od
- rSaTM5DoawWqFT7fJ3Kg8Z34FBZcA1O8zDk+TtQuUoJItBc74x022cQPHV7YoNqn2yG7TIFN+5B
- dZfDk6B7XAhv8CViRU46mpw4FR9PQcVDR0T40POVVPlGbX9Etg9dOUoj5ZxWp3JWRb5NiX5vmV0
- oDVqNjqvgdI7rOzNSdtW0aAAqHmRLz1x9q0t1Se/FFKhbirmSr02SHt3gxm94NtekOMU79/es0D
- 7iqUoeLpAqUOvb+D2ZqAn0WRWI8SYBsOO5907CTvT+8V/VgFUO6Ny4P7QkAAdgk+JuV5YDUMZd0
- YLIlKhuwjka9S992wIdM6VT7cQYpBSjJeC1pJ+NIpF/w5WNlhjhfeLOSuCTQ8p+eVaCbHrVPB50
- snTBRw3HICrkWeAlM/R4AAzR1RT9quhFfaVZcdGSUlMUncoHjKsPar48BucJYYtCvGUUuqE2iUv
- nun+2QCX28nSC8Uvx8IJ+0DBpG5i7wbF69OgAbrQC2hGyBTTLKgdmOfy4nwXnSJT20x0lKeYD93
- oLfTf96EVIGG/PwZMl1TxYCmhCugWUZhRT9umPYFZR8hHNcXcLaL/SW/1v8MbHq8YWH047neCUy
- EaS4NT0bcVcSqNNl8/eWBua137XECLyNIUxk08dmj0uvJ4cq/Z85Re/ENM446m5Ls3gYerJcTvu
- LEdQZL8pe5
-X-Received: by 2002:ad4:5d65:0:b0:921:d201:96ee with SMTP id
- 6a1803df08f44-924535e6309mr12404496d6.52.1797482289389; 
- Wed, 16 Dec 2026 20:38:09 -0800 (PST)
-Received: from
- runnervm5g69j.myi1qxj4gkcuhal2k0jtpsjsne.bx.internal.cloudapp.net
- ([172.174.127.144]) by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-9243581c88bsm35057136d6.26.2026.12.16.20.38.07
+ AL+hErG9Dno/vm0gZhaytrkfFO0T+5JkXstu1atTmg2XX0s5hjMbrDyYus9Z5eK4C1PDXY++PmM=@dpdk.org
+X-Gm-Message-State: AB4q+uFLyy0I4INZqWR3+y+pqMmrR82BjUVW7YZpg27u1tNF4E6qAL3u
+ +rvgjOYzL3FdDV0G56e6SYxsuG7k8Kc9zaTu52GeganRqMSucKekGNHl
+X-Gm-Gg: AZFdTZcujaTUkBE8s+ky4KSP+a/9+2xoEEFmdxbW79/3cBVOQDgHq72R5SG2+15DdWX
+ zS68zuWkNCFDsTpk9iLBQ/6imLevjPklXWCgaxWDcCd4avVnPyuWhEh25jGl5NgJC307H7HfGA4
+ Fwre3SRjOPa97KpyNI2SPlccWJ1ZDfBsaZfc+oyZ2aO2+DETSuRPw/uLfzpSpsXZZ7NOjXG4bt3
+ NUmi2Z1eDDHkqFD3gyS4IX7/Q8mn8Uf2HdfgOCxmv5A4fycJpc6n0TnBkkonTjWRaT2s3g/ygsV
+ Lnq4AFNxY232XlZOiggIV6dph2BU1JI/CRLlUWlqoQI+uZcqQCwse7XPIoTG4d49uQVUG7GTw5M
+ niupfHbb/wY5B1UPWyN3FPHFKVJjDeNZrTLk6Al3fHkWEnvFBqgI5AuCWILX1aGqjxxugWB1mDg
+ obvagFvHioZYJcM4FtBRE+56cOKp5192Dz0PjhqHfo5VU9Prpg1dUQX0FYwviP3LCd8z7is41WB
+ Xt6AnfspXa6rmMrKhEngp8YZzBiih87+py0dDItUatCLxjsK5CcbjPuPkNB+zZrhGU/scpHMN9o
+ O0P0VCpr8oLUdUfVtQXN3jpdvPc/YfajZ0h9OAxr4hsXhNIgKYOFhcVgCf8Qx4Lp8+g3aDssLxH
+ UpcWcXgQjaWlB9nFrtH14s0Z+dPZLCH0mds210dSpumo+rr6uUwi4c5IANBHjLuc=
+X-Received: by 2002:a17:902:fda3:b0:2f4:9af5:4b9b with SMTP id
+ d9443c01a7336-2f548b551demr7939235ad.47.1797488244522; 
+ Wed, 16 Dec 2026 22:17:24 -0800 (PST)
+Received: from matrix (c-73-222-131-163.hsd1.ca.comcast.net. [73.222.131.163])
+ by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f52a5508b5sm32536085ad.34.2026.12.16.22.17.23
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 20:38:08 -0800 (PST)
-From: Girish Kumar <2girishkumar@gmail.com>
-To: stephen@networkplumber.org,
-	dev@dpdk.org
-Cc: bruce.richardson@intel.com
-Subject: Re: [PATCH] kernel/freebsd/nic_uio: add write-combining for BAR mmap
-Date: Thu, 17 Dec 2026 04:38:07 +0000
-Message-ID: <20261217043807.2389-1-2girishkumar@gmail.com>
-In-Reply-To: <20261215082247.7e554bf3@phoenix.local>
-References: <CANxMjWTbntHgVkkDJOaaiebHyiMMtsONUZQOCiiQgd+nyyzwZg@mail.gmail.com>
- <20261214173624.1fbd36e0@phoenix.local>
- <CANxMjWRjd5sxds=pDgX_wxc9B7LE6oCtC4WudcNiws+KrSv7QA@mail.gmail.com>
- <20261215082247.7e554bf3@phoenix.local>
+ Wed, 16 Dec 2026 22:17:24 -0800 (PST)
+Date: Wed, 16 Dec 2026 22:16:52 -0800
+From: Kumar Sanghvi <divinekumar@gmail.com>
+To: Bruce Richardson <bruce.richardson@intel.com>
+Cc: Thomas Monjalon <thomas@monjalon.net>, dev@dpdk.org, ksanghvi@zscaler.com
+Subject: Re: [PATCH] kernel/freebsd: add NUMA domain selection for contigmem
+Message-ID: <ayN+VDFeQIvXddUJ@matrix>
+References: <20261024174117.804304-1-divinekumar@gmail.com>
+ <ayJynG76BVe3e27M@bricha3-mobl1.ger.corp.intel.com>
+ <ayLSEw+xXLQWu27W@matrix>
+ <ayLv3bByaGAbEcYp@bricha3-mobl1.ger.corp.intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayLv3bByaGAbEcYp@bricha3-mobl1.ger.corp.intel.com>
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -90,46 +87,66 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-2.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 15 Dec 2026 08:22:47 -0800
-Stephen Hemminger <stephen@networkplumber.org> wrote:
+On Wed, Dec 16, 2026 at 08:09:01PM +0000, Bruce Richardson wrote:
+> For simplicity - as I took the simplest possible approach for
+> multi-instance above - I would tend towards keeping the single contigmem,
+> and making the following changes:
+> * for input settings add num_buffers_domX sysctl values to allow specifying
+>   per-domain counts rather than a global one.
+> * for output settings, have the kernel module export hw.contigmem.domain.X
+>   for each buffer (like hw.contigmem.physaddr.X which we have now)
 
-> What about virtio-pci? ... Is it smart enough to do write-combining?
+Sounds good, I'll rework the patch along those lines: loader tunables
+hw.contigmem.num_buffers_dom<N>, taking precedence over num_buffers
+when set, with strict per-domain allocation, and hw.contigmem.domain.<i>
+exported for every buffer. I plan to derive domain.<i> from the
+buffer's physical address, so it is also meaningful when no per-domain
+counts are given and buffers are placed by the default policy.
 
-It doesn't need it. virtio rings are in host memory and notify is a
-single doorbell write, so there is nothing to combine. v3 also drops
-the igb_uio reference.
+I'll keep the EAL side out of this series, so it can follow your
+multi-instance patches, and I'm happy to review and test those on
+dual-socket systems when they are out.
 
-> Why not make it WC the default.
-> Can't nic_uio be smart enough to do this automatically based on PCI
-> registers.
+v2 will also include a small separate fix for building contigmem on
+FreeBSD 15, where SYSCTL_NODE_CHILDREN no longer exists.
 
-Forcing WC from the kernel isn't safe for every PMD: posted writes
-can be reordered, so a doorbell may reach the device before its
-descriptor unless the PMD uses explicit barriers. PCI registers can't
-tell nic_uio whether a BAR holds push buffers or doorbells; only the
-PMD knows. That's why Linux makes WC opt-in via
-RTE_PCI_DRV_WC_ACTIVATE.
+> The big question in all designs is how much we need to keep compatibility.
+> Are there any cases where we do need to have DPDK apps built against DPDK today
+> running alongside DPDK apps linked with a future DPDK which supports
+> multi-instance and NUMA? All thoughts on that point welcome!
 
-For v4 I plan to have FreeBSD EAL honor RTE_PCI_DRV_WC_ACTIVATE, with
-no user knobs. EAL requests a WC mapping from nic_uio by setting a
-flag bit in the mmap offset, defined in a shared header
-(NIC_UIO_MAP_WC(bar)), similar to how VFIO encodes the region index
-in the offset and Linux exposes resourceN_wc. nic_uio grants it only
-on prefetchable memory BARs; an older nic_uio returns EINVAL and EAL
-falls back to an uncached mapping. ENA gets WC automatically (568k ->
-818k pps at 64B on one core); other PMDs are unchanged.
+In our deployments all DPDK applications on a host are upgraded
+together, so we don't need old and new versions side by side, but I
+can't speak for other users.
 
-An alternative is an explicit ioctl (e.g. NIC_UIO_SET_BAR_WC) before
-mmap. It reads clearer but adds an ioctl and per-BAR state. I prefer
-the offset flag; happy to go with the ioctl if you or Bruce prefer.
+On the contigmem side, the changes above are additive: an existing EAL
+ignores the new sysctls and keeps mapping buffers from the start of the
+device, so it keeps working on its own, but it would not take or respect
+the per-buffer locks of newer instances. If mixing does turn out to
+matter, one option would be for contigmem to export the per-buffer
+reference count it already keeps, so that a newer EAL could skip, or
+refuse to start on, buffers that are mapped by an instance that doesn't
+use the locks.
 
-v3 will be superseded by v4.
+> 
+> /Bruce
+> 
+> PS: Overall the best longer term design for BSD memory management would be
+> to largely overhaul it to be much closer to Linux, such that we get memory
+> mapping on demand from the apps - i.e. no need for explicit limiting memory
+> via -m.  That's a bigger job, I expect, and one I haven't looked into (or
+> asked AI's to investigate yet). In an ideal world, other than different
+> device nodes for mapping, we should have commonality between linux and bsd.
 
-Girish
+Agreed.
+
+Thanks,
+Kumar.
+
