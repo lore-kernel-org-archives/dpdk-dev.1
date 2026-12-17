@@ -2,73 +2,74 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A36EF606A333
-	for <dpdk-dev@archiver.kernel.org>; Thu, 17 Dec 2026 20:31:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 213E6606A31D
+	for <dpdk-dev@archiver.kernel.org>; Thu, 17 Dec 2026 20:31:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Vsd9sZws
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XnFDonw1
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 2AAEA40B9B;
-	Thu, 17 Dec 2026 21:29:11 +0100 (CET)
-Received: from mail-pf1-x42f.google.com (mail-pf1-x42f.google.com
- [IPv6:2607:f8b0:4864:20::42f])
- by mails.dpdk.org (Postfix) with ESMTPS id 4FBBE406B4
- for <dev@dpdk.org>; Thu, 17 Dec 2026 21:29:04 +0100 (CET)
-Received: by mail-pf1-x42f.google.com with SMTP id
- d2e1a72fcca58-8f22973cad1so57856b3a.2
- for <dev@dpdk.org>; Thu, 17 Dec 2026 12:29:04 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 1E43540BA0;
+	Thu, 17 Dec 2026 21:29:12 +0100 (CET)
+Received: from mail-pf1-x431.google.com (mail-pf1-x431.google.com
+ [IPv6:2607:f8b0:4864:20::431])
+ by mails.dpdk.org (Postfix) with ESMTPS id 16BAF40A4B
+ for <dev@dpdk.org>; Thu, 17 Dec 2026 21:29:05 +0100 (CET)
+Received: by mail-pf1-x431.google.com with SMTP id
+ d2e1a72fcca58-8c4cc85a315so803913b3a.0
+ for <dev@dpdk.org>; Thu, 17 Dec 2026 12:29:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797539343;
  x=1798144143; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=i/70jLIP1KeX1QOYg62DKjmkjnz23pP9zbr7Han0Udo=;
- b=Vsd9sZwsc5byBW+g4vyk19FXr82BKBrrpOnI5/PStDzDD5MiqyXozX2DbCtd9PNcDK
- rL3KUKYUT/toOviux3kQ2hgwZQaR1Dd/bLy7x09NQGQ8Go5lX/ZK9BDGZamNcbVOrbBm
- 9zWDclp+xt90gSpcswKhsIHvyXwAdsmAgA8TOB76iCQU8wt7wGXXN9anzPXR6oVVatcb
- Y39LJ/Ut/UlsOOWTLqtFPRvI6w+BdsBXCRG/jxPEfOPD/sJ3oY/bNz9xDqJRb7GPhWyN
- Fm/NXUNnzAx1O1X8SWGPWo59NZfQz3zU1vEf0Yp4VCp+OLNJcT2BQ6AdGTrFXXSH1vq1
- b8zA==
+ bh=1iiotA/0xvuhenkZtk+2Bz4rcfnvlKDEqd+iQ09hx4Y=;
+ b=XnFDonw1RV1Q8+F7UNl4/q2PTX4dAcRWt3KhOdZTLw7F/9t/dV5NNh7IRwV/RQ3Y+U
+ j+TQzG4cGGLgnmsKXGsSSMMYRx+smlGtwzCHYtueSyH2OQjsi+C+NlJo0kQ49IsqMoJX
+ 4GHJhlCgKLFevJX2OyBm5cI+xNRKpD9GXzFRNn4jBLQqL+mata/208zurImnynHICuxr
+ azJEnb26p8NSaxfWARn0Oa/l4FknFlxNmZl4va+UHbJuehbXCHbZ50ApyNOW3ErrBs4e
+ ufUQz/Ymge+kV8G10zlYUCv31JfU7IzKkPBOfLzuK3OJROH4KMrZ61z+3lj7UtA9cfAw
+ +uuA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20260707; t=1797539343; x=1798144143;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=i/70jLIP1KeX1QOYg62DKjmkjnz23pP9zbr7Han0Udo=;
- b=o8uYENmszCwi0viYraNsKr0czI9DkVI+6NQXw2rxghX11Z+xVRC5P08DjAiaW9Fgle
- iiw3X3cw9ipbFRbv95BOaZQvTYnMZF4718iMZBnZH3N+KvFKhJ9LFnUypLs5nq61k+hw
- abY056uA4WBSNPWQOBnSy7we/I07Lx50x4djJMporBW1D07QuNtpTeXoxrfxNIb6/0sb
- 86HkCJ/SHNmhJ3cHx956NII5fvbt87L/7uNy0n4w8pvaL9h6poBqiuLPHZmU2fAUEfzw
- 4TN/URi7Y7XL/wuaYQr83fPYH4XzGP453CjBybN/nQcK3WKjJTejUV+ojxwnxSFwf+VD
- ew6Q==
-X-Gm-Message-State: AB4q+uHPYArQn8xhnRcF2wvUNuj4OtMDdLNpQdN/2d8YZqYPs0YdxMcz
- 1Hmemih9OnCTDVsNt8UKOnuS0Yix5IeDq6reqcgCKSYyCtYzQh+/AuQH7et9yDLqyoUfPnSCgAZ
- K0D1AkEQ=
-X-Gm-Gg: AZFdTZdfI/YmP6Q15bgWba/ls3YXF5r6SHVJ8BQgA3JZbPUz1NoRzMJuqrDEJVslpT2
- zTNXmhhccgPYw7YDvMUnRMzqdRCFzYEChvEK7YryXE8+VvH4tsKs/2H2vp9eYxxK0BHnHeAYqaz
- JEqk/qWx76P+jX3KTwa38mxMqCmOqGo2VUcuIjtHSDffNDT+zcO9cqtVUVrdYkq8Cnr0eNlfSBA
- xxXHwV30TMOHu/XTVJQtxPZqgKlyQDjwXmgKa2LAtc8xDfdYojeIV+ZpWTgM69ihTENq4S/nPFw
- 0RYnEW+QAHSpogUaKQmZiz9cYaP1lf6Ft4LGEdiC04ssGGRTEdMwYbs7us44oHt4re0uvH4sBzM
- DW6rJZKJQgfSsZvQVVcWie+BCooLdv52Tz9ZxEH4WPu8eWg2J3EsTleU2r7Pd4yNh7P3yjrRvmV
- l/mpDXW6YB9WvBwJXbwLYXz492k8p0spxoRtyxPynqo8Uc4Ie5WbN7OqBEgj80NymtU+d8sEEXm
- SRL7AvNqmjzKS91VxHx5TOKxNnX2rxPeIdmnIF4GrXOiGnw6U1N2XA6+IBxBV6gnd4AWg+pizX4
- 90Wp84i45lCNCQgVqkw2rXtYVINolAfs54BGffSGQs32y5ZRUjQ2vqPz0zJjEndGtThBHo463mv
- Zx1XjWTnGpVpcb8o=
-X-Received: by 2002:a17:90b:590d:b0:3b3:b621:4026 with SMTP id
- 98e67ed59e1d1-3b96f1a3865mr2530923a91.0.1797539342461; 
- Thu, 17 Dec 2026 12:29:02 -0800 (PST)
+ bh=1iiotA/0xvuhenkZtk+2Bz4rcfnvlKDEqd+iQ09hx4Y=;
+ b=i3pZTUk0PBkNShdCQo7bMV6+Drvw6qyBLK2QYWBkQ1ukK7fkLgtHN8aZqX2NcBPMO0
+ glI9YZS25KkYg+Hic3YiomIcCSvjqDSYYwLfb4g11Mu1FQ10j98dJYoaBSmX9xxsqcIJ
+ 1u7jrzLwHnTxQeWFaeYidtwwdKOCdRzgBEwvulOZC3nERRnNQmFviFGIj4r4kfOKwVYB
+ rFcpZzGGqGETRxuH/3NwOwlpZ+wZ7oSRFZUctS6Jk2nFXWc/mCgJ80ytYlRiOh5pAFOA
+ uoMCBNPVc6wAGs5XC9KJ7ket+62OX8gtXaOkF7x/mlShfA3fqbH+/UmrzD+T+SFzkCfC
+ wN9A==
+X-Gm-Message-State: AB4q+uE96tzI/LAfnJ0KxyJea5bB1PNGDt2odY0kEUKqB9fAxr5xPgM6
+ vjKq3n3c0ZJFQwNYEw3b+yX1raYInH7QlWspIikvN4zqPvkFDQ3hIB7bkqEmKMGortATtRaWtBW
+ K0infmVs=
+X-Gm-Gg: AZFdTZdLN8vYFLAxkbsS+iHp7F9F+hC+S1Xj2PjmHq1WGINC/7fKM8/mooqY09aw+jC
+ qIlVIUw3jfYEWunYvCI4zs7/k5GkcTd5OCvjuTbkvup8MKvCqZOwW+yL2ikrf/MSFm42W7chCHl
+ 8t9UvhHsyeObllyapg9b5LHjg4QwrZRiUVkhrqx/8x6YqZFpJ5/JFCFOsq/I1G/P5Rw2cJVtr/g
+ HOGiXB9PilFzM0sYkYVoLAyyKv8GLP6EuT1HYwCJ5U+9EBlcNyR9o41WNaBqb0IJ7VWofBBR0ul
+ bHby//5ZsVdu8LE4D2PUrurksJc42/Veh8Vxmib6W+8aBdl0ucBQxdv95XbrdtK5q4fj4UKRr7h
+ nIlw/o9lsObvszcycYYKQJGr/zxDL2XHaQyIL20ZO3eFZ8K8LG+uJ+L9sbOYfblNtle2yHhJceR
+ XZmfjGiBNBaZxDZdl5Ayh9DocTfFx6E9SEFNqzAPevYeDnghJbJ6KkxuNXspxxYvkYAGKWMPVZD
+ 2ZGz01qE9pGk+owzWfLkiZNvyMPLx2u/TwuA/pi6rpYZsSN54Liksu9w73mzx7UX9s9z1pZpZic
+ Y8/VFBWf/WbHUcE3vJ+2H3gORO0yWQixvnBX+JpxzhTMCw7YRW7HCn4fvzrUvvuVH7wMxPGK+kB
+ XUt2I697FsJYeBWRPkxdxeM4i1lbj8c/lxMk=
+X-Received: by 2002:a05:6a00:448d:b0:8ef:7375:b60 with SMTP id
+ d2e1a72fcca58-8f21279c2cbmr2249757b3a.23.1797539343576; 
+ Thu, 17 Dec 2026 12:29:03 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8ef7a598d4fsm9285419b3a.47.2026.12.17.12.29.01
+ d2e1a72fcca58-8ef7a598d4fsm9285419b3a.47.2026.12.17.12.29.03
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 12:29:02 -0800 (PST)
+ Thu, 17 Dec 2026 12:29:03 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Andrew Rybchenko <andrew.rybchenko@oktetlabs.ru>
-Subject: [PATCH v2 18/22] net/sfc: remove redundant flow argument checks
-Date: Thu, 17 Dec 2026 12:27:30 -0800
-Message-ID: <20261217202845.1535754-19-stephen@networkplumber.org>
+ Xingui Yang <yangxingui@huawei.com>,
+ Chengwen Feng <fengchengwen@huawei.com>
+Subject: [PATCH v2 19/22] net/hns3: remove redundant flow argument checks
+Date: Thu, 17 Dec 2026 12:27:31 -0800
+Message-ID: <20261217202845.1535754-20-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217202845.1535754-1-stephen@networkplumber.org>
 References: <20261211183019.955767-1-stephen@networkplumber.org>
@@ -96,91 +97,53 @@ The checking of flow API args is now done in ethdev.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/sfc/sfc_flow.c        | 20 --------------------
- drivers/net/sfc/sfc_flow_tunnel.c |  7 -------
- drivers/net/sfc/sfc_mae.c         |  6 ------
- 3 files changed, 33 deletions(-)
+ drivers/net/hns3/hns3_flow.c | 26 +-------------------------
+ 1 file changed, 1 insertion(+), 25 deletions(-)
 
-diff --git a/drivers/net/sfc/sfc_flow.c b/drivers/net/sfc/sfc_flow.c
-index 1006243539..fb0cc309d4 100644
---- a/drivers/net/sfc/sfc_flow.c
-+++ b/drivers/net/sfc/sfc_flow.c
-@@ -1238,12 +1238,6 @@ sfc_flow_parse_attr(struct sfc_adapter *sa,
- 	struct sfc_flow_spec_mae *spec_mae = &spec->mae;
- 	struct sfc_mae *mae = &sa->mae;
+diff --git a/drivers/net/hns3/hns3_flow.c b/drivers/net/hns3/hns3_flow.c
+index f2d1e4ec3a..87138521e3 100644
+--- a/drivers/net/hns3/hns3_flow.c
++++ b/drivers/net/hns3/hns3_flow.c
+@@ -2223,30 +2223,6 @@ hns3_restore_filter(struct hns3_adapter *hns)
+ 	return hns3_reconfig_all_rss_filter(hw);
+ }
  
--	if (attr == NULL) {
--		rte_flow_error_set(error, EINVAL,
--				   RTE_FLOW_ERROR_TYPE_ATTR, NULL,
--				   "NULL attribute");
--		return -rte_errno;
--	}
- 	if (attr->group != 0) {
- 		rte_flow_error_set(error, ENOTSUP,
- 				   RTE_FLOW_ERROR_TYPE_ATTR_GROUP, attr,
-@@ -1322,13 +1316,6 @@ sfc_flow_parse_pattern(struct sfc_adapter *sa,
- 	boolean_t is_ifrm = B_FALSE;
- 	const struct sfc_flow_item *item;
- 
--	if (pattern == NULL) {
--		rte_flow_error_set(error, EINVAL,
--				   RTE_FLOW_ERROR_TYPE_ITEM_NUM, NULL,
--				   "NULL pattern");
--		return -rte_errno;
--	}
--
- 	for (; pattern->type != RTE_FLOW_ITEM_TYPE_END; pattern++) {
- 		item = sfc_flow_get_item(flow_items, nb_flow_items,
- 					 pattern->type);
-@@ -1616,13 +1603,6 @@ sfc_flow_parse_actions(struct sfc_adapter *sa,
- 	const uint32_t mark_actions_mask = (1UL << RTE_FLOW_ACTION_TYPE_MARK) |
- 					   (1UL << RTE_FLOW_ACTION_TYPE_FLAG);
- 
--	if (actions == NULL) {
--		rte_flow_error_set(error, EINVAL,
--				   RTE_FLOW_ERROR_TYPE_ACTION_NUM, NULL,
--				   "NULL actions");
--		return -rte_errno;
--	}
--
- 	for (; actions->type != RTE_FLOW_ACTION_TYPE_END; actions++) {
- 		switch (actions->type) {
- 		case RTE_FLOW_ACTION_TYPE_VOID:
-diff --git a/drivers/net/sfc/sfc_flow_tunnel.c b/drivers/net/sfc/sfc_flow_tunnel.c
-index 889fee569a..9bf4056ee2 100644
---- a/drivers/net/sfc/sfc_flow_tunnel.c
-+++ b/drivers/net/sfc/sfc_flow_tunnel.c
-@@ -71,13 +71,6 @@ sfc_ft_tunnel_rule_detect(struct sfc_adapter *sa,
- 		return 0;
- 	}
- 
--	if (actions == NULL) {
--		rte_flow_error_set(error, EINVAL,
--				   RTE_FLOW_ERROR_TYPE_ACTION_NUM, NULL,
--				   "NULL actions");
--		return -rte_errno;
--	}
--
- 	for (; actions->type != RTE_FLOW_ACTION_TYPE_END; ++actions) {
- 		if (actions->type == RTE_FLOW_ACTION_TYPE_VOID)
- 			continue;
-diff --git a/drivers/net/sfc/sfc_mae.c b/drivers/net/sfc/sfc_mae.c
-index b0e8b02b41..8564326216 100644
---- a/drivers/net/sfc/sfc_mae.c
-+++ b/drivers/net/sfc/sfc_mae.c
-@@ -5215,12 +5215,6 @@ sfc_mae_rule_parse_actions(struct sfc_adapter *sa,
- 
- 	rte_errno = 0;
- 
--	if (actions == NULL) {
+-static int
+-hns3_flow_args_check(const struct rte_flow_attr *attr,
+-		     const struct rte_flow_item pattern[],
+-		     const struct rte_flow_action actions[],
+-		     struct rte_flow_error *error)
+-{
+-	if (pattern == NULL)
 -		return rte_flow_error_set(error, EINVAL,
--				RTE_FLOW_ERROR_TYPE_ACTION_NUM, NULL,
--				"NULL actions");
--	}
+-					  RTE_FLOW_ERROR_TYPE_ITEM_NUM,
+-					  NULL, "NULL pattern.");
 -
- 	/*
- 	 * Cleanup after action parsing of the previous flow.
- 	 *
+-	if (actions == NULL)
+-		return rte_flow_error_set(error, EINVAL,
+-					  RTE_FLOW_ERROR_TYPE_ACTION_NUM,
+-					  NULL, "NULL action.");
+-
+-	if (attr == NULL)
+-		return rte_flow_error_set(error, EINVAL,
+-					  RTE_FLOW_ERROR_TYPE_ATTR,
+-					  NULL, "NULL attribute.");
+-
+-	return hns3_check_attr(attr, error);
+-}
+-
+ /*
+  * Check if the flow rule is supported by hns3.
+  * It only checks the format. Don't guarantee the rule can be programmed into
+@@ -2262,7 +2238,7 @@ hns3_flow_validate(struct rte_eth_dev *dev, const struct rte_flow_attr *attr,
+ 	union hns3_filter_conf *conf;
+ 	int ret;
+ 
+-	ret = hns3_flow_args_check(attr, pattern, actions, error);
++	ret = hns3_check_attr(attr, error);
+ 	if (ret)
+ 		return ret;
+ 
 -- 
 2.53.0
 
