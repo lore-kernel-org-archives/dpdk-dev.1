@@ -2,73 +2,74 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C835606A31D
-	for <dpdk-dev@archiver.kernel.org>; Thu, 17 Dec 2026 20:29:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E215606A31D
+	for <dpdk-dev@archiver.kernel.org>; Thu, 17 Dec 2026 20:29:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=bYJmTGQi
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=OHwJg9hn
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id D7FB74068A;
-	Thu, 17 Dec 2026 21:28:57 +0100 (CET)
-Received: from mail-pf1-x431.google.com (mail-pf1-x431.google.com
- [IPv6:2607:f8b0:4864:20::431])
- by mails.dpdk.org (Postfix) with ESMTPS id B806440639
- for <dev@dpdk.org>; Thu, 17 Dec 2026 21:28:54 +0100 (CET)
-Received: by mail-pf1-x431.google.com with SMTP id
- d2e1a72fcca58-8e1e3569cf9so519343b3a.1
- for <dev@dpdk.org>; Thu, 17 Dec 2026 12:28:54 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id AFCCE4062B;
+	Thu, 17 Dec 2026 21:28:59 +0100 (CET)
+Received: from mail-pf1-x42a.google.com (mail-pf1-x42a.google.com
+ [IPv6:2607:f8b0:4864:20::42a])
+ by mails.dpdk.org (Postfix) with ESMTPS id B499D40643
+ for <dev@dpdk.org>; Thu, 17 Dec 2026 21:28:55 +0100 (CET)
+Received: by mail-pf1-x42a.google.com with SMTP id
+ d2e1a72fcca58-8e62bd929acso783009b3a.1
+ for <dev@dpdk.org>; Thu, 17 Dec 2026 12:28:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797539333;
- x=1798144133; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797539334;
+ x=1798144134; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=x2MfGw3xSOkFacHoqnrn3XUYOb9n1aBYZMoCZHuyLcA=;
- b=bYJmTGQi5nHxX3m0MDTltRzcGIMzXqn5R7VT8tNhn/UgYH+VhThl38Uyk3FlYYYKYj
- cH28z0NtPSSuUDiWxM9p3asJ0KBOrulIyYqpcgNy6eExKyj6aQu49l0oJ8deZ4TeBH3M
- uc+F8xlFxHRiXD0Cruf0xygZGV1RQ9Qq2W2Ix184FBD94CSomNHsDnNHlXl4fzo0MRoI
- CPbMotK5oCKHQJKLcGvRLKJIBI7rX7K564vS0Kj8ZsoG7M+5K7JsXNEz+lEK96MA5gzR
- Qj03Q5UM0zKOUqx5Ssngf+dFANZ9zgtS4hGvCOsbEGQqxS4kSMD2ZuCxjYBqhm+kn7e6
- 6C9g==
+ bh=PWRJp1VGy6pRqxziJDtavdH/7oG9aI9IT+2CZAyKWR8=;
+ b=OHwJg9hnxy8h157Ta4vp1J9H6KAWMekDbZYfjGe4lhVssI+QDd+tfuJTayfT/ghofR
+ qJ59J2vmy6yZaaCHO9hurktf2gTOhG05DOxCpXuF4WC3WMnZRd7s3lYtdcL9fjD9Vda7
+ 6z7cYVqA8zmj74B0+7SKwJ1ehX92ckf8kQVS84vmx4wmYhnGKH9PwUGiWk33Dwzok5Yw
+ pSVIQBxwr+y86j1ZSjh/fu8W0tEP82HnxVMYzP0jN18r7QTPy7G/TxCcNmanO+GbarQe
+ vd1S1BIVBjX9mLirQ0IR03sRKw9RsFVvERZjv1YzXHh8MkMam03gjCbne68W9MlfhFba
+ 6+ag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797539333; x=1798144133;
+ d=1e100.net; s=20260707; t=1797539334; x=1798144134;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=x2MfGw3xSOkFacHoqnrn3XUYOb9n1aBYZMoCZHuyLcA=;
- b=lAxsLuQsptw4ErW75Cw36PUQb8dq319MzVMwwu3LO5tGWhcP1c25rOsQyw372u4/iB
- +3S81MJVwHfnm8xU+e4ZDi1mioFeZpoHrZteR9jx/mrs6/PmM0cXvS0sxm5e1W5BXFuI
- wHSM2Fch/u6inPRWWeIiRSz87f4KsuVXulLNWDWzbHTCHn44r5opZ+ROaBnJw/ea4QGn
- Nqn2FCqIIP/5dUr96FfHt/QhjSoDYk/av5j9tl6Bw4pdAGsbz2LkAQw2VxiXe4B+2iBK
- mhgh3EAkpKYfWCXHVATV2Djc/p4382pGOyNLiiLeItVUONcgBSPPiUqoK3Jr7CvCK7pv
- 8zZA==
-X-Gm-Message-State: AB4q+uEGtPrIxL+JDumFCnJSnq9Arfg31Jed5wzIIrS72/kIQ0bxVGr8
- PeAzJN6Z7+SxYm8P01s1zM67W+MeVv+HdTlH15jjUpGpy46yT7CtJarU6ZdnpeaClsPosN5CiK2
- yi9Sv+V8=
-X-Gm-Gg: AZFdTZc6dM/bd7yfTGCTKtUGZlIkj9jkkGTVSYVZChP37nLFqc/+xYDdAYzjTBOF4y6
- 7jeuahiGcRB9xkjg8A1ZqCt2e9kJubXLcUX91Zk1jT8xo7AjIJBGLOk4QbdUHicxziwZMrJHkPn
- ZT01IXVuJsZTf75C7fVXoxS4xzNugDnUwL7MEkbvb74SoJQ10ynYfgwV+RbFQh90Fq1DY14TlbJ
- FsgX9oHg/DBhx+pmEJHqQ/t6JgwMWatA8Kmv9ckO6EVVF6N7BnLFKgmnc4c4PbpzkX4c1nLDDjz
- uZ5ogiV2xAi6UzGieiRYRMFykYMeqtZrIiKMv/VSAqKKjT1xeN6j85R2Ht3j6TPJJHjoSCnYc1P
- hJ7yewlw6/zhvsFx6jwefzTz3TAB3VEJ1CwF/lslBzBgNai7rEqmdVDk1YQhwbTrMXeKmiKxXNu
- G2chFQWi+6/nQVH5CcOWy8WeIIw3RcSBlYppa82Y0GTINkMZIrGBzzklesKhyaSeINy+sl8ylwU
- YOaGmRz648Odd8le737plVtyXYIpewrkS0GP7Wy42Nfo9xqs1TfeZaWIQ0s3FEjfY6m1aZy0VbE
- JKg934ClJ4jKHjj3mRx/G9h9PV2tMhQ5JDYVLz1Yim8UKZn5pMpWwwm7Sbdqzaaq4BugB184QSz
- 5+ZcqjBP9+VL8kNc=
-X-Received: by 2002:a05:6a00:23c9:b0:8e2:eb33:2654 with SMTP id
- d2e1a72fcca58-8f21091c1afmr2358514b3a.23.1797539333146; 
- Thu, 17 Dec 2026 12:28:53 -0800 (PST)
+ bh=PWRJp1VGy6pRqxziJDtavdH/7oG9aI9IT+2CZAyKWR8=;
+ b=yZxvjcBX5z9shr/wTl2CQwX4kaR9IEDZVrDS+vdIXFhBOinCc+W0NK9vV2WfwDaZbL
+ mLNrFj5smXq6ZRw9watfO97db0nw/mfjzPCY3Qg4u4A1zXqNED8XeVRDPMYX1HkxSP4d
+ gR5QbiZTB32nhk21XmwLN2Q88Mw97nC2MGoWJCq+DY0qQj69U/KAJci2GNgbeLPDfVZd
+ T1sR0dOs2urmNi2Rv4PSVggg1VxeSD95aKYQqjClZCaJqabYuPe122oh2pzf2aE/CLxn
+ XRQnOWYK2xE1WEHoW3ZP4H1hwXj9+QVeWoagi0ZckecHIXC3Mr4tYHda2Jwp/VDx8AV8
+ /PRw==
+X-Gm-Message-State: AB4q+uFb9wyvJNyqzFawFt8TotI/yY/8JIOo5G7R1/0qDV2t17CSGA7j
+ e7IRHYQ1eRtScGqs/3K4mu9afWOIYie5ppVA/YKTqefKZXHaugTHUpebA6O91tRiKZw5q/azc4D
+ Q4GVI4jQ=
+X-Gm-Gg: AZFdTZdOK7lgpKmm3o13vgCRsPsiqvDNwmuYNiEF1R2Op5pmSTICpXBfeVfAKpPWT83
+ VYTL6qxJIBFxUX8d/hYg8o/AwO+qJy2UVEwhTplr5zxcrqvStyh27beIBpnzhftRAdWO6Qqe3Ow
+ DBCboc8TcaMIdoD2bbXlbNX1SUhbrsCXtFq/Os7KodA688KiGIEvJboX9HDFhAoIqfshbRx5lmg
+ 0FBYWJ0cU8cW48uf2t29ut5eDR1Oyq/vTJaTPq5I6QcCL19YDmvzHS31fS3cOYmvuaore3jSU9L
+ hjkQzS8Srk83tZjIOKCndmYtv7VimbOOIng2FKsEtjIoHmsL5jxAU/y2/BXmIMkvjWdflLdYAWU
+ V2ZyEvRIUF61vnZjvCq2+FD1EHlXN7CAOUhOBxnGsHOkcV1YcyI3otkIu1KeeE1vU3GLe/9wtsH
+ 4AwjCHFB1NLCKM4EGe5r3ns8KNBQtK3KcX9kX+kBN9JWhNYBnqYcr5VKR4/E1om/3XwlFFV+Liw
+ VNrdTTgVVKeFhKvqx6Y2RubIseK/mkZndBLprmdtQVt3SSw/OGSWCviNld/Ps5dPBuhHwcyEI/i
+ ZQXwqWmPZdE29rE6qz31G3FzTRIc8pqrzKHmBfaOajAx/t9izm/A2dqVVlkWNcGaQdaKRDO0Jcy
+ b1t+Cqna5XgXt2A==
+X-Received: by 2002:a05:6a00:338b:b0:8e9:c1da:be53 with SMTP id
+ d2e1a72fcca58-8f20dbe4b68mr2418958b3a.6.1797539334015; 
+ Thu, 17 Dec 2026 12:28:54 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8ef7a598d4fsm9285419b3a.47.2026.12.17.12.28.52
+ d2e1a72fcca58-8ef7a598d4fsm9285419b3a.47.2026.12.17.12.28.53
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 12:28:52 -0800 (PST)
+ Thu, 17 Dec 2026 12:28:53 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Tetsuya Mukawa <mtetsuyah@gmail.com>
-Subject: [PATCH v2 06/22] net/null: add flow operations
-Date: Thu, 17 Dec 2026 12:27:18 -0800
-Message-ID: <20261217202845.1535754-7-stephen@networkplumber.org>
+ Thomas Monjalon <thomas@monjalon.net>,
+ Andrew Rybchenko <andrew.rybchenko@oktetlabs.ru>
+Subject: [PATCH v2 07/22] test: add basic unit tests for rte_flow
+Date: Thu, 17 Dec 2026 12:27:19 -0800
+Message-ID: <20261217202845.1535754-8-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217202845.1535754-1-stephen@networkplumber.org>
 References: <20261211183019.955767-1-stephen@networkplumber.org>
@@ -92,269 +93,642 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-For testing rte_flow it is useful to have a PMD that will be
-always available that can be used to exercise the API.
-The null PMD is the natural choice for this.
+The rte_flow API is not covered by any standalone test. Add basic
+functional tests for it, exercising both the argument checks and the
+life cycle of a rule from create through destroy and flush.
 
-Although it doesn't really do any flow operations it is possible
-to implement some basic operations like validate, create, destroy
-and flush operations. Then accept a nop style rule that contains
-nothing but VOID. This allows testing flow life cycle
-and argument error paths.
+The tests are limited to basic functionality since that is what the
+null PMD can exercise.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- doc/guides/nics/null.rst               |   3 +
- doc/guides/rel_notes/release_27_03.rst |   6 +
- drivers/net/null/rte_eth_null.c        | 149 ++++++++++++++++++++++++-
- 3 files changed, 157 insertions(+), 1 deletion(-)
+ app/test/meson.build                 |   1 +
+ app/test/test_ethdev_flow_validate.c | 604 +++++++++++++++++++++++++++
+ 2 files changed, 605 insertions(+)
+ create mode 100644 app/test/test_ethdev_flow_validate.c
 
-diff --git a/doc/guides/nics/null.rst b/doc/guides/nics/null.rst
-index c0e3199102..996e70473c 100644
---- a/doc/guides/nics/null.rst
-+++ b/doc/guides/nics/null.rst
-@@ -8,6 +8,9 @@ NULL PMD is a simple virtual driver mainly for testing. It always returns succes
- 
- On Rx it returns requested number of empty packets (all zero). On Tx it just frees all sent packets.
- 
-+The driver implements the rte_flow validate, create, destroy and flush operations.
-+Only rules whose pattern and actions are all ``VOID`` are accepted.
-+
- 
- Usage
- -----
-diff --git a/doc/guides/rel_notes/release_27_03.rst b/doc/guides/rel_notes/release_27_03.rst
-index 04b33ad281..749b69f88a 100644
---- a/doc/guides/rel_notes/release_27_03.rst
-+++ b/doc/guides/rel_notes/release_27_03.rst
-@@ -55,6 +55,12 @@ New Features
-      Also, make sure to start the actual text at the margin.
-      =======================================================
- 
-+* **Added rte_flow support to null PMD.**
-+
-+  The null PMD now implements the flow validate, create, destroy and flush
-+  operations. Rules containing only ``VOID`` items and actions are accepted.
-+  This gives the rte_flow unit tests a device that is always available.
-+
- 
- Removed Items
- -------------
-diff --git a/drivers/net/null/rte_eth_null.c b/drivers/net/null/rte_eth_null.c
-index a2f70fee79..b90fd15bde 100644
---- a/drivers/net/null/rte_eth_null.c
-+++ b/drivers/net/null/rte_eth_null.c
-@@ -4,6 +4,7 @@
-  */
- 
- #include <stdlib.h>
-+#include <sys/queue.h>
- 
- #include <rte_mbuf.h>
- #include <ethdev_driver.h>
-@@ -12,6 +13,7 @@
- #include <rte_memcpy.h>
- #include <bus_vdev_driver.h>
- #include <rte_kvargs.h>
-+#include <rte_flow_driver.h>
- #include <rte_spinlock.h>
- 
- #define ETH_NULL_PACKET_SIZE_ARG	"size"
-@@ -31,6 +33,13 @@ static const char *valid_arguments[] = {
- 
- struct pmd_internals;
- 
-+/* Dummy handle returned on flow create */
-+struct null_flow {
-+	TAILQ_ENTRY(null_flow) next;
-+};
-+
-+TAILQ_HEAD(null_flow_list, null_flow);
-+
- struct null_queue {
- 	struct pmd_internals *internals;
- 
-@@ -70,6 +79,14 @@ struct pmd_internals {
- 			RTE_ETH_RETA_GROUP_SIZE];
- 
- 	uint8_t rss_key[40];                /**< 40-byte hash key. */
-+
-+	/*
-+	 * Accepted flow rules. Serialized by the ethdev flow_ops_mutex
-+	 * since this driver does not set RTE_ETH_DEV_FLOW_OPS_THREAD_SAFE.
-+	 * Also walked by dev_close() which the application must already
-+	 * serialize against flow calls.
-+	 */
-+	struct null_flow_list flow_list;
- };
- static struct rte_eth_link pmd_link = {
- 	.link_speed = RTE_ETH_SPEED_NUM_10G,
-@@ -496,6 +513,123 @@ eth_mac_address_set(__rte_unused struct rte_eth_dev *dev,
- 	return 0;
- }
- 
-+/*
-+ * Only accept empty rules for testing.
+diff --git a/app/test/meson.build b/app/test/meson.build
+index 2f1cd817cd..ef39c477c7 100644
+--- a/app/test/meson.build
++++ b/app/test/meson.build
+@@ -78,6 +78,7 @@ source_file_deps = {
+     'test_errno.c': [],
+     'test_ethdev_api.c': ['ethdev'],
+     'test_ethdev_flow_conv.c': ['ethdev'],
++    'test_ethdev_flow_validate.c': ['ethdev', 'bus_vdev', 'net_null'],
+     'test_ethdev_link.c': ['ethdev'],
+     'test_ethdev_module_eeprom.c': ['ethdev'],
+     'test_event_crypto_adapter.c': ['cryptodev', 'eventdev', 'bus_vdev'],
+diff --git a/app/test/test_ethdev_flow_validate.c b/app/test/test_ethdev_flow_validate.c
+new file mode 100644
+index 0000000000..29987b6a99
+--- /dev/null
++++ b/app/test/test_ethdev_flow_validate.c
+@@ -0,0 +1,604 @@
++/* SPDX-License-Identifier: BSD-3-Clause
++ * Copyright(c) 2026 Stephen Hemminger
 + */
-+static int
-+eth_flow_parse(const struct rte_flow_attr *attr,
-+	       const struct rte_flow_item pattern[],
-+	       const struct rte_flow_action actions[],
-+	       struct rte_flow_error *error)
-+{
-+	const struct rte_flow_action *action;
-+	const struct rte_flow_item *item;
 +
-+	if (attr->transfer)
-+		return rte_flow_error_set(error, ENOTSUP,
-+					  RTE_FLOW_ERROR_TYPE_ATTR_TRANSFER, attr,
-+					  "transfer is not supported");
++#include <string.h>
 +
-+	for (item = pattern; item->type != RTE_FLOW_ITEM_TYPE_END; item++) {
-+		if (item->type != RTE_FLOW_ITEM_TYPE_VOID)
-+			return rte_flow_error_set(error, ENOTSUP,
-+						  RTE_FLOW_ERROR_TYPE_ITEM, item,
-+						  "null device cannot match traffic");
-+	}
++#include <rte_common.h>
++#include <rte_errno.h>
++#include <rte_ethdev.h>
++#include <rte_flow.h>
++#include <rte_bus_vdev.h>
 +
-+	for (action = actions; action->type != RTE_FLOW_ACTION_TYPE_END; action++) {
-+		if (action->type != RTE_FLOW_ACTION_TYPE_VOID)
-+			return rte_flow_error_set(error, ENOTSUP,
-+						  RTE_FLOW_ERROR_TYPE_ACTION, action,
-+						  "null device cannot act on traffic");
-+	}
++#include "test.h"
 +
-+	return 0;
-+}
++/*
++ * The device independent parts of the flow API: the checks done before a
++ * rule reaches the driver, and what happens to a rule that passes them.
++ *
++ * Neither can be reached through testpmd. Its parser requires the trailing
++ * "end" token and only produces valid enum values, so a malformed rule is
++ * rejected as a syntax error before the library sees it, and no driver it
++ * can drive accepts a rule without hardware behind it.
++ *
++ * A port is needed whose driver supplies flow operations, otherwise
++ * rte_flow_ops_get() fails with ENOSYS before any check runs. The null
++ * driver provides them and accepts exactly one rule: a pattern and an
++ * action list holding nothing but VOID. That gives two usable sentinels.
++ * A rule built from VOID returns success only if it reached the driver,
++ * and any rule the driver cannot honour comes back as ENOTSUP, so an
++ * EINVAL can only have come from the library.
++ */
 +
-+static int
-+eth_flow_validate(struct rte_eth_dev *dev __rte_unused,
-+		  const struct rte_flow_attr *attr,
-+		  const struct rte_flow_item pattern[],
-+		  const struct rte_flow_action actions[],
-+		  struct rte_flow_error *error)
-+{
-+	return eth_flow_parse(attr, pattern, actions, error);
-+}
++#define NULL_VDEV_NAME "net_null_flow_validate"
 +
-+static struct rte_flow *
-+eth_flow_create(struct rte_eth_dev *dev,
-+		const struct rte_flow_attr *attr,
-+		const struct rte_flow_item pattern[],
-+		const struct rte_flow_action actions[],
-+		struct rte_flow_error *error)
-+{
-+	struct pmd_internals *internals = dev->data->dev_private;
-+	struct null_flow *rule;
++/* Guaranteed to be out of range of the item and action tables. */
++#define BOGUS_TYPE INT32_MAX
 +
-+	if (eth_flow_parse(attr, pattern, actions, error) != 0)
-+		return NULL;
-+
-+	rule = rte_zmalloc_socket(NULL, sizeof(*rule), 0, dev->data->numa_node);
-+	if (rule == NULL) {
-+		rte_flow_error_set(error, ENOMEM,
-+				   RTE_FLOW_ERROR_TYPE_UNSPECIFIED, NULL,
-+				   "cannot allocate flow rule");
-+		return NULL;
-+	}
-+
-+	TAILQ_INSERT_TAIL(&internals->flow_list, rule, next);
-+
-+	return (struct rte_flow *)rule;
-+}
++static uint16_t test_port_id = RTE_MAX_ETHPORTS;
 +
 +static int
-+eth_flow_destroy(struct rte_eth_dev *dev, struct rte_flow *flow,
-+		 struct rte_flow_error *error)
++testsuite_setup(void)
 +{
-+	struct pmd_internals *internals = dev->data->dev_private;
-+	struct null_flow *rule;
++	int ret;
 +
-+	TAILQ_FOREACH(rule, &internals->flow_list, next) {
-+		if (rule == (struct null_flow *)flow) {
-+			TAILQ_REMOVE(&internals->flow_list, rule, next);
-+			rte_free(rule);
-+			return 0;
-+		}
++	ret = rte_vdev_init(NULL_VDEV_NAME, NULL);
++	if (ret != 0) {
++		printf("failed to create %s: %s\n", NULL_VDEV_NAME,
++		       rte_strerror(-ret));
++		return TEST_SKIPPED;
 +	}
 +
-+	return rte_flow_error_set(error, EINVAL,
-+				  RTE_FLOW_ERROR_TYPE_HANDLE, flow,
-+				  "unknown flow rule");
++	ret = rte_eth_dev_get_port_by_name(NULL_VDEV_NAME, &test_port_id);
++	if (ret != 0) {
++		printf("failed to find port for %s\n", NULL_VDEV_NAME);
++		rte_vdev_uninit(NULL_VDEV_NAME);
++		return TEST_FAILED;
++	}
++
++	return TEST_SUCCESS;
 +}
 +
 +static void
-+eth_flow_free_all(struct pmd_internals *internals)
++testsuite_teardown(void)
 +{
-+	struct null_flow *rule;
-+
-+	while ((rule = TAILQ_FIRST(&internals->flow_list)) != NULL) {
-+		TAILQ_REMOVE(&internals->flow_list, rule, next);
-+		rte_free(rule);
-+	}
++	if (test_port_id != RTE_MAX_ETHPORTS)
++		rte_vdev_uninit(NULL_VDEV_NAME);
++	test_port_id = RTE_MAX_ETHPORTS;
 +}
 +
-+static int
-+eth_flow_flush(struct rte_eth_dev *dev,
-+	       struct rte_flow_error *error __rte_unused)
-+{
-+	eth_flow_free_all(dev->data->dev_private);
-+
-+	return 0;
-+}
-+
-+static const struct rte_flow_ops eth_flow_ops = {
-+	.validate = eth_flow_validate,
-+	.create = eth_flow_create,
-+	.destroy = eth_flow_destroy,
-+	.flush = eth_flow_flush,
++/*
++ * A rule that is well formed and that the null driver accepts: it asks to
++ * match nothing and to do nothing. Used wherever a test needs one part of
++ * a rule to be beyond reproach while it varies another.
++ */
++static const struct rte_flow_attr good_attr = {
++	.ingress = 1,
 +};
 +
- static int
- eth_dev_close(struct rte_eth_dev *dev)
- {
-@@ -505,12 +639,22 @@ eth_dev_close(struct rte_eth_dev *dev)
- 	if (rte_eal_process_type() != RTE_PROC_PRIMARY)
- 		return 0;
- 
-+	eth_flow_free_all(dev->data->dev_private);
++static const struct rte_flow_item good_pattern[] = {
++	{ .type = RTE_FLOW_ITEM_TYPE_VOID },
++	{ .type = RTE_FLOW_ITEM_TYPE_END },
++};
 +
- 	/* mac_addrs must not be freed alone because part of dev_private */
- 	dev->data->mac_addrs = NULL;
- 
- 	return 0;
- }
- 
++static const struct rte_flow_action good_actions[] = {
++	{ .type = RTE_FLOW_ACTION_TYPE_VOID },
++	{ .type = RTE_FLOW_ACTION_TYPE_END },
++};
++
++/* A rule the library accepts but the null driver has no way to honour. */
++static const struct rte_flow_item match_pattern[] = {
++	{ .type = RTE_FLOW_ITEM_TYPE_ETH },
++	{ .type = RTE_FLOW_ITEM_TYPE_END },
++};
++
++static const struct rte_flow_action drop_actions[] = {
++	{ .type = RTE_FLOW_ACTION_TYPE_DROP },
++	{ .type = RTE_FLOW_ACTION_TYPE_END },
++};
++
++/*
++ * Run one validation and check it was refused in the expected way.
++ *
++ * An ENOTSUP from the null driver means the rule passed the library checks
++ * and was handed down. Anything else was rejected by the library before the
++ * driver was called, which is what the error type then describes.
++ */
 +static int
-+eth_flow_ops_get(struct rte_eth_dev *dev __rte_unused,
-+		 const struct rte_flow_ops **ops)
++check_validate(const char *what,
++	       const struct rte_flow_attr *attr,
++	       const struct rte_flow_item *pattern,
++	       const struct rte_flow_action *actions,
++	       int expected_errno,
++	       enum rte_flow_error_type expected_type)
 +{
-+	*ops = &eth_flow_ops;
-+	return 0;
++	struct rte_flow_error error;
++	int ret;
++
++	/* Poisoned so that a stale type is not mistaken for a real one. */
++	memset(&error, 0x11, sizeof(error));
++
++	ret = rte_flow_validate(test_port_id, attr, pattern, actions, &error);
++
++	TEST_ASSERT(ret == -expected_errno,
++		    "%s: expected %d (%s), got %d (%s)", what,
++		    -expected_errno, rte_strerror(expected_errno),
++		    ret, rte_strerror(rte_errno));
++	TEST_ASSERT(rte_errno == expected_errno,
++		    "%s: rte_errno is %d, expected %d", what,
++		    rte_errno, expected_errno);
++	TEST_ASSERT(error.type == expected_type,
++		    "%s: error type is %d, expected %d", what,
++		    error.type, expected_type);
++
++	return TEST_SUCCESS;
 +}
 +
- static const struct eth_dev_ops ops = {
- 	.dev_close = eth_dev_close,
- 	.dev_start = eth_dev_start,
-@@ -529,7 +673,8 @@ static const struct eth_dev_ops ops = {
- 	.reta_update = eth_rss_reta_update,
- 	.reta_query = eth_rss_reta_query,
- 	.rss_hash_update = eth_rss_hash_update,
--	.rss_hash_conf_get = eth_rss_hash_conf_get
-+	.rss_hash_conf_get = eth_rss_hash_conf_get,
-+	.flow_ops_get = eth_flow_ops_get,
- };
- 
- static int
-@@ -579,6 +724,8 @@ eth_dev_null_create(struct rte_vdev_device *dev, struct pmd_options *args)
- 
- 	rte_memcpy(internals->rss_key, default_rss_key, 40);
- 
-+	TAILQ_INIT(&internals->flow_list);
++/*
++ * Reached the driver, which then refused it because the null device cannot
++ * match or act on traffic. The error type says which part it objected to,
++ * and that it is not one of the library's own types confirms the rule was
++ * passed down rather than stopped on the way.
++ */
++static int
++check_passed_down(const char *what,
++		  const struct rte_flow_attr *attr,
++		  const struct rte_flow_item *pattern,
++		  const struct rte_flow_action *actions,
++		  enum rte_flow_error_type expected_type)
++{
++	return check_validate(what, attr, pattern, actions, ENOTSUP,
++			      expected_type);
++}
 +
- 	data = eth_dev->data;
- 	data->nb_rx_queues = (uint16_t)nb_rx_queues;
- 	data->nb_tx_queues = (uint16_t)nb_tx_queues;
++/*
++ * A rule the whole stack agrees to: the library checks pass and the null
++ * driver accepts it. The error structure must be left alone on success.
++ */
++static int
++check_accepted(const char *what,
++	       const struct rte_flow_attr *attr,
++	       const struct rte_flow_item *pattern,
++	       const struct rte_flow_action *actions)
++{
++	struct rte_flow_error error;
++	int ret;
++
++	memset(&error, 0x11, sizeof(error));
++
++	ret = rte_flow_validate(test_port_id, attr, pattern, actions, &error);
++
++	TEST_ASSERT(ret == 0, "%s: expected success, got %d (%s): %s", what,
++		    ret, rte_strerror(rte_errno),
++		    error.message != NULL ? error.message : "no message");
++
++	return TEST_SUCCESS;
++}
++
++/*
++ * rte_flow_create() does the same checks before calling the driver.
++ * Only rules that fail, in the library or the driver, are passed here;
++ * the rule the driver accepts is covered separately, since it returns
++ * a handle to release.
++ */
++static int
++check_create(const char *what,
++	     const struct rte_flow_attr *attr,
++	     const struct rte_flow_item *pattern,
++	     const struct rte_flow_action *actions,
++	     int expected_errno,
++	     enum rte_flow_error_type expected_type)
++{
++	struct rte_flow_error error;
++	struct rte_flow *flow;
++
++	memset(&error, 0x11, sizeof(error));
++
++	flow = rte_flow_create(test_port_id, attr, pattern, actions, &error);
++
++	TEST_ASSERT(flow == NULL, "%s: rule was unexpectedly created", what);
++	TEST_ASSERT(rte_errno == expected_errno,
++		    "%s: rte_errno is %d (%s), expected %d (%s)", what,
++		    rte_errno, rte_strerror(rte_errno),
++		    expected_errno, rte_strerror(expected_errno));
++	TEST_ASSERT(error.type == expected_type,
++		    "%s: error type is %d, expected %d", what,
++		    error.type, expected_type);
++
++	return TEST_SUCCESS;
++}
++
++static int
++test_flow_create_checks(void)
++{
++	static const struct rte_flow_attr no_dir = { 0 };
++	struct rte_flow_item bogus_pattern[] = {
++		{ .type = (enum rte_flow_item_type)BOGUS_TYPE },
++		{ .type = RTE_FLOW_ITEM_TYPE_END },
++	};
++	struct rte_flow_attr reserved = { .ingress = 1, .reserved = 1 };
++
++	/* A rule the driver will not honour still reaches it. */
++	TEST_ASSERT_SUCCESS(check_create("drop action", &good_attr,
++			good_pattern, drop_actions, ENOTSUP,
++			RTE_FLOW_ERROR_TYPE_ACTION), "");
++
++	TEST_ASSERT_SUCCESS(check_create("NULL attr", NULL, good_pattern,
++			good_actions, EINVAL, RTE_FLOW_ERROR_TYPE_ATTR), "");
++	TEST_ASSERT_SUCCESS(check_create("NULL pattern", &good_attr, NULL,
++			good_actions, EINVAL,
++			RTE_FLOW_ERROR_TYPE_ITEM_NUM), "");
++	TEST_ASSERT_SUCCESS(check_create("NULL actions", &good_attr,
++			good_pattern, NULL, EINVAL,
++			RTE_FLOW_ERROR_TYPE_ACTION_NUM), "");
++	TEST_ASSERT_SUCCESS(check_create("no direction", &no_dir,
++			good_pattern, good_actions, EINVAL,
++			RTE_FLOW_ERROR_TYPE_ATTR), "");
++	TEST_ASSERT_SUCCESS(check_create("reserved set", &reserved,
++			good_pattern, good_actions, EINVAL,
++			RTE_FLOW_ERROR_TYPE_ATTR), "");
++	TEST_ASSERT_SUCCESS(check_create("unknown item", &good_attr,
++			bogus_pattern, good_actions, ENOTSUP,
++			RTE_FLOW_ERROR_TYPE_ITEM), "");
++
++	return TEST_SUCCESS;
++}
++
++/*
++ * rte_flow_actions_update() takes an action list from the application too,
++ * and checks it the same way. The flow handle is passed straight to the
++ * driver, so a NULL one is harmless here: the null driver has no
++ * actions_update operation, so a list which passes the checks ends up as
++ * ENOSYS.
++ */
++static int
++check_actions_update(const char *what,
++		     const struct rte_flow_action *actions,
++		     int expected_errno,
++		     enum rte_flow_error_type expected_type)
++{
++	struct rte_flow_error error;
++	int ret;
++
++	memset(&error, 0x11, sizeof(error));
++
++	ret = rte_flow_actions_update(test_port_id, NULL, actions, &error);
++
++	TEST_ASSERT(ret == -expected_errno,
++		    "%s: expected %d (%s), got %d (%s)", what,
++		    -expected_errno, rte_strerror(expected_errno),
++		    ret, rte_strerror(rte_errno));
++	TEST_ASSERT(error.type == expected_type,
++		    "%s: error type is %d, expected %d", what,
++		    error.type, expected_type);
++
++	return TEST_SUCCESS;
++}
++
++static int
++test_flow_actions_update_checks(void)
++{
++	struct rte_flow_action unterminated[RTE_FLOW_MAX_ACTION + 1] = { 0 };
++	struct rte_flow_action bogus[] = {
++		{ .type = (enum rte_flow_action_type)BOGUS_TYPE },
++		{ .type = RTE_FLOW_ACTION_TYPE_END },
++	};
++	unsigned int i;
++
++	/* A well formed list reaches the driver, which has no update op. */
++	TEST_ASSERT_SUCCESS(check_actions_update("valid actions", good_actions,
++			ENOSYS, RTE_FLOW_ERROR_TYPE_UNSPECIFIED), "");
++
++	TEST_ASSERT_SUCCESS(check_actions_update("NULL actions", NULL,
++			EINVAL, RTE_FLOW_ERROR_TYPE_ACTION_NUM), "");
++
++	TEST_ASSERT_SUCCESS(check_actions_update("unknown action", bogus,
++			ENOTSUP, RTE_FLOW_ERROR_TYPE_ACTION), "");
++
++	for (i = 0; i < RTE_DIM(unterminated); i++)
++		unterminated[i].type = RTE_FLOW_ACTION_TYPE_VOID;
++	TEST_ASSERT_SUCCESS(check_actions_update("no END", unterminated,
++			EINVAL, RTE_FLOW_ERROR_TYPE_ACTION_NUM), "");
++
++	return TEST_SUCCESS;
++}
++
++static int
++test_flow_validate_good(void)
++{
++	/* The no-op rule is accepted all the way through the driver. */
++	TEST_ASSERT_SUCCESS(check_accepted("no-op rule", &good_attr,
++			good_pattern, good_actions), "");
++
++	/*
++	 * A rule the library is happy with but the driver cannot honour. The
++	 * error points at the offending item or action, which only the driver
++	 * is in a position to name.
++	 */
++	TEST_ASSERT_SUCCESS(check_passed_down("match pattern", &good_attr,
++			match_pattern, good_actions,
++			RTE_FLOW_ERROR_TYPE_ITEM), "");
++	TEST_ASSERT_SUCCESS(check_passed_down("drop action", &good_attr,
++			good_pattern, drop_actions,
++			RTE_FLOW_ERROR_TYPE_ACTION), "");
++
++	return TEST_SUCCESS;
++}
++
++static int
++test_flow_validate_missing_args(void)
++{
++	TEST_ASSERT_SUCCESS(check_validate("NULL attr", NULL, good_pattern,
++			good_actions, EINVAL, RTE_FLOW_ERROR_TYPE_ATTR), "");
++
++	TEST_ASSERT_SUCCESS(check_validate("NULL pattern", &good_attr, NULL,
++			good_actions, EINVAL, RTE_FLOW_ERROR_TYPE_ITEM_NUM), "");
++
++	TEST_ASSERT_SUCCESS(check_validate("NULL actions", &good_attr,
++			good_pattern, NULL, EINVAL,
++			RTE_FLOW_ERROR_TYPE_ACTION_NUM), "");
++
++	return TEST_SUCCESS;
++}
++
++static int
++test_flow_validate_direction(void)
++{
++	static const struct rte_flow_attr no_dir = { 0 };
++	static const struct rte_flow_attr egress = { .egress = 1 };
++	static const struct rte_flow_attr transfer = { .transfer = 1 };
++	static const struct rte_flow_attr both = {
++		.ingress = 1, .egress = 1,
++	};
++	static const struct rte_flow_attr transfer_ingress = {
++		.transfer = 1, .ingress = 1,
++	};
++	static const struct rte_flow_attr transfer_egress = {
++		.transfer = 1, .egress = 1,
++	};
++
++	TEST_ASSERT_SUCCESS(check_validate("no direction", &no_dir,
++			good_pattern, good_actions, EINVAL,
++			RTE_FLOW_ERROR_TYPE_ATTR), "");
++
++	/* Egress only, and both directions at once, are accepted. */
++	TEST_ASSERT_SUCCESS(check_accepted("egress", &egress, good_pattern,
++			good_actions), "");
++	TEST_ASSERT_SUCCESS(check_accepted("ingress and egress", &both,
++			good_pattern, good_actions), "");
++
++	/*
++	 * A transfer rule needs no direction, and must not carry one. The
++	 * library lets it through; the null driver has no switch domain to
++	 * apply it to, so it is the driver that objects.
++	 */
++	TEST_ASSERT_SUCCESS(check_passed_down("transfer", &transfer,
++			good_pattern, good_actions,
++			RTE_FLOW_ERROR_TYPE_ATTR_TRANSFER), "");
++	TEST_ASSERT_SUCCESS(check_validate("transfer with ingress",
++			&transfer_ingress, good_pattern, good_actions, EINVAL,
++			RTE_FLOW_ERROR_TYPE_ATTR), "");
++	TEST_ASSERT_SUCCESS(check_validate("transfer with egress",
++			&transfer_egress, good_pattern, good_actions, EINVAL,
++			RTE_FLOW_ERROR_TYPE_ATTR), "");
++
++	return TEST_SUCCESS;
++}
++
++static int
++test_flow_validate_reserved(void)
++{
++	struct rte_flow_attr attr;
++
++	/* Reserved bits must be rejected whatever else the rule asks for. */
++	memset(&attr, 0, sizeof(attr));
++	attr.ingress = 1;
++	attr.reserved = 1;
++	TEST_ASSERT_SUCCESS(check_validate("reserved with ingress", &attr,
++			good_pattern, good_actions, EINVAL,
++			RTE_FLOW_ERROR_TYPE_ATTR), "");
++
++	memset(&attr, 0, sizeof(attr));
++	attr.transfer = 1;
++	attr.reserved = 1;
++	TEST_ASSERT_SUCCESS(check_validate("reserved with transfer", &attr,
++			good_pattern, good_actions, EINVAL,
++			RTE_FLOW_ERROR_TYPE_ATTR), "");
++
++	return TEST_SUCCESS;
++}
++
++static int
++test_flow_validate_unknown_type(void)
++{
++	struct rte_flow_item pattern[] = {
++		{ .type = (enum rte_flow_item_type)BOGUS_TYPE },
++		{ .type = RTE_FLOW_ITEM_TYPE_END },
++	};
++	struct rte_flow_action actions[] = {
++		{ .type = (enum rte_flow_action_type)BOGUS_TYPE },
++		{ .type = RTE_FLOW_ACTION_TYPE_END },
++	};
++
++	TEST_ASSERT_SUCCESS(check_validate("unknown item", &good_attr, pattern,
++			good_actions, ENOTSUP, RTE_FLOW_ERROR_TYPE_ITEM), "");
++
++	TEST_ASSERT_SUCCESS(check_validate("unknown action", &good_attr,
++			good_pattern, actions, ENOTSUP,
++			RTE_FLOW_ERROR_TYPE_ACTION), "");
++
++	return TEST_SUCCESS;
++}
++
++static int
++test_flow_validate_private_type(void)
++{
++	/* Negative types belong to the driver and must be passed through. */
++	struct rte_flow_item pattern[] = {
++		{ .type = (enum rte_flow_item_type)-1 },
++		{ .type = RTE_FLOW_ITEM_TYPE_END },
++	};
++	struct rte_flow_action actions[] = {
++		{ .type = (enum rte_flow_action_type)-1 },
++		{ .type = RTE_FLOW_ACTION_TYPE_END },
++	};
++
++	TEST_ASSERT_SUCCESS(check_passed_down("private item", &good_attr,
++			pattern, good_actions,
++			RTE_FLOW_ERROR_TYPE_ITEM), "");
++
++	TEST_ASSERT_SUCCESS(check_passed_down("private action", &good_attr,
++			good_pattern, actions,
++			RTE_FLOW_ERROR_TYPE_ACTION), "");
++
++	return TEST_SUCCESS;
++}
++
++/*
++ * A list of exactly the limit, counting the END element, is still valid.
++ * One element longer has no END within reach and must be rejected.
++ */
++static int
++test_flow_validate_pattern_limit(void)
++{
++	struct rte_flow_item pattern[RTE_FLOW_MAX_PATTERN + 1] = { 0 };
++	unsigned int i;
++
++	for (i = 0; i < RTE_DIM(pattern); i++)
++		pattern[i].type = RTE_FLOW_ITEM_TYPE_VOID;
++
++	pattern[RTE_FLOW_MAX_PATTERN - 1].type = RTE_FLOW_ITEM_TYPE_END;
++	TEST_ASSERT_SUCCESS(check_accepted("pattern at limit", &good_attr,
++			pattern, good_actions), "");
++
++	pattern[RTE_FLOW_MAX_PATTERN - 1].type = RTE_FLOW_ITEM_TYPE_VOID;
++	pattern[RTE_FLOW_MAX_PATTERN].type = RTE_FLOW_ITEM_TYPE_END;
++	TEST_ASSERT_SUCCESS(check_validate("pattern past limit", &good_attr,
++			pattern, good_actions, EINVAL,
++			RTE_FLOW_ERROR_TYPE_ITEM_NUM), "");
++
++	return TEST_SUCCESS;
++}
++
++static int
++test_flow_validate_action_limit(void)
++{
++	struct rte_flow_action actions[RTE_FLOW_MAX_ACTION + 1] = { 0 };
++	unsigned int i;
++
++	for (i = 0; i < RTE_DIM(actions); i++)
++		actions[i].type = RTE_FLOW_ACTION_TYPE_VOID;
++
++	actions[RTE_FLOW_MAX_ACTION - 1].type = RTE_FLOW_ACTION_TYPE_END;
++	TEST_ASSERT_SUCCESS(check_accepted("actions at limit", &good_attr,
++			good_pattern, actions), "");
++
++	actions[RTE_FLOW_MAX_ACTION - 1].type = RTE_FLOW_ACTION_TYPE_VOID;
++	actions[RTE_FLOW_MAX_ACTION].type = RTE_FLOW_ACTION_TYPE_END;
++	TEST_ASSERT_SUCCESS(check_validate("actions past limit", &good_attr,
++			good_pattern, actions, EINVAL,
++			RTE_FLOW_ERROR_TYPE_ACTION_NUM), "");
++
++	return TEST_SUCCESS;
++}
++
++/*
++ * The accepted rule goes through the whole lifecycle. This is the only path
++ * that reaches the driver's create, destroy and flush operations, and so the
++ * only one where the library's handling of a successful rule is exercised.
++ */
++static int
++test_flow_rule_lifecycle(void)
++{
++	struct rte_flow_error error;
++	struct rte_flow *flow, *flow2;
++	int ret;
++
++	memset(&error, 0x11, sizeof(error));
++	flow = rte_flow_create(test_port_id, &good_attr, good_pattern,
++			       good_actions, &error);
++	TEST_ASSERT(flow != NULL, "create failed: %s (%s)",
++		    rte_strerror(rte_errno),
++		    error.message != NULL ? error.message : "no message");
++
++	memset(&error, 0x11, sizeof(error));
++	ret = rte_flow_destroy(test_port_id, flow, &error);
++	TEST_ASSERT(ret == 0, "destroy failed: %d (%s)", ret,
++		    rte_strerror(rte_errno));
++
++	/* A handle which was already destroyed is no longer known. */
++	memset(&error, 0x11, sizeof(error));
++	ret = rte_flow_destroy(test_port_id, flow, &error);
++	TEST_ASSERT(ret == -EINVAL, "destroy of stale handle returned %d", ret);
++	TEST_ASSERT(error.type == RTE_FLOW_ERROR_TYPE_HANDLE,
++		    "stale handle error type is %d, expected %d", error.type,
++		    RTE_FLOW_ERROR_TYPE_HANDLE);
++
++	/* Flush releases what is left behind. */
++	flow = rte_flow_create(test_port_id, &good_attr, good_pattern,
++			       good_actions, &error);
++	TEST_ASSERT(flow != NULL, "create failed: %s",
++		    rte_strerror(rte_errno));
++	flow2 = rte_flow_create(test_port_id, &good_attr, good_pattern,
++				good_actions, &error);
++	TEST_ASSERT(flow2 != NULL, "second create failed: %s",
++		    rte_strerror(rte_errno));
++	TEST_ASSERT(flow2 != flow, "two rules got the same handle");
++
++	memset(&error, 0x11, sizeof(error));
++	ret = rte_flow_flush(test_port_id, &error);
++	TEST_ASSERT(ret == 0, "flush failed: %d (%s)", ret,
++		    rte_strerror(rte_errno));
++
++	/* Flushing again with nothing left must still succeed. */
++	ret = rte_flow_flush(test_port_id, &error);
++	TEST_ASSERT(ret == 0, "flush of empty list failed: %d", ret);
++
++	return TEST_SUCCESS;
++}
++
++/* A bad port must be reported as such, not as a bad rule. */
++static int
++test_flow_validate_bad_port(void)
++{
++	struct rte_flow_error error;
++	int ret;
++
++	memset(&error, 0x11, sizeof(error));
++	ret = rte_flow_validate(RTE_MAX_ETHPORTS, NULL, NULL, NULL, &error);
++
++	TEST_ASSERT(ret == -ENODEV, "expected ENODEV, got %d (%s)",
++		    ret, rte_strerror(rte_errno));
++
++	return TEST_SUCCESS;
++}
++
++static struct unit_test_suite flow_validate_testsuite = {
++	.suite_name = "flow validate",
++	.setup = testsuite_setup,
++	.teardown = testsuite_teardown,
++	.unit_test_cases = {
++		TEST_CASE(test_flow_validate_good),
++		TEST_CASE(test_flow_validate_missing_args),
++		TEST_CASE(test_flow_validate_direction),
++		TEST_CASE(test_flow_validate_reserved),
++		TEST_CASE(test_flow_validate_unknown_type),
++		TEST_CASE(test_flow_validate_private_type),
++		TEST_CASE(test_flow_validate_pattern_limit),
++		TEST_CASE(test_flow_validate_action_limit),
++		TEST_CASE(test_flow_rule_lifecycle),
++		TEST_CASE(test_flow_validate_bad_port),
++		TEST_CASE(test_flow_create_checks),
++		TEST_CASE(test_flow_actions_update_checks),
++		TEST_CASES_END()
++	}
++};
++
++static int
++test_flow_validate(void)
++{
++	return unit_test_suite_runner(&flow_validate_testsuite);
++}
++
++REGISTER_FAST_TEST(ethdev_flow_validate_autotest, NOHUGE_OK, ASAN_OK,
++		   test_flow_validate);
 -- 
 2.53.0
 
