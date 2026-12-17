@@ -2,32 +2,32 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8582606A31D
-	for <dpdk-dev@archiver.kernel.org>; Thu, 17 Dec 2026 08:17:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCC3E606A31D
+	for <dpdk-dev@archiver.kernel.org>; Thu, 17 Dec 2026 08:17:17 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id D118640626;
-	Thu, 17 Dec 2026 09:15:55 +0100 (CET)
-Received: from out28-149.mail.aliyun.com (out28-149.mail.aliyun.com
- [115.124.28.149])
- by mails.dpdk.org (Postfix) with ESMTPS id 382CF402DF
+	by mails.dpdk.org (Postfix) with ESMTP id 83D204062A;
+	Thu, 17 Dec 2026 09:15:56 +0100 (CET)
+Received: from out28-173.mail.aliyun.com (out28-173.mail.aliyun.com
+ [115.124.28.173])
+ by mails.dpdk.org (Postfix) with ESMTPS id 4595D402E1
  for <dev@dpdk.org>; Thu, 17 Dec 2026 09:15:47 +0100 (CET)
 X-Alimail-AntiSpam: AC=CONTINUE; BC=0.07436259|-1; CH=green;
  DM=|CONTINUE|false|;
- DS=CONTINUE|ham_system_inform|0.00761926-0.00285725-0.989523;
- FP=14003650775349724846|0|0|0|0|-1|-1|-1;
- HT=maildocker-contentspam033032056217; MF=dimon.zhao@nebula-matrix.com; NM=1;
- PH=DS; RN=4; RT=4; SR=0; TI=SMTPD_---.kPwHfrE_1797495341; 
+ DS=CONTINUE|ham_system_inform|0.0109668-0.00352544-0.985508;
+ FP=13724278124979949166|0|0|0|0|-1|-1|-1;
+ HT=maildocker-contentspam033071069091; MF=dimon.zhao@nebula-matrix.com; NM=1;
+ PH=DS; RN=4; RT=4; SR=0; TI=SMTPD_---.kPwHfqi_1797495340; 
 Received: from
  dimonzhao-1.NEBULA-MATRIX.COM(mailfrom:dimon.zhao@nebula-matrix.com
- fp:SMTPD_---.kPwHfrE_1797495341 cluster:ay29) by smtp.aliyun-inc.com;
- Thu, 17 Dec 2026 16:15:41 +0800
+ fp:SMTPD_---.kPwHfqi_1797495340 cluster:ay29) by smtp.aliyun-inc.com;
+ Thu, 17 Dec 2026 16:15:40 +0800
 From: Dimon Zhao <dimon.zhao@nebula-matrix.com>
 To: dev@dpdk.org
 Cc: Dimon Zhao <dimon.zhao@nebula-matrix.com>,
  Leon Yu <leon.yu@nebula-matrix.com>, Sam Chen <sam.chen@nebula-matrix.com>
-Subject: [PATCH v6 04/11] net/nbl: share resource layer with draco
-Date: Thu, 17 Dec 2026 16:15:20 +0800
-Message-ID: <20261217081529.2670430-5-dimon.zhao@nebula-matrix.com>
+Subject: [PATCH v6 03/11] net/nbl: add draco channel layer
+Date: Thu, 17 Dec 2026 16:15:19 +0800
+Message-ID: <20261217081529.2670430-4-dimon.zhao@nebula-matrix.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217081529.2670430-1-dimon.zhao@nebula-matrix.com>
 References: <20261126073430.3168813-1-dimon.zhao@nebula-matrix.com>
@@ -51,748 +51,454 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use common resource initialization, cleanup and Tx/Rx operations for
-Leonis and Draco. Set up each adapter's resource operations during
-initialization.
+Use common channel initialization and removal callbacks for Leonis
+and draco, and remove the Leonis-specific management wrapper.
 
-Select the hardware statistics table by product and keep each table
-in kernel response order. Use the optional BDF capture operation to
-identify the managing PF on Draco.
+Add draco mailbox descriptor layouts and select descriptor field
+access using the product type in the channel manager. Both native
+mailbox and userdev channels use that field to select the layout.
+Preserve the Leonis descriptor layout and existing ACK synchronization.
 
 Signed-off-by: Dimon Zhao <dimon.zhao@nebula-matrix.com>
 ---
- drivers/net/nbl/meson.build                   |   1 -
- drivers/net/nbl/nbl_core.c                    |   7 +-
- drivers/net/nbl/nbl_dispatch.c                |   2 +-
- drivers/net/nbl/nbl_dispatch.h                |   3 +-
- .../nbl/nbl_hw/nbl_hw_leonis/nbl_res_leonis.c | 254 ---------------
- .../nbl/nbl_hw/nbl_hw_leonis/nbl_res_leonis.h |  10 -
- drivers/net/nbl/nbl_hw/nbl_resource.c         | 301 ++++++++++++++++++
- drivers/net/nbl/nbl_hw/nbl_resource.h         |   7 +-
- .../net/nbl/nbl_include/nbl_def_resource.h    |   8 +-
- drivers/net/nbl/nbl_include/nbl_include.h     |   1 +
- 10 files changed, 317 insertions(+), 277 deletions(-)
- delete mode 100644 drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_res_leonis.c
- delete mode 100644 drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_res_leonis.h
+ drivers/net/nbl/nbl_core.c                    |   6 +-
+ drivers/net/nbl/nbl_hw/nbl_channel.c          | 126 +++++++++++-------
+ drivers/net/nbl/nbl_hw/nbl_channel.h          |  53 ++++++--
+ drivers/net/nbl/nbl_include/nbl_def_channel.h |   4 +-
+ 4 files changed, 125 insertions(+), 64 deletions(-)
 
-diff --git a/drivers/net/nbl/meson.build b/drivers/net/nbl/meson.build
-index afcc6271b5..ed3c8bcbf8 100644
---- a/drivers/net/nbl/meson.build
-+++ b/drivers/net/nbl/meson.build
-@@ -22,5 +22,4 @@ sources = files(
-         'nbl_hw/nbl_resource.c',
-         'nbl_hw/nbl_txrx.c',
-         'nbl_hw/nbl_hw_snic.c',
--        'nbl_hw/nbl_hw_leonis/nbl_res_leonis.c',
- )
 diff --git a/drivers/net/nbl/nbl_core.c b/drivers/net/nbl/nbl_core.c
-index 9a6faf084e..4bd89bad83 100644
+index 3a79b362f1..9a6faf084e 100644
 --- a/drivers/net/nbl/nbl_core.c
 +++ b/drivers/net/nbl/nbl_core.c
-@@ -8,14 +8,16 @@ const struct nbl_product_core_ops nbl_product_core_ops[NBL_PRODUCT_MAX] = {
- 	[NBL_LEONIS_TYPE] = {
- 		.hw_init	= nbl_hw_init_snic,
+@@ -10,12 +10,14 @@ const struct nbl_product_core_ops nbl_product_core_ops[NBL_PRODUCT_MAX] = {
  		.hw_remove	= nbl_hw_remove_snic,
--		.res_init	= nbl_res_init_leonis,
--		.res_remove	= nbl_res_remove_leonis,
-+		.res_init	= nbl_res_init,
-+		.res_remove	= nbl_res_remove,
- 		.chan_init	= nbl_chan_init,
- 		.chan_remove	= nbl_chan_remove,
+ 		.res_init	= nbl_res_init_leonis,
+ 		.res_remove	= nbl_res_remove_leonis,
+-		.chan_init	= nbl_chan_init_leonis,
+-		.chan_remove	= nbl_chan_remove_leonis,
++		.chan_init	= nbl_chan_init,
++		.chan_remove	= nbl_chan_remove,
  	},
  	[NBL_DRACO_TYPE] = {
  		.hw_init	= nbl_hw_init_snic,
  		.hw_remove	= nbl_hw_remove_snic,
-+		.res_init	= nbl_res_init,
-+		.res_remove	= nbl_res_remove,
- 		.chan_init	= nbl_chan_init,
- 		.chan_remove	= nbl_chan_remove,
++		.chan_init	= nbl_chan_init,
++		.chan_remove	= nbl_chan_remove,
  	},
-@@ -49,6 +51,7 @@ int nbl_core_init(struct nbl_adapter *adapter, struct rte_eth_dev *eth_dev)
- 	adapter->pci_dev = pci_dev;
- 	common->eth_dev = eth_dev;
- 	nbl_init_func_caps(pci_dev, &adapter->caps);
-+	common->mgt_pf = 0;
+ };
  
- 	common->is_vf = (pci_dev->id.device_id == NBL_DEVICE_ID_M18100_VF ||
- 			 pci_dev->id.device_id == NBL_DEVICE_ID_M18305_VF);
-diff --git a/drivers/net/nbl/nbl_dispatch.c b/drivers/net/nbl/nbl_dispatch.c
-index f4f1ee4842..ac70146170 100644
---- a/drivers/net/nbl/nbl_dispatch.c
-+++ b/drivers/net/nbl/nbl_dispatch.c
-@@ -1430,7 +1430,7 @@ static int nbl_disp_leonis_uninit(void *p)
+diff --git a/drivers/net/nbl/nbl_hw/nbl_channel.c b/drivers/net/nbl/nbl_hw/nbl_channel.c
+index c08269ff3d..0408919eeb 100644
+--- a/drivers/net/nbl/nbl_hw/nbl_channel.c
++++ b/drivers/net/nbl/nbl_hw/nbl_channel.c
+@@ -4,6 +4,25 @@
+ 
+ #include "nbl_channel.h"
+ 
++static_assert(sizeof(struct nbl_chan_tx_desc) == 64 &&
++	      offsetof(struct nbl_chan_tx_desc, msg_type) == 18 &&
++	      offsetof(struct nbl_chan_tx_desc, data) == 20 &&
++	      offsetof(struct nbl_chan_tx_desc, msgid) == 36,
++	      "Invalid mailbox Tx descriptor layout");
++static_assert(offsetof(struct nbl_chan_tx_desc, buf_len) == 8 &&
++	      offsetof(struct nbl_chan_tx_desc, buf_addr) == 10 &&
++	      offsetof(struct nbl_chan_tx_desc, buf_addr_v2) == 8 &&
++	      offsetof(struct nbl_chan_tx_desc, buf_len_v2) == 16,
++	      "Invalid mailbox Tx buffer layout");
++static_assert(sizeof(struct nbl_chan_rx_desc) == 16 &&
++	      offsetof(struct nbl_chan_rx_desc, buf_addr) == 8,
++	      "Invalid mailbox Rx descriptor layout");
++static_assert(offsetof(struct nbl_chan_rx_desc, buf_len) == 2 &&
++	      offsetof(struct nbl_chan_rx_desc, buf_id) == 6 &&
++	      offsetof(struct nbl_chan_rx_desc, buf_id_v2) == 2 &&
++	      offsetof(struct nbl_chan_rx_desc, buf_len_v2) == 4,
++	      "Invalid mailbox Rx buffer layout");
++
+ static int nbl_chan_send_ack(void *priv, struct nbl_chan_ack_info *chan_ack);
+ static void nbl_chan_set_queue_state(void *priv, enum nbl_chan_queue_state state, u8 set);
+ 
+@@ -153,6 +172,15 @@ do {											\
+ 							_tail_ptr, _qid);		\
+ } while (0)
+ 
++static void nbl_chan_set_rx_desc(struct nbl_chan_rx_desc *desc,
++				enum nbl_product_type product_type,
++				uint64_t buf_addr, uint32_t buf_len)
++{
++	desc->flags = NBL_CHAN_RX_DESC_AVAIL;
++	desc->buf_addr = buf_addr;
++	NBL_CHAN_DESC_W(product_type, desc, buf_len, buf_len);
++}
++
+ static int nbl_chan_prepare_rx_bufs(struct nbl_channel_mgt *chan_mgt,
+ 				    union nbl_chan_info *chan_info)
+ {
+@@ -160,6 +188,7 @@ static int nbl_chan_prepare_rx_bufs(struct nbl_channel_mgt *chan_mgt,
+ 	struct nbl_chan_ring *rxq = &chan_info->mailbox.rxq;
+ 	struct nbl_chan_rx_desc *desc;
+ 	void *hw_priv;
++	uint64_t buf_addr;
+ 	u16 rx_tail_ptr;
+ 	u32 retry_times = 0;
+ 	u16 i;
+@@ -167,9 +196,9 @@ static int nbl_chan_prepare_rx_bufs(struct nbl_channel_mgt *chan_mgt,
+ 	hw_ops = NBL_CHAN_MGT_TO_HW_OPS(chan_mgt);
+ 	desc = rxq->desc;
+ 	for (i = 0; i < chan_info->mailbox.num_rxq_entries - 1; i++) {
+-		desc[i].flags = NBL_CHAN_RX_DESC_AVAIL;
+-		desc[i].buf_addr = rxq->buf_mem.pa + (u64)i * (u64)chan_info->mailbox.rxq_buf_size;
+-		desc[i].buf_len = chan_info->mailbox.rxq_buf_size;
++		buf_addr = rxq->buf_mem.pa + (u64)i * chan_info->mailbox.rxq_buf_size;
++		nbl_chan_set_rx_desc(&desc[i], chan_mgt->product_type, buf_addr,
++				     chan_info->mailbox.rxq_buf_size);
+ 	}
+ 
+ 	rxq->next_to_clean = 0;
+@@ -238,8 +267,7 @@ static int nbl_chan_kick_tx_ring(struct nbl_channel_mgt *chan_mgt,
+ 			NBL_UPDATE_QUEUE_TAIL_PTR(hw_ops, chan_mgt, txq->tail_ptr, NBL_MB_TX_QID);
+ 
+ 		if (i == NBL_CHAN_TX_WAIT_TIMES) {
+-			NBL_LOG(ERR, "chan send message type: %d timeout",
+-				tx_desc->msg_type);
++			NBL_LOG(ERR, "chan send message type: %d timeout", tx_desc->msg_type);
+ 			return -1;
+ 		}
+ 	}
+@@ -295,7 +323,7 @@ static void nbl_chan_recv_ack_msg(void *priv, uint16_t srcid, uint16_t msgid,
+ 	if (wait_head->ack_err >= 0 && (data_len > 3 * sizeof(uint32_t))) {
+ 		/* the mailbox msg parameter structure may change */
+ 		if (data_len - 3 * sizeof(uint32_t) != wait_head->ack_data_len)
+-			NBL_LOG(INFO, "payload_len does not match ack_len!,"
++			NBL_LOG(DEBUG, "payload_len does not match ack_len!,"
+ 				" srcid:%u, msgtype:%u, msgid:%u, ack_msgid %u,"
+ 				" data_len:%u, ack_data_len:%u",
+ 				srcid, ack_msgtype, msgid,
+@@ -328,11 +356,11 @@ static void nbl_chan_recv_msg(struct nbl_channel_mgt *chan_mgt, void *data)
+ 	}
+ 
+ 	if (tx_desc->data_len) {
+-		payload = (void *)tx_desc->data;
++		payload = tx_desc->data;
+ 		payload_len = tx_desc->data_len;
+ 	} else {
+ 		payload = (void *)(tx_desc + 1);
+-		payload_len = tx_desc->buf_len;
++		payload_len = NBL_CHAN_DESC_R(chan_mgt->product_type, tx_desc, buf_len);
+ 	}
+ 
+ 	msg_handler = &chan_mgt->msg_handler[msg_type];
+@@ -352,6 +380,7 @@ static void nbl_chan_advance_rx_ring(struct nbl_channel_mgt *chan_mgt,
+ {
+ 	const struct nbl_hw_ops *hw_ops;
+ 	struct nbl_chan_rx_desc *rx_desc;
++	uint64_t buf_addr;
+ 	u16 next_to_use;
+ 
+ 	hw_ops = NBL_CHAN_MGT_TO_HW_OPS(chan_mgt);
+@@ -359,10 +388,9 @@ static void nbl_chan_advance_rx_ring(struct nbl_channel_mgt *chan_mgt,
+ 	next_to_use = rxq->next_to_use;
+ 	rx_desc = NBL_CHAN_RX_DESC(rxq, next_to_use);
+ 
+-	rx_desc->flags = NBL_CHAN_RX_DESC_AVAIL;
+-	rx_desc->buf_addr = rxq->buf_mem.pa +
+-				(u64)chan_info->mailbox.rxq_buf_size * (u64)next_to_use;
+-	rx_desc->buf_len = chan_info->mailbox.rxq_buf_size;
++	buf_addr = rxq->buf_mem.pa + (u64)next_to_use * chan_info->mailbox.rxq_buf_size;
++	nbl_chan_set_rx_desc(rx_desc, chan_mgt->product_type, buf_addr,
++			     chan_info->mailbox.rxq_buf_size);
+ 
+ 	rte_wmb();
+ 	rxq->next_to_use++;
+@@ -400,14 +428,16 @@ static void nbl_chan_clean_queue(void *priv)
+ 	rxq->next_to_clean = next_to_clean;
  }
  
- static struct nbl_product_dispatch_ops nbl_product_dispatch_ops[NBL_PRODUCT_MAX] = {
--	{
-+	[NBL_LEONIS_TYPE] = {
- 		.dispatch_init		= nbl_disp_leonis_init,
- 		.dispatch_uninit	= nbl_disp_leonis_uninit,
- 	},
-diff --git a/drivers/net/nbl/nbl_dispatch.h b/drivers/net/nbl/nbl_dispatch.h
-index d1572769fe..ee73ab25b2 100644
---- a/drivers/net/nbl/nbl_dispatch.h
-+++ b/drivers/net/nbl/nbl_dispatch.h
-@@ -8,7 +8,8 @@
- #include "nbl_ethdev.h"
+-static uint16_t nbl_chan_update_txqueue(union nbl_chan_info *chan_info,
++static uint16_t nbl_chan_update_txqueue(struct nbl_channel_mgt *chan_mgt,
+ 					uint16_t dstid,
+ 					enum nbl_chan_msg_type msg_type,
+ 					void *arg, size_t arg_len)
+ {
++	union nbl_chan_info *chan_info = NBL_CHAN_MGT_TO_CHAN_INFO(chan_mgt);
+ 	struct nbl_chan_ring *txq;
+ 	struct nbl_chan_tx_desc *tx_desc;
+ 	struct nbl_chan_waitqueue_head *wait_head;
++	enum nbl_product_type product_type = chan_mgt->product_type;
+ 	uint64_t pa;
+ 	void *va;
+ 	uint16_t next_to_use;
+@@ -438,12 +468,12 @@ static uint16_t nbl_chan_update_txqueue(union nbl_chan_info *chan_info,
  
- #define NBL_DISP_MGT_TO_RES_OPS_TBL(disp_mgt)	((disp_mgt)->res_ops_tbl)
--#define NBL_DISP_MGT_TO_RES_OPS(disp_mgt)	(NBL_DISP_MGT_TO_RES_OPS_TBL(disp_mgt)->ops)
-+#define NBL_DISP_MGT_TO_RES_OPS(disp_mgt)	\
-+	NBL_RES_OPS_TBL_TO_OPS(NBL_DISP_MGT_TO_RES_OPS_TBL(disp_mgt))
- #define NBL_DISP_MGT_TO_RES_PRIV(disp_mgt)	(NBL_DISP_MGT_TO_RES_OPS_TBL(disp_mgt)->priv)
- #define NBL_DISP_MGT_TO_CHAN_OPS_TBL(disp_mgt)	((disp_mgt)->chan_ops_tbl)
- #define NBL_DISP_MGT_TO_CHAN_OPS(disp_mgt)	(NBL_DISP_MGT_TO_CHAN_OPS_TBL(disp_mgt)->ops)
-diff --git a/drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_res_leonis.c b/drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_res_leonis.c
-deleted file mode 100644
-index 6f0694392f..0000000000
---- a/drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_res_leonis.c
-+++ /dev/null
-@@ -1,254 +0,0 @@
--/* SPDX-License-Identifier: BSD-3-Clause
-- * Copyright 2025 Nebulamatrix Technology Co., Ltd.
-- */
--
--#include "nbl_res_leonis.h"
--
--/* store statistics names */
--struct nbl_xstats_name {
--	char name[RTE_ETH_XSTATS_NAME_SIZE];
--};
--
--static const struct nbl_xstats_name nbl_stats_strings[] = {
--	{"eth_frames_tx"},
--	{"eth_frames_tx_ok"},
--	{"eth_frames_tx_badfcs"},
--	{"eth_unicast_frames_tx_ok"},
--	{"eth_multicast_frames_tx_ok"},
--	{"eth_broadcast_frames_tx_ok"},
--	{"eth_macctrl_frames_tx_ok"},
--	{"eth_fragment_frames_tx"},
--	{"eth_fragment_frames_tx_ok"},
--	{"eth_pause_frames_tx"},
--	{"eth_pause_macctrl_frames_tx"},
--	{"eth_pfc_frames_tx"},
--	{"eth_pfc_frames_tx_prio0"},
--	{"eth_pfc_frames_tx_prio1"},
--	{"eth_pfc_frames_tx_prio2"},
--	{"eth_pfc_frames_tx_prio3"},
--	{"eth_pfc_frames_tx_prio4"},
--	{"eth_pfc_frames_tx_prio5"},
--	{"eth_pfc_frames_tx_prio6"},
--	{"eth_pfc_frames_tx_prio7"},
--	{"eth_verify_frames_tx"},
--	{"eth_respond_frames_tx"},
--	{"eth_frames_tx_64B"},
--	{"eth_frames_tx_65_to_127B"},
--	{"eth_frames_tx_128_to_255B"},
--	{"eth_frames_tx_256_to_511B"},
--	{"eth_frames_tx_512_to_1023B"},
--	{"eth_frames_tx_1024_to_1535B"},
--	{"eth_frames_tx_1536_to_2047B"},
--	{"eth_frames_tx_2048_to_MAXB"},
--	{"eth_undersize_frames_tx_goodfcs"},
--	{"eth_oversize_frames_tx_goodfcs"},
--	{"eth_undersize_frames_tx_badfcs"},
--	{"eth_oversize_frames_tx_badfcs"},
--	{"eth_octets_tx"},
--	{"eth_octets_tx_ok"},
--	{"eth_octets_tx_badfcs"},
--	{"eth_frames_rx"},
--	{"eth_frames_rx_ok"},
--	{"eth_frames_rx_badfcs"},
--	{"eth_undersize_frames_rx_goodfcs"},
--	{"eth_undersize_frames_rx_badfcs"},
--	{"eth_oversize_frames_rx_goodfcs"},
--	{"eth_oversize_frames_rx_badfcs"},
--	{"eth_frames_rx_misc_error"},
--	{"eth_frames_rx_misc_dropped"},
--	{"eth_unicast_frames_rx_ok"},
--	{"eth_multicast_frames_rx_ok"},
--	{"eth_broadcast_frames_rx_ok"},
--	{"eth_pause_frames_rx"},
--	{"eth_pfc_frames_rx"},
--	{"eth_pfc_frames_rx_prio0"},
--	{"eth_pfc_frames_rx_prio1"},
--	{"eth_pfc_frames_rx_prio2"},
--	{"eth_pfc_frames_rx_prio3"},
--	{"eth_pfc_frames_rx_prio4"},
--	{"eth_pfc_frames_rx_prio5"},
--	{"eth_pfc_frames_rx_prio6"},
--	{"eth_pfc_frames_rx_prio7"},
--	{"eth_macctrl_frames_rx"},
--	{"eth_verify_frames_rx_ok"},
--	{"eth_respond_frames_rx_ok"},
--	{"eth_fragment_frames_rx_ok"},
--	{"eth_fragment_rx_smdc_nocontext"},
--	{"eth_fragment_rx_smds_seq_error"},
--	{"eth_fragment_rx_smdc_seq_error"},
--	{"eth_fragment_rx_frag_cnt_error"},
--	{"eth_frames_assembled_ok"},
--	{"eth_frames_assembled_error"},
--	{"eth_frames_rx_64B"},
--	{"eth_frames_rx_65_to_127B"},
--	{"eth_frames_rx_128_to_255B"},
--	{"eth_frames_rx_256_to_511B"},
--	{"eth_frames_rx_512_to_1023B"},
--	{"eth_frames_rx_1024_to_1535B"},
--	{"eth_frames_rx_1536_to_2047B"},
--	{"eth_frames_rx_2048_to_MAXB"},
--	{"eth_octets_rx"},
--	{"eth_octets_rx_ok"},
--	{"eth_octets_rx_badfcs"},
--	{"eth_octets_rx_dropped"},
--};
--
--static int nbl_get_xstats_cnt(__rte_unused void *priv, u16 *xstats_cnt)
--{
--	*xstats_cnt = ARRAY_SIZE(nbl_stats_strings);
--	return 0;
--}
--
--static int nbl_get_xstats_names(__rte_unused void *priv,
--				struct rte_eth_xstat_name *xstats_names,
--				u16 need_xstats_cnt, u16 *xstats_cnt)
--{
--	u32 i = 0;
--	u16 count = *xstats_cnt;
--
--	for (i = 0; i < need_xstats_cnt; i++) {
--		strlcpy(xstats_names[count].name, nbl_stats_strings[i].name,
--			sizeof(nbl_stats_strings[count].name));
--		count++;
--	}
--	*xstats_cnt = count;
--	return 0;
--}
--
--static struct nbl_resource_ops nbl_res_ops = {
--	.get_hw_xstats_cnt = nbl_get_xstats_cnt,
--	.get_hw_xstats_names = nbl_get_xstats_names,
--};
--
--static bool is_ops_inited;
--
--static void nbl_res_remove_ops(struct nbl_resource_ops_tbl **res_ops_tbl)
--{
--	free(*res_ops_tbl);
--	*res_ops_tbl = NULL;
--}
--
--static int nbl_res_setup_ops(struct nbl_resource_ops_tbl **res_ops_tbl,
--			     struct nbl_resource_mgt_leonis *res_mgt_leonis)
--{
--	int ret = 0;
--
--	*res_ops_tbl = calloc(1, sizeof(struct nbl_resource_ops_tbl));
--	if (!*res_ops_tbl)
--		return -ENOMEM;
--
--	if (!is_ops_inited) {
--		ret = nbl_txrx_setup_ops(&nbl_res_ops);
--		if (ret)
--			goto set_ops_failed;
--
--		is_ops_inited = true;
--	}
--
--	NBL_RES_OPS_TBL_TO_OPS(*res_ops_tbl) = &nbl_res_ops;
--	NBL_RES_OPS_TBL_TO_PRIV(*res_ops_tbl) = res_mgt_leonis;
--
--	return ret;
--
--set_ops_failed:
--	free(*res_ops_tbl);
--	*res_ops_tbl = NULL;
--	return ret;
--}
--
--static void nbl_res_stop(struct nbl_resource_mgt_leonis *res_mgt_leonis)
--{
--	struct nbl_resource_mgt *res_mgt = &res_mgt_leonis->res_mgt;
--	nbl_txrx_mgt_stop(res_mgt);
--}
--
--static int nbl_res_start(struct nbl_resource_mgt_leonis *res_mgt_leonis)
--{
--	struct nbl_resource_mgt *res_mgt = &res_mgt_leonis->res_mgt;
--	int ret;
--
--	res_mgt->res_info.base_qid = 0;
--
--	ret = nbl_txrx_mgt_start(res_mgt);
--	if (ret)
--		goto txrx_failed;
--
--	return 0;
--
--txrx_failed:
--	return ret;
--}
--
--static void
--nbl_res_remove_res_mgt(struct nbl_resource_mgt_leonis **res_mgt_leonis)
--{
--	rte_free(*res_mgt_leonis);
--	*res_mgt_leonis = NULL;
--}
--
--static int
--nbl_res_setup_res_mgt(struct nbl_resource_mgt_leonis **res_mgt_leonis)
--{
--	*res_mgt_leonis = rte_zmalloc("nbl_res_mgt",
--				      sizeof(struct nbl_resource_mgt_leonis),
--				      0);
--	if (!*res_mgt_leonis)
--		return -ENOMEM;
--
--	return 0;
--}
--
--int nbl_res_init_leonis(void *p, struct rte_eth_dev *eth_dev)
--{
--	struct nbl_resource_mgt_leonis **res_mgt_leonis;
--	struct nbl_resource_ops_tbl **res_ops_tbl;
--	struct nbl_hw_ops_tbl *hw_ops_tbl;
--	struct nbl_channel_ops_tbl *chan_ops_tbl;
--	struct nbl_adapter *adapter = (struct nbl_adapter *)p;
--	int ret = 0;
--
--	res_mgt_leonis = (struct nbl_resource_mgt_leonis **)&NBL_ADAPTER_TO_RES_MGT(adapter);
--	res_ops_tbl = &NBL_ADAPTER_TO_RES_OPS_TBL(adapter);
--	hw_ops_tbl = NBL_ADAPTER_TO_HW_OPS_TBL(adapter);
--	chan_ops_tbl = NBL_ADAPTER_TO_CHAN_OPS_TBL(adapter);
--
--	ret = nbl_res_setup_res_mgt(res_mgt_leonis);
--	if (ret)
--		goto setup_mgt_fail;
--
--	NBL_RES_MGT_TO_CHAN_OPS_TBL(&(*res_mgt_leonis)->res_mgt) = chan_ops_tbl;
--	NBL_RES_MGT_TO_HW_OPS_TBL(&(*res_mgt_leonis)->res_mgt) = hw_ops_tbl;
--	NBL_RES_MGT_TO_ETH_DEV(&(*res_mgt_leonis)->res_mgt) = eth_dev;
--	NBL_RES_MGT_TO_COMMON(&(*res_mgt_leonis)->res_mgt) = &adapter->common;
--
--	ret = nbl_res_start(*res_mgt_leonis);
--	if (ret)
--		goto start_fail;
--
--	ret = nbl_res_setup_ops(res_ops_tbl, *res_mgt_leonis);
--	if (ret)
--		goto setup_ops_fail;
--
--	return 0;
--
--setup_ops_fail:
--	nbl_res_stop(*res_mgt_leonis);
--start_fail:
--	nbl_res_remove_res_mgt(res_mgt_leonis);
--setup_mgt_fail:
--	return ret;
--}
--
--void nbl_res_remove_leonis(void *p)
--{
--	struct nbl_resource_mgt_leonis **res_mgt_leonis;
--	struct nbl_resource_ops_tbl **res_ops_tbl;
--	struct nbl_adapter *adapter = (struct nbl_adapter *)p;
--
--	res_mgt_leonis = (struct nbl_resource_mgt_leonis **)&NBL_ADAPTER_TO_RES_MGT(adapter);
--	res_ops_tbl = &NBL_ADAPTER_TO_RES_OPS_TBL(adapter);
--
--	nbl_res_remove_ops(res_ops_tbl);
--	nbl_res_stop(*res_mgt_leonis);
--	nbl_res_remove_res_mgt(res_mgt_leonis);
--}
-diff --git a/drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_res_leonis.h b/drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_res_leonis.h
-deleted file mode 100644
-index d14f868d55..0000000000
---- a/drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_res_leonis.h
-+++ /dev/null
-@@ -1,10 +0,0 @@
--/* SPDX-License-Identifier: BSD-3-Clause
-- * Copyright 2025 Nebulamatrix Technology Co., Ltd.
-- */
--
--#ifndef _NBL_RES_LEONIS_H_
--#define _NBL_RES_LEONIS_H_
--
--#include "nbl_resource.h"
--
--#endif
-diff --git a/drivers/net/nbl/nbl_hw/nbl_resource.c b/drivers/net/nbl/nbl_hw/nbl_resource.c
-index 47baaa2a91..a9898e0451 100644
---- a/drivers/net/nbl/nbl_hw/nbl_resource.c
-+++ b/drivers/net/nbl/nbl_hw/nbl_resource.c
-@@ -3,3 +3,304 @@
-  */
+ 	if (arg_len > NBL_CHAN_TX_DESC_EMBEDDED_DATA_LEN) {
+ 		memcpy(va, arg, arg_len);
+-		tx_desc->buf_addr = pa;
+-		tx_desc->buf_len = arg_len;
++		NBL_CHAN_DESC_W(product_type, tx_desc, buf_addr, pa);
++		NBL_CHAN_DESC_W(product_type, tx_desc, buf_len, arg_len);
+ 		tx_desc->data_len = 0;
+ 	} else {
+ 		memcpy(tx_desc->data, arg, arg_len);
+-		tx_desc->buf_len = 0;
++		NBL_CHAN_DESC_W(product_type, tx_desc, buf_len, 0);
+ 		tx_desc->data_len = arg_len;
+ 	}
+ 	tx_desc->flags = NBL_CHAN_TX_DESC_AVAIL;
+@@ -473,7 +503,7 @@ static int nbl_chan_send_msg(void *priv, struct nbl_chan_send_info *chan_send)
+ 	chan_info = NBL_CHAN_MGT_TO_CHAN_INFO(chan_mgt);
  
- #include "nbl_resource.h"
-+
-+struct nbl_xstats_name {
-+	char name[RTE_ETH_XSTATS_NAME_SIZE];
-+};
-+
-+struct nbl_res_xstats_info {
-+	const struct nbl_xstats_name *table;
-+	u16 count;
-+};
-+
-+static const struct nbl_xstats_name nbl_leonis_xstats[] = {
-+	{ .name = "eth_frames_tx" },
-+	{ .name = "eth_frames_tx_ok" },
-+	{ .name = "eth_frames_tx_badfcs" },
-+	{ .name = "eth_unicast_frames_tx_ok" },
-+	{ .name = "eth_multicast_frames_tx_ok" },
-+	{ .name = "eth_broadcast_frames_tx_ok" },
-+	{ .name = "eth_macctrl_frames_tx_ok" },
-+	{ .name = "eth_fragment_frames_tx" },
-+	{ .name = "eth_fragment_frames_tx_ok" },
-+	{ .name = "eth_pause_frames_tx" },
-+	{ .name = "eth_pause_macctrl_frames_tx" },
-+	{ .name = "eth_pfc_frames_tx" },
-+	{ .name = "eth_pfc_frames_tx_prio0" },
-+	{ .name = "eth_pfc_frames_tx_prio1" },
-+	{ .name = "eth_pfc_frames_tx_prio2" },
-+	{ .name = "eth_pfc_frames_tx_prio3" },
-+	{ .name = "eth_pfc_frames_tx_prio4" },
-+	{ .name = "eth_pfc_frames_tx_prio5" },
-+	{ .name = "eth_pfc_frames_tx_prio6" },
-+	{ .name = "eth_pfc_frames_tx_prio7" },
-+	{ .name = "eth_verify_frames_tx" },
-+	{ .name = "eth_respond_frames_tx" },
-+	{ .name = "eth_frames_tx_64B" },
-+	{ .name = "eth_frames_tx_65_to_127B" },
-+	{ .name = "eth_frames_tx_128_to_255B" },
-+	{ .name = "eth_frames_tx_256_to_511B" },
-+	{ .name = "eth_frames_tx_512_to_1023B" },
-+	{ .name = "eth_frames_tx_1024_to_1535B" },
-+	{ .name = "eth_frames_tx_1536_to_2047B" },
-+	{ .name = "eth_frames_tx_2048_to_MAXB" },
-+	{ .name = "eth_undersize_frames_tx_goodfcs" },
-+	{ .name = "eth_oversize_frames_tx_goodfcs" },
-+	{ .name = "eth_undersize_frames_tx_badfcs" },
-+	{ .name = "eth_oversize_frames_tx_badfcs" },
-+	{ .name = "eth_octets_tx" },
-+	{ .name = "eth_octets_tx_ok" },
-+	{ .name = "eth_octets_tx_badfcs" },
-+	{ .name = "eth_frames_rx" },
-+	{ .name = "eth_frames_rx_ok" },
-+	{ .name = "eth_frames_rx_badfcs" },
-+	{ .name = "eth_undersize_frames_rx_goodfcs" },
-+	{ .name = "eth_undersize_frames_rx_badfcs" },
-+	{ .name = "eth_oversize_frames_rx_goodfcs" },
-+	{ .name = "eth_oversize_frames_rx_badfcs" },
-+	{ .name = "eth_frames_rx_misc_error" },
-+	{ .name = "eth_frames_rx_misc_dropped" },
-+	{ .name = "eth_unicast_frames_rx_ok" },
-+	{ .name = "eth_multicast_frames_rx_ok" },
-+	{ .name = "eth_broadcast_frames_rx_ok" },
-+	{ .name = "eth_pause_frames_rx" },
-+	{ .name = "eth_pfc_frames_rx" },
-+	{ .name = "eth_pfc_frames_rx_prio0" },
-+	{ .name = "eth_pfc_frames_rx_prio1" },
-+	{ .name = "eth_pfc_frames_rx_prio2" },
-+	{ .name = "eth_pfc_frames_rx_prio3" },
-+	{ .name = "eth_pfc_frames_rx_prio4" },
-+	{ .name = "eth_pfc_frames_rx_prio5" },
-+	{ .name = "eth_pfc_frames_rx_prio6" },
-+	{ .name = "eth_pfc_frames_rx_prio7" },
-+	{ .name = "eth_macctrl_frames_rx" },
-+	{ .name = "eth_verify_frames_rx_ok" },
-+	{ .name = "eth_respond_frames_rx_ok" },
-+	{ .name = "eth_fragment_frames_rx_ok" },
-+	{ .name = "eth_fragment_rx_smdc_nocontext" },
-+	{ .name = "eth_fragment_rx_smds_seq_error" },
-+	{ .name = "eth_fragment_rx_smdc_seq_error" },
-+	{ .name = "eth_fragment_rx_frag_cnt_error" },
-+	{ .name = "eth_frames_assembled_ok" },
-+	{ .name = "eth_frames_assembled_error" },
-+	{ .name = "eth_frames_rx_64B" },
-+	{ .name = "eth_frames_rx_65_to_127B" },
-+	{ .name = "eth_frames_rx_128_to_255B" },
-+	{ .name = "eth_frames_rx_256_to_511B" },
-+	{ .name = "eth_frames_rx_512_to_1023B" },
-+	{ .name = "eth_frames_rx_1024_to_1535B" },
-+	{ .name = "eth_frames_rx_1536_to_2047B" },
-+	{ .name = "eth_frames_rx_2048_to_MAXB" },
-+	{ .name = "eth_octets_rx" },
-+	{ .name = "eth_octets_rx_ok" },
-+	{ .name = "eth_octets_rx_badfcs" },
-+	{ .name = "eth_octets_rx_dropped" },
-+};
-+
-+static const struct nbl_xstats_name nbl_draco_xstats[] = {
-+	{ .name = "eth_rx_prio0_packets" },
-+	{ .name = "eth_rx_prio0_bytes" },
-+	{ .name = "eth_rx_prio0_drop_packets" },
-+	{ .name = "eth_tx_prio0_packets" },
-+	{ .name = "eth_tx_prio0_bytes" },
-+	{ .name = "eth_tx_prio0_drop_packets" },
-+	{ .name = "eth_rx_prio1_packets" },
-+	{ .name = "eth_rx_prio1_bytes" },
-+	{ .name = "eth_rx_prio1_drop_packets" },
-+	{ .name = "eth_tx_prio1_packets" },
-+	{ .name = "eth_tx_prio1_bytes" },
-+	{ .name = "eth_tx_prio1_drop_packets" },
-+	{ .name = "eth_rx_prio2_packets" },
-+	{ .name = "eth_rx_prio2_bytes" },
-+	{ .name = "eth_rx_prio2_drop_packets" },
-+	{ .name = "eth_tx_prio2_packets" },
-+	{ .name = "eth_tx_prio2_bytes" },
-+	{ .name = "eth_tx_prio2_drop_packets" },
-+	{ .name = "eth_rx_prio3_packets" },
-+	{ .name = "eth_rx_prio3_bytes" },
-+	{ .name = "eth_rx_prio3_drop_packets" },
-+	{ .name = "eth_tx_prio3_packets" },
-+	{ .name = "eth_tx_prio3_bytes" },
-+	{ .name = "eth_tx_prio3_drop_packets" },
-+	{ .name = "eth_rx_prio4_packets" },
-+	{ .name = "eth_rx_prio4_bytes" },
-+	{ .name = "eth_rx_prio4_drop_packets" },
-+	{ .name = "eth_tx_prio4_packets" },
-+	{ .name = "eth_tx_prio4_bytes" },
-+	{ .name = "eth_tx_prio4_drop_packets" },
-+	{ .name = "eth_rx_prio5_packets" },
-+	{ .name = "eth_rx_prio5_bytes" },
-+	{ .name = "eth_rx_prio5_drop_packets" },
-+	{ .name = "eth_tx_prio5_packets" },
-+	{ .name = "eth_tx_prio5_bytes" },
-+	{ .name = "eth_tx_prio5_drop_packets" },
-+	{ .name = "eth_rx_prio6_packets" },
-+	{ .name = "eth_rx_prio6_bytes" },
-+	{ .name = "eth_rx_prio6_drop_packets" },
-+	{ .name = "eth_tx_prio6_packets" },
-+	{ .name = "eth_tx_prio6_bytes" },
-+	{ .name = "eth_tx_prio6_drop_packets" },
-+	{ .name = "eth_rx_prio7_packets" },
-+	{ .name = "eth_rx_prio7_bytes" },
-+	{ .name = "eth_rx_prio7_drop_packets" },
-+	{ .name = "eth_tx_prio7_packets" },
-+	{ .name = "eth_tx_prio7_bytes" },
-+	{ .name = "eth_tx_prio7_drop_packets" },
-+	{ .name = "eth_frames_txd" },
-+	{ .name = "eth_frames_txd_ok" },
-+	{ .name = "eth_unicast_frames_txd" },
-+	{ .name = "eth_multicast_frames_txd" },
-+	{ .name = "eth_multicast_frames_txd_ok" },
-+	{ .name = "eth_broadcast_frames_txd" },
-+	{ .name = "eth_broadcast_frames_txd_ok" },
-+	{ .name = "eth_underflow_error_frames_txd" },
-+	{ .name = "eth_pause_frames_txd" },
-+	{ .name = "eth_vlan_frames_txd" },
-+	{ .name = "eth_frames_txd_64B" },
-+	{ .name = "eth_frames_txd_65_to_127B" },
-+	{ .name = "eth_frames_txd_128_to_255B" },
-+	{ .name = "eth_frames_txd_256_to_511B" },
-+	{ .name = "eth_frames_txd_512_to_1023B" },
-+	{ .name = "eth_frames_txd_1024_to_MAXB" },
-+	{ .name = "eth_octets_txd" },
-+	{ .name = "eth_frames_rxd" },
-+	{ .name = "eth_undersize_frames_rxd_good" },
-+	{ .name = "eth_oversize_frames_rxd_good" },
-+	{ .name = "eth_unicast_frames_rxd_ok" },
-+	{ .name = "eth_multicast_frames_rxd_ok" },
-+	{ .name = "eth_broadcast_frames_rxd_ok" },
-+	{ .name = "eth_crc_error_frames_rxd" },
-+	{ .name = "eth_runt_error_frames_rxd" },
-+	{ .name = "eth_jabber_error_frames_rxd" },
-+	{ .name = "eth_length_error_frames_rxd" },
-+	{ .name = "eth_out_of_range_type_frames_rxd" },
-+	{ .name = "eth_pause_frames_rxd" },
-+	{ .name = "eth_vlan_frames_rxd" },
-+	{ .name = "eth_watchdog_error_frames_rxd" },
-+	{ .name = "eth_frames_rxd_64B" },
-+	{ .name = "eth_frames_rxd_65_to_127B" },
-+	{ .name = "eth_frames_rxd_128_to_255B" },
-+	{ .name = "eth_frames_rxd_256_to_511B" },
-+	{ .name = "eth_frames_rxd_512_to_1023B" },
-+	{ .name = "eth_frames_rxd_1024_to_MAXB" },
-+	{ .name = "eth_octets_rxd" },
-+	{ .name = "eth_octets_rxd_ok" },
-+};
-+
-+static const struct nbl_res_xstats_info nbl_res_xstats[NBL_PRODUCT_MAX] = {
-+	[NBL_LEONIS_TYPE] = {
-+		.table = nbl_leonis_xstats,
-+		.count = ARRAY_SIZE(nbl_leonis_xstats),
-+	},
-+	[NBL_DRACO_TYPE] = {
-+		.table = nbl_draco_xstats,
-+		.count = ARRAY_SIZE(nbl_draco_xstats),
-+	},
-+};
-+
-+static int nbl_get_xstats_cnt(void *priv, u16 *xstats_cnt)
-+{
-+	const struct nbl_resource_mgt *res_mgt = priv;
-+
-+	*xstats_cnt = res_mgt->xstats->count;
-+	return 0;
-+}
-+
-+static int nbl_get_xstats_names(void *priv, struct rte_eth_xstat_name *xstats_names,
-+			       u16 need_xstats_cnt, u16 *xstats_cnt)
-+{
-+	const struct nbl_resource_mgt *res_mgt = priv;
-+	u16 count = *xstats_cnt;
-+	u16 i;
-+
-+	if (need_xstats_cnt > res_mgt->xstats->count)
-+		return -EINVAL;
-+
-+	for (i = 0; i < need_xstats_cnt; i++, count++)
-+		strlcpy(xstats_names[count].name, res_mgt->xstats->table[i].name,
-+			sizeof(xstats_names[count].name));
-+	*xstats_cnt = count;
-+	return 0;
-+}
-+
-+static struct nbl_resource_ops nbl_res_ops = {
-+	.get_hw_xstats_cnt = nbl_get_xstats_cnt,
-+	.get_hw_xstats_names = nbl_get_xstats_names,
-+};
-+
-+static int nbl_res_start(struct nbl_resource_mgt *res_mgt)
-+{
-+	const struct nbl_hw_ops *hw_ops = NBL_RES_MGT_TO_HW_OPS(res_mgt);
-+	struct nbl_common_info *common = NBL_RES_MGT_TO_COMMON(res_mgt);
-+	u16 mgt_pf;
-+	int ret;
-+
-+	if (hw_ops->capture_bdf) {
-+		ret = hw_ops->capture_bdf(NBL_RES_MGT_TO_HW_PRIV(res_mgt), &mgt_pf);
-+		if (ret)
-+			return ret;
-+		common->mgt_pf = mgt_pf;
-+	}
-+
-+	return nbl_txrx_mgt_start(res_mgt);
-+}
-+
-+int nbl_res_init(void *p, struct rte_eth_dev *eth_dev)
-+{
-+	struct nbl_adapter *adapter = p;
-+	struct nbl_resource_mgt *res_mgt;
-+	struct nbl_resource_ops_tbl *res_ops_tbl;
-+	struct nbl_resource_ops *res_ops;
-+	int ret;
-+
-+	res_mgt = rte_zmalloc("nbl_res_mgt", sizeof(*res_mgt), 0);
-+	if (!res_mgt)
-+		return -ENOMEM;
-+
-+	res_mgt->eth_dev = eth_dev;
-+	res_mgt->common = NBL_ADAPTER_TO_COMMON(adapter);
-+	res_mgt->chan_ops_tbl = NBL_ADAPTER_TO_CHAN_OPS_TBL(adapter);
-+	res_mgt->hw_ops_tbl = NBL_ADAPTER_TO_HW_OPS_TBL(adapter);
-+	res_mgt->xstats = &nbl_res_xstats[adapter->caps.product_type];
-+
-+	ret = nbl_res_start(res_mgt);
-+	if (ret)
-+		goto free_res_mgt;
-+
-+	res_ops_tbl = calloc(1, sizeof(*res_ops_tbl));
-+	if (!res_ops_tbl) {
-+		ret = -ENOMEM;
-+		goto stop_txrx;
-+	}
-+
-+	res_ops = NBL_RES_OPS_TBL_TO_OPS(res_ops_tbl);
-+	*res_ops = nbl_res_ops;
-+	ret = nbl_txrx_setup_ops(res_ops);
-+	if (ret)
-+		goto free_res_ops_tbl;
-+
-+	NBL_RES_OPS_TBL_TO_PRIV(res_ops_tbl) = res_mgt;
-+	NBL_ADAPTER_TO_RES_MGT(adapter) = res_mgt;
-+	NBL_ADAPTER_TO_RES_OPS_TBL(adapter) = res_ops_tbl;
-+	return 0;
-+
-+free_res_ops_tbl:
-+	free(res_ops_tbl);
-+stop_txrx:
-+	nbl_txrx_mgt_stop(res_mgt);
-+free_res_mgt:
-+	rte_free(res_mgt);
-+	return ret;
-+}
-+
-+void nbl_res_remove(void *p)
-+{
-+	struct nbl_adapter *adapter = p;
-+	struct nbl_resource_mgt *res_mgt = NBL_ADAPTER_TO_RES_MGT(adapter);
-+
-+	free(NBL_ADAPTER_TO_RES_OPS_TBL(adapter));
-+	NBL_ADAPTER_TO_RES_OPS_TBL(adapter) = NULL;
-+	nbl_txrx_mgt_stop(res_mgt);
-+	rte_free(res_mgt);
-+	NBL_ADAPTER_TO_RES_MGT(adapter) = NULL;
-+}
-diff --git a/drivers/net/nbl/nbl_hw/nbl_resource.h b/drivers/net/nbl/nbl_hw/nbl_resource.h
-index f2182ba6bc..b29d5d1036 100644
---- a/drivers/net/nbl/nbl_hw/nbl_resource.h
-+++ b/drivers/net/nbl/nbl_hw/nbl_resource.h
-@@ -227,6 +227,8 @@ struct nbl_res_info {
- 	u16 *pf_qid_to_lcore_id;
- };
+ 	rte_spinlock_lock(&chan_info->mailbox.txq_lock);
+-	msgid = nbl_chan_update_txqueue(chan_info, chan_send->dstid,
++	msgid = nbl_chan_update_txqueue(chan_mgt, chan_send->dstid,
+ 					chan_send->msg_type,
+ 					chan_send->arg, chan_send->arg_len);
  
-+struct nbl_res_xstats_info;
-+
- struct nbl_resource_mgt {
- 	struct rte_eth_dev *eth_dev;
- 	struct nbl_channel_ops_tbl *chan_ops_tbl;
-@@ -234,10 +236,7 @@ struct nbl_resource_mgt {
- 	struct nbl_txrx_mgt *txrx_mgt;
+@@ -926,7 +956,7 @@ static void nbl_chan_remove_state_bitmap(void *priv)
+ }
+ 
+ static int nbl_chan_setup_chan_mgt(struct nbl_adapter *adapter,
+-				   struct nbl_channel_mgt_leonis **chan_mgt_leonis)
++				   struct nbl_channel_mgt **chan_mgt)
+ {
+ 	struct nbl_hw_ops_tbl *hw_ops_tbl;
+ 	union nbl_chan_info *mailbox;
+@@ -934,20 +964,21 @@ static int nbl_chan_setup_chan_mgt(struct nbl_adapter *adapter,
+ 
+ 	hw_ops_tbl = NBL_ADAPTER_TO_HW_OPS_TBL(adapter);
+ 
+-	*chan_mgt_leonis = rte_zmalloc("nbl_chan_mgt", sizeof(struct nbl_channel_mgt_leonis), 0);
+-	if (!*chan_mgt_leonis)
+-		goto alloc_channel_mgt_leonis_fail;
++	*chan_mgt = rte_zmalloc("nbl_chan_mgt", sizeof(struct nbl_channel_mgt), 0);
++	if (!*chan_mgt)
++		goto alloc_channel_mgt_fail;
+ 
+-	(*chan_mgt_leonis)->chan_mgt.hw_ops_tbl = hw_ops_tbl;
++	(*chan_mgt)->hw_ops_tbl = hw_ops_tbl;
++	(*chan_mgt)->product_type = adapter->caps.product_type;
+ 
+ 	mailbox = rte_zmalloc("nbl_mailbox", sizeof(union nbl_chan_info), 0);
+ 	if (!mailbox)
+ 		goto alloc_mailbox_fail;
+ 
+-	NBL_CHAN_MGT_TO_CHAN_INFO(&(*chan_mgt_leonis)->chan_mgt) = mailbox;
+-	NBL_CHAN_MGT_TO_COMMON(&(*chan_mgt_leonis)->chan_mgt) = &adapter->common;
++	NBL_CHAN_MGT_TO_CHAN_INFO(*chan_mgt) = mailbox;
++	NBL_CHAN_MGT_TO_COMMON(*chan_mgt) = &adapter->common;
+ 
+-	ret = nbl_chan_init_state_bitmap(*chan_mgt_leonis);
++	ret = nbl_chan_init_state_bitmap(*chan_mgt);
+ 	if (ret)
+ 		goto state_bitmap_init_fail;
+ 
+@@ -956,17 +987,18 @@ static int nbl_chan_setup_chan_mgt(struct nbl_adapter *adapter,
+ state_bitmap_init_fail:
+ 	rte_free(mailbox);
+ alloc_mailbox_fail:
+-	rte_free(*chan_mgt_leonis);
+-alloc_channel_mgt_leonis_fail:
++	rte_free(*chan_mgt);
++	*chan_mgt = NULL;
++alloc_channel_mgt_fail:
+ 	return -ENOMEM;
+ }
+ 
+-static void nbl_chan_remove_chan_mgt(struct nbl_channel_mgt_leonis **chan_mgt_leonis)
++static void nbl_chan_remove_chan_mgt(struct nbl_channel_mgt **chan_mgt)
+ {
+-	nbl_chan_remove_state_bitmap(*chan_mgt_leonis);
+-	rte_free(NBL_CHAN_MGT_TO_CHAN_INFO(&(*chan_mgt_leonis)->chan_mgt));
+-	rte_free(*chan_mgt_leonis);
+-	*chan_mgt_leonis = NULL;
++	nbl_chan_remove_state_bitmap(*chan_mgt);
++	rte_free(NBL_CHAN_MGT_TO_CHAN_INFO(*chan_mgt));
++	rte_free(*chan_mgt);
++	*chan_mgt = NULL;
+ }
+ 
+ static void nbl_chan_remove_ops(struct nbl_channel_ops_tbl **chan_ops_tbl)
+@@ -976,7 +1008,7 @@ static void nbl_chan_remove_ops(struct nbl_channel_ops_tbl **chan_ops_tbl)
+ }
+ 
+ static int nbl_chan_setup_ops(struct nbl_channel_ops_tbl **chan_ops_tbl,
+-			      struct nbl_channel_mgt_leonis *chan_mgt_leonis)
++			      struct nbl_channel_mgt *chan_mgt)
+ {
  	struct nbl_common_info *common;
- 	struct nbl_res_info res_info;
+ 
+@@ -984,54 +1016,54 @@ static int nbl_chan_setup_ops(struct nbl_channel_ops_tbl **chan_ops_tbl,
+ 	if (!*chan_ops_tbl)
+ 		return -ENOMEM;
+ 
+-	common = NBL_CHAN_MGT_TO_COMMON(&chan_mgt_leonis->chan_mgt);
++	common = NBL_CHAN_MGT_TO_COMMON(chan_mgt);
+ 	if (NBL_IS_NOT_COEXISTENCE(common))
+ 		NBL_CHAN_OPS_TBL_TO_OPS(*chan_ops_tbl) = &nbl_chan_ops;
+ 	else
+ 		NBL_CHAN_OPS_TBL_TO_OPS(*chan_ops_tbl) = &nbl_userdev_ops;
+-	NBL_CHAN_OPS_TBL_TO_PRIV(*chan_ops_tbl) = chan_mgt_leonis;
++	NBL_CHAN_OPS_TBL_TO_PRIV(*chan_ops_tbl) = chan_mgt;
+ 
+-	chan_mgt_leonis->chan_mgt.msg_handler[NBL_CHAN_MSG_ACK].func = nbl_chan_recv_ack_msg;
+-	chan_mgt_leonis->chan_mgt.msg_handler[NBL_CHAN_MSG_ACK].priv = chan_mgt_leonis;
++	chan_mgt->msg_handler[NBL_CHAN_MSG_ACK].func = nbl_chan_recv_ack_msg;
++	chan_mgt->msg_handler[NBL_CHAN_MSG_ACK].priv = chan_mgt;
+ 
+ 	return 0;
+ }
+ 
+-int nbl_chan_init_leonis(void *p)
++int nbl_chan_init(void *p)
+ {
+ 	struct nbl_adapter *adapter = (struct nbl_adapter *)p;
+-	struct nbl_channel_mgt_leonis **chan_mgt_leonis;
++	struct nbl_channel_mgt **chan_mgt;
+ 	struct nbl_channel_ops_tbl **chan_ops_tbl;
+ 	int ret = 0;
+ 
+-	chan_mgt_leonis = (struct nbl_channel_mgt_leonis **)&NBL_ADAPTER_TO_CHAN_MGT(adapter);
++	chan_mgt = (struct nbl_channel_mgt **)&NBL_ADAPTER_TO_CHAN_MGT(adapter);
+ 	chan_ops_tbl = &NBL_ADAPTER_TO_CHAN_OPS_TBL(adapter);
+ 
+-	ret = nbl_chan_setup_chan_mgt(adapter, chan_mgt_leonis);
++	ret = nbl_chan_setup_chan_mgt(adapter, chan_mgt);
+ 	if (ret)
+ 		goto setup_mgt_fail;
+ 
+-	ret = nbl_chan_setup_ops(chan_ops_tbl, *chan_mgt_leonis);
++	ret = nbl_chan_setup_ops(chan_ops_tbl, *chan_mgt);
+ 	if (ret)
+ 		goto setup_ops_fail;
+ 
+ 	return 0;
+ 
+ setup_ops_fail:
+-	nbl_chan_remove_chan_mgt(chan_mgt_leonis);
++	nbl_chan_remove_chan_mgt(chan_mgt);
+ setup_mgt_fail:
+ 	return ret;
+ }
+ 
+-void nbl_chan_remove_leonis(void *p)
++void nbl_chan_remove(void *p)
+ {
+ 	struct nbl_adapter *adapter = (struct nbl_adapter *)p;
+-	struct nbl_channel_mgt_leonis **chan_mgt_leonis;
++	struct nbl_channel_mgt **chan_mgt;
+ 	struct nbl_channel_ops_tbl **chan_ops_tbl;
+ 
+-	chan_mgt_leonis = (struct nbl_channel_mgt_leonis **)&NBL_ADAPTER_TO_CHAN_MGT(adapter);
++	chan_mgt = (struct nbl_channel_mgt **)&NBL_ADAPTER_TO_CHAN_MGT(adapter);
+ 	chan_ops_tbl = &NBL_ADAPTER_TO_CHAN_OPS_TBL(adapter);
+ 
+-	nbl_chan_remove_chan_mgt(chan_mgt_leonis);
++	nbl_chan_remove_chan_mgt(chan_mgt);
+ 	nbl_chan_remove_ops(chan_ops_tbl);
+ }
+diff --git a/drivers/net/nbl/nbl_hw/nbl_channel.h b/drivers/net/nbl/nbl_hw/nbl_channel.h
+index 21fce7478d..f17229e8da 100644
+--- a/drivers/net/nbl/nbl_hw/nbl_channel.h
++++ b/drivers/net/nbl/nbl_hw/nbl_channel.h
+@@ -21,6 +21,24 @@
+ #define NBL_CHAN_RX_DESC(rx_ring, i) \
+ 	(&(((struct nbl_chan_rx_desc *)((rx_ring)->desc))[i]))
+ 
++/* Use these accessors for fields whose offsets differ between products. */
++#define NBL_CHAN_DESC_R(product_type, desc, field) \
++	({ \
++		typeof(desc) _desc = (desc); \
++		(product_type) == NBL_LEONIS_TYPE ? \
++			_desc->NBL_NAME(field) : _desc->NBL_NAME(field##_v2); \
++	})
++
++#define NBL_CHAN_DESC_W(product_type, desc, field, value) \
++	do { \
++		typeof(value) _value = (value); \
++		typeof(desc) _desc = (desc); \
++		if ((product_type) == NBL_LEONIS_TYPE) \
++			_desc->NBL_NAME(field) = _value; \
++		else \
++			_desc->NBL_NAME(field##_v2) = _value; \
++	} while (0)
++
+ #define NBL_CHAN_QUEUE_LEN			64
+ #define NBL_CHAN_BUF_LEN			4096
+ 
+@@ -54,18 +72,34 @@ struct __rte_packed_begin nbl_chan_tx_desc {
+ 	uint16_t srcid;
+ 	uint16_t dstid;
+ 	uint16_t data_len;
+-	uint16_t buf_len;
+-	uint64_t buf_addr;
++	union {
++		struct __rte_packed_begin {
++			uint16_t buf_len;
++			uint64_t buf_addr;
++		} __rte_packed_end;
++		struct __rte_packed_begin {
++			uint64_t buf_addr_v2;
++			uint16_t buf_len_v2;
++		} __rte_packed_end;
++	};
+ 	uint16_t msg_type;
+-	uint8_t data[16];
++	uint8_t data[NBL_CHAN_TX_DESC_EMBEDDED_DATA_LEN];
+ 	uint16_t msgid;
+ 	uint8_t rsv[26];
+ } __rte_packed_end;
+ 
+ struct __rte_packed_begin nbl_chan_rx_desc {
+ 	uint16_t flags;
+-	uint32_t buf_len;
+-	uint16_t buf_id;
++	union {
++		struct __rte_packed_begin {
++			uint32_t buf_len;
++			uint16_t buf_id;
++		} __rte_packed_end;
++		struct __rte_packed_begin {
++			uint16_t buf_id_v2;
++			uint32_t buf_len_v2;
++		} __rte_packed_end;
++	};
+ 	uint64_t buf_addr;
+ } __rte_packed_end;
+ 
+@@ -121,6 +155,7 @@ struct nbl_chan_msg_handler {
+ 
+ struct nbl_channel_mgt {
+ 	uint32_t mode;
++	enum nbl_product_type product_type;
+ 	struct nbl_common_info *common;
+ 	struct nbl_hw_ops_tbl *hw_ops_tbl;
+ 	union nbl_chan_info *chan_info;
+@@ -128,12 +163,4 @@ struct nbl_channel_mgt {
+ 	enum nbl_chan_state state;
+ };
+ 
+-/* Mgt structure for each product.
+- * Every individual mgt must have the common mgt as its first member, and contains its unique
+- * data structure in the reset of it.
+- */
+-struct nbl_channel_mgt_leonis {
+-	struct nbl_channel_mgt chan_mgt;
 -};
 -
--struct nbl_resource_mgt_leonis {
--	struct nbl_resource_mgt res_mgt;
-+	const struct nbl_res_xstats_info *xstats;
- };
- 
- int nbl_txrx_mgt_start(struct nbl_resource_mgt *res_mgt);
-diff --git a/drivers/net/nbl/nbl_include/nbl_def_resource.h b/drivers/net/nbl/nbl_include/nbl_def_resource.h
-index a803c59dc0..4b1ddfa237 100644
---- a/drivers/net/nbl/nbl_include/nbl_def_resource.h
-+++ b/drivers/net/nbl/nbl_include/nbl_def_resource.h
-@@ -8,7 +8,7 @@
- #include "nbl_include.h"
- #include "rte_ethdev_core.h"
- 
--#define NBL_RES_OPS_TBL_TO_OPS(res_ops_tbl)		((res_ops_tbl)->ops)
-+#define NBL_RES_OPS_TBL_TO_OPS(res_ops_tbl)		(&(res_ops_tbl)->ops)
- #define NBL_RES_OPS_TBL_TO_PRIV(res_ops_tbl)		((res_ops_tbl)->priv)
- 
- struct nbl_resource_pt_ops {
-@@ -89,11 +89,11 @@ struct nbl_resource_ops {
- };
- 
- struct nbl_resource_ops_tbl {
--	struct nbl_resource_ops *ops;
-+	struct nbl_resource_ops ops;
+ #endif
+diff --git a/drivers/net/nbl/nbl_include/nbl_def_channel.h b/drivers/net/nbl/nbl_include/nbl_def_channel.h
+index 257c81e01e..9e36dfabdd 100644
+--- a/drivers/net/nbl/nbl_include/nbl_def_channel.h
++++ b/drivers/net/nbl/nbl_include/nbl_def_channel.h
+@@ -464,7 +464,7 @@ struct nbl_channel_ops_tbl {
  	void *priv;
  };
  
--int nbl_res_init_leonis(void *p, struct rte_eth_dev *eth_dev);
--void nbl_res_remove_leonis(void *p);
-+int nbl_res_init(void *p, struct rte_eth_dev *eth_dev);
-+void nbl_res_remove(void *p);
+-int nbl_chan_init_leonis(void *p);
+-void nbl_chan_remove_leonis(void *p);
++int nbl_chan_init(void *p);
++void nbl_chan_remove(void *p);
  
  #endif
-diff --git a/drivers/net/nbl/nbl_include/nbl_include.h b/drivers/net/nbl/nbl_include/nbl_include.h
-index 08566ca32e..0203e435e4 100644
---- a/drivers/net/nbl/nbl_include/nbl_include.h
-+++ b/drivers/net/nbl/nbl_include/nbl_include.h
-@@ -140,6 +140,7 @@ struct nbl_common_info {
- 	int nl_socket_route;
- 	int dma_limit_msb;
- 	u8 eth_id;
-+	u8 mgt_pf;
- 	/* isolate 1 means kernel network, 0 means user network */
- 	u8 isolate:1;
- 	/* curr_network 0 means kernel network, 1 means user network */
 -- 
 2.53.0
 
