@@ -2,73 +2,73 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4909606A31D
-	for <dpdk-dev@archiver.kernel.org>; Thu, 17 Dec 2026 20:31:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A36EF606A333
+	for <dpdk-dev@archiver.kernel.org>; Thu, 17 Dec 2026 20:31:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=foPEYewe
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Vsd9sZws
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 609CF40B4B;
-	Thu, 17 Dec 2026 21:29:10 +0100 (CET)
-Received: from mail-pj1-x1030.google.com (mail-pj1-x1030.google.com
- [IPv6:2607:f8b0:4864:20::1030])
- by mails.dpdk.org (Postfix) with ESMTPS id 3F21A406BB
- for <dev@dpdk.org>; Thu, 17 Dec 2026 21:29:03 +0100 (CET)
-Received: by mail-pj1-x1030.google.com with SMTP id
- 98e67ed59e1d1-3b567ae3c66so552125a91.0
- for <dev@dpdk.org>; Thu, 17 Dec 2026 12:29:03 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 2AAEA40B9B;
+	Thu, 17 Dec 2026 21:29:11 +0100 (CET)
+Received: from mail-pf1-x42f.google.com (mail-pf1-x42f.google.com
+ [IPv6:2607:f8b0:4864:20::42f])
+ by mails.dpdk.org (Postfix) with ESMTPS id 4FBBE406B4
+ for <dev@dpdk.org>; Thu, 17 Dec 2026 21:29:04 +0100 (CET)
+Received: by mail-pf1-x42f.google.com with SMTP id
+ d2e1a72fcca58-8f22973cad1so57856b3a.2
+ for <dev@dpdk.org>; Thu, 17 Dec 2026 12:29:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797539342;
- x=1798144142; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797539343;
+ x=1798144143; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=WemqjAAVrPC3Vkx16DC7BAGfyv63bg8939ci8n/SxNM=;
- b=foPEYewe1TOAfafl3Dey2pmxecrVPBQNi0qN0SBYuTEaj8eOMjgTsS26MlAr3/Re4x
- IYMMzJUyuYko6Z0ZqduipWItestEl9gm3+oYkPhB4M3KZYQX9FQoM9VGFm1eTLdxeeng
- WbGrOFchyWadZGTtWWTomNb2oTiDVNc+iB1aCReoIEahGxH8CnFDsZ8dU8HeyVtw15LF
- CH4brPa2JxxMCZTW7fmWRFHIO5KWSNg7Qz+cUpmmvEE2g6w4QHHiSUJee9QIqeZeH9fI
- FRTaleZ/DweksDZ2pjHr+iL5D76cGIjleZzPRlBpz3gWxWvHnfFBhMXtFWcNl9a7+J7b
- qcJg==
+ bh=i/70jLIP1KeX1QOYg62DKjmkjnz23pP9zbr7Han0Udo=;
+ b=Vsd9sZwsc5byBW+g4vyk19FXr82BKBrrpOnI5/PStDzDD5MiqyXozX2DbCtd9PNcDK
+ rL3KUKYUT/toOviux3kQ2hgwZQaR1Dd/bLy7x09NQGQ8Go5lX/ZK9BDGZamNcbVOrbBm
+ 9zWDclp+xt90gSpcswKhsIHvyXwAdsmAgA8TOB76iCQU8wt7wGXXN9anzPXR6oVVatcb
+ Y39LJ/Ut/UlsOOWTLqtFPRvI6w+BdsBXCRG/jxPEfOPD/sJ3oY/bNz9xDqJRb7GPhWyN
+ Fm/NXUNnzAx1O1X8SWGPWo59NZfQz3zU1vEf0Yp4VCp+OLNJcT2BQ6AdGTrFXXSH1vq1
+ b8zA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797539342; x=1798144142;
+ d=1e100.net; s=20260707; t=1797539343; x=1798144143;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=WemqjAAVrPC3Vkx16DC7BAGfyv63bg8939ci8n/SxNM=;
- b=Y3k7kdZUd4YwQ9Of2ylAij+qHd501Pj2JC1LprFSVcafBa5PX0BE4Bat15MA4WLZRG
- BB3/TT4UNysXhy2PptIDY9c+1TArHyIveT/B78FGUAUCYUxzADYHo5n1D6dKOUcLBffk
- lCew/sErm6DRBANxLw6XnscC9eCwzwf1YHF6cMhdA7yn6JHcvxYrTjkMe/g3YCN8Kge8
- 2bJeqVIpABSg5oDd6lc/IWLUCvBJY1F26kMupmqpMwEOOEiJzNrUtZjADiDj4UCb8XqE
- wCn0hvwbh0WWcgw3mk6DehSyzABAafAoJwFW4Qhr9BkA4h21nHL+uFMwUk4wbwm1LnXZ
- +5Nw==
-X-Gm-Message-State: AB4q+uG/0MXGAGJGYMWAWVnD3kLx1qwzpXi/sczKgX2cFQMhwSmAcY9V
- EpKzpo7lY1BxSND5hnMQBqrVaVlWrzWW2Wtx6vFERVau8MuEAsY+fRcYEXKMXIOyrm/bf3YN+rI
- oh9Kf5io=
-X-Gm-Gg: AZFdTZeCDqN0YyPnV4oRiH4wIBK9RcTKUed6IVYL2gImvH13m9FJOdcb0gGrAbnPn6g
- N8JZq069Fn8xI4UYdPTn1DUGmWfF8obHe506Prklcy3WBcOYMHWrSE3/blaQMd9wTtrdoTdQRDX
- 8Th+NNcj+5U+66fdhvcHGZLHv+mcYqrv8d8pijova2MpBlEjl2oaAWonfvwLeZvBm7y9qoLwviQ
- S3/nWaqnBxIC2TcEBaihna0fItE8RoX0FpbMpIWyLb78lbTNHdssFGL3ziqte8n0R0ArX1kWo+n
- gjREqcRfRc6WZfLz4oy2SEVapJfFINvcOqzl6VlmMiMM98kPnygp/dd4UPM16gHd67+Ar6JzzzH
- PiWiSpCltnl5hAtLKF+ohnRE2n3HCrjL86/m9U6giauuGE5RL7mX9ow1wqT8WiG5V99w4yMw+L8
- y9YoAzyw/HKsQpajpDS10ZMuCvWlS4imzI7ktyZn1HL/nWoGYEApqRvf937yky5g0CIUOrdlmkM
- 08EDhkjPQ22XwYqp+WYZUjOg+HJLioO2mjLcJBpSujLyavPG/NYmDhybYaXZ9+snUrVlL65RLkd
- iAdJTMakktOh5nty6rhBrO8VPz1Ti8XzTs166L+tjUcbMAz7jGsO9GD0krFR7GZyrc3opik8Tiz
- 2DxyhNqMoarzNQw==
-X-Received: by 2002:a17:90b:4f8f:b0:3b4:192c:a4d8 with SMTP id
- 98e67ed59e1d1-3b96ff8d486mr2507690a91.32.1797539341668; 
- Thu, 17 Dec 2026 12:29:01 -0800 (PST)
+ bh=i/70jLIP1KeX1QOYg62DKjmkjnz23pP9zbr7Han0Udo=;
+ b=o8uYENmszCwi0viYraNsKr0czI9DkVI+6NQXw2rxghX11Z+xVRC5P08DjAiaW9Fgle
+ iiw3X3cw9ipbFRbv95BOaZQvTYnMZF4718iMZBnZH3N+KvFKhJ9LFnUypLs5nq61k+hw
+ abY056uA4WBSNPWQOBnSy7we/I07Lx50x4djJMporBW1D07QuNtpTeXoxrfxNIb6/0sb
+ 86HkCJ/SHNmhJ3cHx956NII5fvbt87L/7uNy0n4w8pvaL9h6poBqiuLPHZmU2fAUEfzw
+ 4TN/URi7Y7XL/wuaYQr83fPYH4XzGP453CjBybN/nQcK3WKjJTejUV+ojxwnxSFwf+VD
+ ew6Q==
+X-Gm-Message-State: AB4q+uHPYArQn8xhnRcF2wvUNuj4OtMDdLNpQdN/2d8YZqYPs0YdxMcz
+ 1Hmemih9OnCTDVsNt8UKOnuS0Yix5IeDq6reqcgCKSYyCtYzQh+/AuQH7et9yDLqyoUfPnSCgAZ
+ K0D1AkEQ=
+X-Gm-Gg: AZFdTZdfI/YmP6Q15bgWba/ls3YXF5r6SHVJ8BQgA3JZbPUz1NoRzMJuqrDEJVslpT2
+ zTNXmhhccgPYw7YDvMUnRMzqdRCFzYEChvEK7YryXE8+VvH4tsKs/2H2vp9eYxxK0BHnHeAYqaz
+ JEqk/qWx76P+jX3KTwa38mxMqCmOqGo2VUcuIjtHSDffNDT+zcO9cqtVUVrdYkq8Cnr0eNlfSBA
+ xxXHwV30TMOHu/XTVJQtxPZqgKlyQDjwXmgKa2LAtc8xDfdYojeIV+ZpWTgM69ihTENq4S/nPFw
+ 0RYnEW+QAHSpogUaKQmZiz9cYaP1lf6Ft4LGEdiC04ssGGRTEdMwYbs7us44oHt4re0uvH4sBzM
+ DW6rJZKJQgfSsZvQVVcWie+BCooLdv52Tz9ZxEH4WPu8eWg2J3EsTleU2r7Pd4yNh7P3yjrRvmV
+ l/mpDXW6YB9WvBwJXbwLYXz492k8p0spxoRtyxPynqo8Uc4Ie5WbN7OqBEgj80NymtU+d8sEEXm
+ SRL7AvNqmjzKS91VxHx5TOKxNnX2rxPeIdmnIF4GrXOiGnw6U1N2XA6+IBxBV6gnd4AWg+pizX4
+ 90Wp84i45lCNCQgVqkw2rXtYVINolAfs54BGffSGQs32y5ZRUjQ2vqPz0zJjEndGtThBHo463mv
+ Zx1XjWTnGpVpcb8o=
+X-Received: by 2002:a17:90b:590d:b0:3b3:b621:4026 with SMTP id
+ 98e67ed59e1d1-3b96f1a3865mr2530923a91.0.1797539342461; 
+ Thu, 17 Dec 2026 12:29:02 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
  d2e1a72fcca58-8ef7a598d4fsm9285419b3a.47.2026.12.17.12.29.01
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 12:29:01 -0800 (PST)
+ Thu, 17 Dec 2026 12:29:02 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- Xiaoyun Wang <cloud.wangxiaoyun@huawei.com>
-Subject: [PATCH v2 17/22] net/hinic: remove redundant flow argument checks
-Date: Thu, 17 Dec 2026 12:27:29 -0800
-Message-ID: <20261217202845.1535754-18-stephen@networkplumber.org>
+ Andrew Rybchenko <andrew.rybchenko@oktetlabs.ru>
+Subject: [PATCH v2 18/22] net/sfc: remove redundant flow argument checks
+Date: Thu, 17 Dec 2026 12:27:30 -0800
+Message-ID: <20261217202845.1535754-19-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217202845.1535754-1-stephen@networkplumber.org>
 References: <20261211183019.955767-1-stephen@networkplumber.org>
@@ -96,97 +96,91 @@ The checking of flow API args is now done in ethdev.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/hinic/hinic_pmd_flow.c | 42 ------------------------------
- 1 file changed, 42 deletions(-)
+ drivers/net/sfc/sfc_flow.c        | 20 --------------------
+ drivers/net/sfc/sfc_flow_tunnel.c |  7 -------
+ drivers/net/sfc/sfc_mae.c         |  6 ------
+ 3 files changed, 33 deletions(-)
 
-diff --git a/drivers/net/hinic/hinic_pmd_flow.c b/drivers/net/hinic/hinic_pmd_flow.c
-index 6b1ca6ff88..2e23527b56 100644
---- a/drivers/net/hinic/hinic_pmd_flow.c
-+++ b/drivers/net/hinic/hinic_pmd_flow.c
-@@ -175,33 +175,6 @@ static int hinic_check_ethertype_attr_ele(const struct rte_flow_attr *attr,
- 	return 0;
- }
+diff --git a/drivers/net/sfc/sfc_flow.c b/drivers/net/sfc/sfc_flow.c
+index 1006243539..fb0cc309d4 100644
+--- a/drivers/net/sfc/sfc_flow.c
++++ b/drivers/net/sfc/sfc_flow.c
+@@ -1238,12 +1238,6 @@ sfc_flow_parse_attr(struct sfc_adapter *sa,
+ 	struct sfc_flow_spec_mae *spec_mae = &spec->mae;
+ 	struct sfc_mae *mae = &sa->mae;
  
--static int hinic_check_filter_arg(const struct rte_flow_attr *attr,
--				const struct rte_flow_item *pattern,
--				const struct rte_flow_action *actions,
--				struct rte_flow_error *error)
--{
--	if (!pattern) {
--		rte_flow_error_set(error, EINVAL, RTE_FLOW_ERROR_TYPE_ITEM_NUM,
--				NULL, "NULL pattern.");
--		return -rte_errno;
--	}
--
--	if (!actions) {
+-	if (attr == NULL) {
 -		rte_flow_error_set(error, EINVAL,
--				RTE_FLOW_ERROR_TYPE_ACTION_NUM,
--				NULL, "NULL action.");
+-				   RTE_FLOW_ERROR_TYPE_ATTR, NULL,
+-				   "NULL attribute");
+-		return -rte_errno;
+-	}
+ 	if (attr->group != 0) {
+ 		rte_flow_error_set(error, ENOTSUP,
+ 				   RTE_FLOW_ERROR_TYPE_ATTR_GROUP, attr,
+@@ -1322,13 +1316,6 @@ sfc_flow_parse_pattern(struct sfc_adapter *sa,
+ 	boolean_t is_ifrm = B_FALSE;
+ 	const struct sfc_flow_item *item;
+ 
+-	if (pattern == NULL) {
+-		rte_flow_error_set(error, EINVAL,
+-				   RTE_FLOW_ERROR_TYPE_ITEM_NUM, NULL,
+-				   "NULL pattern");
 -		return -rte_errno;
 -	}
 -
--	if (!attr) {
--		rte_flow_error_set(error, EINVAL, RTE_FLOW_ERROR_TYPE_ATTR,
--				   NULL, "NULL attribute.");
+ 	for (; pattern->type != RTE_FLOW_ITEM_TYPE_END; pattern++) {
+ 		item = sfc_flow_get_item(flow_items, nb_flow_items,
+ 					 pattern->type);
+@@ -1616,13 +1603,6 @@ sfc_flow_parse_actions(struct sfc_adapter *sa,
+ 	const uint32_t mark_actions_mask = (1UL << RTE_FLOW_ACTION_TYPE_MARK) |
+ 					   (1UL << RTE_FLOW_ACTION_TYPE_FLAG);
+ 
+-	if (actions == NULL) {
+-		rte_flow_error_set(error, EINVAL,
+-				   RTE_FLOW_ERROR_TYPE_ACTION_NUM, NULL,
+-				   "NULL actions");
 -		return -rte_errno;
 -	}
 -
--	return 0;
--}
--
- static int hinic_check_ethertype_first_item(const struct rte_flow_item *item,
- 					struct rte_flow_error *error)
- {
-@@ -295,9 +268,6 @@ static int cons_parse_ethertype_filter(const struct rte_flow_attr *attr,
- 	const struct rte_flow_item_eth *eth_mask;
- 	const struct rte_flow_action_queue *act_q = NULL;
+ 	for (; actions->type != RTE_FLOW_ACTION_TYPE_END; actions++) {
+ 		switch (actions->type) {
+ 		case RTE_FLOW_ACTION_TYPE_VOID:
+diff --git a/drivers/net/sfc/sfc_flow_tunnel.c b/drivers/net/sfc/sfc_flow_tunnel.c
+index 889fee569a..9bf4056ee2 100644
+--- a/drivers/net/sfc/sfc_flow_tunnel.c
++++ b/drivers/net/sfc/sfc_flow_tunnel.c
+@@ -71,13 +71,6 @@ sfc_ft_tunnel_rule_detect(struct sfc_adapter *sa,
+ 		return 0;
+ 	}
  
--	if (hinic_check_filter_arg(attr, pattern, actions, error))
+-	if (actions == NULL) {
+-		rte_flow_error_set(error, EINVAL,
+-				   RTE_FLOW_ERROR_TYPE_ACTION_NUM, NULL,
+-				   "NULL actions");
 -		return -rte_errno;
+-	}
 -
- 	item = next_no_void_pattern(pattern, NULL);
- 	if (hinic_check_ethertype_first_item(item, error))
- 		return -rte_errno;
-@@ -748,9 +718,6 @@ static int cons_parse_ntuple_filter(const struct rte_flow_attr *attr,
- {
- 	const struct rte_flow_item *item = NULL;
+ 	for (; actions->type != RTE_FLOW_ACTION_TYPE_END; ++actions) {
+ 		if (actions->type == RTE_FLOW_ACTION_TYPE_VOID)
+ 			continue;
+diff --git a/drivers/net/sfc/sfc_mae.c b/drivers/net/sfc/sfc_mae.c
+index b0e8b02b41..8564326216 100644
+--- a/drivers/net/sfc/sfc_mae.c
++++ b/drivers/net/sfc/sfc_mae.c
+@@ -5215,12 +5215,6 @@ sfc_mae_rule_parse_actions(struct sfc_adapter *sa,
  
--	if (hinic_check_filter_arg(attr, pattern, actions, error))
--		return -rte_errno;
+ 	rte_errno = 0;
+ 
+-	if (actions == NULL) {
+-		return rte_flow_error_set(error, EINVAL,
+-				RTE_FLOW_ERROR_TYPE_ACTION_NUM, NULL,
+-				"NULL actions");
+-	}
 -
- 	if (hinic_check_ntuple_item_ele(item, pattern, filter, error))
- 		return -rte_errno;
- 
-@@ -1482,9 +1449,6 @@ hinic_parse_fdir_filter_normal(const struct rte_flow_attr *attr,
- {
- 	const struct rte_flow_item *item = NULL;
- 
--	if (hinic_check_filter_arg(attr, pattern, actions, error))
--		return -rte_errno;
--
- 	if (hinic_check_normal_item_ele(item, pattern, rule, error))
- 		return -rte_errno;
- 
-@@ -1529,9 +1493,6 @@ hinic_parse_fdir_filter_tcam_normal(const struct rte_flow_attr *attr,
- {
- 	const struct rte_flow_item *item = NULL;
- 
--	if (hinic_check_filter_arg(attr, pattern, actions, error))
--		return -rte_errno;
--
- 	if (hinic_check_tcam_normal_item_ele(item, pattern, rule, error))
- 		return -rte_errno;
- 
-@@ -1582,9 +1543,6 @@ hinic_parse_fdir_filter_tacm_tunnel(const struct rte_flow_attr *attr,
- {
- 	const struct rte_flow_item *item = NULL;
- 
--	if (hinic_check_filter_arg(attr, pattern, actions, error))
--		return -rte_errno;
--
- 	if (hinic_check_tcam_tunnel_item_ele(item, pattern, rule, error))
- 		return -rte_errno;
- 
+ 	/*
+ 	 * Cleanup after action parsing of the previous flow.
+ 	 *
 -- 
 2.53.0
 
