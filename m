@@ -2,73 +2,73 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34368606A323
-	for <dpdk-dev@archiver.kernel.org>; Thu, 17 Dec 2026 20:30:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7382606A31D
+	for <dpdk-dev@archiver.kernel.org>; Thu, 17 Dec 2026 20:30:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=YSmffXGc
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hCcFwTjJ
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 75F2E406A7;
-	Thu, 17 Dec 2026 21:29:01 +0100 (CET)
-Received: from mail-pf1-x430.google.com (mail-pf1-x430.google.com
- [IPv6:2607:f8b0:4864:20::430])
- by mails.dpdk.org (Postfix) with ESMTPS id 16A2A40685
- for <dev@dpdk.org>; Thu, 17 Dec 2026 21:28:57 +0100 (CET)
-Received: by mail-pf1-x430.google.com with SMTP id
- d2e1a72fcca58-8b612fd74e1so512512b3a.0
- for <dev@dpdk.org>; Thu, 17 Dec 2026 12:28:57 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 3E20A406AD;
+	Thu, 17 Dec 2026 21:29:02 +0100 (CET)
+Received: from mail-pf1-x435.google.com (mail-pf1-x435.google.com
+ [IPv6:2607:f8b0:4864:20::435])
+ by mails.dpdk.org (Postfix) with ESMTPS id 46F3440697
+ for <dev@dpdk.org>; Thu, 17 Dec 2026 21:28:58 +0100 (CET)
+Received: by mail-pf1-x435.google.com with SMTP id
+ d2e1a72fcca58-8e23e2f6fb2so522470b3a.1
+ for <dev@dpdk.org>; Thu, 17 Dec 2026 12:28:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797539335;
- x=1798144135; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797539337;
+ x=1798144137; darn=dpdk.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=0JZg24SUne4LCwb9HekVvRPMQ7myXPjQck6iPvrW1Yk=;
- b=YSmffXGcpHeMfj576KEECJWShpOx6xjG5yoTqv0WBaevto/9RWDvxsLSpe2CzIIRsx
- NvJ7plNpVAO+d68yq9kYB/GM1cB7KR62xpghjlqVSx8bQu28nz5HtwosrnRpwaX6PQ6A
- wQRPJY9Q7YDe0jVXM2e77jRRKE3/0S3HwKJ64TxOCRzpteL2fNIeh/s3QWDB6xbXczmf
- PBx6fRVmGH+8ZZGvgiV+RnxqRCQF+p0vF+9Ikw0x6wF+FA7aDi1XekaqU2WQLI0o/k68
- HJDFm18hutT3weVbAo+IaRNjCzye7hRHOrh1Dc8IhUeAA9JcAzJEO74IUDCaifz5NyZ3
- +exg==
+ bh=MIneAJxqU1eYwmHTp+pCuB3iHqTVfKISZu+CDkEtNNM=;
+ b=hCcFwTjJrJPZobZUUp1fK0qcQWxKYRcYrM1FDvmvz47uyrQgonoKXR1Hoq0/MhyFFG
+ 8V+w5IBrSCUZThdygxdITparREwSEHbLGXdS6b3Z/5NNZDTz31rKiHp3k0gtlZUsf89d
+ bOENjAuYlMYVhB5cudBG+tMQK5pyOwlRRvwPpPb1iLnU6vE1TrbLrN4epBqQsBIGpuUl
+ f2vmP+H7bIC6dZAUylHbNI4u2wbZsM3fvby1X/zWJf/UKMAwJz0f9gA9ISMA6crg2uSA
+ 1jpitrmKJB1ZFio7Xf71PC/MAA1ibxkWzvGI+WPTuGJ4rmcBE33ZvBfQlp2X5uvcJ7QP
+ ibrw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797539335; x=1798144135;
+ d=1e100.net; s=20260707; t=1797539337; x=1798144137;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=0JZg24SUne4LCwb9HekVvRPMQ7myXPjQck6iPvrW1Yk=;
- b=tAtiEawwCCzNCeIYLZoWklJA5zT16WwiON9NRPqxy7VbsefHlVh2m4JSHvFE8LN2jh
- 1AcI/xLVn48H8n7O47uE+9Ssnxt4O56nR1mw6uoJqycwmWxMDnJ9GbgoUGUaGC3Lm//w
- JTe5BRf00chkecsGq4k/8JyV41OI1SgVFcb+k0F7lIxsgGEoYc/tsuRiYM5GX+vTAMHW
- oFHKfYl1ygz7epKiU6dnAYiSxJXoNKias5QKMQc5mAVLN4k6PicYYLfbyYK4+lEGI0vz
- D81nsNGMYAx+xyykHQzR2aXklWf9TOisHy5kP/BSidzrFQVnitIm7AfU6YdLZtsJCtVQ
- oEXw==
-X-Gm-Message-State: AB4q+uFDSOnYGHGLOv8hx1HVR+nIoo94nTfv+L+3QVnK7Rni9bcAmQgz
- w6hDfyTK6rfYv2G0ngzxxDgVAjNdveLw+NSOpmqE6o+ndUUqZGwVvUVgXwclFK3AzuQ2vMDFIDe
- ZRz5GM/s=
-X-Gm-Gg: AZFdTZf5QDec3vMfi6eND0xlPZ3xAQ9TSq6PKb3PRjCYrn8t5uxY4XsKyt+dPqhy7RV
- 8N79xRpPZDw2PsEBcSEupc74U0gwx/ofk+XGxktFpPXj728wHor/NvB4kBEkxb9fewPrWRZo2jq
- mI+uMoym8p6Jb2SYIXOXB+ffpw4rt+Zd45c+COVaXFDEjoDdwXeOaBKYMZABOHgAC4URm+7OhqT
- J+0tKc7OU4xv1Ns2NAKtnD0CJWkKBdWQxtj6Ojf8978f9/wk6hSXOQT0MQa64jiEP3RjYh07Ovj
- /s1AKGcIinKX6IvgNRS5qGpm7jYxgrCAMVm4XRSaQPxeRMrKJfBYv3VojNgdPLo1OocfG0fZX32
- 9net9Nffft8HyepZdcsVKbgWUuSg1xQX0Kr0c9ep8P20DwZKKGTQzCq8nfH2KXsJV7k16R7s7Nt
- m8ACx/uE1D3pmcGfRd56XqjZANoMtRlpr5GqXn6zHBTPKrPh+LLPuWntEnBBYXjisXso7GIu9Jz
- XJZrPVbd+QgOod+81D7GNa4eSKlXJdTeVtr+IBvB79ED4xbHpGTpQNJTI9UMQCigfWCCFzFknLM
- pHn9Y2dGBuk06F8hrD4/X0Od+DnwMKi6KC7D5sIcpJuDC6v+02IAUT3811/rZmjBkgcpKCqUkYw
- j6OGQYUfuk7/a3g==
-X-Received: by 2002:a05:6a00:4189:b0:8e0:a101:9fe5 with SMTP id
- d2e1a72fcca58-8f2106385ccmr2151022b3a.14.1797539335581; 
- Thu, 17 Dec 2026 12:28:55 -0800 (PST)
+ bh=MIneAJxqU1eYwmHTp+pCuB3iHqTVfKISZu+CDkEtNNM=;
+ b=PTzGW19LJD4SPJnbkBT4wTj1jNwJ8J5S8dMK2zXtQVigpCQYECTVPWpKNe7pGJPPEO
+ MWM5QXEGExO8PHbKzyoXJQ0J4pq0TXDr7MtucB49q6ZVbAe2RzpJ+My+soZvEOP7Db5g
+ tgr3mXeFl5G29pGRWxyEgt1RYFSns86T2M2zW54Ew7Sf7+jpASQvXodWc71EsrLPLxMQ
+ 3bBIhlXN35LG4AGLFUMykdf6SHX3ungPr95dd6gZ1LJQIuBPMAOST325kqRh31dQfUe3
+ 5e5iiz5R8FO2PfyOLEltiw3CaYqWaQORaxm6jroPBwT9NWfaU7Ol+Jw8d0N1uAEUJl28
+ soJw==
+X-Gm-Message-State: AB4q+uHXAm2Cvw1kdP4ATCbzPo6FMlrM8cBwImIPyHTYkkSr1dbtHD++
+ T872LohLjwyShtjvO9xQCjnJiHaRwtlCaCi7LvYvx0ASZoRZqfq0Dz9lruwqetsIr3njhbNC6WF
+ ymHhpP6Q=
+X-Gm-Gg: AZFdTZcOfWv70ywwR2Hc7780nCESe3PM/E6jv0/AYQ75N0FMWECnLNnAh5BUIWv6t7Z
+ L8ehKlWVBMAcx5OBZg/pri0UaB+YE6vfeN4aKszVAR9PS8iwCwhFtdleVpcVjVEPhv4GeIpVD2D
+ tFuG/HhDULF1069AVpmNd5ybL2d8ZWbz5fEmmN+ZSt2MYn1lgxhRPvKxVq7QwgOHlh90dMyzlH+
+ dQlo9eJ/1fF6Oloee2wrw0O8F50K3G8o0+WPl91vU93L+GJ9FWEdGehUknCXHbcZ+QhhWjjttrO
+ /UnTgbfMQyTsdl7PbSANjFpdmDxAz3FJeMJDeJMhtavGHyVVePhnjUnbSZRGffMPEZNKnJvpPzR
+ 8BlyN5KQreclcB8SxVg40j9+/bZ6Ii/qHzknlPbFXjpyh6tN1R/8pHdZlKC12iNKS2BhluLjZT0
+ psfooLxOLp56aOK1pUX/4lsYOhz89/MLXQ4SaWRNlv/5wdWDYPx6cXeu/Qs+A9rxDIIP+0JKgf+
+ jBe1zMOe+hKFSKONDH7OCoaYdFVYbcfaobSnjmhVPsitHSi2rxTA2URvt5K094jX8dHEKSWRIe7
+ xFwPh5bTAXU+6Qd+/9djb/IvZP9w8tiRtcdoGvG9wZf3jZro3Y9uY/B3dkmk3IHZ25on0n0zFBm
+ IxyS4ryC+LArv2Q==
+X-Received: by 2002:a05:6a00:c484:b0:8f2:29ca:aba with SMTP id
+ d2e1a72fcca58-8f229ca0c3emr87546b3a.23.1797539336321; 
+ Thu, 17 Dec 2026 12:28:56 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
  d2e1a72fcca58-8ef7a598d4fsm9285419b3a.47.2026.12.17.12.28.55
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 12:28:55 -0800 (PST)
+ Thu, 17 Dec 2026 12:28:56 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
- John Daley <johndale@cisco.com>, Hyong Youb Kim <hyonkim@cisco.com>
-Subject: [PATCH v2 09/22] net/enic: remove redundant flow argument checks
-Date: Thu, 17 Dec 2026 12:27:21 -0800
-Message-ID: <20261217202845.1535754-10-stephen@networkplumber.org>
+ Joshua Washington <joshwash@google.com>
+Subject: [PATCH v2 10/22] net/gve: remove redundant flow argument checks
+Date: Thu, 17 Dec 2026 12:27:22 -0800
+Message-ID: <20261217202845.1535754-11-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217202845.1535754-1-stephen@networkplumber.org>
 References: <20261211183019.955767-1-stephen@networkplumber.org>
@@ -96,162 +96,54 @@ The checking of flow API args is now done in ethdev.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/enic/enic_flow.c    | 75 ++++++++++++---------------------
- drivers/net/enic/enic_fm_flow.c | 51 +++++++---------------
- 2 files changed, 42 insertions(+), 84 deletions(-)
+ drivers/net/gve/gve_flow_rule.c | 20 --------------------
+ 1 file changed, 20 deletions(-)
 
-diff --git a/drivers/net/enic/enic_flow.c b/drivers/net/enic/enic_flow.c
-index 539b0eb725..0622655b9b 100644
---- a/drivers/net/enic/enic_flow.c
-+++ b/drivers/net/enic/enic_flow.c
-@@ -1514,56 +1514,35 @@ enic_flow_parse(struct rte_eth_dev *dev,
- 	memset(enic_filter, 0, sizeof(*enic_filter));
- 	memset(enic_action, 0, sizeof(*enic_action));
+diff --git a/drivers/net/gve/gve_flow_rule.c b/drivers/net/gve/gve_flow_rule.c
+index aec039c32b..108ec70daf 100644
+--- a/drivers/net/gve/gve_flow_rule.c
++++ b/drivers/net/gve/gve_flow_rule.c
+@@ -11,12 +11,6 @@ static int
+ gve_validate_flow_attr(const struct rte_flow_attr *attr,
+ 		       struct rte_flow_error *error)
+ {
+-	if (attr == NULL) {
+-		rte_flow_error_set(error, EINVAL,
+-				RTE_FLOW_ERROR_TYPE_ATTR, NULL,
+-				"Invalid flow attribute");
+-		return -EINVAL;
+-	}
+ 	if (attr->egress || attr->transfer) {
+ 		rte_flow_error_set(error, EINVAL,
+ 				RTE_FLOW_ERROR_TYPE_ATTR, attr,
+@@ -167,13 +161,6 @@ gve_validate_and_parse_flow_pattern(const struct rte_flow_item pattern[],
+ 	enum rte_flow_item_type l3_type = RTE_FLOW_ITEM_TYPE_VOID;
+ 	enum rte_flow_item_type l4_type = RTE_FLOW_ITEM_TYPE_VOID;
  
--	if (!pattern) {
--		rte_flow_error_set(error, EINVAL, RTE_FLOW_ERROR_TYPE_ITEM_NUM,
--				   NULL, "No pattern specified");
-+	if (attrs->group) {
-+		rte_flow_error_set(error, ENOTSUP,
-+				   RTE_FLOW_ERROR_TYPE_ATTR_GROUP,
-+				   NULL,
-+				   "priority groups are not supported");
- 		return -rte_errno;
+-	if (pattern == NULL) {
+-		rte_flow_error_set(error, EINVAL,
+-				RTE_FLOW_ERROR_TYPE_ITEM_NUM, NULL,
+-				"Invalid flow pattern");
+-		return -EINVAL;
 -	}
 -
--	if (!actions) {
+ 	for (; item->type != RTE_FLOW_ITEM_TYPE_END; item++) {
+ 		if (item->last) {
+ 			/* Last and range are not supported as match criteria. */
+@@ -336,13 +323,6 @@ gve_validate_and_parse_flow_actions(struct rte_eth_dev *dev,
+ 	const struct rte_flow_action *action = actions;
+ 	int num_queue_actions = 0;
+ 
+-	if (actions == NULL) {
 -		rte_flow_error_set(error, EINVAL,
--				   RTE_FLOW_ERROR_TYPE_ACTION_NUM,
--				   NULL, "No action specified");
-+	} else if (attrs->priority) {
-+		rte_flow_error_set(error, ENOTSUP,
-+				   RTE_FLOW_ERROR_TYPE_ATTR_PRIORITY,
-+				   NULL,
-+				   "priorities are not supported");
- 		return -rte_errno;
+-				   RTE_FLOW_ERROR_TYPE_ACTION_NUM, NULL,
+-				   "Invalid flow actions");
+-		return -EINVAL;
 -	}
 -
--	if (attrs) {
--		if (attrs->group) {
--			rte_flow_error_set(error, ENOTSUP,
--					   RTE_FLOW_ERROR_TYPE_ATTR_GROUP,
--					   NULL,
--					   "priority groups are not supported");
--			return -rte_errno;
--		} else if (attrs->priority) {
--			rte_flow_error_set(error, ENOTSUP,
--					   RTE_FLOW_ERROR_TYPE_ATTR_PRIORITY,
--					   NULL,
--					   "priorities are not supported");
--			return -rte_errno;
--		} else if (attrs->egress) {
--			rte_flow_error_set(error, ENOTSUP,
--					   RTE_FLOW_ERROR_TYPE_ATTR_EGRESS,
--					   NULL,
--					   "egress is not supported");
--			return -rte_errno;
--		} else if (attrs->transfer) {
--			rte_flow_error_set(error, ENOTSUP,
--					   RTE_FLOW_ERROR_TYPE_ATTR_TRANSFER,
--					   NULL,
--					   "transfer is not supported");
--			return -rte_errno;
--		} else if (!attrs->ingress) {
--			rte_flow_error_set(error, ENOTSUP,
--					   RTE_FLOW_ERROR_TYPE_ATTR_INGRESS,
--					   NULL,
--					   "only ingress is supported");
--			return -rte_errno;
--		}
--
--	} else {
--		rte_flow_error_set(error, EINVAL,
--				   RTE_FLOW_ERROR_TYPE_ATTR,
--				   NULL, "No attribute specified");
-+	} else if (attrs->egress) {
-+		rte_flow_error_set(error, ENOTSUP,
-+				   RTE_FLOW_ERROR_TYPE_ATTR_EGRESS,
-+				   NULL,
-+				   "egress is not supported");
-+		return -rte_errno;
-+	} else if (attrs->transfer) {
-+		rte_flow_error_set(error, ENOTSUP,
-+				   RTE_FLOW_ERROR_TYPE_ATTR_TRANSFER,
-+				   NULL,
-+				   "transfer is not supported");
-+		return -rte_errno;
-+	} else if (!attrs->ingress) {
-+		rte_flow_error_set(error, ENOTSUP,
-+				   RTE_FLOW_ERROR_TYPE_ATTR_INGRESS,
-+				   NULL,
-+				   "only ingress is supported");
- 		return -rte_errno;
- 	}
- 
-diff --git a/drivers/net/enic/enic_fm_flow.c b/drivers/net/enic/enic_fm_flow.c
-index 4b0a513977..38af93ca20 100644
---- a/drivers/net/enic/enic_fm_flow.c
-+++ b/drivers/net/enic/enic_fm_flow.c
-@@ -2205,44 +2205,23 @@ enic_fm_flow_parse(struct enic_flowman *fm,
- 
- 	ENICPMD_FUNC_TRACE();
- 	ret = 0;
--	if (!pattern) {
--		rte_flow_error_set(error, EINVAL, RTE_FLOW_ERROR_TYPE_ITEM_NUM,
--				   NULL, "no pattern specified");
-+	if (attrs->group != FM_TCAM_RTE_GROUP && attrs->priority) {
-+		rte_flow_error_set(error, ENOTSUP,
-+				   RTE_FLOW_ERROR_TYPE_ATTR_PRIORITY,
-+				   NULL,
-+				   "priorities are not supported for non-default (0) groups");
- 		return -rte_errno;
--	}
--
--	if (!actions) {
--		rte_flow_error_set(error, EINVAL,
--				   RTE_FLOW_ERROR_TYPE_ACTION_NUM,
--				   NULL, "no action specified");
-+	} else if (!fm->owner_enic->switchdev_mode && attrs->transfer) {
-+		rte_flow_error_set(error, ENOTSUP,
-+				   RTE_FLOW_ERROR_TYPE_ATTR_TRANSFER,
-+				   NULL,
-+				   "transfer is not supported");
- 		return -rte_errno;
--	}
--
--	if (attrs) {
--		if (attrs->group != FM_TCAM_RTE_GROUP && attrs->priority) {
--			rte_flow_error_set(error, ENOTSUP,
--					   RTE_FLOW_ERROR_TYPE_ATTR_PRIORITY,
--					   NULL,
--					   "priorities are not supported for non-default (0) groups");
--			return -rte_errno;
--		} else if (!fm->owner_enic->switchdev_mode && attrs->transfer) {
--			rte_flow_error_set(error, ENOTSUP,
--					   RTE_FLOW_ERROR_TYPE_ATTR_TRANSFER,
--					   NULL,
--					   "transfer is not supported");
--			return -rte_errno;
--		} else if (attrs->ingress && attrs->egress) {
--			rte_flow_error_set(error, ENOTSUP,
--					   RTE_FLOW_ERROR_TYPE_ATTR_INGRESS,
--					   NULL,
--					   "bidirectional rules not supported");
--			return -rte_errno;
--		}
--
--	} else {
--		rte_flow_error_set(error, EINVAL,
--				   RTE_FLOW_ERROR_TYPE_ATTR,
--				   NULL, "no attribute specified");
-+	} else if (attrs->ingress && attrs->egress) {
-+		rte_flow_error_set(error, ENOTSUP,
-+				   RTE_FLOW_ERROR_TYPE_ATTR_INGRESS,
-+				   NULL,
-+				   "bidirectional rules not supported");
- 		return -rte_errno;
- 	}
- 
+ 	while (action->type != RTE_FLOW_ACTION_TYPE_END) {
+ 		switch (action->type) {
+ 		case RTE_FLOW_ACTION_TYPE_VOID:
 -- 
 2.53.0
 
