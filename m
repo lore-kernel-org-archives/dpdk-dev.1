@@ -2,75 +2,75 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B953E606A32D
-	for <dpdk-dev@archiver.kernel.org>; Fri, 18 Dec 2026 19:10:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6A36606A32E
+	for <dpdk-dev@archiver.kernel.org>; Fri, 18 Dec 2026 19:12:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cvQ7lSeu
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ol9cO431
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 225354062C;
-	Fri, 18 Dec 2026 20:10:03 +0100 (CET)
-Received: from mail-pj1-x1029.google.com (mail-pj1-x1029.google.com
- [IPv6:2607:f8b0:4864:20::1029])
- by mails.dpdk.org (Postfix) with ESMTPS id 0A2544060A
- for <dev@dpdk.org>; Fri, 18 Dec 2026 20:10:02 +0100 (CET)
-Received: by mail-pj1-x1029.google.com with SMTP id
- 98e67ed59e1d1-3b59bcb3301so549721a91.0
- for <dev@dpdk.org>; Fri, 18 Dec 2026 11:10:01 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 2736D4068A;
+	Fri, 18 Dec 2026 20:12:20 +0100 (CET)
+Received: from mail-pl1-x62c.google.com (mail-pl1-x62c.google.com
+ [IPv6:2607:f8b0:4864:20::62c])
+ by mails.dpdk.org (Postfix) with ESMTPS id 1B1774062C
+ for <dev@dpdk.org>; Fri, 18 Dec 2026 20:12:18 +0100 (CET)
+Received: by mail-pl1-x62c.google.com with SMTP id
+ d9443c01a7336-2f55eda5cfbso7877765ad.3
+ for <dev@dpdk.org>; Fri, 18 Dec 2026 11:12:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797621000; x=1798225800; darn=dpdk.org;
+ d=gmail.com; s=20260707; t=1797621136; x=1798225936; darn=dpdk.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=RA/wjlstH80HaxfMqtv/hJkMTskRhr16FIWR3AN3Qjc=;
- b=cvQ7lSeunnjhyVzYEAqQkZAoLs4VbWjQijzSopVMAk9Nr7BmOo6JLTSmJg/abhy1tm
- /woTKN8PCE2RineOSaEydUo1rPGlCf6pPNXi49NH9JOIGMhaRPL0gfpJidXk/n1ciWhz
- Mk32StvMtTb7sigHIcibQifQb+SnvXDPRWxg6k5Rgbgm+KgWjXnX9LnqztiOqR9yPh5m
- 1kK0c8VhaH9JZVsviiVa3vChpjuQk9o/i59lR4VIGxY3Y8F/lWtzRd2glGElBnA097vO
- mnq1+VLsUiDKuX5XaNuGWw98eHPDjmMMwct6d9mNP75DbjEqGmX8P3SxO7Jstq9i72bd
- mGQA==
+ bh=Ysdx2e8ldhiFnunO6vD+OJbFK+ArPwNJxXwH6xoVODQ=;
+ b=Ol9cO4310ll7o0Xn26xGsgGaEdif2kVimMJ7PLWaWGbvWr46zM58nreg8YPW5PvpJY
+ o1SKLzNEDfmkWg+bxU4DMPbxIiEhIvhng8/A9vf41l6IzyZAfTfZB4t0AJge1bwh3QnW
+ l2cp466kHfM/6gQ7T6WNFJ97X8AdkGHxm9g07dAtQ/zkxSNeIoBkodr+lbsLOIjUl/iQ
+ ZBo1QmURvqTqWexluF+xEtoTTc4mZGsFaV5zYLE3jhcbN3OTuulPiMtlcP6jqmbBhfUD
+ Jk/MbhfRJ9MkU+sq3qjZ0jtYRHyUuF2oKrVOlLIqTHqcqljw2EDrngeCprqOutTTvf9e
+ 9C+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797621000; x=1798225800;
+ d=1e100.net; s=20260707; t=1797621136; x=1798225936;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=RA/wjlstH80HaxfMqtv/hJkMTskRhr16FIWR3AN3Qjc=;
- b=d+Z7HmWqLp5q6trMXQvs0YdwnbZ20c04ZzfGWHWHzhTLMVMQ9rU0onAPWT2h52w9iQ
- i+WyZlyq2OJ+KXBe2EcuMu/qFcxTcu4tjF15Bn3CqHBjFL11Nj4In7Nl85d/eQH3HmLA
- o1ExgsH1eOR3iMkqLI4KLTm3ysywpxgLOSoXuK7guXszuWaiBlQSe97ZNW0Jl4MBCbSb
- T6i6C0De6CNsPtWjV5CmqgIDxBch7I+sQpnjkh/8hR3R85wobdt3kBp9G3QPPWOVHKgu
- WFKQnairADS2ZV72MfX9faDZU7Ie68D5gBcQT4UA5Qi83MSH/0LXxuxUz1HzmSxXLmQC
- ELIQ==
-X-Gm-Message-State: AB4q+uGlDeqFi/DYu3EJ7qU9h3K2eW5+y7Cdq9ssLWY3jbfod1b794s2
- JPNa6LNT0VmuLYyj4b0x1MW84pqd2EVgEVtXlLwx6dFVE7sxppoVLL8va0Qfp94jTHU=
-X-Gm-Gg: AZFdTZfjoE5+gGPr6sOsthgj6os7NWsk+aWrNxz07xEbv2AAJZp1sf3KyiDF8pTcHNC
- reVMjbJ45QRXidhCkfnN3h2S2aIp4vizfrPlLTsssiUPBbvJlcgspGzfkuv8uH2AmcsPzzkNdrx
- TwXGdEAhitfqMlBuT8rpHVJ0VMkFak4t36ER+fW0r/kMlhOOpGj1G7lyp469yGvsUkcQshbcugk
- roxBCRFZDknDL9xsaMh7Qxp69toBgoLPS2TjsObeJyyUKzQJvdHbNrOHsTLn7xAX72DduG0lJZP
- QHOvHdfGInN6AmZX3m0fD7MkrCUb+0BH+YOihVoJlYps4vczYBIEiPZ/5uki1D2MQQZqNs0WINv
- 71N9yFZPxHsjBgBv9sER2GK4WVH6wLKfZGC0W7EkLsVcZxBtZDZHQoEKUgOrZo1O9/n166TLeYy
- 5mfausxapfbeE0wUAZk/FLHoc0GL2AflB96gGkLWOJv27ySqzKybYwyqDFC1kOvW6fhzcPS3A24
- 3uIp9Gn9n9i2Yn7E/ObKRAk4tOgPRx/WyrGsST69pG3fOF0rkdWVQP2B9s+Zx33i23TPyIDCKrg
- qrxnL9/Ytg7sjR7yKnxo8MNibHdiSvXg47Kc98fOWrNXy610TniRA53wV/hm0ZrS72C5D1xxvSi
- lJfRyCagUQ0A9KAVGo7P4TTMAHdXgDP2lZkXpOjOQxSFHWRw=
-X-Received: by 2002:a17:90b:4fce:b0:3b3:c6b1:2277 with SMTP id
- 98e67ed59e1d1-3b9a588bae3mr480284a91.32.1797621000268; 
- Fri, 18 Dec 2026 11:10:00 -0800 (PST)
+ bh=Ysdx2e8ldhiFnunO6vD+OJbFK+ArPwNJxXwH6xoVODQ=;
+ b=rQfaFAIpEW+Dmw2WWQGp1Ur2EdsYNebZ3yL8y7iqzCbGjXoa4s6jASzCeJSdIySE0O
+ pL4NLEji3PpHJH5z8PqaXwnsWSQCn3WSJW0xQ0jJEUvS6YNnukQqPxAgYprmnkC7Oqqw
+ axjVYDPHVvrQBtQI4Gnrtet5uv/dxaGWQOpYAONbFIV+jXvfokgCBHQD/awgTaQ47coT
+ +w+IPCgoZ3QlvukOOblXDhBSkVT7jkny1FoDpIAahNO9UFtSHcidJ4pxeyAoc1atIDX+
+ GgWlBd7Rjcb1q/wvaH30f16YkZg9JFZncxwyNpaaYOF8g19Rpe/HdE6QlYO2DEZFNzhq
+ 3Upw==
+X-Gm-Message-State: AB4q+uEDR7TOsvy9B1Rajrb4Rvj+XUOqKq6kx0sknTpkdVrLJzPL2YFO
+ Kq8BTxqjPCid7ZlI1rf98VJS2Z96yM8e2yYUqVMgwhncjB8a3JzOXiPfHuhmeJtLimE=
+X-Gm-Gg: AZFdTZf6+R6GIs/TZWjEpAPwnNQ5S/zXWNtYd/N/4ifv78mGC6pVA9MPePxHXGNNejj
+ 2tFvRCiuwIENXj++0QkCMHQMId/0MWL9NaJuW7oP0j9hLUsSzwD2maxLBPTSkKzb1L9azd4Y80s
+ vaFQOkSCXK7sAndWcbqRotcZv01G0krrjAEMtMIHQjJRzMfBmlpJXvsvp1duFkvkEtgBQd6ukUp
+ PyJ7j6rVlzvZ5XwVoIDr42xrl5IbBCx7h4VHUl3EXVHRKn54/qaMGCUJaLo/TEusQgCoHG2TTXe
+ gFGOewsCtBG+wGw9h0+OZpWocCtQrFFIMb1yRcoDydnt78I3g1ko6rVWeAeHMtHRygdPd1Dahta
+ Pcm8VMYD0PAKi3Cyb0OjCwZevoKyaj//AjUl75NpEONay0BOKRBwU9kRXNYfnSHfZiuM3sehw7L
+ 6ut1yr36fc+7Cwn6CpoiQqL/jGVIu6n0ILE2gYxUANMXc5BKLr64JTQD4sBE5RA/5I1KQNogUSc
+ wfRVBuU8X99XZFAx2tU6YoSpY/jrdSWuQ+arPwGlUhhocuuJ0IHPqSZH7DmrxtdjHrGTn+gG1Pr
+ kCjxYcsAz3dfy4iZyEs45+ZJ3Qx/IhU+lUalUKaZs7SgpfO9P3Gb4RGQ6675Iu901R+9d1JzhXL
+ UtpJZOgzm10NOdwBzuAr3d/mQK9oMhqIWv5oAszwLo/v+cyTs17unvnkpUh2S1uyT9A0=
+X-Received: by 2002:a17:903:468d:b0:2e2:e0f8:e57c with SMTP id
+ d9443c01a7336-2f56b6e56a3mr27712265ad.70.1797621136321; 
+ Fri, 18 Dec 2026 11:12:16 -0800 (PST)
 Received: from localhost (c-73-222-131-163.hsd1.ca.comcast.net.
  [73.222.131.163]) by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b9a6a4b1ccsm720933a91.2.2026.12.18.11.09.59
+ d9443c01a7336-2f511ee0c82sm99553615ad.45.2026.12.18.11.12.14
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 11:09:59 -0800 (PST)
+ Fri, 18 Dec 2026 11:12:15 -0800 (PST)
 From: Kumar Sanghvi <divinekumar@gmail.com>
 To: dev@dpdk.org
-Cc: bruce.richardson@intel.com,
-	thomas@monjalon.net,
-	ksanghvi@zscaler.com
-Subject: [PATCH v2 0/2] kernel/freebsd: per-domain contigmem buffers
-Date: Fri, 18 Dec 2026 11:07:22 -0800
-Message-Id: <20261218190724.805088-1-divinekumar@gmail.com>
+Cc: bruce.richardson@intel.com, thomas@monjalon.net, ksanghvi@zscaler.com,
+ stable@dpdk.org
+Subject: [PATCH v2 1/2] kernel/freebsd: fix contigmem build on FreeBSD 15
+Date: Fri, 18 Dec 2026 11:07:23 -0800
+Message-Id: <20261218190724.805088-2-divinekumar@gmail.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261024174117.804304-1-divinekumar@gmail.com>
+In-Reply-To: <20261218190724.805088-1-divinekumar@gmail.com>
 References: <20261024174117.804304-1-divinekumar@gmail.com>
+ <20261218190724.805088-1-divinekumar@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -83,61 +83,68 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Kumar Sanghvi <ksanghvi@zscaler.com>
 
-On multi-socket systems, contigmem allocates its buffers with
-contigmalloc(), which uses a round-robin domain policy. The buffers can
-land on a remote NUMA domain, and every DMA transfer and packet copy
-then crosses the inter-socket interconnect. An application cannot choose
-the domain, nor see where the buffers are.
+FreeBSD retired the SYSCTL_NODE_CHILDREN() macro, because it provides
+no value over the older SYSCTL_STATIC_CHILDREN() (FreeBSD commit
+4672ad1f1609 "SYSCTL(9): Retire SYSCTL_NODE_CHILDREN()", merged to main
+on 2026-09-25 and MFC'd to stable/15 as fbf789a52a83). The macro is
+therefore missing from FreeBSD 15.2 and later, and contigmem.c no
+longer compiles there:
 
-This series lets the administrator choose how many buffers come from each
-NUMA domain, and reports the domain of every buffer. The allocation is
-strict: the module load fails rather than placing buffers elsewhere.
+  error: call to undeclared function 'SYSCTL_NODE_CHILDREN'
+  error: use of undeclared identifier '_hw_contigmem'
 
-Changes in v2, following the review of v1 by Bruce Richardson
-(https://patches.dpdk.org/project/dpdk/patch/20261024174117.804304-1-divinekumar@gmail.com/):
+Use SYSCTL_STATIC_CHILDREN() instead. It has the same expansion as
+SYSCTL_NODE_CHILDREN() did, apart from taking the full node name
+(_hw_contigmem_physaddr), and it is available in all the FreeBSD
+versions that DPDK supports, including 13.x and 14.x.
 
-- keep a single /dev/contigmem device for all NUMA domains, rather than
-  one device per domain;
-- replace the single hw.contigmem.numa_domain tunable by one input tunable
-  per domain, hw.contigmem.num_buffers_dom<N>, giving the number of
-  buffers to allocate from domain N;
-- add the read-only output sysctl hw.contigmem.domain.<i>, next to
-  hw.contigmem.physaddr.<i>, with the NUMA domain of each buffer, for
-  every allocation mode (including the default one);
-- no change to the EAL in this series. It still reports all contigmem
-  memory as socket 0; the changes needed in the EAL to use the domain
-  information are left for a follow-up, to be aligned with the
-  multi-instance contigmem work. The new tunables and sysctls are purely
-  additive, so existing EAL versions and setups are not affected;
-- new patch 1/2 fixes the build of contigmem on FreeBSD 15.2 and later,
-  where SYSCTL_NODE_CHILDREN() was removed (Fixes: 764bf26873b9, Cc: stable);
-- moved the release note to 27.03, documented the tunables, the read-only
-  sysctls, and why applications must keep using socket 0 or SOCKET_ID_ANY;
-- the performance measurements from v1 are kept in the commit message
-  of patch 2/2.
+Also update the .mailmap entry for the author.
 
-Kumar Sanghvi (2):
-  kernel/freebsd: fix contigmem build on FreeBSD 15
-  kernel/freebsd: allocate contigmem buffers per NUMA domain
+Fixes: 764bf26873b9 ("add FreeBSD support")
+Cc: stable@dpdk.org
 
- .mailmap                               |  2 +-
- doc/guides/freebsd_gsg/build_dpdk.rst  | 49 +++++++++++++
- doc/guides/rel_notes/release_27_03.rst |  7 ++
- kernel/freebsd/contigmem/contigmem.c   | 95 +++++++++++++++++++++++---
- 4 files changed, 144 insertions(+), 9 deletions(-)
+Signed-off-by: Kumar Sanghvi <ksanghvi@zscaler.com>
+---
+ .mailmap                             | 2 +-
+ kernel/freebsd/contigmem/contigmem.c | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-
-base-commit: ddb3b0c47d172d951b1b3660e8acd754a6a92eb0
+diff --git a/.mailmap b/.mailmap
+index a0096fb97a..a8cf405ab5 100644
+--- a/.mailmap
++++ b/.mailmap
+@@ -924,7 +924,7 @@ Krzysztof Witek <krzysztof.witek@6wind.com>
+ Kuan Xu <kuanx.xu@intel.com>
+ Kuba Kozak <kubax.kozak@intel.com>
+ Kumar Amber <kumar.amber@intel.com>
+-Kumar Sanghvi <kumaras@chelsio.com>
++Kumar Sanghvi <ksanghvi@zscaler.com> <kumaras@chelsio.com>
+ Kumara Parameshwaran <kumaraparamesh92@gmail.com> <kparameshwar@vmware.com>
+ Kyle Larose <klarose@sandvine.com>
+ Kyo Liu <kyo.liu@nebula-matrix.com>
+diff --git a/kernel/freebsd/contigmem/contigmem.c b/kernel/freebsd/contigmem/contigmem.c
+index cb9298c9c6..2e52289876 100644
+--- a/kernel/freebsd/contigmem/contigmem.c
++++ b/kernel/freebsd/contigmem/contigmem.c
+@@ -170,7 +170,7 @@ contigmem_load(void)
+ 		snprintf(description, sizeof(description),
+ 				"phys addr for buffer %d", i);
+ 		SYSCTL_ADD_PROC(NULL,
+-				&SYSCTL_NODE_CHILDREN(_hw_contigmem, physaddr), OID_AUTO,
++				SYSCTL_STATIC_CHILDREN(_hw_contigmem_physaddr), OID_AUTO,
+ 				index_string, CTLTYPE_U64 | CTLFLAG_RD,
+ 				(void *)(uintptr_t)i, 0, contigmem_physaddr, "LU",
+ 				description);
 -- 
 2.50.1 (Apple Git-155)
 
