@@ -2,63 +2,63 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A98C606A32D
-	for <dpdk-dev@archiver.kernel.org>; Fri, 18 Dec 2026 21:37:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC469606A32D
+	for <dpdk-dev@archiver.kernel.org>; Fri, 18 Dec 2026 21:37:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fpbxpEYg
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=C1UNtJ4+
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 340FB40696;
-	Fri, 18 Dec 2026 22:37:09 +0100 (CET)
-Received: from mail-pl1-x646.google.com (mail-pl1-x646.google.com
- [IPv6:2607:f8b0:4864:20::646])
- by mails.dpdk.org (Postfix) with ESMTPS id BE8A740260
- for <dev@dpdk.org>; Fri, 18 Dec 2026 22:37:07 +0100 (CET)
-Received: by mail-pl1-x646.google.com with SMTP id
- d9443c01a7336-2f5837cf9c8so3632475ad.0
- for <dev@dpdk.org>; Fri, 18 Dec 2026 13:37:07 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 1ABAB406B8;
+	Fri, 18 Dec 2026 22:37:14 +0100 (CET)
+Received: from mail-pg1-x546.google.com (mail-pg1-x546.google.com
+ [IPv6:2607:f8b0:4864:20::546])
+ by mails.dpdk.org (Postfix) with ESMTPS id 79B87406AB
+ for <dev@dpdk.org>; Fri, 18 Dec 2026 22:37:12 +0100 (CET)
+Received: by mail-pg1-x546.google.com with SMTP id
+ 41be03b00d2f7-ce412136ba7so410809a12.1
+ for <dev@dpdk.org>; Fri, 18 Dec 2026 13:37:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797629826; x=1798234626; darn=dpdk.org;
+ d=google.com; s=20260707; t=1797629831; x=1798234631; darn=dpdk.org;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=kTqzpvnR6eh+YRo5dCTF6Toy9btNOfq5zmGM7txqkFA=;
- b=fpbxpEYgh7Kmuk+6WaVdQVAXDr26uJVKaQsGVo/cgg+VXh7eCYYj4cbgdIK+17YMmO
- zcIR4ankc0ePV4oPqcpj851pE50WtzgEtU+ql5eFD6wf43NQuErMGWqJjGN9H7bdRsS9
- chc/qLB0Zg6DiWwEj1RopA/FXzzzp74QRvS6XxmKJo/a44vSXKVKqnSFgdfXyHScfV0m
- YbDX0dr/uzzBLLxcMqUmS2nXWoNh/gNLjVF51GCtERoLfk1ic2VLm9t84vNudb9HB+9x
- wVepGG+cKjX7iiePJYdpSFPjTp0sStFO4xUDnJdYP3nIW1/ue9FcGCO66MK6Mdsnb//B
- /HxA==
+ :content-type; bh=sIEu7J8T2El6CbvZICJF1f3Wdr97ztxFHT56gS5IqZg=;
+ b=C1UNtJ4+B1tdJj1FtPzH1BxZIPvbvuyxASx496R93z9AjqKnWcC1lpzt6LJQRnogPy
+ mVt/0abtunm2RS/xFYRBv7sO7fSO5yJqYqLrRCBdF3pozKFt6ldA15v2QbZYSJpi995Q
+ vJ2t+5PjH/N0lyikI7tORm0lUgTkez5bgQbKJsKi6co1PhsNy++clyD4JZzEWTVXcH0H
+ 0fmojkchNX9xOea5RNVqJMSJAmJHZbTSoGI+zHqO5WOyWfoztiv75UxCEnpl4myOS2Ib
+ gK7qICx1RhlR/ad5+HeIlGOEW5BNJ31jUc48bL6O06KHE9ViUH8GPmWlPhVHSe93Oaz1
+ 45iQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797629826; x=1798234626;
+ d=1e100.net; s=20260707; t=1797629831; x=1798234631;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=kTqzpvnR6eh+YRo5dCTF6Toy9btNOfq5zmGM7txqkFA=;
- b=l9vrlaEFWNojEl2CK/s2XwdEWS7bKyij7yNml5tKMqYaoYf5lUyFFGyn9T2BXt2K2X
- +xX0ilbPOVwAhyNwgRgNVFzYGFOjlWGIcCTcU0B9MkdTTpK6rG/Qc/kh8TVseaYhPFAt
- /qIHBru8jZ1sByW7PWBCYpexLewIm+oW+y10dNjNNfRCMe8OAqMFAvQzz2Q9SXRserO4
- loiXd7vCWa2s/UnGXURnpZrbcwCkZSNUWgcezLz4Kvbc/s8xREDuzp5vW+KyFNI847Cq
- krzm9RbgV0pHQ9N1Qnxt1vAVRncVBu5wOi7ZwVHoCGGF4NcJHpdHNo9LuJF2/Q5N3E68
- +7dA==
-X-Gm-Message-State: AB4q+uFg+OuxMOSzlio4i1eAsfrTL+wvM3bZ92HSXfbYDAGTF66mZvOr
- AG5ljU9SfDvJ0NRH3htAjdC3P4RI3ygx0hqLeKFjU8amlPE+3mOi3UzffypMsuYRZVCDZtW/KFX
- ozGqhgoHYg7R1yU3oKvThSVp9Ng==
-X-Received: from plbjx3.prod.google.com ([2002:a17:903:1383:b0:2f5:6d1a:22db])
+ bh=sIEu7J8T2El6CbvZICJF1f3Wdr97ztxFHT56gS5IqZg=;
+ b=V6RUsDdfPJxlZuroys4xS9JWDtrvtwycaOVzwqKCscC+M24ch2jJK00GbmHWWNmIJ+
+ Er9cldO3go7sLAAKv0f5yslPiBlxMs7IL5P3/PheaUVw++QD8moD4k/6ByGW9WLkPAGj
+ cjRC+owfIicmevSPeiGprJ+XCSLQ6y1x41WT7MC+symykQJIdHVmokTMOmS8wedC3dik
+ mK/tcVRfExxAg3w11V3w098yXV87VeEiKK07Qd4ZU25EnW0SpcdMlnG47VSIZwXYgaVV
+ VEkMWvcb9f+vYN8+CR3ahOaKS/LB9uDgFitCiV+hNdjRYugchmL7YyhtrTTFheHWw+Du
+ jntQ==
+X-Gm-Message-State: AB4q+uEBr6iiLLng2RUiOgTKAjSMgAvrqUj2UceW7pwvlk3IqBWXCG40
+ V/3PD3hDEL1lyBY0oxz6cdGTXTsjZdpdVGcC8bjfJXAjzom0p0Ivw1JfhBLYB1s3KcpTtlNIFHm
+ mbVrRiTFfNHQRdQ4w03YlsQ3JCA==
+X-Received: from pjbfv21.prod.google.com ([2002:a17:90b:e95:b0:3b9:7ec7:88d3])
  (user=jtranoleary job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:902:c94b:b0:2f1:950d:f7df with SMTP id
- d9443c01a7336-2f56b3e3391mr34536405ad.1.1797629825953; 
- Fri, 18 Dec 2026 13:37:05 -0800 (PST)
-Date: Fri, 18 Dec 2026 21:36:42 +0000
-In-Reply-To: <20261027185420.724684-1-jtranoleary@google.com>
+ 2002:a17:90b:4fc4:b0:3b9:47df:639 with SMTP id
+ 98e67ed59e1d1-3b97013dd36mr5762000a91.11.1797629829823; 
+ Fri, 18 Dec 2026 13:37:09 -0800 (PST)
+Date: Fri, 18 Dec 2026 21:36:43 +0000
+In-Reply-To: <20261218213656.1138869-1-jtranoleary@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261027185420.724684-1-jtranoleary@google.com>
+ <20261218213656.1138869-1-jtranoleary@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261218213656.1138869-1-jtranoleary@google.com>
-Subject: [PATCH v2 00/10] net/gve: support proactive device reset
+Message-ID: <20261218213656.1138869-2-jtranoleary@google.com>
+Subject: [PATCH v2 01/10] net/gve: free flow subsystem on dev init failure
 From: "Jasper Tran O'Leary" <jtranoleary@google.com>
-To: joshwash@google.com
-Cc: dev@dpdk.org, stephen@networkplumber.org, 
- "Jasper Tran O'Leary" <jtranoleary@google.com>
+To: joshwash@google.com, "Jasper Tran O'Leary" <jtranoleary@google.com>
+Cc: dev@dpdk.org, stephen@networkplumber.org, stable@dpdk.org
 Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
@@ -69,94 +69,47 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-21.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds support for proactive device reset
-(RTE_ETH_ERROR_HANDLE_MODE_PROACTIVE) to the GVE driver, superseding the
-previous passive reset convention for device-initiated resets while
-keeping application-initiated resets via rte_eth_dev_reset() supported.
-When the device requests a reset on a started port, the driver
-automatically recovers the control plane and recreates Rx and Tx queues
-without requiring the application to manually reconfigure or restart the
-port.
+If setting up device resources fails during gve_init_priv, tear down the
+flow subsystem if it was initialized to avoid leaking the flow rule
+bitmap.
 
-To support automatic recovery safely while traffic is running, this
-series:
-- Fixes a pre-existing leak of the flow subsystem on device init
-  failure.
-- Saves Rx and Tx queue setup parameters and alternates queue memzone
-  names across reset generations so replacement queues can be allocated
-  before retiring old queue memory.
-- Defers freeing retired queue memory ("zombie" queues) until after a
-  grace period so concurrent datapath threads can safely drain after
-  packet burst functions are redirected to dummy handlers.
-- Splits device resource setup and teardown into host memory allocation
-  and hardware configuration so host DMA memory can be retained across
-  resets and re-registered with the device.
-- Keeps the admin queue lock for the lifetime of the device and fails
-  admin queue commands cleanly while the admin queue is down, so the
-  control plane can be torn down and rebuilt from the driver's own
-  thread.
-- Adds a non-recursive reset mutex and moves device status polling off
-  the shared DPDK alarm/interrupt thread onto a dedicated control thread
-  running while the port is started.
-- Implements proactive recovery and emits the standard DPDK recovery
-  lifecycle events (RTE_ETH_EVENT_ERR_RECOVERING,
-  RTE_ETH_EVENT_RECOVERY_SUCCESS, and RTE_ETH_EVENT_RECOVERY_FAILED).
+Fixes: 82ef40fb2e7e ("net/gve: support flow API")
+Cc: stable@dpdk.org
 
-v2:
-- Rebase onto latest dpdk-next-net.
-- Separate application-initiated rte_eth_dev_reset() (leaves the port
-  stopped and unconfigured) from proactive recovery on a started port;
-  free the control plane before the queues in gve_dev_reset().
-- Run the device status polling thread only while the port is started,
-  sleeping one poll interval before the first check, deferring recovery
-  until fast-path ops are installed, and using an atomic run flag.
-- Recreate queues before retiring the old ones using two-generation
-  memzone names, redirect tx_pkt_prepare alongside burst handlers,
-  update link status atomically, track QPL registration, carry over
-  queue statistics, and free retired queues on stop or prior to reuse.
-- Keep the admin queue lock for the device lifetime and fail commands
-  with -ENODEV while the admin queue is down.
-- Guard RSS and flow rule operations with a non-recursive reset mutex
-  (returning EBUSY during a reset), preserve RSS and MTU across
-  recovery, and tear down and re-initialize the flow subsystem so
-  software state matches hardware.
-- Update documentation and release notes for proactive recovery
-  semantics, retained state, callback restrictions, and mempool sizing.
+Signed-off-by: Jasper Tran O'Leary <jtranoleary@google.com>
+Reviewed-by: Joshua Washington <joshwash@google.com>
+---
+ drivers/net/gve/gve_ethdev.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-Jasper Tran O'Leary (9):
-  net/gve: free flow subsystem on dev init failure
-  net/gve: snapshot queue configurations
-  net/gve: add deferred queue memory reclamation
-  net/gve: separate device resource alloc and config
-  net/gve: add dedicated mutex for device reset
-  net/gve: keep admin queue lock for the device lifetime
-  net/gve: add check for device reset to AQ ctrl ops
-  net/gve: implement proactive device reset
-  net/gve: remove unused device reset parameter
-
-Joshua Washington (1):
-  net/gve: move dev status poller to its own thread
-
- doc/guides/nics/gve.rst                |  109 ++-
- doc/guides/rel_notes/release_27_03.rst |    7 +-
- drivers/net/gve/base/gve_adminq.c      |   62 +-
- drivers/net/gve/gve_ethdev.c           | 1123 +++++++++++++++++++-----
- drivers/net/gve/gve_ethdev.h           |  109 ++-
- drivers/net/gve/gve_flow_rule.c        |  105 ++-
- drivers/net/gve/gve_rx.c               |   92 +-
- drivers/net/gve/gve_rx_dqo.c           |   93 +-
- drivers/net/gve/gve_tx.c               |   85 +-
- drivers/net/gve/gve_tx_dqo.c           |   89 +-
- 10 files changed, 1513 insertions(+), 361 deletions(-)
-
+diff --git a/drivers/net/gve/gve_ethdev.c b/drivers/net/gve/gve_ethdev.c
+index 90cd58b90f..003c1a3827 100644
+--- a/drivers/net/gve/gve_ethdev.c
++++ b/drivers/net/gve/gve_ethdev.c
+@@ -1843,8 +1843,13 @@ gve_init_priv(struct gve_priv *priv, bool skip_describe_device)
+ 	}
+ 
+ 	err = gve_setup_device_resources(priv);
+-	if (!err)
+-		return 0;
++	if (err)
++		goto free_flow_subsystem;
++
++	return 0;
++free_flow_subsystem:
++	if (gve_get_flow_subsystem_ok(priv))
++		gve_teardown_flow_subsystem(priv);
+ free_adminq:
+ 	process_priv->ctrl_ops->free_ctrl_plane(priv);
+ 	return err;
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
