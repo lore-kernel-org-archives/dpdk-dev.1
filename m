@@ -2,22 +2,22 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DCE5606A32F
-	for <dpdk-dev@archiver.kernel.org>; Sat, 19 Dec 2026 10:24:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EA0A606A32F
+	for <dpdk-dev@archiver.kernel.org>; Sat, 19 Dec 2026 10:24:22 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 3922740E2A;
-	Sat, 19 Dec 2026 11:22:36 +0100 (CET)
-Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
- by mails.dpdk.org (Postfix) with ESMTPS id 8D6F240E20
- for <dev@dpdk.org>; Sat, 19 Dec 2026 11:22:32 +0100 (CET)
-X-QQ-mid: zesmtpgz5t1797675733t41f90bb9
-X-QQ-Originating-IP: nzOnivdZGzkhh9yixU13jKqZ3/QcMgfOe9DXaRlHnBk=
+	by mails.dpdk.org (Postfix) with ESMTP id 0B3AA40E1B;
+	Sat, 19 Dec 2026 11:22:40 +0100 (CET)
+Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
+ by mails.dpdk.org (Postfix) with ESMTPS id 07A8340E2F
+ for <dev@dpdk.org>; Sat, 19 Dec 2026 11:22:37 +0100 (CET)
+X-QQ-mid: zesmtpgz5t1797675735ta4ae2207
+X-QQ-Originating-IP: vnrmFVelsj6TaLt+8mT/6ZxOlhGjSs1oE++3raCTKfE=
 Received: from nic-Precision-7920-Tower.. ( [203.174.112.180])
  by bizesmtp.qq.com (ESMTP) with 
- id ; Sat, 19 Dec 2026 18:22:12 +0800 (CST)
+ id ; Sat, 19 Dec 2026 18:22:14 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 1248091178887365738
+X-BIZMAIL-ID: 5127554769790257251
 EX-QQ-RecipientCnt: 7
 From: Wenbo Cao <caowenbo@mucse.com>
 To: dev@dpdk.org
@@ -25,9 +25,9 @@ Cc: Stephen Hemminger <stephen@networkplumber.org>,
  Thomas Monjalon <thomas@monjalon.net>,
  Anatoly Burakov <anatoly.burakov@intel.com>, yaojun@mucse.com,
  dong100@mucse.com, caowenbo@mucse.com
-Subject: [RFC 17/26] net/rnpgbe: add multicast hash filtering
-Date: Sat, 19 Dec 2026 18:21:20 +0800
-Message-ID: <A427F211B0C6D8B0+20261219102129.927297-18-caowenbo@mucse.com>
+Subject: [RFC 18/26] net/rnpgbe: add RSS base operations
+Date: Sat, 19 Dec 2026 18:21:21 +0800
+Message-ID: <B3B9DF002FAA2D7E+20261219102129.927297-19-caowenbo@mucse.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261219102129.927297-1-caowenbo@mucse.com>
 References: <20261219102129.927297-1-caowenbo@mucse.com>
@@ -36,24 +36,24 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpgz:mucse.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: OYcWkDQesdWF/2yvSh2qV3ldnEBkwD8pA4kAmeUOXBtNSzZLkMlcAPQn
- pxfUMhjRPB9vI3CvwPLK0G0dxOmfW0UDuN0RUJfsBF5L5e+fy4R0UyoiFPGIZnfaQnXOEh7
- NoXFGKKAADIkUwdGZdpEr69DPk1pUdDCRH1DS2h7klzbOl6PPFuEmZoWsnXF2p6vXf9C2Kk
- 868SfM6HGITtk0sE0DLqXd2Ew7PH4iYas/UW7W0heIzA8m6UlxK6/A01v97194YUkEfKwVI
- b4ADD0sG5H+L42R+cQwG4ifQ+3xdFX25Bbe7wwshAOBB1mmw1fdETxFEOsupXdc4228Mpd+
- DWy5Wk0VIuGh1ZTbhrsXmfzdvEkgc8//R3jaOPmWmqiLiPmF/sYYHcx0zgFEwvPcXhx7a+c
- gjIfaRB3r3lFaAGhHJPEMFoJe39YzsUHwKEbnHS9cF/Uzx9KiAiC6QaoQV+dV3v/015RPVu
- fgfkFCkm+TIWXIcLLV8w2wYUPXe9KyymP4Y7JcL3azDL/vdh62Lw3nLRSthEsDeG7IJ6gkF
- wu0CWM18Oc2t4YPu54cs5UAVRrb1RdvDdQUzni9JFUVWDRJJxFDuWxhgTuSfWBbmB6Zwg5g
- cijV+hzo+Yil/a2w38XvW5zYz2t5Zz7TXR/gOmpyWVLJ/N6idGXlNwV6vjdb9Tn7692VGam
- 0m4LHJJC7ePTccjWClj5aSkHhK7trd8w3oYpiCSXdHqvKj6NAsXX3FjF+beopFDF+hVrnND
- x8q55WqGRD+disCQBOWTELcqzYUKRM/s5yDFgeYdT7IFk9RKZpRnCP4fJfdPqshqn5C4dfM
- O3WSMZqc3KvPTwEExGJL/uLXiyeGwMopwokd0FML/wX601KKUQiNSZX2UiWCHbQICr+E3Th
- ELbVrz1YjJvyH+9oK/uJD7NSdxNff/NFFmHvor5XHKJhwZvpu1j8TRMJroUBaf27hWus/5F
- HLg/HK2FC8R9CxUc7ep3pqpyj6ZXM8CIow4hcDtRW6YPJ7dI0SnD3nlAR7Zx7JO6cMgG4yI
- sJtOkCrScd3UCnuAcxhzCtE8bKGmwafbTLCr0ch1aiFR0fgw2xtlNdt/uNDXehhQiWG2XRu
- NmBtiB2tZFaR4p9m4AQjxQ=
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+X-QQ-XMAILINFO: NafyJWIkf4MPvVW2FzrSheJK68SuYy9NpoCS0bEVV+lQVFpnTBzaZ9BV
+ ke7QWnhlF8gQbnWKFMHaI+B/ZUNp21SUKXXXRQwIOTe6O5NnIbIbdbU3GLu++a409c53ACG
+ 9Ecnn2h1QIFPxBoqltw/KwvZvsat604BOkzufRz9G9uyc6dQvwbH/udnHtQNL1m5Q4ms5Vr
+ 6xLHzkVrn5PXeiEgGdxjVLjIdFaya/xGewpdKRkBDi+B/WodKg2K5gzUpAAKHoow6Y9pvwO
+ gFgSpdwjxTCEtYDuyccpbchu1UeIVBi+LiR/NOkssVdvLgsDJik6L5D7ug5YPbfVb+DNEUv
+ Qt+g/2mgaKEGlJb5BI/6C89HxoROmz9YdzoMW01B4QNn8Dx9RYyju5CUftFk+VqeRxl3cmV
+ Hi57kU7u95zQqCRZHjsTDrE2jJh3LCQGYpJrBopScdZlOGynnzgrugHv0i9oCiR0BQFt9ZH
+ Xhe1WXy8vluK8zx68qtvy3DgD11Xo2/Gr5kS7pUk6YGMVyIVjN2wKtiGF1yQcyIOeHAmLGw
+ hy6h6TLWBErf9Ur4DLsDW14rbnqymWZ+6G/yWPgeCcgScBjq7xGqezSUl94oybX21EXqsR/
+ AdwmCNJ6+h9kNv8sNmdmfC8mhSDjnvBUL13iEC52HMZ6RVLiG6h2UNYmda7TvB0H5pRFqOw
+ r/e40+LbkHouwsSmUFCSEb6USTQtNnR3ctDNrTKoOlVFqlnKaDoGWhBUZoY9k+ZcUMwvGDR
+ vAQo+PPas//y0loMCtpCbaTv/3wLas1O0A/uzLi1JvBCRd9c9I80ydUPWAGnbDqdojl4NwT
+ nBeTvFIQLKV5tPRks0sZ113yanpccuHPvxUegYiu5TP3ajTe4fF+Qb5XkfHvZdxZCth909M
+ TGcLlGQht9Y/aJl6lhdjTN5w+uPfQMhJWUFyvm9DLleHM5Go4kl7S7bTsrHpBSHl2y1+NEE
+ hf2uouYFBC1p42dU39zijwg5xDwhd2AXZFfyHpEdLz57KuX5XJGCKbqSqD3iu5x9MOaYsdP
+ FJ+AuAU/05zTuW6XOhdysbRR/I9AwnqTa7yFB7/txtXKUB8F1xIdCZcJEmAfaAmHjW/2NVb
+ BOuMNE2kMbvyOHxcgOLm2z6LNVqHIRCVjpq5qEVasJV
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
 X-QQ-RECHKSPAM: 0
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
@@ -71,173 +71,316 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Program the multicast hash table from the ethdev multicast list and
-advertise the supported hash filter capacity.
+Provide register accessors for the RSS key, hash input types,
+hash algorithm and redirection table. Validate register offsets
+against the BAR2 mapping before accessing the hardware.
 
 Signed-off-by: Wenbo Cao <caowenbo@mucse.com>
 ---
- doc/guides/nics/features/rnpgbe.ini  |  1 +
- doc/guides/nics/rnpgbe.rst           |  4 +--
- drivers/net/rnpgbe/base/rnpgbe_mac.c | 51 ++++++++++++++++++++++++++++
- drivers/net/rnpgbe/base/rnpgbe_mac.h |  6 ++++
- drivers/net/rnpgbe/rnpgbe_pmd_ops.c  | 12 +++++++
- 5 files changed, 72 insertions(+), 2 deletions(-)
+ drivers/net/rnpgbe/base/meson.build  |   1 +
+ drivers/net/rnpgbe/base/rnpgbe_rss.c | 228 +++++++++++++++++++++++++++
+ drivers/net/rnpgbe/base/rnpgbe_rss.h |  45 ++++++
+ 3 files changed, 274 insertions(+)
+ create mode 100644 drivers/net/rnpgbe/base/rnpgbe_rss.c
+ create mode 100644 drivers/net/rnpgbe/base/rnpgbe_rss.h
 
-diff --git a/doc/guides/nics/features/rnpgbe.ini b/doc/guides/nics/features/rnpgbe.ini
-index 2b2bc50ef3..66864785c0 100644
---- a/doc/guides/nics/features/rnpgbe.ini
-+++ b/doc/guides/nics/features/rnpgbe.ini
-@@ -13,4 +13,5 @@ Queue start/stop     = Y
- Promiscuous mode     = Y
- Allmulticast mode    = Y
- Unicast MAC filter   = Y
-+Multicast MAC filter = Y
- Stats per queue      = Y
-diff --git a/doc/guides/nics/rnpgbe.rst b/doc/guides/nics/rnpgbe.rst
-index 73b38f17ed..0bc0ed35a8 100644
---- a/doc/guides/nics/rnpgbe.rst
-+++ b/doc/guides/nics/rnpgbe.rst
-@@ -58,8 +58,8 @@ allows restart with the existing configuration.
- During probe, the PMD discovers the permanent MAC address and the initial
- link state reported by firmware.
+diff --git a/drivers/net/rnpgbe/base/meson.build b/drivers/net/rnpgbe/base/meson.build
+index 9c527d73cf..a3b5a9a959 100644
+--- a/drivers/net/rnpgbe/base/meson.build
++++ b/drivers/net/rnpgbe/base/meson.build
+@@ -6,6 +6,7 @@ sources = files(
+         'rnpgbe_mbx.c',
+         'rnpgbe_hw.c',
+         'rnpgbe_mac.c',
++        'rnpgbe_rss.c',
+ )
  
--The PMD supports runtime unicast MAC address filtering,
--promiscuous mode and all-multicast mode.
-+The PMD supports runtime unicast and multicast MAC address filters, as well
-+as promiscuous and all-multicast mode control.
- 
- Basic packet, byte, and error counters are available through the ethdev
- statistics callbacks, including per-queue packet and byte counters. The
-diff --git a/drivers/net/rnpgbe/base/rnpgbe_mac.c b/drivers/net/rnpgbe/base/rnpgbe_mac.c
-index 791bbbd251..72609edf76 100644
---- a/drivers/net/rnpgbe/base/rnpgbe_mac.c
-+++ b/drivers/net/rnpgbe/base/rnpgbe_mac.c
-@@ -31,6 +31,14 @@
- #define RNPGBE_MAC_ADDR_LOW(i)	(0xa000 + (i) * sizeof(uint32_t))
- #define RNPGBE_MAC_ADDR_HIGH(i)	(0xa400 + (i) * sizeof(uint32_t))
- #define RNPGBE_MAC_ADDR_ENABLE		(UINT32_C(1) << 31)
-+#define RNPGBE_MAC_HASH_TB_BASE		0xac00
-+#define RNPGBE_MAC_HASH_TB_SIZE		128
-+#define RNPGBE_MAC_HASH_TB(i)		(RNPGBE_MAC_HASH_TB_BASE + \
-+			(i) * sizeof(uint32_t))
-+#define RNPGBE_MAC_HASH_MASK		0xfff
-+#define RNPGBE_MAC_HASH_ROW_SHIFT	5
-+#define RNPGBE_MAC_HASH_COL_MASK	((UINT32_C(1) << \
-+			RNPGBE_MAC_HASH_ROW_SHIFT) - 1)
- #define RNPGBE_ETH_BASE			0x10000
- #define RNPGBE_MAC_BASE			0x20000
- #define RNPGBE_GMAC_FILTER		0x4
-@@ -82,6 +90,49 @@ rnpgbe_mac_addr_clear(struct rnpgbe_hw *hw, uint32_t index)
- 	rnpgbe_bar2_write(hw, RNPGBE_ETH_REG(RNPGBE_MAC_ADDR_HIGH(index)), 0);
- }
- 
-+int
-+rnpgbe_mac_set_mc_addr_list(struct rnpgbe_hw *hw,
-+		const struct rte_ether_addr *mc_addr_list, uint32_t nb_mc_addr)
+ base_lib = static_library('rnpgbe_base', sources,
+diff --git a/drivers/net/rnpgbe/base/rnpgbe_rss.c b/drivers/net/rnpgbe/base/rnpgbe_rss.c
+new file mode 100644
+index 0000000000..98c95a4518
+--- /dev/null
++++ b/drivers/net/rnpgbe/base/rnpgbe_rss.c
+@@ -0,0 +1,228 @@
++/* SPDX-License-Identifier: BSD-3-Clause
++ * Copyright(c) 2026 Mucse IC Design Ltd.
++ */
++
++#include <errno.h>
++#include <stdbool.h>
++#include <string.h>
++
++#include <rte_byteorder.h>
++
++#include "rnpgbe_rss.h"
++
++#define RNPGBE_RSS_XOR_EN	RTE_BIT32(14)
++#define RNPGBE_RSS_ORDER_EN	RTE_BIT32(15)
++#define RNPGBE_RSS_IPV4_TCP	RTE_BIT32(16)
++#define RNPGBE_RSS_IPV4	RTE_BIT32(17)
++#define RNPGBE_RSS_IPV6	RTE_BIT32(20)
++#define RNPGBE_RSS_IPV6_TCP	RTE_BIT32(21)
++#define RNPGBE_RSS_IPV4_UDP	RTE_BIT32(22)
++#define RNPGBE_RSS_IPV6_UDP	RTE_BIT32(23)
++#define RNPGBE_RSS_IPV4_SCTP	RTE_BIT32(24)
++#define RNPGBE_RSS_IPV6_SCTP	RTE_BIT32(25)
++#define RNPGBE_ETH_BASE		0x10000
++
++#define RNPGBE_ETH_REG(offset)	(RNPGBE_ETH_BASE + (offset))
++
++static uint32_t
++rnpgbe_rss_hf_to_mrqc(uint64_t rss_hf)
 +{
-+	uint32_t vector;
-+	uint32_t row;
-+	uint32_t col;
++	uint32_t mrqc = 0;
++
++	if (rss_hf & (RTE_ETH_RSS_IPV4 | RTE_ETH_RSS_FRAG_IPV4 |
++		      RTE_ETH_RSS_NONFRAG_IPV4_OTHER))
++		mrqc |= RNPGBE_RSS_IPV4;
++	if (rss_hf & RTE_ETH_RSS_NONFRAG_IPV4_TCP)
++		mrqc |= RNPGBE_RSS_IPV4_TCP;
++	if (rss_hf & RTE_ETH_RSS_NONFRAG_IPV4_UDP)
++		mrqc |= RNPGBE_RSS_IPV4_UDP;
++	if (rss_hf & RTE_ETH_RSS_NONFRAG_IPV4_SCTP)
++		mrqc |= RNPGBE_RSS_IPV4_SCTP;
++	if (rss_hf & (RTE_ETH_RSS_IPV6 | RTE_ETH_RSS_FRAG_IPV6 |
++		      RTE_ETH_RSS_NONFRAG_IPV6_OTHER))
++		mrqc |= RNPGBE_RSS_IPV6;
++	if (rss_hf & RTE_ETH_RSS_NONFRAG_IPV6_TCP)
++		mrqc |= RNPGBE_RSS_IPV6_TCP;
++	if (rss_hf & RTE_ETH_RSS_NONFRAG_IPV6_UDP)
++		mrqc |= RNPGBE_RSS_IPV6_UDP;
++	if (rss_hf & RTE_ETH_RSS_NONFRAG_IPV6_SCTP)
++		mrqc |= RNPGBE_RSS_IPV6_SCTP;
++
++	return mrqc;
++}
++
++static uint64_t
++rnpgbe_rss_mrqc_to_hf(uint32_t mrqc)
++{
++	uint64_t rss_hf = 0;
++
++	if (mrqc & RNPGBE_RSS_IPV4)
++		rss_hf |= RTE_ETH_RSS_IPV4 | RTE_ETH_RSS_FRAG_IPV4 |
++			RTE_ETH_RSS_NONFRAG_IPV4_OTHER;
++	if (mrqc & RNPGBE_RSS_IPV4_TCP)
++		rss_hf |= RTE_ETH_RSS_NONFRAG_IPV4_TCP;
++	if (mrqc & RNPGBE_RSS_IPV4_UDP)
++		rss_hf |= RTE_ETH_RSS_NONFRAG_IPV4_UDP;
++	if (mrqc & RNPGBE_RSS_IPV4_SCTP)
++		rss_hf |= RTE_ETH_RSS_NONFRAG_IPV4_SCTP;
++	if (mrqc & RNPGBE_RSS_IPV6)
++		rss_hf |= RTE_ETH_RSS_IPV6 | RTE_ETH_RSS_FRAG_IPV6 |
++			RTE_ETH_RSS_NONFRAG_IPV6_OTHER;
++	if (mrqc & RNPGBE_RSS_IPV6_TCP)
++		rss_hf |= RTE_ETH_RSS_NONFRAG_IPV6_TCP;
++	if (mrqc & RNPGBE_RSS_IPV6_UDP)
++		rss_hf |= RTE_ETH_RSS_NONFRAG_IPV6_UDP;
++	if (mrqc & RNPGBE_RSS_IPV6_SCTP)
++		rss_hf |= RTE_ETH_RSS_NONFRAG_IPV6_SCTP;
++
++	return rss_hf;
++}
++
++static enum rte_eth_hash_function
++rnpgbe_rss_mrqc_to_algorithm(uint32_t mrqc)
++{
++	if (mrqc & RNPGBE_RSS_ORDER_EN)
++		return RTE_ETH_HASH_FUNCTION_SYMMETRIC_TOEPLITZ_SORT;
++	if (mrqc & RNPGBE_RSS_XOR_EN)
++		return RTE_ETH_HASH_FUNCTION_SYMMETRIC_TOEPLITZ;
++	/* With both mode bits clear, no RSS input type selects DEFAULT. */
++	if (rnpgbe_rss_mrqc_to_hf(mrqc) == 0)
++		return RTE_ETH_HASH_FUNCTION_DEFAULT;
++
++	return RTE_ETH_HASH_FUNCTION_TOEPLITZ;
++}
++
++static bool
++rnpgbe_rss_algorithm_supported(enum rte_eth_hash_function algorithm)
++{
++	switch (algorithm) {
++	case RTE_ETH_HASH_FUNCTION_DEFAULT:
++	case RTE_ETH_HASH_FUNCTION_TOEPLITZ:
++		return true;
++	case RTE_ETH_HASH_FUNCTION_SYMMETRIC_TOEPLITZ:
++		return true;
++	case RTE_ETH_HASH_FUNCTION_SYMMETRIC_TOEPLITZ_SORT:
++		return true;
++	default:
++		return false;
++	}
++}
++
++static int
++rnpgbe_rss_check_bar(const struct rnpgbe_hw *hw, uint32_t last_reg)
++{
++	if (hw == NULL || hw->bar2 == NULL ||
++		hw->bar2_len < RNPGBE_ETH_REG(last_reg) + sizeof(uint32_t))
++		return -ENODEV;
++
++	return 0;
++}
++int
++rnpgbe_rss_hash_update_hw(struct rnpgbe_hw *hw,
++		enum rte_eth_hash_function algorithm, const uint8_t *key,
++		uint16_t key_len, uint64_t rss_hf)
++{
 +	uint32_t value;
-+	uint32_t i;
++	uint32_t mrqc;
++	uint16_t i;
 +	int ret;
 +
-+	if (nb_mc_addr > RNPGBE_MAC_MAX_MC_ADDRS ||
-+		(nb_mc_addr != 0 && mc_addr_list == NULL))
++	if (!rnpgbe_rss_algorithm_supported(algorithm))
++		return -ENOTSUP;
++	if ((rss_hf & ~RNPGBE_RSS_HF_SUPPORTED) != 0 ||
++		(key != NULL && key_len != RNPGBE_RSS_KEY_SIZE) ||
++		(key == NULL && key_len != 0))
 +		return -EINVAL;
-+	for (i = 0; i < nb_mc_addr; i++) {
-+		if (!rte_is_multicast_ether_addr(&mc_addr_list[i]))
-+			return -EINVAL;
-+	}
-+
-+	ret = rnpgbe_mac_check_bar(hw,
-+		RNPGBE_MAC_HASH_TB(RNPGBE_MAC_HASH_TB_SIZE - 1));
++	ret = rnpgbe_rss_check_bar(hw, RNPGBE_RSS_KEY(9));
 +	if (ret != 0)
 +		return ret;
 +
-+	/* Use the low 12 bits of the multicast address as the vector. */
-+	for (i = 0; i < RNPGBE_MAC_HASH_TB_SIZE; i++)
-+		rnpgbe_bar2_write(hw, RNPGBE_ETH_REG(RNPGBE_MAC_HASH_TB(i)), 0);
-+
-+	for (i = 0; i < nb_mc_addr; i++) {
-+		vector = (((uint32_t)mc_addr_list[i].addr_bytes[4] << 8) |
-+			mc_addr_list[i].addr_bytes[5]) & RNPGBE_MAC_HASH_MASK;
-+		row = vector >> RNPGBE_MAC_HASH_ROW_SHIFT;
-+		col = vector & RNPGBE_MAC_HASH_COL_MASK;
-+		value = rnpgbe_bar2_read(hw,
-+			RNPGBE_ETH_REG(RNPGBE_MAC_HASH_TB(row)));
-+		value |= UINT32_C(1) << col;
-+		rnpgbe_bar2_write(hw, RNPGBE_ETH_REG(RNPGBE_MAC_HASH_TB(row)),
-+			value);
++	if (key != NULL) {
++		for (i = 0; i < RNPGBE_RSS_KEY_SIZE / sizeof(value); i++) {
++			memcpy(&value, key + i * sizeof(value), sizeof(value));
++			rnpgbe_bar2_write(hw, RNPGBE_ETH_REG(RNPGBE_RSS_KEY(9 - i)),
++				rte_cpu_to_be_32(value));
++		}
 +	}
++	mrqc = rnpgbe_rss_hf_to_mrqc(rss_hf);
++	switch (algorithm) {
++	case RTE_ETH_HASH_FUNCTION_SYMMETRIC_TOEPLITZ:
++		mrqc |= RNPGBE_RSS_XOR_EN;
++		break;
++	case RTE_ETH_HASH_FUNCTION_SYMMETRIC_TOEPLITZ_SORT:
++		mrqc |= RNPGBE_RSS_ORDER_EN;
++		break;
++	default:
++		break;
++	}
++	rnpgbe_bar2_write(hw, RNPGBE_ETH_REG(RNPGBE_RSS_MRQC), mrqc);
 +
 +	return 0;
 +}
 +
- static int
- rnpgbe_mac_filter_set(struct rnpgbe_hw *hw, uint32_t set, uint32_t clear)
- {
-diff --git a/drivers/net/rnpgbe/base/rnpgbe_mac.h b/drivers/net/rnpgbe/base/rnpgbe_mac.h
-index 9c0a495196..762b7d64f7 100644
---- a/drivers/net/rnpgbe/base/rnpgbe_mac.h
-+++ b/drivers/net/rnpgbe/base/rnpgbe_mac.h
-@@ -8,13 +8,19 @@
- #include <stdbool.h>
- #include <stdint.h>
- 
-+#include <rte_ether.h>
-+
- #include "rnpgbe_hw.h"
- 
- #define RNPGBE_MAC_ADDR_TABLE_SIZE	32
-+#define RNPGBE_MAC_MAX_MC_ADDRS	32
- 
- int rnpgbe_mac_addr_set(struct rnpgbe_hw *hw, uint32_t index,
- 		const uint8_t *addr);
- void rnpgbe_mac_addr_clear(struct rnpgbe_hw *hw, uint32_t index);
-+int rnpgbe_mac_set_mc_addr_list(struct rnpgbe_hw *hw,
-+		const struct rte_ether_addr *mc_addr_list,
-+		uint32_t nb_mc_addr);
- int rnpgbe_mac_filter_replay(struct rnpgbe_hw *hw);
- int rnpgbe_mac_filter_mode_set(struct rnpgbe_hw *hw, bool promiscuous,
- 		bool allmulticast);
-diff --git a/drivers/net/rnpgbe/rnpgbe_pmd_ops.c b/drivers/net/rnpgbe/rnpgbe_pmd_ops.c
-index b29554970f..cdeedd151e 100644
---- a/drivers/net/rnpgbe/rnpgbe_pmd_ops.c
-+++ b/drivers/net/rnpgbe/rnpgbe_pmd_ops.c
-@@ -824,6 +824,16 @@ rnpgbe_dev_mac_addr_remove(struct rte_eth_dev *dev, uint32_t index)
- 		rnpgbe_mac_addr_clear(&port->hw, index);
- }
- 
-+static int
-+rnpgbe_dev_set_mc_addr_list(struct rte_eth_dev *dev,
-+		struct rte_ether_addr *mc_addr_list, uint32_t nb_mc_addr)
++int
++rnpgbe_rss_hash_get_hw(const struct rnpgbe_hw *hw, uint8_t *key,
++		uint16_t key_len, uint64_t *rss_hf,
++		enum rte_eth_hash_function *algorithm)
 +{
-+	struct rnpgbe_eth_port *port = dev->data->dev_private;
++	uint32_t value;
++	uint32_t mrqc;
++	uint16_t i;
++	int ret;
 +
-+	return rnpgbe_mac_set_mc_addr_list(&port->hw, mc_addr_list,
-+		nb_mc_addr);
++	if (rss_hf == NULL || algorithm == NULL ||
++		(key != NULL && key_len < RNPGBE_RSS_KEY_SIZE))
++		return -EINVAL;
++	ret = rnpgbe_rss_check_bar(hw, RNPGBE_RSS_KEY(9));
++	if (ret != 0)
++		return ret;
++
++	if (key != NULL) {
++		for (i = 0; i < RNPGBE_RSS_KEY_SIZE / sizeof(value); i++) {
++			value = rte_be_to_cpu_32(rnpgbe_bar2_read(hw,
++				RNPGBE_ETH_REG(RNPGBE_RSS_KEY(9 - i))));
++			memcpy(key + i * sizeof(value), &value, sizeof(value));
++		}
++	}
++	mrqc = rnpgbe_bar2_read(hw, RNPGBE_ETH_REG(RNPGBE_RSS_MRQC));
++	*rss_hf = rnpgbe_rss_mrqc_to_hf(mrqc);
++	*algorithm = rnpgbe_rss_mrqc_to_algorithm(mrqc);
++
++	return 0;
 +}
 +
- static int
- rnpgbe_set_rx_mode(struct rnpgbe_eth_port *port, bool promisc, bool allmulti)
- {
-@@ -993,6 +1003,7 @@ rnpgbe_dev_infos_get(struct rte_eth_dev *dev, struct rte_eth_dev_info *info)
- 	};
- 	info->min_rx_bufsize = RTE_ETHER_MIN_LEN;
- 	info->max_mac_addrs = RNPGBE_MAC_ADDR_TABLE_SIZE;
-+	info->max_hash_mac_addrs = RNPGBE_MAC_MAX_MC_ADDRS;
- 	info->min_mtu = RTE_ETHER_MIN_MTU;
- 	info->max_mtu = RNPGBE_MAX_FRAME_LEN - RTE_ETHER_HDR_LEN -
- 		RTE_ETHER_CRC_LEN;
-@@ -1029,6 +1040,7 @@ static const struct eth_dev_ops rnpgbe_eth_dev_ops = {
- 	.mac_addr_set = rnpgbe_dev_mac_addr_set,
- 	.mac_addr_add = rnpgbe_dev_mac_addr_add,
- 	.mac_addr_remove = rnpgbe_dev_mac_addr_remove,
-+	.set_mc_addr_list = rnpgbe_dev_set_mc_addr_list,
- 	.promiscuous_enable = rnpgbe_promiscuous_enable,
- 	.promiscuous_disable = rnpgbe_promiscuous_disable,
- 	.allmulticast_enable = rnpgbe_allmulticast_enable,
++int
++rnpgbe_rss_reta_update_hw(struct rnpgbe_hw *hw, const uint16_t *reta,
++		uint16_t reta_size)
++{
++	uint16_t i;
++	int ret;
++
++	if (reta == NULL || reta_size != RNPGBE_RSS_RETA_SIZE)
++		return -EINVAL;
++	ret = rnpgbe_rss_check_bar(hw, RNPGBE_RSS_RETA(reta_size - 1));
++	if (ret != 0)
++		return ret;
++	for (i = 0; i < reta_size; i++)
++		rnpgbe_bar2_write(hw, RNPGBE_ETH_REG(RNPGBE_RSS_RETA(i)), reta[i]);
++
++	return 0;
++}
++
++int
++rnpgbe_rss_reta_get_hw(const struct rnpgbe_hw *hw, uint16_t *reta,
++		uint16_t reta_size)
++{
++	uint16_t i;
++	int ret;
++
++	if (reta == NULL || reta_size != RNPGBE_RSS_RETA_SIZE)
++		return -EINVAL;
++	ret = rnpgbe_rss_check_bar(hw, RNPGBE_RSS_RETA(reta_size - 1));
++	if (ret != 0)
++		return ret;
++	for (i = 0; i < reta_size; i++)
++		reta[i] = rnpgbe_bar2_read(hw, RNPGBE_ETH_REG(RNPGBE_RSS_RETA(i)));
++
++	return 0;
++}
+diff --git a/drivers/net/rnpgbe/base/rnpgbe_rss.h b/drivers/net/rnpgbe/base/rnpgbe_rss.h
+new file mode 100644
+index 0000000000..7e3101be23
+--- /dev/null
++++ b/drivers/net/rnpgbe/base/rnpgbe_rss.h
+@@ -0,0 +1,45 @@
++/* SPDX-License-Identifier: BSD-3-Clause
++ * Copyright(c) 2026 Mucse IC Design Ltd.
++ */
++
++#ifndef _RNPGBE_RSS_H_
++#define _RNPGBE_RSS_H_
++
++#include <stdint.h>
++
++#include <rte_ethdev.h>
++
++#include "rnpgbe_hw.h"
++
++#define RNPGBE_RSS_KEY_SIZE	40
++#define RNPGBE_RSS_RETA_SIZE	128
++#define RNPGBE_RSS_ALGO_CAPA \
++	(RTE_ETH_HASH_ALGO_CAPA_MASK(DEFAULT) | \
++	 RTE_ETH_HASH_ALGO_CAPA_MASK(TOEPLITZ) | \
++	 RTE_ETH_HASH_ALGO_CAPA_MASK(SYMMETRIC_TOEPLITZ) | \
++	 RTE_ETH_HASH_ALGO_CAPA_MASK(SYMMETRIC_TOEPLITZ_SORT))
++
++#define RNPGBE_RSS_MRQC		0x92a0
++#define RNPGBE_RSS_KEY(i)	(0x92d0 + (i) * sizeof(uint32_t))
++#define RNPGBE_RSS_RETA(i)	(0xe000 + (i) * sizeof(uint32_t))
++
++#define RNPGBE_RSS_HF_SUPPORTED \
++	(RTE_ETH_RSS_IPV4 | RTE_ETH_RSS_FRAG_IPV4 | \
++	 RTE_ETH_RSS_NONFRAG_IPV4_OTHER | RTE_ETH_RSS_NONFRAG_IPV4_TCP | \
++	 RTE_ETH_RSS_NONFRAG_IPV4_UDP | RTE_ETH_RSS_NONFRAG_IPV4_SCTP | \
++	 RTE_ETH_RSS_IPV6 | RTE_ETH_RSS_FRAG_IPV6 | \
++	 RTE_ETH_RSS_NONFRAG_IPV6_OTHER | RTE_ETH_RSS_NONFRAG_IPV6_TCP | \
++	 RTE_ETH_RSS_NONFRAG_IPV6_UDP | RTE_ETH_RSS_NONFRAG_IPV6_SCTP)
++
++int rnpgbe_rss_hash_update_hw(struct rnpgbe_hw *hw,
++		enum rte_eth_hash_function algorithm, const uint8_t *key,
++		uint16_t key_len, uint64_t rss_hf);
++int rnpgbe_rss_hash_get_hw(const struct rnpgbe_hw *hw, uint8_t *key,
++		uint16_t key_len, uint64_t *rss_hf,
++		enum rte_eth_hash_function *algorithm);
++int rnpgbe_rss_reta_update_hw(struct rnpgbe_hw *hw, const uint16_t *reta,
++		uint16_t reta_size);
++int rnpgbe_rss_reta_get_hw(const struct rnpgbe_hw *hw, uint16_t *reta,
++		uint16_t reta_size);
++
++#endif /* _RNPGBE_RSS_H_ */
 -- 
 2.43.0
 
