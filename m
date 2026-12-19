@@ -2,22 +2,22 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBD58606A32F
-	for <dpdk-dev@archiver.kernel.org>; Sat, 19 Dec 2026 10:22:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FB67606A684
+	for <dpdk-dev@archiver.kernel.org>; Sat, 19 Dec 2026 10:23:01 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 468A040B99;
-	Sat, 19 Dec 2026 11:22:01 +0100 (CET)
-Received: from smtpbguseast3.qq.com (smtpbguseast3.qq.com [54.243.244.52])
- by mails.dpdk.org (Postfix) with ESMTPS id E135240A77
- for <dev@dpdk.org>; Sat, 19 Dec 2026 11:21:57 +0100 (CET)
-X-QQ-mid: zesmtpgz5t1797675710t3a445506
-X-QQ-Originating-IP: FDznZ9W57SOOrn0rF8CBYniEIOaKIwipdTtfF/jxI3M=
+	by mails.dpdk.org (Postfix) with ESMTP id 48CBB40A7F;
+	Sat, 19 Dec 2026 11:22:03 +0100 (CET)
+Received: from smtpbgsg2.qq.com (smtpbgsg2.qq.com [54.254.200.128])
+ by mails.dpdk.org (Postfix) with ESMTPS id 212DD40A77
+ for <dev@dpdk.org>; Sat, 19 Dec 2026 11:21:58 +0100 (CET)
+X-QQ-mid: zesmtpgz5t1797675713t2aee389b
+X-QQ-Originating-IP: rW+CsAdMPzLpFOOobzQ2OZuls0j+5L2DTM6/ozWuMB4=
 Received: from nic-Precision-7920-Tower.. ( [203.174.112.180])
  by bizesmtp.qq.com (ESMTP) with 
- id ; Sat, 19 Dec 2026 18:21:49 +0800 (CST)
+ id ; Sat, 19 Dec 2026 18:21:51 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 6271852606210321699
+X-BIZMAIL-ID: 16948918533302804385
 EX-QQ-RecipientCnt: 7
 From: Wenbo Cao <caowenbo@mucse.com>
 To: dev@dpdk.org
@@ -25,9 +25,9 @@ Cc: Stephen Hemminger <stephen@networkplumber.org>,
  Thomas Monjalon <thomas@monjalon.net>,
  Anatoly Burakov <anatoly.burakov@intel.com>, yaojun@mucse.com,
  dong100@mucse.com, caowenbo@mucse.com
-Subject: [RFC 07/26] net/rnpgbe: discover MAC address and link state
-Date: Sat, 19 Dec 2026 18:21:10 +0800
-Message-ID: <E8FFDFCB8D388528+20261219102129.927297-8-caowenbo@mucse.com>
+Subject: [RFC 08/26] net/rnpgbe: add Rx and Tx queue management
+Date: Sat, 19 Dec 2026 18:21:11 +0800
+Message-ID: <686AA0046755ADB0+20261219102129.927297-9-caowenbo@mucse.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261219102129.927297-1-caowenbo@mucse.com>
 References: <20261219102129.927297-1-caowenbo@mucse.com>
@@ -36,24 +36,24 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpgz:mucse.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: NafyJWIkf4MPK+WjiVoMVON4tmrAoBXYsQOQjoLsNXRakhSSiYBGg5nF
- oy2qnMuaXWdZcPrMIAAx5sPibptuUJgEakKHKUKu3m/7sjB3djP/Ymrlrczd/pYS6TJ2qVq
- 4sbKv29drru3Tt1AUNNtn1IyEoyanQdYbgvXmSYXrpV2hAZ7Bhlf8OQ+LensU9Sihdoq233
- MNOP4fEqDrCw3x1ER2l8YUXhgulMQh+YCWFG7yOS4H3csfCfsZtvTk53BzJb0TL7B3BKa5W
- fgqTH8txQpbnOqwi2MtdiHN23+0/RhurANXUXwcSWdqpMAQW6eX4+IjJoWdXZYXPhfsxhWU
- Ei6H0HlVSKMKwQ6iGf0q/TGAmQd5qODVPdu78FkJgHH4oRehf+jfrm88t91H9997oeKjIMv
- wCX9OWtFg1Un6DsEwhnfY0snacMHGUyFUwNamOcJxTZEambpkr8KY241N61WLnwp1wukg5f
- 85+o2nuFBHVn0DEBomBC3fHRssxKYdKXOKOT0oAoI9GKpln6MCuYq7GZs9oEPrDZ0bt4A5h
- ecDjldF3jCtIibhPpJJhT13cmeA3FCtUVHhHVQIVdohtVEMZ6AvP0M12g4C74p079CpICWY
- BCoNG7qjNRQ6/iz3BZq6DxtddEN6rITR8e2bp05Losx/0mrBDmCfmD5UI+b7B+wGP33BUca
- ikZy2w0tF7/ekUXicErLlz57GCaO+UAxs8EprTQC5ORl9h8wDy9UPhCKjg4rLNoC2ugE2WJ
- kJqaUBBe0C/Fu2HT8Bo2MMnCz2TbG7Ep8EtffJoB0vwBxsVEyemp5dRuclOW7KwvpWemlEz
- DcMLw5azyH2ynaJpl+OsiNjmvw13FGMOQF9p+mSo6aHj73mkV19r8oqBHWdJnoKxMLHo93B
- Av5H/cx3D189G2QWNNMTt+ptVX9A9Z0aovjXIpmi6vXwk2nF/P5+bnbfJWoYSrCqDBAqzZV
- CNuap6OzF+xkfxPBbGDnyeg6HI/9FiWdTAK5G65DurDjxA++LldYRC6J34UzjbwRdXtA6V2
- skDGbxT0EahEA55tqIoLiysVaa3Pf6nI6ZfSA+fM/VKLJexFjC6HbvERVHCtbe01DJVIKgQ
- iR7H9RZ6SneX88e0eIsvsv0aPhAeEb8k6ZjnETNPezV
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+X-QQ-XMAILINFO: ORKp4oz66c+QWAm0l+hJF9WpXTUt4WgtHm5qAoGG2ozbJM93didTBjNn
+ UIE1XiYt84DGz7170+04/7VW25BKMf1HM0+0rbjsmAqpjoPxtxcTCdx5LoZZw7ahtc0YXph
+ RNqOlJVds75xEncftZMuNT6KIR0OJENsk4Zh+fwruUMQEF8WNAL6Jc3enU6Tbm+t+plZVbz
+ kksgayJSKln/E76ImlGHHeXlbwNYcYQi6C+JEJNIEengnApPc0gBGTws95rhoDLlejDQpb9
+ XbVjulQ/8rlw/aT7Uwakra3/wlnE8TTp2nGm90CHGIBikd0XSvt8PGB30sa40deMYS+gQN7
+ vAP5Cp6W08iP/GuX0qwCN60McRedkPLeVZ2daPLdFdGZgXS5IW0GH/XKOrnt+C31N037I9n
+ 3dzEpgcWrXFjguIjlbiGvNaNAPHU51A0iJ+CBsnjp6z03gfNkoEiriT5p6p4i5eUwYPoW0d
+ fLc4/sHEKClmuQv5XpzTolOYLLTdqzdeImInrLO3b6iyfU2CdFHJXaxmcgPZVCgVm9LFp2Q
+ VosHkeWLfeGvbxHQ8OmcYjSIYovUrPycFGxrRa/SPvr8DzC1nEtcRgr+Eu66mBVgVa55xMF
+ J3v3Z/t1zSJQMurgaGuE3Ff51PE/luFp/kq7W1SPo9tg616cd9Nb9etWqYf084OFk249SSS
+ 8630MAqW9PMhrZcD+MbKyBzqb6Z6t4zv3V/IQsF1LtrRj6a6Hvf7D7a5mLPCq92vaWONQ9u
+ VzEBDPVdPMD8rog8UWExk7NrH0f+gmVJU7oaVjYlBZG83dpywH1brnT0YXFSJmm3KFKuet9
+ YUADahBb71Mb6juL8nnVkJoBg4dfeXaE6YVA32j71EPIfLuEXljzhcuZXrIFVoDZ6LOwWXf
+ wEnKJG0KyNoNFzAMBCu4TXlRx2XMH19fXrpK143zsHxfSOepz9NFEPOAzmjD+qEvZ7mxpy7
+ 6E5MH/PO1wXC0+43bC6FIfP98ZUZ68xjJlSuBfokbVsZPEEatePVPoEhujBqqnNkxfj/r5Y
+ dLXCp1NfMEBtcnFdlcLI04woMqgH6cK82YGHapA0BkWvuS1H5mD0KGE+pDawEGanJYAxXjc
+ P8vU1Mm34FZpqdy/+y3ciYjgBbxgTy4NymV1ZDWkrKO
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
 X-QQ-RECHKSPAM: 0
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
@@ -71,443 +71,895 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Retrieve the permanent MAC address and link capabilities from
-firmware during probe. Register the MAC address with ethdev.
+Allocate descriptor rings and manage queue resources across
+starts and stops.
 
-Use the firmware lane status command for link queries on all
-ports and publish link changes atomically.
+Check outstanding Tx descriptors before stopping the ring,
+as stopping it can reset the hardware head.
+
+Check that DMA is idle before releasing buffers.
+Preserve queue resources on timeout.
 
 Signed-off-by: Wenbo Cao <caowenbo@mucse.com>
 ---
- doc/guides/nics/rnpgbe.rst           |   3 +
- drivers/net/rnpgbe/base/meson.build  |   1 +
- drivers/net/rnpgbe/base/rnpgbe_fw.h  |   1 +
- drivers/net/rnpgbe/base/rnpgbe_hw.c  |  35 +++++++++
- drivers/net/rnpgbe/base/rnpgbe_hw.h  |   6 ++
- drivers/net/rnpgbe/base/rnpgbe_mac.c |  58 +++++++++++++++
- drivers/net/rnpgbe/base/rnpgbe_mac.h |  18 +++++
- drivers/net/rnpgbe/rnpgbe_ethdev.c   | 104 +++++++++++++++++++++++++--
- drivers/net/rnpgbe/rnpgbe_pmd_ops.c  |  26 +++++++
- drivers/net/rnpgbe/rnpgbe_pmd_ops.h  |   1 +
- 10 files changed, 249 insertions(+), 4 deletions(-)
- create mode 100644 drivers/net/rnpgbe/base/rnpgbe_mac.c
- create mode 100644 drivers/net/rnpgbe/base/rnpgbe_mac.h
+ drivers/net/rnpgbe/base/rnpgbe_dma.h |  51 +++
+ drivers/net/rnpgbe/base/rnpgbe_hw.c  |  15 +
+ drivers/net/rnpgbe/base/rnpgbe_hw.h  |   1 +
+ drivers/net/rnpgbe/meson.build       |   1 +
+ drivers/net/rnpgbe/rnpgbe_rxtx.c     | 595 +++++++++++++++++++++++++++
+ drivers/net/rnpgbe/rnpgbe_rxtx.h     | 132 ++++++
+ 6 files changed, 795 insertions(+)
+ create mode 100644 drivers/net/rnpgbe/rnpgbe_rxtx.c
+ create mode 100644 drivers/net/rnpgbe/rnpgbe_rxtx.h
 
-diff --git a/doc/guides/nics/rnpgbe.rst b/doc/guides/nics/rnpgbe.rst
-index a547169968..f1fd9fbebf 100644
---- a/doc/guides/nics/rnpgbe.rst
-+++ b/doc/guides/nics/rnpgbe.rst
-@@ -29,3 +29,6 @@ Prerequisites
+diff --git a/drivers/net/rnpgbe/base/rnpgbe_dma.h b/drivers/net/rnpgbe/base/rnpgbe_dma.h
+index a62012f38d..966b69970e 100644
+--- a/drivers/net/rnpgbe/base/rnpgbe_dma.h
++++ b/drivers/net/rnpgbe/base/rnpgbe_dma.h
+@@ -6,6 +6,8 @@
+ #define _RNPGBE_DMA_H_
  
- #. Bind the intended device to ``igb_uio``, ``uio_pci_generic``, or
-    ``vfio-pci``.
+ #include <stdint.h>
 +
-+During probe, the PMD discovers the permanent MAC address and the initial
-+link state reported by firmware.
-diff --git a/drivers/net/rnpgbe/base/meson.build b/drivers/net/rnpgbe/base/meson.build
-index 6c2dedd967..9c527d73cf 100644
---- a/drivers/net/rnpgbe/base/meson.build
-+++ b/drivers/net/rnpgbe/base/meson.build
-@@ -5,6 +5,7 @@ sources = files(
-         'rnpgbe_fw.c',
-         'rnpgbe_mbx.c',
-         'rnpgbe_hw.c',
-+        'rnpgbe_mac.c',
- )
++#include <rte_io.h>
+ #include <rte_memory.h>
  
- base_lib = static_library('rnpgbe_base', sources,
-diff --git a/drivers/net/rnpgbe/base/rnpgbe_fw.h b/drivers/net/rnpgbe/base/rnpgbe_fw.h
-index 2ca92769cd..4622d2792b 100644
---- a/drivers/net/rnpgbe/base/rnpgbe_fw.h
-+++ b/drivers/net/rnpgbe/base/rnpgbe_fw.h
-@@ -21,6 +21,7 @@
- #define RNPGBE_FW_REQ_DATA_DWORDS		8
- #define RNPGBE_FW_REPLY_DATA_DWORDS		10
+ #include "rnpgbe_hw.h"
+@@ -39,6 +41,31 @@ rnpgbe_dma_addr(const struct rnpgbe_hw *hw, rte_iova_t addr)
+ 	return addr | ((uint64_t)hw->pfvfnum << RNPGBE_DMA_ADDR_BITS);
+ }
  
-+#define RNPGBE_FW_LANE_LINK_UP		(UINT16_C(1) << 0)
- #define RNPGBE_FW_LANE_SGMII		(UINT16_C(1) << 7)
- #define RNPGBE_FW_LANE_FULL_DUPLEX	(UINT16_C(1) << 1)
++/* Drain status offsets are relative to BAR2, without RNPGBE_DMA_BASE. */
++#define RNPGBE_DMA_STATUS             0x008
++#define RNPGBE_DMA_TX_IDLE            (UINT32_C(3) << 22)
++#define RNPGBE_DMA_RX_IDLE            (UINT32_C(3) << 20)
++#define RNPGBE_RX_AXI_STATUS          0x100
++#define RNPGBE_RX_AXI_OUTSTANDING     0x104
++#define RNPGBE_RX_CTRL_STATUS         0x110
++#define RNPGBE_RX_INPUT_FIFO          0x118
++#define RNPGBE_RX_OUTPUT_FIFO         0x120
++#define RNPGBE_TX_AXI_STATUS          0x138
++#define RNPGBE_TX_AXI_OUTSTANDING     0x13c
++#define RNPGBE_TX_CTRL_STATUS         0x148
++#define RNPGBE_TX_RESPONSE_FIFO       0x14c
++
++/* AXI state machine idle and response ID FIFO empty. */
++#define RNPGBE_AXI_STATUS_MASK        0x7f
++#define RNPGBE_AXI_IDLE               0x40
++#define RNPGBE_RX_CTRL_BUSY_MASK      0x3f
++/* Only queues 0 through 3 have individual FIFO indicators here. */
++#define RNPGBE_RX_DESC_FIFO_EMPTY     0xf40
++#define RNPGBE_RX_FIFO_EMPTY          0x0a
++#define RNPGBE_TX_CTRL_MASK           0x50001fff
++#define RNPGBE_TX_CTRL_IDLE           0x50001000
++#define RNPGBE_TX_RESPONSE_EMPTY      0x01
++
+ #define RNPGBE_DMA_BASE               0x1000
+ #define RNPGBE_DMA_CTRL               0x0004
+ #define RNPGBE_DMA_SCATTER_MEM_SHIFT  16
+@@ -66,4 +93,28 @@ rnpgbe_dma_addr(const struct rnpgbe_hw *hw, rte_iova_t addr)
+ #define RNPGBE_DMA_TX_Q_TAIL(q)       (0x0070 + RNPGBE_DMA_QUEUE_STRIDE * (q))
+ #define RNPGBE_DMA_TX_Q_FETCH_CTRL(q) (0x0074 + RNPGBE_DMA_QUEUE_STRIDE * (q))
  
++static inline uint32_t
++rnpgbe_dma_read(const struct rnpgbe_hw *hw, uint32_t offset)
++{
++	uint64_t reg = RNPGBE_DMA_BASE + (uint64_t)offset;
++
++	if (hw->bar2 == NULL || hw->bar2_len < sizeof(uint32_t) ||
++		reg > hw->bar2_len - sizeof(uint32_t))
++		return 0;
++
++	return rte_read32(hw->bar2 + reg);
++}
++
++static inline void
++rnpgbe_dma_write(const struct rnpgbe_hw *hw, uint32_t offset, uint32_t value)
++{
++	uint64_t reg = RNPGBE_DMA_BASE + (uint64_t)offset;
++
++	if (hw->bar2 == NULL || hw->bar2_len < sizeof(uint32_t) ||
++		reg > hw->bar2_len - sizeof(uint32_t))
++		return;
++
++	rte_write32(value, hw->bar2 + reg);
++}
++
+ #endif /* _RNPGBE_DMA_H_ */
 diff --git a/drivers/net/rnpgbe/base/rnpgbe_hw.c b/drivers/net/rnpgbe/base/rnpgbe_hw.c
-index 37a24145d2..ec92cb2fee 100644
+index ec92cb2fee..23e4865777 100644
 --- a/drivers/net/rnpgbe/base/rnpgbe_hw.c
 +++ b/drivers/net/rnpgbe/base/rnpgbe_hw.c
-@@ -9,9 +9,16 @@
- #include <rte_common.h>
- #include <rte_io.h>
- 
-+#include "rnpgbe_dma.h"
+@@ -13,6 +13,7 @@
  #include "rnpgbe_hw.h"
  #include "rnpgbe_mbx.h"
  
-+#define RNPGBE_ETH_BASE				0x10000
-+#define RNPGBE_ETH_BYPASS			0x8000
-+#define RNPGBE_HOST_FILTER			0x800c
-+#define RNPGBE_REDIRECT_ENABLE			0x8030
-+#define RNPGBE_PKT_LEN_ERR_DROP			0x807c
-+
- int
- rnpgbe_hw_init(struct rnpgbe_hw *hw, const struct rte_pci_device *pci_dev)
- {
-@@ -57,3 +64,31 @@ rnpgbe_bar2_write(const struct rnpgbe_hw *hw, uint32_t offset, uint32_t value)
- 
- 	rte_write32(value, hw->bar2 + offset);
++#define RNPGBE_EXCEPTION_DROP_REG		0x10470
+ #define RNPGBE_ETH_BASE				0x10000
+ #define RNPGBE_ETH_BYPASS			0x8000
+ #define RNPGBE_HOST_FILTER			0x800c
+@@ -45,6 +46,20 @@ rnpgbe_hw_init(struct rnpgbe_hw *hw, const struct rte_pci_device *pci_dev)
+ 	return ret;
  }
-+
+ 
 +int
-+rnpgbe_hw_start(struct rnpgbe_hw *hw)
++rnpgbe_hw_exception_drop_set(struct rnpgbe_hw *hw, bool drop)
 +{
-+	static const uint32_t offsets[] = {
-+		RNPGBE_DMA_AXI_ENABLE,
-+		RNPGBE_ETH_BASE + RNPGBE_ETH_BYPASS,
-+		RNPGBE_ETH_BASE + RNPGBE_HOST_FILTER,
-+		RNPGBE_ETH_BASE + RNPGBE_REDIRECT_ENABLE,
-+		RNPGBE_ETH_BASE + RNPGBE_PKT_LEN_ERR_DROP,
-+	};
-+	unsigned int i;
-+
-+	if (hw == NULL || hw->bar2 == NULL || hw->bar2_len < sizeof(uint32_t))
++	if (hw == NULL || hw->bar2 == NULL ||
++		hw->bar2_len < sizeof(uint32_t) ||
++		RNPGBE_EXCEPTION_DROP_REG >
++			hw->bar2_len - sizeof(uint32_t))
 +		return -ENODEV;
-+	for (i = 0; i < RTE_DIM(offsets); i++) {
-+		if (offsets[i] > hw->bar2_len - sizeof(uint32_t))
-+			return -ENODEV;
-+	}
 +
-+	rnpgbe_bar2_write(hw, RNPGBE_ETH_BASE + RNPGBE_ETH_BYPASS, 0);
-+	rnpgbe_bar2_write(hw, RNPGBE_ETH_BASE + RNPGBE_HOST_FILTER, 1);
-+	rnpgbe_bar2_write(hw, RNPGBE_ETH_BASE + RNPGBE_REDIRECT_ENABLE, 1);
-+	rnpgbe_bar2_write(hw, RNPGBE_ETH_BASE + RNPGBE_PKT_LEN_ERR_DROP, 1);
-+	rnpgbe_bar2_write(hw, RNPGBE_DMA_AXI_ENABLE, 0xf);
-+
++	rte_write32(drop ? 1 : 0,
++		hw->bar2 + RNPGBE_EXCEPTION_DROP_REG);
 +	return 0;
 +}
++
+ uint32_t
+ rnpgbe_bar2_read(const struct rnpgbe_hw *hw, uint32_t offset)
+ {
 diff --git a/drivers/net/rnpgbe/base/rnpgbe_hw.h b/drivers/net/rnpgbe/base/rnpgbe_hw.h
-index 277147b7dc..751615843c 100644
+index 751615843c..5a43b5afcb 100644
 --- a/drivers/net/rnpgbe/base/rnpgbe_hw.h
 +++ b/drivers/net/rnpgbe/base/rnpgbe_hw.h
-@@ -39,6 +39,10 @@ struct rnpgbe_hw {
- 	uint16_t vendor_id;
- 	uint8_t function;
- 	uint8_t pfvfnum;
-+	uint32_t supported_link;
-+	uint32_t link_speed;
-+	bool is_sgmii;
-+	bool link_full_duplex;
- 	struct rnpgbe_mbx_info mbx;
- };
- 
-@@ -48,4 +52,6 @@ uint32_t rnpgbe_bar2_read(const struct rnpgbe_hw *hw, uint32_t offset);
+@@ -52,6 +52,7 @@ uint32_t rnpgbe_bar2_read(const struct rnpgbe_hw *hw, uint32_t offset);
  void rnpgbe_bar2_write(const struct rnpgbe_hw *hw, uint32_t offset,
  		uint32_t value);
  
-+int rnpgbe_hw_start(struct rnpgbe_hw *hw);
-+
++int rnpgbe_hw_exception_drop_set(struct rnpgbe_hw *hw, bool drop);
+ int rnpgbe_hw_start(struct rnpgbe_hw *hw);
+ 
  #endif /* _RNPGBE_HW_H_ */
-diff --git a/drivers/net/rnpgbe/base/rnpgbe_mac.c b/drivers/net/rnpgbe/base/rnpgbe_mac.c
+diff --git a/drivers/net/rnpgbe/meson.build b/drivers/net/rnpgbe/meson.build
+index e25d08d394..00aa613bff 100644
+--- a/drivers/net/rnpgbe/meson.build
++++ b/drivers/net/rnpgbe/meson.build
+@@ -13,4 +13,5 @@ objs = [base_objs]
+ sources = files(
+         'rnpgbe_ethdev.c',
+         'rnpgbe_pmd_ops.c',
++        'rnpgbe_rxtx.c',
+ )
+diff --git a/drivers/net/rnpgbe/rnpgbe_rxtx.c b/drivers/net/rnpgbe/rnpgbe_rxtx.c
 new file mode 100644
-index 0000000000..d81b1f817d
+index 0000000000..3d3083685b
 --- /dev/null
-+++ b/drivers/net/rnpgbe/base/rnpgbe_mac.c
-@@ -0,0 +1,58 @@
++++ b/drivers/net/rnpgbe/rnpgbe_rxtx.c
+@@ -0,0 +1,595 @@
 +/* SPDX-License-Identifier: BSD-3-Clause
 + * Copyright(c) 2026 Mucse IC Design Ltd.
 + */
 +
 +#include <errno.h>
++#include <string.h>
 +
-+#include <rte_common.h>
++#include <ethdev_driver.h>
++#include <rte_cycles.h>
++#include <rte_io.h>
++#include <rte_malloc.h>
 +
-+#include "rnpgbe_mac.h"
++#include "base/rnpgbe_dma.h"
++#include "rnpgbe.h"
++#include "rnpgbe_rxtx.h"
 +
-+#define RNPGBE_MAC_ADDR_LOW(i)	(0xa000 + (i) * sizeof(uint32_t))
-+#define RNPGBE_MAC_ADDR_HIGH(i)	(0xa400 + (i) * sizeof(uint32_t))
-+#define RNPGBE_MAC_ADDR_ENABLE	(UINT32_C(1) << 31)
-+#define RNPGBE_ETH_BASE		0x10000
-+
-+#define RNPGBE_ETH_REG(offset)		(RNPGBE_ETH_BASE + (offset))
-+
-+static int
-+rnpgbe_mac_check_bar(const struct rnpgbe_hw *hw, uint32_t last_reg)
++static bool
++rnpgbe_desc_count_valid(uint16_t nb_desc)
 +{
-+	if (hw == NULL || hw->bar2 == NULL ||
-+		hw->bar2_len < RNPGBE_ETH_REG(last_reg) + sizeof(uint32_t))
-+		return -ENODEV;
++	return rte_is_power_of_2(nb_desc) && nb_desc >= RNPGBE_RX_DESC_MIN &&
++		nb_desc <= RNPGBE_DESC_MAX;
++}
 +
++static bool
++rnpgbe_dma_offset_valid(const struct rnpgbe_hw *hw, uint32_t offset)
++{
++	return hw->bar2 != NULL && hw->bar2_len >= RNPGBE_DMA_BASE + (uint64_t)offset +
++		sizeof(uint32_t);
++}
++
++static void
++rnpgbe_rx_free_mbufs(struct rnpgbe_rx_queue *rxq)
++{
++	uint16_t i;
++
++	for (i = 0; i < rxq->nb_desc; i++) {
++		if (rxq->sw_ring[i] != NULL) {
++			rte_pktmbuf_free(rxq->sw_ring[i]);
++			rxq->sw_ring[i] = NULL;
++		}
++	}
++}
++
++static void
++rnpgbe_tx_reset(struct rnpgbe_tx_queue *txq)
++{
++	uint16_t i;
++
++	for (i = 0; i < txq->nb_desc; i++) {
++		if (txq->sw_ring[i] != NULL) {
++			rte_pktmbuf_free(txq->sw_ring[i]);
++			txq->sw_ring[i] = NULL;
++		}
++		txq->last_desc[i] = i;
++		txq->descs[i].pkt_addr = 0;
++		txq->descs[i].buf_len = 0;
++		txq->descs[i].header_len = 0;
++		txq->descs[i].vlan_tci = 0;
++		txq->descs[i].cmd = rte_cpu_to_le_16(RNPGBE_DESC_DONE);
++	}
++	txq->next_to_clean = 0;
++	txq->next_to_use = 0;
++	/* Keep one descriptor unused so a wrapped tail never looks empty. */
++	txq->nb_free = txq->nb_desc - 1;
++}
++
++int
++rnpgbe_rx_queue_release(struct rte_eth_dev *dev, struct rnpgbe_rx_queue *rxq)
++{
++	int ret;
++
++	if (rxq == NULL)
++		return 0;
++
++	ret = rnpgbe_rx_queue_stop(rxq);
++	if (ret != 0)
++		return ret;
++	rnpgbe_rx_free_mbufs(rxq);
++	if (rxq->mz != NULL)
++		rte_eth_dma_zone_free(dev, "rnpgbe_rx_ring", rxq->queue_id);
++	rte_free(rxq->sw_ring);
++	rte_free(rxq);
 +	return 0;
 +}
 +
 +int
-+rnpgbe_mac_addr_set(struct rnpgbe_hw *hw, uint32_t index, const uint8_t *addr)
++rnpgbe_tx_queue_release(struct rte_eth_dev *dev, struct rnpgbe_tx_queue *txq)
 +{
-+	uint32_t high;
-+	uint32_t low;
++	uint16_t i;
 +	int ret;
 +
-+	if (addr == NULL || index >= RNPGBE_MAC_ADDR_TABLE_SIZE)
-+		return -EINVAL;
-+	ret = rnpgbe_mac_check_bar(hw, RNPGBE_MAC_ADDR_HIGH(index));
++	if (txq == NULL)
++		return 0;
++
++	ret = rnpgbe_tx_queue_stop(txq);
 +	if (ret != 0)
 +		return ret;
-+
-+	high = ((uint32_t)addr[0] << 8) | addr[1] | RNPGBE_MAC_ADDR_ENABLE;
-+	low = ((uint32_t)addr[2] << 24) | ((uint32_t)addr[3] << 16) |
-+		((uint32_t)addr[4] << 8) | addr[5];
-+	rnpgbe_bar2_write(hw, RNPGBE_ETH_REG(RNPGBE_MAC_ADDR_HIGH(index)), high);
-+	rnpgbe_bar2_write(hw, RNPGBE_ETH_REG(RNPGBE_MAC_ADDR_LOW(index)), low);
-+
++	for (i = 0; i < txq->nb_desc; i++)
++		rte_pktmbuf_free(txq->sw_ring[i]);
++	if (txq->mz != NULL)
++		rte_eth_dma_zone_free(dev, "rnpgbe_tx_ring", txq->queue_id);
++	rte_free(txq->sw_ring);
++	rte_free(txq->last_desc);
++	rte_free(txq);
 +	return 0;
 +}
 +
-+void
-+rnpgbe_mac_addr_clear(struct rnpgbe_hw *hw, uint32_t index)
++int
++rnpgbe_rx_queue_setup(struct rte_eth_dev *dev, uint16_t queue_id,
++		uint16_t nb_desc, unsigned int socket_id,
++		const struct rte_eth_rxconf *conf, struct rte_mempool *mb_pool)
 +{
-+	if (index >= RNPGBE_MAC_ADDR_TABLE_SIZE ||
-+		rnpgbe_mac_check_bar(hw, RNPGBE_MAC_ADDR_HIGH(index)) != 0)
-+		return;
-+	rnpgbe_bar2_write(hw, RNPGBE_ETH_REG(RNPGBE_MAC_ADDR_LOW(index)), 0);
-+	rnpgbe_bar2_write(hw, RNPGBE_ETH_REG(RNPGBE_MAC_ADDR_HIGH(index)), 0);
++	struct rnpgbe_eth_port *port = dev->data->dev_private;
++	struct rnpgbe_rx_queue *rxq;
++	size_t ring_size;
++
++	if (queue_id >= RNPGBE_MAX_RX_QUEUES || !rnpgbe_desc_count_valid(nb_desc) ||
++		conf == NULL || mb_pool == NULL)
++		return -EINVAL;
++	if (!rnpgbe_dma_offset_valid(&port->hw, RNPGBE_DMA_RX_Q_TAIL(queue_id)))
++		return -ENODEV;
++
++	if (dev->data->rx_queues[queue_id] != NULL) {
++		int ret = rnpgbe_rx_queue_release(dev, dev->data->rx_queues[queue_id]);
++
++		if (ret != 0)
++			return ret;
++		dev->data->rx_queues[queue_id] = NULL;
++	}
++
++	rxq = rte_zmalloc_socket("rnpgbe_rx_queue", sizeof(*rxq),
++		RTE_CACHE_LINE_SIZE, socket_id);
++	if (rxq == NULL)
++		return -ENOMEM;
++	rxq->sw_ring = rte_zmalloc_socket("rnpgbe_rx_sw_ring",
++		nb_desc * sizeof(*rxq->sw_ring), RTE_CACHE_LINE_SIZE, socket_id);
++	if (rxq->sw_ring == NULL)
++		goto error;
++
++	ring_size = (size_t)nb_desc * sizeof(*rxq->descs);
++	rxq->mz = rte_eth_dma_zone_reserve(dev, "rnpgbe_rx_ring", queue_id,
++		ring_size, RTE_CACHE_LINE_SIZE, socket_id);
++	if (rxq->mz == NULL)
++		goto error;
++
++	rxq->hw = &port->hw;
++	rxq->descs = rxq->mz->addr;
++	rxq->mb_pool = mb_pool;
++	rxq->nb_desc = nb_desc;
++	rxq->queue_id = queue_id;
++	rxq->port_id = dev->data->port_id;
++	rxq->free_thresh = conf->rx_free_thresh == 0 ? RNPGBE_RX_FREE_THRESH :
++		conf->rx_free_thresh;
++	if (rxq->free_thresh >= nb_desc) {
++		rte_eth_dma_zone_free(dev, "rnpgbe_rx_ring", queue_id);
++		rte_free(rxq->sw_ring);
++		rte_free(rxq);
++		return -EINVAL;
++	}
++
++	dev->data->rx_queues[queue_id] = rxq;
++	return 0;
++
++error:
++	rte_free(rxq->sw_ring);
++	rte_free(rxq);
++	return -ENOMEM;
 +}
-diff --git a/drivers/net/rnpgbe/base/rnpgbe_mac.h b/drivers/net/rnpgbe/base/rnpgbe_mac.h
++
++int
++rnpgbe_tx_queue_setup(struct rte_eth_dev *dev, uint16_t queue_id,
++		uint16_t nb_desc, unsigned int socket_id,
++		const struct rte_eth_txconf *conf)
++{
++	struct rnpgbe_eth_port *port = dev->data->dev_private;
++	struct rnpgbe_tx_queue *txq;
++	size_t last_desc_size;
++	size_t ring_size;
++
++	if (queue_id >= RNPGBE_MAX_TX_QUEUES || !rnpgbe_desc_count_valid(nb_desc) ||
++		conf == NULL)
++		return -EINVAL;
++	if (!rnpgbe_dma_offset_valid(&port->hw, RNPGBE_DMA_TX_Q_TAIL(queue_id)))
++		return -ENODEV;
++
++	if (dev->data->tx_queues[queue_id] != NULL) {
++		int ret = rnpgbe_tx_queue_release(dev, dev->data->tx_queues[queue_id]);
++
++		if (ret != 0)
++			return ret;
++		dev->data->tx_queues[queue_id] = NULL;
++	}
++
++	txq = rte_zmalloc_socket("rnpgbe_tx_queue", sizeof(*txq),
++		RTE_CACHE_LINE_SIZE, socket_id);
++	if (txq == NULL)
++		return -ENOMEM;
++	txq->sw_ring = rte_zmalloc_socket("rnpgbe_tx_sw_ring",
++		nb_desc * sizeof(*txq->sw_ring), RTE_CACHE_LINE_SIZE, socket_id);
++	if (txq->sw_ring == NULL)
++		goto error;
++	last_desc_size = (size_t)nb_desc << 1;
++	txq->last_desc = rte_zmalloc_socket("rnpgbe_tx_last_desc", last_desc_size,
++		RTE_CACHE_LINE_SIZE, socket_id);
++	if (txq->last_desc == NULL)
++		goto error;
++
++	ring_size = (size_t)nb_desc * sizeof(*txq->descs);
++	txq->mz = rte_eth_dma_zone_reserve(dev, "rnpgbe_tx_ring", queue_id,
++		ring_size, RTE_CACHE_LINE_SIZE, socket_id);
++	if (txq->mz == NULL)
++		goto error;
++
++	txq->hw = &port->hw;
++	txq->descs = txq->mz->addr;
++	txq->nb_desc = nb_desc;
++	txq->queue_id = queue_id;
++	txq->port_id = dev->data->port_id;
++	txq->free_thresh = conf->tx_free_thresh == 0 ? RNPGBE_TX_FREE_THRESH :
++		conf->tx_free_thresh;
++	rnpgbe_tx_reset(txq);
++	if (txq->free_thresh >= nb_desc) {
++		rte_eth_dma_zone_free(dev, "rnpgbe_tx_ring", queue_id);
++		rte_free(txq->sw_ring);
++		rte_free(txq->last_desc);
++		rte_free(txq);
++		return -EINVAL;
++	}
++
++	dev->data->tx_queues[queue_id] = txq;
++	return 0;
++
++error:
++	rte_free(txq->last_desc);
++	rte_free(txq->sw_ring);
++	rte_free(txq);
++	return -ENOMEM;
++}
++
++int
++rnpgbe_rx_queue_start(struct rnpgbe_rx_queue *rxq)
++{
++	rte_iova_t iova;
++	uint16_t i;
++	int ret = -ENOMEM;
++
++	if (rxq->stopping)
++		return -EBUSY;
++	if (rxq->started)
++		return 0;
++	if (!rnpgbe_dma_addr_valid(rxq->mz->iova,
++			(size_t)rxq->nb_desc * sizeof(*rxq->descs)))
++		return -ERANGE;
++	rxq->next_to_clean = 0;
++	rxq->nb_rx_hold = 0;
++	rxq->next_to_use = 0;
++	for (i = 0; i < rxq->nb_desc; i++) {
++		rxq->sw_ring[i] = rte_pktmbuf_alloc(rxq->mb_pool);
++		if (rxq->sw_ring[i] == NULL)
++			goto error;
++		iova = rte_mbuf_data_iova_default(rxq->sw_ring[i]);
++		if (!rnpgbe_dma_addr_valid(iova, rte_pktmbuf_tailroom(rxq->sw_ring[i]))) {
++			ret = -ERANGE;
++			goto error;
++		}
++		rxq->descs[i].write.vlan_cmd = 0;
++		rxq->descs[i].read.pkt_addr = rte_cpu_to_le_64(rnpgbe_dma_addr(rxq->hw, iova));
++	}
++	rte_io_wmb();
++	rnpgbe_dma_write(rxq->hw, RNPGBE_DMA_RX_Q_BASE_HI(rxq->queue_id),
++		(uint32_t)(rnpgbe_dma_addr(rxq->hw, rxq->mz->iova) >> 32));
++	rnpgbe_dma_write(rxq->hw, RNPGBE_DMA_RX_Q_BASE_LO(rxq->queue_id),
++		(uint32_t)rxq->mz->iova);
++	rnpgbe_dma_write(rxq->hw, RNPGBE_DMA_RX_Q_LEN(rxq->queue_id), rxq->nb_desc);
++	rnpgbe_dma_write(rxq->hw, RNPGBE_DMA_RX_Q_FETCH_CTRL(rxq->queue_id),
++		(RNPGBE_RX_DEFAULT_BURST << 16) | RNPGBE_RX_DESC_HIGH_WATER_TH);
++	rnpgbe_dma_write(rxq->hw, RNPGBE_DMA_RX_Q_TIMEOUT_TH(rxq->queue_id),
++		RNPGBE_RX_TIMEOUT_TH);
++	rnpgbe_dma_write(rxq->hw, RNPGBE_DMA_RX_Q_TAIL(rxq->queue_id),
++		rxq->nb_desc - 1);
++	rnpgbe_dma_write(rxq->hw, RNPGBE_DMA_RX_START(rxq->queue_id), 1);
++	rxq->started = true;
++	return 0;
++
++error:
++	rnpgbe_rx_free_mbufs(rxq);
++	return ret;
++}
++
++int
++rnpgbe_tx_queue_start(struct rnpgbe_tx_queue *txq)
++{
++	if (txq->stopping)
++		return -EBUSY;
++	if (txq->started)
++		return 0;
++	if (!rnpgbe_dma_addr_valid(txq->mz->iova,
++			(size_t)txq->nb_desc * sizeof(*txq->descs)))
++		return -ERANGE;
++
++	rte_io_wmb();
++	rnpgbe_dma_write(txq->hw, RNPGBE_DMA_TX_Q_BASE_HI(txq->queue_id),
++		(uint32_t)(rnpgbe_dma_addr(txq->hw, txq->mz->iova) >> 32));
++	rnpgbe_dma_write(txq->hw, RNPGBE_DMA_TX_Q_BASE_LO(txq->queue_id),
++		(uint32_t)txq->mz->iova);
++	rnpgbe_dma_write(txq->hw, RNPGBE_DMA_TX_Q_LEN(txq->queue_id), txq->nb_desc);
++	rnpgbe_dma_write(txq->hw, RNPGBE_DMA_TX_Q_FETCH_CTRL(txq->queue_id),
++		(RNPGBE_TX_DEFAULT_BURST << 16) | RNPGBE_TX_DESC_HIGH_WATER_TH);
++	/* Initialize the doorbell only when preparing the ring for START. */
++	rnpgbe_dma_write(txq->hw, RNPGBE_DMA_TX_Q_TAIL(txq->queue_id), 0);
++	rnpgbe_dma_write(txq->hw, RNPGBE_DMA_TX_START(txq->queue_id), 1);
++	txq->started = true;
++	return 0;
++}
++
++#define RNPGBE_DRAIN_SAMPLES      2
++#define RNPGBE_DRAIN_INTERVAL_US  10
++#define RNPGBE_DRAIN_TIMEOUT_MS   100
++
++struct rnpgbe_drain_check {
++	uint32_t offset;
++	uint32_t mask;
++	uint32_t expected;
++};
++
++static int
++rnpgbe_drain_check(const struct rnpgbe_hw *hw, uint32_t offset,
++		uint32_t mask, uint32_t expected)
++{
++	uint32_t value;
++
++	if (hw->bar2 == NULL || hw->bar2_len < offset + sizeof(value))
++		return -ENODEV;
++	value = rte_read32(hw->bar2 + offset);
++	if (value == UINT32_MAX || value == UINT32_C(0xadbaadba))
++		return -ENODEV;
++	return (value & mask) == expected ? 0 : -EAGAIN;
++}
++
++static int
++rnpgbe_check_drain_regs(const struct rnpgbe_hw *hw,
++		const struct rnpgbe_drain_check *checks, unsigned int count)
++{
++	unsigned int i;
++	int ret;
++
++	for (i = 0; i < count; i++) {
++		ret = rnpgbe_drain_check(hw, checks[i].offset, checks[i].mask,
++				checks[i].expected);
++		if (ret != 0)
++			return ret;
++	}
++	return 0;
++}
++
++/* DMA_STATUS can indicate idle before the last AXI request under backpressure.
++ * After STOP, bracket the controller and FIFO checks with DMA_STATUS reads.
++ */
++static int
++rnpgbe_drain_sample(const struct rnpgbe_hw *hw, uint32_t mask, bool post, bool all)
++{
++	static const struct rnpgbe_drain_check rx[] = {
++		{RNPGBE_RX_AXI_STATUS, RNPGBE_AXI_STATUS_MASK, RNPGBE_AXI_IDLE},
++		{RNPGBE_RX_AXI_OUTSTANDING, UINT32_MAX, 0},
++		{RNPGBE_RX_INPUT_FIFO, RNPGBE_RX_FIFO_EMPTY, RNPGBE_RX_FIFO_EMPTY},
++		{RNPGBE_RX_OUTPUT_FIFO, RNPGBE_RX_FIFO_EMPTY, RNPGBE_RX_FIFO_EMPTY},
++	};
++	static const struct rnpgbe_drain_check tx[] = {
++		{RNPGBE_TX_AXI_STATUS, RNPGBE_AXI_STATUS_MASK, RNPGBE_AXI_IDLE},
++		{RNPGBE_TX_AXI_OUTSTANDING, UINT32_MAX, 0},
++		{RNPGBE_TX_CTRL_STATUS, RNPGBE_TX_CTRL_MASK, RNPGBE_TX_CTRL_IDLE},
++		{RNPGBE_TX_RESPONSE_FIFO, RNPGBE_TX_RESPONSE_EMPTY, RNPGBE_TX_RESPONSE_EMPTY},
++	};
++	int ret;
++
++	if (post) {
++		ret = rnpgbe_drain_check(hw, RNPGBE_DMA_STATUS, mask, mask);
++		if (ret != 0)
++			return ret;
++	}
++	if (mask & RNPGBE_DMA_RX_IDLE) {
++		/* Other running queues may still have prefetched descriptors. */
++		uint32_t empty = post && all ? RNPGBE_RX_DESC_FIFO_EMPTY : 0;
++
++		ret = rnpgbe_drain_check(hw, RNPGBE_RX_CTRL_STATUS,
++				RNPGBE_RX_CTRL_BUSY_MASK | empty, empty);
++		if (ret != 0)
++			return ret;
++		ret = rnpgbe_check_drain_regs(hw, rx, RTE_DIM(rx));
++		if (ret != 0)
++			return ret;
++	}
++	if (post && (mask & RNPGBE_DMA_TX_IDLE)) {
++		ret = rnpgbe_check_drain_regs(hw, tx, RTE_DIM(tx));
++		if (ret != 0)
++			return ret;
++	}
++	return post ? rnpgbe_drain_check(hw, RNPGBE_DMA_STATUS, mask, mask) : 0;
++}
++
++static int
++rnpgbe_tx_drained(void **queues, uint16_t count)
++{
++	uint16_t i;
++
++	for (i = 0; i < count; i++) {
++		struct rnpgbe_tx_queue *q = queues[i];
++		uint32_t head, tail;
++
++		/* STOP can reset HEAD. Never compare it with the old TAIL on retry. */
++		if (q == NULL || !q->started || q->stop_requested)
++			continue;
++		head = rnpgbe_dma_read(q->hw, RNPGBE_DMA_TX_Q_HEAD(q->queue_id));
++		tail = rnpgbe_dma_read(q->hw, RNPGBE_DMA_TX_Q_TAIL(q->queue_id));
++		if (head == UINT32_MAX || tail == UINT32_MAX)
++			return -ENODEV;
++		if (head >= q->nb_desc || tail >= q->nb_desc)
++			return -EIO;
++		if (head != tail)
++			return -EAGAIN;
++	}
++	return 0;
++}
++
++static int
++rnpgbe_wait_drain(const struct rnpgbe_hw *hw, uint32_t mask, bool post,
++		bool all, void **tx, uint16_t nt)
++{
++	uint64_t start = rte_get_timer_cycles();
++	uint64_t budget = rte_get_timer_hz() * RNPGBE_DRAIN_TIMEOUT_MS / 1000;
++	unsigned int stable = 0;
++	int ret;
++
++	do {
++		ret = post ? 0 : rnpgbe_tx_drained(tx, nt);
++		if (ret == 0)
++			ret = rnpgbe_drain_sample(hw, mask, post, all);
++		if (ret == 0) {
++			/* Repeat the non-atomic scan to reject transient idle states. */
++			if (++stable == RNPGBE_DRAIN_SAMPLES)
++				return 0;
++		} else if (ret == -EAGAIN) {
++			stable = 0;
++		} else {
++			return ret;
++		}
++		rte_delay_us_block(RNPGBE_DRAIN_INTERVAL_US);
++	} while (rte_get_timer_cycles() - start < budget);
++	return -ETIMEDOUT;
++}
++
++static int
++rnpgbe_ring_stopped(struct rnpgbe_hw *hw, uint32_t reg)
++{
++	uint32_t value;
++
++	value = rnpgbe_dma_read(hw, reg);
++	if (value == UINT32_MAX)
++		return -ENODEV;
++	return value == 0 ? 0 : -EIO;
++}
++
++static int
++rnpgbe_stop_rings(void **rx, uint16_t nr, void **tx, uint16_t nt, bool all)
++{
++	struct rnpgbe_hw *hw = NULL;
++	struct rnpgbe_rx_queue *rxq;
++	struct rnpgbe_tx_queue *txq;
++	uint32_t mask = 0;
++	uint16_t i;
++	int ret;
++
++	for (i = 0; i < nt; i++) {
++		txq = tx[i];
++		if (txq == NULL || !txq->started)
++			continue;
++		txq->stopping = true;
++		hw = txq->hw;
++		mask |= RNPGBE_DMA_TX_IDLE;
++	}
++	for (i = 0; i < nr; i++) {
++		rxq = rx[i];
++		if (rxq == NULL || !rxq->started)
++			continue;
++		rxq->stopping = true;
++		hw = rxq->hw;
++		mask |= RNPGBE_DMA_RX_IDLE;
++	}
++	if (mask != 0) {
++		if (all)
++			mask = RNPGBE_DMA_RX_IDLE | RNPGBE_DMA_TX_IDLE;
++		if (hw == NULL || hw->bar2 == NULL)
++			return -ENODEV;
++		for (i = 0; i < nt; i++) {
++			txq = tx[i];
++			if (txq != NULL && txq->started &&
++					!rnpgbe_dma_offset_valid(hw,
++						RNPGBE_DMA_TX_Q_TAIL(txq->queue_id)))
++				return -ENODEV;
++		}
++		for (i = 0; i < nr; i++) {
++			rxq = rx[i];
++			if (rxq != NULL && rxq->started &&
++					!rnpgbe_dma_offset_valid(hw,
++						RNPGBE_DMA_RX_START(rxq->queue_id)))
++				return -ENODEV;
++		}
++		ret = rnpgbe_wait_drain(hw, mask, false, all, tx, nt);
++		if (ret != 0)
++			return ret;
++		for (i = 0; i < nt; i++) {
++			txq = tx[i];
++			if (txq == NULL || !txq->started)
++				continue;
++			rnpgbe_dma_write(hw, RNPGBE_DMA_TX_START(txq->queue_id), 0);
++			ret = rnpgbe_ring_stopped(hw, RNPGBE_DMA_TX_START(txq->queue_id));
++			if (ret != 0)
++				return ret;
++			txq->stop_requested = true;
++		}
++		for (i = 0; i < nr; i++) {
++			rxq = rx[i];
++			if (rxq == NULL || !rxq->started)
++				continue;
++			rnpgbe_dma_write(hw, RNPGBE_DMA_RX_START(rxq->queue_id), 0);
++			ret = rnpgbe_ring_stopped(hw, RNPGBE_DMA_RX_START(rxq->queue_id));
++			if (ret != 0)
++				return ret;
++		}
++		ret = rnpgbe_wait_drain(hw, mask, true, all, tx, nt);
++		if (ret != 0)
++			return ret;
++		/* Recheck all START bits after the shared status scans. */
++		for (i = 0; i < nt; i++) {
++			txq = tx[i];
++			if (txq == NULL || !txq->started)
++				continue;
++			ret = rnpgbe_ring_stopped(hw, RNPGBE_DMA_TX_START(txq->queue_id));
++			if (ret != 0)
++				return ret;
++		}
++		for (i = 0; i < nr; i++) {
++			rxq = rx[i];
++			if (rxq == NULL || !rxq->started)
++				continue;
++			ret = rnpgbe_ring_stopped(hw, RNPGBE_DMA_RX_START(rxq->queue_id));
++			if (ret != 0)
++				return ret;
++		}
++	}
++
++	/* No ring may be reclaimed until every participating direction passed. */
++	for (i = 0; i < nt; i++) {
++		txq = tx[i];
++		if (txq == NULL)
++			continue;
++		txq->started = false;
++		txq->stopping = false;
++		txq->stop_requested = false;
++		rnpgbe_tx_reset(txq);
++	}
++	for (i = 0; i < nr; i++) {
++		rxq = rx[i];
++		if (rxq == NULL)
++			continue;
++		rxq->started = false;
++		rxq->stopping = false;
++		rte_pktmbuf_free(rxq->partial_first);
++		rxq->partial_first = NULL;
++		rxq->partial_last = NULL;
++		rxq->partial_segs = 0;
++		rxq->discard_until_eop = false;
++		rnpgbe_rx_free_mbufs(rxq);
++		rxq->next_to_clean = 0;
++		rxq->nb_rx_hold = 0;
++		rxq->next_to_use = 0;
++	}
++	return 0;
++}
++
++int
++rnpgbe_rx_queue_stop(struct rnpgbe_rx_queue *rxq)
++{
++	void *queue = rxq;
++
++	return rnpgbe_stop_rings(&queue, 1, NULL, 0, false);
++}
++
++int
++rnpgbe_tx_queue_stop(struct rnpgbe_tx_queue *txq)
++{
++	void *queue = txq;
++
++	return rnpgbe_stop_rings(NULL, 0, &queue, 1, false);
++}
+diff --git a/drivers/net/rnpgbe/rnpgbe_rxtx.h b/drivers/net/rnpgbe/rnpgbe_rxtx.h
 new file mode 100644
-index 0000000000..c4b26d9148
+index 0000000000..16a0c66fa9
 --- /dev/null
-+++ b/drivers/net/rnpgbe/base/rnpgbe_mac.h
-@@ -0,0 +1,18 @@
++++ b/drivers/net/rnpgbe/rnpgbe_rxtx.h
+@@ -0,0 +1,132 @@
 +/* SPDX-License-Identifier: BSD-3-Clause
 + * Copyright(c) 2026 Mucse IC Design Ltd.
 + */
 +
-+#ifndef _RNPGBE_MAC_H_
-+#define _RNPGBE_MAC_H_
++#ifndef _RNPGBE_RXTX_H_
++#define _RNPGBE_RXTX_H_
 +
 +#include <stdint.h>
 +
-+#include "rnpgbe_hw.h"
++#include <rte_common.h>
++#include <rte_mbuf.h>
++#include <rte_memzone.h>
++#include <rte_mempool.h>
++#include <rte_stdatomic.h>
 +
-+#define RNPGBE_MAC_ADDR_TABLE_SIZE	32
-+
-+int rnpgbe_mac_addr_set(struct rnpgbe_hw *hw, uint32_t index,
-+		const uint8_t *addr);
-+void rnpgbe_mac_addr_clear(struct rnpgbe_hw *hw, uint32_t index);
-+
-+#endif /* _RNPGBE_MAC_H_ */
-diff --git a/drivers/net/rnpgbe/rnpgbe_ethdev.c b/drivers/net/rnpgbe/rnpgbe_ethdev.c
-index b657ebed51..fac6ba9fdc 100644
---- a/drivers/net/rnpgbe/rnpgbe_ethdev.c
-+++ b/drivers/net/rnpgbe/rnpgbe_ethdev.c
-@@ -6,8 +6,14 @@
- 
- #include <ethdev_pci.h>
- #include <rte_common.h>
-+#include <rte_malloc.h>
-+#include <rte_memory.h>
- #include <rte_pci.h>
- 
-+#include "base/rnpgbe_fw.h"
-+#include "base/rnpgbe_dma.h"
 +#include "base/rnpgbe_hw.h"
-+#include "base/rnpgbe_mac.h"
- #include "rnpgbe.h"
- #include "rnpgbe_logs.h"
- #include "rnpgbe_pmd_ops.h"
-@@ -23,23 +29,113 @@ rnpgbe_eth_dev_init(struct rte_eth_dev *eth_dev)
- 		RTE_CLASS_TO_BUS_DEVICE(eth_dev, *pci_dev);
- 	struct rnpgbe_eth_port *port = eth_dev->data->dev_private;
- 	struct rnpgbe_hw *hw = &port->hw;
-+	struct rnpgbe_fw_capability capability;
-+	struct rnpgbe_fw_lane_status lane_status;
-+	bool driver_loaded = false;
- 	int ret;
- 
- 	ret = rnpgbe_hw_init(hw, pci_dev);
- 	if (ret != 0)
- 		return ret;
-+	if (rte_mem_check_dma_mask(RNPGBE_DMA_ADDR_BITS) != 0) {
-+		RNPGBE_LOG(ERR, "memory exceeds the 56-bit DMA address limit");
-+		return -ENODEV;
-+	}
-+	ret = rnpgbe_fw_get_capability(hw, &capability);
-+	if (ret != 0)
-+		return ret;
-+	hw->pfvfnum = (uint8_t)rte_le_to_cpu_16(capability.pf_num);
-+	ret = rnpgbe_fw_reset_hw(hw);
-+	if (ret != 0)
-+		return ret;
-+	ret = rnpgbe_hw_start(hw);
-+	if (ret != 0)
-+		return ret;
-+	ret = rnpgbe_fw_get_lane_status(hw, &lane_status);
-+	if (ret != 0)
-+		return ret;
-+	hw->supported_link = lane_status.supported_link;
-+	hw->link_speed = lane_status.speed;
-+	hw->is_sgmii = (lane_status.flags & RNPGBE_FW_LANE_SGMII) != 0;
-+	hw->link_full_duplex =
-+		(lane_status.flags & RNPGBE_FW_LANE_FULL_DUPLEX) != 0;
-+	RNPGBE_LOG(DEBUG, "lane flags=0x%x speed=%u supported=0x%x sgmii=%d",
-+		lane_status.flags, lane_status.speed, lane_status.supported_link,
-+		hw->is_sgmii);
-+	ret = rnpgbe_fw_set_driver_state(hw, true);
-+	if (ret != 0)
-+		return ret;
-+	driver_loaded = true;
-+	ret = rnpgbe_fw_get_mac_addr(hw, capability.pf_num,
-+		port->permanent_mac_addr.addr_bytes);
-+	if (ret != 0)
-+		goto driver_unload;
-+	if (!rte_is_valid_assigned_ether_addr(&port->permanent_mac_addr)) {
-+		ret = -EADDRNOTAVAIL;
-+		goto driver_unload;
-+	}
-+	ret = rnpgbe_mac_addr_set(hw, 0, port->permanent_mac_addr.addr_bytes);
-+	if (ret != 0)
-+		goto driver_unload;
 +
-+	eth_dev->data->mac_addrs = rte_zmalloc("rnpgbe_mac_addrs",
-+		RNPGBE_MAC_ADDR_TABLE_SIZE * sizeof(*eth_dev->data->mac_addrs), 0);
-+	if (eth_dev->data->mac_addrs == NULL) {
-+		ret = -ENOMEM;
-+		goto driver_unload;
-+	}
-+	rte_ether_addr_copy(&port->permanent_mac_addr,
-+		eth_dev->data->mac_addrs);
- 
- 	rnpgbe_pmd_ops_setup(port, eth_dev);
- 
- 	return 0;
++#define RNPGBE_DESC_DONE	(UINT16_C(1) << 1)
++#define RNPGBE_DESC_EOP	(UINT16_C(1) << 0)
++#define RNPGBE_DESC_RS		(UINT16_C(1) << 2)
 +
-+driver_unload:
-+	if (eth_dev->data->mac_addrs != NULL) {
-+		rte_free(eth_dev->data->mac_addrs);
-+		eth_dev->data->mac_addrs = NULL;
-+	}
-+	if (driver_loaded)
-+		rnpgbe_fw_set_driver_state(hw, false);
-+	return ret;
-+}
++#define RNPGBE_RX_DESC_EOP	(UINT32_C(1) << 16)
++#define RNPGBE_RX_DESC_DONE	(UINT32_C(1) << 17)
 +
-+int
-+rnpgbe_dev_close(struct rte_eth_dev *eth_dev)
-+{
-+	struct rnpgbe_eth_port *port = eth_dev->data->dev_private;
++#define RNPGBE_RX_FREE_THRESH	32
++#define RNPGBE_TX_FREE_THRESH	32
 +
-+	if (rte_eal_process_type() != RTE_PROC_PRIMARY)
-+		return 0;
-+
-+	return rnpgbe_fw_set_driver_state(&port->hw, false);
- }
- 
- static int
- rnpgbe_eth_dev_uninit(struct rte_eth_dev *eth_dev)
- {
--	RTE_SET_USED(eth_dev);
-+	int ret;
- 
--	return 0;
-+	ret = rnpgbe_dev_close(eth_dev);
-+	if (ret != 0)
-+		return ret;
-+	rte_free(eth_dev->data->mac_addrs);
-+	eth_dev->data->mac_addrs = NULL;
-+
-+	return ret;
-+}
-+
-+static int
-+rnpgbe_pci_uninit(struct rte_eth_dev *eth_dev)
-+{
-+	int ret;
-+
-+	ret = rnpgbe_eth_dev_uninit(eth_dev);
-+	if (ret != 0)
-+		RNPGBE_LOG(ERR, "device shutdown failed during PCI removal: %d", ret);
-+
-+	return ret;
- }
- 
- static int
-@@ -49,9 +145,9 @@ rnpgbe_pci_remove(struct rte_pci_device *pci_dev)
- 
- 	eth_dev = rte_eth_dev_allocated(pci_dev->device.name);
- 	if (eth_dev == NULL)
--		return -ENODEV;
-+		return 0;
- 
--	return rte_eth_dev_pci_generic_remove(pci_dev, rnpgbe_eth_dev_uninit);
-+	return rte_eth_dev_pci_generic_remove(pci_dev, rnpgbe_pci_uninit);
- }
- 
- static int
-diff --git a/drivers/net/rnpgbe/rnpgbe_pmd_ops.c b/drivers/net/rnpgbe/rnpgbe_pmd_ops.c
-index 0a62cefe22..c5835efb7e 100644
---- a/drivers/net/rnpgbe/rnpgbe_pmd_ops.c
-+++ b/drivers/net/rnpgbe/rnpgbe_pmd_ops.c
-@@ -7,6 +7,7 @@
- 
- #include "rnpgbe.h"
- #include "rnpgbe_pmd_ops.h"
-+#include "base/rnpgbe_fw.h"
- 
- #define RNPGBE_MAX_RX_QUEUES 8
- #define RNPGBE_MAX_TX_QUEUES 8
-@@ -25,6 +26,28 @@ rnpgbe_dev_configure(struct rte_eth_dev *dev)
- 	return 0;
- }
- 
-+static int
-+rnpgbe_link_update(struct rte_eth_dev *dev, int wait_to_complete)
-+{
-+	struct rnpgbe_eth_port *port = dev->data->dev_private;
-+	struct rte_eth_link link = {
-+		.link_duplex = RTE_ETH_LINK_FULL_DUPLEX,
-+		.link_autoneg = RTE_ETH_LINK_FIXED,
++struct rnpgbe_rx_desc {
++	union {
++		struct {
++			uint64_t pkt_addr;
++			uint8_t reserved[6];
++			uint16_t cmd;
++		} read;
++		struct {
++			uint32_t rss_hash;
++			uint32_t ext_vlan_cmd;
++			uint32_t len_cmd;
++			uint32_t vlan_cmd;
++		} write;
 +	};
-+	struct rnpgbe_fw_lane_status lane = {0};
-+	bool link_up;
-+	int ret;
++};
 +
-+	RTE_SET_USED(wait_to_complete);
-+	ret = rnpgbe_fw_get_lane_status(&port->hw, &lane);
-+	if (ret != 0)
-+		return ret;
-+	link_up = (lane.flags & RNPGBE_FW_LANE_LINK_UP) != 0;
++struct rnpgbe_tx_desc {
++	uint64_t pkt_addr;
++	uint16_t buf_len;
++	uint16_t header_len;
++	uint16_t vlan_tci;
++	uint16_t cmd;
++};
 +
-+	link.link_status = link_up ? RTE_ETH_LINK_UP : RTE_ETH_LINK_DOWN;
-+	return rte_eth_linkstatus_set(dev, &link);
++static_assert(sizeof(struct rnpgbe_rx_desc) == 16,
++		"RNPGBE Rx descriptor must be 16 bytes");
++static_assert(sizeof(struct rnpgbe_tx_desc) == 16,
++		"RNPGBE Tx descriptor must be 16 bytes");
++
++struct rnpgbe_counter {
++	__rte_atomic uint64_t value;
++	uint64_t baseline;
++};
++
++/* Only the queue owner advances the counter. Reset moves the baseline. */
++static inline void
++rnpgbe_count(struct rnpgbe_counter *counter, uint64_t delta)
++{
++	uint64_t value = rte_atomic_load_explicit(&counter->value, rte_memory_order_relaxed);
++
++	rte_atomic_store_explicit(&counter->value, value + delta, rte_memory_order_relaxed);
 +}
 +
- static int
- rnpgbe_dev_infos_get(struct rte_eth_dev *dev, struct rte_eth_dev_info *info)
- {
-@@ -32,6 +55,7 @@ rnpgbe_dev_infos_get(struct rte_eth_dev *dev, struct rte_eth_dev_info *info)
- 
- 	info->max_rx_queues = RNPGBE_MAX_RX_QUEUES;
- 	info->max_tx_queues = RNPGBE_MAX_TX_QUEUES;
-+	info->max_mac_addrs = 1;
- 	info->min_mtu = RTE_ETHER_MIN_MTU;
- 	info->max_mtu = RNPGBE_MAX_FRAME_LEN - RTE_ETHER_HDR_LEN -
- 		RTE_ETHER_CRC_LEN;
-@@ -42,7 +66,9 @@ rnpgbe_dev_infos_get(struct rte_eth_dev *dev, struct rte_eth_dev_info *info)
- 
- static const struct eth_dev_ops rnpgbe_eth_dev_ops = {
- 	.dev_configure = rnpgbe_dev_configure,
-+	.dev_close = rnpgbe_dev_close,
- 	.dev_infos_get = rnpgbe_dev_infos_get,
-+	.link_update = rnpgbe_link_update,
- };
- 
- void
-diff --git a/drivers/net/rnpgbe/rnpgbe_pmd_ops.h b/drivers/net/rnpgbe/rnpgbe_pmd_ops.h
-index ed2ed7ff61..262df1340e 100644
---- a/drivers/net/rnpgbe/rnpgbe_pmd_ops.h
-+++ b/drivers/net/rnpgbe/rnpgbe_pmd_ops.h
-@@ -10,5 +10,6 @@ struct rte_eth_dev;
- 
- void rnpgbe_pmd_ops_setup(struct rnpgbe_eth_port *port,
- 		struct rte_eth_dev *dev);
-+int rnpgbe_dev_close(struct rte_eth_dev *dev);
- 
- #endif /* _RNPGBE_PMD_OPS_H_ */
++struct rnpgbe_rx_queue {
++	struct rnpgbe_hw *hw;
++	volatile struct rnpgbe_rx_desc *descs;
++	struct rte_mbuf **sw_ring;
++	struct rte_mempool *mb_pool;
++	const struct rte_memzone *mz;
++	uint16_t nb_desc;
++	uint16_t next_to_clean;
++	uint16_t next_to_use;
++	uint16_t queue_id;
++	uint16_t port_id;
++	uint16_t free_thresh;
++	uint16_t nb_rx_hold;
++	uint16_t partial_segs;
++	bool discard_until_eop;
++	struct rte_mbuf *partial_first;
++	struct rte_mbuf *partial_last;
++	struct rnpgbe_counter packets;
++	struct rnpgbe_counter bytes;
++	struct rnpgbe_counter errors;
++	struct rnpgbe_counter alloc_failed;
++	bool started;
++	bool stopping;
++};
++
++struct rnpgbe_tx_queue {
++	struct rnpgbe_hw *hw;
++	volatile struct rnpgbe_tx_desc *descs;
++	struct rte_mbuf **sw_ring;
++	uint16_t *last_desc;
++	const struct rte_memzone *mz;
++	uint16_t nb_desc;
++	uint16_t next_to_clean;
++	uint16_t next_to_use;
++	uint16_t nb_free;
++	uint16_t queue_id;
++	uint16_t port_id;
++	uint16_t free_thresh;
++	struct rnpgbe_counter packets;
++	struct rnpgbe_counter bytes;
++	struct rnpgbe_counter errors;
++	bool started;
++	bool stopping;
++	bool stop_requested;
++};
++
++int rnpgbe_rx_queue_setup(struct rte_eth_dev *dev, uint16_t queue_id,
++		uint16_t nb_desc, unsigned int socket_id,
++		const struct rte_eth_rxconf *conf, struct rte_mempool *mb_pool);
++int rnpgbe_tx_queue_setup(struct rte_eth_dev *dev, uint16_t queue_id,
++		uint16_t nb_desc, unsigned int socket_id,
++		const struct rte_eth_txconf *conf);
++int rnpgbe_rx_queue_release(struct rte_eth_dev *dev,
++		struct rnpgbe_rx_queue *rxq);
++int rnpgbe_tx_queue_release(struct rte_eth_dev *dev,
++		struct rnpgbe_tx_queue *txq);
++int rnpgbe_rx_queue_start(struct rnpgbe_rx_queue *rxq);
++int rnpgbe_tx_queue_start(struct rnpgbe_tx_queue *txq);
++int rnpgbe_rx_queue_stop(struct rnpgbe_rx_queue *rxq);
++int rnpgbe_tx_queue_stop(struct rnpgbe_tx_queue *txq);
++
++#endif /* _RNPGBE_RXTX_H_ */
 -- 
 2.43.0
 
