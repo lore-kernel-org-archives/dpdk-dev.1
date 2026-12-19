@@ -2,22 +2,22 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8C55606A32F
-	for <dpdk-dev@archiver.kernel.org>; Sat, 19 Dec 2026 10:23:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E85D606A32F
+	for <dpdk-dev@archiver.kernel.org>; Sat, 19 Dec 2026 10:23:59 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id E247B40E15;
-	Sat, 19 Dec 2026 11:22:29 +0100 (CET)
-Received: from smtpbgbr1.qq.com (smtpbgbr1.qq.com [54.207.19.206])
- by mails.dpdk.org (Postfix) with ESMTPS id 502A640DCE
- for <dev@dpdk.org>; Sat, 19 Dec 2026 11:22:26 +0100 (CET)
-X-QQ-mid: zesmtpgz5t1797675717tb67d6b03
-X-QQ-Originating-IP: qThKLFcsnUs3wCu32H5PxTPrCWuAoQWw/w92TTYVh/U=
+	by mails.dpdk.org (Postfix) with ESMTP id 19BAF40A6B;
+	Sat, 19 Dec 2026 11:22:33 +0100 (CET)
+Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
+ by mails.dpdk.org (Postfix) with ESMTPS id 32D8F40E20
+ for <dev@dpdk.org>; Sat, 19 Dec 2026 11:22:30 +0100 (CET)
+X-QQ-mid: zesmtpgz5t1797675728t3325eb85
+X-QQ-Originating-IP: XIhcQHvNzEtLsHcBdvGGW3s0RM/VGJ9Mjvzot0x9Eeo=
 Received: from nic-Precision-7920-Tower.. ( [203.174.112.180])
  by bizesmtp.qq.com (ESMTP) with 
- id ; Sat, 19 Dec 2026 18:21:56 +0800 (CST)
+ id ; Sat, 19 Dec 2026 18:22:07 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 12801851416960377138
+X-BIZMAIL-ID: 11639132669476260645
 EX-QQ-RecipientCnt: 7
 From: Wenbo Cao <caowenbo@mucse.com>
 To: dev@dpdk.org
@@ -25,9 +25,9 @@ Cc: Stephen Hemminger <stephen@networkplumber.org>,
  Thomas Monjalon <thomas@monjalon.net>,
  Anatoly Burakov <anatoly.burakov@intel.com>, yaojun@mucse.com,
  dong100@mucse.com, caowenbo@mucse.com
-Subject: [RFC 10/26] net/rnpgbe: add queue lifecycle operations
-Date: Sat, 19 Dec 2026 18:21:13 +0800
-Message-ID: <440401360BF13D6A+20261219102129.927297-11-caowenbo@mucse.com>
+Subject: [RFC 15/26] net/rnpgbe: support link status change events
+Date: Sat, 19 Dec 2026 18:21:18 +0800
+Message-ID: <865C49A983C9C3FC+20261219102129.927297-16-caowenbo@mucse.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261219102129.927297-1-caowenbo@mucse.com>
 References: <20261219102129.927297-1-caowenbo@mucse.com>
@@ -36,24 +36,24 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpgz:mucse.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: N6Z8ql75NfdwUddkGUN/3ATuPCujCcJnO93OgXAmu2QlCETwMgScOTsK
- tU8Ary0hC05N5k8bZoyoDQQLk3tjjtQWmTsRYtpKYc4gt1h9E78+/JiOmv2DV7YNrDaWvpO
- JKSZPJhpPPrqzBz07fGc/Thi39IHAF6aFbxbZ6v0Y0DHaNtX9TYrhzITumSBACxtHd3Xnht
- D3jHOq+PDWyRbzgw2MfIcFIL4+vcfPhO0PM5cp4AMaJg4Ql1kJ2plMZpII30sAJ70rqY1NY
- QTX/Wbt/IG4zbALxK9WIT44dOVM9CRUCIdTkSVwxwmdGYMj83+2wFCXwI/aBwBcuEcJJ7nS
- MaAavS0JR/ICy8/EUWe/3Uc72cBVFrq2nhsvPEIisseDEGEqjhzcbfFjsgTKAVs0zjyhbZB
- tDUlHe2Dtdx0JHb8BFn1j8OW8n5DZLQ5IhvS+fyr2zj6BxUEPB/HNF3udu3CwB08cRZh9KM
- Dl/F0rNUzN64mCZaAt03ZZejhfH3CJsOZMrZc2QxQNKA3JNyWL+w/fYpX2JKsllJ1AO/LQu
- JPPi1b49UIvw6/xt4p0D9VTivQQJ+LcRZR2ssom/eskDA8nBGIsfhz7v2zD6lTOgthnOO+d
- ZE5GXK6O49LDfo2XEhIuNnhvz5NIUhbsD2jUYEznQkSHL7QHOGuxm8UgeZde9reBaa98UY0
- DUJ0QNi98rz78sWQcqRMd8UyNFzVAnVkpcgoMyGD8i25iAeZSE5PO/ysH4WHuWb2/P1YQF2
- 0pEj8Jb6gL2v5qEi5noCBanlekslx8qnqb35h033/CRDpI9IqRhK1o7JiZiUJ201x3IQ73M
- 9HXoGMVKNZ7nllxsdR+ZouyZ+L0t3pdfAAiMvwTV4/6SFWPGVQUk+AWopS8mbhDIop0qNK5
- lsJiK0mG77dtv/evJ5Bpgp8fwnhMiYUFmNrJzIyq7/tMUf+xhi95MUGLMMBtbYDnhWeuiyn
- V9UIbhKUVaSLlHcHTMjJ7FZxbzYbsQcZsCucYA0hqwwtZBPxiAxa/1DJ5zLdFCcP3NbDoTO
- fXDeO16j2r9TV7IrVcCw5IDfKM42e6Pc7fKjiUjHMQHBrJ0dS+XfQxyfovqLL4/xzAaKIFM
- F8sIqrzMHYmjJdCoxwKzm0=
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+X-QQ-XMAILINFO: NafyJWIkf4MPz4qood8oAlc5rUGne1n8ICIa4p/Ywvwc0rdaUsKooKCr
+ QUgUWMdVQZ/OMtiP4d7t74EoomrnhV8wOZMn13NgPVMyFIUH3HE5QgBQrjOFl1Sn+64jayq
+ +7uucE452Lr1bfdZhYPVNzoHgRHbD81dZp+gqUgbkxfhz0ykYRjbVEAaAJc1Nis2BlpKLt0
+ aYpH9X2ty9K/N9v2dojjDvaa6C9LgPV7DT0TgGFUYtkoStk/3cP+UR0K2etsU4mQviX3AuK
+ 5rT+H50Iigx/SGxIn2YpQ+SEQojH4esnRow9o9J86ebThEfKPxdHTMwtusKTaCirZfD15R6
+ W+ix8SAeYVQLy1PFOfqzqHHuHM00mqWLYrBrSq5LYNrMp/MrE6TKBlSuR1OSSI+bMeLqFzL
+ W5qPpnUTqmed9zBznkFYylb0+PIINMDnE4VYs65ECiMtP8MqmJR0MXEKe0/AgbxTY29/Teq
+ 4nmdFAsdcUXO58jzvxyREItEUKDYnnwjiC2+CzDuP0CbB9MwtB1xX/a3R5RfKroHe3KYIiT
+ WtbGTjFEsIEBufrKm6DKFk1QhVzOSNqiMmUiuLjdl2IdR1Z5nCsegiP23Twm8Vvt609ZSIi
+ L4Mp3EbCgoCFA6ny43cgeK2udtrhcXPUiqFNeClSN4h38bG6tgmM2ZJbN0iIAt2Lc6BXg7V
+ fnNe248jZ908X725ccycjGq+rZ8A+dJ8fPp6HTspFaEk4jJFxxru3PkYHcLYy/04n0dBUlM
+ 5fJXTVVBYGTL/7JRH7wnZpXmVdcSmRbEmX4I3CXX+T52xysekHjtCVMCBkFXrFx+qnscbh8
+ Y5Nchuo/56z9hCYNTM2XtDGR060eM2b7VB06y3hPiDDxN7EsV2aKI0HxnWh2qdA8KRW8xl7
+ Rkf1wMuuK7Yq/7p2SX8BrWTDbYrTdC+e8p7dK5KaxWHMJ3UJHN56Wo9kIt/Xd9Ec0LFpbXa
+ LCE1Z3HDVXBhaITCerz/gnHg7c3gZUo/0nPGNvm2AOTlQa0+3Y+H3Byf+g9Ya8cecgomQm9
+ Rm2r7YWlQ6PAswURNVgP8YNB2fEqdI2SvEvv4m73zLtEygRhpkiImPRZo+s4GFNimfxyEdJ
+ DFIVXrxbj73Nu8EJHQsLzuZk8bYuCDn+A==
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
 X-QQ-RECHKSPAM: 0
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
@@ -71,552 +71,896 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Connect Rx and Tx queue setup, start, stop and release operations
-to ethdev. Support deferred start and individual queue control.
+Handle firmware notifications through interrupts or mailbox
+polling with uio_pci_generic.
 
-During port shutdown, release buffers only after both Rx
-and Tx have stopped.
-Preserve queue resources on timeout and allow stop to be
-retried after a failed start rollback.
+Refresh link status outside the interrupt thread when events
+are missing or incomplete, or when MAC updates fail.
 
-Block restart until stop succeeds and stop active ports before
-PCI removal.
+Serialize application and recovery queries to preserve reply
+ordering. Keep the last reported link on query failure and log
+three consecutive failures and subsequent recovery.
+
+Retry runtime alarm scheduling failures with a preallocated
+timer. Defer callbacks during startup and cancel recovery on stop.
 
 Signed-off-by: Wenbo Cao <caowenbo@mucse.com>
 ---
  doc/guides/nics/features/rnpgbe.ini |   1 +
- doc/guides/nics/rnpgbe.rst          |  21 +++
- drivers/net/rnpgbe/rnpgbe_ethdev.c  |  10 +-
- drivers/net/rnpgbe/rnpgbe_pmd_ops.c | 274 ++++++++++++++++++++++++++++
- drivers/net/rnpgbe/rnpgbe_pmd_ops.h |   1 +
- drivers/net/rnpgbe/rnpgbe_rxtx.c    |  32 ++++
- drivers/net/rnpgbe/rnpgbe_rxtx.h    |   5 +
- 7 files changed, 343 insertions(+), 1 deletion(-)
+ doc/guides/nics/rnpgbe.rst          |  10 +
+ drivers/net/rnpgbe/rnpgbe.h         |  27 ++-
+ drivers/net/rnpgbe/rnpgbe_ethdev.c  | 320 +++++++++++++++++++++++++++-
+ drivers/net/rnpgbe/rnpgbe_pmd_ops.c | 262 ++++++++++++++++++++---
+ drivers/net/rnpgbe/rnpgbe_pmd_ops.h |   3 +
+ 6 files changed, 591 insertions(+), 32 deletions(-)
 
 diff --git a/doc/guides/nics/features/rnpgbe.ini b/doc/guides/nics/features/rnpgbe.ini
-index 5bfe8428ea..878822084d 100644
+index 150b17bc2e..9850db985a 100644
 --- a/doc/guides/nics/features/rnpgbe.ini
 +++ b/doc/guides/nics/features/rnpgbe.ini
-@@ -6,3 +6,4 @@
+@@ -6,6 +6,7 @@
  [Features]
+ Speed capabilities   = Y
+ Link speed configuration = Y
++Link status event    = Y
  Linux                = Y
  x86-64               = Y
-+Queue start/stop     = Y
+ Queue start/stop     = Y
 diff --git a/doc/guides/nics/rnpgbe.rst b/doc/guides/nics/rnpgbe.rst
-index f1fd9fbebf..f45cd57ba1 100644
+index 6b51d44c67..a72de0584f 100644
 --- a/doc/guides/nics/rnpgbe.rst
 +++ b/doc/guides/nics/rnpgbe.rst
-@@ -30,5 +30,26 @@ Prerequisites
+@@ -30,6 +30,10 @@ Prerequisites
  #. Bind the intended device to ``igb_uio``, ``uio_pci_generic``, or
     ``vfio-pci``.
  
-+The PMD provides the basic PF Rx/Tx datapath and queue start/stop operations.
-+The queue information callbacks used by ``show rxq info`` and ``show txq
-+info`` report descriptor counts, buffer or mempool information, thresholds,
-+queue offloads, queue state, and deferred start status.
-+Per-queue drop configuration (rx_drop_en) is unsupported.
-+The PMD updates the Rx tail at the end of a burst once at least
-+``rx_free_thresh`` descriptors have been replenished across bursts.
-+Rx and Tx descriptor counts must be powers of two from 128 to 4096.
++For ``uio_pci_generic``, the PMD polls the mailbox for link events.
++UIO DMA requires the device to use an IOMMU identity domain or the IOMMU
++to be disabled.
 +
-+Stop packet processing on the affected queues before stopping them.
-+The hardware reports DMA idle per direction rather than per queue. Stopping
-+a queue may therefore time out while other queues in that direction remain
-+active. A timeout can also occur before the driver issues a hardware stop
-+if outstanding Tx descriptors have not drained. On a drain timeout, the PMD retains
-+the rings and buffers and blocks further bursts on the affected queues.
-+Quiesce the other queues and retry the
-+failed queue or port stop before restarting or releasing resources.
-+If start fails and the PMD reports a rollback error, retry port stop
-+until it succeeds. Start is blocked during recovery. A successful stop
-+allows restart with the existing configuration.
+ The PMD provides the basic PF Rx/Tx datapath and queue start/stop operations.
+ The queue information callbacks used by ``show rxq info`` and ``show txq
+ info`` report descriptor counts, buffer or mempool information, thresholds,
+@@ -64,3 +68,9 @@ to advertise all supported modes or select a subset of 10 Mbps and
+ and 1 Gbps full-duplex modes for autonegotiation. The PMD also supports fixed
+ 10 Mbps or 100 Mbps half- or full-duplex link configuration. Fixed 1 Gbps and
+ non-SGMII link speed configuration are not supported by the PMD.
++For non-SGMII ports, the PMD reports the auto-negotiation setting
++returned by the firmware lane status command. In
++autonegotiation mode, the link event reports the speed and duplex resolved by
++the local PHY. If the link partner is forced, the local PHY may resolve the
++duplex as half-duplex through parallel detection because the partner's forced
++duplex is not advertised.
+diff --git a/drivers/net/rnpgbe/rnpgbe.h b/drivers/net/rnpgbe/rnpgbe.h
+index 5012afb826..0ddced4f39 100644
+--- a/drivers/net/rnpgbe/rnpgbe.h
++++ b/drivers/net/rnpgbe/rnpgbe.h
+@@ -10,9 +10,12 @@
+ #include <rte_ether.h>
+ #include <rte_ethdev.h>
+ #include <rte_spinlock.h>
++#include <rte_thread.h>
+ 
+ #include "base/rnpgbe_hw.h"
+ 
++#define RNPGBE_LINK_QUERY_LIMIT 3
 +
- During probe, the PMD discovers the permanent MAC address and the initial
- link state reported by firmware.
+ enum rnpgbe_port_state {
+ 	RNPGBE_PORT_STOPPED,
+ 	RNPGBE_PORT_STARTING,
+@@ -24,8 +27,25 @@ struct rnpgbe_eth_port {
+ 	enum rnpgbe_port_state state;
+ 	bool link_applied;
+ 	bool lane_autoneg;
++	bool lsc_pending;
++	rte_thread_t refresh_thread;
++	bool refresh_needed;
++	bool incomplete_up;
++	bool track_up;
++	uint8_t refresh_wait;
++	uint8_t link_query_failures;
++	bool refresh_armed;
++	uint8_t refresh_delay;
++	bool refresh_busy;
++	bool refresh_join;
++	bool event_retry;
++	pthread_mutex_t link_query_lock;
+ 	struct rnpgbe_hw hw;
+ 	rte_spinlock_t event_poll_lock;
++	bool event_poll_mode;
++	bool event_poll_active;
++	struct rte_intr_handle *retry_intr;
++	bool retry_armed;
+ 	bool link_events_enabled;
+ 	uint64_t link_generation;
+ 	rte_spinlock_t stats_lock;
+@@ -42,10 +62,13 @@ rnpgbe_link_autoneg(const struct rnpgbe_eth_port *port, uint32_t speeds)
+ }
+ 
+ static inline bool
+-rnpgbe_sgmii_mode(struct rnpgbe_hw *hw, struct rte_eth_link *link,
++rnpgbe_link_mode(struct rnpgbe_hw *hw, struct rte_eth_link *link,
+ 		uint32_t speed, bool full_duplex)
+ {
+-	if (speed != RTE_ETH_SPEED_NUM_10M && speed != RTE_ETH_SPEED_NUM_100M &&
++	if (speed == 0 || speed == RTE_ETH_SPEED_NUM_UNKNOWN)
++		return false;
++	if (hw->is_sgmii && speed != RTE_ETH_SPEED_NUM_10M &&
++			speed != RTE_ETH_SPEED_NUM_100M &&
+ 			!(speed == RTE_ETH_SPEED_NUM_1G && full_duplex))
+ 		return false;
+ 
 diff --git a/drivers/net/rnpgbe/rnpgbe_ethdev.c b/drivers/net/rnpgbe/rnpgbe_ethdev.c
-index fac6ba9fdc..977cb214b6 100644
+index d0f6e5237f..e7be945f2e 100644
 --- a/drivers/net/rnpgbe/rnpgbe_ethdev.c
 +++ b/drivers/net/rnpgbe/rnpgbe_ethdev.c
-@@ -105,11 +105,19 @@ int
- rnpgbe_dev_close(struct rte_eth_dev *eth_dev)
- {
- 	struct rnpgbe_eth_port *port = eth_dev->data->dev_private;
-+	int powerdown_ret;
-+	int ret;
+@@ -3,9 +3,13 @@
+  */
  
+ #include <errno.h>
++#include <sys/timerfd.h>
++#include <unistd.h>
+ 
+ #include <ethdev_pci.h>
++#include <rte_alarm.h>
+ #include <rte_common.h>
++#include <rte_interrupts.h>
+ #include <rte_malloc.h>
+ #include <rte_memory.h>
+ #include <rte_pci.h>
+@@ -18,10 +22,302 @@
+ #include "rnpgbe_logs.h"
+ #include "rnpgbe_pmd_ops.h"
+ 
++#define RNPGBE_EVENT_POLL_INTERVAL_US 100000
++
+ int rnpgbe_logtype;
+ 
+ RTE_LOG_REGISTER_SUFFIX(rnpgbe_logtype, rnpgbe, NOTICE);
+ 
++static void rnpgbe_dev_interrupt_handler(void *param);
++
++static void
++rnpgbe_retry_event(void *arg)
++{
++	struct rte_eth_dev *dev = arg;
++	struct rnpgbe_eth_port *port = dev->data->dev_private;
++
++	rte_spinlock_lock(&port->event_poll_lock);
++	port->event_retry = false;
++	rte_spinlock_unlock(&port->event_poll_lock);
++	rnpgbe_dev_interrupt_handler(dev);
++}
++
++static void
++rnpgbe_dev_interrupt_handler(void *param)
++{
++	struct rte_eth_dev *dev = param;
++	struct rnpgbe_eth_port *port = dev->data->dev_private;
++	struct rnpgbe_fw_message message;
++	const struct rnpgbe_fw_link_event *event;
++	struct rte_eth_link link = { 0 };
++	uint64_t generation;
++	bool link_changed;
++	int ret;
++
++	rte_spinlock_lock(&port->event_poll_lock);
++	generation = port->link_generation;
++	rte_spinlock_unlock(&port->event_poll_lock);
++
++	ret = rnpgbe_fw_read_message(&port->hw, &message);
++	if (ret == -EBUSY) {
++		/* A command owns the mailbox. Do not spin on the interrupt thread. */
++		rte_spinlock_lock(&port->event_poll_lock);
++		if (port->link_events_enabled && !port->event_poll_mode && !port->event_retry) {
++			if (rte_eal_alarm_set(10000, rnpgbe_retry_event, dev) == 0) {
++				port->event_retry = true;
++			} else {
++				RNPGBE_LOG(ERR, "failed to defer mailbox read");
++				rnpgbe_link_recover_locked(dev, false);
++			}
++		}
++		rte_spinlock_unlock(&port->event_poll_lock);
++		return;
++	}
++	if (ret != 0)
++		return;
++	if (message.opcode != RNPGBE_FW_CMD_LINK_STATUS_EVENT)
++		return;
++
++	rte_spinlock_lock(&port->event_poll_lock);
++	if (!port->link_events_enabled || generation != port->link_generation) {
++		rte_spinlock_unlock(&port->event_poll_lock);
++		return;
++	}
++	event = (const struct rnpgbe_fw_link_event *)message.data;
++	link.link_status = (event->lane_status & UINT16_C(1)) != 0 ?
++		RTE_ETH_LINK_UP : RTE_ETH_LINK_DOWN;
++	link.link_autoneg = rnpgbe_link_autoneg(port, dev->data->dev_conf.link_speeds);
++	link.link_speed = RTE_ETH_SPEED_NUM_UNKNOWN;
++	if (link.link_status == RTE_ETH_LINK_UP) {
++		bool valid = event->status_magic == RNPGBE_FW_LINK_EVENT_SPEED_VALID;
++		bool full = (event->port[0].flags & UINT8_C(1)) != 0;
++
++		if (port->hw.is_sgmii && link.link_autoneg == RTE_ETH_LINK_FIXED) {
++			link.link_speed = port->hw.link_speed;
++			link.link_duplex = port->hw.link_full_duplex ?
++				RTE_ETH_LINK_FULL_DUPLEX : RTE_ETH_LINK_HALF_DUPLEX;
++		} else if (!valid || !rnpgbe_link_mode(&port->hw, &link,
++				event->port[0].speed, full)) {
++			rnpgbe_link_recover_locked(dev, true);
++			rte_spinlock_unlock(&port->event_poll_lock);
++			return;
++		}
++	}
++	port->incomplete_up = false;
++	port->track_up = false;
++
++	/* Invalidate any status query started before this event. */
++	port->link_generation++;
++	link_changed = rnpgbe_link_apply_locked(dev, &link, true);
++	if (port->link_query_failures || !port->link_applied ||
++			(!link.link_status && dev->data->dev_conf.intr_conf.lsc))
++		rnpgbe_link_recover_locked(dev, false);
++	else
++		port->refresh_needed = false;
++	if (link_changed && dev->data->dev_conf.intr_conf.lsc) {
++		/* Coalesce startup events until the port is ready. */
++		port->lsc_pending = port->state == RNPGBE_PORT_STARTING;
++		link_changed = port->state == RNPGBE_PORT_STARTED;
++	} else {
++		link_changed = false;
++	}
++	rte_spinlock_unlock(&port->event_poll_lock);
++	if (!link_changed)
++		return;
++	RNPGBE_LOG(DEBUG, "link event lanes=0x%x status=%u speed=%u duplex=%u magic=0x%x",
++		event->lane_status, link.link_status, link.link_speed,
++		link.link_duplex, event->status_magic);
++	rte_eth_dev_callback_process(dev, RTE_ETH_EVENT_INTR_LSC, NULL);
++}
++
++static void rnpgbe_event_poll(void *arg);
++
++/* A failed alarm allocation must not leave polling without a wakeup.
++ * Use a one-shot timer allocated at probe. Coalesce simultaneous retries.
++ */
++void
++rnpgbe_retry_arm_locked(struct rnpgbe_eth_port *port)
++{
++	const struct itimerspec delay = {
++		.it_value.tv_nsec = RNPGBE_EVENT_POLL_INTERVAL_US * 1000,
++	};
++
++	if (port->retry_armed)
++		return;
++	if (timerfd_settime(rte_intr_fd_get(port->retry_intr), 0, &delay, NULL) == 0)
++		port->retry_armed = true;
++	else
++		RNPGBE_LOG(ERR, "failed to arm mailbox retry timer: %d", errno);
++}
++
++static void
++rnpgbe_poll_rearm_locked(struct rte_eth_dev *dev)
++{
++	struct rnpgbe_eth_port *port = dev->data->dev_private;
++
++	port->event_poll_active = rte_eal_alarm_set(RNPGBE_EVENT_POLL_INTERVAL_US,
++			rnpgbe_event_poll, dev) == 0;
++	if (!port->event_poll_active)
++		rnpgbe_retry_arm_locked(port);
++}
++
++static void
++rnpgbe_retry_alarms(void *arg)
++{
++	struct rte_eth_dev *dev = arg;
++	struct rnpgbe_eth_port *port = dev->data->dev_private;
++
++	rte_spinlock_lock(&port->event_poll_lock);
++	port->retry_armed = false;
++	if (port->event_poll_mode && !port->event_poll_active)
++		rnpgbe_poll_rearm_locked(dev);
++	if (port->link_events_enabled && !port->refresh_armed &&
++			(port->refresh_needed || port->refresh_join || port->lsc_pending))
++		rnpgbe_refresh_rearm_locked(dev);
++	rte_spinlock_unlock(&port->event_poll_lock);
++}
++
++static int
++rnpgbe_retry_init(struct rte_eth_dev *dev)
++{
++	struct rnpgbe_eth_port *port = dev->data->dev_private;
++	struct rte_intr_handle *intr;
++	int fd, ret;
++
++	fd = timerfd_create(CLOCK_MONOTONIC, TFD_NONBLOCK | TFD_CLOEXEC);
++	if (fd < 0)
++		return -errno;
++	intr = rte_intr_instance_alloc(RTE_INTR_INSTANCE_F_PRIVATE);
++	if (intr == NULL) {
++		close(fd);
++		return -ENOMEM;
++	}
++	ret = rte_intr_fd_set(intr, fd);
++	if (ret != 0) {
++		close(fd);
++		rte_intr_instance_free(intr);
++		return ret;
++	}
++	ret = rte_intr_type_set(intr, RTE_INTR_HANDLE_ALARM);
++	if (ret == 0) {
++		ret = rte_intr_callback_register(intr, rnpgbe_retry_alarms, dev);
++		/* Registration can fail after the callback has been inserted. */
++		if (ret != 0)
++			rte_intr_callback_unregister_sync(intr, rnpgbe_retry_alarms, dev);
++	}
++	if (ret != 0) {
++		rte_intr_fd_close(intr);
++		rte_intr_instance_free(intr);
++		return ret;
++	}
++	ret = pthread_mutex_init(&port->link_query_lock, NULL);
++	if (ret != 0) {
++		rte_intr_callback_unregister_sync(intr, rnpgbe_retry_alarms, dev);
++		rte_intr_fd_close(intr);
++		rte_intr_instance_free(intr);
++		return -ret;
++	}
++	port->retry_intr = intr;
++	return 0;
++}
++
++static void
++rnpgbe_retry_fini(struct rte_eth_dev *dev)
++{
++	struct rnpgbe_eth_port *port = dev->data->dev_private;
++	struct rte_intr_handle *intr = port->retry_intr;
++
++	if (intr == NULL)
++		return;
++	rte_intr_callback_unregister_sync(intr, rnpgbe_retry_alarms, dev);
++	rte_intr_fd_close(intr);
++	rte_intr_instance_free(intr);
++	pthread_mutex_destroy(&port->link_query_lock);
++	port->retry_intr = NULL;
++	port->retry_armed = false;
++}
++
++/* uio_pci_generic may not generate a mailbox interrupt on legacy INTx. */
++static void
++rnpgbe_event_poll(void *arg)
++{
++	struct rte_eth_dev *dev = arg;
++	struct rnpgbe_eth_port *port = dev->data->dev_private;
++	bool active;
++
++	rte_spinlock_lock(&port->event_poll_lock);
++	active = port->event_poll_mode;
++	if (active)
++		rnpgbe_poll_rearm_locked(dev);
++	rte_spinlock_unlock(&port->event_poll_lock);
++	/* Do not access port after dispatch: a callback may close the port. */
++	if (active)
++		rnpgbe_dev_interrupt_handler(dev);
++}
++
++static int
++rnpgbe_intr_register(struct rte_eth_dev *dev)
++{
++	struct rnpgbe_eth_port *port = dev->data->dev_private;
++	struct rte_pci_device *pci_dev =
++		RTE_CLASS_TO_BUS_DEVICE(dev, *pci_dev);
++	int ret;
++
++	rte_spinlock_init(&port->event_poll_lock);
++	if (rte_intr_type_get(pci_dev->intr_handle) == RTE_INTR_HANDLE_UIO_INTX) {
++		rte_spinlock_lock(&port->event_poll_lock);
++		port->event_poll_mode = true;
++		rnpgbe_poll_rearm_locked(dev);
++		ret = port->event_poll_active || port->retry_armed ? 0 : -EIO;
++		if (ret != 0)
++			port->event_poll_mode = false;
++		rte_spinlock_unlock(&port->event_poll_lock);
++		return ret;
++	}
++
++	ret = rte_intr_callback_register(pci_dev->intr_handle,
++		rnpgbe_dev_interrupt_handler, dev);
++	if (ret == 0)
++		ret = rte_intr_enable(pci_dev->intr_handle);
++	if (ret != 0) {
++		rte_intr_callback_unregister_sync(pci_dev->intr_handle,
++			rnpgbe_dev_interrupt_handler, dev);
++		return ret;
++	}
++	port->hw.intr_registered = true;
++
++	return 0;
++}
++
++static void
++rnpgbe_intr_unregister(struct rte_eth_dev *dev)
++{
++	struct rnpgbe_eth_port *port = dev->data->dev_private;
++	struct rte_pci_device *pci_dev =
++		RTE_CLASS_TO_BUS_DEVICE(dev, *pci_dev);
++
++	if (port->event_poll_mode) {
++		rte_spinlock_lock(&port->event_poll_lock);
++		port->event_poll_mode = false;
++		port->event_poll_active = false;
++		rte_spinlock_unlock(&port->event_poll_lock);
++		rte_eal_alarm_cancel(rnpgbe_event_poll, dev);
++		return;
++	}
++	if (!port->hw.intr_registered)
++		return;
++	rte_intr_disable(pci_dev->intr_handle);
++	/* An LSC callback may close this port on the interrupt thread.
++	 * Defer removal until the active handler returns in that case.
++	 */
++	if (!rte_thread_is_intr() ||
++		rte_intr_callback_unregister_pending(pci_dev->intr_handle,
++			rnpgbe_dev_interrupt_handler, dev, NULL) <= 0)
++		rte_intr_callback_unregister_sync(pci_dev->intr_handle,
++			rnpgbe_dev_interrupt_handler, dev);
++	port->hw.intr_registered = false;
++}
++
+ static int
+ rnpgbe_eth_dev_init(struct rte_eth_dev *eth_dev)
+ {
+@@ -41,6 +337,10 @@ rnpgbe_eth_dev_init(struct rte_eth_dev *eth_dev)
+ 		RNPGBE_LOG(ERR, "memory exceeds the 56-bit DMA address limit");
+ 		return -ENODEV;
+ 	}
++	/* Clear stale firmware link-event state before querying the device. */
++	ret = rnpgbe_fw_set_link_events(hw, false);
++	if (ret != 0)
++		return ret;
+ 	ret = rnpgbe_fw_get_capability(hw, &capability);
+ 	if (ret != 0)
+ 		return ret;
+@@ -88,8 +388,15 @@ rnpgbe_eth_dev_init(struct rte_eth_dev *eth_dev)
+ 	rte_ether_addr_copy(&port->permanent_mac_addr,
+ 		eth_dev->data->mac_addrs);
+ 
+-	rte_spinlock_init(&port->event_poll_lock);
+ 	rnpgbe_pmd_ops_setup(port, eth_dev);
++	ret = rnpgbe_retry_init(eth_dev);
++	if (ret != 0)
++		goto driver_unload;
++	ret = rnpgbe_intr_register(eth_dev);
++	if (ret != 0) {
++		rnpgbe_retry_fini(eth_dev);
++		goto driver_unload;
++	}
+ 
+ 	return 0;
+ 
+@@ -113,7 +420,10 @@ rnpgbe_dev_close(struct rte_eth_dev *eth_dev)
  	if (rte_eal_process_type() != RTE_PROC_PRIMARY)
  		return 0;
  
--	return rnpgbe_fw_set_driver_state(&port->hw, false);
-+	ret = rnpgbe_pmd_close(eth_dev);
-+	if (ret != 0)
-+		return ret;
-+	powerdown_ret = rnpgbe_fw_set_driver_state(&port->hw, false);
-+	if (ret == 0)
-+		ret = powerdown_ret;
-+	return ret;
- }
++	rnpgbe_intr_unregister(eth_dev);
+ 	ret = rnpgbe_pmd_close(eth_dev);
++	rte_eal_alarm_cancel(rnpgbe_retry_event, eth_dev);
++	rnpgbe_retry_fini(eth_dev);
+ 	if (ret != 0)
+ 		return ret;
+ 	powerdown_ret = rnpgbe_fw_set_driver_state(&port->hw, false);
+@@ -141,6 +451,12 @@ rnpgbe_pci_uninit(struct rte_eth_dev *eth_dev)
+ {
+ 	int ret;
  
- static int
++	/* Keep interrupt and retry resources intact if stop must be retried. */
++	if (eth_dev->data->dev_started) {
++		ret = rte_eth_dev_stop(eth_dev->data->port_id);
++		if (ret != 0)
++			return ret;
++	}
+ 	ret = rnpgbe_eth_dev_uninit(eth_dev);
+ 	if (ret != 0)
+ 		RNPGBE_LOG(ERR, "device shutdown failed during PCI removal: %d", ret);
+@@ -184,7 +500,7 @@ static const struct rte_pci_id rnpgbe_pci_id_map[] = {
+ 
+ static struct rte_pci_driver rnpgbe_pmd = {
+ 	.id_table = rnpgbe_pci_id_map,
+-	.drv_flags = RTE_PCI_DRV_NEED_MAPPING,
++	.drv_flags = RTE_PCI_DRV_NEED_MAPPING | RTE_PCI_DRV_INTR_LSC,
+ 	.probe = rnpgbe_pci_probe,
+ 	.remove = rnpgbe_pci_remove,
+ };
 diff --git a/drivers/net/rnpgbe/rnpgbe_pmd_ops.c b/drivers/net/rnpgbe/rnpgbe_pmd_ops.c
-index c5835efb7e..c72698bfe1 100644
+index 291ab00677..f380b3eb55 100644
 --- a/drivers/net/rnpgbe/rnpgbe_pmd_ops.c
 +++ b/drivers/net/rnpgbe/rnpgbe_pmd_ops.c
-@@ -6,12 +6,16 @@
+@@ -3,8 +3,11 @@
+  */
+ 
+ #include <ethdev_driver.h>
++#include <rte_alarm.h>
++#include <rte_cycles.h>
  #include <rte_ether.h>
  
- #include "rnpgbe.h"
-+#include "rnpgbe_logs.h"
- #include "rnpgbe_pmd_ops.h"
-+#include "rnpgbe_rxtx.h"
-+#include "base/rnpgbe_dma.h"
- #include "base/rnpgbe_fw.h"
++#include <errno.h>
+ #include <string.h>
  
+ #include "rnpgbe.h"
+@@ -15,6 +18,7 @@
+ #include "base/rnpgbe_fw.h"
+ #include "base/rnpgbe_mac.h"
+ 
++#define RNPGBE_START_LSC_DELAY_US 1000
  #define RNPGBE_MAX_RX_QUEUES 8
  #define RNPGBE_MAX_TX_QUEUES 8
  #define RNPGBE_MAX_FRAME_LEN 9722
-+static int rnpgbe_dev_stop(struct rte_eth_dev *dev);
- 
- static int
- rnpgbe_dev_configure(struct rte_eth_dev *dev)
-@@ -26,6 +30,195 @@ rnpgbe_dev_configure(struct rte_eth_dev *dev)
- 	return 0;
+@@ -220,6 +224,147 @@ rnpgbe_link_events_set_locked(struct rnpgbe_eth_port *port, bool enable)
+ 	port->link_generation++;
+ 	port->link_applied = false;
+ 	port->link_events_enabled = enable;
++	port->link_query_failures = 0;
++	port->incomplete_up = false;
++	port->track_up = false;
++	port->refresh_wait = 0;
++	port->refresh_needed = false;
++	if (!enable)
++		port->lsc_pending = false;
++}
++
++static void
++rnpgbe_start_lsc(void *arg)
++{
++	struct rte_eth_dev *dev = arg;
++	struct rnpgbe_eth_port *port = dev->data->dev_private;
++	bool notify;
++
++	rte_spinlock_lock(&port->event_poll_lock);
++	notify = port->lsc_pending && port->state == RNPGBE_PORT_STARTED;
++	port->lsc_pending = false;
++	rte_spinlock_unlock(&port->event_poll_lock);
++	if (notify)
++		rte_eth_dev_callback_process(dev, RTE_ETH_EVENT_INTR_LSC, NULL);
++}
++
++static int rnpgbe_link_poll(struct rte_eth_dev *dev, bool recovery);
++static void rnpgbe_refresh_alarm(void *arg);
++
++static int
++rnpgbe_refresh_schedule(struct rte_eth_dev *dev, uint64_t delay)
++{
++	struct rnpgbe_eth_port *port = dev->data->dev_private;
++	int ret;
++
++	if (port->refresh_armed)
++		return 0;
++	ret = rte_eal_alarm_set(delay, rnpgbe_refresh_alarm, dev);
++	if (ret == 0)
++		port->refresh_armed = true;
++	return ret;
++}
++
++void
++rnpgbe_refresh_rearm_locked(struct rte_eth_dev *dev)
++{
++	struct rnpgbe_eth_port *port = dev->data->dev_private;
++
++	if (rnpgbe_refresh_schedule(dev, US_PER_S) != 0)
++		rnpgbe_retry_arm_locked(port);
++}
++
++/* Firmware commands may block. Run one query outside the interrupt thread. */
++static uint32_t
++rnpgbe_refresh_once(void *arg)
++{
++	struct rte_eth_dev *dev = arg;
++	struct rnpgbe_eth_port *port = dev->data->dev_private;
++
++	rnpgbe_link_poll(dev, true);
++	rte_spinlock_lock(&port->event_poll_lock);
++	port->refresh_busy = false;
++	if (port->link_events_enabled)
++		rnpgbe_refresh_rearm_locked(dev);
++	rte_spinlock_unlock(&port->event_poll_lock);
++	return 0;
++}
++
++static void
++rnpgbe_refresh_alarm(void *arg)
++{
++	struct rte_eth_dev *dev = arg;
++	struct rnpgbe_eth_port *port = dev->data->dev_private;
++	bool notify;
++	int ret;
++
++	rte_spinlock_lock(&port->event_poll_lock);
++	port->refresh_armed = false;
++	notify = port->lsc_pending && port->state == RNPGBE_PORT_STARTED;
++	if (port->refresh_join && !port->refresh_busy) {
++		rte_thread_join(port->refresh_thread, NULL);
++		port->refresh_join = false;
++	}
++	if (!port->link_events_enabled)
++		goto out;
++
++	if (port->refresh_needed)
++		rnpgbe_refresh_rearm_locked(dev);
++	if (!port->refresh_needed || port->refresh_busy || port->state != RNPGBE_PORT_STARTED)
++		goto out;
++	if (port->refresh_wait != 0) {
++		port->refresh_wait--;
++		goto out;
++	}
++	port->refresh_wait = port->refresh_delay - 1;
++	port->refresh_delay = RTE_MIN(2 * port->refresh_delay, 30);
++	port->refresh_busy = true;
++	rte_spinlock_unlock(&port->event_poll_lock);
++	ret = rte_thread_create_internal_control(&port->refresh_thread, "rnpgbe-lnk",
++			rnpgbe_refresh_once, dev);
++	rte_spinlock_lock(&port->event_poll_lock);
++	if (ret != 0) {
++		port->refresh_busy = false;
++		RNPGBE_LOG(ERR, "failed to start link recovery: %d", ret);
++	} else {
++		port->refresh_join = true;
++	}
++out:
++	rte_spinlock_unlock(&port->event_poll_lock);
++	if (notify)
++		rnpgbe_start_lsc(dev);
++}
++
++static void
++rnpgbe_refresh_stop(struct rte_eth_dev *dev)
++{
++	struct rnpgbe_eth_port *port = dev->data->dev_private;
++
++	rte_eal_alarm_cancel(rnpgbe_refresh_alarm, dev);
++	port->refresh_armed = false;
++	if (port->refresh_join) {
++		rte_thread_join(port->refresh_thread, NULL);
++		port->refresh_join = false;
++	}
++}
++
++void
++rnpgbe_link_recover_locked(struct rte_eth_dev *dev, bool incomplete)
++{
++	struct rnpgbe_eth_port *port = dev->data->dev_private;
++
++	if (incomplete && !port->incomplete_up) {
++		port->link_generation++;
++		port->incomplete_up = true;
++		port->track_up = true;
++		port->refresh_needed = false;
++	}
++	if (!port->refresh_needed) {
++		port->refresh_needed = true;
++		port->refresh_delay = 1;
++		port->refresh_wait = 0;
++	}
++	rnpgbe_refresh_rearm_locked(dev);
  }
  
-+static int
-+rnpgbe_dev_rx_queue_start(struct rte_eth_dev *dev, uint16_t queue_id)
-+{
-+	int ret;
-+
-+	if (queue_id >= dev->data->nb_rx_queues ||
-+		dev->data->rx_queues[queue_id] == NULL)
-+		return -EINVAL;
-+
-+	ret = rnpgbe_rx_queue_start(dev->data->rx_queues[queue_id]);
-+	if (ret == 0)
-+		dev->data->rx_queue_state[queue_id] = RTE_ETH_QUEUE_STATE_STARTED;
-+	return ret;
-+}
-+
-+static int
-+rnpgbe_dev_tx_queue_start(struct rte_eth_dev *dev, uint16_t queue_id)
-+{
-+	int ret;
-+
-+	if (queue_id >= dev->data->nb_tx_queues ||
-+		dev->data->tx_queues[queue_id] == NULL)
-+		return -EINVAL;
-+
-+	ret = rnpgbe_tx_queue_start(dev->data->tx_queues[queue_id]);
-+	if (ret == 0)
-+		dev->data->tx_queue_state[queue_id] = RTE_ETH_QUEUE_STATE_STARTED;
-+	return ret;
-+}
-+
-+static int
-+rnpgbe_dev_rx_queue_stop(struct rte_eth_dev *dev, uint16_t queue_id)
-+{
-+	int ret;
-+
-+	if (queue_id >= dev->data->nb_rx_queues)
-+		return -EINVAL;
-+
-+	ret = rnpgbe_rx_queue_stop(dev->data->rx_queues[queue_id]);
-+	if (ret == 0)
-+		dev->data->rx_queue_state[queue_id] = RTE_ETH_QUEUE_STATE_STOPPED;
-+	return ret;
-+}
-+
-+static int
-+rnpgbe_dev_tx_queue_stop(struct rte_eth_dev *dev, uint16_t queue_id)
-+{
-+	struct rnpgbe_tx_queue *txq;
-+	int ret;
-+
-+	if (queue_id >= dev->data->nb_tx_queues)
-+		return -EINVAL;
-+
-+	txq = dev->data->tx_queues[queue_id];
-+	ret = rnpgbe_tx_queue_stop(txq);
-+	if (txq == NULL || !txq->started)
-+		dev->data->tx_queue_state[queue_id] = RTE_ETH_QUEUE_STATE_STOPPED;
-+	return ret;
-+}
-+
-+static void
-+rnpgbe_dev_rx_queue_release(struct rte_eth_dev *dev, uint16_t queue_id)
-+{
-+	if (queue_id >= RNPGBE_MAX_RX_QUEUES)
-+		return;
-+
-+	if (rnpgbe_rx_queue_release(dev, dev->data->rx_queues[queue_id]) == 0)
-+		dev->data->rx_queues[queue_id] = NULL;
-+}
-+
-+static void
-+rnpgbe_dev_tx_queue_release(struct rte_eth_dev *dev, uint16_t queue_id)
-+{
-+	if (queue_id >= RNPGBE_MAX_TX_QUEUES)
-+		return;
-+
-+	if (rnpgbe_tx_queue_release(dev, dev->data->tx_queues[queue_id]) == 0)
-+		dev->data->tx_queues[queue_id] = NULL;
-+}
-+
-+static int
-+rnpgbe_dev_start(struct rte_eth_dev *dev)
-+{
-+	struct rnpgbe_eth_port *port = dev->data->dev_private;
-+	uint16_t queue_id;
-+	int stop_ret;
-+	int ret;
-+
-+	ret = rnpgbe_fw_set_interface_state(&port->hw, true);
+ static int
+@@ -229,6 +374,10 @@ static int
+ rnpgbe_link_start(struct rte_eth_dev *dev)
+ {
+ 	struct rnpgbe_eth_port *port = dev->data->dev_private;
++	struct rte_eth_link initial = {
++		.link_speed = RTE_ETH_SPEED_NUM_UNKNOWN,
++		.link_autoneg = rnpgbe_link_autoneg(port, dev->data->dev_conf.link_speeds),
++	};
+ 	int ret;
+ 
+ 	rte_spinlock_lock(&port->event_poll_lock);
+@@ -240,18 +389,36 @@ rnpgbe_link_start(struct rte_eth_dev *dev)
+ 		rte_spinlock_unlock(&port->event_poll_lock);
+ 		return 0;
+ 	}
++	rte_eth_linkstatus_set(dev, &initial);
+ 	ret = rnpgbe_mac_configure(&port->hw, dev->data->mtu > RTE_ETHER_MTU);
+ 	if (ret == 0)
+ 		ret = rnpgbe_mac_tx_enable(&port->hw, true);
++	/* Firmware may report link up during either mailbox command. */
+ 	if (ret == 0)
+ 		rnpgbe_link_events_set_locked(port, true);
+ 	rte_spinlock_unlock(&port->event_poll_lock);
+ 	if (ret != 0)
+ 		return ret;
++	ret = rnpgbe_fw_set_link_events(&port->hw, true);
 +	if (ret != 0)
-+		return ret;
-+
-+	for (queue_id = 0; queue_id < dev->data->nb_rx_queues; queue_id++) {
-+		struct rnpgbe_rx_queue *rxq = dev->data->rx_queues[queue_id];
-+
-+		if (rxq == NULL || rxq->deferred_start)
-+			continue;
-+		ret = rnpgbe_dev_rx_queue_start(dev, queue_id);
-+		if (ret != 0)
-+			goto stop_rx;
++		goto events_down;
+ 	ret = rnpgbe_fw_set_interface_state(&port->hw, true);
+ 	if (ret != 0)
+ 		goto events_down;
+-	return 0;
++	/* Allow the initial event to arrive before falling back to polling. */
++	rte_spinlock_lock(&port->event_poll_lock);
++	if (dev->data->dev_conf.intr_conf.lsc && port->link_events_enabled) {
++		if (!port->link_applied && !port->refresh_needed) {
++			port->refresh_needed = true;
++			port->refresh_delay = 1;
++			port->refresh_wait = 3;
++		}
++		if (port->refresh_needed)
++			ret = rnpgbe_refresh_schedule(dev, US_PER_S);
 +	}
-+	for (queue_id = 0; queue_id < dev->data->nb_tx_queues; queue_id++) {
-+		struct rnpgbe_tx_queue *txq = dev->data->tx_queues[queue_id];
-+
-+		if (txq == NULL || txq->deferred_start)
-+			continue;
-+		ret = rnpgbe_dev_tx_queue_start(dev, queue_id);
-+		if (ret != 0)
-+			goto stop_tx;
-+	}
-+
-+	dev->rx_pkt_burst = rnpgbe_rx_burst;
-+	dev->tx_pkt_burst = rnpgbe_tx_burst;
-+	return 0;
-+
-+stop_tx:
-+stop_rx:
-+	/* Stop every queue before waiting on direction-wide DMA status. */
-+	stop_ret = rnpgbe_dev_stop(dev);
-+	if (stop_ret != 0) {
-+		/* Protect live rings from close and allow another stop. */
-+		dev->data->dev_started = 1;
-+		RNPGBE_LOG(ERR, "start failed (%d), rollback failed (%d), retry port stop",
-+			ret, stop_ret);
-+	}
-+	return ret;
-+}
-+
-+static int
-+rnpgbe_port_quiesce(struct rte_eth_dev *dev)
-+{
-+	struct rnpgbe_eth_port *port = dev->data->dev_private;
-+	int ret;
-+	int err;
-+
-+	dev->rx_pkt_burst = rte_eth_pkt_burst_dummy;
-+	dev->tx_pkt_burst = rte_eth_pkt_burst_dummy;
-+	ret = rnpgbe_stop_queues(dev);
-+	if (ret != 0)
-+		return ret;
-+	err = rnpgbe_fw_set_interface_state(&port->hw, false);
++	rte_spinlock_unlock(&port->event_poll_lock);
++	if (ret == 0)
++		return 0;
+ 
+ events_down:
+ 	rnpgbe_link_shutdown(dev);
+@@ -297,6 +464,9 @@ rnpgbe_link_shutdown(struct rte_eth_dev *dev)
+ 	rte_spinlock_unlock(&port->event_poll_lock);
+ 	ret = rnpgbe_mac_tx_enable(&port->hw, false);
+ 	err = rnpgbe_mac_rx_enable(&port->hw, false);
 +	if (ret == 0)
 +		ret = err;
-+	return ret;
-+}
-+
-+static int
-+rnpgbe_dev_stop(struct rte_eth_dev *dev)
-+{
-+	int ret = rnpgbe_port_quiesce(dev);
-+
-+	/* ethdev checks configured before treating a started port as
-+	 * already running. Block start until stop has fully succeeded.
-+	 */
-+	dev->data->dev_configured = ret == 0;
-+	return ret;
-+}
-+
-+int
-+rnpgbe_pmd_close(struct rte_eth_dev *dev)
-+{
-+	uint16_t queue_id;
-+	int ret;
-+
-+	/* Only PCI removal can reach close with the port still running. */
-+	if (dev->data->dev_started) {
-+		ret = rnpgbe_dev_stop(dev);
-+		if (ret != 0)
-+			return ret;
-+		dev->data->dev_started = 0;
-+	}
-+	for (queue_id = 0; queue_id < dev->data->nb_rx_queues; queue_id++) {
-+		ret = rnpgbe_rx_queue_release(dev, dev->data->rx_queues[queue_id]);
-+		if (ret != 0)
-+			return ret;
-+		dev->data->rx_queues[queue_id] = NULL;
-+	}
-+	dev->data->nb_rx_queues = 0;
-+	for (queue_id = 0; queue_id < dev->data->nb_tx_queues; queue_id++) {
-+		ret = rnpgbe_tx_queue_release(dev, dev->data->tx_queues[queue_id]);
-+		if (ret != 0)
-+			return ret;
-+		dev->data->tx_queues[queue_id] = NULL;
-+	}
-+	dev->data->nb_tx_queues = 0;
-+
-+	return 0;
-+}
-+
- static int
- rnpgbe_link_update(struct rte_eth_dev *dev, int wait_to_complete)
- {
-@@ -48,6 +241,44 @@ rnpgbe_link_update(struct rte_eth_dev *dev, int wait_to_complete)
- 	return rte_eth_linkstatus_set(dev, &link);
- }
++	err = rnpgbe_fw_set_link_events(&port->hw, false);
+ 	if (ret == 0)
+ 		ret = err;
+ 	err = rnpgbe_fw_set_interface_state(&port->hw, false);
+@@ -395,8 +565,17 @@ rnpgbe_dev_start(struct rte_eth_dev *dev)
+ 		goto stop_tx;
  
-+static void
-+rnpgbe_rxq_info_get(struct rte_eth_dev *dev, uint16_t queue_id,
-+		struct rte_eth_rxq_info *qinfo)
-+{
-+	struct rnpgbe_rx_queue *rxq = dev->data->rx_queues[queue_id];
-+
-+	if (rxq == NULL)
-+		return;
-+
-+	qinfo->mp = rxq->mb_pool;
-+	qinfo->scattered_rx = dev->data->scattered_rx;
-+	qinfo->nb_desc = rxq->nb_desc;
-+	qinfo->rx_buf_size = rte_pktmbuf_data_room_size(rxq->mb_pool) -
-+		RTE_PKTMBUF_HEADROOM;
-+	qinfo->conf.rx_thresh.pthresh = RNPGBE_RX_DESC_HIGH_WATER_TH;
-+	qinfo->conf.rx_free_thresh = rxq->free_thresh;
-+	qinfo->conf.rx_drop_en = 0;
-+	qinfo->conf.rx_deferred_start = rxq->deferred_start;
-+	qinfo->conf.offloads = rxq->offloads;
-+}
-+
-+static void
-+rnpgbe_txq_info_get(struct rte_eth_dev *dev, uint16_t queue_id,
-+		struct rte_eth_txq_info *qinfo)
-+{
-+	struct rnpgbe_tx_queue *txq = dev->data->tx_queues[queue_id];
-+
-+	if (txq == NULL)
-+		return;
-+
-+	qinfo->nb_desc = txq->nb_desc;
-+	qinfo->conf.tx_thresh.pthresh = RNPGBE_TX_DESC_HIGH_WATER_TH;
-+	qinfo->conf.tx_rs_thresh = 1;
-+	qinfo->conf.tx_free_thresh = txq->free_thresh;
-+	qinfo->conf.tx_deferred_start = txq->deferred_start;
-+	qinfo->conf.offloads = txq->offloads;
-+}
-+
- static int
- rnpgbe_dev_infos_get(struct rte_eth_dev *dev, struct rte_eth_dev_info *info)
- {
-@@ -55,20 +286,63 @@ rnpgbe_dev_infos_get(struct rte_eth_dev *dev, struct rte_eth_dev_info *info)
- 
- 	info->max_rx_queues = RNPGBE_MAX_RX_QUEUES;
- 	info->max_tx_queues = RNPGBE_MAX_TX_QUEUES;
-+	info->rx_desc_lim = (struct rte_eth_desc_lim) {
-+		.nb_min = RNPGBE_RX_DESC_MIN,
-+		.nb_max = RNPGBE_DESC_MAX,
-+		.nb_align = RNPGBE_DESC_ALIGN,
-+		.nb_seg_max = RNPGBE_RX_MAX_SEGS,
-+		.nb_mtu_seg_max = RNPGBE_RX_MAX_SEGS,
-+	};
-+	info->tx_desc_lim = (struct rte_eth_desc_lim) {
-+		.nb_min = RNPGBE_TX_DESC_MIN,
-+		.nb_max = RNPGBE_DESC_MAX,
-+		.nb_align = RNPGBE_DESC_ALIGN,
-+		.nb_seg_max = RNPGBE_TX_MAX_SEGS,
-+		.nb_mtu_seg_max = RNPGBE_TX_MAX_SEGS,
-+	};
-+	info->min_rx_bufsize = RTE_ETHER_MIN_LEN;
- 	info->max_mac_addrs = 1;
- 	info->min_mtu = RTE_ETHER_MIN_MTU;
- 	info->max_mtu = RNPGBE_MAX_FRAME_LEN - RTE_ETHER_HDR_LEN -
- 		RTE_ETHER_CRC_LEN;
- 	info->max_rx_pktlen = RNPGBE_MAX_FRAME_LEN;
-+	info->default_rxconf = (struct rte_eth_rxconf) {
-+		.rx_free_thresh = RNPGBE_RX_FREE_THRESH,
-+	};
-+	info->default_txconf = (struct rte_eth_txconf) {
-+		.tx_free_thresh = RNPGBE_TX_FREE_THRESH,
-+	};
-+	info->default_rxportconf = (struct rte_eth_dev_portconf) {
-+		.nb_queues = RNPGBE_MAX_RX_QUEUES,
-+		.ring_size = 1024,
-+		.burst_size = RNPGBE_RX_DEFAULT_BURST,
-+	};
-+	info->default_txportconf = (struct rte_eth_dev_portconf) {
-+		.nb_queues = RNPGBE_MAX_TX_QUEUES,
-+		.ring_size = 1024,
-+		.burst_size = RNPGBE_TX_DEFAULT_BURST,
-+	};
- 
+ 	rte_spinlock_lock(&port->event_poll_lock);
++	if (port->lsc_pending) {
++		ret = rte_eal_alarm_set(RNPGBE_START_LSC_DELAY_US, rnpgbe_start_lsc, dev);
++		if (ret != 0) {
++			rte_spinlock_unlock(&port->event_poll_lock);
++			goto stop_tx;
++		}
++	}
+ 	dev->rx_pkt_burst = rnpgbe_rx_burst;
+ 	dev->tx_pkt_burst = rnpgbe_tx_burst;
++	/* Publish close protection before an LSC callback can run. */
++	dev->data->dev_started = 1;
+ 	port->state = RNPGBE_PORT_STARTED;
+ 	rte_spinlock_unlock(&port->event_poll_lock);
  	return 0;
+@@ -425,6 +604,8 @@ rnpgbe_port_quiesce(struct rte_eth_dev *dev)
+ 	port->state = RNPGBE_PORT_STOPPING;
+ 	rnpgbe_link_disable_locked(dev);
+ 	rte_spinlock_unlock(&port->event_poll_lock);
++	rnpgbe_refresh_stop(dev);
++	rte_eal_alarm_cancel(rnpgbe_start_lsc, dev);
+ 
+ 	dev->rx_pkt_burst = rte_eth_pkt_burst_dummy;
+ 	dev->tx_pkt_burst = rte_eth_pkt_burst_dummy;
+@@ -487,7 +668,7 @@ rnpgbe_pmd_close(struct rte_eth_dev *dev)
  }
  
- static const struct eth_dev_ops rnpgbe_eth_dev_ops = {
- 	.dev_configure = rnpgbe_dev_configure,
-+	.dev_start = rnpgbe_dev_start,
-+	.dev_stop = rnpgbe_dev_stop,
- 	.dev_close = rnpgbe_dev_close,
- 	.dev_infos_get = rnpgbe_dev_infos_get,
- 	.link_update = rnpgbe_link_update,
-+	.rx_queue_setup = rnpgbe_rx_queue_setup,
-+	.rx_queue_release = rnpgbe_dev_rx_queue_release,
-+	.rx_queue_start = rnpgbe_dev_rx_queue_start,
-+	.rx_queue_stop = rnpgbe_dev_rx_queue_stop,
-+	.rxq_info_get = rnpgbe_rxq_info_get,
-+	.tx_queue_setup = rnpgbe_tx_queue_setup,
-+	.tx_queue_release = rnpgbe_dev_tx_queue_release,
-+	.tx_queue_start = rnpgbe_dev_tx_queue_start,
-+	.tx_queue_stop = rnpgbe_dev_tx_queue_stop,
-+	.txq_info_get = rnpgbe_txq_info_get,
- };
+ static int
+-rnpgbe_link_update(struct rte_eth_dev *dev, int wait_to_complete)
++rnpgbe_link_poll(struct rte_eth_dev *dev, bool recovery)
+ {
+ 	struct rnpgbe_eth_port *port = dev->data->dev_private;
+ 	struct rte_eth_link link = {
+@@ -499,56 +680,81 @@ rnpgbe_link_update(struct rte_eth_dev *dev, int wait_to_complete)
+ 	bool link_up;
+ 	int ret;
  
- void
+-	RTE_SET_USED(wait_to_complete);
++	/* Order mailbox queries and their results without blocking events. */
++	pthread_mutex_lock(&port->link_query_lock);
+ 	rte_spinlock_lock(&port->event_poll_lock);
+-	if (!port->link_events_enabled) {
+-		rte_spinlock_unlock(&port->event_poll_lock);
+-		return -1;
++	if (!port->link_events_enabled || (recovery && !port->refresh_needed)) {
++		ret = -1;
++		goto out;
+ 	}
+ 	generation = port->link_generation;
+ 	rte_spinlock_unlock(&port->event_poll_lock);
+ 
+ 	ret = rnpgbe_fw_get_lane_status(&port->hw, &lane);
+-	if (ret != 0)
+-		return ret;
+-	link_up = (lane.flags & RNPGBE_FW_LANE_LINK_UP) != 0;
+-
+ 	rte_spinlock_lock(&port->event_poll_lock);
+ 	/* Discard stale replies before updating the negotiated mode. */
+ 	if (generation != port->link_generation) {
+-		rte_spinlock_unlock(&port->event_poll_lock);
+-		return -1;
++		ret = -1;
++		goto out;
++	}
++	if (ret != 0) {
++		if (port->link_query_failures < RNPGBE_LINK_QUERY_LIMIT &&
++				++port->link_query_failures == RNPGBE_LINK_QUERY_LIMIT)
++			RNPGBE_LOG(ERR, "port %u firmware link query failed %u times: %d",
++				dev->data->port_id, port->link_query_failures, ret);
++		rnpgbe_link_recover_locked(dev, false);
++		goto out;
+ 	}
++	if (port->link_query_failures == RNPGBE_LINK_QUERY_LIMIT)
++		RNPGBE_LOG(INFO, "port %u firmware link query recovered", dev->data->port_id);
++	port->link_query_failures = 0;
++	link_up = (lane.flags & RNPGBE_FW_LANE_LINK_UP) != 0;
+ 	port->lane_autoneg = (lane.flags & RNPGBE_FW_LANE_AUTONEG) != 0;
+ 	link.link_status = link_up ? RTE_ETH_LINK_UP : RTE_ETH_LINK_DOWN;
+-	if (link_up && port->hw.is_sgmii &&
+-			!(dev->data->dev_conf.link_speeds & RTE_ETH_LINK_SPEED_FIXED)) {
+-		if (!rnpgbe_sgmii_mode(&port->hw, &link, lane.speed,
++	if (link_up && !(dev->data->dev_conf.link_speeds & RTE_ETH_LINK_SPEED_FIXED)) {
++		if (!rnpgbe_link_mode(&port->hw, &link, lane.speed,
+ 				(lane.flags & RNPGBE_FW_LANE_FULL_DUPLEX) != 0)) {
+-			rte_spinlock_unlock(&port->event_poll_lock);
+-			return -1;
+-		}
+-	} else if (link_up && !port->hw.is_sgmii) {
+-		if (lane.speed == 0 || lane.speed == RTE_ETH_SPEED_NUM_UNKNOWN) {
+-			rte_spinlock_unlock(&port->event_poll_lock);
+-			return -1;
++			rnpgbe_link_recover_locked(dev, true);
++			ret = -1;
++			goto out;
+ 		}
+-		link.link_speed = lane.speed;
+-		link.link_duplex = (lane.flags & RNPGBE_FW_LANE_FULL_DUPLEX) ?
+-			RTE_ETH_LINK_FULL_DUPLEX : RTE_ETH_LINK_HALF_DUPLEX;
+-		port->hw.link_speed = link.link_speed;
+-		port->hw.link_full_duplex = link.link_duplex == RTE_ETH_LINK_FULL_DUPLEX;
+ 	} else if (link_up) {
+ 		link.link_speed = port->hw.link_speed;
+ 		link.link_duplex = port->hw.link_full_duplex ?
+ 			RTE_ETH_LINK_FULL_DUPLEX : RTE_ETH_LINK_HALF_DUPLEX;
+ 	}
+ 	link.link_autoneg = rnpgbe_link_autoneg(port, dev->data->dev_conf.link_speeds);
+-	ret = rnpgbe_link_apply_locked(dev, &link, false) ? 0 : -1;
++	ret = rnpgbe_link_apply_locked(dev, &link, port->incomplete_up) ? 0 : -1;
++	/* Keep tracking a missing UP across transient DOWN replies. */
++	if (!link_up || port->link_applied)
++		port->incomplete_up = false;
++	if (link_up && port->link_applied)
++		port->track_up = false;
++	if (!port->link_applied || (!link_up &&
++			(port->track_up || dev->data->dev_conf.intr_conf.lsc)))
++		rnpgbe_link_recover_locked(dev, false);
++	else
++		port->refresh_needed = false;
++	if (recovery && ret == 0 && dev->data->dev_conf.intr_conf.lsc && !port->lsc_pending) {
++		port->lsc_pending = true;
++		if (rte_eal_alarm_set(RNPGBE_START_LSC_DELAY_US, rnpgbe_start_lsc, dev) != 0) {
++			/* The next recovery alarm will deliver the pending callback. */
++			RNPGBE_LOG(ERR, "failed to schedule link notification");
++		}
++	}
++out:
+ 	rte_spinlock_unlock(&port->event_poll_lock);
++	pthread_mutex_unlock(&port->link_query_lock);
+ 	return ret;
+ }
+ 
++static int
++rnpgbe_link_update(struct rte_eth_dev *dev, int wait_to_complete)
++{
++	RTE_SET_USED(wait_to_complete);
++	return rnpgbe_link_poll(dev, false);
++}
++
+ static void
+ rnpgbe_rxq_info_get(struct rte_eth_dev *dev, uint16_t queue_id,
+ 		struct rte_eth_rxq_info *qinfo)
 diff --git a/drivers/net/rnpgbe/rnpgbe_pmd_ops.h b/drivers/net/rnpgbe/rnpgbe_pmd_ops.h
-index 262df1340e..9f27f2015e 100644
+index b69d8e4d41..4a6a556879 100644
 --- a/drivers/net/rnpgbe/rnpgbe_pmd_ops.h
 +++ b/drivers/net/rnpgbe/rnpgbe_pmd_ops.h
-@@ -11,5 +11,6 @@ struct rte_eth_dev;
- void rnpgbe_pmd_ops_setup(struct rnpgbe_eth_port *port,
- 		struct rte_eth_dev *dev);
- int rnpgbe_dev_close(struct rte_eth_dev *dev);
-+int rnpgbe_pmd_close(struct rte_eth_dev *dev);
+@@ -9,6 +9,9 @@ struct rnpgbe_eth_port;
+ struct rte_eth_dev;
+ struct rte_eth_link;
  
- #endif /* _RNPGBE_PMD_OPS_H_ */
-diff --git a/drivers/net/rnpgbe/rnpgbe_rxtx.c b/drivers/net/rnpgbe/rnpgbe_rxtx.c
-index ed36135ded..b45681d3cf 100644
---- a/drivers/net/rnpgbe/rnpgbe_rxtx.c
-+++ b/drivers/net/rnpgbe/rnpgbe_rxtx.c
-@@ -11,6 +11,7 @@
- #include <rte_malloc.h>
++void rnpgbe_retry_arm_locked(struct rnpgbe_eth_port *port);
++void rnpgbe_refresh_rearm_locked(struct rte_eth_dev *dev);
++void rnpgbe_link_recover_locked(struct rte_eth_dev *dev, bool incomplete);
+ bool rnpgbe_link_apply_locked(struct rte_eth_dev *dev,
+ 		struct rte_eth_link *link, bool event);
  
- #include "base/rnpgbe_dma.h"
-+#include "base/rnpgbe_hw.h"
- #include "rnpgbe.h"
- #include "rnpgbe_rxtx.h"
- 
-@@ -117,6 +118,8 @@ rnpgbe_rx_queue_setup(struct rte_eth_dev *dev, uint16_t queue_id,
- 	if (queue_id >= RNPGBE_MAX_RX_QUEUES || !rnpgbe_desc_count_valid(nb_desc) ||
- 		conf == NULL || mb_pool == NULL)
- 		return -EINVAL;
-+	if (conf->rx_drop_en)
-+		return -ENOTSUP;
- 	if (!rnpgbe_dma_offset_valid(&port->hw, RNPGBE_DMA_RX_Q_TAIL(queue_id)))
- 		return -ENODEV;
- 
-@@ -148,6 +151,9 @@ rnpgbe_rx_queue_setup(struct rte_eth_dev *dev, uint16_t queue_id,
- 	rxq->mb_pool = mb_pool;
- 	rxq->nb_desc = nb_desc;
- 	rxq->queue_id = queue_id;
-+	rxq->offloads = dev->data->dev_conf.rxmode.offloads |
-+		conf->offloads;
-+	rxq->deferred_start = conf->rx_deferred_start != 0;
- 	rxq->port_id = dev->data->port_id;
- 	rxq->free_thresh = conf->rx_free_thresh == 0 ? RNPGBE_RX_FREE_THRESH :
- 		conf->rx_free_thresh;
-@@ -215,6 +221,9 @@ rnpgbe_tx_queue_setup(struct rte_eth_dev *dev, uint16_t queue_id,
- 	txq->descs = txq->mz->addr;
- 	txq->nb_desc = nb_desc;
- 	txq->queue_id = queue_id;
-+	txq->offloads = dev->data->dev_conf.txmode.offloads |
-+		conf->offloads;
-+	txq->deferred_start = conf->tx_deferred_start != 0;
- 	txq->port_id = dev->data->port_id;
- 	txq->free_thresh = conf->tx_free_thresh == 0 ? RNPGBE_TX_FREE_THRESH :
- 		conf->tx_free_thresh;
-@@ -290,6 +299,8 @@ rnpgbe_rx_queue_start(struct rnpgbe_rx_queue *rxq)
- int
- rnpgbe_tx_queue_start(struct rnpgbe_tx_queue *txq)
- {
-+	int ret;
-+
- 	if (txq->stopping)
- 		return -EBUSY;
- 	if (txq->started)
-@@ -297,6 +308,9 @@ rnpgbe_tx_queue_start(struct rnpgbe_tx_queue *txq)
- 	if (!rnpgbe_dma_addr_valid(txq->mz->iova,
- 			(size_t)txq->nb_desc * sizeof(*txq->descs)))
- 		return -ERANGE;
-+	ret = rnpgbe_hw_exception_drop_set(txq->hw, false);
-+	if (ret != 0)
-+		return ret;
- 
- 	rte_io_wmb();
- 	rnpgbe_dma_write(txq->hw, RNPGBE_DMA_TX_Q_BASE_HI(txq->queue_id),
-@@ -594,6 +608,24 @@ rnpgbe_tx_queue_stop(struct rnpgbe_tx_queue *txq)
- 	return rnpgbe_stop_rings(NULL, 0, &queue, 1, false);
- }
- 
-+int
-+rnpgbe_stop_queues(struct rte_eth_dev *dev)
-+{
-+	struct rte_eth_dev_data *data = dev->data;
-+	uint16_t i;
-+	int ret;
-+
-+	ret = rnpgbe_stop_rings(data->rx_queues, data->nb_rx_queues,
-+		data->tx_queues, data->nb_tx_queues, true);
-+	if (ret != 0)
-+		return ret;
-+	for (i = 0; i < data->nb_rx_queues; i++)
-+		data->rx_queue_state[i] = RTE_ETH_QUEUE_STATE_STOPPED;
-+	for (i = 0; i < data->nb_tx_queues; i++)
-+		data->tx_queue_state[i] = RTE_ETH_QUEUE_STATE_STOPPED;
-+	return 0;
-+}
-+
- static uint16_t
- rnpgbe_tx_clean(struct rnpgbe_tx_queue *txq)
- {
-diff --git a/drivers/net/rnpgbe/rnpgbe_rxtx.h b/drivers/net/rnpgbe/rnpgbe_rxtx.h
-index 591ff29e51..d1cf359ebe 100644
---- a/drivers/net/rnpgbe/rnpgbe_rxtx.h
-+++ b/drivers/net/rnpgbe/rnpgbe_rxtx.h
-@@ -85,10 +85,12 @@ struct rnpgbe_rx_queue {
- 	bool discard_until_eop;
- 	struct rte_mbuf *partial_first;
- 	struct rte_mbuf *partial_last;
-+	uint64_t offloads;
- 	struct rnpgbe_counter packets;
- 	struct rnpgbe_counter bytes;
- 	struct rnpgbe_counter errors;
- 	struct rnpgbe_counter alloc_failed;
-+	bool deferred_start;
- 	bool started;
- 	bool stopping;
- };
-@@ -106,9 +108,11 @@ struct rnpgbe_tx_queue {
- 	uint16_t queue_id;
- 	uint16_t port_id;
- 	uint16_t free_thresh;
-+	uint64_t offloads;
- 	struct rnpgbe_counter packets;
- 	struct rnpgbe_counter bytes;
- 	struct rnpgbe_counter errors;
-+	bool deferred_start;
- 	bool started;
- 	bool stopping;
- 	bool stop_requested;
-@@ -128,6 +132,7 @@ int rnpgbe_rx_queue_start(struct rnpgbe_rx_queue *rxq);
- int rnpgbe_tx_queue_start(struct rnpgbe_tx_queue *txq);
- int rnpgbe_rx_queue_stop(struct rnpgbe_rx_queue *rxq);
- int rnpgbe_tx_queue_stop(struct rnpgbe_tx_queue *txq);
-+int rnpgbe_stop_queues(struct rte_eth_dev *dev);
- uint16_t rnpgbe_rx_burst(void *queue, struct rte_mbuf **rx_pkts,
- 		uint16_t nb_pkts);
- uint16_t rnpgbe_tx_burst(void *queue, struct rte_mbuf **tx_pkts,
 -- 
 2.43.0
 
