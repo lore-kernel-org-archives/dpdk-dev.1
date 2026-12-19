@@ -2,22 +2,22 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD91A606A32F
-	for <dpdk-dev@archiver.kernel.org>; Sat, 19 Dec 2026 10:25:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE72A606A32F
+	for <dpdk-dev@archiver.kernel.org>; Sat, 19 Dec 2026 10:25:13 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id A15C940E42;
-	Sat, 19 Dec 2026 11:23:05 +0100 (CET)
-Received: from smtpbgeu1.qq.com (smtpbgeu1.qq.com [52.59.177.22])
- by mails.dpdk.org (Postfix) with ESMTPS id 3C91940DD6
+	by mails.dpdk.org (Postfix) with ESMTP id BDDC740E45;
+	Sat, 19 Dec 2026 11:23:07 +0100 (CET)
+Received: from smtpbguseast2.qq.com (smtpbguseast2.qq.com [54.204.34.130])
+ by mails.dpdk.org (Postfix) with ESMTPS id BAD0040E0A
  for <dev@dpdk.org>; Sat, 19 Dec 2026 11:23:03 +0100 (CET)
-X-QQ-mid: zesmtpgz5t1797675750t94e75dfe
-X-QQ-Originating-IP: LqxD/Yqck4gXg1InWIW7Jg1YSSElxmVDXz1YBk4lX9I=
+X-QQ-mid: zesmtpgz5t1797675752t456d7cfc
+X-QQ-Originating-IP: K3NLEht5tGVucOApGQETY2uq91r5uWSBKJ6iafYStD4=
 Received: from nic-Precision-7920-Tower.. ( [203.174.112.180])
  by bizesmtp.qq.com (ESMTP) with 
- id ; Sat, 19 Dec 2026 18:22:29 +0800 (CST)
+ id ; Sat, 19 Dec 2026 18:22:31 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 10747481981398035943
+X-BIZMAIL-ID: 6404205145529302362
 EX-QQ-RecipientCnt: 7
 From: Wenbo Cao <caowenbo@mucse.com>
 To: dev@dpdk.org
@@ -25,9 +25,9 @@ Cc: Stephen Hemminger <stephen@networkplumber.org>,
  Thomas Monjalon <thomas@monjalon.net>,
  Anatoly Burakov <anatoly.burakov@intel.com>, yaojun@mucse.com,
  dong100@mucse.com, caowenbo@mucse.com
-Subject: [RFC 25/26] net/rnpgbe: add Rx and Tx checksum offloads
-Date: Sat, 19 Dec 2026 18:21:28 +0800
-Message-ID: <74EA0D06A5B80984+20261219102129.927297-26-caowenbo@mucse.com>
+Subject: [RFC 26/26] net/rnpgbe: add extended statistics
+Date: Sat, 19 Dec 2026 18:21:29 +0800
+Message-ID: <9159142E00886540+20261219102129.927297-27-caowenbo@mucse.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261219102129.927297-1-caowenbo@mucse.com>
 References: <20261219102129.927297-1-caowenbo@mucse.com>
@@ -36,23 +36,24 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpgz:mucse.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: NRkWGnbnkwTmeAuTPPOkboODJhZTfq0LPMHSsgWEz/d5xZPEXElaQ34R
- wvtvtDWeiln44FE2lIwRow2d5KKZY3jyHSD4gRhETy+3caSPhyGBXF17dGetfhzLI6/7TIV
- OCLQkMJGywoTDZs/x1nWU4rf94Tvy1s2oVoX7ssOcWqdmbGKmOdX1pR/HytChxvGepE7Vha
- 26kpRLvUka/nJ7nLq+NvT+obFBaVE0u9jFGWtDy8vAVJJNwA/s61u79lKrbxWPdrrCQxGxh
- WRaSaBwLFrc7il0i8VeOJm/Z3kE1OQnh4gTK+MRo64thH/m/fbmGSLkHvjuNtYXS1c6/F8h
- OGLY6PnxswazQxVdaN0cbLDq4NWZTANSUT+uHBXAvzgoOvbH2PGwlTDG2H2c1iLW13s+CEQ
- 8mT0vb08P31GvE05hkmOspkZiuSMOgXCHgpsaIgIkDFGxLNIz+wE4atVNNBfDqAbM1B5f9+
- XudJr0jGAtJ10kvw8exprAmVoVhrweqOQCMCMlVmLvsvxVaYqAqzc5vX+Tkppq7ThBgk4mt
- dBae4yFXaeUcrCxL6KMmZ3X7sGkZA3ZwRP/yhzoxVEq9V1fbxHdsozb3FuSgh2UrS0gGSf+
- X+bm575eYeMT4+CEHYb58X/GvH7WZQjX63vjkp98nLFlpHRPywhUUS/kWXBlXyX7jdsGvN5
- 2jw2qFhSPSrKJ6MT8fQVwFDWzXmO36BcPy7V6j3jcmyQ/S9VklHwBWBFqPtGb/7LgVjeOFw
- vmckkOwz7dWt8rqtTdKBCjx9I4f9RBgVIvNH5jdYYZcfogQp/nMWyyz3tUqdKpJpW3rLDkK
- egfuQEilkq+csxr7BEfCXuOo3URTF4xxerggs2zHDEWYNDh2gorUgqIJkSrcKvbPrR1eE+j
- PKSlXQKAQVr63ZD3zOUj/1n5uCsFZ03uuR11EUtBOtWwIwc7+2+zTCnGwS46dNi7gCMa/Lm
- AH+QqjqnYoo88mFdF/7njWh9Lu/84I25amVq6qQi9luNJ5YVge+hiTt74WcJTdqk8Fsllrv
- P+JgMaQUEYYdPUfYo8JZlL/2sJd3sPWyqajEhezSabxkD9ECI1U0Xd1w9b+xo=
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+X-QQ-XMAILINFO: MPSjHV7KTINVLPpDSSTFZxQ4Q31h0xqmAiVseIq+1aSvpMx4hqaKuDrH
+ tCGFE3BCkRQEt1GqKWJZ+h2ZHQaS85ismUVX2kc4suNr9qlR2Ncp9FUHbqvT171eJgKIyFH
+ NhnRh8nWQ75JR6k0MUHVXB14u3pyh6EADYlpEVjGD/HnvoxOgU3GqKr6rtcRBNSbJTkPyI+
+ AvRn9F3pC/IDXB4DhMx9Ame1JWq/Hur3+j5Ev/Qr2T2pNBcE52sZ9jtSLjy1N11pah3aGKM
+ 1yvtIf2cCXKWxI6FVt+ty4sjBpN4ueVMIvjoOy6MMr8YtuH6wlvImxA/iEP+mCd6fsCTPAR
+ 1XdzppSQCGYR2LLrWNLaYBclE7CqUBxPhXkXGh16aAE3wE6xcML6KsNRjfak0S/SufJr4pk
+ K8hCQdLSjqcGgC0SnQAFxoKfzxsk5fxOciMbbdXc1Kq2TBL5WF37fS2G9oFulWE2nPeucUH
+ 1UcMp04MtscYSrY6CBgXB7EaIaibH6Mhwe7+2dXcoZLkcUxf0CmO74F2Z3GRPKgqxP1NHrl
+ 4DTcIR7dpslwXDGQ6h2CItJd1y4fbJbp+rdDzQXsAo4StondBNKclNe4D3tPytsTcU7yIPQ
+ xpffHSShj2TGRXxmYzPaC6w/rtKsnWCWyRAtKED9LTURLPOm5w2X942xttxet2HdKqS+Gey
+ aiQBNLV3KYRzwWPTvokWWogE7I0PzPV6a2/Tdnu/v/2hO8Ek8Q60twTWB/1ANKFcytsylIg
+ 2Q1nWWrs0xBsbwp9KO/UIkpNgbHVtAwcDCkVBxVqKiMbz8LmDwzVT/oEIgJLM9kCo2p8sff
+ iUc3ECt3a0fZD61Zarcn6fa2MJuZsSmv8DNuIDBtpETMcp5Ss/qxxG2jzx1RrPWWoLEXAyf
+ 8SKmsZlhCV5zlrx2t3LWgS49gMvC/nFiKDvHKppk9ZnkHud9tqg/0G9NKjw534Jjn/VGO2e
+ WnGtJHSQMf7pi2BvIwMNDQWqwtNLAFivVfBh015bD7KxPxwU3j2DoPwh3420U72XDnxMqCa
+ 91tJAu3+Dg1tK9E0S12sySsmhEMNAyoaEh8mZFKTujmGlHwtSVz5nRT2H7WNWiwSzSFM3YB
+ u01BCXe8LUv1UPD+yOOe+x2JrWyma1wnqFgpojJlbdz
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
 X-QQ-RECHKSPAM: 0
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
@@ -70,560 +71,428 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Support Rx checksum verification and Tx checksum generation for
-IPv4 headers and for TCP, UDP and SCTP over IPv4 and IPv6.
+Periodically sample 32-bit MAC counters and accumulate their
+deltas in software to account for counter wraparound.
 
-Report Rx checksum status through mbuf offload flags. Prepare
-TCP and UDP pseudo-header checksums and initialize the SCTP
-checksum field for hardware generation.
+Report totals relative to port start or the most recent
+xstats reset.
 
-Validate header contiguity and segment limits before preparing
-or submitting packets.
+Expose fw_link_query_fault to report three consecutive
+firmware link query failures. Clear the flag on a successful
+query or link shutdown. Resetting statistics leaves it unchanged.
 
 Signed-off-by: Wenbo Cao <caowenbo@mucse.com>
 ---
- doc/guides/nics/features/rnpgbe.ini |   2 +
- doc/guides/nics/rnpgbe.rst          |  44 ++++++
- drivers/net/rnpgbe/base/rnpgbe_hw.c |  31 ++++
- drivers/net/rnpgbe/base/rnpgbe_hw.h |   2 +
- drivers/net/rnpgbe/rnpgbe_pmd_ops.c |  24 ++-
- drivers/net/rnpgbe/rnpgbe_rxtx.c    | 237 +++++++++++++++++++++++++++-
- drivers/net/rnpgbe/rnpgbe_rxtx.h    |  11 ++
- 7 files changed, 344 insertions(+), 7 deletions(-)
+ doc/guides/nics/features/rnpgbe.ini  |   1 +
+ doc/guides/nics/rnpgbe.rst           |  18 +++
+ drivers/net/rnpgbe/base/rnpgbe_mac.c |  15 ++
+ drivers/net/rnpgbe/base/rnpgbe_mac.h |   1 +
+ drivers/net/rnpgbe/rnpgbe.h          |  14 +-
+ drivers/net/rnpgbe/rnpgbe_pmd_ops.c  | 216 +++++++++++++++++++++++++++
+ 6 files changed, 264 insertions(+), 1 deletion(-)
 
 diff --git a/doc/guides/nics/features/rnpgbe.ini b/doc/guides/nics/features/rnpgbe.ini
-index d1ddcd1e75..a3cae5bae7 100644
+index a3cae5bae7..d2b8536e72 100644
 --- a/doc/guides/nics/features/rnpgbe.ini
 +++ b/doc/guides/nics/features/rnpgbe.ini
-@@ -23,4 +23,6 @@ VLAN filter          = Y
- Flow control         = Y
- VLAN offload         = P
- Packet type parsing  = P
-+L3 checksum offload  = Y
-+L4 checksum offload  = Y
+@@ -26,3 +26,4 @@ Packet type parsing  = P
+ L3 checksum offload  = Y
+ L4 checksum offload  = Y
  Stats per queue      = Y
++Extended stats       = Y
 diff --git a/doc/guides/nics/rnpgbe.rst b/doc/guides/nics/rnpgbe.rst
-index 3fdb44c9c0..a98637aa67 100644
+index a98637aa67..0b48dc8ccb 100644
 --- a/doc/guides/nics/rnpgbe.rst
 +++ b/doc/guides/nics/rnpgbe.rst
-@@ -96,6 +96,50 @@ packet types are not reported by this PMD. Applications can query these
- types with ``rte_eth_dev_get_supported_ptypes``.
- 
- The Tx datapath supports VLAN insertion.
+@@ -154,3 +154,21 @@ autonegotiation mode, the link event reports the speed and duplex resolved by
+ the local PHY. If the link partner is forced, the local PHY may resolve the
+ duplex as half-duplex through parallel detection because the partner's forced
+ duplex is not advertised.
 +
-+Checksum offload
-+----------------
++The ``fw_link_query_fault`` extended statistic is a per-port status flag.
++It becomes 1 after three consecutive firmware link query failures.
++A successful query, administrative link shutdown or port stop clears it.
++Resetting statistics does not clear it. Failed queries leave the last
++reported link unchanged. The flag reflects queries performed by the PMD.
++A value of 0 does not guarantee firmware health. Reading the flag does
++not trigger a query.
 +
-+The PMD advertises the following checksum offloads through
-+``rte_eth_dev_info``:
-+
-+* Rx: ``RTE_ETH_RX_OFFLOAD_IPV4_CKSUM``,
-+  ``RTE_ETH_RX_OFFLOAD_UDP_CKSUM``, ``RTE_ETH_RX_OFFLOAD_TCP_CKSUM``, and
-+  ``RTE_ETH_RX_OFFLOAD_SCTP_CKSUM``.
-+* Tx: ``RTE_ETH_TX_OFFLOAD_IPV4_CKSUM``,
-+  ``RTE_ETH_TX_OFFLOAD_UDP_CKSUM``, ``RTE_ETH_TX_OFFLOAD_TCP_CKSUM``, and
-+  ``RTE_ETH_TX_OFFLOAD_SCTP_CKSUM``.
-+
-+For Rx, IPv4 header validation is enabled with
-+``RTE_ETH_RX_OFFLOAD_IPV4_CKSUM``. The PMD reports
-+``RTE_MBUF_F_RX_IP_CKSUM_GOOD`` or ``RTE_MBUF_F_RX_IP_CKSUM_BAD`` for IPv4
-+packets according to the descriptor status. It reports
-+``RTE_MBUF_F_RX_L4_CKSUM_GOOD`` or ``RTE_MBUF_F_RX_L4_CKSUM_BAD`` for the
-+enabled TCP, UDP, or SCTP checksum check. IPv6 packets receive the L4 result
-+when a corresponding L4 offload is enabled; no IPv4 header checksum flag is
-+set for IPv6, and packets without an enabled or recognized checksum offload
-+leave the checksum flags unset.
-+
-+For Tx, set ``RTE_MBUF_F_TX_IP_CKSUM`` with ``RTE_MBUF_F_TX_IPV4`` when the
-+IPv4 header checksum should be generated. For TCP, UDP, or SCTP, set the
-+corresponding ``RTE_MBUF_F_TX_TCP_CKSUM``, ``RTE_MBUF_F_TX_UDP_CKSUM``, or
-+``RTE_MBUF_F_TX_SCTP_CKSUM`` flag together with either
-+``RTE_MBUF_F_TX_IPV4`` or ``RTE_MBUF_F_TX_IPV6``. Applications should provide
-+the packet ``l2_len`` and ``l3_len`` fields when requesting these offloads.
-+The first segment must contain the headers needed for checksum preparation,
-+including the fixed TCP, UDP or SCTP header for L4 offload.
-+The PMD rejects split headers but accepts segmented payloads.
-+The ``l4_len`` field may be zero.
-+Tx accepts up to 32 segments per packet.
-+Prepare SCTP checksums before sharing packet data.
-+Direct Tx requires a zero SCTP checksum for shared, indirect or external buffers.
-+``rte_eth_tx_prepare`` rejects unsupported offload flags, conflicting IPv4 and
-+IPv6 flags, an IPv4 header checksum request for IPv6, and checksum requests
-+without an IP version. IPv6 header checksum generation, outer or tunneled
-+checksum offloads, and TSO are not advertised by this PMD.
-+
-+N500 hardware validation covers IPv4 and IPv6 TCP, UDP, and SCTP Rx good/bad
-+metadata and the corresponding Tx wire checksums.
- MAC flow control can be queried and configured through the ethdev flow-control
- operations. Pause autonegotiation and explicit XON requests are unsupported.
- For ports reported as SGMII by firmware, set ``link_speeds`` to zero
-diff --git a/drivers/net/rnpgbe/base/rnpgbe_hw.c b/drivers/net/rnpgbe/base/rnpgbe_hw.c
-index 8a23dd7810..001b6640cd 100644
---- a/drivers/net/rnpgbe/base/rnpgbe_hw.c
-+++ b/drivers/net/rnpgbe/base/rnpgbe_hw.c
-@@ -24,6 +24,12 @@
- #define RNPGBE_MAX_FRAME_CTRL			0x80f4
- #define RNPGBE_MIN_FRAME_SIZE			60
- #define RNPGBE_MAX_FRAME_SIZE			9722
-+#define RNPGBE_HW_SCTP_CKSUM_CTRL		0x8038
-+#define RNPGBE_HW_CHECK_ERR_CTRL		0x8060
-+#define RNPGBE_HW_L3_CKSUM_ERR			(UINT32_C(1) << 2)
-+#define RNPGBE_HW_L4_CKSUM_ERR			(UINT32_C(1) << 3)
-+#define RNPGBE_HW_SCTP_CKSUM_ERR		(UINT32_C(1) << 4)
-+#define RNPGBE_HW_CHECK_ERR_MASK		(UINT32_C(0x1f))
- 
- int
- rnpgbe_hw_init(struct rnpgbe_hw *hw, const struct rte_pci_device *pci_dev)
-@@ -153,3 +159,28 @@ rnpgbe_hw_tx_drop_set(struct rnpgbe_hw *hw, bool drop)
- 
++MAC receive and transmit hardware counters are available through the
++ethdev extended statistics interface. The counters are reported as deltas
++from device start or the most recent extended-statistics reset.
++The PMD samples the 32-bit hardware counters every second while the device
++is started and accumulates them in 64-bit software counters, independently
++of application statistics queries. Sampling must run before a hardware
++counter completes a full wrap; prolonged scheduling stalls can lose wraps.
++Device stop cancels the statistics alarm, and device close synchronously
++unregisters the interrupt callback before releasing port resources.
+diff --git a/drivers/net/rnpgbe/base/rnpgbe_mac.c b/drivers/net/rnpgbe/base/rnpgbe_mac.c
+index 285987591d..5dbc0301ee 100644
+--- a/drivers/net/rnpgbe/base/rnpgbe_mac.c
++++ b/drivers/net/rnpgbe/base/rnpgbe_mac.c
+@@ -21,6 +21,10 @@
+ #define RNPGBE_GMAC_RX_ENABLE			(UINT32_C(1) << 2)
+ #define RNPGBE_GMAC_TX_ENABLE			(UINT32_C(1) << 3)
+ #define RNPGBE_GMAC_FLOW_CONTROL		0x18
++#define RNPGBE_GMAC_MMC_CONTROL			0x100
++#define RNPGBE_GMAC_MMC_STOP_ROLLOVER		(UINT32_C(1) << 1)
++#define RNPGBE_GMAC_MMC_RESET_ON_READ		(UINT32_C(1) << 2)
++#define RNPGBE_GMAC_MMC_FREEZE			(UINT32_C(1) << 3)
+ #define RNPGBE_GMAC_FILTER_PCF			(UINT32_C(3) << 6)
+ #define RNPGBE_GMAC_FILTER_PCF_NO_PAUSE		(UINT32_C(1) << 6)
+ #define RNPGBE_GMAC_FLOW_RX_ENABLE		(UINT32_C(1) << 2)
+@@ -221,6 +225,17 @@ rnpgbe_mac_write(const struct rnpgbe_hw *hw, uint8_t port_id,
  	return 0;
  }
-+
-+int
-+rnpgbe_hw_rx_cksum_configure(struct rnpgbe_hw *hw, bool ipv4, bool l4,
-+		bool sctp)
-+{
-+	uint64_t sctp_reg = RNPGBE_ETH_BASE + RNPGBE_HW_SCTP_CKSUM_CTRL;
-+	uint64_t check_reg = RNPGBE_ETH_BASE + RNPGBE_HW_CHECK_ERR_CTRL;
-+	uint32_t check_ctrl = RNPGBE_HW_CHECK_ERR_MASK;
-+
-+	if (hw == NULL || hw->bar2 == NULL || hw->bar2_len < sizeof(uint32_t) ||
-+		sctp_reg > hw->bar2_len - sizeof(uint32_t) ||
-+		check_reg > hw->bar2_len - sizeof(uint32_t))
-+		return -ENODEV;
-+	if (ipv4)
-+		check_ctrl &= ~RNPGBE_HW_L3_CKSUM_ERR;
-+	if (l4)
-+		check_ctrl &= ~RNPGBE_HW_L4_CKSUM_ERR;
-+	if (sctp)
-+		check_ctrl &= ~RNPGBE_HW_SCTP_CKSUM_ERR;
-+
-+	rnpgbe_bar2_write(hw, sctp_reg, sctp ? 1 : 0);
-+	rnpgbe_bar2_write(hw, check_reg, check_ctrl);
-+
-+	return 0;
-+}
-diff --git a/drivers/net/rnpgbe/base/rnpgbe_hw.h b/drivers/net/rnpgbe/base/rnpgbe_hw.h
-index 33f0782dce..4d2ac99631 100644
---- a/drivers/net/rnpgbe/base/rnpgbe_hw.h
-+++ b/drivers/net/rnpgbe/base/rnpgbe_hw.h
-@@ -57,5 +57,7 @@ int rnpgbe_hw_exception_drop_set(struct rnpgbe_hw *hw, bool drop);
- int rnpgbe_hw_mtu_set(struct rnpgbe_hw *hw, uint16_t frame_size);
- int rnpgbe_hw_start(struct rnpgbe_hw *hw);
- int rnpgbe_hw_tx_drop_set(struct rnpgbe_hw *hw, bool drop);
-+int rnpgbe_hw_rx_cksum_configure(struct rnpgbe_hw *hw, bool ipv4,
-+		bool l4, bool sctp);
  
- #endif /* _RNPGBE_HW_H_ */
++int
++rnpgbe_mac_stats_configure(struct rnpgbe_hw *hw)
++{
++	uint32_t control;
++
++	control = rnpgbe_mac_read(hw, 0, RNPGBE_GMAC_MMC_CONTROL);
++	control &= ~(RNPGBE_GMAC_MMC_STOP_ROLLOVER |
++		RNPGBE_GMAC_MMC_RESET_ON_READ | RNPGBE_GMAC_MMC_FREEZE);
++	return rnpgbe_mac_write(hw, 0, RNPGBE_GMAC_MMC_CONTROL, control);
++}
++
+ static bool
+ rnpgbe_mac_config_invalid(uint32_t config)
+ {
+diff --git a/drivers/net/rnpgbe/base/rnpgbe_mac.h b/drivers/net/rnpgbe/base/rnpgbe_mac.h
+index 0d86dd0931..df86bc1200 100644
+--- a/drivers/net/rnpgbe/base/rnpgbe_mac.h
++++ b/drivers/net/rnpgbe/base/rnpgbe_mac.h
+@@ -28,6 +28,7 @@ int rnpgbe_mac_filter_mode_set(struct rnpgbe_hw *hw, bool promiscuous,
+ uint32_t rnpgbe_mac_read(const struct rnpgbe_hw *hw, uint8_t port_id,
+ 		uint32_t offset);
+ int rnpgbe_mac_configure(struct rnpgbe_hw *hw, bool jumbo);
++int rnpgbe_mac_stats_configure(struct rnpgbe_hw *hw);
+ int rnpgbe_mac_rx_enable(struct rnpgbe_hw *hw, bool enable);
+ int rnpgbe_mac_tx_enable(struct rnpgbe_hw *hw, bool enable);
+ int rnpgbe_mac_flow_ctrl_set(struct rnpgbe_hw *hw, uint8_t mode,
+diff --git a/drivers/net/rnpgbe/rnpgbe.h b/drivers/net/rnpgbe/rnpgbe.h
+index b4ff59ec60..d6f150ee94 100644
+--- a/drivers/net/rnpgbe/rnpgbe.h
++++ b/drivers/net/rnpgbe/rnpgbe.h
+@@ -5,17 +5,21 @@
+ #ifndef _RNPGBE_H_
+ #define _RNPGBE_H_
+ 
++#include <pthread.h>
++#include <stdbool.h>
+ #include <stdint.h>
+ 
+ #include <rte_ether.h>
++#include <rte_ethdev.h>
+ #include <rte_spinlock.h>
+ #include <rte_thread.h>
+-#include <rte_ethdev.h>
+ 
+ #include "base/rnpgbe_hw.h"
+ #include "base/rnpgbe_rss.h"
+ #include "base/rnpgbe_vlan.h"
+ 
++#define RNPGBE_MAC_XSTATS_MAX 64
++
+ #define RNPGBE_LINK_QUERY_LIMIT 3
+ 
+ enum rnpgbe_port_state {
+@@ -59,6 +63,14 @@ struct rnpgbe_eth_port {
+ 	uint8_t rss_key[RNPGBE_RSS_KEY_SIZE];
+ 	struct rte_eth_fc_conf flow_ctrl;
+ 	uint32_t vlan_table[RNPGBE_VLAN_FILTER_WORDS];
++	struct {
++		rte_spinlock_t lock;
++		uint32_t last[RNPGBE_MAC_XSTATS_MAX];
++		uint64_t total[RNPGBE_MAC_XSTATS_MAX];
++		bool initialized;
++		bool polling;
++		bool retry;
++	} mac_xstats;
+ };
+ 
+ static inline uint8_t
 diff --git a/drivers/net/rnpgbe/rnpgbe_pmd_ops.c b/drivers/net/rnpgbe/rnpgbe_pmd_ops.c
-index fb6b7306f0..c5f4615cac 100644
+index c5f4615cac..69d7c4e865 100644
 --- a/drivers/net/rnpgbe/rnpgbe_pmd_ops.c
 +++ b/drivers/net/rnpgbe/rnpgbe_pmd_ops.c
-@@ -30,9 +30,18 @@
+@@ -7,6 +7,7 @@
+ #include <rte_cycles.h>
+ #include <rte_mbuf.h>
+ #include <rte_ether.h>
++#include <rte_string_fns.h>
+ 
+ #include <errno.h>
+ #include <string.h>
+@@ -26,6 +27,7 @@
+ #define RNPGBE_MAX_RX_QUEUES 8
+ #define RNPGBE_MAX_TX_QUEUES 8
+ #define RNPGBE_MAX_FRAME_LEN 9722
++#define RNPGBE_XSTATS_INTERVAL_US UINT64_C(1000000)
+ #define RNPGBE_VLAN_OVERHEAD (2 * RTE_VLAN_HLEN)
  
  #define RNPGBE_RX_OFFLOAD_CAPA (RTE_ETH_RX_OFFLOAD_RSS_HASH | \
- 		RTE_ETH_RX_OFFLOAD_VLAN_FILTER | \
--		RTE_ETH_RX_OFFLOAD_VLAN_STRIP | RTE_ETH_RX_OFFLOAD_SCATTER)
-+		RTE_ETH_RX_OFFLOAD_VLAN_STRIP | \
-+		RTE_ETH_RX_OFFLOAD_SCATTER | \
-+		RTE_ETH_RX_OFFLOAD_IPV4_CKSUM | \
-+		RTE_ETH_RX_OFFLOAD_UDP_CKSUM | \
-+		RTE_ETH_RX_OFFLOAD_TCP_CKSUM | \
-+		RTE_ETH_RX_OFFLOAD_SCTP_CKSUM)
- #define RNPGBE_TX_OFFLOAD_CAPA (RTE_ETH_TX_OFFLOAD_VLAN_INSERT | \
--		RTE_ETH_TX_OFFLOAD_MULTI_SEGS)
-+		RTE_ETH_TX_OFFLOAD_MULTI_SEGS | \
-+		RTE_ETH_TX_OFFLOAD_IPV4_CKSUM | \
-+		RTE_ETH_TX_OFFLOAD_UDP_CKSUM | \
-+		RTE_ETH_TX_OFFLOAD_TCP_CKSUM | \
-+		RTE_ETH_TX_OFFLOAD_SCTP_CKSUM)
+@@ -43,10 +45,72 @@
+ 		RTE_ETH_TX_OFFLOAD_TCP_CKSUM | \
+ 		RTE_ETH_TX_OFFLOAD_SCTP_CKSUM)
  
++struct rnpgbe_mac_xstat {
++	const char *name;
++	uint32_t offset;
++};
++
++static const struct rnpgbe_mac_xstat rnpgbe_mac_xstats[] = {
++	{"mac_rx_frames", 0x0180},
++	{"mac_rx_bytes", 0x0184},
++	{"mac_rx_good_bytes", 0x0188},
++	{"mac_rx_broadcast", 0x018c},
++	{"mac_rx_multicast", 0x0190},
++	{"mac_rx_crc_errors", 0x0194},
++	{"mac_rx_alignment_errors", 0x0198},
++	{"mac_rx_runt_errors", 0x019c},
++	{"mac_rx_jabber_errors", 0x01a0},
++	{"mac_rx_undersize", 0x01a4},
++	{"mac_rx_oversize", 0x01a8},
++	{"mac_rx_64_bytes", 0x01ac},
++	{"mac_rx_65_to_127_bytes", 0x01b0},
++	{"mac_rx_128_to_255_bytes", 0x01b4},
++	{"mac_rx_256_to_511_bytes", 0x01b8},
++	{"mac_rx_512_to_1023_bytes", 0x01bc},
++	{"mac_rx_1024_to_max_bytes", 0x01c0},
++	{"mac_rx_unicast", 0x01c4},
++	{"mac_rx_length_errors", 0x01c8},
++	{"mac_rx_out_of_range", 0x01cc},
++	{"mac_rx_pause", 0x01d0},
++	{"mac_rx_fifo_overflow", 0x01d4},
++	{"mac_rx_vlan", 0x01d8},
++	{"mac_rx_watchdog_errors", 0x01dc},
++	{"mac_rx_receive_errors", 0x01e0},
++	{"mac_rx_good_control", 0x01e4},
++	{"mac_tx_bytes", 0x0114},
++	{"mac_tx_frames", 0x0118},
++	{"mac_tx_broadcast", 0x011c},
++	{"mac_tx_multicast", 0x0120},
++	{"mac_tx_64_bytes", 0x0124},
++	{"mac_tx_65_to_127_bytes", 0x0128},
++	{"mac_tx_128_to_255_bytes", 0x012c},
++	{"mac_tx_256_to_511_bytes", 0x0130},
++	{"mac_tx_512_to_1023_bytes", 0x0134},
++	{"mac_tx_1024_to_max_bytes", 0x0138},
++	{"mac_tx_unicast", 0x013c},
++	{"mac_tx_all_multicast", 0x0140},
++	{"mac_tx_all_broadcast", 0x0144},
++	{"mac_tx_underflow_errors", 0x0148},
++	{"mac_tx_good_bytes", 0x0164},
++	{"mac_tx_good_frames", 0x0168},
++	{"mac_tx_excess_deferral", 0x016c},
++	{"mac_tx_pause", 0x0170},
++	{"mac_tx_vlan", 0x0174},
++	{"mac_tx_oversize", 0x0178},
++};
++
++#define RNPGBE_MAC_XSTATS_COUNT RTE_DIM(rnpgbe_mac_xstats)
++
++static_assert(RNPGBE_MAC_XSTATS_COUNT <= RNPGBE_MAC_XSTATS_MAX,
++		"RNPGBE MAC xstats state is too small");
++
  static int rnpgbe_mtu_set(struct rte_eth_dev *dev, uint16_t mtu);
  static int rnpgbe_rx_scatter_setup(struct rte_eth_dev *dev);
-@@ -602,6 +611,7 @@ static int
- rnpgbe_dev_start(struct rte_eth_dev *dev)
- {
- 	struct rnpgbe_eth_port *port = dev->data->dev_private;
-+	uint64_t rx_offloads = dev->data->dev_conf.rxmode.offloads;
- 	uint16_t queue_id;
- 	int stop_ret;
- 	int ret;
-@@ -612,6 +622,13 @@ rnpgbe_dev_start(struct rte_eth_dev *dev)
- 	ret = rnpgbe_mtu_set(dev, dev->data->mtu);
+ static int rnpgbe_vlan_offload_set(struct rte_eth_dev *dev, int mask);
+ static int rnpgbe_vlan_strip_replay(struct rte_eth_dev *dev);
++static void rnpgbe_mac_xstats_reset(struct rnpgbe_eth_port *port);
++static int rnpgbe_mac_xstats_start(struct rnpgbe_eth_port *port);
++static void rnpgbe_mac_xstats_stop(struct rnpgbe_eth_port *port);
+ static int rnpgbe_dev_stop(struct rte_eth_dev *dev);
+ 
+ static int rnpgbe_rss_configure(struct rte_eth_dev *dev);
+@@ -665,6 +729,9 @@ rnpgbe_dev_start(struct rte_eth_dev *dev)
  	if (ret != 0)
- 		return ret;
-+	ret = rnpgbe_hw_rx_cksum_configure(&port->hw,
-+		(rx_offloads & RTE_ETH_RX_OFFLOAD_IPV4_CKSUM) != 0,
-+		(rx_offloads & (RTE_ETH_RX_OFFLOAD_UDP_CKSUM |
-+			RTE_ETH_RX_OFFLOAD_TCP_CKSUM)) != 0,
-+		(rx_offloads & RTE_ETH_RX_OFFLOAD_SCTP_CKSUM) != 0);
+ 		goto stop_tx;
+ 	ret = rnpgbe_link_start(dev);
++	if (ret != 0)
++		goto stop_tx;
++	ret = rnpgbe_mac_xstats_start(port);
+ 	if (ret != 0)
+ 		goto stop_tx;
+ 
+@@ -712,6 +779,7 @@ rnpgbe_port_quiesce(struct rte_eth_dev *dev)
+ 	rnpgbe_refresh_stop(dev);
+ 	rte_eal_alarm_cancel(rnpgbe_start_lsc, dev);
+ 
++	rnpgbe_mac_xstats_stop(port);
+ 	dev->rx_pkt_burst = rte_eth_pkt_burst_dummy;
+ 	dev->tx_pkt_burst = rte_eth_pkt_burst_dummy;
+ 	dev->tx_pkt_prepare = rte_eth_tx_pkt_prepare_dummy;
+@@ -1424,6 +1492,150 @@ rnpgbe_dev_supported_ptypes_get(struct rte_eth_dev *dev __rte_unused,
+ 	return rnpgbe_supported_ptypes;
+ }
+ 
++/* Caller holds mac_xstats.lock across the hardware snapshot and accumulation. */
++static void
++rnpgbe_mac_xstats_update(struct rnpgbe_eth_port *port)
++{
++	uint32_t current;
++	unsigned int i;
++
++	for (i = 0; i < RNPGBE_MAC_XSTATS_COUNT; i++) {
++		current = rnpgbe_mac_read(&port->hw, 0,
++			rnpgbe_mac_xstats[i].offset);
++		if (port->mac_xstats.initialized)
++			port->mac_xstats.total[i] +=
++				(uint32_t)(current - port->mac_xstats.last[i]);
++		port->mac_xstats.last[i] = current;
++	}
++	port->mac_xstats.initialized = true;
++}
++
++static void
++rnpgbe_mac_xstats_reset(struct rnpgbe_eth_port *port)
++{
++	rte_spinlock_lock(&port->mac_xstats.lock);
++	port->mac_xstats.initialized = false;
++	rnpgbe_mac_xstats_update(port);
++	memset(port->mac_xstats.total, 0, sizeof(port->mac_xstats.total));
++	rte_spinlock_unlock(&port->mac_xstats.lock);
++}
++
++static void
++rnpgbe_mac_xstats_alarm(void *arg)
++{
++	struct rnpgbe_eth_port *port = arg;
++	int ret;
++
++	rte_spinlock_lock(&port->mac_xstats.lock);
++	if (port->mac_xstats.polling) {
++		rnpgbe_mac_xstats_update(port);
++		ret = rte_eal_alarm_set(RNPGBE_XSTATS_INTERVAL_US,
++			rnpgbe_mac_xstats_alarm, port);
++		if (ret != 0) {
++			port->mac_xstats.polling = false;
++			port->mac_xstats.retry = true;
++			RNPGBE_LOG(ERR, "failed to reschedule MAC statistics: %d", ret);
++		}
++	}
++	rte_spinlock_unlock(&port->mac_xstats.lock);
++}
++
++static int
++rnpgbe_mac_xstats_start(struct rnpgbe_eth_port *port)
++{
++	int ret;
++
++	ret = rnpgbe_mac_stats_configure(&port->hw);
 +	if (ret != 0)
 +		return ret;
- 
- 	rte_spinlock_lock(&port->event_poll_lock);
- 	port->state = RNPGBE_PORT_STARTING;
-@@ -661,6 +678,7 @@ rnpgbe_dev_start(struct rte_eth_dev *dev)
- 	}
- 	dev->rx_pkt_burst = rnpgbe_rx_burst;
- 	dev->tx_pkt_burst = rnpgbe_tx_burst;
-+	dev->tx_pkt_prepare = rnpgbe_tx_prepare;
- 	/* Publish close protection before an LSC callback can run. */
- 	dev->data->dev_started = 1;
- 	port->state = RNPGBE_PORT_STARTED;
-@@ -696,6 +714,7 @@ rnpgbe_port_quiesce(struct rte_eth_dev *dev)
- 
- 	dev->rx_pkt_burst = rte_eth_pkt_burst_dummy;
- 	dev->tx_pkt_burst = rte_eth_pkt_burst_dummy;
-+	dev->tx_pkt_prepare = rte_eth_tx_pkt_prepare_dummy;
- 	ret = rnpgbe_mac_rx_enable(&port->hw, false);
- 	if (ret != 0)
- 		return ret;
-@@ -1519,4 +1538,5 @@ rnpgbe_pmd_ops_setup(struct rnpgbe_eth_port *port, struct rte_eth_dev *dev)
- 	dev->dev_ops = &rnpgbe_eth_dev_ops;
- 	dev->rx_pkt_burst = rte_eth_pkt_burst_dummy;
- 	dev->tx_pkt_burst = rte_eth_pkt_burst_dummy;
-+	dev->tx_pkt_prepare = rte_eth_tx_pkt_prepare_dummy;
- }
-diff --git a/drivers/net/rnpgbe/rnpgbe_rxtx.c b/drivers/net/rnpgbe/rnpgbe_rxtx.c
-index be4945d9c5..e61af7edee 100644
---- a/drivers/net/rnpgbe/rnpgbe_rxtx.c
-+++ b/drivers/net/rnpgbe/rnpgbe_rxtx.c
-@@ -11,6 +11,8 @@
- #include <rte_io.h>
- #include <rte_ip.h>
- #include <rte_malloc.h>
-+#include <rte_net.h>
-+#include <rte_sctp.h>
- 
- #include "base/rnpgbe_dma.h"
- #include "base/rnpgbe_hw.h"
-@@ -98,6 +100,86 @@ rnpgbe_rx_parse_vlan(struct rte_mbuf *mbuf, uint32_t status)
- 	}
- }
- 
-+static inline bool
-+rnpgbe_rx_is_ipv4(const struct rte_mbuf *mbuf)
-+{
-+	const struct rte_ether_hdr *eth_hdr;
-+	const struct rte_vlan_hdr *vlan_hdr;
-+	struct rte_ether_hdr eth_hdr_copy;
-+	struct rte_vlan_hdr vlan_hdr_copy;
-+	uint16_t ether_type;
-+	uint32_t offset = sizeof(*eth_hdr);
-+	unsigned int vlan_depth = 0;
-+
-+	eth_hdr = rte_pktmbuf_read(mbuf, 0, sizeof(*eth_hdr), &eth_hdr_copy);
-+	if (eth_hdr == NULL)
-+		return false;
-+	ether_type = rte_be_to_cpu_16(eth_hdr->ether_type);
-+	while (ether_type == RTE_ETHER_TYPE_VLAN ||
-+		ether_type == RTE_ETHER_TYPE_QINQ ||
-+		ether_type == RTE_ETHER_TYPE_QINQ1 ||
-+		ether_type == RTE_ETHER_TYPE_QINQ2 ||
-+		ether_type == RTE_ETHER_TYPE_QINQ3) {
-+		if (++vlan_depth > 8)
-+			return false;
-+		vlan_hdr = rte_pktmbuf_read(mbuf, offset, sizeof(*vlan_hdr),
-+			&vlan_hdr_copy);
-+		if (vlan_hdr == NULL)
-+			return false;
-+		ether_type = rte_be_to_cpu_16(vlan_hdr->eth_proto);
-+		offset += sizeof(*vlan_hdr);
-+	}
-+
-+	return ether_type == RTE_ETHER_TYPE_IPV4;
++	rnpgbe_mac_xstats_reset(port);
++	/* Sample independently of application reads, before 32-bit counters wrap. */
++	rte_spinlock_lock(&port->mac_xstats.lock);
++	ret = rte_eal_alarm_set(RNPGBE_XSTATS_INTERVAL_US,
++		rnpgbe_mac_xstats_alarm, port);
++	port->mac_xstats.polling = ret == 0;
++	rte_spinlock_unlock(&port->mac_xstats.lock);
++	return ret;
 +}
 +
-+static inline void
-+rnpgbe_rx_parse_offloads(struct rnpgbe_rx_queue *rxq,
-+		struct rte_mbuf *mbuf, uint32_t status)
++static void
++rnpgbe_mac_xstats_stop(struct rnpgbe_eth_port *port)
 +{
-+	uint16_t cmd = status >> RNPGBE_RX_DESC_STATE_SHIFT;
-+	uint64_t offloads = rxq->offloads;
-+
-+	rnpgbe_rx_parse_vlan(mbuf, status);
-+	if ((offloads & RTE_ETH_RX_OFFLOAD_IPV4_CKSUM) != 0 &&
-+		(cmd & RNPGBE_RX_DESC_IPV6) == 0 && rnpgbe_rx_is_ipv4(mbuf)) {
-+		if (cmd & RNPGBE_RX_DESC_L3_ERR)
-+			mbuf->ol_flags |= RTE_MBUF_F_RX_IP_CKSUM_BAD;
-+		else
-+			mbuf->ol_flags |= RTE_MBUF_F_RX_IP_CKSUM_GOOD;
-+	}
-+
-+	switch (cmd & RNPGBE_RX_DESC_L4_MASK) {
-+	case RNPGBE_RX_DESC_L4_TCP:
-+		if ((offloads & RTE_ETH_RX_OFFLOAD_TCP_CKSUM) != 0) {
-+			if (cmd & RNPGBE_RX_DESC_L4_ERR)
-+				mbuf->ol_flags |= RTE_MBUF_F_RX_L4_CKSUM_BAD;
-+			else
-+				mbuf->ol_flags |= RTE_MBUF_F_RX_L4_CKSUM_GOOD;
-+		}
-+		break;
-+	case RNPGBE_RX_DESC_L4_UDP:
-+		if ((offloads & RTE_ETH_RX_OFFLOAD_UDP_CKSUM) != 0) {
-+			if (cmd & RNPGBE_RX_DESC_L4_ERR)
-+				mbuf->ol_flags |= RTE_MBUF_F_RX_L4_CKSUM_BAD;
-+			else
-+				mbuf->ol_flags |= RTE_MBUF_F_RX_L4_CKSUM_GOOD;
-+		}
-+		break;
-+	case RNPGBE_RX_DESC_L4_SCTP:
-+		if ((offloads & RTE_ETH_RX_OFFLOAD_SCTP_CKSUM) != 0) {
-+			if (cmd & (RNPGBE_RX_DESC_L4_ERR |
-+				RNPGBE_RX_DESC_SCTP_ERR))
-+				mbuf->ol_flags |= RTE_MBUF_F_RX_L4_CKSUM_BAD;
-+			else
-+				mbuf->ol_flags |= RTE_MBUF_F_RX_L4_CKSUM_GOOD;
-+		}
-+		break;
-+	default:
-+		break;
-+	}
++	rte_spinlock_lock(&port->mac_xstats.lock);
++	port->mac_xstats.polling = false;
++	port->mac_xstats.retry = false;
++	rte_spinlock_unlock(&port->mac_xstats.lock);
++	/* Cancel outside the lock: an executing callback may be waiting for it. */
++	rte_eal_alarm_cancel(rnpgbe_mac_xstats_alarm, port);
++	rte_spinlock_lock(&port->mac_xstats.lock);
++	if (port->mac_xstats.initialized)
++		rnpgbe_mac_xstats_update(port);
++	rte_spinlock_unlock(&port->mac_xstats.lock);
 +}
 +
- static inline uint16_t
- rnpgbe_tx_vlan_cmd(const struct rte_mbuf *mbuf)
- {
-@@ -108,6 +190,33 @@ rnpgbe_tx_vlan_cmd(const struct rte_mbuf *mbuf)
- 		(RNPGBE_TX_DESC_VLAN_INSERT << RNPGBE_TX_DESC_VLAN_ACTION_SHIFT);
- }
- 
-+static inline uint16_t
-+rnpgbe_tx_offload_cmd(const struct rte_mbuf *mbuf)
++static int
++rnpgbe_xstats_get_names(struct rte_eth_dev *dev,
++			struct rte_eth_xstat_name *xstats_names, unsigned int size)
 +{
-+	uint64_t flags = mbuf->ol_flags;
-+	uint16_t cmd = rnpgbe_tx_vlan_cmd(mbuf);
++	unsigned int i;
 +
-+	if (flags & RTE_MBUF_F_TX_IP_CKSUM)
-+		cmd |= RNPGBE_TX_DESC_L3_CKSUM;
-+	if (flags & RTE_MBUF_F_TX_IPV6)
-+		cmd |= RNPGBE_TX_DESC_IPV6;
-+	switch (flags & RTE_MBUF_F_TX_L4_MASK) {
-+	case RTE_MBUF_F_TX_TCP_CKSUM:
-+		cmd |= RNPGBE_TX_DESC_L4_CKSUM | RNPGBE_TX_DESC_L4_TCP;
-+		break;
-+	case RTE_MBUF_F_TX_UDP_CKSUM:
-+		cmd |= RNPGBE_TX_DESC_L4_CKSUM | RNPGBE_TX_DESC_L4_UDP;
-+		break;
-+	case RTE_MBUF_F_TX_SCTP_CKSUM:
-+		cmd |= RNPGBE_TX_DESC_L4_CKSUM | RNPGBE_TX_DESC_L4_SCTP;
-+		break;
-+	default:
-+		break;
-+	}
++	RTE_SET_USED(dev);
++	if (!xstats_names || size <= RNPGBE_MAC_XSTATS_COUNT)
++		return RNPGBE_MAC_XSTATS_COUNT + 1;
 +
-+	return cmd;
++	for (i = 0; i < RNPGBE_MAC_XSTATS_COUNT; i++)
++		rte_strscpy(xstats_names[i].name, rnpgbe_mac_xstats[i].name,
++			RTE_ETH_XSTATS_NAME_SIZE);
++	rte_strscpy(xstats_names[i].name, "fw_link_query_fault", RTE_ETH_XSTATS_NAME_SIZE);
++
++	return RNPGBE_MAC_XSTATS_COUNT + 1;
 +}
 +
- static inline uint16_t
- rnpgbe_tx_header_len(const struct rte_mbuf *mbuf)
- {
-@@ -150,6 +259,75 @@ rnpgbe_tx_header_len(const struct rte_mbuf *mbuf)
- 		((l2_len & UINT16_C(0x7f)) << 9));
- }
- 
-+static inline bool
-+rnpgbe_tx_segs_valid(uint16_t segs)
++static int
++rnpgbe_xstats_get(struct rte_eth_dev *dev, struct rte_eth_xstat *xstats,
++			unsigned int n)
 +{
-+	return segs != 0 && segs <= RNPGBE_TX_MAX_SEGS;
++	struct rnpgbe_eth_port *port = dev->data->dev_private;
++	unsigned int i;
++
++	if (!xstats || n <= RNPGBE_MAC_XSTATS_COUNT)
++		return RNPGBE_MAC_XSTATS_COUNT + 1;
++	rte_spinlock_lock(&port->mac_xstats.lock);
++	rnpgbe_mac_xstats_update(port);
++	/* Resume periodic sampling after a transient allocation failure. */
++	if (port->mac_xstats.retry && rte_eal_alarm_set(RNPGBE_XSTATS_INTERVAL_US,
++			rnpgbe_mac_xstats_alarm, port) == 0) {
++		port->mac_xstats.retry = false;
++		port->mac_xstats.polling = true;
++	}
++	for (i = 0; i < RNPGBE_MAC_XSTATS_COUNT; i++) {
++		xstats[i].id = i;
++		xstats[i].value = port->mac_xstats.total[i];
++	}
++	rte_spinlock_unlock(&port->mac_xstats.lock);
++
++	xstats[i].id = i;
++	rte_spinlock_lock(&port->event_poll_lock);
++	xstats[i].value = port->link_query_failures == RNPGBE_LINK_QUERY_LIMIT;
++	rte_spinlock_unlock(&port->event_poll_lock);
++
++	return RNPGBE_MAC_XSTATS_COUNT + 1;
 +}
 +
-+/* L4 checksum preparation can run with l4_len unset. */
-+static inline bool
-+rnpgbe_tx_headers_valid(const struct rte_mbuf *m)
++static int
++rnpgbe_xstats_reset(struct rte_eth_dev *dev)
 +{
-+	uint64_t flags = m->ol_flags;
-+	uint32_t l4 = m->l4_len;
-+	uint32_t ip_len;
++	struct rnpgbe_eth_port *port = dev->data->dev_private;
++	int ret;
 +
-+	if (!(flags & (RTE_MBUF_F_TX_IP_CKSUM | RTE_MBUF_F_TX_L4_MASK)))
-+		return true;
-+
-+	ip_len = flags & RTE_MBUF_F_TX_IPV4 ?
-+		sizeof(struct rte_ipv4_hdr) : sizeof(struct rte_ipv6_hdr);
-+	if (m->l2_len == 0 || m->l3_len < ip_len)
-+		return false;
-+
-+	switch (flags & RTE_MBUF_F_TX_L4_MASK) {
-+	case RTE_MBUF_F_TX_TCP_CKSUM:
-+		l4 = RTE_MAX(l4, (uint32_t)sizeof(struct rte_tcp_hdr));
-+		break;
-+	case RTE_MBUF_F_TX_UDP_CKSUM:
-+		l4 = RTE_MAX(l4, (uint32_t)sizeof(struct rte_udp_hdr));
-+		break;
-+	case RTE_MBUF_F_TX_SCTP_CKSUM:
-+		l4 = RTE_MAX(l4, (uint32_t)sizeof(struct rte_sctp_hdr));
-+		break;
-+	default:
-+		break;
-+	}
-+	return m->data_len >= m->l2_len + m->l3_len + l4;
-+}
-+
-+static inline int
-+rnpgbe_tx_sctp_cksum_prepare(struct rte_mbuf *mbuf, bool burst)
-+{
-+	struct rte_sctp_hdr *sctp_hdr;
-+	uint32_t l4_offset;
-+
-+	if ((mbuf->ol_flags & RTE_MBUF_F_TX_L4_MASK) !=
-+		RTE_MBUF_F_TX_SCTP_CKSUM)
-+		return 0;
-+
-+	if (mbuf->l2_len == 0 || mbuf->l3_len == 0)
-+		return -EINVAL;
-+
-+	l4_offset = mbuf->l2_len + mbuf->l3_len;
-+	if (rte_pktmbuf_data_len(mbuf) < l4_offset + sizeof(*sctp_hdr))
-+		return -EINVAL;
-+
-+	sctp_hdr = rte_pktmbuf_mtod_offset(mbuf, struct rte_sctp_hdr *,
-+		l4_offset);
-+	if (burst) {
-+		if (sctp_hdr->cksum == 0)
-+			return 0;
-+		/* A private mbuf can still refer to shared packet data. */
-+		if (!RTE_MBUF_DIRECT(mbuf) || rte_mbuf_refcnt_read(mbuf) != 1)
-+			return -EINVAL;
-+	}
-+	sctp_hdr->cksum = 0;
++	ret = rnpgbe_stats_reset(dev);
++	if (ret != 0)
++		return ret;
++	rnpgbe_mac_xstats_reset(port);
 +
 +	return 0;
 +}
 +
- int
- rnpgbe_rx_queue_release(struct rte_eth_dev *dev, struct rnpgbe_rx_queue *rxq)
+ static int
+ rnpgbe_dev_infos_get(struct rte_eth_dev *dev, struct rte_eth_dev_info *info)
  {
-@@ -856,7 +1034,7 @@ rnpgbe_rx_burst(void *queue, struct rte_mbuf **rx_pkts, uint16_t nb_pkts)
- 			goto next;
- 		rxq->partial_first->nb_segs = rxq->partial_segs;
- 		rxq->partial_first->port = rxq->port_id;
--		rnpgbe_rx_parse_vlan(rxq->partial_first, status);
-+		rnpgbe_rx_parse_offloads(rxq, rxq->partial_first, status);
- 		rxq->partial_first->hash.rss = rss_hash;
- 		if (rnpgbe_rx_rss_hash_valid(rxq, status, ext_status))
- 			rxq->partial_first->ol_flags |= RTE_MBUF_F_RX_RSS_HASH;
-@@ -909,7 +1087,7 @@ rnpgbe_tx_burst(void *queue, struct rte_mbuf **tx_pkts, uint16_t nb_pkts)
- 	while (count < nb_pkts && txq->nb_free != 0) {
- 		mbuf = tx_pkts[count];
- 		segs = mbuf->nb_segs;
--		if (segs == 0 || segs > RNPGBE_TX_MAX_SEGS)
-+		if (!rnpgbe_tx_segs_valid(segs))
- 			break;
- 		/* A packet can need more descriptors than the cleanup threshold. */
- 		if (unlikely(segs > txq->nb_free)) {
-@@ -917,6 +1095,8 @@ rnpgbe_tx_burst(void *queue, struct rte_mbuf **tx_pkts, uint16_t nb_pkts)
- 			if (segs > txq->nb_free)
- 				break;
- 		}
-+		if (!rnpgbe_tx_headers_valid(mbuf))
-+			goto invalid_packet;
- 		index = txq->next_to_use;
- 		segment = mbuf;
- 		for (used = 0; used < segs; used++) {
-@@ -929,16 +1109,18 @@ rnpgbe_tx_burst(void *queue, struct rte_mbuf **tx_pkts, uint16_t nb_pkts)
- 				rte_cpu_to_le_64(rnpgbe_dma_addr(txq->hw, iova));
- 			txq->descs[index].buf_len = rte_cpu_to_le_16(segment->data_len);
- 			txq->descs[index].header_len = used == 0 &&
--				(mbuf->ol_flags & RTE_MBUF_F_TX_VLAN) != 0 ?
-+				(mbuf->ol_flags & (RTE_MBUF_F_TX_VLAN |
-+				 RTE_MBUF_F_TX_IP_CKSUM |
-+				 RTE_MBUF_F_TX_L4_MASK)) != 0 ?
- 				rnpgbe_tx_header_len(mbuf) : 0;
- 			txq->descs[index].vlan_tci = used == 0 ?
- 				rte_cpu_to_le_16(mbuf->vlan_tci) : 0;
- 			txq->descs[index].cmd = rte_cpu_to_le_16(used == 0 ?
--				rnpgbe_tx_vlan_cmd(mbuf) : 0);
-+				rnpgbe_tx_offload_cmd(mbuf) : 0);
- 			index = (index + 1) & (txq->nb_desc - 1);
- 			segment = segment->next;
- 		}
--		if (segment != NULL)
-+		if (segment != NULL || rnpgbe_tx_sctp_cksum_prepare(mbuf, true) != 0)
- 			goto invalid_packet;
- 		last = (index - 1) & (txq->nb_desc - 1);
- 		txq->descs[last].cmd =
-@@ -964,3 +1146,48 @@ rnpgbe_tx_burst(void *queue, struct rte_mbuf **tx_pkts, uint16_t nb_pkts)
- 
- 	return count;
- }
-+
-+uint16_t
-+rnpgbe_tx_prepare(void *queue, struct rte_mbuf **tx_pkts, uint16_t nb_pkts)
-+{
-+	const uint64_t supported = RTE_MBUF_F_TX_VLAN |
-+		RTE_MBUF_F_TX_IP_CKSUM | RTE_MBUF_F_TX_L4_MASK |
-+		RTE_MBUF_F_TX_IPV4 | RTE_MBUF_F_TX_IPV6;
-+	int ret;
-+	uint16_t i;
-+
-+	RTE_SET_USED(queue);
-+
-+	for (i = 0; i < nb_pkts; i++) {
-+		struct rte_mbuf *mbuf = tx_pkts[i];
-+		uint64_t flags;
-+
-+		if (mbuf == NULL || !rnpgbe_tx_segs_valid(mbuf->nb_segs)) {
-+			rte_errno = EINVAL;
-+			break;
-+		}
-+		flags = mbuf->ol_flags;
-+		if (!rnpgbe_tx_headers_valid(mbuf) ||
-+			(flags & RTE_MBUF_F_TX_OFFLOAD_MASK & ~supported) != 0 ||
-+			((flags & RTE_MBUF_F_TX_IPV4) != 0 &&
-+			 (flags & RTE_MBUF_F_TX_IPV6) != 0) ||
-+			((flags & RTE_MBUF_F_TX_IP_CKSUM) != 0 &&
-+			 (flags & RTE_MBUF_F_TX_IPV6) != 0) ||
-+			((flags & (RTE_MBUF_F_TX_IP_CKSUM |
-+			 RTE_MBUF_F_TX_L4_MASK)) != 0 &&
-+			 (flags & (RTE_MBUF_F_TX_IPV4 |
-+			 RTE_MBUF_F_TX_IPV6)) == 0)) {
-+			rte_errno = EINVAL;
-+			break;
-+		}
-+		ret = rte_net_intel_cksum_flags_prepare(mbuf, flags);
-+		if (ret == 0)
-+			ret = rnpgbe_tx_sctp_cksum_prepare(mbuf, false);
-+		if (ret != 0) {
-+			rte_errno = -ret;
-+			break;
-+		}
-+	}
-+
-+	return i;
-+}
-diff --git a/drivers/net/rnpgbe/rnpgbe_rxtx.h b/drivers/net/rnpgbe/rnpgbe_rxtx.h
-index 0917f544d7..76ab7a105d 100644
---- a/drivers/net/rnpgbe/rnpgbe_rxtx.h
-+++ b/drivers/net/rnpgbe/rnpgbe_rxtx.h
-@@ -30,10 +30,19 @@
- #define RNPGBE_RX_EXT_L2_VALID	(UINT32_C(1) << 2)
- #define RNPGBE_RX_EXT_ARP	(UINT32_C(1) << 4)
- #define RNPGBE_RX_DESC_VLAN	(UINT32_C(1) << 15)
-+#define RNPGBE_RX_DESC_L3_ERR	(UINT32_C(1) << 8)
-+#define RNPGBE_RX_DESC_L4_ERR	(UINT32_C(1) << 9)
-+#define RNPGBE_RX_DESC_SCTP_ERR	(UINT32_C(1) << 10)
- 
- #define RNPGBE_TX_DESC_VLAN	(UINT16_C(1) << 15)
- #define RNPGBE_TX_DESC_VLAN_ACTION_SHIFT	13
- #define RNPGBE_TX_DESC_VLAN_INSERT	2
-+#define RNPGBE_TX_DESC_IPV6	(UINT16_C(1) << 5)
-+#define RNPGBE_TX_DESC_L4_TCP	(UINT16_C(1) << 6)
-+#define RNPGBE_TX_DESC_L4_SCTP	(UINT16_C(2) << 6)
-+#define RNPGBE_TX_DESC_L4_UDP	(UINT16_C(3) << 6)
-+#define RNPGBE_TX_DESC_L3_CKSUM	(UINT16_C(1) << 11)
-+#define RNPGBE_TX_DESC_L4_CKSUM	(UINT16_C(1) << 12)
- 
- #define RNPGBE_RX_FREE_THRESH	32
- #define RNPGBE_TX_FREE_THRESH	32
-@@ -152,5 +161,7 @@ uint16_t rnpgbe_rx_burst(void *queue, struct rte_mbuf **rx_pkts,
- 		uint16_t nb_pkts);
- uint16_t rnpgbe_tx_burst(void *queue, struct rte_mbuf **tx_pkts,
- 		uint16_t nb_pkts);
-+uint16_t rnpgbe_tx_prepare(void *queue, struct rte_mbuf **tx_pkts,
-+		uint16_t nb_pkts);
- 
- #endif /* _RNPGBE_RXTX_H_ */
+@@ -1517,6 +1729,9 @@ static const struct eth_dev_ops rnpgbe_eth_dev_ops = {
+ 	.stats_get = rnpgbe_stats_get,
+ 	.stats_reset = rnpgbe_stats_reset,
+ 	.dev_supported_ptypes_get = rnpgbe_dev_supported_ptypes_get,
++	.xstats_get = rnpgbe_xstats_get,
++	.xstats_get_names = rnpgbe_xstats_get_names,
++	.xstats_reset = rnpgbe_xstats_reset,
+ 	.rx_queue_setup = rnpgbe_rx_queue_setup,
+ 	.rx_queue_release = rnpgbe_dev_rx_queue_release,
+ 	.rx_queue_start = rnpgbe_dev_rx_queue_start,
+@@ -1534,6 +1749,7 @@ rnpgbe_pmd_ops_setup(struct rnpgbe_eth_port *port, struct rte_eth_dev *dev)
+ {
+ 	port->port_id = dev->data->port_id;
+ 	rte_spinlock_init(&port->stats_lock);
++	rte_spinlock_init(&port->mac_xstats.lock);
+ 	dev->data->dev_flags |= RTE_ETH_DEV_AUTOFILL_QUEUE_XSTATS;
+ 	dev->dev_ops = &rnpgbe_eth_dev_ops;
+ 	dev->rx_pkt_burst = rte_eth_pkt_burst_dummy;
 -- 
 2.43.0
 
