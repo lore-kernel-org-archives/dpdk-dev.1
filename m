@@ -2,22 +2,22 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01A0B606A32F
-	for <dpdk-dev@archiver.kernel.org>; Sat, 19 Dec 2026 10:23:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AED80606A32F
+	for <dpdk-dev@archiver.kernel.org>; Sat, 19 Dec 2026 10:23:19 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 1989A40653;
-	Sat, 19 Dec 2026 11:22:06 +0100 (CET)
-Received: from smtpbguseast1.qq.com (smtpbguseast1.qq.com [54.204.34.129])
- by mails.dpdk.org (Postfix) with ESMTPS id 807BB402EA
- for <dev@dpdk.org>; Sat, 19 Dec 2026 11:22:04 +0100 (CET)
-X-QQ-mid: zesmtpgz5t1797675715t161955dd
-X-QQ-Originating-IP: qD86QImcg2dOmrHF/ddE0hyPdfA595FO7L8M89Ibai0=
+	by mails.dpdk.org (Postfix) with ESMTP id 50C664069F;
+	Sat, 19 Dec 2026 11:22:25 +0100 (CET)
+Received: from smtpbgsg2.qq.com (smtpbgsg2.qq.com [54.254.200.128])
+ by mails.dpdk.org (Postfix) with ESMTPS id 54EC640A89
+ for <dev@dpdk.org>; Sat, 19 Dec 2026 11:22:23 +0100 (CET)
+X-QQ-mid: zesmtpgz5t1797675722t0f8d28b5
+X-QQ-Originating-IP: pNG3xYxSEH1xZJ9RvlYXFwPKBqNlriZ/UDTJtYmbN40=
 Received: from nic-Precision-7920-Tower.. ( [203.174.112.180])
  by bizesmtp.qq.com (ESMTP) with 
- id ; Sat, 19 Dec 2026 18:21:54 +0800 (CST)
+ id ; Sat, 19 Dec 2026 18:22:00 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 4990088007327764576
+X-BIZMAIL-ID: 16910300800378511889
 EX-QQ-RecipientCnt: 7
 From: Wenbo Cao <caowenbo@mucse.com>
 To: dev@dpdk.org
@@ -25,9 +25,9 @@ Cc: Stephen Hemminger <stephen@networkplumber.org>,
  Thomas Monjalon <thomas@monjalon.net>,
  Anatoly Burakov <anatoly.burakov@intel.com>, yaojun@mucse.com,
  dong100@mucse.com, caowenbo@mucse.com
-Subject: [RFC 09/26] net/rnpgbe: add basic Rx and Tx datapaths
-Date: Sat, 19 Dec 2026 18:21:12 +0800
-Message-ID: <E1AAE330748ED4DE+20261219102129.927297-10-caowenbo@mucse.com>
+Subject: [RFC 12/26] net/rnpgbe: add MAC configuration and enable controls
+Date: Sat, 19 Dec 2026 18:21:15 +0800
+Message-ID: <8A6A60B24552A6F3+20261219102129.927297-13-caowenbo@mucse.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261219102129.927297-1-caowenbo@mucse.com>
 References: <20261219102129.927297-1-caowenbo@mucse.com>
@@ -36,23 +36,23 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpgz:mucse.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: NsKw77UaNFtDFBqneqXiLhn3vUvNBVx5pfgI7KyDy+97Fzshyw7S0B+Q
- KmgZ8tTHKcagAedg6bOOxLYoaTBkwgoECcHNjNlgn+aKcNNXjIqpu/y+0wCev7YgFR7NSxa
- Hr5LaHKJ13e9OvarU0h4QUXNrdckGIm1qXumLRCfIfgT2Vb9TpIeOUnQiHU5jsv1LE0KBA6
- /pcSmxjLXX/jaWKa2jkuTr5f5mr+kaxdTGVrs9aubsClXspiECMYBNDzAPFhh17oZxq1IvX
- WSGLdgyTvCQCqadMlVD3oaXa++nGrGHRktZDy1tP+68OljCiDoZobphaNBgv60JUrK5k+sv
- JJNiuQequ6pAT+zy49ArUqiR0rbuL1d3Bvo1UkMBj55CynsFjs2mCub1i8QbdpRGU4tKr0y
- g+CNDaJj0YsZUdKO6+LicpBfPvDN5Bjzckhw2tGkfVRG6aNMROsEqfif43EigQc901BMQAY
- n5GTMKJWmDYQUC2FgkMLQAL/CkQpHr6A9/EFz2EAlXkxNDAK154l6XQEHynBTy9WM97bVg/
- wDYtSoagQb+Lh8I/gk+OzETRIZ1fdavFfVzdUV1GhkLA5VbrZ8DZXOEirsa3Ytc/ew6tSbq
- UoDTJHJ3hx9m4Ks8/bL3aT0HWcV2epeV0IO4mTG/RWWolsD6OyHQ3tUVzszwoJ0GRfApX/F
- uFIPMp9pscrYirYmhKuQu+4ulvle6Ni2N7r9cLFbPdDAcaQDuEiJJNW68bO0pqY9DFdF3PS
- 1tggtZenJlOFNybijFCofSS1BLr6q1TAxbxFYxmZ2Zvu9j3pBcgLZu9TFv5muMOawuOz7Ir
- Bk21moLnMoQ9i+yE8nWjg+3Rkz/F3rOkb435Lxu8r6yHg+S3YyiwnXcrNy4BSH6KRwo9bvd
- OgqWIgPtGiCPI698YKVmPblhDyxk2rs//ub/vxK1Qw6Dvpl+o5+FRLZniYDFWTTYQiqWKwf
- UlS+ccpGVOobPNreRX3FElxNWAJGVNHZ72uw5ov4qKIs0NAuiq2CfDQLqWFtkxJjQKIh4i2
- AmDYgBSpdtR+O1FwOPcpHRizx6BvHK6szZgpnA0J7XGI9QlMN7ZFh/Qbt0h5i3XLhQmSljK
- x6Yt0biB8NU
+X-QQ-XMAILINFO: NR3PJyWXADsZ49ERw1paYclt8UqkFIMI6x+/vSbXv2yPWIBkPFqHSrC+
+ afZmvfKUZyWxqTBbUhUISbbpOT9fBvebo49bjyEQopyRHFKjxlnv1PIuJdOHBcKIuWAf4/H
+ jVuo8NhxNgK5HR6Pmcphz3U3DvwdBfhZKS9YYyigdrUtNY5qJPWs5WAwx5/gGQqckSWKMR0
+ uQ5XMuP7NOHgNYTC4lOZwpyEw6ER7K69vYBzkxx7/Lm8o379j2s1rXRLobIkgz0ZpPIA313
+ tlYkN2a8wfL+Y/OHzHvXziS3CzctBoKW2QgpHEAYqVEzm6EZsc9gbfKsmA4f10PnOwX9YLV
+ 9zk3eCMxFPLOOf7pilyENg13AIKg/wJBu6tTMa+6PIZhePX9Pd8We3hGGkl4PRsl4CnwUoU
+ dHbPlqXuzg49RAwlda2lgNiwcNDs8w0fnUPS+F9MJdkhxTQPPdX9p828G1d9NK7xon7lOgB
+ LzBgizJOIU2twfV984MhT1TPmtrMRZ9AsJktb7daUzgIMZdkg4CYJ7joU3iFtJEijoBAd4G
+ I68VI56TXVBFMMtzCKpTt6HHXXs2bpM+xp/zttc4/Y0Kz34O7Yx59C3KRsdtO7m2Cx953cg
+ s5vLkcBs9dBVu/O9f6gg6EWhDjCRhDfh82qGZ9IVtwieyduG0FUGa7xE3lFnqLUVLXC1fyz
+ ojWJ1LAp0srbB5AljL5lKGL58H0a0xsG89syZU/uT8LTwe+BvSFMSVOhBnqZ0Naw6Ikw6aX
+ bZCiMKH+B6WJaAr9ZETFAMcR+sklcxShUl1LoFvU/HJXfjav2FiF/cCD/tcF1gOQFia2aIC
+ KwQx44L6CvWhZSjgxntPs7u9EccAUgPXfP8OQaXMUmXqVMhTiG4LipzQGTR0Eu+QAPeeTwL
+ fa/iz/p0cM8oYDxfZeX63zpcD3WrO1V60LNvCcBgTAn89McrXJnt4SWh8g5pPoaJUf9qNZh
+ IaYp2FgulhehG/EjZgQ9Ny5Fd+JQXaWLs8IdEm+TP1jPOTyEt8QaNcxvhPFRnBDkQPUpB6J
+ AB3L1nfVDpr4aRh9ApWjeT140OL7OOX9h7dvSUzGXfdBKWNCRgkBE6DoU4TioUAqErk1Vyv
+ iAyXV/sEsI+CsdocnL6Fw4=
 X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
 X-QQ-RECHKSPAM: 0
 X-BeenThere: dev@dpdk.org
@@ -71,240 +71,229 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Implement packet reception and transmission using DMA descriptor
-rings.
+Provide bounded MAC register access and configure GMAC frame
+handling and receive filtering.
 
-Replenish Rx descriptors as packets are received and batch Rx tail
-updates according to the configured threshold.
-
-Reclaim completed Tx descriptors when the free descriptor count
-falls below the cleanup threshold or is insufficient for the next
-packet.
+Control reception and transmission independently. Verify that the
+Rx enable bit clears when disabling reception.
 
 Signed-off-by: Wenbo Cao <caowenbo@mucse.com>
 ---
- drivers/net/rnpgbe/rnpgbe_rxtx.c | 196 +++++++++++++++++++++++++++++++
- drivers/net/rnpgbe/rnpgbe_rxtx.h |   4 +
- 2 files changed, 200 insertions(+)
+ drivers/net/rnpgbe/base/rnpgbe_mac.c | 168 ++++++++++++++++++++++++++-
+ drivers/net/rnpgbe/base/rnpgbe_mac.h |   9 ++
+ 2 files changed, 175 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/rnpgbe/rnpgbe_rxtx.c b/drivers/net/rnpgbe/rnpgbe_rxtx.c
-index 3d3083685b..ed36135ded 100644
---- a/drivers/net/rnpgbe/rnpgbe_rxtx.c
-+++ b/drivers/net/rnpgbe/rnpgbe_rxtx.c
-@@ -593,3 +593,199 @@ rnpgbe_tx_queue_stop(struct rnpgbe_tx_queue *txq)
+diff --git a/drivers/net/rnpgbe/base/rnpgbe_mac.c b/drivers/net/rnpgbe/base/rnpgbe_mac.c
+index d81b1f817d..8c5a71aa74 100644
+--- a/drivers/net/rnpgbe/base/rnpgbe_mac.c
++++ b/drivers/net/rnpgbe/base/rnpgbe_mac.c
+@@ -8,10 +8,34 @@
  
- 	return rnpgbe_stop_rings(NULL, 0, &queue, 1, false);
+ #include "rnpgbe_mac.h"
+ 
++#define RNPGBE_MAC_STRIDE			0x40000
++#define RNPGBE_GMAC_CONFIG			0x0
++#define RNPGBE_GMAC_AUTO_CRC_STRIP		(UINT32_C(1) << 7)
++#define RNPGBE_GMAC_IP_CHECKSUM			(UINT32_C(1) << 10)
++#define RNPGBE_GMAC_DUPLEX			(UINT32_C(1) << 11)
++#define RNPGBE_GMAC_JUMBO_ENABLE		(UINT32_C(1) << 20)
++#define RNPGBE_GMAC_TX_CONFIG			(UINT32_C(1) << 24)
++#define RNPGBE_GMAC_CRC_STRIP			(UINT32_C(1) << 25)
++#define RNPGBE_GMAC_STANDARD_FRAME		(UINT32_C(1) << 27)
++#define RNPGBE_GMAC_RX_ENABLE			(UINT32_C(1) << 2)
++#define RNPGBE_GMAC_TX_ENABLE			(UINT32_C(1) << 3)
++
++#define RNPGBE_PROMISC_CTRL		0x9110
++#define RNPGBE_PROMISC_MULTICAST	(UINT32_C(1) << 8)
++#define RNPGBE_PROMISC_UNICAST		(UINT32_C(1) << 9)
++#define RNPGBE_PROMISC_BROADCAST	(UINT32_C(1) << 10)
++#define RNPGBE_MAC_FILTER_CTRL		0x9114
++#define RNPGBE_MAC_FILTER_UNICAST	(UINT32_C(1) << 3)
++#define RNPGBE_MAC_FILTER_MULTICAST	(UINT32_C(1) << 4)
+ #define RNPGBE_MAC_ADDR_LOW(i)	(0xa000 + (i) * sizeof(uint32_t))
+ #define RNPGBE_MAC_ADDR_HIGH(i)	(0xa400 + (i) * sizeof(uint32_t))
+-#define RNPGBE_MAC_ADDR_ENABLE	(UINT32_C(1) << 31)
+-#define RNPGBE_ETH_BASE		0x10000
++#define RNPGBE_MAC_ADDR_ENABLE		(UINT32_C(1) << 31)
++#define RNPGBE_ETH_BASE			0x10000
++#define RNPGBE_MAC_BASE			0x20000
++#define RNPGBE_GMAC_FILTER		0x4
++#define RNPGBE_GMAC_FILTER_PR		(UINT32_C(1) << 0)
++#define RNPGBE_GMAC_FILTER_PM		(UINT32_C(1) << 4)
++#define RNPGBE_GMAC_FILTER_RA		(UINT32_C(1) << 31)
+ 
+ #define RNPGBE_ETH_REG(offset)		(RNPGBE_ETH_BASE + (offset))
+ 
+@@ -56,3 +80,143 @@ rnpgbe_mac_addr_clear(struct rnpgbe_hw *hw, uint32_t index)
+ 	rnpgbe_bar2_write(hw, RNPGBE_ETH_REG(RNPGBE_MAC_ADDR_LOW(index)), 0);
+ 	rnpgbe_bar2_write(hw, RNPGBE_ETH_REG(RNPGBE_MAC_ADDR_HIGH(index)), 0);
  }
 +
-+static uint16_t
-+rnpgbe_tx_clean(struct rnpgbe_tx_queue *txq)
++static int
++rnpgbe_mac_filter_set(struct rnpgbe_hw *hw, uint32_t set, uint32_t clear)
 +{
-+	uint16_t cleaned = 0;
-+	uint16_t index;
-+	uint16_t last;
-+	uint16_t used;
++	uint32_t filter;
++	uint32_t gmac_filter;
++	uint32_t promisc;
++	int ret;
 +
-+	while (txq->nb_free != txq->nb_desc - 1) {
-+		index = txq->next_to_clean;
-+		last = txq->last_desc[index];
-+		if ((rte_le_to_cpu_16(txq->descs[last].cmd) & RNPGBE_DESC_DONE) == 0)
-+			break;
-+		used = (uint16_t)((last - index + txq->nb_desc) &
-+			(txq->nb_desc - 1));
-+		used++;
-+		rte_pktmbuf_free(txq->sw_ring[last]);
-+		txq->sw_ring[last] = NULL;
-+		txq->last_desc[index] = 0;
-+		txq->next_to_clean = (last + 1) & (txq->nb_desc - 1);
-+		txq->nb_free += used;
-+		cleaned++;
-+	}
++	ret = rnpgbe_mac_check_bar(hw, RNPGBE_MAC_FILTER_CTRL);
++	if (ret != 0)
++		return ret;
++	promisc = rnpgbe_bar2_read(hw, RNPGBE_ETH_REG(RNPGBE_PROMISC_CTRL));
++	promisc |= RNPGBE_PROMISC_BROADCAST;
++	promisc |= set;
++	promisc &= ~clear;
++	rnpgbe_bar2_write(hw, RNPGBE_ETH_REG(RNPGBE_PROMISC_CTRL), promisc);
++	filter = RNPGBE_MAC_FILTER_UNICAST | RNPGBE_MAC_FILTER_MULTICAST;
++	rnpgbe_bar2_write(hw, RNPGBE_ETH_REG(RNPGBE_MAC_FILTER_CTRL), filter);
++	if (hw->bar2 == NULL || hw->bar2_len <
++		RNPGBE_MAC_BASE + RNPGBE_GMAC_FILTER + sizeof(uint32_t))
++		return -ENODEV;
++	gmac_filter = rnpgbe_bar2_read(hw,
++		RNPGBE_MAC_BASE + RNPGBE_GMAC_FILTER);
++	gmac_filter |= RNPGBE_GMAC_FILTER_PM | RNPGBE_GMAC_FILTER_PR;
++	gmac_filter &= ~RNPGBE_GMAC_FILTER_RA;
++	rnpgbe_bar2_write(hw, RNPGBE_MAC_BASE + RNPGBE_GMAC_FILTER,
++		gmac_filter);
 +
-+	return cleaned;
++	return 0;
 +}
 +
-+uint16_t
-+rnpgbe_rx_burst(void *queue, struct rte_mbuf **rx_pkts, uint16_t nb_pkts)
++int
++rnpgbe_mac_filter_mode_set(struct rnpgbe_hw *hw, bool promiscuous,
++		bool allmulticast)
 +{
-+	struct rnpgbe_rx_queue *rxq = queue;
-+	volatile struct rnpgbe_rx_desc *desc;
-+	struct rte_mbuf *mbuf;
-+	struct rte_mbuf *replacement;
-+	rte_iova_t iova;
-+	uint32_t status;
-+	uint16_t count = 0;
-+	uint16_t index;
-+	uint16_t length;
-+	uint16_t processed = 0;
++	uint32_t mask = RNPGBE_PROMISC_UNICAST | RNPGBE_PROMISC_MULTICAST;
++	uint32_t set = 0;
 +
-+	if (!rxq->started || rxq->stopping)
++	if (promiscuous)
++		set |= RNPGBE_PROMISC_UNICAST;
++	if (promiscuous || allmulticast)
++		set |= RNPGBE_PROMISC_MULTICAST;
++	return rnpgbe_mac_filter_set(hw, set, mask & ~set);
++}
++
++uint32_t
++rnpgbe_mac_read(const struct rnpgbe_hw *hw, uint8_t port_id,
++		uint32_t offset)
++{
++	uint64_t reg = RNPGBE_MAC_BASE + (uint64_t)port_id * RNPGBE_MAC_STRIDE +
++		offset;
++
++	if (hw->bar2 == NULL || hw->bar2_len < sizeof(uint32_t) ||
++		reg > hw->bar2_len - sizeof(uint32_t))
 +		return 0;
-+	while (count < nb_pkts) {
-+		index = rxq->next_to_clean;
-+		desc = &rxq->descs[index];
-+		status = rte_le_to_cpu_32(desc->write.vlan_cmd);
-+		if ((status & RNPGBE_RX_DESC_DONE) == 0)
-+			break;
-+		/* Observe descriptor contents after the device completion write. */
-+		rte_io_rmb();
 +
-+		replacement = rte_pktmbuf_alloc(rxq->mb_pool);
-+		if (replacement == NULL) {
-+			rnpgbe_count(&rxq->alloc_failed, 1);
-+			break;
-+		}
-+		iova = rte_mbuf_data_iova_default(replacement);
-+		if (!rnpgbe_dma_addr_valid(iova, rte_pktmbuf_tailroom(replacement))) {
-+			rte_pktmbuf_free(replacement);
-+			rnpgbe_count(&rxq->errors, 1);
-+			break;
-+		}
-+		mbuf = rxq->sw_ring[index];
-+		rxq->sw_ring[index] = replacement;
-+		desc->write.vlan_cmd = 0;
-+		desc->read.pkt_addr = rte_cpu_to_le_64(rnpgbe_dma_addr(rxq->hw, iova));
-+		length = rte_le_to_cpu_32(desc->write.len_cmd) & UINT16_MAX;
-+		/* A damaged packet can span several bursts and wrap the ring. */
-+		if (rxq->discard_until_eop) {
-+			rxq->discard_until_eop = (status & RNPGBE_RX_DESC_EOP) == 0;
-+			rte_pktmbuf_free(mbuf);
-+			goto next;
-+		}
-+		if (length == 0 || length > rte_pktmbuf_tailroom(mbuf)) {
-+			rte_pktmbuf_free(mbuf);
-+			goto drop_packet;
-+		}
-+		rte_pktmbuf_reset(mbuf);
-+		mbuf->data_len = length;
-+		mbuf->next = NULL;
-+		if (rxq->partial_first == NULL) {
-+			rxq->partial_first = mbuf;
-+			rxq->partial_last = mbuf;
-+			rxq->partial_segs = 1;
-+		} else {
-+			rxq->partial_last->next = mbuf;
-+			rxq->partial_last = mbuf;
-+			rxq->partial_segs++;
-+		}
-+		if (rxq->partial_segs > RNPGBE_RX_MAX_SEGS)
-+			goto drop_packet;
-+		rxq->partial_first->pkt_len += length;
-+		if ((status & RNPGBE_RX_DESC_EOP) == 0)
-+			goto next;
-+		rxq->partial_first->nb_segs = rxq->partial_segs;
-+		rxq->partial_first->port = rxq->port_id;
-+		rx_pkts[count++] = rxq->partial_first;
-+		rnpgbe_count(&rxq->packets, 1);
-+		rnpgbe_count(&rxq->bytes, rxq->partial_first->pkt_len);
-+		rxq->partial_first = NULL;
-+		rxq->partial_last = NULL;
-+		rxq->partial_segs = 0;
-+		goto next;
-+drop_packet:
-+		rxq->discard_until_eop = (status & RNPGBE_RX_DESC_EOP) == 0;
-+		rte_pktmbuf_free(rxq->partial_first);
-+		rxq->partial_first = NULL;
-+		rxq->partial_last = NULL;
-+		rxq->partial_segs = 0;
-+		rnpgbe_count(&rxq->errors, 1);
-+next:
-+		rxq->next_to_clean = (index + 1) & (rxq->nb_desc - 1);
-+		processed++;
-+	}
-+	rxq->nb_rx_hold += processed;
-+	if (rxq->nb_rx_hold >= rxq->free_thresh) {
-+		rxq->nb_rx_hold = 0;
-+		rte_io_wmb();
-+		rnpgbe_dma_write(rxq->hw, RNPGBE_DMA_RX_Q_TAIL(rxq->queue_id),
-+			(rxq->next_to_clean - 1) & (rxq->nb_desc - 1));
-+	}
-+
-+	return count;
++	return rnpgbe_bar2_read(hw, reg);
 +}
 +
-+uint16_t
-+rnpgbe_tx_burst(void *queue, struct rte_mbuf **tx_pkts, uint16_t nb_pkts)
++static int
++rnpgbe_mac_write(const struct rnpgbe_hw *hw, uint8_t port_id,
++		uint32_t offset, uint32_t value)
 +{
-+	struct rnpgbe_tx_queue *txq = queue;
-+	struct rte_mbuf *mbuf;
-+	struct rte_mbuf *segment;
-+	rte_iova_t iova;
-+	uint16_t count = 0;
-+	uint16_t index;
-+	uint16_t last;
-+	uint16_t segs;
-+	uint16_t used;
++	uint64_t reg = RNPGBE_MAC_BASE + (uint64_t)port_id * RNPGBE_MAC_STRIDE +
++		offset;
 +
-+	if (!txq->started || txq->stopping)
-+		return 0;
-+	if (txq->nb_free < txq->free_thresh)
-+		rnpgbe_tx_clean(txq);
-+	while (count < nb_pkts && txq->nb_free != 0) {
-+		mbuf = tx_pkts[count];
-+		segs = mbuf->nb_segs;
-+		if (segs == 0 || segs > RNPGBE_TX_MAX_SEGS)
-+			break;
-+		/* A packet can need more descriptors than the cleanup threshold. */
-+		if (unlikely(segs > txq->nb_free)) {
-+			rnpgbe_tx_clean(txq);
-+			if (segs > txq->nb_free)
-+				break;
-+		}
-+		index = txq->next_to_use;
-+		segment = mbuf;
-+		for (used = 0; used < segs; used++) {
-+			if (segment == NULL || segment->data_len == 0)
-+				goto invalid_packet;
-+			iova = rte_mbuf_data_iova(segment);
-+			if (!rnpgbe_dma_addr_valid(iova, segment->data_len))
-+				goto invalid_packet;
-+			txq->descs[index].pkt_addr =
-+				rte_cpu_to_le_64(rnpgbe_dma_addr(txq->hw, iova));
-+			txq->descs[index].buf_len = rte_cpu_to_le_16(segment->data_len);
-+			txq->descs[index].header_len = 0;
-+			txq->descs[index].vlan_tci = 0;
-+			txq->descs[index].cmd = 0;
-+			index = (index + 1) & (txq->nb_desc - 1);
-+			segment = segment->next;
-+		}
-+		if (segment != NULL)
-+			goto invalid_packet;
-+		last = (index - 1) & (txq->nb_desc - 1);
-+		txq->descs[last].cmd = rte_cpu_to_le_16(RNPGBE_DESC_EOP | RNPGBE_DESC_RS);
-+		txq->sw_ring[last] = mbuf;
-+		txq->last_desc[txq->next_to_use] = last;
-+		txq->next_to_use = index;
-+		txq->nb_free -= segs;
-+		rnpgbe_count(&txq->packets, 1);
-+		rnpgbe_count(&txq->bytes, mbuf->pkt_len);
-+		count++;
-+		continue;
-+invalid_packet:
-+		rnpgbe_count(&txq->errors, 1);
-+		break;
-+	}
-+	if (count != 0) {
-+		rte_io_wmb();
-+		rnpgbe_dma_write(txq->hw, RNPGBE_DMA_TX_Q_TAIL(txq->queue_id),
-+			txq->next_to_use);
-+	}
++	if (hw->bar2 == NULL || hw->bar2_len < sizeof(uint32_t) ||
++		reg > hw->bar2_len - sizeof(uint32_t))
++		return -ENODEV;
 +
-+	return count;
++	rnpgbe_bar2_write(hw, reg, value);
++	return 0;
 +}
-diff --git a/drivers/net/rnpgbe/rnpgbe_rxtx.h b/drivers/net/rnpgbe/rnpgbe_rxtx.h
-index 16a0c66fa9..591ff29e51 100644
---- a/drivers/net/rnpgbe/rnpgbe_rxtx.h
-+++ b/drivers/net/rnpgbe/rnpgbe_rxtx.h
-@@ -128,5 +128,9 @@ int rnpgbe_rx_queue_start(struct rnpgbe_rx_queue *rxq);
- int rnpgbe_tx_queue_start(struct rnpgbe_tx_queue *txq);
- int rnpgbe_rx_queue_stop(struct rnpgbe_rx_queue *rxq);
- int rnpgbe_tx_queue_stop(struct rnpgbe_tx_queue *txq);
-+uint16_t rnpgbe_rx_burst(void *queue, struct rte_mbuf **rx_pkts,
-+		uint16_t nb_pkts);
-+uint16_t rnpgbe_tx_burst(void *queue, struct rte_mbuf **tx_pkts,
-+		uint16_t nb_pkts);
++
++static bool
++rnpgbe_mac_config_invalid(uint32_t config)
++{
++	return config == UINT32_MAX || config == UINT32_C(0xadbaadba);
++}
++
++int
++rnpgbe_mac_configure(struct rnpgbe_hw *hw, bool jumbo)
++{
++	uint32_t config;
++
++	if (hw == NULL)
++		return -EINVAL;
++	config = rnpgbe_mac_read(hw, 0, RNPGBE_GMAC_CONFIG);
++	if (rnpgbe_mac_config_invalid(config))
++		return -ENODEV;
++	config |= RNPGBE_GMAC_DUPLEX | RNPGBE_GMAC_TX_CONFIG |
++		RNPGBE_GMAC_IP_CHECKSUM | RNPGBE_GMAC_AUTO_CRC_STRIP |
++		RNPGBE_GMAC_CRC_STRIP;
++	if (jumbo) {
++		config |= RNPGBE_GMAC_JUMBO_ENABLE;
++	} else {
++		config &= ~RNPGBE_GMAC_JUMBO_ENABLE;
++		config |= RNPGBE_GMAC_STANDARD_FRAME;
++	}
++
++	return rnpgbe_mac_write(hw, 0, RNPGBE_GMAC_CONFIG, config);
++}
++
++int
++rnpgbe_mac_rx_enable(struct rnpgbe_hw *hw, bool enable)
++{
++	uint32_t config = rnpgbe_mac_read(hw, 0, RNPGBE_GMAC_CONFIG);
++	int ret;
++
++	if (rnpgbe_mac_config_invalid(config))
++		return -ENODEV;
++	if (enable)
++		config |= RNPGBE_GMAC_RX_ENABLE;
++	else
++		config &= ~RNPGBE_GMAC_RX_ENABLE;
++
++	ret = rnpgbe_mac_write(hw, 0, RNPGBE_GMAC_CONFIG, config);
++	if (ret != 0 || enable)
++		return ret;
++	config = rnpgbe_mac_read(hw, 0, RNPGBE_GMAC_CONFIG);
++	if (rnpgbe_mac_config_invalid(config))
++		return -ENODEV;
++	return (config & RNPGBE_GMAC_RX_ENABLE) ? -EIO : 0;
++}
++
++int
++rnpgbe_mac_tx_enable(struct rnpgbe_hw *hw, bool enable)
++{
++	uint32_t config = rnpgbe_mac_read(hw, 0, RNPGBE_GMAC_CONFIG);
++
++	if (rnpgbe_mac_config_invalid(config))
++		return -ENODEV;
++	if (enable)
++		config |= RNPGBE_GMAC_TX_ENABLE;
++	else
++		config &= ~RNPGBE_GMAC_TX_ENABLE;
++
++	return rnpgbe_mac_write(hw, 0, RNPGBE_GMAC_CONFIG, config);
++}
+diff --git a/drivers/net/rnpgbe/base/rnpgbe_mac.h b/drivers/net/rnpgbe/base/rnpgbe_mac.h
+index c4b26d9148..b0c3fa8f71 100644
+--- a/drivers/net/rnpgbe/base/rnpgbe_mac.h
++++ b/drivers/net/rnpgbe/base/rnpgbe_mac.h
+@@ -5,6 +5,7 @@
+ #ifndef _RNPGBE_MAC_H_
+ #define _RNPGBE_MAC_H_
  
- #endif /* _RNPGBE_RXTX_H_ */
++#include <stdbool.h>
+ #include <stdint.h>
+ 
+ #include "rnpgbe_hw.h"
+@@ -14,5 +15,13 @@
+ int rnpgbe_mac_addr_set(struct rnpgbe_hw *hw, uint32_t index,
+ 		const uint8_t *addr);
+ void rnpgbe_mac_addr_clear(struct rnpgbe_hw *hw, uint32_t index);
++int rnpgbe_mac_filter_mode_set(struct rnpgbe_hw *hw, bool promiscuous,
++		bool allmulticast);
++
++uint32_t rnpgbe_mac_read(const struct rnpgbe_hw *hw, uint8_t port_id,
++		uint32_t offset);
++int rnpgbe_mac_configure(struct rnpgbe_hw *hw, bool jumbo);
++int rnpgbe_mac_rx_enable(struct rnpgbe_hw *hw, bool enable);
++int rnpgbe_mac_tx_enable(struct rnpgbe_hw *hw, bool enable);
+ 
+ #endif /* _RNPGBE_MAC_H_ */
 -- 
 2.43.0
 
