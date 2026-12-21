@@ -2,47 +2,114 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC4C606A33F
-	for <dpdk-dev@archiver.kernel.org>; Mon, 21 Dec 2026 12:08:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08C1F606A332
+	for <dpdk-dev@archiver.kernel.org>; Mon, 21 Dec 2026 12:08:26 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=jaguarmicro.com header.i=@jaguarmicro.com header.a=rsa-sha256 header.s=selector2 header.b=L/nJAJha
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 51073401E9;
-	Mon, 21 Dec 2026 13:07:05 +0100 (CET)
-Received: from cstnet.cn (smtp21.cstnet.cn [159.226.251.21])
- by mails.dpdk.org (Postfix) with ESMTPS id C41984018B
- for <dev@dpdk.org>; Mon, 21 Dec 2026 03:06:33 +0100 (CET)
-Received: from [127.0.1.1] (unknown [124.16.137.194])
- by APP-01 (Coremail) with SMTP id qwCowAAHzeyZiShr4Y14AA--.209S6;
- Mon, 21 Dec 2026 10:06:29 +0800 (CST)
-From: wangyang <wangyang25@otcaix.iscas.ac.cn>
+	by mails.dpdk.org (Postfix) with ESMTP id 2B806401EE;
+	Mon, 21 Dec 2026 13:07:06 +0100 (CET)
+Received: from TYDPR03CU002.outbound.protection.outlook.com
+ (mail-japaneastazon11023105.outbound.protection.outlook.com [52.101.127.105])
+ by mails.dpdk.org (Postfix) with ESMTPS id 2231F40041;
+ Mon, 21 Dec 2026 07:42:16 +0100 (CET)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=VWZkgwv9BWO3MyagSJoKSG8XyNznibkBqiwl/3aqrjcF941h2otMwUe0d5X77o5YomvT8531SEMXvmv96b6bF0vzp6GQtBU5nIlNjPMFTEpGlhZm555zhwJwXhaQG+sMk7jbvsnVZHRFFoDvwB3PhebmorpVQqr9sO6gy/L2SEx9qOewkOIeC/7R/cbRy84ev1wWyQdxkkJeeHLJjvg6eCdBGeeDS4A68xj/7/Zca1CPGhsRDNLnSV3tpGpqJvzN7/rxV4wF8fdy28LoKb2/RKkv5Me2BMZXbqKibEViNc8+hE0zpE9xGxct1ofMqaqSRIfTiV9ZYLwQM6JkqRnqhg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=zS5mptFomGwI2Iske4VjGmeRD1elybqLJPaIqstlA0c=;
+ b=MvgNDO+fD2WsU6Tnd9sLtyw02vE3bTItEZGLQQ7UVM2KUY4qfAKtceMyKi+/0+Zu4PVnoMTxIG4nmVv7wm5gs81NzBD2wXLlADd480yELWSsSvRXyVEJXd2BKndhgqWqYe4WDMy1y6HwjYooenTIY4TTHmFEbkn5NTDWOKKuQrN0OYXCnffAaOgh9C1/2cOlXclKCJU4xu6S5y3MARzCIQUSMzSp/16J7hfkO66z02rWhq1vctRtd53dpkID9/Ljx98cpXbvUnfQZOuWPG4ZopH1ltIiqeUaQ2a/3zJ9NH8xgEmBOWijpkgI2WEkFbZvLhml/FiCIxxN8YT50TXT6g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=jaguarmicro.com; dmarc=pass action=none
+ header.from=jaguarmicro.com; dkim=pass header.d=jaguarmicro.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaguarmicro.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=zS5mptFomGwI2Iske4VjGmeRD1elybqLJPaIqstlA0c=;
+ b=L/nJAJhaXPQXqNxuTzpsYjAQR0Tsjx2YlU+nT63RFhlcM+5FpZ603xQoXNLlihGLMQ8m0KAHd9taU6C9rzDbjcAPe2cN+ACLnPoZwWO+34UPhsC4CdjBKTC7ci0kdbO3H/yIFzjeOb4PG1sN0EcYAaEQvYv5F+FR/YLMCWxBYlrJA2Q4jCo3uSR/TpnaNOP4LCWAY/P5adhbbKhYZBxl8dX2YpdvH4QXL8XEg0+eVqd4CWabpNhggHbIu/JrwLY7TeIz7IOM3BvBhtCkJE0y3VctpMjUl4vgHasLot3LuYnmUqBwcT2uDKeBB8VnGdRleSTJ3OcFmMGRMBSStp6VgA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=jaguarmicro.com;
+Received: from SEZPR06MB6958.apcprd06.prod.outlook.com (2603:1096:101:1ef::9)
+ by TYZPR06MB6075.apcprd06.prod.outlook.com with HTTP via P2P;
+ Mon, 21 Dec 2026 06:42:09 +0000
+Received: from SEZPR06MB6958.apcprd06.prod.outlook.com
+ ([fe80::4dc1:6d4c:47c8:4928]) by SEZPR06MB6958.apcprd06.prod.outlook.com
+ ([fe80::4dc1:6d4c:47c8:4928%6]) with mapi id 15.21.0731.004; Mon, 21 Dec 2026
+ 06:42:09 +0000
+From: Linda Wang <linda.wang@jaguarmicro.com>
 To: dev@dpdk.org
-Subject: [PATCH] event/cnxk: add missing memory clobber to cn9k get_work
- inline asm
-Date: Mon, 21 Dec 2026 02:06:17 -0000
-Message-ID: <179781877769.3536156.8128026380988728885@otcaix.iscas.ac.cn>
-X-Mailer: git-send-email
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Cc: orika@nvidia.com, aman.deep.singh@intel.com, stable@dpdk.org,
+ Joey Xing <joey.xing@jaguarmicro.com>
+Subject: [PATCH v2] app/testpmd: fix buffer overflow in sample action parsing
+Date: Mon, 21 Dec 2026 14:41:50 +0800
+Message-ID: <20261221064150.610-1-linda.wang@jaguarmicro.com>
+X-Mailer: git-send-email 2.55.0.windows.1
+In-Reply-To: <20261111035829.2204-1-linda.wang@jaguarmicro.com>
+References: <20261111035829.2204-1-linda.wang@jaguarmicro.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SG2PR02CA0130.apcprd02.prod.outlook.com
+ (2603:1096:4:188::8) To SEZPR06MB6958.apcprd06.prod.outlook.com
+ (2603:1096:101:1ef::9)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: qwCowAAHzeyZiShr4Y14AA--.209S6
-X-Coremail-Antispam: 1UD129KBjvJXoWxXF4kJFW8Aw1xtF13Jw4fKrg_yoW5KFW7pF
- ZakayjkF42yrW8AryIgF48XrnrGa95WFZ8KrZrAwsa9a95Xr18A397GF42qrykCr4FyFyU
- trWUK3yfKrZxXF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDU0xBIdaVrnRJUUUPIb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
- 0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
- 8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Jrv_JF4l8cAvFVAK0II2c7xJM28C
- jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI
- 8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4j6F4UM28EF7xvwVC2z280
- aVCY1x0267AKxVW8JVW8Jr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcV
- AaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JF0_Jw1lYx0E
- x4A2jsIE14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCY02
- Avz4vE14v_Gr1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAq
- x4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1j6r
- 15MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF
- 7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxV
- WUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07bo
- qXLUUUUU=
-X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
+X-MS-TrafficTypeDiagnostic: SEZPR06MB6958:EE_|TYZPR06MB6075:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 0b9495f0-9689-4629-a279-a80df7fcb758
+request-id: b150947f-43a7-4713-a927-08df5f2d893e
+X-MS-Office365-Filtering-Correlation-Id: b150947f-43a7-4713-a927-08df5f2d893e
+X-MS-Exchange-AtpMessageProperties: SA
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|52116014|23010399003|366016|1800799024|56012099006|5023799004|261009223027099003|55112099003|22082099003|18002099003|261102123227099003|261022105027099003|261021121427099003|261028144727099003|261026121527099003|261026140227099003|38350700014|10067099003;
+X-Microsoft-Antispam-Message-Info: rBD+DAHZjIy9rQHYtnd4grSZfUZXLuLiycNNt8wUMWisudffsCp4pnsc4D0NRs1ulnOLdmuooLIXW2swZPmylhWfg6fCl0D/DWjx9Qz102dEpVWpth3QKZTT3r4dmuo1MigVvkItii63XGxVVqvKY2s0a0tQAB+PPH77PshDs5uJQJtcs94TDzrYMWJeCX0jOpS7XoM3/vvtXvXY68Mo2RNfYKxeWVTTin3tooxIj4rxx5kDf4lg1jkwlXrsASnpGeiBzgrUBS1ubQQHkGrDH+sKDDZaR5ghqTxJ49V2yJj1RKlADLoV9y5sFuhlcCtHJ3hBfGldjDbfO5DVTjSUR3LDWHa+5fWbQjfWNmLA9koUZmIvkRGByKoXpF9dbjqDv0OiXv2OhVgLmm4yrSTqmR4ple5CHrFczoglxDWa/hjBGlJy95KjxFnhqpwq0AhRIkrnEdLuvReOeh5pJS2xac2wamuXfPtRfNM4R+qQpV3NcKKmJK9zTtwUeEK/3dHptFpyceGubBEtQ+30Vywa9e96IIFjtBtXrXFIaDF8fVJ2lAK22zrD3rkac30fZ2Ob//46D3s/TfeNjAZtSVDkjEu/KKT6VsFdCPHsAA54qFwWXTQDowokS+LzmM2akpb5fet4Mce+jjRnLh/1JInA+tUi0U2yhA+SZKbjXgbffBfbeIQFMb4nJNb39/BwZGaam+u2ilQojeP6b2KzzkaXMyOXU6W92yp2Wj2tKJ5Ca/A=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(52116014)(23010399003)(366016)(1800799024)(56012099006)(5023799004)(261009223027099003)(55112099003)(22082099003)(18002099003)(261102123227099003)(261022105027099003)(261021121427099003)(261028144727099003)(261026121527099003)(261026140227099003)(38350700014)(10067099003);
+ DIR:OUT; SFP:1102; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?8HyMNIYPywNsKvYnE75YSXleNI5Rq4klIPjEq11+06KVp+cZiuRTE4mI3mdJ?=
+ =?us-ascii?Q?V9iDJ/IcBmrknYojPD7ji4yFKswO0yaeX2uWTG0I8L8Q5ML4UnLYLzNiOdsb?=
+ =?us-ascii?Q?V3okURFWagMdZvRMRMrCcgd+PK1dXwroz24WXul9zIx05SdhG3GnQyaIW+DF?=
+ =?us-ascii?Q?xdrhgNGPSGPVtbrbZGJiPMar63T4ko1YwtQCsrBsD12Zwe3Hp5M9t0kbtelU?=
+ =?us-ascii?Q?q7ClhTAFVBrud5WqWwMx+crfKE4o96iWqmp16v6IZkIn3fum9zDrtTAOHB72?=
+ =?us-ascii?Q?0I+RjEl0QcR7bEs/cAjkgDOCu9FHG89tsCN49IqtJ+js0wh3OJx5N/YRlxJ/?=
+ =?us-ascii?Q?DBxTAUkYlDdWV1kqaOsKVYU0yS91G3F6UXVK0dMh/ECfFyf8y0IgVoxUxbju?=
+ =?us-ascii?Q?i6qOnAkztOBaiTEkwqqpE1kTzkMMipqEUy8Ua9zo1NoR2qLfQf6M8EiML1fC?=
+ =?us-ascii?Q?MRZz7FlPXO+BIyq9ctTv3MnkcAqTAZ2fmgx+G+IkSuDT8o5LyszvrpEh5OpI?=
+ =?us-ascii?Q?tmOnY33LvZ40qC9Kl7gDEyzWm1YXqyLPLBcOWhpVPGvlB8zqthuPsi5P2h3v?=
+ =?us-ascii?Q?QqhQP55RupwWIj+xyBWvKjWGG8UjJP7S6JhOaeZRlahUPWVm7i3opF2yACA2?=
+ =?us-ascii?Q?D2DBzSgrOzi9pQzN5Q6JCPzHYUcCGtpCUa0/wiuI9vtriocq3kzcjjTtyZiu?=
+ =?us-ascii?Q?x+wNELTHUIZjMxB/6c5mHxWD7A56qBw+x9l09aFMFt6QnNOnvtRESkbKc4Vh?=
+ =?us-ascii?Q?msQ0zMounS92MjH8xEoJt3g3aK1pSbVXAUkWm/VGlrsg2NT25Hp7tbFkJuWm?=
+ =?us-ascii?Q?NNGJ7xO11UKcIvKTCAF0czrO+k8koE2vYDjFUm8qaBJ402I5XvoILF7Mcdjg?=
+ =?us-ascii?Q?JTNJ8njRovU8+g4ebuB6NjJzZgAe8D+Mi5x9q3lsUPa7DhPBQclYOqY+VQGV?=
+ =?us-ascii?Q?LWPwpZ5ec9AXrDj/fcKYMaki+I7CKmFpl8gSCgucDRfKPH6np8kChkjlr5xU?=
+ =?us-ascii?Q?XXyWkwaGHG6fwhKv0D3Q2a/izhUaYAqsXBUStRvXeTViwtG/OlVb3QeOebvh?=
+ =?us-ascii?Q?Ga/CYcl7uF0UgWXYOoTtXDsc/f8QKm6gHI7MI3E+SU0QmjtNukAxTs7MRq8B?=
+ =?us-ascii?Q?UEI9kPRUy5fwecM6/A3XI8i6H0IaJ86iinrlL6HVfX6zyHPLv88zfI2B/Cbi?=
+ =?us-ascii?Q?FkXdw10AZXY0uS4CwP7+x023LpaTY9QR1ovqxR6O9Yi1vmQccva3BjgQ+h4e?=
+ =?us-ascii?Q?EyV8kj0MmnHlXLqjiCrc42+7QA2T/OoS7sI1eGxkor5s35ZGvqFwQL6FumBV?=
+ =?us-ascii?Q?gauJQ8ra3EZI5nk9B2BftmrIqndFGx46Th/IPRJWj9Fo09l3+H9ccHyUy7em?=
+ =?us-ascii?Q?mELMUiU41zsDbwVIIqHQCZcBvWSXqjnVrPAnOz3LxzDbVDWfzt46tEP02oH3?=
+ =?us-ascii?Q?MNEOswdF4ZJMDJkFc6ZnPAUOhlOFoPCQMw9jpaDmWoG6hIwYHffj8r5fGRjw?=
+ =?us-ascii?Q?Jj8HWiDj7NstMVnV3VbJ4y+oNNglwW0fe7YwM6aXiFSEiFcIhBs0BA8sngtU?=
+ =?us-ascii?Q?X/EWYlzxHH4WL/Q3J34K6wU0HecRs1O3fXc72ZkOgvL3c8Q5n09islOwqAWz?=
+ =?us-ascii?Q?60WjWdFrvahkxGDWosL1W8aVfzG2flSqxMslKvD2CrS6JFo2jHB4B23YdBjE?=
+ =?us-ascii?Q?a5jRJG4seiMyJhNutKGXVVLGZ/YZR8p87lExgTp/3BMzajzjCIt1snbjprWm?=
+ =?us-ascii?Q?L61n7PTMMkhCpf01l+10UUh+KOjQfEw=3D?=
+X-OriginatorOrg: jaguarmicro.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b150947f-43a7-4713-a927-08df5f2d893e
+X-MS-Exchange-CrossTenant-AuthSource: SEZPR06MB6958.apcprd06.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 06:42:09.3389 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 1e45a5c2-d3e1-46b3-a0e6-c5ebf6d8ba7b
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: fhkaBzE7AzU3gUXcdvDvTzcOl1DVeOn3R5QjN47OXOS/1vroGhzrC7nPuFKy9hsS7bGmRaRjf+eEjUYDWR78CToIj3mTuIrB7506y8/l7Vk=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYZPR06MB6075
 X-Mailman-Approved-At: Mon, 21 Dec 2026 13:06:53 +0100
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
@@ -53,130 +120,54 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The three AArch64 asm volatile blocks in cn9k_sso_hws_dual_get_work,
-cn9k_sso_hws_get_work, and cn9k_sso_hws_get_work_empty
-(drivers/event/cnxk/cn9k_worker.h, lines 228-242, 277-292, and 325-339)
-issue ldr/str and dmb ld without a "memory" clobber.
+In cmd_set_raw_parsed_sample(), the action list parsed by
+"set sample_actions" is copied into raw_sample_confs[idx].data, a fixed
+array of ACTION_SAMPLE_ACTIONS_NUM entries, without checking how many
+actions were parsed. Supplying more actions than the array can hold
+overflows the array. Supplying exactly as many actions as the array can
+hold fills it completely and leaves no room for the terminating END
+action, so the action list is read out of bounds later on.
 
-Without "memory", the compiler does not treat the inline asm block as a
-compiler memory barrier, allowing non-wqp-dependent loads and stores in
-inlined callers to be reordered across dmb ld or reused from before the
-barrier.
+Reject the command when the number of actions reaches
+ACTION_SAMPLE_ACTIONS_NUM, so the last array entry stays reserved for
+the terminating END action.
 
-Add : "memory" to all three extended inline asm statements.
+Fixes: 135e7de93258 ("app/testpmd: add command for sample action")
+Cc: stable@dpdk.org
 
-Verification:
-- aarch64-linux-gnu-gcc 13.3.0 -O2 -S: without "memory", a post-dmb ld
-  global read was folded into lsl w0, w4, 1 from the pre-barrier read; with
-  "memory", the post-barrier load is preserved.
-- clang-18 18.1.3 --target=3Daarch64-linux-gnu -O2 -S: "memory" prevents
-  reordering the shared load ahead of the output store.
-- Standalone repro.c under qemu-aarch64: exits 10 without "memory",
-  0 with "memory".
-- git apply --check succeeds on commit ddb3b0c47d17.
-- Full DPDK build and CN9K hardware testing were not run.
+Signed-off-by: Linda Wang <linda.wang@jaguarmicro.com>
+Reviewed-by: Joey Xing <joey.xing@jaguarmicro.com>
 
-Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
 ---
+v2:
+- rebased on current main (27.03-rc0); no functional change
+---
+ app/test-pmd/cmdline_flow.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Notes (reproducer):
-
---- repro.c ---
-#include <pthread.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <unistd.h>
-
-static int g_done =3D 0;
-
-static void *watchdog(void *arg) {
-    (void)arg;
-    usleep(150000);
-    printf("FAIL: load hoisted across dmb ld asm without memory clobber\n");
-    fflush(stdout);
-    _exit(10);
-}
-
-static void *setter(void *arg) {
-    (void)arg;
-    usleep(15000);
-    g_done =3D 1;
-    return NULL;
-}
-
-__attribute__((noinline)) static void poll_work(uint64_t *tag_loc, uint64_t *=
-wqp_loc) {
-    uint64_t tag, wqp, mbuf;
-    while (!g_done) {
-#if BUGGY
-        asm volatile(
-            "ldr %[tag], [%[tag_loc]]\n"
-            "ldr %[wqp], [%[wqp_loc]]\n"
-            "dmb ld\n"
-            "sub %[mbuf], %[wqp], #0x80\n"
-            : [tag] "=3D&r"(tag), [wqp] "=3D&r"(wqp), [mbuf] "=3D&r"(mbuf)
-            : [tag_loc] "r"(tag_loc), [wqp_loc] "r"(wqp_loc));
-#else
-        asm volatile(
-            "ldr %[tag], [%[tag_loc]]\n"
-            "ldr %[wqp], [%[wqp_loc]]\n"
-            "dmb ld\n"
-            "sub %[mbuf], %[wqp], #0x80\n"
-            : [tag] "=3D&r"(tag), [wqp] "=3D&r"(wqp), [mbuf] "=3D&r"(mbuf)
-            : [tag_loc] "r"(tag_loc), [wqp_loc] "r"(wqp_loc)
-            : "memory");
-#endif
-    }
-}
-
-int main(void) {
-    uint64_t dummy_tag =3D 0, dummy_wqp =3D 0x1000;
-    pthread_t w, s;
-    pthread_create(&w, NULL, watchdog, NULL);
-    pthread_create(&s, NULL, setter, NULL);
-    poll_work(&dummy_tag, &dummy_wqp);
-    printf("PASS\n");
-    return 0;
-}
-
-
---- a/drivers/event/cnxk/cn9k_worker.h
-+++ b/drivers/event/cnxk/cn9k_worker.h
-@@ -239,7 +239,8 @@
- 		     : [tag_loc] "r"(base + SSOW_LF_GWS_TAG),
- 		       [wqp_loc] "r"(base + SSOW_LF_GWS_WQP),
- 		       [gw] "r"(dws->gw_wdata),
--		       [pong] "r"(pair_base + SSOW_LF_GWS_OP_GET_WORK0));
-+		       [pong] "r"(pair_base + SSOW_LF_GWS_OP_GET_WORK0)
-+		     : "memory");
- #else
- 	gw.u64[0] =3D plt_read64(base + SSOW_LF_GWS_TAG);
- 	while ((BIT_ULL(63)) & gw.u64[0])
-@@ -289,7 +290,8 @@
- 		     : [tag] "=3D&r"(gw.u64[0]), [wqp] "=3D&r"(gw.u64[1]),
- 		       [mbuf] "=3D&r"(mbuf)
- 		     : [tag_loc] "r"(ws->base + SSOW_LF_GWS_TAG),
--		       [wqp_loc] "r"(ws->base + SSOW_LF_GWS_WQP));
-+		       [wqp_loc] "r"(ws->base + SSOW_LF_GWS_WQP)
-+		     : "memory");
- #else
- 	gw.u64[0] =3D plt_read64(ws->base + SSOW_LF_GWS_TAG);
- 	while ((BIT_ULL(63)) & gw.u64[0])
-@@ -336,7 +338,8 @@
- 		     : [tag] "=3D&r"(gw.u64[0]), [wqp] "=3D&r"(gw.u64[1]),
- 		       [mbuf] "=3D&r"(mbuf)
- 		     : [tag_loc] "r"(base + SSOW_LF_GWS_TAG),
--		       [wqp_loc] "r"(base + SSOW_LF_GWS_WQP));
-+		       [wqp_loc] "r"(base + SSOW_LF_GWS_WQP)
-+		     : "memory");
- #else
- 	gw.u64[0] =3D plt_read64(base + SSOW_LF_GWS_TAG);
- 	while ((BIT_ULL(63)) & gw.u64[0])
+diff --git a/app/test-pmd/cmdline_flow.c b/app/test-pmd/cmdline_flow.c
+index 68560673b4..a2e6f1f59a 100644
+--- a/app/test-pmd/cmdline_flow.c
++++ b/app/test-pmd/cmdline_flow.c
+@@ -13967,6 +13967,11 @@ cmd_set_raw_parsed_sample(const struct buffer *in)
+ 		action = in->args.vc.actions + i;
+ 		if (action->type == RTE_FLOW_ACTION_TYPE_END)
+ 			break;
++		/* Reserve the last slot for the terminating END action. */
++		if (i >= ACTION_SAMPLE_ACTIONS_NUM - 1) {
++			fprintf(stderr, "Error - too many sample actions\n");
++			return;
++		}
+ 		switch (action->type) {
+ 		case RTE_FLOW_ACTION_TYPE_MARK:
+ 			size = sizeof(struct rte_flow_action_mark);
+-- 
+2.55.0.windows.1
 
