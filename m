@@ -2,47 +2,82 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A21F5606A31A
-	for <dpdk-dev@archiver.kernel.org>; Mon, 21 Dec 2026 12:08:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B93C4606A31A
+	for <dpdk-dev@archiver.kernel.org>; Mon, 21 Dec 2026 15:52:44 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=DxMGMgzw
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id E55A04021D;
-	Mon, 21 Dec 2026 13:07:08 +0100 (CET)
-Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
- by mails.dpdk.org (Postfix) with ESMTPS id D57FD4002B
- for <dev@dpdk.org>; Mon, 21 Dec 2026 13:03:41 +0100 (CET)
-Received: from [127.0.1.1] (unknown [124.16.137.194])
- by APP-03 (Coremail) with SMTP id rQCowACHE18dFClrRvqSAA--.1435S10;
- Mon, 21 Dec 2026 19:57:34 +0800 (CST)
-From: wangyang <wangyang25@otcaix.iscas.ac.cn>
+	by mails.dpdk.org (Postfix) with ESMTP id 5219B40041;
+	Mon, 21 Dec 2026 16:52:43 +0100 (CET)
+Received: from rcdn-iport-5.cisco.com (rcdn-iport-5.cisco.com [173.37.86.76])
+ by mails.dpdk.org (Postfix) with ESMTPS id D4A3A4002B
+ for <dev@dpdk.org>; Mon, 21 Dec 2026 16:52:40 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=cisco.com; i=@cisco.com; l=238; q=dns/txt;
+ s=iport01; t=1797868361; x=1799077961;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:content-transfer-encoding:mime-version;
+ bh=a/VBLLpWaJ4CcX4dAbk1/nOITTninEZlStGSh1oLUlw=;
+ b=DxMGMgzwxwLAVEHoAAKELP28lXEGFpRlcS4loZNSwhaIAC9scjB6d7mm
+ GoDxdCrMU4vVX21mWXZsb+wXfh7F57gTJTYy273964tJnT31N3n3QHdKM
+ PJ08Wr/v3lKNxeIQOpj01ddSVhd9g2J1Kj6VNsXo9Y4hO9IF8DNwL32pF
+ 3S6tR+ecnAzCcvJNasVqPcjDy8ap/2rj9xU0ae8z1xWL0ohBB/sXjzt5u
+ ZQ8p0PsHvqo9/lJyHKISFy95DLMxTlp4ePcIzyhMKekNRIcIfX/ylbm/l
+ mGRHLi4Ny6UQR3UC52Rwm6iM8ZOg8SCfsEF+GHhYD1LUu00Qt6/OosbMj w==;
+X-CSE-ConnectionGUID: ZEwh94zNSAmuBGZzTzz44Q==
+X-CSE-MsgGUID: 3xUZ1u1OSpGMgUMM7/8kaQ==
+X-IPAS-Result: =?us-ascii?q?A0AnAADbSSlr/4v/Ja1aHAEBAQEBAQcBARIBAQQEAQGBf?=
+ =?us-ascii?q?AcBAQsBhCxChSKIG6gFgX4LAQEBD0QEAQGEfQQCAgKOJgImNAkOAQIGBQEBA?=
+ =?us-ascii?q?QEBCgEBBQEBAQIBBwWBDhOGXJATAgEDIw8BRhALGgImAgJGEIMbgnUDvg96g?=
+ =?us-ascii?q?TKBAd5hgV0VgQouAYhjAYFyhAsbgjaCLycbgg2BR4J6PoRgMIMPgmoEgiKBD?=
+ =?us-ascii?q?JpACUl4HANZLAFVExcLBwVjQkMDgQYjSwUtHYEjOxcRHlgbBgUSICpAQ0QEE?=
+ =?us-ascii?q?4ESgQNbgSsmXQECH0QtFYF1AoJQgSNdAgFGQQ4HRVMJJUMSRyQiCBIJARMaL?=
+ =?us-ascii?q?AqBGjU8CSY/FQxbDAsaBRlHCAILAgxvKBEQEx0cJC8FFyY8GweBDCccGhYOA?=
+ =?us-ascii?q?iUGEx8LgQMYBQdoBxUnGQEEbT03FRkEPZsrgTWYDYwngiGhEaYpM4NxAacBm?=
+ =?us-ascii?q?QipS4FoPCuBLnCDOFIZD+B8J3QHAgcPApNzAQE?=
+IronPort-Data: A9a23:3ev/lq/+OI/CdlEG1JFpDrUD1H+TJUtcMsCJ2f8bNWPcYEJGY0x3y
+ mIYXGHVafeCa2PweoxyPd6/8k4C78DRy9QxHAZv/31EQiMRo6IpJzg2wmQcns+2BpeeJK6yx
+ 5xGMrEsFOhtEDmB4E/rYuK8xZVF/fngbqLmD+LZMTxGSwZhSSMw4TpugOdRbrRA2bBVOCvT/
+ 4mjyyHjEAX9gWAtaDhNs/vrRC5H5ZwehhtJ5jTSWtgT1LPuvyF9JI4SI6i3M0z5TuF8dsamR
+ /zOxa2O5WjQ+REgELuNyt4XpWVTH9Y+lSDX4pZnc/DKbipq/0Te4Y5nXBYoUnq7vh3S9zxHJ
+ HqhgrTrIeshFvWkdO3wyHC0GQkmVUFN0OevzXRSLaV/wmWeG0YAzcmCA2kEEJIYq7plJ1pn8
+ OEyBwIfUgKR276PlefTpulE3qzPLeHxN48Z/3UlxjbDALN+G9bIQr7B4plT2zJYasJmRKmFI
+ ZFGL2AyMVKZOEwn1lQ/UPrSmM+ymnj0fhVTqUmeouw85G27IAlZjeW9aYqOJI3WLSlTth2Im
+ 1Cf4j3eOQk1EdOi7B/atSKvj9aayEsXX6pXTtVU7MVCjFCN7mALBB5QUkG0ydGilkOmW99ZA
+ 0oZ5jUpt6sq8FGuRNTnGRqirxa5UgU0QdFcFag+rQqK0KeRu1zfDWkfRTkHY9sj3CMreQEXO
+ payt4uBLVRSXHe9EBpxKp/8QeuOBBUo
+IronPort-HdrOrdr: A9a23:SQUXd6h6MPjxxTZqpXxku94zgnBQXvoji2hC6mlwRA09TyVXra
+ yTdZMgpHrJYVcqKRMdcL+7VpVoLUm3yXcx2+ks1NSZLW3bURWTTb2KhLGKq1bd8m/Fh41gPM
+ xbHJSWZuecMXFKyeDn/QK/D9EshPOD8KyumKPi6k0Fd3AMV0mlhD0Jczpy1SZNNW97OaY=
+X-Talos-CUID: =?us-ascii?q?9a23=3A5a0MZ2rI3jhHehIIfM8dQN7mUfIIbX2MkGX2GGa?=
+ =?us-ascii?q?9FExGeq+pW03MpJoxxg=3D=3D?=
+X-Talos-MUID: 9a23:w2U2AQUwxxrNuY7q/GT8uQM7KZ5P2LyBLU8wtLBZ/JmHPBUlbg==
+X-IronPort-Anti-Spam-Filtered: true
+X-IronPort-AV: E=Sophos;i="6.29,118,1794873600"; d="scan'208";a="558183694"
+Received: from rcdn-l-core-02.cisco.com ([173.37.255.139])
+ by rcdn-iport-5.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384;
+ 21 Dec 2026 15:52:38 +0000
+Received: from rtp-orb-10405.cisco.com (rtp-orb-10405.cisco.com [64.100.22.53])
+ (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+ (No client certificate requested)
+ by rcdn-l-core-02.cisco.com (Postfix) with ESMTPS id 995E61800036E;
+ Mon, 21 Dec 2026 15:52:38 +0000 (GMT)
+From: rtice@cisco.com
 To: dev@dpdk.org
-Cc: sunyuechi@iscas.ac.cn
-Subject: [BUG] eal/riscv: unguarded unaligned accesses in rte_memcpy.h
-Date: Mon, 21 Dec 2026 19:57:34 +0800
-Message-ID: <179785425452.688048.9614677893655996994@otcaix.iscas.ac.cn>
+Cc: stephen@networkplumber.org
+Subject: Re: [PATCH v2 0/1] log: add name query functions
+Date: Mon, 21 Dec 2026 10:52:38 -0500
+Message-Id: <179786835787.2.18178315877797313308.dpio773-v2-reminder.eml@cisco.com>
+In-Reply-To: <179511123585.2.1521222824024636151.v2-0000-cover-letter.patch@cisco.com>
+References: <179511123585.2.1521222824024636151.v2-0000-cover-letter.patch@cisco.com>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: rQCowACHE18dFClrRvqSAA--.1435S10
-X-Coremail-Antispam: 1UD129KBjvdXoWrtr17Jw4xXrW8XrWfCw1Utrb_yoWxurg_Za
- 4kJwn8u3ykWw42yFsFqrZruF1rt3WrZryvqr4IqwsrGryxZr1jgwn0krW3Zw4fKF4Sqr1S
- vFZ3GryS9FWF9jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
- 9fnUUIcSsGvfJTRUUUbgkYjsxI4VWkKwAYFVCjjxCrM7AC8VAFwI0_Wr0E3s1l1xkIjI8I
- 6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l82xGYIkIc2x26280x7
- IE14v26r126s0DM28IrcIa0xkI8VCY1x0267AKxVW8JVW5JwA2ocxC64kIII0Yj41l84x0
- c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2
- IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2
- jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082
- IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUXVWUAwAv
- 7VC2z280aVAFwI0_Cr0_Gr1UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY02
- Avz4vE14v_Gw4l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAq
- x4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1Y6r
- 17MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF
- 7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxV
- W8Jr0_Cr1UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuY
- vjxUyvPSUUUUU
-X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
-X-Mailman-Approved-At: Mon, 21 Dec 2026 13:06:53 +0100
+X-Outbound-Client-TLS: ANONYMOUS; rtp-orb-10405.cisco.com [64.100.22.53];
+ TLSv1.2; ECDHE-RSA-AES256-GCM-SHA384; 256
+X-Outbound-SMTP-Client: 64.100.22.53, rtp-orb-10405.cisco.com
+X-Outbound-Node: rcdn-l-core-02.cisco.com
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,22 +87,19 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In lib/eal/riscv/include/rte_memcpy.h (when RTE_ARCH_RISCV_MEMCPY is
-enabled), rte_mov16/32/48 (lines 34-60) cast arbitrary `uint8_t *` pointers
-to `__uint128_t *`, and rte_memcpy_lt16() (lines 81-99) casts them directly
-to `uint64_t *`, `uint32_t *`, and `uint16_t *` without checking alignment
-or using unaligned/packed accessors.
+Hi,
 
-In addition to C strict-aliasing and alignment UB, on RISC-V targets
-without transparent misaligned scalar access (`Zicclsm`), this causes
-unaligned access faults (SIGBUS) on unaligned buffers.
+Just following up on this v2 patch set. The v2 addresses the invalid-level
+return convention discussed below. Could you let me know if there are any
+remaining concerns, or if the series is suitable to proceed?
 
-Using `rte_unaligned_uint{16,32,64}_t` (or `memcpy()` as rte_mov64/128/256
-already do) avoids both alignment faults and UB.
-
+Thanks,
+Randy
