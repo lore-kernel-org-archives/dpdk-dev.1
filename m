@@ -2,46 +2,113 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFB99606A31A
-	for <dpdk-dev@archiver.kernel.org>; Mon, 21 Dec 2026 12:08:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BA29606A31A
+	for <dpdk-dev@archiver.kernel.org>; Mon, 21 Dec 2026 12:08:39 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=jaguarmicro.com header.i=@jaguarmicro.com header.a=rsa-sha256 header.s=selector2 header.b=Z980AGHN
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 0CA67401F3;
+	by mails.dpdk.org (Postfix) with ESMTP id E40F040203;
 	Mon, 21 Dec 2026 13:07:07 +0100 (CET)
-Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
- by mails.dpdk.org (Postfix) with ESMTPS id F1C9440041
- for <dev@dpdk.org>; Mon, 21 Dec 2026 08:21:46 +0100 (CET)
-Received: from [127.0.1.1] (unknown [124.16.137.194])
- by APP-03 (Coremail) with SMTP id rQCowABHmGOD0yhreYOPAA--.14010S3;
- Mon, 21 Dec 2026 15:21:42 +0800 (CST)
-From: wangyang <wangyang25@otcaix.iscas.ac.cn>
+Received: from SEYPR02CU001.outbound.protection.outlook.com
+ (mail-koreacentralazon11023087.outbound.protection.outlook.com
+ [40.107.44.87])
+ by mails.dpdk.org (Postfix) with ESMTPS id 9644640041;
+ Mon, 21 Dec 2026 10:01:08 +0100 (CET)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=hMAY0geffgjEsgJKBBNOpgjfotWC8kQtioEhyR9GKnijfO/CbwACKZ1LLXyXhqwqGGkpvkRh02K/eGF13w9d0vrXlbTaTjz4RvRRYZpRXrWKuPPXHQkUX0lVjIQvvpop0UJ98/yYrAuXZ8BdA4+QyL+G4lynm+3K88M4UXH56yjlLhPPMz8BHEmjs/gbaZxqTM8nrotJSDi+s/lATgFVyVLQUfVV38QM3Z3hxfZ9TjtaUvd/r8TryH08d391Dm+1FJvHDIYrxWX+1Gac6BToZidOS6Gv5/IfynNMdNzKifdfvbo5V1MXfj7STp/Ab9YMy7x5k3RwpT4PTmqIjkvMUw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=/LTmSM5UopdboO2cih7QGtPJvQAicQqV5JN0EOPobJw=;
+ b=u6OR9n64ae3Km6ZumiYUr9NgCOytKglNmSjTDBa4DDC9S9oC1aHO7E5l39Ob3umJkerQbMUZ9+Sz48KVg7LwIBRGnEv7bRCYSy+AnVHGnMER485cdAlL03Cja6IOgNJdB0QJwVDMrSVM9OZdhqyHLYpYsW141ne+37+g1SsLjTvqDdmTGwwQoqGg0gwSHogfOXBF/wEm3mzD33SzxNo2qDI3r4A+8ZcwzfwAp2/q+4fbQk3EN8nTwuVUChfCOK+CZ4F5Pfmz6nCaEwZIDH7hY4Bwlho8Il2dk97MFa71xKdNqrfTCsAOJ/sNBD/EXAWYtZBvyU7cLLh/n7XNq1li3A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=jaguarmicro.com; dmarc=pass action=none
+ header.from=jaguarmicro.com; dkim=pass header.d=jaguarmicro.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaguarmicro.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=/LTmSM5UopdboO2cih7QGtPJvQAicQqV5JN0EOPobJw=;
+ b=Z980AGHNm4WpkBWZlQjBvSMPcSeF/boMg1LjqPrl/h0T6n5MN8IZ1lsJ3GSQoBfpV8Raur7QNxeIBFD5UtuZ+95MSQGvINpDqbWcshnCAiIlT99WrgvYGqt3U+rtSkyQSB8/cH51R9zOJhptIYjeNUZu6jvOOE9sXP+/OdF34D6KR0taVgFKmRh1eDk4uoUzLEX0v9mvSQNhcUL2GdbCJKTDIsr/LPELljbJhAVBYLXAO3c0JxhpdS5g8qSmP6AjSD4CNzzoibvVXsDFmSprMfuLwLABAfrqq12u+Vb5bhyKjgsSYvcIXubQ+ixu1sk36ZE3eEJzHLOy6TQ9k59VMA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=jaguarmicro.com;
+Received: from SEZPR06MB6958.apcprd06.prod.outlook.com (2603:1096:101:1ef::9)
+ by KU2PPF3DF13290E.apcprd06.prod.outlook.com with HTTP via P2P;
+ Mon, 21 Dec 2026 09:01:03 +0000
+Received: from SEZPR06MB6958.apcprd06.prod.outlook.com
+ ([fe80::4dc1:6d4c:47c8:4928]) by SEZPR06MB6958.apcprd06.prod.outlook.com
+ ([fe80::4dc1:6d4c:47c8:4928%6]) with mapi id 15.21.0731.004; Mon, 21 Dec 2026
+ 09:01:03 +0000
+From: Linda Wang <linda.wang@jaguarmicro.com>
 To: dev@dpdk.org
-Subject: [PATCH] event/cnxk: add plt_io_wmb() before GET_WORK0 doorbell in WFE
- path
-Date: Mon, 21 Dec 2026 07:21:39 -0000
-Message-ID: <179783769962.7822.8069926611031883375@otcaix.iscas.ac.cn>
-Content-Type: text/plain; charset="utf-8"
+Cc: orika@nvidia.com, aman.deep.singh@intel.com, stable@dpdk.org,
+ Joey Xing <joey.xing@jaguarmicro.com>
+Subject: [PATCH] app/testpmd: validate sample action port id
+Date: Mon, 21 Dec 2026 17:00:46 +0800
+Message-ID: <20261221090046.713-1-linda.wang@jaguarmicro.com>
+X-Mailer: git-send-email 2.55.0.windows.1
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SI2P153CA0016.APCP153.PROD.OUTLOOK.COM
+ (2603:1096:4:140::17) To SEZPR06MB6958.apcprd06.prod.outlook.com
+ (2603:1096:101:1ef::9)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: rQCowABHmGOD0yhreYOPAA--.14010S3
-X-Coremail-Antispam: 1UD129KBjvJXoWxJF17Xw4DuF1kGr48Aw4xZwb_yoWruryfpF
- Z5ArW7tr4vqFW8tr1vyF1UWF1rG395KF93Grn5G3ySva98JrWIkFWDKF17ZaykKwsavrn8
- tayUC34SgrZxXa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDU0xBIdaVrnRJUUUPFb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
- 0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
- 8067AKxVWUGwA2048vs2IY020Ec7CjxVAFwI0_Jr4l8cAvFVAK0II2c7xJM28CjxkF64kE
- wVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcVCY1x
- 0267AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF
- 7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2
- xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2
- jsIE14v26F4j6r4UJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc2xSY4AK67
- AK6r4xMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAF
- wI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUJVWUXwCIc4
- 0Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AK
- xVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Cr0_Gr
- 1UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjxUqAsg
- DUUUU
-X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
+X-MS-TrafficTypeDiagnostic: SEZPR06MB6958:EE_|KU2PPF3DF13290E:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 1b0d2c35-0646-4010-ae08-2252fd0087fd
+request-id: a279c9b5-707a-4665-cbac-08df5f40f05e
+X-MS-Office365-Filtering-Correlation-Id: a279c9b5-707a-4665-cbac-08df5f40f05e
+X-MS-Exchange-AtpMessageProperties: SA
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|52116014|366016|376014|1800799024|23010399003|10067099003|261028144727099003|261026140227099003|261026121527099003|261022105027099003|261009223027099003|261021121427099003|261102123227099003|56012099006|38350700014|18002099003|55112099003;
+X-Microsoft-Antispam-Message-Info: l7e+g/35z1fwUI7NlBODfF/DfQfr91ZdmC5cdIdX+ZJcRJ55x/2aHMeh+DTWwBY4dbjjaR1xMDylxklZ9zAKV/G+k0X94vbl+0ZRMdI3KlevZFiUkkh6Un5elnW5i9NHoeRLCMzacHb69CohMp16M3rIOS6TIjDcsNmnKUUIyyncAupPVb5OG5nUlhf3j3FUHPKE8RwZulmcGuT9/awPYswQ1dKBvMqjJaItpNnGn5gKoATde0Y+qDnhQ3UCnu3SQfjFkvdQ7vAIAvtvDLfbW603M1eGvKo4BMO7icVhxN6zxX7k8DiB6J2EERkzMZ7wMTE9g8FpJPdGlbdC8KxbSaL4AjI+oGQkcF5ygkKwGwB2uzsRLSpNHQsVn3MsYKJ7ruFFO5aGVEic8ocAJ3/sro79vgJAg8TZVqnE5a0ZMXq0Wu0RJak4CPTyJOa6PstQWa1Y2D4KSDbLeWaOk5ArkzSGXbUxXx5XsHyepofA5Ys6l/Qjh+3N1hzJdUay40wnR+b9qNeMLWjZQN03M7U1ElB5sLqDG1ZodECiNJqii/tCVfCkQJiaqbjFODvJDGe4cLNSXb2Xia7p4BYf4dOhI+GyYnNxN+83tpUDgSTsTaOm/QoGvEFcjUhcuZNqhaFeQrXYZtfzEQ6nkbW0MJYXY6GsIDve3t1w3v4eliOk76MAoqio7Jx3hpt8RdUSHEfTpKAgvkYUOxaVT+7inPbfDrJgI6c55PCpcZrmRkjUmSU=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
+ SFS:(13230040)(52116014)(366016)(376014)(1800799024)(23010399003)(10067099003)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261009223027099003)(261021121427099003)(261102123227099003)(56012099006)(38350700014)(18002099003)(55112099003);
+ DIR:OUT; SFP:1102; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?80wyDOfryE+kOhurWGPWurPfUGUj4sgRtbR8oepVJvexH57P+NfuWbu55K6G?=
+ =?us-ascii?Q?XmZjL0G20S/kZJ9hu6AkcaiHH+BuNiVO5UWN+FMPj7LhIqHU0DHSoM9KfeQl?=
+ =?us-ascii?Q?vqudFma4imT3iNA674oRHxdTMDDicJ+47O11gTUc25AxVCvH/uRPanXwxd7+?=
+ =?us-ascii?Q?8bG1VvWu0Auag9prTChgrjZflRXqNB4Znw1OkdEn2xIFdhsBGGpYRzR9HT77?=
+ =?us-ascii?Q?mH4TbIIo5j9QNg/YDtW1NUumt6DV39apcxTHcRlyjWQksP9WWbEUcEb3lXfx?=
+ =?us-ascii?Q?71wZUANHiHb7necLZQQQ+mESCbp4eaTreywt3UUYFjXAEiSTVlavyg4+dH7H?=
+ =?us-ascii?Q?hdql3wskaTpbZuRwl0N0xkNE9f+cBblLZpdVBe36uSjHr6y1n5qlgo+FugLr?=
+ =?us-ascii?Q?WLcDmaqVlJLiq4a41AKY9gxoQ8durXtpblb4ur47DAyCDk2HufLdbp+PzF+Z?=
+ =?us-ascii?Q?qGwEuqJiIdr+7KKRbJxJF6LqWIB5pAEZsGPb9YUfSxDzfgJT17VcWrPU4TVQ?=
+ =?us-ascii?Q?cmmrZNdSNaUe+k+mYwiEyK6WovF6Nn2zDGHaXgmfQ0h1mWB1izfBxILsiB3n?=
+ =?us-ascii?Q?oUfAOvxz8N0uj/btTk5oWd9Hic8zO7M1aBsDWsxYPMCnvyNeYvMS0giKDNXd?=
+ =?us-ascii?Q?s423YAh/pFsM2Feam5xLZDL2vgAO0eXjjD4Phb4guh9Wgx8/vOoCZV96yM3P?=
+ =?us-ascii?Q?5VXJx3P6hWBhx2mxR8J4x8SQ2Ieh1D+9u+xJbzjH00tKKuRVC00Bzq29MrOi?=
+ =?us-ascii?Q?EsIst+tW9GfX43Al41J9pYymt+hf4GPbcYsGLtaWkPyPYkpk5tM1MMFsRV9S?=
+ =?us-ascii?Q?n/rfjaUo/jfLbHuSQHPPHB43kPprDdrHfc5tjymg4wmjrGP2sh53GDClEf3a?=
+ =?us-ascii?Q?i3FGxPl6AMvkKkVcAv0HI/PB/3gSqV2echGBCWscCuqacIZe7h7QFx7DcXuz?=
+ =?us-ascii?Q?pqi7VI/s3BCK8agOB0Q9mQdGgpq9bwah5nr+OGBnRzUEKguoZ592X0XT2VF/?=
+ =?us-ascii?Q?4Kl9/Vvgn/qlLzzzuXtH5lyss6p/S3c6GYcwIhi2oUp1HPATWfdgxOwx/8A1?=
+ =?us-ascii?Q?r8BNm+wjN2D/TxVUZLHUgIy0iuqlxr1Y338NdXdDTCn7hMdGi+LPt/BfB3Gb?=
+ =?us-ascii?Q?6+hsPiC5OHqsT0lorI5esJxHYq95o94VjVQc4ON4Ypl69UW3rYZTs/91IESP?=
+ =?us-ascii?Q?gZmxc6pXxUA1dBPMYlNH3Qcn6V9PI5uRD9BhuTel+2c73+MS+/OqoR6t0yG0?=
+ =?us-ascii?Q?wTltiEsgpQ8N8DSMCLrb4xIey0/A+Iwjdp6Rj3GSEYcrhnIxYdADGP6IP8NH?=
+ =?us-ascii?Q?2gdO7aDY1Vw7o3xaeaSTM05GAcXwFG6Y957NM4l8cxypsLgBFk9/SiuhqjGx?=
+ =?us-ascii?Q?T3Uurtc8QteXul3vQOSbMAmEN9321pqgomxnEt4CqkqqvFEb+GOtkeT55IUM?=
+ =?us-ascii?Q?bJQoCvg+tJdLmnzRYKwSbjTU1UhhuyH+SGTfouAM2150IWb9zZvPwlvNQ0I0?=
+ =?us-ascii?Q?oF/rQug+PzoJxfX2eoWMPSwcmYO91qrl1XVT5RMyiBNGbAiaUu86n1EN4mmX?=
+ =?us-ascii?Q?xWMVqJ28m1ni7jeEzvYT8zc2lUUbklocBC/ifJNjITUOeuX9qr/bkwIHpWOT?=
+ =?us-ascii?Q?xZiZ7jUV9fHdinxzKqdMu4p4rZ2OMljfpOs1u3sFhLDY1gNjZO4OIX9gVn76?=
+ =?us-ascii?Q?C6nil8i2hW6/h69bKp56s+4XiqjWO3UeCjWHwQpxG/PthofGIWG/SotTdLd0?=
+ =?us-ascii?Q?/gk6M0zK0E5hmLqB/xUifLBdrJmcxls=3D?=
+X-OriginatorOrg: jaguarmicro.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a279c9b5-707a-4665-cbac-08df5f40f05e
+X-MS-Exchange-CrossTenant-AuthSource: SEZPR06MB6958.apcprd06.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 09:01:02.9312 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 1e45a5c2-d3e1-46b3-a0e6-c5ebf6d8ba7b
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: v48fQ+NZuHGEhAnPaylovR0/H5ZBXDaYeKkI2qil8DMlZyKXNZ5tpbaryRUMvkMOfchSWc/hlVWAxxHg2k0fjvBzoOKs+Wy1DuQT+Bwq3mA=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: KU2PPF3DF13290E
 X-Mailman-Approved-At: Mon, 21 Dec 2026 13:06:53 +0100
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
@@ -52,109 +119,76 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When `RTE_ARM_USE_WFE` is enabled on ARM64, both the Clang (`lines 259-273`) and GCC (`lines 284-298`) paths of `cn10k_sso_hws_get_work()` issue an unordered `plt_write64(..., ws->base + SSOW_LF_GWS_OP_GET_WORK0)` (`rte_write64_relaxed`) without a preceding `plt_io_wmb()` (`dmb oshst`). In contrast, the non-WFE fallback (`lines 275-279`, `300-305`) executes `caspal` with release-acquire semantics (`l` + `a`).
+The sample actions accepted any port id, including ids that do not
+exist. The invalid destination was only rejected later by the PMD when
+the flow rule was created, while the command itself reported success,
+so the mistake looked like a driver problem.
 
-(Note: the same `RTE_ARM_USE_WFE` pattern is present in `drivers/event/cnxk/cn20k_worker.h`.)
+Walk the parsed actions before they are stored and reject a PORT_ID
+action whose id is not a probed port, so the error is reported by the
+command that caused it:
 
-Affected Location:
-- Repository: `DPDK/dpdk` (commit `ddb3b0c47d172d951b1b3660e8acd754a6a92eb0`, identical to upstream HEAD)
-- File: `drivers/event/cnxk/cn10k_worker.h` (`cn10k_sso_hws_get_work`, lines 259-298)
+  testpmd> set sample_actions 1 port_id id 255 / end
+  Error: set sample_actions 1: port_id 255 not probed (max 2)
 
-```c
-#if defined(RTE_ARM_USE_WFE)
-	plt_write64(gw.u64[0], ws->base + SSOW_LF_GWS_OP_GET_WORK0);
-	asm volatile(PLT_CPU_FEATURE_PREAMBLE
-		     "		ldp %[x0], %[x1], [%[tag_loc]]	\n"
-		     ...
-		     "done%=:						\n"
-		     "		dmb ld					\n"
-```
+Both nb_ports and rte_eth_dev_is_valid_port() are checked, because
+RTE_MAX_ETHPORTS alone only bounds the port number range. On failure
+the action list stays empty, so a later flow rule that refers to this
+sample index fails as well instead of using a stale action list.
 
-Verification:
-- `clang-18 18.1.3` (`--target=aarch64-linux-gnu -O2 -S`) and `aarch64-linux-gnu-gcc 13.3.0` (`-O2 -S`) on `repro.c`:
-  - Without `plt_io_wmb()`, a normal memory store (`str w9, [x3]`) is followed directly by the relaxed MMIO write `str x2, [x0]` with no store barrier in between.
-  - Adding `dmb oshst` (`plt_io_wmb()`) emits `dmb oshst` between the prior normal store and the MMIO doorbell write.
-- `herd7 7.58` AArch64 litmus model (`repro.litmus`):
-  - Without `dmb oshst` (`str` to normal memory followed by `str` to doorbell and trailing `dmb ld`): `Observation DPDK_CN10K_WFE_A64_Bug Sometimes 1 3` (`1:X0=1; 1:X2=0;`).
-  - With `dmb oshst` before the doorbell write: `Observation DPDK_CN10K_WFE_A64_Fix Never 0 3`.
+No functional change for valid port ids.
 
-Full DPDK tree builds (`RTE_ARM_USE_WFE`) and CN10K hardware runs were not executed in this environment.
+Fixes: 43eda38f51a8 ("app/testpmd: support port and encap for sample action")
+Cc: stable@dpdk.org
 
-## Impact
-
-When built with `RTE_ARM_USE_WFE` enabled, prior normal-memory packet or descriptor writes performed while holding the previous event tag are not ordered before the `SSOW_LF_GWS_OP_GET_WORK0` doorbell write, which signals the SSO hardware to release/reschedule the workslot.
-
-## Suggested Fix
-
-Insert `plt_io_wmb();` before `plt_write64(gw.u64[0], ws->base + SSOW_LF_GWS_OP_GET_WORK0);` in both `RTE_ARM_USE_WFE` branches of `cn10k_sso_hws_get_work()` in `drivers/event/cnxk/cn10k_worker.h` (and consider the same in `cn20k_worker.h`). Note that GitHub Issues are disabled on `DPDK/dpdk`, so submission should go through DPDK Bugzilla or `dev@dpdk.org`.
-
-Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
+Signed-off-by: Linda Wang <linda.wang@jaguarmicro.com>
+Reviewed-by: Joey Xing <joey.xing@jaguarmicro.com>
 ---
-diff --git a/drivers/event/cnxk/cn10k_worker.h b/drivers/event/cnxk/cn10k_worker.h
---- a/drivers/event/cnxk/cn10k_worker.h
-+++ b/drivers/event/cnxk/cn10k_worker.h
-@@ -257,6 +257,7 @@
- 	register uint64_t x0 __asm("x0") = (uint64_t)gw.u64[0];
- 	register uint64_t x1 __asm("x1") = (uint64_t)gw.u64[1];
- #if defined(RTE_ARM_USE_WFE)
-+	plt_io_wmb();
- 	plt_write64(gw.u64[0], ws->base + SSOW_LF_GWS_OP_GET_WORK0);
- 	asm volatile(PLT_CPU_FEATURE_PREAMBLE
- 		     "		ldp %[x0], %[x1], [%[tag_loc]]	\n"
-@@ -282,6 +283,7 @@
- 	gw.u64[1] = x1;
- #else
- #if defined(RTE_ARM_USE_WFE)
-+	plt_io_wmb();
- 	plt_write64(gw.u64[0], ws->base + SSOW_LF_GWS_OP_GET_WORK0);
- 	asm volatile(PLT_CPU_FEATURE_PREAMBLE
- 		     "		ldp %[wdata], %H[wdata], [%[tag_loc]]	\n"
+ app/test-pmd/cmdline_flow.c | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
---- repro.c ---
-#include <stdint.h>
-static inline void plt_write64(uint64_t val, volatile void *addr) {
-    asm volatile("str %x[val], [%x[addr]]" : : [val] "r"(val), [addr] "r"(addr));
-}
-void get_work_wfe_buggy(volatile void *op, volatile void *wqe, uint64_t gw0, int *pkt, uint64_t *out) {
-    *pkt = 1;
-    uint64_t x0 = gw0, x1 = 0;
-    plt_write64(gw0, op);
-    asm volatile(
-        "ldp %[x0], %[x1], [%[tag_loc]]\n"
-        "dmb ld\n"
-        : [x0] "+r"(x0), [x1] "+r"(x1)
-        : [tag_loc] "r"(wqe)
-        : "memory");
-    out[0] = x0; out[1] = x1;
-}
-void get_work_wfe_fixed(volatile void *op, volatile void *wqe, uint64_t gw0, int *pkt, uint64_t *out) {
-    *pkt = 1;
-    uint64_t x0 = gw0, x1 = 0;
-    asm volatile("dmb oshst" ::: "memory");
-    plt_write64(gw0, op);
-    asm volatile(
-        "ldp %[x0], %[x1], [%[tag_loc]]\n"
-        "dmb ld\n"
-        : [x0] "+r"(x0), [x1] "+r"(x1)
-        : [tag_loc] "r"(wqe)
-        : "memory");
-    out[0] = x0; out[1] = x1;
-}
-
---- repro.litmus ---
-AArch64 DPDK_CN10K_WFE_A64_Bug
-{ 0:X1=pkt; 0:X3=gws; 1:X1=pkt; 1:X3=gws; }
- P0          | P1          ;
- MOV W0,#1   | LDR W0,[X3] ;
- STR W0,[X1] | DMB OSH     ;
- STR W0,[X3] | LDR W2,[X1] ;
- DMB LD      |             ;
-exists (1:X0=1 /\ 1:X2=0)
+diff --git a/app/test-pmd/cmdline_flow.c b/app/test-pmd/cmdline_flow.c
+index 68560673b4..e2479b7e10 100644
+--- a/app/test-pmd/cmdline_flow.c
++++ b/app/test-pmd/cmdline_flow.c
+@@ -13963,6 +13963,30 @@ cmd_set_raw_parsed_sample(const struct buffer *in)
+ 	RTE_ASSERT(in->command == SET_SAMPLE_ACTIONS);
+ 	data = (struct rte_flow_action *)&raw_sample_confs[idx].data;
+ 	memset(data, 0x00, max_size);
++
++	/* Reject ports that are not probed, so that an invalid destination is
++	 * reported when setting the sample actions instead of when creating
++	 * the flow rule. On failure the buffer stays zeroed, and its first
++	 * element is RTE_FLOW_ACTION_TYPE_END (an empty action list).
++	 */
++	for (i = 0; i < n; i++) {
++		uint16_t pid;
++
++		action = in->args.vc.actions + i;
++		if (action->type == RTE_FLOW_ACTION_TYPE_END)
++			break;
++		if (action->type != RTE_FLOW_ACTION_TYPE_PORT_ID)
++			continue;
++		pid = ((const struct rte_flow_action_port_id *)action->conf)->id;
++		if (pid >= nb_ports || !rte_eth_dev_is_valid_port(pid)) {
++			fprintf(stderr,
++				"Error: set sample_actions %u: port_id %u not probed (max %u)\n",
++				idx, pid,
++				nb_ports ? (unsigned int)(nb_ports - 1) : 0);
++			return;
++		}
++	}
++	i = 0;
+ 	for (; i <= n - 1; i++) {
+ 		action = in->args.vc.actions + i;
+ 		if (action->type == RTE_FLOW_ACTION_TYPE_END)
+-- 
+2.55.0.windows.1
 
