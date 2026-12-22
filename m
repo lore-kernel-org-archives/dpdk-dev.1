@@ -2,78 +2,74 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFF6C606A31A
-	for <dpdk-dev@archiver.kernel.org>; Tue, 22 Dec 2026 03:28:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DA87606A31A
+	for <dpdk-dev@archiver.kernel.org>; Tue, 22 Dec 2026 03:34:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=pQHzi3yf
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=mhFVDpvO
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 54234401CA;
-	Tue, 22 Dec 2026 04:28:41 +0100 (CET)
-Received: from mail-pf1-x432.google.com (mail-pf1-x432.google.com
- [IPv6:2607:f8b0:4864:20::432])
- by mails.dpdk.org (Postfix) with ESMTPS id 69C59401BD
- for <dev@dpdk.org>; Tue, 22 Dec 2026 04:28:39 +0100 (CET)
-Received: by mail-pf1-x432.google.com with SMTP id
- d2e1a72fcca58-8c70c2ab5a2so178977b3a.3
- for <dev@dpdk.org>; Mon, 21 Dec 2026 19:28:39 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id A197A401BD;
+	Tue, 22 Dec 2026 04:34:22 +0100 (CET)
+Received: from mail-pf1-x433.google.com (mail-pf1-x433.google.com
+ [IPv6:2607:f8b0:4864:20::433])
+ by mails.dpdk.org (Postfix) with ESMTPS id E8DA5401BC
+ for <dev@dpdk.org>; Tue, 22 Dec 2026 04:34:20 +0100 (CET)
+Received: by mail-pf1-x433.google.com with SMTP id
+ d2e1a72fcca58-89d6bd67045so188958b3a.0
+ for <dev@dpdk.org>; Mon, 21 Dec 2026 19:34:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797910117;
- x=1798514917; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797910459;
+ x=1798515259; darn=dpdk.org; 
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=5BK3iCf0yWeXULvzfkrddKMTwz6hYDVMCKvjukt+TOQ=;
- b=pQHzi3yfxC07l45kyrqkSHwrdpt/Rm3vnff6S7ifzLUfvu03GO6pDqwjW7e/rFrFEK
- CvpPSX8B9Oy+EEBcg8EtmKVfcujKSJxB+7QbxRbpgs3RTVNI+ll7m89SI1gnt9X4N4jO
- OVbgexPiNsEKhuR5s3vS4ChqzrbZHoVqInJmbJI54FT4kjATSmXg1nQBMWfJELkaVPX6
- 2HcRpw1hwW36OK2c766AW4gSkRf/ikXJBFRWHG5bb71Phu6wLydU+0ddOjLhRqlo3Een
- NI8NzqmYtkdjIx2umg536E20Vjr0kf7qo5H9HnVSoLaogFtqeybkvZ8/R9OsKDS0TGC9
- JP5w==
+ bh=IXsF/LNiXZUCGVReCnq4vns2E/g8S0pjF0D7hm3CCpc=;
+ b=mhFVDpvOi0NUhDz/Pae5DlrhBEje7LIYcMOmRJbQRqrxkJKG4bXygodGcfMFA0/2t1
+ ynm6LM3WSEoj1Ry7BbXya7UaSASzg+GG8utsgehn+j+08JKMpj7E9DLORuSEbeAHO61I
+ pPkDrGJVaM9rOsg/8b9l60g8kYzgoXnCuR2ZGRGqdXtbQCxV+LZ8rdqOmseyu6VzViEF
+ dtV05O/4Lm+5B8YpCYIlR/TqNCaL7yvKvwwqEsmcOfuXClwOdESVjhsEkZM3CTWC9T2b
+ 8+GILrsUGWaIn6NiEzuZELDSacNAIK9xKiGPPJvXbrt0ZEOEXcytR3UsWUEtB7X/EC/z
+ eqzw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797910117; x=1798514917;
+ d=1e100.net; s=20260707; t=1797910459; x=1798515259;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=5BK3iCf0yWeXULvzfkrddKMTwz6hYDVMCKvjukt+TOQ=;
- b=FZN2oztqADaDNbNSVCzFkwM2MnQgzXEQaNWn5CcHp8JaIzIlJpuL11sEm87/ps3wrB
- Z/WHR9MOW47A/GrHKZUXw7aQVqbFq5oJGtYliUWAmqp+jfWnkvvacA5GILOHlOTLraEl
- NxXBQR5N842mkRZCs/EBfjga6ljZsm/QhX0AK9D8wy/wJylfba9XuWB89ebtT4M73CaH
- GIOPIVVW1/iYHZXmPGJ5TNHqwfyA19a+Ve2b7Yq1oJFeH8b3LbtuYxFUanmfmnYyvOvX
- VmhUD/qaoswej2N34/+z4pzWmCyOGwoD5uU8CpRIAtIDPx2zL6VrY6UqilbPxeYXnV+C
- B0WA==
-X-Forwarded-Encrypted: i=1;
- AL+hErFWFoj967Xn8phMBuL7rQSgc43RdKQT0MPKOR3NBG6jlLbZzUD4G5IQ/RfhJxbBS6YC62k=@dpdk.org
-X-Gm-Message-State: AB4q+uHix6jR6rmNHQAEmFKWLEjWPxuxOtcBL8hM1ZhSLDVXW1aU5GHi
- XrFrVHX9r5gsF2NeF8/Q0/3qDDdRXy06q1ejX0lQ1dqDK7XgphgRcnJ7gb6PNGa0x28=
-X-Gm-Gg: AZFdTZd1NKNNtLtmbyD9TLnt1ADE7ml6KmEq2D5qv8I/corOuIZPZOmgFDUaH00ACI0
- jdAR4xxcHR2k7cQ5YYDEdNofWsfVACb3lKtMx9wgnFEye4nwjVakQIV2naFGhxvCBqugVe1elig
- jiduO8f9HiytlrfCEfcc9385DDdc6xp6nMJSY95dNb4kbtq3K7FgfG0O6p0q13su5lMTJ1p5Hhd
- irt2faOI71BO+dNrF/tRIXzRb89mqHli+PMNyX/iNnzwxRWL0p0pxAt8/eM55TzIl9qIfGflirH
- KTLV3WgVETSP1PIQa8YiW41y+Im+0+02BCNxjPqr5KkHy9G65QxOIGCBHSy5SoUcnYetkc88cK3
- lQutrU4nlQ6bZ1nOTogruVRaA92QJrk50mtKKxJkGAEcVIhVfxqLuCUlB3iPsdVNvqpXLJBlnV8
- Xrx1oVZEtbouounrl8NKUSzLdS46aYVRB1Fq/Yuoj20arRIhWME1xebY5O5qV3qVnCmH4mmO/5K
- iKQABbgjf/5TzM2ai5DinSey01uhaNCAQebfs4hrZXABmU44RXhMa8dObmUYmAe25VJTD6dc5ld
- nqVvWu/IExAWy6YCz1WUhTtpf/41PAa/W5P7DjTOQVEZqJ9u0Mxl+J7TOKaFrKtHEi5CAi6pmkl
- 6by2ZfDqL9ZQeZHf5
-X-Received: by 2002:a17:90b:3849:b0:3bb:7551:85ce with SMTP id
- 98e67ed59e1d1-3bbbb420f74mr678826a91.23.1797910117534; 
- Mon, 21 Dec 2026 19:28:37 -0800 (PST)
+ bh=IXsF/LNiXZUCGVReCnq4vns2E/g8S0pjF0D7hm3CCpc=;
+ b=F8p+7ptso6JF675TEMtF2SHI+k0c9XDi/wNkF8E+eRu6+eSFOBxtv8Z55CKVuIvoNJ
+ uyJNqz4qx+VwyMeKOttdGbn4SSBivig1xtSKAKXeXBV0oinB6oMQ9lfUt8IIn52i8U7Q
+ bbMMQFzENGntHGVC8ynhQXl3mC2vp9JegO68sbhKE0kQi2xovGd4Z69rDk0YhhHlJ86u
+ 6cNEOGYupOXap71YgLgMOaRjH+yl0JQbzrQYhj7ieXS0L3azdCAgGd7Yd71zZCIxvOkc
+ 2fa75ui7sWJ0JXEmeVVixMpUfOWCEbpxRIKyxpoNCDjAMu3wGyJXygWEzP2+akD6hUqY
+ uifQ==
+X-Gm-Message-State: AB4q+uHaD13/d3YL0TGn6+sqGwPct67CS4nlhfDZnj76oyYfdNX2t/nN
+ 7VuxyNGpl/vMldNB7sTVN/z+Yd5RHytFgGwfIvLWGgI/NjXah1RQP37asrQaQn7ZQXo=
+X-Gm-Gg: AZFdTZe5VbwaA/pUWWN5sig9UTh9JVAXtDTFBwd6fQm3ed3P/A4P6KfK7pQeZwqDbw0
+ vF9G3VCuhHqtkbzYeL7r+d7zkT6IXvnPgTRfBpOsYHl7rU8RrJuR3l1bwD0YsPWXDKLGzGYwNBh
+ 2rOx+rlj3yjW4MssohHSlrlNe5OAsAKFhcxoYJBrvHVovjqprQFVIMkvX6dDNwOI+7Y+EVSTcQZ
+ eB4jevRl68om9xJ/jvhPC67HzKAGXqknfg2Z27bifhbL0DcVlMVORWpxu1va4EcrYjdUSgxLCb6
+ KcZKyO/R750Ke9T4Tri+Fb59c8N5AiFZvMZpGV+PzD5yrQLIvTb1SBTlLp6ov2IqGl+9ct83ToO
+ 1dxG6q+O3Dft4Qp+Ne9Q7eFO8XxYXfQKm2q1rAhunwKO9k+lFVQQ6PAxTIQNcDqPHfkst/F902m
+ xctUiFwvYyTednYiwnFSlNF6Bl8yN1s2Q99sIm0JPhiPL6QogCpyiQtgMgreFskqywR3xTtPatG
+ iDUapbSm7v+R7VsleR+pTXYsw1NDzB2LSUSLWvEyMsduRlSgWCB75PGnIDqrZ7PPKekzMG8LDmH
+ nEEdkCKsdK3cbfQSf20ZDP8k63oaoMrQZCuui3apA71n4Z+E+BQGvetznBS/FdEKD5ieytE2rzZ
+ gKDZpTMVm2LLeEgV8K4Zgl0JP6IAQ4GvLEAXd9zU=
+X-Received: by 2002:a17:90b:4a90:b0:3ac:860e:1af9 with SMTP id
+ 98e67ed59e1d1-3bbbb8db03amr483960a91.41.1797910459194; 
+ Mon, 21 Dec 2026 19:34:19 -0800 (PST)
 Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b9b060bc78sm14374633a91.6.2026.12.21.19.28.36
+ 98e67ed59e1d1-3b9a9a72c6dsm14752027a91.11.2026.12.21.19.34.18
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 19:28:37 -0800 (PST)
-Date: Mon, 21 Dec 2026 19:28:35 -0800
+ Mon, 21 Dec 2026 19:34:19 -0800 (PST)
+Date: Mon, 21 Dec 2026 19:34:17 -0800
 From: Stephen Hemminger <stephen@networkplumber.org>
-To: Maxime Gouin <maxime.gouin@6wind.com>
-Cc: shaibran@amazon.com, evgenys@amazon.com, amitbern@amazon.com,
- atrwajee@amazon.com, dev@dpdk.org, stable@dpdk.org
-Subject: Re: [PATCH v2] net/ena: create Tx queues before Rx queues on start
-Message-ID: <20261221192835.2d0ceea5@phoenix.local>
-In-Reply-To: <20261221155646.12411-1-maxime.gouin@6wind.com>
-References: <20261218104440.257682-1-maxime.gouin@6wind.com>
- <20261221155646.12411-1-maxime.gouin@6wind.com>
+To: "Jasper Tran O'Leary" <jtranoleary@google.com>
+Cc: dev@dpdk.org
+Subject: Re: [PATCH v3 00/10] net/gve: support proactive device reset
+Message-ID: <20261221193417.27e98c3a@phoenix.local>
+In-Reply-To: <20261222001513.3953229-1-jtranoleary@google.com>
+References: <20261222001513.3953229-1-jtranoleary@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
@@ -88,86 +84,112 @@ List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
 X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 21 Dec 2026 16:56:39 +0100
-Maxime Gouin <maxime.gouin@6wind.com> wrote:
+On Tue, 22 Dec 2026 00:15:00 +0000
+"Jasper Tran O'Leary" <jtranoleary@google.com> wrote:
 
-> On AWS m8i instances, the device stops delivering packets after a port
-> restart: after dev_stop and dev_start, the Rx queues get no packet and
-> rx_missed_errors increases, with no error reported by the driver. The
-> first start after the probe works. The state persists across a probe of
-> the DPDK driver, only a probe of the Linux ena driver recovers it. The
-> same driver works on m6i instances, and the Linux driver survives an
-> ip link down/up on m8i.
+> This series adds support for proactive device reset
+> (RTE_ETH_ERROR_HANDLE_MODE_PROACTIVE) to the GVE driver, superseding the
+> previous passive reset convention for device-initiated resets while
+> keeping application-initiated resets via rte_eth_dev_reset() supported.
+> When the device requests a reset on a started port, the driver
+> automatically recovers the control plane and recreates Rx and Tx queues
+> without requiring the application to manually reconfigure or restart the
+> port.
 > 
-> It can be reproduced with testpmd: port stop, then port start.
+> To support automatic recovery safely while traffic is running, this
+> series:
+> - Fixes a pre-existing leak of the flow subsystem on device init
+>   failure.
+> - Saves Rx and Tx queue setup parameters and alternates queue memzone
+>   names across reset generations so replacement queues can be allocated
+>   before retiring old queue memory.
+> - Defers freeing retired queue memory ("zombie" queues) until after a
+>   grace period so concurrent datapath threads can safely drain after
+>   packet burst functions are redirected to dummy handlers.
+> - Splits device resource setup and teardown into host memory allocation
+>   and hardware configuration so host DMA memory can be retained across
+>   resets and re-registered with the device.
+> - Keeps the admin queue lock for the lifetime of the device and fails
+>   admin queue commands cleanly while the admin queue is down, so the
+>   control plane can be torn down and rebuilt from the driver's own
+>   thread.
+> - Adds a non-recursive reset mutex and moves device status polling off
+>   the shared DPDK alarm/interrupt thread onto a dedicated control thread
+>   running while the port is started.
+> - Implements proactive recovery and emits the standard DPDK recovery
+>   lifecycle events (RTE_ETH_EVENT_ERR_RECOVERING,
+>   RTE_ETH_EVENT_RECOVERY_SUCCESS, and RTE_ETH_EVENT_RECOVERY_FAILED).
 > 
-> The driver starts the Rx queues, which posts their buffers and writes
-> the Rx doorbells, then creates the Tx queues. Writing the Rx doorbell
-> again after the creation of the Tx queues, with the same tail, restores
-> the reception: the device seems to lose the Rx doorbell value when a Tx
-> queue is created afterwards.
+> v3:
+> - Inline adminq_lock acquisition in base/gve_adminq.c instead of a
+>   split-lock helper to satisfy Clang -Wthread-safety-analysis on FreeBSD.
+> - Release the control plane before flow and device resource teardown in
+>   gve_internal_recover_device() and gve_dev_reset(), skipping AdminQ
+>   teardown commands when the admin queue is already down.
+> - Clarify the active_flows handle validation comment in
+>   gve_destroy_flow_rule_locked().
+> - Move device status thread state into process-private memory and sleep
+>   using pthread_cond_timedwait() on a CLOCK_MONOTONIC condition variable
+>   for immediate stop/reset/close wakeup (also exiting cleanly on failed
+>   recovery and removing the RTE_ATOMIC(uint32_t) run flag flagged by
+>   checkpatch).
 > 
-> The Linux driver creates the Tx queues first, and posts the Rx buffers
-> once all the queues are created. With testpmd on m8i, either creating
-> the Tx queues first or posting the Rx buffers after the creation of all
-> the queues keeps the Rx working after a restart.
+> v2:
+> - Rebase onto latest dpdk-next-net.
+> - Separate application-initiated rte_eth_dev_reset() (leaves the port
+>   stopped and unconfigured) from proactive recovery on a started port;
+>   free the control plane before the queues in gve_dev_reset().
+> - Run the device status polling thread only while the port is started,
+>   sleeping one poll interval before the first check, deferring recovery
+>   until fast-path ops are installed, and using an atomic run flag.
+> - Recreate queues before retiring the old ones using two-generation
+>   memzone names, redirect tx_pkt_prepare alongside burst handlers,
+>   update link status atomically, track QPL registration, carry over
+>   queue statistics, and free retired queues on stop or prior to reuse.
+> - Keep the admin queue lock for the device lifetime and fail commands
+>   with -ENODEV while the admin queue is down.
+> - Guard RSS and flow rule operations with a non-recursive reset mutex
+>   (returning EBUSY during a reset), preserve RSS and MTU across
+>   recovery, and tear down and re-initialize the flow subsystem so
+>   software state matches hardware.
+> - Update documentation and release notes for proactive recovery
+>   semantics, retained state, callback restrictions, and mempool sizing.
 > 
-> Create the Tx queues before the Rx queues.
+> Jasper Tran O'Leary (9):
+>   net/gve: free flow subsystem on dev init failure
+>   net/gve: snapshot queue configurations
+>   net/gve: add deferred queue memory reclamation
+>   net/gve: separate device resource alloc and config
+>   net/gve: add dedicated mutex for device reset
+>   net/gve: keep admin queue lock for the device lifetime
+>   net/gve: add check for device reset to AQ ctrl ops
+>   net/gve: implement proactive device reset
+>   net/gve: remove unused device reset parameter
 > 
-> Fixes: df238f84c0a2 ("net/ena: recreate HW IO rings on start and stop")
-> Cc: stable@dpdk.org
+> Joshua Washington (1):
+>   net/gve: move dev status poller to its own thread
 > 
-> Signed-off-by: Maxime Gouin <maxime.gouin@6wind.com>
-> ---
+>  doc/guides/nics/gve.rst                |  109 ++-
+>  doc/guides/rel_notes/release_27_03.rst |    7 +-
+>  drivers/net/gve/base/gve_adminq.c      |   48 +-
+>  drivers/net/gve/gve_ethdev.c           | 1185 +++++++++++++++++++-----
+>  drivers/net/gve/gve_ethdev.h           |   93 +-
+>  drivers/net/gve/gve_flow_rule.c        |  122 ++-
+>  drivers/net/gve/gve_rx.c               |   92 +-
+>  drivers/net/gve/gve_rx_dqo.c           |   93 +-
+>  drivers/net/gve/gve_tx.c               |   85 +-
+>  drivers/net/gve/gve_tx_dqo.c           |   89 +-
+>  10 files changed, 1561 insertions(+), 362 deletions(-)
+> 
 
-This needs review from ENA maintainer.
+Merged this to next-net.
 
-The AI review also said:
-
-On Mon, 21 Dec 2026 16:56:39 +0100
-Maxime Gouin <maxime.gouin@6wind.com> wrote:
-
-> Create the Tx queues before the Rx queues.
-
-The reordering and the error unwind look correct.
-
-Info:
-
-1. Multiple Rx queues
-
-ena_queue_start() creates one Rx queue, posts its buffers and rings its
-doorbell before the next Rx queue is created. So with more than one Rx
-queue there are still queue creations after a doorbell write. Linux
-avoids that by posting only after all queues exist.
-
-The commit message does not say how many Rx queues were tested, and
-testpmd defaults to one. Was this tested on m8i with --rxq=4 --txq=4,
-with traffic seen on every Rx queue after the restart? If so, please
-add that to the commit message.
-
-If later Rx queues do break earlier ones, the fix is to move
-ena_populate_rx_queue() out of ena_queue_start() and call it in a
-second loop once all the queues are created.
-
-It would also help if the Amazon maintainers could confirm the device
-behavior, since the doorbell loss is inferred from testing.
-
-2. Pre-existing, not introduced by this patch
-
-In ena_queue_start(), a partial Rx fill leaks the mbufs that were
-already posted. The queue is destroyed but its buffers are not freed,
-and the unwind in ena_queue_start_all() skips the failing queue.
-For a separate patch:
-
-	if (rc != bufs_num) {
-		ena_com_destroy_io_queue(&ring->adapter->ena_dev,
-					 ENA_IO_RXQ_IDX(ring->id));
-		ena_rx_queue_release_bufs(ring);
-
-Reviewed-by: Stephen Hemminger <stephen@networkplumber.org>
+Longer term, with multiple PMD's now doing there own thing around soft
+reset this really needs to be part of the hotplug infrastructure.
+But that is a lot of refactoring across multiple devices.
