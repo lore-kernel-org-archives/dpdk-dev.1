@@ -2,60 +2,82 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E07D606A338
-	for <dpdk-dev@archiver.kernel.org>; Tue, 22 Dec 2026 03:17:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFF6C606A31A
+	for <dpdk-dev@archiver.kernel.org>; Tue, 22 Dec 2026 03:28:43 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=pQHzi3yf
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 3D463401BD;
-	Tue, 22 Dec 2026 04:16:58 +0100 (CET)
-Received: from smtpbgbr1.qq.com (smtpbgbr1.qq.com [54.207.19.206])
- by mails.dpdk.org (Postfix) with ESMTPS id 495B1401BC
- for <dev@dpdk.org>; Tue, 22 Dec 2026 04:16:54 +0100 (CET)
-X-QQ-mid: zesmtpgz4t1797909405t8372924a
-X-QQ-Originating-IP: Cv89h/QXuhGG/KM/KD+bMSg39H9w+wU061ZnsyuwpN8=
-Received: from nic-Precision-7920-Tower.. ( [203.174.112.180])
- by bizesmtp.qq.com (ESMTP) with 
- id ; Tue, 22 Dec 2026 11:16:43 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 7611173813909369564
-EX-QQ-RecipientCnt: 7
-From: Wenbo Cao <caowenbo@mucse.com>
-To: Stephen Hemminger <stephen@networkplumber.org>
-Cc: Wenbo Cao <caowenbo@mucse.com>, Thomas Monjalon <thomas@monjalon.net>,
- dev@dpdk.org, Anatoly Burakov <anatoly.burakov@intel.com>,
- yaojun@mucse.com, dong100@mucse.com
-Subject: Re: [RFC 00/26] net/rnpgbe: add Mucse N210 and N500 PMD
-Date: Tue, 22 Dec 2026 11:16:42 +0800
-Message-ID: <D63BCC037C3779C0+20261222031642.2160375-1-caowenbo@mucse.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261221094042.022ad5a4@phoenix.local>
-References: <9DD8EFB94C1ED29D+20261219102129.927297-1-caowenbo@mucse.com>
- <20261219103358.2d2d93f4@phoenix.local>
- <471ACFF84FC71E71+20261221024025.1868692-1-caowenbo@mucse.com>
- <gYKtQaJLQMO_Au9J0swo_g@monjalon.net> <20261221094042.022ad5a4@phoenix.local>
+	by mails.dpdk.org (Postfix) with ESMTP id 54234401CA;
+	Tue, 22 Dec 2026 04:28:41 +0100 (CET)
+Received: from mail-pf1-x432.google.com (mail-pf1-x432.google.com
+ [IPv6:2607:f8b0:4864:20::432])
+ by mails.dpdk.org (Postfix) with ESMTPS id 69C59401BD
+ for <dev@dpdk.org>; Tue, 22 Dec 2026 04:28:39 +0100 (CET)
+Received: by mail-pf1-x432.google.com with SMTP id
+ d2e1a72fcca58-8c70c2ab5a2so178977b3a.3
+ for <dev@dpdk.org>; Mon, 21 Dec 2026 19:28:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797910117;
+ x=1798514917; darn=dpdk.org; 
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=5BK3iCf0yWeXULvzfkrddKMTwz6hYDVMCKvjukt+TOQ=;
+ b=pQHzi3yfxC07l45kyrqkSHwrdpt/Rm3vnff6S7ifzLUfvu03GO6pDqwjW7e/rFrFEK
+ CvpPSX8B9Oy+EEBcg8EtmKVfcujKSJxB+7QbxRbpgs3RTVNI+ll7m89SI1gnt9X4N4jO
+ OVbgexPiNsEKhuR5s3vS4ChqzrbZHoVqInJmbJI54FT4kjATSmXg1nQBMWfJELkaVPX6
+ 2HcRpw1hwW36OK2c766AW4gSkRf/ikXJBFRWHG5bb71Phu6wLydU+0ddOjLhRqlo3Een
+ NI8NzqmYtkdjIx2umg536E20Vjr0kf7qo5H9HnVSoLaogFtqeybkvZ8/R9OsKDS0TGC9
+ JP5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797910117; x=1798514917;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=5BK3iCf0yWeXULvzfkrddKMTwz6hYDVMCKvjukt+TOQ=;
+ b=FZN2oztqADaDNbNSVCzFkwM2MnQgzXEQaNWn5CcHp8JaIzIlJpuL11sEm87/ps3wrB
+ Z/WHR9MOW47A/GrHKZUXw7aQVqbFq5oJGtYliUWAmqp+jfWnkvvacA5GILOHlOTLraEl
+ NxXBQR5N842mkRZCs/EBfjga6ljZsm/QhX0AK9D8wy/wJylfba9XuWB89ebtT4M73CaH
+ GIOPIVVW1/iYHZXmPGJ5TNHqwfyA19a+Ve2b7Yq1oJFeH8b3LbtuYxFUanmfmnYyvOvX
+ VmhUD/qaoswej2N34/+z4pzWmCyOGwoD5uU8CpRIAtIDPx2zL6VrY6UqilbPxeYXnV+C
+ B0WA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFWFoj967Xn8phMBuL7rQSgc43RdKQT0MPKOR3NBG6jlLbZzUD4G5IQ/RfhJxbBS6YC62k=@dpdk.org
+X-Gm-Message-State: AB4q+uHix6jR6rmNHQAEmFKWLEjWPxuxOtcBL8hM1ZhSLDVXW1aU5GHi
+ XrFrVHX9r5gsF2NeF8/Q0/3qDDdRXy06q1ejX0lQ1dqDK7XgphgRcnJ7gb6PNGa0x28=
+X-Gm-Gg: AZFdTZd1NKNNtLtmbyD9TLnt1ADE7ml6KmEq2D5qv8I/corOuIZPZOmgFDUaH00ACI0
+ jdAR4xxcHR2k7cQ5YYDEdNofWsfVACb3lKtMx9wgnFEye4nwjVakQIV2naFGhxvCBqugVe1elig
+ jiduO8f9HiytlrfCEfcc9385DDdc6xp6nMJSY95dNb4kbtq3K7FgfG0O6p0q13su5lMTJ1p5Hhd
+ irt2faOI71BO+dNrF/tRIXzRb89mqHli+PMNyX/iNnzwxRWL0p0pxAt8/eM55TzIl9qIfGflirH
+ KTLV3WgVETSP1PIQa8YiW41y+Im+0+02BCNxjPqr5KkHy9G65QxOIGCBHSy5SoUcnYetkc88cK3
+ lQutrU4nlQ6bZ1nOTogruVRaA92QJrk50mtKKxJkGAEcVIhVfxqLuCUlB3iPsdVNvqpXLJBlnV8
+ Xrx1oVZEtbouounrl8NKUSzLdS46aYVRB1Fq/Yuoj20arRIhWME1xebY5O5qV3qVnCmH4mmO/5K
+ iKQABbgjf/5TzM2ai5DinSey01uhaNCAQebfs4hrZXABmU44RXhMa8dObmUYmAe25VJTD6dc5ld
+ nqVvWu/IExAWy6YCz1WUhTtpf/41PAa/W5P7DjTOQVEZqJ9u0Mxl+J7TOKaFrKtHEi5CAi6pmkl
+ 6by2ZfDqL9ZQeZHf5
+X-Received: by 2002:a17:90b:3849:b0:3bb:7551:85ce with SMTP id
+ 98e67ed59e1d1-3bbbb420f74mr678826a91.23.1797910117534; 
+ Mon, 21 Dec 2026 19:28:37 -0800 (PST)
+Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b9b060bc78sm14374633a91.6.2026.12.21.19.28.36
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 21 Dec 2026 19:28:37 -0800 (PST)
+Date: Mon, 21 Dec 2026 19:28:35 -0800
+From: Stephen Hemminger <stephen@networkplumber.org>
+To: Maxime Gouin <maxime.gouin@6wind.com>
+Cc: shaibran@amazon.com, evgenys@amazon.com, amitbern@amazon.com,
+ atrwajee@amazon.com, dev@dpdk.org, stable@dpdk.org
+Subject: Re: [PATCH v2] net/ena: create Tx queues before Rx queues on start
+Message-ID: <20261221192835.2d0ceea5@phoenix.local>
+In-Reply-To: <20261221155646.12411-1-maxime.gouin@6wind.com>
+References: <20261218104440.257682-1-maxime.gouin@6wind.com>
+ <20261221155646.12411-1-maxime.gouin@6wind.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:mucse.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: NMMSTmykDl9b2vvpHMcYt+X9sn2TB8umqpPNLVXflwNacOIf592HpiGA
- D573JYGfVLRuJBr6zBkg1zBvCYig8CenyIr5JcXblF7sMNEJrT+iECtnN+pLWM7pbVfx4E3
- VruwQemgt41v2yBFpRZ9BcHIEZ7PrCkj7ZpE/UGgnLtsn635aqcqYPwyvJj+XmVAEXy4AoP
- fHd/myPE4Z/1I+1lgknBOF7otUzuFQe5anXyAlsTlYYRWdG6gXrHtcg6141b3XX0w7TxkWj
- ss71vGBKlLC/lRrsuYJVAdDOgauFxyQPp+t+2QeLNVQKh2KXOfDMlxXA6XZUrl0GRT4rwoy
- MxFmjF8dAzq80YFI7K4W/kN0OYL3kgtM9xg4hZFVEAG2hf8OeJYz0zJU79wtFNzgIcGf7Eh
- U6dNlsIF0l8Y1iWKMJmqhUCtqROtAmC4t+eCMbVg2MXmjvuWZrVCpOhv1EbWoXlGpUb69/z
- DLkbIKWhDOuQR4mfEaq65yumWCFTKykqIRPLetpGqW88dTeRmjsDluuyfHfA7wWz/nz8ES0
- NUpHHqBS0w2+iJMxfYTpekmsLsDfsNNS0enR64JRencF0bRFWAV5+EgxLTvNpY44IoTUL35
- fn+wYAfd/3Ostw7vnLtTxSlGX0dPnb9xQ7oR5z42nPpTvuShZEaFBzt2DtFCLt5sSQtqAzx
- IwKc7X8ViXb6qHwKLOgberE/DX0GDFgIDKUGzI2hzBNXdyHH+AqazssgV4P/TrB2YOYWgOO
- jgNcmjV+mxeAHYO0z/TW6DXQlBkyZRP8DPogNUgEIqeI/Hp4xZUqZM5RuyUNHG5KwPefWP6
- wR1e1qy8uaii5YYQ75eBz+UP8VIUHcHkwLdXPRfgA/XqEgVVyCZd0zHb7oSUSjd0LlpUjY7
- xNC0wFCly2e10j1y8/nGGW3o1861/p2Hw8ABVwnFje7WHZ+CcgBY3jpQatubB+k+2B6TPb0
- sEKI/DmOIxRqf6g7fgtd/ai6QewEpN7vNq5Kazhc5166816zHryN1OsJUIG73+/gs06sBdu
- kzoMzsXfGJRWtM1xx2hVvy0IaDSUmccepIVyZbW16mDtA+v4G3
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-X-QQ-RECHKSPAM: 0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,36 +87,87 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Stephen, Thomas,
+On Mon, 21 Dec 2026 16:56:39 +0100
+Maxime Gouin <maxime.gouin@6wind.com> wrote:
 
-Thanks for the suggestion and the e1000 example.
+> On AWS m8i instances, the device stops delivering packets after a port
+> restart: after dev_stop and dev_start, the Rx queues get no packet and
+> rx_missed_errors increases, with no error reported by the driver. The
+> first start after the probe works. The state persists across a probe of
+> the DPDK driver, only a probe of the Linux ena driver recovers it. The
+> same driver works on m6i instances, and the Linux driver survives an
+> ip link down/up on m8i.
+> 
+> It can be reproduced with testpmd: port stop, then port start.
+> 
+> The driver starts the Rx queues, which posts their buffers and writes
+> the Rx doorbells, then creates the Tx queues. Writing the Rx doorbell
+> again after the creation of the Tx queues, with the same tail, restores
+> the reception: the device seems to lose the Rx doorbell value when a Tx
+> queue is created afterwards.
+> 
+> The Linux driver creates the Tx queues first, and posts the Rx buffers
+> once all the queues are created. With testpmd on m8i, either creating
+> the Tx queues first or posting the Rx buffers after the creation of all
+> the queues keeps the Rx working after a restart.
+> 
+> Create the Tx queues before the Rx queues.
+> 
+> Fixes: df238f84c0a2 ("net/ena: recreate HW IO rings on start and stop")
+> Cc: stable@dpdk.org
+> 
+> Signed-off-by: Maxime Gouin <maxime.gouin@6wind.com>
+> ---
 
-We also looked at how the Intel PMDs share code under
-drivers/net/intel/common/ and would like to propose a similar
-layout for Mucse:
+This needs review from ENA maintainer.
 
-    drivers/net/mucse/
-        common/
-        rnp/
-        rnpgbe/
+The AI review also said:
 
-The two hardware families have different feature sets and
-offload capabilities. Separate build targets would allow their
-build dependencies and platform requirements to evolve
-independently, while allowing users to build and deploy only
-the PMD they need.
+On Mon, 21 Dec 2026 16:56:39 +0100
+Maxime Gouin <maxime.gouin@6wind.com> wrote:
 
-We would retain the existing librte_net_rnp library name and
-share firmware definitions, mailbox helpers, DMA register
-definitions, and common RSS and VLAN operations in common/.
+> Create the Tx queues before the Rx queues.
 
-Would this approach be acceptable?
+The reordering and the error unwind look correct.
 
-Thanks,
-Wenbo
+Info:
+
+1. Multiple Rx queues
+
+ena_queue_start() creates one Rx queue, posts its buffers and rings its
+doorbell before the next Rx queue is created. So with more than one Rx
+queue there are still queue creations after a doorbell write. Linux
+avoids that by posting only after all queues exist.
+
+The commit message does not say how many Rx queues were tested, and
+testpmd defaults to one. Was this tested on m8i with --rxq=4 --txq=4,
+with traffic seen on every Rx queue after the restart? If so, please
+add that to the commit message.
+
+If later Rx queues do break earlier ones, the fix is to move
+ena_populate_rx_queue() out of ena_queue_start() and call it in a
+second loop once all the queues are created.
+
+It would also help if the Amazon maintainers could confirm the device
+behavior, since the doorbell loss is inferred from testing.
+
+2. Pre-existing, not introduced by this patch
+
+In ena_queue_start(), a partial Rx fill leaks the mbufs that were
+already posted. The queue is destroyed but its buffers are not freed,
+and the unwind in ena_queue_start_all() skips the failing queue.
+For a separate patch:
+
+	if (rc != bufs_num) {
+		ena_com_destroy_io_queue(&ring->adapter->ena_dev,
+					 ENA_IO_RXQ_IDX(ring->id));
+		ena_rx_queue_release_bufs(ring);
+
+Reviewed-by: Stephen Hemminger <stephen@networkplumber.org>
