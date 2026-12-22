@@ -2,75 +2,75 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 390A7606A333
-	for <dpdk-dev@archiver.kernel.org>; Tue, 22 Dec 2026 17:11:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B295E606A333
+	for <dpdk-dev@archiver.kernel.org>; Tue, 22 Dec 2026 17:12:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=q1BOA9Vj
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Off6rDJy
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id D8005401DB;
-	Tue, 22 Dec 2026 18:11:36 +0100 (CET)
-Received: from mail-pl1-x62a.google.com (mail-pl1-x62a.google.com
- [IPv6:2607:f8b0:4864:20::62a])
- by mails.dpdk.org (Postfix) with ESMTPS id B6953401CC
- for <dev@dpdk.org>; Tue, 22 Dec 2026 18:11:35 +0100 (CET)
-Received: by mail-pl1-x62a.google.com with SMTP id
- d9443c01a7336-2f76bb5e893so7169725ad.2
- for <dev@dpdk.org>; Tue, 22 Dec 2026 09:11:35 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id A7DC6401DB;
+	Tue, 22 Dec 2026 18:12:10 +0100 (CET)
+Received: from mail-pg1-x52e.google.com (mail-pg1-x52e.google.com
+ [IPv6:2607:f8b0:4864:20::52e])
+ by mails.dpdk.org (Postfix) with ESMTPS id 31DD6401CC
+ for <dev@dpdk.org>; Tue, 22 Dec 2026 18:12:09 +0100 (CET)
+Received: by mail-pg1-x52e.google.com with SMTP id
+ 41be03b00d2f7-ccca948203aso442100a12.3
+ for <dev@dpdk.org>; Tue, 22 Dec 2026 09:12:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797959494;
- x=1798564294; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797959528;
+ x=1798564328; darn=dpdk.org; 
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=Hfv2LSiVe7tY8rrwaP6/Z8gmrzjPYBQnLP5N1l1iWwo=;
- b=q1BOA9VjiYUlHzfRzG0PYu5e7mZ7BaaOKlKlJIhP1aWYMx1JjutSs1jSOLWjPlbr+p
- pjkW+oD9ubb6az+AzVmBORHgo6AUOjnCMkXh+B4gq8AA+1Md2awfzJwgc3B0U6tsyKSA
- +Drmn5qnY79zQtwOpyb0b5G2C7g2qZAdBak5Iso27xX6iNvuXIRxxYeZlBnJBX208fqF
- qEkh2FOWAZD3r7j4KBlWFnUAPARQy9z+dIfXA3Y5u78n3LGBOmy9RYGGY5aFnByBzBkT
- EAZ8zz3ELQ3nDlbkotG6b7anz51P2LEV1CmBs/y1FkVG1Gnl5aahdugZGC9EKPqeGOY7
- qt7Q==
+ bh=CZ63vLNk0UDR3HDHh3Y6gT2Ie81gqMIlqYnYB1WdXcw=;
+ b=Off6rDJy8gph7AJPzWx6ZxwDvuI8Mh/Ukzz6GV+Di8I2xvDO5Y+Vx7XSbv6iNxYaFK
+ vhXwnOnCFq2ZjGNejL0ZF0Km+yZd4Y3LJU9idvYSGxcW8FBD+VdU0Os5fFvNEDKIIOI/
+ lLNVMDcWfsa2tAOlkdnl/mkpfc0CNgnnkHedQqyXRWu73RCIhDcbc2228o8b1N5TKPGb
+ W/z0XRJEwJnv3XwwH+TM2n/hxuTWHRJfukDoUxCeFrJRpRqk6qbWvjRHQrny/SHBcPtQ
+ CjL52KrH23uVh/pilWANv+sKNXaFDpc1ZA6VTRj9XQLVdlN0qHq5p2j10hMeDjQHB1VT
+ dxYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797959494; x=1798564294;
+ d=1e100.net; s=20260707; t=1797959528; x=1798564328;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=Hfv2LSiVe7tY8rrwaP6/Z8gmrzjPYBQnLP5N1l1iWwo=;
- b=RzjxYaQnlWZpIxGQRsQfx8GoktCLExReFYuNhMrI9XS1nLe2ENyXVTML0IkchA8Zza
- blc8dL7f17PVfUn+B3R6HLdjre5FA3eCMjMyjVIzqxDx59tFre9by7X9s0H0CGZb2VXk
- oHD63UR0W0uS6de7QWM1xPh0H6OclPtLlHnUcFCLPoYVqavTmD/jRLqdHwU9prayalOX
- TnjBVUNm8giBgXjKPZbmHHGblHU2u1O5Tf16y7PGIt60p9dkr2YdnzAbE6CaMVWK0nd7
- w894jaG/cswLuIGi+ceJJGBfajS4fIGjVEZJh+DJ8+4cl2aYzI6vIMQ9pvSmMrXPU27a
- wMag==
-X-Gm-Message-State: AB4q+uEcfXk87vUQJtrn3je8G/UaeWcijVfBSl3rqetVMKBCwSLBac7+
- yfYRf+pPp7Td1KXHUAmxv7/UwVBQosXLdw6m3gpZJpj6MTaXnLlb3ODIGcw7zO09vpA=
-X-Gm-Gg: AZFdTZeRX9bbllk94+egrXnFs9qaX2mc3oFv04m9Gk7D/jjSulOTqtS9iJjEPibjWb1
- 8Uu6q+OR1DFaL7bSy4HpMme7r2eMVdt2SJ9nHlm6hS3rjktCGSf3oZko8gftqKTiuEhvR/SnNnA
- u3aKs+ATcxfCLwhNrA9b6I2cG+tryYr60IOYNFkqfSEeIx1Ctv/rzpfb097OpyYZoNB10DbxBZN
- EYU+cXzwG9BUgz0DjbIoRvuQjge8kHda03CXYmLXIHM2gWPPx9orzZOMQyJNf8NmxvnhehWwF8h
- vX/3b8vUvtrtFGjcK5IWvY+SCwrKSaeX4+0116dD/H08+Kxd6YhgSAZ7tFweAHaTPmwZ8K1YmPE
- S5bBhqgOvGpia46Beo2xuf9+7rIFCA7aGIiBE4Bkz229lxSS0syXHOYrXnxgsTEvOCZbTrbKm/u
- 2wk5x51ciB/pUYTU9J7butn69rzrUycKyNsXc/nEBcOc9Ifn5D4dboFvTAlXxHYbRADNQ+R/yQO
- c1sKgu3pJaEJ4Suoj/LaY1uEsT9qJ21dMSg3Da+szv8jHHVI8ZFqSZGIzg931tNsDh+VJq9TMvg
- u0zsuiDIo0Nd0qgjFFM5NQfAusi70cTWE0SYt4Idb4IURixUKgHTes4RR49YJfYLuknmfMOQBnB
- f4Y8M6IjaUY9yCoz5
-X-Received: by 2002:a17:903:166e:b0:2f7:5745:b753 with SMTP id
- d9443c01a7336-2f772387381mr26459255ad.55.1797959493873; 
- Tue, 22 Dec 2026 09:11:33 -0800 (PST)
+ bh=CZ63vLNk0UDR3HDHh3Y6gT2Ie81gqMIlqYnYB1WdXcw=;
+ b=CeVeG6fWDS8QyrJq8gMEhiVL2UC5dVla8RnXTnZpjNfD5ybdVV045gIB+DEy8SpC8C
+ I0nTjEOvIffDnlgO6wAFRG+GwfOg2MLBCHS7bpbjJzaXI8wy0yNLgaBTkVwpUGhFsh08
+ QWnCnatn0I+0LRJ7hcqu6w88p/9tXWhAeRcRS9scRLO91e1CV+ru+/RR+tkJdNsLPECZ
+ YUCiGJMBP+vHFe59pS8RW7vsBvGZCsfckJFWESQp1l6I8q0F8fmyr8LRdtqX0sXhZEv6
+ d8u5t6Z+qwT33ptwqvav9LxjL3t8GHuK49X6Hb5P58amsMLROWEpDNZCjJRuVLnRtgGt
+ TAvg==
+X-Gm-Message-State: AB4q+uG0pkPzrnDIatofFQfTD09wHZPCXQ/BEYBI8GNcWqLW+/OV+FTG
+ cdDZOTFarP1IMqvmSWp905opTI4VcXKgd6oG1uXiXSirk7U1AAWLLQUTOJ4QbCLMnCQ=
+X-Gm-Gg: AZFdTZfHn/qS6wxX5HKVabgQiihvSIiFwBz18EVgD+oi1nY3po0dKJfQd9uOh3nYH6G
+ PYWSV2H70kp3KcMfZEP1HvEV0+Br6Dy6NPke1AEHGWihmX0nrv1AC1G4FhDZcpNAIdfTdM5kL1j
+ Z7tiJm7E0Dky18jFtHilQNO8P5QWSnZxUt/15yK4bvDzuueklQs/krx1I4cvgNP5howhNKbkOlL
+ QfKMgyqV4wUtGT/6OJMTI1B6Mh91sbq/Mhdu/eTT6qqbJ9WoSirBjvFl3UPGmDz4iBx9QkygE4Z
+ Yz2m4nvJvSH1SyFeJnNQwRO8D8FSG5ngVAjke1UYN7a9O2k+mCnp9J1cjKS7yZATKL+IJgbykqn
+ 0fcTMJiuhndN+hxuDnMvqSWaT7fmFRuFZPOiI4mYszuB8K7jLO4D1ajSAjDT4Li1B1Lw51TLN9F
+ J1AkhYD1/jUBIfBrlo3AJodyrRgplv63z0oGWblGHVTy18w2ELYrP/nphvVFzDHiQPsYd+kN3la
+ qoI8AMuWp9A1ZKi19dihtFcdb7fbw5JP1gizb0P95KsOdtI93oPsNOEZuELaHTWfkVQT5k/lEPE
+ myiEj0V8kEHjKlb4ARvQqqkPxageF5hbaKwJhYs1tKety8R7o1B9lDlPyyz2Efb5DUNHZxl0jt3
+ hmGpf/rDGcFYX8eaI
+X-Received: by 2002:a05:6a20:e210:b0:40a:4e89:ede3 with SMTP id
+ adf61e73a8af0-430de1f5679mr2580605637.79.1797959527651; 
+ Tue, 22 Dec 2026 09:12:07 -0800 (PST)
 Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f24628b576sm8903301b3a.44.2026.12.22.09.11.33
+ 41be03b00d2f7-ce41d143aa9sm9242340a12.13.2026.12.22.09.12.07
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 09:11:33 -0800 (PST)
-Date: Tue, 22 Dec 2026 09:11:32 -0800
+ Tue, 22 Dec 2026 09:12:07 -0800 (PST)
+Date: Tue, 22 Dec 2026 09:02:17 -0800
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: Linda Wang <linda.wang@jaguarmicro.com>
 Cc: dev@dpdk.org, orika@nvidia.com, aman.deep.singh@intel.com, Joey Xing
  <joey.xing@jaguarmicro.com>
-Subject: Re: [PATCH] app/testpmd: clear sample actions on parse failure
-Message-ID: <20261222091132.471fba59@phoenix.local>
-In-Reply-To: <20261222073602.966-1-linda.wang@jaguarmicro.com>
-References: <20261222073602.966-1-linda.wang@jaguarmicro.com>
+Subject: Re: [PATCH] app/testpmd: fix cmdline use-after-free on SIGINT
+Message-ID: <20261222090203.63a0cc8e@phoenix.local>
+In-Reply-To: <20261222071009.812-1-linda.wang@jaguarmicro.com>
+References: <20261222071009.812-1-linda.wang@jaguarmicro.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
@@ -91,28 +91,22 @@ X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 22 Dec 2026 15:36:02 +0800
+On Tue, 22 Dec 2026 15:10:09 +0800
 Linda Wang <linda.wang@jaguarmicro.com> wrote:
 
-> set sample_actions stores the parsed actions into
-> raw_sample_confs[idx].data while walking the list, and clears the buffer
-> first. When the command is rejected in the middle of the walk, for
-> example on an unsupported action, the actions stored so far stay in the
-> profile, so a following "flow create ... sample index N" uses a
-> truncated action list even though the set command reported an error.
+> The signal handler calls prompt_exit(), which quits the interactive
+> cmdline object through the global testpmd_cl. A SIGINT or SIGTERM that
+> arrives after prompt() has already torn the cmdline down with
+> cmdline_stdin_exit() reaches the handler with testpmd_cl still pointing
+> at the freed object, and cmdline_quit() then touches freed memory.
 > 
-> The action count check has the same problem: the profile is already
-> cleared and some actions are stored before it fires. Check the count
-> before the buffer is touched, as actions_n includes the terminating END
-> action, and clear the profile on the unsupported action path, so that a
-> rejected command never leaves a partial list behind.
-> 
-> This is a follow-up to "app/testpmd: fix buffer overflow in sample
-> action parsing" which is in next-net.
+> Publish the cmdline pointer with release semantics, clear it before the
+> object is freed, and let prompt_exit() quit only a live cmdline.
 > 
 > Signed-off-by: Linda Wang <linda.wang@jaguarmicro.com>
 > Reviewed-by: Joey Xing <joey.xing@jaguarmicro.com>
 > ---
 
-Applied to next-net with minor cleanups: added Fixes tag, dropped
-unneeded cast in memset, shortened the comment and commit message.
+If you follow previous idea, testpmd_cl needs to be volatile.
+PS: it is funny that AI can find atomic bugs and understands things most
+of the time and then sometimes forgets the basics.
