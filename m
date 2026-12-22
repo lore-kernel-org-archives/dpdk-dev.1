@@ -2,79 +2,77 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60E50606A31A
-	for <dpdk-dev@archiver.kernel.org>; Tue, 22 Dec 2026 03:48:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45009606A31A
+	for <dpdk-dev@archiver.kernel.org>; Tue, 22 Dec 2026 03:57:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CuhLWhKX
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=snxXcZq/
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 1FFB6401BD;
-	Tue, 22 Dec 2026 04:48:23 +0100 (CET)
-Received: from mail-pj1-x1035.google.com (mail-pj1-x1035.google.com
- [IPv6:2607:f8b0:4864:20::1035])
- by mails.dpdk.org (Postfix) with ESMTPS id 89A8E401BC
- for <dev@dpdk.org>; Tue, 22 Dec 2026 04:48:21 +0100 (CET)
-Received: by mail-pj1-x1035.google.com with SMTP id
- 98e67ed59e1d1-3b970c6b56eso147083a91.1
- for <dev@dpdk.org>; Mon, 21 Dec 2026 19:48:21 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id ACB04401DE;
+	Tue, 22 Dec 2026 04:57:42 +0100 (CET)
+Received: from mail-pl1-x630.google.com (mail-pl1-x630.google.com
+ [IPv6:2607:f8b0:4864:20::630])
+ by mails.dpdk.org (Postfix) with ESMTPS id EDC9E401BD
+ for <dev@dpdk.org>; Tue, 22 Dec 2026 04:57:40 +0100 (CET)
+Received: by mail-pl1-x630.google.com with SMTP id
+ d9443c01a7336-2f7726a6457so831735ad.2
+ for <dev@dpdk.org>; Mon, 21 Dec 2026 19:57:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797911300;
- x=1798516100; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797911859;
+ x=1798516659; darn=dpdk.org; 
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=l4gtqLpYW7nHe6C7OqW6r07l1QlIM6Jh0ShBnqbt3d4=;
- b=CuhLWhKXTOXPuH0xM1gsK46nSzcU8gPxI3/bkmvx1ercoq22MI+l46i4PeKi9gReAW
- TNY/ht8TYVmqRz+MYSn3Yt774rbfxyrNgbTuYVpvFuS2XjrhOYoE8oufQjFOXqIsTl1y
- DHfXylqMzWvXa5OAAdthxhqppXZS7/ooyjI1EIN275jKmW0uoAMQduuYmahcfxOZ3tBg
- DtQgDal2fpVsGnB5ACLjEdX+lp1wW8AogFQGEfOGDvK3/11oKcn/MU5Ka9qNOvV3Ws4P
- IBHgm8j6vMYwJRV5ux0XmAgjVea2hWtIwRnYIMtwHoRdJ7RrB6DkiiiMxZo931LDv7wZ
- j5ow==
+ bh=IODlPygTMfQ6qG1hZDFJeZaZ/Mt3dVRVJzpsEC+71Y8=;
+ b=snxXcZq/VPTWr0Uc/FcRNbDJVrepOleOJkrzTV1nuylZ9ce8gtyLtzoJInYDJNBMwT
+ exeu2lJwpkKifviIl+lbIoLiW/zrDr3ZDy3kZFN40UYInMrM8hQIVG1yDv7QXIW/yNdo
+ t0uJTdbn927Hm/rqvHz5hx9Hys0tDEF+W7X5nQQmjPUsmDOgPERaSQyy2p4MosG75lqv
+ 3+PuQX3cDJG11+puM1Iak58+tGAUHTe8LGVStaei2sBCzgJmNLaqx4FfhUZnX4FFRFvA
+ tTqRckfw90bUCj6UB6sjF2MJ8dl5Q7Q8776aqQfv8LgXchczZUG9xm7p9YQxlTRiI5wO
+ KJ9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797911300; x=1798516100;
+ d=1e100.net; s=20260707; t=1797911859; x=1798516659;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=l4gtqLpYW7nHe6C7OqW6r07l1QlIM6Jh0ShBnqbt3d4=;
- b=DCfnw2YNRf0j/Fccf6Grgzk3h3UezUw50JfD92e0Xdqei0tR0rykVRIeg+7vT9tAsI
- 3KZjWvVrTiliV++UTi/TjSj/feFYW97m208rP8NieDnuxZzY7aKRfxa1ZLON/Pa7wiuY
- z8V2cFQYNZBtUEpuYGjwZF47E+18PCh1hOBqgfJojCPBQhZ6g3C9YioHCwmS8ofAPBPU
- zMPZPdd7kIsYEIrd9vK5j4XfkoJkbRWa1JJjTJPsTJmb/8DnuVPGuF8DNWP9plk3nrxw
- cZk/LXDvYbgKGwtgcJKyV0MJd/hZP1S6rSFDgCOcViu63UuKJrr5ftmzoqmqsmZnStQU
- IWXw==
-X-Forwarded-Encrypted: i=1;
- AL+hErFrN0rgKMjCJVejs/2xlxK48NAOlWlTvDIWfzR5XQRKV4vuWS4Yw+dFLl7fTPbaxbdkUs0=@dpdk.org
-X-Gm-Message-State: AB4q+uEnEz+fETzxs63lyF5sehqxf+Bfn5vIQ1uicIHQpiTg1bNHLcO2
- TdXTeKSAK1OK/wEGPv2ctmGkgeOXhj78KP7jZNu+VY4t/wOe8DWi4Iabqayvbnq+kHmb2aCghNo
- 51jKxKU0=
-X-Gm-Gg: AZFdTZe4cT3i9XPUAdb1TV/OFRVujncakbFW7uFAnBcSeQ/TvD2+p8X+iVZaDthPHUO
- Fiz39NxafGsy6/qmEcMcUGwDdf180jyA5QY1RrT6pnhiQ/S71d0e/IroGKJhosiSwZlGDvy2Ft5
- cygJ+kL1WCNdnAPc2rQV0XuVcsKUkSMY4+JqTvMVFjU12IUR4PTpZPUn21O4HOF2X4ec9vtqPJS
- ooqcll5cI7ZTc3O29NvfQ6ZEpOSrGBkKqVddHjYxzU1zov7dZPxDXpXn+EQKl2GC3UBKDAZzFbo
- 4Q6EIehsooNHz8TKwUmkvK509cv9ZX8d2LQ8G0dzfk1gmlfqxwB2eEBrOnTqt8ELer8WQiJ1uh3
- /e1RTvWD9NfZRtSo3NBShIpAibTqxzIGh4Lqy57w5ORH22OY7TDJ8tc6PWh4U2GBFZFNmsO0tK6
- XZUvKHh0B2zYoeliS0nZoXjngYErnjz2lyuBVNDrlv+ZlDQtJ4z2MXqIxRzkVo0p3ncFWK0s8II
- Iq7tUwrQAK7lgOZhHX7IBXXGme8555ZQ2eGCGcfzqiz4VHhSsZIJ7ijcY5y1qNM1Zf30o7+cGgI
- wHhDD3psWt+Yij2X+Uf2TGj3nYL+9he23l18GX9I/SNMkFd7xqN9HUY+k7ulA6p8dwhVbpClcr4
- fTs0NjFJEU5RSJWS1
-X-Received: by 2002:a17:90b:39cf:b0:3b3:ba43:54c3 with SMTP id
- 98e67ed59e1d1-3bbbb4672camr611214a91.33.1797911299857; 
- Mon, 21 Dec 2026 19:48:19 -0800 (PST)
+ bh=IODlPygTMfQ6qG1hZDFJeZaZ/Mt3dVRVJzpsEC+71Y8=;
+ b=csVBc0AhrgOGv8cKjMT1NzYL5xnDTxHb4OgqX9MsUIiCvyNizPs6kE53S4/Vm+PVfY
+ s9FWoc6hc1noc2ZAiF397uKQ52dKxX1H0NFvkPs9wQKXqVJVBSbkJnezJkyavV3I2mHj
+ lSMw+KNAJ+qTu1ER8RAE1p7AA/lHRgI73+X2szBxnfFIbPGYlO30jnVI9ZhXgQRl7k9R
+ /V5O24fxB2IWG7suXXerWh4gdNlShF5e4bxUZ421AhR0+0AUVE+ueGAV9mRW7lqMb0e5
+ XMShzYiJkcvm+1bjWkk8K/D57Sb6H3u0zeGOFa9RO2uXLHF0/fkJ8yUiBnmrgsOsZSZ9
+ +r5Q==
+X-Gm-Message-State: AB4q+uFWqAOyDnb8O8CLqbW4MLe4vniBZ8n1Q4E47BcXauz5shOLI4JD
+ ZNzA83tWRM3umgRsn4jdXzvUJEco2l/FdHMxVdifMSrgTuJlPZ29/aKTlvkDumiShks=
+X-Gm-Gg: AZFdTZd2heZRnBWXwxvNsz2aI442cLfjIlpOKzQN0kxVVOaAuLQW5Fz6wxEUhfcmWp/
+ s6phl+8hgtf+zW0p0XqLU41ceW6juATkCOexzxYdMDhaDZBtbfFZaF6W75Dpna4AponTFQJIM2v
+ tgY8z7vG8psJbW2HaCdoWeHubkvLxc6Tvh8B4G5oHhkY3NaZkuwzFrdJi7JCH28Ty7e51N8Svj6
+ nQgoSDOlq+wP2bMW3hVOp/soRZpW1c/tLdonJ+kvRCAEMAyr3Gwvttl35/ytRjbFahtMBvXSM5e
+ +GH5JgDfsD5yXx3t9+P+xb5RppgWNCVKwyE0cytlyqa03l/vcYDvITas3P5oU5GWkfk0lzMXadC
+ tMTXl1ZnE0kyz3Y9lyPbsCY5P4hV9cDPbXfWCj/eVb2qjLtbkSMcTXAwHYl2C4xqnLqF8aRjqDB
+ fwcmBBCTqviLeQU5eeaHRvDE1Mus0zjM6duACZr/A74bYOtek1BT/BYAkzMDE/RBupZIp20ZgUf
+ AILmra+V3IY/91uEh3mLn/LVyVcs0n+DdZdSWkRSzv8EMoxrhgG8f7jhrMCJON8nRqpW/rFppjC
+ aBdc51jQ1sUbdkGUHFVuxgb61sdFR6eBVdxx+Yj/vMnSOXdbGogUO2C1s4LVyWrPmryFomjS2ON
+ IKyRsFCHYsd/Z6lLd
+X-Received: by 2002:a17:903:8c7:b0:2f7:6f39:8ed0 with SMTP id
+ d9443c01a7336-2f77228c2ccmr6918085ad.12.1797911859172; 
+ Mon, 21 Dec 2026 19:57:39 -0800 (PST)
 Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b98910d581sm12027801a91.0.2026.12.21.19.48.19
+ d9443c01a7336-2f76b81967dsm7655755ad.3.2026.12.21.19.57.38
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 19:48:19 -0800 (PST)
-Date: Mon, 21 Dec 2026 19:48:17 -0800
+ Mon, 21 Dec 2026 19:57:38 -0800 (PST)
+Date: Mon, 21 Dec 2026 19:57:37 -0800
 From: Stephen Hemminger <stephen@networkplumber.org>
-To: Liangxing Wang <wangliangxing@hygon.cn>
-Cc: <aman.deep.singh@intel.com>, <dev@dpdk.org>
-Subject: Re: [PATCH v2] app/testpmd: use Tx port and peer MAC addresses in
- flowgen
-Message-ID: <20261221194817.4387c92e@phoenix.local>
-In-Reply-To: <20261218082119.3341232-1-wangliangxing@hygon.cn>
-References: <20261217092133.3261928-1-wangliangxing@hygon.cn>
- <20261218082119.3341232-1-wangliangxing@hygon.cn>
+To: Linda Wang <linda.wang@jaguarmicro.com>
+Cc: dev@dpdk.org, orika@nvidia.com, aman.deep.singh@intel.com,
+ stable@dpdk.org, Joey Xing <joey.xing@jaguarmicro.com>
+Subject: Re: [PATCH v2] app/testpmd: fix buffer overflow in sample action
+ parsing
+Message-ID: <20261221195737.52437310@phoenix.local>
+In-Reply-To: <20261221064150.610-1-linda.wang@jaguarmicro.com>
+References: <20261111035829.2204-1-linda.wang@jaguarmicro.com>
+ <20261221064150.610-1-linda.wang@jaguarmicro.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
@@ -95,49 +93,87 @@ X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 18 Dec 2026 16:21:19 +0800
-Liangxing Wang <wangliangxing@hygon.cn> wrote:
+On Mon, 21 Dec 2026 14:41:50 +0800
+Linda Wang <linda.wang@jaguarmicro.com> wrote:
 
-> The flowgen forwarding engine uses fixed MAC addresses and ignores
-> the peer MAC address configured with --eth-peer.
+> In cmd_set_raw_parsed_sample(), the action list parsed by
+> "set sample_actions" is copied into raw_sample_confs[idx].data, a fixed
+> array of ACTION_SAMPLE_ACTIONS_NUM entries, without checking how many
+> actions were parsed. Supplying more actions than the array can hold
+> overflows the array. Supplying exactly as many actions as the array can
+> hold fills it completely and leaves no room for the terminating END
+> action, so the action list is read out of bounds later on.
 > 
-> Use the Tx port MAC address as the source and the peer MAC address
-> as the destination, as in txonly mode.
+> Reject the command when the number of actions reaches
+> ACTION_SAMPLE_ACTIONS_NUM, so the last array entry stays reserved for
+> the terminating END action.
 > 
-> The source MAC address is no longer fixed at 00:01:02:03:04:00.
-> If no peer is configured, the destination MAC address changes from
-> 00:01:02:03:04:01 to 02:00:00:00:00:XX, where XX is the low byte
-> of the Tx port ID.
+> Fixes: 135e7de93258 ("app/testpmd: add command for sample action")
+> Cc: stable@dpdk.org
 > 
-> Signed-off-by: Liangxing Wang <wangliangxing@hygon.cn>
+> Signed-off-by: Linda Wang <linda.wang@jaguarmicro.com>
+> Reviewed-by: Joey Xing <joey.xing@jaguarmicro.com>
+> 
 > ---
 
-The change looks good, but I like the suggestion from AI to document this.
+I will put this version in next-net, but you might want to follow up
+with the things in this AI review:
 
-To: Liangxing Wang <wangliangxing@hygon.cn>
-Cc: aman.deep.singh@intel.com, dev@dpdk.org
-Subject: Re: [PATCH v2] app/testpmd: use Tx port and peer MAC addresses in flowgen
-In-Reply-To: <20261218082119.3341232-1-wangliangxing@hygon.cn>
+On Mon, 21 Dec 2026 14:41:50 +0800
+Linda Wang <linda.wang@jaguarmicro.com> wrote:
 
-On Fri, 18 Dec 2026 16:21:19 +0800
-Liangxing Wang <wangliangxing@hygon.cn> wrote:
+> +		/* Reserve the last slot for the terminating END action. */
+> +		if (i >= ACTION_SAMPLE_ACTIONS_NUM - 1) {
+> +			fprintf(stderr, "Error - too many sample actions\n");
+> +			return;
+> +		}
 
-> The flowgen forwarding engine uses fixed MAC addresses and ignores
-> the peer MAC address configured with --eth-peer.
->
-> Use the Tx port MAC address as the source and the peer MAC address
-> as the destination, as in txonly mode.
+The bounds check is correct. Two notes, neither blocks the patch.
 
-The code is good, and now matches txonly for both addresses.
+Info: a rejected command still changes the sample list
 
-Warning: documentation not updated
+By the time this check fires, the old list has been cleared by the
+memset() and the first 9 new actions are already stored. A later
+"flow create ... sample ratio 2 index N" then uses that truncated list.
+The commit message says the command is rejected.
 
-The flowgen entry in doc/guides/testpmd_app_ug/testpmd_funcs.rst does
-not say which MAC addresses are used. Now that --eth-peer applies to
-this mode, please document it in the same patch:
+actions_n includes END, so the length can be checked once, before the
+memset(), and the test in the loop dropped:
 
- * ``flowgen``: Multi-flow generation mode.
-   Originates a number of flows (with varying destination IP addresses), and terminate receive traffic.
-+  The source Ethernet address is that of the transmitting interface.
-+  The destination Ethernet address can be set with the ``--eth-peer`` or
-+  ``--eth-peers-configfile`` command-line options, or the ``set eth-peer`` command.
+	/* actions_n includes the terminating END action. */
+	if (n > ACTION_SAMPLE_ACTIONS_NUM) {
+		fprintf(stderr, "Error - too many sample actions\n");
+		return;
+	}
+	memset(data, 0x00, max_size);
+
+The existing "Not supported action" path also leaves a partial list.
+
+Info: similar overflow in cmd_set_ipv6_ext_parsed() (pre-existing)
+
+Not introduced by this patch, could be a separate fix.
+
+	size = sizeof(struct rte_ipv6_routing_ext) +
+	(ext->hdr.segments_left << 4);
+	...
+	memcpy(data, ext, size);
+
+segments_left comes from ext_seg_left on the command line. data is 512
+bytes, so 32 or more segments overflows it. The only check is an
+RTE_ASSERT() after the copy, which is compiled out by default. Size
+needs to be checked before the memcpy():
+
+	if (size > ACTION_IPV6_EXT_PUSH_MAX_DATA) {
+		fprintf(stderr, "Error - IPv6 extension too long\n");
+		goto error;
+	}
+
+The memcpy() also reads past ext, since the parser only allocates
+sizeof(struct rte_flow_item_ipv6_routing_ext) for it.
+
+This dates from commit 1707963e21a8 ("app/testpmd: add IPv6 extension
+push/remove commands").
+
+Reviewed-by: Stephen Hemminger <stephen@networkplumber.org>
+
+Review-Result: CLEAN
