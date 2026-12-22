@@ -2,75 +2,77 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 275C3606A31A
-	for <dpdk-dev@archiver.kernel.org>; Tue, 22 Dec 2026 03:36:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 764DE606A31A
+	for <dpdk-dev@archiver.kernel.org>; Tue, 22 Dec 2026 03:46:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=IDGeXIjh
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=kZwF0gId
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id B10E1401D1;
-	Tue, 22 Dec 2026 04:36:52 +0100 (CET)
-Received: from mail-pf1-x433.google.com (mail-pf1-x433.google.com
- [IPv6:2607:f8b0:4864:20::433])
- by mails.dpdk.org (Postfix) with ESMTPS id 8665C401BD
- for <dev@dpdk.org>; Tue, 22 Dec 2026 04:36:51 +0100 (CET)
-Received: by mail-pf1-x433.google.com with SMTP id
- d2e1a72fcca58-8e1602a5d15so151262b3a.2
- for <dev@dpdk.org>; Mon, 21 Dec 2026 19:36:51 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 3CA08401CC;
+	Tue, 22 Dec 2026 04:46:09 +0100 (CET)
+Received: from mail-pj1-x1036.google.com (mail-pj1-x1036.google.com
+ [IPv6:2607:f8b0:4864:20::1036])
+ by mails.dpdk.org (Postfix) with ESMTPS id 285D8401BC
+ for <dev@dpdk.org>; Tue, 22 Dec 2026 04:46:08 +0100 (CET)
+Received: by mail-pj1-x1036.google.com with SMTP id
+ 98e67ed59e1d1-3bb70e0be6fso191691a91.2
+ for <dev@dpdk.org>; Mon, 21 Dec 2026 19:46:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797910610;
- x=1798515410; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797911166;
+ x=1798515966; darn=dpdk.org; 
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=wjQ+uuNTerk/9LF7vtlyjPUwSzrfjrYrdPhIVuLHyiU=;
- b=IDGeXIjhfJvKbWZqClIONuyjirgZQiiBkZj7BpEe7QUihVgPaU+TSFviwWm6nzUTM8
- BQ6/9C0TJ28erQODXjZaEZ18JphLXsD1BM35k49bA3VR71hOfCOQkexIKYd/v6FVQOkn
- Vnw8i1zmyagVKH+lGAvrHIbZKmNQek2z9g/pvfnDutOdXD1eo6Dwsk+yRgJenPD1uF29
- WgGT5IDdZbcougjUEBdFFIsjt4SNgAXL7FQJob+5z6DKocrVU4fwJqsucpUsXPMou5vb
- dY63aUwTqkVpDneNPQs+bPRy+ETSa6RqHA5pSA3+Nia2j4uy6pXoY318/XAOy4Q4hp/v
- faMA==
+ bh=3ycXCr7LRGVEyrPC1oLLMNNdgbuX9t2nKV6Wj7D21kY=;
+ b=kZwF0gIdozg5m6w7iFtnQYal5YAR3FLRK6YjFQh9NfSnrIBxkJtJZo+wS/m7YOulw6
+ cPtElw4tcEyLhflRXu01cWwatROyC/dW+Jvq36LXgkLfMLkNmRBvVzod05ysulQIn8eH
+ zDFJAekBSX6yebQHVzVsTqjKbV9w89CXrG/KLiX88ACO4EtYMh4DykkAESGpim8vWPYl
+ Rlev3e8eQDXU3zhqzety3LyFfG4PL//jzkTus8raGQSgVk+7ZpofZ7gAhGEoyNiPOoYy
+ y3Mo5P89khO9ED4kGfJjKzr/5LlW7p6okOyEDvMjVd5o7V6QSdRPWP7m8/ke2OyIcV8D
+ RlTg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797910610; x=1798515410;
+ d=1e100.net; s=20260707; t=1797911166; x=1798515966;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=wjQ+uuNTerk/9LF7vtlyjPUwSzrfjrYrdPhIVuLHyiU=;
- b=exUxAqlC8T8T1FJ924SFvuu8XrFY/XSltPe7lPic0GjYIBELuEpUPKqn5lVPEZY0ZJ
- x6e/dYmCaE1zZAfQ+09t9xyfAEHs0ILBPH2O2ay4je4wnoH3k/gltAkFhlZDPRC9pmfV
- cCisCRfBG4dU+uZy76tgpRaXjFWJZ/2k4Pq4EzSJvl0eh50FkF+0RyGC4hUn7Y60aMCx
- g0ygw4Vxorpy3RAHfmXvx68Pji2QzZvZeksQO9MzPfRevXyJYXKYh9oT282Pp0rqPbFv
- jk7nENHGaDOLj8j0Y9+my6qOG/7FgoOoqXkjQNGjawZH9ltA/tW+pNEvE39abnVqOXij
- pODQ==
-X-Gm-Message-State: AB4q+uFptYsZ+mDGeWsZKXRYmixtIL0Escz7x7S8eznb9Ko3hqqfkR+F
- 6Mb9uEGY6XJIYZ75pXZflO8D+sXtOo1afbFzbwLP44J2O/2H4rpKO6QcgvmMEtgLJAE=
-X-Gm-Gg: AZFdTZdyPDP7YrH7BE7/oF2hsGoSTYsUircGGr4BVSGaQQAnoN367m9NpiCNtcYBDOK
- 31R/SYXvKcbR3fbEZElvydhvgAk7+UFyTZYwVrk//b1F9/d/XTc51rBHQ+qJGjRDJUFJXgJoLop
- 7XGbT++byFTLLWmg2sjnRED5g0UzirCuwUr+vHHg6hKqK8hf7anZyBDRG1nNom9b/aZPg383Vpk
- 6gqPKDmvCmlKbfaS468wUh38b0rgtGTFq8Y7P3ruKg4gui0UeseEWTBwkVAIBfELfsiQYMp93sS
- X/qNucWREnVCLGKkv2wSqhGg8OGJwOGdeKa0/7hiyDi2XpOawKKurthRABQOgCSB0pZ8PD5PNcF
- ILF2lClSlaHTLOT4JDmA9DpjIZOOiW/Z2kfnzjhgrIQcNtLBnk50igST+ltJhbd8cmgYERS+AFy
- MzkcSn0H9EcNoMN3uSjDvNkZKFb8S6EgY7A0yaUkCsv5Jc9wmPpLp673ucUuri1GkNJMyDkPomX
- w/BGyFSvSPzhz+JJ3ZW2ObGOajNcrgCmQ22LlT9f6bgPskyIyGvo7XuQKretRjVKJQLXGt9KByG
- Vnq+MHFrLj8fVfjrsJ6qRyANZ+As8GR4v14x4yJJJi2CKVLctbxRpbyllC1LHR/KNKMv8AxYYsK
- rR/0Hs4O96cJrA9iszA==
-X-Received: by 2002:a05:6a00:1d99:b0:8f2:49f8:84ea with SMTP id
- d2e1a72fcca58-8f274e22c74mr533754b3a.56.1797910609766; 
- Mon, 21 Dec 2026 19:36:49 -0800 (PST)
+ bh=3ycXCr7LRGVEyrPC1oLLMNNdgbuX9t2nKV6Wj7D21kY=;
+ b=jaHsxfjjj+RCpsCwALiRDKzVbHLKRzsiVv2LwHkW8iGG+oAOer8zHaKm/gfnj5WkOz
+ Qb17c+Ke1/vGFvQGDFDV27mkZZoKaB5xOy3kRPMKRz2EmaZTWW4WJKxQ0rPyEUeqZ+jO
+ M1+iDghU2jEzf5WCbAqgKX+7J4O24HBBfEMxldE1PnFxmFJ57UCl/UVc5YrXZFk1P0f3
+ R/hlJ8ZCcmk3eBIuTgSMlifbKh0XSPhl6uNXLhs7j9Jlw97+Z+eGY2YHZ8LnHOGMAt66
+ KCgZ2ds+G/qxh/fP71Dq4P8ImjAxcga8VR4q1ualKIsyzfLfZIpbthodoZ8XUK66xvzS
+ QzcQ==
+X-Gm-Message-State: AB4q+uG30Q7Z+LH1HaWn3S/m1XTgrV+K7w1dQqWIN8QsW+VE6rOP2orB
+ bz/dPDRHbsYgYOWdr75L1d+HS0MjU1UMTmmsSJFPSNAsj3h7fqCBBO1F0zcMP4hBa6g=
+X-Gm-Gg: AZFdTZc4ltit1S9jBxRMUt4SGWMr+yfsqNA/DYv/e3yh3UUl5tRUaCHHHwYlLPFDeMD
+ YY/1wf0Sa70FtQxxbVdQa67UvcYIuE1sWDLwebvhhhw9+sPPnwtXBYDY57dJq20cn4NcT4m8ibX
+ GeYtouGQpBOxSEeA0dhqy2INwSDngzqvF6Q/HrHdJcu3u7E4capFf/EJDdL6hWVNS682Wx98CY8
+ hzcKMAd0J3rRieX3ii9EScRlnSHME+RoEz1ufVlRzNCxBHSIaASI+muaRV1oKQsfc59oX86o7bL
+ PDK41f39tcQJWl9Z9rcFXl3KSuI/nZuT03YzKxrK2ac26HSh8xTF0VQrNmHd9B3baLyOMMROL/b
+ EsRME56zGkVlZMYXZBFhUXQYkY+ejPvnNGy3RVaRD3bkI8TmuvU5GCl1L8JAOi7x7/qBSzWI6dQ
+ rHwrJgzJvuVuPxmWeI695cQqswmk3pIGwMQ+ahMcCOac7+TlE4VPnx1ZePfzCS7ZKifQAwY7B8Q
+ 2x17hqrvzVn52joSNm6lXf0jSwwzoUmb4wu2Xn/4ljZAwpJXc+8ViB0LYGv1+MZNfaxqWTgR7Kc
+ +X1QohZ7eaUWvqrGQarUYNAlrMg2dNeXxk6eezpxRpYBG7Wg1utDALPeywqy1sgrPQz6XqtQ0P/
+ wUwetaY2TP5CtnTgy
+X-Received: by 2002:a17:90b:268a:b0:3b4:bef:9bc7 with SMTP id
+ 98e67ed59e1d1-3bbbaf8e1c3mr910284a91.7.1797911166500; 
+ Mon, 21 Dec 2026 19:46:06 -0800 (PST)
 Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f24628adf7sm7030442b3a.42.2026.12.21.19.36.49
+ 98e67ed59e1d1-3b9a6b5c49esm15137847a91.16.2026.12.21.19.46.05
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 19:36:49 -0800 (PST)
-Date: Mon, 21 Dec 2026 19:36:47 -0800
+ Mon, 21 Dec 2026 19:46:06 -0800 (PST)
+Date: Mon, 21 Dec 2026 19:46:04 -0800
 From: Stephen Hemminger <stephen@networkplumber.org>
-To: Linda Wang <linda.wang@jaguarmicro.com>
-Cc: dev@dpdk.org, orika@nvidia.com, aman.deep.singh@intel.com,
- stable@dpdk.org, Joey Xing <joey.xing@jaguarmicro.com>
-Subject: Re: [PATCH] app/testpmd: validate sample action port id
-Message-ID: <20261221193647.5b7225be@phoenix.local>
-In-Reply-To: <20261221090046.713-1-linda.wang@jaguarmicro.com>
-References: <20261221090046.713-1-linda.wang@jaguarmicro.com>
+To: Soumyadeep Hore <soumyadeep.hore@intel.com>
+Cc: dev@dpdk.org, bruce.richardson@intel.com, rajesh3.kumar@intel.com,
+ aman.deep.singh@intel.com, manoj.kumar.subbarao@intel.com, stable@dpdk.org
+Subject: Re: [PATCH v2 1/2] app/testpmd: fix Rx timestamp index in ieee1588
+ mode
+Message-ID: <20261221194604.61e68038@phoenix.local>
+In-Reply-To: <270a076e5d96e275352929d694c2f27ac05e81bf.1797358328.git.soumyadeep.hore@intel.com>
+References: <cover.1797358328.git.soumyadeep.hore@intel.com>
+ <270a076e5d96e275352929d694c2f27ac05e81bf.1797358328.git.soumyadeep.hore@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
@@ -91,113 +93,89 @@ X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 21 Dec 2026 17:00:46 +0800
-Linda Wang <linda.wang@jaguarmicro.com> wrote:
+On Fri, 18 Dec 2026 15:38:14 +0530
+Soumyadeep Hore <soumyadeep.hore@intel.com> wrote:
 
-> The sample actions accepted any port id, including ids that do not
-> exist. The invalid destination was only rejected later by the PMD when
-> the flow rule was created, while the command itself reported success,
-> so the mistake looked like a driver problem.
+> The index passed to rte_eth_timesync_read_rx_timestamp() was masked to
+> two bits, matching the four Rx timestamp registers of i40e. The ice and
+> igc drivers set the mbuf timesync field to the Rx queue id and use the
+> index to select the queue, so for PTP packets received on queue 4 or
+> higher the timestamp of another queue was read.
 > 
-> Walk the parsed actions before they are stored and reject a PORT_ID
-> action whose id is not a probed port, so the error is reported by the
-> command that caused it:
+> Pass the timesync value unmasked. i40e already limits it to two bits.
 > 
->   testpmd> set sample_actions 1 port_id id 255 / end  
->   Error: set sample_actions 1: port_id 255 not probed (max 2)
-> 
-> Both nb_ports and rte_eth_dev_is_valid_port() are checked, because
-> RTE_MAX_ETHPORTS alone only bounds the port number range. On failure
-> the action list stays empty, so a later flow rule that refers to this
-> sample index fails as well instead of using a stale action list.
-> 
-> No functional change for valid port ids.
-> 
-> Fixes: 43eda38f51a8 ("app/testpmd: support port and encap for sample action")
+> Fixes: 646dcbe6c701 ("net/ice: support IEEE 1588 PTP")
+> Fixes: 4f6fbbf6f17d ("net/igc: support IEEE 1588 PTP")
 > Cc: stable@dpdk.org
 > 
-> Signed-off-by: Linda Wang <linda.wang@jaguarmicro.com>
-> Reviewed-by: Joey Xing <joey.xing@jaguarmicro.com>
+> Signed-off-by: Soumyadeep Hore <soumyadeep.hore@intel.com>
+> ---
 
-Several things showed up in AI review that need to be fixed.
+AI review spotted possible issues on other drivers.
 
-On Mon, 21 Dec 2026 17:00:46 +0800
-Linda Wang <linda.wang@jaguarmicro.com> wrote:
+On Fri, 18 Dec 2026 15:38:14 +0530
+Soumyadeep Hore <soumyadeep.hore@intel.com> wrote:
 
-> The sample actions accepted any port id, including ids that do not
-> exist.
+> The index passed to rte_eth_timesync_read_rx_timestamp() was masked to
+> two bits, matching the four Rx timestamp registers of i40e. The ice and
+> igc drivers set the mbuf timesync field to the Rx queue id and use the
+> index to select the queue, so for PTP packets received on queue 4 or
+> higher the timestamp of another queue was read.
 
-Error: valid ports are rejected when port ids are not contiguous
+The change is right for ice, but there are problems with igc and idpf.
 
-  +		if (pid >= nb_ports || !rte_eth_dev_is_valid_port(pid)) {
+Warning: igc does not have this bug
 
-nb_ports is a count of ports, not the highest port id plus one. Start
-with ports 0 and 1, then detach port 0: remove_invalid_ports() sets
-nb_ports to 1 while port 1 is still valid. "port_id id 1" is then
-rejected with "not probed (max 0)". This contradicts "No functional
-change for valid port ids".
+igc has at most four Rx queues:
 
-The commit message reason for the nb_ports test is also wrong.
-rte_eth_dev_is_valid_port() does not only check RTE_MAX_ETHPORTS, it
-also checks that the port state is not RTE_ETH_DEV_UNUSED. Drop the
-nb_ports test and the "max" value in the message.
+	#define IGC_QUEUE_PAIRS_NUM		4
 
-Error: port id is truncated before it is checked
+so the queue id is 0..3 and the mask never changed it. igc also never
+sets RTE_MBUF_F_RX_IEEE1588_TMST, so ieee1588_packet_fwd() drops the
+packet as "not timestamped by hardware" before it gets to this code.
 
-  +		uint16_t pid;
-  +		pid = ((const struct rte_flow_action_port_id *)action->conf)->id;
+Please drop igc from the commit message, and drop
 
-rte_flow_action_port_id.id is uint32_t. "port_id id 65536" becomes 0
-and passes the check, but 65536 is what gets stored in the action.
+	Fixes: 4f6fbbf6f17d ("net/igc: support IEEE 1588 PTP")
 
-Warning: the "original" flag is ignored
+Warning: idpf uses the index but never sets mb->timesync
 
-When conf->original is set the id field is not used; mlx5 takes
-dev->data->port_id instead. "port_id original on" leaves id as 0, so
-it is rejected if port 0 has been detached.
+> +	/* Register index for i40e, Rx queue id for ice and igc. */
+> +	timesync_index = mb->timesync;
 
-This handles all three:
+idpf_timesync_read_rx_timestamp() also uses it as a queue id:
 
-	const struct rte_flow_action_port_id *conf = action->conf;
+	rxq = dev->data->rx_queues[flags];
+	ts_ns = idpf_tstamp_convert_32b_64b(adapter, 1, true, rxq->time_high);
 
-	if (!conf->original &&
-	    (conf->id >= RTE_MAX_ETHPORTS ||
-	     !rte_eth_dev_is_valid_port(conf->id))) {
-		fprintf(stderr,
-			"Error: set sample_actions %u: invalid port_id %u\n",
-			idx, conf->id);
-		return;
-	}
+but nothing in the idpf Rx path writes mb->timesync, and
+rte_pktmbuf_reset() does not clear it. The usual result is the
+timestamp of queue 0, whichever queue the packet arrived on.
 
-Warning: a later flow rule does not necessarily fail
+The field can also be stale. testpmd ports on a socket share a mempool,
+so an mbuf last used by ice queue 9 can be received by idpf with
+timesync still 9. The mask kept that below 4. Without it, an idpf port
+with 8 queues dereferences a NULL rx_queues[9].
 
-The commit message says a rule using this index fails because the
-action list is empty. That is not true for mlx5 transfer rules, the
-only ones where it allows port_id. flow_dv_validate_action_sample()
-skips its E-Switch checks when the list is empty and returns 0.
+Please add a patch before this one that sets timesync in all three idpf
+receive functions wherever RTE_MBUF_F_RX_IEEE1588_TMST is set. Do not
+copy the ice code as is; the idpf queue_id is not the ethdev queue
+index:
 
-Before this patch the PMD rejected the bad port with "failed to obtain
-E-Switch port id for port". With it, a script that carries on after
-the failed set command passes that validation with no mirror
-destination. Either remove the claim or do not turn a bad action into
-an empty list.
+	rxq->queue_id = vport->chunks_info.rx_start_qid + queue_idx;
 
-Warning: the same check is missing for the other port actions
+Save queue_idx in the queue at setup and use that. The comment here
+should then list idpf too.
 
-Sample actions also accept represented_port and port_representor,
-which take an ethdev port id (rte_flow_action_ethdev.port_id). They
-are still stored unchecked. PORT_ID is the deprecated form, so the
-check covers only the action new users should not be using.
+Info: pre-existing, not from this patch
 
-Info: is this check wanted in testpmd?
+- ice sets RTE_MBUF_F_RX_IEEE1588_TMST only in ice_rx_scan_hw_ring().
+  ice_recv_pkts() and ice_recv_scattered_pkts() set timesync and
+  RTE_MBUF_F_RX_IEEE1588_PTP but not TMST, so ieee1588 mode rejects
+  every PTP packet on those paths.
 
-testpmd is used to test how a PMD handles bad input. "flow create"
-passes a bad port_id through to the driver, and this patch makes that
-impossible for sample actions only. The driver already returns an
-error. If the check stays, please explain why sample should differ
-from flow create.
+- The rte_eth_timesync_read_rx_timestamp() documentation describes
+  flags only as the i40e register index. It should say to pass
+  mbuf->timesync, since ice, igc and idpf take a queue id.
 
-Info: Fixes and Cc: stable
-
-The PMD already rejects the bad port, so this is added validation and
-not a bug fix. I would drop both tags.
+Review-Result: WARNING
