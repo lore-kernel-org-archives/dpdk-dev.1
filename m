@@ -2,80 +2,96 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4269606A31A
-	for <dpdk-dev@archiver.kernel.org>; Mon, 21 Dec 2026 20:34:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D2A6606A31A
+	for <dpdk-dev@archiver.kernel.org>; Tue, 22 Dec 2026 00:11:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UhGO3Nww
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g2bHoy4J
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id D9B0D401CC;
-	Mon, 21 Dec 2026 21:33:55 +0100 (CET)
-Received: from mail-pj1-x102b.google.com (mail-pj1-x102b.google.com
- [IPv6:2607:f8b0:4864:20::102b])
- by mails.dpdk.org (Postfix) with ESMTPS id 339BB401C0
- for <dev@dpdk.org>; Mon, 21 Dec 2026 21:33:53 +0100 (CET)
-Received: by mail-pj1-x102b.google.com with SMTP id
- 98e67ed59e1d1-3bb73409ab1so31952a91.3
- for <dev@dpdk.org>; Mon, 21 Dec 2026 12:33:53 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 85EF1401BD;
+	Tue, 22 Dec 2026 01:11:31 +0100 (CET)
+Received: from mail-qv1-xf30.google.com (mail-qv1-xf30.google.com
+ [IPv6:2607:f8b0:4864:20::f30])
+ by mails.dpdk.org (Postfix) with ESMTPS id B2021401BC
+ for <dev@dpdk.org>; Tue, 22 Dec 2026 01:11:29 +0100 (CET)
+Received: by mail-qv1-xf30.google.com with SMTP id
+ 6a1803df08f44-92110499585so2040736d6.0
+ for <dev@dpdk.org>; Mon, 21 Dec 2026 16:11:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797898288; cv=none;
+ d=google.com; s=arc-20260327;
+ b=kVwEIqgmIwGLvWviE85wlVLWVWfxSzA76EEvxB5cYeJZUL0MK2jUvkN+J7zoJKG+L3
+ jI+HoqEmAwbzEoWG9NfT4DDVPz620ltif1K7Z2blWSe+sTg9460KCxbQBBu1CyjJqKL8
+ 9aVeZQsZZ9FbB/yo7EGMPZ443+3bdCwsgHnJ93+ky5UBk450nPjmG9T7fZr0n/BG4JwQ
+ MKOEqW8Oqd5RXOg6y7AM6at6G0HVlvicqUiFGWZd5sI6aSwBEVL0eZcYk77DL0aV59Pf
+ Tdt/qO/wpEWLxBF8AqU62xlHY38Bn0OTpkm1dGTmGKj6zg4J6dvwWmZpS4n7RGv0KQwD
+ V8+g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=ghW8LP3JqbEFs4z6erYfj0fV6zg/VP1/EOK95GDr0Gs=;
+ fh=5i8Mpin0TNvaMU/57O1CQSova1jo3tDEbhZPgHzQG5o=;
+ b=WeMI/R/aKd3WKVqgkm/JDrkGpLle/UVlSWoDqa8wBl7CLYP40PH/FU0NoLQBDXSmyc
+ sk1Qyfe4m81hSSdQXHRB5ygnDSVadQoKZLMLkSl7Pv4oVU+d59b4CSSgewDK9FxG3Fae
+ 19FEoC8cfD9YTSvyy4m9HayJYqROK569MYhaahQWnt8mQhkHtXh2UHDE8bwslYq2lPJr
+ 3zH0hTwinmUBLkloPUHtmZJ+S1+z7gH9Zm+QeaqjzEAk3mYppk0XadUo4TG92Ij4XPmL
+ JMr+rkHG3IoaFnR5HBepIu+fPCo4YlkK3aXQ0qzkI42uRozww/vT37wyyygm6+UHp1s6
+ 7BEw==; darn=dpdk.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797885232; x=1798490032; darn=dpdk.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=oQJjzDlY7GU7/NXcX6sAggTG7Z3reVRO7v+tWPrjQnE=;
- b=UhGO3NwwiJ30vDynScorEspF6xvu2rwHvfSqRm30i5mLcPCrAITT2fzfkOYCHs2+xn
- Pb4qOHM8LXyNr/GVkwI+FHWAYsup7htjUkuipFw2cOOA+OnBDp6qehXfOMihjb0NM8a4
- b58UVjK3ZZ9a7bpJ25PDXracqCPnXjorZSHZxYFqq0J7PiqLRpOGd+zn0GUK/HueIuzz
- tR/+Wzwo6ZtwET0gd+fGY4NY9QliauNb79QcJq3uhGBcdFGrwEj1e8i3hKAippDWvFzq
- DbzYkPeZuXOw0oAgXHELXJGLCym8XAf5Piqz2CI/D3OlvWf5ff06hwQrLQyY5EIOb7MO
- YY/w==
+ d=google.com; s=20260707; t=1797898288; x=1798503088; darn=dpdk.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=ghW8LP3JqbEFs4z6erYfj0fV6zg/VP1/EOK95GDr0Gs=;
+ b=g2bHoy4JpS2zdpQpiWOwiBbGI33MBC/abnQzlezM54DxdzD8+RD3ptjtVvd+gfff/A
+ qp4XX3PaIUSWwqaTWSlOSolXE5tSpCxbTCBU9Jukug5ChLfvSGxRjLU9OaeS+YEg6Trb
+ 6v9yuwGOO6vqcEzbrd+UE94Sn/+IJSCr9io6iikrvnzQVP1mb7XxWymeU3nJw5iRAx94
+ iIjwn5p4/Fy/csHKVRqiNiCWHoPd+m78Btk92iYQ2ro8UcnVQihC6rRafCuhTGj3BUmV
+ NI78MTzyiW6xc3SZujEB+rb7AxWldZM1/4CTWPfawIFQlcaGWLZPDhkRuwHE95iNdsw1
+ yB+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797885232; x=1798490032;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=oQJjzDlY7GU7/NXcX6sAggTG7Z3reVRO7v+tWPrjQnE=;
- b=C+w8RACOLmX/MIhGqpsdKind34exHlf9yDBLWlktyJorKTYdq4I697pRzoRYjqmIBy
- UdNmnkFD58uVU2vpzQ77cOo0UHw6AZb6JSa90NjCDQMVuSFiCAS+nBCK85cPZmfKFKsx
- QY5dM55RiLDCciXoFJuPx3XKEIopt0nArojnpmelNJcFbX+Cr73009DnSMrquhm6qO6L
- no+2Hl9qPF9itw/ODqMOfjPvxdOZcgBh0all94fxSkcgE3pMu/mYmI8OV7PDoen6KzCj
- pJsPrr3lAJePd1+vt7rrcLfNeAifNR0/1q8frT30UzAzr4k0pAAc7IbxEBzUptR4q5SW
- Z0Ow==
-X-Gm-Message-State: AB4q+uGGeFFH/QVHJyFybNP9LvP+y1+UdrPp8fnwyIwynzKD4cgawlpb
- w5tHcoV9iKbeBVT88egGqKsnDhD4Y/wZ5NtxsD3t3gnenRnJ3w5VNmAwFuLfEH6FnbU=
-X-Gm-Gg: AZFdTZfTZkzZPLQVD0CSdYvutyX8Bpe/1UpfBFnQRwYPefYyNiAeb+vulnH+nZoSpIP
- Fj0v9rsyvb3ECaGDhbj3H70iYWn4uhCpp7UHOFWN1C8Ig9Kt+syus6+4ux0QmW3ScWn/rUDYbb4
- vf7l+o1ugUHZH1u7Ama9D1WSY5R9Lexkv+L9g5DkViSbRdKgG1k4C7ZtITbVTS571BXyPdg9USv
- KbsvMuh/KZx6TtClTPhCPE/b4q7nmhFza+J/NvSsrE6uO8H/zHxlXJ29aYn2EvaEQOeXpw6+fDt
- nrNUtHP9Nz68CON2ptuN712cQwbSInlx+KLrfMD2WxSciw8RT/HptMEq8cxektEiNDHYeaDQMoH
- gLNjNeNrCqk9oo2213OhuUeaHO2D0vz+4cFgghvzst7oQPLDCgG4/obpuTE5oiTGbcWAi/EWR4O
- RQuB8mbeFLaW03qsLii0U6GrWT7ZsR6ofpzQMoSVHMCXHvfXtuHwQpiqCE4jxRS7mpuTSmeA1+o
- IZ6nRHaNg+bsew6tFRiHC4WjiAUahjvixTbzW4RZ36rk/G5UH956hevSUqYGZJtGCSgRyNZY1ZH
- x3TgxMeaA0exKLVSdY9YSAQHZvMB5NE/u5DSTOJ13XP7ySzY0qoNtlKn4DodMr57ymmq/Z6Rnt1
- js4NZmuviDDJkzNO5a8SifD2nkEvP3+1RNASflUK2H7AnTAG6xk4k16IRvRJ3/hqOSAQ=
-X-Received: by 2002:a17:90b:224f:b0:3bb:8113:3f13 with SMTP id
- 98e67ed59e1d1-3bbbbad0a1emr8741a91.60.1797885231455; 
- Mon, 21 Dec 2026 12:33:51 -0800 (PST)
-Received: from localhost (c-73-222-131-163.hsd1.ca.comcast.net.
- [73.222.131.163]) by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b9a6b5c49esm14003657a91.16.2026.12.21.12.33.50
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 12:33:51 -0800 (PST)
-From: Kumar Sanghvi <divinekumar@gmail.com>
-To: dev@dpdk.org
-Cc: bruce.richardson@intel.com,
-	thomas@monjalon.net,
-	ksanghvi@zscaler.com
-Subject: [PATCH v3 2/2] kernel/freebsd: allocate contigmem buffers per NUMA
- domain
-Date: Mon, 21 Dec 2026 12:33:22 -0800
-Message-Id: <20261221203322.922239-3-divinekumar@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261221203322.922239-1-divinekumar@gmail.com>
-References: <20261218190724.805088-1-divinekumar@gmail.com>
- <20261221203322.922239-1-divinekumar@gmail.com>
+ d=1e100.net; s=20260707; t=1797898288; x=1798503088;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=ghW8LP3JqbEFs4z6erYfj0fV6zg/VP1/EOK95GDr0Gs=;
+ b=FL3MLNxwwVhIO0/Y2F8wZaaf1zopJFd7oOTKjYTF8GeP7/vRlzfl2kH8fyYQWR31LS
+ LGEgQnChfIRSu6WaUuyyCQ6OnoF+UKhvDS44r5bVSk/qr8a48+30MsLvg17YyMCl91f5
+ AbqUNnv7QU8n4cBYwUk5acg6VcZ6lMSLb1y5J6qZmCLTGzyOzblUClTannhuSPcaFIsp
+ asOw4xPnqlXfZO86vT2gNUzFhaE32HA6gHqKa4YjCaPTyrlzChSDZi9nd2OwXwysC1H7
+ JkdJ4scZX1ydRxssYjhI2jxM7rL0knF7fyYQ1VxpVw7+f/uaMN2UvAr1ngphyM0nCZH4
+ qWCQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFthUEgwLY9firCMKohdcrVv4FJRBqKmwTIN6Nv3Jfgkx8+4ej3SanB5UMGHBMsYgkI92w=@dpdk.org
+X-Gm-Message-State: AB4q+uHzNDDWtLOwJXtXxz6dh8ikqMZRiEcRu0dsTDW5Js3PbmVXmx3f
+ R1lcZLaILpsWxGb2BGsrazj+rtx6xb2K+I7/HagtM6APX0I7JT1aYrH6wFsDmpB9lMeBI+wYu/G
+ O/+zlgO9IOAIKksUdp4P8ihCQYV5FBuGnibiSeCVG
+X-Gm-Gg: AZFdTZf+gjtienh4lJmRvuwMJTOAblC8zwXTkEA4kR9DxUznMy2f76SDNO/Y8qMCbX1
+ FdWB/0Bq/aCDj2zX0/ICvxBx+eTuzxS1UJLSxOCao9BYYRnsn97L44KmdYIOELfnPLqPD8ilLiA
+ fHIA0bgiUdJkNBc6FbM7SlrLAVBouv1//XthRVUruU26mFToKthF4UptSsn6Fg9LGE6MqLNoM6N
+ vRlAo966EpLBHkNjo0IsBLzJmc5B+ySi+nbcg0vwuubi4b3xko7F/kCBSaR0s8RuV5TVUN5WZr0
+ Q6vbs1XcHpEIYbfvoCog6hX3/eWO909IoQxd2K5KeZw+BzFjnAAaqOZ9wmKEpbJTj03d4ghe+7m
+ 8VlUC+fnd2436zviZkUZNZDyjMlSSYkpa8NNHSJnnUQ8yDYsAczUhsfP9++22zqBKh3nugOutCb
+ Sdi7XS8G96lC0YRsrLrQgCdFMkVLITklh3B9Dd0IHWDT1+
+X-Received: by 2002:a05:6214:3a8c:b0:924:4999:4cf with SMTP id
+ 6a1803df08f44-9249fdb33b6mr10145406d6.41.1797898287688; Mon, 21 Dec 2026
+ 16:11:27 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261027185420.724684-1-jtranoleary@google.com>
+ <20261218213656.1138869-1-jtranoleary@google.com>
+ <20261219100832.79e29000@phoenix.local>
+In-Reply-To: <20261219100832.79e29000@phoenix.local>
+From: "Jasper Tran O'Leary" <jtranoleary@google.com>
+Date: Mon, 21 Dec 2026 16:11:16 -0800
+X-Gm-Features: Aa3M54ogXtFRwKQ2AVhDAaT7JDvGZHcbRycF9H42RaF3m_Ma0HhvWqnzV185Mcs
+Message-ID: <CAAESxLKjJsYBJL8y9jeX+XypL1wL9ut3NXNYwTQyCdfXALrF8g@mail.gmail.com>
+Subject: Re: [PATCH v2 00/10] net/gve: support proactive device reset
+To: Stephen Hemminger <stephen@networkplumber.org>
+Cc: joshwash@google.com, dev@dpdk.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -85,320 +101,103 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Kumar Sanghvi <ksanghvi@zscaler.com>
+On Sat, Dec 19, 2026 at 10:08=E2=80=AFAM Stephen Hemminger
+<stephen@networkplumber.org> wrote:
+> Some AI review items to look at first. I haven't done my own look yet.
 
-On multi-socket systems, contigmem allocates its buffers with
-contigmalloc(), which uses a round-robin domain policy, so the buffers
-can land on a remote NUMA domain, and every DMA transfer and packet
-copy then crosses the inter-socket interconnect. There is currently no
-way to choose the domain, or even to see where the buffers are.
+Acknowledged=E2=80=94responses to the AI review items are below and will be
+addressed in v3.
 
-Add the hw.contigmem.num_buffers_dom<N> tunables, one per NUMA domain,
-giving the number of buffers to allocate from domain N with
-contigmalloc_domainset(DOMAINSET_FIXED(N)). If any of them is set, the
-total of them is the number of buffers, and num_buffers is ignored as
-an input. Buffers are allocated in order of increasing domain number.
-If none is set, the behaviour is unchanged.
+> Warning
+> -------
+>
+> [PATCH 08/10] net/gve: implement proactive device reset
+>
+> gve_internal_recover_device() sends admin queue commands to a device
+> that has just asked to be reset, before releasing the admin queue:
+>
+>   gve_teardown_flow_subsystem()
+>     -> gve_free_flow_rules() -> ctrl_ops->reset_flow_rules()
+>   gve_deconfigure_device_resources()
+>     -> ctrl_ops->free_db_resources()
+> [ ... ]
+> Release the control plane first and skip commands when the admin
+> queue is gone.
 
-The placement is strict. The module load fails with EINVAL if a value
-is negative, if the total is zero or exceeds the maximum number of
-buffers, or if a domain that does not exist is given buffers, and with
-ENOMEM, naming the domain, if a domain cannot provide a buffer.
+Good catch. Both gve_internal_recover_device() (including the
+recover_fail path) and gve_dev_reset() will call
+ctrl_ops->free_ctrl_plane() before tearing down the flow subsystem and
+device resources, and gve_deconfigure_device_resources() and
+gve_free_flow_rules() will guard their AdminQ commands with
+gve_get_admin_queue_ok().
 
-Report where the buffers are. For all buffers, whatever the allocation
-mode, the new read-only hw.contigmem.domain.<i> sysctl gives the NUMA
-domain of buffer i, derived from its physical address with
-vm_phys_domain(), next to the existing hw.contigmem.physaddr.<i>. The
-read-only hw.contigmem.num_buffers_dom<N> sysctls, one for each domain
-of the system, give the number of buffers actually placed in each domain.
+> [PATCH 10/10] net/gve: move dev status poller to its own thread
+>
+> This adds a second per-port control thread; gve-ts already exists
+> when the NIC clock is supported. Drivers should not be starting
+> their own threads, embedded users run with a tightly constrained
+> thread budget. If a thread is unavoidable because reset blocks on
+> the AQ, use one per-port thread for both jobs (clock sync and
+> status polling) instead of two.
+>
+> The thread also wakes every 100 ms for the life of the port, and
+> gve_stop_dev_status_polling() can wait up to 100 ms in
+> rte_thread_join(). Use pthread_cond_timedwait() on a condvar that
+> stop signals, so stop is immediate and the poll interval can stay
+> at 1 s.
 
-Also free all the buffers in the error path of the module load without
-looking at num_buffers, which may be larger than the buffer array when
-it is invalid.
+Patch 10/10 will keep the status polling thread's state in
+process-private memory, sleep using pthread_cond_timedwait() on a
+CLOCK_MONOTONIC condition variable so device stop/reset/close
+wake it immediately without waiting for a poll interval, and exit the
+loop if a recovery fails.
 
-The EAL is not changed: it keeps reporting all contigmem memory as
-socket 0, so applications keep requesting memory from socket 0 or
-SOCKET_ID_ANY.
+We would prefer to keep gve-status separate from gve-ts in this series:
+gve-status only exists while a port is started (so stopped ports have no
+status thread) and executes gve_internal_recover_device(), which tears
+down and reconfigures device resources including gve-ts. Keeping the
+two lifecycles independent avoids coupling proactive recovery with the
+existing hardware timestamping clock-sync path (which only runs on
+devices that advertise clock support and has its own 250 ms cadence).
+Consolidating the two threads can be looked at separately as a
+follow-up if needed. We will also keep the 100 ms status poll interval
+while started for quicker reset detection now that stop/close wakeup is
+immediate.
 
-Tested on FreeBSD 13.2, dual-socket Intel Xeon Gold 6442Y (2 x 24
-cores, 2 NUMA domains): for default, single-domain and mixed counts,
-the domain reported for each buffer matched its physical address;
-invalid values failed with EINVAL, and an unsatisfiable request failed
-with ENOMEM naming the domain. An unmodified EAL (dpdk-helloworld)
-mapped all buffers, all in the requested domain.
+> Info
+> ----
+>
+> [PATCH 01/10] net/gve: free flow subsystem on dev init failure
+>
+> 82ef40fb2e7e ("net/gve: support flow API") first shipped in 26.03,
+> which is not an LTS. Cc: stable@dpdk.org is not needed.
 
-The effect of placement was measured with an earlier version of this
-change, which placed all buffers in one domain with the same
-contigmalloc_domainset(DOMAINSET_FIXED()) call (as num_buffers_dom1
-does here). With Intel E810 25G NICs attached to socket 1, a DPDK
-application on socket 1 received packets with a poll-mode driver and
-copied them to three packet-processing applications, also on socket 1,
-driven by httperf TCP traffic (1000 connections, 128 KB objects).
-Measured with Intel PCM (pcm, pcm-memory, pcm-numa) at steady state,
-default round-robin placement vs. all buffers in domain 1:
-  - remote memory bandwidth of the poll-mode thread:
-    ~1800 MB/s -> ~0 MB/s
-  - incoming UPI traffic: 2340 MB/s -> 77 MB/s (-97%)
-  - power: 7 W lower (5 W CPU + 2 W DIMM)
+Will keep Cc: stable@dpdk.org -- while 82ef40fb2e7e first shipped in
+26.03, it is also present on the 26.11 LTS branch (v26.11), so this fix
+applies there as well.
 
-Signed-off-by: Kumar Sanghvi <ksanghvi@zscaler.com>
----
- doc/guides/freebsd_gsg/build_dpdk.rst  | 47 ++++++++++++
- doc/guides/rel_notes/release_27_03.rst |  7 ++
- kernel/freebsd/contigmem/contigmem.c   | 99 ++++++++++++++++++++++++--
- 3 files changed, 146 insertions(+), 7 deletions(-)
+> [PATCH 08/10] net/gve: implement proactive device reset
+>
+> The active_flows walk in gve_destroy_flow_rule_locked() compares a
+> handle that recovery already freed. If a new rule is allocated at
+> the same address, a stale handle destroys the new rule. The
+> documentation already says handles are invalid after
+> RECOVERY_SUCCESS, so either drop the comment's claim or add a
+> reset generation to struct gve_flow and reject mismatches.
 
-diff --git a/doc/guides/freebsd_gsg/build_dpdk.rst b/doc/guides/freebsd_gsg/build_dpdk.rst
-index 9dafa64e84..ebace245a4 100644
---- a/doc/guides/freebsd_gsg/build_dpdk.rst
-+++ b/doc/guides/freebsd_gsg/build_dpdk.rst
-@@ -107,6 +107,53 @@ Mapped buffers can be included in core dump using the following tunable::
-    Buffers typically hold data processed by the application,
-    like network packets, which may contain sensitive information.
- 
-+On multi-socket systems, the buffers can be allocated from specific
-+NUMA domains using one tunable per domain::
-+
-+   hw.contigmem.num_buffers_dom0=n0
-+   hw.contigmem.num_buffers_dom1=n1
-+
-+Where n0 and n1 are the numbers of buffers to allocate from domains 0 and 1,
-+and domain numbers go from 0 to ``vm.ndomains`` - 1.
-+If any of these tunables is set, the total of them
-+is the number of buffers, ``hw.contigmem.num_buffers`` is ignored as an input
-+and reports that total;
-+domains without a tunable get no buffers.
-+Buffers are allocated in order of increasing domain number.
-+The placement is strict: the module fails to load
-+if a domain cannot provide all its buffers,
-+if a value is negative or the total is zero or too large,
-+or if a domain number is not valid on the system.
-+If none of the tunables is set, the buffers are allocated
-+from any domain, as before.
-+
-+Placing the buffers in the domain local to the NIC
-+and to the cores running the DPDK application
-+avoids cross-socket memory traffic.
-+The NUMA domain of a device can be found using
-+``sysctl dev.<driver>.<unit>.%domain``,
-+for example ``sysctl dev.ice.0.%domain``.
-+
-+After loading, the NUMA domain of each buffer is reported,
-+next to its physical address, by::
-+
-+   sysctl hw.contigmem.domain.<i>
-+   sysctl hw.contigmem.physaddr.<i>
-+
-+for all buffers, including those allocated without per-domain tunables.
-+The number of buffers in each domain is reported by
-+``hw.contigmem.num_buffers_dom<d>``.
-+All these sysctls are read-only;
-+the allocation can be changed only by unloading and reloading the module.
-+
-+.. note::
-+
-+   The FreeBSD EAL reports all lcores and all contigmem memory as socket 0.
-+   Only one heap exists, so a request for memory from any other socket ID
-+   cannot be satisfied and fails.
-+   The per-domain tunables change only the physical placement of the buffers;
-+   applications should keep requesting memory from socket 0 or ``SOCKET_ID_ANY``.
-+
- The kernel environment variables can also be specified during boot by placing the
- following in ``/boot/loader.conf``:
- 
-diff --git a/doc/guides/rel_notes/release_27_03.rst b/doc/guides/rel_notes/release_27_03.rst
-index a91813faca..a3a6c02e3a 100644
---- a/doc/guides/rel_notes/release_27_03.rst
-+++ b/doc/guides/rel_notes/release_27_03.rst
-@@ -55,6 +55,13 @@ New Features
-      Also, make sure to start the actual text at the margin.
-      =======================================================
- 
-+* **Added per-domain buffer allocation to the FreeBSD contigmem module.**
-+
-+  Added the ``hw.contigmem.num_buffers_dom<N>`` tunables
-+  to allocate contigmem buffers from chosen NUMA domains,
-+  and the ``hw.contigmem.domain.<i>`` sysctls
-+  to report the NUMA domain of each buffer.
-+
- 
- Removed Items
- -------------
-diff --git a/kernel/freebsd/contigmem/contigmem.c b/kernel/freebsd/contigmem/contigmem.c
-index 2e52289876..d8eb972bee 100644
---- a/kernel/freebsd/contigmem/contigmem.c
-+++ b/kernel/freebsd/contigmem/contigmem.c
-@@ -34,6 +34,7 @@ __FBSDID("$FreeBSD$");
- struct contigmem_buffer {
- 	void           *addr;
- 	int             refcnt;
-+	int             domain;
- 	struct mtx      mtx;
- };
- 
-@@ -50,6 +51,7 @@ static d_open_t         contigmem_open;
- static d_close_t        contigmem_close;
- 
- static int              contigmem_num_buffers = RTE_CONTIGMEM_DEFAULT_NUM_BUFS;
-+static int              contigmem_num_buffers_dom[MAXMEMDOM];
- static int64_t          contigmem_buffer_size = 0; /* 0 = not set; resolved in contigmem_load() */
- static int64_t          contigmem_buffer_size_MB = 0; /* 0 = not set; alternative to buffer_size */
- static bool             contigmem_coredump_enable;
-@@ -80,6 +82,8 @@ SYSCTL_BOOL(_hw_contigmem, OID_AUTO, coredump_enable, CTLFLAG_RD,
- 
- static SYSCTL_NODE(_hw_contigmem, OID_AUTO, physaddr, CTLFLAG_RD, 0,
- 	"physaddr");
-+static SYSCTL_NODE(_hw_contigmem, OID_AUTO, domain, CTLFLAG_RD, 0,
-+	"NUMA domain of each buffer");
- 
- MALLOC_DEFINE(M_CONTIGMEM, "contigmem", "contigmem(4) allocations");
- 
-@@ -122,8 +126,9 @@ static struct cdevsw contigmem_ops = {
- static int
- contigmem_load(void)
- {
--	char index_string[8], description[32];
--	int  i, error = 0;
-+	char index_string[8], description[48], name[48];
-+	int  i, d, val, left, error = 0;
-+	bool per_domain = false;
- 	void *addr;
- 
- 	if (contigmem_buffer_size != 0 && contigmem_buffer_size_MB != 0) {
-@@ -135,6 +140,47 @@ contigmem_load(void)
- 	else if (contigmem_buffer_size == 0)
- 		contigmem_buffer_size = RTE_CONTIGMEM_DEFAULT_BUF_SIZE;
- 
-+	/*
-+	 * Per-domain buffer counts, if any is set, take precedence over
-+	 * num_buffers, which is then set to their total.
-+	 */
-+	for (d = 0, val = 0; d < MAXMEMDOM; d++) {
-+		snprintf(name, sizeof(name), "hw.contigmem.num_buffers_dom%d", d);
-+		contigmem_num_buffers_dom[d] = 0;
-+		if (!getenv_int(name, &contigmem_num_buffers_dom[d]))
-+			continue;
-+		per_domain = true;
-+		if (contigmem_num_buffers_dom[d] < 0) {
-+			printf("contigmem: invalid %s %d\n", name,
-+					contigmem_num_buffers_dom[d]);
-+			error = EINVAL;
-+			goto error;
-+		}
-+		if (contigmem_num_buffers_dom[d] > 0 && d >= vm_ndomains) {
-+			printf("contigmem: %s is set, but the system has "
-+					"only %d NUMA domain(s)\n", name, vm_ndomains);
-+			error = EINVAL;
-+			goto error;
-+		}
-+		if (contigmem_num_buffers_dom[d] >
-+				RTE_CONTIGMEM_MAX_NUM_BUFS - val) {
-+			printf("contigmem: %s %d exceeds the limit of %d buffers in total\n",
-+					name, contigmem_num_buffers_dom[d],
-+					RTE_CONTIGMEM_MAX_NUM_BUFS);
-+			error = EINVAL;
-+			goto error;
-+		}
-+		val += contigmem_num_buffers_dom[d];
-+	}
-+	if (per_domain) {
-+		if (val == 0) {
-+			printf("contigmem: no buffers requested in any NUMA domain\n");
-+			error = EINVAL;
-+			goto error;
-+		}
-+		contigmem_num_buffers = val;
-+	}
-+
- 	if (contigmem_num_buffers > RTE_CONTIGMEM_MAX_NUM_BUFS) {
- 		printf("%d buffers requested is greater than %d allowed\n",
- 				contigmem_num_buffers, RTE_CONTIGMEM_MAX_NUM_BUFS);
-@@ -150,11 +196,24 @@ contigmem_load(void)
- 		goto error;
- 	}
- 
--	for (i = 0; i < contigmem_num_buffers; i++) {
--		addr = contigmalloc(contigmem_buffer_size, M_CONTIGMEM, M_ZERO,
--			0, BUS_SPACE_MAXADDR, contigmem_buffer_size, 0);
-+	for (i = 0, d = -1, left = 0; i < contigmem_num_buffers; i++) {
-+		if (per_domain) {
-+			while (left == 0)
-+				left = contigmem_num_buffers_dom[++d];
-+			left--;
-+			addr = contigmalloc_domainset(contigmem_buffer_size,
-+				M_CONTIGMEM, DOMAINSET_FIXED(d), M_ZERO, 0,
-+				BUS_SPACE_MAXADDR, contigmem_buffer_size, 0);
-+		} else
-+			addr = contigmalloc(contigmem_buffer_size, M_CONTIGMEM,
-+				M_ZERO, 0, BUS_SPACE_MAXADDR,
-+				contigmem_buffer_size, 0);
- 		if (addr == NULL) {
--			printf("contigmalloc failed for buffer %d\n", i);
-+			if (per_domain)
-+				printf("contigmem: buffer %d: no contiguous memory in NUMA domain %d\n",
-+						i, d);
-+			else
-+				printf("contigmalloc failed for buffer %d\n", i);
- 			error = ENOMEM;
- 			goto error;
- 		}
-@@ -165,6 +224,8 @@ contigmem_load(void)
- 		mtx_init(&contigmem_buffers[i].mtx, "contigmem", NULL, MTX_DEF);
- 		contigmem_buffers[i].addr = addr;
- 		contigmem_buffers[i].refcnt = 0;
-+		contigmem_buffers[i].domain =
-+			vm_phys_domain(vtophys((vm_offset_t)addr));
- 
- 		snprintf(index_string, sizeof(index_string), "%d", i);
- 		snprintf(description, sizeof(description),
-@@ -174,6 +235,30 @@ contigmem_load(void)
- 				index_string, CTLTYPE_U64 | CTLFLAG_RD,
- 				(void *)(uintptr_t)i, 0, contigmem_physaddr, "LU",
- 				description);
-+
-+		snprintf(description, sizeof(description),
-+				"NUMA domain of buffer %d", i);
-+		SYSCTL_ADD_INT(NULL,
-+				SYSCTL_STATIC_CHILDREN(_hw_contigmem_domain), OID_AUTO,
-+				index_string, CTLFLAG_RD,
-+				&contigmem_buffers[i].domain, 0, description);
-+	}
-+
-+	/* Report the number of buffers actually placed in each domain. */
-+	for (d = 0; d < MAXMEMDOM; d++)
-+		contigmem_num_buffers_dom[d] = 0;
-+	for (i = 0; i < contigmem_num_buffers; i++) {
-+		d = contigmem_buffers[i].domain;
-+		if (d >= 0 && d < MAXMEMDOM)
-+			contigmem_num_buffers_dom[d]++;
-+	}
-+	for (d = 0; d < vm_ndomains && d < MAXMEMDOM; d++) {
-+		snprintf(name, sizeof(name), "num_buffers_dom%d", d);
-+		snprintf(description, sizeof(description),
-+				"Number of buffers in NUMA domain %d", d);
-+		SYSCTL_ADD_INT(NULL, SYSCTL_STATIC_CHILDREN(_hw_contigmem),
-+				OID_AUTO, name, CTLFLAG_RD,
-+				&contigmem_num_buffers_dom[d], 0, description);
- 	}
- 
- 	contigmem_cdev = make_dev_credf(0, &contigmem_ops, 0, NULL, UID_ROOT,
-@@ -182,7 +267,7 @@ contigmem_load(void)
- 	return 0;
- 
- error:
--	for (i = 0; i < contigmem_num_buffers; i++) {
-+	for (i = 0; i < RTE_CONTIGMEM_MAX_NUM_BUFS; i++) {
- 		if (contigmem_buffers[i].addr != NULL) {
- 			contigfree(contigmem_buffers[i].addr,
- 				contigmem_buffer_size, M_CONTIGMEM);
--- 
-2.50.1 (Apple Git-155)
+Will tighten the comment in gve_destroy_flow_rule_locked() to note that
+applications must still discard handles after
+RTE_ETH_EVENT_RECOVERY_SUCCESS since reused addresses cannot be
+distinguished.
 
+v3 will also fix the FreeBSD Clang -Wthread-safety-analysis build
+failure in patch 06/10 (by inlining adminq_lock acquisition in
+base/gve_adminq.c instead of using a split-lock helper) and clear the
+checkpatch spacing notice in patch 10/10.
