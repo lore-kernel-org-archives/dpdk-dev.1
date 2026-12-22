@@ -2,62 +2,60 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5BAA606A31A
-	for <dpdk-dev@archiver.kernel.org>; Tue, 22 Dec 2026 00:16:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4994E606A31A
+	for <dpdk-dev@archiver.kernel.org>; Tue, 22 Dec 2026 00:16:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FJtb1XMx
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dvETaCCo
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 7932B40214;
-	Tue, 22 Dec 2026 01:15:29 +0100 (CET)
-Received: from mail-pg1-x548.google.com (mail-pg1-x548.google.com
- [IPv6:2607:f8b0:4864:20::548])
- by mails.dpdk.org (Postfix) with ESMTPS id BB7B6401ED
- for <dev@dpdk.org>; Tue, 22 Dec 2026 01:15:26 +0100 (CET)
-Received: by mail-pg1-x548.google.com with SMTP id
- 41be03b00d2f7-cd5ca3840c5so240906a12.2
- for <dev@dpdk.org>; Mon, 21 Dec 2026 16:15:26 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 5E040401DB;
+	Tue, 22 Dec 2026 01:15:30 +0100 (CET)
+Received: from mail-pg1-x547.google.com (mail-pg1-x547.google.com
+ [IPv6:2607:f8b0:4864:20::547])
+ by mails.dpdk.org (Postfix) with ESMTPS id 3A78A401FA
+ for <dev@dpdk.org>; Tue, 22 Dec 2026 01:15:28 +0100 (CET)
+Received: by mail-pg1-x547.google.com with SMTP id
+ 41be03b00d2f7-ce3ca4adf02so97212a12.3
+ for <dev@dpdk.org>; Mon, 21 Dec 2026 16:15:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797898525; x=1798503325; darn=dpdk.org;
+ d=google.com; s=20260707; t=1797898527; x=1798503327; darn=dpdk.org;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=1ocBufzLqn1vktYWIjTdH8+kgUDerHLO0P2LCRNuWwA=;
- b=FJtb1XMxp6E9mkdnT2RDvpIjDShUBce8ggqPpNOaamlN600Qyv+iD0Y9Tlaynbq8Lo
- T6JTvmLgYAoTR4i4SfleubzB8nJGo4fqEPmgSz27w8hMJfcG8CCUKPAOJOu28C9eSgfm
- SjAB87OTe2VXMcVucO6Obmy77qwkXZfR2Sa4HCRvR701vbj9N+juuDM9sI2+D8C+0Os0
- K/D9xq87nRSMeBDFma42o1dVPVOPQgaZloTc87GjbXjjnuNCwbm6LKr0gq1p1ElkSN4T
- ziuCh+0eR4G01ua6eOa3CvRHGxR4g9GJX2UF1aog8Y8OuyvLqQl8k9ibrUI8h+9M0jp4
- O0YA==
+ :content-type; bh=zAYwkJYp5fK+zecRHIOss84eo9U8gCC2/DLxH8dqt6Y=;
+ b=dvETaCCoDhs4Q+VbyAV6XEL2OCCBkd32bUtCVuLqb/LlY2zB2FXS/bMCEOY5X+VuZz
+ pe8TgdeRnP43jswR++UZHAvTrLhExC9AfymRj5b0t4XT7dp1ccepamo0WBMWo1MAGbmR
+ waIjxxFxiT2y3MQFZopIFz8uOgXbXFpyw5QWiNZbFkD59P8M/GugLTE/ilNwX+uKWU8s
+ S1pw2x3gC+O2NUbkut5gbgBw2nXjUQJ1iufvUHkmH96Uwygh+2XXeQPKdrpGhWfgvX6l
+ xNqiKYS0fpuzTxXYwPNvm/jAmYt+7Y8AnlQtoNup7Y93SzLSa9r94l2dDCmO+lITyzRD
+ /h1A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797898525; x=1798503325;
+ d=1e100.net; s=20260707; t=1797898527; x=1798503327;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=1ocBufzLqn1vktYWIjTdH8+kgUDerHLO0P2LCRNuWwA=;
- b=j1Ee4qp5RJ73r5NEIQa6Y2fwBX1LpKb72J6oE7Mx/zgGl/vG7oU04oxNsojN95IEcw
- iwizwCMqpgR+iOZkehXWCG7cbIHomKEZqXqiiKRKwsuLs0ApbOPKkdrkFdbtBUkOFYHW
- jczrJLUuJ2ela7yxEVuLfTyetAJKQYWK6XDI5Mx3FELD+Rx9Wgq+04s00/o746r4mVR6
- jIpTPT9Kjjn4LWlGkFB2dNbXvNRWr6GYOjRw9Awj4Ci7nB0mMzsnL/SfIrzOJCEFJh2t
- epGPpRRucd+MHgbp2XGdCjl+JaosRJD0nvxlu38qLGPpxH4UwyBGNCe0zmcQRffhfmcM
- unVA==
-X-Gm-Message-State: AB4q+uFJg+PTbG14fUULs1qGaKiL/frOd9VupyHJmw+FsD9Gkn05jmtl
- joKQiPOi58tur1cN3xA54z7PZSq1SexVr5iwhjzkfX7rs34q7w8t0WMXCWc335nOzRHVjLU5kcp
- 5PmfvQmdYJr3Pc7EKhtYOAsd4/CRK80PNvZ0CcgBTl7Hsys8k2ZyJCdm52H7uNZd5NYz7c+qGgE
- toblN6I2S3yT7MZY5j+Gvp/5HR0451ZeJx9mQ+I6tiCSt0pVE5PQ==
-X-Received: from pgbx25-n1.prod.google.com
- ([2002:a05:6a02:63d9:10b0:ce4:3632:253a])
+ bh=zAYwkJYp5fK+zecRHIOss84eo9U8gCC2/DLxH8dqt6Y=;
+ b=yXRLHYk5NNaISkMCWWxRFn/chN1OHuF3Xf6mdd8OT48pb9O3tyZNtyYKCjSEaSgFde
+ e/mVZ72oeigvPdENX0QiZWmIGxl/rE6rACy31NzWeyyLfO1fC84NirxUwHNtu/drgf1w
+ 5PP4kYna5Scp24aq2GrwTG8tbqpFWHVtj87fLZ7UAeYElV0qcLcf2Z9k0Up6TKKDXvS7
+ XGyc+7j9WjaHYFUvPL7TeB/zxrXT7qRSBbvpQNvANBD8FpEcCjItAA91FDvZmkZAVkBh
+ HqeQS7OVKexApK+hGWqk2PcCZhJpSMkmA+MKaIu2jyuNrqrb70djqPoPSePpVtCOl//w
+ CRVw==
+X-Gm-Message-State: AB4q+uFOzxysEB2dZDBFTzMpHs8gJIMqfYyz4CS848gstq47uNbSOHJL
+ 3Y4Lh2sepOZBviXlv76pe2z5uWM1r0A+EJzw5MAeCkJllfubYi5my4dnDnow7Cm4SP3gQaP1gnv
+ rjbacJg3WIL99S58q2MqnFevTi8XnU1WAa6KPCeWBmhXP91gvSSVuWlUgjexaBwAlFXHjOujOdW
+ 1q8Nbe8A6BNj1/waOO0TZkjdcaqwqIaNlLCIeMl79cRtcHStU4bw==
+X-Received: from pgpa7.prod.google.com ([2002:a65:6047:0:b0:ce1:7655:9260])
  (user=jtranoleary job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a20:e293:b0:41b:ec83:f423 with SMTP id
- adf61e73a8af0-430df6d0f3amr322515637.37.1797898524890; 
- Mon, 21 Dec 2026 16:15:24 -0800 (PST)
-Date: Tue, 22 Dec 2026 00:15:06 +0000
+ 2002:a05:6a21:8216:b0:42d:2b03:e7e3 with SMTP id
+ adf61e73a8af0-430de2ede0dmr237967637.80.1797898526371; 
+ Mon, 21 Dec 2026 16:15:26 -0800 (PST)
+Date: Tue, 22 Dec 2026 00:15:07 +0000
 In-Reply-To: <20261222001513.3953229-1-jtranoleary@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261222001513.3953229-1-jtranoleary@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261222001513.3953229-7-jtranoleary@google.com>
-Subject: [PATCH v3 06/10] net/gve: keep admin queue lock for the device
- lifetime
+Message-ID: <20261222001513.3953229-8-jtranoleary@google.com>
+Subject: [PATCH v3 07/10] net/gve: add check for device reset to AQ ctrl ops
 From: "Jasper Tran O'Leary" <jtranoleary@google.com>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>, 
@@ -81,185 +79,69 @@ X-Spam-Status: No, score=-27.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The admin queue lock is initialized when the admin queue is allocated
-and destroyed when it is freed, and the free path does not take it.
-That is only safe while the admin queue is freed and reallocated with
-no other thread able to issue a command, which will no longer hold once
-the driver resets the device from its own thread on a started port.
-
-Initialize the lock once at probe and destroy it at close. Take it
-while the admin queue is set up or torn down, and make every command
-fail with -ENODEV when the admin queue is not set up, instead of
-writing to memory that has been freed.
+Refactor the check for the device needing a reset into a control plane
+operation so that future control plane backends can provide their own
+implementation.
 
 Signed-off-by: Jasper Tran O'Leary <jtranoleary@google.com>
 Reviewed-by: Joshua Washington <joshwash@google.com>
 ---
- drivers/net/gve/base/gve_adminq.c | 48 ++++++++++++++++++++++---------
- drivers/net/gve/gve_ethdev.c      |  3 ++
- drivers/net/gve/gve_ethdev.h      |  2 +-
- 3 files changed, 39 insertions(+), 14 deletions(-)
+ drivers/net/gve/gve_ethdev.c | 14 +++++++++++---
+ drivers/net/gve/gve_ethdev.h |  1 +
+ 2 files changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/gve/base/gve_adminq.c b/drivers/net/gve/base/gve_adminq.c
-index 28b7f94ae2..525ed1f3cd 100644
---- a/drivers/net/gve/base/gve_adminq.c
-+++ b/drivers/net/gve/base/gve_adminq.c
-@@ -239,12 +239,15 @@ gve_process_device_options(struct gve_priv *priv,
- 
- int gve_adminq_alloc(struct gve_priv *priv)
+diff --git a/drivers/net/gve/gve_ethdev.c b/drivers/net/gve/gve_ethdev.c
+index be1577d2a4..af3e134287 100644
+--- a/drivers/net/gve/gve_ethdev.c
++++ b/drivers/net/gve/gve_ethdev.c
+@@ -1869,14 +1869,14 @@ gve_set_default_ring_size_bounds(struct gve_priv *priv)
+ static void
+ gve_check_device_status(void *arg)
  {
--	pthread_mutexattr_t mutexattr;
- 	uint8_t pci_rev_id;
++	struct gve_process_private *process_priv;
+ 	struct rte_eth_dev *dev = arg;
+ 	struct gve_priv *priv = dev->data->dev_private;
+-	uint32_t dev_status;
+ 	int ret;
  
-+	pthread_mutex_lock(&priv->adminq_lock);
-+
- 	priv->adminq = gve_alloc_dma_mem(&priv->adminq_dma_mem, PAGE_SIZE);
--	if (unlikely(!priv->adminq))
-+	if (unlikely(!priv->adminq)) {
-+		pthread_mutex_unlock(&priv->adminq_lock);
- 		return -ENOMEM;
-+	}
+-	dev_status = ioread32be(&priv->reg_bar0->device_status);
++	process_priv = rte_eth_devices[priv->port_id].process_private;
  
- 	priv->adminq_mask = (PAGE_SIZE / sizeof(union gve_adminq_command)) - 1;
- 	priv->adminq_prod_cnt = 0;
-@@ -267,11 +270,6 @@ int gve_adminq_alloc(struct gve_priv *priv)
- 
- 	priv->adminq_report_nic_timestamp_cnt = 0;
- 
--	pthread_mutexattr_init(&mutexattr);
--	pthread_mutexattr_setpshared(&mutexattr, PTHREAD_PROCESS_SHARED);
--	pthread_mutex_init(&priv->adminq_lock, &mutexattr);
--	pthread_mutexattr_destroy(&mutexattr);
--
- 	/* Setup Admin queue with the device */
- 	rte_pci_read_config(priv->pci_dev, &pci_rev_id, sizeof(pci_rev_id),
- 			    RTE_PCI_REVISION_ID);
-@@ -290,6 +288,7 @@ int gve_adminq_alloc(struct gve_priv *priv)
- 	}
- 
- 	gve_set_admin_queue_ok(priv);
-+	pthread_mutex_unlock(&priv->adminq_lock);
+-	if (dev_status & GVE_DEVICE_STATUS_RESET_MASK) {
++	if (process_priv->ctrl_ops->check_device_needs_reset(priv)) {
+ 		PMD_DRV_LOG(INFO,
+ 			"Device on port %u requests a reset. Stopping device status polling.",
+ 			dev->data->port_id);
+@@ -1975,9 +1975,17 @@ gve_configure_rss_adminq(struct gve_priv *priv,
  	return 0;
  }
  
-@@ -331,12 +330,14 @@ void gve_adminq_release(struct gve_priv *priv)
- 
- void gve_adminq_free(struct gve_priv *priv)
- {
--	if (!gve_get_admin_queue_ok(priv))
--		return;
--	gve_adminq_release(priv);
--	gve_free_dma_mem(&priv->adminq_dma_mem);
--	pthread_mutex_destroy(&priv->adminq_lock);
--	gve_clear_admin_queue_ok(priv);
-+	pthread_mutex_lock(&priv->adminq_lock);
-+	if (priv->adminq != NULL) {
-+		gve_adminq_release(priv);
-+		gve_free_dma_mem(&priv->adminq_dma_mem);
-+		priv->adminq = NULL;
-+		gve_clear_admin_queue_ok(priv);
-+	}
-+	pthread_mutex_unlock(&priv->adminq_lock);
- }
- 
- static void gve_adminq_kick_cmd(struct gve_priv *priv, u32 prod_cnt)
-@@ -549,6 +550,11 @@ static int gve_adminq_execute_cmd(struct gve_priv *priv,
- 	int err;
- 
- 	pthread_mutex_lock(&priv->adminq_lock);
-+	if (unlikely(priv->adminq == NULL)) {
-+		err = -ENODEV;
-+		goto unlock_and_return;
-+	}
++static bool
++gve_adminq_check_device_needs_reset(struct gve_priv *priv)
++{
++	uint32_t dev_status = ioread32be(&priv->reg_bar0->device_status);
++	return (dev_status & GVE_DEVICE_STATUS_RESET_MASK) != 0;
++}
 +
- 	tail = ioread32be(&priv->reg_bar0->adminq_event_counter);
- 	head = priv->adminq_prod_cnt;
- 	if (tail != head) {
-@@ -750,6 +756,10 @@ int gve_adminq_create_tx_queues(struct gve_priv *priv, u32 num_queues)
- 	u32 i;
- 
- 	pthread_mutex_lock(&priv->adminq_lock);
-+	if (unlikely(priv->adminq == NULL)) {
-+		err = -ENODEV;
-+		goto unlock_and_return;
-+	}
- 
- 	for (i = 0; i < num_queues; i++) {
- 		err = gve_adminq_create_tx_queue(priv, i);
-@@ -809,6 +819,10 @@ int gve_adminq_create_rx_queues(struct gve_priv *priv, u32 num_queues)
- 	u32 i;
- 
- 	pthread_mutex_lock(&priv->adminq_lock);
-+	if (unlikely(priv->adminq == NULL)) {
-+		err = -ENODEV;
-+		goto unlock_and_return;
-+	}
- 
- 	for (i = 0; i < num_queues; i++) {
- 		err = gve_adminq_create_rx_queue(priv, i);
-@@ -847,6 +861,10 @@ int gve_adminq_destroy_tx_queues(struct gve_priv *priv, u32 num_queues)
- 	u32 i;
- 
- 	pthread_mutex_lock(&priv->adminq_lock);
-+	if (unlikely(priv->adminq == NULL)) {
-+		err = -ENODEV;
-+		goto unlock_and_return;
-+	}
- 
- 	for (i = 0; i < num_queues; i++) {
- 		err = gve_adminq_destroy_tx_queue(priv, i);
-@@ -885,6 +903,10 @@ int gve_adminq_destroy_rx_queues(struct gve_priv *priv, u32 num_queues)
- 	u32 i;
- 
- 	pthread_mutex_lock(&priv->adminq_lock);
-+	if (unlikely(priv->adminq == NULL)) {
-+		err = -ENODEV;
-+		goto unlock_and_return;
-+	}
- 
- 	for (i = 0; i < num_queues; i++) {
- 		err = gve_adminq_destroy_rx_queue(priv, i);
-diff --git a/drivers/net/gve/gve_ethdev.c b/drivers/net/gve/gve_ethdev.c
-index 10d5016210..be1577d2a4 100644
---- a/drivers/net/gve/gve_ethdev.c
-+++ b/drivers/net/gve/gve_ethdev.c
-@@ -984,6 +984,7 @@ gve_dev_close(struct rte_eth_dev *dev)
- 	pthread_mutex_destroy(&priv->flow_rule_lock);
- 	pthread_mutex_destroy(&priv->nic_ts_lock);
- 	pthread_mutex_destroy(&priv->reset_lock);
-+	pthread_mutex_destroy(&priv->adminq_lock);
- 
- 	free(priv->rxq_configs);
- 	priv->rxq_configs = NULL;
-@@ -2172,6 +2173,7 @@ gve_dev_init(struct rte_eth_dev *eth_dev)
- 	pthread_mutex_init(&priv->flow_rule_lock, &mutexattr);
- 	pthread_mutex_init(&priv->nic_ts_lock, &mutexattr);
- 	pthread_mutex_init(&priv->reset_lock, &mutexattr);
-+	pthread_mutex_init(&priv->adminq_lock, &mutexattr);
- 
- 	pthread_mutexattr_destroy(&mutexattr);
- 
-@@ -2181,6 +2183,7 @@ gve_dev_init(struct rte_eth_dev *eth_dev)
- 		pthread_mutex_destroy(&priv->flow_rule_lock);
- 		pthread_mutex_destroy(&priv->nic_ts_lock);
- 		pthread_mutex_destroy(&priv->reset_lock);
-+		pthread_mutex_destroy(&priv->adminq_lock);
- 		goto free_process_priv;
- 	}
- 
+ static const struct gve_ctrl_ops gve_adminq_ops = {
+ 	.init_ctrl_plane = gve_adminq_alloc,
+ 	.free_ctrl_plane = gve_adminq_free,
++	.check_device_needs_reset = gve_adminq_check_device_needs_reset,
+ 	.get_device_properties = gve_adminq_get_device_properties,
+ 	.get_ptype_map = gve_adminq_get_ptype_map_dqo,
+ 	.get_interrupt_dbs = gve_adminq_configure_device_resources,
 diff --git a/drivers/net/gve/gve_ethdev.h b/drivers/net/gve/gve_ethdev.h
-index 734cecd318..485ec6697f 100644
+index 485ec6697f..f46ce4f8ef 100644
 --- a/drivers/net/gve/gve_ethdev.h
 +++ b/drivers/net/gve/gve_ethdev.h
-@@ -438,7 +438,7 @@ struct gve_priv {
- 	struct gve_tx_queue **txqs;
- 	struct gve_rx_queue **rxqs;
- 
--	pthread_mutex_t adminq_lock; /* Protects AdminQ command execution */
-+	pthread_mutex_t adminq_lock; /* Protects AdminQ commands, setup and teardown */
- 	uint32_t stats_report_len;
- 	const struct rte_memzone *stats_report_mem;
- 	uint16_t stats_start_idx; /* start index of array of stats written by NIC */
+@@ -319,6 +319,7 @@ struct gve_txq_config {
+ struct gve_ctrl_ops {
+ 	int (*init_ctrl_plane)(struct gve_priv *priv);
+ 	void (*free_ctrl_plane)(struct gve_priv *priv);
++	bool (*check_device_needs_reset)(struct gve_priv *priv);
+ 	int (*get_device_properties)(struct gve_priv *priv);
+ 	int (*get_ptype_map)(struct gve_priv *priv);
+ 	int (*get_interrupt_dbs)(struct gve_priv *priv);
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
