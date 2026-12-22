@@ -2,55 +2,44 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7090A606A31A
-	for <dpdk-dev@archiver.kernel.org>; Tue, 22 Dec 2026 09:03:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1431606A31A
+	for <dpdk-dev@archiver.kernel.org>; Tue, 22 Dec 2026 09:15:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TQ58DxYa
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=foss.arm.com header.i=@foss.arm.com header.a=rsa-sha256 header.s=main header.b=d3zUDxsS
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 6EDD3401C0;
-	Tue, 22 Dec 2026 10:03:22 +0100 (CET)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
- by mails.dpdk.org (Postfix) with ESMTPS id 053314018C;
- Tue, 22 Dec 2026 10:03:19 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797930201; x=1829466201;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=bSLICbe0qJRa0tGVJNvcWRtiUWzQdHdj9cFaPNWdVmw=;
- b=TQ58DxYaGIRioVamgg4BhK6xu4SkIxsdKI2ag3u8Vpe9aGULvZ5sm+aO
- Wnh5tG/1K2OIPD8gNpuYEOeMyojG0aBnSbPP2jDKZmjMAXOdJA94u5HGc
- 4S6G45ZJqZd/BYD9iQqDxruID9L9JDaEnZgEp/0LbpNGVRl6tdTpnq69F
- PNjcCRFn6Vu+ZjTA5DXt4IZc1DNfuriIlMrifQkia7pAivp+f2E5zWSm0
- VOaFMPhT36Q//BhA5/VjlmtzGk5pddRQuUU/gmR3tUiaDeBGDiBQmLgwC
- NxVmKjesf79uhOnJFLT61X+4crmH3sNUa2adU5cbhyUQP6AM6NQ8NESeU A==;
-X-CSE-ConnectionGUID: VlUiGWvOQ3CTRpCM0o5pLA==
-X-CSE-MsgGUID: m6RqStP+QSmIaqkp2cDXJg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7074501"
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="7074501"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
- by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 01:03:17 -0800
-X-CSE-ConnectionGUID: O1J391poQyi6FMcvbruaWA==
-X-CSE-MsgGUID: 2OMF/GH6QsatM41FLOVdpg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; d="scan'208";a="18768817"
-Received: from unknown (HELO localhost.localdomain) ([10.239.252.253])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 01:03:15 -0800
-From: Mingjin Ye <mingjinx.ye@intel.com>
-To: dev@dpdk.org
-Cc: Mingjin Ye <mingjinx.ye@intel.com>, stable@dpdk.org,
- Bruce Richardson <bruce.richardson@intel.com>,
- Anatoly Burakov <anatoly.burakov@intel.com>
-Subject: [PATCH] net/ice: fix ACL profile reuse detection
-Date: Tue, 22 Dec 2026 08:04:35 +0000
-Message-Id: <20261222080435.8703-1-mingjinx.ye@intel.com>
-X-Mailer: git-send-email 2.25.1
+	by mails.dpdk.org (Postfix) with ESMTP id 1EC4A401E5;
+	Tue, 22 Dec 2026 10:15:48 +0100 (CET)
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+ by mails.dpdk.org (Postfix) with ESMTP id 6F3C6401C0
+ for <dev@dpdk.org>; Tue, 22 Dec 2026 10:15:41 +0100 (CET)
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+ by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DAEE9152B;
+ Tue, 22 Dec 2026 01:15:37 -0800 (PST)
+Received: from [10.2.197.113] (KDFJ2LQKPJ.cambridge.arm.com [10.2.197.113])
+ by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3F0A83F85F;
+ Tue, 22 Dec 2026 01:15:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=foss.arm.com; s=main;
+ t=1797930940; bh=A7vvY9+rJie8Ba2YeLwUl27GycbjIx4yvyJ615ASHoc=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+ b=d3zUDxsS3ugmG9xZyN/thqafBHgV6XscoRUjNPAzxjGnJzYJKp8bLRzZKWT5CkAsG
+ kH2vpdE8zPShxU8lc7BIensu1kfMe9A3+VOaMt62GhbJn+SnX+wCLeZlNTIwsN4tnM
+ FjdkrCdRif3gg/sI3uDB0Kyzui3erRJlsX+LrSw8=
+Message-ID: <8d0998b0-f2e2-45ec-b537-ea7bb4069490@foss.arm.com>
+Date: Tue, 22 Dec 2026 09:15:38 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/5] crypto/openssl: fix memory leaks and NULL pointer
+ dereferences
+To: Aleksei Oladko <aleks.oladko@gmail.com>
+Cc: dev@dpdk.org
+References: <20261219103234.8309-1-aleks.oladko@gmail.com>
+ <20261219103234.8309-2-aleks.oladko@gmail.com>
+Content-Language: en-GB
+From: Jack Bond-Preston <jack.bond-preston@foss.arm.com>
+In-Reply-To: <20261219103234.8309-2-aleks.oladko@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,72 +49,105 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Treat PF scenario entries containing only zero or the invalid scenario
-marker as unused when checking ACL profile reuse. This allows the
-extraction sequence to be reprogrammed when a profile is associated
-after PF teardown.
+Agree this fix is needed and will increase robustness of the OpenSSL 
+PMD, thank you!
 
-Fixes: f3202a097f12 ("net/ice/base: add ACL module")
-Cc: stable@dpdk.org
+I think there are a couple places where the code could be improved, or 
+where we can more fully handle CTX_new() failures:
 
-Signed-off-by: Mingjin Ye <mingjinx.ye@intel.com>
+On 19/12/2026 10:32, Aleksei Oladko wrote:
+<snip>
+> diff --git a/drivers/crypto/openssl/rte_openssl_pmd.c b/drivers/crypto/openssl/rte_openssl_pmd.c
+> index 8791186fec..813bc299c5 100644
+> --- a/drivers/crypto/openssl/rte_openssl_pmd.c
+> +++ b/drivers/crypto/openssl/rte_openssl_pmd.c
+> @@ -385,29 +385,39 @@ openssl_set_sess_aead_enc_param(struct openssl_session *sess,
+>   
+>   	sess->cipher.mode = OPENSSL_CIPHER_LIB;
+>   	*ctx = EVP_CIPHER_CTX_new();
+> +	if (!*ctx)
+> +		return -ENOMEM;
+>   
+>   	if (get_aead_algo(algo, sess->cipher.key.length,
+> -			&sess->cipher.evp_algo) != 0)
+> +			&sess->cipher.evp_algo) != 0) {
+> +		EVP_CIPHER_CTX_free(*ctx);
+>   		return -EINVAL;
+> +	}
+>   
+>   	get_cipher_key(key, sess->cipher.key.length, sess->cipher.key.data);
+>   
+>   	sess->chain_order = OPENSSL_CHAIN_COMBINED;
+>   
+>   	if (EVP_EncryptInit_ex(*ctx, sess->cipher.evp_algo,
+> -			NULL, NULL, NULL) <= 0)
+> +			NULL, NULL, NULL) <= 0) {
+> +		EVP_CIPHER_CTX_free(*ctx);
+>   		return -EINVAL;
+> +	}
+>   
+>   	if (EVP_CIPHER_CTX_ctrl(*ctx, iv_type, sess->iv.length,
+> -			NULL) <= 0)
+> +			NULL) <= 0) {
+> +		EVP_CIPHER_CTX_free(*ctx);
+>   		return -EINVAL;
+> +	}
+>   
+>   	if (do_ccm)
+>   		EVP_CIPHER_CTX_ctrl(*ctx, EVP_CTRL_CCM_SET_TAG,
+>   				tag_len, NULL);
+>   
+> -	if (EVP_EncryptInit_ex(*ctx, NULL, NULL, key, NULL) <= 0)
+> +	if (EVP_EncryptInit_ex(*ctx, NULL, NULL, key, NULL) <= 0) {
+> +		EVP_CIPHER_CTX_free(*ctx);
+>   		return -EINVAL;
+> +	}
+>   
+>   	return 0;
+>   }
+I wonder if in these functions, we can clean up a bit/reduce 
+duplication, maybe by using goto err-like pattern, and just having one 
+free + return under the error label. If we did this, it may also be nice 
+to set *ctx back to NULL. It's not needed for correctness (it doesn't 
+seem anywhere will try and use the now-stale context pointer after it's 
+been freed in this error path, currently), but it may be helpful to be 
+more explicit that this ctx is not valid (freed).
+
+<snip>
+> @@ -1511,7 +1582,8 @@ get_local_cipher_ctx(struct openssl_session *sess, struct openssl_qp *qp)
+>   		}
+>   
+>   		*lctx = EVP_CIPHER_CTX_new();
+> -		EVP_CIPHER_CTX_copy(*lctx, sess->cipher.ctx);
+> +		if (*lctx)
+> +			EVP_CIPHER_CTX_copy(*lctx, sess->cipher.ctx);
+>   #endif
+>   	}
+>   
+Won't this cause a crash/undefined behaviour downstream on failure 
+still? get_local_cipher_ctx() will return *lctx, which is a NULL ptr if 
+EVP_CIPHER_CTX_new() failed. However, call sites of 
+get_local_cipher_ctx() do not check if it returned NULL, and blindly 
+pass it to OpenSSL functions (e.g. EVP_EncryptInit_ex()). I think we 
+need to also add a NULL return check to users of get_local_cipher_ctx(). 
+(I appreciate this is not a new bug introduced by this patch, but I 
+guess if we are fixing OpenSSL error handling, we should probably do it 
+fully).
+
+Also, since we're fixing lack of proper error handling, should we also 
+handle failure of EVP_CIPHER_CTX_copy() here? Per the docs:
+   EVP_CIPHER_CTX_copy() returns 1 if successful or 0 for failure.
+So probably in the case of the copy failing, we should free *lctx and 
+return NULL ptr too.
+
 ---
- drivers/net/intel/ice/base/ice_flow.c | 27 +++++++--------------------
- 1 file changed, 7 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/net/intel/ice/base/ice_flow.c b/drivers/net/intel/ice/base/ice_flow.c
-index 7b0ecd54df..5294af7d67 100644
---- a/drivers/net/intel/ice/base/ice_flow.c
-+++ b/drivers/net/intel/ice/base/ice_flow.c
-@@ -2056,6 +2056,7 @@ ice_flow_acl_is_prof_in_use(struct ice_hw *hw, struct ice_flow_prof *prof,
- 			    struct ice_aqc_acl_prof_generic_frmt *buf)
- {
- 	u8 prof_id = 0;
-+	u8 i;
- 	int status;
- 
- 	status = ice_flow_get_hw_prof(hw, ICE_BLK_ACL, prof->id, &prof_id);
-@@ -2066,27 +2067,13 @@ ice_flow_acl_is_prof_in_use(struct ice_hw *hw, struct ice_flow_prof *prof,
- 	if (status)
- 		return status;
- 
--	/* If all PF's associated scenarios are all 0 or all
--	 * ICE_ACL_INVALID_SCEN (63) for the given profile then the latter has
--	 * not been configured yet.
--	 */
--	if (buf->pf_scenario_num[0] == 0 && buf->pf_scenario_num[1] == 0 &&
--	    buf->pf_scenario_num[2] == 0 && buf->pf_scenario_num[3] == 0 &&
--	    buf->pf_scenario_num[4] == 0 && buf->pf_scenario_num[5] == 0 &&
--	    buf->pf_scenario_num[6] == 0 && buf->pf_scenario_num[7] == 0)
--		return 0;
--
--	if (buf->pf_scenario_num[0] == ICE_ACL_INVALID_SCEN &&
--	    buf->pf_scenario_num[1] == ICE_ACL_INVALID_SCEN &&
--	    buf->pf_scenario_num[2] == ICE_ACL_INVALID_SCEN &&
--	    buf->pf_scenario_num[3] == ICE_ACL_INVALID_SCEN &&
--	    buf->pf_scenario_num[4] == ICE_ACL_INVALID_SCEN &&
--	    buf->pf_scenario_num[5] == ICE_ACL_INVALID_SCEN &&
--	    buf->pf_scenario_num[6] == ICE_ACL_INVALID_SCEN &&
--	    buf->pf_scenario_num[7] == ICE_ACL_INVALID_SCEN)
--		return 0;
-+	/* Zero and ICE_ACL_INVALID_SCEN both mean no scenario is associated. */
-+	for (i = 0; i < ICE_AQC_ACL_PROF_PF_SCEN_NUM_ELEMS; i++)
-+		if (buf->pf_scenario_num[i] != 0 &&
-+		    buf->pf_scenario_num[i] != ICE_ACL_INVALID_SCEN)
-+			return ICE_ERR_IN_USE;
- 
--	return ICE_ERR_IN_USE;
-+	return 0;
- }
- 
- /**
--- 
-2.25.1
-
+Thanks,
+Jack
