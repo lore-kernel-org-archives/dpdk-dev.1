@@ -2,53 +2,60 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E27B606A31A
-	for <dpdk-dev@archiver.kernel.org>; Tue, 22 Dec 2026 00:40:46 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ju+mOGsb
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E07D606A338
+	for <dpdk-dev@archiver.kernel.org>; Tue, 22 Dec 2026 03:17:00 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 9C2E4401BD;
-	Tue, 22 Dec 2026 01:40:44 +0100 (CET)
-Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com
- [113.46.200.221])
- by mails.dpdk.org (Postfix) with ESMTPS id D1300401BC
- for <dev@dpdk.org>; Tue, 22 Dec 2026 01:40:42 +0100 (CET)
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
- c=relaxed/relaxed; q=dns/txt; h=From;
- bh=8IqZxpaLogqBUY2IT6MARJiQmXvL1sf+3pO9KUvEn/o=;
- b=ju+mOGsbIrCB8Nz8ipOrxGzuyP8FDPJ+VHpoLFnzpOolqzSPZm8tcU29b3e1Cncq2+60jfJnB
- 5ZiomFwQKo1anBYFP72ppEV8kYPooJ2z2bjZJRn5CQbIz6MY8KvtHKK7u0nQ9J1F+b3/BuMAJGo
- S25Ir1t+JvY3EJgYinxDyKo=
-Received: from mail.maildlp.com (unknown [172.19.162.223])
- by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jtbpv48qwzRhR2;
- Tue, 22 Dec 2026 08:39:03 +0800 (CST)
-Received: from kwepemo500009.china.huawei.com (unknown [7.202.194.199])
- by mail.maildlp.com (Postfix) with ESMTPS id 0717D40561;
- Tue, 22 Dec 2026 08:40:40 +0800 (CST)
-Received: from [10.67.121.161] (10.67.121.161) by
- kwepemo500009.china.huawei.com (7.202.194.199) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 22 Dec 2026 08:40:39 +0800
-Message-ID: <4fdbd0e0-e0c6-43de-a027-a28f1520a09e@huawei.com>
-Date: Tue, 22 Dec 2026 08:40:39 +0800
+	by mails.dpdk.org (Postfix) with ESMTP id 3D463401BD;
+	Tue, 22 Dec 2026 04:16:58 +0100 (CET)
+Received: from smtpbgbr1.qq.com (smtpbgbr1.qq.com [54.207.19.206])
+ by mails.dpdk.org (Postfix) with ESMTPS id 495B1401BC
+ for <dev@dpdk.org>; Tue, 22 Dec 2026 04:16:54 +0100 (CET)
+X-QQ-mid: zesmtpgz4t1797909405t8372924a
+X-QQ-Originating-IP: Cv89h/QXuhGG/KM/KD+bMSg39H9w+wU061ZnsyuwpN8=
+Received: from nic-Precision-7920-Tower.. ( [203.174.112.180])
+ by bizesmtp.qq.com (ESMTP) with 
+ id ; Tue, 22 Dec 2026 11:16:43 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 7611173813909369564
+EX-QQ-RecipientCnt: 7
+From: Wenbo Cao <caowenbo@mucse.com>
+To: Stephen Hemminger <stephen@networkplumber.org>
+Cc: Wenbo Cao <caowenbo@mucse.com>, Thomas Monjalon <thomas@monjalon.net>,
+ dev@dpdk.org, Anatoly Burakov <anatoly.burakov@intel.com>,
+ yaojun@mucse.com, dong100@mucse.com
+Subject: Re: [RFC 00/26] net/rnpgbe: add Mucse N210 and N500 PMD
+Date: Tue, 22 Dec 2026 11:16:42 +0800
+Message-ID: <D63BCC037C3779C0+20261222031642.2160375-1-caowenbo@mucse.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261221094042.022ad5a4@phoenix.local>
+References: <9DD8EFB94C1ED29D+20261219102129.927297-1-caowenbo@mucse.com>
+ <20261219103358.2d2d93f4@phoenix.local>
+ <471ACFF84FC71E71+20261221024025.1868692-1-caowenbo@mucse.com>
+ <gYKtQaJLQMO_Au9J0swo_g@monjalon.net> <20261221094042.022ad5a4@phoenix.local>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/4] mbuf: use L1D cache line size for part2 prefetch
-To: sugarbliss <sugarbliss1206@gmail.com>, <tang_junfeng803@163.com>
-CC: <dev@dpdk.org>, <mb@smartsharesystems.com>, <bruce.richardson@intel.com>, 
- <wathsala.vithanage@arm.com>
-References: <CABXoRw_m9z=fzwQ=FfKPruqR1x0NvO7XX5xncd6SJJOfM+rWMQ@mail.gmail.com>
- <20261216024609.4018417-1-sugarbliss1206@gmail.com>
- <179739496301.1623892.10726513679133708769@163.com>
- <nh-7c6f66e9-8959-4554-b60c-171f254122da@google.com>
-Content-Language: en-US
-From: fengchengwen <fengchengwen@huawei.com>
-In-Reply-To: <nh-7c6f66e9-8959-4554-b60c-171f254122da@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
- kwepemo500009.china.huawei.com (7.202.194.199)
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:mucse.com:qybglogicsvrgz:qybglogicsvrgz6b-0
+X-QQ-XMAILINFO: NMMSTmykDl9b2vvpHMcYt+X9sn2TB8umqpPNLVXflwNacOIf592HpiGA
+ D573JYGfVLRuJBr6zBkg1zBvCYig8CenyIr5JcXblF7sMNEJrT+iECtnN+pLWM7pbVfx4E3
+ VruwQemgt41v2yBFpRZ9BcHIEZ7PrCkj7ZpE/UGgnLtsn635aqcqYPwyvJj+XmVAEXy4AoP
+ fHd/myPE4Z/1I+1lgknBOF7otUzuFQe5anXyAlsTlYYRWdG6gXrHtcg6141b3XX0w7TxkWj
+ ss71vGBKlLC/lRrsuYJVAdDOgauFxyQPp+t+2QeLNVQKh2KXOfDMlxXA6XZUrl0GRT4rwoy
+ MxFmjF8dAzq80YFI7K4W/kN0OYL3kgtM9xg4hZFVEAG2hf8OeJYz0zJU79wtFNzgIcGf7Eh
+ U6dNlsIF0l8Y1iWKMJmqhUCtqROtAmC4t+eCMbVg2MXmjvuWZrVCpOhv1EbWoXlGpUb69/z
+ DLkbIKWhDOuQR4mfEaq65yumWCFTKykqIRPLetpGqW88dTeRmjsDluuyfHfA7wWz/nz8ES0
+ NUpHHqBS0w2+iJMxfYTpekmsLsDfsNNS0enR64JRencF0bRFWAV5+EgxLTvNpY44IoTUL35
+ fn+wYAfd/3Ostw7vnLtTxSlGX0dPnb9xQ7oR5z42nPpTvuShZEaFBzt2DtFCLt5sSQtqAzx
+ IwKc7X8ViXb6qHwKLOgberE/DX0GDFgIDKUGzI2hzBNXdyHH+AqazssgV4P/TrB2YOYWgOO
+ jgNcmjV+mxeAHYO0z/TW6DXQlBkyZRP8DPogNUgEIqeI/Hp4xZUqZM5RuyUNHG5KwPefWP6
+ wR1e1qy8uaii5YYQ75eBz+UP8VIUHcHkwLdXPRfgA/XqEgVVyCZd0zHb7oSUSjd0LlpUjY7
+ xNC0wFCly2e10j1y8/nGGW3o1861/p2Hw8ABVwnFje7WHZ+CcgBY3jpQatubB+k+2B6TPb0
+ sEKI/DmOIxRqf6g7fgtd/ai6QewEpN7vNq5Kazhc5166816zHryN1OsJUIG73+/gs06sBdu
+ kzoMzsXfGJRWtM1xx2hVvy0IaDSUmccepIVyZbW16mDtA+v4G3
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+X-QQ-RECHKSPAM: 0
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,96 +65,36 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/18/2026 4:09 PM, sugarbliss wrote:
-> Hi Junfeng,
-> 
-> Thanks for the detailed review.
-> 
-> I agree that RTE_CACHE_LINE_SIZE serves two different purposes here.
-> It is primarily used for alignment and coherency, while
-> rte_mbuf_prefetch_part2() uses it to determine whether a second
-> prefetch is needed. This distinction is the motivation for the series.
-> 
-> I will spell this out in the commit message of patch 1 and add a
-> release notes entry for the new macros.
-> 
-> Your Linux references are particularly relevant. In Linux 4.18,
-> arm64 reverted L1_CACHE_SHIFT to 6 (64 bytes) following a
-> performance regression in network packet allocation [1], while
-> retaining a 128-byte ARCH_DMA_MINALIGN [2].
-> 
-> The same principle of separating the L1D line size from alignment
-> requirements applies here.
-> 
-> Regarding the global default, I would prefer to retain the cascading
-> defaults for backward compatibility, so that architectures with
-> larger L1D lines, such as POWER, preserve their existing behaviour
-> without requiring explicit overrides.
-> 
-> I agree that v2 leaves the issue unresolved for generic arm64 builds
-> running on systems with 64-byte L1D lines.
-> 
-> Looking at config/arm/meson.build, I noticed a few differences from
-> the platform list in your reply:
-> 
-> - cn10k and cn20k use implementer 0x41 and already inherit
->   RTE_CACHE_LINE_SIZE = 64. Interestingly, cn10k also explicitly
->   sets RTE_MEMPOOL_ALIGN to 128.
-> - thunderxt88, thunderxt83 and cn9k (implementer 0x43) retain a
->   128-byte RTE_CACHE_LINE_SIZE. Their L1D line sizes should be
->   confirmed before changing the default.
-> - With the two Kunpeng targets covered by v2, the other targets
->   worth checking are hip10, hip12 and cobalt100, as well as the
->   generic arm64 build.
-> 
-> Setting RTE_CACHE_L1_LINE_SIZE to 64 in flags_common could be a
-> reasonable alternative to cover generic and future arm64 targets,
-> with explicit overrides for CPUs with 128-byte L1D lines.
-> 
-> I would prefer setting RTE_CACHE_L1_LINE_SIZE directly rather than
-> RTE_CACHE_L2_LINE_SIZE, to avoid assuming a 64-byte L2 line size
-> across all arm64 platforms.
-> 
-> One consequence is that defining RTE_CACHE_L1_LINE_SIZE in
-> flags_common would bypass the L2-to-L1 fallback in rte_config.h
-> for arm64 targets. Any platform requiring a different L1D line
-> size would then need to override it explicitly.
-> 
-> Wathsala, would you prefer an arm64-wide L1D default of 64 bytes
-> with per-platform overrides, or keeping the current per-platform
-> approach?
-> 
-> Chengwen, do hip10 and hip12 also use 64-byte L1D and L2 cache
-> lines?
+Hi Stephen, Thomas,
 
-Yes
+Thanks for the suggestion and the e1000 example.
 
-> 
-> I also agree with changing the condition in patch 2 to
-> 
->     #if RTE_CACHE_L1_LINE_SIZE < 2 * RTE_CACHE_LINE_MIN_SIZE
-> 
-> as this expresses more directly whether a single L1D cache line
-> can cover both halves of the mbuf.
-> 
-> Regarding L2 and L3, the three-level cascading model was originally
-> proposed by Morten, with the naming suggested by Chengwen and
-> supported by Bruce.
-> 
-> Morten, Chengwen, would you prefer to keep all three levels with
-> the cascading defaults from RTE_CACHE_LINE_SIZE, or introduce
-> L2/L3 only when there is a concrete consumer?
+We also looked at how the Intel PMDs share code under
+drivers/net/intel/common/ and would like to propose a similar
+layout for Mucse:
 
-I prefer later
+    drivers/net/mucse/
+        common/
+        rnp/
+        rnpgbe/
+
+The two hardware families have different feature sets and
+offload capabilities. Separate build targets would allow their
+build dependencies and platform requirements to evolve
+independently, while allowing users to build and deploy only
+the PMD they need.
+
+We would retain the existing librte_net_rnp library name and
+share firmware definitions, mailbox helpers, DMA register
+definitions, and common RSS and VLAN operations in common/.
+
+Would this approach be acceptable?
 
 Thanks,
-Chengwen
-
-
+Wenbo
