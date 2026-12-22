@@ -2,42 +2,75 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07818606A31A
-	for <dpdk-dev@archiver.kernel.org>; Tue, 22 Dec 2026 18:46:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9FCF606A31A
+	for <dpdk-dev@archiver.kernel.org>; Tue, 22 Dec 2026 21:32:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=eDvM6DqF
+	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=kiyrjUiV
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 05B87401DB;
-	Tue, 22 Dec 2026 19:46:32 +0100 (CET)
-Received: from forward504d.mail.yandex.net (forward504d.mail.yandex.net
- [31.44.14.20]) by mails.dpdk.org (Postfix) with ESMTPS id 68214401CC;
- Tue, 22 Dec 2026 19:46:30 +0100 (CET)
-Received: from mail-nwsmtp-smtp-production-main-48
- (mail-nwsmtp-smtp-production-main-48.yp-c.yandex.net)
- by forward504d.mail.yandex.net (postfix) with ESMTPS id 1954810000D;
- Tue, 22 Dec 2026 21:46:28 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-48 with ESMTPSA id
- PkkEXk9eCW20-9JXEmJBC; Tue, 22 Dec 2026 21:46:27 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
- t=1797965187; bh=SzEpvn6PkceeaClbV/RgdwSQKYPbajGPCDBsIzWEOSE=;
- h=Message-ID:Date:In-Reply-To:Cc:Subject:References:To:From;
- b=eDvM6DqFV8BeS98Jy3LCpeh2FKBrDSNN7sACDYuAjUfMt1O5BIiryhjuLkq+jCB4M
- JBiYCWByxlwlitjaA0j60tvpzkFpBFl1ytKeDZaQ/742t6IiOlFUVlKVrJON1BBJLr
- m+Y8ap3bK4bCrBeLAAIaw9wZcgxKdoSjsKL3SpIc=
-Authentication-Results: mail-nwsmtp-smtp-production-main-48;
- dkim=pass header.i=@yandex.ru
-From: Roman Khromenok <roma55592@yandex.ru>
+	by mails.dpdk.org (Postfix) with ESMTP id 8D83040214;
+	Tue, 22 Dec 2026 22:31:58 +0100 (CET)
+Received: from mail-pl1-x62c.google.com (mail-pl1-x62c.google.com
+ [IPv6:2607:f8b0:4864:20::62c])
+ by mails.dpdk.org (Postfix) with ESMTPS id 1585A401DB
+ for <dev@dpdk.org>; Tue, 22 Dec 2026 22:31:55 +0100 (CET)
+Received: by mail-pl1-x62c.google.com with SMTP id
+ d9443c01a7336-2f5675d6bc8so11014815ad.1
+ for <dev@dpdk.org>; Tue, 22 Dec 2026 13:31:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797975113;
+ x=1798579913; darn=dpdk.org; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=jsGawDOk4NAkAatjPq0HciNX/wpwWTz5KpAnZYqpknI=;
+ b=kiyrjUiV/u7r0qp+h61wbXy56qW7Bk8FXnCj80DBzOrnK0ZfP/5VGZ5C68IR2OTlnn
+ HMuu8L1QGSUd8xDlODp5Sxgr24HwR+4z099yz2bO+DbgPzGihKD/XKKKdBaITE267xUw
+ yOF84ko7qrtBdKfalYtVHSaLuF0nBLS+zzBsWy1qKVzcsCtqBrbWIbXKlPMOAkUPMohe
+ rNb59IJV4noQJSQlzBayT/ZCzhbZL7NrGtEbwfg+wOJQgMM5fnxGL1TCO0mLDu/PoKZv
+ ohXmg+ulCGszm8fLlisDDBcyRxfvk9jMwCD+cYtcgaCS+zsFYoFdrF+X68qjA1gZQ1bC
+ asqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797975113; x=1798579913;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=jsGawDOk4NAkAatjPq0HciNX/wpwWTz5KpAnZYqpknI=;
+ b=CocrWfJLELosHXAjc6tzXJSXZyPj2t3A3+a+mvAA6N5yptvpz1n3HZAjlH4ok+6ByS
+ MQxiXFTyf4bQD/5P/reis3Qy+vA9BeKrpSHUp/VjnKDzxMLbeqzu4uNs+SE3QC58iSG3
+ okYG6taN4YxvRzXcbDJSiON+bHZuDb/Z310ogIdfAh2SdklhqopXfAu6yyyJPRD++Khy
+ LYTBwG0Ki0pVM8FPIFkGJBd15lRvJMZ1VbH1Bybm1kguLB+P3D5x5a91mY35NiUg1ArI
+ 966vbYp0xNp2rNp0zKrd1V5XTNpHvXAEIlBiAGu9rrLgObinV6fKA2DZu0hdzpVTwkGc
+ CbWA==
+X-Gm-Message-State: AB4q+uEYSEr0Cxc5NiLxUt0Lm8WVvpHx0cirg4GNRsW6VBv8GYr9qXBH
+ fC3QZTCCUwe7iGZ81SrL45eldFN/G+pFptp8ywwLSIqDErJMFDAwzOGGWvS0+WiU/ZwQQ4tU4yJ
+ JRoZ6bHg=
+X-Gm-Gg: AZFdTZe+gZNhDwaACeAuJhS7tlDKVFY5LO55AIbx4aEi240deIQ/spulzZWFEwfqQkJ
+ pPNYtGtrgWtI7AVIH0QzfnVigH7ToSj7IsuntZk/YT70sDC7ZanX4Ql7HeWtbqTkg3yLZwFlIfe
+ xTobsH0vyVzy9QRIJ7yqbUqcX9V8MZ2ye73ChhqjarKj5QAenSYNojWfTolyK7C1zspEp2wxuSW
+ Ma3bFVecxWP/KVZ163Az/BepXsa85spO3rOf6jMYrPOyRHmA+4LetLvDzcJ7/knAEyHzgI02PNM
+ mCF7opkpCIKnOOIAVHv5NEY6s10g6PTfPWWzNvsO8XzvFp5VWS9jW/OniKwhZJbD5L1j0JwEZHA
+ 92nuuOQXcPxMJPOKbNHer4+0FTTzPtNz28HZGbAcRaXitspEBd9wKWeQg6g4v6BYC6t+pRhQE1f
+ sKnSZEyjTH83uMqok5eHW2V2UxL9/mDdcobBro88i9kIJ03NbyokYlA0tGIMAdYLxHZloIT6AG1
+ QAIyGqCoY5SpSuygfnX/gDsZf6Zu+v+0KAIojU78bWXnok1oOB0pFX+D0M4lVVikCDNJVmbYdwG
+ CM+oBxr3Y8z8kg0hPqzuFhn1DeT84SvKcHlzQoIlK31igfqz5ydo9173VayWDvlLl+iuH1+qEdN
+ JFvlzcuGmZEUNbQ==
+X-Received: by 2002:a17:903:191:b0:2f7:58be:d905 with SMTP id
+ d9443c01a7336-2f7721483bamr30513255ad.39.1797975113577; 
+ Tue, 22 Dec 2026 13:31:53 -0800 (PST)
+Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
+ by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f58a50f64esm79586915ad.47.2026.12.22.13.31.52
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 22 Dec 2026 13:31:53 -0800 (PST)
+From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
-Cc: thomas@monjalon.net, andrew.rybchenko@oktetlabs.ru,
- stephen@networkplumber.org, skori@marvell.com, stable@dpdk.org
-Subject: [PATCH v2] ethdev: set dummy fast-path ops in secondary process
-Date: Tue, 22 Dec 2026 20:46:24 +0200
-Message-ID: <20261222184624.1036680-1-roma55592@yandex.ru>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261222093244.2fd5cf43@phoenix.local>
-References: <20261222143704.973282-1-roma55592@yandex.ru>
- <20261222093244.2fd5cf43@phoenix.local>
+Cc: Stephen Hemminger <stephen@networkplumber.org>, stable@dpdk.org,
+ Anatoly Burakov <anatoly.burakov@intel.com>,
+ Vipin Varghese <vipin.varghese@amd.com>,
+ Keith Wiles <keith.wiles@intel.com>
+Subject: [PATCH] net/tap: reject TUN device probe in secondary process
+Date: Tue, 22 Dec 2026 13:31:48 -0800
+Message-ID: <20261222213148.831899-1-stephen@networkplumber.org>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -50,51 +83,88 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In a secondary process, rte_eth_dev_attach_secondary() does not call
-eth_dev_set_dummy_fops(). The per-process rte_eth_dev fast-path
-function pointers therefore stay NULL until a PMD sets them.
+A TUN port attached in a secondary process cannot receive or transmit.
+The attach sets dev_ops but leaves rx_pkt_burst and tx_pkt_burst NULL
+and never allocates process private data, so the port comes up inert.
+Calling queue setup or device start on it dereferences the NULL process
+private pointer.
 
-Many PMDs set only rx_pkt_burst and tx_pkt_burst in the secondary
-probe path. rte_eth_dev_probing_finish() then copies the remaining
-NULL pointers into rte_eth_fp_ops. After ethdev stopped checking
-callbacks for NULL, calls such as rte_eth_tx_prepare() crash in the
-secondary process.
+Only the TAP probe path shares queue file descriptors with a secondary,
+via the TAP_MP_KEY request. The TUN path has never had an equivalent,
+so there is nothing for a secondary TUN port to work with. The attach
+added by the commit below made the port appear in the secondary without
+making it usable.
 
-Set the dummy fast-path ops in rte_eth_dev_attach_secondary(), the
-same way rte_eth_dev_allocate() does in the primary. Drivers that
-install their own ops after attach still override the dummies.
+Fail the probe instead of creating a port that cannot be used. This
+also covers the case of a secondary TUN probe with device arguments,
+which previously fell through to the primary creation path.
 
-Fixes: 066f3d9cc21c ("ethdev: remove callback checks from fast path")
+Fixes: d8dc42fab62b ("net/tap: fix vdev data sharing for tun")
 Cc: stable@dpdk.org
 
-Signed-off-by: Roman Khromenok <roma55592@yandex.ru>
+Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
-v2:
-- Set dummy fast-path ops in rte_eth_dev_attach_secondary() instead of
-  the TAP/TUN secondary probe paths. TAP needs no driver change.
+ doc/guides/nics/tap.rst       |  2 ++
+ drivers/net/tap/rte_eth_tap.c | 21 +++++++++------------
+ 2 files changed, 11 insertions(+), 12 deletions(-)
 
- lib/ethdev/ethdev_driver.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/lib/ethdev/ethdev_driver.c b/lib/ethdev/ethdev_driver.c
-index e6f8d6fe85..d16fc4b142 100644
---- a/lib/ethdev/ethdev_driver.c
-+++ b/lib/ethdev/ethdev_driver.c
-@@ -191,6 +191,7 @@ rte_eth_dev_attach_secondary(const char *name)
- 			name);
- 	} else {
- 		eth_dev = eth_dev_get(i);
-+		eth_dev_set_dummy_fops(eth_dev);
- 		RTE_ASSERT(eth_dev->data->port_id == i);
+diff --git a/doc/guides/nics/tap.rst b/doc/guides/nics/tap.rst
+index f01663c700..ed50453888 100644
+--- a/doc/guides/nics/tap.rst
++++ b/doc/guides/nics/tap.rst
+@@ -161,6 +161,8 @@ Multi-process sharing
+ It is possible to attach an existing TAP device in a secondary process,
+ by declaring it as a vdev with the same name as in the primary process,
+ and without any parameter.
++This applies to TAP devices only; probing a TUN device in a secondary
++process is rejected, because its queue file descriptors are not shared.
+ 
+ The port attached in a secondary process will give access to the
+ statistics and the queues.
+diff --git a/drivers/net/tap/rte_eth_tap.c b/drivers/net/tap/rte_eth_tap.c
+index 998f1c78ed..3aad740e8f 100644
+--- a/drivers/net/tap/rte_eth_tap.c
++++ b/drivers/net/tap/rte_eth_tap.c
+@@ -2532,23 +2532,20 @@ rte_pmd_tun_probe(struct rte_vdev_device *dev)
+ 	struct rte_kvargs *kvlist = NULL;
+ 	char tun_name[IFNAMSIZ];
+ 	char remote_iface[IFNAMSIZ];
+-	struct rte_eth_dev *eth_dev;
+ 
+ 	name = rte_vdev_device_name(dev);
+ 	params = rte_vdev_device_args(dev);
+ 	memset(remote_iface, 0, IFNAMSIZ);
+ 
+-	if (rte_eal_process_type() == RTE_PROC_SECONDARY &&
+-	    strlen(params) == 0) {
+-		eth_dev = rte_eth_dev_attach_secondary(name);
+-		if (!eth_dev) {
+-			TAP_LOG(ERR, "Failed to probe %s", name);
+-			return -1;
+-		}
+-		eth_dev->dev_ops = &ops;
+-		eth_dev->device = &dev->device;
+-		rte_eth_dev_probing_finish(eth_dev);
+-		return 0;
++	/*
++	 * The queue file descriptors are only shared with a secondary for
++	 * TAP ports, so a TUN port attached here would have no way to
++	 * receive or transmit.
++	 */
++	if (rte_eal_process_type() == RTE_PROC_SECONDARY) {
++		TAP_LOG(ERR, "TUN device %s is not supported in secondary process",
++			name);
++		return -ENOTSUP;
  	}
  
+ 	/* use tun%d which causes kernel to choose next available */
 -- 
-2.47.3
+2.53.0
+
