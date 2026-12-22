@@ -2,74 +2,79 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D318C606A31A
-	for <dpdk-dev@archiver.kernel.org>; Tue, 22 Dec 2026 17:32:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C424606A31A
+	for <dpdk-dev@archiver.kernel.org>; Tue, 22 Dec 2026 17:49:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Wk4pSV69
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=sdDkqb6i
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 34286401F3;
-	Tue, 22 Dec 2026 18:32:49 +0100 (CET)
-Received: from mail-pg1-x532.google.com (mail-pg1-x532.google.com
- [IPv6:2607:f8b0:4864:20::532])
- by mails.dpdk.org (Postfix) with ESMTPS id B033D401CC
- for <dev@dpdk.org>; Tue, 22 Dec 2026 18:32:47 +0100 (CET)
-Received: by mail-pg1-x532.google.com with SMTP id
- 41be03b00d2f7-ce1b324c772so574205a12.2
- for <dev@dpdk.org>; Tue, 22 Dec 2026 09:32:47 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 5A453401DB;
+	Tue, 22 Dec 2026 18:49:27 +0100 (CET)
+Received: from mail-pl1-x62f.google.com (mail-pl1-x62f.google.com
+ [IPv6:2607:f8b0:4864:20::62f])
+ by mails.dpdk.org (Postfix) with ESMTPS id 0D808401CC
+ for <dev@dpdk.org>; Tue, 22 Dec 2026 18:49:25 +0100 (CET)
+Received: by mail-pl1-x62f.google.com with SMTP id
+ d9443c01a7336-2f47a869962so4973555ad.3
+ for <dev@dpdk.org>; Tue, 22 Dec 2026 09:49:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797960766;
- x=1798565566; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797961763;
+ x=1798566563; darn=dpdk.org; 
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=fYnPNm7R+NJPaaytIq3auHh57TF3hCkUnKQNmt6XZzY=;
- b=Wk4pSV69C9zJaM3svgl8J8b1qKJoT8Fe0il+pp+NmDt85arIfg1ldIjLxD5m7iGsC4
- 1D/94ei0NyTFm8LKsjfyqZH+d5t1YYddoB+3V8Z34561/rRr7Mdj+zDsnXzKw5aRQ6C2
- RHphMqXD1pXe2twaANfbfkZrRRJGiQjyB28lqNw6bQTrPXcGjcPFb09gdoG3wiHS8eCe
- aVjNBucEE6Cmw8xL6dfv7XZhMIbmsFy29FkzbA3AVONppJJpAG6Ip0f8A7HkRBDZQ0O7
- sHHqOgYL/AXXeGJJo/YkNamevxokudfQSk036ZkiqO5k+4eo7hDC1fAaTkiq5M+ezTig
- 8slQ==
+ bh=XW8/N5/sIdCLYtuTTqaKGHdYMt9a1M2yOLA/rDnVKzE=;
+ b=sdDkqb6iCM+RzsjuPnORaN9tNkAobmb4180t8GY44MItmI/iAAxvl+ssH/7tjnOJq+
+ FTk0yqUoy6tGZE0f+sjnLWCXJT9C13ZHFo301pqMT+EOoG4XxJTDpIYjFVLZeWSUE7z7
+ EgkeC4KPr3f6tEx5ArTLis25bvq5wyGS7/IpOT23u/5mjix1r422TuGHUmIbfuc0/9H0
+ pwYOYHmQzxlpWuC9w26bEMUxcxxs9J2hfbCw1vQlrAXXfZWbUc+5GCQsn1Q3gvNcPGPQ
+ bSKLRhQiAmSaBWjQtjkUnjVB5i2pcuCay9PfabmMcuihs7sk5AjqhESCnbVmsZr7KaTQ
+ blbA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797960766; x=1798565566;
+ d=1e100.net; s=20260707; t=1797961763; x=1798566563;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=fYnPNm7R+NJPaaytIq3auHh57TF3hCkUnKQNmt6XZzY=;
- b=ljPceleMgCJq+toTWCDujlW+WxlOeC4DLFo0fE1eO0f2/4aS8Bkt12aV4Ffzl7URa+
- CGnBH4PBhir+N7I431FGDYnJwvYWmyRmG5E8FVCX/ML9EaHGx+Z9QdLdMuCAm+MSaPBD
- X8w9euCTA/0yx5dO6s2zjI1aYgDHRMUrBjKDjGDVxF7AMYCGgq8WaslpgoqSyoIy4aSC
- 2vVLT2UQWUYLELxekZChwV2q5dEt4TZLaCTQb0jl+wxdWh5TwMHpp1dFkYoznitUQLq+
- +DyyGpiz15CznPW1MOHNP5lyQPw4+pjnPLd2LuK7H6gVHkDwRh3Kq4DExzqXvbMjejll
- OhgA==
-X-Gm-Message-State: AB4q+uFW2geDJeUXE6+xZ60+Non3GWMJbCFDcoqME9FPtKvmKN564vvR
- c7whon492mN3RSzQX7Yt6FM8vxPjoiotVSoCym8EDqn4y5k9uINh3KOznJqOmQOPZ00=
-X-Gm-Gg: AZFdTZevx0AL+B0JrsrwvzApmePPd0YkOQptmHWU86fKPFg8BHrV8w1aA4WzjCUkSYy
- Y0Fglu6MYtT64QVmM6VlxTU+rGznW7JwZGo9nTZt77k8edpA2wf8a19qmwkQpNWxl6LvpsTpi0A
- S1fcOhfqt+gqgq5vpqQXCuE6DWaHNHjDVgUxcL0kvPKB1BrNEh4ZWWg4RT8GKElOovGSQG6hWm9
- gtlc0GWjkCL+j2sUfgcSI4iP/N13TYO07CglyAlMOnY+BdUtWf6irBVQlPvSzWbdIBjqpQj1sge
- AMtxuNQ1wzM9BiQyyaR/Bcs+a6iD2Qtxp/7JgUTefdjs2lM0ISc9bc/U/cDg3cpoKTgwG0RbGf5
- SvyJ0Ujs9f3ArwG9X+3iWrNwUF+GhjlLGMcNZV5I4IrwqdZKmMkTgfIdcorfpfRNXlrdcNwKZt0
- wzqpY6SxK2iCCZH6Pel/JN7264Fgankn36aAM0cMs5XhfD1xElp+wBVB7AcCVKGArEnYOmIIHrT
- HN1MSWcal/c1g3Rq7dg2TDyRXsFc+COuIWzy8r1/DKIXf6YoeJaUOFLQHQa87aXhUepKGVgggRn
- heROALAo483mpB0wVLr78ucjqO+b5vSrte7RpJBYlZH9YAvLQnQ5P4i7FO4m/zu1T8lk/1c7mO5
- PAgYoaP0Umrdgapsc
-X-Received: by 2002:a05:6a21:8210:b0:42e:8e41:3897 with SMTP id
- adf61e73a8af0-430dda1c82dmr2921857637.40.1797960765842; 
- Tue, 22 Dec 2026 09:32:45 -0800 (PST)
+ bh=XW8/N5/sIdCLYtuTTqaKGHdYMt9a1M2yOLA/rDnVKzE=;
+ b=WZUccdPcOEmFyYeD6zJOUV586YEverx3MAsnlzmiH5OryPG86IQVFXU1Y1CKS6/2Xw
+ ImjwIjqZROu3JqHKYiMTilX8Tpio2v3tyImeFRK9j2zuPZcCeaAIFNDLdJMAt/4FBzNb
+ IGH2jmjOG0tGhgTfODRZ3ws25OYyHuPFkC3h6tHHRkj32nP/45Y+axkAN+mnZ5EwUred
+ uJOO217uJhFtaEpt5ZG4X5UUQL4t0UXb8amXL8ykjz8lsDUEO0rc5r0+DbD3renT+C1J
+ yYcD+iP0E2T8M4+TQyCZc7n2n/Sc+LBePmKy0R/6zdz1VgJRDj98LUl/eoCMyfa86N6Y
+ Hl4A==
+X-Gm-Message-State: AB4q+uGrrHcMdkZK+5R1MEcDQSxoszB+SPRNtWVPF8c987WBjmyo2TO9
+ F657nVllp+eQxnDiBDdDWD1uiMo5KN3v6iLl6dIsPPkLn8O1aEzXVui1p1j7lCIDLTc=
+X-Gm-Gg: AZFdTZdO31e9xxLYrZ2Gtl3M6ovnvb0z8D/44ShPXfsz6jxWQG95L+oLTiE8dSyPt9G
+ c0fxSi3IVtYHwqB8V8G5RYO/wV/2tJd2Vo+Lv0XScE4gP/qUWXWZO28GS/oy8WMdcXRiBbmrQv/
+ zuXDU31XqwOH90QuupeeFr0W36nRXPFVDQx4gFP1JuZR51w33izCCv0stlLSnKlhmqUiyRf5iGD
+ ll6drispWOKxjQKODgrZv1Jqg+mS6u2wL+ekg6+sLTcHtyceKgaw9gROnWnG7ghNv+CeZcnyuC7
+ p7S9WgnSIvbUIO/B9SFoVWMNv5grNeIcfw5h1GCONU++T7k3TbSER0u+blE5M1WHA9L0wPLv/KX
+ rTLgOcseY79wEjQtDVFYxlbs7kXJd78Li/+ngwg+lmGyXLcSj4pgSsyLJ/gpSCEF1eEgBJZGsJm
+ Ixp20dWUaHNWd0h/TgPVliCnqQEm868vIHL3lDlal2cA689v4dOZA1kZbkR458xKm72pQWoFw6Y
+ S/L2/rf8k3QYvnBg/BIMjKrEnKWthGCaJbAU42oBmzRZj5tq9bLvY5WolsIHvMvNndA+HJZ8Ody
+ FqqicQiRayVcJ2IsfXeuV5p9boMOnF75SIvhYAO6rXFkJzfWMwnmHpbSwCGoQfN9VauXctwFHUV
+ yTy898lFy/F5OXoi+
+X-Received: by 2002:a17:903:9ce:b0:2f5:331f:fe2e with SMTP id
+ d9443c01a7336-2f77210bc24mr28374875ad.3.1797961763293; 
+ Tue, 22 Dec 2026 09:49:23 -0800 (PST)
 Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 41be03b00d2f7-ce4534dde92sm36180a12.0.2026.12.22.09.32.45
+ d2e1a72fcca58-8f24628adf7sm8957225b3a.42.2026.12.22.09.49.22
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 09:32:45 -0800 (PST)
-Date: Tue, 22 Dec 2026 09:32:44 -0800
+ Tue, 22 Dec 2026 09:49:23 -0800 (PST)
+Date: Tue, 22 Dec 2026 09:49:21 -0800
 From: Stephen Hemminger <stephen@networkplumber.org>
-To: Roman Khromenok <roma55592@yandex.ru>
-Cc: dev@dpdk.org, skori@marvell.com, stable@dpdk.org
-Subject: Re: [PATCH] net/tap: set dummy fast-path ops in secondary process
-Message-ID: <20261222093244.2fd5cf43@phoenix.local>
-In-Reply-To: <20261222143704.973282-1-roma55592@yandex.ru>
-References: <20261222143704.973282-1-roma55592@yandex.ru>
+To: Linda Wang <linda.wang@jaguarmicro.com>
+Cc: "dev@dpdk.org" <dev@dpdk.org>, "orika@nvidia.com" <orika@nvidia.com>,
+ "aman.deep.singh@intel.com" <aman.deep.singh@intel.com>, "stable@dpdk.org"
+ <stable@dpdk.org>, Joey Xing <joey.xing@jaguarmicro.com>
+Subject: Re: =?UTF-8?B?5Zue5aSNOg==?= [PATCH] app/testpmd: validate sample
+ action port id
+Message-ID: <20261222094921.4ab4b84c@phoenix.local>
+In-Reply-To: <SEZPR06MB6958499208F4ED5775BFF9DE9A58A@SEZPR06MB6958.apcprd06.prod.outlook.com>
+References: <20261221090046.713-1-linda.wang@jaguarmicro.com>
+ <20261221193647.5b7225be@phoenix.local>
+ <SEZPR06MB6958499208F4ED5775BFF9DE9A58A@SEZPR06MB6958.apcprd06.prod.outlook.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
@@ -83,107 +88,58 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 22 Dec 2026 16:37:04 +0200
-Roman Khromenok <roma55592@yandex.ru> wrote:
+On Tue, 22 Dec 2026 07:05:24 +0000
+Linda Wang <linda.wang@jaguarmicro.com> wrote:
 
-> In a secondary process, rte_eth_dev_attach_secondary() does not call
-> eth_dev_set_dummy_fops(). The per-process rte_eth_dev fast-path
-> function pointers therefore stay NULL.
+> Hi Stephen,
 > 
-> TAP secondary probe sets only rx_pkt_burst and tx_pkt_burst. TUN
-> secondary probe sets none of the fast-path pointers.
-> rte_eth_dev_probing_finish() then copies those pointers into
-> rte_eth_fp_ops. After ethdev stopped checking callbacks for NULL,
-> rte_eth_tx_prepare() and the queue/descriptor helpers crash in the
-> secondary process. TUN secondary also crashes on the first Rx/Tx
-> burst.
+> Thanks for the detailed review. You are right on all three errors - the
+> nb_ports check was wrong (is a count, not the highest id + 1), the id
+> was truncated through a uint16_t, and the original flag was ignored.
+> The represented_port / port_representor actions were also left
+> unchecked.
 > 
-> Set the TAP/TUN burst functions and the ethdev dummy callbacks for
-> the remaining fast-path ops in both secondary probe paths.
+> More importantly, your point about testpmd settles it: testpmd is
+> there to exercise how a PMD handles bad input, and "flow create"
+> already passes an invalid port_id down to the driver which rejects it.
+> A check in sample actions only makes sample behave differently from
+> the rest of the command, and the Fixes/Cc: stable tags were not
+> justified either.
 > 
-> Fixes: 066f3d9cc21c ("ethdev: remove callback checks from fast path")
-> Cc: stable@dpdk.org
-> 
-> Signed-off-by: Roman Khromenok <roma55592@yandex.ru>
-> ---
+> I'm withdrawing this patch - please drop it, nothing to do in
+> next-net. Thanks also for picking up the sample action overflow patch
+> and for the follow-up notes there.
 
-Further AI review noticed a better way and issues around TUN.
-At this point, I never heard of a user of TUN so we should think
-about deprecating it.
+Your right, validation actually belongs in ethdev layer.
+Drivers seem to get it wrong in too many places.
+
+I will add it there into the existing (unmerged) series
+that does generic flow validation.
 
 
-Subject: Re: [PATCH] net/tap: set dummy fast-path ops in secondary process
+If the drivers are not consistent, fix it once in rte_flow_validate()
+and rte_flow_create(), including the actions nested inside SAMPLE:
 
-The bug is real, but this does not fix TUN, and the general problem
-belongs in ethdev.
+	case RTE_FLOW_ACTION_TYPE_PORT_ID:
+		port = action->conf;
+		if (port == NULL || port->original)
+			break;
+		if (port->id >= RTE_MAX_ETHPORTS ||
+		    !rte_eth_dev_is_valid_port(port->id))
+			return rte_flow_error_set(error, EINVAL,
+					RTE_FLOW_ERROR_TYPE_ACTION_CONF,
+					port, "invalid port id");
+		break;
 
-Error:
+Your point about 65536 being truncated to port 0 is a good argument for
+doing it there. mlx5, cnxk, enic and sxe2 all narrow the id to uint16_t
+before checking it. nfp is worse: nfp_flow_action_check_port() checks
+the truncated value, then nfp_flow_action_output() indexes
+rte_eth_devices[] with the full 32 bit id.
 
-1. TUN secondary still crashes on Rx/Tx burst.
-
-   rte_pmd_tun_probe() never allocates eth_dev->process_private in the
-   secondary and never gets the queue fds from the primary. Installing
-   pmd_rx_burst/pmd_tx_burst turns a call through a NULL function
-   pointer into a NULL data dereference:
-
-     pmd_rx_burst():     readv(process_private->fds[rxq->queue_id], ...)
-     tap_write_mbufs():  writev(process_private->fds[txq->queue_id], ...)
-
-   Do not install the real burst functions for TUN unless the fds are
-   attached. With the ethdev change below TUN gets dummy bursts, which
-   is safe but passes no traffic.
-
-   Real TUN secondary support needs the same setup as TAP: allocate
-   process_private, call tap_mp_attach_queues() and register
-   TAP_MP_REQ_START_RXTX. The primary side needs work too, since only
-   rte_pmd_tap_probe() registers the TAP_MP_KEY handler. That should be
-   a separate patch.
-
-Warning:
-
-2. Fix this in rte_eth_dev_attach_secondary(), not in the driver.
-
-   The commit message already names the root cause: attach_secondary
-   does not set the dummy ops. The same NULL tx_pkt_prepare, queue count
-   and descriptor status pointers exist in the secondary for af_packet,
-   af_xdp, bonding, failsafe, memif, null, pcap and ring. af_packet also
-   leaves both burst pointers NULL.
-
-   One line covers all of them:
-
-   --- a/lib/ethdev/ethdev_driver.c
-   +++ b/lib/ethdev/ethdev_driver.c
-   @@ rte_eth_dev_attach_secondary(const char *name)
-    	} else {
-    		eth_dev = eth_dev_get(i);
-   +		eth_dev_set_dummy_fops(eth_dev);
-    		RTE_ASSERT(eth_dev->data->port_id == i);
-    	}
-
-   Drivers set their own ops after attach, so those still override the
-   dummies. The Fixes: tag stays correct, and tap needs no change. It
-   also avoids another copy of the dummy list that has to be updated
-   whenever a fast-path op is added. Commit 9abca3e47032 ("ethdev: keep
-   fast-path operations valid after stop") fixed the stop/release side
-   of this in ethdev the same way.
-
-Info (pre-existing, not introduced by this patch):
-
-3. tap_mp_req_start_rxtx() does not check process_private. If a
-   secondary has both a TAP and a TUN port, rte_eth_dev_start() on the
-   TUN port in the primary sends the message and the secondary handler
-   writes through a NULL process_private.
-
-4. tap_dev_close() decrements tap_devices_count for TUN ports, but
-   rte_pmd_tun_probe() never increments it. After closing a TUN port the
-   count can be -1, and the next TAP probe then skips registering its
-   IPC handler.
-
-Review-Result: ERROR
