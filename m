@@ -2,31 +2,31 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEEAB606A31A
-	for <dpdk-dev@archiver.kernel.org>; Wed, 23 Dec 2026 03:04:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A5AF606A31A
+	for <dpdk-dev@archiver.kernel.org>; Wed, 23 Dec 2026 03:05:01 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 85DAC40263;
-	Wed, 23 Dec 2026 04:04:16 +0100 (CET)
-Received: from out28-171.mail.aliyun.com (out28-171.mail.aliyun.com
- [115.124.28.171])
- by mails.dpdk.org (Postfix) with ESMTPS id C7C0D4021E
+	by mails.dpdk.org (Postfix) with ESMTP id 5D7E64027D;
+	Wed, 23 Dec 2026 04:04:17 +0100 (CET)
+Received: from out28-2.mail.aliyun.com (out28-2.mail.aliyun.com [115.124.28.2])
+ by mails.dpdk.org (Postfix) with ESMTPS id 17EBC40221
  for <dev@dpdk.org>; Wed, 23 Dec 2026 04:04:11 +0100 (CET)
-X-Alimail-AntiSpam: AC=CONTINUE; BC=0.1189427|-1; CH=green; DM=|CONTINUE|false|;
- DS=CONTINUE|ham_alarm|0.0123402-0.00104839-0.986611;
- FP=6072953638623971061|0|0|0|0|-1|-1|-1; HT=maildocker-contentspam033045005058;
- MF=dimon.zhao@nebula-matrix.com; NM=1; PH=DS; RN=4; RT=4; SR=0;
- TI=SMTPD_---.kUACaoD_1797995046; 
+X-Alimail-AntiSpam: AC=CONTINUE; BC=0.07439587|-1; CH=green;
+ DM=|CONTINUE|false|;
+ DS=CONTINUE|ham_system_inform|0.107909-0.00223562-0.889855;
+ FP=17298297703954386191|0|0|0|0|-1|-1|-1;
+ HT=maildocker-contentspam033037028158; MF=dimon.zhao@nebula-matrix.com; NM=1;
+ PH=DS; RN=4; RT=4; SR=0; TI=SMTPD_---.kUACanj_1797995045; 
 Received: from
  dimonzhao-1.NEBULA-MATRIX.COM(mailfrom:dimon.zhao@nebula-matrix.com
- fp:SMTPD_---.kUACaoD_1797995046 cluster:ay29) by smtp.aliyun-inc.com;
+ fp:SMTPD_---.kUACanj_1797995045 cluster:ay29) by smtp.aliyun-inc.com;
  Wed, 23 Dec 2026 11:04:06 +0800
 From: Dimon Zhao <dimon.zhao@nebula-matrix.com>
 To: dev@dpdk.org
 Cc: Dimon Zhao <dimon.zhao@nebula-matrix.com>,
  Leon Yu <leon.yu@nebula-matrix.com>, Sam Chen <sam.chen@nebula-matrix.com>
-Subject: [PATCH v7 02/12] net/nbl: prepare common interfaces for draco
-Date: Wed, 23 Dec 2026 11:03:45 +0800
-Message-ID: <20261223030356.1763796-3-dimon.zhao@nebula-matrix.com>
+Subject: [PATCH v7 01/12] net/nbl: publish producer index in doorbells
+Date: Wed, 23 Dec 2026 11:03:44 +0800
+Message-ID: <20261223030356.1763796-2-dimon.zhao@nebula-matrix.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261223030356.1763796-1-dimon.zhao@nebula-matrix.com>
 References: <20261126073430.3168813-1-dimon.zhao@nebula-matrix.com>
@@ -50,74 +50,201 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Define the Draco PCI IDs and use them for product and PF/VF
-identification. Defer PCI matching for Draco until the Tx and
-Rx burst paths are available.
+Include the producer index and wrap flag in Tx doorbells and notify
+hardware after each Rx refill batch. Ring the Tx doorbell only when
+the burst publishes at least one packet.
+Use the same encoder for the initial Rx doorbell and retain
+its little-endian write.
+
+Prepare the shared datapath for Draco, which requires these producer
+updates. Leonis uses the Tx queue ID and ignores the added tail and
+wrap fields and the Rx refill doorbells. It continues to discover
+refilled Rx descriptors through its existing mechanism.
+
+Check that the advertised descriptor limit fits the 15-bit index
+field.
+
+Verified the Tx doorbell format and Rx refill notifications on
+physical Leonis hardware.
 
 Signed-off-by: Dimon Zhao <dimon.zhao@nebula-matrix.com>
 ---
- drivers/net/nbl/nbl_core.c                |  6 +++++-
- drivers/net/nbl/nbl_core.h                | 10 ++++++++++
- drivers/net/nbl/nbl_include/nbl_include.h |  1 +
- 3 files changed, 16 insertions(+), 1 deletion(-)
+ drivers/net/nbl/nbl_dev/nbl_dev.c             |  4 +--
+ drivers/net/nbl/nbl_hw/nbl_hw.h               |  1 -
+ .../nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.c | 13 --------
+ drivers/net/nbl/nbl_hw/nbl_txrx.c             | 32 +++++++++++++------
+ drivers/net/nbl/nbl_include/nbl_def_hw.h      |  1 -
+ drivers/net/nbl/nbl_include/nbl_include.h     |  1 +
+ 6 files changed, 26 insertions(+), 26 deletions(-)
 
-diff --git a/drivers/net/nbl/nbl_core.c b/drivers/net/nbl/nbl_core.c
-index 6a823e9bfb..12db4990ff 100644
---- a/drivers/net/nbl/nbl_core.c
-+++ b/drivers/net/nbl/nbl_core.c
-@@ -28,6 +28,9 @@ static void nbl_init_func_caps(const struct rte_pci_device *pci_dev, struct nbl_
- 	if (pci_dev->id.device_id >= NBL_DEVICE_ID_M18110 &&
- 	    pci_dev->id.device_id <= NBL_DEVICE_ID_M18100_VF)
- 		caps->product_type = NBL_LEONIS_TYPE;
-+	else if (pci_dev->id.device_id >= NBL_DEVICE_ID_M18305 &&
-+		 pci_dev->id.device_id <= NBL_DEVICE_ID_M18305_VF)
-+		caps->product_type = NBL_DRACO_TYPE;
+diff --git a/drivers/net/nbl/nbl_dev/nbl_dev.c b/drivers/net/nbl/nbl_dev/nbl_dev.c
+index d28eea082f..a61b901eb9 100644
+--- a/drivers/net/nbl/nbl_dev/nbl_dev.c
++++ b/drivers/net/nbl/nbl_dev/nbl_dev.c
+@@ -448,14 +448,14 @@ int nbl_dev_infos_get(struct rte_eth_dev *eth_dev, struct rte_eth_dev_info *dev_
+ 	dev_info->flow_type_rss_offloads = NBL_RSS_OFFLOAD_TYPE;
+ 	dev_info->hash_key_size = NBL_EPRO_RSS_SK_SIZE;
+ 	dev_info->tx_desc_lim = (struct rte_eth_desc_lim) {
+-		.nb_max = 32768,
++		.nb_max = NBL_MAX_QUEUE_DESC,
+ 		.nb_min = 128,
+ 		.nb_align = 1,
+ 		.nb_seg_max = 128,
+ 		.nb_mtu_seg_max = 128,
+ 	};
+ 	dev_info->rx_desc_lim = (struct rte_eth_desc_lim) {
+-		.nb_max = 32768,
++		.nb_max = NBL_MAX_QUEUE_DESC,
+ 		.nb_min = 128,
+ 		.nb_align = 1,
+ 		.nb_seg_max = 128,
+diff --git a/drivers/net/nbl/nbl_hw/nbl_hw.h b/drivers/net/nbl/nbl_hw/nbl_hw.h
+index 03500a0d07..ab6aac6bf7 100644
+--- a/drivers/net/nbl/nbl_hw/nbl_hw.h
++++ b/drivers/net/nbl/nbl_hw/nbl_hw.h
+@@ -7,7 +7,6 @@
+ 
+ #include "nbl_ethdev.h"
+ 
+-#define NBL_NOTIFY_ADDR			(0x00000000)
+ #define NBL_BYTES_IN_REG		(4)
+ #define NBL_TAIL_PTR_OFT		(16)
+ #define NBL_LO_DWORD(x)			((u32)((x) & 0xFFFFFFFF))
+diff --git a/drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.c b/drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.c
+index 69cbc38584..019599299b 100644
+--- a/drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.c
++++ b/drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.c
+@@ -4,13 +4,6 @@
+ 
+ #include "nbl_hw_leonis_snic.h"
+ 
+-static inline void nbl_wr32(void *priv, u64 reg, u32 value)
+-{
+-	struct nbl_hw_mgt *hw_mgt = (struct nbl_hw_mgt *)priv;
+-
+-	rte_write32(rte_cpu_to_le_32(value), ((hw_mgt)->hw_addr + (reg)));
+-}
+-
+ static inline u32 nbl_mbx_rd32(struct nbl_hw_mgt *hw_mgt, u64 reg)
+ {
+ 	return rte_le_to_cpu_32(rte_read32(hw_mgt->mailbox_bar_hw_addr + reg));
+@@ -51,11 +44,6 @@ static void nbl_hw_write_mbx_regs(struct nbl_hw_mgt *hw_mgt, u64 reg,
+ 	rte_delay_us(NBL_DELAY_MIN_TIME_FOR_REGS);
  }
  
- int nbl_core_init(struct nbl_adapter *adapter, struct rte_eth_dev *eth_dev)
-@@ -41,7 +44,8 @@ int nbl_core_init(struct nbl_adapter *adapter, struct rte_eth_dev *eth_dev)
- 	common->eth_dev = eth_dev;
- 	nbl_init_func_caps(pci_dev, &adapter->caps);
+-static void nbl_hw_update_tail_ptr(void *priv, u16 notify_qid, u16 tail_ptr)
+-{
+-	nbl_wr32(priv, NBL_NOTIFY_ADDR, ((u32)tail_ptr << NBL_TAIL_PTR_OFT | (u32)notify_qid));
+-}
+-
+ static u8 *nbl_hw_get_tail_ptr(void *priv)
+ {
+ 	struct nbl_hw_mgt *hw_mgt = (struct nbl_hw_mgt *)priv;
+@@ -143,7 +131,6 @@ static void nbl_hw_update_mailbox_queue_tail_ptr(void *priv, u16 tail_ptr, u8 tx
+ }
  
--	common->is_vf = (pci_dev->id.device_id == NBL_DEVICE_ID_M18100_VF);
-+	common->is_vf = (pci_dev->id.device_id == NBL_DEVICE_ID_M18100_VF ||
-+			 pci_dev->id.device_id == NBL_DEVICE_ID_M18305_VF);
+ const struct nbl_hw_ops nbl_hw_ops = {
+-	.update_tail_ptr		= nbl_hw_update_tail_ptr,
+ 	.get_tail_ptr			= nbl_hw_get_tail_ptr,
  
- 	product_base_ops = nbl_core_get_product_ops(adapter->caps.product_type);
+ 	/* mailbox */
+diff --git a/drivers/net/nbl/nbl_hw/nbl_txrx.c b/drivers/net/nbl/nbl_hw/nbl_txrx.c
+index c488bb7052..07224f52a8 100644
+--- a/drivers/net/nbl/nbl_hw/nbl_txrx.c
++++ b/drivers/net/nbl/nbl_hw/nbl_txrx.c
+@@ -6,6 +6,16 @@
+ #include "nbl_include.h"
+ #include "nbl_txrx_ops.h"
  
-diff --git a/drivers/net/nbl/nbl_core.h b/drivers/net/nbl/nbl_core.h
-index 0c58b4cc05..3eceda2b92 100644
---- a/drivers/net/nbl/nbl_core.h
-+++ b/drivers/net/nbl/nbl_core.h
-@@ -32,6 +32,16 @@
- #define NBL_DEVICE_ID_M18120_LX_BASE_T_OCP	(0x3412)
- #define NBL_DEVICE_ID_M18100_VF			(0x3413)
- 
-+#define NBL_DEVICE_ID_M18305			(0x3502)
-+#define NBL_DEVICE_ID_M18305_LX			(0x3503)
-+#define NBL_DEVICE_ID_M18305_BASE_T		(0x3504)
-+#define NBL_DEVICE_ID_M18305_LX_BASE_T		(0x3505)
-+#define NBL_DEVICE_ID_M18305_OCP		(0x3506)
-+#define NBL_DEVICE_ID_M18305_LX_OCP		(0x3507)
-+#define NBL_DEVICE_ID_M18305_BASE_T_OCP		(0x3508)
-+#define NBL_DEVICE_ID_M18305_LX_BASE_T_OCP	(0x3509)
-+#define NBL_DEVICE_ID_M18305_VF			(0x350a)
++/* Doorbell bit 31 holds the wrap flag, leaving 15 bits for the tail index. */
++static_assert(NBL_MAX_QUEUE_DESC <= (1U << 15),
++	      "Queue size exceeds the doorbell tail field");
 +
- #define NBL_MAX_INSTANCE_CNT 516
++static inline u32 nbl_res_txrx_notify_value(u16 qid, u16 next_to_use, u16 flags)
++{
++	return qid | ((u32)next_to_use << 16) |
++		((u32)!!(flags & NBL_PACKED_DESC_F_AVAIL_BIT) << 31);
++}
++
+ static int nbl_res_txrx_alloc_rings(void *priv, u16 tx_num, u16 rx_num, u16 queue_offset)
+ {
+ 	struct nbl_resource_mgt *res_mgt = (struct nbl_resource_mgt *)priv;
+@@ -443,15 +453,12 @@ static int nbl_res_alloc_rx_bufs(void *priv, u16 queue_idx)
+ static void nbl_res_txrx_update_rx_ring(void *priv, u16 index)
+ {
+ 	struct nbl_resource_mgt *res_mgt = (struct nbl_resource_mgt *)priv;
+-	const struct nbl_hw_ops *hw_ops = NBL_RES_MGT_TO_HW_OPS(res_mgt);
+ 	struct nbl_res_rx_ring *rx_ring = NBL_RES_MGT_TO_RX_RING(res_mgt, index);
+-	u16 tail_ptr;
+-
+-	tail_ptr = rx_ring->next_to_use |
+-		   ((u16)!!(rx_ring->avail_used_flags & NBL_PACKED_DESC_F_AVAIL_BIT) << 15);
++	u32 notify_val;
  
- #define NBL_ADAPTER_TO_HW_MGT(adapter)		((adapter)->core.hw_mgt)
+-	hw_ops->update_tail_ptr(NBL_RES_MGT_TO_HW_PRIV(res_mgt),
+-				 rx_ring->notify_qid, tail_ptr);
++	notify_val = nbl_res_txrx_notify_value(rx_ring->notify_qid, rx_ring->next_to_use,
++					       rx_ring->avail_used_flags);
++	rte_write32(rte_cpu_to_le_32(notify_val), rx_ring->notify);
+ }
+ 
+ static inline void nbl_fill_rx_ring(struct nbl_res_rx_ring *rxq,
+@@ -489,6 +496,9 @@ static inline void nbl_fill_rx_ring(struct nbl_res_rx_ring *rxq,
+ 		rx_desc->flags = flags;
+ 	}
+ 
++	rte_write32(nbl_res_txrx_notify_value(rxq->notify_qid, desc_index,
++					    rxq->avail_used_flags), rxq->notify);
++
+ 	rxq->vq_free_cnt -= fill_num;
+ 	rxq->next_to_use = desc_index;
+ }
+@@ -531,6 +541,7 @@ nbl_res_txrx_xmit_pkts(void *tx_queue, struct rte_mbuf **tx_pkts, u16 nb_pkts, u
+ 	u16 required_headroom;
+ 	u16 tx_extend_len;
+ 	u16 addr_offset;
++	u32 notify_val;
+ 
+ 	txq = tx_queue;
+ 	tx_ring = txq->desc;
+@@ -659,8 +670,11 @@ nbl_res_txrx_xmit_pkts(void *tx_queue, struct rte_mbuf **tx_pkts, u16 nb_pkts, u
+ 	}
+ 
+ exit:
+-	/* kick hw_notify_addr */
+-	rte_write32(txq->notify_qid, txq->notify);
++	if (likely(nb_xmit_pkts)) {
++		notify_val = nbl_res_txrx_notify_value(txq->notify_qid, txq->next_to_use,
++						      txq->avail_used_flags);
++		rte_write32(notify_val, txq->notify);
++	}
+ 	txq->txq_stats.tx_packets += nb_xmit_pkts;
+ 	return nb_xmit_pkts;
+ }
+diff --git a/drivers/net/nbl/nbl_include/nbl_def_hw.h b/drivers/net/nbl/nbl_include/nbl_def_hw.h
+index 285ca98570..0d1b3a67a6 100644
+--- a/drivers/net/nbl/nbl_include/nbl_def_hw.h
++++ b/drivers/net/nbl/nbl_include/nbl_def_hw.h
+@@ -12,7 +12,6 @@
+ 
+ struct nbl_hw_ops {
+ 	/* queue */
+-	void (*update_tail_ptr)(void *priv, u16 notify_qid, u16 tail_ptr);
+ 	u8 *(*get_tail_ptr)(void *priv);
+ 
+ 	/* mailbox */
 diff --git a/drivers/net/nbl/nbl_include/nbl_include.h b/drivers/net/nbl/nbl_include/nbl_include.h
-index fbe2d60146..5a4b3210a5 100644
+index ba99b9f8e7..fbe2d60146 100644
 --- a/drivers/net/nbl/nbl_include/nbl_include.h
 +++ b/drivers/net/nbl/nbl_include/nbl_include.h
-@@ -71,6 +71,7 @@ enum {
+@@ -60,6 +60,7 @@ typedef int8_t s8;
+ #define NBL_NAME(x)				x
+ #define BIT(a)					(1 << (a))
+ #define NBL_SAFE_THREADS_WAIT_TIME		(20)
++#define NBL_MAX_QUEUE_DESC			32768
  
- enum nbl_product_type {
- 	NBL_LEONIS_TYPE,
-+	NBL_DRACO_TYPE,
- 	NBL_PRODUCT_MAX,
- };
- 
+ enum {
+ 	NBL_VSI_DATA = 0,	/* default vsi in kernel or independent dpdk */
 -- 
 2.53.0
 
