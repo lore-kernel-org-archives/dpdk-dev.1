@@ -2,78 +2,79 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B51F606A31A
-	for <dpdk-dev@archiver.kernel.org>; Wed, 23 Dec 2026 23:54:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E847606A31A
+	for <dpdk-dev@archiver.kernel.org>; Wed, 23 Dec 2026 23:58:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JI0L7Oqr
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=kYFoOV//
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id C4A5740259;
-	Thu, 24 Dec 2026 00:54:42 +0100 (CET)
-Received: from mail-pf1-x42d.google.com (mail-pf1-x42d.google.com
- [IPv6:2607:f8b0:4864:20::42d])
- by mails.dpdk.org (Postfix) with ESMTPS id F01F84024D
- for <dev@dpdk.org>; Thu, 24 Dec 2026 00:54:40 +0100 (CET)
-Received: by mail-pf1-x42d.google.com with SMTP id
- d2e1a72fcca58-8e1602a5d15so1126006b3a.2
- for <dev@dpdk.org>; Wed, 23 Dec 2026 15:54:40 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id EF2C540259;
+	Thu, 24 Dec 2026 00:58:50 +0100 (CET)
+Received: from mail-pf1-x430.google.com (mail-pf1-x430.google.com
+ [IPv6:2607:f8b0:4864:20::430])
+ by mails.dpdk.org (Postfix) with ESMTPS id 82CFB4024D
+ for <dev@dpdk.org>; Thu, 24 Dec 2026 00:58:49 +0100 (CET)
+Received: by mail-pf1-x430.google.com with SMTP id
+ d2e1a72fcca58-8e0bcaeed37so2048110b3a.0
+ for <dev@dpdk.org>; Wed, 23 Dec 2026 15:58:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1798070079;
- x=1798674879; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1798070328;
+ x=1798675128; darn=dpdk.org; 
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=qpkmuCJWHAob2m/SyO/ww8sizTu9IjTyi5NbZbmQzZU=;
- b=JI0L7OqrgGaCdOypAe/fZnAU2IS6bWR7VvTAvigdHdxjcsroiHeInraj+bDNL1COVt
- N7BH4G3sb71vKnRmEOX8XL9WIs3Hx+Zy9rS34ctluYGawDQ53KB1wxgZO/eeHkib8fzt
- fgripibRUHzx0xyVJ/WaXbnXYDv0onEBPbtE9TCXIR93c5UtvBYRDd0FFtbB24ss35NN
- uHscH8groj2mtMZwdek5whvG48mGnhEC90i4207VinxPoSBdgN+HXLxOChTGLeEXIfn5
- X6qaUkbZQGZ/oNv7W40bydbyAuxDD6PLCCAUN2RFV0H+zHHb15RIhaCY6y7+1OK4pQEb
- gYDw==
+ bh=lGmfsqU09+pDODxUyIV88f3HuEJcCjHxQy8Z2dcShcg=;
+ b=kYFoOV//EyMx6J5wkdzrqNMvBodlnhaulft5Cks8kZryp36BAqp8tEOjLZYI10+FgK
+ HZ7PPY1ljIqIpoMuVKBzt2GRtMQzWqDgrkVAj0cofuUXaaAU7cLfZwtM1DnTBGcN5j20
+ l8mKD0v90/58jbS8VmAWw94ZHDm3H5b0fQZHKkAa9+VjeYF4Gqv4YVjQOkX13ng4UbV4
+ ZKE/TPjnMCIlxMFLsLeUnLifl38SfGVLDphiW1llvId80/sHwLKSaOEclsIgNv4V+8m/
+ hDAA9bz+xjcABgiLqpG7ENvPvd3k+UcxUw+p5gqDLj/mZvDY8YBikj20VJIxsD2712nk
+ SttA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798070079; x=1798674879;
+ d=1e100.net; s=20260707; t=1798070328; x=1798675128;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=qpkmuCJWHAob2m/SyO/ww8sizTu9IjTyi5NbZbmQzZU=;
- b=k208OawVzmM8GqhpRHB3giGWcWXtFyWxCnv3G3zdUlFJwILnsmeuoiancC/BPfPUan
- YbNUQJOofQUxKJwwwS9tax8UsK+JyDGuZzz0SEIC5BNz1Jovr26y8rINHHtjvGk2TKoc
- mKGWqWN++Zn23lcAnqKU23bm2ya8UM6OvA6nVr0UoIgOaadqgdnUiwvPlBQsQcCIdImT
- VGaQOvRz3n873MSi1yLkxf2/bOgOcZxk1GQvZ5y+V0pci5nK1yGCFCrWlpmFZSmui5eE
- F1wHTlW+nxeyRhYBb1p8Rrr9KeSJDpnWTmv+KVcTn6+X2Xc6eRcYpMgDfHNE5HdTGK7P
- t3gQ==
+ bh=lGmfsqU09+pDODxUyIV88f3HuEJcCjHxQy8Z2dcShcg=;
+ b=fC/vyoOqcBwf+o1YJtYPbPQw3pPTQHmOT0ODSVF9fmR5o2nPyEYu4PjNawHh8VGHo1
+ 1kWGSweT0z8KLqLGomvgHCa+OPVBU47ADCdn8bqFo9bxpekU+HP/kstTcX8RXb2Ib01m
+ ulfeHK0J9qcRmCdauAdcwCnlqD5YZbpyhXqtmaUDB1Xc3bL1gvlnrXEfcoEcQ6urOpRV
+ gBDrcYsOyCIjqATc19LvXi9ndj5YtFX6OJrBpjag/Q5xPEvxjlOPV5Vi5nvJosHeNMz8
+ fe+pQCNtoKMemwClDP99ZbVt3zxrgFSuLC2YEVba5OWXuPTlBZr7+RRphGfohMjKMtYg
+ 8DWA==
 X-Forwarded-Encrypted: i=1;
- AL+hErG43GxdNHiiCbTW5R7aNBQ1uzgLzIag5FeQGqgztnUTj5xwfqkq6kreldqJJrBpNdAvuc8=@dpdk.org
-X-Gm-Message-State: AB4q+uGR30qC2NntnEWzlbRgyZNHp+KVsjIezzfxlAVJcbhka0rk5aNW
- vhD+ApMfV03agpiqP0Wwlkq8eiiFwRjNWdhIXyw9vLQ3Spp019PaDLBjSayuo9PmqeU=
-X-Gm-Gg: AZFdTZdoR+EMOvW1l+FGojzkiINxA0oQV0s3DoefV8hZqGRYsp0ZB9hcOUiepSr6Wbh
- Jid6xoUaEhJweM9Na5CseTQxWz6k5eqAOIdEbhzCK7qY/dEhc80bpmjFdaW30sPMSl+HJ0csG1P
- eh3vlngDq5SYKdt9lKGAiUPYJpVUlOwxw1tPx461L8VxtAx6UWFRtdXON75P2qfDtN45hVuaQHj
- YOql+Mxe2KPjvQ9mZ7J5AqYLoPSqj5q7nJRTVuHNkiqOY5rYr7XK8mMJdtc+KtrFJYOKRo0PpuI
- z65RVQFxYsdVkn3lEaSDpq/q3NI1/2MVoQyrxYnCIjmkCw6NeVd3jeVav6rZfU/6oYsoAmHx2OJ
- RFXorMkVg9v59UN4qb6yve+SLBNQmLej1YsRF3KZW9uwP/nNq5BjtkcTufOACzlDeOAq+De2bjq
- YHdQpQGg0TRygB7qwG/o5NLeE/YirfvYijHzAkKNj7TeNwgkMEDB0+A0A3F8VgI6ewgfmAWTJVp
- TrxX2O6ulIzZb+7dfWDZR3kHpU8rwqovWt4t9Ljho743IFmqLOsTM6jnqmLnLCBm6mSG/A5oK9v
- yzbHIN+bSj68vFHPgvOIIyZ8hyJrufC4UFHVYuDso0zHATlxasK6qYgOLX/xWlxuEBXul9Lc2om
- HeqOC/waniuXaLVL2
-X-Received: by 2002:a05:6a00:928f:b0:8e3:3a31:40f8 with SMTP id
- d2e1a72fcca58-8f274dc82eamr5469857b3a.30.1798070079223; 
- Wed, 23 Dec 2026 15:54:39 -0800 (PST)
+ AL+hErGqjYjrv+xxWfwQp6aRnzsFCNHluDgKwlsV9goJqDwe5SEd6iQ3LPQTh4Q5gAR3WKSosz8=@dpdk.org
+X-Gm-Message-State: AB4q+uHHyu6JkcxXO7QLNbNrkQwSs4VlHhWRP9SOXNgTbVQB+CG2kaR1
+ Es6n16XIIx2i6Qve1HzXDdqf9/OI4Z3PzKsc6d3BIYy0CsXdrVLmKj+veDKyukuu3XY=
+X-Gm-Gg: AZFdTZcoNy3Xn3CdEsNySVszeyda2En2KI99CoTu+c3d2UHFDCRymKCoHuJ8JUXDo+i
+ MyI2yiRw8Wmk6w0DeEcPHe+7AjA7yRvekZXkjgz1RQHkV9f+uCbQ+uUswA7HeHpUeCKRmOtAr6U
+ pgFOXkzy7MvBVOhqDHAbcDrv6X7a5R4lKcQCVwh3FslaVY4/QpsoY5TeJHw4Td5Lw2A8dcxm94E
+ M4U7UoTyVDnLMpmv1hcYYGyA0NuolQ6sfjNY5hjVUsLAGRw3cSj55SFduml8DfCeoH9WF5D0hja
+ L/hyFMGNHIItiBb3JHMYERxN+bUTh+PhSWduCH94Rkw1je998m9ZhTfmHIQE4nkBFhVe6Yf6roq
+ o6Q0YQvtt6diyY6tVbjqN1OL1Y1dqTw4FVtOxBm1JTQJp50OwxweoOcBTfn+8r9wRAeY78yUZqa
+ 4qFZvc1kZcpqM/v4yN6qoz2Cja4cVvqDt1EZKw//lcV1JpGw2VCV4sAx8K5fVW9KC9wbhNeovdA
+ 3wox4Lrct9CZVoDgcXXARJIOXeJyefgJA7JR2bVxZkbLfEOu6GWBCAVTFcICl2pm8TyIMIoSC2E
+ rZQdc2Klvo5xGtjLtRz9vgRuZzSzJtkHCZsuzC7TbN2pKvm3byz2VXq4GoANG9zVUg2uBRHSSWb
+ zFBM1W6ULe55W4ZZN
+X-Received: by 2002:a17:90b:4b03:b0:3b9:ba40:2815 with SMTP id
+ 98e67ed59e1d1-3bbbb7c6cfemr6284837a91.53.1798070327780; 
+ Wed, 23 Dec 2026 15:58:47 -0800 (PST)
 Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f24626bad5sm11941860b3a.33.2026.12.23.15.54.38
+ 41be03b00d2f7-ce41d08f7c0sm12421943a12.1.2026.12.23.15.58.47
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 23 Dec 2026 15:54:38 -0800 (PST)
-Date: Wed, 23 Dec 2026 15:54:35 -0800
+ Wed, 23 Dec 2026 15:58:47 -0800 (PST)
+Date: Wed, 23 Dec 2026 15:53:38 -0800
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: Zhang Tengfei <zhtfdev@gmail.com>
 Cc: Jiawen Wu <jiawenwu@trustnetic.com>, Zaiyu Wang
  <zaiyuwang@trustnetic.com>, dev@dpdk.org, stable@dpdk.org
-Subject: Re: [PATCH 2/2] net/txgbe: fix queue index truncation in FDIR rules
-Message-ID: <20261223155435.6040f5c3@phoenix.local>
-In-Reply-To: <20261223163636.43118-3-zhtfdev@gmail.com>
+Subject: Re: [PATCH 1/2] net/txgbe: fix missing validation of FDIR device
+ arguments
+Message-ID: <20261223155338.2cfcba57@phoenix.local>
+In-Reply-To: <20261223163636.43118-2-zhtfdev@gmail.com>
 References: <20261223163636.43118-1-zhtfdev@gmail.com>
- <20261223163636.43118-3-zhtfdev@gmail.com>
+ <20261223163636.43118-2-zhtfdev@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
@@ -94,55 +95,20 @@ X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 24 Dec 2026 00:36:36 +0800
+On Thu, 24 Dec 2026 00:36:35 +0800
 Zhang Tengfei <zhtfdev@gmail.com> wrote:
 
-> The FDIR parser stored the 16-bit queue index in an 8-bit field
-> before checking it against the configured Rx queue count. This could
-> turn an invalid index such as 256 into queue 0. The VF path skipped
-> the check entirely.
+> An invalid packet buffer allocation can cause an invalid shift when
+> sizing the FDIR hash table. A drop queue outside the range 0 to 127
+> can be truncated when stored or programmed into the device.
 > 
-> Validate the QUEUE action configuration in the common action parser
-> before storing the index for both normal and tunnel rules.
+> Check both arguments during parsing and log an error before using
+> the default for each invalid argument. Advertise the supported drop
+> queue range in the parameter string.
 > 
-> Fixes: b973ee26747a ("net/txgbe: parse flow director filter")
+> Fixes: 7e18be9beef2 ("net/txgbe: add device arguments for FDIR")
 > Cc: stable@dpdk.org
 > Signed-off-by: Zhang Tengfei <zhtfdev@gmail.com>
 > ---
 
-This patch has a warning from AI review:
-
-On Thu, 24 Dec 2026 00:54:29 +0800
-Zhang Tengfei <zhtfdev@gmail.com> wrote:
-
- Patch 2 needs a new commit message, or should be
-dropped.
-
-[PATCH 2/2] net/txgbe: keep L2 tunnel software filter on delete failure
-
-Warning: the failure being fixed cannot happen
-
-  The commit message says "If the later step failed, the software
-  record was already gone and the rule could not be retried."
-
-  There are only two ways the later step can return an error, and
-  neither is reachable once the filter has been found:
-
-    - txgbe_e_tag_filter_del() always returns 0. It sets ret = 0 and
-      never changes it, including when no matching entry is found.
-
-    - The "Invalid tunnel type" case needs a filter of another type in
-      the hash table. The flow parser only creates E_TAG filters, and
-      txgbe_dev_l2_tunnel_filter_add() removes any other type.
-
-  So this is a cleanup with no functional change. If you want to keep
-  it for consistency with patch 1, say that in the commit message and
-  drop the Fixes: and Cc: stable tags. For example:
-
-    net/txgbe: delete L2 tunnel filter from hardware first
-
-    Use the same order as flow director delete: look up the software
-    filter, clear the hardware entry, then free the software filter.
-
-    No functional change, since clearing the hardware entry does not
-    fail.
+This patch is good. AI review comes up clear.
