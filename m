@@ -2,101 +2,42 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A67A5606A31A
-	for <dpdk-dev@archiver.kernel.org>; Wed, 23 Dec 2026 10:13:27 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=monjalon.net header.i=@monjalon.net header.a=rsa-sha256 header.s=fm1 header.b=ztP3Qt08;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Q3Jc0KOp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28C8C606A699
+	for <dpdk-dev@archiver.kernel.org>; Wed, 23 Dec 2026 12:21:31 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id CF10F401BD;
-	Wed, 23 Dec 2026 11:13:25 +0100 (CET)
-Received: from fhigh-a2-smtp.messagingengine.com
- (fhigh-a2-smtp.messagingengine.com [103.168.172.153])
- by mails.dpdk.org (Postfix) with ESMTPS id 9527D4018A
- for <dev@dpdk.org>; Wed, 23 Dec 2026 11:13:23 +0100 (CET)
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
- by mailfhigh.phl.internal (Postfix) with ESMTP id 63BC114001BD
- for <dev@dpdk.org>; Wed, 23 Dec 2026 05:13:22 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
- by phl-compute-04.internal (MEProxy); Wed, 23 Dec 2026 05:13:22 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=monjalon.net; h=
- cc:cc:content-transfer-encoding:content-type:content-type:date
- :date:from:from:in-reply-to:in-reply-to:message-id:mime-version
- :references:reply-to:subject:subject:to:to; s=fm1; t=1798020802;
- x=1798107202; bh=8sxcqZwEkHwjMR/Jl66/tzSnenIMdIW8ILbOvZin3M8=; b=
- ztP3Qt08Y1mZVI/aQDmTNI39WWR84k3aIxv2JrSS88d33Y/GDCeBgOMPhrMnuwhf
- M3vo1OvaUA4dAOybdxXv1XUjHRZVaHkdUzLz3XBfYlCCd95bae2azgGJVZE2PZc5
- Wyy3CBglLF0ToZ3EqrqZorKFOjGwthINNHc7fyogCw4C7tGTllolmaIfKG2/JC/p
- xZxu6R1EL8s/q9/RqJaDVBuBw7ZSiV0DAgEhNF7t+7PmY4xTYaANJ+PLzVsw62XB
- os7fGBPZhMUdyKKuG3BjpJ93dsN5Mc5iurUgx8PQ2nd9E/D9BvHdZGOJm+OIIWWw
- GCQvFt4d6noUkDXEI3N9Zg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:cc:content-transfer-encoding
- :content-type:content-type:date:date:feedback-id:feedback-id
- :from:from:in-reply-to:in-reply-to:message-id:mime-version
- :references:reply-to:subject:subject:to:to:x-me-proxy
- :x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1798020802; x=
- 1798107202; bh=8sxcqZwEkHwjMR/Jl66/tzSnenIMdIW8ILbOvZin3M8=; b=Q
- 3Jc0KOpQ+2hCRNh1PhXH/HY9P4tY4n3T3eCm+l6QQjQK9CnTyKVTgAX5pviA/Jky
- IKXpKD2GlcaBlY1WYe08iB/8pEcGqs3Wm6whlAuAOzLmZUiRT+skWfriDMdrZ/k2
- DA42ONDBNzY1KmHF4PGLDBPuEEeR5FaASj5gSyTeAO8sM3iyjrcgh+fJm4NrZ15U
- BwawX3assxLGgTr3J9uqx2ipU3j1hn9Y3wNptyIns+sGI3syC5oNSgA1STDshhVh
- FGUOk9qUN5RmFwhYIxEuQ9KyaOFghV0LuGAQ6W0u7+xLUjgpzwP9YGATVhjj6jf1
- oKEXdNlcdlC6GOU6pzC7A==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
- repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=sign d=monjalon.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798020802; d=monjalon.net;
- mf=PHRob21hc0Btb25qYWxvbi5uZXQ+; rt=PGRldkBkcGRrLm9yZz4=;
- s=fm1:rsa-sha256:WTfYRndU7C1ElPQZdeBdM/4wDAGvt64pT5/X7K1wDTnVgHG
- Fk8fsyLidFTpWlEdUfWbd7AaKT8q/DekSz3+JsFLV0g/rpWPPPiy1TE3tTVr+fS6
- mNOSi9StClNt4GEQIi1zcH8iARZzsPaKhbGdUvVO5jQS0VeHwtZDMYhw8UFCITQv
- YQoYb0AlI+W+UqjcZtKylxTWZu03YASr2hjPdO63XsJ4/Eh13sENhw/m/IQUF7kW
- znVUjsqG8eFunhmRp0uSAB0DbIFM0J6bObzuGHxnakF5aSMHR31/7JWC8TISFhoO
- Ru/IpF74aXkekbB+og4TD20R9eDKJ6qfUH4MqOg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
- repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=mi-m=1; hc=12;
- hn=cc,content-transfer-encoding,content-type,date,feedback-id,
- from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1;
- h=sha256:6YuHv+qq8egAllwP5rZSnpB60RFMmkyfU+zmBGKjaDg=:l1e3Gp2Vhfzi5IflG31vflOqAi1nMTZDN1t9hbgquFw=;
-X-ME-Sender: <xms:wZ4ra_aXYMf9y11qekg0bTcKJSHhgw4mLB5gvo2L8U-mdNN8jijx2Q>
- <xme:wZ4ra3URbBvkEcRt_YilE00MlzpPTr9WG12UTjdjCY8NFETnoGny5Ipx0FFgN1iKF
- LkgoDWbc3H3TTOH74krf_xZ1EKXaANEurFhAl8aQKvSbH4KHTPSYxs>
-X-ME-Received: <xmr:wZ4ra9jUx6i3l6tnzuHmarW5oHtEyDr_IGjCFg6OsdNXYeCuMLsasSeieFwhjreowoWGDdX1jtcieNOqaqoS-4WisU2uNIY>
-X-ME-Proxy-Cause: dmFkZTGSGw87mqCh3UXhnTqHRkyXsQI6ALJNf2AsD0UPZ4fjzCTcl53u+LhY2nzXCBElYZ
- F9N8rnH3tb+/ohS9FVtgRHfOqcwnRYFpqpCfxOHRHaYqV/0io5WGk5dqpqNcgx2cA0Cftu
- IuGljCqApdBXyAKdiJV7gmaaKKuNLx2MdhhLrtRd2AI2eaTWD8VHsWFg7YSUgkv1cT9c/b
- x8o7ah3L+pEJyFw8aMcBWA9u2bZSvYLOtr+SmSBOd/qMcRLXXxlqL50Mv2ibB8RxI6mINj
- 4h6TROytR7FJafvKhVLlUS8sIlvireY1Kl2xq1yo6/aQC2Hq2kpvei1J/aJY6sctKtqiS8
- uObpnXOGXXXcav42/vYQG9grK53Z++A2atLN5LTC8UKfiPJtNXjzmf0xBNCrDovC5/S77O
- UMuasO5a1GybFvno6xRQSLnC8rJSHjG5N8x+nefohDtzEO9NKz6S/i86hK3hfqzu00NUAb
- LHfhlafousMYd+xrKxCEiZSRmvMwdr03R+U5ED/QKsgFRgiSjopModXsSajiZVDiWqRIQm
- 8gf2LIOr/CDp7yPSWFYyz4U1qcqYhC2LPtvHxtUBFZ7kj3FNhE6BI23TUcl9O7JwEwrZ/B
- 9W2C8tj0+g01qKvyUFrI3DUK7XLA3iNrQ5i7LFOMz+RDSbVpFg/xTe6aLhmQ
-X-ME-Proxy: <xmx:wZ4ra1vx4OQb6bKNYzMYXSzbQoFRjaxVUmB_B87HfG1h6iTa4Xv8oQ>
- <xmx:wZ4ra27gRT_I9AzJPWsMx8oXlv4-LGISaupNv1n26lYL3OZS6Bgdhw>
- <xmx:wZ4ra5PSuOX8fq9fFZGuxFk8teqP3Df-rRmSoHGfxkkzJ1vH9SnATw>
- <xmx:wZ4ra8uJ29wLZlKn7cYWp_IK0Y2M6BCOrvJjvSh61CXLttmkMSv4iw>
- <xmx:wp4ra2z-bYJ-B1tQ0VUPghhAgkdtiL91BVGmC_6UQpNkFitaA1kwGeL->
-Feedback-ID: i47234305:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 23 Dec 2026 05:13:21 -0500 (EST)
-From: Thomas Monjalon <thomas@monjalon.net>
-To: dev@dpdk.org
-Cc: stable@dpdk.org, Anatoly Burakov <anatoly.burakov@intel.com>,
- Sivaprasad Tummala <sivaprasad.tummala@amd.com>,
- David Hunt <david.hunt@intel.com>, Radu Nicolau <radu.nicolau@intel.com>
-Subject: Re: [PATCH] examples/vm_power_manager: fix build with Clang 23
-Date: Wed, 23 Dec 2026 11:13:18 +0100
-Message-ID: <JQAEWebjTqGy7Ei3x1Sphg@monjalon.net>
-In-Reply-To: <20261126215014.3621593-1-thomas@monjalon.net>
-References: <20261126215014.3621593-1-thomas@monjalon.net>
+	by mails.dpdk.org (Postfix) with ESMTP id 31484400D7;
+	Wed, 23 Dec 2026 13:21:29 +0100 (CET)
+Received: from spam01.hygon.cn (unknown [101.204.27.37])
+ by mails.dpdk.org (Postfix) with ESMTP id 31F824003C
+ for <dev@dpdk.org>; Wed, 23 Dec 2026 13:21:27 +0100 (CET)
+Received: from maildlp1.hygon.cn (unknown [127.0.0.1])
+ by spam01.hygon.cn (Postfix) with ESMTP id 4jvWLs6dSjzb7P3;
+ Wed, 23 Dec 2026 20:21:25 +0800 (CST)
+Received: from maildlp1.hygon.cn (unknown [172.23.18.60])
+ by spam01.hygon.cn (Postfix) with ESMTP id 4jvWLs4g5szb7P3;
+ Wed, 23 Dec 2026 20:21:25 +0800 (CST)
+Received: from cncheex04.Hygon.cn (unknown [172.23.18.114])
+ by maildlp1.hygon.cn (Postfix) with ESMTPS id DEFA9F580;
+ Wed, 23 Dec 2026 20:21:18 +0800 (CST)
+Received: from kk5.hygon.cn (172.19.22.47) by cncheex04.Hygon.cn
+ (172.23.18.114) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1544.36; Wed, 23 Dec
+ 2026 20:21:25 +0800
+From: Liangxing Wang <wangliangxing@hygon.cn>
+To: <aman.deep.singh@intel.com>, <stephen@networkplumber.org>
+CC: <dev@dpdk.org>, Liangxing Wang <wangliangxing@hygon.cn>
+Subject: [PATCH v3] app/testpmd: use Tx port and peer MAC addresses in flowgen
+Date: Wed, 23 Dec 2026 20:22:06 +0800
+Message-ID: <20261223122206.3664924-1-wangliangxing@hygon.cn>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261217092133.3261928-1-wangliangxing@hygon.cn>
+References: <20261217092133.3261928-1-wangliangxing@hygon.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: cncheex05.Hygon.cn (172.23.18.115) To cncheex04.Hygon.cn
+ (172.23.18.114)
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -106,25 +47,73 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-26/11/2026 22:50, Thomas Monjalon:
-> A global variable was not used, raising a warning with Clang 23:
-> 
-> examples/vm_power_manager/oob_monitor_x86.c:14:29: error:
-> 	variable 'g_branch_misses' set but not used
-> 
-> Fixes: 4b1a631b8a8a ("examples/vm_power: add oob monitoring functions")
-> Cc: stable@dpdk.org
-> 
-> Signed-off-by: Thomas Monjalon <thomas@monjalon.net>
+The flowgen forwarding engine uses fixed MAC addresses and ignores
+the peer MAC address configured with --eth-peer.
 
-Applied
+Use the Tx port MAC address as the source and the peer MAC address
+as the destination, as in txonly mode.
 
+The source MAC address is no longer hard-coded to 00:01:02:03:04:00.
+If no peer is configured, the destination MAC address changes from
+00:01:02:03:04:01 to 02:00:00:00:00:XX, where XX is the low byte
+of the Tx port ID.
+
+Signed-off-by: Liangxing Wang <wangliangxing@hygon.cn>
+---
+ app/test-pmd/flowgen.c                      | 10 ++++------
+ doc/guides/testpmd_app_ug/testpmd_funcs.rst |  3 +++
+ 2 files changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/app/test-pmd/flowgen.c b/app/test-pmd/flowgen.c
+index 8dac7b9209..91f8ec0ef3 100644
+--- a/app/test-pmd/flowgen.c
++++ b/app/test-pmd/flowgen.c
+@@ -42,10 +42,6 @@ static uint32_t cfg_ip_src	= RTE_IPV4(10, 254, 0, 0);
+ static uint32_t cfg_ip_dst	= RTE_IPV4(10, 253, 0, 0);
+ static uint16_t cfg_udp_src	= 1000;
+ static uint16_t cfg_udp_dst	= 1001;
+-static struct rte_ether_addr cfg_ether_src =
+-	{{ 0x00, 0x01, 0x02, 0x03, 0x04, 0x00 }};
+-static struct rte_ether_addr cfg_ether_dst =
+-	{{ 0x00, 0x01, 0x02, 0x03, 0x04, 0x01 }};
+ 
+ #define IP_DEFTTL  64   /* from RFC 1340. */
+ 
+@@ -111,8 +107,10 @@ pkt_burst_flow_gen(struct fwd_stream *fs)
+ 
+ 			/* Initialize Ethernet header. */
+ 			eth_hdr = rte_pktmbuf_mtod(pkt, struct rte_ether_hdr *);
+-			rte_ether_addr_copy(&cfg_ether_dst, &eth_hdr->dst_addr);
+-			rte_ether_addr_copy(&cfg_ether_src, &eth_hdr->src_addr);
++			rte_ether_addr_copy(&peer_eth_addrs[fs->peer_addr],
++					    &eth_hdr->dst_addr);
++			rte_ether_addr_copy(&ports[fs->tx_port].eth_addr,
++					    &eth_hdr->src_addr);
+ 			eth_hdr->ether_type = rte_cpu_to_be_16(RTE_ETHER_TYPE_IPV4);
+ 
+ 			/* Initialize IP header. */
+diff --git a/doc/guides/testpmd_app_ug/testpmd_funcs.rst b/doc/guides/testpmd_app_ug/testpmd_funcs.rst
+index 79b6b7e045..ebb2e6e71b 100644
+--- a/doc/guides/testpmd_app_ug/testpmd_funcs.rst
++++ b/doc/guides/testpmd_app_ug/testpmd_funcs.rst
+@@ -365,6 +365,9 @@ The available information categories are:
+ 
+ * ``flowgen``: Multi-flow generation mode.
+   Originates a number of flows (with varying destination IP addresses), and terminate receive traffic.
++  The source Ethernet address is that of the transmitting interface.
++  The destination Ethernet address can be set with the ``--eth-peer`` or ``--eth-peers-configfile``
++  command-line options, or the ``set eth-peer`` command.
+ 
+ * ``rxonly``: Receives packets but doesn't transmit them.
+ 
+-- 
+2.43.0
 
 
