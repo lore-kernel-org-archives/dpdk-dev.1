@@ -2,48 +2,48 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14F49606A31A
-	for <dpdk-dev@archiver.kernel.org>; Wed, 23 Dec 2026 17:52:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7DF7606A31A
+	for <dpdk-dev@archiver.kernel.org>; Wed, 23 Dec 2026 17:52:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JFaGLmy6
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h7rw7+WP
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 4253B4027D;
-	Wed, 23 Dec 2026 18:52:28 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id 27C9240291;
+	Wed, 23 Dec 2026 18:52:30 +0100 (CET)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
- by mails.dpdk.org (Postfix) with ESMTPS id 777FD4003C;
+ by mails.dpdk.org (Postfix) with ESMTPS id 0801F400D7;
  Wed, 23 Dec 2026 18:52:22 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798048343; x=1829584343;
+ t=1798048344; x=1829584344;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=8YL16CId4na9Gc39iJc7Drb1lvHSpJcHVZtZLtJfZKw=;
- b=JFaGLmy6YzSwZBTM2sm43yFeUr+vCGSVP+aZPQQHd317sZDUebd9BMVJ
- afPJewuOMbrGvY8v1PZiSJBbd6w0xzrfpEfEIIk5TxODMMx5KMETmLifQ
- wJnHtI2AFeXO8ZzitSimuBrNofSXItZUakEXIOpdGZ0iM96qHkzqt8ZqJ
- 80KM9Zggfg8fHSlYVOSKCajWRs3mRE2YYUtI7Se+oFOT/fc5u8Qj3kcUR
- 04b+2TFpho+EpfrvuOdxuqua1/PW9xJkm3hjmwg7V2ThzEJzBSzGzYm48
- 63kVyS4MRfsS9zwmgquE9nAsGbkpVA3rzYh5wrSOq+Wtu670BiXl9zqLi w==;
-X-CSE-ConnectionGUID: tTUeWiLgS4aShxCyP+3LFg==
-X-CSE-MsgGUID: xxX9pUODT4iVmtjhUz5QbA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="245074"
+ bh=UEQ7O6+15kdnY2RaOO/sD/u+qQrEB24/0Cwto++cyUE=;
+ b=h7rw7+WP1ALjfDFsW/ILko9bwFJtbHWXLl2gfwPHuSYWr+Gc+xBxb129
+ 7gjuGdrjE7WetY4PRAlpvD1acc0vCtin3tQDW5daa3QQxjQl2jmlsm3mh
+ D5U6ftoOAf1p8CrtPXWHpXXH+51iJ+jjLAs/iNxUFXHFpJf03v0rD1MKW
+ oYPEIqA9djtlHc7Fcrx0XiTEP7I+2glVwfSKPPpFZCC0ugCERhBPqN2xC
+ J/jLslGxEZYqNK9EIMlsK0BsRKOtp4RS41qQ5tnFmhxq9NYR0DmrIezBt
+ tNSQSapDBx0/9fe1ZNw/2nbGj90zDj894GLKihIk3SQGC5HSW1ut4i2k6 Q==;
+X-CSE-ConnectionGUID: IOgC1SM3TIC17o9GJY4yNw==
+X-CSE-MsgGUID: x0c+03NXSCSdQphxsL31cw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="245075"
 X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="245074"
+   d="scan'208";a="245075"
 Received: from fmviesa008.fm.intel.com ([10.60.135.148])
  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 23 Dec 2026 09:52:21 -0800
-X-CSE-ConnectionGUID: JU+ybkCSTrS8etXnpK5Q9A==
-X-CSE-MsgGUID: YNewaxdJRWKbr4VTHrrEsg==
+ 23 Dec 2026 09:52:22 -0800
+X-CSE-ConnectionGUID: +R7o2VUITTmZRDOZgEXZOA==
+X-CSE-MsgGUID: jLFWeHvXQrCrHiZ6mf0k2A==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; d="scan'208";a="19293629"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; d="scan'208";a="19293630"
 Received: from silpixa00401176.ir.intel.com ([10.20.224.212])
- by fmviesa008.fm.intel.com with ESMTP; 23 Dec 2026 09:52:21 -0800
+ by fmviesa008.fm.intel.com with ESMTP; 23 Dec 2026 09:52:22 -0800
 From: Vladimir Medvedkin <vladimir.medvedkin@intel.com>
 To: dev@dpdk.org
 Cc: stable@dpdk.org
-Subject: [PATCH 04/12] fib: fix spurious out of space with few free tbl8s
-Date: Wed, 23 Dec 2026 17:52:08 +0000
-Message-ID: <20261223175216.1588256-4-vladimir.medvedkin@intel.com>
+Subject: [PATCH 05/12] fib: fix tbl8 leak when RCU defer queue is full
+Date: Wed, 23 Dec 2026 17:52:09 +0000
+Message-ID: <20261223175216.1588256-5-vladimir.medvedkin@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261223175216.1588256-1-vladimir.medvedkin@intel.com>
 References: <20261223175216.1588256-1-vladimir.medvedkin@intel.com>
@@ -66,57 +66,56 @@ X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When `install_to_fib()` needs a new tbl8 for the left edge of a range,
-it requires two free tbl8s, in case the right edge needs one too. An
-add, update or delete that needs the last free tbl8 then fails with
-`-ENOSPC`, even if the right edge needs none. As this may happen after
-earlier ranges were written, the dataplane is left half updated.
+When the RCU defer queue is full, `tbl8_recycle()` only logs an error:
+the tbl8 is unlinked from the dataplane but never returned to the pool.
+The IPv4 FIB does not count it as deferred either, so a later update may
+fail half way.
 
-The check is not needed. A range edge needs a tbl8 only in a /24 holding
-a prefix longer than /24, which is counted in `rsvd_tbl8s`, and
-`modify_fib()` checks that the reserved and deferred tbl8s fit the pool
-before writing anything. Remove it.
+Wait for readers and free the tbl8 at once.
 
-Fixes: 7dc7868b200d ("fib: add DIR24-8 dataplane algorithm")
+Fixes: 96c3d06a3547 ("fib: implement RCU rule reclamation")
+Fixes: 200ccb9ebd8e ("fib6: implement RCU rule reclamation")
 Cc: stable@dpdk.org
 Signed-off-by: Vladimir Medvedkin <vladimir.medvedkin@intel.com>
 ---
- lib/fib/dir24_8.c | 12 ------------
- 1 file changed, 12 deletions(-)
+ lib/fib/dir24_8.c | 5 ++++-
+ lib/fib/trie.c    | 5 ++++-
+ 2 files changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/lib/fib/dir24_8.c b/lib/fib/dir24_8.c
-index e052ce98e2..3960e5dc4b 100644
+index 3960e5dc4b..a7590c3df3 100644
 --- a/lib/fib/dir24_8.c
 +++ b/lib/fib/dir24_8.c
-@@ -319,7 +319,6 @@ install_to_fib(struct dir24_8_tbl *dp, uint32_t ledge, uint32_t redge,
- {
- 	uint64_t	tbl24_tmp;
- 	int	tbl8_idx;
--	int tmp_tbl8_idx;
- 	uint8_t	*tbl8_ptr;
- 	uint32_t len;
+@@ -308,8 +308,11 @@ tbl8_recycle(struct dir24_8_tbl *dp, uint32_t ip, uint64_t tbl8_idx)
+ 		rte_rcu_qsbr_synchronize(dp->v, RTE_QSBR_THRID_INVALID);
+ 		tbl8_cleanup_and_free(dp, tbl8_idx);
+ 	} else { /* RTE_FIB_QSBR_MODE_DQ */
+-		if (rte_rcu_qsbr_dq_enqueue(dp->dq, &tbl8_idx))
++		if (rte_rcu_qsbr_dq_enqueue(dp->dq, &tbl8_idx)) {
+ 			FIB_LOG(ERR, "Failed to push QSBR FIFO");
++			rte_rcu_qsbr_synchronize(dp->v, RTE_QSBR_THRID_INVALID);
++			tbl8_cleanup_and_free(dp, tbl8_idx);
++		}
+ 	}
+ }
  
-@@ -331,20 +330,9 @@ install_to_fib(struct dir24_8_tbl *dp, uint32_t ledge, uint32_t redge,
- 			tbl24_tmp = get_tbl24(dp, ledge, dp->nh_sz);
- 			if ((tbl24_tmp & DIR24_8_EXT_ENT) !=
- 					DIR24_8_EXT_ENT) {
--				/**
--				 * Make sure there is space for two TBL8.
--				 * This is necessary when installing range that
--				 * needs tbl8 for ledge and redge.
--				 */
- 				tbl8_idx = tbl8_alloc(dp, tbl24_tmp);
--				tmp_tbl8_idx = tbl8_get_idx(dp);
- 				if (tbl8_idx < 0)
- 					return -ENOSPC;
--				else if (tmp_tbl8_idx < 0) {
--					tbl8_free_idx(dp, tbl8_idx);
--					return -ENOSPC;
--				}
--				tbl8_free_idx(dp, tmp_tbl8_idx);
- 				/*update dir24 entry with tbl8 index*/
- 				write_to_fib(get_tbl24_p(dp, ledge,
- 					dp->nh_sz), ((uint64_t)tbl8_idx << 1)|
+diff --git a/lib/fib/trie.c b/lib/fib/trie.c
+index 871bb923ab..75de5e55c0 100644
+--- a/lib/fib/trie.c
++++ b/lib/fib/trie.c
+@@ -251,8 +251,11 @@ tbl8_recycle(struct rte_trie_tbl *dp, void *par, uint64_t tbl8_idx)
+ 		rte_rcu_qsbr_synchronize(dp->v, RTE_QSBR_THRID_INVALID);
+ 		tbl8_cleanup_and_free(dp, tbl8_idx);
+ 	} else { /* RTE_FIB6_QSBR_MODE_DQ */
+-		if (rte_rcu_qsbr_dq_enqueue(dp->dq, &tbl8_idx))
++		if (rte_rcu_qsbr_dq_enqueue(dp->dq, &tbl8_idx)) {
+ 			FIB_LOG(ERR, "Failed to push QSBR FIFO");
++			rte_rcu_qsbr_synchronize(dp->v, RTE_QSBR_THRID_INVALID);
++			tbl8_cleanup_and_free(dp, tbl8_idx);
++		}
+ 	}
+ }
+ 
 -- 
 2.43.0
 
