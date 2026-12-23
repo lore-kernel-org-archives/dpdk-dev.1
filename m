@@ -2,47 +2,36 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 035A1606A31A
-	for <dpdk-dev@archiver.kernel.org>; Tue, 22 Dec 2026 23:36:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27369606A31A
+	for <dpdk-dev@archiver.kernel.org>; Wed, 23 Dec 2026 03:04:14 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id DE3D24021E;
-	Wed, 23 Dec 2026 00:36:35 +0100 (CET)
-Received: from inbox.dpdk.org (inbox.dpdk.org [95.142.172.178])
- by mails.dpdk.org (Postfix) with ESMTPS id 032E94018A
- for <dev@dpdk.org>; Wed, 23 Dec 2026 00:36:34 +0100 (CET)
-Received: by inbox.dpdk.org (Postfix, from userid 33)
- id E863A40541; Wed, 23 Dec 2026 00:36:33 +0100 (CET)
-From: bugzilla@dpdk.org
+	by mails.dpdk.org (Postfix) with ESMTP id 5B54F4018A;
+	Wed, 23 Dec 2026 04:04:12 +0100 (CET)
+Received: from out28-219.mail.aliyun.com (out28-219.mail.aliyun.com
+ [115.124.28.219])
+ by mails.dpdk.org (Postfix) with ESMTPS id B385D4018A
+ for <dev@dpdk.org>; Wed, 23 Dec 2026 04:04:10 +0100 (CET)
+X-Alimail-AntiSpam: AC=CONTINUE; BC=0.07466897|-1; CH=green;
+ DM=|CONTINUE|false|; DS=CONTINUE|ham_alarm|0.0572395-0.00220867-0.940552;
+ FP=13858121417732157366|0|0|0|0|-1|-1|-1;
+ HT=maildocker-contentspam033037034254; MF=dimon.zhao@nebula-matrix.com; NM=1;
+ PH=DS; RN=2; RT=2; SR=0; TI=SMTPD_---.kUACalr_1797995044; 
+Received: from
+ dimonzhao-1.NEBULA-MATRIX.COM(mailfrom:dimon.zhao@nebula-matrix.com
+ fp:SMTPD_---.kUACalr_1797995044 cluster:ay29) by smtp.aliyun-inc.com;
+ Wed, 23 Dec 2026 11:04:05 +0800
+From: Dimon Zhao <dimon.zhao@nebula-matrix.com>
 To: dev@dpdk.org
-Subject: [DPDK/core Bug 2421] MOD32 register modulo by zero returns 0 instead
- of preserving dst in both interpreter and x86-64 JIT
-Date: Tue, 22 Dec 2026 23:36:33 +0000
-X-Bugzilla-Reason: AssignedTo
-X-Bugzilla-Type: new
-X-Bugzilla-Watch-Reason: None
-X-Bugzilla-Product: DPDK
-X-Bugzilla-Component: core
-X-Bugzilla-Version: 27.03
-X-Bugzilla-Keywords: 
-X-Bugzilla-Severity: normal
-X-Bugzilla-Who: tombox1337@gmail.com
-X-Bugzilla-Status: UNCONFIRMED
-X-Bugzilla-Resolution: 
-X-Bugzilla-Priority: Normal
-X-Bugzilla-Assigned-To: dev@dpdk.org
-X-Bugzilla-Target-Milestone: ---
-X-Bugzilla-Flags: 
-X-Bugzilla-Changed-Fields: bug_id short_desc product version rep_platform
- op_sys bug_status bug_severity priority component assigned_to reporter
- target_milestone
-Message-ID: <bug-2421-3@https.bugs.dpdk.org/>
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-X-Bugzilla-URL: https://bugs.dpdk.org/
-Auto-Submitted: auto-generated
-X-Auto-Response-Suppress: All
+Cc: Dimon Zhao <dimon.zhao@nebula-matrix.com>
+Subject: [PATCH v7 00/12] net/nbl: add Draco support
+Date: Wed, 23 Dec 2026 11:03:43 +0800
+Message-ID: <20261223030356.1763796-1-dimon.zhao@nebula-matrix.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261126073430.3168813-1-dimon.zhao@nebula-matrix.com>
+References: <20261126073430.3168813-1-dimon.zhao@nebula-matrix.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,157 +41,133 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-https://bugs.dpdk.org/show_bug.cgi?id=3D2421
+This series adds support for Nebulamatrix Draco adapters to the NBL PMD.
 
-            Bug ID: 2421
-           Summary: MOD32 register modulo by zero returns 0 instead of
-                    preserving dst in both interpreter and x86-64 JIT
-           Product: DPDK
-           Version: 27.03
-          Hardware: x86
-                OS: Linux
-            Status: UNCONFIRMED
-          Severity: normal
-          Priority: Normal
-         Component: core
-          Assignee: dev@dpdk.org
-          Reporter: tombox1337@gmail.com
-  Target Milestone: ---
+Tested on physical Leonis and Draco adapters. Leonis testing covered
+both PFs in coexistence mode, PF1 in standalone mode, and VFs from
+both PFs in standalone mode. Draco testing for this revision covered
+both PFs in coexistence mode and VFs in standalone mode.
 
-For 32-bit register modulo (`BPF_ALU | BPF_MOD | BPF_X`, opcode `0x9c`) when
-the divisor register is zero (`0`) or has its low 32 bits equal to zero
-(`0x0000000100000000`) loaded via `LD_IMM64`:
+Tests covered probe, Tx and Rx with 1024 descriptors, four-queue RSS,
+stats and xstats, PF VLAN stripping and insertion, MTU up to 9000,
+PF promiscuous mode, and device information.
 
-1. `dpdk-validate-bpf` accepts both programs (`Validation succeeded.`,
-`exit=3D0`) across plain, ASan, and UBSan builds.
-2. When loaded as an RX filter in `dpdk-testpmd --forward-mode=3Dio`, **bot=
-h**
-the BPF interpreter (`bpf-load rx 0 0 -`) and the x86-64 JIT (`bpf-load rx =
-0 0
-J`) drop 100% of received packets (`TX-packets: 0`), indicating the program
-returned `0`.
+On Draco, the Tx priority packet xstat matched the 64-bit MAC counter
+across a hardware counter wrap while the DPDK port was running.
 
-Per [IETF RFC 9669 =C2=A74.1 (Arithmetic
-Instructions)](https://www.rfc-editor.org/rfc/rfc9669.html#section-4.1), 32=
--bit
-unsigned modulo by zero leaves the low 32 bits of `dst` unchanged and zeroes
-the upper 32 bits (`0x00000000fffffffa` and `0x00000000fffffff3`, both
-non-zero, so every packet should be forwarded).
+Changes in v7
+- Move the shared Tx and Rx doorbell changes into a preparation patch
+  ahead of Draco enablement. Use the same encoder for the initial Rx
+  doorbell and retain its little-endian write.
+- Record the Draco PF and VF Tx/Rx hardware testing in the burst patch.
+- Convert a positive RSS hash configuration ACK status to -EIO,
+  matching the Rx VLAN parse request.
 
-## Environment
+Changes in v6:
+- Rebase on dpdk-next-net for-main with the Leonis mailbox leak fix,
+  mailbox table readback, and Rx startup tail encoding. Use the
+  upstream mailbox write and delay sequence in the shared HW layer.
+- Use the same Tx and Rx doorbell writes for Draco and Leonis, and
+  skip the Tx doorbell when a burst queues no packets.
+- Log ACK payload length mismatches at debug level.
+- Share the SNIC hardware and resource layers between Leonis and Draco,
+  with optional BDF capture and product-specific xstats tables.
+- Drop the unused standalone Draco PF branch from dispatch setup.
+  Draco PFs and VFs send resource management requests to their
+  managing kernel PF.
+- Document compatibility with legacy Leonis GET_VSI_ID handling.
+- Add compile-time size checks for the Draco extension headers and
+  document the sampling interval required by the narrow xstats counters.
+- Wait for the Rx VLAN parse ACK and restore kernel network mode if
+  configuring the Draco Rx extension header, VLAN strip, or queues fails.
 
-- **Project**: DPDK (`https://github.com/DPDK/dpdk`)
-- **Version / Commit**: `27.03.0-rc0`
-(`ddb3b0c47d172d951b1b3660e8acd754a6a92eb0`)
-- **OS / Architecture**: Ubuntu 24.04.5 LTS (`x86_64`)
-- **Compilers / Build tools**: `gcc 13.3.0` (plain), `clang-18 18.1.3` (ASa=
-n /
-UBSan), `meson 1.3.2`, `ninja 1.11.1`
+Changes in v5:
+- Rebase on dpdk-next-net for-main, which includes the Leonis Tx VLAN
+  fallback and resource ops cleanup fixes.
+- Use the upstream Tx header slot stride and retain the compile-time
+  size check in this series.
 
-## Build commands
+Changes in v4:
+- Flush mailbox writes by reading back the register just written.
+- Use prefixed access macros only for mailbox fields whose offsets
+  differ between Leonis and Draco.
+- Carry the VSI type in GET_VSI_ID and document how the kernel obtains
+  the source function ID.
+- Check the doorbell index limit at compile time and honor the Rx VLAN
+  strip setting when reporting Draco packet metadata.
+- Read hardware xstats outside the lock and fix cleanup on initialization
+  failure.
 
-```sh
-# Plain
-meson setup build-plain dpdk \
-  -Dplatform=3Dgeneric -Ddefault_library=3Dstatic \
-  -Ddisable_drivers=3D -Denable_drivers=3Dbus/vdev,mempool/ring,net/null \
-  -Denable_apps=3Dtest-pmd,validate-bpf -Dtests=3Dfalse -Dexamples=3D
-ninja -C build-plain app/dpdk-testpmd app/dpdk-validate-bpf
+Changes in v3:
+- Fold the Leonis Tx VLAN fallback stride fix and its size check into
+  the Tx/Rx burst patch so the series applies directly to dpdk-next-net.
 
-# ASan (identical flags with CC=3Dclang-18 -Db_sanitize=3Daddress)
-```
+Changes in v2:
+- Defer Draco PCI matching until the Tx and Rx burst paths are available.
+- Use the same coexistence check in the PF and channel paths. Keep the
+  product type in the channel manager and align the GET_VSI_ID mailbox
+  response with the kernel driver.
+- Use the 16-byte Draco Rx extension header from datapath enablement and
+  apply the configured Rx VLAN strip state at port start.
+- Extend narrow Draco hardware counters to 64 bits across samples.
+- Keep the Leonis Tx fallback stride fix in its standalone patch and
+  check the Leonis VLAN fallback header size at compile time.
+- Add the Draco entry to the DPDK 27.03 release notes.
 
-## Testcases
+Dimon Zhao (12):
+  net/nbl: publish producer index in doorbells
+  net/nbl: prepare common interfaces for draco
+  net/nbl: share SNIC HW layer with draco
+  net/nbl: add draco channel layer
+  net/nbl: share resource layer with draco
+  net/nbl: add draco dispatch layer
+  net/nbl: add draco device layer
+  net/nbl: support draco queue setup and release
+  net/nbl: support draco Tx and Rx burst
+  net/nbl: support draco stats and xstats
+  net/nbl: support draco hardware VLAN offload
+  doc: update nbl driver guide for draco
 
-- [test-7.o]
-  ```text
-  18 00 00 00 fa ff ff ff  # ld_imm64 r0, 0xdeadbeefffffffa (slot 0)
-  00 00 00 00 ef be ad de  # (slot 1)
-  18 02 00 00 00 00 00 00  # ld_imm64 r2, 0 (slot 0)
-  00 00 00 00 00 00 00 00  # (slot 1)
-  9c 20 00 00 00 00 00 00  # mod32 r0, r2
-  95 00 00 00 00 00 00 00  # exit
-  ```
-- [test-8.o]
-  ```text
-  18 00 00 00 f3 ff ff ff  # ld_imm64 r0, 0xdeadbeefffffff3 (slot 0)
-  00 00 00 00 ef be ad de  # (slot 1)
-  18 02 00 00 00 00 00 00  # ld_imm64 r2, 0x0000000100000000 (slot 0)
-  00 00 00 00 01 00 00 00  # (slot 1)
-  9c 20 00 00 00 00 00 00  # mod32 r0, r2
-  95 00 00 00 00 00 00 00  # exit
-  ```
+ doc/guides/nics/nbl.rst                       |   8 +
+ doc/guides/rel_notes/release_27_03.rst        |   6 +
+ drivers/net/nbl/meson.build                   |   3 +-
+ drivers/net/nbl/nbl_core.c                    |  27 +-
+ drivers/net/nbl/nbl_core.h                    |  10 +
+ drivers/net/nbl/nbl_dev/nbl_dev.c             | 346 ++++++++++++++----
+ drivers/net/nbl/nbl_dev/nbl_dev.h             |  15 +-
+ drivers/net/nbl/nbl_dispatch.c                | 185 +++++++---
+ drivers/net/nbl/nbl_dispatch.h                |   4 +-
+ drivers/net/nbl/nbl_ethdev.c                  |   9 +
+ drivers/net/nbl/nbl_hw/nbl_channel.c          | 126 ++++---
+ drivers/net/nbl/nbl_hw/nbl_channel.h          |  53 ++-
+ drivers/net/nbl/nbl_hw/nbl_hw.h               |   6 +-
+ .../nbl/nbl_hw/nbl_hw_leonis/nbl_res_leonis.c | 254 -------------
+ .../nbl/nbl_hw/nbl_hw_leonis/nbl_res_leonis.h |  10 -
+ .../nbl_hw_leonis_snic.c => nbl_hw_snic.c}    | 100 ++---
+ .../nbl_hw_leonis_snic.h => nbl_hw_snic.h}    |  20 +-
+ drivers/net/nbl/nbl_hw/nbl_resource.c         | 323 ++++++++++++++++
+ drivers/net/nbl/nbl_hw/nbl_resource.h         |  84 ++++-
+ drivers/net/nbl/nbl_hw/nbl_txrx.c             |  79 +++-
+ drivers/net/nbl/nbl_include/nbl_def_channel.h |  21 +-
+ .../net/nbl/nbl_include/nbl_def_dispatch.h    |   7 +-
+ drivers/net/nbl/nbl_include/nbl_def_hw.h      |   7 +-
+ .../net/nbl/nbl_include/nbl_def_resource.h    |  11 +-
+ drivers/net/nbl/nbl_include/nbl_include.h     |  15 +
+ 25 files changed, 1184 insertions(+), 545 deletions(-)
+ delete mode 100644 drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_res_leonis.c
+ delete mode 100644 drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_res_leonis.h
+ rename drivers/net/nbl/nbl_hw/{nbl_hw_leonis/nbl_hw_leonis_snic.c => nbl_hw_snic.c} (72%)
+ rename drivers/net/nbl/nbl_hw/{nbl_hw_leonis/nbl_hw_leonis_snic.h => nbl_hw_snic.h} (72%)
 
-## Steps to reproduce
 
-```sh
-./build-plain/app/dpdk-validate-bpf --no-prog-args --section=3D.text
-testcases/test-7.o
+base-commit: 6bdb532d134a8b2e6795b25c7501a74ca1b87392
+-- 
+2.53.0
 
-# Interpreter (-)
-(sleep 0.3; echo "bpf-load rx 0 0 - testcases/test-7.o"; echo "start"; slee=
-p 1;
-echo "stop"; echo "quit") \
-  | ./build-plain/app/dpdk-testpmd -l 0-1 -m 256 --no-huge --in-memory --no=
--pci
---vdev=3Dnet_null0 \
-      -- --no-mlockall --total-num-mbufs=3D2048 --forward-mode=3Dio -i
-
-# x86-64 JIT (J)
-(sleep 0.3; echo "bpf-load rx 0 0 J testcases/test-7.o"; echo "start"; slee=
-p 1;
-echo "stop"; echo "quit") \
-  | ./build-plain/app/dpdk-testpmd -l 0-1 -m 256 --no-huge --in-memory --no=
--pci
---vdev=3Dnet_null0 \
-      -- --no-mlockall --total-num-mbufs=3D2048 --forward-mode=3Dio -i
-```
-
-(Repeat with `testcases/test-8.o`.)
-
-## Observed output
-
-[Verbatim output log](DPDK-04-output.txt):
-
-```text
---- Testcase: test-7.o ---
-[validate/plain] exit=3D0 output=3DValidation succeeded.
-[validate/asan] exit=3D0 output=3DValidation succeeded.
-[validate/ubsan] exit=3D0 output=3DValidation succeeded.
-[testpmd/plain/interpreter (bpf-load rx 0 0 -)]
-0:Success
-  RX-packets: 2368832        RX-dropped: 0             RX-total: 2368832
-  TX-packets: 0              TX-dropped: 0             TX-total: 0
-[testpmd/plain/jit (bpf-load rx 0 0 J)]
-0:Success
-  RX-packets: 150067168      RX-dropped: 0             RX-total: 150067168
-  TX-packets: 0              TX-dropped: 0             TX-total: 0
-
---- Testcase: test-8.o ---
-[validate/plain] exit=3D0 output=3DValidation succeeded.
-[validate/asan] exit=3D0 output=3DValidation succeeded.
-[validate/ubsan] exit=3D0 output=3DValidation succeeded.
-[testpmd/plain/interpreter (bpf-load rx 0 0 -)]
-0:Success
-  RX-packets: 2290592        RX-dropped: 0             RX-total: 2290592
-  TX-packets: 0              TX-dropped: 0             TX-total: 0
-[testpmd/plain/jit (bpf-load rx 0 0 J)]
-0:Success
-  RX-packets: 155620192      RX-dropped: 0             RX-total: 155620192
-  TX-packets: 0              TX-dropped: 0             TX-total: 0
-```
-
-Expected behavior: `r0` should equal `0x00000000fffffffa` /
-`0x00000000fffffff3` (non-zero), forwarding all received packets (`TX-packe=
-ts
-=3D=3D RX-packets`).
-
---=20
-You are receiving this mail because:
-You are the assignee for the bug.=
