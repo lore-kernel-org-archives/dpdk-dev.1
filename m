@@ -2,33 +2,34 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27369606A31A
-	for <dpdk-dev@archiver.kernel.org>; Wed, 23 Dec 2026 03:04:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01F71606A31A
+	for <dpdk-dev@archiver.kernel.org>; Wed, 23 Dec 2026 03:04:22 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 5B54F4018A;
-	Wed, 23 Dec 2026 04:04:12 +0100 (CET)
-Received: from out28-219.mail.aliyun.com (out28-219.mail.aliyun.com
- [115.124.28.219])
- by mails.dpdk.org (Postfix) with ESMTPS id B385D4018A
+	by mails.dpdk.org (Postfix) with ESMTP id 295BB4023B;
+	Wed, 23 Dec 2026 04:04:13 +0100 (CET)
+Received: from out28-1.mail.aliyun.com (out28-1.mail.aliyun.com [115.124.28.1])
+ by mails.dpdk.org (Postfix) with ESMTPS id E838C4021E
  for <dev@dpdk.org>; Wed, 23 Dec 2026 04:04:10 +0100 (CET)
-X-Alimail-AntiSpam: AC=CONTINUE; BC=0.07466897|-1; CH=green;
- DM=|CONTINUE|false|; DS=CONTINUE|ham_alarm|0.0572395-0.00220867-0.940552;
- FP=13858121417732157366|0|0|0|0|-1|-1|-1;
- HT=maildocker-contentspam033037034254; MF=dimon.zhao@nebula-matrix.com; NM=1;
- PH=DS; RN=2; RT=2; SR=0; TI=SMTPD_---.kUACalr_1797995044; 
+X-Alimail-AntiSpam: AC=CONTINUE; BC=0.07440984|-1; CH=green;
+ DM=|CONTINUE|false|; DS=CONTINUE|ham_alarm|0.0534733-0.00241733-0.944109;
+ FP=14433471766388541990|0|0|0|0|-1|-1|-1;
+ HT=maildocker-contentspam033037006180; MF=dimon.zhao@nebula-matrix.com; NM=1;
+ PH=DS; RN=4; RT=4; SR=0; TI=SMTPD_---.kUACaoh_1797995046; 
 Received: from
  dimonzhao-1.NEBULA-MATRIX.COM(mailfrom:dimon.zhao@nebula-matrix.com
- fp:SMTPD_---.kUACalr_1797995044 cluster:ay29) by smtp.aliyun-inc.com;
- Wed, 23 Dec 2026 11:04:05 +0800
+ fp:SMTPD_---.kUACaoh_1797995046 cluster:ay29) by smtp.aliyun-inc.com;
+ Wed, 23 Dec 2026 11:04:07 +0800
 From: Dimon Zhao <dimon.zhao@nebula-matrix.com>
 To: dev@dpdk.org
-Cc: Dimon Zhao <dimon.zhao@nebula-matrix.com>
-Subject: [PATCH v7 00/12] net/nbl: add Draco support
-Date: Wed, 23 Dec 2026 11:03:43 +0800
-Message-ID: <20261223030356.1763796-1-dimon.zhao@nebula-matrix.com>
+Cc: Dimon Zhao <dimon.zhao@nebula-matrix.com>,
+ Leon Yu <leon.yu@nebula-matrix.com>, Sam Chen <sam.chen@nebula-matrix.com>
+Subject: [PATCH v7 03/12] net/nbl: share SNIC HW layer with draco
+Date: Wed, 23 Dec 2026 11:03:46 +0800
+Message-ID: <20261223030356.1763796-4-dimon.zhao@nebula-matrix.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261126073430.3168813-1-dimon.zhao@nebula-matrix.com>
+In-Reply-To: <20261223030356.1763796-1-dimon.zhao@nebula-matrix.com>
 References: <20261126073430.3168813-1-dimon.zhao@nebula-matrix.com>
+ <20261223030356.1763796-1-dimon.zhao@nebula-matrix.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -41,133 +42,312 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds support for Nebulamatrix Draco adapters to the NBL PMD.
+Share BAR mapping, queue doorbell and mailbox operations between
+Leonis and Draco. Use the common mailbox register layout and document
+the status bits defined on Draco.
 
-Tested on physical Leonis and Draco adapters. Leonis testing covered
-both PFs in coexistence mode, PF1 in standalone mode, and VFs from
-both PFs in standalone mode. Draco testing for this revision covered
-both PFs in coexistence mode and VFs in standalone mode.
+Install the BDF capture operation only on Draco so the resource
+layer can identify the managing PF.
 
-Tests covered probe, Tx and Rx with 1024 descriptors, four-queue RSS,
-stats and xstats, PF VLAN stripping and insertion, MTU up to 9000,
-PF promiscuous mode, and device information.
-
-On Draco, the Tx priority packet xstat matched the 64-bit MAC counter
-across a hardware counter wrap while the DPDK port was running.
-
-Changes in v7
-- Move the shared Tx and Rx doorbell changes into a preparation patch
-  ahead of Draco enablement. Use the same encoder for the initial Rx
-  doorbell and retain its little-endian write.
-- Record the Draco PF and VF Tx/Rx hardware testing in the burst patch.
-- Convert a positive RSS hash configuration ACK status to -EIO,
-  matching the Rx VLAN parse request.
-
-Changes in v6:
-- Rebase on dpdk-next-net for-main with the Leonis mailbox leak fix,
-  mailbox table readback, and Rx startup tail encoding. Use the
-  upstream mailbox write and delay sequence in the shared HW layer.
-- Use the same Tx and Rx doorbell writes for Draco and Leonis, and
-  skip the Tx doorbell when a burst queues no packets.
-- Log ACK payload length mismatches at debug level.
-- Share the SNIC hardware and resource layers between Leonis and Draco,
-  with optional BDF capture and product-specific xstats tables.
-- Drop the unused standalone Draco PF branch from dispatch setup.
-  Draco PFs and VFs send resource management requests to their
-  managing kernel PF.
-- Document compatibility with legacy Leonis GET_VSI_ID handling.
-- Add compile-time size checks for the Draco extension headers and
-  document the sampling interval required by the narrow xstats counters.
-- Wait for the Rx VLAN parse ACK and restore kernel network mode if
-  configuring the Draco Rx extension header, VLAN strip, or queues fails.
-
-Changes in v5:
-- Rebase on dpdk-next-net for-main, which includes the Leonis Tx VLAN
-  fallback and resource ops cleanup fixes.
-- Use the upstream Tx header slot stride and retain the compile-time
-  size check in this series.
-
-Changes in v4:
-- Flush mailbox writes by reading back the register just written.
-- Use prefixed access macros only for mailbox fields whose offsets
-  differ between Leonis and Draco.
-- Carry the VSI type in GET_VSI_ID and document how the kernel obtains
-  the source function ID.
-- Check the doorbell index limit at compile time and honor the Rx VLAN
-  strip setting when reporting Draco packet metadata.
-- Read hardware xstats outside the lock and fix cleanup on initialization
-  failure.
-
-Changes in v3:
-- Fold the Leonis Tx VLAN fallback stride fix and its size check into
-  the Tx/Rx burst patch so the series applies directly to dpdk-next-net.
-
-Changes in v2:
-- Defer Draco PCI matching until the Tx and Rx burst paths are available.
-- Use the same coexistence check in the PF and channel paths. Keep the
-  product type in the channel manager and align the GET_VSI_ID mailbox
-  response with the kernel driver.
-- Use the 16-byte Draco Rx extension header from datapath enablement and
-  apply the configured Rx VLAN strip state at port start.
-- Extend narrow Draco hardware counters to 64 bits across samples.
-- Keep the Leonis Tx fallback stride fix in its standalone patch and
-  check the Leonis VLAN fallback header size at compile time.
-- Add the Draco entry to the DPDK 27.03 release notes.
-
-Dimon Zhao (12):
-  net/nbl: publish producer index in doorbells
-  net/nbl: prepare common interfaces for draco
-  net/nbl: share SNIC HW layer with draco
-  net/nbl: add draco channel layer
-  net/nbl: share resource layer with draco
-  net/nbl: add draco dispatch layer
-  net/nbl: add draco device layer
-  net/nbl: support draco queue setup and release
-  net/nbl: support draco Tx and Rx burst
-  net/nbl: support draco stats and xstats
-  net/nbl: support draco hardware VLAN offload
-  doc: update nbl driver guide for draco
-
- doc/guides/nics/nbl.rst                       |   8 +
- doc/guides/rel_notes/release_27_03.rst        |   6 +
- drivers/net/nbl/meson.build                   |   3 +-
- drivers/net/nbl/nbl_core.c                    |  27 +-
- drivers/net/nbl/nbl_core.h                    |  10 +
- drivers/net/nbl/nbl_dev/nbl_dev.c             | 346 ++++++++++++++----
- drivers/net/nbl/nbl_dev/nbl_dev.h             |  15 +-
- drivers/net/nbl/nbl_dispatch.c                | 185 +++++++---
- drivers/net/nbl/nbl_dispatch.h                |   4 +-
- drivers/net/nbl/nbl_ethdev.c                  |   9 +
- drivers/net/nbl/nbl_hw/nbl_channel.c          | 126 ++++---
- drivers/net/nbl/nbl_hw/nbl_channel.h          |  53 ++-
- drivers/net/nbl/nbl_hw/nbl_hw.h               |   6 +-
- .../nbl/nbl_hw/nbl_hw_leonis/nbl_res_leonis.c | 254 -------------
- .../nbl/nbl_hw/nbl_hw_leonis/nbl_res_leonis.h |  10 -
- .../nbl_hw_leonis_snic.c => nbl_hw_snic.c}    | 100 ++---
- .../nbl_hw_leonis_snic.h => nbl_hw_snic.h}    |  20 +-
- drivers/net/nbl/nbl_hw/nbl_resource.c         | 323 ++++++++++++++++
- drivers/net/nbl/nbl_hw/nbl_resource.h         |  84 ++++-
- drivers/net/nbl/nbl_hw/nbl_txrx.c             |  79 +++-
- drivers/net/nbl/nbl_include/nbl_def_channel.h |  21 +-
- .../net/nbl/nbl_include/nbl_def_dispatch.h    |   7 +-
- drivers/net/nbl/nbl_include/nbl_def_hw.h      |   7 +-
- .../net/nbl/nbl_include/nbl_def_resource.h    |  11 +-
- drivers/net/nbl/nbl_include/nbl_include.h     |  15 +
- 25 files changed, 1184 insertions(+), 545 deletions(-)
- delete mode 100644 drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_res_leonis.c
- delete mode 100644 drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_res_leonis.h
- rename drivers/net/nbl/nbl_hw/{nbl_hw_leonis/nbl_hw_leonis_snic.c => nbl_hw_snic.c} (72%)
+Signed-off-by: Dimon Zhao <dimon.zhao@nebula-matrix.com>
+---
+ drivers/net/nbl/meson.build                   |  2 +-
+ drivers/net/nbl/nbl_core.c                    |  8 +-
+ drivers/net/nbl/nbl_hw/nbl_hw.h               |  5 +-
+ .../nbl_hw_leonis_snic.c => nbl_hw_snic.c}    | 93 +++++++++----------
+ .../nbl_hw_leonis_snic.h => nbl_hw_snic.h}    | 20 +++-
+ drivers/net/nbl/nbl_include/nbl_def_hw.h      |  6 +-
+ 6 files changed, 69 insertions(+), 65 deletions(-)
+ rename drivers/net/nbl/nbl_hw/{nbl_hw_leonis/nbl_hw_leonis_snic.c => nbl_hw_snic.c} (75%)
  rename drivers/net/nbl/nbl_hw/{nbl_hw_leonis/nbl_hw_leonis_snic.h => nbl_hw_snic.h} (72%)
 
-
-base-commit: 6bdb532d134a8b2e6795b25c7501a74ca1b87392
+diff --git a/drivers/net/nbl/meson.build b/drivers/net/nbl/meson.build
+index 58fb844e50..afcc6271b5 100644
+--- a/drivers/net/nbl/meson.build
++++ b/drivers/net/nbl/meson.build
+@@ -21,6 +21,6 @@ sources = files(
+         'nbl_hw/nbl_channel.c',
+         'nbl_hw/nbl_resource.c',
+         'nbl_hw/nbl_txrx.c',
+-        'nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.c',
++        'nbl_hw/nbl_hw_snic.c',
+         'nbl_hw/nbl_hw_leonis/nbl_res_leonis.c',
+ )
+diff --git a/drivers/net/nbl/nbl_core.c b/drivers/net/nbl/nbl_core.c
+index 12db4990ff..3a79b362f1 100644
+--- a/drivers/net/nbl/nbl_core.c
++++ b/drivers/net/nbl/nbl_core.c
+@@ -6,13 +6,17 @@
+ 
+ const struct nbl_product_core_ops nbl_product_core_ops[NBL_PRODUCT_MAX] = {
+ 	[NBL_LEONIS_TYPE] = {
+-		.hw_init	= nbl_hw_init_leonis_snic,
+-		.hw_remove	= nbl_hw_remove_leonis_snic,
++		.hw_init	= nbl_hw_init_snic,
++		.hw_remove	= nbl_hw_remove_snic,
+ 		.res_init	= nbl_res_init_leonis,
+ 		.res_remove	= nbl_res_remove_leonis,
+ 		.chan_init	= nbl_chan_init_leonis,
+ 		.chan_remove	= nbl_chan_remove_leonis,
+ 	},
++	[NBL_DRACO_TYPE] = {
++		.hw_init	= nbl_hw_init_snic,
++		.hw_remove	= nbl_hw_remove_snic,
++	},
+ };
+ 
+ static const struct nbl_product_core_ops *
+diff --git a/drivers/net/nbl/nbl_hw/nbl_hw.h b/drivers/net/nbl/nbl_hw/nbl_hw.h
+index ab6aac6bf7..fa6cea0b1f 100644
+--- a/drivers/net/nbl/nbl_hw/nbl_hw.h
++++ b/drivers/net/nbl/nbl_hw/nbl_hw.h
+@@ -13,6 +13,7 @@
+ #define NBL_HI_DWORD(x)			((u32)(((x) >> 32) & 0xFFFFFFFF))
+ 
+ struct nbl_hw_mgt {
++	struct nbl_hw_ops ops;
+ 	u8 *hw_addr;
+ 	u64 memory_bar_pa;
+ 	u8 *mailbox_bar_hw_addr;
+@@ -20,8 +21,4 @@ struct nbl_hw_mgt {
+ 	u32 version;
+ };
+ 
+-struct nbl_hw_mgt_leonis_snic {
+-	struct nbl_hw_mgt hw_mgt;
+-};
+-
+ #endif
+diff --git a/drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.c b/drivers/net/nbl/nbl_hw/nbl_hw_snic.c
+similarity index 75%
+rename from drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.c
+rename to drivers/net/nbl/nbl_hw/nbl_hw_snic.c
+index 019599299b..0cb0e2c812 100644
+--- a/drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.c
++++ b/drivers/net/nbl/nbl_hw/nbl_hw_snic.c
+@@ -2,7 +2,7 @@
+  * Copyright 2025 Nebulamatrix Technology Co., Ltd.
+  */
+ 
+-#include "nbl_hw_leonis_snic.h"
++#include "nbl_hw_snic.h"
+ 
+ static inline u32 nbl_mbx_rd32(struct nbl_hw_mgt *hw_mgt, u64 reg)
+ {
+@@ -44,6 +44,17 @@ static void nbl_hw_write_mbx_regs(struct nbl_hw_mgt *hw_mgt, u64 reg,
+ 	rte_delay_us(NBL_DELAY_MIN_TIME_FOR_REGS);
+ }
+ 
++static int nbl_hw_capture_bdf(void *priv, u16 *mgt_pf)
++{
++	struct nbl_hw_mgt *hw_mgt = (struct nbl_hw_mgt *)priv;
++	u32 value;
++
++	value = rte_le_to_cpu_32(rte_read32(hw_mgt->hw_addr +
++					 NBL_PCOMPLETER_BDF_CAPTURE_OFFSET));
++	*mgt_pf = value >> NBL_PCOMPLETER_PF_SHIFT;
++	return 0;
++}
++
+ static u8 *nbl_hw_get_tail_ptr(void *priv)
+ {
+ 	struct nbl_hw_mgt *hw_mgt = (struct nbl_hw_mgt *)priv;
+@@ -130,7 +141,7 @@ static void nbl_hw_update_mailbox_queue_tail_ptr(void *priv, u16 tail_ptr, u8 tx
+ 	rte_delay_us(NBL_NOTIFY_DELAY_MIN_TIME_FOR_REGS);
+ }
+ 
+-const struct nbl_hw_ops nbl_hw_ops = {
++static const struct nbl_hw_ops nbl_snic_hw_ops = {
+ 	.get_tail_ptr			= nbl_hw_get_tail_ptr,
+ 
+ 	/* mailbox */
+@@ -142,78 +153,58 @@ const struct nbl_hw_ops nbl_hw_ops = {
+ 	.update_mailbox_queue_tail_ptr	= nbl_hw_update_mailbox_queue_tail_ptr,
+ };
+ 
+-static int nbl_hw_setup_ops(struct nbl_hw_ops_tbl **hw_ops_tbl,
+-			    struct nbl_hw_mgt_leonis_snic *hw_mgt_leonis_snic)
+-{
+-	*hw_ops_tbl = calloc(1, sizeof(**hw_ops_tbl));
+-	if (!*hw_ops_tbl)
+-		return -ENOMEM;
+-
+-	NBL_HW_OPS_TBL_TO_OPS(*hw_ops_tbl) = &nbl_hw_ops;
+-	NBL_HW_OPS_TBL_TO_PRIV(*hw_ops_tbl) = hw_mgt_leonis_snic;
+-
+-	return 0;
+-}
+-
+-static void nbl_hw_remove_ops(struct nbl_hw_ops_tbl **hw_ops_tbl)
++int nbl_hw_init_snic(void *p)
+ {
+-	free(*hw_ops_tbl);
+-	*hw_ops_tbl = NULL;
+-}
+-
+-int nbl_hw_init_leonis_snic(void *p)
+-{
+-	struct nbl_hw_mgt_leonis_snic **hw_mgt_leonis_snic;
+-	struct nbl_hw_mgt *hw_mgt;
+-	struct nbl_hw_ops_tbl **hw_ops_tbl;
+-	struct nbl_adapter *adapter = (struct nbl_adapter *)p;
++	struct nbl_adapter *adapter = p;
+ 	struct rte_pci_device *pci_dev = adapter->pci_dev;
+-	int ret = 0;
+-
+-	hw_mgt_leonis_snic = (struct nbl_hw_mgt_leonis_snic **)&NBL_ADAPTER_TO_HW_MGT(adapter);
+-	hw_ops_tbl = &NBL_ADAPTER_TO_HW_OPS_TBL(adapter);
++	struct nbl_hw_mgt *hw_mgt;
++	struct nbl_hw_ops_tbl *hw_ops_tbl;
++	int ret;
+ 
+-	/* map device */
+ 	ret = nbl_pci_map_device(adapter);
+ 	if (ret)
+ 		return ret;
+ 
+-	*hw_mgt_leonis_snic = rte_zmalloc("nbl_hw_mgt", sizeof(**hw_mgt_leonis_snic), 0);
+-	if (!*hw_mgt_leonis_snic) {
++	hw_mgt = rte_zmalloc("nbl_hw_mgt", sizeof(*hw_mgt), 0);
++	if (!hw_mgt) {
+ 		ret = -ENOMEM;
+ 		goto alloc_hw_mgt_failed;
+ 	}
+ 
+-	hw_mgt = &(*hw_mgt_leonis_snic)->hw_mgt;
+-
+ 	hw_mgt->hw_addr = (u8 *)pci_dev->mem_resource[0].addr;
+ 	hw_mgt->memory_bar_pa = pci_dev->mem_resource[0].phys_addr;
+ 	hw_mgt->mailbox_bar_hw_addr = (u8 *)pci_dev->mem_resource[2].addr;
+ 
+-	ret = nbl_hw_setup_ops(hw_ops_tbl, *hw_mgt_leonis_snic);
+-	if (ret)
+-		goto setup_ops_failed;
++	hw_ops_tbl = calloc(1, sizeof(*hw_ops_tbl));
++	if (!hw_ops_tbl) {
++		ret = -ENOMEM;
++		goto alloc_hw_ops_failed;
++	}
+ 
+-	return ret;
++	hw_mgt->ops = nbl_snic_hw_ops;
++	if (adapter->caps.product_type == NBL_DRACO_TYPE)
++		hw_mgt->ops.capture_bdf = nbl_hw_capture_bdf;
++	NBL_HW_OPS_TBL_TO_OPS(hw_ops_tbl) = &hw_mgt->ops;
++	NBL_HW_OPS_TBL_TO_PRIV(hw_ops_tbl) = hw_mgt;
++	NBL_ADAPTER_TO_HW_MGT(adapter) = hw_mgt;
++	NBL_ADAPTER_TO_HW_OPS_TBL(adapter) = hw_ops_tbl;
++
++	return 0;
+ 
+-setup_ops_failed:
+-	rte_free(*hw_mgt_leonis_snic);
++alloc_hw_ops_failed:
++	rte_free(hw_mgt);
+ alloc_hw_mgt_failed:
+ 	nbl_pci_unmap_device(adapter);
+ 	return ret;
+ }
+ 
+-void nbl_hw_remove_leonis_snic(void *p)
++void nbl_hw_remove_snic(void *p)
+ {
+-	struct nbl_hw_mgt_leonis_snic **hw_mgt_leonis_snic;
+-	struct nbl_hw_ops_tbl **hw_ops_tbl;
+-	struct nbl_adapter *adapter = (struct nbl_adapter *)p;
+-
+-	hw_mgt_leonis_snic = (struct nbl_hw_mgt_leonis_snic **)&adapter->core.hw_mgt;
+-	hw_ops_tbl = &NBL_ADAPTER_TO_HW_OPS_TBL(adapter);
+-
+-	rte_free(*hw_mgt_leonis_snic);
++	struct nbl_adapter *adapter = p;
+ 
+-	nbl_hw_remove_ops(hw_ops_tbl);
++	rte_free(NBL_ADAPTER_TO_HW_MGT(adapter));
++	NBL_ADAPTER_TO_HW_MGT(adapter) = NULL;
++	free(NBL_ADAPTER_TO_HW_OPS_TBL(adapter));
++	NBL_ADAPTER_TO_HW_OPS_TBL(adapter) = NULL;
+ 	nbl_pci_unmap_device(adapter);
+ }
+diff --git a/drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.h b/drivers/net/nbl/nbl_hw/nbl_hw_snic.h
+similarity index 72%
+rename from drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.h
+rename to drivers/net/nbl/nbl_hw/nbl_hw_snic.h
+index fc276e83d6..2971366885 100644
+--- a/drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.h
++++ b/drivers/net/nbl/nbl_hw/nbl_hw_snic.h
+@@ -2,10 +2,14 @@
+  * Copyright 2025 Nebulamatrix Technology Co., Ltd.
+  */
+ 
+-#ifndef _NBL_HW_LEONIS_SNIC_H_
+-#define _NBL_HW_LEONIS_SNIC_H_
++#ifndef _NBL_HW_SNIC_H_
++#define _NBL_HW_SNIC_H_
+ 
+-#include "../nbl_hw.h"
++#include "nbl_hw.h"
++
++/* Draco function BAR0 BDF capture register. */
++#define NBL_PCOMPLETER_BDF_CAPTURE_OFFSET		(0x1010)
++#define NBL_PCOMPLETER_PF_SHIFT			(28)
+ 
+ /* MAILBOX BAR2 */
+ #define NBL_MAILBOX_NOTIFY_ADDR			(0x00000000)
+@@ -24,7 +28,10 @@ struct nbl_mailbox_qinfo_cfg_rx_table {
+ 	u32 rsv1:28;
+ 	u32 rx_queue_rst:1;
+ 	u32 rx_queue_en:1;
+-	u32 rsv2:30;
++	/* Draco status bits, reserved on Leonis. */
++	u32 rx_rdif_err:1;
++	u32 rx_ptr_err:1;
++	u32 rsv2:28;
+ };
+ 
+ /* mailbox BAR qinfo_cfg_tx_table */
+@@ -35,7 +42,10 @@ struct nbl_mailbox_qinfo_cfg_tx_table {
+ 	u32 rsv1:28;
+ 	u32 tx_queue_rst:1;
+ 	u32 tx_queue_en:1;
+-	u32 rsv2:30;
++	/* Draco status bits, reserved on Leonis. */
++	u32 tx_rdif_err:1;
++	u32 tx_ptr_err:1;
++	u32 rsv2:28;
+ };
+ 
+ /* mailbox BAR qinfo_cfg_dbg_table */
+diff --git a/drivers/net/nbl/nbl_include/nbl_def_hw.h b/drivers/net/nbl/nbl_include/nbl_def_hw.h
+index 0d1b3a67a6..e92edd5460 100644
+--- a/drivers/net/nbl/nbl_include/nbl_def_hw.h
++++ b/drivers/net/nbl/nbl_include/nbl_def_hw.h
+@@ -11,6 +11,8 @@
+ #define NBL_HW_OPS_TBL_TO_PRIV(hw_ops_tbl)	((hw_ops_tbl)->priv)
+ 
+ struct nbl_hw_ops {
++	int (*capture_bdf)(void *priv, u16 *mgt_pf);
++
+ 	/* queue */
+ 	u8 *(*get_tail_ptr)(void *priv);
+ 
+@@ -28,7 +30,7 @@ struct nbl_hw_ops_tbl {
+ 	void *priv;
+ };
+ 
+-int nbl_hw_init_leonis_snic(void *adapter);
+-void nbl_hw_remove_leonis_snic(void *adapter);
++int nbl_hw_init_snic(void *adapter);
++void nbl_hw_remove_snic(void *adapter);
+ 
+ #endif
 -- 
 2.53.0
 
