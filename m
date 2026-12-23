@@ -2,31 +2,31 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A5AF606A31A
-	for <dpdk-dev@archiver.kernel.org>; Wed, 23 Dec 2026 03:05:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9099606A682
+	for <dpdk-dev@archiver.kernel.org>; Wed, 23 Dec 2026 03:05:07 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 5D7E64027D;
-	Wed, 23 Dec 2026 04:04:17 +0100 (CET)
-Received: from out28-2.mail.aliyun.com (out28-2.mail.aliyun.com [115.124.28.2])
- by mails.dpdk.org (Postfix) with ESMTPS id 17EBC40221
- for <dev@dpdk.org>; Wed, 23 Dec 2026 04:04:11 +0100 (CET)
-X-Alimail-AntiSpam: AC=CONTINUE; BC=0.07439587|-1; CH=green;
- DM=|CONTINUE|false|;
- DS=CONTINUE|ham_system_inform|0.107909-0.00223562-0.889855;
- FP=17298297703954386191|0|0|0|0|-1|-1|-1;
+	by mails.dpdk.org (Postfix) with ESMTP id 3452C40284;
+	Wed, 23 Dec 2026 04:04:18 +0100 (CET)
+Received: from out28-99.mail.aliyun.com (out28-99.mail.aliyun.com
+ [115.124.28.99])
+ by mails.dpdk.org (Postfix) with ESMTPS id 928424021E
+ for <dev@dpdk.org>; Wed, 23 Dec 2026 04:04:12 +0100 (CET)
+X-Alimail-AntiSpam: AC=CONTINUE; BC=0.0743627|-1; CH=green; DM=|CONTINUE|false|;
+ DS=CONTINUE|ham_system_inform|0.00318454-4.79787e-05-0.996768;
+ FP=13837152674377445110|0|0|0|0|-1|-1|-1;
  HT=maildocker-contentspam033037028158; MF=dimon.zhao@nebula-matrix.com; NM=1;
- PH=DS; RN=4; RT=4; SR=0; TI=SMTPD_---.kUACanj_1797995045; 
+ PH=DS; RN=4; RT=4; SR=0; TI=SMTPD_---.kUACarj_1797995049; 
 Received: from
  dimonzhao-1.NEBULA-MATRIX.COM(mailfrom:dimon.zhao@nebula-matrix.com
- fp:SMTPD_---.kUACanj_1797995045 cluster:ay29) by smtp.aliyun-inc.com;
- Wed, 23 Dec 2026 11:04:06 +0800
+ fp:SMTPD_---.kUACarj_1797995049 cluster:ay29) by smtp.aliyun-inc.com;
+ Wed, 23 Dec 2026 11:04:09 +0800
 From: Dimon Zhao <dimon.zhao@nebula-matrix.com>
 To: dev@dpdk.org
 Cc: Dimon Zhao <dimon.zhao@nebula-matrix.com>,
  Leon Yu <leon.yu@nebula-matrix.com>, Sam Chen <sam.chen@nebula-matrix.com>
-Subject: [PATCH v7 01/12] net/nbl: publish producer index in doorbells
-Date: Wed, 23 Dec 2026 11:03:44 +0800
-Message-ID: <20261223030356.1763796-2-dimon.zhao@nebula-matrix.com>
+Subject: [PATCH v7 09/12] net/nbl: support draco Tx and Rx burst
+Date: Wed, 23 Dec 2026 11:03:52 +0800
+Message-ID: <20261223030356.1763796-10-dimon.zhao@nebula-matrix.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261223030356.1763796-1-dimon.zhao@nebula-matrix.com>
 References: <20261126073430.3168813-1-dimon.zhao@nebula-matrix.com>
@@ -50,201 +50,123 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Include the producer index and wrap flag in Tx doorbells and notify
-hardware after each Rx refill batch. Ring the Tx doorbell only when
-the burst publishes at least one packet.
-Use the same encoder for the initial Rx doorbell and retain
-its little-endian write.
+Register the Draco PCI IDs now that the common Tx and Rx burst
+paths handle the Draco extended headers.
 
-Prepare the shared datapath for Draco, which requires these producer
-updates. Leonis uses the Tx queue ID and ignores the added tail and
-wrap fields and the Rx refill doorbells. It continues to discover
-refilled Rx descriptors through its existing mechanism.
+Enable half-offload on Draco Rx queues so the hardware writes the
+16-byte extension header expected by the Rx burst path.
 
-Check that the advertised descriptor limit fits the 15-bit index
-field.
+Keep single-segment and multi-segment packet handling in the
+existing unified burst functions.
 
-Verified the Tx doorbell format and Rx refill notifications on
-physical Leonis hardware.
+Restrict software VLAN insertion and stripping to Leonis and
+leave Draco VLAN offload capabilities disabled until hardware
+VLAN support is implemented.
+
+Draco uses the producer index and wrap flag in the shared Tx
+doorbell format and the notifications after each Rx refill batch.
+
+Tested Tx and Rx with 1024 descriptors on physical Draco hardware,
+covering PFs in coexistence mode and VFs in standalone mode.
+
+Check at compile time that the Leonis VLAN fallback header fits
+in the reserved Tx header slot.
 
 Signed-off-by: Dimon Zhao <dimon.zhao@nebula-matrix.com>
 ---
- drivers/net/nbl/nbl_dev/nbl_dev.c             |  4 +--
- drivers/net/nbl/nbl_hw/nbl_hw.h               |  1 -
- .../nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.c | 13 --------
- drivers/net/nbl/nbl_hw/nbl_txrx.c             | 32 +++++++++++++------
- drivers/net/nbl/nbl_include/nbl_def_hw.h      |  1 -
- drivers/net/nbl/nbl_include/nbl_include.h     |  1 +
- 6 files changed, 26 insertions(+), 26 deletions(-)
+ drivers/net/nbl/nbl_dev/nbl_dev.c |  5 +++--
+ drivers/net/nbl/nbl_ethdev.c      |  9 +++++++++
+ drivers/net/nbl/nbl_hw/nbl_txrx.c | 13 ++++++++++---
+ 3 files changed, 22 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/net/nbl/nbl_dev/nbl_dev.c b/drivers/net/nbl/nbl_dev/nbl_dev.c
-index d28eea082f..a61b901eb9 100644
+index babdaf426a..55c879ed92 100644
 --- a/drivers/net/nbl/nbl_dev/nbl_dev.c
 +++ b/drivers/net/nbl/nbl_dev/nbl_dev.c
-@@ -448,14 +448,14 @@ int nbl_dev_infos_get(struct rte_eth_dev *eth_dev, struct rte_eth_dev_info *dev_
- 	dev_info->flow_type_rss_offloads = NBL_RSS_OFFLOAD_TYPE;
- 	dev_info->hash_key_size = NBL_EPRO_RSS_SK_SIZE;
- 	dev_info->tx_desc_lim = (struct rte_eth_desc_lim) {
--		.nb_max = 32768,
-+		.nb_max = NBL_MAX_QUEUE_DESC,
- 		.nb_min = 128,
- 		.nb_align = 1,
- 		.nb_seg_max = 128,
- 		.nb_mtu_seg_max = 128,
- 	};
- 	dev_info->rx_desc_lim = (struct rte_eth_desc_lim) {
--		.nb_max = 32768,
-+		.nb_max = NBL_MAX_QUEUE_DESC,
- 		.nb_min = 128,
- 		.nb_align = 1,
- 		.nb_seg_max = 128,
-diff --git a/drivers/net/nbl/nbl_hw/nbl_hw.h b/drivers/net/nbl/nbl_hw/nbl_hw.h
-index 03500a0d07..ab6aac6bf7 100644
---- a/drivers/net/nbl/nbl_hw/nbl_hw.h
-+++ b/drivers/net/nbl/nbl_hw/nbl_hw.h
-@@ -7,7 +7,6 @@
+@@ -81,7 +81,8 @@ static int nbl_dev_txrx_start(struct rte_eth_dev *eth_dev)
+ 		param.local_queue_id = i + ring_mgt->queue_offset;
+ 		param.intr_en = 0;
+ 		param.intr_mask = 0;
+-		param.half_offload_en = 0;
++		/* Enable the 16-byte Rx extension header on Draco. */
++		param.half_offload_en = adapter->caps.product_type == NBL_DRACO_TYPE;
+ 		param.extend_header = 1;
+ 		param.split = 0;
+ 		param.rxcsum = 1;
+@@ -465,7 +466,7 @@ int nbl_dev_infos_get(struct rte_eth_dev *eth_dev, struct rte_eth_dev_info *dev_
+ 	dev_info->default_txportconf.nb_queues = ring_mgt->tx_ring_num;
+ 	dev_info->tx_offload_capa = RTE_ETH_TX_OFFLOAD_MULTI_SEGS;
+ 	dev_info->rx_offload_capa = RTE_ETH_RX_OFFLOAD_SCATTER;
+-	if (!common->is_vf) {
++	if (adapter->caps.product_type == NBL_LEONIS_TYPE && !common->is_vf) {
+ 		dev_info->tx_offload_capa |= RTE_ETH_TX_OFFLOAD_VLAN_INSERT;
+ 		dev_info->rx_offload_capa |= RTE_ETH_RX_OFFLOAD_VLAN_STRIP;
+ 	}
+diff --git a/drivers/net/nbl/nbl_ethdev.c b/drivers/net/nbl/nbl_ethdev.c
+index 5a7d8266a4..f714fdccbe 100644
+--- a/drivers/net/nbl/nbl_ethdev.c
++++ b/drivers/net/nbl/nbl_ethdev.c
+@@ -133,6 +133,15 @@ static const struct rte_pci_id pci_id_nbl_map[] = {
+ 	{ RTE_PCI_DEVICE(NBL_VENDOR_ID, NBL_DEVICE_ID_M18120_BASE_T_OCP) },
+ 	{ RTE_PCI_DEVICE(NBL_VENDOR_ID, NBL_DEVICE_ID_M18120_LX_BASE_T_OCP) },
+ 	{ RTE_PCI_DEVICE(NBL_VENDOR_ID, NBL_DEVICE_ID_M18100_VF) },
++	{ RTE_PCI_DEVICE(NBL_VENDOR_ID, NBL_DEVICE_ID_M18305) },
++	{ RTE_PCI_DEVICE(NBL_VENDOR_ID, NBL_DEVICE_ID_M18305_LX) },
++	{ RTE_PCI_DEVICE(NBL_VENDOR_ID, NBL_DEVICE_ID_M18305_BASE_T) },
++	{ RTE_PCI_DEVICE(NBL_VENDOR_ID, NBL_DEVICE_ID_M18305_LX_BASE_T) },
++	{ RTE_PCI_DEVICE(NBL_VENDOR_ID, NBL_DEVICE_ID_M18305_OCP) },
++	{ RTE_PCI_DEVICE(NBL_VENDOR_ID, NBL_DEVICE_ID_M18305_LX_OCP) },
++	{ RTE_PCI_DEVICE(NBL_VENDOR_ID, NBL_DEVICE_ID_M18305_BASE_T_OCP) },
++	{ RTE_PCI_DEVICE(NBL_VENDOR_ID, NBL_DEVICE_ID_M18305_LX_BASE_T_OCP) },
++	{ RTE_PCI_DEVICE(NBL_VENDOR_ID, NBL_DEVICE_ID_M18305_VF) },
+ 	{ .vendor_id = 0, /* sentinel */ },
+ };
  
- #include "nbl_ethdev.h"
- 
--#define NBL_NOTIFY_ADDR			(0x00000000)
- #define NBL_BYTES_IN_REG		(4)
- #define NBL_TAIL_PTR_OFT		(16)
- #define NBL_LO_DWORD(x)			((u32)((x) & 0xFFFFFFFF))
-diff --git a/drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.c b/drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.c
-index 69cbc38584..019599299b 100644
---- a/drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.c
-+++ b/drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.c
-@@ -4,13 +4,6 @@
- 
- #include "nbl_hw_leonis_snic.h"
- 
--static inline void nbl_wr32(void *priv, u64 reg, u32 value)
--{
--	struct nbl_hw_mgt *hw_mgt = (struct nbl_hw_mgt *)priv;
--
--	rte_write32(rte_cpu_to_le_32(value), ((hw_mgt)->hw_addr + (reg)));
--}
--
- static inline u32 nbl_mbx_rd32(struct nbl_hw_mgt *hw_mgt, u64 reg)
- {
- 	return rte_le_to_cpu_32(rte_read32(hw_mgt->mailbox_bar_hw_addr + reg));
-@@ -51,11 +44,6 @@ static void nbl_hw_write_mbx_regs(struct nbl_hw_mgt *hw_mgt, u64 reg,
- 	rte_delay_us(NBL_DELAY_MIN_TIME_FOR_REGS);
- }
- 
--static void nbl_hw_update_tail_ptr(void *priv, u16 notify_qid, u16 tail_ptr)
--{
--	nbl_wr32(priv, NBL_NOTIFY_ADDR, ((u32)tail_ptr << NBL_TAIL_PTR_OFT | (u32)notify_qid));
--}
--
- static u8 *nbl_hw_get_tail_ptr(void *priv)
- {
- 	struct nbl_hw_mgt *hw_mgt = (struct nbl_hw_mgt *)priv;
-@@ -143,7 +131,6 @@ static void nbl_hw_update_mailbox_queue_tail_ptr(void *priv, u16 tail_ptr, u8 tx
- }
- 
- const struct nbl_hw_ops nbl_hw_ops = {
--	.update_tail_ptr		= nbl_hw_update_tail_ptr,
- 	.get_tail_ptr			= nbl_hw_get_tail_ptr,
- 
- 	/* mailbox */
 diff --git a/drivers/net/nbl/nbl_hw/nbl_txrx.c b/drivers/net/nbl/nbl_hw/nbl_txrx.c
-index c488bb7052..07224f52a8 100644
+index 7567edf16e..0495c4f3ab 100644
 --- a/drivers/net/nbl/nbl_hw/nbl_txrx.c
 +++ b/drivers/net/nbl/nbl_hw/nbl_txrx.c
-@@ -6,6 +6,16 @@
- #include "nbl_include.h"
- #include "nbl_txrx_ops.h"
+@@ -10,6 +10,10 @@
+ static_assert(NBL_MAX_QUEUE_DESC <= (1U << 15),
+ 	      "Queue size exceeds the doorbell tail field");
  
-+/* Doorbell bit 31 holds the wrap flag, leaving 15 bits for the tail index. */
-+static_assert(NBL_MAX_QUEUE_DESC <= (1U << 15),
-+	      "Queue size exceeds the doorbell tail field");
++static_assert(sizeof(struct nbl_tx_ehdr_leonis) + sizeof(struct rte_ether_hdr) +
++	      sizeof(struct rte_vlan_hdr) <= NBL_TX_HEADER_LEN,
++	      "VLAN fallback header exceeds Tx header slot size");
 +
-+static inline u32 nbl_res_txrx_notify_value(u16 qid, u16 next_to_use, u16 flags)
-+{
-+	return qid | ((u32)next_to_use << 16) |
-+		((u32)!!(flags & NBL_PACKED_DESC_F_AVAIL_BIT) << 31);
-+}
-+
- static int nbl_res_txrx_alloc_rings(void *priv, u16 tx_num, u16 rx_num, u16 queue_offset)
+ static inline u32 nbl_res_txrx_notify_value(u16 qid, u16 next_to_use, u16 flags)
  {
- 	struct nbl_resource_mgt *res_mgt = (struct nbl_resource_mgt *)priv;
-@@ -443,15 +453,12 @@ static int nbl_res_alloc_rx_bufs(void *priv, u16 queue_idx)
- static void nbl_res_txrx_update_rx_ring(void *priv, u16 index)
- {
- 	struct nbl_resource_mgt *res_mgt = (struct nbl_resource_mgt *)priv;
--	const struct nbl_hw_ops *hw_ops = NBL_RES_MGT_TO_HW_OPS(res_mgt);
- 	struct nbl_res_rx_ring *rx_ring = NBL_RES_MGT_TO_RX_RING(res_mgt, index);
--	u16 tail_ptr;
--
--	tail_ptr = rx_ring->next_to_use |
--		   ((u16)!!(rx_ring->avail_used_flags & NBL_PACKED_DESC_F_AVAIL_BIT) << 15);
-+	u32 notify_val;
+ 	return qid | ((u32)next_to_use << 16) |
+@@ -583,7 +587,8 @@ nbl_res_txrx_xmit_pkts(void *tx_queue, struct rte_mbuf **tx_pkts, u16 nb_pkts, u
  
--	hw_ops->update_tail_ptr(NBL_RES_MGT_TO_HW_PRIV(res_mgt),
--				 rx_ring->notify_qid, tail_ptr);
-+	notify_val = nbl_res_txrx_notify_value(rx_ring->notify_qid, rx_ring->next_to_use,
-+					       rx_ring->avail_used_flags);
-+	rte_write32(rte_cpu_to_le_32(notify_val), rx_ring->notify);
- }
+ 		tx_pkt = *tx_pkts++;
  
- static inline void nbl_fill_rx_ring(struct nbl_res_rx_ring *rxq,
-@@ -489,6 +496,9 @@ static inline void nbl_fill_rx_ring(struct nbl_res_rx_ring *rxq,
- 		rx_desc->flags = flags;
- 	}
+-		if (tx_pkt->ol_flags & RTE_MBUF_F_TX_VLAN) {
++		if (txq->product == NBL_LEONIS_TYPE &&
++		    (tx_pkt->ol_flags & RTE_MBUF_F_TX_VLAN)) {
+ 			required_headroom += sizeof(struct rte_vlan_hdr);
+ 			/* extend_hdr + ether_hdr + vlan_hdr */
+ 			tx_extend_len = required_headroom + sizeof(struct rte_ether_hdr);
+@@ -601,7 +606,8 @@ nbl_res_txrx_xmit_pkts(void *tx_queue, struct rte_mbuf **tx_pkts, u16 nb_pkts, u
+ 			u = RTE_PTR_ADD(tx_region, hdr_offset);
+ 		}
  
-+	rte_write32(nbl_res_txrx_notify_value(rxq->notify_qid, desc_index,
-+					    rxq->avail_used_flags), rxq->notify);
-+
- 	rxq->vq_free_cnt -= fill_num;
- 	rxq->next_to_use = desc_index;
- }
-@@ -531,6 +541,7 @@ nbl_res_txrx_xmit_pkts(void *tx_queue, struct rte_mbuf **tx_pkts, u16 nb_pkts, u
- 	u16 required_headroom;
- 	u16 tx_extend_len;
- 	u16 addr_offset;
-+	u32 notify_val;
+-		if (tx_pkt->ol_flags & RTE_MBUF_F_TX_VLAN) {
++		if (txq->product == NBL_LEONIS_TYPE &&
++		    (tx_pkt->ol_flags & RTE_MBUF_F_TX_VLAN)) {
+ 			if (likely(can_push)) {
+ 				if (rte_vlan_insert(&tx_pkt)) {
+ 					can_push = 0;
+@@ -771,7 +777,8 @@ nbl_res_txrx_recv_pkts(void *rx_queue, struct rte_mbuf **rx_pkts, u16 nb_pkts)
+ 		if (--num_sg)
+ 			continue;
  
- 	txq = tx_queue;
- 	tx_ring = txq->desc;
-@@ -659,8 +670,11 @@ nbl_res_txrx_xmit_pkts(void *tx_queue, struct rte_mbuf **tx_pkts, u16 nb_pkts, u
- 	}
+-		if (rxq->eth_dev->data->dev_conf.rxmode.offloads & RTE_ETH_RX_OFFLOAD_VLAN_STRIP)
++		if (rxq->product == NBL_LEONIS_TYPE &&
++		    (rxq->eth_dev->data->dev_conf.rxmode.offloads & RTE_ETH_RX_OFFLOAD_VLAN_STRIP))
+ 			rte_vlan_strip(rx_mbuf);
  
- exit:
--	/* kick hw_notify_addr */
--	rte_write32(txq->notify_qid, txq->notify);
-+	if (likely(nb_xmit_pkts)) {
-+		notify_val = nbl_res_txrx_notify_value(txq->notify_qid, txq->next_to_use,
-+						      txq->avail_used_flags);
-+		rte_write32(notify_val, txq->notify);
-+	}
- 	txq->txq_stats.tx_packets += nb_xmit_pkts;
- 	return nb_xmit_pkts;
- }
-diff --git a/drivers/net/nbl/nbl_include/nbl_def_hw.h b/drivers/net/nbl/nbl_include/nbl_def_hw.h
-index 285ca98570..0d1b3a67a6 100644
---- a/drivers/net/nbl/nbl_include/nbl_def_hw.h
-+++ b/drivers/net/nbl/nbl_include/nbl_def_hw.h
-@@ -12,7 +12,6 @@
- 
- struct nbl_hw_ops {
- 	/* queue */
--	void (*update_tail_ptr)(void *priv, u16 notify_qid, u16 tail_ptr);
- 	u8 *(*get_tail_ptr)(void *priv);
- 
- 	/* mailbox */
-diff --git a/drivers/net/nbl/nbl_include/nbl_include.h b/drivers/net/nbl/nbl_include/nbl_include.h
-index ba99b9f8e7..fbe2d60146 100644
---- a/drivers/net/nbl/nbl_include/nbl_include.h
-+++ b/drivers/net/nbl/nbl_include/nbl_include.h
-@@ -60,6 +60,7 @@ typedef int8_t s8;
- #define NBL_NAME(x)				x
- #define BIT(a)					(1 << (a))
- #define NBL_SAFE_THREADS_WAIT_TIME		(20)
-+#define NBL_MAX_QUEUE_DESC			32768
- 
- enum {
- 	NBL_VSI_DATA = 0,	/* default vsi in kernel or independent dpdk */
+ 		if (drop) {
 -- 
 2.53.0
 
