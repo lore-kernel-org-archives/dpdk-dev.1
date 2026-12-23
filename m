@@ -2,70 +2,71 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32F62606A31A
-	for <dpdk-dev@archiver.kernel.org>; Wed, 23 Dec 2026 16:54:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6A33606A31A
+	for <dpdk-dev@archiver.kernel.org>; Wed, 23 Dec 2026 16:55:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=otnycZY9
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kNiOQ3v2
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id A4B5640241;
-	Wed, 23 Dec 2026 17:54:52 +0100 (CET)
-Received: from mail-pl1-x632.google.com (mail-pl1-x632.google.com
- [IPv6:2607:f8b0:4864:20::632])
- by mails.dpdk.org (Postfix) with ESMTPS id 3F2564003C
- for <dev@dpdk.org>; Wed, 23 Dec 2026 17:54:51 +0100 (CET)
-Received: by mail-pl1-x632.google.com with SMTP id
- d9443c01a7336-2f7470ce351so19927785ad.1
- for <dev@dpdk.org>; Wed, 23 Dec 2026 08:54:51 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id C0D0440256;
+	Wed, 23 Dec 2026 17:54:59 +0100 (CET)
+Received: from mail-pj1-x1029.google.com (mail-pj1-x1029.google.com
+ [IPv6:2607:f8b0:4864:20::1029])
+ by mails.dpdk.org (Postfix) with ESMTPS id CA4AD40256
+ for <dev@dpdk.org>; Wed, 23 Dec 2026 17:54:57 +0100 (CET)
+Received: by mail-pj1-x1029.google.com with SMTP id
+ 98e67ed59e1d1-3bbeab7f0c3so381409a91.1
+ for <dev@dpdk.org>; Wed, 23 Dec 2026 08:54:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798044890; x=1798649690; darn=dpdk.org;
+ d=gmail.com; s=20260707; t=1798044896; x=1798649696; darn=dpdk.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=HQiFgOemajTRhggpORZtwvHiIalYvQGpZQVECuD/z5E=;
- b=otnycZY9QHq/r2eP2cZLqB3SmM9RpkP7w4S1jVvWJMTCym7xxitltQyerJaztKhWUN
- uol57tOqe3wN8NBGw6rdyG/sPu6s7caNbhc3SeLIrzQ0NnD0ZuYt5C415zuik5DYtCgT
- ihaZ0Oqw7192BwVxTNP7SskgOpLPzpqNIekHjiPJRbyOrBEvEs4koewsqjajbXTeuWvI
- G+vAFLfTOCr3olf64F3Z09w8k4ASe33yrlTFlXL3L0LSj5q+qr0XsRN/T18CkApL6+Vj
- ZjA0UgvGvSJibhGsQbUD9yFqh6z0CMgyDrMUuvw95VPChTA+LUVOs7a0DlUL2s+rr8Tg
- ejlA==
+ bh=skt/FAY3Gt9Rj2qklunYcB8tz2btAvbM+Jq0iMJyOyA=;
+ b=kNiOQ3v2rDt6MGQdMYfhVyKw5gEC7a0UHb/a1izjip/qJPf+LJc7RX1+AiL6bDVD80
+ U+1xQIF5jqWsVtKpGCbUseldijefLSoYSjk7HWX6PNlOT9/dWkKxAma4PTR7UpDNMGwN
+ 3igkOB/OF6X7BQhR4ER81zjdUTtQzJVTmjNMDsK+rbPUggrnEHkEaQotvB2uL1UTgQ/O
+ bsWfvknTOOsVzBbLQELX7ZnZmUUEKXFhT3TbLVlqyUGmH2PNNoZluUWl5VHBUNBLMNtK
+ NcoQzKKayKthEVCChKoVXtPgIP+PUrHrS4i4YrAYiqS8WLBnYYtQ7LDmdEsWnCgLNaBY
+ dQ9Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798044890; x=1798649690;
+ d=1e100.net; s=20260707; t=1798044896; x=1798649696;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=HQiFgOemajTRhggpORZtwvHiIalYvQGpZQVECuD/z5E=;
- b=Dawktrs3aCMsMhubtn/G4B88i6R1LvvfLmm09sSScSTpNMItILOnDGClTtinvlqxCy
- kFjLwWX0E2TyBvdQWql99Cmvx39GHc1P8zfD9sfNnaeoYuXQwDcZ5ckh+sFFzjRs4VPd
- iHB0UaHKfXPu9tfOt3KP5Zpm+pKViw1xtzpvNlKxkbUjkvPdg5MHm2ecM0qrJcAKmGCO
- WB4MMHXGUoQbHcjQTJfsgeHEEt9vtY374GaaBI5hWKAyl9UayjsAnKuG6Uslvds4Hxj4
- uUAqyosKoJImK2k6JQdZwcjztNsoSw7zORSN4rMwL84N3x+yAhGy62d1wBdYHqaiAy6q
- 1rNg==
-X-Gm-Message-State: AB4q+uFEtVp/Rv9X9kUYo7lNeYSY6IuaFGHhjdA1aHjfZLnIBpnJSb6W
- /s85yRwvalwE/UrE8+ZIdFDerAKaWb9rlBJB5+P49rUAGQ14pSETbyJ4H0h05Ew2
-X-Gm-Gg: AZFdTZdgom1bEwEGRIi6+d7CUYSk0faQYz0F2USEz626/gvu7KaYQ5nglRyflK9mWoV
- MeOKxzBl60c4GunkB6PGydOhrbkboHJALKSFZw988ilXNVstiB9TgzOEy/m2ucHuX7P+ZqVpKBW
- STExocd0XwocjPqJM58PT7XMIyErU153iD2YH3QbcQU3VzrhPx27HPWjKXoY8U2Wn0FRY+0ncyL
- Ogy/X8xgUspTVN+T9YyjF2l5eYZIr1xuWRVp6JgVkgOuK2V7vnPAlVrTPlb9EMFjIbcKryubXr2
- RCiorX4keWB2eo9UIXgYiCtVOKbn8qx8gL9kXYN2KSV1DqxYEMFJMuUkA7QXrlqdnK7lJbgk5eI
- 5LXskG6kGNf3cvuD0seWe0xweAVGxUjgxNNDbmXcIZx6RWjrYCCI1oeSNO27Xk/+/FAi/0DDxdk
- FppBM7s/TrF+BbIjEbWj/FbYg4lNGbX/H5K9G7ZE24UnQHkKftlNi0ntBe5ItmI5fTL1BNIuOou
- SWLsRfJKFFUwCOWpKt7qk7aJw9g6XTMOMQerI+dC7sxpDgNXlnozsn2WZxGsE8qD0nWVgFhxys3
- V+1YbBG/DTsfGry8LAqqE6ExXnnO2RlCh/XQAvVQnWzQgMMe5XKqC2fw79yl
-X-Received: by 2002:a17:90b:1a8b:b0:3bb:b48d:8f94 with SMTP id
- 98e67ed59e1d1-3bbbaf8e1d6mr5228369a91.4.1798044889695; 
- Wed, 23 Dec 2026 08:54:49 -0800 (PST)
+ bh=skt/FAY3Gt9Rj2qklunYcB8tz2btAvbM+Jq0iMJyOyA=;
+ b=tVQDBU6vrNRfkbaB1ZdQdRd1ldRR7gYuqbcYvRo0KiQobWmh9THAACcB50XE091320
+ HUe08CX947CAEz4+P9O9LI+QxZLygHUn1PzFbLTiJb0TAKNBSg+abm56PdwlDvrQMaWZ
+ ezwyT59SKjaJGXjQVDfsIO3S8MLDL4RuJ3BCOHPI+XZFpPC5wym8qGAHa+gbfIiEgb4G
+ DStrKrzhFM/bGI/6WN/NQwtFgXewa2Gpt5q5KhPpDuSiaDM025+RKObFxXZw3MbXL5m5
+ 6wpZzDQZGZzSPLd/LQ624/jXA/h49xbNujpziZBhic7o6VzALPpjw853x2Njf+56l61o
+ QD1A==
+X-Gm-Message-State: AB4q+uEGEDgBuxLhbr3MLEPjjP7NKZmG+g9fA5xvqJ9FUKWvJQBOZVOS
+ 2o8LQIN3yLh0zewkXuZR8/PgIo/4wrSGnaKw2YtQQzdJS14ddb8Jb/Cn
+X-Gm-Gg: AZFdTZdoaoxYX/X0xfnORQJymjp8NQ2ZvWs0dADj/o+hwr4OH0EOlF+B9yiYgkxWWEH
+ +go09v5BpFSZUi7s/mgvQruweNpeC6O9vdaPpfccGzQmmMEr4x4CfynS+n5bEuUPUMTWupzobyr
+ oFdyYNnXBZl0qDKcQ4TtkOh8WefzHKgnWG8MJfJKDSGtSETtkh96GHiHXSs2rZNtqeVqqk1lOL2
+ FCxYoIReVqtDRckNmvnUZ635UbSCU/72HvjpIU4dTrM23SnhQvTXDHNkdWQrD+jVofoZTYUhhM1
+ 4qzUyBaQ6WN8pdZWKOOWTRjmOOnfvt2T82i+/TprjnaYgK50KO+forSqkFPY1pqa1EuAsr2M/lZ
+ pPSKPnSAwUhP1CikKOT17ERB4vtU6rHsZId2yMWo/OSpGaDIblph1qngauuZ03pfdo6yv5OsXlw
+ ccF9zy491EB7qwqQ+Tgj5/250WpF/2gvcyiU2gED7bm7Ds+Z98V7mQk/tJ1t+PIZ6vzIXny+anX
+ oqK6WwTmb1Cd8W3FMvbGs7m4EuyGzhCX2E5z9ILxUYy911CWxoEZ+4bSjrwIUHRqoZTxkJ3LqJB
+ l6po4smXPxhyG1vM8Jbb0a2/lt3N6SKhhyefZAzsDlwhz8fxKDnBFGgzkmnv
+X-Received: by 2002:a17:90b:5288:b0:3bb:8532:9c5f with SMTP id
+ 98e67ed59e1d1-3bbbb7d4a39mr3459704a91.40.1798044896215; 
+ Wed, 23 Dec 2026 08:54:56 -0800 (PST)
 Received: from Dell3240 (mail.forbuysw.info. [66.175.223.235])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3bb7415ffd7sm19377909a91.8.2026.12.23.08.54.44
+ 98e67ed59e1d1-3bb7415ffd7sm19377909a91.8.2026.12.23.08.54.51
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 23 Dec 2026 08:54:49 -0800 (PST)
+ Wed, 23 Dec 2026 08:54:56 -0800 (PST)
 From: Zhang Tengfei <zhtfdev@gmail.com>
 To: Jiawen Wu <jiawenwu@trustnetic.com>, Zaiyu Wang <zaiyuwang@trustnetic.com>
 Cc: dev@dpdk.org, stephen@networkplumber.org,
  Zhang Tengfei <zhtfdev@gmail.com>, stable@dpdk.org
-Subject: [PATCH 1/2] net/txgbe: keep FDIR software filter on delete failure
-Date: Thu, 24 Dec 2026 00:54:29 +0800
-Message-ID: <20261223165430.53335-2-zhtfdev@gmail.com>
+Subject: [PATCH 2/2] net/txgbe: keep L2 tunnel software filter on delete
+ failure
+Date: Thu, 24 Dec 2026 00:54:30 +0800
+Message-ID: <20261223165430.53335-3-zhtfdev@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261223165430.53335-1-zhtfdev@gmail.com>
 References: <20261223165430.53335-1-zhtfdev@gmail.com>
@@ -89,61 +90,55 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When deleting an FDIR rule, the driver removed the software filter
-before erasing the hardware entry. If the hardware command timed out,
-the software record was already gone, so the rule could not be retried
-and restore no longer tracked it.
+When deleting an L2 tunnel rule, the driver removed the software
+filter before updating hardware. If the later step failed, the
+software record was already gone and the rule could not be retried.
 
-Look up the software filter first, erase the hardware entry, and only
+Look up the software filter first, delete the hardware entry, and only
 then remove the software filter.
 
-Fixes: 08d61139be0a ("net/txgbe: support flow director filter add and delete")
+Fixes: ad1a8a27c910 ("net/txgbe: support L2 tunnel filter add and delete")
 Cc: stable@dpdk.org
 Signed-off-by: Zhang Tengfei <zhtfdev@gmail.com>
 ---
- drivers/net/txgbe/txgbe_fdir.c | 23 ++++++++++++++++-------
- 1 file changed, 16 insertions(+), 7 deletions(-)
+ drivers/net/txgbe/txgbe_ethdev.c | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/net/txgbe/txgbe_fdir.c b/drivers/net/txgbe/txgbe_fdir.c
-index 8e397c995c..a5bd5d07db 100644
---- a/drivers/net/txgbe/txgbe_fdir.c
-+++ b/drivers/net/txgbe/txgbe_fdir.c
-@@ -867,19 +867,28 @@ txgbe_fdir_filter_program(struct rte_eth_dev *dev,
+diff --git a/drivers/net/txgbe/txgbe_ethdev.c b/drivers/net/txgbe/txgbe_ethdev.c
+index 81f685722e..73917b8194 100644
+--- a/drivers/net/txgbe/txgbe_ethdev.c
++++ b/drivers/net/txgbe/txgbe_ethdev.c
+@@ -6097,9 +6097,10 @@ txgbe_dev_l2_tunnel_filter_del(struct rte_eth_dev *dev,
+ 
+ 	key.l2_tn_type = l2_tunnel->l2_tunnel_type;
+ 	key.tn_id = l2_tunnel->tunnel_id;
+-	ret = txgbe_remove_l2_tn_filter(l2_tn_info, &key);
+-	if (ret < 0)
+-		return ret;
++	if (txgbe_l2_tn_filter_lookup(l2_tn_info, &key) == NULL) {
++		PMD_DRV_LOG(ERR, "No such L2 tunnel filter to delete!");
++		return -ENOENT;
++	}
+ 
+ 	switch (l2_tunnel->l2_tunnel_type) {
+ 	case RTE_ETH_L2_TUNNEL_TYPE_E_TAG:
+@@ -6107,11 +6108,13 @@ txgbe_dev_l2_tunnel_filter_del(struct rte_eth_dev *dev,
+ 		break;
+ 	default:
+ 		PMD_DRV_LOG(ERR, "Invalid tunnel type");
+-		ret = -EINVAL;
+-		break;
++		return -EINVAL;
  	}
  
- 	if (del) {
-+		node = txgbe_fdir_filter_lookup(info, &rule->input);
-+		if (node == NULL) {
-+			PMD_DRV_LOG(ERR, "No such fdir filter to delete!");
-+			return -ENOENT;
-+		}
+-	return ret;
++	if (ret < 0)
++		return ret;
 +
-+		err = fdir_erase_filter_raptor(hw, fdirhash);
-+		if (err < 0) {
-+			PMD_DRV_LOG(ERR, "Fail to delete FDIR filter!");
-+			return err;
-+		}
-+
- 		err = txgbe_remove_fdir_filter(info, &rule->input);
- 		if (err < 0) {
- 			PMD_DRV_LOG(ERR,
--				"No such fdir filter to delete %d!", err);
-+				"Fail to remove fdir filter from hash table %d!",
-+				err);
- 			return err;
- 		}
++	return txgbe_remove_l2_tn_filter(l2_tn_info, &key);
+ }
  
--		err = fdir_erase_filter_raptor(hw, fdirhash);
--		if (err < 0)
--			PMD_DRV_LOG(ERR, "Fail to delete FDIR filter!");
--		else
--			PMD_DRV_LOG(DEBUG, "Success to delete FDIR filter!");
--		return err;
-+		PMD_DRV_LOG(DEBUG, "Success to delete FDIR filter!");
-+		return 0;
- 	}
- 
- 	/* add or update an fdir filter*/
+ static int
 -- 
 2.53.0
 
