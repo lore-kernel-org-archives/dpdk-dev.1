@@ -2,30 +2,30 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EB5D606A31A
-	for <dpdk-dev@archiver.kernel.org>; Thu, 24 Dec 2026 02:57:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C0A5606A31A
+	for <dpdk-dev@archiver.kernel.org>; Thu, 24 Dec 2026 02:57:29 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 8DC4140626;
-	Thu, 24 Dec 2026 03:55:27 +0100 (CET)
-Received: from smtpbguseast3.qq.com (smtpbguseast3.qq.com [54.243.244.52])
- by mails.dpdk.org (Postfix) with ESMTPS id 78B4D402D2
- for <dev@dpdk.org>; Thu, 24 Dec 2026 03:55:23 +0100 (CET)
-X-QQ-mid: zesmtpgz5t1798080915tdae83235
-X-QQ-Originating-IP: ds3ii7y9fCPcFNB5i8+bXc7wnqCZQ3DYtdnFHrLpmQ8=
+	by mails.dpdk.org (Postfix) with ESMTP id 7FC264062A;
+	Thu, 24 Dec 2026 03:55:28 +0100 (CET)
+Received: from smtpbgeu2.qq.com (smtpbgeu2.qq.com [18.194.254.142])
+ by mails.dpdk.org (Postfix) with ESMTPS id 5AD2B4029E
+ for <dev@dpdk.org>; Thu, 24 Dec 2026 03:55:24 +0100 (CET)
+X-QQ-mid: zesmtpgz5t1798080918t9579c005
+X-QQ-Originating-IP: 8+BwV9nFT1d9Sh1PksFbFG4M+um0AQWFbhsZQ1yA8G4=
 Received: from lap-jiawenwu.trustnetic.com ( [115.192.4.86])
  by bizesmtp.qq.com (ESMTP) with 
- id ; Thu, 24 Dec 2026 10:55:14 +0800 (CST)
+ id ; Thu, 24 Dec 2026 10:55:17 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 4333084911079584182
+X-BIZMAIL-ID: 7641792485840037641
 EX-QQ-RecipientCnt: 3
 From: Jiawen Wu <jiawenwu@trustnetic.com>
 To: dev@dpdk.org,
 	Stephen Hemminger <stephen@networkplumber.org>
 Cc: Jiawen Wu <jiawenwu@trustnetic.com>
-Subject: [RFC PATCH 15/29] net/nse: add Rx and Tx queue management
-Date: Thu, 24 Dec 2026 10:54:18 +0800
-Message-Id: <20261224025432.17972-16-jiawenwu@trustnetic.com>
+Subject: [RFC PATCH 16/29] net/nse: add scalar packet reception
+Date: Thu, 24 Dec 2026 10:54:19 +0800
+Message-Id: <20261224025432.17972-17-jiawenwu@trustnetic.com>
 X-Mailer: git-send-email 2.21.0.windows.1
 In-Reply-To: <20261224025432.17972-1-jiawenwu@trustnetic.com>
 References: <20261224025432.17972-1-jiawenwu@trustnetic.com>
@@ -34,24 +34,24 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpgz:trustnetic.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: M0YfekmnA1Ql6pAtfwpMHgRAsgX+Z+VM+VicDPtTqO1NVxkSuZjU5wpJ
- 86HzzpDXRCuHO5Q1zIDRebLCldT6KHuXAIbhU/OMQRBG6Y5az+k8UkTCBeEaFBaczjYMVm4
- 7PYDKTE2QdzpT7Ug1sCt6+0I9KogirigvfqujGXvyHgHPs8UAszM2wlGSZDBkd3SABEbJzA
- SthBnPJnKUUDhO5I86N25JntedGpdnbn1G8p6GBhkUIKv5IFtxFfyB1rzmNjFIq7A3JG8r1
- gtGP2WZcYiti94yZHMGBmdQ84QFk785fBd5SA40TzYnfJuqe9lmGm09RaR51rHsl6Fs4Zhw
- nFYTX4w5l6IuteqCnDd0FYEoeRuqqGr/hUzvPFE4TUjUuDSwjQS+Hoj+oss6cZBnBPvW8mi
- 8YP4uDKUQBT947AWEankTMkUj9rckqMbT7iHHXSDLlM51ju0VtqkOI8VRmPtkg5mZXAhKBA
- Wn+ALYLKNOCsXS/q90wklaVDEquJ44wSY3StK4G+dMF6RWDyfdWddplW3wB9lSCsoS/XgQK
- REIyHGlQXayu1uRrzhrNyAau8RD/IQWjGinoYiK2ubE7A648rCbkXAgLr2/CnXDgo69rOq7
- ADCNP0KYwTYM3XUboLHmP+Y9gucIvlgJcxLdN5entAbqiXz90j7KI1oR92FrEDEbKzgWdMH
- oHb3Ulg6AK2C+pwvU5UzGD7cyyHymBLHRH8dSoEtcQx4QXhvM5znaEQ7KdgHl6PJDKkZ80j
- hw0XyqG6teC/KXF7KVkKi2Kw1JxmMRFJW+y4ixVjB9ciyr4ulx7FYDoyMQffe7fdszJt7Fd
- Xm0PdT03i9IsFciTkn2Ru2NTrRDzSNxC5rKwHkuIsbXKjS9C9zWqkBS4tletMf1JosODQUz
- N9pS0YnQmTJIUciLb4RYdgCTr41HELTHSrIgu2bLZJKUJ41bwsZUPiBTPlbGFumzihVaOD2
- //7v5r6XtXVGdKSVZFj/jdRsRABKaec0m4MxZqAsMDpwaBNpQIajTci7chELZmm2bIU2zid
- hIJ+XwaPFSJrNZcTJEt4lDw94tliNz9Q7TdGcC6XzkPojA7xhsP3PImNOmr+Hat5uvyeMvP
+X-QQ-XMAILINFO: NNF5uPB+5DRWTyLnUx8jfh/DUAOitUekM1iOmAgdZx1yXc9jsZI57vWB
+ oPSEAw30eO+iS1H5y8TJWYBgv+xjufPopLj+4M67eZOSU7LkM0PqvdP2TY9gS2JPCGvPhgF
+ J10L62NGsKS0klNe6mjo9Brz0z+pPJ5ngSFfSCMrWZ2260dRnfNZqrfB/vpzlFUH/8QxWyF
+ fvz9EgpQgTzr5OxumiQo3pa4JaYoHHIF26C80rNc4HZSllTE0ahzWQjuex2b7lQ+tyDiWBQ
+ 8+u2z8GZRNVfTFX3qaF+f5phxcLQw70/KeXKky6iYsjKhAYwRM3mF0CKAvbfZLK8iwEaoUV
+ 8UlR7fWUctbXEicRWBcS2Ox2uMWMA50UHaiw4svKXPl+y95dSqLaoxMgaZTxFFhdwX84Oym
+ Zf0nfGyT9HFA1JibbnLatCybP3TVA/8RWYScFSG6e8Ka9hDe1fAeItIdPRot0zmWx+cJJXd
+ jM//0JS8QSvvlu3ZjnwiCttUgJKUJpxBJtCBXzmwWFJ4FcZ4Pt4TJOkzOyWglucWCjs3kej
+ Nz1QM0kRcI/BUACLBWYlVxm6K/IAm14uhB7e3mEPZvrmAXat2zJjW6TtHhiq9r2h43Q65jD
+ pn3rDNPb+ganTjUn+KE04b1ipUeE6FvJIcVZK2vJh6QTHF3AfIs2RvtcxkPuc/ZncJpBhS7
+ 1qxwGmih0fFxwHZZMoLbEJ008o30DhXBKuzWhpb5YiGAMbQN+OPENBONqMc3Zoi8jJmkU3F
+ QtCoKiUngRnn4DABmKKoxU+157QjBni11mnTexpAGrgAWcAY7VjOk+MdHJdJlc74LqQvilw
+ kGcC4p57VlqUtdLSSGtqR9N4k1vQ9FM+nfml+i6uWWjt/8FtaynqmXRJfEDRZSIb6ENvF1K
+ AUJElnd+rs30aDRRjs82cHlXJPRlqcGxemWFchyADAm09FOz8vK15va6+xb7soOwGGjcre2
+ wpWoZP/ydThODFZwHjMzxdvC7Nf4XupOSZ0poEb/KNsdkyCFmbR+KQywj9t837yFkGh6KX9
+ 04SpGlkLXHZNWgcpCbampNPjMQ4P/kK/4UKIjTMsfawdmdW/xU9FYmnExOlheoZO1DMftSQ
  w==
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
 X-QQ-RECHKSPAM: 0
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
@@ -69,5054 +69,1796 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add Rx and Tx queue setup, start, stop, release and information
-callbacks. Allocate descriptor rings, software rings and Rx buffers,
-with support for optional Tx completion queues.
+Implement scalar Rx paths for normal reception, bulk buffer allocation
+and scattered packets.
 
-Implement Amber and Moonstone queue context programming through AdminQ.
-Integrate Tx queue enable and disable operations with scheduler leaf
-management and bandwidth configuration replay.
+Decode hardware packet types, VLAN and QinQ tags, RSS hashes, Flow
+Director results and checksum status into mbuf metadata.
 
-Connect queue management to the device lifecycle and support deferred
-queue startup. Update the RSS lookup table to use enabled Rx queues.
+Select the Rx burst function according to queue configuration and
+buffer size. Add supported packet type, Rx queue count, descriptor
+status and burst mode queries.
 
 Signed-off-by: Jiawen Wu <jiawenwu@trustnetic.com>
 ---
- doc/guides/nics/features/nse.ini |    2 +
- doc/guides/nics/nse.rst          |    7 +
- drivers/net/nse/meson.build      |    2 +
- drivers/net/nse/nse_adminq.h     |   88 ++
- drivers/net/nse/nse_ethdev.c     |   74 ++
- drivers/net/nse/nse_ethdev.h     |    3 +
- drivers/net/nse/nse_hw_reg.h     |    3 +
- drivers/net/nse/nse_lan_tx_rx.c  | 1674 ++++++++++++++++++++++++++++++
- drivers/net/nse/nse_lan_tx_rx.h  |  546 ++++++++++
- drivers/net/nse/nse_lib.c        |   62 ++
- drivers/net/nse/nse_lib.h        |    1 +
- drivers/net/nse/nse_osdep.h      |    2 +
- drivers/net/nse/nse_rxtx.c       | 1491 ++++++++++++++++++++++++++
- drivers/net/nse/nse_rxtx.h       |  155 +++
- drivers/net/nse/nse_sched.c      |  541 ++++++++++
- drivers/net/nse/nse_sched.h      |    5 +
- drivers/net/nse/nse_type.h       |   13 +
- 17 files changed, 4669 insertions(+)
- create mode 100644 drivers/net/nse/nse_lan_tx_rx.c
- create mode 100644 drivers/net/nse/nse_lan_tx_rx.h
- create mode 100644 drivers/net/nse/nse_rxtx.c
- create mode 100644 drivers/net/nse/nse_rxtx.h
+ doc/guides/nics/features/nse.ini |   2 +
+ doc/guides/nics/nse.rst          |   2 +
+ drivers/net/nse/nse_ethdev.c     |  11 +-
+ drivers/net/nse/nse_lan_tx_rx.h  |  87 ++++
+ drivers/net/nse/nse_ptype.h      | 725 +++++++++++++++++++++++++++
+ drivers/net/nse/nse_rxtx.c       | 821 +++++++++++++++++++++++++++++++
+ drivers/net/nse/nse_rxtx.h       |   9 +
+ 7 files changed, 1656 insertions(+), 1 deletion(-)
+ create mode 100644 drivers/net/nse/nse_ptype.h
 
 diff --git a/doc/guides/nics/features/nse.ini b/doc/guides/nics/features/nse.ini
-index 07f4d4a380..37c5f17cfd 100644
+index 37c5f17cfd..3d310e27b1 100644
 --- a/doc/guides/nics/features/nse.ini
 +++ b/doc/guides/nics/features/nse.ini
-@@ -5,6 +5,8 @@
- ;
- [Features]
+@@ -7,6 +7,8 @@
  Speed capabilities   = Y
-+Queue start/stop     = Y
-+Buffer split on Rx   = P
+ Queue start/stop     = Y
+ Buffer split on Rx   = P
++Scattered Rx         = Y
++Packet type parsing  = Y
  FW version           = Y
  Linux                = Y
  x86-64               = Y
 diff --git a/doc/guides/nics/nse.rst b/doc/guides/nics/nse.rst
-index 1283db716e..32366d62d8 100644
+index 32366d62d8..f4a22531de 100644
 --- a/doc/guides/nics/nse.rst
 +++ b/doc/guides/nics/nse.rst
-@@ -12,6 +12,8 @@ Features
- 
- - Link speed capabilities
+@@ -14,6 +14,8 @@ Features
  - Firmware version
-+- Multiple queues for Tx and Rx
-+- Buffer split on Rx
+ - Multiple queues for Tx and Rx
+ - Buffer split on Rx
++- Packet type information
++- Scattered and gather for RX
  
  Configuration
  -------------
-@@ -85,3 +87,8 @@ be passed as part of EAL arguments. For example,
- 
-   Number of layers in the Amber ASIC Tx scheduler tree. Supported values
-   are ``8`` and ``10``.
-+
-+- ``lan_desc_cache`` (default **2**)
-+
-+  Bitmask of descriptor cache modes: ``1`` enables Tx descriptor caching,
-+  ``2`` enables Rx descriptor caching and ``3`` enables both.
-diff --git a/drivers/net/nse/meson.build b/drivers/net/nse/meson.build
-index 9bf52a342b..67c4ea9186 100644
---- a/drivers/net/nse/meson.build
-+++ b/drivers/net/nse/meson.build
-@@ -15,6 +15,8 @@ sources = files(
-         'nse_sched.c',
-         'nse_lib.c',
-         'nse_fltr.c',
-+        'nse_rxtx.c',
-+        'nse_lan_tx_rx.c',
- )
- 
- deps += ['hash', 'net']
-diff --git a/drivers/net/nse/nse_adminq.h b/drivers/net/nse/nse_adminq.h
-index 68f84384b2..ddd511949f 100644
---- a/drivers/net/nse/nse_adminq.h
-+++ b/drivers/net/nse/nse_adminq.h
-@@ -686,6 +686,22 @@ struct __rte_packed_begin nse_aqc_qos_sch_suspend_resume_node_one {
- #define RESUME_STATE_EIR	0x2
- #define RESUME_STATE_CIR	0x3
- 
-+/* struct for cmd: NSE_AQ_OPC_QOS_SCH_SET_UNSET_QID2LNID */
-+struct __rte_packed_begin nse_aqc_qos_sch_set_unset_qid2lnid {
-+	nse_aqc_generic_common_hdr_t hdr;
-+	__le32 flags;
-+	__le32 leaf_tnid;
-+	__le32 leaf_suid;
-+	__le32 leaf_logic_idx_in_su;
-+	__le16 qid; /* LAN-TXQ ID or RDMA-QSET ID */
-+	__le16 qid_type;
-+	__le32 leaf_qid2lnid;
-+} __rte_packed_end;
-+
-+#define SET_UNSET_QID2LNID_FLAG_SET	0x1
-+#define QID_TYPE_LAN_TXQ		0x1
-+#define QID_TYPE_RDMA_QSET		0x2
-+
- /* struct for cmd: NSE_AQ_OPC_QOS_SCH_GET_SET_NODE_PARAM_ONE */
- struct __rte_packed_begin nse_aqc_qos_sch_get_set_node_param_one {
- 	nse_aqc_generic_common_hdr_t hdr;
-@@ -694,6 +710,24 @@ struct __rte_packed_begin nse_aqc_qos_sch_get_set_node_param_one {
- 	struct nse_sch_node_param sch_param;
- } __rte_packed_end;
- 
-+/* struct for cmd: NSE_AQ_OPC_QOS_SCH_CONF_CIR */
-+struct __rte_packed_begin nse_aqc_qos_sch_conf_cir {
-+	nse_aqc_generic_common_hdr_t hdr;
-+	__le32 tnid;
-+	__le16 op;
-+	u8 pad_0[2];
-+	__le16 cir; /* only for debug print */
-+	u8 pad_1[6];
-+	__le16 factor_int;
-+	__le16 factor_df_int;
-+	__le16 factor_df_df;
-+	u8 conf_status;
-+	u8 pad_2;
-+} __rte_packed_end;
-+
-+#define NSE_AQC_QOS_SCH_CONF_CIR_OP_SET		0x0
-+#define NSE_AQC_QOS_SCH_CONF_CIR_OP_RESET	0x1
-+
- /* struct for cmd: NSE_AQ_OPC_QOS_SCH_CONF_PIR */
- struct __rte_packed_begin nse_aqc_qos_sch_conf_pir {
- 	nse_aqc_generic_common_hdr_t hdr;
-@@ -779,6 +813,28 @@ struct __rte_packed_begin nse_aqc_lmac_get_set_basic_cfg {
- 	};
- } __rte_packed_end;
- 
-+/* struct for cmd: NSE_AQ_OPC_WRITE_LAN_RXQ_CTX */
-+/* struct for cmd: NSE_AQ_OPC_WRITE_LAN_TXQ_CTX */
-+struct __rte_packed_begin nse_aqc_lan_rxq_txq_ctx {
-+	nse_aqc_generic_common_hdr_t hdr;
-+	__le16 q_abs_id;
-+	__le16 flags;
-+	__le32 ctx_data[32];
-+} __rte_packed_end;
-+
-+/* struct for cmd: NSE_AQ_OPC_DISABLE_LAN_RXQ
-+ * struct for cmd: NSE_AQ_OPC_DISABLE_LAN_TXQ
-+ * struct for cmd: NSE_AQ_OPC_ENABLE_LAN_RXQ
-+ * struct for cmd: NSE_AQ_OPC_ENABLE_LAN_TXQ
-+ */
-+struct __rte_packed_begin nse_aqc_lan_ena_dis_rxq_txq {
-+	nse_aqc_generic_common_hdr_t hdr;
-+	__le16 q_abs_id;
-+	__le16 irqll_msix;
-+	u8 irqll_conf_result; /* writeback irqll ADD/DEL 'err' here */
-+	u8 pad[3];
-+} __rte_packed_end;
-+
- /* struct for cmd: NSE_AQ_OPC_SET_TSO_HSB */
- struct __rte_packed_begin nse_aqc_set_tso_hsb {
- 	nse_aqc_generic_common_hdr_t hdr;
-@@ -788,6 +844,26 @@ struct __rte_packed_begin nse_aqc_set_tso_hsb {
- 	__le32 hsb_msb;
- } __rte_packed_end;
- 
-+/* struct for cmd: NSE_AQ_OPC_READ_LAN_CQ_CTX */
-+/* struct for cmd: NSE_AQ_OPC_WRITE_LAN_CQ_CTX */
-+struct __rte_packed_begin nse_aqc_read_write_lan_cq_ctx {
-+	nse_aqc_generic_common_hdr_t hdr;
-+	__le16 cq_abs_id;
-+	__le16 cq_type;
-+	__le32 flags;
-+	__le32 ctx_data[32];
-+} __rte_packed_end;
-+
-+/* struct for cmd: NSE_AQ_OPC_DISABLE_LAN_CQ */
-+/* struct for cmd: NSE_AQ_OPC_ENABLE_LAN_CQ */
-+struct __rte_packed_begin nse_aqc_disable_enable_lan_cq {
-+	nse_aqc_generic_common_hdr_t hdr;
-+	__le16 cq_abs_id;
-+	__le16 irqll_msix;
-+	u8 irqll_conf_result;
-+	u8 pad[3];
-+} __rte_packed_end;
-+
- /* struct for cmd: NSE_AQ_OPC_CONF_TDM_LEGACY_WB_MODE */
- struct __rte_packed_begin nse_aqc_conf_tdm_legacy_wb_mode {
- 	nse_aqc_generic_common_hdr_t hdr;
-@@ -886,7 +962,9 @@ enum nse_adminq_opc_category_qos_subcodes {
- 	NSE_AQ_OPC_QOS_SCH_ADD_NODE_ONE			= 0x12,
- 	NSE_AQ_OPC_QOS_SCH_DEL_NODE_ONE			= 0x13,
- 	NSE_AQ_OPC_QOS_SCH_SUSPEND_RESUME_NODE_ONE	= 0x14,
-+	NSE_AQ_OPC_QOS_SCH_SET_UNSET_QID2LNID		= 0x16,
- 	NSE_AQ_OPC_QOS_SCH_GET_SET_NODE_PARAM_ONE	= 0x18,
-+	NSE_AQ_OPC_QOS_SCH_CONF_CIR			= 0x1B,
- 	NSE_AQ_OPC_QOS_SCH_CONF_PIR			= 0x1C,
- 	NSE_AQ_OPC_CATEGORY_QOS_MAX,
- };
-@@ -897,7 +975,17 @@ enum nse_adminq_opc_category_lmac_phy_subcodes {
- };
- 
- enum nse_adminq_opc_category_lan_subcodes {
-+	NSE_AQ_OPC_WRITE_LAN_RXQ_CTX			= 0x0,
-+	NSE_AQ_OPC_WRITE_LAN_TXQ_CTX			= 0x1,
-+	NSE_AQ_OPC_DISABLE_LAN_RXQ			= 0x2,
-+	NSE_AQ_OPC_DISABLE_LAN_TXQ			= 0x3,
-+	NSE_AQ_OPC_ENABLE_LAN_RXQ			= 0x4,
-+	NSE_AQ_OPC_ENABLE_LAN_TXQ			= 0x5,
- 	NSE_AQ_OPC_SET_TSO_HSB				= 0xB,
-+	NSE_AQ_OPC_READ_LAN_CQ_CTX			= 0xE,
-+	NSE_AQ_OPC_WRITE_LAN_CQ_CTX			= 0xF,
-+	NSE_AQ_OPC_DISABLE_LAN_CQ			= 0x10,
-+	NSE_AQ_OPC_ENABLE_LAN_CQ			= 0x11,
- 	NSE_AQ_OPC_CONF_TDM_LEGACY_WB_MODE		= 0x16,
- 	NSE_AQ_OPC_CATEGORY_LAN_MAX,
- };
 diff --git a/drivers/net/nse/nse_ethdev.c b/drivers/net/nse/nse_ethdev.c
-index 5259e8f785..9ca9d9fc2b 100644
+index 9ca9d9fc2b..7a32348239 100644
 --- a/drivers/net/nse/nse_ethdev.c
 +++ b/drivers/net/nse/nse_ethdev.c
-@@ -26,6 +26,7 @@
- #define NSE_LAN_TX_USE_CQ_FOR_VF_ARG	"lan_tx_use_cq_for_vf"
- #define NSE_BYPASS_SCHED_ARG		"bypass_sched"
- #define NSE_SCH_TREE_SCHEME_ARG		"sch_tree_scheme"
-+#define NSE_LAN_DESC_CACHE_ARG		"lan_desc_cache"
+@@ -225,9 +225,14 @@ nse_dev_init(struct rte_eth_dev *dev, void *param)
+ 	int ret = 0;
  
- static const char * const nse_valid_devargs[] = {
- 	NSE_HW_DEBUG_MASK_ARG,
-@@ -37,6 +38,7 @@ static const char * const nse_valid_devargs[] = {
- 	NSE_LAN_TX_USE_CQ_FOR_VF_ARG,
- 	NSE_BYPASS_SCHED_ARG,
- 	NSE_SCH_TREE_SCHEME_ARG,
-+	NSE_LAN_DESC_CACHE_ARG,
- 	NULL
- };
+ 	dev->dev_ops = &nse_eth_dev_ops;
++	dev->rx_queue_count = nse_rx_queue_count;
++	dev->rx_descriptor_status = nse_rx_descriptor_status;
++	dev->rx_pkt_burst = nse_recv_pkts;
  
-@@ -146,6 +148,7 @@ nse_parse_devargs(struct rte_eth_dev *dev)
- 		{ NSE_LAN_TX_USE_CQ_FOR_VF_ARG, parse_bool, &hw->devargs.lan_tx_use_cq_for_vf},
- 		{ NSE_BYPASS_SCHED_ARG, parse_bool, &hw->devargs.bypass_sched},
- 		{ NSE_SCH_TREE_SCHEME_ARG, parse_u32_base10, &hw->devargs.sch_tree_scheme},
-+		{ NSE_LAN_DESC_CACHE_ARG, parse_u32_base10, &hw->devargs.lan_desc_cache},
- 		{ NULL, NULL, NULL }
- 	};
- 
-@@ -159,6 +162,7 @@ nse_parse_devargs(struct rte_eth_dev *dev)
- 	hw->devargs.lan_tx_use_cq_for_vf = 0;
- 	hw->devargs.bypass_sched = 0;
- 	hw->devargs.sch_tree_scheme = NSE_SCH_TREE_SCHEME_10_LAYERS;
-+	hw->devargs.lan_desc_cache = NSE_LAN_DESC_CACHE_RX;
- 
- 	if (devargs == NULL)
+-	if (rte_eal_process_type() != RTE_PROC_PRIMARY)
++	if (rte_eal_process_type() != RTE_PROC_PRIMARY) {
++		nse_set_rx_function(dev);
  		return 0;
-@@ -372,6 +376,12 @@ nse_dev_configure(struct rte_eth_dev *dev)
- 	if (!vsi)
- 		return -ENODEV;
++	}
  
-+	/* Initialize to TRUE. If any of Rx queues doesn't meet the
-+	 * bulk allocation or vector Rx preconditions we will reset it.
-+	 */
-+	ad->rx_bulk_alloc_allowed = true;
-+	ad->tx_simple_allowed = true;
-+
- 	if (data->dev_conf.rxmode.mq_mode & RTE_ETH_MQ_RX_RSS_FLAG)
- 		data->dev_conf.rxmode.offloads |= RTE_ETH_RX_OFFLOAD_RSS_HASH;
- 
-@@ -396,6 +406,13 @@ nse_dev_stop(struct rte_eth_dev *dev)
- 	struct nse_adapter *ad = nse_dev_adapter(dev);
- 	struct rte_eth_dev_data *data = dev->data;
- 	struct nse_pf *pf = &ad->pf;
-+	u16 i;
-+
-+	for (i = 0; i < data->nb_rx_queues; i++)
-+		nse_rx_queue_stop(dev, i);
-+
-+	for (i = data->nb_tx_queues; i > 0; i--)
-+		nse_tx_queue_stop(dev, i - 1);
- 
- 	pf->adapter_stopped = true;
- 	data->dev_started = 0;
-@@ -425,6 +442,10 @@ nse_dev_start(struct rte_eth_dev *dev)
+ 	ad->eth_dev = dev;
+ 	ad->pci_dev = pci_dev;
+@@ -442,6 +447,8 @@ nse_dev_start(struct rte_eth_dev *dev)
  	if (ret)
  		return -EIO;
  
-+	ret = nse_start_queues(dev);
-+	if (ret)
-+		return ret;
++	nse_set_rx_function(dev);
 +
- 	pf->adapter_stopped = false;
- 	return 0;
- }
-@@ -444,6 +465,7 @@ __nse_dev_close(struct rte_eth_dev *dev)
+ 	ret = nse_start_queues(dev);
  	if (ret)
  		return ret;
- 
-+	nse_free_queues(dev);
- 	nse_vsi_release_all(pf);
- 	nse_clear_interrupt_scheme(pf);
- 	nse_clear_rss_scheme(pf);
-@@ -544,6 +566,9 @@ nse_dev_info_get(struct rte_eth_dev *dev, struct rte_eth_dev_info *dev_info)
- 				    RTE_ETH_RX_OFFLOAD_TCP_CKSUM |
- 				    RTE_ETH_RX_OFFLOAD_RSS_HASH;
- 
-+	if (hw->mac_type == NSE_MAC_TYPE_AMBER)
-+		dev_info->rx_queue_offload_capa = RTE_ETH_RX_OFFLOAD_BUFFER_SPLIT;
-+
- 	dev_info->tx_offload_capa = RTE_ETH_TX_OFFLOAD_VLAN_INSERT |
- 				    RTE_ETH_TX_OFFLOAD_MULTI_SEGS |
- 				    RTE_ETH_TX_OFFLOAD_MBUF_FAST_FREE |
-@@ -637,6 +662,43 @@ nse_dev_info_get(struct rte_eth_dev *dev, struct rte_eth_dev_info *dev_info)
- 	return 0;
- }
- 
-+static const u32 *
-+nse_buffer_split_supported_hdr_ptypes_get(struct rte_eth_dev *dev,
-+					 size_t *no_of_elements)
-+{
-+	static const u32 ptypes[] = {
-+		RTE_PTYPE_L2_ETHER,
-+		RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT_UNKNOWN,
-+		RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT_UNKNOWN | RTE_PTYPE_L4_UDP,
-+		RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT_UNKNOWN | RTE_PTYPE_L4_TCP,
-+		RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT_UNKNOWN,
-+		RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT_UNKNOWN | RTE_PTYPE_L4_UDP,
-+		RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT_UNKNOWN | RTE_PTYPE_L4_TCP,
-+		RTE_PTYPE_TUNNEL_GRENAT,
-+		RTE_PTYPE_TUNNEL_GRENAT | RTE_PTYPE_INNER_L2_ETHER,
-+		RTE_PTYPE_TUNNEL_GRENAT | RTE_PTYPE_INNER_L2_ETHER |
-+			RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN,
-+		RTE_PTYPE_TUNNEL_GRENAT | RTE_PTYPE_INNER_L2_ETHER |
-+			RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN,
-+		RTE_PTYPE_TUNNEL_GRENAT | RTE_PTYPE_INNER_L2_ETHER |
-+			RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN | RTE_PTYPE_INNER_L4_UDP,
-+		RTE_PTYPE_TUNNEL_GRENAT | RTE_PTYPE_INNER_L2_ETHER |
-+			RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN | RTE_PTYPE_INNER_L4_TCP,
-+		RTE_PTYPE_TUNNEL_GRENAT | RTE_PTYPE_INNER_L2_ETHER |
-+			RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN | RTE_PTYPE_INNER_L4_UDP,
-+		RTE_PTYPE_TUNNEL_GRENAT | RTE_PTYPE_INNER_L2_ETHER |
-+			RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN | RTE_PTYPE_INNER_L4_TCP,
-+	};
-+
-+	if (nse_dev_hw(dev)->mac_type != NSE_MAC_TYPE_AMBER) {
-+		*no_of_elements = 0;
-+		return NULL;
-+	}
-+
-+	*no_of_elements = RTE_DIM(ptypes);
-+	return ptypes;
-+}
-+
- static int
- nse_fw_version_get(struct rte_eth_dev *dev, char *fw_version, size_t fw_size)
- {
-@@ -726,6 +788,17 @@ static const struct eth_dev_ops nse_eth_dev_ops = {
+@@ -788,6 +795,7 @@ static const struct eth_dev_ops nse_eth_dev_ops = {
  	.dev_stop = nse_dev_stop,
  	.dev_close = nse_dev_close,
  	.dev_infos_get = nse_dev_info_get,
-+	.rx_queue_start = nse_rx_queue_start,
-+	.rx_queue_stop = nse_rx_queue_stop,
-+	.tx_queue_start = nse_tx_queue_start,
-+	.tx_queue_stop = nse_tx_queue_stop,
-+	.rx_queue_setup = nse_dev_rx_queue_setup,
-+	.rx_queue_release = nse_dev_rx_queue_release,
-+	.tx_queue_setup = nse_dev_tx_queue_setup,
-+	.tx_queue_release = nse_dev_tx_queue_release,
-+	.buffer_split_supported_hdr_ptypes_get = nse_buffer_split_supported_hdr_ptypes_get,
-+	.rxq_info_get = nse_dev_rxq_info_get,
-+	.txq_info_get = nse_dev_txq_info_get,
++	.dev_supported_ptypes_get = nse_dev_supported_ptypes_get,
+ 	.rx_queue_start = nse_rx_queue_start,
+ 	.rx_queue_stop = nse_rx_queue_stop,
+ 	.tx_queue_start = nse_tx_queue_start,
+@@ -799,6 +807,7 @@ static const struct eth_dev_ops nse_eth_dev_ops = {
+ 	.buffer_split_supported_hdr_ptypes_get = nse_buffer_split_supported_hdr_ptypes_get,
+ 	.rxq_info_get = nse_dev_rxq_info_get,
+ 	.txq_info_get = nse_dev_txq_info_get,
++	.rx_burst_mode_get = nse_rx_burst_mode_get,
  	.fw_version_get = nse_fw_version_get,
  };
  
-@@ -742,6 +815,7 @@ RTE_PMD_REGISTER_PARAM_STRING(net_nse,
- 			      NSE_LAN_TX_USE_CQ_FOR_VF_ARG "=<0|1>"
- 			      NSE_BYPASS_SCHED_ARG "=<0|1>"
- 			      NSE_SCH_TREE_SCHEME_ARG "=<8|10>"
-+			      NSE_LAN_DESC_CACHE_ARG "=<1|2|3>"
- );
- RTE_LOG_REGISTER_SUFFIX(nse_logtype_init, init, NOTICE);
- RTE_LOG_REGISTER_SUFFIX(nse_logtype_driver, driver, NOTICE);
-diff --git a/drivers/net/nse/nse_ethdev.h b/drivers/net/nse/nse_ethdev.h
-index 2decdcc7df..d97b2121c7 100644
---- a/drivers/net/nse/nse_ethdev.h
-+++ b/drivers/net/nse/nse_ethdev.h
-@@ -58,6 +58,9 @@ struct nse_adapter {
- 	struct nse_pf pf;
- 	struct rte_eth_dev *eth_dev;
- 	struct rte_pci_device *pci_dev;
-+
-+	bool rx_bulk_alloc_allowed;
-+	bool tx_simple_allowed;
+diff --git a/drivers/net/nse/nse_lan_tx_rx.h b/drivers/net/nse/nse_lan_tx_rx.h
+index 6c3e7b7b38..c5c8a5082f 100644
+--- a/drivers/net/nse/nse_lan_tx_rx.h
++++ b/drivers/net/nse/nse_lan_tx_rx.h
+@@ -59,6 +59,53 @@ union nse_32b_rx_desc {
+ 	} wb; /* writeback */
  };
  
- static inline struct nse_adapter *
-diff --git a/drivers/net/nse/nse_hw_reg.h b/drivers/net/nse/nse_hw_reg.h
-index 48ef04a18d..92327fc5dd 100644
---- a/drivers/net/nse/nse_hw_reg.h
-+++ b/drivers/net/nse/nse_hw_reg.h
-@@ -40,6 +40,9 @@
- #define  NSE_REG_PMBX_CTL_MSIX_IDX(v)	NSE_S((v), 0x3FF, 13)
- #define  NSE_REG_PMBX_CTL_CAUSE_EN	BIT(12)
- 
-+#define NSE_REG_QTX_DBELL(_i)		(0x6000 + ((_i) * 8))
-+#define NSE_REG_QRX_TAIL(_i)		(0x6004 + ((_i) * 8))
++/* Rx Flex Descriptor NIC Profile
++ * RxDID Profile: NSE_RXDID_FLEX_NIC
++ * FlexiMD.0: RSS hash lower 16-bits from POH-MDID
++ * FlexiMD.1: RSS hash upper 16-bits from POH-MDID
++ * FlexiMD.2: FDir fdir_hash_result 16-bits from POH-MDID
++ * FlexiMD.3: FDir fdir_filter_id 16-bits from POH-MDID
++ * FlexiMD.4: unused or ts_high word #0
++ * FlexiMD.5: unused or ts_high word #0
++ * FlexiMD.6: unused
++ */
++struct __rte_packed_begin nse_32b_rx_desc_nic {
++	/* Word 0 */
++	u8 rxdid;
++	u8 qsrc_sport_md01valid;
++	__le16 l2tag1_nextp; /* Word 1 */
++	/* Word 2 - FlexMD.0: RSS hash lower 16-bits from POH-MDID
++	 * Word 3 - FlexMD.1: RSS hash upper 16-bits from POH-MDID
++	 */
++	__le32 rss_hash;
++	__le16 status_error0; /* Word 4 */
++	/* Word 5 */
++	u8 ptype;
++	u8 misc;
++	__le16 pktlen_sph_reentry; /* Word 6 */
++	__le16 hdrlen_rsccnt; /* Word 7 */
++	/* Word 8 */
++	u8 status_error1;
++	u8 ts_low;
++	__le16 md6; /* Word 9 */
++	/* Word 10, 11*/
++	__le16 l2tag2_1st;
++	__le16 l2tag2_2nd;
++	/* Word 12 - FlexiMD.2: FDir fdir_hash_result 16-bits from POH-MDID
++	 * Word 13 - FlexiMD.3: FDir fdir_filter_id 16-bits from POH-MDID
++	 */
++	__le16 fdir_hash_result;
++	__le16 fdir_filter_id;
++	/* Word 14, 15 */
++	union {
++		struct __rte_packed_begin {
++			__le16 md4;
++			__le16 md5;
++		} __rte_packed_end;
++		__le32 ts_high;
++	};
++} __rte_packed_end;
 +
- /* AQM common fields */
- #define NSE_REG_AQM_QLEN_STAT_Q_EN		NSE_S(0, 0x1, 17)
- #define NSE_REG_AQM_QLEN_STAT_Q_PAUSE_N		NSE_S(1, 0x1, 17)
-diff --git a/drivers/net/nse/nse_lan_tx_rx.c b/drivers/net/nse/nse_lan_tx_rx.c
+ union nse_16b_rx_desc {
+ 	struct {
+ 		__le64 pkt_addr; /* Packet buffer address */
+@@ -80,6 +127,46 @@ union nse_16b_rx_desc {
+ 	} wb; /* writeback */
+ };
+ 
++struct __rte_packed_begin nse_16b_rx_desc_nic {
++	/* Word 0 */
++	u8 rxdid;
++	u8 qsrc_sport_md01valid;
++	/* Word 1 */
++	__le16 l2tag1_nextp;
++	/* Word 2 - FlexMD.0: RSS hash lower 16-bits from POH-MDID
++	 * Word 3 - FlexMD.1: RSS hash upper 16-bits from POH-MDID
++	 */
++	__le32 rss_hash;
++	/* Word 4 */
++	__le16 status_error0;
++	/* Word 5 */
++	u8 ptype;
++	u8 misc;
++	/* Word 6 */
++	__le16 pktlen_sph_reentry;
++	/* Word 7 */
++	__le16 hdrlen_rsccnt;
++} __rte_packed_end;
++
++#define NSE_RXD_QSRC_S				0
++#define NSE_RXD_QSRC_M				NSE_M(0x3, 0)
++#define NSE_RXD_QSRC_SW				0x0
++#define NSE_RXD_QSRC_ACL			0x1
++#define NSE_RXD_QSRC_FD				0x2
++#define NSE_RXD_QSRC_RSS			0x3
++
++#define NSE_RXD_STATUS0_DD_M			BIT(0)
++#define NSE_RXD_STATUS0_EOP_M			BIT(1)
++#define NSE_RXD_STATUS0_XSUM_IPE_M		BIT(4)
++#define NSE_RXD_STATUS0_XSUM_L4E_M		BIT(5)
++#define NSE_RXD_STATUS0_XSUM_EIPE_M		BIT(6)
++#define NSE_RXD_STATUS0_XSUM_EUDPE_M		BIT(7)
++#define NSE_RXD_STATUS0_L2TAG1P_M		BIT(13)
++#define NSE_RXD_STATUS1_L2TAG2P_M		BIT(2)
++
++#define NSE_RXD_PKT_LEN_M			0x3FFF
++#define NSE_RXD_HDR_LEN_M			0x3FF
++
+ /* in 128-byte units - common to amber and moostone */
+ #define NSE_LAN_RXQ_CTX_DBUFF_SHIFT		7
+ 
+diff --git a/drivers/net/nse/nse_ptype.h b/drivers/net/nse/nse_ptype.h
 new file mode 100644
-index 0000000000..2389fa5b6f
+index 0000000000..cfa08e7f0d
 --- /dev/null
-+++ b/drivers/net/nse/nse_lan_tx_rx.c
-@@ -0,0 +1,1674 @@
++++ b/drivers/net/nse/nse_ptype.h
+@@ -0,0 +1,725 @@
 +/* SPDX-License-Identifier: BSD-3-Clause */
 +/* Copyright (c) 2015 - 2026 Beijing WangXun Technology Co., Ltd. */
 +
-+#include <rte_mbuf_ptype.h>
++#ifndef _NSE_PTYPE_H_
++#define _NSE_PTYPE_H_
 +
-+#include "nse_type.h"
-+#include "nse_logs.h"
-+#include "nse_adminq.h"
-+#include "nse_hw_reg.h"
-+#include "nse_lan_tx_rx.h"
-+#include "nse_common.h"
++struct nse_rx_ptype_decoded {
++	u32 known:1;
++	u32 outer_ip:1;
++	u32 outer_ip_ver:2;
++	u32 outer_frag:1;
++	u32 tunnel_type:3;
++	u32 tunnel_end_prot:2;
++	u32 tunnel_end_frag:1;
++	u32 inner_prot:4;
++	u32 payload_layer:3;
++};
 +
-+static int
-+nse_aq_dis_ena_lan_rxq_txq(struct nse_ring *ring, u8 opc_subcode,
-+			   u16 q_abs_id, u16 irqll_msix)
++enum nse_rx_ptype_outer_ip {
++	NSE_RX_PTYPE_OUTER_L2	= 0,
++	NSE_RX_PTYPE_OUTER_IP	= 1,
++};
++
++enum nse_rx_ptype_outer_ip_ver {
++	NSE_RX_PTYPE_OUTER_NONE	= 0,
++	NSE_RX_PTYPE_OUTER_IPV4	= 1,
++	NSE_RX_PTYPE_OUTER_IPV6	= 2,
++};
++
++enum nse_rx_ptype_outer_fragmented {
++	NSE_RX_PTYPE_NOT_FRAG	= 0,
++	NSE_RX_PTYPE_FRAG	= 1,
++};
++
++enum nse_rx_ptype_tunnel_type {
++	NSE_RX_PTYPE_TUNNEL_NONE		= 0,
++	NSE_RX_PTYPE_TUNNEL_IP_IP		= 1,
++	NSE_RX_PTYPE_TUNNEL_IP_GRENAT		= 2,
++	NSE_RX_PTYPE_TUNNEL_IP_GRENAT_MAC	= 3,
++	NSE_RX_PTYPE_TUNNEL_IP_GRENAT_MAC_VLAN	= 4,
++};
++
++enum nse_rx_ptype_tunnel_end_prot {
++	NSE_RX_PTYPE_TUNNEL_END_NONE	= 0,
++	NSE_RX_PTYPE_TUNNEL_END_IPV4	= 1,
++	NSE_RX_PTYPE_TUNNEL_END_IPV6	= 2,
++};
++
++enum nse_rx_ptype_inner_prot {
++	NSE_RX_PTYPE_INNER_PROT_NONE		= 0,
++	NSE_RX_PTYPE_INNER_PROT_UDP		= 1,
++	NSE_RX_PTYPE_INNER_PROT_TCP		= 2,
++	NSE_RX_PTYPE_INNER_PROT_SCTP		= 3,
++	NSE_RX_PTYPE_INNER_PROT_ICMP		= 4,
++	NSE_RX_PTYPE_INNER_PROT_TIMESYNC	= 5,
++};
++
++enum nse_rx_ptype_payload_layer {
++	NSE_RX_PTYPE_PAYLOAD_LAYER_NONE	= 0,
++	NSE_RX_PTYPE_PAYLOAD_LAYER_PAY2	= 1,
++	NSE_RX_PTYPE_PAYLOAD_LAYER_PAY3	= 2,
++	NSE_RX_PTYPE_PAYLOAD_LAYER_PAY4	= 3,
++};
++
++/* shorter macros makes the table fit but are terse */
++#define NSE_RX_PTYPE_NOF		NSE_RX_PTYPE_NOT_FRAG
++#define NSE_RX_PTYPE_FRG		NSE_RX_PTYPE_FRAG
++#define NSE_RX_PTYPE_INNER_PROT_TS	NSE_RX_PTYPE_INNER_PROT_TIMESYNC
++
++/* macro to make the table lines short, use explicit indexing with [PTYPE] */
++#define NSE_PTT(PTYPE, OUTER_IP, OUTER_IP_VER, OUTER_FRAG, T, TE, TEF, I, PL) \
++	[PTYPE] = { \
++		1, \
++		NSE_RX_PTYPE_OUTER_##OUTER_IP, \
++		NSE_RX_PTYPE_OUTER_##OUTER_IP_VER, \
++		NSE_RX_PTYPE_##OUTER_FRAG, \
++		NSE_RX_PTYPE_TUNNEL_##T, \
++		NSE_RX_PTYPE_TUNNEL_END_##TE, \
++		NSE_RX_PTYPE_##TEF, \
++		NSE_RX_PTYPE_INNER_PROT_##I, \
++		NSE_RX_PTYPE_PAYLOAD_LAYER_##PL }
++
++#define NSE_PTT_UNUSED_ENTRY(PTYPE) \
++	[PTYPE] = { 0, 0, 0, 0, 0, 0, 0, 0, 0 }
++
++/* Hardware packet type decoding, indexed by the 8-bit PTYPE field. */
++const struct nse_rx_ptype_decoded nse_hw_ptype_decoded[256] __rte_cache_aligned = {
++	NSE_PTT_UNUSED_ENTRY(16),
++	NSE_PTT(17, L2, NONE, NOF, NONE, NONE, NOF, NONE, PAY2),
++	NSE_PTT(18, L2, NONE, NOF, NONE, NONE, NOF, NONE, NONE),
++	NSE_PTT(19, L2, NONE, NOF, NONE, NONE, NOF, NONE, NONE),
++	NSE_PTT(20, L2, NONE, NOF, NONE, NONE, NOF, NONE, NONE),
++	NSE_PTT(21, L2, NONE, NOF, NONE, NONE, NOF, NONE, NONE),
++	NSE_PTT(22, L2, NONE, NOF, NONE, NONE, NOF, NONE, NONE),
++	NSE_PTT(23, L2, NONE, NOF, NONE, NONE, NOF, NONE, NONE),
++
++	NSE_PTT_UNUSED_ENTRY(32),
++
++	NSE_PTT(33, IP, IPV4, FRG, NONE, NONE, NOF, NONE, PAY3),
++	NSE_PTT(34, IP, IPV4, NOF, NONE, NONE, NOF, NONE, PAY3),
++	NSE_PTT(35, IP, IPV4, NOF, NONE, NONE, NOF, UDP,  PAY4),
++	NSE_PTT(36, IP, IPV4, NOF, NONE, NONE, NOF, TCP,  PAY4),
++	NSE_PTT(37, IP, IPV4, NOF, NONE, NONE, NOF, SCTP,  PAY4),
++	NSE_PTT(38, IP, IPV4, NOF, NONE, NONE, NOF, ICMP,  PAY4),
++
++	NSE_PTT_UNUSED_ENTRY(39),
++	NSE_PTT_UNUSED_ENTRY(40),
++
++	NSE_PTT(41, IP, IPV6, FRG, NONE, NONE, NOF, NONE, PAY3),
++	NSE_PTT(42, IP, IPV6, NOF, NONE, NONE, NOF, NONE, PAY3),
++	NSE_PTT(43, IP, IPV6, NOF, NONE, NONE, NOF, UDP,  PAY4),
++	NSE_PTT(44, IP, IPV6, NOF, NONE, NONE, NOF, TCP,  PAY4),
++	NSE_PTT(45, IP, IPV6, NOF, NONE, NONE, NOF, SCTP,  PAY4),
++	NSE_PTT(46, IP, IPV6, NOF, NONE, NONE, NOF, ICMP,  PAY4),
++
++	NSE_PTT_UNUSED_ENTRY(47),
++
++	NSE_PTT(128, IP, IPV4, NOF, NONE, NONE, NOF, NONE, PAY2),
++
++	NSE_PTT(129, IP, IPV4, NOF, IP_IP, IPV4, FRG, NONE, PAY3),
++	NSE_PTT(130, IP, IPV4, NOF, IP_IP, IPV4, NOF, NONE, PAY3),
++	NSE_PTT(131, IP, IPV4, NOF, IP_IP, IPV4, NOF, UDP, PAY4),
++	NSE_PTT(132, IP, IPV4, NOF, IP_IP, IPV4, NOF, TCP, PAY4),
++	NSE_PTT(133, IP, IPV4, NOF, IP_IP, IPV4, NOF, SCTP, PAY4),
++	NSE_PTT(134, IP, IPV4, NOF, IP_IP, IPV4, NOF, ICMP, PAY4),
++
++	NSE_PTT_UNUSED_ENTRY(135),
++	NSE_PTT_UNUSED_ENTRY(136),
++
++	NSE_PTT(137, IP, IPV4, NOF, IP_IP, IPV6, FRG, NONE, PAY3),
++	NSE_PTT(138, IP, IPV4, NOF, IP_IP, IPV6, NOF, NONE, PAY3),
++	NSE_PTT(139, IP, IPV4, NOF, IP_IP, IPV6, NOF, UDP, PAY4),
++	NSE_PTT(140, IP, IPV4, NOF, IP_IP, IPV6, NOF, TCP, PAY4),
++	NSE_PTT(141, IP, IPV4, NOF, IP_IP, IPV6, NOF, SCTP, PAY4),
++	NSE_PTT(142, IP, IPV4, NOF, IP_IP, IPV6, NOF, ICMP, PAY4),
++
++	NSE_PTT_UNUSED_ENTRY(143),
++
++	NSE_PTT(144, IP, IPV4, NOF, IP_GRENAT, NONE, NOF, NONE, PAY2),
++
++	NSE_PTT(145, IP, IPV4, NOF, IP_GRENAT, IPV4, FRG, NONE, PAY3),
++	NSE_PTT(146, IP, IPV4, NOF, IP_GRENAT, IPV4, NOF, NONE, PAY3),
++	NSE_PTT(147, IP, IPV4, NOF, IP_GRENAT, IPV4, NOF, UDP, PAY4),
++	NSE_PTT(148, IP, IPV4, NOF, IP_GRENAT, IPV4, NOF, TCP, PAY4),
++	NSE_PTT(149, IP, IPV4, NOF, IP_GRENAT, IPV4, NOF, SCTP, PAY4),
++	NSE_PTT(150, IP, IPV4, NOF, IP_GRENAT, IPV4, NOF, ICMP, PAY4),
++
++	NSE_PTT_UNUSED_ENTRY(151),
++	NSE_PTT_UNUSED_ENTRY(152),
++
++	NSE_PTT(153, IP, IPV4, NOF, IP_GRENAT, IPV6, FRG, NONE, PAY3),
++	NSE_PTT(154, IP, IPV4, NOF, IP_GRENAT, IPV6, NOF, NONE, PAY3),
++	NSE_PTT(155, IP, IPV4, NOF, IP_GRENAT, IPV6, NOF, UDP, PAY4),
++	NSE_PTT(156, IP, IPV4, NOF, IP_GRENAT, IPV6, NOF, TCP, PAY4),
++	NSE_PTT(157, IP, IPV4, NOF, IP_GRENAT, IPV6, NOF, SCTP, PAY4),
++	NSE_PTT(158, IP, IPV4, NOF, IP_GRENAT, IPV6, NOF, ICMP, PAY4),
++
++	NSE_PTT_UNUSED_ENTRY(159),
++
++	NSE_PTT(160, IP, IPV4, NOF, IP_GRENAT_MAC, NONE, NOF, NONE, PAY2),
++
++	NSE_PTT(161, IP, IPV4, NOF, IP_GRENAT_MAC, IPV4, FRG, NONE, PAY3),
++	NSE_PTT(162, IP, IPV4, NOF, IP_GRENAT_MAC, IPV4, NOF, NONE, PAY3),
++	NSE_PTT(163, IP, IPV4, NOF, IP_GRENAT_MAC, IPV4, NOF, UDP, PAY4),
++	NSE_PTT(164, IP, IPV4, NOF, IP_GRENAT_MAC, IPV4, NOF, TCP, PAY4),
++	NSE_PTT(165, IP, IPV4, NOF, IP_GRENAT_MAC, IPV4, NOF, SCTP, PAY4),
++	NSE_PTT(166, IP, IPV4, NOF, IP_GRENAT_MAC, IPV4, NOF, ICMP, PAY4),
++
++	NSE_PTT_UNUSED_ENTRY(167),
++	NSE_PTT_UNUSED_ENTRY(168),
++
++	NSE_PTT(169, IP, IPV4, NOF, IP_GRENAT_MAC, IPV6, FRG, NONE, PAY3),
++	NSE_PTT(170, IP, IPV4, NOF, IP_GRENAT_MAC, IPV6, NOF, NONE, PAY3),
++	NSE_PTT(171, IP, IPV4, NOF, IP_GRENAT_MAC, IPV6, NOF, UDP, PAY4),
++	NSE_PTT(172, IP, IPV4, NOF, IP_GRENAT_MAC, IPV6, NOF, TCP, PAY4),
++	NSE_PTT(173, IP, IPV4, NOF, IP_GRENAT_MAC, IPV6, NOF, SCTP, PAY4),
++	NSE_PTT(174, IP, IPV4, NOF, IP_GRENAT_MAC, IPV6, NOF, ICMP, PAY4),
++
++	NSE_PTT_UNUSED_ENTRY(175),
++
++	NSE_PTT(192, IP, IPV6, NOF, NONE, NONE, NOF, NONE, PAY2),
++
++	NSE_PTT(193, IP, IPV6, NOF, IP_IP, IPV4, FRG, NONE, PAY4),
++	NSE_PTT(194, IP, IPV6, NOF, IP_IP, IPV4, NOF, NONE, PAY4),
++	NSE_PTT(195, IP, IPV6, NOF, IP_IP, IPV4, NOF, UDP, PAY4),
++	NSE_PTT(196, IP, IPV6, NOF, IP_IP, IPV4, NOF, TCP, PAY4),
++	NSE_PTT(197, IP, IPV6, NOF, IP_IP, IPV4, NOF, SCTP, PAY4),
++	NSE_PTT(198, IP, IPV6, NOF, IP_IP, IPV4, NOF, ICMP, PAY4),
++
++	NSE_PTT_UNUSED_ENTRY(199),
++	NSE_PTT_UNUSED_ENTRY(200),
++
++	NSE_PTT(201, IP, IPV6, NOF, IP_IP, IPV6, FRG, NONE, PAY3),
++	NSE_PTT(202, IP, IPV6, NOF, IP_IP, IPV6, NOF, NONE, PAY3),
++	NSE_PTT(203, IP, IPV6, NOF, IP_IP, IPV6, NOF, UDP, PAY4),
++	NSE_PTT(204, IP, IPV6, NOF, IP_IP, IPV6, NOF, TCP, PAY4),
++	NSE_PTT(205, IP, IPV6, NOF, IP_IP, IPV6, NOF, SCTP, PAY4),
++	NSE_PTT(206, IP, IPV6, NOF, IP_IP, IPV6, NOF, ICMP, PAY4),
++
++	NSE_PTT_UNUSED_ENTRY(207),
++
++	NSE_PTT(208, IP, IPV6, NOF, IP_GRENAT, NONE, NOF, NONE, PAY2),
++
++	NSE_PTT(209, IP, IPV6, NOF, IP_GRENAT, IPV4, FRG, NONE, PAY3),
++	NSE_PTT(210, IP, IPV6, NOF, IP_GRENAT, IPV4, NOF, NONE, PAY3),
++	NSE_PTT(211, IP, IPV6, NOF, IP_GRENAT, IPV4, NOF, UDP, PAY4),
++	NSE_PTT(212, IP, IPV6, NOF, IP_GRENAT, IPV4, NOF, TCP, PAY4),
++	NSE_PTT(213, IP, IPV6, NOF, IP_GRENAT, IPV4, NOF, SCTP, PAY4),
++	NSE_PTT(214, IP, IPV6, NOF, IP_GRENAT, IPV4, NOF, ICMP, PAY4),
++
++	NSE_PTT_UNUSED_ENTRY(215),
++	NSE_PTT_UNUSED_ENTRY(216),
++
++	NSE_PTT(217, IP, IPV6, NOF, IP_GRENAT, IPV6, FRG, NONE, PAY3),
++	NSE_PTT(218, IP, IPV6, NOF, IP_GRENAT, IPV6, NOF, NONE, PAY3),
++	NSE_PTT(219, IP, IPV6, NOF, IP_GRENAT, IPV6, NOF, UDP, PAY4),
++	NSE_PTT(220, IP, IPV6, NOF, IP_GRENAT, IPV6, NOF, TCP, PAY4),
++	NSE_PTT(221, IP, IPV6, NOF, IP_GRENAT, IPV6, NOF, SCTP, PAY4),
++	NSE_PTT(222, IP, IPV6, NOF, IP_GRENAT, IPV6, NOF, ICMP, PAY4),
++
++	NSE_PTT_UNUSED_ENTRY(223),
++
++	NSE_PTT(224, IP, IPV6, NOF, IP_GRENAT_MAC, NONE, NOF, NONE, PAY2),
++
++	NSE_PTT(225, IP, IPV6, NOF, IP_GRENAT_MAC, IPV4, FRG, NONE, PAY3),
++	NSE_PTT(226, IP, IPV6, NOF, IP_GRENAT_MAC, IPV4, NOF, NONE, PAY3),
++	NSE_PTT(227, IP, IPV6, NOF, IP_GRENAT_MAC, IPV4, NOF, UDP, PAY4),
++	NSE_PTT(228, IP, IPV6, NOF, IP_GRENAT_MAC, IPV4, NOF, TCP, PAY4),
++	NSE_PTT(229, IP, IPV6, NOF, IP_GRENAT_MAC, IPV4, NOF, SCTP, PAY4),
++	NSE_PTT(230, IP, IPV6, NOF, IP_GRENAT_MAC, IPV4, NOF, ICMP, PAY4),
++
++	NSE_PTT_UNUSED_ENTRY(231),
++	NSE_PTT_UNUSED_ENTRY(232),
++
++	NSE_PTT(233, IP, IPV6, NOF, IP_GRENAT_MAC, IPV6, FRG, NONE, PAY3),
++	NSE_PTT(234, IP, IPV6, NOF, IP_GRENAT_MAC, IPV6, NOF, NONE, PAY3),
++	NSE_PTT(235, IP, IPV6, NOF, IP_GRENAT_MAC, IPV6, NOF, UDP, PAY4),
++	NSE_PTT(236, IP, IPV6, NOF, IP_GRENAT_MAC, IPV6, NOF, TCP, PAY4),
++	NSE_PTT(237, IP, IPV6, NOF, IP_GRENAT_MAC, IPV6, NOF, SCTP, PAY4),
++	NSE_PTT(238, IP, IPV6, NOF, IP_GRENAT_MAC, IPV6, NOF, ICMP, PAY4),
++
++	NSE_PTT_UNUSED_ENTRY(239),
++
++	[240 ... 255] = { 0, 0, 0, 0, 0, 0, 0, 0, 0 }
++};
++
++const u32 nse_hw_ptype_to_mbuf_ptype[256] __rte_cache_aligned = {
++	[17] = RTE_PTYPE_L2_ETHER,
++	[18] = RTE_PTYPE_L2_ETHER_TIMESYNC,
++	[20] = RTE_PTYPE_L2_ETHER_LLDP,
++	[23] = RTE_PTYPE_L2_ETHER_ARP,
++
++	[33] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_L4_FRAG,
++	[34] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_L4_NONFRAG,
++	[35] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_L4_UDP,
++	[36] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_L4_TCP,
++	[37] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_L4_SCTP,
++	[38] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_L4_ICMP,
++
++	[41] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_L4_FRAG,
++	[42] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_L4_NONFRAG,
++	[43] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_L4_UDP,
++	[44] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_L4_TCP,
++	[45] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_L4_SCTP,
++	[46] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_L4_ICMP,
++
++	[128] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_IP |
++		RTE_PTYPE_INNER_L2_ETHER,
++
++	[129] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_IP |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_FRAG,
++	[130] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_IP |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_NONFRAG,
++	[131] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_IP |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_UDP,
++	[132] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_IP |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_TCP,
++	[133] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_IP |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_SCTP,
++	[134] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_IP |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_ICMP,
++
++	[137] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_IP |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_FRAG,
++	[138] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_IP |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_NONFRAG,
++	[139] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_IP |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_UDP,
++	[140] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_IP |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_TCP,
++	[141] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_IP |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_SCTP,
++	[142] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_IP |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_ICMP,
++
++	[144] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L2_ETHER,
++
++	[145] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_FRAG,
++	[146] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_NONFRAG,
++	[147] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_UDP,
++	[148] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_TCP,
++	[149] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_SCTP,
++	[150] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_ICMP,
++
++	[153] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_FRAG,
++	[154] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_NONFRAG,
++	[155] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_UDP,
++	[156] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_TCP,
++	[157] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_SCTP,
++	[158] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_ICMP,
++
++	[160] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L2_ETHER,
++
++	[161] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L2_ETHER |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_FRAG,
++	[162] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L2_ETHER |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_NONFRAG,
++	[163] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L2_ETHER |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_UDP,
++	[164] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L2_ETHER |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_TCP,
++	[165] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L2_ETHER |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_SCTP,
++	[166] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L2_ETHER |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_ICMP,
++
++	[169] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L2_ETHER |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_FRAG,
++	[170] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L2_ETHER |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_NONFRAG,
++	[171] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L2_ETHER |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_UDP,
++	[172] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L2_ETHER |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_TCP,
++	[173] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L2_ETHER |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_SCTP,
++	[174] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L2_ETHER |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_ICMP,
++
++	[192] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_IP |
++		RTE_PTYPE_INNER_L2_ETHER,
++
++	[193] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_IP |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_FRAG,
++	[194] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_IP |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_NONFRAG,
++	[195] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_IP |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_UDP,
++	[196] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_IP |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_TCP,
++	[197] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_IP |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_SCTP,
++	[198] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_IP |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_ICMP,
++
++	[201] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_IP |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_FRAG,
++	[202] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_IP |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_NONFRAG,
++	[203] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_IP |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_UDP,
++	[204] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_IP |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_TCP,
++	[205] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_IP |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_SCTP,
++	[206] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_IP |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_ICMP,
++
++	[208] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L2_ETHER,
++
++	[209] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_FRAG,
++	[210] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_NONFRAG,
++	[211] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_UDP,
++	[212] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_TCP,
++	[213] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_SCTP,
++	[214] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_ICMP,
++
++	[217] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_FRAG,
++	[218] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_NONFRAG,
++	[219] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_UDP,
++	[220] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_TCP,
++	[221] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_SCTP,
++	[222] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_ICMP,
++
++	[224] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L2_ETHER,
++
++	[225] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L2_ETHER |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_FRAG,
++	[226] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L2_ETHER |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_NONFRAG,
++	[227] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L2_ETHER |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_UDP,
++	[228] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L2_ETHER |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_TCP,
++	[229] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L2_ETHER |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_SCTP,
++	[230] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L2_ETHER |
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_ICMP,
++
++	[233] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L2_ETHER |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_FRAG,
++	[234] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L2_ETHER |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_NONFRAG,
++	[235] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L2_ETHER |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_UDP,
++	[236] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L2_ETHER |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_TCP,
++	[237] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L2_ETHER |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_SCTP,
++	[238] = RTE_PTYPE_L2_ETHER |
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_TUNNEL_GRENAT |
++		RTE_PTYPE_INNER_L2_ETHER |
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN |
++		RTE_PTYPE_INNER_L4_ICMP,
++};
++
++static inline struct nse_rx_ptype_decoded
++nse_decode_rx_desc_ptype(u8 hw_ptype)
 +{
-+	struct nse_aqc_lan_ena_dis_rxq_txq cmd_data = { 0 };
-+	struct nse_hw *hw = ring->hw;
-+	struct nse_aq_desc desc;
-+
-+	nse_fill_dflt_aq_common_hdr(hw, &cmd_data.hdr, NSE_VSI_INVAL_ID);
-+	cmd_data.q_abs_id = cpu_to_le16(q_abs_id);
-+	cmd_data.irqll_msix = cpu_to_le16(irqll_msix);
-+
-+	nse_fill_dflt_aq_desc(&desc, NSE_AQ_OPC_CATEGORY_LAN, opc_subcode);
-+
-+	return nse_aq_send_cmd(hw, &desc, &cmd_data, sizeof(cmd_data));
++	return nse_hw_ptype_decoded[hw_ptype];
 +}
 +
-+static int
-+nse_aq_dis_ena_lan_txcq(struct nse_ring *ring, u8 opc_subcode,
-+			u16 abs_id, u16 irqll_msix)
++static inline u32
++nse_hw_ptype_2_mbuf_ptype(u8 hw_ptype)
 +{
-+	struct nse_aqc_disable_enable_lan_cq cmd_data;
-+	struct nse_vsi *vsi = ring->vsi;
-+	struct nse_hw *hw = ring->hw;
-+	struct nse_aq_desc desc;
-+
-+	if (!vsi || !hw)
-+		return NSE_ERR_BAD_PTR;
-+
-+	memset(&cmd_data, 0, sizeof(cmd_data));
-+	nse_fill_dflt_aq_common_hdr(hw, &cmd_data.hdr, vsi->vsi_abs_num);
-+
-+	cmd_data.cq_abs_id = cpu_to_le16(abs_id);
-+	cmd_data.irqll_msix = cpu_to_le16(irqll_msix);
-+
-+	nse_fill_dflt_aq_desc(&desc, NSE_AQ_OPC_CATEGORY_LAN, opc_subcode);
-+
-+	return nse_aq_send_cmd(hw, &desc, &cmd_data, sizeof(cmd_data));
++	return nse_hw_ptype_to_mbuf_ptype[hw_ptype];
 +}
 +
-+static int
-+nse_aq_lan_rw_rxq_txq_ctx(struct nse_hw *hw,
-+			  struct nse_aqc_lan_rxq_txq_ctx *cmd_data,
-+			  u8 opc_subcode)
++#endif /* _NSE_PTYPE_H_ */
+diff --git a/drivers/net/nse/nse_rxtx.c b/drivers/net/nse/nse_rxtx.c
+index a2c6ac77a5..ae16012dd2 100644
+--- a/drivers/net/nse/nse_rxtx.c
++++ b/drivers/net/nse/nse_rxtx.c
+@@ -4,6 +4,7 @@
+ #include <ethdev_driver.h>
+ #include <rte_mbuf.h>
+ #include <rte_mbuf_ptype.h>
++#include <rte_prefetch.h>
+ 
+ #include "nse_type.h"
+ #include "nse_ethdev.h"
+@@ -13,6 +14,7 @@
+ #include "nse_sched.h"
+ #include "nse_logs.h"
+ #include "nse_hw_reg.h"
++#include "nse_ptype.h"
+ 
+ static int
+ nse_vsi_cfg_rx_ring(struct nse_ring *ring)
+@@ -1489,3 +1491,822 @@ nse_free_queues(struct rte_eth_dev *dev)
+ 	}
+ 	dev->data->nb_tx_queues = 0;
+ }
++
++int
++nse_rx_queue_count(void *rx_queue)
 +{
-+	struct nse_aq_desc desc;
++#define NSE_RXQ_SCAN_INTERVAL 4
++	volatile union nse_rx_desc *rxdp;
++	struct nse_rx_queue *rxq;
++	u16 desc = 0;
 +
-+	nse_fill_dflt_aq_desc(&desc, NSE_AQ_OPC_CATEGORY_LAN, opc_subcode);
++	rxq = rx_queue;
++	rxdp = &rxq->rx_ring[rxq->rx_tail];
 +
-+	return nse_aq_send_cmd(hw, &desc, cmd_data, sizeof(*cmd_data));
-+}
-+
-+static int
-+nse_write_rxq_ctx(struct nse_hw *hw, struct nse_vsi *vsi,
-+		  struct nse_lan_rxq_ctx *rlan_ctx,
-+		  u16 rxq_abs_id)
-+{
-+	struct nse_aqc_lan_rxq_txq_ctx *cmd_data = NULL;
-+	int ret;
-+	u32 i;
-+
-+	if (!rlan_ctx)
-+		return NSE_ERR_BAD_PTR;
-+
-+	if (!rlan_ctx->ctx_data_len ||
-+	    rlan_ctx->ctx_data_len > NSE_LAN_RXQ_CTX_LEN_IN_DWORD_MAX) {
-+		nse_err(hw, "[%s] BAD: ctx_data_len=%d",
-+			__func__, rlan_ctx->ctx_data_len);
-+		return NSE_ERR_INVAL_SIZE;
++	while ((desc < rxq->nb_rx_desc) &&
++	       (le16_to_cpu(rxdp->wb.status_error0) & NSE_RXD_STATUS0_DD_M)) {
++		/**
++		 * Check the DD bit of a rx descriptor of each 4 in a group,
++		 * to avoid checking too frequently and downgrading performance
++		 * too much.
++		 */
++		desc += NSE_RXQ_SCAN_INTERVAL;
++		rxdp += NSE_RXQ_SCAN_INTERVAL;
++		if (rxq->rx_tail + desc >= rxq->nb_rx_desc)
++			rxdp = &(rxq->rx_ring[rxq->rx_tail +
++				 desc - rxq->nb_rx_desc]);
 +	}
 +
-+	cmd_data = rte_zmalloc(NULL, sizeof(*cmd_data), 0);
-+	if (!cmd_data)
-+		return NSE_ERR_NOMEM;
-+
-+	nse_fill_dflt_aq_common_hdr(hw, &cmd_data->hdr, vsi->vsi_abs_num);
-+	cmd_data->q_abs_id = cpu_to_le16(rxq_abs_id);
-+
-+	for (i = 0; i < rlan_ctx->ctx_data_len; i++)
-+		cmd_data->ctx_data[i] = cpu_to_le32(rlan_ctx->data[i]);
-+
-+	ret = nse_aq_lan_rw_rxq_txq_ctx(hw, cmd_data, NSE_AQ_OPC_WRITE_LAN_RXQ_CTX);
-+
-+	rte_free(cmd_data);
-+	return ret;
-+}
-+
-+static int
-+nse_write_txq_ctx(struct nse_hw *hw, struct nse_vsi *vsi,
-+		  struct nse_lan_txq_ctx *tlan_ctx,
-+		  u16 txq_abs_id)
-+{
-+	struct nse_aqc_lan_rxq_txq_ctx *cmd_data = NULL;
-+	int ret;
-+	u32 i;
-+
-+	if (!tlan_ctx)
-+		return NSE_ERR_BAD_PTR;
-+
-+	if (!tlan_ctx->ctx_data_len ||
-+	    tlan_ctx->ctx_data_len > NSE_LAN_TXQ_CTX_LEN_IN_DWORD_MAX) {
-+		nse_err(hw, "[%s] BAD: ctx_data_len=%d",
-+			__func__, tlan_ctx->ctx_data_len);
-+		return NSE_ERR_INVAL_SIZE;
-+	}
-+
-+	cmd_data = rte_zmalloc(NULL, sizeof(*cmd_data), 0);
-+	if (!cmd_data)
-+		return NSE_ERR_NOMEM;
-+
-+	nse_fill_dflt_aq_common_hdr(hw, &cmd_data->hdr, vsi->vsi_abs_num);
-+	cmd_data->q_abs_id = cpu_to_le16(txq_abs_id);
-+
-+	for (i = 0; i < tlan_ctx->ctx_data_len; i++)
-+		cmd_data->ctx_data[i] = cpu_to_le32(tlan_ctx->data[i]);
-+
-+	ret = nse_aq_lan_rw_rxq_txq_ctx(hw, cmd_data, NSE_AQ_OPC_WRITE_LAN_TXQ_CTX);
-+
-+	rte_free(cmd_data);
-+	return ret;
++	return desc;
 +}
 +
 +int
-+nse_disable_lan_rxq(struct nse_ring *ring, u16 abs_id, u16 irqll_msix)
++nse_rx_descriptor_status(void *rx_queue, u16 offset)
 +{
-+	return nse_aq_dis_ena_lan_rxq_txq(ring, NSE_AQ_OPC_DISABLE_LAN_RXQ,
-+					  abs_id, irqll_msix);
++	struct nse_rx_queue *rxq = rx_queue;
++	volatile union nse_rx_desc *rxdp;
++	u32 desc;
++
++	if (unlikely(offset >= rxq->nb_rx_desc))
++		return -EINVAL;
++
++	if (offset >= rxq->nb_rx_desc - rxq->nb_rx_hold)
++		return RTE_ETH_RX_DESC_UNAVAIL;
++
++	desc = rxq->rx_tail + offset;
++	if (desc >= rxq->nb_rx_desc)
++		desc -= rxq->nb_rx_desc;
++
++	rxdp = &rxq->rx_ring[desc];
++	if (le16_to_cpu(rxdp->wb.status_error0) & NSE_RXD_STATUS0_DD_M)
++		return RTE_ETH_RX_DESC_DONE;
++
++	return RTE_ETH_RX_DESC_AVAIL;
 +}
 +
-+int
-+nse_enable_lan_rxq(struct nse_ring *ring, u16 abs_id, u16 irqll_msix)
++static inline void
++nse_rxd_to_vlan_tci(struct rte_mbuf *mb, union nse_rx_desc *rxd)
 +{
-+	return nse_aq_dis_ena_lan_rxq_txq(ring, NSE_AQ_OPC_ENABLE_LAN_RXQ,
-+					  abs_id, irqll_msix);
++#ifndef RTE_LIBRTE_NSE_16BYTE_RX_DESC
++	struct nse_32b_rx_desc_nic *rx_desc = (struct nse_32b_rx_desc_nic *)rxd;
++	u16 status0;
++	u8 status1;
++
++	status0 = le16_to_cpu(rx_desc->status_error0);
++	status1 = rx_desc->status_error1;
++
++	if ((status0 & NSE_RXD_STATUS0_L2TAG1P_M) && (status1 & NSE_RXD_STATUS1_L2TAG2P_M)) {
++		mb->ol_flags |= RTE_MBUF_F_RX_QINQ_STRIPPED | RTE_MBUF_F_RX_QINQ |
++				RTE_MBUF_F_RX_VLAN_STRIPPED | RTE_MBUF_F_RX_VLAN;
++
++		mb->vlan_tci_outer = le16_to_cpu(rx_desc->l2tag2_2nd);
++		mb->vlan_tci = le16_to_cpu(rx_desc->l2tag1_nextp);
++	} else if (status1 & NSE_RXD_STATUS1_L2TAG2P_M) {
++		mb->ol_flags |= RTE_MBUF_F_RX_VLAN | RTE_MBUF_F_RX_VLAN_STRIPPED;
++
++		mb->vlan_tci = le16_to_cpu(rx_desc->l2tag2_2nd);
++	} else if (status0 & NSE_RXD_STATUS0_L2TAG1P_M) {
++		mb->ol_flags |= RTE_MBUF_F_RX_VLAN | RTE_MBUF_F_RX_VLAN_STRIPPED;
++
++		mb->vlan_tci = le16_to_cpu(rx_desc->l2tag1_nextp);
++	}
++#else
++	struct nse_16b_rx_desc_nic *rx_desc = (struct nse_16b_rx_desc_nic *)rxd;
++	u16 status0;
++
++	status0 = le16_to_cpu(rx_desc->status_error0);
++
++	if (status0 & NSE_RXD_STATUS0_L2TAG1P_M) {
++		mb->ol_flags |= RTE_MBUF_F_RX_VLAN | RTE_MBUF_F_RX_VLAN_STRIPPED;
++
++		mb->vlan_tci = le16_to_cpu(rx_desc->l2tag1_nextp);
++	}
++#endif
 +}
 +
-+int
-+nse_disable_lan_txq(struct nse_ring *ring, u16 abs_id, u16 irqll_msix)
++/* Translate the rx descriptor status and error fields to pkt flags */
++static inline void
++nse_rxd_to_pkt_flags(struct rte_mbuf *mb, union nse_rx_desc *rxd)
 +{
-+	return nse_aq_dis_ena_lan_rxq_txq(ring, NSE_AQ_OPC_DISABLE_LAN_TXQ,
-+					  abs_id, irqll_msix);
-+}
++#ifndef RTE_LIBRTE_NSE_16BYTE_RX_DESC
++	struct nse_32b_rx_desc_nic *rx_desc = (struct nse_32b_rx_desc_nic *)rxd;
++#else
++	struct nse_16b_rx_desc_nic *rx_desc = (struct nse_16b_rx_desc_nic *)rxd;
++#endif
++	struct nse_rx_ptype_decoded decoded;
++	u16 status_error0;
++	u64 flags = 0;
 +
-+int
-+nse_enable_lan_txq(struct nse_ring *ring, u16 abs_id, u16 irqll_msix)
-+{
-+	return nse_aq_dis_ena_lan_rxq_txq(ring, NSE_AQ_OPC_ENABLE_LAN_TXQ,
-+					  abs_id, irqll_msix);
-+}
++	mb->packet_type = nse_hw_ptype_2_mbuf_ptype(rx_desc->ptype);
 +
-+int
-+nse_disable_lan_txcq(struct nse_ring *ring, u16 abs_id, u16 irqll_msix)
-+{
-+	return nse_aq_dis_ena_lan_txcq(ring, NSE_AQ_OPC_DISABLE_LAN_CQ,
-+				       abs_id, irqll_msix);
-+}
++	status_error0 = le16_to_cpu(rx_desc->status_error0);
 +
-+int
-+nse_enable_lan_txcq(struct nse_ring *ring, u16 abs_id, u16 irqll_msix)
-+{
-+	return nse_aq_dis_ena_lan_txcq(ring, NSE_AQ_OPC_ENABLE_LAN_CQ,
-+				       abs_id, irqll_msix);
-+}
++	decoded = nse_decode_rx_desc_ptype(rx_desc->ptype);
 +
-+static void
-+nse_lan_rxq_ctx_dump_amber(struct nse_hw *hw,
-+			   struct nse_lan_rxq_ctx_amber *rlan_ctx,
-+			   u32 dump_dword_bitmap)
-+{
-+	u64 val64;
-+	u32 val32;
++	if ((rx_desc->qsrc_sport_md01valid & NSE_RXD_QSRC_M) == NSE_RXD_QSRC_RSS)
++		flags |= RTE_MBUF_F_RX_RSS_HASH;
++	else if ((rx_desc->qsrc_sport_md01valid & NSE_RXD_QSRC_M) == NSE_RXD_QSRC_FD)
++		flags |= RTE_MBUF_F_RX_FDIR;
 +
-+	/* DATA[0]: BASE_low */
-+	/* DATA[1]: BASE_high, TPHRDesc, TPHWDesc, Desc_coalesc_en, Cause_en */
-+	if ((dump_dword_bitmap & BIT(0)) ||
-+	    (dump_dword_bitmap & BIT(1))) {
-+		nse_info(hw, "\t raw_data[0]: %X", rlan_ctx->data[0]);
-+		nse_info(hw, "\t raw_data[1]: %X", rlan_ctx->data[1]);
++	if (decoded.known && decoded.outer_ip) {
++		if (!(status_error0 & (NSE_RXD_STATUS0_XSUM_IPE_M |
++				       NSE_RXD_STATUS0_XSUM_L4E_M |
++				       NSE_RXD_STATUS0_XSUM_EIPE_M |
++				       NSE_RXD_STATUS0_XSUM_EUDPE_M))) {
++			flags |= (RTE_MBUF_F_RX_IP_CKSUM_GOOD |
++				  RTE_MBUF_F_RX_L4_CKSUM_GOOD |
++				  RTE_MBUF_F_RX_OUTER_L4_CKSUM_GOOD);
++		} else {
++			if (status_error0 & NSE_RXD_STATUS0_XSUM_IPE_M)
++				flags |= RTE_MBUF_F_RX_IP_CKSUM_BAD;
++			else
++				flags |= RTE_MBUF_F_RX_IP_CKSUM_GOOD;
 +
-+		/* get the base */
-+		val64 = rlan_ctx->data[1] & AM_LAN_RXQ_CTX_BASE_HIGH_M;
-+		val64 <<= 32;
-+		val64 |= rlan_ctx->data[0];
-+		val64 <<= AM_LAN_RXQ_BASE_SHIFT;
++			if (status_error0 & NSE_RXD_STATUS0_XSUM_L4E_M)
++				flags |= RTE_MBUF_F_RX_L4_CKSUM_BAD;
++			else
++				flags |= RTE_MBUF_F_RX_L4_CKSUM_GOOD;
 +
-+		nse_info(hw, "BASE: 0x%lX", (unsigned long)val64);
-+		val32 = !!(rlan_ctx->data[1] & AM_LAN_RXQ_CTX_TPHRDESC);
-+		nse_info(hw, "TPHRDESC: %d", val32);
-+		val32 = !!(rlan_ctx->data[1] & AM_LAN_RXQ_CTX_TPHWDESC);
-+		nse_info(hw, "TPHWDESC: %d", val32);
-+		val32 = !!(rlan_ctx->data[1] & AM_LAN_RXQ_CTX_DESC_COALESC_EN);
-+		nse_info(hw, "DESC_COALESC_EN: %d", val32);
-+		val32 = !!(rlan_ctx->data[1] & AM_LAN_RXQ_CTX_CAUSE_EN);
-+		nse_info(hw, "CAUSE_EN: %d", val32);
-+	}
++			if (status_error0 & NSE_RXD_STATUS0_XSUM_EIPE_M)
++				flags |= RTE_MBUF_F_RX_OUTER_IP_CKSUM_BAD;
 +
-+	/* DATA[2]: Msix_idx, DBUFF, HBUFF, CPUID, TS */
-+	if (dump_dword_bitmap & BIT(2)) {
-+		nse_info(hw, "\t raw_data[2]: %X", rlan_ctx->data[2]);
-+		val32 = AM_LAN_RXQ_CTX_MSIX_IDX_G(rlan_ctx->data[2]);
-+		nse_info(hw, "MSIX_IDX: %d", val32);
-+		val32 = AM_LAN_RXQ_CTX_DBUFF_G(rlan_ctx->data[2]);
-+		nse_info(hw, "DBUFF: %d", val32);
-+		val32 = AM_LAN_RXQ_CTX_HBUFF_G(rlan_ctx->data[2]);
-+		nse_info(hw, "HBUFF: %d", val32);
-+		val32 = AM_LAN_RXQ_CTX_CPUID_G(rlan_ctx->data[2]);
-+		nse_info(hw, "CPUID: %d", val32);
-+		val32 = !!(rlan_ctx->data[2] & AM_LAN_RXQ_CTX_TS);
-+		nse_info(hw, "TS: %d", val32);
-+	}
-+
-+	/* DATA[3]: QLEN, Rsc_en, Rsc_max_buf, Rsc_overflow, DTYPE, DSIZE, L2TSEL, L2TAG_STRIP_EN,
-+	 * TPHData, TPHHead, LRXQTRESH, LL, Pf_num, Drop_ctrl, QTYPE(native or virtio)
-+	 */
-+
-+	if (dump_dword_bitmap & BIT(3)) {
-+		nse_info(hw, "\t raw_data[3]: %X", rlan_ctx->data[3]);
-+		val32 = AM_LAN_RXQ_CTX_QLEN_G(rlan_ctx->data[3]);
-+		nse_info(hw, "QLEN: %d", val32);
-+		val32 = !!(rlan_ctx->data[3] & AM_LAN_RXQ_CTX_RSC_EN);
-+		nse_info(hw, "RSC_EN: %d", val32);
-+		val32 = AM_LAN_RXQ_CTX_RSC_MAX_BUF_G(rlan_ctx->data[3]);
-+		nse_info(hw, "RSC_MAX_BUF: %d", val32);
-+		val32 = !!(rlan_ctx->data[3] & AM_LAN_RXQ_CTX_RSC_OVERFLOW);
-+		nse_info(hw, "RSC_OVERFLOW: %d", val32);
-+		val32 = AM_LAN_RXQ_CTX_DTYPE_G(rlan_ctx->data[3]);
-+		nse_info(hw, "DTYPE: %d", val32);
-+		val32 = AM_LAN_RXQ_CTX_DSIZE_G(rlan_ctx->data[3]);
-+		nse_info(hw, "DSIZE: %d", val32);
-+		val32 = !!(rlan_ctx->data[3] & AM_LAN_RXQ_CTX_L2TSEL);
-+		nse_info(hw, "L2TSEL: %d", val32);
-+		val32 = !!(rlan_ctx->data[3] & AM_LAN_RXQ_CTX_L2TAG_STRIP_EN);
-+		nse_info(hw, "L2TAG_STRIP_EN: %d", val32);
-+		val32 = !!(rlan_ctx->data[3] & AM_LAN_RXQ_CTX_TPHDATA);
-+		nse_info(hw, "TPHDATA: %d", val32);
-+		val32 = !!(rlan_ctx->data[3] & AM_LAN_RXQ_CTX_TPHHEAD);
-+		nse_info(hw, "TPHHEAD: %d", val32);
-+		val32 = AM_LAN_RXQ_CTX_LRXQTRESH_G(rlan_ctx->data[3]);
-+		nse_info(hw, "LRXQTRESH: %d", val32);
-+		val32 = !!(rlan_ctx->data[3] & AM_LAN_RXQ_CTX_LL);
-+		nse_info(hw, "LL: %d", val32);
-+		val32 = AM_LAN_RXQ_CTX_PF_NUM_G(rlan_ctx->data[3]);
-+		nse_info(hw, "PF_NUM: %d", val32);
-+		val32 = AM_LAN_RXQ_CTX_DROP_CTRL_G(rlan_ctx->data[3]);
-+		nse_info(hw, "DROP_CTRL: %d", val32);
-+		val32 = AM_LAN_RXQ_CTX_QTYPE_G(rlan_ctx->data[3]);
-+		nse_info(hw, "QTYPE: %d", val32);
-+	}
-+
-+	/* DATA[4]: RXDID, HSPLIT_0, HSPLIT_1, VSI, Statistic_cnt_id, Statistic_en */
-+	if (dump_dword_bitmap & BIT(4)) {
-+		nse_info(hw, "\t raw_data[4]: %X", rlan_ctx->data[4]);
-+		val32 = AM_LAN_RXQ_CTX_RXDID_G(rlan_ctx->data[4]);
-+		nse_info(hw, "RXDID: %d", val32);
-+		val32 = AM_LAN_RXQ_CTX_HSPLIT0_G(rlan_ctx->data[4]);
-+		nse_info(hw, "HSPLIT0: %d", val32);
-+		val32 = AM_LAN_RXQ_CTX_HSPLIT1_G(rlan_ctx->data[4]);
-+		nse_info(hw, "HSPLIT1: %d", val32);
-+		val32 = AM_LAN_RXQ_CTX_VSI_G(rlan_ctx->data[4]);
-+		nse_info(hw, "VSI: %d", val32);
-+		val32 = AM_LAN_RXQ_CTX_STATS_CNT_ID_G(rlan_ctx->data[4]);
-+		nse_info(hw, "STATS_CNT_ID: %d", val32);
-+		val32 = !!(rlan_ctx->data[4] & AM_LAN_RXQ_CTX_STATS_EN);
-+		nse_info(hw, "STATS_EN: %d", val32);
-+	}
-+
-+	/* DATA[5]: vis_addr_l */
-+	/* DATA[6]: vis_addr_h */
-+	if (dump_dword_bitmap & BIT(5)) {
-+		nse_info(hw, "\t raw_data[5]: %X", rlan_ctx->data[5]);
-+		nse_info(hw, "vis_addr_l: %X", rlan_ctx->data[5]);
-+	}
-+	if (dump_dword_bitmap & BIT(6)) {
-+		nse_info(hw, "\t raw_data[6]: %X", rlan_ctx->data[6]);
-+		nse_info(hw, "vis_addr_h: %X", rlan_ctx->data[6]);
-+	}
-+
-+	/* DATA[7]: TAIL, TAIL_WRAP_CNT, HEAD, HEAD_WRAP_CNT */
-+	if (dump_dword_bitmap & BIT(7)) {
-+		nse_info(hw, "\t raw_data[7]: %X", rlan_ctx->data[7]);
-+		val32 = AM_LAN_RXQ_CTX_TAIL_G(rlan_ctx->data[7]);
-+		nse_info(hw, "TAIL: %d", val32);
-+		val32 = !!(rlan_ctx->data[7] & AM_LAN_RXQ_CTX_TAIL_WRAP_CNT);
-+		nse_info(hw, "TAIL_WRAP_CNT: %d", val32);
-+		val32 = AM_LAN_RXQ_CTX_HEAD_G(rlan_ctx->data[7]);
-+		nse_info(hw, "HEAD: %d", val32);
-+		val32 = !!(rlan_ctx->data[7] & AM_LAN_RXQ_CTX_HEAD_WRAP_CNT);
-+		nse_info(hw, "HEAD_WRAP_CNT: %d", val32);
-+	}
-+
-+	if (dump_dword_bitmap & BIT(8)) {
-+		nse_info(hw, "\t raw_data[8]: %X", rlan_ctx->data[8]);
-+		val32 = !!(rlan_ctx->data[8] & AM_LAN_RXQ_CTX_PRE_USED_WRAP_CNT);
-+		nse_info(hw, "PRE_USED_WRAP_CNT: %d", val32);
-+		val32 = AM_LAN_RXQ_CTX_PRE_USED_G(rlan_ctx->data[8]);
-+		nse_info(hw, "PRE_USED: %d", val32);
-+		val32 = !!(rlan_ctx->data[8] & AM_LAN_RXQ_CTX_FETCH_WRAP_CNT);
-+		nse_info(hw, "FETCH_WRAP_CNT: %d", val32);
-+		val32 = AM_LAN_RXQ_CTX_FETCH_G(rlan_ctx->data[8]);
-+		nse_info(hw, "FETCH: %d", val32);
-+	}
-+
-+	if (dump_dword_bitmap & BIT(9)) {
-+		nse_info(hw, "\t raw_data[9]: %X", rlan_ctx->data[9]);
-+		val32 = AM_LAN_RXQ_CTX_QMRD_CNT_G(rlan_ctx->data[9]);
-+		nse_info(hw, "QMRD_CNT: %d", val32);
-+		val32 = AM_LAN_RXQ_CTX_REAL_CNT_G(rlan_ctx->data[9]);
-+		nse_info(hw, "REAL_CNT: %d", val32);
-+	}
-+
-+	if (dump_dword_bitmap & BIT(10)) {
-+		nse_info(hw, "\t raw_data[10]: %X", rlan_ctx->data[10]);
-+		val32 = AM_LAN_RXQ_CTX_VIRTIO_DESC_LEN_G(rlan_ctx->data[10]);
-+		nse_info(hw, "VIRTIO_DESC_LEN: %d", val32);
-+		val32 = AM_LAN_RXQ_CTX_EST_CNT_G(rlan_ctx->data[10]);
-+		nse_info(hw, "REAL_CNT: %d", val32);
-+	}
-+}
-+
-+static void
-+nse_lan_rxq_ctx_dump_ms(struct nse_hw *hw,
-+			struct nse_lan_rxq_ctx_ms *rlan_ctx,
-+			u32 dump_dword_bitmap)
-+{
-+	u64 val64;
-+	u32 val32;
-+
-+	/* DATA[0]: */
-+	/* DATA[1]: */
-+	if ((dump_dword_bitmap & BIT(0)) ||
-+	    (dump_dword_bitmap & BIT(1))) {
-+		nse_info(hw, "\t raw_data[0]: %X", rlan_ctx->data[0]);
-+		nse_info(hw, "\t raw_data[1]: %X", rlan_ctx->data[1]);
-+
-+		/* get the base */
-+		val64 = rlan_ctx->data[1] & MS_LAN_RXQ_CTX_BASE_HIGH_M;
-+		val64 <<= 32;
-+		val64 |= rlan_ctx->data[0];
-+		val64 <<= MS_LAN_RXQ_BASE_SHIFT;
-+
-+		nse_info(hw, "BASE: 0x%lX", (unsigned long)val64);
-+		val32 = !!(rlan_ctx->data[1] & MS_LAN_RXQ_CTX_CAUSE_EN);
-+		nse_info(hw, "CAUSE_EN: %d", val32);
-+		val32 = !!(rlan_ctx->data[1] & MS_LAN_RXQ_CTX_DESC_COALESC_EN);
-+		nse_info(hw, "DESC_COALESC_EN: %d", val32);
-+		val32 = !!(rlan_ctx->data[1] & MS_LAN_RXQ_CTX_TPHWDESC);
-+		nse_info(hw, "TPHWDESC: %d", val32);
-+		val32 = !!(rlan_ctx->data[1] & MS_LAN_RXQ_CTX_TPHRDESC);
-+		nse_info(hw, "TPHRDESC: %d", val32);
-+	}
-+
-+	/* DATA[2]: */
-+	if (dump_dword_bitmap & BIT(2)) {
-+		nse_info(hw, "\t raw_data[2]: %X", rlan_ctx->data[2]);
-+		val32 = !!(rlan_ctx->data[2] & MS_LAN_RXQ_CTX_TS);
-+		nse_info(hw, "TS: %d", val32);
-+		val32 = MS_LAN_RXQ_CTX_CPUID_G(rlan_ctx->data[2]);
-+		nse_info(hw, "CPUID: %d", val32);
-+		val32 = MS_LAN_RXQ_CTX_DBUFF_G(rlan_ctx->data[2]);
-+		nse_info(hw, "DBUFF: %d", val32);
-+		val32 = MS_LAN_RXQ_CTX_MSIX_IDX_G(rlan_ctx->data[2]);
-+		nse_info(hw, "MSIX_IDX: %d", val32);
-+	}
-+
-+	/* DATA[3]: */
-+	if (dump_dword_bitmap & BIT(3)) {
-+		nse_info(hw, "\t raw_data[3]: %X", rlan_ctx->data[3]);
-+		val32 = MS_LAN_RXQ_CTX_DROP_CTRL_G(rlan_ctx->data[3]);
-+		nse_info(hw, "DROP_CTRL: %d", val32);
-+		val32 = MS_LAN_RXQ_CTX_PF_NUM_G(rlan_ctx->data[3]);
-+		nse_info(hw, "PF_NUM: %d", val32);
-+		val32 = MS_LAN_RXQ_CTX_LRXQTRESH_G(rlan_ctx->data[3]);
-+		nse_info(hw, "LRXQTRESH: %d", val32);
-+		val32 = !!(rlan_ctx->data[3] & MS_LAN_RXQ_CTX_TPHDATA);
-+		nse_info(hw, "TPHDATA: %d", val32);
-+		val32 = !!(rlan_ctx->data[3] & MS_LAN_RXQ_CTX_L2TAG_STRIP_EN);
-+		nse_info(hw, "L2TAG_STRIP_EN: %d", val32);
-+		val32 = !!(rlan_ctx->data[3] & MS_LAN_RXQ_CTX_L2TSEL);
-+		nse_info(hw, "L2TSEL: %d", val32);
-+		val32 = MS_LAN_RXQ_CTX_DSIZE_G(rlan_ctx->data[3]);
-+		nse_info(hw, "DSIZE: %d", val32);
-+		val32 = MS_LAN_RXQ_CTX_QLEN_G(rlan_ctx->data[3]);
-+		nse_info(hw, "QLEN: %d", val32);
-+	}
-+
-+	/* DATA[4]: */
-+	if (dump_dword_bitmap & BIT(4)) {
-+		nse_info(hw, "\t raw_data[4]: %X", rlan_ctx->data[4]);
-+		val32 = MS_LAN_RXQ_CTX_VSI_G(rlan_ctx->data[4]);
-+		nse_info(hw, "VSI: %d", val32);
-+	}
-+
-+	/* DATA[5]: not used in ms */
-+	/* DATA[6]: not used in ms  */
-+	/* DATA[7]: */
-+	if (dump_dword_bitmap & BIT(7)) {
-+		nse_info(hw, "\t raw_data[7]: %X", rlan_ctx->data[7]);
-+		val32 = !!(rlan_ctx->data[7] & MS_LAN_RXQ_CTX_HEAD_WRAP_CNT);
-+		nse_info(hw, "HEAD_WRAP_CNT: %d", val32);
-+		val32 = MS_LAN_RXQ_CTX_HEAD_G(rlan_ctx->data[7]);
-+		nse_info(hw, "HEAD: %d", val32);
-+		val32 = !!(rlan_ctx->data[7] & MS_LAN_RXQ_CTX_TAIL_WRAP_CNT);
-+		nse_info(hw, "TAIL_WRAP_CNT: %d", val32);
-+		val32 = MS_LAN_RXQ_CTX_TAIL_G(rlan_ctx->data[7]);
-+		nse_info(hw, "TAIL: %d", val32);
-+	}
-+
-+	/* DATA[8]: */
-+	if (dump_dword_bitmap & BIT(8)) {
-+		nse_info(hw, "\t raw_data[8]: %X", rlan_ctx->data[8]);
-+		val32 = !!(rlan_ctx->data[8] & MS_LAN_RXQ_CTX_PRE_USED_WRAP_CNT);
-+		nse_info(hw, "PRE_USED_WRAP_CNT: %d", val32);
-+		val32 = MS_LAN_RXQ_CTX_PRE_USED_G(rlan_ctx->data[8]);
-+		nse_info(hw, "PRE_USED: %d", val32);
-+		val32 = !!(rlan_ctx->data[8] & MS_LAN_RXQ_CTX_FETCH_WRAP_CNT);
-+		nse_info(hw, "FETCH_WRAP_CNT: %d", val32);
-+		val32 = MS_LAN_RXQ_CTX_FETCH_G(rlan_ctx->data[8]);
-+		nse_info(hw, "FETCH: %d", val32);
-+	}
-+
-+	if (dump_dword_bitmap & BIT(9)) {
-+		nse_info(hw, "\t raw_data[9]: %X", rlan_ctx->data[9]);
-+		val32 = MS_LAN_RXQ_CTX_QMRD_CNT_G(rlan_ctx->data[9]);
-+		nse_info(hw, "QMRD_CNT: %d", val32);
-+		val32 = MS_LAN_RXQ_CTX_REAL_CNT_G(rlan_ctx->data[9]);
-+		nse_info(hw, "REAL_CNT: %d", val32);
-+	}
-+
-+	if (dump_dword_bitmap & BIT(10)) {
-+		nse_info(hw, "\t raw_data[10]: %X", rlan_ctx->data[10]);
-+		val32 = MS_LAN_RXQ_CTX_EST_CNT_G(rlan_ctx->data[10]);
-+		nse_info(hw, "REAL_CNT: %d", val32);
-+	}
-+}
-+
-+static void
-+nse_lan_rxq_ctx_dump(struct nse_hw *hw, u16 qid_pf, u16 qid_abs,
-+		     struct nse_lan_rxq_ctx *rlan_ctx, u32 dump_dword_bitmap)
-+{
-+	nse_info(hw, "RXQ context: qid_pf=%d, qid_abs=%d", qid_pf, qid_abs);
-+
-+	if (hw->mac_type == NSE_MAC_TYPE_AMBER)
-+		nse_lan_rxq_ctx_dump_amber(hw, &rlan_ctx->amber, dump_dword_bitmap);
-+	else if (hw->mac_type == NSE_MAC_TYPE_MOONSTONE)
-+		nse_lan_rxq_ctx_dump_ms(hw, &rlan_ctx->ms, dump_dword_bitmap);
-+}
-+
-+static int
-+nse_lan_rxq_ctx_generate_amber(struct nse_ring *ring,
-+			       struct nse_lan_rxq_ctx_amber *ctx)
-+{
-+	struct nse_vsi *vsi = ring->vsi;
-+	u32 hsplit_0 = 0, hsplit_1 = 0;
-+	struct nse_hw *hw = vsi->hw;
-+	u32 dtype = 0;
-+	u32 proto_hdr;
-+	u64 base;
-+
-+	/* clear the context structure first */
-+	memset(ctx, 0, sizeof(*ctx));
-+
-+	if (vsi->type == NSE_VSI_PF && ring->rxseg_split_proto_hdr) {
-+		proto_hdr = ring->rxseg_split_proto_hdr;
-+
-+		if (proto_hdr == RTE_PTYPE_UNKNOWN) {
-+			nse_err(hw, "Buffer split protocol must be configured");
-+			return NSE_ERR_PARAM;
++			if (status_error0 & NSE_RXD_STATUS0_XSUM_EUDPE_M)
++				flags |= RTE_MBUF_F_RX_OUTER_L4_CKSUM_BAD;
++			else
++				flags |= RTE_MBUF_F_RX_OUTER_L4_CKSUM_GOOD;
 +		}
-+
-+		switch (proto_hdr & RTE_PTYPE_L4_MASK) {
-+		case RTE_PTYPE_L4_TCP:
-+		case RTE_PTYPE_L4_UDP:
-+			dtype = AM_LAN_RXQ_CTX_DTYPE_HEADER_SPLIT_DESC;
-+			hsplit_0 = AM_LAN_RXQ_CTX_HSPLIT0_SPLIT_TCP_UDP;
-+			goto set_hsplit_finish;
-+		}
-+
-+		switch (proto_hdr & RTE_PTYPE_L3_MASK) {
-+		case RTE_PTYPE_L3_IPV4_EXT_UNKNOWN:
-+		case RTE_PTYPE_L3_IPV6_EXT_UNKNOWN:
-+			dtype = AM_LAN_RXQ_CTX_DTYPE_HEADER_SPLIT_DESC;
-+			hsplit_0 = AM_LAN_RXQ_CTX_HSPLIT0_SPLIT_IP;
-+			goto set_hsplit_finish;
-+		}
-+
-+		switch (proto_hdr & RTE_PTYPE_L2_MASK) {
-+		case RTE_PTYPE_L2_ETHER:
-+			dtype = AM_LAN_RXQ_CTX_DTYPE_HEADER_SPLIT_DESC;
-+			hsplit_0 = AM_LAN_RXQ_CTX_HSPLIT0_SPLIT_L2;
-+			hsplit_1 = AM_LAN_RXQ_CTX_HSPLIT1_SPLIT_L2;
-+			goto set_hsplit_finish;
-+		}
-+
-+		switch (proto_hdr & RTE_PTYPE_INNER_L4_MASK) {
-+		case RTE_PTYPE_INNER_L4_TCP:
-+		case RTE_PTYPE_INNER_L4_UDP:
-+			dtype = AM_LAN_RXQ_CTX_DTYPE_HEADER_SPLIT_DESC;
-+			hsplit_0 = AM_LAN_RXQ_CTX_HSPLIT0_SPLIT_TCP_UDP;
-+			goto set_hsplit_finish;
-+		}
-+
-+		switch (proto_hdr & RTE_PTYPE_INNER_L3_MASK) {
-+		case RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN:
-+		case RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN:
-+			dtype = AM_LAN_RXQ_CTX_DTYPE_HEADER_SPLIT_DESC;
-+			hsplit_0 = AM_LAN_RXQ_CTX_HSPLIT0_SPLIT_IP;
-+			goto set_hsplit_finish;
-+		}
-+
-+		switch (proto_hdr & RTE_PTYPE_INNER_L2_MASK) {
-+		case RTE_PTYPE_INNER_L2_ETHER:
-+			dtype = AM_LAN_RXQ_CTX_DTYPE_HEADER_SPLIT_DESC;
-+			hsplit_0 = AM_LAN_RXQ_CTX_HSPLIT0_SPLIT_L2;
-+			goto set_hsplit_finish;
-+		}
-+
-+		switch (proto_hdr & RTE_PTYPE_TUNNEL_MASK) {
-+		case RTE_PTYPE_TUNNEL_GRENAT:
-+			dtype = AM_LAN_RXQ_CTX_DTYPE_HEADER_SPLIT_DESC;
-+			hsplit_1 = AM_LAN_RXQ_CTX_HSPLIT1_SPLIT_ALWAYS;
-+			goto set_hsplit_finish;
-+		}
-+
-+		nse_err(hw, "Buffer split protocol is not supported");
-+		return NSE_ERR_PARAM;
-+
-+set_hsplit_finish:
-+		ring->rx_hdr_len = NSE_RX_HDR_BUF_SIZE;
-+	} else {
-+		ring->rx_hdr_len = 0;
-+
-+		/* No Protocol Based Buffer Split mode */
-+		dtype = AM_LAN_RXQ_CTX_DTYPE_SINGLE_BUF_DESC;
 +	}
 +
-+	/* DATA[0]: BASE_low */
-+	/* BASE is in 16-byte units, leaving 60 bits. */
-+	base = ring->dma >> AM_LAN_RXQ_BASE_SHIFT;
-+
-+	ctx->data[0] = (u32)AM_LAN_RXQ_CTX_BASE_LOW_S(base);
-+
-+	/* DATA[1]: BASE_high, TPHRDesc, TPHWDesc, Desc_coalesc_en, Cause_en */
-+	/* explicitly set:
-+	 *   BASE_high, Desc_coalesc_en, Cause_en
-+	 *
-+	 * implicit = 0:
-+	 *   TPHRDesc, TPHWDesc
-+	 */
-+	ctx->data[1] = AM_LAN_RXQ_CTX_BASE_HIGH_S((u32)(base >> 32));
-+	if (hw->devargs.lan_desc_cache & NSE_LAN_DESC_CACHE_RX)
-+		ctx->data[1] |= AM_LAN_RXQ_CTX_DESC_COALESC_EN;
-+	if (vsi->rxq_vec_map[ring->q_index])
-+		ctx->data[1] |= AM_LAN_RXQ_CTX_CAUSE_EN;
-+
-+	/* DATA[2]: Msix_idx, DBUFF, HBUFF, CPUID, TS */
-+	/* explicitly set:
-+	 *   Msix_idx, DBUFF, TS
-+	 *
-+	 * implicit = 0:
-+	 *   CPUID, HBUFF unless header split is enabled
-+	 */
-+	ctx->data[2] = AM_LAN_RXQ_CTX_MSIX_IDX_S((u32)vsi->rxq_vec_map[ring->q_index]);
-+	if (dtype == AM_LAN_RXQ_CTX_DTYPE_HEADER_SPLIT_DESC)
-+		ctx->data[2] |= AM_LAN_RXQ_CTX_HBUFF_S((u32)ring->rx_hdr_len >>
-+						       AM_LAN_RXQ_CTX_HBUFF_SHIFT);
-+
-+	ctx->data[2] |= AM_LAN_RXQ_CTX_DBUFF_S((u32)ring->rx_buf_len >>
-+					       AM_LAN_RXQ_CTX_DBUFF_SHIFT);
-+
-+	if (vsi->type == NSE_VSI_PF)
-+		ctx->data[2] |= AM_LAN_RXQ_CTX_TS;
-+
-+	/* DATA[3]: QLEN, Rsc_en, Rsc_max_buf, Rsc_overflow, DTYPE, DSIZE, L2TSEL, L2TAG_STRIP_EN,
-+	 * TPHData, TPHHead, LRXQTRESH, LL, Pf_num, Drop_ctrl, QTYPE(native or virtio)
-+	 */
-+	/* explicitly set:
-+	 *   QLEN, DTYPE, DSIZE, L2TSEL, L2TAG_STRIP_EN, LRXQTRESH,
-+	 *   Pf_num, Drop_ctrl, QTYPE
-+	 *
-+	 * implicit = 0:
-+	 *   Rsc_en, Rsc_max_buf, Rsc_overflow, TPHData, TPHHead, LL
-+	 */
-+	ctx->data[3] = AM_LAN_RXQ_CTX_QLEN_S(ring->count);
-+	ctx->data[3] |= dtype;
++	if (flags & RTE_MBUF_F_RX_RSS_HASH)
++		mb->hash.rss = le32_to_cpu(rx_desc->rss_hash);
 +
 +#ifndef RTE_LIBRTE_NSE_16BYTE_RX_DESC
-+	ctx->data[3] |= AM_LAN_RXQ_CTX_DSIZE_32B;
-+#else
-+	ctx->data[3] |= AM_LAN_RXQ_CTX_DSIZE_16B;
++	if (flags & RTE_MBUF_F_RX_FDIR) {
++		mb->hash.fdir.hash = le16_to_cpu(rx_desc->fdir_hash_result);
++		mb->hash.fdir.id = le16_to_cpu(rx_desc->fdir_filter_id);
++
++		flags |= RTE_MBUF_F_RX_FDIR_ID;
++	}
 +#endif
 +
-+	/* L2TSEL flag - we support DVM from the very beginning. */
-+	ctx->data[3] &= ~AM_LAN_RXQ_CTX_L2TSEL;
-+	ctx->data[3] |= AM_LAN_RXQ_CTX_L2TAG_STRIP_EN;
-+	/* Rx queue threshold in units of 64 */
-+	ctx->data[3] |= AM_LAN_RXQ_CTX_LRXQTRESH_S(0);
-+
-+	ctx->data[3] |= AM_LAN_RXQ_CTX_PF_NUM_S((u32)hw->pcore_pf_id);
-+	ctx->data[3] |= AM_LAN_RXQ_CTX_DROP_CTRL_ALLOW_DROP;
-+	ctx->data[3] |= AM_LAN_RXQ_CTX_QTYPE_NATIVE;
-+
-+	/* DATA[4]: RXDID, HSPLIT_0, HSPLIT_1, VSI, Statistic_cnt_id, Statistic_en */
-+	/* explicitly set:
-+	 *   RXDID, VSI, HSPLIT_0 and HSPLIT_1 when header split is enabled
-+	 *
-+	 * implicit = 0:
-+	 *   Statistic_cnt_id, Statistic_en (HW internal debug)
-+	 */
-+	ctx->data[4] = AM_LAN_RXQ_CTX_RXDID_S(vsi->rxdid);
-+	ctx->data[4] |= AM_LAN_RXQ_CTX_VSI_S(vsi->vsi_abs_num);
-+	if (dtype == AM_LAN_RXQ_CTX_DTYPE_HEADER_SPLIT_DESC) {
-+		ctx->data[4] |= hsplit_0;
-+		ctx->data[4] |= hsplit_1;
-+	}
-+
-+	return 0;
-+}
-+
-+static int
-+nse_lan_rxq_ctx_generate_ms(struct nse_ring *ring,
-+			    struct nse_lan_rxq_ctx_ms *ctx)
-+{
-+	struct nse_vsi *vsi = ring->vsi;
-+	struct nse_hw *hw = vsi->hw;
-+	u64 base;
-+
-+	/* clear the context structure first */
-+	memset(ctx, 0, sizeof(*ctx));
-+
-+	if (ring->rxseg_split_proto_hdr) {
-+		nse_err(hw, "Buffer split protocol is not supported");
-+		return NSE_ERR_PARAM;
-+	}
-+
-+	/* DATA[0]: BASE_low
-+	 * BASE is in 16-byte units, leaving 60 bits.
-+	 */
-+	base = ring->dma >> MS_LAN_RXQ_BASE_SHIFT;
-+
-+	ctx->data[0] = (u32)MS_LAN_RXQ_CTX_BASE_LOW_S(base);
-+
-+	/* DATA[1]: BASE_high, TPHRDesc, TPHWDesc, Desc_coalesc_en, Cause_en
-+	 * explicitly set:
-+	 *   BASE_high, Desc_coalesc_en, Cause_en
-+	 *
-+	 * implicit = 0:
-+	 *   TPHRDesc, TPHWDesc
-+	 */
-+	ctx->data[1] = MS_LAN_RXQ_CTX_BASE_HIGH_S((u32)(base >> 32));
-+	if (hw->devargs.lan_desc_cache & NSE_LAN_DESC_CACHE_RX)
-+		ctx->data[1] |= MS_LAN_RXQ_CTX_DESC_COALESC_EN;
-+	if (vsi->rxq_vec_map[ring->q_index])
-+		ctx->data[1] |= MS_LAN_RXQ_CTX_CAUSE_EN;
-+
-+	/* DATA[2]: Msix_idx, DBUFF, HBUFF, CPUID, TS
-+	 * explicitly set:
-+	 *   Msix_idx, DBUFF, TS
-+	 *
-+	 * implicit = 0:
-+	 *   CPUID, HBUFF
-+	 */
-+	if (vsi->rxq_vec_map[ring->q_index])
-+		ctx->data[2] = MS_LAN_RXQ_CTX_MSIX_IDX_S((u32)vsi->rxq_vec_map[ring->q_index]);
-+	ctx->data[2] |= MS_LAN_RXQ_CTX_DBUFF_S((u32)ring->rx_buf_len >>
-+					       MS_LAN_RXQ_CTX_DBUFF_SHIFT);
-+
-+	if (vsi->type == NSE_VSI_PF)
-+		ctx->data[2] |= MS_LAN_RXQ_CTX_TS;
-+
-+	/* DATA[3]: QLEN, Rsc_en, Rsc_max_buf, Rsc_overflow, DTYPE, DSIZE, L2TSEL, L2TAG_STRIP_EN,
-+	 * TPHData, TPHHead, LRXQTRESH, LL, Pf_num, Drop_ctrl, QTYPE(native or virtio)
-+	 *
-+	 * explicitly set:
-+	 *   QLEN, DSIZE, L2TSEL, L2TAG_STRIP_EN, LRXQTRESH, Pf_num, Drop_ctrl
-+	 *
-+	 * implicit = 0:
-+	 *   TPHData, TPHHead, LL
-+	 */
-+	ctx->data[3] = MS_LAN_RXQ_CTX_QLEN_S(ring->count);
-+	ctx->data[3] |= MS_LAN_RXQ_CTX_DSIZE_32B;
-+	ctx->data[3] &= ~MS_LAN_RXQ_CTX_L2TSEL;
-+	ctx->data[3] |= MS_LAN_RXQ_CTX_L2TAG_STRIP_EN;
-+	ctx->data[3] |= MS_LAN_RXQ_CTX_LRXQTRESH_S(1);	/* Rx queue threshold in units of 64 */
-+
-+	ctx->data[3] |= MS_LAN_RXQ_CTX_PF_NUM_S((u32)hw->pcore_pf_id);
-+	ctx->data[3] |= MS_LAN_RXQ_CTX_DROP_CTRL_ALLOW_DROP;
-+
-+	/* DATA[4]: RXDID, HSPLIT_0, HSPLIT_1, VSI, Statistic_cnt_id, Statistic_en
-+	 * explicitly set:
-+	 *   VSI
-+	 *
-+	 * implicit = 0:
-+	 *   RXDID, HSPLIT_0, HSPLIT_1, Statistic_cnt_id, Statistic_en
-+	 */
-+	ctx->data[4] |= MS_LAN_RXQ_CTX_VSI_S((u32)vsi->vsi_abs_num);
-+
-+	return 0;
-+}
-+
-+static int
-+nse_lan_rxq_ctx_generate(struct nse_ring *ring, struct nse_lan_rxq_ctx *ctx)
-+{
-+	struct nse_hw *hw = ring->hw;
-+	int ret;
-+
-+	if (hw->mac_type == NSE_MAC_TYPE_AMBER) {
-+		ret = nse_lan_rxq_ctx_generate_amber(ring, &ctx->amber);
-+		ctx->ctx_data_len = NSE_LAN_RXQ_CTX_LEN_IN_DWORD_AMBER;
-+	} else if (hw->mac_type == NSE_MAC_TYPE_MOONSTONE) {
-+		ret = nse_lan_rxq_ctx_generate_ms(ring, &ctx->ms);
-+		ctx->ctx_data_len = NSE_LAN_RXQ_CTX_LEN_IN_DWORD_MS;
-+	} else {
-+		ret = NSE_ERR_NOT_SUP;
-+	}
-+
-+	return ret;
-+}
-+
-+static bool
-+nse_lan_rxq_is_need_irqll_amber(struct nse_lan_rxq_ctx_amber *rctx, u16 *msix)
-+{
-+	bool ret = false;
-+
-+	if (rctx->data[1] & AM_LAN_RXQ_CTX_DESC_COALESC_EN)
-+		ret = true;
-+
-+	if (rctx->data[3] & AM_LAN_RXQ_CTX_RSC_EN)
-+		ret = true;
-+
-+	if ((rctx->data[3] & AM_LAN_RXQ_CTX_QTYPE_VIRTIO) &&
-+	    (rctx->data[5] || rctx->data[6]))
-+		ret = true;
-+
-+	/* relative ID inside PCI function */
-+	if (ret)
-+		*msix = AM_LAN_RXQ_CTX_MSIX_IDX_G(rctx->data[2]);
-+
-+	return ret;
-+}
-+
-+static bool
-+nse_lan_rxq_is_need_irqll_ms(struct nse_lan_rxq_ctx_ms *rctx, u16 *msix)
-+{
-+	bool ret = false;
-+
-+	if (rctx->data[1] & MS_LAN_RXQ_CTX_DESC_COALESC_EN)
-+		ret = true;
-+
-+	/* relative ID inside PCI function */
-+	if (ret)
-+		*msix = MS_LAN_RXQ_CTX_MSIX_IDX_G(rctx->data[2]);
-+
-+	return ret;
-+}
-+
-+static bool
-+nse_lan_rxq_is_need_irqll(struct nse_hw *hw, struct nse_lan_rxq_ctx *rctx, u16 *msix)
-+{
-+	if (hw->mac_type == NSE_MAC_TYPE_AMBER)
-+		return nse_lan_rxq_is_need_irqll_amber(&rctx->amber, msix);
-+	else if (hw->mac_type == NSE_MAC_TYPE_MOONSTONE)
-+		return nse_lan_rxq_is_need_irqll_ms(&rctx->ms, msix);
-+	else
-+		return false;
++	mb->ol_flags |= flags;
 +}
 +
 +static void
-+nse_lan_rxq_determine_irqll(struct nse_hw *hw, struct nse_vsi *vsi, struct nse_ring *ring)
++nse_process_mbuf_fields_from_rxd(struct rte_mbuf *mb, union nse_rx_desc *rxd)
 +{
-+	struct nse_lan_rxq_ctx *rctx = &ring->saved_lan_rxq_ctx;
-+	struct nse_pf *pf = vsi->pf;
-+	u16 msix;
-+
-+	ring->need_irqll = false;
-+	ring->irqll_msix = NSE_IRQLL_INVALD_MSIX;
-+
-+	if (!nse_lan_rxq_is_need_irqll(hw, rctx, &msix))
-+		return;
-+
-+	msix += pf->irq_space_start;
-+
-+	ring->need_irqll = true;
-+	ring->irqll_msix = msix;
++	nse_rxd_to_vlan_tci(mb, rxd);
++	nse_rxd_to_pkt_flags(mb, rxd);
 +}
 +
-+int
-+nse_setup_lan_rxq_ctx(struct nse_ring *ring)
++u16
++nse_recv_pkts(void *rx_queue, struct rte_mbuf **rx_pkts, u16 nb_pkts)
 +{
-+	struct nse_vsi *vsi = ring->vsi;
-+	struct nse_lan_rxq_ctx rlan_ctx;
-+	struct nse_pf *pf = vsi->pf;
-+	struct nse_hw *hw = vsi->hw;
-+	u16 pf_q, rxq_abs_id;
-+	int status, ret;
++	struct nse_rx_queue *rxq = rx_queue;
++	volatile union nse_rx_desc *rx_ring;
++	struct rte_eth_dev_data *dev_data;
++	volatile union nse_rx_desc *rxdp;
++	struct nse_rx_entry *sw_ring;
++	struct nse_rx_entry *rxe;
++	struct rte_mbuf *nmb_pay;
++	union nse_rx_desc rxd;
++	struct rte_mbuf *nmb;
++	struct rte_mbuf *rxm;
++	u16 rx_packet_len;
++	u16 rx_header_len;
++	u16 rx_stat_err0;
++	u16 nb_hold = 0;
++	u16 nb_rx = 0;
++	u64 dma_addr;
++	u16 rx_id;
 +
-+	/* rel ID inside PF rxq space */
-+	pf_q = ring->reg_idx;
-+	/* abs ID inside LAN rxq space */
-+	rxq_abs_id = pf->lan_rxq_space_start + pf_q;
++	dev_data = rxq->vsi->pf->dev_data;
++	rx_ring = rxq->rx_ring;
++	sw_ring = rxq->sw_ring;
++	rx_id = rxq->rx_tail;
 +
-+	ret = nse_lan_rxq_ctx_generate(ring, &rlan_ctx);
-+	if (ret) {
-+		nse_err_s(hw, ret,
-+			  "[%s] FAIL: lan_rxq_ctx_generate(qid_rel=%d, qid_abs=%d)",
-+			  __func__, pf_q, rxq_abs_id);
-+		return ret;
++	while (nb_rx < nb_pkts) {
++		rxdp = &rx_ring[rx_id];
++		rx_stat_err0 = le16_to_cpu(rxdp->wb.status_error0);
++
++		/* Check the DD bit first */
++		if (!(rx_stat_err0 & NSE_RXD_STATUS0_DD_M))
++			break;
++
++		rte_atomic_thread_fence(rte_memory_order_acquire);
++
++		/* allocate mbuf */
++		nmb = rte_mbuf_raw_alloc(rxq->mp);
++		if (unlikely(!nmb)) {
++			dev_data->rx_mbuf_alloc_failed++;
++			break;
++		}
++
++		rxd = *rxdp; /* copy descriptor in ring to temp variable */
++
++		nb_hold++;
++		rxe = &sw_ring[rx_id]; /* get corresponding mbuf in SW ring */
++		rx_id++;
++		if (unlikely(rx_id == rxq->nb_rx_desc))
++			rx_id = 0;
++		rxm = rxe->mbuf;
++		rxe->mbuf = nmb;
++		dma_addr = cpu_to_le64(rte_mbuf_data_iova_default(nmb));
++
++		if (!(rxq->offloads & RTE_ETH_RX_OFFLOAD_BUFFER_SPLIT)) {
++			/**
++			 * fill the read format of descriptor with physic address in
++			 * new allocated mbuf: nmb
++			 */
++			rxdp->read.hdr_addr = 0;
++			rxdp->read.pkt_addr = dma_addr;
++		} else {
++			/* allocate payload mbuf */
++			nmb_pay = rte_mbuf_raw_alloc(rxq->rxseg[1].mp);
++			if (unlikely(!nmb_pay)) {
++				dev_data->rx_mbuf_alloc_failed++;
++				rxe->mbuf = rxm;
++				nb_hold--;
++				if (unlikely(rx_id == 0))
++					rx_id = rxq->nb_rx_desc;
++
++				rx_id--;
++				rte_pktmbuf_free(nmb);
++				break;
++			}
++
++			nmb->next = nmb_pay;
++			nmb_pay->next = NULL;
++			nmb_pay->data_off = RTE_PKTMBUF_HEADROOM;
++
++			/**
++			 * fill the read format of descriptor with physic address in
++			 * new allocated mbuf: nmb
++			 */
++			rxdp->read.hdr_addr = dma_addr;
++			rxdp->read.pkt_addr = cpu_to_le64(rte_mbuf_data_iova_default(nmb_pay));
++		}
++
++		/* fill old mbuf with received descriptor: rxd */
++		rxm->data_off = RTE_PKTMBUF_HEADROOM;
++		rte_prefetch0(RTE_PTR_ADD(rxm->buf_addr, RTE_PKTMBUF_HEADROOM));
++		if (!(rxq->offloads & RTE_ETH_RX_OFFLOAD_BUFFER_SPLIT)) {
++			rxm->nb_segs = 1;
++			rxm->next = NULL;
++			/* calculate rx_packet_len of the received pkt */
++			rx_packet_len = le16_to_cpu(rxd.wb.pktlen_sph_reentry) &
++					NSE_RXD_PKT_LEN_M;
++			rxm->pkt_len = rx_packet_len;
++			rxm->data_len = rx_packet_len;
++		} else {
++			rxm->nb_segs = (u16)(rxm->nb_segs + rxm->next->nb_segs);
++			rxm->next->next = NULL;
++			/* calculate rx_packet_len of the received pkt */
++			rx_header_len = le16_to_cpu(rxd.wb.hdrlen_rsccnt) & NSE_RXD_HDR_LEN_M;
++			rx_packet_len = le16_to_cpu(rxd.wb.pktlen_sph_reentry) &
++					NSE_RXD_PKT_LEN_M;
++			rxm->data_len = rx_header_len;
++			rxm->pkt_len = rx_header_len + rx_packet_len;
++			rxm->next->data_len = rx_packet_len;
++
++#ifdef RTE_ETHDEV_DEBUG_RX
++			rte_pktmbuf_dump(stdout, rxm, rte_pktmbuf_pkt_len(rxm));
++#endif
++		}
++		rxm->port = rxq->port_id;
++		rxm->ol_flags = 0;
++
++		nse_process_mbuf_fields_from_rxd(rxm, &rxd);
++
++		/* copy old mbuf to rx_pkts */
++		rx_pkts[nb_rx++] = rxm;
 +	}
 +
-+	if (hw->debug_mask & NSE_DBG_LAN)
-+		nse_lan_rxq_ctx_dump(hw, pf_q, rxq_abs_id, &rlan_ctx, 0xFF);
-+
-+	/* here, for satety, we set TAIL to 0 before write rxq context */
-+	ring->tail = hw->hw_addr + NSE_REG_QRX_TAIL(pf_q);
-+	writel(0, ring->tail);
-+
-+	/* Absolute queue number out of 1K needs to be passed */
-+	status = nse_write_rxq_ctx(hw, vsi, &rlan_ctx, rxq_abs_id);
-+	if (status) {
-+		nse_err_s(hw, status,
-+			  "[%s] FAIL: Write LAN RXQ context for RXQ (qid_abs=%d)",
-+			  __func__, rxq_abs_id);
-+		return status;
-+	}
-+
-+	memcpy(&ring->saved_lan_rxq_ctx, &rlan_ctx, sizeof(rlan_ctx));
-+
-+	nse_lan_rxq_determine_irqll(hw, vsi, ring);
-+
-+	return 0;
-+}
-+
-+static void
-+nse_lan_txq_ctx_dump_amber(struct nse_hw *hw,
-+			   struct nse_lan_txq_ctx_amber *tlan_ctx,
-+			   u32 dump_dword_bitmap)
-+{
-+	u64 val64;
-+	u32 val32;
-+
-+	/* DATA[0]: BASE_low */
-+	/* DATA[1]: BASE_high, Port_id, Port_lock, Port_vld */
-+	if ((dump_dword_bitmap & BIT(0)) ||
-+	    (dump_dword_bitmap & BIT(1))) {
-+		nse_info(hw, "\t raw_data[0]: %X", tlan_ctx->data[0]);
-+		nse_info(hw, "\t raw_data[1]: %X", tlan_ctx->data[1]);
-+
-+		/* get the base */
-+		val64 = tlan_ctx->data[1] & AM_LAN_TXQ_CTX_BASE_HIGH_M;
-+		val64 <<= 32;
-+		val64 |= tlan_ctx->data[0];
-+		val64 <<= AM_LAN_TXQ_BASE_SHIFT;
-+		nse_info(hw, "BASE: 0x%lX", (unsigned long)val64);
-+
-+		val32 = AM_LAN_TXQ_CTX_PORT_ID_G(tlan_ctx->data[1]);
-+		nse_info(hw, "PORT_ID: %d", val32);
-+		val32 = !!(tlan_ctx->data[1] & AM_LAN_TXQ_CTX_PORT_LOCK);
-+		nse_info(hw, "PORT_LOCK: %d", val32);
-+		val32 = !!(tlan_ctx->data[1] & AM_LAN_TXQ_CTX_PORT_VLD);
-+		nse_info(hw, "PORT_VLD: %d", val32);
-+	}
-+
-+	/* DATA[2]: TC, SRC_VSI, TSYN_ENA, CPUID, WB_mode, TPHRDdesc, TPHRDdata, TPHWRdesc */
-+	if (dump_dword_bitmap & BIT(2)) {
-+		nse_info(hw, "\t raw_data[2]: %X", tlan_ctx->data[2]);
-+
-+		val32 = AM_LAN_TXQ_CTX_TC_G(tlan_ctx->data[2]);
-+		nse_info(hw, "TC: %d", val32);
-+		val32 = AM_LAN_TXQ_CTX_SRC_VSI_G(tlan_ctx->data[2]);
-+		nse_info(hw, "SRC_VSI: %d", val32);
-+		val32 = !!(tlan_ctx->data[2] & AM_LAN_TXQ_CTX_TSYN_ENA);
-+		nse_info(hw, "TSYN_ENA: %d", val32);
-+		val32 = AM_LAN_TXQ_CTX_CPUID_G(tlan_ctx->data[2]);
-+		nse_info(hw, "CPUID: %d", val32);
-+		val32 = AM_LAN_TXQ_CTX_WB_MODE_G(tlan_ctx->data[2]);
-+		nse_info(hw, "WB_MODE: %d", val32);
-+		val32 = !!(tlan_ctx->data[2] & AM_LAN_TXQ_CTX_TPHRDDESC);
-+		nse_info(hw, "TPHRDDESC: %d", val32);
-+		val32 = !!(tlan_ctx->data[2] & AM_LAN_TXQ_CTX_TPHRDDATA);
-+		nse_info(hw, "TPHRDDATA: %d", val32);
-+		val32 = !!(tlan_ctx->data[2] & AM_LAN_TXQ_CTX_TPHWRDESC);
-+		nse_info(hw, "TPHWRDESC: %d", val32);
-+	}
-+
-+	/* DATA[3]: CMPQ_ID, Qnum_in_func */
-+	if (dump_dword_bitmap & BIT(3)) {
-+		nse_info(hw, "\t raw_data[3]: %X", tlan_ctx->data[3]);
-+
-+		val32 = AM_LAN_TXQ_CTX_CMPQ_ID_G(tlan_ctx->data[3]);
-+		nse_info(hw, "CMPQ_ID: %d", val32);
-+		val32 = AM_LAN_TXQ_CTX_QNUM_IN_FUNC_G(tlan_ctx->data[3]);
-+		nse_info(hw, "QNUM_IN_FUNC: %d", val32);
-+	}
-+
-+	/* DATA[4]: Queue length, TSO_enabled_queue, Queue_type, LL */
-+	if (dump_dword_bitmap & BIT(4)) {
-+		nse_info(hw, "\t raw_data[4]: %X", tlan_ctx->data[4]);
-+
-+		val32 = AM_LAN_TXQ_CTX_QLEN_G(tlan_ctx->data[4]);
-+		nse_info(hw, "QLEN: %d", val32);
-+		val32 = !!(tlan_ctx->data[4] & AM_LAN_TXQ_CTX_TSO_ENA_QUEUE);
-+		nse_info(hw, "TSO_ENA: %d", val32);
-+		val32 = AM_LAN_TXQ_CTX_QTYPE_G(tlan_ctx->data[4]);
-+		nse_info(hw, "QTYPE: %d", val32);
-+		val32 = !!(tlan_ctx->data[4] & AM_LAN_TXQ_CTX_LL);
-+		nse_info(hw, "LL: %d", val32);
-+	}
-+
-+	/* DATA[5]: MSIx_idx, Cause_en, PF_NUM, Local_desc, desc_coalesce_en,
-+	 * statistic_en, statistic_cnt_id
++	rxq->rx_tail = rx_id;
++	/**
++	 * If the number of free RX descriptors is greater than the RX free
++	 * threshold of the queue, advance the receive tail register of queue.
++	 * Update that register with the value of the last processed RX
++	 * descriptor minus 1.
 +	 */
-+	if (dump_dword_bitmap & BIT(5)) {
-+		nse_info(hw, "\t raw_data[5]: %X", tlan_ctx->data[5]);
-+
-+		val32 = AM_LAN_TXQ_CTX_MSIX_IDX_G(tlan_ctx->data[5]);
-+		nse_info(hw, "MSIX_IDX: %d", val32);
-+		val32 = AM_LAN_TXQ_CTX_PF_ID_G(tlan_ctx->data[5]);
-+		nse_info(hw, "PF_ID: %d", val32);
-+		val32 = !!(tlan_ctx->data[5] & AM_LAN_TXQ_CTX_CAUSE_EN);
-+		nse_info(hw, "CAUSE_EN: %d", val32);
-+		val32 = !!(tlan_ctx->data[5] & AM_LAN_TXQ_CTX_LOCAL_DESC);
-+		nse_info(hw, "LOCAL_DESC: %d", val32);
-+		val32 = !!(tlan_ctx->data[5] & AM_LAN_TXQ_CTX_DESC_COALESCE_EN);
-+		nse_info(hw, "DESC_COALESCE_EN: %d", val32);
-+		val32 = !!(tlan_ctx->data[5] & AM_LAN_TXQ_CTX_STATS_EN);
-+		nse_info(hw, "STATS_EN: %d", val32);
-+		val32 = AM_LAN_TXQ_CTX_STATS_CNT_ID_G(tlan_ctx->data[5]);
-+		nse_info(hw, "STATS_CNT_ID: %d", val32);
++	nb_hold = (u16)(nb_hold + rxq->nb_rx_hold);
++	if (nb_hold > rxq->rx_free_thresh) {
++		rx_id = (u16)(rx_id == 0 ?
++			      (rxq->nb_rx_desc - 1) : (rx_id - 1));
++		/* write TAIL register */
++		rte_write32_wc(cpu_to_le32(rx_id), rxq->qrx_tail);
++		nb_hold = 0;
 +	}
++	rxq->nb_rx_hold = nb_hold;
 +
-+	if (dump_dword_bitmap & BIT(6)) {
-+		nse_info(hw, "\t raw_data[6]: %X", tlan_ctx->data[6]);
-+
-+		nse_info(hw, "vis_addr_lsb: %X", tlan_ctx->data[6]);
-+	}
-+
-+	if (dump_dword_bitmap & BIT(7)) {
-+		nse_info(hw, "\t raw_data[7]: %X", tlan_ctx->data[7]);
-+
-+		nse_info(hw, "vis_addr_msb: %X", tlan_ctx->data[7]);
-+	}
-+
-+	if (dump_dword_bitmap & BIT(8)) {
-+		nse_info(hw, "\t raw_data[8]: %X", tlan_ctx->data[8]);
-+
-+		val32 = !!(tlan_ctx->data[8] & AM_LAN_TXQ_CTX_DEV_WRAP_CNT);
-+		nse_info(hw, "DEV_WRAP_CNT: %d", val32);
-+		val32 = AM_LAN_TXQ_CTX_WBPTR_G(tlan_ctx->data[8]);
-+		nse_info(hw, "WBPTR: %d", val32);
-+		val32 = !!(tlan_ctx->data[8] & AM_LAN_TXQ_CTX_DRV_WRAP_CNT);
-+		nse_info(hw, "DRV_WRAP_CNT: %d", val32);
-+		val32 = AM_LAN_TXQ_CTX_WPTR_G(tlan_ctx->data[8]);
-+		nse_info(hw, "WPTR: %d", val32);
-+	}
-+
-+	if (dump_dword_bitmap & BIT(9)) {
-+		nse_info(hw, "\t raw_data[9]: %X", tlan_ctx->data[9]);
-+
-+		val32 = AM_LAN_TXQ_CTX_RPTR_G(tlan_ctx->data[9]);
-+		nse_info(hw, "RPTR: %d", val32);
-+		val32 = AM_LAN_TXQ_CTX_FPTR_G(tlan_ctx->data[9]);
-+		nse_info(hw, "FPTR: %d", val32);
-+	}
-+
-+	if (dump_dword_bitmap & BIT(10)) {
-+		nse_info(hw, "\t raw_data[10]: %X", tlan_ctx->data[10]);
-+
-+		val32 = !!(tlan_ctx->data[10] & AM_LAN_TXQ_CTX_RCV_QUANTA_CNT_UNFL);
-+		nse_info(hw, "RCV_QUANTA_CNT_UNFL: %d", val32);
-+		val32 = AM_LAN_TXQ_CTX_RCV_QUANTA_BYTE_G(tlan_ctx->data[10]);
-+		nse_info(hw, "RCV_QUANTA_BYTE: %d", val32);
-+	}
-+
-+	if (dump_dword_bitmap & BIT(11)) {
-+		nse_info(hw, "\t raw_data[11]: %X", tlan_ctx->data[11]);
-+
-+		val32 = AM_LAN_TXQ_CTX_ADJ_CNT_G(tlan_ctx->data[11]);
-+		nse_info(hw, "ADJ_CNT: %d", val32);
-+	}
-+
-+	if (dump_dword_bitmap & BIT(12)) {
-+		nse_info(hw, "\t raw_data[12]: %X", tlan_ctx->data[12]);
-+
-+		val32 = AM_LAN_TXQ_CTX_ACC_QUANTA_CONSUME_DESC_CNT_G(tlan_ctx->data[12]);
-+		nse_info(hw, "ACC_QUANTA_CONSUME_DESC_CNT: %d", val32);
-+		val32 = AM_LAN_TXQ_CTX_ACC_QUANTA_CNT_G(tlan_ctx->data[12]);
-+		nse_info(hw, "ACC_QUANTA_CNT: %d", val32);
-+		val32 = AM_LAN_TXQ_CTX_PREDICT_DESC_NUM_G(tlan_ctx->data[12]);
-+		nse_info(hw, "PREDICT_DESC_NUM: %d", val32);
-+	}
-+
-+	if (dump_dword_bitmap & BIT(13)) {
-+		nse_info(hw, "\t raw_data[13]: %X", tlan_ctx->data[13]);
-+		val32 = AM_LAN_TXQ_CTX_SUM_DESC_BSIZE_G(tlan_ctx->data[13]);
-+		nse_info(hw, "SUM_DESC_BSIZE: %d", val32);
-+	}
-+
-+	if (dump_dword_bitmap & BIT(14)) {
-+		nse_info(hw, "\t raw_data[14]: %X", tlan_ctx->data[14]);
-+
-+		val32 = AM_LAN_TXQ_CTX_PENDING_BYTE_G(tlan_ctx->data[14]);
-+		nse_info(hw, "PENDING_BYTE: %d", val32);
-+	}
++	/* return received packet in the burst */
++	return nb_rx;
 +}
 +
-+static void
-+nse_lan_txq_ctx_dump_ms(struct nse_hw *hw,
-+			struct nse_lan_txq_ctx_ms *tlan_ctx,
-+			u32 dump_dword_bitmap)
++#define NSE_LOOK_AHEAD 8
++
++static inline int
++nse_rx_scan_hw_ring(struct nse_rx_queue *rxq)
 +{
-+	u64 val64;
-+	u32 val32;
++	volatile union nse_rx_desc *rxdp;
++	s32 s[NSE_LOOK_AHEAD], nb_dd;
++	struct nse_rx_entry *rxep;
++	union nse_rx_desc rxd;
++	u16 pkt_len, hdr_len;
++	struct rte_mbuf *mb;
++	s32 i, j, nb_rx = 0;
++	u16 stat_err0;
 +
-+	/* DATA[0]: */
-+	/* DATA[1]: */
-+	if ((dump_dword_bitmap & BIT(0)) ||
-+	    (dump_dword_bitmap & BIT(1))) {
-+		nse_info(hw, "\t raw_data[0]: %X", tlan_ctx->data[0]);
-+		nse_info(hw, "\t raw_data[1]: %X", tlan_ctx->data[1]);
++	rxdp = &rxq->rx_ring[rxq->rx_tail];
++	rxep = &rxq->sw_ring[rxq->rx_tail];
 +
-+		/* get the base */
-+		val64 = tlan_ctx->data[1] & MS_LAN_TXQ_CTX_BASE_HIGH_M;
-+		val64 <<= 32;
-+		val64 |= tlan_ctx->data[0];
-+		val64 <<= MS_LAN_TXQ_BASE_SHIFT;
++	stat_err0 = le16_to_cpu(rxdp->wb.status_error0);
 +
-+		nse_info(hw, "BASE: 0x%lX", (unsigned long)val64);
-+	}
++	/* Make sure there is at least 1 packet to receive */
++	if (!(stat_err0 & NSE_RXD_STATUS0_DD_M))
++		return 0;
 +
-+	/* DATA[2]: */
-+
-+	if (dump_dword_bitmap & BIT(2)) {
-+		nse_info(hw, "\t raw_data[2]: %X", tlan_ctx->data[2]);
-+
-+		val32 = !!(tlan_ctx->data[2] & MS_LAN_TXQ_CTX_TPHWRDESC);
-+		nse_info(hw, "TPHWRDESC: %d", val32);
-+
-+		val32 = !!(tlan_ctx->data[2] & MS_LAN_TXQ_CTX_TPHRDDATA);
-+		nse_info(hw, "TPHRDDATA: %d", val32);
-+
-+		val32 = !!(tlan_ctx->data[2] & MS_LAN_TXQ_CTX_TPHRDDESC);
-+		nse_info(hw, "TPHRDDESC: %d", val32);
-+
-+		val32 = MS_LAN_TXQ_CTX_WB_MODE_G(tlan_ctx->data[2]);
-+		nse_info(hw, "WB_MODE: %d", val32);
-+
-+		val32 = MS_LAN_TXQ_CTX_CPUID_G(tlan_ctx->data[2]);
-+		nse_info(hw, "CPUID: %d", val32);
-+
-+		val32 = !!(tlan_ctx->data[2] & MS_LAN_TXQ_CTX_TSYN_ENA);
-+		nse_info(hw, "TSYN_ENA: %d", val32);
-+
-+		val32 = MS_LAN_TXQ_CTX_SRC_VSI_G(tlan_ctx->data[2]);
-+		nse_info(hw, "SRC_VSI: %d", val32);
-+
-+		val32 = MS_LAN_TXQ_CTX_TC_G(tlan_ctx->data[2]);
-+		nse_info(hw, "TC: %d", val32);
-+	}
-+
-+	/* DATA[3]: */
-+
-+	if (dump_dword_bitmap & BIT(3)) {
-+		nse_info(hw, "\t raw_data[3]: %X", tlan_ctx->data[3]);
-+
-+		val32 = MS_LAN_TXQ_CTX_QNUM_IN_FUNC_G(tlan_ctx->data[3]);
-+		nse_info(hw, "QNUM_IN_FUNC: %d", val32);
-+
-+		val32 = MS_LAN_TXQ_CTX_CMPQ_ID_G(tlan_ctx->data[3]);
-+		nse_info(hw, "CMPQ_ID: %d", val32);
-+	}
-+
-+	/* DATA[4]: */
-+	if (dump_dword_bitmap & BIT(4)) {
-+		nse_info(hw, "\t raw_data[4]: %X", tlan_ctx->data[4]);
-+
-+		val32 = !!(tlan_ctx->data[4] & MS_LAN_TXQ_CTX_LL);
-+		nse_info(hw, "LL: %d", val32);
-+
-+		val32 = MS_LAN_TXQ_CTX_QTYPE_G(tlan_ctx->data[4]);
-+		nse_info(hw, "QTYPE: %d", val32);
-+
-+		val32 = !!(tlan_ctx->data[4] & MS_LAN_TXQ_CTX_TSO_ENA_QUEUE);
-+		nse_info(hw, "TSO_ENA: %d", val32);
-+
-+		val32 = MS_LAN_TXQ_CTX_QLEN_G(tlan_ctx->data[4]);
-+		nse_info(hw, "QLEN: %d", val32);
-+	}
-+
-+	/* DATA[5]: MSIx_idx, Cause_en, PF_NUM, Local_desc, desc_coalesce_en, statistic_en,
-+	 * statistic_cnt_id
++	/**
++	 * Scan LOOK_AHEAD descriptors at a time to determine which
++	 * descriptors reference packets that are ready to be received.
 +	 */
++	for (i = 0; i < NSE_RX_MAX_BURST; i += NSE_LOOK_AHEAD,
++	     rxdp += NSE_LOOK_AHEAD, rxep += NSE_LOOK_AHEAD) {
++		/* Read desc statuses backwards to avoid race condition */
++		for (j = NSE_LOOK_AHEAD - 1; j >= 0; j--)
++			s[j] = le16_to_cpu(rxdp[j].wb.status_error0);
 +
-+	if (dump_dword_bitmap & BIT(5)) {
-+		nse_info(hw, "\t raw_data[5]: %X", tlan_ctx->data[5]);
++		rte_atomic_thread_fence(rte_memory_order_acquire);
 +
-+		val32 = !!(tlan_ctx->data[5] & MS_LAN_TXQ_CTX_DESC_COALESCE_EN);
-+		nse_info(hw, "DESC_COALESCE_EN: %d", val32);
++		/* Compute how many status bits were set */
++		for (j = 0, nb_dd = 0; j < NSE_LOOK_AHEAD; j++)
++			nb_dd += s[j] & NSE_RXD_STATUS0_DD_M;
 +
-+		val32 = !!(tlan_ctx->data[5] & MS_LAN_TXQ_CTX_CAUSE_EN);
-+		nse_info(hw, "CAUSE_EN: %d", val32);
++		nb_rx += nb_dd;
 +
-+		val32 = MS_LAN_TXQ_CTX_PF_ID_G(tlan_ctx->data[5]);
-+		nse_info(hw, "PF_ID: %d", val32);
++		/* Translate descriptor info to mbuf parameters */
++		for (j = 0; j < nb_dd; j++) {
++			mb = rxep[j].mbuf;
++			if (!(rxq->offloads & RTE_ETH_RX_OFFLOAD_BUFFER_SPLIT)) {
++				pkt_len = (le16_to_cpu(rxdp[j].wb.pktlen_sph_reentry) &
++					NSE_RXD_PKT_LEN_M);
++				mb->data_len = pkt_len;
++				mb->pkt_len = pkt_len;
++			} else {
++				mb->nb_segs = 2;
++				mb->next->next = NULL;
++				hdr_len = le16_to_cpu(rxdp[j].wb.hdrlen_rsccnt) &
++					NSE_RXD_HDR_LEN_M;
++				pkt_len = (le16_to_cpu(rxdp[j].wb.pktlen_sph_reentry) &
++					NSE_RXD_PKT_LEN_M);
++				mb->data_len = hdr_len;
++				mb->pkt_len = hdr_len + pkt_len;
++				mb->next->data_len = pkt_len;
++#ifdef RTE_ETHDEV_DEBUG_RX
++				rte_pktmbuf_dump(stdout, mb, rte_pktmbuf_pkt_len(mb));
++#endif
++			}
 +
-+		val32 = MS_LAN_TXQ_CTX_MSIX_IDX_G(tlan_ctx->data[5]);
-+		nse_info(hw, "MSIX_IDX: %d", val32);
++			mb->ol_flags = 0;
++
++			rxd = rxdp[j];
++			nse_process_mbuf_fields_from_rxd(mb, &rxd);
++		}
++
++		for (j = 0; j < NSE_LOOK_AHEAD; j++)
++			rxq->rx_stage[i + j] = rxep[j].mbuf;
++
++		if (nb_dd != NSE_LOOK_AHEAD)
++			break;
 +	}
 +
-+	if (dump_dword_bitmap & BIT(8)) {
-+		nse_info(hw, "\t raw_data[8]: %X", tlan_ctx->data[8]);
++	/* Clear software ring entries */
++	for (i = 0; i < nb_rx; i++)
++		rxq->sw_ring[rxq->rx_tail + i].mbuf = NULL;
 +
-+		val32 = !!(tlan_ctx->data[8] & MS_LAN_TXQ_CTX_DEV_WRAP_CNT);
-+		nse_info(hw, "DEV_WRAP_CNT: %d", val32);
++	PMD_RX_LOG(DEBUG, "port_id=%u, queue_id=%u, nb_rx=%d",
++		   rxq->port_id, rxq->queue_id, nb_rx);
 +
-+		val32 = MS_LAN_TXQ_CTX_WBPTR_G(tlan_ctx->data[8]);
-+		nse_info(hw, "WBPTR: %d", val32);
-+
-+		val32 = !!(tlan_ctx->data[8] & MS_LAN_TXQ_CTX_DRV_WRAP_CNT);
-+		nse_info(hw, "DRV_WRAP_CNT: %d", val32);
-+
-+		val32 = MS_LAN_TXQ_CTX_WPTR_G(tlan_ctx->data[8]);
-+		nse_info(hw, "WPTR: %d", val32);
-+	}
-+
-+	if (dump_dword_bitmap & BIT(9)) {
-+		nse_info(hw, "\t raw_data[9]: %X", tlan_ctx->data[9]);
-+
-+		val32 = MS_LAN_TXQ_CTX_RPTR_G(tlan_ctx->data[9]);
-+		nse_info(hw, "RPTR: %d", val32);
-+
-+		val32 = MS_LAN_TXQ_CTX_FPTR_G(tlan_ctx->data[9]);
-+		nse_info(hw, "FPTR: %d", val32);
-+	}
-+
-+	if (dump_dword_bitmap & BIT(10)) {
-+		nse_info(hw, "\t raw_data[10]: %X", tlan_ctx->data[10]);
-+
-+		val32 = !!(tlan_ctx->data[10] & MS_LAN_TXQ_CTX_RCV_QUANTA_CNT_UNFL);
-+		nse_info(hw, "RCV_QUANTA_CNT_UNFL: %d", val32);
-+
-+		val32 = MS_LAN_TXQ_CTX_RCV_QUANTA_BYTE_G(tlan_ctx->data[10]);
-+		nse_info(hw, "RCV_QUANTA_BYTE: %d", val32);
-+	}
++	return nb_rx;
 +}
 +
-+static void
-+nse_lan_txq_ctx_dump(struct nse_hw *hw, u16 qid_pf, u16 qid_abs,
-+		     struct nse_lan_txq_ctx *tlan_ctx,
-+		     u32 dump_dword_bitmap)
++static inline u16
++nse_rx_fill_from_stage(struct nse_rx_queue *rxq,
++		       struct rte_mbuf **rx_pkts,
++		       u16 nb_pkts)
 +{
-+	nse_info(hw, "TXQ context: qid_pf=%d, qid_abs=%d", qid_pf, qid_abs);
-+
-+	if (hw->mac_type == NSE_MAC_TYPE_AMBER)
-+		nse_lan_txq_ctx_dump_amber(hw, &tlan_ctx->amber,
-+					   dump_dword_bitmap);
-+	else if (hw->mac_type == NSE_MAC_TYPE_MOONSTONE)
-+		nse_lan_txq_ctx_dump_ms(hw, &tlan_ctx->ms, dump_dword_bitmap);
-+}
-+
-+static void
-+nse_lan_txq_ctx_generate_amber(struct nse_ring *ring,
-+			       struct nse_lan_txq_ctx_amber *ctx)
-+{
-+	struct nse_vsi *vsi = ring->vsi;
-+	struct nse_hw *hw = vsi->hw;
-+	u32 txcq_abs_id;
-+	u64 base;
-+
-+	/* clear the context structure first */
-+	memset(ctx, 0, sizeof(*ctx));
-+
-+	/* DATA[0]: BASE_low */
-+	/* BASE is in 16-byte units, leaving 60 bits. */
-+	base = ring->dma >> AM_LAN_TXQ_BASE_SHIFT;
-+	ctx->data[0] = (u32)AM_LAN_TXQ_CTX_BASE_LOW_S(base);
-+
-+	/* DATA[1]: BASE_high, Port_id, Port_lock, Port_vld */
-+	ctx->data[1] = AM_LAN_TXQ_CTX_BASE_HIGH_S((u32)(base >> 32));
-+	if (vsi->type != NSE_VSI_VF) {
-+		ctx->data[1] |= AM_LAN_TXQ_CTX_PORT_ID_S((u32)hw->lan_id);
-+		ctx->data[1] |= AM_LAN_TXQ_CTX_PORT_LOCK;
-+		ctx->data[1] |= AM_LAN_TXQ_CTX_PORT_VLD;
-+	}
-+
-+	/* DATA[2]: TC, SRC_VSI, TSYN_ENA, CPUID, WB_mode, TPHRDdesc, TPHRDdata, TPHWRdesc
-+	 *   explicitly set:
-+	 *     TC, SRC_VSI, TSYN_ENA, WB_mode
-+	 *   implicit = 0:
-+	 *     CPUID, TPHRDdesc, TPHRDdata, TPHWRdesc
-+	 */
-+	ctx->data[2] |= AM_LAN_TXQ_CTX_TC_S(0);
-+	ctx->data[2] |= AM_LAN_TXQ_CTX_SRC_VSI_S((u32)vsi->vsi_abs_num);
-+	if (vsi->type == NSE_VSI_PF)
-+		ctx->data[2] |= AM_LAN_TXQ_CTX_TSYN_ENA;
-+	if (vsi->sw_conf.lan_tx_use_cq)
-+		ctx->data[2] |= AM_LAN_TXQ_CTX_WB_MODE_CMPQ;
-+	else
-+		ctx->data[2] |= AM_LAN_TXQ_CTX_WB_MODE_DESCRIPTOR;
-+
-+	/* DATA[3]: CMPQ_ID, Qnum_in_func */
-+	if (vsi->sw_conf.lan_tx_use_cq) {
-+		txcq_abs_id = vsi->txcq_rings[ring->q_index]->abs_id;
-+		ctx->data[3] |= AM_LAN_TXQ_CTX_CMPQ_ID_S(txcq_abs_id);
-+		ctx->data[3] |= AM_LAN_TXQ_CTX_QNUM_IN_FUNC_S((u32)ring->q_index);
-+	}
-+
-+	/* DATA[4]: Queue length, TSO_enabled_queue, Queue_type, LL
-+	 *   explicitly set:
-+	 *      Queue length, TSO_enabled_queue
-+	 *      Queue_type = 0b = native descriptor
-+	 *
-+	 *   implicit = 0: LL
-+	 */
-+
-+	ctx->data[4] = AM_LAN_TXQ_CTX_QLEN_S((u32)ring->count);
-+	ctx->data[4] |= AM_LAN_TXQ_CTX_TSO_ENA_QUEUE;
-+	ctx->data[4] |= AM_LAN_TXQ_CTX_QTYPE_NATIVE;
-+
-+	/* DATA[5]: MSIx_idx, Cause_en, PF_NUM, Local_desc, desc_coalesce_en,
-+	 * statistic_en, statistic_cnt_id
-+	 *   explicitly set:
-+	 *     MSIx_idx, Cause_en, PF_NUM, desc_coalesce en
-+	 *
-+	 *   implicit = 0:
-+	 *     Local_desc, statistic_en, statistic_cnt_id
-+	 */
-+	ctx->data[5] |= AM_LAN_TXQ_CTX_MSIX_IDX_S((u32)vsi->txq_vec_map[ring->q_index]);
-+	if (vsi->txq_vec_map[ring->q_index])
-+		ctx->data[5] |= AM_LAN_TXQ_CTX_CAUSE_EN;
-+	ctx->data[5] |= AM_LAN_TXQ_CTX_PF_ID_S((u32)hw->pcore_pf_id);
-+	if (hw->devargs.lan_desc_cache & NSE_LAN_DESC_CACHE_TX)
-+		ctx->data[5] |= AM_LAN_TXQ_CTX_DESC_COALESCE_EN;
-+}
-+
-+static void
-+nse_lan_txq_ctx_generate_ms(struct nse_ring *ring,
-+			    struct nse_lan_txq_ctx_ms *ctx)
-+{
-+	struct nse_vsi *vsi = ring->vsi;
-+	struct nse_hw *hw = ring->hw;
-+	u32 txcq_abs_id;
-+	u64 base;
-+
-+	/* clear the context structure first */
-+	memset(ctx, 0, sizeof(*ctx));
-+
-+	/* DATA[0]: BASE_low */
-+	/* BASE is in 16-byte units, leaving 60 bits. */
-+	base = ring->dma >> MS_LAN_TXQ_BASE_SHIFT;
-+	ctx->data[0] = (u32)MS_LAN_TXQ_CTX_BASE_LOW_S(base);
-+
-+	/* DATA[1]: BASE_high */
-+	ctx->data[1] = MS_LAN_TXQ_CTX_BASE_HIGH_S((u32)(base >> 32));
-+
-+	/* DATA[2]: TC, SRC_VSI, TSYN_ENA, CPUID, WB_mode, TPHRDdesc,
-+	 * TPHRDdata, TPHWRdesc
-+	 */
-+	if (vsi->sw_conf.lan_tx_use_cq)
-+		ctx->data[2] |= MS_LAN_TXQ_CTX_WB_MODE_CMPQ;
-+	else
-+		ctx->data[2] |= MS_LAN_TXQ_CTX_WB_MODE_DESCRIPTOR;
-+	if (vsi->type == NSE_VSI_PF)
-+		ctx->data[2] |= MS_LAN_TXQ_CTX_TSYN_ENA;
-+	ctx->data[2] |= MS_LAN_TXQ_CTX_SRC_VSI_S((u32)vsi->vsi_abs_num);
-+	ctx->data[2] |= MS_LAN_TXQ_CTX_TC_S(0);
-+
-+	/* DATA[3]: CMPQ_ID, Qnum_in_func */
-+	if (vsi->sw_conf.lan_tx_use_cq) {
-+		txcq_abs_id = vsi->txcq_rings[ring->q_index]->abs_id;
-+		ctx->data[3] |= MS_LAN_TXQ_CTX_QNUM_IN_FUNC_S((u32)ring->q_index);
-+		ctx->data[3] |= MS_LAN_TXQ_CTX_CMPQ_ID_S(txcq_abs_id);
-+	}
-+
-+	/* DATA[4]: Queue length, TSO_enabled_queue, Queue_type, LL */
-+	ctx->data[4] |= MS_LAN_TXQ_CTX_QTYPE_NATIVE;
-+	ctx->data[4] |= MS_LAN_TXQ_CTX_TSO_ENA_QUEUE;
-+	ctx->data[4] |= MS_LAN_TXQ_CTX_QLEN_S((u32)ring->count);
-+
-+	/* DATA[5]: MSIx_idx, Cause_en, PF_NUM, Local_desc, desc_coalesce_en,
-+	 * statistic_en, statistic_cnt_id
-+	 */
-+	if (hw->devargs.lan_desc_cache & NSE_LAN_DESC_CACHE_TX)
-+		ctx->data[5] |= MS_LAN_TXQ_CTX_DESC_COALESCE_EN;
-+	ctx->data[5] |= MS_LAN_TXQ_CTX_MSIX_IDX_S((u32)vsi->txq_vec_map[ring->q_index]);
-+	if (vsi->txq_vec_map[ring->q_index])
-+		ctx->data[5] |= MS_LAN_TXQ_CTX_CAUSE_EN;
-+	ctx->data[5] |= MS_LAN_TXQ_CTX_PF_ID_S((u32)hw->pcore_pf_id);
-+}
-+
-+static void
-+nse_lan_txq_ctx_generate(struct nse_ring *ring, struct nse_lan_txq_ctx *ctx)
-+{
-+	struct nse_hw *hw = ring->hw;
-+
-+	if (hw->mac_type == NSE_MAC_TYPE_AMBER) {
-+		nse_lan_txq_ctx_generate_amber(ring, &ctx->amber);
-+		ctx->ctx_data_len = NSE_LAN_TXQ_CTX_LEN_IN_DWORD_AMBER;
-+	} else if (hw->mac_type == NSE_MAC_TYPE_MOONSTONE) {
-+		nse_lan_txq_ctx_generate_ms(ring, &ctx->ms);
-+		ctx->ctx_data_len = NSE_LAN_TXQ_CTX_LEN_IN_DWORD_MS;
-+	}
-+}
-+
-+static bool
-+nse_lan_txq_is_need_irqll_amber(struct nse_lan_txq_ctx_amber *tctx, u16 *msix)
-+{
-+	bool ret = false;
-+
-+	if (AM_LAN_TXQ_CTX_QTYPE_G(tctx->data[4]) == AM_LAN_TXQ_CTX_QTYPE_NATIVE) {
-+		if (AM_LAN_TXQ_CTX_WB_MODE_G(tctx->data[2]) ==
-+		    AM_LAN_TXQ_CTX_WB_MODE_DESCRIPTOR)
-+			ret = true;
-+	} else if (AM_LAN_TXQ_CTX_QTYPE_G(tctx->data[4]) == AM_LAN_TXQ_CTX_QTYPE_VIRTIO) {
-+		if (tctx->data[5] & AM_LAN_TXQ_CTX_DESC_COALESCE_EN)
-+			ret = true;
-+		if (tctx->data[7] || tctx->data[8])
-+			ret = true;
-+	}
-+
-+	/* relative ID inside PCI function */
-+	if (ret)
-+		*msix = AM_LAN_TXQ_CTX_MSIX_IDX_G(tctx->data[5]);
-+
-+	return ret;
-+}
-+
-+static bool
-+nse_lan_txq_is_need_irqll_ms(struct nse_lan_txq_ctx_ms *tctx, u16 *msix)
-+{
-+	bool ret = false;
-+
-+	if (MS_LAN_TXQ_CTX_WB_MODE_G(tctx->data[2]) == MS_LAN_TXQ_CTX_WB_MODE_DESCRIPTOR &&
-+	    MS_LAN_TXQ_CTX_QTYPE_G(tctx->data[4]) == MS_LAN_TXQ_CTX_QTYPE_NATIVE)
-+		ret = true;
-+
-+	/* relative ID inside PCI function */
-+	if (ret)
-+		*msix = MS_LAN_TXQ_CTX_MSIX_IDX_G(tctx->data[5]);
-+
-+	return ret;
-+}
-+
-+static bool
-+nse_lan_txq_is_need_irqll(struct nse_hw *hw,
-+			  struct nse_lan_txq_ctx *rctx, u16 *msix)
-+{
-+	if (hw->mac_type == NSE_MAC_TYPE_AMBER)
-+		return nse_lan_txq_is_need_irqll_amber(&rctx->amber, msix);
-+	else if (hw->mac_type == NSE_MAC_TYPE_MOONSTONE)
-+		return nse_lan_txq_is_need_irqll_ms(&rctx->ms, msix);
-+	else
-+		return false;
-+}
-+
-+static void
-+nse_lan_txq_determine_irqll(struct nse_ring *ring)
-+{
-+	struct nse_lan_txq_ctx *tctx = &ring->saved_lan_txq_ctx;
-+	struct nse_pf *pf = ring->pf;
-+	u16 msix;
-+
-+	ring->need_irqll = false;
-+	ring->irqll_msix = NSE_IRQLL_INVALD_MSIX;
-+
-+	if (!nse_lan_txq_is_need_irqll(ring->hw, tctx, &msix))
-+		return;
-+
-+	msix += pf->irq_space_start;
-+
-+	ring->need_irqll = true;
-+	ring->irqll_msix = msix;
-+}
-+
-+int nse_setup_lan_txq_ctx(struct nse_ring *ring)
-+{
-+	struct nse_lan_txq_ctx tlan_ctx;
-+	struct nse_vsi *vsi = ring->vsi;
-+	struct nse_pf *pf = vsi->pf;
-+	struct nse_hw *hw = vsi->hw;
-+	u16 pf_q, txq_abs_id;
-+	int status;
-+
-+	/* rel ID inside PF txq space */
-+	pf_q = ring->reg_idx;
-+	/* abs ID insider LAN txq space */
-+	txq_abs_id = pf->lan_txq_space_start + pf_q;
-+
-+	nse_lan_txq_ctx_generate(ring, &tlan_ctx);
-+	if (hw->debug_mask & NSE_DBG_LAN)
-+		nse_lan_txq_ctx_dump(hw, pf_q, txq_abs_id, &tlan_ctx, 0xFF);
-+
-+	/* here, for satety, we set TAIL to 0 before write txq context */
-+	ring->tail = hw->hw_addr + NSE_REG_QTX_DBELL(pf_q);
-+	writel(0, ring->tail);
-+
-+	/* Write into TXQ context */
-+	status = nse_write_txq_ctx(hw, vsi, &tlan_ctx, txq_abs_id);
-+	if (status) {
-+		nse_err_s(hw, status,
-+			  "[%s] FAIL: Write LAN TXQ context for TXQ (qid_abs=%d)",
-+			  __func__, txq_abs_id);
-+		return status;
-+	}
-+
-+	memcpy(&ring->saved_lan_txq_ctx, &tlan_ctx, sizeof(tlan_ctx));
-+
-+	nse_lan_txq_determine_irqll(ring);
-+
-+	writel(0, ring->tail);
-+
-+	return NSE_SUCCESS;
-+}
-+
-+static void
-+nse_lan_txcq_ctx_dump(struct nse_hw *hw, u16 qid_pf, u16 qid_abs,
-+		      struct nse_lan_txcq_ctx *cq_ctx,
-+		      u32 dump_dword_bitmap)
-+{
-+	u64 val64;
-+	u32 val32;
-+
-+	nse_info(hw, "LAN-TXCQ context: qid_pf=%d, qid_abs=%d", qid_pf, qid_abs);
-+
-+	/* DATA[0]: BASE_low */
-+	/* DATA[1]: BASE_high */
-+	if ((dump_dword_bitmap & BIT(0)) ||
-+	    (dump_dword_bitmap & BIT(1))) {
-+		nse_info(hw, "\t raw_data[0]: %X", cq_ctx->data[0]);
-+		nse_info(hw, "\t raw_data[1]: %X", cq_ctx->data[1]);
-+
-+		/* get the base */
-+		val64 = cq_ctx->data[1] & LAN_TXCQ_CTX_BASE_HIGH_M;
-+		val64 <<= 32;
-+		val64 |= cq_ctx->data[0];
-+		val64 <<= LAN_TXCQ_BASE_SHIFT;
-+		nse_info(hw, "BASE: 0x%lX", (unsigned long)val64);
-+	}
-+
-+	/* DATA[2]: Queue length */
-+	if (dump_dword_bitmap & BIT(2)) {
-+		nse_info(hw, "\t raw_data[2]: %X", cq_ctx->data[2]);
-+
-+		val32 = cq_ctx->data[2] & LAN_TXCQ_CTX_QLEN_M;
-+		nse_info(hw, "QLEN: %d (x 16 desc unit = %d)", val32, (val32 * 16));
-+	}
-+
-+	/* DATA[3]: src_vsi, desc_coalesce_en, cause_en, msix_idx, tphwr_desc, cpuid */
-+	if (dump_dword_bitmap & BIT(3)) {
-+		nse_info(hw, "\t raw_data[3]: %X", cq_ctx->data[3]);
-+
-+		val32 = LAN_TXCQ_CTX_SRC_VSI_G(cq_ctx->data[3]);
-+		nse_info(hw, "SRC_VSI: %d", val32);
-+
-+		val32 = !!(cq_ctx->data[3] & LAN_TXCQ_CTX_DESC_COALESCE_EN);
-+		nse_info(hw, "DESC_COALESCE_EN: %d", val32);
-+
-+		val32 = !!(cq_ctx->data[3] & LAN_TXCQ_CTX_CAUSE_EN);
-+		nse_info(hw, "CAUSE_EN: %d", val32);
-+
-+		val32 = LAN_TXCQ_CTX_MSIX_IDX_G(cq_ctx->data[3]);
-+		nse_info(hw, "MSIX_IDX: %d", val32);
-+
-+		val32 = !!(cq_ctx->data[3] & LAN_TXCQ_CTX_TPHWRDESC);
-+		nse_info(hw, "TPHWRDESC: %d", val32);
-+
-+		val32 = cq_ctx->data[3] & LAN_TXCQ_CTX_CPUID_M;
-+		nse_info(hw, "CPUID: %d", val32);
-+	}
-+
-+	/* DATA[4]: cq_wptr, generation */
-+	if (dump_dword_bitmap & BIT(4)) {
-+		nse_info(hw, "\t raw_data[4]: %X", cq_ctx->data[4]);
-+
-+		val32 = LAN_TXCQ_CTX_WPTR_G(cq_ctx->data[4]);
-+		nse_info(hw, "WPTR: %d", val32);
-+
-+		val32 = !!(cq_ctx->data[4] & LAN_TXCQ_CTX_GENERATION);
-+		nse_info(hw, "GENERATION: %d", val32);
-+	}
-+}
-+
-+static void
-+nse_lan_txcq_ctx_compare(struct nse_hw *hw, struct nse_lan_txcq_ctx *ctx_0,
-+			 struct nse_lan_txcq_ctx *ctx_1, u32 dword_num)
-+{
-+	u32 diff_dword_bitmap = 0;
-+	u32 i;
-+
-+	nse_info(hw, "Compare LAN-TX-CQ context: ctx_0 is saved one, ctx_1 is newly read one");
-+
-+	for (i = 0; i < 5 && i < dword_num; i++) {
-+		if (ctx_0->data[i] != ctx_1->data[i])
-+			diff_dword_bitmap |= BIT(i);
-+	}
-+
-+	if (!diff_dword_bitmap) {
-+		nse_info(hw, "Result: Same");
-+	} else {
-+		nse_info(hw, "!!! Result: Different, dump different parts");
-+		nse_lan_txcq_ctx_dump(hw, -1, -1, ctx_0, diff_dword_bitmap);
-+		nse_lan_txcq_ctx_dump(hw, -1, -1, ctx_1, diff_dword_bitmap);
-+	}
-+}
-+
-+static int
-+nse_lan_txcq_ctx_read(struct nse_hw *hw, struct nse_lan_txcq_ctx *cq_ctx,
-+		      u16 cq_abs_id)
-+{
-+	struct nse_aqc_read_write_lan_cq_ctx *cmd_data = NULL;
-+	struct nse_aq_desc desc;
-+	int i, ret;
-+
-+	if (!cq_ctx)
-+		return NSE_ERR_BAD_PTR;
-+
-+	cmd_data = rte_zmalloc(NULL, sizeof(*cmd_data), 0);
-+	if (!cmd_data)
-+		return NSE_ERR_NOMEM;
-+
-+	nse_fill_dflt_aq_common_hdr(hw, &cmd_data->hdr, NSE_VSI_INVAL_ID);
-+	cmd_data->cq_abs_id = cpu_to_le16(cq_abs_id);
-+
-+	nse_fill_dflt_aq_desc(&desc, NSE_AQ_OPC_CATEGORY_LAN,
-+			      NSE_AQ_OPC_READ_LAN_CQ_CTX);
-+
-+	ret = nse_aq_send_cmd(hw, &desc, cmd_data, sizeof(*cmd_data));
-+	if (!ret) {
-+		for (i = 0; i < NSE_LAN_TXCQ_CTX_LEN_IN_DWORD; i++)
-+			cq_ctx->data[i] = le32_to_cpu(cmd_data->ctx_data[i]);
-+	}
-+
-+	rte_free(cmd_data);
-+	return ret;
-+}
-+
-+static int
-+nse_lan_txcq_ctx_write(struct nse_hw *hw, struct nse_vsi *vsi,
-+		       struct nse_lan_txcq_ctx *cq_ctx,
-+		       u16 cq_abs_id)
-+{
-+	struct nse_aqc_read_write_lan_cq_ctx *cmd_data = NULL;
-+	struct nse_aq_desc desc;
-+	int i, ret;
-+
-+	if (!cq_ctx)
-+		return NSE_ERR_BAD_PTR;
-+
-+	cmd_data = rte_zmalloc(NULL, sizeof(*cmd_data), 0);
-+	if (!cmd_data)
-+		return NSE_ERR_NOMEM;
-+
-+	nse_fill_dflt_aq_common_hdr(hw, &cmd_data->hdr, vsi->vsi_abs_num);
-+	cmd_data->cq_abs_id = cpu_to_le16(cq_abs_id);
-+	for (i = 0; i < NSE_LAN_TXCQ_CTX_LEN_IN_DWORD; i++)
-+		cmd_data->ctx_data[i] = cpu_to_le32(cq_ctx->data[i]);
-+
-+	nse_fill_dflt_aq_desc(&desc, NSE_AQ_OPC_CATEGORY_LAN,
-+			      NSE_AQ_OPC_WRITE_LAN_CQ_CTX);
-+
-+	ret = nse_aq_send_cmd(hw, &desc, cmd_data, sizeof(*cmd_data));
-+
-+	rte_free(cmd_data);
-+	return ret;
-+}
-+
-+static void
-+nse_lan_txcq_ctx_generate(struct nse_ring *ring, struct nse_lan_txcq_ctx *ctx)
-+{
-+	struct nse_vsi *vsi = ring->vsi;
-+	struct nse_hw *hw = vsi->hw;
-+	u64 base;
-+
-+	/* clear the context structure first */
-+	memset(ctx, 0, sizeof(*ctx));
-+
-+	/* DATA[0]: BASE_low */
-+	base = (ring->dma >> LAN_TXCQ_BASE_SHIFT);
-+	ctx->data[0] = (u32)LAN_TXCQ_CTX_BASE_LOW(base);
-+
-+	/* DATA[1]: BASE_high */
-+	ctx->data[1] = LAN_TXCQ_CTX_BASE_HIGH((u32)(base >> 32));
-+
-+	/* DATA[2]: Queue length */
-+	ctx->data[2] = LAN_TXCQ_CTX_QLEN((u32)ring->count >> LAN_TXCQ_QLEN_SHIFT);
-+
-+	/* DATA[3]: src_vsi, desc_coalesce_en, cause_en, msix_idx, tphwr_desc, cpuid
-+	 * implicily:
-+	 *     tphwr_desc = 0
-+	 *     cpuid = 0
-+	 */
-+	ctx->data[3] = LAN_TXCQ_CTX_SRC_VSI_S((u32)vsi->vsi_abs_num);
-+	if (hw->devargs.lan_desc_cache & NSE_LAN_DESC_CACHE_TX)
-+		ctx->data[3] |= LAN_TXCQ_CTX_DESC_COALESCE_EN;
-+	if (vsi->txcq_vec_map[ring->q_index])
-+		ctx->data[3] |= LAN_TXCQ_CTX_CAUSE_EN;
-+	ctx->data[3] |= LAN_TXCQ_CTX_MSIX_IDX_S((u32)vsi->txcq_vec_map[ring->q_index]);
-+}
-+
-+static void
-+nse_lan_txcq_determine_irqll(struct nse_ring *cq_ring)
-+{
-+	struct nse_lan_txcq_ctx *cqctx = &cq_ring->saved_lan_txcq_ctx;
-+	struct nse_pf *pf = cq_ring->pf;
-+	u16 msix;
-+
-+	cq_ring->need_irqll = false;
-+	cq_ring->irqll_msix = NSE_IRQLL_INVALD_MSIX;
-+
-+	/* does not need irq */
-+	if (!(cqctx->data[3] & LAN_TXCQ_CTX_DESC_COALESCE_EN))
-+		return;
-+
-+	msix = LAN_TXCQ_CTX_MSIX_IDX_G(cqctx->data[3]);
-+	msix += pf->irq_space_start;
-+
-+	cq_ring->need_irqll = true;
-+	cq_ring->irqll_msix = msix;
-+}
-+
-+int
-+nse_setup_lan_txcq_ctx(struct nse_ring *cq_ring)
-+{
-+	struct nse_vsi *vsi = cq_ring->vsi;
-+	struct nse_hw *hw = cq_ring->hw;
-+	struct nse_lan_txcq_ctx cq_ctx;
-+	int status = NSE_SUCCESS;
-+
-+	nse_lan_txcq_ctx_generate(cq_ring, &cq_ctx);
-+
-+	if (hw->debug_mask & NSE_DBG_LAN)
-+		nse_lan_txcq_ctx_dump(hw, cq_ring->reg_idx, cq_ring->abs_id,
-+				      &cq_ctx, 0xFF);
-+
-+	status = nse_lan_txcq_ctx_write(hw, vsi, &cq_ctx, cq_ring->abs_id);
-+	if (status) {
-+		nse_err_s(hw, status,
-+			"[%s] FAIL: Write LAN-TX-CQ context for CQ (qid_abs=%d)",
-+			__func__, cq_ring->abs_id);
-+		return status;
-+	}
-+
-+	memcpy(&cq_ring->saved_lan_txcq_ctx, &cq_ctx, sizeof(cq_ctx));
-+
-+	nse_lan_txcq_determine_irqll(cq_ring);
-+
-+	/* here make a check */
-+	if (!(hw->debug_mask & NSE_DBG_LAN))
-+		return NSE_SUCCESS;
-+
-+	status = nse_lan_txcq_ctx_read(hw, &cq_ctx, cq_ring->abs_id);
-+	if (status) {
-+		nse_err_s(hw, status,
-+			"[%s] FAIL: Read LAN-TX-CQ context for CQ (qid_abs=%d)",
-+			__func__, cq_ring->abs_id);
-+		/* ignore the error, check it later in debugfs */
-+		status = NSE_SUCCESS;
-+	} else {
-+		nse_lan_txcq_ctx_compare(hw, &cq_ring->saved_lan_txcq_ctx,
-+					 &cq_ctx, 5);
-+	}
-+
-+	return status;
-+}
-diff --git a/drivers/net/nse/nse_lan_tx_rx.h b/drivers/net/nse/nse_lan_tx_rx.h
-new file mode 100644
-index 0000000000..6c3e7b7b38
---- /dev/null
-+++ b/drivers/net/nse/nse_lan_tx_rx.h
-@@ -0,0 +1,546 @@
-+/* SPDX-License-Identifier: BSD-3-Clause */
-+/* Copyright (c) 2015 - 2026 Beijing WangXun Technology Co., Ltd. */
-+
-+#ifndef _NSE_LAN_TX_RX_H_
-+#define _NSE_LAN_TX_RX_H_
-+
-+/* Max header size can be 2K - 64 bytes */
-+#define NSE_RX_HDR_BUF_SIZE		(2048 - 64)
-+
-+/* Match the AQ context array length. */
-+#define NSE_LAN_RXQ_CTX_LEN_IN_DWORD_MAX	32
-+#define NSE_LAN_RXQ_CTX_LEN_IN_DWORD_AMBER	11
-+#define NSE_LAN_RXQ_CTX_LEN_IN_DWORD_MS		11
-+#define NSE_LAN_TXQ_CTX_LEN_IN_DWORD_MAX	32
-+#define NSE_LAN_TXQ_CTX_LEN_IN_DWORD_AMBER	15
-+#define NSE_LAN_TXQ_CTX_LEN_IN_DWORD_MS		11
-+#define NSE_LAN_TXCQ_CTX_LEN_IN_DWORD		5
-+
-+union nse_32b_rx_desc {
-+	struct {
-+		__le64 pkt_addr; /* Packet buffer address */
-+		__le64 hdr_addr; /* Header buffer address */
-+				 /* bit 0 of hdr_addr is DD bit */
-+		__le64 rsvd1;
-+		__le64 rsvd2;
-+	} read;
-+	struct {
-+		/* Word 0 */
-+		u8 rxdid;
-+		u8 qsrc_sport_md01valid;
-+		__le16 l2tag1_nextp; /* Word 1 */
-+		__le16 md0; /* Word 2 */
-+		__le16 md1; /* Word 3 */
-+		__le16 status_error0; /* Word 4 */
-+		/* Word 5 */
-+		u8 ptype;
-+		u8 misc;
-+		__le16 pktlen_sph_reentry; /* Word 6 */
-+		__le16 hdrlen_rsccnt; /* Word 7 */
-+		/* Word 8 */
-+		u8 status_error1;
-+		u8 ts_low;
-+
-+		__le16 md6; /* Word 9 */
-+		/* Word 10, 11*/
-+		__le16 l2tag2_1st;
-+		__le16 l2tag2_2nd;
-+		/* Word 12, 13 */
-+		__le16 md2;
-+		__le16 md3;
-+		/* Word 14, 15 */
-+		union {
-+			struct {
-+				__le16 md4;
-+				__le16 md5;
-+			};
-+			__le32 ts_high;
-+		};
-+	} wb; /* writeback */
-+};
-+
-+union nse_16b_rx_desc {
-+	struct {
-+		__le64 pkt_addr; /* Packet buffer address */
-+		__le64 hdr_addr; /* Header buffer address */
-+	} read;
-+	struct {
-+		/* Word 0 */
-+		u8 rxdid;
-+		u8 qsrc_sport_md01valid;
-+		__le16 l2tag1_nextp; /* Word 1 */
-+		__le16 md0; /* Word 2 */
-+		__le16 md1; /* Word 3 */
-+		__le16 status_error0; /* Word 4 */
-+		/* Word 5 */
-+		u8 ptype;
-+		u8 misc;
-+		__le16 pktlen_sph_reentry; /* Word 6 */
-+		__le16 hdrlen_rsccnt; /* Word 7 */
-+	} wb; /* writeback */
-+};
-+
-+/* in 128-byte units - common to amber and moostone */
-+#define NSE_LAN_RXQ_CTX_DBUFF_SHIFT		7
-+
-+/* BASE is in 16-byte units -  common to amber and moostone */
-+#define NSE_LAN_RXQ_BASE_SHIFT			4
-+
-+/*****************************************************************************
-+ * Rx Descriptor
-+ *****************************************************************************/
-+struct __rte_packed_begin nse_lan_rxq_ctx_amber {
-+	u32 data[NSE_LAN_RXQ_CTX_LEN_IN_DWORD_AMBER];
-+} __rte_packed_end;
-+
-+/* @nse_lan_rxq_ctx_amber.data[0]: BASE_low */
-+#define AM_LAN_RXQ_BASE_SHIFT			4
-+#define AM_LAN_RXQ_CTX_BASE_LOW_M		NSE_M(0xFFFFFFFF, 0)
-+#define AM_LAN_RXQ_CTX_BASE_LOW_S(v)		NSE_S((v), 0xFFFFFFFF, 0)
-+/* @nse_lan_rxq_ctx_amber.data[1]: BASE_high, TPHRDesc, TPHWDesc, Desc_coalesc_en, Cause_en */
-+#define AM_LAN_RXQ_CTX_BASE_HIGH_M		NSE_M(0xFFFFFFF, 0)
-+#define AM_LAN_RXQ_CTX_BASE_HIGH_S(v)		NSE_S((v), 0xFFFFFFF, 0)
-+#define AM_LAN_RXQ_CTX_TPHRDESC			BIT(28)
-+#define AM_LAN_RXQ_CTX_TPHWDESC			BIT(29)
-+#define AM_LAN_RXQ_CTX_DESC_COALESC_EN		BIT(30)
-+#define AM_LAN_RXQ_CTX_CAUSE_EN			BIT(31)
-+/* @nse_lan_rxq_ctx_amber.data[2]: Msix_idx, DBUFF, HBUFF, CPUID, TS */
-+#define AM_LAN_RXQ_CTX_MSIX_IDX_S(v)		NSE_S((v), 0x3FF, 0)
-+#define AM_LAN_RXQ_CTX_MSIX_IDX_G(v)		NSE_G((v), 0x3FF, 0)
-+#define AM_LAN_RXQ_CTX_DBUFF_SHIFT		NSE_LAN_RXQ_CTX_DBUFF_SHIFT
-+#define AM_LAN_RXQ_CTX_DBUFF_S(v)		NSE_S((v), 0x7F, 10)
-+#define AM_LAN_RXQ_CTX_DBUFF_G(v)		NSE_G((v), 0x7F, 10)
-+#define AM_LAN_RXQ_CTX_HBUFF_SHIFT		6
-+#define AM_LAN_RXQ_CTX_HBUFF_S(v)		NSE_S((v), 0x1F, 17)
-+#define AM_LAN_RXQ_CTX_HBUFF_G(v)		NSE_G((v), 0x1F, 17)
-+#define AM_LAN_RXQ_CTX_CPUID_S(v)		NSE_S((v), 0xFF, 22)
-+#define AM_LAN_RXQ_CTX_CPUID_G(v)		NSE_G((v), 0xFF, 22)
-+#define AM_LAN_RXQ_CTX_TS			BIT(30)
-+/* @nse_lan_rxq_ctx_amber.data[3]:
-+ * QLEN, Rsc_en, Rsc_max_buf, Rsc_overflow, DTYPE, DSIZE, L2TSEL, L2TAG_STRIP_EN, TPHData,
-+ * TPHHead, LRXQTRESH, LL, Pf_num, Drop_ctrl, QTYPE(native or virtio)
-+ */
-+#define AM_LAN_RXQ_CTX_QLEN_S(v)		NSE_S((v), 0x1FFF, 0)
-+#define AM_LAN_RXQ_CTX_QLEN_G(v)		NSE_G((v), 0x1FFF, 0)
-+#define AM_LAN_RXQ_CTX_RSC_EN			BIT(13)
-+#define AM_LAN_RXQ_CTX_RSC_MAX_BUF_G(v)		NSE_G((v), 0x3, 14)
-+#define AM_LAN_RXQ_CTX_RSC_MAX_BUF_1_BUF	NSE_S(0x0, 0x3, 14)
-+#define AM_LAN_RXQ_CTX_RSC_MAX_BUF_4_BUF	NSE_S(0x1, 0x3, 14)
-+#define AM_LAN_RXQ_CTX_RSC_MAX_BUF_8_BUF	NSE_S(0x2, 0x3, 14)
-+#define AM_LAN_RXQ_CTX_RSC_MAX_BUF_16_BUF	NSE_S(0x3, 0x3, 14)
-+#define AM_LAN_RXQ_CTX_RSC_OVERFLOW		BIT(16)
-+#define AM_LAN_RXQ_CTX_DTYPE_G(v)		NSE_G((v), 0x1, 17)
-+#define AM_LAN_RXQ_CTX_DTYPE_SINGLE_BUF_DESC	NSE_S(0x0, 0x1, 17)
-+#define AM_LAN_RXQ_CTX_DTYPE_HEADER_SPLIT_DESC	NSE_S(0x1, 0x1, 17)
-+#define AM_LAN_RXQ_CTX_DSIZE_G(v)		NSE_G((v), 0x1, 18)
-+#define AM_LAN_RXQ_CTX_DSIZE_16B		NSE_S(0x0, 0x1, 18)
-+#define AM_LAN_RXQ_CTX_DSIZE_32B		NSE_S(0x1, 0x1, 18)
-+#define AM_LAN_RXQ_CTX_L2TSEL			BIT(19)
-+#define AM_LAN_RXQ_CTX_L2TAG_STRIP_EN		BIT(20)
-+#define AM_LAN_RXQ_CTX_TPHDATA			BIT(21)
-+#define AM_LAN_RXQ_CTX_TPHHEAD			BIT(22)
-+#define AM_LAN_RXQ_CTX_LRXQTRESH_S(v)		NSE_S((v), 0x7, 23)
-+#define AM_LAN_RXQ_CTX_LRXQTRESH_G(v)		NSE_G((v), 0x7, 23)
-+#define AM_LAN_RXQ_CTX_LL			BIT(26)
-+#define AM_LAN_RXQ_CTX_PF_NUM_S(v)		NSE_S((v), 0x3, 27)
-+#define AM_LAN_RXQ_CTX_PF_NUM_G(v)		NSE_G((v), 0x3, 27)
-+#define AM_LAN_RXQ_CTX_DROP_CTRL_G(v)		NSE_G((v), 0x3, 29)
-+#define AM_LAN_RXQ_CTX_DROP_CTRL_ALLOW_DROP	NSE_S(0x0, 0x3, 29)
-+#define AM_LAN_RXQ_CTX_DROP_CTRL_DROP_WAIT	NSE_S(0x1, 0x3, 29)
-+#define AM_LAN_RXQ_CTX_QTYPE_G(v)		NSE_G((v), 0x1, 31)
-+#define AM_LAN_RXQ_CTX_QTYPE_NATIVE		0
-+#define AM_LAN_RXQ_CTX_QTYPE_VIRTIO		BIT(31)
-+/* @nse_lan_rxq_ctx_amber.data[4]:
-+ * RXDID, HSPLIT_0, HSPLIT_1, VSI, Statistic_cnt_id, Statistic_en
-+ */
-+#define AM_LAN_RXQ_CTX_RXDID_S(v)		NSE_S((v), 0xF, 0)
-+#define AM_LAN_RXQ_CTX_RXDID_G(v)		NSE_G((v), 0xF, 0)
-+#define AM_LAN_RXQ_CTX_HSPLIT0_G(v)		NSE_G((v), 0xF, 4)
-+#define AM_LAN_RXQ_CTX_HSPLIT0_NO_SPLIT		NSE_S(0x0, 0xF, 4)
-+#define AM_LAN_RXQ_CTX_HSPLIT0_SPLIT_L2		NSE_S(0x1, 0xF, 4)
-+#define AM_LAN_RXQ_CTX_HSPLIT0_SPLIT_IP		NSE_S(0x2, 0xF, 4)
-+#define AM_LAN_RXQ_CTX_HSPLIT0_SPLIT_TCP_UDP	NSE_S(0x4, 0xF, 4)
-+#define AM_LAN_RXQ_CTX_HSPLIT1_G(v)		NSE_G((v), 0x3, 8)
-+#define AM_LAN_RXQ_CTX_HSPLIT1_NO_SPLIT		NSE_S(0x0, 0x3, 8)
-+#define AM_LAN_RXQ_CTX_HSPLIT1_SPLIT_L2		NSE_S(0x1, 0x3, 8)
-+#define AM_LAN_RXQ_CTX_HSPLIT1_SPLIT_ALWAYS	NSE_S(0x2, 0x3, 8)
-+#define AM_LAN_RXQ_CTX_VSI_S(v)			NSE_S((v), 0xFF, 10)
-+#define AM_LAN_RXQ_CTX_VSI_G(v)			NSE_G((v), 0xFF, 10)
-+#define AM_LAN_RXQ_CTX_STATS_CNT_ID_S(v)	NSE_S((v), 0xF, 18)
-+#define AM_LAN_RXQ_CTX_STATS_CNT_ID_G(v)	NSE_G((v), 0xF, 18)
-+#define AM_LAN_RXQ_CTX_STATS_EN			BIT(22)
-+/* @nse_lan_rxq_ctx_amber.data[5]: vis_addr_l */
-+/* @nse_lan_rxq_ctx_amber.data[6]: vis_addr_h */
-+#define AM_LAN_RXQ_CTX_VIS_ADDR_L_S(v)		NSE_S((v), 0xFFFFFFFF, 0)
-+#define AM_LAN_RXQ_CTX_VIS_ADDR_L_G(v)		NSE_G((v), 0xFFFFFFFF, 0)
-+#define AM_LAN_RXQ_CTX_VIS_ADDR_H_S(v)		NSE_S((v), 0xFFFFFFFF, 0)
-+#define AM_LAN_RXQ_CTX_VIS_ADDR_H_G(v)		NSE_G((v), 0xFFFFFFFF, 0)
-+/* @nse_lan_rxq_ctx_amber.data[7]: TAIL, TAIL_WRAP_CNT, HEAD, HEAD_WRAP_CNT */
-+#define AM_LAN_RXQ_CTX_HEAD_WRAP_CNT		BIT(31)
-+#define AM_LAN_RXQ_CTX_HEAD_S(v)		NSE_S((v), 0x1FFF, 16)
-+#define AM_LAN_RXQ_CTX_HEAD_G(v)		NSE_G((v), 0x1FFF, 16)
-+#define AM_LAN_RXQ_CTX_TAIL_WRAP_CNT		BIT(15)
-+#define AM_LAN_RXQ_CTX_TAIL_S(v)		NSE_S((v), 0x1FFF, 0)
-+#define AM_LAN_RXQ_CTX_TAIL_G(v)		NSE_G((v), 0x1FFF, 0)
-+/* @nse_lan_rxq_ctx_amber.data[8]: fetch, fetch_wrap_cnt, pre_used, pre_used_wrap_cnt */
-+#define AM_LAN_RXQ_CTX_PRE_USED_WRAP_CNT	BIT(29)
-+#define AM_LAN_RXQ_CTX_PRE_USED_S(v)		NSE_S((v), 0x1FFF, 16)
-+#define AM_LAN_RXQ_CTX_PRE_USED_G(v)		NSE_G((v), 0x1FFF, 16)
-+#define AM_LAN_RXQ_CTX_FETCH_WRAP_CNT		BIT(13)
-+#define AM_LAN_RXQ_CTX_FETCH_S(v)		NSE_S((v), 0x1FFF, 0)
-+#define AM_LAN_RXQ_CTX_FETCH_G(v)		NSE_G((v), 0x1FFF, 0)
-+/* @nse_lan_rxq_ctx_amber.data[9]: qmrd_cnt, real_cnt */
-+#define AM_LAN_RXQ_CTX_QMRD_CNT_S(v)		NSE_S((v), 0xFF, 16)
-+#define AM_LAN_RXQ_CTX_QMRD_CNT_G(v)		NSE_G((v), 0xFF, 16)
-+#define AM_LAN_RXQ_CTX_REAL_CNT_S(v)		NSE_S((v), 0x1FFF, 0)
-+#define AM_LAN_RXQ_CTX_REAL_CNT_G(v)		NSE_G((v), 0x1FFF, 0)
-+/* @nse_lan_rxq_ctx_amber.data[10]: virtio_desc_len, est_cnt */
-+#define AM_LAN_RXQ_CTX_VIRTIO_DESC_LEN_S(v)	NSE_S((v), 0x3FFF, 16)
-+#define AM_LAN_RXQ_CTX_VIRTIO_DESC_LEN_G(v)	NSE_G((v), 0x3FFF, 16)
-+#define AM_LAN_RXQ_CTX_EST_CNT_S(v)		NSE_S((v), 0x3FFF, 0)
-+#define AM_LAN_RXQ_CTX_EST_CNT_G(v)		NSE_G((v), 0x3FFF, 0)
-+
-+struct __rte_packed_begin nse_lan_rxq_ctx_ms {
-+	u32 data[NSE_LAN_RXQ_CTX_LEN_IN_DWORD_MS];
-+} __rte_packed_end;
-+
-+/* @nse_lan_rxq_ctx_ms.data[0] */
-+#define MS_LAN_RXQ_BASE_SHIFT			4
-+#define MS_LAN_RXQ_CTX_BASE_LOW_M		NSE_M(0xFFFFFFFF, 0)
-+#define MS_LAN_RXQ_CTX_BASE_LOW_S(v)		NSE_S((v), 0xFFFFFFFF, 0)
-+/* @nse_lan_rxq_ctx_ms.data[1] */
-+#define MS_LAN_RXQ_CTX_CAUSE_EN			BIT(31)
-+#define MS_LAN_RXQ_CTX_DESC_COALESC_EN		BIT(30)
-+#define MS_LAN_RXQ_CTX_TPHWDESC			BIT(29)
-+#define MS_LAN_RXQ_CTX_TPHRDESC			BIT(28)
-+#define MS_LAN_RXQ_CTX_BASE_HIGH_M		NSE_M(0xFFFFFFF, 0)
-+#define MS_LAN_RXQ_CTX_BASE_HIGH_S(v)		NSE_S((v), 0xFFFFFFF, 0)
-+/* @nse_lan_rxq_ctx_ms.data[2] */
-+#define MS_LAN_RXQ_CTX_TS			BIT(30)
-+#define MS_LAN_RXQ_CTX_CPUID_S(v)		NSE_S((v), 0xFF, 22)
-+#define MS_LAN_RXQ_CTX_CPUID_G(v)		NSE_G((v), 0xFF, 22)
-+#define MS_LAN_RXQ_CTX_DBUFF_SHIFT		NSE_LAN_RXQ_CTX_DBUFF_SHIFT
-+#define MS_LAN_RXQ_CTX_DBUFF_S(v)		NSE_S((v), 0x7F, 10)
-+#define MS_LAN_RXQ_CTX_DBUFF_G(v)		NSE_G((v), 0x7F, 10)
-+#define MS_LAN_RXQ_CTX_MSIX_IDX_S(v)		NSE_S((v), 0x3FF, 0)
-+#define MS_LAN_RXQ_CTX_MSIX_IDX_G(v)		NSE_G((v), 0x3FF, 0)
-+/* @nse_lan_rxq_ctx_ms.data[3] */
-+#define MS_LAN_RXQ_CTX_DROP_CTRL_G(v)		NSE_G((v), 0x3, 29)
-+#define MS_LAN_RXQ_CTX_DROP_CTRL_ALLOW_DROP	NSE_S(0x0, 0x3, 29)
-+#define MS_LAN_RXQ_CTX_DROP_CTRL_DROP_WAIT	NSE_S(0x1, 0x3, 29)
-+#define MS_LAN_RXQ_CTX_PF_NUM_S(v)		NSE_S((v), 0x3, 27)
-+#define MS_LAN_RXQ_CTX_PF_NUM_G(v)		NSE_G((v), 0x3, 27)
-+#define MS_LAN_RXQ_CTX_LRXQTRESH_S(v)		NSE_S((v), 0x7, 23)
-+#define MS_LAN_RXQ_CTX_LRXQTRESH_G(v)		NSE_G((v), 0x7, 23)
-+#define MS_LAN_RXQ_CTX_TPHDATA			BIT(21)
-+#define MS_LAN_RXQ_CTX_L2TAG_STRIP_EN		BIT(20)
-+#define MS_LAN_RXQ_CTX_L2TSEL			BIT(19)
-+#define MS_LAN_RXQ_CTX_DSIZE_G(v)		NSE_G((v), 0x1, 18)
-+#define MS_LAN_RXQ_CTX_DSIZE_16B		NSE_S(0x0, 0x1, 18)
-+#define MS_LAN_RXQ_CTX_DSIZE_32B		NSE_S(0x1, 0x1, 18)
-+#define MS_LAN_RXQ_CTX_QLEN_S(v)		NSE_S((v), 0x1FFF, 0)
-+#define MS_LAN_RXQ_CTX_QLEN_G(v)		NSE_G((v), 0x1FFF, 0)
-+/* @nse_lan_rxq_ctx_ms.data[4] */
-+#define MS_LAN_RXQ_CTX_VSI_S(v)			NSE_S((v), 0x7, 10)
-+#define MS_LAN_RXQ_CTX_VSI_G(v)			NSE_G((v), 0x7, 10)
-+/* @nse_lan_rxq_ctx_ms.data[5]: not used in ms */
-+/* @nse_lan_rxq_ctx_ms.data[6]: not used in ms */
-+/* @nse_lan_rxq_ctx_ms.data[7] */
-+#define MS_LAN_RXQ_CTX_HEAD_WRAP_CNT		BIT(31)
-+#define MS_LAN_RXQ_CTX_HEAD_S(v)		NSE_S((v), 0x1FFF, 16)
-+#define MS_LAN_RXQ_CTX_HEAD_G(v)		NSE_G((v), 0x1FFF, 16)
-+#define MS_LAN_RXQ_CTX_TAIL_WRAP_CNT		BIT(15)
-+#define MS_LAN_RXQ_CTX_TAIL_S(v)		NSE_S((v), 0x1FFF, 0)
-+#define MS_LAN_RXQ_CTX_TAIL_G(v)		NSE_G((v), 0x1FFF, 0)
-+/* @nse_lan_rxq_ctx_ms.data[8] */
-+#define MS_LAN_RXQ_CTX_PRE_USED_WRAP_CNT	BIT(29)
-+#define MS_LAN_RXQ_CTX_PRE_USED_S(v)		NSE_S((v), 0x1FFF, 16)
-+#define MS_LAN_RXQ_CTX_PRE_USED_G(v)		NSE_G((v), 0x1FFF, 16)
-+#define MS_LAN_RXQ_CTX_FETCH_WRAP_CNT		BIT(13)
-+#define MS_LAN_RXQ_CTX_FETCH_S(v)		NSE_S((v), 0x1FFF, 0)
-+#define MS_LAN_RXQ_CTX_FETCH_G(v)		NSE_G((v), 0x1FFF, 0)
-+/* @nse_lan_rxq_ctx_ms.data[9] */
-+#define MS_LAN_RXQ_CTX_QMRD_CNT_S(v)		NSE_S((v), 0xFF, 16)
-+#define MS_LAN_RXQ_CTX_QMRD_CNT_G(v)		NSE_G((v), 0xFF, 16)
-+#define MS_LAN_RXQ_CTX_REAL_CNT_S(v)		NSE_S((v), 0x1FFF, 0)
-+#define MS_LAN_RXQ_CTX_REAL_CNT_G(v)		NSE_G((v), 0x1FFF, 0)
-+/* @nse_lan_rxq_ctx_ms.data[10] */
-+#define MS_LAN_RXQ_CTX_EST_CNT_S(v)		NSE_S((v), 0x3FFF, 0)
-+#define MS_LAN_RXQ_CTX_EST_CNT_G(v)		NSE_G((v), 0x3FFF, 0)
-+
-+/*****************************************************************************
-+ * LAN RXQ Context
-+ *****************************************************************************/
-+struct __rte_packed_begin nse_lan_rxq_ctx {
-+	union {
-+		u32 data[NSE_LAN_RXQ_CTX_LEN_IN_DWORD_MAX];
-+		struct nse_lan_rxq_ctx_amber amber;
-+		struct nse_lan_rxq_ctx_ms ms;
-+	};
-+
-+	u32 ctx_data_len;
-+} __rte_packed_end;
-+
-+/*****************************************************************************
-+ * Tx Descriptor
-+ *****************************************************************************/
-+struct __rte_packed_begin nse_tx_desc {
-+	__le64 buf_addr;
-+	__le64 cmd_type_offset_bsz;
-+} __rte_packed_end;
-+
-+/* @nse_tx_desc.cmd_type_offset_bsz */
-+#define NSE_TXD_DD			BIT_ULL(0)
-+
-+/*****************************************************************************
-+ * LAN TXQ Context
-+ *****************************************************************************/
-+struct __rte_packed_begin nse_lan_txq_ctx_amber {
-+	u32 data[NSE_LAN_TXQ_CTX_LEN_IN_DWORD_AMBER];
-+} __rte_packed_end;
-+
-+/* @nse_lan_txq_ctx_amber.data[0]: BASE_low
-+ * BASE is in 16-byte units.
-+ */
-+#define AM_LAN_TXQ_BASE_SHIFT			4
-+#define AM_LAN_TXQ_CTX_BASE_LOW_M		NSE_M(0xFFFFFFFF, 0)
-+#define AM_LAN_TXQ_CTX_BASE_LOW_S(v)		NSE_S((v), 0xFFFFFFFF, 0)
-+/* @nse_lan_txq_ctx_amber.data[1]:
-+ * BASE_high, Port_id, Port_lock, Port_vld
-+ */
-+#define AM_LAN_TXQ_CTX_PORT_VLD			BIT(31)
-+#define AM_LAN_TXQ_CTX_PORT_LOCK		BIT(30)
-+#define AM_LAN_TXQ_CTX_PORT_ID_S(v)		NSE_S((v), 0x3, 28)
-+#define AM_LAN_TXQ_CTX_PORT_ID_G(v)		NSE_G((v), 0x3, 28)
-+#define AM_LAN_TXQ_CTX_BASE_HIGH_M		NSE_M(0xFFFFFFF, 0)
-+#define AM_LAN_TXQ_CTX_BASE_HIGH_S(v)		NSE_S((v), 0xFFFFFFF, 0)
-+/* @nse_lan_txq_ctx_amber.data[2]:
-+ * TC, SRC_VSI, TSYN_ENA, CPUID, WB_mode, TPHRDdesc, TPHRDdata, TPHWRdesc
-+ */
-+#define AM_LAN_TXQ_CTX_TPHWRDESC		BIT(27)
-+#define AM_LAN_TXQ_CTX_TPHRDDATA		BIT(26)
-+#define AM_LAN_TXQ_CTX_TPHRDDESC		BIT(25)
-+#define AM_LAN_TXQ_CTX_WB_MODE_DESCRIPTOR	NSE_S(0x0, 0x1, 24)
-+#define AM_LAN_TXQ_CTX_WB_MODE_CMPQ		NSE_S(0x1, 0x1, 24)
-+#define AM_LAN_TXQ_CTX_WB_MODE_G(v)		NSE_G((v), 0x1, 24)
-+#define AM_LAN_TXQ_CTX_CPUID_S(v)		NSE_S((v), 0xFF, 16)
-+#define AM_LAN_TXQ_CTX_CPUID_G(v)		NSE_G((v), 0xFF, 16)
-+#define AM_LAN_TXQ_CTX_TSYN_ENA			BIT(12)
-+#define AM_LAN_TXQ_CTX_SRC_VSI_S(v)		NSE_S((v), 0xFF, 4)
-+#define AM_LAN_TXQ_CTX_SRC_VSI_G(v)		NSE_G((v), 0xFF, 4)
-+#define AM_LAN_TXQ_CTX_TC_S(v)			NSE_S((v), 0x7, 0)
-+#define AM_LAN_TXQ_CTX_TC_G(v)			NSE_G((v), 0x7, 0)
-+/* @nse_lan_txq_ctx_amber.data[3]: CMPQ_ID, Qnum_in_func */
-+#define AM_LAN_TXQ_CTX_QNUM_IN_FUNC_S(v)	NSE_S((v), 0x3FF, 8)
-+#define AM_LAN_TXQ_CTX_QNUM_IN_FUNC_G(v)	NSE_G((v), 0x3FF, 8)
-+#define AM_LAN_TXQ_CTX_CMPQ_ID_S(v)		NSE_S((v), 0xFF, 0)
-+#define AM_LAN_TXQ_CTX_CMPQ_ID_G(v)		NSE_G((v), 0xFF, 0)
-+/* @nse_lan_txq_ctx_amber.data[4]:
-+ * Queue length, TSO_enabled_queue, Queue_type, LL
-+ */
-+#define AM_LAN_TXQ_CTX_LL			BIT(18)
-+#define AM_LAN_TXQ_CTX_QTYPE_NATIVE		NSE_S(0x0, 0x1, 17)
-+#define AM_LAN_TXQ_CTX_QTYPE_VIRTIO		NSE_S(0x1, 0x1, 17)
-+#define AM_LAN_TXQ_CTX_QTYPE_G(v)		NSE_G((v), 0x1, 17)
-+#define AM_LAN_TXQ_CTX_TSO_ENA_QUEUE		BIT(16)
-+#define AM_LAN_TXQ_CTX_QLEN_S(v)		NSE_S((v), 0x1FFF, 0)
-+#define AM_LAN_TXQ_CTX_QLEN_G(v)		NSE_G((v), 0x1FFF, 0)
-+/* @nse_lan_txq_ctx_amber.data[5]:
-+ * MSIx_idx, Cause_en, PF_NUM, Local_desc, desc_coalesce_en, statistic_en,
-+ * statistic_cnt_id
-+ */
-+#define AM_LAN_TXQ_CTX_STATS_CNT_ID_S(v)	NSE_S((v), 0xF, 18)
-+#define AM_LAN_TXQ_CTX_STATS_CNT_ID_G(v)	NSE_G((v), 0xF, 18)
-+#define AM_LAN_TXQ_CTX_STATS_EN			BIT(17)
-+#define AM_LAN_TXQ_CTX_DESC_COALESCE_EN		BIT(16)
-+#define AM_LAN_TXQ_CTX_LOCAL_DESC		BIT(14)
-+#define AM_LAN_TXQ_CTX_CAUSE_EN			BIT(12)
-+#define AM_LAN_TXQ_CTX_PF_ID_S(v)		NSE_S((v), 0x3, 10)
-+#define AM_LAN_TXQ_CTX_PF_ID_G(v)		NSE_G((v), 0x3, 10)
-+#define AM_LAN_TXQ_CTX_MSIX_IDX_S(v)		NSE_S((v), 0x3FF, 0)
-+#define AM_LAN_TXQ_CTX_MSIX_IDX_G(v)		NSE_G((v), 0x3FF, 0)
-+/* @nse_lan_txq_ctx_amber.data[8]:
-+ * wptr, driver_wrap_cnt, wbptr, device_wrap_cnt
-+ */
-+#define AM_LAN_TXQ_CTX_DEV_WRAP_CNT		BIT(31)
-+#define AM_LAN_TXQ_CTX_WBPTR_S(v)		NSE_S((v), 0x1FFF, 16)
-+#define AM_LAN_TXQ_CTX_WBPTR_G(v)		NSE_G((v), 0x1FFF, 16)
-+#define AM_LAN_TXQ_CTX_DRV_WRAP_CNT		BIT(15)
-+#define AM_LAN_TXQ_CTX_WPTR_S(v)		NSE_S((v), 0x1FFF, 0)
-+#define AM_LAN_TXQ_CTX_WPTR_G(v)		NSE_G((v), 0x1FFF, 0)
-+/* @nse_lan_txq_ctx_amber.data[9]: fptr, rptr */
-+#define AM_LAN_TXQ_CTX_RPTR_S(v)		NSE_S((v), 0x1FFF, 16)
-+#define AM_LAN_TXQ_CTX_RPTR_G(v)		NSE_G((v), 0x1FFF, 16)
-+#define AM_LAN_TXQ_CTX_FPTR_S(v)		NSE_S((v), 0x1FFF, 0)
-+#define AM_LAN_TXQ_CTX_FPTR_G(v)		NSE_G((v), 0x1FFF, 0)
-+/* @nse_lan_txq_ctx_amber.data[10] */
-+#define AM_LAN_TXQ_CTX_RCV_QUANTA_CNT_UNFL	BIT(31)
-+#define AM_LAN_TXQ_CTX_RCV_QUANTA_BYTE_S(v)	NSE_S((v), 0x1FFFFF, 0)
-+#define AM_LAN_TXQ_CTX_RCV_QUANTA_BYTE_G(v)	NSE_G((v), 0x1FFFFF, 0)
-+/* @nse_lan_txq_ctx_amber.data[11] */
-+#define AM_LAN_TXQ_CTX_ADJ_CNT_S(v)		NSE_S((v), 0x1FFFFF, 0)
-+#define AM_LAN_TXQ_CTX_ADJ_CNT_G(v)		NSE_G((v), 0x1FFFFF, 0)
-+/* @nse_lan_txq_ctx_amber.data[12] */
-+#define AM_LAN_TXQ_CTX_ACC_QUANTA_CONSUME_DESC_CNT_S(v)	NSE_S((v), 0x3FFF, 16)
-+#define AM_LAN_TXQ_CTX_ACC_QUANTA_CONSUME_DESC_CNT_G(v)	NSE_G((v), 0x3FFF, 16)
-+#define AM_LAN_TXQ_CTX_ACC_QUANTA_CNT_S(v)	NSE_S((v), 0x7F, 8)
-+#define AM_LAN_TXQ_CTX_ACC_QUANTA_CNT_G(v)	NSE_G((v), 0x7F, 8)
-+#define AM_LAN_TXQ_CTX_PREDICT_DESC_NUM_S(v)	NSE_S((v), 0xFF, 0)
-+#define AM_LAN_TXQ_CTX_PREDICT_DESC_NUM_G(v)	NSE_G((v), 0xFF, 0)
-+/* @nse_lan_txq_ctx_amber.data[13] */
-+#define AM_LAN_TXQ_CTX_SUM_DESC_BSIZE_S(v)	NSE_S((v), 0x3FFFF, 0)
-+#define AM_LAN_TXQ_CTX_SUM_DESC_BSIZE_G(v)	NSE_G((v), 0x3FFFF, 0)
-+/* @nse_lan_txq_ctx_amber.data[14] */
-+#define AM_LAN_TXQ_CTX_PENDING_BYTE_S(v)	NSE_S((v), 0x3FFFF, 0)
-+#define AM_LAN_TXQ_CTX_PENDING_BYTE_G(v)	NSE_G((v), 0x3FFFF, 0)
-+
-+struct __rte_packed_begin nse_lan_txq_ctx_ms {
-+	u32 data[NSE_LAN_TXQ_CTX_LEN_IN_DWORD_MS];
-+} __rte_packed_end;
-+
-+/* @nse_lan_txq_ctx_ms.data[0]: BASE_low
-+ * BASE is in 16-byte units.
-+ */
-+#define MS_LAN_TXQ_BASE_SHIFT			4
-+#define MS_LAN_TXQ_CTX_BASE_LOW_M		NSE_M(0xFFFFFFFF, 0)
-+#define MS_LAN_TXQ_CTX_BASE_LOW_S(v)		NSE_S((v), 0xFFFFFFFF, 0)
-+/* @nse_lan_txq_ctx_ms.data[1]: BASE_high */
-+#define MS_LAN_TXQ_CTX_BASE_HIGH_M		NSE_M(0xFFFFFFF, 0)
-+#define MS_LAN_TXQ_CTX_BASE_HIGH_S(v)		NSE_S((v), 0xFFFFFFF, 0)
-+#define MS_LAN_TXQ_CTX_BASE_HIGH_G(v)		NSE_G((v), 0xFFFFFFF, 0)
-+/* @nse_lan_txq_ctx_ms.data[2]:
-+ * TC, SRC_VSI, TSYN_ENA, CPUID, WB_mode, TPHRDdesc, TPHRDdata, TPHWRdesc
-+ */
-+#define MS_LAN_TXQ_CTX_TPHWRDESC		BIT(27)
-+#define MS_LAN_TXQ_CTX_TPHRDDATA		BIT(26)
-+#define MS_LAN_TXQ_CTX_TPHRDDESC		BIT(25)
-+#define MS_LAN_TXQ_CTX_WB_MODE_DESCRIPTOR	NSE_S(0x0, 0x1, 24)
-+#define MS_LAN_TXQ_CTX_WB_MODE_CMPQ		NSE_S(0x1, 0x1, 24)
-+#define MS_LAN_TXQ_CTX_WB_MODE_G(v)		NSE_G((v), 0x1, 24)
-+#define MS_LAN_TXQ_CTX_CPUID_S(v)		NSE_S((v), 0xFF, 16)
-+#define MS_LAN_TXQ_CTX_CPUID_G(v)		NSE_G((v), 0xFF, 16)
-+#define MS_LAN_TXQ_CTX_TSYN_ENA			BIT(12)
-+#define MS_LAN_TXQ_CTX_SRC_VSI_S(v)		NSE_S((v), 0x7, 4)
-+#define MS_LAN_TXQ_CTX_SRC_VSI_G(v)		NSE_G((v), 0x7, 4)
-+#define MS_LAN_TXQ_CTX_TC_S(v)			NSE_S((v), 0x7, 0)
-+#define MS_LAN_TXQ_CTX_TC_G(v)			NSE_G((v), 0x7, 0)
-+/* @nse_lan_txq_ctx_ms.data[3]: CMPQ_ID, Qnum_in_func */
-+#define MS_LAN_TXQ_CTX_QNUM_IN_FUNC_S(v)	NSE_S((v), 0x1F, 8)
-+#define MS_LAN_TXQ_CTX_QNUM_IN_FUNC_G(v)	NSE_G((v), 0x1F, 8)
-+#define MS_LAN_TXQ_CTX_CMPQ_ID_S(v)		NSE_S((v), 0xFF, 0)
-+#define MS_LAN_TXQ_CTX_CMPQ_ID_G(v)		NSE_G((v), 0xFF, 0)
-+
-+/* @nse_lan_txq_ctx_ms.data[4]:
-+ * Queue length, TSO_enabled_queue, Queue_type, LL
-+ */
-+#define MS_LAN_TXQ_CTX_LL			BIT(18)
-+#define MS_LAN_TXQ_CTX_QTYPE_S(v)		NSE_S((v), 0x1, 17)
-+#define MS_LAN_TXQ_CTX_QTYPE_G(v)		NSE_G((v), 0x1, 17)
-+#define MS_LAN_TXQ_CTX_QTYPE_NATIVE		NSE_S(0x0, 0x1, 17)
-+#define MS_LAN_TXQ_CTX_QTYPE_VIRTIO		NSE_S(0x1, 0x1, 17)
-+#define MS_LAN_TXQ_CTX_TSO_ENA_QUEUE		BIT(16)
-+#define MS_LAN_TXQ_CTX_QLEN_S(v)		NSE_S((v), 0x1FFF, 0)
-+#define MS_LAN_TXQ_CTX_QLEN_G(v)		NSE_G((v), 0x1FFF, 0)
-+/* @nse_lan_txq_ctx_ms.data[5]:
-+ * MSIx_idx, Cause_en, PF_NUM, Local_desc, desc_coalesce_en, statistic_en,
-+ * statistic_cnt_id
-+ */
-+#define MS_LAN_TXQ_CTX_DESC_COALESCE_EN		BIT(16)
-+#define MS_LAN_TXQ_CTX_CAUSE_EN			BIT(12)
-+#define MS_LAN_TXQ_CTX_PF_ID_S(v)		NSE_S((v), 0x1, 10)
-+#define MS_LAN_TXQ_CTX_PF_ID_G(v)		NSE_G((v), 0x1, 10)
-+#define MS_LAN_TXQ_CTX_MSIX_IDX_S(v)		NSE_S((v), 0x3FF, 0)
-+#define MS_LAN_TXQ_CTX_MSIX_IDX_G(v)		NSE_G((v), 0x3FF, 0)
-+/* @nse_lan_txq_ctx_ms.data[8]:
-+ * wptr, driver_wrap_cnt, wbptr, device_wrap_cnt
-+ */
-+#define MS_LAN_TXQ_CTX_DEV_WRAP_CNT		BIT(31)
-+#define MS_LAN_TXQ_CTX_WBPTR_S(v)		NSE_S((v), 0x1FFF, 16)
-+#define MS_LAN_TXQ_CTX_WBPTR_G(v)		NSE_G((v), 0x1FFF, 16)
-+#define MS_LAN_TXQ_CTX_DRV_WRAP_CNT		BIT(15)
-+#define MS_LAN_TXQ_CTX_WPTR_S(v)		NSE_S((v), 0x1FFF, 0)
-+#define MS_LAN_TXQ_CTX_WPTR_G(v)		NSE_G((v), 0x1FFF, 0)
-+/* @nse_lan_txq_ctx_ms.data[9]: fptr, rptr */
-+#define MS_LAN_TXQ_CTX_RPTR_S(v)		NSE_S((v), 0x1FFF, 16)
-+#define MS_LAN_TXQ_CTX_RPTR_G(v)		NSE_G((v), 0x1FFF, 16)
-+#define MS_LAN_TXQ_CTX_FPTR_S(v)		NSE_S((v), 0x1FFF, 0)
-+#define MS_LAN_TXQ_CTX_FPTR_G(v)		NSE_G((v), 0x1FFF, 0)
-+/* @nse_lan_txq_ctx_ms.data[10] */
-+#define MS_LAN_TXQ_CTX_RCV_QUANTA_CNT_UNFL	BIT(31)
-+#define MS_LAN_TXQ_CTX_RCV_QUANTA_BYTE_S(v)	NSE_S((v), 0x1FFFFF, 0)
-+#define MS_LAN_TXQ_CTX_RCV_QUANTA_BYTE_G(v)	NSE_G((v), 0x1FFFFF, 0)
-+
-+struct __rte_packed_begin nse_lan_txq_ctx {
-+	union {
-+		u32 data[NSE_LAN_TXQ_CTX_LEN_IN_DWORD_MAX];
-+		struct nse_lan_txq_ctx_amber amber;
-+		struct nse_lan_txq_ctx_ms ms;
-+	};
-+	u32 ctx_data_len;
-+} __rte_packed_end;
-+
-+/*****************************************************************************
-+ * Tx CompletionQ Descriptor
-+ *****************************************************************************/
-+struct __rte_packed_begin nse_lan_txcq_desc {
-+	__le32 data;
-+} __rte_packed_end;
-+
-+/*****************************************************************************
-+ * LAN TXCQ Context
-+ *****************************************************************************/
-+struct __rte_packed_begin nse_lan_txcq_ctx {
-+	u32 data[NSE_LAN_TXCQ_CTX_LEN_IN_DWORD];
-+} __rte_packed_end;
-+
-+/* @nse_lan_txcq_ctx.data[0]: BASE_low
-+ * BASE is in 128-byte unit, unlike RXQ/TXQ which are 16-byte unit
-+ */
-+#define LAN_TXCQ_BASE_SHIFT			7
-+#define LAN_TXCQ_CTX_BASE_LOW_M			NSE_M(0xFFFFFFFF, 0)
-+#define LAN_TXCQ_CTX_BASE_LOW(v)		NSE_S((v), 0xFFFFFFFFU, 0)
-+
-+/* @nse_lan_txcq_ctx.data[1]: BASE_high */
-+#define LAN_TXCQ_CTX_BASE_HIGH_M		NSE_M(0x1FFFFFF, 0)
-+#define LAN_TXCQ_CTX_BASE_HIGH(v)		NSE_S((v), 0x1FFFFFFU, 0)
-+
-+/* @nse_lan_txcq_ctx.data[2]: Queue length
-+ * CQ length is in 16 desc unit, unlike RXQ/TXQ which are 1 desc unit
-+ */
-+#define LAN_TXCQ_QLEN_SHIFT			4
-+#define LAN_TXCQ_QLEN_MULTIPLE			16
-+#define LAN_TXCQ_CTX_QLEN_M			NSE_M(0x3FFFF, 0)
-+#define LAN_TXCQ_CTX_QLEN(v)			NSE_S((v), 0x3FFFFU, 0)
-+
-+/* @nse_lan_txcq_ctx.data[3]:
-+ * src_vsi, desc_coalesce_en, cause_en, msix_idx, tphwr_desc, cpuid
-+ */
-+#define LAN_TXCQ_CTX_SRC_VSI_S(v)		NSE_S((v), 0xFFU, 24)
-+#define LAN_TXCQ_CTX_SRC_VSI_G(v)		NSE_G((v), 0xFFU, 24)
-+#define LAN_TXCQ_CTX_DESC_COALESCE_EN		BIT(23)
-+#define LAN_TXCQ_CTX_CAUSE_EN			BIT(22)
-+#define LAN_TXCQ_CTX_MSIX_IDX_S(v)		NSE_S((v), 0x3FFU, 12)
-+#define LAN_TXCQ_CTX_MSIX_IDX_G(v)		NSE_G((v), 0x3FFU, 12)
-+/* RSV: 3b */
-+#define LAN_TXCQ_CTX_TPHWRDESC			BIT(8)
-+#define LAN_TXCQ_CTX_CPUID_M			NSE_M(0xFF, 0)
-+#define LAN_TXCQ_CTX_CPUID(v)			NSE_S((v), 0xFFU, 0)
-+
-+/* @nse_lan_txcq_ctx.data[4]: cq_wptr, generation */
-+#define LAN_TXCQ_CTX_WPTR_S(v)			NSE_S((v), 0x3FFFFFU, 1)
-+#define LAN_TXCQ_CTX_WPTR_G(v)			NSE_G((v), 0x3FFFFFU, 1)
-+#define LAN_TXCQ_CTX_GENERATION			BIT(0)
-+
-+struct nse_ring;
-+
-+int nse_disable_lan_rxq(struct nse_ring *ring, u16 abs_id, u16 irqll_msix);
-+int nse_enable_lan_rxq(struct nse_ring *ring, u16 abs_id, u16 irqll_msix);
-+int nse_disable_lan_txq(struct nse_ring *ring, u16 abs_id, u16 irqll_msix);
-+int nse_enable_lan_txq(struct nse_ring *ring, u16 abs_id, u16 irqll_msix);
-+int nse_disable_lan_txcq(struct nse_ring *ring, u16 abs_id, u16 irqll_msix);
-+int nse_enable_lan_txcq(struct nse_ring *ring, u16 abs_id, u16 irqll_msix);
-+int nse_setup_lan_rxq_ctx(struct nse_ring *ring);
-+int nse_setup_lan_txq_ctx(struct nse_ring *ring);
-+int nse_setup_lan_txcq_ctx(struct nse_ring *ring);
-+
-+#endif /* _NSE_LAN_TX_RX_H_ */
-diff --git a/drivers/net/nse/nse_lib.c b/drivers/net/nse/nse_lib.c
-index 3c4f17b82b..50b8d43780 100644
---- a/drivers/net/nse/nse_lib.c
-+++ b/drivers/net/nse/nse_lib.c
-@@ -1245,6 +1245,68 @@ static int nse_rss_set_lut(struct nse_vsi *vsi, u16 *lut, u16 lut_size)
- 	return 0;
- }
- 
-+static void nse_rss_fill_lut_default(u16 *lut, u16 rss_table_size, u16 rss_size)
-+{
++	struct rte_mbuf **stage;
 +	u16 i;
 +
-+	for (i = 0; i < rss_table_size; i++) {
-+		if (rss_size)
-+			lut[i] = i % rss_size;
-+		else
-+			lut[i] = 0;
++	stage = &rxq->rx_stage[rxq->rx_next_avail];
++
++	nb_pkts = (u16)RTE_MIN(nb_pkts, rxq->rx_nb_avail);
++
++	for (i = 0; i < nb_pkts; i++)
++		rx_pkts[i] = stage[i];
++
++	rxq->rx_nb_avail = (u16)(rxq->rx_nb_avail - nb_pkts);
++	rxq->rx_next_avail = (u16)(rxq->rx_next_avail + nb_pkts);
++
++	return nb_pkts;
++}
++
++static inline int
++nse_rx_alloc_bufs(struct nse_rx_queue *rxq)
++{
++	volatile union nse_rx_desc *rxdp;
++	struct nse_rx_entry *rxep;
++	struct rte_mbuf *mb;
++	int diag, diag_pay;
++	u16 alloc_idx, i;
++	u64 dma_addr;
++	u64 pay_addr;
++
++	/* Allocate buffers in bulk */
++	alloc_idx = (u16)(rxq->rx_free_trigger - (rxq->rx_free_thresh - 1));
++	rxep = &rxq->sw_ring[alloc_idx];
++	diag = rte_mempool_get_bulk(rxq->mp, (void *)rxep,
++				    rxq->rx_free_thresh);
++	if (unlikely(diag != 0)) {
++		PMD_RX_LOG(ERR, "Failed to get mbufs in bulk");
++		return -ENOMEM;
++	}
++
++	if (rxq->offloads & RTE_ETH_RX_OFFLOAD_BUFFER_SPLIT) {
++		diag_pay = rte_mempool_get_bulk(rxq->rxseg[1].mp,
++				(void *)rxq->sw_split_buf, rxq->rx_free_thresh);
++		if (unlikely(diag_pay != 0)) {
++			PMD_RX_LOG(ERR, "Failed to get payload mbufs in bulk");
++			rte_mempool_put_bulk(rxq->mp, (void **)rxep,
++					     rxq->rx_free_thresh);
++			memset(rxep, 0, sizeof(*rxep) * rxq->rx_free_thresh);
++			return -ENOMEM;
++		}
++	}
++
++	rxdp = &rxq->rx_ring[alloc_idx];
++	for (i = 0; i < rxq->rx_free_thresh; i++) {
++		if (likely(i < (rxq->rx_free_thresh - 1)))
++			/* Prefetch next mbuf */
++			rte_prefetch0(rxep[i + 1].mbuf);
++
++		mb = rxep[i].mbuf;
++		rte_mbuf_refcnt_set(mb, 1);
++		mb->next = NULL;
++		mb->data_off = RTE_PKTMBUF_HEADROOM;
++		mb->nb_segs = 1;
++		mb->port = rxq->port_id;
++		dma_addr = cpu_to_le64(rte_mbuf_data_iova_default(mb));
++
++		if (!(rxq->offloads & RTE_ETH_RX_OFFLOAD_BUFFER_SPLIT)) {
++			mb->next = NULL;
++			rxdp[i].read.hdr_addr = 0;
++			rxdp[i].read.pkt_addr = dma_addr;
++		} else {
++			mb->next = rxq->sw_split_buf[i].mbuf;
++			rte_mbuf_refcnt_set(mb->next, 1);
++			mb->next->next = NULL;
++			mb->next->data_off = RTE_PKTMBUF_HEADROOM;
++			mb->next->nb_segs = 1;
++			mb->next->port = rxq->port_id;
++			pay_addr = cpu_to_le64(rte_mbuf_data_iova_default(mb->next));
++			rxdp[i].read.hdr_addr = dma_addr;
++			rxdp[i].read.pkt_addr = pay_addr;
++		}
++	}
++
++	/* Update Rx tail register */
++	writel(rxq->rx_free_trigger, rxq->qrx_tail);
++
++	rxq->rx_free_trigger = (u16)(rxq->rx_free_trigger + rxq->rx_free_thresh);
++	if (rxq->rx_free_trigger >= rxq->nb_rx_desc)
++		rxq->rx_free_trigger = (u16)(rxq->rx_free_thresh - 1);
++
++	return 0;
++}
++
++static inline u16
++nse_rx_recv_pkts(void *rx_queue, struct rte_mbuf **rx_pkts, u16 nb_pkts)
++{
++	struct nse_rx_queue *rxq = (struct nse_rx_queue *)rx_queue;
++	u16 nb_rx = 0;
++
++	if (!nb_pkts)
++		return 0;
++
++	if (rxq->rx_nb_avail)
++		return nse_rx_fill_from_stage(rxq, rx_pkts, nb_pkts);
++
++	nb_rx = (u16)nse_rx_scan_hw_ring(rxq);
++	rxq->rx_next_avail = 0;
++	rxq->rx_nb_avail = nb_rx;
++	rxq->rx_tail = (u16)(rxq->rx_tail + nb_rx);
++
++	if (rxq->rx_tail > rxq->rx_free_trigger) {
++		if (nse_rx_alloc_bufs(rxq) != 0) {
++			u16 i, j;
++
++			rxq->vsi->pf->dev_data->rx_mbuf_alloc_failed +=
++				rxq->rx_free_thresh;
++			PMD_RX_LOG(DEBUG, "Rx mbuf alloc failed for "
++				   "port_id=%u, queue_id=%u",
++				   rxq->port_id, rxq->queue_id);
++			rxq->rx_nb_avail = 0;
++			rxq->rx_tail = (u16)(rxq->rx_tail - nb_rx);
++			for (i = 0, j = rxq->rx_tail; i < nb_rx; i++, j++)
++				rxq->sw_ring[j].mbuf = rxq->rx_stage[i];
++
++			return 0;
++		}
++	}
++
++	if (rxq->rx_tail >= rxq->nb_rx_desc)
++		rxq->rx_tail = 0;
++
++	if (rxq->rx_nb_avail)
++		return nse_rx_fill_from_stage(rxq, rx_pkts, nb_pkts);
++
++	return 0;
++}
++
++static u16
++nse_recv_pkts_bulk_alloc(void *rx_queue, struct rte_mbuf **rx_pkts,
++			 u16 nb_pkts)
++{
++	u16 nb_rx = 0;
++	u16 count;
++	u16 n;
++
++	if (unlikely(nb_pkts == 0))
++		return nb_rx;
++
++	if (likely(nb_pkts <= NSE_RX_MAX_BURST))
++		return nse_rx_recv_pkts(rx_queue, rx_pkts, nb_pkts);
++
++	while (nb_pkts) {
++		n = RTE_MIN(nb_pkts, NSE_RX_MAX_BURST);
++		count = nse_rx_recv_pkts(rx_queue, &rx_pkts[nb_rx], n);
++		nb_rx = (u16)(nb_rx + count);
++		nb_pkts = (u16)(nb_pkts - count);
++		if (count < n)
++			break;
++	}
++
++	return nb_rx;
++}
++
++static u16
++nse_recv_scattered_pkts(void *rx_queue,
++		  struct rte_mbuf **rx_pkts,
++		  u16 nb_pkts)
++{
++	struct nse_rx_queue *rxq = rx_queue;
++	volatile union nse_rx_desc *rx_ring;
++	volatile union nse_rx_desc *rxdp;
++	struct nse_rx_entry *sw_ring;
++	struct rte_mbuf *first_seg;
++	struct rte_mbuf *last_seg;
++	struct nse_rx_entry *rxe;
++	union nse_rx_desc rxd;
++	struct rte_mbuf *nmb;
++	struct rte_mbuf *rxm;
++	u16 rx_packet_len;
++	u16 rx_stat_err0;
++	u16 nb_hold = 0;
++	u16 nb_rx = 0;
++	u64 dma_addr;
++	u16 rx_id;
++
++	rx_ring = rxq->rx_ring;
++	sw_ring = rxq->sw_ring;
++	first_seg = rxq->pkt_first_seg;
++	last_seg = rxq->pkt_last_seg;
++	rx_id = rxq->rx_tail;
++
++	while (nb_rx < nb_pkts) {
++		rxdp = &rx_ring[rx_id];
++		rx_stat_err0 = le16_to_cpu(rxdp->wb.status_error0);
++
++		/* Check the DD bit first */
++		if (!(rx_stat_err0 & NSE_RXD_STATUS0_DD_M))
++			break;
++
++		rte_atomic_thread_fence(rte_memory_order_acquire);
++
++		/* allocate mbuf */
++		nmb = rte_mbuf_raw_alloc(rxq->mp);
++		if (unlikely(!nmb)) {
++			rxq->vsi->pf->dev_data->rx_mbuf_alloc_failed++;
++			break;
++		}
++		rxd = *rxdp; /* copy descriptor in ring to temp variable */
++
++		nb_hold++;
++		rxe = &sw_ring[rx_id]; /* get corresponding mbuf in SW ring */
++		rx_id++;
++		if (unlikely(rx_id == rxq->nb_rx_desc))
++			rx_id = 0;
++
++		/* Prefetch next mbuf */
++		rte_prefetch0(sw_ring[rx_id].mbuf);
++
++		/**
++		 * When next RX descriptor is on a cache line boundary,
++		 * prefetch the next 4 RX descriptors and next 8 pointers
++		 * to mbufs.
++		 */
++		if ((rx_id & 0x3) == 0) {
++			rte_prefetch0(&rx_ring[rx_id]);
++			rte_prefetch0(&sw_ring[rx_id]);
++		}
++
++		rxm = rxe->mbuf;
++		rxe->mbuf = nmb;
++		dma_addr = cpu_to_le64(rte_mbuf_data_iova_default(nmb));
++
++		/* Set data buffer address and data length of the mbuf */
++		rxdp->read.hdr_addr = 0;
++		rxdp->read.pkt_addr = dma_addr;
++		rx_packet_len = le16_to_cpu(rxd.wb.pktlen_sph_reentry) &
++				NSE_RXD_PKT_LEN_M;
++		rxm->data_len = rx_packet_len;
++		rxm->next = NULL;
++		rxm->data_off = RTE_PKTMBUF_HEADROOM;
++
++		/**
++		 * If this is the first buffer of the received packet, set the
++		 * pointer to the first mbuf of the packet and initialize its
++		 * context. Otherwise, update the total length and the number
++		 * of segments of the current scattered packet, and update the
++		 * pointer to the last mbuf of the current packet.
++		 */
++		if (!first_seg) {
++			first_seg = rxm;
++			first_seg->nb_segs = 1;
++			first_seg->pkt_len = rx_packet_len;
++		} else {
++			first_seg->pkt_len += rx_packet_len;
++			first_seg->nb_segs++;
++			last_seg->next = rxm;
++		}
++
++		/**
++		 * If this is not the last buffer of the received packet,
++		 * update the pointer to the last mbuf of the current scattered
++		 * packet and continue to parse the RX ring.
++		 */
++		if (!(rx_stat_err0 & NSE_RXD_STATUS0_EOP_M)) {
++			last_seg = rxm;
++			continue;
++		}
++
++		rxm->next = NULL;
++
++		first_seg->port = rxq->port_id;
++		first_seg->ol_flags = 0;
++
++		nse_process_mbuf_fields_from_rxd(first_seg, &rxd);
++
++		/* Prefetch data of first segment, if configured to do so. */
++		rte_prefetch0(RTE_PTR_ADD(first_seg->buf_addr,
++					  first_seg->data_off));
++		rx_pkts[nb_rx++] = first_seg;
++		first_seg = NULL;
++	}
++
++	/* Record index of the next RX descriptor to probe. */
++	rxq->rx_tail = rx_id;
++	rxq->pkt_first_seg = first_seg;
++	rxq->pkt_last_seg = last_seg;
++
++	/**
++	 * If the number of free RX descriptors is greater than the RX free
++	 * threshold of the queue, advance the Receive Descriptor Tail (RDT)
++	 * register. Update the RDT with the value of the last processed RX
++	 * descriptor minus 1, to guarantee that the RDT register is never
++	 * equal to the RDH register, which creates a "full" ring situation
++	 * from the hardware point of view.
++	 */
++	nb_hold = (u16)(nb_hold + rxq->nb_rx_hold);
++	if (nb_hold > rxq->rx_free_thresh) {
++		rx_id = (u16)(rx_id == 0 ?
++				 (rxq->nb_rx_desc - 1) : (rx_id - 1));
++		/* write TAIL register */
++		rte_write32_wc(cpu_to_le32(rx_id), rxq->qrx_tail);
++		nb_hold = 0;
++	}
++	rxq->nb_rx_hold = nb_hold;
++
++	/* return received packet in the burst */
++	return nb_rx;
++}
++
++const u32 *
++nse_dev_supported_ptypes_get(struct rte_eth_dev *dev __rte_unused,
++			     size_t *no_of_elements)
++{
++	static const u32 ptypes_os[] = {
++		RTE_PTYPE_L2_ETHER,
++		RTE_PTYPE_L2_ETHER_TIMESYNC,
++		RTE_PTYPE_L2_ETHER_LLDP,
++		RTE_PTYPE_L2_ETHER_ARP,
++		RTE_PTYPE_L3_IPV4_EXT_UNKNOWN,
++		RTE_PTYPE_L3_IPV6_EXT_UNKNOWN,
++		RTE_PTYPE_L4_FRAG,
++		RTE_PTYPE_L4_ICMP,
++		RTE_PTYPE_L4_NONFRAG,
++		RTE_PTYPE_L4_SCTP,
++		RTE_PTYPE_L4_TCP,
++		RTE_PTYPE_L4_UDP,
++		RTE_PTYPE_TUNNEL_GRENAT,
++		RTE_PTYPE_TUNNEL_IP,
++		RTE_PTYPE_INNER_L2_ETHER,
++		RTE_PTYPE_INNER_L3_IPV4_EXT_UNKNOWN,
++		RTE_PTYPE_INNER_L3_IPV6_EXT_UNKNOWN,
++		RTE_PTYPE_INNER_L4_FRAG,
++		RTE_PTYPE_INNER_L4_ICMP,
++		RTE_PTYPE_INNER_L4_NONFRAG,
++		RTE_PTYPE_INNER_L4_SCTP,
++		RTE_PTYPE_INNER_L4_TCP,
++		RTE_PTYPE_INNER_L4_UDP,
++	};
++
++	*no_of_elements = RTE_DIM(ptypes_os);
++	return ptypes_os;
++}
++
++void
++nse_set_rx_function(struct rte_eth_dev *dev)
++{
++	struct nse_adapter *ad = nse_dev_adapter(dev);
++	struct nse_rx_queue *rxq;
++	u32 frame_size, buf_size;
++	u16 i;
++
++	PMD_INIT_FUNC_TRACE();
++
++	dev->data->scattered_rx = 0;
++	for (i = 0; i < dev->data->nb_rx_queues; i++) {
++		rxq = dev->data->rx_queues[i];
++		if (!rxq)
++			continue;
++		if (rxq->offloads & RTE_ETH_RX_OFFLOAD_BUFFER_SPLIT)
++			continue;
++		buf_size = rte_pktmbuf_data_room_size(rxq->mp) - RTE_PKTMBUF_HEADROOM;
++		buf_size = RTE_ALIGN_FLOOR(buf_size, BIT(NSE_LAN_RXQ_CTX_DBUFF_SHIFT));
++		buf_size = RTE_MIN(buf_size, (u32)NSE_RX_MAX_DATA_BUF_SIZE);
++		frame_size = dev->data->mtu + NSE_ETH_OVERHEAD;
++		if ((rxq->offloads & RTE_ETH_RX_OFFLOAD_SCATTER) || frame_size > buf_size)
++			dev->data->scattered_rx = 1;
++	}
++
++	if (dev->data->scattered_rx) {
++		/* Set the non-LRO scattered function */
++		PMD_INIT_LOG(DEBUG,
++			     "Using a Scattered function on port %d.",
++			     dev->data->port_id);
++		dev->rx_pkt_burst = nse_recv_scattered_pkts;
++	} else if (ad->rx_bulk_alloc_allowed) {
++		PMD_INIT_LOG(DEBUG,
++			     "Rx Burst Bulk Alloc Preconditions are "
++			     "satisfied. Rx Burst Bulk Alloc function "
++			     "will be used on port %d.",
++			     dev->data->port_id);
++		dev->rx_pkt_burst = nse_recv_pkts_bulk_alloc;
++	} else {
++		PMD_INIT_LOG(DEBUG,
++			     "Rx Burst Bulk Alloc Preconditions are not "
++			     "satisfied, Normal Rx will be used on port %d.",
++			     dev->data->port_id);
++		dev->rx_pkt_burst = nse_recv_pkts;
 +	}
 +}
 +
-+int nse_rss_update_lut_with_enabled_rx_rings(struct nse_vsi *vsi)
++static const struct {
++	eth_rx_burst_t pkt_burst;
++	const char *info;
++} nse_rx_burst_infos[] = {
++	{ nse_recv_scattered_pkts,          "Scalar Scattered" },
++	{ nse_recv_pkts_bulk_alloc,         "Scalar Bulk Alloc" },
++	{ nse_recv_pkts,                    "Scalar" },
++};
++
++int
++nse_rx_burst_mode_get(struct rte_eth_dev *dev, __rte_unused u16 queue_id,
++		      struct rte_eth_burst_mode *mode)
 +{
-+	u16 first_active_qid = 0, qid, i;
-+	struct nse_ring *ring;
-+	u16 *lut = NULL;
-+	int err;
++	eth_rx_burst_t pkt_burst = dev->rx_pkt_burst;
++	int ret = -EINVAL;
++	unsigned int i;
 +
-+	lut = rte_zmalloc(NULL, sizeof(u16) * vsi->rss_lut_size_aligned, 0);
-+	if (!lut)
-+		return -ENOMEM;
-+
-+	if (vsi->rss_lut)
-+		memcpy(lut, vsi->rss_lut,
-+		       sizeof(u16) * vsi->rss_lut_size_aligned);
-+	else
-+		nse_rss_fill_lut_default(lut, vsi->rss_lut_size_aligned,
-+					 vsi->num_rxq);
-+
-+	for (qid = 0; qid < vsi->alloc_rxq; qid++) {
-+		ring = vsi->rx_rings[qid];
-+		if (!ring)
-+			continue;
-+
-+		if (ring->enabled) {
-+			first_active_qid = qid;
++	for (i = 0; i < RTE_DIM(nse_rx_burst_infos); ++i) {
++		if (pkt_burst == nse_rx_burst_infos[i].pkt_burst) {
++			snprintf(mode->info, sizeof(mode->info), "%s",
++				 nse_rx_burst_infos[i].info);
++			ret = 0;
 +			break;
 +		}
 +	}
 +
-+	for (i = 0; i < vsi->rss_lut_size_aligned; i++) {
-+		qid = lut[i];
-+
-+		if (qid >= vsi->alloc_rxq) {
-+			lut[i] = first_active_qid;
-+		} else {
-+			ring = vsi->rx_rings[qid];
-+			if (!ring || !ring->enabled)
-+				lut[i] = first_active_qid;
-+		}
-+	}
-+
-+	err = nse_rss_set_lut(vsi, lut, vsi->rss_lut_size_aligned);
-+
-+	if (!err && vsi->rss_lut)
-+		memcpy(vsi->rss_lut, lut, sizeof(u16) * vsi->rss_lut_size_aligned);
-+
-+	rte_free(lut);
-+	return 0;
-+}
-+
- static int nse_vsi_rss_cfg_dflt(struct nse_vsi *vsi, bool init)
- {
- 	struct nse_hw *hw = vsi->hw;
-diff --git a/drivers/net/nse/nse_lib.h b/drivers/net/nse/nse_lib.h
-index a7916d0f26..1d6d629f7e 100644
---- a/drivers/net/nse/nse_lib.h
-+++ b/drivers/net/nse/nse_lib.h
-@@ -77,6 +77,7 @@ int nse_init_rss_scheme(struct nse_pf *pf);
- void nse_clear_rss_scheme(struct nse_pf *pf);
- int nse_init_interrupt_scheme(struct nse_pf *pf);
- void nse_clear_interrupt_scheme(struct nse_pf *pf);
-+int nse_rss_update_lut_with_enabled_rx_rings(struct nse_vsi *vsi);
- int nse_init_rss_for_main_vsi(struct nse_pf *pf);
- bool nse_is_vsi_valid(struct nse_hw *hw, u16 vsi_handle);
- u16 nse_get_hw_vsi_num(struct nse_hw *hw, u16 vsi_handle);
-diff --git a/drivers/net/nse/nse_osdep.h b/drivers/net/nse/nse_osdep.h
-index 2acf87ffa1..39e70a8058 100644
---- a/drivers/net/nse/nse_osdep.h
-+++ b/drivers/net/nse/nse_osdep.h
-@@ -26,6 +26,7 @@ typedef int64_t         s64;
- #ifndef __le16
- #define __le16  u16
- #define __le32  u32
-+#define __le64  u64
- #endif
- #ifndef __be16
- #define __be16  u16
-@@ -34,6 +35,7 @@ typedef int64_t         s64;
- 
- #define cpu_to_le16(o) rte_cpu_to_le_16(o)
- #define cpu_to_le32(s) rte_cpu_to_le_32(s)
-+#define cpu_to_le64(o) rte_cpu_to_le_64(o)
- #define cpu_to_be64(h) rte_cpu_to_be_64(h)
- #define le16_to_cpu(a) rte_le_to_cpu_16(a)
- #define le32_to_cpu(c) rte_le_to_cpu_32(c)
-diff --git a/drivers/net/nse/nse_rxtx.c b/drivers/net/nse/nse_rxtx.c
-new file mode 100644
-index 0000000000..a2c6ac77a5
---- /dev/null
-+++ b/drivers/net/nse/nse_rxtx.c
-@@ -0,0 +1,1491 @@
-+/* SPDX-License-Identifier: BSD-3-Clause */
-+/* Copyright (c) 2015 - 2026 Beijing WangXun Technology Co., Ltd. */
-+
-+#include <ethdev_driver.h>
-+#include <rte_mbuf.h>
-+#include <rte_mbuf_ptype.h>
-+
-+#include "nse_type.h"
-+#include "nse_ethdev.h"
-+#include "nse_rxtx.h"
-+#include "nse_common.h"
-+#include "nse_lib.h"
-+#include "nse_sched.h"
-+#include "nse_logs.h"
-+#include "nse_hw_reg.h"
-+
-+static int
-+nse_vsi_cfg_rx_ring(struct nse_ring *ring)
-+{
-+	struct nse_vsi *vsi = ring->vsi;
-+	struct nse_hw *hw = vsi->hw;
-+	int err = 0;
-+
-+	err = nse_setup_lan_rxq_ctx(ring);
-+	if (err) {
-+		nse_err(hw,
-+			"[%s] FAIL: setup_rx_ctx(), VSI(abs_id=%d, rel_id=%d) TXQ(idx=%d)",
-+			__func__, vsi->vsi_abs_num, vsi->vsi_rel_num, ring->q_index);
-+		return -EIO;
-+	}
-+
-+	return 0;
-+}
-+
-+static int
-+nse_vsi_stop_rx_ring(struct nse_ring *ring, bool rdm_stopped)
-+{
-+	u16 rxq_abs_id = ring->pf->lan_rxq_space_start + ring->reg_idx;
-+	struct nse_vsi *vsi = ring->vsi;
-+	int status;
-+
-+	if (rdm_stopped || !ring->enabled)
-+		goto skip_aq_cmd;
-+
-+	status = nse_disable_lan_rxq(ring, rxq_abs_id,
-+				     ring->already_in_irqll ? ring->irqll_msix :
-+				    NSE_IRQLL_INVALD_MSIX);
-+	if (status) {
-+		nse_err_s(vsi->hw, status, "[%s] FAIL: disable_lan_rxq(), "
-+			  "vsi (rel_id=%d, abs_id=%d), rxq (idx=%d, abs_id=%d)",
-+			  __func__, vsi->vsi_rel_num, vsi->vsi_abs_num,
-+			  ring->q_index, rxq_abs_id);
-+		return -EIO;
-+	}
-+
-+skip_aq_cmd:
-+	ring->already_in_irqll = false;
-+	ring->enabled = false;
-+
-+	return 0;
-+}
-+
-+static int
-+nse_vsi_start_rx_ring(struct nse_ring *ring)
-+{
-+	u16 rxq_abs_id = ring->pf->lan_rxq_space_start + ring->reg_idx;
-+	struct nse_vsi *vsi = ring->vsi;
-+	int status;
-+
-+	status = nse_enable_lan_rxq(ring, rxq_abs_id, ring->irqll_msix);
-+	if (status) {
-+		nse_err_s(vsi->hw, status, "[%s] FAIL: enable_lan_rxq(), "
-+			  "vsi (rel_id=%d, abs_id=%d), rxq (idx=%d, abs_id=%d)",
-+			  __func__, vsi->vsi_rel_num, vsi->vsi_abs_num,
-+			  ring->q_index, rxq_abs_id);
-+		return -EIO;
-+	}
-+
-+	if (ring->need_irqll)
-+		ring->already_in_irqll = true;
-+	else
-+		ring->already_in_irqll = false;
-+
-+	ring->enabled = true;
-+
-+	return 0;
-+}
-+
-+static struct nse_ring *
-+nse_vsi_get_txcq_ring_by_idx(struct nse_vsi *vsi, u16 q_idx)
-+{
-+	struct nse_hw *hw = vsi->hw;
-+
-+	if (q_idx >= vsi->alloc_txcq) {
-+		nse_err(hw, "[%s] BAD: txcq_ring index(%d) is out of range(%d)",
-+			__func__, q_idx, vsi->alloc_txcq);
-+		return NULL;
-+	}
-+	if (!vsi->txcq_rings || !vsi->txcq_rings[q_idx]) {
-+		nse_err(hw, "[%s] BAD: txcq_ring is not allocated", __func__);
-+		return NULL;
-+	}
-+
-+	return vsi->txcq_rings[q_idx];
-+}
-+
-+static int
-+nse_vsi_cfg_txcq_ring(struct nse_vsi *vsi, struct nse_ring *txcq_ring)
-+{
-+	int ret;
-+
-+	if (!txcq_ring->dma) {
-+		nse_err(vsi->hw, "[%s] BAD: txcq_ring->dma not set, "
-+			"VSI(abs_id=%d, rel_id=%d) LAN-TXCQ(idx=%d, abs_id=%d)",
-+			__func__, vsi->vsi_abs_num, vsi->vsi_rel_num,
-+			txcq_ring->q_index, txcq_ring->abs_id);
-+		return -EINVAL;
-+	}
-+
-+	ret = nse_setup_lan_txcq_ctx(txcq_ring);
-+	if (ret) {
-+		nse_err(vsi->hw, "[%s] FAIL: setup_lan_txcq_ctx(), "
-+			"VSI(abs_id=%d, rel_id=%d) LAN-TXCQ(idx=%d, abs_id=%d)",
-+			__func__, vsi->vsi_abs_num, vsi->vsi_rel_num,
-+			txcq_ring->q_index, txcq_ring->abs_id);
-+		return -EIO;
-+	}
-+
-+	return 0;
-+}
-+
-+static int
-+nse_vsi_cfg_txcq_ring_by_idx(struct nse_vsi *vsi, u16 q_idx)
-+{
-+	struct nse_ring *ring;
-+
-+	if (!vsi->sw_conf.lan_tx_use_cq)
-+		return 0;
-+
-+	ring = nse_vsi_get_txcq_ring_by_idx(vsi, q_idx);
-+	if (!ring)
-+		return -EINVAL;
-+
-+	return nse_vsi_cfg_txcq_ring(vsi, ring);
-+}
-+
-+static int
-+nse_vsi_stop_txcq_ring(struct nse_vsi *vsi, struct nse_ring *ring, bool tdm_stopped)
-+{
-+	int ret = 0;
-+
-+	if (!vsi->sw_conf.lan_tx_use_cq)
-+		return 0;
-+
-+	if (tdm_stopped || !ring->enabled)
-+		goto skip_aq_cmd;
-+
-+	ret = nse_disable_lan_txcq(ring, ring->abs_id,
-+				   ring->already_in_irqll ? ring->irqll_msix :
-+				    NSE_IRQLL_INVALD_MSIX);
-+	if (ret) {
-+		nse_err(vsi->hw,
-+			"[%s] FAIL: disable_lan_txcq(), "
-+			"vsi (rel_id=%d, abs_id=%d), txcq(idx=%d, abs_id=%d)",
-+			__func__, vsi->vsi_rel_num, vsi->vsi_abs_num,
-+			ring->q_index, ring->abs_id);
-+		return -EIO;
-+	}
-+
-+skip_aq_cmd:
-+	ring->already_in_irqll = false;
-+	ring->enabled = false;
-+
-+	return 0;
-+}
-+
-+static int
-+nse_vsi_stop_txcq_ring_by_idx(struct nse_vsi *vsi, u16 q_idx, bool tdm_stopped)
-+{
-+	struct nse_ring *ring;
-+
-+	if (!vsi->sw_conf.lan_tx_use_cq)
-+		return 0;
-+
-+	ring = nse_vsi_get_txcq_ring_by_idx(vsi, q_idx);
-+	if (!ring)
-+		return -EINVAL;
-+
-+	return nse_vsi_stop_txcq_ring(vsi, ring, tdm_stopped);
-+}
-+
-+static int
-+nse_vsi_start_txcq_ring(struct nse_vsi *vsi, struct nse_ring *ring)
-+{
-+	int ret = 0;
-+
-+	ret = nse_enable_lan_txcq(ring, ring->abs_id, ring->irqll_msix);
-+	if (ret) {
-+		nse_err(vsi->hw, "[%s] FAIL: enable_lan_txcq(), "
-+			"vsi (rel_id=%d, abs_id=%d), rxq (idx=%d, abs_id=%d)",
-+			__func__, vsi->vsi_rel_num, vsi->vsi_abs_num,
-+			ring->q_index, ring->abs_id);
-+		return -EIO;
-+	}
-+
-+	if (ring->need_irqll)
-+		ring->already_in_irqll = true;
-+	else
-+		ring->already_in_irqll = false;
-+
-+	ring->enabled = true;
-+
-+	return 0;
-+}
-+
-+static int
-+nse_vsi_start_txcq_ring_by_idx(struct nse_vsi *vsi, u16 q_idx)
-+{
-+	struct nse_ring *ring;
-+
-+	if (!vsi->sw_conf.lan_tx_use_cq)
-+		return 0;
-+
-+	ring = nse_vsi_get_txcq_ring_by_idx(vsi, q_idx);
-+	if (!ring)
-+		return -EINVAL;
-+
-+	return nse_vsi_start_txcq_ring(vsi, ring);
-+}
-+
-+static int
-+nse_vsi_cfg_tx_ring(struct nse_ring *ring)
-+{
-+	struct nse_vsi *vsi = ring->vsi;
-+	struct nse_hw *hw = vsi->hw;
-+	u32 leaf_node_tnid;
-+	int status;
-+
-+	/* write TXQ context*/
-+	status = nse_setup_lan_txq_ctx(ring);
-+	if (status) {
-+		nse_err(hw,
-+			"[%s] FAIL: setup_tx_ctx(): VSI(abs_id=%d, rel_id=%d) TXQ(idx=%d)",
-+			__func__, vsi->vsi_abs_num, vsi->vsi_rel_num,
-+			ring->q_index);
-+		return -EIO;
-+	}
-+
-+	status = nse_ena_vsi_tx_ring(ring, vsi->idx, 0, &leaf_node_tnid);
-+	if (status) {
-+		nse_err_s(hw, status,
-+			  "[%s] FAIL: ena_vsi_tx_ring(txq rel_id=%d, abs_id=%d)",
-+			  __func__, ring->reg_idx, ring->abs_id);
-+		return -ENODEV;
-+	}
-+
-+	/* Add Tx Queue TEID into the VSI Tx ring from the
-+	 * response. This will complete configuring and
-+	 * enabling the queue.
-+	 */
-+	ring->txq_tnid = leaf_node_tnid;
-+
-+	return 0;
-+}
-+
-+static int
-+nse_vsi_stop_tx_ring(struct nse_ring *ring, struct nse_tx_ring_meta *txr_meta,
-+		     bool tdm_stopped)
-+{
-+	struct nse_vsi *vsi = ring->vsi;
-+	struct nse_hw *hw = vsi->hw;
-+	int status;
-+
-+	/* if request disable Q, and we are in reset_recovery.
-+	 * Then we know Q is already disabled by underlying-FW-cleanup,
-+	 * so no need to send adminq-cmd.
-+	 * Besides, underlying-FW-cleanup might already disable adminq,
-+	 * aq-cmd would definitely fail.
-+	 */
-+	if (!tdm_stopped && ring->enabled)
-+		nse_disable_lan_txq(ring, txr_meta->q_abs_id,
-+				    ring->already_in_irqll ? ring->irqll_msix :
-+				    NSE_IRQLL_INVALD_MSIX);
-+
-+	ring->already_in_irqll = false;
-+	ring->enabled = false;
-+
-+	/* destroy LEAF-node */
-+	status = nse_dis_vsi_tx_ring(ring, txr_meta->vsi_idx,
-+				     txr_meta->tc, txr_meta->q_handle,
-+				     txr_meta->q_tnid);
-+
-+	ring->txq_tnid = NSE_SCHED_INVAL_TNID;
-+
-+	if (status == NSE_ERR_HIGH_RST_ON) {
-+		nse_info(hw,
-+			 "[%s] txq_abs_id=%d, High_Reset in progress. "
-+			 "LAN Tx queues already disabled",
-+			 __func__, txr_meta->q_abs_id);
-+	} else if (status == NSE_ERR_DOES_NOT_EXIST) {
-+		nse_info(hw,
-+			 "[%s] txq_abs_id=%d, LAN Tx queues do not exist, nothing to disable",
-+			 __func__, txr_meta->q_abs_id);
-+	} else if (status) {
-+		nse_err_s(hw, status,
-+			  "[%s] txq_abs_id=%d, Failed to disable LAN Tx queues",
-+			  __func__, txr_meta->q_abs_id);
-+		return -EIO;
-+	}
-+
-+	return 0;
-+}
-+
-+static int
-+nse_vsi_start_tx_ring(struct nse_ring *ring)
-+{
-+	u16 txq_abs_id = ring->pf->lan_txq_space_start + ring->reg_idx;
-+	struct nse_vsi *vsi = ring->vsi;
-+	int ret = 0;
-+
-+	ret = nse_enable_lan_txq(ring, txq_abs_id, ring->irqll_msix);
-+	if (ret) {
-+		nse_err(vsi->hw, "[%s] FAIL: enable_lan_txq(), "
-+			"vsi (rel_id=%d, abs_id=%d), txq (idx=%d, abs_id=%d)",
-+			__func__, vsi->vsi_rel_num, vsi->vsi_abs_num,
-+			ring->q_index, txq_abs_id);
-+		return -EIO;
-+	}
-+
-+	if (ring->need_irqll)
-+		ring->already_in_irqll = true;
-+	else
-+		ring->already_in_irqll = false;
-+
-+	ring->enabled = true;
-+
-+	return 0;
-+}
-+
-+static int
-+nse_cfg_rx_queue_for_pf_main_vsi(struct nse_rx_queue *rxq)
-+{
-+	struct rte_eth_dev_data *dev_data = rxq->vsi->pf->dev_data;
-+	struct nse_ring *mng_ring = rxq->mng_rx_ring;
-+	u32 frame_size;
-+	u16 buf_size;
-+	int err;
-+
-+	if (rxq->offloads & RTE_ETH_RX_OFFLOAD_BUFFER_SPLIT) {
-+		if (dev_data->scattered_rx ||
-+		    rte_pktmbuf_data_room_size(rxq->mp) <
-+		    NSE_RX_HDR_BUF_SIZE + RTE_PKTMBUF_HEADROOM) {
-+			PMD_DRV_LOG(ERR, "Buffer split requires a full header buffer without scatter");
-+			return -EINVAL;
-+		}
-+		buf_size = rte_pktmbuf_data_room_size(rxq->rxseg[1].mp);
-+	} else {
-+		buf_size = rte_pktmbuf_data_room_size(rxq->mp);
-+	}
-+	buf_size -= RTE_PKTMBUF_HEADROOM;
-+	rxq->rx_buf_len = RTE_ALIGN_FLOOR(buf_size,
-+					  BIT(NSE_LAN_RXQ_CTX_DBUFF_SHIFT));
-+	rxq->rx_buf_len = RTE_MIN(rxq->rx_buf_len, NSE_RX_MAX_DATA_BUF_SIZE);
-+
-+	frame_size = dev_data->mtu + NSE_ETH_OVERHEAD;
-+	if ((rxq->offloads & RTE_ETH_RX_OFFLOAD_BUFFER_SPLIT) &&
-+	    frame_size > rxq->rx_buf_len) {
-+		PMD_DRV_LOG(ERR, "Split payload buffer is too small for the maximum frame");
-+		return -EINVAL;
-+	}
-+	if (frame_size > (u32)NSE_SUPPORT_CHAIN_NUM * rxq->rx_buf_len) {
-+		PMD_DRV_LOG(ERR, "Maximum frame exceeds the Rx buffer chain capacity");
-+		return -EINVAL;
-+	}
-+	rxq->max_pkt_len = frame_size;
-+
-+	if (rxq->max_pkt_len <= RTE_ETHER_MIN_LEN ||
-+	    rxq->max_pkt_len > NSE_FRAME_SIZE_MAX) {
-+		PMD_DRV_LOG(ERR,
-+			    "maximum packet length must be larger than %u and smaller than %u",
-+			    RTE_ETHER_MIN_LEN, NSE_FRAME_SIZE_MAX);
-+		return -EINVAL;
-+	}
-+
-+	mng_ring->rx_buf_len = rxq->rx_buf_len;
-+	mng_ring->max_pkt_len = rxq->max_pkt_len;
-+
-+	if ((rxq->offloads & RTE_ETH_RX_OFFLOAD_BUFFER_SPLIT) &&
-+	    rxq->rxseg[0].proto_hdr != RTE_PTYPE_UNKNOWN)
-+		mng_ring->rxseg_split_proto_hdr = rxq->rxseg[0].proto_hdr;
-+
-+	err = nse_vsi_cfg_rx_ring(mng_ring);
-+	if (err)
-+		return err;
-+
-+	rxq->rx_hdr_len = mng_ring->rx_hdr_len;
-+
-+	/* Check if scattered RX needs to be used. */
-+	if ((rxq->offloads & RTE_ETH_RX_OFFLOAD_SCATTER) ||
-+	    frame_size > rxq->rx_buf_len)
-+		dev_data->scattered_rx = 1;
-+
-+	rxq->qrx_tail = mng_ring->tail;
-+
-+	/* Init the Rx tail register*/
-+	writel(0, rxq->qrx_tail);
-+
-+	return 0;
-+}
-+
-+static int
-+nse_check_rx_burst_bulk_alloc_preconditions(struct nse_rx_queue *rxq)
-+{
-+	int ret = 0;
-+
-+	if (!(rxq->rx_free_thresh >= NSE_RX_MAX_BURST)) {
-+		PMD_INIT_LOG(DEBUG, "Rx Burst Bulk Alloc Preconditions: "
-+			     "rxq->rx_free_thresh=%u, NSE_RX_MAX_BURST=%u",
-+			     rxq->rx_free_thresh, NSE_RX_MAX_BURST);
-+		ret = -EINVAL;
-+	} else if (!(rxq->rx_free_thresh < rxq->nb_rx_desc)) {
-+		PMD_INIT_LOG(DEBUG, "Rx Burst Bulk Alloc Preconditions: "
-+			     "rxq->rx_free_thresh=%u, rxq->nb_rx_desc=%u",
-+			     rxq->rx_free_thresh, rxq->nb_rx_desc);
-+		ret = -EINVAL;
-+	} else if (rxq->nb_rx_desc % rxq->rx_free_thresh != 0) {
-+		PMD_INIT_LOG(DEBUG, "Rx Burst Bulk Alloc Preconditions: "
-+			     "rxq->nb_rx_desc=%u, rxq->rx_free_thresh=%u",
-+			     rxq->nb_rx_desc, rxq->rx_free_thresh);
-+		ret = -EINVAL;
-+	}
-+
 +	return ret;
-+}
-+
-+static void
-+nse_set_tx_function_flag(struct rte_eth_dev *dev, struct nse_tx_queue *txq)
-+{
-+	struct nse_adapter *ad = nse_dev_adapter(dev);
-+	struct nse_pf *pf = &ad->pf;
-+	struct nse_hw *hw = &ad->hw;
-+
-+	/* Use a simple Tx queue if possible (only fast free is allowed) */
-+	ad->tx_simple_allowed =
-+		(txq->offloads == (txq->offloads &
-+				   RTE_ETH_TX_OFFLOAD_MBUF_FAST_FREE) &&
-+		 txq->tx_rs_thresh >= NSE_TX_MAX_BURST);
-+
-+	if (pf->sw_conf.lan_tx_use_cq)
-+		ad->tx_simple_allowed = false;
-+
-+	if (hw->devargs.loopback_mode == NSE_LOOPBACK_MODE_SWITCH)
-+		ad->tx_simple_allowed = false;
-+
-+	if (ad->tx_simple_allowed)
-+		PMD_INIT_LOG(INFO,
-+			     "Simple Tx can be enabled on Tx queue %u.",
-+			     txq->queue_id);
-+	else
-+		PMD_INIT_LOG(INFO,
-+			     "Simple Tx can NOT be enabled on Tx queue %u.",
-+			     txq->queue_id);
-+}
-+
-+static void
-+nse_fill_tx_ring_meta(struct nse_vsi *vsi, struct nse_ring *ring,
-+		      struct nse_tx_ring_meta *txr_meta)
-+{
-+	txr_meta->q_abs_id = ring->abs_id;
-+	txr_meta->q_tnid = ring->txq_tnid;
-+	txr_meta->q_handle = ring->q_handle;
-+	txr_meta->vsi_idx = vsi->idx;
-+	txr_meta->tc = 0;
-+}
-+
-+static int
-+nse_alloc_rx_queue_mbufs(struct nse_rx_queue *rxq)
-+{
-+	struct nse_rx_entry *rxe = rxq->sw_ring;
-+	u64 dma_addr;
-+	u16 i;
-+
-+	for (i = 0; i < rxq->nb_rx_desc; i++) {
-+		volatile union nse_rx_desc *rxd = &rxq->rx_ring[i];
-+		struct rte_mbuf *mbuf = rte_mbuf_raw_alloc(rxq->mp);
-+
-+		if (unlikely(!mbuf)) {
-+			PMD_DRV_LOG(ERR, "Failed to allocate mbuf for RX");
-+			return -ENOMEM;
-+		}
-+
-+		mbuf->data_off = RTE_PKTMBUF_HEADROOM;
-+		mbuf->nb_segs = 1;
-+		mbuf->port = rxq->port_id;
-+
-+		dma_addr = cpu_to_le64(rte_mbuf_data_iova_default(mbuf));
-+
-+		if (!(rxq->offloads & RTE_ETH_RX_OFFLOAD_BUFFER_SPLIT)) {
-+			rte_mbuf_refcnt_set(mbuf, 1);
-+			mbuf->next = NULL;
-+			rxd->read.hdr_addr = 0;
-+			rxd->read.pkt_addr = dma_addr;
-+		} else {
-+			struct rte_mbuf *mbuf_pay;
-+
-+			mbuf_pay = rte_mbuf_raw_alloc(rxq->rxseg[1].mp);
-+			if (unlikely(!mbuf_pay)) {
-+				PMD_DRV_LOG(ERR, "Failed to allocate payload mbuf for RX");
-+				rte_pktmbuf_free(mbuf);
-+				return -ENOMEM;
-+			}
-+
-+			mbuf_pay->next = NULL;
-+			mbuf_pay->data_off = RTE_PKTMBUF_HEADROOM;
-+			mbuf_pay->nb_segs = 1;
-+			mbuf_pay->port = rxq->port_id;
-+			mbuf->next = mbuf_pay;
-+
-+			rxd->read.hdr_addr = dma_addr;
-+			/* The LS bit should be set to zero regardless of
-+			 * buffer split enablement.
-+			 */
-+			rxd->read.pkt_addr = cpu_to_le64(rte_mbuf_data_iova_default(mbuf_pay));
-+		}
-+
-+		rxe[i].mbuf = mbuf;
-+	}
-+
-+	return 0;
-+}
-+
-+static void
-+nse_rx_queue_release_mbufs(struct nse_rx_queue *rxq)
-+{
-+	u16 i;
-+
-+	if (!rxq || !rxq->sw_ring) {
-+		PMD_DRV_LOG(DEBUG, "Pointer to sw_ring is NULL");
-+		return;
-+	}
-+
-+	for (i = 0; i < rxq->nb_rx_desc; i++) {
-+		if (rxq->sw_ring[i].mbuf) {
-+			rte_pktmbuf_free(rxq->sw_ring[i].mbuf);
-+			rxq->sw_ring[i].mbuf = NULL;
-+		}
-+	}
-+
-+	if (rxq->pkt_first_seg) {
-+		rte_pktmbuf_free(rxq->pkt_first_seg);
-+		rxq->pkt_first_seg = NULL;
-+		rxq->pkt_last_seg = NULL;
-+	}
-+
-+	if (rxq->rx_nb_avail == 0)
-+		return;
-+
-+	for (i = 0; i < rxq->rx_nb_avail; i++)
-+		rte_pktmbuf_free(rxq->rx_stage[rxq->rx_next_avail + i]);
-+
-+	rxq->rx_nb_avail = 0;
-+}
-+
-+static void
-+nse_tx_queue_release_mbufs(struct nse_tx_queue *txq)
-+{
-+	u16 i;
-+
-+	if (!txq || !txq->sw_ring) {
-+		PMD_DRV_LOG(DEBUG, "Pointer to txq or sw_ring is NULL");
-+		return;
-+	}
-+
-+	for (i = 0; i < txq->nb_tx_desc; i++) {
-+		if (txq->sw_ring[i].mbuf) {
-+			rte_pktmbuf_free_seg(txq->sw_ring[i].mbuf);
-+			txq->sw_ring[i].mbuf = NULL;
-+		}
-+	}
-+}
-+
-+static void
-+nse_reset_rx_queue(struct nse_rx_queue *rxq)
-+{
-+	u16 len;
-+	u32 i;
-+
-+	if (!rxq) {
-+		PMD_DRV_LOG(DEBUG, "Pointer to rxq is NULL");
-+		return;
-+	}
-+
-+	len = rxq->nb_rx_desc + NSE_RX_MAX_BURST;
-+
-+	for (i = 0; i < len * sizeof(union nse_rx_desc); i++)
-+		((volatile char *)rxq->rx_ring)[i] = 0;
-+
-+	memset(&rxq->fake_mbuf, 0x0, sizeof(rxq->fake_mbuf));
-+	for (i = 0; i < NSE_RX_MAX_BURST; ++i)
-+		rxq->sw_ring[rxq->nb_rx_desc + i].mbuf = &rxq->fake_mbuf;
-+
-+	rxq->rx_nb_avail = 0;
-+	rxq->rx_next_avail = 0;
-+	rxq->rx_free_trigger = (uint16_t)(rxq->rx_free_thresh - 1);
-+
-+	rxq->rx_tail = 0;
-+	rxq->nb_rx_hold = 0;
-+	rxq->pkt_first_seg = NULL;
-+	rxq->pkt_last_seg = NULL;
-+}
-+
-+static void
-+nse_reset_txcq(struct nse_vsi *vsi, u16 q_idx)
-+{
-+	struct nse_txcq_queue *cq = NULL;
-+
-+	if (!vsi || !vsi->sw_conf.lan_tx_use_cq ||
-+	    !vsi->txcq_rings || !vsi->txcq_rings[q_idx])
-+		return;
-+
-+	cq = (struct nse_txcq_queue *)vsi->txcq_rings[q_idx]->txcq;
-+	if (!cq)
-+		return;
-+
-+	cq->next_to_clean = 0;
-+	cq->generation = 1;
-+	if (cq->desc)
-+		memset((void *)(uintptr_t)cq->desc, 0xFF, cq->size);
-+}
-+
-+static void
-+nse_reset_tx_queue(struct nse_tx_queue *txq)
-+{
-+	struct nse_tx_entry *txe;
-+	size_t i, size;
-+	u16 prev;
-+
-+	if (!txq) {
-+		PMD_DRV_LOG(DEBUG, "Pointer to txq is NULL");
-+		return;
-+	}
-+
-+	txe = txq->sw_ring;
-+	size = sizeof(struct nse_tx_desc) * txq->nb_tx_desc;
-+	for (i = 0; i < size; i++)
-+		((volatile char *)txq->tx_ring)[i] = 0;
-+
-+	prev = txq->nb_tx_desc - 1;
-+	for (i = 0; i < txq->nb_tx_desc; i++) {
-+		volatile struct nse_tx_desc *txd = &txq->tx_ring[i];
-+
-+		txd->cmd_type_offset_bsz = cpu_to_le64(NSE_TXD_DD);
-+		txe[i].mbuf =  NULL;
-+		txe[i].last_id = i;
-+		txe[prev].next_id = i;
-+		prev = i;
-+	}
-+
-+	txq->tx_next_dd = txq->tx_rs_thresh - 1;
-+	txq->tx_next_rs = txq->tx_rs_thresh - 1;
-+
-+	txq->tx_tail = 0;
-+	txq->nb_tx_used = 0;
-+
-+	txq->last_desc_cleaned = txq->nb_tx_desc - 1;
-+	txq->nb_tx_free = txq->nb_tx_desc - 1;
-+
-+	nse_reset_txcq(txq->vsi, txq->queue_id);
-+}
-+
-+int
-+nse_rx_queue_stop(struct rte_eth_dev *dev, uint16_t rx_queue_id)
-+{
-+	struct nse_ring *mng_ring;
-+	struct nse_rx_queue *rxq;
-+	int ret;
-+
-+	PMD_INIT_FUNC_TRACE();
-+
-+	if (rx_queue_id < dev->data->nb_rx_queues) {
-+		rxq = dev->data->rx_queues[rx_queue_id];
-+
-+		if (!rxq)
-+			return 0;
-+
-+		mng_ring = rxq->mng_rx_ring;
-+		if (!mng_ring)
-+			return 0;
-+
-+		ret = nse_vsi_stop_rx_ring(mng_ring, false);
-+		if (ret)
-+			return ret;
-+
-+		rxq->rel_mbufs(rxq);
-+		nse_reset_rx_queue(rxq);
-+		dev->data->rx_queue_state[rx_queue_id] = RTE_ETH_QUEUE_STATE_STOPPED;
-+	}
-+
-+	return 0;
-+}
-+
-+int
-+nse_rx_queue_start(struct rte_eth_dev *dev, uint16_t rx_queue_id)
-+{
-+	struct nse_rx_queue *rxq;
-+	int err;
-+
-+	PMD_INIT_FUNC_TRACE();
-+
-+	if (rx_queue_id >= dev->data->nb_rx_queues) {
-+		PMD_DRV_LOG(ERR, "RX queue %u is out of range %u",
-+			    rx_queue_id, dev->data->nb_rx_queues);
-+		return -EINVAL;
-+	}
-+
-+	rxq = dev->data->rx_queues[rx_queue_id];
-+	if (!rxq || !rxq->q_set) {
-+		PMD_DRV_LOG(ERR, "RX queue %u not available or setup",
-+			    rx_queue_id);
-+		return -EINVAL;
-+	}
-+
-+	if (dev->data->rx_queue_state[rx_queue_id] ==
-+	    RTE_ETH_QUEUE_STATE_STARTED)
-+		return 0;
-+
-+	err = nse_cfg_rx_queue_for_pf_main_vsi(rxq);
-+	if (err) {
-+		PMD_DRV_LOG(ERR, "fail to program RX queue %u",
-+			    rx_queue_id);
-+		return -EIO;
-+	}
-+
-+	err = nse_alloc_rx_queue_mbufs(rxq);
-+	if (err) {
-+		PMD_DRV_LOG(ERR, "Failed to allocate RX queue mbuf");
-+		rxq->rel_mbufs(rxq);
-+		nse_reset_rx_queue(rxq);
-+		return -ENOMEM;
-+	}
-+
-+	err = nse_vsi_start_rx_ring(rxq->mng_rx_ring);
-+	if (err) {
-+		PMD_DRV_LOG(ERR, "Failed to switch RX queue %u on",
-+			    rx_queue_id);
-+
-+		rxq->rel_mbufs(rxq);
-+		nse_reset_rx_queue(rxq);
-+		return -EIO;
-+	}
-+
-+	/* Init the RX tail register. */
-+	writel(rxq->nb_rx_desc - 1, rxq->qrx_tail);
-+
-+	dev->data->rx_queue_state[rx_queue_id] = RTE_ETH_QUEUE_STATE_STARTED;
-+
-+	return 0;
-+}
-+
-+int
-+nse_tx_queue_stop(struct rte_eth_dev *dev, u16 queue_id)
-+{
-+	struct nse_tx_ring_meta txr_meta = { 0 };
-+	struct nse_ring *mng_ring;
-+	struct nse_tx_queue *txq;
-+	struct nse_vsi *vsi;
-+
-+	PMD_INIT_FUNC_TRACE();
-+
-+	if (queue_id >= dev->data->nb_tx_queues) {
-+		PMD_DRV_LOG(ERR, "TX queue %u is out of range %u",
-+			    queue_id, dev->data->nb_tx_queues);
-+		return -EINVAL;
-+	}
-+
-+	txq = dev->data->tx_queues[queue_id];
-+	if (!txq) {
-+		PMD_DRV_LOG(ERR, "TX queue %u is not available",
-+			    queue_id);
-+		return -EINVAL;
-+	}
-+
-+	mng_ring = txq->mng_tx_ring;
-+	if (!mng_ring) {
-+		PMD_DRV_LOG(ERR, "TX queue %u does not associate to mng_tx_ring",
-+			    queue_id);
-+		return -EINVAL;
-+	}
-+
-+	vsi = mng_ring->vsi;
-+	nse_vsi_stop_txcq_ring_by_idx(vsi, queue_id, false);
-+
-+	nse_fill_tx_ring_meta(vsi, mng_ring, &txr_meta);
-+	nse_vsi_stop_tx_ring(mng_ring, &txr_meta, false);
-+
-+	txq->rel_mbufs(txq);
-+	nse_reset_tx_queue(txq);
-+	dev->data->tx_queue_state[queue_id] = RTE_ETH_QUEUE_STATE_STOPPED;
-+
-+	return 0;
-+}
-+
-+int
-+nse_tx_queue_start(struct rte_eth_dev *dev, u16 queue_id)
-+{
-+	struct nse_hw *hw = nse_dev_hw(dev);
-+	struct nse_ring *mng_ring;
-+	struct nse_tx_queue *txq;
-+	struct nse_vsi *vsi;
-+	int ret;
-+
-+	PMD_INIT_FUNC_TRACE();
-+
-+	if (queue_id >= dev->data->nb_tx_queues) {
-+		PMD_DRV_LOG(ERR, "TX queue %u is out of range %u",
-+			    queue_id, dev->data->nb_tx_queues);
-+		return -EINVAL;
-+	}
-+
-+	txq = dev->data->tx_queues[queue_id];
-+	if (!txq || !txq->q_set) {
-+		PMD_DRV_LOG(ERR, "TX queue %u is not available or setup",
-+			    queue_id);
-+		return -EINVAL;
-+	}
-+
-+	mng_ring = txq->mng_tx_ring;
-+	if (!mng_ring) {
-+		PMD_DRV_LOG(ERR, "TX queue %u does not associate to mng_tx_ring",
-+			    queue_id);
-+		return -EINVAL;
-+	}
-+
-+	vsi = mng_ring->vsi;
-+
-+	/* need recall this here for auto_reset: nse_rebuild_reopen_main_vsi()
-+	 * because no Q setup would be called in auto_reset
-+	 */
-+	nse_set_tx_function_flag(dev, txq);
-+
-+	if (vsi->sw_conf.lan_tx_use_cq) {
-+		ret = nse_vsi_cfg_txcq_ring_by_idx(vsi, queue_id);
-+		if (ret) {
-+			nse_err(hw, "[%s] FAIL: vsi_cfg_txcq_ring_by_idx(qidx=%d)",
-+				__func__, queue_id);
-+			return ret;
-+		}
-+
-+		ret = nse_vsi_start_txcq_ring_by_idx(vsi, queue_id);
-+		if (ret) {
-+			nse_err(hw, "[%s] FAIL: vsi_start_txcq_ring_by_idx(qidx=%d)",
-+				__func__, queue_id);
-+			return ret;
-+		}
-+	}
-+
-+	ret = nse_vsi_cfg_tx_ring(mng_ring);
-+	if (ret) {
-+		nse_err(hw, "[%s] FAIL: vsi_cfg_tx_ring( TX queue %u ), ret=%d",
-+			__func__, queue_id, ret);
-+		goto roll_back_txcq;
-+	}
-+
-+	ret = nse_vsi_start_tx_ring(mng_ring);
-+	if (ret) {
-+		nse_err(hw, "[%s] FAIL: vsi_start_tx_ring( TX queue %u ), ret=%d",
-+			__func__, queue_id, ret);
-+
-+		txq->rel_mbufs(txq);
-+		nse_reset_tx_queue(txq);
-+		goto roll_back_txcq;
-+	}
-+
-+	txq->qtx_tail = mng_ring->tail;
-+
-+	dev->data->tx_queue_state[queue_id] = RTE_ETH_QUEUE_STATE_STARTED;
-+
-+	return 0;
-+
-+roll_back_txcq:
-+	nse_vsi_stop_txcq_ring_by_idx(vsi, queue_id, false);
-+
-+	return ret;
-+}
-+
-+static void
-+nse_rx_queue_release(void *queue)
-+{
-+	struct nse_rx_queue *rxq = (struct nse_rx_queue *)queue;
-+	struct nse_ring *mng_ring = NULL;
-+
-+	if (!rxq) {
-+		PMD_DRV_LOG(DEBUG, "Pointer to rxq is NULL");
-+		return;
-+	}
-+
-+	rxq->exist_magic = 0;
-+
-+	if (rxq->rel_mbufs != NULL)
-+		rxq->rel_mbufs(rxq);
-+
-+	mng_ring = rxq->mng_rx_ring;
-+	if (mng_ring) {
-+		mng_ring->rxq = NULL;
-+		mng_ring->dma = 0;
-+	}
-+	rxq->mng_rx_ring = NULL;
-+
-+	rte_free(rxq->sw_ring);
-+	rte_memzone_free(rxq->mz);
-+	rte_free(rxq);
-+}
-+
-+void
-+nse_dev_rx_queue_release(struct rte_eth_dev *dev, u16 qid)
-+{
-+	nse_rx_queue_release(dev->data->rx_queues[qid]);
-+}
-+
-+int
-+nse_dev_rx_queue_setup(struct rte_eth_dev *dev, u16 queue_idx, u16 nb_desc,
-+		       unsigned int socket_id,
-+		       const struct rte_eth_rxconf *rx_conf,
-+		       struct rte_mempool *mp)
-+{
-+	struct nse_adapter *ad = nse_dev_adapter(dev);
-+	struct nse_vsi *vsi = ad->pf.main_vsi;
-+	u16 n_seg = rx_conf->rx_nseg;
-+	const struct rte_memzone *rz;
-+	struct nse_ring *mng_ring;
-+	struct nse_rx_queue *rxq;
-+	u32 ring_size;
-+	u16 len, tlen;
-+	u64 offloads;
-+	u16 i;
-+
-+	if (nb_desc < NSE_MIN_RING_DESC || nb_desc > NSE_MAX_RING_DESC ||
-+	    nb_desc % NSE_ALIGN_RING_DESC) {
-+		PMD_INIT_LOG(ERR,
-+			     "Number (%u) of receive descriptors is invalid",
-+			     nb_desc);
-+		return -EINVAL;
-+	}
-+
-+	offloads = rx_conf->offloads | dev->data->dev_conf.rxmode.offloads;
-+
-+	if (mp)
-+		n_seg = 1;
-+
-+	if (n_seg > 1 && !(offloads & RTE_ETH_RX_OFFLOAD_BUFFER_SPLIT)) {
-+		PMD_INIT_LOG(ERR,
-+			     "port %u queue index %u split offload not configured",
-+			     dev->data->port_id, queue_idx);
-+		return -EINVAL;
-+	}
-+
-+	if (rx_conf->rx_free_thresh >= nb_desc) {
-+		PMD_INIT_LOG(ERR, "Rx free threshold must be less than %u", nb_desc);
-+		return -EINVAL;
-+	}
-+
-+	if (offloads & RTE_ETH_RX_OFFLOAD_BUFFER_SPLIT) {
-+		if (mp || n_seg != NSE_RX_MAX_NSEG ||
-+		    rx_conf->rx_seg[0].split.proto_hdr == RTE_PTYPE_UNKNOWN ||
-+		    (offloads & RTE_ETH_RX_OFFLOAD_SCATTER)) {
-+			PMD_INIT_LOG(ERR, "Buffer split requires two segments without scatter");
-+			return -EINVAL;
-+		}
-+	}
-+
-+	/* Free memory if needed */
-+	if (dev->data->rx_queues[queue_idx]) {
-+		nse_rx_queue_release(dev->data->rx_queues[queue_idx]);
-+		dev->data->rx_queues[queue_idx] = NULL;
-+	}
-+
-+	/* Allocate the rx queue data structure */
-+	rxq = rte_zmalloc_socket("nse rxq", sizeof(struct nse_rx_queue),
-+				 RTE_CACHE_LINE_SIZE, socket_id);
-+	if (!rxq) {
-+		PMD_INIT_LOG(ERR,
-+			     "Failed to allocate memory for rx queue data structure");
-+		return -ENOMEM;
-+	}
-+
-+	rxq->nb_rxseg = n_seg;
-+	if (n_seg > 1) {
-+		for (i = 0; i < n_seg; i++)
-+			memcpy(&rxq->rxseg[i], &rx_conf->rx_seg[i].split,
-+			       sizeof(struct rte_eth_rxseg_split));
-+
-+		rxq->mp = rxq->rxseg[0].mp;
-+	} else {
-+		rxq->mp = mp;
-+	}
-+
-+	rxq->nb_rx_desc = nb_desc;
-+	rxq->rx_free_thresh = rx_conf->rx_free_thresh ?
-+		rx_conf->rx_free_thresh : NSE_DEFAULT_RX_FREE_THRESH;
-+	rxq->queue_id = queue_idx;
-+	rxq->reg_idx = vsi->vsi_rxq_space_start + queue_idx;
-+	rxq->port_id = dev->data->port_id;
-+	rxq->crc_len = 0;
-+	rxq->drop_en = rx_conf->rx_drop_en;
-+	rxq->rx_deferred_start = rx_conf->rx_deferred_start;
-+	rxq->offloads = offloads;
-+	rxq->vsi = vsi;
-+
-+	/* always reserve more for bulk alloc */
-+	len = nb_desc + NSE_RX_MAX_BURST;
-+	ring_size = sizeof(union nse_rx_desc) * len;
-+	rz = rte_eth_dma_zone_reserve(dev, "rx_ring", queue_idx,
-+				      ring_size, NSE_RING_BASE_ALIGN,
-+				      socket_id);
-+	if (!rz) {
-+		nse_rx_queue_release(rxq);
-+		PMD_INIT_LOG(ERR, "Failed to reserve DMA memory for RX");
-+		return -ENOMEM;
-+	}
-+
-+	rxq->mz = rz;
-+	/* Zero all the descriptors in the ring. */
-+	memset(rz->addr, 0, ring_size);
-+
-+	rxq->rx_ring_dma = rz->iova;
-+	rxq->rx_ring = rz->addr;
-+
-+	/* Allocate extra entries for SW split buffer. */
-+	tlen = ((rxq->offloads & RTE_ETH_RX_OFFLOAD_BUFFER_SPLIT) != 0) ?
-+		rxq->rx_free_thresh : 0;
-+	tlen += len;
-+
-+	/* Allocate the software ring. */
-+	rxq->sw_ring = rte_zmalloc_socket("rxq->sw_ring",
-+					  sizeof(struct nse_rx_entry) * tlen,
-+					  RTE_CACHE_LINE_SIZE,
-+					  socket_id);
-+	if (!rxq->sw_ring) {
-+		nse_rx_queue_release(rxq);
-+		PMD_INIT_LOG(ERR, "Failed to allocate memory for SW ring");
-+		return -ENOMEM;
-+	}
-+
-+	rxq->sw_split_buf = (tlen == len) ? NULL : rxq->sw_ring + len;
-+
-+	nse_reset_rx_queue(rxq);
-+	rxq->q_set = true;
-+	dev->data->rx_queues[queue_idx] = rxq;
-+	rxq->rel_mbufs = nse_rx_queue_release_mbufs;
-+	rxq->exist_magic = NSE_EXIST_MAGIC;
-+
-+	if (nse_check_rx_burst_bulk_alloc_preconditions(rxq)) {
-+		PMD_INIT_LOG(DEBUG,
-+			     "Rx Burst Bulk Alloc Preconditions are not satisfied, "
-+			     "Scattered Rx is requested on port=%d, queue=%d.",
-+			     rxq->port_id, rxq->queue_id);
-+		ad->rx_bulk_alloc_allowed = false;
-+	} else {
-+		PMD_INIT_LOG(DEBUG,
-+			     "Rx Burst Bulk Alloc Preconditions are satisfied. "
-+			     "Rx Burst Bulk Alloc function will be used on port=%d, queue=%d.",
-+			     rxq->port_id, rxq->queue_id);
-+	}
-+
-+	mng_ring = vsi->rx_rings[queue_idx];
-+	rxq->mng_rx_ring = mng_ring;
-+
-+	mng_ring->rxq = (void *)rxq;
-+	mng_ring->dma = (u64)rxq->rx_ring_dma;
-+	mng_ring->count = rxq->nb_rx_desc;
-+	mng_ring->need_irqll = false;
-+	mng_ring->already_in_irqll = false;
-+
-+	return 0;
-+}
-+
-+static void
-+nse_txcq_queue_release(struct nse_vsi *vsi, u16 queue_idx)
-+{
-+	struct nse_ring *mng_ring = NULL;
-+	struct nse_txcq_queue *cq = NULL;
-+
-+	if (!vsi || !vsi->sw_conf.lan_tx_use_cq)
-+		return;
-+
-+	mng_ring = vsi->txcq_rings[queue_idx];
-+	if (mng_ring && mng_ring->txcq) {
-+		cq = (struct nse_txcq_queue *)mng_ring->txcq;
-+
-+		cq->exist_magic = 0;
-+		mng_ring->txcq = NULL;
-+		mng_ring->dma = 0;
-+		cq->mng_txcq_ring = NULL;
-+
-+		rte_memzone_free(cq->mz);
-+		rte_free(cq);
-+	}
-+}
-+
-+static int
-+nse_txcq_queue_setup(struct nse_vsi *vsi, u16 queue_idx, unsigned int socket_id)
-+{
-+	struct rte_eth_dev *dev = vsi->pf->adapter->eth_dev;
-+	struct nse_ring *mng_ring = NULL;
-+	struct nse_txcq_queue *cq = NULL;
-+	u32 ring_size;
-+	const struct rte_memzone *mz;
-+	const char *name = NULL;
-+
-+	if (!vsi->sw_conf.lan_tx_use_cq)
-+		return 0;
-+
-+	mng_ring = vsi->txcq_rings[queue_idx];
-+
-+	cq = rte_zmalloc_socket(NULL, sizeof(struct nse_txcq_queue),
-+				RTE_CACHE_LINE_SIZE, socket_id);
-+	if (!cq) {
-+		PMD_INIT_LOG(ERR,
-+			     "Failed to allocate memory for txcq data structure");
-+		return -ENOMEM;
-+	}
-+
-+	cq->queue_index = queue_idx;
-+	cq->cq_abs_id = mng_ring->abs_id;
-+	cq->count = NSE_DFLT_NUM_CQ_DESC;
-+
-+	if (vsi->type == NSE_VSI_SWITCHDEV_CTRL)
-+		name = "txcq_swdev";
-+	else
-+		name = "txcq";
-+
-+	ring_size = sizeof(struct nse_lan_txcq_desc) * cq->count;
-+	mz = rte_eth_dma_zone_reserve(dev, name, queue_idx, ring_size,
-+				      NSE_RING_BASE_ALIGN, socket_id);
-+	if (!mz) {
-+		PMD_INIT_LOG(ERR, "Failed to reserve DMA memory for CQ");
-+		rte_free(cq);
-+		return -ENOMEM;
-+	}
-+
-+	cq->size = ring_size;
-+	cq->dma = mz->iova;
-+	cq->desc = (volatile struct nse_lan_txcq_desc *)mz->addr;
-+	cq->mz = mz;
-+	cq->next_to_clean = 0;
-+	memset((void *)(uintptr_t)cq->desc, 0xFF, cq->size);
-+
-+	cq->generation = 1;
-+	cq->exist_magic = NSE_EXIST_MAGIC;
-+
-+	cq->mng_txcq_ring = mng_ring;
-+	mng_ring->txcq = (void *)cq;
-+	mng_ring->dma = (u64)cq->dma;
-+	mng_ring->count = cq->count;
-+	mng_ring->need_irqll = false;
-+	mng_ring->already_in_irqll = false;
-+
-+	return 0;
-+}
-+
-+static void
-+nse_tx_queue_release(void *queue)
-+{
-+	struct nse_tx_queue *txq = (struct nse_tx_queue *)queue;
-+	struct nse_ring *mng_ring = NULL;
-+
-+	if (!txq) {
-+		PMD_DRV_LOG(DEBUG, "Pointer to TX queue is NULL");
-+		return;
-+	}
-+
-+	txq->exist_magic = 0;
-+
-+	if (txq->rel_mbufs != NULL)
-+		txq->rel_mbufs(txq);
-+
-+	mng_ring = txq->mng_tx_ring;
-+	if (mng_ring) {
-+		mng_ring->txq = NULL;
-+		mng_ring->dma = 0;
-+	}
-+	txq->mng_tx_ring = NULL;
-+
-+	nse_txcq_queue_release(txq->vsi, txq->queue_id);
-+
-+	rte_free(txq->sw_ring);
-+	rte_memzone_free(txq->mz);
-+	rte_free(txq);
-+}
-+
-+void
-+nse_dev_tx_queue_release(struct rte_eth_dev *dev, u16 qid)
-+{
-+	nse_tx_queue_release(dev->data->tx_queues[qid]);
-+}
-+
-+int
-+nse_dev_tx_queue_setup(struct rte_eth_dev *dev, u16 queue_idx, u16 nb_desc,
-+		       unsigned int socket_id,
-+		       const struct rte_eth_txconf *tx_conf)
-+{
-+	struct nse_vsi *vsi = nse_dev_adapter(dev)->pf.main_vsi;
-+	u16 tx_rs_thresh, tx_free_thresh;
-+	const struct rte_memzone *tz;
-+	struct nse_ring *mng_ring;
-+	struct nse_tx_queue *txq;
-+	u64 offloads;
-+	int ret;
-+
-+	offloads = tx_conf->offloads | dev->data->dev_conf.txmode.offloads;
-+
-+	if (nb_desc % NSE_ALIGN_RING_DESC != 0 ||
-+	    nb_desc > NSE_MAX_RING_DESC ||
-+	    nb_desc < NSE_MIN_RING_DESC) {
-+		PMD_INIT_LOG(ERR,
-+			     "Number (%u) of transmit descriptors is invalid",
-+			     nb_desc);
-+		return -EINVAL;
-+	}
-+
-+	tx_free_thresh = tx_conf->tx_free_thresh ? tx_conf->tx_free_thresh :
-+						   NSE_DEFAULT_TX_FREE_THRESH;
-+	/* force tx_rs_thresh to adapt an aggressive tx_free_thresh */
-+	tx_rs_thresh =
-+		(NSE_DEFAULT_TX_RSBIT_THRESH + tx_free_thresh > nb_desc) ?
-+			nb_desc - tx_free_thresh : NSE_DEFAULT_TX_RSBIT_THRESH;
-+	if (tx_conf->tx_rs_thresh)
-+		tx_rs_thresh = tx_conf->tx_rs_thresh;
-+	if (tx_rs_thresh + tx_free_thresh > nb_desc) {
-+		PMD_INIT_LOG(ERR,
-+			     "tx_rs_thresh + tx_free_thresh must not exceed nb_desc. "
-+			     "(tx_rs_thresh=%u tx_free_thresh=%u nb_desc=%u port = %u queue=%u)",
-+			     tx_rs_thresh, tx_free_thresh, nb_desc,
-+			     dev->data->port_id, queue_idx);
-+		return -EINVAL;
-+	}
-+	if (tx_rs_thresh >= (nb_desc - 2)) {
-+		PMD_INIT_LOG(ERR,
-+			     "tx_rs_thresh must be less than the number of TX descriptors minus 2."
-+			     " (tx_rs_thresh=%u port=%u queue=%u)",
-+			     tx_rs_thresh, dev->data->port_id, queue_idx);
-+		return -EINVAL;
-+	}
-+	if (tx_free_thresh >= (nb_desc - 3)) {
-+		PMD_INIT_LOG(ERR,
-+			     "tx_rs_thresh must be less than the tx_free_thresh "
-+			     "must be less than the number of TX descriptors minus 3. "
-+			     "(tx_free_thresh=%u port=%u queue=%u)",
-+			     tx_free_thresh, dev->data->port_id, queue_idx);
-+		return -EINVAL;
-+	}
-+	if (tx_rs_thresh > tx_free_thresh) {
-+		PMD_INIT_LOG(ERR,
-+			     "tx_rs_thresh must be less than or equal to tx_free_thresh. "
-+			     "(tx_free_thresh=%u tx_rs_thresh=%u port=%u queue=%u)",
-+			     tx_free_thresh, tx_rs_thresh,
-+			     dev->data->port_id, queue_idx);
-+		return -EINVAL;
-+	}
-+	if ((nb_desc % tx_rs_thresh) != 0) {
-+		PMD_INIT_LOG(ERR,
-+			     "tx_rs_thresh must be a divisor of the number of TX descriptors. "
-+			     "(tx_rs_thresh=%u port=%u queue=%u)",
-+			     tx_rs_thresh, dev->data->port_id, queue_idx);
-+		return -EINVAL;
-+	}
-+	if (tx_rs_thresh > 1 && tx_conf->tx_thresh.wthresh != 0) {
-+		PMD_INIT_LOG(ERR,
-+			     "TX WTHRESH must be set to 0 if tx_rs_thresh is greater than 1. "
-+			     "(tx_rs_thresh=%u port=%u queue=%u)",
-+			     tx_rs_thresh, dev->data->port_id, queue_idx);
-+		return -EINVAL;
-+	}
-+
-+	/* Free memory if needed. */
-+	if (dev->data->tx_queues[queue_idx]) {
-+		nse_tx_queue_release(dev->data->tx_queues[queue_idx]);
-+		dev->data->tx_queues[queue_idx] = NULL;
-+	}
-+
-+	/* Allocate the TX queue data structure. */
-+	txq = rte_zmalloc_socket("nse txq",
-+				 sizeof(struct nse_tx_queue),
-+				 RTE_CACHE_LINE_SIZE,
-+				 socket_id);
-+	if (!txq) {
-+		PMD_INIT_LOG(ERR,
-+			     "Failed to allocate memory for tx queue structure");
-+		return -ENOMEM;
-+	}
-+
-+	/* Allocate TX hardware ring descriptors. */
-+	tz = rte_eth_dma_zone_reserve(dev, "tx_ring", queue_idx,
-+				      sizeof(struct nse_tx_desc) * nb_desc,
-+				      NSE_RING_BASE_ALIGN, socket_id);
-+	if (!tz) {
-+		PMD_INIT_LOG(ERR, "Failed to reserve DMA memory for TX");
-+		ret = -ENOMEM;
-+		goto fail;
-+	}
-+
-+	txq->mz = tz;
-+	txq->tx_ring_dma = tz->iova;
-+	txq->tx_ring = tz->addr;
-+
-+	txq->nb_tx_desc = nb_desc;
-+	txq->tx_rs_thresh = tx_rs_thresh;
-+	txq->tx_free_thresh = tx_free_thresh;
-+	txq->pthresh = tx_conf->tx_thresh.pthresh;
-+	txq->hthresh = tx_conf->tx_thresh.hthresh;
-+	txq->wthresh = tx_conf->tx_thresh.wthresh;
-+
-+	txq->queue_id = queue_idx;
-+	txq->reg_idx = vsi->vsi_txq_space_start + queue_idx;
-+	txq->port_id = dev->data->port_id;
-+	txq->tx_deferred_start = tx_conf->tx_deferred_start;
-+	txq->offloads = offloads;
-+	txq->vsi = vsi;
-+
-+	/* Allocate software ring */
-+	txq->sw_ring = rte_zmalloc_socket("txq->sw_ring",
-+					  sizeof(struct nse_tx_entry) * nb_desc,
-+					  RTE_CACHE_LINE_SIZE, socket_id);
-+	if (!txq->sw_ring) {
-+		PMD_INIT_LOG(ERR, "Failed to allocate memory for SW TX ring");
-+		ret = -ENOMEM;
-+		goto fail;
-+	}
-+
-+	nse_reset_tx_queue(txq);
-+	txq->q_set = true;
-+	dev->data->tx_queues[queue_idx] = txq;
-+	txq->rel_mbufs = nse_tx_queue_release_mbufs;
-+	txq->exist_magic = NSE_EXIST_MAGIC;
-+
-+	nse_set_tx_function_flag(dev, txq);
-+
-+	mng_ring = vsi->tx_rings[queue_idx];
-+	txq->mng_tx_ring = mng_ring;
-+
-+	mng_ring->txq = (void *)txq;
-+	mng_ring->dma = (u64)txq->tx_ring_dma;
-+	mng_ring->count = txq->nb_tx_desc;
-+	mng_ring->txq_tnid = NSE_SCHED_INVAL_TNID;
-+	mng_ring->need_irqll = false;
-+	mng_ring->already_in_irqll = false;
-+
-+	ret = nse_txcq_queue_setup(vsi, queue_idx, socket_id);
-+	if (ret)
-+		goto fail;
-+
-+	return 0;
-+
-+fail:
-+	nse_tx_queue_release(txq);
-+	return ret;
-+}
-+
-+void
-+nse_dev_rxq_info_get(struct rte_eth_dev *dev, u16 queue_id,
-+		     struct rte_eth_rxq_info *qinfo)
-+{
-+	struct nse_rx_queue *rxq = dev->data->rx_queues[queue_id];
-+
-+	qinfo->mp = rxq->mp;
-+	qinfo->scattered_rx = dev->data->scattered_rx;
-+	qinfo->nb_desc = rxq->nb_rx_desc;
-+	qinfo->conf.rx_free_thresh = rxq->rx_free_thresh;
-+	qinfo->conf.rx_drop_en = rxq->drop_en;
-+	qinfo->conf.offloads = rxq->offloads;
-+	qinfo->conf.rx_deferred_start = rxq->rx_deferred_start;
-+}
-+
-+void
-+nse_dev_txq_info_get(struct rte_eth_dev *dev, u16 queue_id,
-+		     struct rte_eth_txq_info *qinfo)
-+{
-+	struct nse_tx_queue *txq = dev->data->tx_queues[queue_id];
-+
-+	qinfo->nb_desc = txq->nb_tx_desc;
-+	qinfo->conf.tx_thresh.pthresh = txq->pthresh;
-+	qinfo->conf.tx_thresh.hthresh = txq->hthresh;
-+	qinfo->conf.tx_thresh.wthresh = txq->wthresh;
-+	qinfo->conf.tx_free_thresh = txq->tx_free_thresh;
-+	qinfo->conf.tx_rs_thresh = txq->tx_rs_thresh;
-+	qinfo->conf.offloads = txq->offloads;
-+	qinfo->conf.tx_deferred_start = txq->tx_deferred_start;
-+}
-+
-+int
-+nse_start_queues(struct rte_eth_dev *dev)
-+{
-+	struct nse_adapter *ad = nse_dev_adapter(dev);
-+	struct rte_eth_dev_data *data = dev->data;
-+	struct nse_hw *hw = &ad->hw;
-+	struct nse_rx_queue *rxq;
-+	struct nse_tx_queue *txq;
-+	u16 nb_rxq, nb_txq;
-+	int ret;
-+
-+	PMD_INIT_FUNC_TRACE();
-+
-+	/* sanity check first */
-+	for (nb_rxq = 0; nb_rxq < data->nb_rx_queues; nb_rxq++) {
-+		rxq = data->rx_queues[nb_rxq];
-+		if (!rxq || !rxq->q_set) {
-+			nse_err(hw,
-+				"[%s] BAD: RX queue %u not available or setup",
-+				__func__, nb_rxq);
-+			return -EINVAL;
-+		}
-+	}
-+	for (nb_txq = 0; nb_txq < data->nb_tx_queues; nb_txq++) {
-+		txq = data->tx_queues[nb_txq];
-+		if (!txq || !txq->q_set) {
-+			nse_err(hw,
-+				"[%s] BAD: TX queue %u not available or setup",
-+				__func__, nb_txq);
-+			return -EINVAL;
-+		}
-+	}
-+
-+	/* actually start RXQ, skip rx_deferred_start */
-+	for (nb_rxq = 0; nb_rxq < data->nb_rx_queues; nb_rxq++) {
-+		rxq = data->rx_queues[nb_rxq];
-+		if (rxq->rx_deferred_start)
-+			continue;
-+
-+		ret = nse_rx_queue_start(dev, nb_rxq);
-+		if (ret)
-+			goto rx_err;
-+	}
-+	ret = nse_rss_update_lut_with_enabled_rx_rings(ad->pf.main_vsi);
-+	if (ret)
-+		goto rx_err;
-+
-+	/* actually start TXQ, skip tx_deferred_start */
-+	for (nb_txq = 0; nb_txq < data->nb_tx_queues; nb_txq++) {
-+		txq = data->tx_queues[nb_txq];
-+		if (txq->tx_deferred_start)
-+			continue;
-+
-+		ret = nse_tx_queue_start(dev, nb_txq);
-+		if (ret)
-+			goto tx_err;
-+	}
-+
-+	return 0;
-+
-+tx_err:
-+	for (; nb_txq > 0; nb_txq--) {
-+		txq = data->rx_queues[nb_txq - 1];
-+		if (txq->tx_deferred_start)
-+			continue;
-+		nse_tx_queue_stop(dev, nb_txq - 1);
-+	}
-+
-+rx_err:
-+	for (; nb_rxq > 0; nb_rxq--) {
-+		rxq = data->rx_queues[nb_rxq - 1];
-+		if (rxq->rx_deferred_start)
-+			continue;
-+		nse_rx_queue_stop(dev, nb_rxq - 1);
-+	}
-+
-+	return ret;
-+}
-+
-+void
-+nse_free_queues(struct rte_eth_dev *dev)
-+{
-+	u16 i;
-+
-+	PMD_INIT_FUNC_TRACE();
-+
-+	for (i = 0; i < dev->data->nb_rx_queues; i++) {
-+		if (!dev->data->rx_queues[i])
-+			continue;
-+		nse_rx_queue_release(dev->data->rx_queues[i]);
-+		dev->data->rx_queues[i] = NULL;
-+	}
-+	dev->data->nb_rx_queues = 0;
-+
-+	for (i = 0; i < dev->data->nb_tx_queues; i++) {
-+		if (!dev->data->tx_queues[i])
-+			continue;
-+		nse_tx_queue_release(dev->data->tx_queues[i]);
-+		dev->data->tx_queues[i] = NULL;
-+	}
-+	dev->data->nb_tx_queues = 0;
 +}
 diff --git a/drivers/net/nse/nse_rxtx.h b/drivers/net/nse/nse_rxtx.h
-new file mode 100644
-index 0000000000..98eefb54f6
---- /dev/null
+index 98eefb54f6..ca142ee2ff 100644
+--- a/drivers/net/nse/nse_rxtx.h
 +++ b/drivers/net/nse/nse_rxtx.h
-@@ -0,0 +1,155 @@
-+/* SPDX-License-Identifier: BSD-3-Clause */
-+/* Copyright (c) 2015 - 2026 Beijing WangXun Technology Co., Ltd. */
-+
-+#ifndef _NSE_RXTX_H_
-+#define _NSE_RXTX_H_
-+
-+#include "nse_lan_tx_rx.h"
-+
-+#define NSE_ALIGN_RING_DESC	32
-+#define NSE_MIN_RING_DESC	64
-+#define NSE_MAX_RING_DESC	8160
-+#define NSE_DFLT_NUM_CQ_DESC	(2048 * 128)
-+
-+#define NSE_RX_MAX_BURST	32
-+#define NSE_TX_MAX_BURST	32
-+#define NSE_RX_MAX_NSEG		2
-+#define NSE_TX_MAX_MTU_SEG	8
-+
-+#define NSE_RING_BASE_ALIGN	128
-+#define NSE_SUPPORT_CHAIN_NUM	8
-+#define NSE_RX_MAX_DATA_BUF_SIZE	(16 * 1024 - 128)
-+
-+#ifdef RTE_LIBRTE_NSE_16BYTE_RX_DESC
-+#define nse_rx_desc nse_16b_rx_desc
-+#else
-+#define nse_rx_desc nse_32b_rx_desc
-+#endif
-+
-+struct nse_rx_entry {
-+	struct rte_mbuf *mbuf;
-+};
-+
-+struct nse_rx_queue {
-+	volatile union nse_rx_desc *rx_ring;
-+	struct rte_mempool *mp;
-+	const struct rte_memzone *mz;
-+	rte_iova_t rx_ring_dma;
-+	struct nse_rx_entry *sw_ring;
-+	struct rte_mbuf fake_mbuf;
-+	struct rte_mbuf *rx_stage[NSE_RX_MAX_BURST * 2];
-+	u16 nb_rx_desc;
-+	u16 rx_free_thresh;
-+	u16 rx_tail;
-+	u16 nb_rx_hold;
-+	u16 rx_nb_avail;
-+	u16 rx_next_avail;
-+	u16 rx_free_trigger;
-+
-+	struct nse_rx_entry *sw_split_buf;
-+	struct rte_eth_rxseg_split rxseg[NSE_RX_MAX_NSEG];
-+	struct rte_mbuf *pkt_first_seg;
-+	struct rte_mbuf *pkt_last_seg;
-+	u16 nb_rxseg;
-+
-+	u16 port_id;
-+	u16 queue_id;
-+	u16 reg_idx;
-+	u16 rx_buf_len;
-+	u16 rx_hdr_len;
-+	u16 max_pkt_len;
-+	u8 crc_len;
-+	u8 drop_en;
-+	u64 offloads;
-+	volatile u8 *qrx_tail;
-+	struct nse_vsi *vsi;
-+	bool q_set;
-+	bool rx_deferred_start;
-+	struct nse_ring *mng_rx_ring;
-+	u32 exist_magic;
-+
-+	void (*rel_mbufs)(struct nse_rx_queue *rxq);
-+};
-+
-+struct nse_tx_entry {
-+	struct rte_mbuf *mbuf;
-+	u16 next_id;
-+	u16 last_id;
-+};
-+
-+struct nse_txcq_queue {
-+	volatile struct nse_lan_txcq_desc *desc;
-+	const struct rte_memzone *mz;
-+	rte_iova_t dma;
-+	u32 next_to_clean;
-+	u32 count;
-+	u32 size;
-+	u16 queue_index;
-+	u16 cq_abs_id;
-+	u32 generation;
-+	struct nse_ring *mng_txcq_ring;
-+	u32 exist_magic;
-+};
-+
-+struct nse_tx_queue {
-+	volatile struct nse_tx_desc *tx_ring;
-+	const struct rte_memzone *mz;
-+	rte_iova_t tx_ring_dma;
-+	struct nse_tx_entry *sw_ring;
-+	u16 nb_tx_desc;
-+	u16 tx_tail;
-+	u16 nb_tx_used;
-+	u16 last_desc_cleaned;
-+	u16 nb_tx_free;
-+	u16 tx_next_dd;
-+	u16 tx_next_rs;
-+	u16 tx_free_thresh;
-+	u16 tx_rs_thresh;
-+	u8 pthresh;
-+	u8 hthresh;
-+	u8 wthresh;
-+
-+	u16 port_id;
-+	u16 queue_id;
-+	u16 reg_idx;
-+	u64 offloads;
-+	volatile u8 *qtx_tail;
-+	struct nse_vsi *vsi;
-+	bool q_set;
-+	bool tx_deferred_start;
-+	struct nse_ring *mng_tx_ring;
-+	u32 exist_magic;
-+
-+	void (*rel_mbufs)(struct nse_tx_queue *txq);
-+};
-+
-+struct nse_tx_ring_meta {
-+	u32 q_tnid;	/* Tx-scheduler element identifier */
-+	u16 q_abs_id;
-+	u16 q_handle;	/* Relative index of Tx queue within TC */
-+	u16 vsi_idx;	/* VSI index that Tx queue belongs to */
-+	u8 tc;		/* TC number that Tx queue belongs to */
-+};
-+
-+int nse_rx_queue_start(struct rte_eth_dev *dev, u16 queue_id);
-+int nse_rx_queue_stop(struct rte_eth_dev *dev, u16 queue_id);
-+int nse_tx_queue_start(struct rte_eth_dev *dev, u16 queue_id);
-+int nse_tx_queue_stop(struct rte_eth_dev *dev, u16 queue_id);
-+
-+void nse_dev_rx_queue_release(struct rte_eth_dev *dev, u16 qid);
-+void nse_dev_tx_queue_release(struct rte_eth_dev *dev, u16 qid);
-+int nse_dev_rx_queue_setup(struct rte_eth_dev *dev, u16 queue_idx, u16 nb_desc,
-+			   unsigned int socket_id,
-+			   const struct rte_eth_rxconf *rx_conf,
-+			   struct rte_mempool *mp);
-+int nse_dev_tx_queue_setup(struct rte_eth_dev *dev, u16 queue_idx, u16 nb_desc,
-+			   unsigned int socket_id,
-+			   const struct rte_eth_txconf *tx_conf);
-+void nse_dev_rxq_info_get(struct rte_eth_dev *dev, u16 queue_id,
-+			  struct rte_eth_rxq_info *qinfo);
-+void nse_dev_txq_info_get(struct rte_eth_dev *dev, u16 queue_id,
-+			  struct rte_eth_txq_info *qinfo);
-+int nse_start_queues(struct rte_eth_dev *dev);
-+void nse_free_queues(struct rte_eth_dev *dev);
-+
-+#endif /* _NSE_RXTX_H_ */
-diff --git a/drivers/net/nse/nse_sched.c b/drivers/net/nse/nse_sched.c
-index 35a6d014d3..a216f87f8a 100644
---- a/drivers/net/nse/nse_sched.c
-+++ b/drivers/net/nse/nse_sched.c
-@@ -1040,6 +1040,18 @@ nse_sched_node_sch_param_compute_pir_cir(struct nse_hw *hw,
- 	}
- }
+@@ -152,4 +152,13 @@ void nse_dev_txq_info_get(struct rte_eth_dev *dev, u16 queue_id,
+ int nse_start_queues(struct rte_eth_dev *dev);
+ void nse_free_queues(struct rte_eth_dev *dev);
  
-+static void nse_dump_aqc_conf_cir(struct nse_hw *hw,
-+				  struct nse_aqc_qos_sch_conf_cir *cmd_data)
-+{
-+	nse_info(hw, "issue aq-cmd: NSE_AQ_OPC_QOS_SCH_CONF_CIR, cmd_data:");
-+	nse_info(hw, "\t tnid=%d", le32_to_cpu(cmd_data->tnid));
-+	nse_info(hw, "\t op=%d", le16_to_cpu(cmd_data->op));
-+	nse_info(hw, "\t new_cir=%d", le16_to_cpu(cmd_data->cir));
-+	nse_info(hw, "\t factor_int=%d", le16_to_cpu(cmd_data->factor_int));
-+	nse_info(hw, "\t factor_df_int=%d", le16_to_cpu(cmd_data->factor_df_int));
-+	nse_info(hw, "\t factor_df_df=%d", le16_to_cpu(cmd_data->factor_df_df));
-+}
-+
- static void nse_dump_aqc_conf_pir(struct nse_hw *hw,
- 				  struct nse_aqc_qos_sch_conf_pir *cmd_data)
- {
-@@ -1052,6 +1064,21 @@ static void nse_dump_aqc_conf_pir(struct nse_hw *hw,
- 	nse_info(hw, "\t factor_df_df=%d", le16_to_cpu(cmd_data->factor_df_df));
- }
- 
-+static int nse_sched_aqc_conf_cir(struct nse_hw *hw,
-+				  struct nse_aqc_qos_sch_conf_cir *cmd_data)
-+{
-+	struct nse_aq_desc desc;
-+
-+	nse_fill_dflt_aq_desc(&desc, NSE_AQ_OPC_CATEGORY_QOS,
-+			      NSE_AQ_OPC_QOS_SCH_CONF_CIR);
-+	nse_fill_dflt_aq_common_hdr(hw, &cmd_data->hdr, NSE_VSI_INVAL_ID);
-+
-+	if (hw->debug_mask & NSE_DBG_SCHED_AQC)
-+		nse_dump_aqc_conf_cir(hw, cmd_data);
-+
-+	return nse_aq_send_cmd(hw, &desc, cmd_data, sizeof(*cmd_data));
-+}
-+
- static int nse_sched_aqc_conf_pir(struct nse_hw *hw,
- 				  struct nse_aqc_qos_sch_conf_pir *cmd_data)
- {
-@@ -1067,6 +1094,50 @@ static int nse_sched_aqc_conf_pir(struct nse_hw *hw,
- 	return nse_aq_send_cmd(hw, &desc, cmd_data, sizeof(*cmd_data));
- }
- 
-+static int
-+nse_sched_conf_node_sch_param_cir(struct nse_hw *hw,
-+				  struct nse_sched_node *node, u16 op,
-+				  struct nse_sched_rl_factor *rlf,
-+				  u8 *conf_status)
-+{
-+	struct nse_aqc_qos_sch_conf_cir *cmd_data;
-+	int ret = NSE_SUCCESS;
-+
-+	cmd_data = rte_zmalloc(NULL, sizeof(*cmd_data), 0);
-+	if (!cmd_data)
-+		return NSE_ERR_NOMEM;
-+
-+	cmd_data->tnid = cpu_to_le32(node->tnid);
-+	cmd_data->op = cpu_to_le16(op);
-+	cmd_data->cir = cpu_to_le16(rlf->factor_idx);
-+	cmd_data->factor_int = cpu_to_le16(rlf->factor_int);
-+	cmd_data->factor_df_int = cpu_to_le16(rlf->factor_df_int);
-+	cmd_data->factor_df_df = cpu_to_le16(rlf->factor_df_df);
-+
-+	ret = nse_sched_aqc_conf_cir(hw, cmd_data);
-+	if (ret) {
-+		nse_err(hw,
-+			"FAIL: sched_aqc_conf_cir(tnid=%d, op=%d, new_cir=%d)",
-+			node->tnid, op, rlf->factor_idx);
-+		goto out;
-+	}
-+
-+	if (conf_status)
-+		*conf_status = cmd_data->conf_status;
-+
-+	if (cmd_data->conf_status) {
-+		nse_err(hw,
-+			"FAIL: sched_aqc_conf_cir(tnid=%d, op=%d, new_cir=%d), conf_status=%d",
-+			node->tnid, op, rlf->factor_idx, cmd_data->conf_status);
-+		ret = NSE_ERR_CFG;
-+		goto out;
-+	}
-+
-+out:
-+	rte_free(cmd_data);
-+	return ret;
-+}
-+
- static int
- nse_sched_conf_node_sch_param_pir(struct nse_hw *hw,
- 				  struct nse_sched_node *node, u16 op,
-@@ -1152,6 +1223,114 @@ static int nse_sched_set_port_node_pir(struct nse_hw *hw)
- 	return status;
- }
- 
-+static int
-+nse_sched_replay_node_bw_pir(struct nse_sched_node *node, u32 pir_user_bw)
-+{
-+	struct nse_sched_rl_factor rlf;
-+	struct nse_hw *hw = node->hw;
-+	int status = NSE_SUCCESS;
-+
-+	nse_sched_node_sch_param_compute_pir_cir(hw, (u64)pir_user_bw, &rlf);
-+
-+	if (rlf.factor_idx)
-+		status = nse_sched_conf_node_sch_param_pir(hw, node,
-+							   NSE_AQC_QOS_SCH_CONF_PIR_OP_SET,
-+							   &rlf);
-+
-+	return status;
-+}
-+
-+static int
-+nse_sched_replay_node_bw_cir(struct nse_sched_node *node, u32 cir_user_bw)
-+{
-+	struct nse_sched_rl_factor rlf;
-+	struct nse_hw *hw = node->hw;
-+	int status = NSE_SUCCESS;
-+	u8 conf_status;
-+
-+	nse_sched_node_sch_param_compute_pir_cir(hw, (u64)cir_user_bw, &rlf);
-+
-+	if (!rlf.factor_idx)
-+		return NSE_SUCCESS;
-+
-+	status = nse_sched_conf_node_sch_param_cir(hw, node,
-+						   NSE_AQC_QOS_SCH_CONF_CIR_OP_SET,
-+						   &rlf, &conf_status);
-+	if (status) {
-+		nse_err_s(hw, status,
-+			 "FAIL: sched_conf_node_sch_param_cir(node=%d, op=%d, cir=%d)",
-+			 node->tnid, NSE_AQC_QOS_SCH_CONF_CIR_OP_SET, rlf.factor_idx);
-+		return status;
-+	}
-+
-+	node->sch_param.cir = cpu_to_le16(rlf.factor_idx);
-+	if (rlf.factor_idx)
-+		node->sch_param.valid_section |= le16_to_cpu(NODE_SECTION_CIR_VALID);
-+	else
-+		node->sch_param.valid_section &= ~(le16_to_cpu(NODE_SECTION_CIR_VALID));
-+
-+	return status;
-+}
-+
-+/**
-+ * nse_sched_replay_node_bw - replay node(s) BW
-+ * @node: sched node to configure
-+ * @bw_t_info: BW type information
-+ *
-+ * This function restores node's BW from bw_t_info. The caller needs
-+ * to hold the scheduler lock.
-+ */
-+static int
-+nse_sched_replay_node_bw(struct nse_sched_node *node,
-+			 struct nse_bw_type_info *bw_t_info)
-+{
-+	struct nse_hw *hw = node->hw;
-+	int status = NSE_SUCCESS;
-+
-+	if (!node)
-+		return NSE_ERR_PARAM;
-+	if (!nse_is_any_bit_set(bw_t_info->bw_t_bitmap, NSE_BW_TYPE_CNT))
-+		return NSE_SUCCESS;
-+
-+	if (nse_is_bit_set(NSE_BW_TYPE_PIR, bw_t_info->bw_t_bitmap)) {
-+		status = nse_sched_replay_node_bw_pir(node, bw_t_info->pir_user_bw);
-+		if (status)
-+			nse_warn(hw,
-+				 "WARN: sched_replay_node_bw_pir(node=%d, pir_user_bw=%d) fail",
-+				 node->tnid, bw_t_info->pir_user_bw);
-+	}
-+
-+	if (nse_is_bit_set(NSE_BW_TYPE_CIR, bw_t_info->bw_t_bitmap)) {
-+		status = nse_sched_replay_node_bw_cir(node, bw_t_info->cir_user_bw);
-+		if (status)
-+			nse_warn(hw,
-+				 "WARN: sched_replay_node_bw_cir(node=%d, cir_user_bw=%d) fail",
-+				 node->tnid, bw_t_info->cir_user_bw);
-+	}
-+
-+	return status;
-+}
-+
-+/**
-+ * nse_sched_replay_q_bw - replay queue type node BW
-+ * @si: Tx sched information structure
-+ * @q_ctx: queue context structure
-+ *
-+ * This function replays queue type node bandwidth. This function needs to be
-+ * called with scheduler lock held.
-+ */
-+static int
-+nse_sched_replay_q_bw(struct nse_sched_info *si, struct nse_q_ctx *q_ctx)
-+{
-+	struct nse_sched_node *q_node;
-+
-+	/* Following also checks the presence of node in tree */
-+	q_node = nse_sched_find_node_by_tnid(si->root, q_ctx->q_tnid);
-+	if (!q_node)
-+		return NSE_ERR_PARAM;
-+	return nse_sched_replay_node_bw(q_node, &q_ctx->bw_t_info);
-+}
-+
- static void nse_link_parent_child(struct nse_sched_node *parent,
- 				  struct nse_sched_node *child,
- 				  struct nse_sched_node *prev_sibling)
-@@ -2557,6 +2736,33 @@ nse_alloc_lan_q_ctx(struct nse_hw *hw, u16 vsi_handle, u8 tc, u16 new_numqs)
- 	return 0;
- }
- 
-+/**
-+ * nse_get_lan_q_ctx - get the LAN queue context for the given VSI and TC
-+ * @hw: pointer to the HW struct
-+ * @vsi_handle: software VSI handle
-+ * @tc: TC number
-+ * @q_handle: software queue handle
-+ */
-+static struct nse_q_ctx *
-+nse_get_lan_q_ctx(struct nse_hw *hw, u16 vsi_handle, u8 tc, u16 q_handle)
-+{
-+	struct nse_vsi_ctx *vsi;
-+	struct nse_q_ctx *q_ctx;
-+
-+	vsi = nse_get_vsi_ctx(hw, vsi_handle);
-+	if (!vsi)
-+		return NULL;
-+
-+	if (q_handle >= vsi->num_lan_q_entries[tc])
-+		return NULL;
-+
-+	if (!vsi->lan_q_ctx[tc])
-+		return NULL;
-+
-+	q_ctx = vsi->lan_q_ctx[tc];
-+	return &q_ctx[q_handle];
-+}
-+
- /**
-  * nse_sched_calc_vsi_child_nodes - calculate number of VSI child nodes
-  * @hw: pointer to the HW struct
-@@ -2861,3 +3067,338 @@ nse_sched_rm_vsi_cfg(struct nse_hw *hw, u16 vsi_handle, u8 owner)
- 	nse_release_lock(&si->sched_lock);
- 	return status;
- }
-+
-+/**
-+ * nse_sched_find_node_in_subtree - Find node in part of base node subtree
-+ * @base: pointer to the base node
-+ * @node: pointer to the node to search
-+ *
-+ * This function checks whether a given node is part of the base node
-+ * subtree or not
-+ */
-+static bool
-+nse_sched_find_node_in_subtree(struct nse_sched_node *base,
-+			       struct nse_sched_node *node)
-+{
-+	struct nse_sched_node *child = NULL;
-+
-+	list_for_each_entry(child, &base->direct_children_list, direct_sibling) {
-+		if (child == node)
-+			return true;
-+
-+		if (child->layer_id > node->layer_id)
-+			return false;
-+
-+		if (nse_sched_find_node_in_subtree(child, node))
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
-+/**
-+ * nse_sched_get_free_qparent - Get a free LAN or RDMA queue group node
-+ * @hw: pointer to the HW struct
-+ * @vsi_handle: software VSI handle
-+ * @tc: branch number
-+ * @owner: LAN or RDMA
-+ *
-+ * This function retrieves a free LAN or RDMA queue group node
-+ */
-+static struct nse_sched_node *
-+nse_sched_get_free_qparent(struct nse_hw *hw, u16 vsi_handle, u8 tc,
-+			   u8 owner)
-+{
-+	struct nse_sched_info *si = &hw->port_info->sched_info;
-+	struct nse_sched_node *vsi_node, *qgrp_node;
-+	struct nse_vsi_ctx *vsi_ctx;
-+	u16 qgrp_layer, vsi_layer;
-+	u16 max_children;
-+
-+	qgrp_layer = si->layer_id_qgrp;
-+	vsi_layer = si->layer_id_vsi;
-+	max_children = si->max_children[qgrp_layer];
-+
-+	vsi_ctx = nse_get_vsi_ctx(hw, vsi_handle);
-+	if (!vsi_ctx)
-+		return NULL;
-+
-+	vsi_node = vsi_ctx->sched.vsi_node[tc];
-+	/* validate invalid VSI ID */
-+	if (!vsi_node)
-+		return NULL;
-+
-+	/* If the queue group and vsi layer are same then queues
-+	 * are all attached directly to VSI
-+	 */
-+	if (qgrp_layer == vsi_layer)
-+		return vsi_node;
-+
-+	/* get the first queue group node from VSI sub-tree */
-+	qgrp_node = nse_sched_get_first_node(si, vsi_node, qgrp_layer);
-+	while (qgrp_node) {
-+		/* make sure the qgroup node is part of the VSI subtree */
-+		if (nse_sched_find_node_in_subtree(vsi_node, qgrp_node))
-+			if (qgrp_node->num_children < max_children &&
-+			    qgrp_node->owner == owner)
-+				break;
-+		qgrp_node = qgrp_node->layer_sibling;
-+	}
-+
-+	return qgrp_node;
-+}
-+
-+static void
-+nse_dump_aqc_sch_set_unset_qid2lnid(struct nse_hw *hw,
-+				    struct nse_aqc_qos_sch_set_unset_qid2lnid *cmd_data)
-+{
-+	nse_info(hw,  "issue aq-cmd: NSE_AQ_OPC_QOS_SCH_SET_UNSET_QID2LNID, cmd_data:");
-+
-+	nse_info(hw, "\t flags=%d", le32_to_cpu(cmd_data->flags));
-+	nse_info(hw, "\t leaf_tnid=%d", le32_to_cpu(cmd_data->leaf_tnid));
-+	nse_info(hw, "\t leaf_suid=%d", le32_to_cpu(cmd_data->leaf_suid));
-+	nse_info(hw, "\t leaf_logic_idx_in_su=%d",
-+		 le32_to_cpu(cmd_data->leaf_logic_idx_in_su));
-+	nse_info(hw, "\t qid=%d", le16_to_cpu(cmd_data->qid));
-+	nse_info(hw, "\t qid_type=%d", le16_to_cpu(cmd_data->qid_type));
-+}
-+
-+static int
-+nse_sched_aqc_set_unset_qid2lnid(struct nse_hw *hw,
-+				 struct nse_aqc_qos_sch_set_unset_qid2lnid *cmd_data)
-+{
-+	struct nse_aq_desc desc;
-+
-+	nse_fill_dflt_aq_desc(&desc, NSE_AQ_OPC_CATEGORY_QOS,
-+			      NSE_AQ_OPC_QOS_SCH_SET_UNSET_QID2LNID);
-+	nse_fill_dflt_aq_common_hdr(hw, &cmd_data->hdr, NSE_VSI_INVAL_ID);
-+
-+	if (hw->debug_mask & NSE_DBG_SCHED_AQC)
-+		nse_dump_aqc_sch_set_unset_qid2lnid(hw, cmd_data);
-+
-+	return nse_aq_send_cmd(hw, &desc, cmd_data, sizeof(*cmd_data));
-+}
-+
-+static int
-+nse_sched_set_leaf_qid2lnid(struct nse_hw *hw, u16 qid, u16 qid_type,
-+			    u16 leaf_tnid, u32 leaf_suid,
-+			    u32 leaf_logic_idx_in_su)
-+{
-+	struct nse_aqc_qos_sch_set_unset_qid2lnid cmd_data;
-+
-+	memset(&cmd_data, 0, sizeof(cmd_data));
-+
-+	cmd_data.flags = cpu_to_le32(SET_UNSET_QID2LNID_FLAG_SET);
-+	cmd_data.leaf_tnid = cpu_to_le32(leaf_tnid);
-+	cmd_data.leaf_suid = cpu_to_le32(leaf_suid);
-+	cmd_data.leaf_logic_idx_in_su = cpu_to_le32(leaf_logic_idx_in_su);
-+	cmd_data.qid = cpu_to_le16(qid);
-+	cmd_data.qid_type = cpu_to_le16(qid_type);
-+	cmd_data.leaf_qid2lnid =  cpu_to_le16((u32)qid);
-+
-+	return nse_sched_aqc_set_unset_qid2lnid(hw, &cmd_data);
-+}
-+
-+int
-+nse_dis_vsi_tx_ring(struct nse_ring *tx_ring, u16 vsi_handle, u8 tc,
-+		    u16 q_handle, u32 q_tnid)
-+{
-+	struct nse_aqc_qos_sch_del_node_one *cmd_data = NULL;
-+	struct nse_sched_node *prev_sibling, *next_sibling;
-+	struct nse_sched_node *node, *parent, *dummy;
-+	int status = NSE_ERR_DOES_NOT_EXIST;
-+	struct nse_sched_info *si = NULL;
-+	struct nse_hw *hw = tx_ring->hw;
-+	bool already_unlinked = false;
-+	struct nse_q_ctx *q_ctx;
-+
-+	si = &hw->port_info->sched_info;
-+	if (si->sched_state != NSE_SCHED_STATE_READY)
-+		return NSE_ERR_DOES_NOT_EXIST;
-+
-+	cmd_data = rte_zmalloc(NULL, sizeof(*cmd_data), 0);
-+	if (!cmd_data) {
-+		nse_err(hw, "FAIL: memory allocation");
-+		return NSE_ERR_NOMEM;
-+	}
-+
-+	nse_acquire_lock(&si->sched_lock);
-+
-+	node = nse_sched_find_node_by_tnid(si->root, q_tnid);
-+	if (!node) {
-+		nse_debug(hw, NSE_DBG_SCHED,
-+			  "WARN: node (q_tnid=%d) not exist in SW-tree", q_tnid);
-+		goto dis_txq_exit;
-+	}
-+
-+	parent = node->parent;
-+	if (!parent) {
-+		nse_err(hw, "FAIL: how come node (q_tnid=%d) does not have parent", q_tnid);
-+		goto dis_txq_exit;
-+	}
-+
-+	q_ctx = nse_get_lan_q_ctx(hw, vsi_handle, tc, q_handle);
-+	if (!q_ctx) {
-+		nse_err(hw, "FAIL: lan_q_ctx (vsi_handle=%d, tc=%d, q_handle=%d) not exist",
-+			vsi_handle, tc, q_handle);
-+		goto dis_txq_exit;
-+	}
-+
-+	if (q_ctx->q_handle != q_handle) {
-+		nse_err(hw, "FAIL: lan_q_ctx->q_handle=%d != q_handle=%d",
-+			q_ctx->q_handle, q_handle);
-+		goto dis_txq_exit;
-+	}
-+
-+	if (nse_sched_no_need_to_del_hw_node(hw)) {
-+		nse_debug(hw, NSE_DBG_SCHED,
-+			  "current status make no need to delete HW-node, delete SW-node only");
-+		goto delete_sw_node;
-+	}
-+
-+	/* fill in cmd data for deleting a HW-LEAF-node */
-+	status = nse_sched_fill_cmd_data_del_unlink_node(hw, cmd_data, parent,
-+							 node->tnid, &dummy,
-+							 &prev_sibling,
-+							 &next_sibling,
-+							 true);
-+	if (status) {
-+		nse_err_s(hw, status, "FAIL: fill_cmd_data_del_node_one()");
-+		if (node == dummy)
-+			already_unlinked = true;
-+		goto delete_sw_node;
-+	}
-+
-+	already_unlinked = true;
-+
-+	/* issue aq-cmd: NSE_AQ_OPC_QOS_SCH_DEL_NODE_ONE */
-+	status = nse_sched_aqc_del_node_one(hw, cmd_data);
-+	if (status)
-+		nse_err_s(hw, status,
-+			  "FAIL: sched_aqc_del_node_one() to delete HW-node");
-+
-+delete_sw_node:
-+	nse_sched_del_one_sw_node(hw, parent, node, already_unlinked);
-+
-+	q_ctx->q_handle = NSE_INVAL_Q_HANDLE;
-+	q_ctx->q_tnid = NSE_SCHED_INVAL_TNID;
-+
-+	status = NSE_SUCCESS;
-+
-+dis_txq_exit:
-+	nse_release_lock(&si->sched_lock);
-+	rte_free(cmd_data);
-+	return status;
-+}
-+
-+int
-+nse_ena_vsi_tx_ring(struct nse_ring *tx_ring, u16 vsi_handle, u8 tc,
-+		    u32 *leaf_node_tnid)
-+{
-+	struct nse_sched_node *parent = NULL, *prev_sibling = NULL;
-+	struct nse_sched_node *tc_node = NULL, *new_node = NULL;
-+	struct nse_aqc_qos_sch_add_node_one *cmd_data = NULL;
-+	struct nse_hw *hw = tx_ring->hw;
-+	struct nse_pf *pf = tx_ring->pf;
-+	struct nse_q_ctx *q_ctx = NULL;
-+	struct nse_sched_info *si;
-+	u16 q_abs_id = 0;
-+	int status;
-+
-+	si = &hw->port_info->sched_info;
-+	if (si->sched_state != NSE_SCHED_STATE_READY)
-+		return NSE_ERR_CFG;
-+
-+	if (!nse_is_vsi_valid(hw, vsi_handle)) {
-+		nse_err(hw, "FAIL: invalid vsi_handle=%d", vsi_handle);
-+		return NSE_ERR_PARAM;
-+	}
-+
-+	tc_node = nse_sched_get_tc_node(si, tc);
-+	if (!tc_node) {
-+		nse_err(hw, "FAIL: SW-TC-node (tc=%d) not exist", tc);
-+		return NSE_ERR_PARAM;
-+	}
-+
-+	cmd_data = rte_zmalloc(NULL, sizeof(*cmd_data), 0);
-+	if (!cmd_data) {
-+		nse_err(hw, "FAIL: memory allocation");
-+		return NSE_ERR_NOMEM;
-+	}
-+	memset(cmd_data, 0, sizeof(*cmd_data));
-+
-+	nse_acquire_lock(&si->sched_lock);
-+
-+	q_ctx = nse_get_lan_q_ctx(hw, vsi_handle, tc, tx_ring->q_handle);
-+	if (!q_ctx) {
-+		nse_err(hw, "FAIL: invalid queue handle %d",
-+			tx_ring->q_handle);
-+		status = NSE_ERR_PARAM;
-+		goto ena_txq_exit;
-+	}
-+
-+	/* find a parent node */
-+	parent = nse_sched_get_free_qparent(hw, vsi_handle, tc,
-+					    NSE_SCHED_NODE_OWNER_LAN);
-+	if (!parent) {
-+		nse_err(hw, "FAIL: sched_get_free_qparent() return no free qparent");
-+		status = NSE_ERR_PARAM;
-+		goto ena_txq_exit;
-+	}
-+
-+	/* fill in cmd data for adding a LEAF_node */
-+	q_abs_id = tx_ring->reg_idx + pf->lan_txq_space_start;
-+	nse_fill_dflt_aq_common_hdr(hw, &cmd_data->hdr, NSE_VSI_INVAL_ID);
-+	nse_sched_fill_cmd_data_add_node_one(cmd_data, parent, &prev_sibling,
-+					     true, q_abs_id);
-+
-+	nse_sched_aqc_fill_node_default_sch_param(&cmd_data->sch_param, true,
-+						  tc, hw->lan_id);
-+
-+	/* issue aq-cmd: NSE_AQ_OPC_QOS_SCH_ADD_NODE_ONE */
-+	status = nse_sched_aqc_add_node_one(hw, cmd_data);
-+	if (status) {
-+		nse_err_s(hw, status, "FAIL: sched_aqc_add_node_one()");
-+		goto ena_txq_exit;
-+	}
-+
-+	*leaf_node_tnid = le32_to_cpu(cmd_data->new_child_tnid);
-+
-+	q_ctx->q_handle = tx_ring->q_handle;
-+	q_ctx->q_tnid = *leaf_node_tnid;
-+
-+	/* aq-cmd success, HW-node created, then create SW-node in SW-tree */
-+	status = nse_sched_add_one_sw_node(si, tc_node, parent, si->layer_id_leaf,
-+					   prev_sibling, *leaf_node_tnid,
-+					   cmd_data, &new_node);
-+	if (status) {
-+		nse_err_s(hw, status, "FAIL: add_one_sw_node(), "
-+			  "try to rollback ( del created HW-LEAF-node (tnid=%d))",
-+			  *leaf_node_tnid);
-+		goto ena_txq_exit;
-+	}
-+
-+	new_node->qid = q_abs_id;
-+	new_node->qid_type = QID_TYPE_LAN_TXQ;
-+
-+	status = nse_sched_set_leaf_qid2lnid(hw, q_abs_id, QID_TYPE_LAN_TXQ,
-+					     new_node->tnid, new_node->suid,
-+					     new_node->logic_idx_in_su);
-+	if (status) {
-+		nse_err_s(hw, status, "FAIL: sched_set_leaf_qid2lnid(), "
-+			  "HW-LEAF-node (tnid=%d, LAN-TXQ=%d) not functional",
-+			  *leaf_node_tnid, q_abs_id);
-+		goto ena_txq_exit;
-+	}
-+
-+	status = nse_sched_replay_q_bw(si, q_ctx);
-+	if (status)
-+		nse_info(hw, "WARN: sched_replay_q_bw(tnid=%d)", new_node->tnid);
-+
-+	status = NSE_SUCCESS;
-+
-+ena_txq_exit:
-+	nse_release_lock(&si->sched_lock);
-+	rte_free(cmd_data);
-+	return status;
-+}
-diff --git a/drivers/net/nse/nse_sched.h b/drivers/net/nse/nse_sched.h
-index c198b638fa..388f0a37d6 100644
---- a/drivers/net/nse/nse_sched.h
-+++ b/drivers/net/nse/nse_sched.h
-@@ -68,4 +68,9 @@ nse_sched_cfg_vsi(struct nse_sched_info *si, struct nse_sched_node *tc_node,
- int
- nse_sched_rm_vsi_cfg(struct nse_hw *hw, u16 vsi_handle, u8 owner);
- 
-+int nse_dis_vsi_tx_ring(struct nse_ring *tx_ring, u16 vsi_handle, u8 tc,
-+			u16 q_handle, u32 q_tnid);
-+int nse_ena_vsi_tx_ring(struct nse_ring *tx_ring, u16 vsi_handle, u8 tc,
-+			u32 *leaf_node_tnid);
-+
- #endif /* _NSE_SCHED_H_ */
-diff --git a/drivers/net/nse/nse_type.h b/drivers/net/nse/nse_type.h
-index 730282ea0b..babcf0081a 100644
---- a/drivers/net/nse/nse_type.h
-+++ b/drivers/net/nse/nse_type.h
-@@ -13,6 +13,7 @@
- #include "nse_hw_conf.h"
- #include "nse_fw_conf.h"
- #include "nse_lmac_phy.h"
-+#include "nse_lan_tx_rx.h"
- 
- #define DRV_VERSION_MAJOR	0
- #define DRV_VERSION_MINOR	1
-@@ -42,6 +43,11 @@
- 
- #define NSE_FRAME_SIZE_MAX	9500
- 
-+#define NSE_EXIST_MAGIC		0x80888926
-+
-+#define NSE_LAN_DESC_CACHE_TX	0x1
-+#define NSE_LAN_DESC_CACHE_RX	0x2
-+
- enum nse_pf_flags {
- 	NSE_PF_FW_LLDP_AGENT_DFLT_ENA,	/* FW-LLDP-agent default running from NVM setting */
- 	NSE_PF_FLAGS_NBITS		/* must be last */
-@@ -298,6 +304,12 @@ struct nse_ring {
- 	u16 abs_id; /* lan-channel absolute ID */
- 	u32 txq_tnid; /* Added Tx queue TNID */
- 
-+	union {
-+		struct nse_lan_rxq_ctx saved_lan_rxq_ctx;
-+		struct nse_lan_txq_ctx saved_lan_txq_ctx;
-+		struct nse_lan_txcq_ctx saved_lan_txcq_ctx;
-+	};
-+
- 	bool need_irqll;
- 	u16 irqll_msix;
- 	bool already_in_irqll;
-@@ -328,6 +340,7 @@ struct nse_devargs {
- 	bool lan_tx_use_cq_for_vf;
- 	bool bypass_sched;
- 	u32 sch_tree_scheme;
-+	u32 lan_desc_cache;
- };
- 
- /* Bus parameters */
++int nse_rx_queue_count(void *rx_queue);
++int nse_rx_descriptor_status(void *rx_queue, u16 offset);
++u16 nse_recv_pkts(void *rx_queue, struct rte_mbuf **rx_pkts, u16 nb_pkts);
++const u32 *nse_dev_supported_ptypes_get(struct rte_eth_dev *dev,
++					size_t *no_of_elements);
++void nse_set_rx_function(struct rte_eth_dev *dev);
++int nse_rx_burst_mode_get(struct rte_eth_dev *dev, u16 queue_id,
++			  struct rte_eth_burst_mode *mode);
++
+ #endif /* _NSE_RXTX_H_ */
 -- 
 2.51.0
 
