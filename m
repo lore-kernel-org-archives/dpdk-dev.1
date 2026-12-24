@@ -2,30 +2,30 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83D03606A31A
-	for <dpdk-dev@archiver.kernel.org>; Thu, 24 Dec 2026 02:56:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35E8A606A31A
+	for <dpdk-dev@archiver.kernel.org>; Thu, 24 Dec 2026 02:57:01 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 36E14402E2;
-	Thu, 24 Dec 2026 03:55:21 +0100 (CET)
-Received: from smtpbguseast3.qq.com (smtpbguseast3.qq.com [54.243.244.52])
- by mails.dpdk.org (Postfix) with ESMTPS id A938B402D0
- for <dev@dpdk.org>; Thu, 24 Dec 2026 03:55:18 +0100 (CET)
-X-QQ-mid: zesmtpgz5t1798080908ta9edc83c
-X-QQ-Originating-IP: 929uupLpC20m0+JvBgM3j7haowCkR3vM1NGkuVnD61s=
+	by mails.dpdk.org (Postfix) with ESMTP id 7C2454041B;
+	Thu, 24 Dec 2026 03:55:24 +0100 (CET)
+Received: from smtpbgau2.qq.com (smtpbgau2.qq.com [54.206.34.216])
+ by mails.dpdk.org (Postfix) with ESMTPS id E8C35402D0
+ for <dev@dpdk.org>; Thu, 24 Dec 2026 03:55:20 +0100 (CET)
+X-QQ-mid: zesmtpgz5t1798080911t968f8630
+X-QQ-Originating-IP: 2AKxQbPFOMztmjKDlCSvnzzgcCxnkEUvvk8LNV/KIFk=
 Received: from lap-jiawenwu.trustnetic.com ( [115.192.4.86])
  by bizesmtp.qq.com (ESMTP) with 
- id ; Thu, 24 Dec 2026 10:55:07 +0800 (CST)
+ id ; Thu, 24 Dec 2026 10:55:10 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 927055336216822002
+X-BIZMAIL-ID: 17834828219121026825
 EX-QQ-RecipientCnt: 3
 From: Jiawen Wu <jiawenwu@trustnetic.com>
 To: dev@dpdk.org,
 	Stephen Hemminger <stephen@networkplumber.org>
 Cc: Jiawen Wu <jiawenwu@trustnetic.com>
-Subject: [RFC PATCH 12/29] net/nse: add VSI initialization
-Date: Thu, 24 Dec 2026 10:54:15 +0800
-Message-Id: <20261224025432.17972-13-jiawenwu@trustnetic.com>
+Subject: [RFC PATCH 13/29] net/nse: add VSI filter rules
+Date: Thu, 24 Dec 2026 10:54:16 +0800
+Message-Id: <20261224025432.17972-14-jiawenwu@trustnetic.com>
 X-Mailer: git-send-email 2.21.0.windows.1
 In-Reply-To: <20261224025432.17972-1-jiawenwu@trustnetic.com>
 References: <20261224025432.17972-1-jiawenwu@trustnetic.com>
@@ -34,24 +34,24 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpgz:trustnetic.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: NUAR720uS3BXQvg+E7n/me4abylt9VwBqy8QRdVDrdjtNffJJ5zOiH7b
- Lbjj1RfRDW5fZedE2Rc4mpEdpcXsCz5iF/Ws5M2SBOiZJzO8B9LwxmAB1BiqYw+B/Rsm4Gt
- fZrxhoWtA002M6oDgFWKa26epuVr6Xfmxx7Zgv2EGDklZwYz9yYYe/KkGRI74FH9gQGVKnz
- MFQRPtNJWh4sv9dzxoFZp7BZSfQ1kWXXNZkXoT+IM8nUEeGyG22epbIV/vsuK7/KTkOWXtX
- Ixs2fyr4FBYKsTgFJKLu/ZnYSDy5ZMb9tmD/3yzAEHMjh8WeZ2WVya6U3WH26zKLvLo8tgD
- bzpLbmgKXAjmLE2A/egDA+f4/sA6vDSf4eoweLs4Yit3Zq+IFzCW7nqL+vCS/9IRv8wRrwr
- JWfObLLk8RAoWPOE0iLx+wLByo02iMM+eh08T6uPSLZgxGeu5NRP3I9DYLOnOF/KIlW0/oD
- /n0Rpe032rUow8UdyvQBDkwUBvF2m8NpYRy0pZ9CFSksqH5t4/BWl/6BoiQy1TdMmv/DfEk
- NLNkMgmfDY5alCCTc/R47hfAlirg8FD6SLRvsxk5fZq4Kvph4sdQaPSuJQujYkyAVt0Goxl
- RzUo0j3/NcEuCzL1B9FSypjwRNn1k91wteZ7kjp2mP/lJvPC4w8VbGl+gBgKR+fIzH0c1XN
- +V1JX7nSpK5WHOqZV/hI8LU/eKPL67XIqNRgC7jtoIySlbaCU3AIdw0NsB0akllnp+FKjfB
- lde0y1J3tA2VTstWg1cyApRsCHHFk+4D6VQ1teBxlCvvhOygwhtPC4mre41vYrl9ki847w1
- wFFMas9jj/f/HkaTuZ2K+QUzJ3bh+WYvjQJu6+9XMYC+72qswGDCNtcNUXBLCMmEmwzvCnY
- CA31q5hBZo+g/kErVlbM/mDshOaav7eAKL+3ZDgnp0WLYWThq7UN/ENY3y5SEC9ftTKBL0h
- uE7t3Z3tHDaV57/8Za0/47kAPN5dgwYCe/VSyWDIf7a7XUkQ1ugNHeDjLVC2zeAO8zj6eGh
- b736yTAGbG2aixxQM3+ezL0R7V7mYFrc16fb1C9EtgIpqM8DZfOwHXeZVY9ouY6SeTTpMAM
- A==
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+X-QQ-XMAILINFO: Np5KA/LEweiunu2oFOLLCWMZMqV9vogaGPn3CZTkva+U/AEmzUF/yUED
+ T/UXgBh/7aBNQFAldsFCH3TdvgNLcsKncwVh12+JU5PPHJ5nHJo+gvONCauaG0Zvyjx+Xi0
+ uLwq94i9yClm8cYhHg4RohUxCRLrQSUfiT7b7K9mp0akQR3KjGdIT6e8VhJMqNKX0pUbNcy
+ qWwDDmma0QENyvXVgUqS8ar3p6yzyKxjY5G9rNUqfn2X/2LoRhDft8DTFkPt4btH6AJpIB5
+ nuvFDkzh3L1+3dHVWtAQddOPGFkNfKLdOAwU0O341Sb+RdfXdoh9EPUjliQv0m7XJdTga2X
+ OhE6ImgyJK2/0LgwpL1V491CHXSUlNNGp+iaMdrMdQNTK5CwyKCtDKFisa0I4qLgwFoYvea
+ vpYJn1siq5p/eV9m/drHVvSxo7uBzjmC/FB9sMVNJStzDY+WEdiO3CfLAIP0S5Z8e3tTvYV
+ jmqed82COiVywIW1BzxA+XalgN0ckhxQb7sFQ4Uj9cAQNeGdFb48Lc6dkjM+ISjyHVCWLGp
+ WX9GZukrp2Nh9jlm6+B9d+ESprRS+fOj75WTFh+PztTgr1V/TZrDrMzbdPoQ7Ul+k3+uCEf
+ eiwoZrfN2xhITyvQB0v9uMx7AhTn3aWfZP0Q3DMLG3cYwdvc44gHJIexfh91FJFp9LvLx9X
+ wzPEWpHPCspu72RHyzdccoZ3jRs+3RuzWFthgk61BvvpCUutrdbyclgwfUKlqY6REOWxcT+
+ giiYkCBWVNwsEpullB2JA8jlVY+uN6CRzVGNGyOXQdR3+5TXaQPZiPmzEYmjM8ZyhjA7p97
+ fObK/FW6Yqd3qnjjX2PNvvuD4vobqysTcUfIWoqyZnkVGuRZpTkW6YKYpAxg6rBFK5BmvTd
+ ZO6U8ESzEHRshO8nTmU3Zz1b04m1/nexZOeg3owfyrXnbdZp0wsdo9vCD7NovCOEnYWUQP0
+ 4RoMCumbh5NbGS99yVsb1YuVLPKzAf7BfvKGeMPPKqd/0B6cwe/RZ8eaofzEeqHJle9l5uA
+ f8GMT8df96QlZssyT1Cn/B1+wBGRM3106Z8n996Hotrn5FRZyBh9v/md3DQH143bv82nj9v
+ z3USRGRL9og
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
 X-QQ-RECHKSPAM: 0
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
@@ -69,3906 +69,3100 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Allocate VSI contexts, queue rings and interrupt mappings. Configure
-VSI properties and RSS through AdminQ and add VSI support nodes to
-the Tx scheduler.
+Add flex switch rules and VSI list management, together with legacy
+MAC, VLAN and ethertype filters and their replay and removal paths.
 
-Provide the PF switch setup path for creating the main VSI.
+Install default MAC and broadcast rules on the main VSI, provide LLDP
+filter handling, and connect PF switch setup to device initialization.
 
 Signed-off-by: Jiawen Wu <jiawenwu@trustnetic.com>
 ---
- drivers/net/nse/nse_adminq.h |  230 ++++
- drivers/net/nse/nse_common.c |   31 +
- drivers/net/nse/nse_common.h |    3 +
- drivers/net/nse/nse_ethdev.c |    1 +
- drivers/net/nse/nse_lib.c    | 1962 ++++++++++++++++++++++++++++++++++
- drivers/net/nse/nse_lib.h    |   75 ++
- drivers/net/nse/nse_list.h   |    6 +
- drivers/net/nse/nse_osdep.h  |   15 +
- drivers/net/nse/nse_sched.c  | 1074 +++++++++++++++++++
- drivers/net/nse/nse_sched.h  |    7 +
- drivers/net/nse/nse_type.h   |  217 ++++
- 11 files changed, 3621 insertions(+)
+ drivers/net/nse/meson.build         |    2 +
+ drivers/net/nse/nse_adminq.h        |  123 +++
+ drivers/net/nse/nse_aqm.c           |   13 +
+ drivers/net/nse/nse_ethdev.c        |    9 +
+ drivers/net/nse/nse_fltr.c          |  514 ++++++++++++
+ drivers/net/nse/nse_fltr.h          |   15 +
+ drivers/net/nse/nse_lib.c           |   19 +
+ drivers/net/nse/nse_switch.c        | 1183 +++++++++++++++++++++++++++
+ drivers/net/nse/nse_switch.h        |   22 +
+ drivers/net/nse/nse_switch_legacy.c |  963 ++++++++++++++++++++++
+ drivers/net/nse/nse_switch_legacy.h |   40 +
+ 11 files changed, 2903 insertions(+)
+ create mode 100644 drivers/net/nse/nse_fltr.c
+ create mode 100644 drivers/net/nse/nse_fltr.h
+ create mode 100644 drivers/net/nse/nse_switch_legacy.c
+ create mode 100644 drivers/net/nse/nse_switch_legacy.h
 
+diff --git a/drivers/net/nse/meson.build b/drivers/net/nse/meson.build
+index 31f0be24d6..9bf52a342b 100644
+--- a/drivers/net/nse/meson.build
++++ b/drivers/net/nse/meson.build
+@@ -11,8 +11,10 @@ sources = files(
+         'nse_fw_conf.c',
+         'nse_lmac_phy.c',
+         'nse_switch.c',
++        'nse_switch_legacy.c',
+         'nse_sched.c',
+         'nse_lib.c',
++        'nse_fltr.c',
+ )
+ 
+ deps += ['hash', 'net']
 diff --git a/drivers/net/nse/nse_adminq.h b/drivers/net/nse/nse_adminq.h
-index 617f69ad11..6e2bd5ae2b 100644
+index 6e2bd5ae2b..68f84384b2 100644
 --- a/drivers/net/nse/nse_adminq.h
 +++ b/drivers/net/nse/nse_adminq.h
-@@ -252,6 +252,160 @@ struct __rte_packed_begin nse_aqc_get_sw_cfg {
- 	struct nse_aqc_get_sw_cfg_resp_elem elems[0];
- } __rte_packed_end;
+@@ -397,6 +397,86 @@ struct __rte_packed_begin nse_aqc_vsi_props {
+ #define NSE_AQ_VSI_STAG_HOST_EXPOSE_MODE_SHOW_NONE		0x02
+ #define NSE_AQ_VSI_STAG_HOST_EXPOSE_MODE_DO_NOTHING		0x03
  
-+/* struct for cmd: NSE_AQ_OPC_SET_PORT_PARAMS */
-+struct __rte_packed_begin nse_aqc_set_port_params {
-+	nse_aqc_generic_common_hdr_t hdr;
-+	__le16 cmd_flags;
-+	__le16 bad_frame_vsi;
-+	__le16 swid;
-+	u8 pad[2];
++/* struct for cmd: NSE_AQ_OPC_ALLOC_RESOURCE */
++/* struct for cmd: NSE_AQ_OPC_FREE_RESOURCE */
++struct __rte_packed_begin nse_aqc_alloc_free_res_elem {
++	__le16 res_type;
++	__le16 num_elems;
++	__le16 res_id[]; /* resource id or CBUF addr */
 +} __rte_packed_end;
 +
-+struct __rte_packed_begin nse_aqc_vsi_props {
-+	nse_aqc_generic_common_hdr_t hdr;
-+	__le16 vsi_abs_num; /* absolute ID in LAN VSI space [0, 256) */
-+	__le16 valid_sections;
-+
-+	/*
-+	 * section: Switching
-+	 */
-+	union __rte_packed_begin {
-+		struct __rte_packed_begin { /* for amber */
-+			__le32 rpp_per_vsi_ctxt;
-+			__le32 tpp_per_vsi_ctxt;
-+		} __rte_packed_end;
-+		struct __rte_packed_begin { /* for moonstone */
-+			__le32 rsw_per_vsi_l2ctxt;
-+		} __rte_packed_end;
-+		__le32 sw_section_dummy;
-+	} __rte_packed_end;
-+
-+	/*
-+	 * section: PE (RDMA)
-+	 */
-+	u8 pe_flags;
-+	u8 pad_2[3];
-+
-+	/*
-+	 * section: "RXMAX"
-+	 */
-+	__le32	rxmax;
-+
-+	/*
-+	 * section: "CTag Handling"
-+	 */
-+	__le16 ctag_port_based_tci;
-+	__le16 ctag_host_insertion_mode;
-+	__le16 ctag_port_based; /* TRUE or FALSE */
-+	__le16 ctag_host_expose_mode;
-+
-+	/*
-+	 * section: "STag Handling"
-+	 */
-+	__le16 stag_port_based_tci;
-+	__le16 stag_host_insertion_mode;
-+	__le16 stag_port_based; /* TRUE or FALSE */
-+	__le16 stag_host_expose_mode;
-+	__le16 stag_etype; /* 0x88A8, 0x8100, 0x9100(maybe not use) */
-+	u8 pad_3[2];
-+
-+	/*
-+	 * section: "PASID"
-+	 */
-+	union __rte_packed_begin {
-+		struct __rte_packed_begin { /* for amber */
-+			__le32 pasid_flags;
-+			__le32 pasid_id;
-+		} __rte_packed_end;
-+		__le32 pasid_section_dummy;
-+	} __rte_packed_end;
-+} __rte_packed_end;
-+
-+/* @nse_aqc_vsi_props.valid_sections */
-+#define NSE_AQ_VSI_PROP_SECTION_SW_VALID	BIT(0)
-+#define NSE_AQ_VSI_PROP_SECTION_RXMAX_VALID	BIT(2)
-+#define NSE_AQ_VSI_PROP_SECTION_CTAG_VALID	BIT(3)
-+#define NSE_AQ_VSI_PROP_SECTION_STAG_VALID	BIT(4)
-+#define NSE_AQ_VSI_PROP_SECTION_PASID_VALID	BIT(5)
-+#define NSE_AQ_VSI_PROP_SECTION_PE_VALID	BIT(6)
-+#define NSE_AQ_VSI_PROP_SECTION_VALID_ALL (NSE_AQ_VSI_PROP_SECTION_SW_VALID | \
-+					   NSE_AQ_VSI_PROP_SECTION_RXMAX_VALID | \
-+					   NSE_AQ_VSI_PROP_SECTION_CTAG_VALID | \
-+					   NSE_AQ_VSI_PROP_SECTION_STAG_VALID | \
-+					   NSE_AQ_VSI_PROP_SECTION_PASID_VALID | \
-+					   NSE_AQ_VSI_PROP_SECTION_PE_VALID)
-+/* @nse_aqc_vsi_props.rpp_per_vsi_ctxt */
-+#define NSE_AQ_VSI_SW_FLAG_RPP_RX_PRUNE		BIT(1) /* vlan rx filter en bit */
-+#define NSE_AQ_VSI_SW_FLAG_RPP_SRC_PRUNE	BIT(3)
-+#define NSE_AQ_VSI_SW_FLAG_RPP_VSI_EN		BIT(4)
-+#define NSE_AQ_VSI_SW_FLAG_RPP_OVS_MISS		BIT(8)
-+#define NSE_AQ_VSI_SW_FLAG_RPP_DFLT_VSI		BIT(9)
-+#define NSE_AQ_VSI_SW_FLAG_RPP_MAC_SRC_PRUNE	BIT(10) /* rpp mac src prune used by VEPA Bridge */
-+#define NSE_AQ_VSI_SW_FLAG_RPP_MIRR_EN		BIT(15)
-+#define NSE_AQ_VSI_SW_FLAG_RPP_MIRR_VSI_S(v)	NSE_S((v), 0xFF, 16)
-+#define NSE_AQ_VSI_SW_FLAG_RPP_MIRR_VSI_G(v)	NSE_G((v), 0xFF, 16)
-+#define NSE_AQ_VSI_SW_FLAG_RPP_SW_ID_S(v)	NSE_S((v), 0xFF, 24)
-+#define NSE_AQ_VSI_SW_FLAG_RPP_SW_ID_G(v)	NSE_G((v), 0xFF, 24)
-+
-+/* @nse_aqc_vsi_props.tpp_per_vsi_ctxt */
-+/* NSE_AQ_VSI_SW_FLAG_TPP_TX_PRUNE is hard-code to 0 in driver,
-+ *  tx prune always do, tx prune en flag influence lan_dis only
-+ */
-+#define NSE_AQ_VSI_SW_FLAG_TPP_TX_PRUNE		BIT(0)
-+#define NSE_AQ_VSI_SW_FLAG_TPP_RX_PRUNE		BIT(1) /* vlan rx filter en bit */
-+#define NSE_AQ_VSI_SW_FLAG_TPP_ALLOW_DEST_OVRD	BIT(2)
-+#define NSE_AQ_VSI_SW_FLAG_TPP_SRC_PRUNE	BIT(3)
-+#define NSE_AQ_VSI_SW_FLAG_TPP_VSI_EN		BIT(4)
-+#define NSE_AQ_VSI_SW_FLAG_TPP_LAN_ENA		BIT(5)
-+#define NSE_AQ_VSI_SW_FLAG_TPP_TX_ALLOW_LB	BIT(6)
-+#define NSE_AQ_VSI_SW_FLAG_TPP_RX_ALLOW_LB	BIT(7)
-+#define NSE_AQ_VSI_SW_FLAG_TPP_OVS_MISS		BIT(8)
-+#define NSE_AQ_VSI_SW_FLAG_TPP_MAC_ANTI_SPOOF	BIT(10)
-+#define NSE_AQ_VSI_SW_FLAG_TPP_VLAN_ANTI_SPOOF	BIT(11)
-+#define NSE_AQ_VSI_SW_FLAG_TPP_MIRR_EN		BIT(15)
-+#define NSE_AQ_VSI_SW_FLAG_TPP_MIRR_VSI_S(v)	NSE_S((v), 0xFF, 16)
-+#define NSE_AQ_VSI_SW_FLAG_TPP_MIRR_VSI_G(v)	NSE_G((v), 0xFF, 16)
-+#define NSE_AQ_VSI_SW_FLAG_TPP_SW_ID_S(v)	NSE_S((v), 0xFF, 24)
-+#define NSE_AQ_VSI_SW_FLAG_TPP_SW_ID_G(v)	NSE_G((v), 0xFF, 24)
-+
-+/* @nse_aqc_vsi_props.rsw_per_vsi_l2ctxt */
-+#define NSE_AQ_VSI_L2_CTRL_FLAG_RSW_UPE		BIT(0) /* Unicast promiscuous enable */
-+#define NSE_AQ_VSI_L2_CTRL_FLAG_RSW_MPE		BIT(1) /* Multicast promiscuous enable */
-+#define NSE_AQ_VSI_L2_CTRL_FLAG_RSW_BAM		BIT(2) /* Broadcast accept mode enable */
-+#define NSE_AQ_VSI_L2_CTRL_FLAG_RSW_VPE		BIT(3) /* VLAN promiscuous enable */
-+#define NSE_AQ_VSI_L2_CTRL_FLAG_RSW_VACCEPT		BIT(4)
-+#define NSE_AQ_VSI_L2_CTRL_FLAG_RSW_AUPE		BIT(5)
-+#define NSE_AQ_VSI_L2_CTRL_FLAG_RSW_RX_DEF		BIT(6)
-+#define NSE_AQ_VSI_L2_CTRL_FLAG_RSW_MAC_SRC_PRUNE	BIT(7)
-+#define NSE_AQ_VSI_L2_CTRL_FLAG_RSW_EG_MIRROR		BIT(8)
-+
-+#define NSE_AQ_VSI_CTAG_HOST_INSERTION_MODE_RSVD		0x00
-+#define NSE_AQ_VSI_CTAG_HOST_INSERTION_MODE_ACCEPT_UNTAGGED	0x01
-+#define NSE_AQ_VSI_CTAG_HOST_INSERTION_MODE_ACCEPT_TAGGED	0x02
-+#define NSE_AQ_VSI_CTAG_HOST_INSERTION_MODE_ACCEPT_ALL		0x03
-+#define NSE_AQ_VSI_CTAG_HOST_EXPOSE_MODE_SHOW_ALL_IN_DESC	0x00
-+#define NSE_AQ_VSI_CTAG_HOST_EXPOSE_MODE_SHOW_UP_IN_DESC	0x01
-+#define NSE_AQ_VSI_CTAG_HOST_EXPOSE_MODE_SHOW_NONE		0x02
-+#define NSE_AQ_VSI_CTAG_HOST_EXPOSE_MODE_DO_NOTHING		0x03
-+
-+#define NSE_AQ_VSI_STAG_HOST_INSERTION_MODE_RSVD		0x00
-+#define NSE_AQ_VSI_STAG_HOST_INSERTION_MODE_ACCEPT_UNTAGGED	0x01
-+#define NSE_AQ_VSI_STAG_HOST_INSERTION_MODE_ACCEPT_TAGGED	0x02
-+#define NSE_AQ_VSI_STAG_HOST_INSERTION_MODE_ACCEPT_ALL		0x03
-+#define NSE_AQ_VSI_STAG_HOST_EXPOSE_MODE_SHOW_ALL_IN_DESC	0x00
-+#define NSE_AQ_VSI_STAG_HOST_EXPOSE_MODE_SHOW_UP_IN_DESC	0x01
-+#define NSE_AQ_VSI_STAG_HOST_EXPOSE_MODE_SHOW_NONE		0x02
-+#define NSE_AQ_VSI_STAG_HOST_EXPOSE_MODE_DO_NOTHING		0x03
-+
-+/* struct for cmd: NSE_AQ_OPC_SWITCH_RPP_SET_BYPASS */
-+struct __rte_packed_begin nse_aqc_switch_rpp_set_bypass {
-+	nse_aqc_generic_common_hdr_t hdr;
-+
-+	/* boolean: bypass RPP or not, TRUE for bypass, FALSE for not bypass */
-+	__le32 rpp_bypass;
-+	__le32 ll_ctrl_val;
-+} __rte_packed_end;
-+
- struct __rte_packed_begin nse_aqc_sw_feature_elem {
- 	__le16 feature; /* feature type */
- 	__le16 param;  /* feature parameter, per feature type */
-@@ -338,6 +492,28 @@ struct __rte_packed_begin nse_sch_node_param {
- #define NODE_SECTION_CIR_VALID			16
- #define NODE_SECTION_TC_VAL_VALID		32
- #define NODE_SECTION_PORT_ID_VALID		64
-+#define NODE_ARB_MODE_WFQ			0
-+#define NODE_ARB_MODE_SP			1
-+#define NODE_ARB_MODE_WSP			2
-+#define NODE_TYPE_LEAF				0
-+#define NODE_TYPE_PARENT			1
-+#define NODE_TYPE_LEAF_TC			2
-+#define NODE_TYPE_ROOT				3
-+
-+/* struct for cmd: NSE_AQ_OPC_QOS_SCH_ADD_NODE_ONE */
-+struct __rte_packed_begin nse_aqc_qos_sch_add_node_one {
-+	nse_aqc_generic_common_hdr_t hdr;
-+
-+	__le32 parent_tnid;
-+	__le32 parent_suid;
-+	__le32 parent_logic_idx_in_su;
-+	__le32 flags;
-+	__le32 new_child_tnid; /* FW write back allocate node TNID to here */
-+	__le32 prev_sibling_tnid;
-+	__le32 next_sibling_tnid;
-+	__le32 leaf_node_qid;
-+	struct nse_sch_node_param sch_param;
-+} __rte_packed_end;
- 
- /* struct for cmd: NSE_AQ_OPC_QOS_SCH_DEL_NODE_ONE */
- struct __rte_packed_begin nse_aqc_qos_sch_del_node_one {
-@@ -369,6 +545,7 @@ struct __rte_packed_begin nse_aqc_qos_sch_del_node_one {
- #define QID_TYPE_LAN_TXQ		0x1
- #define QID_TYPE_RDMA_QSET		0x2
- 
-+#define NODE_ONE_FLAG_SUG_CHILD_TNID			BIT(0)
- /* the whole child SE is gonna deleted, child_seid = (child_tnid >> 1) */
- #define NODE_ONE_FLAG_DEL_CHILD_SE			BIT(0)
- #define NODE_ONE_FLAG_SUG_PREV_SIBLING_TNID		BIT(1)
-@@ -387,6 +564,17 @@ struct __rte_packed_begin nse_aqc_qos_sch_del_node_one {
- #define NODE_ONE_EXIST_SIB_TAIL_CHILD_SE_CNT_MAX	14
- #define NODE_ONE_EXIST_LEAF_SIB_QID2LNID_CNT_MAX	14
- 
-+/* struct for cmd: NSE_AQ_OPC_QOS_SCH_SUSPEND_RESUME_NODE_ONE */
-+struct __rte_packed_begin nse_aqc_qos_sch_suspend_resume_node_one {
-+	nse_aqc_generic_common_hdr_t hdr;
-+	__le16 suspend; /* 1 for suspend, 0 for resume */
-+	__le16 resume_state;
-+	__le32 tnid;
-+} __rte_packed_end;
-+
-+#define RESUME_STATE_EIR	0x2
-+#define RESUME_STATE_CIR	0x3
-+
- /* struct for cmd: NSE_AQ_OPC_QOS_SCH_GET_SET_NODE_PARAM_ONE */
- struct __rte_packed_begin nse_aqc_qos_sch_get_set_node_param_one {
- 	nse_aqc_generic_common_hdr_t hdr;
-@@ -496,6 +684,32 @@ struct __rte_packed_begin nse_aqc_conf_tdm_legacy_wb_mode {
- 	u32 val;
- } __rte_packed_end;
- 
-+/* struct for cmd: NSE_AQ_OPC_RSS_GET_CTL */
-+/* struct for cmd: NSE_AQ_OPC_RSS_SET_CTL */
-+struct __rte_packed_begin nse_aqc_rss_get_set_ctl {
-+	nse_aqc_generic_common_hdr_t hdr;
-+
-+	__le32 ctl;
-+} __rte_packed_end;
-+
-+/* struct for cmd: NSE_AQ_OPC_RSS_GET_KEY */
-+/* struct for cmd: NSE_AQ_OPC_RSS_SET_KEY */
-+struct __rte_packed_begin nse_aqc_rss_get_set_key {
-+	nse_aqc_generic_common_hdr_t hdr;
-+
-+	__le32 key[10];
-+} __rte_packed_end;
-+
-+/* struct for cmd: NSE_AQ_OPC_RSS_GET_LUT */
-+/* struct for cmd: NSE_AQ_OPC_RSS_SET_LUT */
-+struct __rte_packed_begin nse_aqc_rss_get_set_lut {
-+	nse_aqc_generic_common_hdr_t hdr;
-+
-+	__le16 lut_start;
-+	__le16 lut_size;
-+	__le16 lut_data[0]; /* actual size is determined by lut_size */
-+} __rte_packed_end;
-+
- enum nse_adminq_opc_category {
- 	NSE_AQ_OPC_CATEGORY_BASIC	= 0x0,
- 	NSE_AQ_OPC_CATEGORY_MISC	= 0x1,
-@@ -532,8 +746,12 @@ enum nse_adminq_opc_category_misc_subcodes {
- 
- enum nse_adminq_opc_category_switch_subcodes {
- 	NSE_AQ_OPC_GET_SW_CFG			= 0x0,
-+	NSE_AQ_OPC_SET_PORT_PARAMS		= 0x1,
-+	NSE_AQ_OPC_CFG_VSI			= 0x2,
-+	NSE_AQ_OPC_FREE_VSI			= 0x4,
- 	NSE_AQ_OPC_CLEAR_PF_CFG			= 0x5,
- 	NSE_AQ_OPC_GET_COUNTER			= 0x24,
-+	NSE_AQ_OPC_SWITCH_RPP_SET_BYPASS	= 0x30,
- 	NSE_AQ_OPC_SET_FEATURE			= 0x31,
- 	NSE_AQ_OPC_GET_FEATURE			= 0x32,
- 	NSE_AQ_OPC_CATEGORY_SWITCH_MAX,
-@@ -542,7 +760,9 @@ enum nse_adminq_opc_category_switch_subcodes {
- enum nse_adminq_opc_category_qos_subcodes {
- 	NSE_AQ_OPC_QOS_SCH_RW_CTL			= 0x10,
- 	NSE_AQ_OPC_QOS_SCH_PER_PF_INIT			= 0x11,
-+	NSE_AQ_OPC_QOS_SCH_ADD_NODE_ONE			= 0x12,
- 	NSE_AQ_OPC_QOS_SCH_DEL_NODE_ONE			= 0x13,
-+	NSE_AQ_OPC_QOS_SCH_SUSPEND_RESUME_NODE_ONE	= 0x14,
- 	NSE_AQ_OPC_QOS_SCH_GET_SET_NODE_PARAM_ONE	= 0x18,
- 	NSE_AQ_OPC_QOS_SCH_CONF_PIR			= 0x1C,
- 	NSE_AQ_OPC_CATEGORY_QOS_MAX,
-@@ -559,6 +779,16 @@ enum nse_adminq_opc_category_lan_subcodes {
- 	NSE_AQ_OPC_CATEGORY_LAN_MAX,
- };
- 
-+enum nse_adminq_opc_category_rcf_subcodes {
-+	NSE_AQ_OPC_RSS_GET_CTL			= 0x0,
-+	NSE_AQ_OPC_RSS_SET_CTL			= 0x1,
-+	NSE_AQ_OPC_RSS_GET_KEY			= 0x2,
-+	NSE_AQ_OPC_RSS_SET_KEY			= 0x3,
-+	NSE_AQ_OPC_RSS_GET_LUT			= 0x4,
-+	NSE_AQ_OPC_RSS_SET_LUT			= 0x5,
-+	NSE_AQ_OPC_CATEGORY_RCF_MAX,
++enum nse_aqc_alloc_free_res_type {
++	NSE_AQC_RES_TYPE_VSI_LIST_ID	= 0x0,
++	NSE_AQC_RES_TYPE_LUT_ID,
++	NSE_AQC_RES_TYPE_NODE_STATE_ID,
++	NSE_AQC_RES_TYPE_TASK_LIST_ID,
++	NSE_AQC_RES_TYPE_DU_DATA_ID,
++	NSE_AQC_RES_TYPE_COUNTER_ID,
++	NSE_AQC_RES_TYPE_METER_ID,
++	NSE_AQC_RES_TYPE_LITE_NODE_STATE,
++	NSE_AQC_RES_TYPE_MAX,
 +};
 +
- #define NSE_SQ_CMD_RETRY_INTERVAL_US_MAX	100000	/* 100 ms */
- #define NSE_SQ_CMD_RETRY_INTERVAL_US_DFLT	10000	/* 10 ms */
- #define NSE_SQ_CMD_RETRY_INTERVAL_US_MIN	1000	/* 1ms */
-diff --git a/drivers/net/nse/nse_common.c b/drivers/net/nse/nse_common.c
-index 8fc0751d9d..bae4cf9416 100644
---- a/drivers/net/nse/nse_common.c
-+++ b/drivers/net/nse/nse_common.c
-@@ -986,3 +986,34 @@ void nse_deinit_pf(struct nse_pf *pf)
- 	nse_lan_deinit_tso_hsb(pf);
- 	nse_deinit_pf_fw_opt_features(pf);
- }
++struct __rte_packed_begin nse_aqc_lut_node_elem {
++	__le16 lut_id;
++	/* when add, firmware return node id if successfully */
++	/* when update/remove/get, software fill node id */
++	__le16 node_id;
++	/* below is the content of hw node element */
++	__le16 action;
++	__le16 left_ptr;
++	__le16 right_ptr;
++	/* if key is used for packet content, its type should be __be16 */
++	__le16 key[5];
++} __rte_packed_end;
 +
-+int nse_switch_rpp_set_bypass(struct nse_hw *hw, bool en,
-+			      u16 vsi_abs_num, u8 ll_tc_map)
-+{
-+	struct nse_aqc_switch_rpp_set_bypass buf;
-+	struct nse_aq_desc desc;
-+	u32 ll_ctrl;
++/* definition for fwd action */
++#define NSE_SINGLE_ACT_TYPE_FWD		NSE_S(0x0, 0x3, 14) /* Bit 15:14 */
++#define NSE_SINGLE_FWD_TYPE(v)		NSE_S((v), 0x7, 11) /* Bit 13:11 */
++#define   FWD_VSI_DIS_LB		0x0 /* 0b000 */
++#define   FWD_VSI_LIST_DIS_LB		0x1 /* 0b001 */
++#define   FWD_QUEUE_DIS_LB		0x2 /* 0b010 */
++#define   FWD_BMC			0x3 /* 0b011 */
++#define   FWD_VSI_EN_LB			0x4 /* 0b100 */
++#define   FWD_VSI_LIST_EN_LB		0x5 /* 0b101 */
++#define   FWD_QUEUE_EN_LB		0x6 /* 0b110 */
++#define   FWD_DROP			0x7 /* 0b111 */
++#define NSE_SINGLE_FWD_VSI_LIST_ID(v)	NSE_S((v), 0x3FF, 0)
++#define NSE_SINGLE_FWD_LAN_DISABLE	BIT(10)
++#define NSE_SINGLE_FWD_VSI_ID(v)	NSE_S((v), 0xFF, 0)
 +
-+	if (nse_is_hw_static_fea_set(hw, NSE_HW_STATIC_FEA_SWITCH_LEGACY))
-+		return NSE_SUCCESS;
++/* definition for prune action */
++#define NSE_SINGLE_ACT_TYPE_PRUNE	NSE_S(0x2, 0x7, 13) /* Bit 15:13 */
++#define NSE_SINGLE_PRUNE_AND_NOT	BIT(12)
++#define NSE_SINGLE_PRUNE_VSI_LIST	BIT(11)
 +
-+	memset(&buf, 0, sizeof(buf));
++#define NSE_LUT_KEY_ROCE_FLAG_VLD_BIT	BIT(8)
 +
-+	nse_fill_dflt_aq_desc(&desc, NSE_AQ_OPC_CATEGORY_SWITCH,
-+			      NSE_AQ_OPC_SWITCH_RPP_SET_BYPASS);
-+	nse_fill_dflt_aq_common_hdr(hw, &buf.hdr, vsi_abs_num);
++/* struct for cmd: NSE_AQ_OPC_ADD_LUT_NODE
++ * struct for cmd: NSE_AQ_OPC_UPDATE_LUT_NODE
++ * struct for cmd: NSE_AQ_OPC_REMOVE_LUT_NODE
++ * struct for cmd: NSE_AQ_OPC_GET_LUT_NODE
++ */
++struct __rte_packed_begin nse_aqc_lut_nodes {
++	__le16 count; /* element number in one buf */
++	__le16 rsvd;
++	struct nse_aqc_lut_node_elem elem[];
++} __rte_packed_end;
 +
-+	if (en) {
-+		buf.rpp_bypass = cpu_to_le32(1);
-+		ll_ctrl = BIT(27) | /* vsi_en = TRUE */
-+			  NSE_S(vsi_abs_num, 0xFF, 19) | /* vsi */
-+			  ll_tc_map;
-+	} else {
-+		buf.rpp_bypass = cpu_to_le32(0);
-+		ll_ctrl = 0;
-+	}
++/* struct for cmd: NSE_AQ_OPC_ADD_VSI_LIST */
++/* struct for cmd: NSE_AQ_OPC_UPDATE_VSI_LIST */
++struct __rte_packed_begin nse_aqc_vsi_lists_elem {
++	__le16 vsi_list_id; /* it is alloced first by ALLOC RESOURCE cmd */
++	u8   op_type; /* set or clear */
++	u8   rsvd;
++	__le16 num_vsi;
++	__le16 rsvd1;
++	__le16 vsi[0];
++} __rte_packed_end;
 +
-+	buf.ll_ctrl_val = cpu_to_le32(ll_ctrl);
++#define NSE_AQC_SW_RULES_T_VSI_LIST_CLEAR 0
++#define NSE_AQC_SW_RULES_T_VSI_LIST_SET   1
 +
-+	return nse_aq_send_cmd(hw, &desc, &buf, sizeof(buf));
-+}
-diff --git a/drivers/net/nse/nse_common.h b/drivers/net/nse/nse_common.h
-index 249116e679..08ad6c37ba 100644
---- a/drivers/net/nse/nse_common.h
-+++ b/drivers/net/nse/nse_common.h
-@@ -35,4 +35,7 @@ int nse_lmac_phy_init_early(struct nse_hw *hw);
- int nse_init_pf(struct nse_pf *pf);
- void nse_deinit_pf(struct nse_pf *pf);
+ /* struct for cmd: NSE_AQ_OPC_SWITCH_RPP_SET_BYPASS */
+ struct __rte_packed_begin nse_aqc_switch_rpp_set_bypass {
+ 	nse_aqc_generic_common_hdr_t hdr;
+@@ -426,6 +506,37 @@ struct __rte_packed_begin nse_aqc_sw_feature {
+ 	struct nse_aqc_sw_feature_elem elem[0];
+ } __rte_packed_end;
  
-+int nse_switch_rpp_set_bypass(struct nse_hw *hw, bool en,
-+			      u16 vsi_abs_num, u8 ll_tc_map);
++struct __rte_packed_begin nse_aqc_legacy_fltr_elem {
++	__le16 fltr_type;
++	__le16 index;
++	__le32 content0;
++	__le32 content1;
++} __rte_packed_end;
 +
- #endif /* _NSE_COMMON_H_ */
++/* struct for cmd: NSE_AQ_OPC_SET_LEGACY_FILTER */
++/* struct for cmd: NSE_AQ_OPC_GET_LEGACY_FILTER */
++struct __rte_packed_begin nse_aqc_legacy_fltrs {
++	__le16 count; /* element number in one buf */
++	__le16 rsvd;
++	struct nse_aqc_legacy_fltr_elem elem[0];
++} __rte_packed_end;
++
++#define NSE_AQC_LEGACY_MAC_FLTR		0
++#define NSE_AQC_LEGACY_VLAN_FLTR	1
++#define NSE_AQC_LEGACY_ETHTYPE_FLTR	2
++/* definition for mac fltr */
++#define NSE_LEGACY_MAC_FLTR_EN			BIT(31)
++#define NSE_LEGACY_MAC_FLTR_VSI_LIST(v)		NSE_S((v), 0xFF, 16) /* Bit 23:16 */
++#define NSE_LEGACY_MAC_FLTR_ADDR_HIGH_16(v)	NSE_S((v), 0xFFFF, 0) /* Bit 15:0 */
++/* definition for vlan fltr */
++#define NSE_LEGACY_VLAN_FLTR_EN			BIT(31)
++#define NSE_LEGACY_VLAN_FLTR_VSI_LIST(v)	NSE_S((v), 0xFF, 16) /* Bit 23:16 */
++#define NSE_LEGACY_VLAN_FLTR_VID(v)		NSE_S((v), 0xFFF, 0) /* Bit 11:0 */
++/* definition for ethertype fltr */
++#define NSE_LEGACY_ETYPE_FLTR_EN		BIT(16)
++#define NSE_LEGACY_ETYPE_FLTR_ETYPE(v)		NSE_S((v), 0xFFFF, 0) /* content0 Bit 15:0 */
++#define NSE_LEGACY_ETYPE_FLTR_VSI_LIST(v)	NSE_S((v), 0xFF, 0) /* content1 Bit 7:0 */
++
+ /* struct for cmd: NSE_AQ_OPC_QOS_SCH_RW_CTL */
+ struct __rte_packed_begin nse_aqc_qos_sch_rw_ctl {
+ 	nse_aqc_generic_common_hdr_t hdr;
+@@ -750,10 +861,22 @@ enum nse_adminq_opc_category_switch_subcodes {
+ 	NSE_AQ_OPC_CFG_VSI			= 0x2,
+ 	NSE_AQ_OPC_FREE_VSI			= 0x4,
+ 	NSE_AQ_OPC_CLEAR_PF_CFG			= 0x5,
++
++	/* switch rules population commands */
++	NSE_AQ_OPC_ALLOC_RESOURCE		= 0x6,
++	NSE_AQ_OPC_FREE_RESOURCE		= 0x7,
++	NSE_AQ_OPC_ADD_LUT_NODE			= 0xa,
++	NSE_AQ_OPC_UPDATE_LUT_NODE		= 0xb,
++	NSE_AQ_OPC_REMOVE_LUT_NODE		= 0xc,
++	NSE_AQ_OPC_GET_LUT_NODE			= 0xd,
++	NSE_AQ_OPC_ADD_VSI_LIST			= 0xe,
++	NSE_AQ_OPC_UPDATE_VSI_LIST		= 0xf,
+ 	NSE_AQ_OPC_GET_COUNTER			= 0x24,
+ 	NSE_AQ_OPC_SWITCH_RPP_SET_BYPASS	= 0x30,
+ 	NSE_AQ_OPC_SET_FEATURE			= 0x31,
+ 	NSE_AQ_OPC_GET_FEATURE			= 0x32,
++	NSE_AQ_OPC_SET_LEGACY_FILTER		= 0x3b,
++	NSE_AQ_OPC_GET_LEGACY_FILTER		= 0x3c,
+ 	NSE_AQ_OPC_CATEGORY_SWITCH_MAX,
+ };
+ 
+diff --git a/drivers/net/nse/nse_aqm.c b/drivers/net/nse/nse_aqm.c
+index 0a0aee54b7..973a8053be 100644
+--- a/drivers/net/nse/nse_aqm.c
++++ b/drivers/net/nse/nse_aqm.c
+@@ -701,6 +701,19 @@ nse_sq_cmd_is_need_retry(u8 opc_category, u8 opc_subcode,
+ 		default:
+ 			break;
+ 		}
++	} else if (opc_category == NSE_AQ_OPC_CATEGORY_SWITCH) {
++		switch (opc_subcode) {
++		case NSE_AQ_OPC_ADD_LUT_NODE:
++		case NSE_AQ_OPC_UPDATE_LUT_NODE:
++		case NSE_AQ_OPC_REMOVE_LUT_NODE:
++		case NSE_AQ_OPC_GET_LUT_NODE:
++			ret = true;
++			*retry_times = NSE_SQ_CMD_RETRY_TIMES_MAX;
++			*retry_interval_us = NSE_SQ_CMD_RETRY_INTERVAL_US_MIN;
++			break;
++		default:
++			break;
++		}
+ 	} else if (opc_category == NSE_AQ_OPC_CATEGORY_LMAC_PHY) {
+ 		switch (opc_subcode) {
+ 		case NSE_AQ_OPC_LMAC_GET_SET_BASIC_CFG:
 diff --git a/drivers/net/nse/nse_ethdev.c b/drivers/net/nse/nse_ethdev.c
-index 664de4a21c..7c407394e8 100644
+index 7c407394e8..f5837e7cb7 100644
 --- a/drivers/net/nse/nse_ethdev.c
 +++ b/drivers/net/nse/nse_ethdev.c
-@@ -350,6 +350,7 @@ __nse_dev_close(struct rte_eth_dev *dev)
- 	struct nse_hw *hw = &ad->hw;
- 	struct nse_pf *pf = &ad->pf;
+@@ -309,10 +309,19 @@ nse_dev_init(struct rte_eth_dev *dev, void *param)
+ 		goto err_clear_interrupt;
+ 	}
  
-+	nse_vsi_release_all(pf);
- 	nse_clear_interrupt_scheme(pf);
- 	nse_clear_rss_scheme(pf);
- 	nse_clear_lanq_scheme(pf);
-diff --git a/drivers/net/nse/nse_lib.c b/drivers/net/nse/nse_lib.c
-index 2884b7eeb5..2e2231c7f8 100644
---- a/drivers/net/nse/nse_lib.c
-+++ b/drivers/net/nse/nse_lib.c
-@@ -2,11 +2,41 @@
- /* Copyright (c) 2015 - 2026 Beijing WangXun Technology Co., Ltd. */
- 
- #include <ethdev_driver.h>
-+#include <rte_tailq.h>
- 
- #include "nse_type.h"
- #include "nse_ethdev.h"
-+#include "nse_switch.h"
-+#include "nse_sched.h"
- #include "nse_logs.h"
- #include "nse_lib.h"
-+#include "nse_common.h"
++	ret = nse_setup_pf_sw(pf);
++	if (ret) {
++		PMD_INIT_LOG(ERR, "FAIL: setup_pf_sw(), ret=%d", ret);
++		goto err_free_mac_addr;
++	}
 +
-+const char *nse_vsi_type_str(enum nse_vsi_type vsi_type)
+ 	hw->probe_remove_state = 0;
+ 
+ 	return 0;
+ 
++err_free_mac_addr:
++	rte_free(dev->data->mac_addrs);
++	dev->data->mac_addrs = NULL;
+ err_clear_interrupt:
+ 	nse_clear_interrupt_scheme(pf);
+ err_clear_rss:
+diff --git a/drivers/net/nse/nse_fltr.c b/drivers/net/nse/nse_fltr.c
+new file mode 100644
+index 0000000000..272013aa95
+--- /dev/null
++++ b/drivers/net/nse/nse_fltr.c
+@@ -0,0 +1,514 @@
++/* SPDX-License-Identifier: BSD-3-Clause */
++/* Copyright (c) 2015 - 2026 Beijing WangXun Technology Co., Ltd. */
++
++#include "nse_type.h"
++#include "nse_list.h"
++#include "nse_logs.h"
++#include "nse_switch.h"
++#include "nse_switch_legacy.h"
++#include "nse_common.h"
++#include "nse_lib.h"
++#include "nse_fltr.h"
++
++/**
++ * nse_fltr_free_list - free filter lists helper
++ * @h: pointer to the list head to be freed
++ *
++ * Helper function to free filter lists
++ */
++static void
++nse_fltr_free_list(struct list_head *h)
 +{
-+	switch (vsi_type) {
-+	case NSE_VSI_PF:
-+		return "NSE_VSI_PF";
-+	case NSE_VSI_VF:
-+		return "NSE_VSI_VF";
-+	case NSE_VSI_SWITCHDEV_CTRL:
-+		return "NSE_VSI_SWITCHDEV_CTRL";
-+	default:
-+		return "unknown";
++	struct nse_fltr_list_entry *e, *tmp;
++
++	list_for_each_entry_safe(e, tmp, h, list_entry) {
++		list_del(&e->list_entry);
++		rte_free(e);
 +	}
 +}
 +
-+static int nse_nonvf_vsi_owner_id(enum nse_vsi_type type, u16 *res_owner_id)
++/**
++ * nse_fltr_add_entry_to_list - allocate and add filter entry to list
++ * @info: filter info struct that gets added to the passed in list
++ * @list: pointer to the list which contains MAC filters entry
++ */
++static int
++nse_fltr_add_entry_to_list(struct nse_fltr_info *info, struct list_head *list)
 +{
-+	if (type == NSE_VSI_PF) /* only 1 PF VSI */
-+		*res_owner_id = NSE_RES_VSI_ID_PF;
-+	else if (type == NSE_VSI_SWITCHDEV_CTRL)
-+		*res_owner_id = NSE_RES_VSI_ID_SWITCHDEV_CTRL;
-+	else
-+		return -ENOTSUP;
++	struct nse_fltr_list_entry *entry;
 +
-+	return 0;
++	entry = rte_zmalloc(NULL, sizeof(*entry), 0);
++	if (!entry)
++		return NSE_ERR_NOMEM;
++
++	entry->fltr_info = *info;
++
++	init_list_head(&entry->list_entry);
++	list_add_tail(&entry->list_entry, list);
++
++	return NSE_SUCCESS;
 +}
++
++/**
++ * nse_fltr_add_mac_to_list - add MAC filter info to exsisting list
++ * @vsi: pointer to VSI struct
++ * @list: list to add filter info to
++ * @mac: MAC address to add
++ * @act_type: filter act_type
++ */
++static int
++nse_fltr_add_mac_to_list(struct nse_vsi *vsi, struct list_head *list,
++			 const u8 *mac, enum nse_sw_fwd_act_type act_type)
++{
++	struct nse_fltr_info info = { 0 };
++
++	info.sw_id = vsi->port_info->sw_id;
++	info.lkup_type = NSE_SW_LKUP_MAC;
++	info.fltr_act = act_type;
++	info.vsi_handle = vsi->idx;
++	ether_addr_copy(info.l_data.mac.mac_addr, mac);
++
++	return nse_fltr_add_entry_to_list(&info, list);
++}
++
++/**
++ * nse_fltr_prepare_mac_and_broadcast - add or remove MAC and broadcast filter
++ * @vsi: pointer to VSI struct
++ * @mac: MAC address to add
++ * @act_type: act_type to be performed on filter match
++ * @mac_action: pointer to add or remove MAC function
++ */
++static int
++nse_fltr_prepare_mac_and_broadcast(struct nse_vsi *vsi, const u8 *mac,
++				   enum nse_sw_fwd_act_type act_type,
++				   int (*mac_action)
++				   (struct nse_vsi *, struct list_head *))
++{
++	u8 broadcast[ETH_ALEN] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
++	struct list_head tmp_list;
++	int status;
++
++	init_list_head(&tmp_list);
++
++	status = nse_fltr_add_mac_to_list(vsi, &tmp_list, mac, act_type);
++	if (status)
++		goto out;
++
++	status = nse_fltr_add_mac_to_list(vsi, &tmp_list, broadcast, act_type);
++	if (status)
++		goto out;
++
++	status = mac_action(vsi, &tmp_list);
++out:
++	nse_fltr_free_list(&tmp_list);
++	return status;
++}
++
++static int
++nse_fltr_add_mac_list(struct nse_vsi *vsi, struct list_head *list)
++{
++	if (!list || !vsi->hw)
++		return NSE_ERR_PARAM;
++
++	return nse_add_mac_rule(vsi->hw, list);
++}
++
++static int
++nse_fltr_add_mac_flex(struct nse_vsi *vsi, const u8 *mac,
++		      enum nse_sw_fwd_act_type act_type)
++{
++	return nse_fltr_prepare_mac_and_broadcast(vsi, mac, act_type,
++						  nse_fltr_add_mac_list);
++}
++
++static int
++nse_fltr_add_mac_legacy(struct nse_vsi *vsi, const u8 *mac,
++			enum nse_sw_fwd_act_type act_type)
++{
++	struct nse_hw *hw = vsi->hw;
++	int status = NSE_SUCCESS;
++
++	if (act_type != NSE_FWD_TO_VSI) {
++		nse_err(hw,
++			"[%s] only fwd_to_vsi action type is supported",
++			__func__);
++		return NSE_ERR_PARAM;
++	}
++
++	if (is_broadcast_ether_addr(mac)) {
++		status = nse_vsi_update_switch(vsi, nse_vsi_l2_ctrl_set_rx_bam);
++		if (status) {
++			nse_err_s(hw, status, "[%s] Failed to set BAM", __func__);
++			return NSE_ERR_DEV_NOT_SUP;
++		}
++	} else {
++		if (is_zero_ether_addr(mac)) {
++			nse_err(hw, "[%s] invalid mac zero address", __func__);
++			return NSE_ERR_PARAM;
++		}
++
++		/*add to legacy mac table here.*/
++		status = nse_legacy_sw_add_mac(hw, mac, vsi->idx);
++		if (!status)
++			return status;
++
++		if (status == NSE_ERR_ALREADY_EXISTS) {
++			nse_warn(hw,
++				 "[%s] mac_addr " ETHER_ADDR_PRT_FMT " is already added to vsi(%d)",
++				 __func__, ETHER_ADDR_BYTES(mac), vsi->vsi_abs_num);
++			return NSE_SUCCESS;
++		}
++
++		nse_err_s(hw, status, "[%s] Failed to add mac filter", __func__);
++	}
++
++	return status;
++}
++
++static int
++nse_fltr_remove_mac_legacy(struct nse_vsi *vsi, const u8 *mac,
++			   enum nse_sw_fwd_act_type act_type)
++{
++	struct nse_hw *hw = vsi->hw;
++	int status = NSE_SUCCESS;
++
++	if (is_zero_ether_addr(mac)) {
++		nse_err(hw, "[%s] invalid mac zero address", __func__);
++		return NSE_ERR_PARAM;
++	}
++
++	if (act_type != NSE_FWD_TO_VSI) {
++		nse_err(hw,
++			"[%s] only fwd_to_vsi action type is supported",
++			__func__);
++		return NSE_ERR_PARAM;
++	}
++
++	if (is_broadcast_ether_addr(mac)) {
++		status = nse_vsi_update_switch(vsi, nse_vsi_l2_ctrl_clear_rx_bam);
++		if (status) {
++			nse_err_s(hw, status,
++				  "[%s] Failed to clear BAM",
++				  __func__);
++			return NSE_ERR_DEV_NOT_SUP;
++		}
++	} else {
++		status = nse_legacy_sw_remove_mac(hw, mac, vsi->idx);
++		if (status && status != NSE_ERR_DOES_NOT_EXIST) {
++			nse_err_s(hw, status,
++				  "[%s] Failed to remove mac filter",
++				  __func__);
++			return status;
++		} else if (status == NSE_ERR_DOES_NOT_EXIST) {
++			nse_warn(hw,
++				"[%s] mac_addr " ETHER_ADDR_PRT_FMT " is not existed in vsi(%d)",
++				__func__, ETHER_ADDR_BYTES(mac), vsi->vsi_abs_num);
++		}
++	}
++
++	return NSE_SUCCESS;
++}
++
++/**
++ * nse_fltr_add_mac_and_broadcast - add single MAC and broadcast
++ * @vsi: pointer to VSI struct
++ * @mac: MAC to add
++ * @act_type: act_type to be performed on filter match
++ */
++int
++nse_fltr_add_mac_and_broadcast(struct nse_vsi *vsi, const u8 *mac,
++			       enum nse_sw_fwd_act_type act_type)
++{
++	struct nse_hw *hw = vsi->hw;
++	int status;
++
++	if (nse_is_hw_static_fea_set(hw, NSE_HW_STATIC_FEA_SWITCH_FLEX))
++		return nse_fltr_add_mac_flex(vsi, mac, act_type);
++
++	if (nse_is_hw_static_fea_set(hw, NSE_HW_STATIC_FEA_SWITCH_LEGACY)) {
++		u8 broadcast[ETH_ALEN] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
++
++		status = nse_fltr_add_mac_legacy(vsi, broadcast, act_type);
++		if (status && status != NSE_ERR_ALREADY_EXISTS) {
++			nse_err_s(hw, status,
++				  "[%s] Failed to add broadcast mac address",
++				  __func__);
++			return status;
++		}
++
++		status = nse_fltr_add_mac_legacy(vsi, mac, act_type);
++		if (status && status != NSE_ERR_ALREADY_EXISTS) {
++			/*remove the successful broadcast mac above  */
++			nse_fltr_remove_mac_legacy(vsi, broadcast, act_type);
++			nse_err_s(hw, status,
++				  "[%s] Failed to add unicast mac address",
++				  __func__);
++			return status;
++		}
++	}
++
++	return NSE_SUCCESS;
++}
++
++/**
++ * nse_fltr_add_eth_to_list - add ethertype filter info to exsisting list
++ * @vsi: pointer to VSI struct
++ * @list: list to add filter info to
++ * @ethertype: ethertype of packet that matches filter
++ * @flag: filter direction, Tx or Rx
++ * @act_type: filter act_type
++ */
++static int
++nse_fltr_add_eth_to_list(struct nse_vsi *vsi, struct list_head *list,
++			 u16 ethertype, u16 flag,
++			 enum nse_sw_fwd_act_type act_type)
++{
++	struct nse_fltr_info info = { 0 };
++
++	info.sw_id = vsi->port_info->sw_id;
++	info.lkup_type = NSE_SW_LKUP_ETHERTYPE;
++	info.fltr_act = act_type;
++	info.vsi_handle = vsi->idx;
++	info.l_data.ethertype_mac.ethertype = ethertype;
++
++	if (flag == NSE_FLTR_TX)
++		info.dir = NSE_FILTER_DIR_TX;
++	else
++		info.dir = NSE_FILTER_DIR_RX;
++
++	return nse_fltr_add_entry_to_list(&info, list);
++}
++
++/**
++ * nse_fltr_prepare_eth - add or remove ethertype filter
++ * @vsi: pointer to VSI struct
++ * @ethertype: ethertype of packet to be filtered
++ * @flag: direction of packet, Tx or Rx
++ * @act_type: act_type to be performed on filter match
++ * @eth_action: pointer to add or remove ethertype function
++ */
++static int
++nse_fltr_prepare_eth(struct nse_vsi *vsi, u16 ethertype, u16 flag,
++		     enum nse_sw_fwd_act_type act_type,
++		     int (*eth_action)
++		     (struct nse_vsi *, struct list_head *))
++{
++	struct list_head tmp_list;
++	int status;
++
++	init_list_head(&tmp_list);
++
++	if (nse_fltr_add_eth_to_list(vsi, &tmp_list, ethertype, flag, act_type))
++		return NSE_ERR_NOMEM;
++
++	status = eth_action(vsi, &tmp_list);
++	nse_fltr_free_list(&tmp_list);
++
++	return status;
++}
++
++/**
++ * nse_fltr_add_eth_list - add list of ethertype filters
++ * @vsi: pointer to VSI struct
++ * @list: list of filters
++ */
++static int
++nse_fltr_add_eth_list(struct nse_vsi *vsi, struct list_head *list)
++{
++	if (!list || !vsi->hw)
++		return NSE_ERR_PARAM;
++
++	return nse_add_eth_mac_rule(vsi->hw, list);
++}
++
++static int
++nse_fltr_add_eth_flex(struct nse_vsi *vsi, u16 ethertype, u16 flag,
++		      enum nse_sw_fwd_act_type act_type)
++{
++	return nse_fltr_prepare_eth(vsi, ethertype, flag, act_type,
++				    nse_fltr_add_eth_list);
++}
++
++static int
++nse_fltr_add_eth_legacy(struct nse_vsi *vsi, u16 ethertype, u16 flag,
++			enum nse_sw_fwd_act_type act_type)
++{
++	struct nse_hw *hw = vsi->hw;
++	int status = NSE_SUCCESS;
++
++	/* there is no tsw in moonstone, we return success always here */
++	if (flag == NSE_FLTR_TX)
++		return NSE_SUCCESS;
++
++	if (act_type != NSE_FWD_TO_VSI) {
++		nse_err(hw, "[%s] only fwd_to_vsi action type is supported",
++			__func__);
++		return NSE_ERR_PARAM;
++	}
++
++	/*add to legacy ethtype table here.*/
++	status = nse_legacy_sw_add_ethtype(hw, ethertype, vsi->idx);
++	if (status == NSE_ERR_ALREADY_EXISTS) {
++		nse_warn(hw, "[%s] ethtype(0x%x) is already added to vsi(%d)",
++			__func__, ethertype, vsi->vsi_abs_num);
++		status = NSE_SUCCESS;
++	} else if (status) {
++		nse_err_s(hw, status,
++			  "[%s] Failed to add ethtype filter, status = %d",
++			  __func__, status);
++	}
++
++	return status;
++}
++
++/**
++ * nse_fltr_add_eth - add specyfic ethertype filter
++ * @vsi: pointer to VSI struct
++ * @ethertype: ethertype of filter
++ * @flag: direction of packet to be filtered, Tx or Rx
++ * @act_type: act_type to be performed on filter match
++ */
++static int
++nse_fltr_add_eth(struct nse_vsi *vsi, u16 ethertype, u16 flag,
++		 enum nse_sw_fwd_act_type act_type)
++{
++	struct nse_hw *hw = vsi->hw;
++
++	if (nse_is_hw_static_fea_set(hw, NSE_HW_STATIC_FEA_SWITCH_FLEX))
++		return nse_fltr_add_eth_flex(vsi, ethertype, flag, act_type);
++	else if (nse_is_hw_static_fea_set(hw, NSE_HW_STATIC_FEA_SWITCH_LEGACY))
++		return nse_fltr_add_eth_legacy(vsi, ethertype, flag, act_type);
++
++	return NSE_SUCCESS;
++}
++
++/**
++ * nse_fltr_remove_eth_list - remove list of ethertype filters
++ * @vsi: pointer to VSI struct
++ * @list: list of filters
++ */
++static int
++nse_fltr_remove_eth_list(struct nse_vsi *vsi, struct list_head *list)
++{
++	if (!list || !vsi->hw)
++		return NSE_ERR_PARAM;
++
++	return nse_remove_rule_list(vsi->hw, list,
++				    RTE_BIT32(NSE_SW_LKUP_ETHERTYPE) |
++				    RTE_BIT32(NSE_SW_LKUP_ETHERTYPE_MAC));
++}
++
++/**
++ * nse_fltr_remove_eth - remove ethertype filter
++ * @vsi: pointer to VSI struct
++ * @ethertype: ethertype of filter
++ * @flag: direction of filter
++ * @act_type: act_type to remove
++ */
++static int
++nse_fltr_remove_eth_flex(struct nse_vsi *vsi, u16 ethertype, u16 flag,
++			 enum nse_sw_fwd_act_type act_type)
++{
++	return nse_fltr_prepare_eth(vsi, ethertype, flag, act_type,
++				    nse_fltr_remove_eth_list);
++}
++
++static int
++nse_fltr_remove_eth_legacy(struct nse_vsi *vsi, u16 ethertype, u16 flag,
++		    enum nse_sw_fwd_act_type act_type)
++{
++	struct nse_hw *hw = vsi->hw;
++	int status = NSE_SUCCESS;
++
++	/*there is no tsw in moonstone, we return success always here*/
++	if (flag == NSE_FLTR_TX)
++		return NSE_SUCCESS;
++
++	if (act_type != NSE_FWD_TO_VSI) {
++		nse_err(hw, "[%s] only fwd_to_vsi action type is supported",
++			__func__);
++		return NSE_ERR_PARAM;
++	}
++
++	status = nse_legacy_sw_remove_ethtype(hw, ethertype, vsi->idx);
++	if (status == NSE_ERR_DOES_NOT_EXIST) {
++		nse_warn(hw, "[%s] ethtype(0x%x) is not existed in vsi(%d)",
++			 __func__, ethertype, vsi->vsi_abs_num);
++		status = NSE_SUCCESS;
++	} else if (status) {
++		nse_err_s(hw, status,
++			  "[%s] Failed to remove ethtype filter, err = %d",
++			  __func__, status);
++	}
++
++	return status;
++}
++
++static int
++nse_fltr_remove_eth(struct nse_vsi *vsi, u16 ethertype, u16 flag,
++		    enum nse_sw_fwd_act_type act_type)
++{
++	struct nse_hw *hw = vsi->hw;
++
++	if (nse_is_hw_static_fea_set(hw, NSE_HW_STATIC_FEA_SWITCH_FLEX))
++		return nse_fltr_remove_eth_flex(vsi, ethertype, flag, act_type);
++	else if (nse_is_hw_static_fea_set(hw, NSE_HW_STATIC_FEA_SWITCH_LEGACY))
++		return nse_fltr_remove_eth_legacy(vsi, ethertype, flag, act_type);
++
++	return NSE_SUCCESS;
++}
++
++/*
++ * nse_fltr_cfg_sw_lldp
++ * @vsi: pointer to VSI struct
++ * @tx: true for TX, false for RX
++ * @create: true to create filter, false to remove
++ *
++ * Forward LLDP packets to default VSI by set switch rules.
++ */
++void
++nse_fltr_cfg_sw_lldp(struct nse_vsi *vsi, bool tx, bool create)
++{
++	enum nse_sw_fwd_act_type act;
++	struct nse_hw *hw = vsi->hw;
++	int status;
++	u16 flag;
++
++	flag = tx ? NSE_FLTR_TX : NSE_FLTR_RX;
++	act = tx ? NSE_DROP_PACKET : NSE_FWD_TO_VSI;
++
++	if (create)
++		status = nse_fltr_add_eth(vsi, ETH_P_LLDP, flag, act);
++	else
++		status = nse_fltr_remove_eth(vsi, ETH_P_LLDP, flag, act);
++
++	if (status)
++		nse_info(hw, "[%s] Fail %s %s LLDP rule on VSI %i error: %s",
++			 __func__, create ? "adding" : "removing", tx ? "TX" : "RX",
++			 vsi->vsi_abs_num, nse_stat_str(status));
++}
++
++static void
++nse_fltr_remove_all_flex(struct nse_vsi *vsi)
++{
++	nse_remove_vsi_fltr_rule(vsi->hw, vsi->idx);
++}
++
++static void
++nse_fltr_remove_all_legacy(struct nse_vsi *vsi)
++{
++	nse_legacy_sw_remove_vsi_fltr(vsi->hw, vsi->idx);
++}
++
++void
++nse_fltr_remove_all(struct nse_vsi *vsi)
++{
++	struct nse_hw *hw = vsi->hw;
++
++	nse_ftrace(hw, NSE_DBG_SW);
++
++	if (nse_is_hw_static_fea_set(hw, NSE_HW_STATIC_FEA_SWITCH_FLEX))
++		nse_fltr_remove_all_flex(vsi);
++	else if (nse_is_hw_static_fea_set(hw, NSE_HW_STATIC_FEA_SWITCH_LEGACY))
++		nse_fltr_remove_all_legacy(vsi);
++}
+diff --git a/drivers/net/nse/nse_fltr.h b/drivers/net/nse/nse_fltr.h
+new file mode 100644
+index 0000000000..d72c0de981
+--- /dev/null
++++ b/drivers/net/nse/nse_fltr.h
+@@ -0,0 +1,15 @@
++/* SPDX-License-Identifier: BSD-3-Clause */
++/* Copyright (c) 2015 - 2026 Beijing WangXun Technology Co., Ltd. */
++
++#ifndef _NSE_FLTR_H_
++#define _NSE_FLTR_H_
++
++int
++nse_fltr_add_mac_and_broadcast(struct nse_vsi *vsi, const u8 *mac,
++			       enum nse_sw_fwd_act_type act_type);
++void
++nse_fltr_cfg_sw_lldp(struct nse_vsi *vsi, bool tx, bool create);
++void
++nse_fltr_remove_all(struct nse_vsi *vsi);
++
++#endif /* _NSE_FLTR_H_ */
+diff --git a/drivers/net/nse/nse_lib.c b/drivers/net/nse/nse_lib.c
+index 2e2231c7f8..4c09473b13 100644
+--- a/drivers/net/nse/nse_lib.c
++++ b/drivers/net/nse/nse_lib.c
+@@ -8,6 +8,7 @@
+ #include "nse_ethdev.h"
+ #include "nse_switch.h"
+ #include "nse_sched.h"
++#include "nse_fltr.h"
+ #include "nse_logs.h"
+ #include "nse_lib.h"
+ #include "nse_common.h"
+@@ -2020,6 +2021,11 @@ static void nse_vsi_release(struct nse_vsi *vsi)
+ 	if (vsi->type != NSE_VSI_VF)
+ 		nse_vsi_release_lanq_irq_space(vsi);
  
- int nse_init_vsi_scheme(struct nse_pf *pf)
- {
-@@ -177,3 +207,1935 @@ void nse_clear_interrupt_scheme(struct nse_pf *pf)
- 		pf->irq_tracker_self_region = NULL;
++	if (vsi->type == NSE_VSI_PF)
++		nse_fltr_cfg_sw_lldp(vsi, false, false);
++
++	nse_fltr_remove_all(vsi);
++	/* after nse_fltr_remove_all(), which deleted HW-filters */
+ 	nse_remove_main_vsi_filter_list(vsi);
+ 
+ 	nse_rm_vsi_lan_cfg(vsi, vsi->idx);
+@@ -2043,6 +2049,13 @@ void nse_vsi_release_all(struct nse_pf *pf)
  	}
+ }
+ 
++static int nse_setup_main_vsi_default_rules(struct nse_vsi *vsi)
++{
++	u8 *lan_addr = vsi->port_info->mac.perm_addr;
++
++	return nse_fltr_add_mac_and_broadcast(vsi, lan_addr, NSE_FWD_TO_VSI);
++}
++
+ static int nse_aq_set_port_params(struct nse_hw *hw)
+ {
+ 	struct nse_aqc_set_port_params buf = { 0 };
+@@ -2092,6 +2105,12 @@ int nse_setup_pf_sw(struct nse_pf *pf)
+ 	}
+ 
+ 
++	status = nse_setup_main_vsi_default_rules(vsi);
++	if (status) {
++		nse_err_s(hw, status,
++			  "[%s]FAIL: setup_main_vsi_default_rules()", __func__);
++		goto vsi_release;
++	}
+ 
+ 	return 0;
+ 
+diff --git a/drivers/net/nse/nse_switch.c b/drivers/net/nse/nse_switch.c
+index b1cda82935..7c31f05336 100644
+--- a/drivers/net/nse/nse_switch.c
++++ b/drivers/net/nse/nse_switch.c
+@@ -5,6 +5,7 @@
+ #include "nse_logs.h"
+ #include "nse_switch.h"
+ #include "nse_common.h"
++#include "nse_lib.h"
+ 
+ static int nse_aq_get_sw_cfg(struct nse_hw *hw, void *buf, u16 buf_size)
+ {
+@@ -313,3 +314,1185 @@ void nse_cleanup_sw_fltr_mgmt(struct nse_hw *hw)
+ 	else if (nse_is_hw_static_fea_set(hw, NSE_HW_STATIC_FEA_SWITCH_LEGACY))
+ 		nse_cleanup_sw_fltr_mgmt_legacy(hw);
  }
 +
 +/**
-+ * nse_search_res - Search the tracker for a block of resources
-+ * @res: pointer to the resource
-+ * @needed: size of the block needed
-+ * @id: identifier to track owner
++ * nse_fill_sw_info - Helper function to populate lb_en and lan_en
++ * @hw: pointer to the hardware structure
++ * @fi: filter info structure to fill/update
 + *
-+ * Returns the base item index of the block, or -ENOMEM for error
++ * This helper function populates the lb_en and lan_en elements of the provided
++ * nse_fltr_info struct using the switch's type and characteristics of the
++ * switch rule being configured.
 + */
-+static int nse_search_res(struct nse_res_tracker *res, u16 needed, u16 id)
++static void nse_fill_sw_info(struct nse_hw *hw, struct nse_fltr_info *fi)
 +{
-+	u16 start = 0, end = 0;
++	fi->lb_en = false;
++	fi->lan_en = false;
 +
-+	if (needed > res->end)
-+		return -ENOMEM;
++	if (fi->fltr_act != NSE_FWD_TO_VSI &&
++	    fi->fltr_act != NSE_FWD_TO_VSI_LIST &&
++	    fi->fltr_act != NSE_FWD_BMC)
++		return;
 +
-+	id |= NSE_RES_VALID_BIT;
++	/* Setting LB for prune actions will result in replicated
++	 * packets to the internal switch that will be dropped.
++	 */
++	if (fi->lkup_type != NSE_SW_LKUP_VLAN)
++		fi->lb_en = true;
 +
-+	do {
-+		/* skip already allocated entries */
-+		if (res->list[end++] & NSE_RES_VALID_BIT) {
-+			start = end;
-+			if ((start + needed) > res->end)
-+				break;
-+		}
-+
-+		if (end == (start + needed)) {
-+			int i = start;
-+
-+			/* there was enough, so assign it to the requestor */
-+			while (i != end)
-+				res->list[i++] = id;
-+
-+			return start;
-+		}
-+	} while (end < res->end);
-+
-+	return -ENOMEM;
++	if (hw->evb_veb) {
++		if (fi->lkup_type == NSE_SW_LKUP_ETHERTYPE ||
++		    fi->lkup_type == NSE_SW_LKUP_PROMISC ||
++		    fi->lkup_type == NSE_SW_LKUP_ETHERTYPE_MAC ||
++		    fi->lkup_type == NSE_SW_LKUP_PROMISC_VLAN ||
++		    fi->lkup_type == NSE_SW_LKUP_VLAN ||
++		    (fi->lkup_type == NSE_SW_LKUP_BMC_MAC &&
++		     !is_unicast_ether_addr(fi->l_data.mac.mac_addr)) ||
++		    (fi->lkup_type == NSE_SW_LKUP_MAC &&
++		     !is_unicast_ether_addr(fi->l_data.mac.mac_addr)) ||
++		    (fi->lkup_type == NSE_SW_LKUP_MAC_VLAN &&
++		     !is_unicast_ether_addr(fi->l_data.mac.mac_addr)))
++			fi->lan_en = true;
++	} else {
++		fi->lan_en = true;
++	}
 +}
 +
 +/**
-+ * nse_get_res - get a block of resources
-+ * @res: pointer to the resource
-+ * @needed: size of the block needed
-+ * @id: identifier to track owner
-+ * @index: output base item index of the block, updated only on success
-+ *
-+ * Returns 0 on success, or a negative error code on failure
++ * nse_fill_lut_node - Helper function to fill one lut node structure
++ * @hw: pointer to the hardware structure
++ * @f_info: entry containing packet forwarding information
++ * @lut_node: lut node structure to be filled in based on f_info
++ * @opc: lut nodes population command type - pass in the command opcode
++ */
++static void
++nse_fill_lut_node(struct nse_hw *hw, struct nse_fltr_info *f_info,
++		  struct nse_aqc_lut_node_elem *lut_node,
++		  enum nse_adminq_opc_category_switch_subcodes opc)
++{
++	u16 act = NSE_SINGLE_FWD_LAN_DISABLE;
++	const u8 *mac = NULL;
++	u8 i;
++
++	if (opc == NSE_AQ_OPC_REMOVE_LUT_NODE ||
++	    opc == NSE_AQ_OPC_GET_LUT_NODE) {
++		lut_node->action = 0;
++		lut_node->lut_id = cpu_to_le16(f_info->lkup_type);
++		lut_node->node_id = cpu_to_le16(f_info->fltr_node_id);
++		return;
++	}
++
++	nse_fill_sw_info(hw, f_info);
++
++	switch (f_info->fltr_act) {
++	case NSE_FWD_TO_VSI:
++		act |= NSE_SINGLE_FWD_VSI_ID(f_info->fwd_id.hw_vsi_id);
++
++		if (f_info->lkup_type != NSE_SW_LKUP_VLAN) {
++			/* set action type to fwd */
++			act |= NSE_SINGLE_ACT_TYPE_FWD;
++			if (f_info->lb_en)
++				act |= NSE_SINGLE_FWD_TYPE(FWD_VSI_EN_LB);
++			else
++				act |= NSE_SINGLE_FWD_TYPE(FWD_VSI_DIS_LB);
++		} else {
++			/* set action type to prune */
++			act |= NSE_SINGLE_ACT_TYPE_PRUNE;
++		}
++
++		if (f_info->lan_en)
++			act &= ~NSE_SINGLE_FWD_LAN_DISABLE;
++		break;
++	case NSE_FWD_TO_VSI_LIST:
++		act |= NSE_SINGLE_FWD_VSI_LIST_ID(f_info->fwd_id.vsi_list_id);
++
++		if (f_info->lkup_type != NSE_SW_LKUP_VLAN) {
++			/* set action type to fwd */
++			act |= NSE_SINGLE_ACT_TYPE_FWD;
++
++			if (f_info->lb_en)
++				act |= NSE_SINGLE_FWD_TYPE(FWD_VSI_LIST_EN_LB);
++			else
++				act |= NSE_SINGLE_FWD_TYPE(FWD_VSI_LIST_DIS_LB);
++		} else {
++			/* set action type to prune */
++			act |= NSE_SINGLE_ACT_TYPE_PRUNE;
++
++			act |= NSE_SINGLE_PRUNE_VSI_LIST;
++		}
++
++		if (f_info->lan_en)
++			act &= ~NSE_SINGLE_FWD_LAN_DISABLE;
++		break;
++	case NSE_DROP_PACKET:
++		/* set action type to fwd */
++		act |= NSE_SINGLE_ACT_TYPE_FWD;
++		/* set fwd type to Drop */
++		act |= NSE_SINGLE_FWD_TYPE(FWD_DROP);
++		break;
++	case NSE_FWD_BMC:
++		/* set action type to fwd */
++		act |= NSE_SINGLE_ACT_TYPE_FWD;
++		/* set fwd type to FWD BMC */
++		act |= NSE_SINGLE_FWD_TYPE(FWD_BMC);
++
++		if (f_info->lan_en)
++			act &= ~NSE_SINGLE_FWD_LAN_DISABLE;
++		break;
++
++	default:
++		return;
++	}
++
++	switch (f_info->lkup_type) {
++	case NSE_SW_LKUP_ROCE_MAC:
++		lut_node->key[4] = cpu_to_le16(NSE_LUT_KEY_ROCE_FLAG_VLD_BIT);
++		/* fall through */
++	case NSE_SW_LKUP_MAC:
++	case NSE_SW_LKUP_BMC_MAC:
++		lut_node->key[0] = cpu_to_le16(f_info->sw_id);
++		mac = f_info->l_data.mac.mac_addr;
++		break;
++	case NSE_SW_LKUP_VLAN:
++		lut_node->key[0] = cpu_to_le16(f_info->sw_id);
++		lut_node->key[1] = cpu_to_le16(f_info->l_data.vlan.vlan_id);
++		break;
++	case NSE_SW_LKUP_ETHERTYPE:
++		lut_node->key[0] = cpu_to_le16(f_info->sw_id);
++		lut_node->key[1] = cpu_to_le16(f_info->l_data.ethertype_mac.ethertype);
++		lut_node->key[2] = cpu_to_le16(f_info->dir);
++		break;
++	case NSE_SW_LKUP_ETHERTYPE_MAC:
++		lut_node->key[0] = cpu_to_le16(f_info->dir);
++		lut_node->key[4] = cpu_to_le16(f_info->l_data.ethertype_mac.ethertype);
++		mac = f_info->l_data.ethertype_mac.mac_addr;
++		break;
++	case NSE_SW_LKUP_MAC_VLAN:
++		lut_node->key[0] = cpu_to_le16(f_info->sw_id);
++		lut_node->key[4] = cpu_to_le16(f_info->l_data.mac_vlan.vlan_id);
++		mac = f_info->l_data.mac_vlan.mac_addr;
++		break;
++	case NSE_SW_LKUP_PROMISC_VLAN:
++		lut_node->key[0] = cpu_to_le16(f_info->sw_id);
++		lut_node->key[1] = cpu_to_le16(f_info->l_data.promisc.mactype);
++		lut_node->key[2] = cpu_to_le16(f_info->l_data.promisc.vlan_id);
++		lut_node->key[3] = cpu_to_le16(f_info->dir);
++		break;
++	case NSE_SW_LKUP_PROMISC:
++		lut_node->key[0] = cpu_to_le16(f_info->sw_id);
++		lut_node->key[1] = cpu_to_le16(f_info->l_data.promisc.mactype);
++		lut_node->key[2] = cpu_to_le16(f_info->dir);
++		break;
++	default:
++		break;
++	}
++
++	if (mac) {
++		for (i = 0; i < ETH_ALEN / 2; i++)
++			lut_node->key[i + 1] = cpu_to_le16((u16)(mac[2 * i] << 8 |
++								 mac[2 * i + 1]));
++	}
++
++	lut_node->lut_id = cpu_to_le16(f_info->lkup_type);
++	lut_node->action = cpu_to_le16(act);
++	nse_debug(hw, NSE_DBG_SW, "[%s] lut id is 0x%x",
++		  __func__, le16_to_cpu(lut_node->lut_id));
++	nse_debug(hw, NSE_DBG_SW, "[%s] original node_id is 0x%x",
++		  __func__, le16_to_cpu(lut_node->node_id));
++	nse_debug(hw, NSE_DBG_SW, "[%s] key0 is 0x%x",
++		  __func__, le16_to_cpu(lut_node->key[0]));
++	nse_debug(hw, NSE_DBG_SW, "[%s] key1 is 0x%x",
++		  __func__, le16_to_cpu(lut_node->key[1]));
++	nse_debug(hw, NSE_DBG_SW, "[%s] key2 is 0x%x",
++		  __func__, le16_to_cpu(lut_node->key[2]));
++	nse_debug(hw, NSE_DBG_SW, "[%s] key3 is 0x%x",
++		  __func__, le16_to_cpu(lut_node->key[3]));
++	nse_debug(hw, NSE_DBG_SW, "[%s] key4 is 0x%x",
++		  __func__, le16_to_cpu(lut_node->key[4]));
++	nse_debug(hw, NSE_DBG_SW, "[%s] action is 0x%x",
++		  __func__, le16_to_cpu(lut_node->action));
++}
++
++/**
++ * nse_aq_lut_nodes - add/update/remove lut nodes
++ * @hw: pointer to the HW struct
++ * @buf: pointer to the result buffer
++ * @buf_size: length of the buffer available for response
++ * @opc: lut nodes population command type - pass in the command opcode
 + */
 +static int
-+nse_get_res(struct nse_res_tracker *res, u16 needed, u16 id, u16 *index)
++nse_aq_lut_nodes(struct nse_hw *hw, void *buf, u16 buf_size,
++		 enum nse_adminq_opc_category_switch_subcodes opc)
 +{
-+	int ret;
-+
-+	if (!res || !index)
-+		return -EINVAL;
-+
-+	if (!needed || needed > res->num_entries || id >= NSE_RES_VALID_BIT) {
-+		PMD_INIT_LOG(ERR,
-+			     "param err: needed=%d, num_entries = %d id=0x%04x",
-+			     needed, res->num_entries, id);
-+		return -EINVAL;
-+	}
-+
-+	ret = nse_search_res(res, needed, id);
-+	if (ret < 0)
-+		return ret;
-+
-+	*index = ret;
-+	return 0;
-+}
-+
-+/**
-+ * nse_free_res - free a block of resources
-+ * @res: pointer to the resource
-+ * @index: starting index previously provided by nse_get_res
-+ * @id: identifier to track owner
-+ */
-+static void
-+nse_free_res(struct nse_res_tracker *res, u16 index, u16 id)
-+{
-+	int i;
-+
-+	if (!res || index >= res->end)
-+		return;
-+
-+	id |= NSE_RES_VALID_BIT;
-+	for (i = index; i < res->end && res->list[i] == id; i++)
-+		res->list[i] = 0;
-+}
-+
-+static u16 nse_get_free_res_count(struct nse_res_tracker *res)
-+{
-+	u16 i, count = 0;
-+
-+	for (i = 0; i < res->end; i++)
-+		if (!(res->list[i] & NSE_RES_VALID_BIT))
-+			count++;
-+
-+	return count;
-+}
-+
-+static u16 nse_get_free_res_count_max_contig(struct nse_res_tracker *res)
-+{
-+	u16 i, cur_count = 0, max_count = 0;
-+
-+	for (i = 0; i < res->end; i++) {
-+		if (!(res->list[i] & NSE_RES_VALID_BIT)) {
-+			cur_count++;
-+		} else {
-+			if (cur_count > max_count)
-+				max_count = cur_count;
-+
-+			cur_count = 0;
-+		}
-+	}
-+
-+	/* for all valid case */
-+	if (cur_count > max_count)
-+		max_count = cur_count;
-+
-+	return max_count;
-+}
-+
-+static u16 nse_get_avail_rxq_count(struct nse_pf *pf)
-+{
-+	u16 ret;
-+
-+	nse_acquire_lock(&pf->lan_rxq_tracker_mutex);
-+	ret = nse_get_free_res_count(pf->lan_rxq_tracker);
-+	nse_release_lock(&pf->lan_rxq_tracker_mutex);
-+
-+	return ret;
-+}
-+
-+static u16 nse_get_avail_rxq_count_max_contig(struct nse_pf *pf)
-+{
-+	u16 ret;
-+
-+	nse_acquire_lock(&pf->lan_rxq_tracker_mutex);
-+	ret = nse_get_free_res_count_max_contig(pf->lan_rxq_tracker);
-+	nse_release_lock(&pf->lan_rxq_tracker_mutex);
-+
-+	return ret;
-+}
-+
-+static u16 nse_get_avail_txq_count(struct nse_pf *pf)
-+{
-+	u16 ret;
-+
-+	nse_acquire_lock(&pf->lan_txq_tracker_mutex);
-+	ret = nse_get_free_res_count(pf->lan_txq_tracker);
-+	nse_release_lock(&pf->lan_txq_tracker_mutex);
-+
-+	return ret;
-+}
-+
-+static u16 nse_get_avail_txq_count_max_contig(struct nse_pf *pf)
-+{
-+	u16 ret;
-+
-+	nse_acquire_lock(&pf->lan_txq_tracker_mutex);
-+	ret = nse_get_free_res_count_max_contig(pf->lan_txq_tracker);
-+	nse_release_lock(&pf->lan_txq_tracker_mutex);
-+
-+	return ret;
-+}
-+
-+static u16 nse_get_avail_txcq_count(struct nse_pf *pf)
-+{
-+	u16 ret;
-+
-+	if (!pf->sw_conf.lan_tx_use_cq)
-+		return 0;
-+
-+	nse_acquire_lock(&pf->lan_txcq_tracker_mutex);
-+	ret = nse_get_free_res_count(pf->lan_txcq_tracker);
-+	nse_release_lock(&pf->lan_txcq_tracker_mutex);
-+
-+	return ret;
-+}
-+
-+static u16 nse_get_avail_txcq_count_max_contig(struct nse_pf *pf)
-+{
-+	u16 ret;
-+
-+	if (!pf->sw_conf.lan_tx_use_cq)
-+		return 0;
-+
-+	nse_acquire_lock(&pf->lan_txcq_tracker_mutex);
-+	ret = nse_get_free_res_count_max_contig(pf->lan_txcq_tracker);
-+	nse_release_lock(&pf->lan_txcq_tracker_mutex);
-+
-+	return ret;
-+}
-+
-+static u16 nse_get_avail_irq_self_region_count(struct nse_pf *pf)
-+{
-+	u16 ret;
-+
-+	nse_acquire_lock(&pf->irq_tracker_self_region_mutex);
-+	ret = nse_get_free_res_count(pf->irq_tracker_self_region);
-+	nse_release_lock(&pf->irq_tracker_self_region_mutex);
-+
-+	return ret;
-+}
-+
-+static u16 nse_get_avail_irq_self_region_max_contig(struct nse_pf *pf)
-+{
-+	u16 ret;
-+
-+	nse_acquire_lock(&pf->irq_tracker_self_region_mutex);
-+	ret = nse_get_free_res_count_max_contig(pf->irq_tracker_self_region);
-+	nse_release_lock(&pf->irq_tracker_self_region_mutex);
-+
-+	return ret;
-+}
-+
-+static int nse_vsi_determine_lanq_irq_space_pf(struct nse_vsi *vsi)
-+{
-+	u16 val16, avail, need_reserve = 0;
-+	struct nse_pf *pf = vsi->pf;
-+	struct nse_hw *hw = vsi->hw;
-+
-+	val16 = nse_get_avail_irq_self_region_count(pf);
-+	if (val16 <= need_reserve) {
-+		nse_err(hw,
-+			"Cannot determine PF-main-VSI IRQ space, avail=%d <= %d",
-+			val16, need_reserve);
-+		return -ENOSPC;
-+	}
-+	val16 -= need_reserve;
-+
-+	avail = nse_get_avail_irq_self_region_max_contig(pf);
-+	if (val16 > avail)
-+		val16 = avail;
-+	vsi->num_q_vectors = val16;
-+
-+	val16 = nse_get_avail_rxq_count(pf);
-+	if (val16 <= need_reserve) {
-+		nse_err(hw,
-+			"Cannot determine PF-main-VSI RXQ space, avail=%d <= %d",
-+			val16, need_reserve);
-+		return -ENOSPC;
-+	}
-+	val16 -= need_reserve;
-+
-+	avail = nse_get_avail_rxq_count_max_contig(pf);
-+	if (val16 > avail)
-+		val16 = avail;
-+	vsi->alloc_rxq = val16;
-+
-+	val16 = nse_get_avail_txq_count(pf);
-+	if (val16 <= need_reserve) {
-+		nse_err(hw,
-+			"Cannot determine PF-main-VSI TXQ space, avail=%d <= %d",
-+			val16, need_reserve);
-+		return -ENOSPC;
-+	}
-+	val16 -= need_reserve;
-+
-+	avail = nse_get_avail_txq_count_max_contig(pf);
-+	if (val16 > avail)
-+		val16 = avail;
-+	vsi->alloc_txq = val16;
-+
-+	/* get the least out of 3 ... */
-+	vsi->alloc_txq = min(vsi->alloc_txq, NSE_MAIN_VSI_MAX_QPS);
-+	vsi->alloc_txq = min(vsi->alloc_txq, vsi->num_q_vectors);
-+	vsi->alloc_txq = min(vsi->alloc_txq, vsi->alloc_rxq);
-+
-+	if (vsi->sw_conf.lan_tx_use_cq) {
-+		val16 = nse_get_avail_txcq_count(pf);
-+		if (val16 <= need_reserve) {
-+			nse_err(hw,
-+				"Cannot determine PF-main-VSI TXCQ space, avail=%d <= %d",
-+				val16, need_reserve);
-+			return -ENOSPC;
-+		}
-+		val16 -= need_reserve;
-+
-+		avail = nse_get_avail_txcq_count_max_contig(pf);
-+		if (val16 > avail)
-+			val16 = avail;
-+		vsi->alloc_txcq = val16;
-+
-+		/* get the least --- also consider TXCQ */
-+		vsi->alloc_txq = min(vsi->alloc_txq, vsi->alloc_txcq);
-+		vsi->alloc_txcq = vsi->alloc_txq;
-+	}
-+
-+	vsi->alloc_rxq = vsi->alloc_txq;
-+	vsi->num_q_vectors = vsi->alloc_txq;
-+
-+	nse_debug(hw, NSE_DBG_LAN,
-+		  "[%s]PF-main-VSI, num_q_vectors=%d, alloc_rxq=%d, alloc_txq=%d, alloc_txcq=%d",
-+		  __func__, vsi->num_q_vectors, vsi->alloc_rxq, vsi->alloc_txq, vsi->alloc_txcq);
-+
-+	if (!vsi->num_q_vectors || !vsi->alloc_rxq || !vsi->alloc_txq) {
-+		nse_err(hw,
-+			"[%s]BAD: one zero in PF-main-VSI, num_q_vectors=%d, alloc rxq=%d, txq=%d",
-+			__func__, vsi->num_q_vectors, vsi->alloc_rxq, vsi->alloc_txq);
-+		return -ENOSPC;
-+	}
-+
-+	return 0;
-+}
-+
-+static int nse_vsi_determine_lanq_irq_space(struct nse_vsi *vsi)
-+{
-+	enum nse_vsi_type vsi_type = vsi->type;
-+	struct nse_hw *hw = vsi->hw;
-+
-+	if (vsi_type == NSE_VSI_PF)
-+		return nse_vsi_determine_lanq_irq_space_pf(vsi);
-+
-+	if (vsi_type == NSE_VSI_SWITCHDEV_CTRL) {
-+		vsi->alloc_rxq = 1;
-+		vsi->alloc_txq = 1;
-+		vsi->alloc_txcq = 1;
-+		vsi->num_q_vectors = 1;
-+	} else {
-+		nse_err(hw, "[%s]BAD: Unknown VSI type %d", __func__, vsi_type);
-+		return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+
-+static int nse_vsi_accquire_lanq_irq_space(struct nse_vsi *vsi)
-+{
-+	u16 rxq_owner_id = 0, txq_owner_id = 0, txcq_owner_id = 0, irq_owner_id = 0;
-+	struct nse_pf *pf = vsi->pf;
-+	struct nse_hw *hw = vsi->hw;
-+	int ret = 0;
-+
-+	/* for nonVF VSI */
-+	nse_acquire_lock(&pf->lan_rxq_tracker_mutex);
-+	nse_acquire_lock(&pf->lan_txq_tracker_mutex);
-+	nse_acquire_lock(&pf->lan_txcq_tracker_mutex);
-+	nse_acquire_lock(&pf->irq_tracker_self_region_mutex);
-+
-+	if (vsi->type == NSE_VSI_PF) {
-+		rxq_owner_id = NSE_RES_LAN_RXQ_ID_PF;
-+		txq_owner_id = NSE_RES_LAN_TXQ_ID_PF;
-+		txcq_owner_id = NSE_RES_LAN_TXCQ_ID_NONVF_VSI_BASE + vsi->idx;
-+	} else if (vsi->type == NSE_VSI_SWITCHDEV_CTRL) {
-+		rxq_owner_id = NSE_RES_LAN_RXQ_ID_SWITCHDEV_CTRL;
-+		txq_owner_id = NSE_RES_LAN_TXQ_ID_SWITCHDEV_CTRL;
-+		txcq_owner_id = NSE_RES_LAN_TXCQ_ID_NONVF_VSI_BASE + vsi->idx;
-+	} else {
-+		nse_err(hw, "[%s] FAIL to get res: unsupported vsi->type = %d",
-+			__func__, vsi->type);
-+		ret = -ENOTSUP;
-+		goto unlock;
-+	}
-+
-+	ret = nse_get_res(pf->lan_rxq_tracker, vsi->alloc_rxq, rxq_owner_id,
-+			  &vsi->vsi_rxq_space_start);
-+	if (ret) {
-+		nse_err(hw,
-+			"[%s] FAIL: acquire VSI-RXQ-space, alloc_rxq=%d, avail=%d",
-+			__func__, vsi->alloc_rxq,
-+			nse_get_free_res_count_max_contig(pf->lan_rxq_tracker));
-+		goto fail;
-+	}
-+
-+	ret = nse_get_res(pf->lan_txq_tracker, vsi->alloc_txq, txq_owner_id,
-+			  &vsi->vsi_txq_space_start);
-+	if (ret) {
-+		nse_err(hw,
-+			"[%s] FAIL: acquire VSI-TXQ-space, alloc_txq=%d, avail=%d",
-+			__func__, vsi->alloc_txq,
-+			nse_get_free_res_count_max_contig(pf->lan_txq_tracker));
-+		goto fail;
-+	}
-+
-+	if (vsi->sw_conf.lan_tx_use_cq) {
-+		ret = nse_get_res(pf->lan_txcq_tracker, vsi->alloc_txcq, txcq_owner_id,
-+				  &vsi->vsi_txcq_space_start);
-+		if (ret) {
-+			nse_err(hw,
-+				"[%s] FAIL: acquire VSI-TXCQ-space, alloc_txq=%d, avail=%d",
-+				__func__, vsi->alloc_txcq,
-+				nse_get_free_res_count_max_contig(pf->lan_txcq_tracker));
-+			goto fail;
-+		}
-+	}
-+
-+	irq_owner_id = NSE_RES_IRQ_ID_NONVF_VSI_BASE + vsi->idx;
-+	ret = nse_get_res(pf->irq_tracker_self_region, vsi->num_q_vectors, irq_owner_id,
-+			  &vsi->base_vector);
-+	if (ret) {
-+		nse_err(hw,
-+			"[%s] FAIL: acquire VSI-IRQ-space, num_q_vectors=%d, avail=%d",
-+			__func__, vsi->num_q_vectors,
-+			nse_get_free_res_count_max_contig(pf->irq_tracker_self_region));
-+		goto fail;
-+	}
-+
-+	goto unlock;
-+
-+fail:
-+	if (vsi->vsi_rxq_space_start != NSE_INVAL_Q_ID)
-+		nse_free_res(pf->lan_rxq_tracker, vsi->vsi_rxq_space_start, rxq_owner_id);
-+
-+	if (vsi->vsi_txq_space_start != NSE_INVAL_Q_ID)
-+		nse_free_res(pf->lan_txq_tracker, vsi->vsi_txq_space_start, txq_owner_id);
-+
-+	if (vsi->sw_conf.lan_tx_use_cq && vsi->vsi_txcq_space_start != NSE_INVAL_Q_ID)
-+		nse_free_res(pf->lan_txcq_tracker, vsi->vsi_txcq_space_start, txcq_owner_id);
-+
-+	if (vsi->base_vector != NSE_INVAL_IRQ_ID)
-+		nse_free_res(pf->irq_tracker_self_region, vsi->base_vector, irq_owner_id);
-+
-+	vsi->vsi_rxq_space_start = NSE_INVAL_Q_ID;
-+	vsi->vsi_txq_space_start = NSE_INVAL_Q_ID;
-+	vsi->vsi_txcq_space_start = NSE_INVAL_Q_ID;
-+	vsi->base_vector = NSE_INVAL_IRQ_ID;
-+
-+unlock:
-+	nse_release_lock(&pf->irq_tracker_self_region_mutex);
-+	nse_release_lock(&pf->lan_txcq_tracker_mutex);
-+	nse_release_lock(&pf->lan_txq_tracker_mutex);
-+	nse_release_lock(&pf->lan_rxq_tracker_mutex);
-+
-+	return ret;
-+}
-+
-+static void nse_vsi_release_lanq_irq_space(struct nse_vsi *vsi)
-+{
-+	u16 rxq_owner_id = 0, txq_owner_id = 0, txcq_owner_id = 0, irq_owner_id = 0;
-+	struct nse_pf *pf = vsi->pf;
-+
-+	/* the whole VF-rxq/txq region would be put as a whole, not per-VF */
-+	if (vsi->type == NSE_VSI_VF)
-+		return;
-+
-+	/* the following logic only handle nonVF VSI */
-+	if (vsi->type == NSE_VSI_PF) {
-+		rxq_owner_id = NSE_RES_LAN_RXQ_ID_PF;
-+		txq_owner_id = NSE_RES_LAN_TXQ_ID_PF;
-+		txcq_owner_id = NSE_RES_LAN_TXCQ_ID_NONVF_VSI_BASE + vsi->idx;
-+	} else if (vsi->type == NSE_VSI_SWITCHDEV_CTRL) {
-+		rxq_owner_id = NSE_RES_LAN_RXQ_ID_SWITCHDEV_CTRL;
-+		txq_owner_id = NSE_RES_LAN_TXQ_ID_SWITCHDEV_CTRL;
-+		txcq_owner_id = NSE_RES_LAN_TXCQ_ID_NONVF_VSI_BASE + vsi->idx;
-+	} else {
-+		return;
-+	}
-+
-+	irq_owner_id = NSE_RES_IRQ_ID_NONVF_VSI_BASE + vsi->idx;
-+
-+	nse_acquire_lock(&pf->lan_rxq_tracker_mutex);
-+	nse_acquire_lock(&pf->lan_txq_tracker_mutex);
-+	nse_acquire_lock(&pf->lan_txcq_tracker_mutex);
-+	nse_acquire_lock(&pf->irq_tracker_self_region_mutex);
-+
-+	if (vsi->vsi_rxq_space_start != NSE_INVAL_Q_ID)
-+		nse_free_res(pf->lan_rxq_tracker, vsi->vsi_rxq_space_start, rxq_owner_id);
-+
-+	if (vsi->vsi_txq_space_start != NSE_INVAL_Q_ID)
-+		nse_free_res(pf->lan_txq_tracker, vsi->vsi_txq_space_start, txq_owner_id);
-+
-+	if (vsi->sw_conf.lan_tx_use_cq && vsi->vsi_txcq_space_start != NSE_INVAL_Q_ID)
-+		nse_free_res(pf->lan_txcq_tracker, vsi->vsi_txcq_space_start, txcq_owner_id);
-+
-+	if (vsi->base_vector != NSE_INVAL_IRQ_ID)
-+		nse_free_res(pf->irq_tracker_self_region, vsi->base_vector, irq_owner_id);
-+
-+	vsi->vsi_rxq_space_start = NSE_INVAL_Q_ID;
-+	vsi->vsi_txq_space_start = NSE_INVAL_Q_ID;
-+	vsi->vsi_txcq_space_start = NSE_INVAL_Q_ID;
-+	vsi->base_vector = NSE_INVAL_IRQ_ID;
-+
-+	nse_release_lock(&pf->irq_tracker_self_region_mutex);
-+	nse_release_lock(&pf->lan_txcq_tracker_mutex);
-+	nse_release_lock(&pf->lan_txq_tracker_mutex);
-+	nse_release_lock(&pf->lan_rxq_tracker_mutex);
-+}
-+
-+static void nse_vsi_free_arrays(struct nse_vsi *vsi)
-+{
-+	if (vsi->rxq_vec_map)
-+		rte_free(vsi->rxq_vec_map);
-+	if (vsi->txq_vec_map)
-+		rte_free(vsi->txq_vec_map);
-+	if (vsi->txcq_vec_map)
-+		rte_free(vsi->txcq_vec_map);
-+	if (vsi->rx_rings)
-+		rte_free(vsi->rx_rings);
-+	if (vsi->tx_rings)
-+		rte_free(vsi->tx_rings);
-+	if (vsi->txcq_rings)
-+		rte_free(vsi->txcq_rings);
-+
-+	vsi->rxq_vec_map = NULL;
-+	vsi->txq_vec_map = NULL;
-+	vsi->txcq_vec_map = NULL;
-+
-+	vsi->rx_rings = NULL;
-+	vsi->tx_rings = NULL;
-+	vsi->txcq_rings = NULL;
-+}
-+
-+static int nse_vsi_alloc_arrays(struct nse_vsi *vsi)
-+{
-+	vsi->rxq_vec_map = rte_calloc(NULL, vsi->alloc_rxq, sizeof(u16), 0);
-+	vsi->txq_vec_map = rte_calloc(NULL, vsi->alloc_txq, sizeof(u16), 0);
-+	if (!vsi->rxq_vec_map || !vsi->txq_vec_map)
-+		goto mem_fail;
-+
-+	if (vsi->sw_conf.lan_tx_use_cq) {
-+		vsi->txcq_vec_map = rte_calloc(NULL, vsi->alloc_txcq,
-+					       sizeof(u16), 0);
-+		if (!vsi->txcq_vec_map)
-+			goto mem_fail;
-+	}
-+
-+	/* allocate memory for both Tx and Rx ring pointers */
-+	vsi->tx_rings = rte_calloc(NULL, vsi->alloc_txq,
-+				   sizeof(*vsi->tx_rings), 0);
-+	if (!vsi->tx_rings)
-+		goto mem_fail;
-+
-+	vsi->rx_rings = rte_calloc(NULL, vsi->alloc_rxq,
-+				   sizeof(*vsi->rx_rings), 0);
-+	if (!vsi->rx_rings)
-+		goto mem_fail;
-+
-+	if (vsi->sw_conf.lan_tx_use_cq) {
-+		vsi->txcq_rings = rte_calloc(NULL, vsi->alloc_txcq,
-+					     sizeof(*vsi->txcq_rings), 0);
-+		if (!vsi->txcq_rings)
-+			goto mem_fail;
-+	}
-+
-+	return 0;
-+
-+mem_fail:
-+	nse_vsi_free_arrays(vsi);
-+	return -ENOMEM;
-+}
-+
-+static int nse_get_free_slot(void *array, int size)
-+{
-+	int **tmp_array = (int **)array;
-+	int i = 0, next;
-+
-+	while ((i < size) && (tmp_array[i]))
-+		i++;
-+	if (i == size)
-+		next = NSE_NO_VSI;
-+	else
-+		next = i;
-+
-+	return next;
-+}
-+
-+static void
-+nse_init_main_vsi_filter_list(struct nse_vsi *vsi)
-+{
-+	TAILQ_INIT(&vsi->main_vsi_mac_list);
-+	TAILQ_INIT(&vsi->main_vsi_vlan_list);
-+	vsi->main_vsi_mac_num = 0;
-+	vsi->main_vsi_vlan_num = 0;
-+}
-+
-+static void
-+nse_remove_main_vsi_filter_list(struct nse_vsi *vsi)
-+{
-+	struct nse_vlan_filter *v_f;
-+	struct nse_mac_filter *m_f;
-+	void *temp;
-+
-+	if (vsi->type != NSE_VSI_PF)
-+		return;
-+
-+	RTE_TAILQ_FOREACH_SAFE(m_f, &vsi->main_vsi_mac_list, next, temp) {
-+		/* Remove the mac addr from mac list */
-+		TAILQ_REMOVE(&vsi->main_vsi_mac_list, m_f, next);
-+		rte_free(m_f);
-+	}
-+
-+	vsi->main_vsi_mac_num = 0;
-+
-+	RTE_TAILQ_FOREACH_SAFE(v_f, &vsi->main_vsi_vlan_list, next, temp) {
-+		/* Remove the vlan id from vlan list */
-+		TAILQ_REMOVE(&vsi->main_vsi_vlan_list, v_f, next);
-+		rte_free(v_f);
-+	}
-+
-+	vsi->main_vsi_vlan_num = 0;
-+}
-+
-+static int nse_vsi_clear(struct nse_vsi *vsi)
-+{
-+	struct nse_pf *pf;
-+	struct nse_hw *hw;
-+
-+	if (!vsi)
-+		return 0;
-+
-+	if (!vsi->pf || !vsi->hw)
-+		return -EINVAL;
-+
-+	pf = vsi->pf;
-+	hw = vsi->hw;
-+
-+	if (!pf->vsi[vsi->idx] || pf->vsi[vsi->idx] != vsi) {
-+		nse_debug(hw, NSE_DBG_SW,
-+			  "[%s] vsi does not exist at pf->vsi[%d]",
-+			  __func__, vsi->idx);
-+		return -EINVAL;
-+	}
-+
-+	nse_acquire_lock(&pf->vsi_tracker_mutex);
-+
-+	/* updates the PF for this cleared VSI */
-+
-+	pf->vsi[vsi->idx] = NULL;
-+	if (pf->main_vsi == vsi)
-+		pf->main_vsi = NULL;
-+	if (vsi->type != NSE_VSI_VF) {
-+		pf->next_nonvf_vsi = vsi->idx;
-+		if (vsi->vsi_rel_num != NSE_VSI_INVAL_ID)
-+			nse_free_res(pf->vsi_tracker, vsi->vsi_rel_num,
-+				     vsi->nonvf_vsi_res_owner_id);
-+	}
-+
-+	nse_release_lock(&pf->vsi_tracker_mutex);
-+
-+	nse_vsi_free_arrays(vsi);
-+	rte_free(vsi);
-+
-+	return 0;
-+}
-+
-+static struct nse_vsi *
-+nse_vsi_alloc(struct nse_pf *pf, enum nse_vsi_type vsi_type)
-+{
-+	struct nse_hw *hw = nse_pf_hw(pf);
-+	struct nse_vsi *vsi = NULL;
-+	int ret;
-+
-+	nse_acquire_lock(&pf->vsi_tracker_mutex);
-+
-+	/* Not implemented yet */
-+	if (vsi_type == NSE_VSI_VF)
-+		goto unlock;
-+
-+	if (pf->next_nonvf_vsi == NSE_NO_VSI) {
-+		nse_err(hw, "[%s] BAD: out of VSI slots!", __func__);
-+		goto unlock;
-+	}
-+
-+	vsi = rte_zmalloc(NULL, sizeof(struct nse_vsi), 0);
-+	if (!vsi) {
-+		nse_err(hw, "[%s] FAIL to alloc mem!", __func__);
-+		goto unlock;
-+	}
-+
-+	vsi->type = vsi_type;
-+	vsi->adapter = pf->adapter;
-+	vsi->pf = pf;
-+	vsi->hw = hw;
-+
-+	/* set fixed right after vsi allocated */
-+	vsi->sw_conf.lan_tx_use_cq = pf->sw_conf.lan_tx_use_cq;
-+
-+	if (nse_is_hw_static_fea_set(hw, NSE_HW_STATIC_FEA_TDM_ONLY_HANDLE_L2TAG1))
-+		vsi->vlan_tx_flag = NSE_VLAN_TX_FLAG_TAG_LOC_L2TAG1;
-+	else
-+		vsi->vlan_tx_flag = NSE_VLAN_TX_FLAG_TAG_LOC_L2TAG2;
-+
-+	nse_init_main_vsi_filter_list(vsi);
-+
-+	/* SW allocate VSI from vsi_tracker. */
-+	vsi->vsi_rel_num = NSE_VSI_INVAL_ID;
-+	vsi->vsi_abs_num = NSE_VSI_INVAL_ID;
-+
-+	/* here we peek pf->next_nonvf_vsi, cauz we are sure gonna use it */
-+	if (nse_nonvf_vsi_owner_id(vsi_type, &vsi->nonvf_vsi_res_owner_id)) {
-+		nse_err(hw, "[%s] FAIL: nonvf_vsi_owner_id()", __func__);
-+		goto err;
-+	}
-+
-+	ret = nse_get_res(pf->vsi_tracker, 1, vsi->nonvf_vsi_res_owner_id,
-+			  &vsi->vsi_rel_num);
-+	if (ret) {
-+		nse_err(hw, "[%s] FAIL: get_res(vsi_tracker)", __func__);
-+		goto err;
-+	}
-+
-+	vsi->vsi_abs_num = pf->vsi_space_start + vsi->vsi_rel_num;
-+
-+	if (vsi->type == NSE_VSI_SWITCHDEV_CTRL)
-+		vsi->rxdid = NSE_RXDID_FLEX_SWITCHDEV;
-+	else
-+		vsi->rxdid = NSE_RXDID_FLEX_NIC;
-+
-+	/* later we will set in nse_vsi_accquire_lanq_irq_space() */
-+	vsi->vsi_rxq_space_start = NSE_INVAL_Q_ID;
-+	vsi->vsi_txq_space_start = NSE_INVAL_Q_ID;
-+	vsi->vsi_txcq_space_start = NSE_INVAL_Q_ID;
-+	vsi->base_vector = NSE_INVAL_IRQ_ID;
-+
-+	ret = nse_vsi_determine_lanq_irq_space(vsi);
-+	if (ret)
-+		goto err;
-+
-+	ret = nse_vsi_alloc_arrays(vsi);
-+	if (ret) {
-+		nse_err(hw, "[%s] FAIL: vsi_alloc_arrays()", __func__);
-+		goto err;
-+	}
-+
-+	/* fill slot and make note of the index */
-+	vsi->idx = pf->next_nonvf_vsi;
-+	pf->vsi[vsi->idx] = vsi;
-+
-+	/* prepare pf->next_vsi for next use */
-+	pf->next_nonvf_vsi = nse_get_free_slot(pf->vsi,
-+					       pf->nonvf_vsi_region_size);
-+
-+	goto unlock;
-+
-+err:
-+	if (vsi && vsi->vsi_rel_num != NSE_VSI_INVAL_ID)
-+		nse_free_res(pf->vsi_tracker, vsi->vsi_rel_num,
-+			     vsi->nonvf_vsi_res_owner_id);
-+
-+	if (vsi) {
-+		rte_free(vsi);
-+		vsi = NULL;
-+	}
-+
-+unlock:
-+	nse_release_lock(&pf->vsi_tracker_mutex);
-+	return vsi;
-+}
-+
-+/**
-+ * nse_simple_log2 - floor(log2(v))
-+ * @v: input value
-+ *
-+ * Locate the highest set bit by narrowing the search to 8, 4, 2
-+ * and finally 1 bit, accumulating the corresponding shifts.
-+ *
-+ * Return floor(log2(v)), or 0 if v is 0.
-+ */
-+static u16 nse_simple_log2(u16 v)
-+{
-+	u16 shift, r;
-+
-+	r = (v > 0xFF) << 3;
-+	v >>= r;
-+
-+	shift = (v > 0xF) << 2;
-+	v >>= shift;
-+	r |= shift;
-+
-+	shift = (v > 0x3) << 1;
-+	v >>= shift;
-+	r |= shift;
-+
-+	r |= (v >> 1);
-+
-+	return r;
-+}
-+
-+static int nse_vsi_rss_init(struct nse_vsi *vsi)
-+{
-+	struct nse_pf *pf = vsi->pf;
-+	struct nse_hw *hw = vsi->hw;
-+	int ret = 0;
-+
-+	if (!vsi->alloc_rxq)
-+		return -EINVAL;
-+
-+	vsi->rss_key_size = NSE_RSS_KEY_SIZE;
-+	vsi->rss_lut_size = vsi->alloc_rxq * NSE_RXQ_RSS_LUT_SCALE;
-+	vsi->rss_lut_size_log2 = nse_simple_log2(vsi->rss_lut_size);
-+	vsi->rss_lut_size_aligned = 1 << vsi->rss_lut_size_log2;
-+
-+	vsi->rss_ctl_user_req_alg = NSE_VSI_RSS_CTL_ALG_IPV4_TCP |
-+				    NSE_VSI_RSS_CTL_ALG_IPV4 |
-+				    NSE_VSI_RSS_CTL_ALG_IPV6 |
-+				    NSE_VSI_RSS_CTL_ALG_IPV6_TCP;
-+
-+	nse_acquire_lock(&pf->rss_lut_tracker_mutex);
-+
-+	vsi->rss_key = rte_zmalloc(NULL, NSE_RSS_KEY_SIZE, 0);
-+	vsi->rss_lut = rte_zmalloc(NULL, sizeof(u16) * vsi->rss_lut_size_aligned, 0);
-+
-+	if (!vsi->rss_key || !vsi->rss_lut) {
-+		nse_err(hw, "[%s] FAIL: alloc rss_key or rss_lut", __func__);
-+		ret = -ENOMEM;
-+		goto fail;
-+	}
-+
-+	/* here use vsi->idx as ID, since it is unique inside [0, 255]*/
-+	ret = nse_get_res(pf->rss_lut_tracker, vsi->rss_lut_size,
-+			  vsi->idx, &vsi->rss_lut_start);
-+	if (ret) {
-+		nse_err(hw, "[%s] FAIL: get_res(rss_lut_size=%d)",
-+			__func__, vsi->rss_lut_size);
-+		goto fail;
-+	}
-+
-+	goto unlock;
-+
-+fail:
-+	if (vsi->rss_key)
-+		rte_free(vsi->rss_key);
-+	if (vsi->rss_lut)
-+		rte_free(vsi->rss_lut);
-+
-+	vsi->rss_key = NULL;
-+	vsi->rss_lut = NULL;
-+	vsi->rss_lut_size = 0;
-+
-+unlock:
-+	nse_release_lock(&pf->rss_lut_tracker_mutex);
-+	return ret;
-+}
-+
-+static void nse_vsi_rss_deinit(struct nse_vsi *vsi)
-+{
-+	struct nse_pf *pf = vsi->pf;
-+
-+	/* not init yet */
-+	if (!vsi->rss_lut_size)
-+		return;
-+
-+	nse_acquire_lock(&pf->rss_lut_tracker_mutex);
-+	nse_free_res(pf->rss_lut_tracker, vsi->rss_lut_start, vsi->idx);
-+	nse_release_lock(&pf->rss_lut_tracker_mutex);
-+
-+	if (vsi->rss_key)
-+		rte_free(vsi->rss_key);
-+	if (vsi->rss_lut)
-+		rte_free(vsi->rss_lut);
-+
-+	vsi->rss_key = NULL;
-+	vsi->rss_lut = NULL;
-+	vsi->rss_lut_size = 0;
-+}
-+
-+static int nse_aq_rss_set_ctl(struct nse_vsi *vsi, u32 rssctl)
-+{
-+	struct nse_aqc_rss_get_set_ctl cmd_buf = { 0 };
-+	struct nse_hw *hw = vsi->hw;
 +	struct nse_aq_desc desc;
-+
-+	nse_fill_dflt_aq_desc(&desc, NSE_AQ_OPC_CATEGORY_RCF,
-+			      NSE_AQ_OPC_RSS_SET_CTL);
-+	nse_fill_dflt_aq_common_hdr(hw, &cmd_buf.hdr, vsi->vsi_abs_num);
-+
-+	cmd_buf.ctl = cpu_to_le32(rssctl);
-+
-+	return nse_aq_send_cmd(hw, &desc, &cmd_buf, sizeof(cmd_buf));
-+}
-+
-+static int nse_aq_rss_set_key(struct nse_vsi *vsi, u8 *key)
-+{
-+	struct nse_aqc_rss_get_set_key cmd_buf = { 0 };
-+	struct nse_hw *hw = vsi->hw;
-+	struct nse_aq_desc desc;
-+
-+	nse_fill_dflt_aq_desc(&desc, NSE_AQ_OPC_CATEGORY_RCF,
-+			      NSE_AQ_OPC_RSS_SET_KEY);
-+	nse_fill_dflt_aq_common_hdr(hw, &cmd_buf.hdr, vsi->vsi_abs_num);
-+
-+	memcpy(cmd_buf.key, key, NSE_RSS_KEY_SIZE);
-+
-+	return nse_aq_send_cmd(hw, &desc, &cmd_buf, sizeof(cmd_buf));
-+}
-+
-+static int nse_aq_rss_set_lut(struct nse_vsi *vsi, u16 lut_start,
-+			      u16 lut_size, u16 *lut_data)
-+{
-+	struct nse_aqc_rss_get_set_lut *buf;
-+	struct nse_hw *hw = vsi->hw;
-+	struct nse_aq_desc desc;
-+	size_t buf_size;
 +	int status;
-+	u16 i = 0;
 +
-+	buf_size = sizeof(*buf) + (lut_size * sizeof(u16));
-+	buf = (struct nse_aqc_rss_get_set_lut *)rte_zmalloc(NULL, buf_size, 0);
++	if (opc != NSE_AQ_OPC_ADD_LUT_NODE &&
++	    opc != NSE_AQ_OPC_UPDATE_LUT_NODE &&
++	    opc != NSE_AQ_OPC_REMOVE_LUT_NODE &&
++	    opc != NSE_AQ_OPC_GET_LUT_NODE)
++		return NSE_ERR_PARAM;
++
++	nse_fill_dflt_aq_desc(&desc, NSE_AQ_OPC_CATEGORY_SWITCH, opc);
++
++	status = nse_aq_send_cmd(hw, &desc, buf, buf_size);
++	if (opc != NSE_AQ_OPC_ADD_LUT_NODE &&
++	    hw->adminq.sq_last_status == NSE_AQ_RC_ENOENT)
++		status = NSE_ERR_DOES_NOT_EXIST;
++
++	return status;
++}
++
++static int
++nse_aq_alloc_free_res(struct nse_hw *hw, u16 num_entries,
++		      struct nse_aqc_alloc_free_res_elem *buf, u16 buf_size,
++		      enum nse_adminq_opc_category_switch_subcodes opc)
++{
++	struct nse_aq_desc desc;
++
++	if (!buf)
++		return NSE_ERR_PARAM;
++
++	if (buf_size < num_entries * sizeof(buf->res_id[0]))
++		return NSE_ERR_PARAM;
++
++	nse_fill_dflt_aq_desc(&desc, NSE_AQ_OPC_CATEGORY_SWITCH, opc);
++
++	return nse_aq_send_cmd(hw, &desc, buf, buf_size);
++}
++
++static int
++nse_aq_alloc_free_vsi_list(struct nse_hw *hw, u16 *vsi_list_id,
++			   enum nse_sw_lkup_type lkup_type,
++			   enum nse_adminq_opc_category_switch_subcodes opc)
++{
++	struct nse_aqc_alloc_free_res_elem *buf;
++	u16 buf_size;
++	int status;
++
++	if (opc != NSE_AQ_OPC_ALLOC_RESOURCE &&
++	    opc != NSE_AQ_OPC_FREE_RESOURCE)
++		return NSE_ERR_PARAM;
++
++	buf_size = nse_struct_size(buf, res_id, 1);
++	buf = rte_zmalloc(NULL, buf_size, 0);
++	if (!buf)
++		return NSE_ERR_NOMEM;
++	buf->num_elems = cpu_to_le16(1);
++
++	if (lkup_type == NSE_SW_LKUP_MAC ||
++	    lkup_type == NSE_SW_LKUP_MAC_VLAN ||
++	    lkup_type == NSE_SW_LKUP_ETHERTYPE ||
++	    lkup_type == NSE_SW_LKUP_ETHERTYPE_MAC ||
++	    lkup_type == NSE_SW_LKUP_VLAN ||
++	    lkup_type == NSE_SW_LKUP_PROMISC ||
++	    lkup_type == NSE_SW_LKUP_PROMISC_VLAN ||
++	    lkup_type == NSE_SW_LKUP_LAST) {
++		buf->res_type = cpu_to_le16(NSE_AQC_RES_TYPE_VSI_LIST_ID);
++	} else {
++		status = NSE_ERR_PARAM;
++		goto out;
++	}
++
++	if (opc == NSE_AQ_OPC_FREE_RESOURCE)
++		buf->res_id[0] = cpu_to_le16(*vsi_list_id);
++
++	status = nse_aq_alloc_free_res(hw, 1, buf, buf_size, opc);
++	if (status)
++		goto out;
++
++	if (opc == NSE_AQ_OPC_ALLOC_RESOURCE) {
++		*vsi_list_id = le16_to_cpu(buf->res_id[0]);
++		nse_debug(hw, NSE_DBG_SW, "[%s] alloced vsi list id = %d",
++			  __func__, *vsi_list_id);
++	} else if (opc == NSE_AQ_OPC_FREE_RESOURCE) {
++		nse_debug(hw, NSE_DBG_SW, "[%s] Success to free vsi list id = %d",
++			  __func__, *vsi_list_id);
++	}
++
++out:
++	rte_free(buf);
++	return status;
++}
++
++static int
++nse_aq_vsi_list_rules(struct nse_hw *hw, void *buf, u16 buf_size,
++		      enum nse_adminq_opc_category_switch_subcodes opc)
++{
++	struct nse_aq_desc desc;
++	int status;
++
++	if (opc != NSE_AQ_OPC_ADD_VSI_LIST &&
++	    opc != NSE_AQ_OPC_UPDATE_VSI_LIST)
++		return NSE_ERR_PARAM;
++
++	nse_fill_dflt_aq_desc(&desc, NSE_AQ_OPC_CATEGORY_SWITCH, opc);
++
++	status = nse_aq_send_cmd(hw, &desc, buf, buf_size);
++	if (opc != NSE_AQ_OPC_ADD_VSI_LIST &&
++	    hw->adminq.sq_last_status == NSE_AQ_RC_ENOENT)
++		status = NSE_ERR_DOES_NOT_EXIST;
++
++	return status;
++}
++
++static int
++nse_operate_vsi_list_rule(struct nse_hw *hw, u16 *vsi_handle_arr, u16 num_vsi,
++			  u16 vsi_list_id, bool clear,
++			  enum nse_adminq_opc_category_switch_subcodes opc,
++			  enum nse_sw_lkup_type lkup_type)
++{
++	struct nse_aqc_vsi_lists_elem *buf;
++	u16 opc_type = 0;
++	u16 buf_size, i;
++	int status;
++
++	if (!num_vsi)
++		return NSE_ERR_PARAM;
++
++	/* check if not, opc_type value will not be determined */
++	if (lkup_type == NSE_SW_LKUP_MAC ||
++	    lkup_type == NSE_SW_LKUP_MAC_VLAN ||
++	    lkup_type == NSE_SW_LKUP_ETHERTYPE ||
++	    lkup_type == NSE_SW_LKUP_ETHERTYPE_MAC ||
++	    lkup_type == NSE_SW_LKUP_VLAN ||
++	    lkup_type == NSE_SW_LKUP_PROMISC ||
++	    lkup_type == NSE_SW_LKUP_PROMISC_VLAN ||
++	    lkup_type == NSE_SW_LKUP_LAST)
++		opc_type = clear ? NSE_AQC_SW_RULES_T_VSI_LIST_CLEAR :
++				   NSE_AQC_SW_RULES_T_VSI_LIST_SET;
++
++	buf_size = nse_struct_size(buf, vsi, num_vsi);
++	buf = rte_zmalloc(NULL, buf_size, 0);
 +	if (!buf)
 +		return NSE_ERR_NOMEM;
 +
-+	nse_fill_dflt_aq_desc(&desc, NSE_AQ_OPC_CATEGORY_RCF,
-+			      NSE_AQ_OPC_RSS_SET_LUT);
-+	nse_fill_dflt_aq_common_hdr(hw, &buf->hdr, vsi->vsi_abs_num);
++	for (i = 0; i < num_vsi; i++) {
++		if (!nse_is_vsi_valid(hw, vsi_handle_arr[i])) {
++			status = NSE_ERR_PARAM;
++			goto out;
++		}
 +
-+	buf->lut_start = cpu_to_le16(lut_start);
-+	buf->lut_size = cpu_to_le16(lut_size);
++		buf->vsi[i] = cpu_to_le16(nse_get_hw_vsi_num(hw, vsi_handle_arr[i]));
++	}
++	buf->op_type = opc_type;
++	buf->num_vsi = cpu_to_le16(num_vsi);
++	buf->vsi_list_id = cpu_to_le16(vsi_list_id);
 +
-+	/* need to convert to LE order */
-+	for (i = 0; i < lut_size; i++)
-+		buf->lut_data[i] = cpu_to_le16(lut_data[i]);
++	status = nse_aq_vsi_list_rules(hw, buf, buf_size, opc);
++out:
++	rte_free(buf);
++	return status;
++}
 +
-+	status = nse_aq_send_cmd(hw, &desc, buf, buf_size);
++/**
++ * nse_create_vsi_list_rule - Creates and populates a VSI list rule
++ * @hw: pointer to the HW struct
++ * @vsi_handle_arr: array of VSI handles to form a VSI list
++ * @num_vsi: number of VSI handles in the array
++ * @vsi_list_id: stores the ID of the VSI list to be created
++ * @lkup_type: switch rule filter's lookup type
++ */
++static int
++nse_create_vsi_list_rule(struct nse_hw *hw, u16 *vsi_handle_arr, u16 num_vsi,
++			 u16 *vsi_list_id, enum nse_sw_lkup_type lkup_type)
++{
++	int status, ret;
++
++	/* first, alloc a vsi list id */
++	status = nse_aq_alloc_free_vsi_list(hw, vsi_list_id, lkup_type,
++					    NSE_AQ_OPC_ALLOC_RESOURCE);
++	if (status)
++		return status;
++
++	/* second, add the vsi list content */
++	status = nse_operate_vsi_list_rule(hw, vsi_handle_arr, num_vsi,
++					   *vsi_list_id, false,
++					   NSE_AQ_OPC_ADD_VSI_LIST, lkup_type);
++	if (status) {
++		nse_err_s(hw, status, "Failed to add VSI list, free the ID %u",
++			  *vsi_list_id);
++		ret = nse_aq_alloc_free_vsi_list(hw, vsi_list_id, lkup_type,
++						 NSE_AQ_OPC_FREE_RESOURCE);
++		if (ret)
++			nse_err_s(hw, ret, "Failed to release VSI list %u",
++				  *vsi_list_id);
++	}
++
++	return status;
++}
++
++/**
++ * nse_update_pkt_fwd_rule
++ * @hw: pointer to the hardware structure
++ * @f_info: filter information for switch rule
++ *
++ * Call AQ command to update a previously created lut node with a
++ * VSI list ID
++ */
++static int
++nse_update_pkt_fwd_rule(struct nse_hw *hw, struct nse_fltr_info *f_info)
++{
++	struct nse_aqc_lut_node_elem *lut_node;
++	struct nse_aqc_lut_nodes *buf;
++	u16 buf_size;
++	int status;
++
++	buf_size = nse_struct_size(buf, elem, 1);
++	buf = rte_zmalloc(NULL, buf_size, 0);
++	if (!buf)
++		return NSE_ERR_NOMEM;
++
++	buf->count = cpu_to_le16(1);
++	lut_node = buf->elem;
++
++	nse_fill_lut_node(hw, f_info, lut_node, NSE_AQ_OPC_ADD_LUT_NODE);
++
++	lut_node->node_id = cpu_to_le16(f_info->fltr_node_id);
++
++	nse_debug(hw, NSE_DBG_SW, "[%s] start to update node", __func__);
++	nse_debug(hw, NSE_DBG_SW, "[%s] lut id is 0x%x",
++		  __func__, cpu_to_le16(lut_node->lut_id));
++	nse_debug(hw, NSE_DBG_SW, "[%s] node_id is 0x%x",
++		  __func__, cpu_to_le16(lut_node->node_id));
++
++	/* Update lut node with new rule to forward VSI list */
++	status = nse_aq_lut_nodes(hw, buf, buf_size,
++				  NSE_AQ_OPC_UPDATE_LUT_NODE);
 +
 +	rte_free(buf);
 +	return status;
 +}
 +
-+static int nse_rss_set_ctl(struct nse_vsi *vsi)
-+{
-+	struct nse_pf *pf = vsi->pf;
-+	struct nse_hw *hw = vsi->hw;
-+	u32 rss_ctl;
-+	int status;
-+
-+	/* not init yet */
-+	if (!vsi->rss_lut_size)
-+		return -EIO;
-+
-+	/* construct rss_ctl */
-+	vsi->rss_ctl = NSE_VSI_RSS_CTL_EN;
-+	vsi->rss_ctl |= NSE_VSI_RSS_CTL_RSSBIT(vsi->rss_lut_size_log2);
-+	vsi->rss_ctl |= NSE_VSI_RSS_CTL_FIRST_LUT(vsi->rss_lut_start +
-+						  pf->rss_lut_start);
-+	rss_ctl = vsi->rss_ctl | vsi->rss_ctl_user_req_alg;
-+	status = nse_aq_rss_set_ctl(vsi, rss_ctl);
-+	if (status) {
-+		nse_err_s(hw, status, "FAIL: aq_rss_set_ctl()");
-+		return -EIO;
-+	}
-+
-+	/* save alg in rss_ctl only after success */
-+	vsi->rss_ctl = rss_ctl;
-+
-+	return 0;
-+}
-+
-+static int nse_rss_set_key(struct nse_vsi *vsi, u8 *seed)
-+{
-+	struct nse_hw *hw = vsi->hw;
-+	int status;
-+
-+	if (!seed)
-+		return -EINVAL;
-+
-+	status = nse_aq_rss_set_key(vsi, seed);
-+	if (status) {
-+		nse_err_s(hw, status, "FAIL: aq_rss_set_key()");
-+		return -EIO;
-+	}
-+
-+	return 0;
-+}
-+
-+static int nse_rss_set_lut(struct nse_vsi *vsi, u16 *lut, u16 lut_size)
-+{
-+	struct nse_pf *pf = vsi->pf;
-+	struct nse_hw *hw = vsi->hw;
-+	u16 *abs_lut = NULL;
-+	int status;
-+	u16 i = 0;
-+
-+	if (!lut || !lut_size)
-+		return -EINVAL;
-+
-+	/* not allow to set beyond my part */
-+	if (lut_size > vsi->rss_lut_size_aligned)
-+		return -EINVAL;
-+
-+	abs_lut = rte_zmalloc(NULL, sizeof(u16) * lut_size, 0);
-+	if (!abs_lut)
-+		return -ENOMEM;
-+
-+	for (i = 0; i < lut_size; i++) {
-+		if (lut[i] >= vsi->alloc_rxq) {
-+			nse_warn(hw,
-+				 "[%s]detect RSS LUT out of range, lut[%d]=%d, adjust it to 0",
-+				 __func__, i, lut[i]);
-+
-+			/* Don't actually change lut[i] to 0 here,
-+			 * beause I don't want change INPUT arguments.
-+			 */
-+			abs_lut[i] = pf->lan_rxq_space_start +
-+				     vsi->vsi_rxq_space_start;
-+		} else {
-+			abs_lut[i] = pf->lan_rxq_space_start +
-+				     vsi->vsi_rxq_space_start + lut[i];
-+		}
-+	}
-+
-+	status = nse_aq_rss_set_lut(vsi, vsi->rss_lut_start + pf->rss_lut_start,
-+				    lut_size, abs_lut);
-+	rte_free(abs_lut);
-+	if (status) {
-+		nse_err_s(hw, status, "[%s] FAIL: aq_rss_set_lut()", __func__);
-+		return -EIO;
-+	}
-+
-+	return 0;
-+}
-+
-+static int nse_vsi_rss_cfg_dflt(struct nse_vsi *vsi, bool init)
-+{
-+	struct nse_hw *hw = vsi->hw;
-+	int ret = 0;
-+
-+	ret = nse_rss_set_ctl(vsi);
-+	if (ret) {
-+		nse_err(hw, "[%s] FAIL: rss_set_ctl()", __func__);
-+		return ret;
-+	}
-+
-+	if (init) {
-+		/* key and LUT are all 0 by default */
-+		memset(vsi->rss_key, 0, NSE_RSS_KEY_SIZE);
-+		memset(vsi->rss_lut, 0, sizeof(u16) * vsi->rss_lut_size_aligned);
-+	}
-+
-+	ret = nse_rss_set_key(vsi, vsi->rss_key);
-+	if (ret) {
-+		nse_err(hw, "[%s] FAIL: rss_set_key()", __func__);
-+		return ret;
-+	}
-+
-+	ret = nse_rss_set_lut(vsi, vsi->rss_lut, vsi->rss_lut_size_aligned);
-+	if (ret) {
-+		nse_err(hw, "[%s] FAIL: rss_set_lut()", __func__);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static void nse_vsi_set_tc_cfg(struct nse_vsi *vsi)
-+{
-+	vsi->tc_cfg.ena_tc = NSE_DFLT_TRAFFIC_CLASS;
-+	vsi->tc_cfg.numtc = 1;
-+}
-+
 +/**
-+ * nse_set_dflt_vsi_ctx - Set default VSI context before adding a VSI
-+ * @hw: HW structure used to determine the VLAN mode of the device
-+ * @ctxt: the VSI context being set
++ * nse_create_pkt_fwd_rule
++ * @hw: pointer to the hardware structure
++ * @lut: corresponding filter management lut
++ * @f_entry: entry containing packet forwarding information
 + *
-+ * This initializes a default VSI context for all sections except the Queues.
-+ */
-+static void nse_set_dflt_vsi_ctx(struct nse_hw *hw, struct nse_vsi *vsi,
-+				 struct nse_vsi_ctx *ctxt)
-+{
-+	struct nse_aqc_vsi_props *props = &ctxt->info;
-+	u16 valid_sections = 0;
-+
-+	memset(&ctxt->info, 0, sizeof(ctxt->info));
-+
-+	nse_fill_dflt_aq_common_hdr(hw, &ctxt->info.hdr, vsi->vsi_abs_num);
-+
-+	ctxt->vsi_abs_num = vsi->vsi_abs_num;
-+	ctxt->info.vsi_abs_num = cpu_to_le16(vsi->vsi_abs_num);
-+
-+	/*
-+	 * section: Switching
-+	 */
-+	valid_sections |= NSE_AQ_VSI_PROP_SECTION_SW_VALID;
-+	if (!nse_is_hw_static_fea_set(hw, NSE_HW_STATIC_FEA_SWITCH_FLEX)) {
-+		props->sw_section_dummy = 0;
-+	} else {
-+		/* Src pruning enabled by default
-+		 * Traffic from VSI can be sent to LAN
-+		 */
-+		props->rpp_per_vsi_ctxt |= cpu_to_le32(NSE_AQ_VSI_SW_FLAG_RPP_VSI_EN);
-+		props->rpp_per_vsi_ctxt |= cpu_to_le32(NSE_AQ_VSI_SW_FLAG_RPP_SRC_PRUNE);
-+
-+		props->tpp_per_vsi_ctxt |= cpu_to_le32(NSE_AQ_VSI_SW_FLAG_TPP_VSI_EN);
-+		props->tpp_per_vsi_ctxt |= cpu_to_le32(NSE_AQ_VSI_SW_FLAG_TPP_SRC_PRUNE |
-+						       NSE_AQ_VSI_SW_FLAG_TPP_LAN_ENA);
-+		/* if the switch is in VEB mode, allow VSI loopback */
-+		if (vsi->vsw->bridge_mode == BRIDGE_MODE_VEB)
-+			props->tpp_per_vsi_ctxt |=
-+				cpu_to_le32(NSE_AQ_VSI_SW_FLAG_TPP_TX_ALLOW_LB |
-+					    NSE_AQ_VSI_SW_FLAG_TPP_RX_ALLOW_LB);
-+		props->tpp_per_vsi_ctxt |=
-+			cpu_to_le32(NSE_AQ_VSI_SW_FLAG_TPP_SW_ID_S(vsi->port_info->sw_id));
-+		props->rpp_per_vsi_ctxt |=
-+			cpu_to_le32(NSE_AQ_VSI_SW_FLAG_RPP_SW_ID_S(vsi->port_info->sw_id));
-+		/* Allow control frames out of main VSI */
-+		if (vsi->type == NSE_VSI_PF)
-+			props->tpp_per_vsi_ctxt |=
-+				cpu_to_le32(NSE_AQ_VSI_SW_FLAG_TPP_ALLOW_DEST_OVRD);
-+	}
-+
-+	/*
-+	 * section: RXMAX
-+	 */
-+	valid_sections |= NSE_AQ_VSI_PROP_SECTION_RXMAX_VALID;
-+	props->rxmax = cpu_to_le32(NSE_FRAME_SIZE_MAX);
-+
-+	/* section: "STag Handling"
-+	 * section: "CTag Handling"
-+	 */
-+	valid_sections |= NSE_AQ_VSI_PROP_SECTION_STAG_VALID;
-+	valid_sections |= NSE_AQ_VSI_PROP_SECTION_CTAG_VALID;
-+
-+	props->stag_port_based = 0;
-+	props->stag_port_based_tci = 0;
-+	props->stag_host_insertion_mode = NSE_AQ_VSI_STAG_HOST_INSERTION_MODE_ACCEPT_ALL;
-+	props->stag_host_expose_mode = NSE_AQ_VSI_STAG_HOST_EXPOSE_MODE_DO_NOTHING;
-+
-+	props->ctag_port_based = 0;
-+	props->ctag_port_based_tci = 0;
-+	props->ctag_host_insertion_mode = NSE_AQ_VSI_CTAG_HOST_INSERTION_MODE_ACCEPT_ALL;
-+	props->ctag_host_expose_mode = NSE_AQ_VSI_CTAG_HOST_EXPOSE_MODE_DO_NOTHING;
-+
-+	/*
-+	 * section: "PASID" - all-0 by default.
-+	 */
-+	props->valid_sections = cpu_to_le16(valid_sections);
-+}
-+
-+static void nse_vsi_setup_q_map(struct nse_vsi *vsi)
-+{
-+	struct nse_hw *hw = vsi->hw;
-+
-+	/* at least TC0 should be enabled by default */
-+	vsi->tc_cfg.ena_tc = NSE_DFLT_TRAFFIC_CLASS;
-+	vsi->tc_cfg.numtc = 1;
-+
-+	vsi->num_rxq = vsi->alloc_rxq;
-+	vsi->num_txq = vsi->alloc_txq;
-+
-+	nse_debug(hw, NSE_DBG_SYS, "[%s] VSI: type=%s, num_rxq=%u, num_txq=%u",
-+		  __func__, nse_vsi_type_str(vsi->type), vsi->num_rxq, vsi->num_txq);
-+}
-+
-+static void
-+nse_dump_vsi_props(struct nse_hw *hw, struct nse_aqc_vsi_props *props)
-+{
-+	u32 val32;
-+
-+	nse_info(hw, "====== VSI props (nse_aqc_vsi_props)");
-+
-+	nse_info(hw, "lan_id: %d", props->hdr.lan_id);
-+	nse_info(hw, "chan_id: %d", props->hdr.chan_id);
-+	nse_info(hw, "dma_id: %d", props->hdr.dma_id);
-+	nse_info(hw, "vsi_abs_num: %d", le16_to_cpu(props->vsi_abs_num));
-+	nse_info(hw, "valid_sections: %X", le16_to_cpu(props->valid_sections));
-+
-+	if (le16_to_cpu(props->valid_sections) & NSE_AQ_VSI_PROP_SECTION_SW_VALID) {
-+		nse_info(hw, "--- section: SW");
-+
-+		if (nse_is_hw_static_fea_set(hw, NSE_HW_STATIC_FEA_SWITCH_FLEX)) {
-+			val32 = le32_to_cpu(props->rpp_per_vsi_ctxt);
-+			nse_info(hw, "rpp_per_vsi_ctxt: %X", val32);
-+
-+			nse_info(hw, "\t prune_rx_en: %d",
-+				 !!(val32 & NSE_AQ_VSI_SW_FLAG_RPP_RX_PRUNE));
-+			nse_info(hw, "\t src_prune_en: %d",
-+				 !!(val32 & NSE_AQ_VSI_SW_FLAG_RPP_SRC_PRUNE));
-+			nse_info(hw, "\t en: %d",
-+				 !!(val32 & NSE_AQ_VSI_SW_FLAG_RPP_VSI_EN));
-+			nse_info(hw, "\t ovs_miss_en: %d",
-+				 !!(val32 & NSE_AQ_VSI_SW_FLAG_RPP_OVS_MISS));
-+			nse_info(hw, "\t dflt_en: %d",
-+				 !!(val32 & NSE_AQ_VSI_SW_FLAG_RPP_DFLT_VSI));
-+			nse_info(hw, "\t mac_sp_en: %d",
-+				 !!(val32 & NSE_AQ_VSI_SW_FLAG_RPP_MAC_SRC_PRUNE));
-+			nse_info(hw, "\t mirr_en: %d",
-+				 !!(val32 & NSE_AQ_VSI_SW_FLAG_RPP_MIRR_EN));
-+			nse_info(hw, "\t mirr_vsi: %d",
-+				 NSE_AQ_VSI_SW_FLAG_RPP_MIRR_VSI_G(val32));
-+			nse_info(hw, "\t swid: %d",
-+				 NSE_AQ_VSI_SW_FLAG_RPP_SW_ID_G(val32));
-+
-+			val32 = le32_to_cpu(props->tpp_per_vsi_ctxt);
-+			nse_info(hw, "tpp_per_vsi_ctxt: %X", val32);
-+			nse_info(hw, "\t prune_tx_en: %d",
-+				 !!(val32 & NSE_AQ_VSI_SW_FLAG_TPP_TX_PRUNE));
-+			nse_info(hw, "\t prune_rx_en: %d",
-+				 !!(val32 & NSE_AQ_VSI_SW_FLAG_TPP_RX_PRUNE));
-+			nse_info(hw, "\t dest_ovrd_en: %d",
-+				 !!(val32 & NSE_AQ_VSI_SW_FLAG_TPP_ALLOW_DEST_OVRD));
-+			nse_info(hw, "\t src_prune_en: %d",
-+				 !!(val32 & NSE_AQ_VSI_SW_FLAG_TPP_SRC_PRUNE));
-+			nse_info(hw, "\t en: %d",
-+				 !!(val32 & NSE_AQ_VSI_SW_FLAG_TPP_VSI_EN));
-+			nse_info(hw, "\t lan_en: %d",
-+				 !!(val32 & NSE_AQ_VSI_SW_FLAG_TPP_LAN_ENA));
-+			nse_info(hw, "\t lb_tx_en: %d",
-+				 !!(val32 & NSE_AQ_VSI_SW_FLAG_TPP_TX_ALLOW_LB));
-+			nse_info(hw, "\t lb_rx_en: %d",
-+				 !!(val32 & NSE_AQ_VSI_SW_FLAG_TPP_RX_ALLOW_LB));
-+			nse_info(hw, "\t ovs_miss_en: %d",
-+				 !!(val32 & NSE_AQ_VSI_SW_FLAG_TPP_OVS_MISS));
-+			nse_info(hw, "\t mac_as_en: %d",
-+				 !!(val32 & NSE_AQ_VSI_SW_FLAG_TPP_MAC_ANTI_SPOOF));
-+			nse_info(hw, "\t vlan_as_en: %d",
-+				 !!(val32 & NSE_AQ_VSI_SW_FLAG_TPP_VLAN_ANTI_SPOOF));
-+			nse_info(hw, "\t mirr_en: %d",
-+				 !!(val32 & NSE_AQ_VSI_SW_FLAG_TPP_MIRR_EN));
-+			nse_info(hw, "\t mirr_vsi: %d",
-+				 NSE_AQ_VSI_SW_FLAG_TPP_MIRR_VSI_G(val32));
-+			nse_info(hw, "\t swid: %d",
-+				 NSE_AQ_VSI_SW_FLAG_TPP_SW_ID_G(val32));
-+		} else if (nse_is_hw_static_fea_set(hw, NSE_HW_STATIC_FEA_SWITCH_LEGACY)) {
-+			val32 = le32_to_cpu(props->rsw_per_vsi_l2ctxt);
-+			nse_info(hw, "rsw_per_vsi_l2ctxt: %X", val32);
-+
-+			nse_info(hw, "\t UPE: %d",
-+				 !!(val32 & NSE_AQ_VSI_L2_CTRL_FLAG_RSW_UPE));
-+			nse_info(hw, "\t MPE: %d",
-+				 !!(val32 & NSE_AQ_VSI_L2_CTRL_FLAG_RSW_MPE));
-+			nse_info(hw, "\t BAM: %d",
-+				 !!(val32 & NSE_AQ_VSI_L2_CTRL_FLAG_RSW_BAM));
-+			nse_info(hw, "\t VPE: %d",
-+				 !!(val32 & NSE_AQ_VSI_L2_CTRL_FLAG_RSW_VPE));
-+			nse_info(hw, "\t VACCEPT: %d",
-+				 !!(val32 & NSE_AQ_VSI_L2_CTRL_FLAG_RSW_VACCEPT));
-+			nse_info(hw, "\t AUPE: %d",
-+				 !!(val32 & NSE_AQ_VSI_L2_CTRL_FLAG_RSW_AUPE));
-+			nse_info(hw, "\t RX_DEF: %d",
-+				 !!(val32 & NSE_AQ_VSI_L2_CTRL_FLAG_RSW_RX_DEF));
-+			nse_info(hw, "\t MAC_SRC_PRUNE: %d",
-+				 !!(val32 & NSE_AQ_VSI_L2_CTRL_FLAG_RSW_MAC_SRC_PRUNE));
-+			nse_info(hw, "\t EG_MIRROR: %d",
-+				 !!(val32 & NSE_AQ_VSI_L2_CTRL_FLAG_RSW_EG_MIRROR));
-+		} else {
-+			nse_info(hw, "sw_section_dummy: %X", props->sw_section_dummy);
-+		}
-+	}
-+
-+	if (le16_to_cpu(props->valid_sections) & NSE_AQ_VSI_PROP_SECTION_RXMAX_VALID) {
-+		nse_info(hw, "--- section: RXMAX");
-+		nse_info(hw, "rxmax: %d", le32_to_cpu(props->rxmax));
-+	}
-+
-+	if (le16_to_cpu(props->valid_sections) & NSE_AQ_VSI_PROP_SECTION_CTAG_VALID) {
-+		nse_info(hw, "--- section: CTAG");
-+		nse_info(hw, "ctag_port_based_tci: %X",
-+			 le16_to_cpu(props->ctag_port_based_tci));
-+		nse_info(hw, "ctag_host_insertion_mode: %X",
-+			 le16_to_cpu(props->ctag_host_insertion_mode));
-+		nse_info(hw, "ctag_port_based: %X",
-+			 le16_to_cpu(props->ctag_port_based));
-+		nse_info(hw, "ctag_host_expose_mode: %X",
-+			 le16_to_cpu(props->ctag_host_expose_mode));
-+	}
-+
-+	if (le16_to_cpu(props->valid_sections) & NSE_AQ_VSI_PROP_SECTION_STAG_VALID) {
-+		nse_info(hw, "--- section: STAG");
-+		nse_info(hw, "stag_port_based_tci: %X",
-+			 le16_to_cpu(props->stag_port_based_tci));
-+		nse_info(hw, "stag_host_insertion_mode: %X",
-+			 le16_to_cpu(props->stag_host_insertion_mode));
-+		nse_info(hw, "stag_port_based: %X",
-+			 le16_to_cpu(props->stag_port_based));
-+		nse_info(hw, "stag_host_expose_mode: %X",
-+			 le16_to_cpu(props->stag_host_expose_mode));
-+	}
-+
-+	if (le16_to_cpu(props->valid_sections) & NSE_AQ_VSI_PROP_SECTION_PE_VALID) {
-+		nse_info(hw, "--- section: PE");
-+		nse_info(hw, "pe_flags: %X", props->pe_flags);
-+	}
-+
-+	if (le16_to_cpu(props->valid_sections) & NSE_AQ_VSI_PROP_SECTION_PASID_VALID) {
-+		nse_info(hw, "--- section: PASID");
-+		if (nse_is_hw_static_fea_set(hw, NSE_HW_STATIC_FEA_MISC_SUPPORT_SIOV))  {
-+			nse_info(hw, "pasid_flags: %X", le32_to_cpu(props->pasid_flags));
-+			nse_info(hw, "pasid_id: %X", le32_to_cpu(props->pasid_id));
-+		} else {
-+			nse_info(hw, "pasid_section_dummy: %X",
-+				 le32_to_cpu(props->pasid_section_dummy));
-+		}
-+	}
-+}
-+
-+static int nse_aq_add_vsi(struct nse_hw *hw, struct nse_vsi_ctx *vsi_ctx)
-+{
-+	struct nse_aq_desc desc;
-+
-+	nse_fill_dflt_aq_desc(&desc, NSE_AQ_OPC_CATEGORY_SWITCH, NSE_AQ_OPC_CFG_VSI);
-+	nse_fill_dflt_aq_common_hdr(hw, &vsi_ctx->info.hdr, vsi_ctx->vsi_abs_num);
-+
-+	vsi_ctx->info.valid_sections = cpu_to_le16(NSE_AQ_VSI_PROP_SECTION_VALID_ALL);
-+
-+	if (hw->debug_mask & NSE_DBG_SW)
-+		nse_dump_vsi_props(hw, &vsi_ctx->info);
-+
-+	return nse_aq_send_cmd(hw, &desc, &vsi_ctx->info, sizeof(vsi_ctx->info));
-+}
-+
-+static int nse_aq_free_vsi(struct nse_hw *hw, struct nse_vsi_ctx *vsi_ctx)
-+{
-+	struct nse_aq_desc desc;
-+
-+	nse_fill_dflt_aq_desc(&desc, NSE_AQ_OPC_CATEGORY_SWITCH, NSE_AQ_OPC_FREE_VSI);
-+	nse_fill_dflt_aq_common_hdr(hw, &vsi_ctx->info.hdr, vsi_ctx->vsi_abs_num);
-+
-+	if (hw->debug_mask & NSE_DBG_SW)
-+		nse_dump_vsi_props(hw, &vsi_ctx->info);
-+
-+	return nse_aq_send_cmd(hw, &desc, &vsi_ctx->info, sizeof(vsi_ctx->info));
-+}
-+
-+static int nse_aq_update_vsi(struct nse_hw *hw, struct nse_vsi_ctx *vsi_ctx)
-+{
-+	struct nse_aq_desc desc;
-+
-+	nse_fill_dflt_aq_desc(&desc, NSE_AQ_OPC_CATEGORY_SWITCH, NSE_AQ_OPC_CFG_VSI);
-+	nse_fill_dflt_aq_common_hdr(hw, &vsi_ctx->info.hdr, vsi_ctx->vsi_abs_num);
-+
-+	if (hw->debug_mask & NSE_DBG_SW)
-+		nse_dump_vsi_props(hw, &vsi_ctx->info);
-+
-+	return nse_aq_send_cmd(hw, &desc, &vsi_ctx->info, sizeof(vsi_ctx->info));
-+}
-+
-+/**
-+ * nse_is_vsi_valid - check whether the VSI is valid or not
-+ * @hw: pointer to the HW struct
-+ * @vsi_handle: VSI handle
-+ *
-+ * check whether the VSI is valid or not
-+ */
-+bool nse_is_vsi_valid(struct nse_hw *hw, u16 vsi_handle)
-+{
-+	return vsi_handle < NSE_MAX_VSI && hw->vsi_ctx[vsi_handle];
-+}
-+
-+/**
-+ * nse_get_hw_vsi_num - return the HW VSI number
-+ * @hw: pointer to the HW struct
-+ * @vsi_handle: VSI handle
-+ *
-+ * return the HW VSI number
-+ * Caution: call this function only if VSI is valid (nse_is_vsi_valid)
-+ */
-+u16 nse_get_hw_vsi_num(struct nse_hw *hw, u16 vsi_handle)
-+{
-+	return hw->vsi_ctx[vsi_handle]->vsi_abs_num;
-+}
-+
-+/**
-+ * nse_get_vsi_ctx - return the VSI context entry for a given VSI handle
-+ * @hw: pointer to the HW struct
-+ * @vsi_handle: VSI handle
-+ *
-+ * return the VSI context entry for a given VSI handle
-+ */
-+struct nse_vsi_ctx *nse_get_vsi_ctx(struct nse_hw *hw, u16 vsi_handle)
-+{
-+	return (vsi_handle >= NSE_MAX_VSI) ? NULL : hw->vsi_ctx[vsi_handle];
-+}
-+
-+/**
-+ * nse_save_vsi_ctx - save the VSI context for a given VSI handle
-+ * @hw: pointer to the HW struct
-+ * @vsi_handle: VSI handle
-+ * @vsi: VSI context pointer
-+ *
-+ * save the VSI context entry for a given VSI handle
-+ */
-+static void
-+nse_save_vsi_ctx(struct nse_hw *hw, u16 vsi_handle, struct nse_vsi_ctx *vsi)
-+{
-+	hw->vsi_ctx[vsi_handle] = vsi;
-+}
-+
-+/**
-+ * nse_clear_vsi_q_ctx - clear VSI queue contexts for all TCs
-+ * @hw: pointer to the HW struct
-+ * @vsi_handle: VSI handle
-+ */
-+static void nse_clear_vsi_q_ctx(struct nse_hw *hw, u16 vsi_handle)
-+{
-+	struct nse_vsi_ctx *vsi;
-+	u8 i;
-+
-+	vsi = nse_get_vsi_ctx(hw, vsi_handle);
-+	if (!vsi)
-+		return;
-+
-+	for (i = 0; i < NSE_MAX_TRAFFIC_CLASS; i++) {
-+		if (vsi->lan_q_ctx[i]) {
-+			rte_free(vsi->lan_q_ctx[i]);
-+			vsi->lan_q_ctx[i] = NULL;
-+		}
-+	}
-+}
-+
-+/**
-+ * nse_clear_vsi_ctx - clear the VSI context entry
-+ * @hw: pointer to the HW struct
-+ * @vsi_handle: VSI handle
-+ *
-+ * clear the VSI context entry
-+ */
-+static void nse_clear_vsi_ctx(struct nse_hw *hw, u16 vsi_handle)
-+{
-+	struct nse_vsi_ctx *vsi;
-+
-+	vsi = nse_get_vsi_ctx(hw, vsi_handle);
-+	if (vsi) {
-+		nse_clear_vsi_q_ctx(hw, vsi_handle);
-+		rte_free(vsi);
-+		hw->vsi_ctx[vsi_handle] = NULL;
-+	}
-+}
-+
-+/**
-+ * nse_add_vsi - add VSI context to the hardware and VSI handle list
-+ * @hw: pointer to the HW struct
-+ * @vsi_handle: unique VSI handle provided by drivers
-+ * @vsi_ctx: pointer to a VSI context struct
-+ *
-+ * Add a VSI context to the hardware also add it into the VSI handle list.
-+ * If this function gets called after reset for existing VSIs then update
-+ * with the new HW VSI number in the corresponding VSI handle list entry.
++ * Create lut node with given filter information and add an entry
++ * to the corresponding filter management list to track this lut node
++ * and VSI mapping
 + */
 +static int
-+nse_add_vsi(struct nse_hw *hw, u16 vsi_handle, struct nse_vsi_ctx *vsi_ctx)
++nse_create_pkt_fwd_rule(struct nse_hw *hw, struct nse_lut_info *lut,
++			struct nse_fltr_list_entry *f_entry)
 +{
-+	struct nse_vsi_ctx *tmp_vsi_ctx;
++	struct nse_fltr_mgmt_list_entry *fm_entry;
++	struct nse_aqc_lut_node_elem *lut_node;
++	struct nse_aqc_lut_nodes *buf;
++	u16 buf_size;
 +	int status;
 +
-+	if (vsi_handle >= NSE_MAX_VSI)
-+		return NSE_ERR_PARAM;
-+
-+	status = nse_aq_add_vsi(hw, vsi_ctx);
-+	if (status)
-+		return status;
-+
-+	tmp_vsi_ctx = nse_get_vsi_ctx(hw, vsi_handle);
-+	if (!tmp_vsi_ctx) {
-+		/* Create a new VSI context */
-+		tmp_vsi_ctx = rte_zmalloc(NULL, sizeof(*tmp_vsi_ctx), 0);
-+		if (!tmp_vsi_ctx) {
-+			nse_aq_free_vsi(hw, vsi_ctx);
-+			return NSE_ERR_NOMEM;
-+		}
-+
-+		*tmp_vsi_ctx = *vsi_ctx;
-+		nse_save_vsi_ctx(hw, vsi_handle, tmp_vsi_ctx);
-+	} else {
-+		/* update with new HW VSI num */
-+		tmp_vsi_ctx->vsi_abs_num = vsi_ctx->vsi_abs_num;
-+	}
-+
-+	return 0;
-+}
-+
-+static int
-+nse_free_vsi(struct nse_hw *hw, u16 vsi_handle, struct nse_vsi_ctx *vsi_ctx)
-+{
-+	int status;
-+
-+	if (!nse_is_vsi_valid(hw, vsi_handle))
-+		return NSE_ERR_PARAM;
-+
-+	status = nse_aq_free_vsi(hw, vsi_ctx);
-+	if (!status)
-+		nse_clear_vsi_ctx(hw, vsi_handle);
-+
-+	return status;
-+}
-+
-+static int
-+nse_update_vsi(struct nse_hw *hw, u16 vsi_handle, struct nse_vsi_ctx *vsi_ctx)
-+{
-+	if (!nse_is_vsi_valid(hw, vsi_handle))
-+		return NSE_ERR_PARAM;
-+
-+	return nse_aq_update_vsi(hw, vsi_ctx);
-+}
-+
-+static int nse_vsi_init(struct nse_vsi *vsi, bool init_vsi)
-+{
-+	struct nse_vsi_ctx ctxt = { 0 };
-+	struct nse_hw *hw = vsi->hw;
-+	int status;
-+
-+	nse_debug(hw, NSE_DBG_SYS, "[%s] vsi(rel_id=%d, abs_id=%d), init_vsi=%d",
-+		  __func__, vsi->vsi_rel_num, vsi->vsi_abs_num, init_vsi);
-+
-+	nse_set_dflt_vsi_ctx(hw, vsi, &ctxt);
-+
-+	nse_vsi_setup_q_map(vsi);
-+
-+	if (init_vsi) {
-+		status = nse_add_vsi(hw, vsi->idx, &ctxt);
-+		if (status) {
-+			nse_err_s(hw, status, "[%s] FAIL: add_vsi()", __func__);
-+			return -EIO;
-+		}
-+	} else {
-+		status = nse_update_vsi(hw, vsi->idx, &ctxt);
-+		if (status) {
-+			nse_err_s(hw, status, "[%s] FAIL: update_vsi()", __func__);
-+			return -EIO;
-+		}
-+	}
-+
-+	/* keep context for update VSI operations */
-+	vsi->info = ctxt.info;
-+
-+	return 0;
-+}
-+
-+static void nse_vsi_delete(struct nse_vsi *vsi)
-+{
-+	struct nse_hw *hw = vsi->hw;
-+	struct nse_vsi_ctx ctxt;
-+	int status;
-+
-+	ctxt.vsi_abs_num = vsi->vsi_abs_num;
-+	memcpy(&ctxt.info, &vsi->info, sizeof(ctxt.info));
-+
-+	status = nse_free_vsi(hw, vsi->idx, &ctxt);
-+	if (status)
-+		nse_err_s(hw, status, "[%s] FAIL: free_vsi(abs_id=%d, rel_id=%d)",
-+			  __func__, vsi->vsi_abs_num, vsi->vsi_rel_num);
-+}
-+
-+static void nse_vsi_clear_rings(struct nse_vsi *vsi)
-+{
-+	struct nse_ring *ring;
-+	int i;
-+
-+	if (vsi->tx_rings) {
-+		for (i = 0; i < vsi->alloc_txq; i++) {
-+			ring = vsi->tx_rings[i];
-+			vsi->tx_rings[i] = NULL;
-+			if (ring)
-+				rte_free(ring);
-+		}
-+	}
-+
-+	if (vsi->rx_rings) {
-+		for (i = 0; i < vsi->alloc_rxq; i++) {
-+			ring = vsi->rx_rings[i];
-+			vsi->rx_rings[i] = NULL;
-+			if (ring)
-+				rte_free(ring);
-+		}
-+	}
-+
-+	if (vsi->sw_conf.lan_tx_use_cq && vsi->txcq_rings) {
-+		for (i = 0; i < vsi->alloc_txcq; i++) {
-+			ring = vsi->txcq_rings[i];
-+			vsi->txcq_rings[i] = NULL;
-+			if (ring)
-+				rte_free(ring);
-+		}
-+	}
-+}
-+
-+static int nse_vsi_alloc_rings(struct nse_vsi *vsi)
-+{
-+	struct nse_pf *pf = vsi->pf;
-+	struct nse_hw *hw = vsi->hw;
-+	struct nse_ring *ring;
-+	u16 i;
-+
-+	/* Allocate Tx rings */
-+	for (i = 0; i < vsi->alloc_txq; i++) {
-+		ring = rte_zmalloc(NULL, sizeof(*ring), 0);
-+
-+		if (!ring)
-+			goto err_out;
-+
-+		ring->q_index = i;
-+		ring->q_handle = i;
-+		ring->reg_idx = vsi->vsi_txq_space_start + i;
-+		ring->abs_id = ring->reg_idx + pf->lan_txq_space_start;
-+		ring->vsi = vsi;
-+		ring->pf = pf;
-+		ring->hw = hw;
-+		ring->txq_tnid = NSE_SCHED_INVAL_TNID;
-+		ring->need_irqll = false;
-+		ring->irqll_msix = NSE_IRQLL_INVALD_MSIX;
-+
-+		vsi->tx_rings[i] = ring;
-+	}
-+
-+	/* Allocate Rx rings */
-+	for (i = 0; i < vsi->alloc_rxq; i++) {
-+		ring = rte_zmalloc(NULL, sizeof(*ring), 0);
-+		if (!ring)
-+			goto err_out;
-+
-+		ring->q_index = i;
-+		ring->q_handle = i;
-+		ring->reg_idx = vsi->vsi_rxq_space_start + i;
-+		ring->abs_id = ring->reg_idx + pf->lan_rxq_space_start;
-+		ring->vsi = vsi;
-+		ring->pf = vsi->pf;
-+		ring->hw = hw;
-+		ring->need_irqll = false;
-+		ring->irqll_msix = NSE_IRQLL_INVALD_MSIX;
-+
-+		vsi->rx_rings[i] = ring;
-+	}
-+
-+	if (vsi->sw_conf.lan_tx_use_cq) {
-+		for (i = 0; i < vsi->alloc_txcq; i++) {
-+			ring = rte_zmalloc(NULL, sizeof(*ring), 0);
-+			if (!ring)
-+				goto err_out;
-+
-+			ring->q_index = i;
-+			ring->q_handle = i;
-+			/* even TXCQ does not have register */
-+			ring->reg_idx = vsi->vsi_txcq_space_start + i;
-+			ring->abs_id = ring->reg_idx + pf->lan_txcq_space_start;
-+			ring->vsi = vsi;
-+			ring->pf = pf;
-+			ring->hw = hw;
-+			ring->need_irqll = false;
-+			ring->irqll_msix = NSE_IRQLL_INVALD_MSIX;
-+
-+			vsi->txcq_rings[i] = ring;
-+		}
-+	}
-+
-+	return 0;
-+
-+err_out:
-+	nse_vsi_clear_rings(vsi);
-+	return -ENOMEM;
-+}
-+
-+static void nse_vsi_map_rings_to_vectors_default(struct nse_vsi *vsi)
-+{
-+	u16 i;
-+
-+	for (i = 0; i < vsi->alloc_rxq; i++)
-+		vsi->rxq_vec_map[i] = vsi->base_vector + i;
-+
-+	for (i = 0; i < vsi->alloc_txq; i++)
-+		vsi->txq_vec_map[i] =  vsi->base_vector + i;
-+
-+	if (vsi->sw_conf.lan_tx_use_cq) {
-+		for (i = 0; i < vsi->alloc_txcq; i++)
-+			vsi->txcq_vec_map[i] =  vsi->base_vector + i;
-+
-+		vsi->num_txcq = vsi->alloc_txcq;
-+	}
-+}
-+
-+/**
-+ * nse_cfg_vsi_qs - configure the new/existing VSI queues
-+ * @vsi: VSI to configure
-+ * @maxqs: max queues array per TC
-+ * @owner: LAN or RDMA
-+ *
-+ * This function adds/updates the VSI queues per TC.
-+ */
-+static int nse_cfg_vsi_qs(struct nse_vsi *vsi, const u16 *maxqs, u8 owner)
-+{
-+	struct nse_sched_info *si = &vsi->port_info->sched_info;
-+	u32 tc_bitmap = vsi->tc_cfg.ena_tc;
-+	struct nse_sched_node *tc_node;
-+	int status = 0;
-+	u8 i;
-+
-+	if (si->sched_state != NSE_SCHED_STATE_READY)
-+		return NSE_ERR_CFG;
-+
-+	if (!nse_is_vsi_valid(vsi->hw, vsi->idx))
-+		return NSE_ERR_PARAM;
-+
-+	nse_acquire_lock(&si->sched_lock);
-+
-+	for (i = 0; i < NSE_MAX_TRAFFIC_CLASS; i++) {
-+		/* configuration is possible only if TC node is present */
-+		tc_node = nse_sched_get_tc_node(si, i);
-+		if (!tc_node)
-+			continue;
-+
-+		status = nse_sched_cfg_vsi(si, tc_node, vsi->idx, i, maxqs[i],
-+					   owner, nse_is_bit_set(i, &tc_bitmap));
-+		if (status)
-+			break;
-+	}
-+
-+	nse_release_lock(&si->sched_lock);
-+	return status;
-+}
-+
-+/**
-+ * nse_cfg_vsi_lan - configure VSI LAN queues
-+ * @vsi: VSI to configure
-+ *
-+ * This function adds/updates the VSI LAN queues per TC.
-+ */
-+static int nse_cfg_vsi_lan(struct nse_vsi *vsi)
-+{
-+	u16 max_lanqs[NSE_MAX_TRAFFIC_CLASS] = { 0 };
-+
-+	if (!vsi)
-+		return NSE_ERR_PARAM;
-+
-+	/* Only TC0 is currently enabled by the VSI queue mapping. */
-+	max_lanqs[0] = vsi->alloc_txq;
-+
-+	return nse_cfg_vsi_qs(vsi, max_lanqs, NSE_SCHED_NODE_OWNER_LAN);
-+}
-+
-+/**
-+ * nse_rm_vsi_lan_cfg - remove VSI and its LAN children nodes
-+ * @vsi: VSI to configure
-+ * @vsi_handle: software VSI handle
-+ *
-+ * This function clears the VSI and its LAN children nodes from scheduler tree
-+ * for all TCs.
-+ */
-+static void nse_rm_vsi_lan_cfg(struct nse_vsi *vsi, u16 vsi_handle)
-+{
-+	struct nse_hw *hw = vsi->hw;
-+
-+	nse_sched_rm_vsi_cfg(hw, vsi_handle, NSE_SCHED_NODE_OWNER_LAN);
-+}
-+
-+static struct nse_vsi *
-+nse_vsi_setup(struct nse_pf *pf, enum nse_vsi_type type)
-+{
-+	struct nse_hw *hw = nse_pf_hw(pf);
-+	struct nse_vsi *vsi = NULL;
-+	int status;
-+	int ret;
-+
-+	nse_debug(hw, NSE_DBG_SYS, "[%s] type = %s",
-+		  __func__, nse_vsi_type_str(type));
-+
-+	vsi = nse_vsi_alloc(pf, type);
-+	if (!vsi) {
-+		nse_err(hw, "FAIL: vsi_alloc()");
-+		return NULL;
-+	}
-+
-+	vsi->port_info = hw->port_info;
-+	vsi->vsw = &pf->first_sw;
-+
-+	ret = nse_vsi_accquire_lanq_irq_space(vsi);
-+	if (ret) {
-+		nse_err(hw, "FAIL: vsi_accquire_lanq_irq_space()");
-+		goto clear_vsi;
-+	}
-+
-+	ret = nse_vsi_rss_init(vsi);
-+	if (ret) {
-+		nse_err(hw, "FAIL: vsi_rss_init()");
-+		goto release_lanq_irq_space;
-+	}
-+
-+	ret = nse_vsi_rss_cfg_dflt(vsi, true);
-+	if (ret) {
-+		nse_err(hw, "FAIL: rss_cfg_dflt()");
-+		goto deinit_rss;
-+	}
-+
-+	/* set TC configuration */
-+	nse_vsi_set_tc_cfg(vsi);
-+
-+	ret = nse_vsi_init(vsi, true);
-+	if (ret) {
-+		nse_err(hw, "FAIL: vsi_init()");
-+		goto deinit_rss;
-+	}
-+
-+	ret = nse_vsi_alloc_rings(vsi);
-+	if (ret) {
-+		nse_err(hw, "FAIL: vsi_alloc_rings()");
-+		goto delete_vsi;
-+	}
-+
-+	nse_vsi_map_rings_to_vectors_default(vsi);
-+
-+	status = nse_cfg_vsi_lan(vsi);
-+	if (status) {
-+		nse_err_s(hw, status, "FAIL: cfg_vsi_lan()");
-+		goto clear_lan_cfg;
-+	}
-+
-+	return vsi;
-+
-+clear_lan_cfg:
-+	nse_rm_vsi_lan_cfg(vsi, vsi->idx);
-+	nse_vsi_clear_rings(vsi);
-+delete_vsi:
-+	nse_vsi_delete(vsi);
-+deinit_rss:
-+	nse_vsi_rss_deinit(vsi);
-+release_lanq_irq_space:
-+	nse_vsi_release_lanq_irq_space(vsi);
-+clear_vsi:
-+	nse_vsi_clear(vsi);
-+
-+	return NULL;
-+}
-+
-+static void nse_vsi_release(struct nse_vsi *vsi)
-+{
-+	struct nse_hw *hw = vsi->hw;
-+
-+	nse_debug(hw, NSE_DBG_SYS, "[%s] VSI (idx=%d, rel_id=%d, abs_id=%d)",
-+		  __func__, vsi->idx, vsi->vsi_rel_num, vsi->vsi_abs_num);
-+
-+	if (vsi->type != NSE_VSI_VF)
-+		nse_vsi_release_lanq_irq_space(vsi);
-+
-+	nse_remove_main_vsi_filter_list(vsi);
-+
-+	nse_rm_vsi_lan_cfg(vsi, vsi->idx);
-+
-+	nse_vsi_clear_rings(vsi);
-+	nse_vsi_delete(vsi);
-+	nse_vsi_rss_deinit(vsi);
-+	nse_vsi_clear(vsi);
-+}
-+
-+void nse_vsi_release_all(struct nse_pf *pf)
-+{
-+	u16 i;
-+
-+	if (!pf->vsi)
-+		return;
-+
-+	nse_for_each_vsi(pf, i) {
-+		if (pf->vsi[i])
-+			nse_vsi_release(pf->vsi[i]);
-+	}
-+}
-+
-+static int nse_aq_set_port_params(struct nse_hw *hw)
-+{
-+	struct nse_aqc_set_port_params buf = { 0 };
-+	struct nse_aq_desc desc;
-+
-+	nse_fill_dflt_aq_desc(&desc, NSE_AQ_OPC_CATEGORY_SWITCH,
-+			      NSE_AQ_OPC_SET_PORT_PARAMS);
-+	nse_fill_dflt_aq_common_hdr(hw, &buf.hdr, NSE_VSI_INVAL_ID);
-+
-+	return nse_aq_send_cmd(hw, &desc, &buf, sizeof(buf));
-+}
-+
-+int nse_setup_pf_sw(struct nse_pf *pf)
-+{
-+	struct nse_hw *hw = nse_pf_hw(pf);
-+	struct nse_vsi *vsi;
-+	int status;
-+
-+	nse_ftrace(hw, NSE_DBG_SYS);
-+
-+	status = nse_aq_set_port_params(hw);
-+	if (status)
-+		nse_info(hw,
-+			 "[%s]aq_set_port_params() fails but not a fatal configuration error",
-+			 __func__);
-+
-+	if (hw->evb_veb)
-+		pf->first_sw.bridge_mode = BRIDGE_MODE_VEB;
-+	else
-+		pf->first_sw.bridge_mode = BRIDGE_MODE_VEPA;
-+
-+	pf->first_sw.sw_id = hw->port_info->sw_id;
-+
-+	vsi = nse_vsi_setup(pf, NSE_VSI_PF);
-+	if (!vsi) {
-+		nse_err(hw, "[%s] FAIL: vsi_setup()", __func__);
-+		return -EIO;
-+	}
-+
-+	pf->main_vsi = vsi;
-+
-+	status = nse_switch_rpp_set_bypass(hw, false, 0, 0);
-+	if (status) {
-+		nse_err_s(hw, status,
-+			  "[%s]FAIL: switch_rpp_set_bypass(false)", __func__);
-+		goto vsi_release;
-+	}
-+
-+
-+
-+	return 0;
-+
-+vsi_release:
-+	nse_vsi_release(vsi);
-+	return -EIO;
-+}
-+
-+int nse_vsi_update_switch(struct nse_vsi *vsi,
-+			  void (*fill)(struct nse_vsi_ctx *))
-+{
-+	struct nse_vsi_ctx ctx = { 0 };
-+	int status;
-+
-+	ctx.vsi_abs_num = vsi->vsi_abs_num;
-+
-+	ctx.info = vsi->info;
-+	ctx.info.valid_sections = cpu_to_le16(NSE_AQ_VSI_PROP_SECTION_SW_VALID);
-+	fill(&ctx);
-+
-+	status = nse_update_vsi(vsi->hw, vsi->idx, &ctx);
-+	if (status)
-+		return status;
-+
-+	vsi->info.rpp_per_vsi_ctxt = ctx.info.rpp_per_vsi_ctxt;
-+	vsi->info.tpp_per_vsi_ctxt = ctx.info.tpp_per_vsi_ctxt;
-+
-+	return NSE_SUCCESS;
-+}
-+
-+/**
-+ * nse_vsi_l2_ctrl_set_rx_bam - turn on BAM in hardware legacy switcher mode
-+ * @ctx: pointer to VSI ctx structure
-+ */
-+void nse_vsi_l2_ctrl_set_rx_bam(struct nse_vsi_ctx *ctx)
-+{
-+	ctx->info.rsw_per_vsi_l2ctxt |= cpu_to_le32(NSE_AQ_VSI_L2_CTRL_FLAG_RSW_BAM);
-+}
-+
-+/**
-+ * nse_vsi_l2_ctrl_clear_rx_bam - turn off BAM in hardware legacy switcher mode
-+ * @ctx: pointer to VSI ctx structure
-+ */
-+void nse_vsi_l2_ctrl_clear_rx_bam(struct nse_vsi_ctx *ctx)
-+{
-+	ctx->info.rsw_per_vsi_l2ctxt &= cpu_to_le32(~NSE_AQ_VSI_L2_CTRL_FLAG_RSW_BAM);
-+}
-diff --git a/drivers/net/nse/nse_lib.h b/drivers/net/nse/nse_lib.h
-index 3ab73b54be..611c403c17 100644
---- a/drivers/net/nse/nse_lib.h
-+++ b/drivers/net/nse/nse_lib.h
-@@ -4,6 +4,71 @@
- #ifndef _NSE_LIB_H_
- #define _NSE_LIB_H_
- 
-+#define NSE_INVAL_IRQ_ID	0xFFFF
-+
-+#define NSE_RES_VALID_BIT	0x8000
-+
-+#define NSE_VLAN_TX_FLAG_TAG_LOC_L2TAG1		BIT(0)
-+#define NSE_VLAN_TX_FLAG_TAG_LOC_L2TAG2		BIT(1)
-+
-+#define NSE_VSI_RSS_CTL_EN			BIT(0)
-+#define NSE_VSI_RSS_CTL_RSSBIT(v)		NSE_S((v), 0xF, 4)
-+#define NSE_VSI_RSS_CTL_FIRST_LUT(v)		NSE_S((v), 0xFFF, 8)
-+
-+#define NSE_VSI_RSS_CTL_ALG_S			24
-+#define NSE_VSI_RSS_CTL_ALG_M			NSE_M(0xFF, 24)
-+
-+#define NSE_VSI_RSS_CTL_ALG_IPV4_TCP		BIT(24)
-+#define NSE_VSI_RSS_CTL_ALG_IPV4		BIT(25)
-+#define NSE_VSI_RSS_CTL_ALG_IPV4_SCTP		BIT(26)
-+#define NSE_VSI_RSS_CTL_ALG_IPV6_SCTP		BIT(27)
-+#define NSE_VSI_RSS_CTL_ALG_IPV6		BIT(28)
-+#define NSE_VSI_RSS_CTL_ALG_IPV6_TCP		BIT(29)
-+#define NSE_VSI_RSS_CTL_ALG_IPV4_UDP		BIT(30)
-+#define NSE_VSI_RSS_CTL_ALG_IPV6_UDP		BIT(31)
-+
-+enum nse_res_irq_id {
-+	NSE_RES_IRQ_ID_MISC			= 0x0,
-+	NSE_RES_IRQ_ID_RDMA			= 0x1,
-+	NSE_RES_IRQ_ID_NONVF_VSI_BASE		= 0x100,
-+};
-+
-+enum nse_res_vsi_id {
-+	NSE_RES_VSI_ID_PF			= 0x0,
-+	NSE_RES_VSI_ID_OFFLOAD_MACVLAN_BASE	= 0x100,
-+	NSE_RES_VSI_ID_SWITCHDEV_CTRL		= 0x200,
-+	NSE_RES_VSI_ID_LB			= 0x201,
-+	NSE_RES_VSI_ID_VF_BASE			= 0x400, /* max 256 per-PF */
-+};
-+
-+enum nse_res_lan_rxq_id {
-+	NSE_RES_LAN_RXQ_ID_PF			= 0x0,
-+	NSE_RES_LAN_RXQ_ID_OFFLOAD_MACVLAN_BASE	= 0x100,
-+	NSE_RES_LAN_RXQ_ID_SWITCHDEV_CTRL	= 0x200,
-+	NSE_RES_LAN_RXQ_ID_LB			= 0x201,
-+	NSE_RES_LAN_RXQ_ID_FDIR_DROP_Q		= 0x202,
-+	NSE_RES_LAN_RXQ_ID_VF_BASE		= 0x400, /* max 256 per-PF */
-+};
-+
-+enum nse_res_lan_txq_id {
-+	NSE_RES_LAN_TXQ_ID_PF			= 0x0, /* ID used for PF VSI's regular-txq */
-+	NSE_RES_LAN_TXQ_ID_PF_XDP		= 0x1, /* ID used for PF VSI's xdp-txq */
-+	NSE_RES_LAN_TXQ_ID_OFFLOAD_MACVLAN_BASE	= 0x100,
-+	NSE_RES_LAN_TXQ_ID_SWITCHDEV_CTRL	= 0x200,
-+	NSE_RES_LAN_TXQ_ID_LB			= 0x201,
-+	NSE_RES_LAN_TXQ_ID_FDIR_DROP_Q		= 0x202,
-+	NSE_RES_LAN_TXQ_ID_VF_BASE		= 0x400, /* max 256 per-PF */
-+};
-+
-+enum nse_res_lan_txcq_id {
-+	NSE_RES_LAN_TXCQ_ID_NONVF_VSI_BASE	= 0x100,
-+	NSE_RES_LAN_TXCQ_ID_VF_BASE		= 0x200,
-+};
-+
-+#define nse_for_each_vsi(pf, i) \
-+	for ((i) = 0; (i) < (pf)->vsi_space_size; (i)++)
-+
-+const char *nse_vsi_type_str(enum nse_vsi_type vsi_type);
- int nse_init_vsi_scheme(struct nse_pf *pf);
- void nse_clear_vsi_scheme(struct nse_pf *pf);
- int nse_init_lanq_scheme(struct nse_pf *pf);
-@@ -12,5 +77,15 @@ int nse_init_rss_scheme(struct nse_pf *pf);
- void nse_clear_rss_scheme(struct nse_pf *pf);
- int nse_init_interrupt_scheme(struct nse_pf *pf);
- void nse_clear_interrupt_scheme(struct nse_pf *pf);
-+bool nse_is_vsi_valid(struct nse_hw *hw, u16 vsi_handle);
-+u16 nse_get_hw_vsi_num(struct nse_hw *hw, u16 vsi_handle);
-+struct nse_vsi_ctx *nse_get_vsi_ctx(struct nse_hw *hw, u16 vsi_handle);
-+void nse_vsi_release_all(struct nse_pf *pf);
-+int nse_setup_pf_sw(struct nse_pf *pf);
-+
-+int nse_vsi_update_switch(struct nse_vsi *vsi,
-+			  void (*fill)(struct nse_vsi_ctx *));
-+void nse_vsi_l2_ctrl_set_rx_bam(struct nse_vsi_ctx *ctx);
-+void nse_vsi_l2_ctrl_clear_rx_bam(struct nse_vsi_ctx *ctx);
- 
- #endif /* !_NSE_LIB_H_ */
-diff --git a/drivers/net/nse/nse_list.h b/drivers/net/nse/nse_list.h
-index cd1836ec16..341f1d98b1 100644
---- a/drivers/net/nse/nse_list.h
-+++ b/drivers/net/nse/nse_list.h
-@@ -89,6 +89,12 @@ static inline int list_empty(const struct list_head *head)
- #define list_last_entry(ptr, type, member) \
- 	list_entry((ptr)->prev, type, member)
- 
-+#define list_first_entry_or_null(ptr, type, member) ({ \
-+	struct list_head *head__ = (ptr); \
-+	struct list_head *pos__ = head__->next; \
-+	pos__ != head__ ? list_entry(pos__, type, member) : NULL; \
-+})
-+
- #define list_next_entry(pos, member) \
- 	list_entry((pos)->member.next, typeof(*(pos)), member)
- 
-diff --git a/drivers/net/nse/nse_osdep.h b/drivers/net/nse/nse_osdep.h
-index 2faf0316fb..2acf87ffa1 100644
---- a/drivers/net/nse/nse_osdep.h
-+++ b/drivers/net/nse/nse_osdep.h
-@@ -40,7 +40,16 @@ typedef int64_t         s64;
- #define le64_to_cpu(k) rte_le_to_cpu_64(k)
- 
- #define ETH_ALEN	RTE_ETHER_ADDR_LEN
-+#define ETHER_ADDR_PRT_FMT	RTE_ETHER_ADDR_PRT_FMT
-+#define ETHER_ADDR_BYTES(addr) \
-+	RTE_ETHER_ADDR_BYTES((const struct rte_ether_addr *)(addr))
- 
-+#define ether_addr_copy(x, y) memcpy(x, y, RTE_ETHER_ADDR_LEN)
-+#define ether_addr_equal(x, y) rte_is_same_ether_addr((const struct rte_ether_addr *)x, \
-+						      (const struct rte_ether_addr *)y)
-+#define is_zero_ether_addr(x) rte_is_zero_ether_addr((const struct rte_ether_addr *)x)
-+#define is_broadcast_ether_addr(x) rte_is_broadcast_ether_addr((const struct rte_ether_addr *)x)
-+#define is_unicast_ether_addr(x) rte_is_unicast_ether_addr((const struct rte_ether_addr *)x)
- 
- static inline uint32_t
- readl(volatile void *addr)
-@@ -81,7 +90,9 @@ writeq(uint64_t value, volatile void *addr)
- #define NSE_S(v, m, s)          (((v) & (m)) << (s)) /* value set in the field */
- #define NSE_G(v, m, s)          (((v) >> (s)) & (m)) /* value get from the field */
- 
-+#define min(a, b)               RTE_MIN(a, b)
- #define MIN_T(_t, _a, _b)       RTE_MIN_T(_a, _b, _t)
-+#define DIV_ROUND_UP(n, d)      (((n) + (d) - 1) / (d))
- 
- #ifndef ETH_P_8021Q
- #define ETH_P_8021Q      0x8100
-@@ -91,6 +102,10 @@ writeq(uint64_t value, volatile void *addr)
- #define ETH_P_8021AD     0x88A8
- #endif
- 
-+#ifndef ETH_P_LLDP
-+#define ETH_P_LLDP       0x88CC
-+#endif
-+
- /* SW spinlock */
- struct nse_lock {
- 	rte_spinlock_t spinlock;
-diff --git a/drivers/net/nse/nse_sched.c b/drivers/net/nse/nse_sched.c
-index 2bd8bc58d6..35a6d014d3 100644
---- a/drivers/net/nse/nse_sched.c
-+++ b/drivers/net/nse/nse_sched.c
-@@ -8,6 +8,7 @@
- #include "nse_hw_conf_am_asic.h"
- #include "nse_hw_conf_am_fpga.h"
- #include "nse_hw_conf_ms.h"
-+#include "nse_lib.h"
- 
- static int
- nse_sched_aqc_rw_ctl(struct nse_hw *hw, u32 rw_flag, u32 *sch_ctl_val)
-@@ -1151,6 +1152,63 @@ static int nse_sched_set_port_node_pir(struct nse_hw *hw)
- 	return status;
- }
- 
-+static void nse_link_parent_child(struct nse_sched_node *parent,
-+				  struct nse_sched_node *child,
-+				  struct nse_sched_node *prev_sibling)
-+{
-+	struct nse_sched_node *n;
-+	u32 suid = 0;
-+
-+	child->parent = parent;
-+	parent->num_children++;
-+
-+	if (!prev_sibling) /* new_child is new big_brother */
-+		list_add(&child->direct_sibling, &parent->direct_children_list);
-+	else /* add after prev_sibling */
-+		list_add(&child->direct_sibling, &prev_sibling->direct_sibling);
-+
-+	/* Current big-brother, might be newly added child
-+	 * Get its SU.
-+	 */
-+	n = list_first_entry(&parent->direct_children_list,
-+			     struct nse_sched_node, direct_sibling);
-+	suid = n->tnid >> 1;
-+
-+	list_for_each_entry(n, &parent->direct_children_list, direct_sibling) {
-+		n->old_suid = n->suid;
-+		n->old_logic_idx_in_su = n->logic_idx_in_su;
-+		n->suid = suid;
-+
-+		if (n->direct_sibling.prev != &parent->direct_children_list)
-+			prev_sibling = list_prev_entry(n, direct_sibling);
-+		else
-+			prev_sibling = NULL;
-+
-+		if (!prev_sibling) { /* n is big_brother */
-+			n->logic_idx_in_su = n->tnid & 0x1;
-+		} else if (is_forward_twin(prev_sibling->tnid, n->tnid)) {
-+			n->logic_idx_in_su = prev_sibling->logic_idx_in_su + 1;
-+		} else if (!(prev_sibling->tnid & 0x1)) {
-+			/* prev_sibling is node-0 in prev_SE */
-+			n->logic_idx_in_su = prev_sibling->logic_idx_in_su +
-+						((n->tnid & 0x1) ? 3 : 2);
-+		} else {
-+			/* prev_sibling is node-1 in prev_SE */
-+			n->logic_idx_in_su = prev_sibling->logic_idx_in_su +
-+						((n->tnid & 0x1) ? 2 : 1);
-+		}
-+
-+		/* newly add child have its old = new,
-+		 * because it does not have any children for now,
-+		 * then no need to update last children SE's NXT_PTR
-+		 */
-+		if (n == child) {
-+			n->old_suid = n->suid;
-+			n->old_logic_idx_in_su = n->logic_idx_in_su;
-+		}
-+	}
-+}
-+
- static void nse_unlink_parent_child(struct nse_sched_node *parent,
- 				    struct nse_sched_node *child)
- {
-@@ -1787,3 +1845,1019 @@ void nse_sched_cleanup_all(struct nse_hw *hw)
- 	nse_sched_clear_port(hw);
- 	nse_sched_clear_layers_info(hw);
- }
-+
-+struct nse_sched_node *nse_sched_get_tc_node(struct nse_sched_info *si, u8 tc)
-+{
-+	if (!si->root)
-+		return NULL;
-+
-+	return si->tc_nodes[tc];
-+}
-+
-+static struct nse_sched_node *
-+nse_sched_get_vsi_node(struct nse_sched_info *si, struct nse_sched_node *tc_node,
-+		       u16 vsi_handle)
-+{
-+	u8 vsi_layer = si->layer_id_vsi;
-+	struct nse_sched_node *node;
-+
-+	node = nse_sched_get_first_node(si, tc_node, vsi_layer);
-+
-+	/* Check whether it already exists */
-+	while (node) {
-+		if (node->vsi_handle == vsi_handle)
-+			return node;
-+		node = node->layer_sibling;
-+	}
-+
-+	return node;
-+}
-+
-+static void
-+nse_dump_aqc_suspend_resume_node_one(struct nse_hw *hw,
-+				     struct nse_aqc_qos_sch_suspend_resume_node_one *cmd_data)
-+{
-+	nse_info(hw, "issue aq-cmd: NSE_AQ_OPC_QOS_SCH_SUSPEND_RESUME_NODE_ONE, cmd_data:");
-+	nse_info(hw, "\t suspend=%d", le16_to_cpu(cmd_data->suspend));
-+	nse_info(hw, "\t resume_state=%d", le16_to_cpu(cmd_data->resume_state));
-+	nse_info(hw, "\t tnid=%d", le32_to_cpu(cmd_data->tnid));
-+}
-+
-+static int
-+nse_sched_aqc_suspend_resume_node_one(struct nse_hw *hw,
-+				      struct nse_aqc_qos_sch_suspend_resume_node_one *cmd_data)
-+{
-+	struct nse_aq_desc desc;
-+
-+	nse_fill_dflt_aq_desc(&desc, NSE_AQ_OPC_CATEGORY_QOS,
-+			      NSE_AQ_OPC_QOS_SCH_SUSPEND_RESUME_NODE_ONE);
-+	nse_fill_dflt_aq_common_hdr(hw, &cmd_data->hdr, NSE_VSI_INVAL_ID);
-+
-+	if (hw->debug_mask & NSE_DBG_SCHED_AQC)
-+		nse_dump_aqc_suspend_resume_node_one(hw, cmd_data);
-+
-+	return nse_aq_send_cmd(hw, &desc, cmd_data, sizeof(*cmd_data));
-+}
-+
-+static int nse_sched_suspend_node_one(struct nse_hw *hw, u32 tnid)
-+{
-+	struct nse_aqc_qos_sch_suspend_resume_node_one cmd_data;
-+
-+	memset(&cmd_data, 0, sizeof(cmd_data));
-+
-+	cmd_data.suspend = cpu_to_le16(1);
-+	cmd_data.tnid = cpu_to_le32(tnid);
-+
-+	return nse_sched_aqc_suspend_resume_node_one(hw, &cmd_data);
-+}
-+
-+static int nse_sched_resume_node_one(struct nse_hw *hw, u32 tnid)
-+{
-+	struct nse_aqc_qos_sch_suspend_resume_node_one cmd_data;
-+
-+	memset(&cmd_data, 0, sizeof(cmd_data));
-+
-+	cmd_data.suspend = 0;
-+	cmd_data.tnid = cpu_to_le32(tnid);
-+	cmd_data.resume_state = cpu_to_le16(RESUME_STATE_EIR);
-+
-+	return nse_sched_aqc_suspend_resume_node_one(hw, &cmd_data);
-+}
-+
-+/**
-+ * nse_sched_calc_vsi_support_nodes - calculate number of VSI support nodes
-+ * @si: Tx sched information structure
-+ * @tc_node: pointer to TC node
-+ * @num_nodes: pointer to num nodes array
-+ *
-+ * This function calculates the number of supported nodes needed to add this
-+ * VSI into Tx tree including the VSI, parent and intermediate nodes in below
-+ * layers
-+ */
-+static void
-+nse_sched_calc_vsi_support_nodes(struct nse_sched_info *si,
-+				 struct nse_sched_node *tc_node, u16 *num_nodes)
-+{
-+	struct nse_hw *hw = tc_node->hw;
-+	struct nse_sched_node *node;
-+	u16 vsil, i;
-+
-+	vsil = si->layer_id_vsi;
-+	for (i = vsil; i >= si->layer_id_sw_entry_point; i--) {
-+		/* Add intermediate nodes if TC has no children and
-+		 * need at least one node for VSI
-+		 */
-+		if (!tc_node->num_children || i == vsil) {
-+			num_nodes[i]++;
-+		} else {
-+			/* If intermediate nodes are reached max children
-+			 * then add a new one.
-+			 */
-+			node = nse_sched_get_first_node(si, tc_node, (u8)i);
-+			/* scan all the siblings */
-+			while (node) {
-+				if (node->num_children <
-+				    si->max_children[i])
-+					break;
-+				node = node->layer_sibling;
-+			}
-+
-+			/* tree has one intermediate node to add this new VSI.
-+			 * So no need to calculate supported nodes for below
-+			 * layers.
-+			 */
-+			if (node)
-+				break;
-+			/* all the nodes are full, allocate a new one */
-+			num_nodes[i]++;
-+		}
-+	}
-+
-+	nse_debug(hw, NSE_DBG_SCHED, "[%s] computes num_nodes[] =", __func__);
-+	for (i = si->layer_id_sw_entry_point; i <= vsil; i++)
-+		nse_debug(hw, NSE_DBG_SCHED,
-+			  "\t num_nodes[layer_id = %d (%s)] = %d",
-+			  i, si->layers_info[i].layer_name, num_nodes[i]);
-+}
-+
-+static void
-+nse_sched_fill_cmd_data_add_node_one(struct nse_aqc_qos_sch_add_node_one *cmd_data,
-+				     struct nse_sched_node *parent,
-+				     struct nse_sched_node **prev_sibling_pptr,
-+				     bool is_leaf, u16 qid)
-+{
-+	struct nse_sched_node *prev_sibling = NULL, *next_sibling = NULL, *cur = NULL;
-+	bool exist_free_twin = false;
-+	u32 new_child_tnid = 0;
-+	u32 leaf_node_qid;
-+
-+	/* determine if can allocate a free twin-node of an existing node */
-+
-+	if (!parent->num_children) {
-+		exist_free_twin = false;
-+		prev_sibling = NULL;
-+		next_sibling = NULL;
-+
-+		goto fill_cmd;
-+	}
-+
-+	list_for_each_entry(cur, &parent->direct_children_list, direct_sibling) {
-+		prev_sibling = NULL;
-+		next_sibling = NULL;
-+
-+		if (!(cur->tnid & 0x1)) {
-+			if (list_is_last(&cur->direct_sibling,
-+					 &parent->direct_children_list)) {
-+				exist_free_twin = true;
-+				/* my twin-node-1 */
-+				new_child_tnid = cur->tnid + 1;
-+				/* new_child have prev_sibling, that is me as twin-node-0 */
-+				prev_sibling = cur;
-+				/* new_child have no next_silbing */
-+				next_sibling = NULL;
-+				break;
-+			}
-+
-+			next_sibling = list_next_entry(cur, direct_sibling);
-+
-+			if (next_sibling->tnid != (cur->tnid + 1)) {
-+				exist_free_twin = true;
-+				/* my twin-node-1 */
-+				new_child_tnid = cur->tnid + 1;
-+				/* new_child would have prev_sibling, that is me as twin-node-0 */
-+				prev_sibling = cur;
-+				/* new_child would grab my next_sibling */
-+				break;
-+			}
-+
-+			exist_free_twin = false;
-+		} else {
-+			if (list_is_first(&cur->direct_sibling,
-+					  &parent->direct_children_list)) {
-+				exist_free_twin = true;
-+				/* my twin-node-0 */
-+				new_child_tnid = cur->tnid - 1;
-+				/* new_child have no prev_sibling */
-+				prev_sibling = NULL;
-+				/* new_child have next_silbing, that is me as twin-node-1 */
-+				next_sibling = cur;
-+				break;
-+			}
-+
-+			prev_sibling = list_prev_entry(cur, direct_sibling);
-+			if (prev_sibling->tnid != (cur->tnid - 1)) {
-+				exist_free_twin = true;
-+				/* my twin-node-0 */
-+				new_child_tnid = cur->tnid - 1;
-+				/* new_child would grabe my prev_sibling */
-+				next_sibling = cur;
-+			} else {
-+				exist_free_twin = false;
-+			}
-+		}
-+	}
-+
-+fill_cmd:
-+	/* fill in aq-cmd buff */
-+	cmd_data->parent_tnid = cpu_to_le32(parent->tnid);
-+	cmd_data->parent_suid = cpu_to_le32(parent->suid);
-+	cmd_data->parent_logic_idx_in_su = cpu_to_le32(parent->logic_idx_in_su);
-+
-+	if (exist_free_twin) {
-+		cmd_data->flags |= cpu_to_le32(NODE_ONE_FLAG_SUG_CHILD_TNID);
-+		cmd_data->new_child_tnid = cpu_to_le32(new_child_tnid);
-+
-+		if (prev_sibling) {
-+			cmd_data->flags |= cpu_to_le32(NODE_ONE_FLAG_SUG_PREV_SIBLING_TNID);
-+			cmd_data->prev_sibling_tnid = cpu_to_le32(prev_sibling->tnid);
-+		}
-+		if (next_sibling) {
-+			cmd_data->flags |= cpu_to_le32(NODE_ONE_FLAG_SUG_NEXT_SIBLING_TNID);
-+			cmd_data->next_sibling_tnid = cpu_to_le32(next_sibling->tnid);
-+		}
-+	} else {
-+		if (parent->num_children) {
-+			prev_sibling = list_last_entry(&parent->direct_children_list,
-+						       struct nse_sched_node, direct_sibling);
-+			cmd_data->flags |= cpu_to_le32(NODE_ONE_FLAG_SUG_PREV_SIBLING_TNID);
-+			cmd_data->prev_sibling_tnid = cpu_to_le32(prev_sibling->tnid);
-+			next_sibling = NULL;
-+		} else {
-+			prev_sibling = NULL;
-+			next_sibling = NULL;
-+		}
-+	}
-+
-+	if (is_leaf) {
-+		cmd_data->flags |= cpu_to_le32(NODE_ONE_FLAG_LEAF);
-+		leaf_node_qid = qid;
-+		cmd_data->leaf_node_qid = cpu_to_le32(leaf_node_qid);
-+	}
-+
-+	*prev_sibling_pptr = prev_sibling;
-+}
-+
-+static void
-+nse_sched_aqc_fill_node_default_sch_param(struct nse_sch_node_param *param,
-+					  bool is_leaf, u8 tc, u8 lan_id)
-+{
-+	param->valid_section = cpu_to_le16(NODE_SECTION_ARB_MODE_VALID |
-+					   NODE_SECTION_NODE_TYPE_VALID);
-+	param->arb_mode = cpu_to_le16(NODE_ARB_MODE_WFQ);
-+
-+	if (is_leaf) {
-+		param->node_type = cpu_to_le16(NODE_TYPE_LEAF_TC);
-+		param->valid_section |= cpu_to_le16(NODE_SECTION_TC_VAL_VALID);
-+		param->tc_val = cpu_to_le16(tc);
-+		param->valid_section |= cpu_to_le16(NODE_SECTION_PORT_ID_VALID);
-+		param->port_id = cpu_to_le16(lan_id);
-+	} else {
-+		param->node_type = cpu_to_le16(NODE_TYPE_PARENT);
-+	}
-+}
-+
-+static void
-+nse_dump_aqc_add_node_one(struct nse_hw *hw,
-+			  struct nse_aqc_qos_sch_add_node_one *cmd_data)
-+{
-+	nse_info(hw, "issue aq-cmd: NSE_AQ_OPC_QOS_SCH_ADD_NODE_ONE, cmd_data:");
-+
-+	nse_info(hw, "\t parent_tnid=%d", le32_to_cpu(cmd_data->parent_tnid));
-+	nse_info(hw, "\t parent_suid=%d", le32_to_cpu(cmd_data->parent_suid));
-+	nse_info(hw, "\t parent_logic_idx_in_su=%d",
-+		 le32_to_cpu(cmd_data->parent_logic_idx_in_su));
-+	nse_info(hw, "\t flags=%X", le32_to_cpu(cmd_data->flags));
-+	nse_info(hw, "\t\t ADD_NODE_ONE_FLAG_SUGGEST_CHILD_TNID=%d",
-+		 !!(le32_to_cpu(cmd_data->flags) & NODE_ONE_FLAG_SUG_CHILD_TNID));
-+	nse_info(hw, "\t\t ADD_NODE_ONE_FLAG_SUGGEST_PREV_SIBLING_TNID=%d",
-+		 !!(le32_to_cpu(cmd_data->flags) & NODE_ONE_FLAG_SUG_PREV_SIBLING_TNID));
-+	nse_info(hw, "\t\t ADD_NODE_ONE_FLAG_SUGGEST_NEXT_SIBLING_TNID=%d",
-+		 !!(le32_to_cpu(cmd_data->flags) & NODE_ONE_FLAG_SUG_NEXT_SIBLING_TNID));
-+	nse_info(hw, "\t\t ADD_NODE_ONE_FLAG_LEAF=%d",
-+		 !!(le32_to_cpu(cmd_data->flags) & NODE_ONE_FLAG_LEAF));
-+	nse_info(hw, "\t new_child_tnid=%d", le32_to_cpu(cmd_data->new_child_tnid));
-+	nse_info(hw, "\t prev_sibling_tnid=%d", le32_to_cpu(cmd_data->prev_sibling_tnid));
-+	nse_info(hw, "\t next_sibling_tnid=%d", le32_to_cpu(cmd_data->next_sibling_tnid));
-+	nse_info(hw, "\t leaf_node_qid=%d", le32_to_cpu(cmd_data->leaf_node_qid));
-+
-+	nse_dump_aqc_node_param(hw, &cmd_data->sch_param);
-+}
-+
-+static int
-+nse_sched_aqc_add_node_one(struct nse_hw *hw,
-+			   struct nse_aqc_qos_sch_add_node_one *cmd_data)
-+{
-+	struct nse_aq_desc desc;
-+
-+	nse_fill_dflt_aq_desc(&desc, NSE_AQ_OPC_CATEGORY_QOS,
-+			      NSE_AQ_OPC_QOS_SCH_ADD_NODE_ONE);
-+	nse_fill_dflt_aq_common_hdr(hw, &cmd_data->hdr, NSE_VSI_INVAL_ID);
-+
-+	if (hw->debug_mask & NSE_DBG_SCHED_AQC)
-+		nse_dump_aqc_add_node_one(hw, cmd_data);
-+
-+	return nse_aq_send_cmd(hw, &desc, cmd_data, sizeof(*cmd_data));
-+}
-+
-+static bool sanity_check_se_cnt_in_su(struct nse_sched_node *parent)
-+{
-+	struct nse_sched_node *n = NULL, *prev_sibling = NULL;
-+	u32 se_cnt = 0;
-+
-+	list_for_each_entry(n, &parent->direct_children_list, direct_sibling) {
-+		if (n->direct_sibling.prev != &parent->direct_children_list)
-+			prev_sibling = list_prev_entry(n, direct_sibling);
-+		else
-+			prev_sibling = NULL;
-+
-+		if (!prev_sibling)
-+			se_cnt++; /* = 1 */
-+		else if (!is_forward_twin(prev_sibling->tnid, n->tnid))
-+			se_cnt++;
-+	}
-+
-+	/* NSE_SCH_LAYER_MAX_CHILD_NUM_16 / 2 */
-+	return (se_cnt <= 8);
-+}
-+
-+static int
-+nse_sched_add_one_sw_node(struct nse_sched_info *si,
-+			  struct nse_sched_node *tc_node,
-+			  struct nse_sched_node *parent, u8 layer,
-+			  struct nse_sched_node *prev_sibling,
-+			  u32 new_node_tnid,
-+			  struct nse_aqc_qos_sch_add_node_one *cmd_data,
-+			  struct nse_sched_node **new_node_pptr)
-+{
-+	struct nse_sched_node *new_node, *layer_prev_sibling;
-+	struct nse_hw *hw = tc_node->hw;
-+
-+	new_node = rte_zmalloc(NULL, sizeof(*new_node), 0);
-+	if (!new_node)
++	buf_size = nse_struct_size(buf, elem, 1);
++	buf = rte_zmalloc(NULL, buf_size, 0);
++	if (!buf)
 +		return NSE_ERR_NOMEM;
 +
-+	new_node->hw = hw;
++	buf->count = cpu_to_le16(1);
++	lut_node = buf->elem;
 +
-+	init_list_head(&new_node->direct_children_list);
-+	init_list_head(&new_node->direct_sibling);
-+
-+	new_node->layer_id = layer;
-+	new_node->tnid = new_node_tnid;
-+	new_node->in_use = true;
-+
-+	nse_sched_save_node_sch_param(hw, &new_node->sch_param, &cmd_data->sch_param);
-+
-+	nse_link_parent_child(parent, new_node, prev_sibling);
-+
-+	if (!sanity_check_se_cnt_in_su(parent)) {
-+		nse_err(hw, "FAIL: sanity_check_se_cnt_in_su()");
-+
-+		/* like unlink_parent_child(), but don't use unlink_parent_child() */
-+		list_del_init(&new_node->direct_sibling);
-+		parent->num_children--;
-+
-+		rte_free(new_node);
-+		return NSE_ERR_NOT_SUP;
++	fm_entry = rte_zmalloc(NULL, sizeof(*fm_entry), 0);
++	if (!fm_entry) {
++		status = NSE_ERR_NOMEM;
++		goto out;
 +	}
 +
-+	new_node->layer_sibling = NULL;
-+	new_node->tc_num = tc_node->tc_num;
++	fm_entry->fltr_info = f_entry->fltr_info;
++	fm_entry->vsi_count = 1;
++	fm_entry->node_state_id = NSE_NODE_STATE_ID_INVALD;
 +
-+	if (layer != si->layer_id_leaf) {
-+		layer_prev_sibling = nse_sched_get_first_node(si, tc_node, layer);
-+		/* definitely we have this != */
-+		if (layer_prev_sibling && layer_prev_sibling != new_node) {
-+			while (layer_prev_sibling->layer_sibling)
-+				layer_prev_sibling = layer_prev_sibling->layer_sibling;
++	nse_fill_lut_node(hw, &fm_entry->fltr_info, lut_node,
++			  NSE_AQ_OPC_ADD_LUT_NODE);
 +
-+			layer_prev_sibling->layer_sibling = new_node;
-+		}
-+
-+		if (!si->layer_sibling_head[tc_node->tc_num][layer])
-+			si->layer_sibling_head[tc_node->tc_num][layer] = new_node;
-+	}
-+
-+	if (new_node_pptr)
-+		*new_node_pptr = new_node;
-+
-+	return NSE_SUCCESS;
-+}
-+
-+static int nse_sched_add_one_inter_node(struct nse_sched_info *si,
-+					struct nse_sched_node *tc_node,
-+					struct nse_sched_node *parent,
-+					u16 layer, u32 *new_node_tnid,
-+					struct nse_aqc_qos_sch_add_node_one *cmd_data)
-+{
-+	struct nse_sched_node *prev_sibling = NULL;
-+	struct nse_hw *hw = tc_node->hw;
-+	int status = NSE_SUCCESS;
-+
-+	/* fill in cmd data for adding a inter_node */
-+	memset(cmd_data, 0, sizeof(*cmd_data));
-+	nse_fill_dflt_aq_common_hdr(hw, &cmd_data->hdr, NSE_VSI_INVAL_ID);
-+	nse_sched_fill_cmd_data_add_node_one(cmd_data, parent,
-+					     &prev_sibling, false, 0);
-+	nse_sched_aqc_fill_node_default_sch_param(&cmd_data->sch_param, false,
-+						  tc_node->tc_num, hw->lan_id);
-+
-+	status = nse_sched_aqc_add_node_one(hw, cmd_data);
++	status = nse_aq_lut_nodes(hw, buf, buf_size, NSE_AQ_OPC_ADD_LUT_NODE);
 +	if (status) {
-+		nse_err_s(hw, status, "FAIL: sched_aqc_add_node_one()");
-+		return status;
++		rte_free(fm_entry);
++		goto out;
 +	}
 +
-+	*new_node_tnid = le32_to_cpu(cmd_data->new_child_tnid);
++	f_entry->fltr_info.fltr_node_id = le16_to_cpu(lut_node->node_id);
++	fm_entry->fltr_info.fltr_node_id = le16_to_cpu(lut_node->node_id);
 +
-+	/* HW-node created, then create SW-node in SW-tree */
-+	status = nse_sched_add_one_sw_node(si, tc_node, parent, layer,
-+					   prev_sibling, *new_node_tnid,
-+					   cmd_data, NULL);
-+
-+	if (status)
-+		nse_err_s(hw, status,
-+			  "FAIL: sched_add_one_sw_node(), HW-node (tnid=%d) may leak",
-+			  *new_node_tnid);
-+
-+	return status;
-+}
-+
-+/**
-+ * nse_sched_add_elems - add nodes to HW and SW DB
-+ * @si: Tx sched information structure
-+ * @tc_node: pointer to the branch node
-+ * @parent: pointer to the parent node
-+ * @layer: layer number to add nodes
-+ * @num_nodes: number of nodes
-+ * @num_nodes_added: pointer to num nodes added
-+ * @first_node_tnid: if new nodes are added then return the TNID of first node
-+ *
-+ * This function add nodes to HW as well as to SW DB for a given layer
-+ */
-+static int
-+nse_sched_add_elems(struct nse_sched_info *si, struct nse_sched_node *tc_node,
-+		    struct nse_sched_node *parent, u16  layer, u16 num_nodes,
-+		    u16 *num_nodes_added, u32 *first_node_tnid)
-+{
-+	struct nse_aqc_qos_sch_add_node_one *cmd_data = NULL;
-+	struct nse_hw *hw = tc_node->hw;
-+	u32 new_node_tnid;
-+	int status = 0;
-+	u16 i = 0;
-+
-+	cmd_data = rte_zmalloc(NULL, sizeof(*cmd_data), 0);
-+	if (!cmd_data) {
-+		nse_err(hw, "[%s] FAIL: memory allocation", __func__);
-+		return NSE_ERR_NOMEM;
-+	}
-+
-+	for (i = 0; i < num_nodes; i++) {
-+		status = nse_sched_add_one_inter_node(si, tc_node, parent,
-+						      layer, &new_node_tnid,
-+						      cmd_data);
-+		if (status) {
-+			nse_err(hw,
-+				"FAIL: nse_sched_add_one_inter_node(%d-th times)",
-+				i);
-+			goto out;
-+		}
-+
-+		if (i == 0)
-+			*first_node_tnid = new_node_tnid;
-+	}
-+
-+	*num_nodes_added = num_nodes;
++	/*add entry to software filter DB after populating to HW*/
++	list_add_tail(&fm_entry->list_entry, &lut->filt_rules);
++	nse_debug(hw, NSE_DBG_SW, "[%s] returned node_id is %d",
++		  __func__, f_entry->fltr_info.fltr_node_id);
 +
 +out:
-+	rte_free(cmd_data);
++	rte_free(buf);
 +	return status;
 +}
 +
-+static int
-+nse_sched_add_nodes_to_hw_layer(struct nse_sched_info *si,
-+				struct nse_sched_node *tc_node,
-+				struct nse_sched_node *parent, u16 layer,
-+				u16 num_nodes, u32 *first_node_tnid,
-+				u16 *num_nodes_added)
++/**
++ * nse_create_vsi_list_map
++ * @vsi_handle_arr: array of VSI handles to set in the VSI mapping
++ * @num_vsi: number of VSI handles in the array
++ * @vsi_list_id: VSI list ID generated as part of allocate resource
++ *
++ * Helper function to create a new entry of VSI list ID to VSI mapping
++ * using the given VSI list ID
++ */
++static struct nse_vsi_list_map_info *
++nse_create_vsi_list_map(u16 *vsi_handle_arr, u16 num_vsi,
++			u16 vsi_list_id, enum nse_vsi_list_type vlist_type)
 +{
-+	u16 max_child_nodes;
++	struct nse_vsi_list_map_info *v_map;
++	int i;
 +
-+	*num_nodes_added = 0;
++	v_map = rte_zmalloc(NULL, sizeof(*v_map), 0);
++	if (!v_map)
++		return NULL;
 +
-+	if (!num_nodes)
-+		return 0;
++	v_map->vsi_list_id = vsi_list_id;
++	rte_atomic_store_explicit(&v_map->ref_cnt, 1, rte_memory_order_relaxed);
++	v_map->type = vlist_type;
++	v_map->vsi_cnt = num_vsi;
++	for (i = 0; i < num_vsi; i++)
++		nse_set_bit(vsi_handle_arr[i], v_map->vsi_map);
 +
-+	if (!parent || layer < si->layer_id_sw_entry_point)
-+		return NSE_ERR_PARAM;
-+
-+	/* max children per node per layer */
-+	max_child_nodes = si->max_children[parent->layer_id];
-+
-+	/* current number of children + required nodes exceed max children */
-+	if ((parent->num_children + num_nodes) > max_child_nodes) {
-+		/* Fail if the parent is a TC node */
-+		if (parent == tc_node)
-+			return NSE_ERR_CFG;
-+		return NSE_ERR_MAX_LIMIT;
-+	}
-+
-+	return nse_sched_add_elems(si, tc_node, parent, layer, num_nodes,
-+				   num_nodes_added, first_node_tnid);
++	return v_map;
 +}
 +
-+/**
-+ * nse_sched_add_nodes_to_layer - Add nodes to a given layer
-+ * @si: Tx sched information structure
-+ * @tc_node: pointer to TC node
-+ * @parent: pointer to parent node
-+ * @layer: layer number to add nodes
-+ * @num_nodes: number of nodes to be added
-+ * @first_node_tnid: pointer to the first node TNID
-+ * @num_nodes_added: pointer to number of nodes added
-+ *
-+ * This function add nodes to a given layer.
-+ */
-+static int nse_sched_add_nodes_to_layer(struct nse_sched_info *si,
-+					struct nse_sched_node *tc_node,
-+					struct nse_sched_node *parent,
-+					u16 layer, u16 num_nodes,
-+					u32 *first_node_tnid,
-+					u16 *num_nodes_added)
++static int
++nse_add_update_vsi_list(struct nse_hw *hw,
++			struct nse_fltr_mgmt_list_entry *m_entry,
++			struct nse_fltr_info *cur_fltr,
++			struct nse_fltr_info *new_fltr)
 +{
-+	u32 *first_tnid_ptr = first_node_tnid;
-+	u16 new_num_nodes = num_nodes;
++	struct nse_switch_info *sw = hw->switch_info;
 +	int status = NSE_SUCCESS;
++	u16 vsi_list_id = 0;
 +
-+	*num_nodes_added = 0;
-+	while (*num_nodes_added < num_nodes) {
-+		u16 max_child_nodes, num_added = 0;
-+		u32 temp;
++	if ((cur_fltr->fltr_act == NSE_FWD_TO_Q ||
++	     cur_fltr->fltr_act == NSE_FWD_TO_QGRP))
++		return NSE_ERR_NOT_SUP;
 +
-+		status = nse_sched_add_nodes_to_hw_layer(si, tc_node, parent,
-+							 layer, new_num_nodes,
-+							 first_tnid_ptr,
-+							 &num_added);
++	if ((new_fltr->fltr_act == NSE_FWD_TO_Q ||
++	     new_fltr->fltr_act == NSE_FWD_TO_QGRP) &&
++	    (cur_fltr->fltr_act == NSE_FWD_TO_VSI ||
++	     cur_fltr->fltr_act == NSE_FWD_TO_VSI_LIST))
++		return NSE_ERR_NOT_SUP;
++
++	if (m_entry->vsi_count < 2 && !m_entry->vsi_list_info) {
++		/* creat a vsi list when first time */
++		struct nse_vsi_list_map_info *v_map;
++		struct nse_fltr_info tmp_fltr;
++		u16 vsi_handle_arr[2];
++		int ret;
++
++		if (cur_fltr->fwd_id.hw_vsi_id == new_fltr->fwd_id.hw_vsi_id)
++			return NSE_ERR_ALREADY_EXISTS;
++
++		vsi_handle_arr[0] = cur_fltr->vsi_handle;
++		vsi_handle_arr[1] = new_fltr->vsi_handle;
++		v_map = nse_create_vsi_list_map(vsi_handle_arr, 2, 0,
++						NSE_VSI_LIST_TYPE_LEGACY);
++		if (!v_map)
++			return NSE_ERR_NOMEM;
++
++		status = nse_create_vsi_list_rule(hw, &vsi_handle_arr[0], 2,
++						  &vsi_list_id,
++						  new_fltr->lkup_type);
++		if (status) {
++			rte_free(v_map);
++			return status;
++		}
++		v_map->vsi_list_id = vsi_list_id;
++
++		tmp_fltr = *new_fltr;
++		tmp_fltr.fltr_node_id = cur_fltr->fltr_node_id;
++		tmp_fltr.fltr_act = NSE_FWD_TO_VSI_LIST;
++		tmp_fltr.fwd_id.vsi_list_id = vsi_list_id;
++
++		/* Update the existed lut node from "forward to VSI" to "fwd to VSI list" */
++		status = nse_update_pkt_fwd_rule(hw, &tmp_fltr);
++		if (status) {
++			ret = nse_operate_vsi_list_rule(hw, vsi_handle_arr, 2,
++							vsi_list_id, true,
++							NSE_AQ_OPC_UPDATE_VSI_LIST,
++							new_fltr->lkup_type);
++			if (!ret)
++				ret = nse_aq_alloc_free_vsi_list(hw, &vsi_list_id,
++								 new_fltr->lkup_type,
++								 NSE_AQ_OPC_FREE_RESOURCE);
++			if (ret)
++				nse_err_s(hw, ret, "Failed to release VSI list %u",
++					  vsi_list_id);
++			rte_free(v_map);
++			return status;
++		}
++
++		/* Update software filter DB */
++		cur_fltr->fwd_id.vsi_list_id = vsi_list_id;
++		cur_fltr->fltr_act = NSE_FWD_TO_VSI_LIST;
++
++		m_entry->vsi_list_info = v_map;
++
++		nse_acquire_lock(&sw->vsi_list_lock);
++		list_add_tail(&m_entry->vsi_list_info->list_entry,
++			      &sw->vsi_list_map_head);
++		nse_release_lock(&sw->vsi_list_lock);
++	} else {
++		/*vsi list is existed, add new vsi to it*/
++		u16 vsi_handle = new_fltr->vsi_handle;
++
++		if (!m_entry->vsi_list_info)
++			return NSE_ERR_BAD_PTR;
++
++		/* A rule already exists with the new VSI being added */
++		if (nse_is_bit_set(vsi_handle, m_entry->vsi_list_info->vsi_map))
++			return NSE_SUCCESS;
++
++		/* Update the exsited VSI list with new VSI */
++		vsi_list_id = cur_fltr->fwd_id.vsi_list_id;
++		status = nse_operate_vsi_list_rule(hw, &vsi_handle, 1,
++						   vsi_list_id, false,
++						   NSE_AQ_OPC_UPDATE_VSI_LIST,
++						   new_fltr->lkup_type);
++
++		/* Update software VSI list mapping DB */
 +		if (!status)
-+			*num_nodes_added += num_added;
-+		/* added more nodes than requested ? */
-+		if (*num_nodes_added > num_nodes) {
-+			nse_debug(tc_node->hw, NSE_DBG_SCHED,
-+				  "added extra nodes %d %d",
-+				  num_nodes, *num_nodes_added);
-+			status = NSE_ERR_CFG;
-+			break;
-+		}
-+		/* break if all the nodes are added successfully */
-+		if (!status && (*num_nodes_added == num_nodes))
-+			break;
-+		/* break if the error is not max limit */
-+		if (status && status != NSE_ERR_MAX_LIMIT)
-+			break;
-+		/* Exceeded the max children */
-+		max_child_nodes = si->max_children[parent->layer_id];
-+		/* utilize all the spaces if the parent is not full */
-+		if (parent->num_children < max_child_nodes) {
-+			new_num_nodes = max_child_nodes - parent->num_children;
-+		} else {
-+			/* This parent is full, try the next sibling */
-+			parent = parent->layer_sibling;
-+			/* Don't modify the first node TNID memory if the
-+			 * first node was added already in the above call.
-+			 * Instead send some temp memory for all other
-+			 * recursive calls.
-+			 */
-+			if (num_added)
-+				first_tnid_ptr = &temp;
-+
-+			new_num_nodes = num_nodes - *num_nodes_added;
-+		}
++			nse_set_bit(vsi_handle, m_entry->vsi_list_info->vsi_map);
 +	}
++	if (!status)
++		m_entry->vsi_count++;
 +	return status;
 +}
 +
 +/**
-+ * nse_sched_add_vsi_support_nodes - add VSI supported nodes into Tx tree
-+ * @si: Tx sched information structure
-+ * @vsi_handle: software VSI handle
-+ * @tc_node: pointer to TC node
-+ * @num_nodes: pointer to num nodes array
-+ *
-+ * This function adds the VSI supported nodes into Tx tree including the
-+ * VSI, its parent and intermediate nodes in below layers
++ * nse_release_vsi_list
++ * @hw: pointer to the hardware structure
++ * @vsi_list_id: VSI list ID generated as part of allocate resource
++ * @lkup_type: switch rule filter lookup type
 + */
 +static int
-+nse_sched_add_vsi_support_nodes(struct nse_sched_info *si, u16 vsi_handle,
-+				struct nse_sched_node *tc_node, u16 *num_nodes)
++nse_release_vsi_list(struct nse_hw *hw, u16 vsi_list_id,
++		     enum nse_sw_lkup_type lkup_type)
 +{
-+	struct nse_sched_node *parent = tc_node;
-+	u32 first_node_tnid;
-+	u16 num_added = 0;
-+	u16 i, vsil;
-+
-+	vsil = si->layer_id_vsi;
-+	for (i = si->layer_id_sw_entry_point; i <= vsil; i++) {
-+		int status;
-+
-+		status = nse_sched_add_nodes_to_layer(si, tc_node, parent,
-+						      i, num_nodes[i],
-+						      &first_node_tnid,
-+						      &num_added);
-+		if (status || num_nodes[i] != num_added)
-+			return NSE_ERR_CFG;
-+
-+		/* The newly added node can be a new parent for the next
-+		 * layer nodes
-+		 */
-+		if (num_added)
-+			parent = nse_sched_find_node_by_tnid(tc_node,
-+							     first_node_tnid);
-+		else
-+			parent = list_first_entry_or_null(&parent->direct_children_list,
-+							  struct nse_sched_node,
-+							  direct_sibling);
-+
-+		if (!parent)
-+			return NSE_ERR_CFG;
-+
-+		if (i == vsil)
-+			parent->vsi_handle = vsi_handle;
-+	}
-+
-+	return NSE_SUCCESS;
-+}
-+
-+/**
-+ * nse_sched_add_vsi_to_topo - add a new VSI into tree
-+ * @si: Tx sched information structure
-+ * @tc_node: TC node pointer
-+ * @vsi_handle: software VSI handle
-+ *
-+ * This function adds a new VSI into scheduler tree
-+ */
-+static int nse_sched_add_vsi_to_topo(struct nse_sched_info *si,
-+				     struct nse_sched_node *tc_node,
-+				     u16 vsi_handle)
-+{
-+	u16 num_nodes[NSE_SCH_TREE_MAX_LAYERS_NUM] = { 0 };
-+
-+	/* calculate number of supported nodes needed for this VSI */
-+	nse_sched_calc_vsi_support_nodes(si, tc_node, num_nodes);
-+
-+	/* add VSI supported nodes to TC subtree */
-+	return nse_sched_add_vsi_support_nodes(si, vsi_handle, tc_node, num_nodes);
-+}
-+
-+/**
-+ * nse_alloc_lan_q_ctx - allocate LAN queue contexts for the given VSI and TC
-+ * @hw: pointer to the HW struct
-+ * @vsi_handle: VSI handle
-+ * @tc: TC number
-+ * @new_numqs: number of queues
-+ */
-+static int
-+nse_alloc_lan_q_ctx(struct nse_hw *hw, u16 vsi_handle, u8 tc, u16 new_numqs)
-+{
-+	struct nse_vsi_ctx *vsi_ctx;
-+	struct nse_q_ctx *q_ctx;
-+
-+	vsi_ctx = nse_get_vsi_ctx(hw, vsi_handle);
-+	if (!vsi_ctx)
-+		return NSE_ERR_PARAM;
-+
-+	/* allocate LAN queue contexts */
-+	if (!vsi_ctx->lan_q_ctx[tc]) {
-+		vsi_ctx->lan_q_ctx[tc] = rte_calloc(NULL, new_numqs,
-+						    sizeof(*q_ctx), 0);
-+		if (!vsi_ctx->lan_q_ctx[tc])
-+			return NSE_ERR_NOMEM;
-+
-+		vsi_ctx->lan_q_ctx[tc]->q_handle = NSE_INVAL_Q_HANDLE;
-+		vsi_ctx->lan_q_ctx[tc]->q_tnid = NSE_SCHED_INVAL_TNID;
-+		vsi_ctx->num_lan_q_entries[tc] = new_numqs;
-+
-+		return 0;
-+	}
-+
-+	/* num queues are increased, update the queue contexts */
-+	if (new_numqs > vsi_ctx->num_lan_q_entries[tc]) {
-+		u16 prev_num = vsi_ctx->num_lan_q_entries[tc];
-+
-+		q_ctx = rte_calloc(NULL, new_numqs,
-+				   sizeof(*q_ctx), 0);
-+		if (!q_ctx)
-+			return NSE_ERR_NOMEM;
-+
-+		memcpy(q_ctx, vsi_ctx->lan_q_ctx[tc],
-+		       prev_num * sizeof(*q_ctx));
-+		rte_free(vsi_ctx->lan_q_ctx[tc]);
-+		vsi_ctx->lan_q_ctx[tc] = q_ctx;
-+		vsi_ctx->num_lan_q_entries[tc] = new_numqs;
-+	}
-+
-+	return 0;
-+}
-+
-+/**
-+ * nse_sched_calc_vsi_child_nodes - calculate number of VSI child nodes
-+ * @hw: pointer to the HW struct
-+ * @num_qs: number of queues
-+ * @num_nodes: num nodes array
-+ *
-+ * This function calculates the number of VSI child nodes based on the
-+ * number of queues.
-+ */
-+static void
-+nse_sched_calc_vsi_child_nodes(struct nse_hw *hw, u16 num_qs, u16 *num_nodes)
-+{
-+	struct nse_sched_info *si = &hw->port_info->sched_info;
-+	u16 qgl = si->layer_id_qgrp;
-+	u16 vsil = si->layer_id_vsi;
-+	u16 num = num_qs, i;
-+
-+	/* calculate num nodes from queue group to VSI layer */
-+	for (i = qgl; i > vsil; i--) {
-+		/* round to the next integer if there is a remainder */
-+		num = DIV_ROUND_UP(num, si->max_children[i]);
-+
-+		/* need at least one node */
-+		num_nodes[i] = num ? num : 1;
-+	}
-+
-+	nse_debug(hw, NSE_DBG_SCHED, "[%s] computes num_nodes[] =", __func__);
-+	for (i = vsil + 1; i <= qgl; i++)
-+		nse_debug(hw, NSE_DBG_SCHED,
-+			  "\t num_nodes[layer_id = %d (%s)] = %d",
-+			  i, si->layers_info[i].layer_name, num_nodes[i]);
-+}
-+
-+static int
-+nse_sched_add_vsi_child_nodes(struct nse_sched_info *si, u16 vsi_handle,
-+			      struct nse_sched_node *tc_node, u16 *num_nodes,
-+			      u8 owner)
-+{
-+	struct nse_sched_node *parent, *node;
-+	u16 qgl = si->layer_id_qgrp;
-+	u16 vsil = si->layer_id_vsi;
-+	u16 num_added = 0, i;
-+	u32 first_node_tnid;
-+
-+	parent = nse_sched_get_vsi_node(si, tc_node, vsi_handle);
-+
-+	for (i = vsil + 1; i <= qgl; i++) {
-+		int status;
-+
-+		if (!parent)
-+			return NSE_ERR_CFG;
-+
-+		status = nse_sched_add_nodes_to_layer(si, tc_node, parent, i,
-+						      num_nodes[i],
-+						      &first_node_tnid,
-+						      &num_added);
-+		if (status || num_nodes[i] != num_added)
-+			return NSE_ERR_CFG;
-+
-+		/* The newly added node can be a new parent for the next
-+		 * layer nodes
-+		 */
-+		if (num_added) {
-+			parent = nse_sched_find_node_by_tnid(tc_node,
-+							     first_node_tnid);
-+			node = parent;
-+			while (node) {
-+				node->owner = owner;
-+				node = node->layer_sibling;
-+			}
-+		} else {
-+			parent = list_first_entry_or_null(&parent->direct_children_list,
-+							  struct nse_sched_node,
-+							  direct_sibling);
-+		}
-+	}
-+
-+	return 0;
-+}
-+
-+static int
-+nse_sched_update_vsi_child_nodes(struct nse_hw *hw, u16 vsi_handle,
-+				 u8 tc, u16 new_numqs, u8 owner)
-+{
-+	u16 new_num_nodes[NSE_SCH_TREE_MAX_LAYERS_NUM] = { 0 };
-+	struct nse_sched_info *si = &hw->port_info->sched_info;
-+	struct nse_sched_node *vsi_node;
-+	struct nse_sched_node *tc_node;
-+	struct nse_vsi_ctx *vsi_ctx;
-+	int status = NSE_SUCCESS;
-+	u16 prev_numqs;
-+
-+	tc_node = nse_sched_get_tc_node(si, tc);
-+	if (!tc_node)
-+		return NSE_ERR_CFG;
-+
-+	vsi_node = nse_sched_get_vsi_node(si, tc_node, vsi_handle);
-+	if (!vsi_node)
-+		return NSE_ERR_CFG;
-+
-+	vsi_ctx = nse_get_vsi_ctx(hw, vsi_handle);
-+	if (!vsi_ctx)
-+		return NSE_ERR_PARAM;
-+
-+	prev_numqs = vsi_ctx->sched.max_lanq[tc];
-+
-+	/* num queues are not changed or less than the previous number */
-+	if (new_numqs <= prev_numqs)
-+		return status;
-+
-+	status = nse_alloc_lan_q_ctx(hw, vsi_handle, tc, new_numqs);
-+	if (status)
-+		return status;
-+
-+	if (new_numqs)
-+		nse_sched_calc_vsi_child_nodes(hw, new_numqs, new_num_nodes);
-+
-+	/* Keep the max number of queue configuration all the time. Update the
-+	 * tree only if number of queues > previous number of queues. This may
-+	 * leave some extra nodes in the tree if number of queues < previous
-+	 * number but that wouldn't harm anything. Removing those extra nodes
-+	 * may complicate the code if those nodes are part of SRL or
-+	 * individually rate limited.
++	/* Free the vsi_list resource that we allocated. It is assumed that the
++	 * list is empty at this point.
 +	 */
-+	status = nse_sched_add_vsi_child_nodes(si, vsi_handle, tc_node,
-+					       new_num_nodes, owner);
-+	if (status)
-+		return status;
++	return nse_aq_alloc_free_vsi_list(hw, &vsi_list_id, lkup_type,
++					  NSE_AQ_OPC_FREE_RESOURCE);
++}
 +
-+	vsi_ctx->sched.max_lanq[tc] = new_numqs;
++/**
++ * nse_find_rule_entry - Search a rule entry
++ * @list_head: head of rule list
++ * @f_info: rule information
++ *
++ * Helper function to search for a given rule entry
++ * Returns pointer to entry storing the rule if found
++ */
++static struct nse_fltr_mgmt_list_entry *
++nse_find_rule_entry(struct list_head *list_head,
++		    struct nse_fltr_info *f_info)
++{
++	struct nse_fltr_mgmt_list_entry *list_itr, *ret = NULL;
++
++	list_for_each_entry(list_itr, list_head, list_entry) {
++		if (!memcmp(&f_info->l_data, &list_itr->fltr_info.l_data,
++			    sizeof(f_info->l_data)) &&
++		    f_info->dir == list_itr->fltr_info.dir &&
++		    f_info->sw_id == list_itr->fltr_info.sw_id) {
++			ret = list_itr;
++			break;
++		}
++	}
++	return ret;
++}
++
++/**
++ * nse_add_rule_internal - add rule for a given lookup type
++ * @hw: pointer to the hardware structure
++ * @lut: lut table for which rule has to be added
++ * @f_entry: structure containing MAC forwarding information
++ *
++ * Adds or updates the rule lists for a given recipe
++ */
++static int
++nse_add_rule_internal(struct nse_hw *hw, struct nse_lut_info *lut,
++		      struct nse_fltr_list_entry *f_entry)
++{
++	struct nse_fltr_info *new_fltr, *cur_fltr;
++	struct nse_fltr_mgmt_list_entry *m_entry;
++	struct nse_lock *rule_lock;
++	int status = NSE_SUCCESS;
++
++	if (!nse_is_vsi_valid(hw, f_entry->fltr_info.vsi_handle))
++		return NSE_ERR_PARAM;
++
++	if (f_entry->fltr_info.fltr_act == NSE_FWD_TO_VSI)
++		f_entry->fltr_info.fwd_id.hw_vsi_id =
++			nse_get_hw_vsi_num(hw, f_entry->fltr_info.vsi_handle);
++
++	rule_lock = &lut->filt_rule_lock;
++
++	nse_acquire_lock(rule_lock);
++	new_fltr = &f_entry->fltr_info;
++	m_entry = nse_find_rule_entry(&lut->filt_rules, new_fltr);
++	if (!m_entry) {
++		status = nse_create_pkt_fwd_rule(hw, lut, f_entry);
++		goto unlock;
++	}
++
++	cur_fltr = &m_entry->fltr_info;
++	status = nse_add_update_vsi_list(hw, m_entry, cur_fltr, new_fltr);
++
++unlock:
++	nse_release_lock(rule_lock);
++	return status;
++}
++
++/**
++ * nse_add_mac_rule - Add a MAC address based filter rule
++ * @hw: pointer to the hardware structure
++ * @m_list: list of MAC addresses and forwarding information
++ */
++int nse_add_mac_rule(struct nse_hw *hw, struct list_head *m_list)
++{
++	struct nse_lut_info *lut = &hw->switch_info->lut_list[NSE_SW_LKUP_MAC];
++	struct nse_fltr_list_entry *m_list_itr;
++
++	list_for_each_entry(m_list_itr, m_list, list_entry) {
++		u8 *addr = &m_list_itr->fltr_info.l_data.mac.mac_addr[0];
++
++		if (m_list_itr->fltr_info.lkup_type != NSE_SW_LKUP_MAC ||
++		    is_zero_ether_addr(addr))
++			return NSE_ERR_PARAM;
++
++		/*add the rule one by one */
++		m_list_itr->status = nse_add_rule_internal(hw, lut, m_list_itr);
++		if (m_list_itr->status)
++			return m_list_itr->status;
++	}
 +
 +	return NSE_SUCCESS;
 +}
 +
 +/**
-+ * nse_sched_cfg_vsi - configure the new/existing VSI
-+ * @si: Tx sched information structure
-+ * @tc_node: TC node pointer
-+ * @vsi_handle: software VSI handle
-+ * @tc: TC number
-+ * @maxqs: max number of queues
-+ * @owner: LAN or RDMA
-+ * @enable: TC enabled or disabled
-+ *
-+ * This function adds/updates VSI nodes based on the number of queues. If TC is
-+ * enabled and VSI is in suspended state then resume the VSI back. If TC is
-+ * disabled then suspend the VSI if it is not already.
++ * nse_add_eth_mac_rule - Add ethertype and MAC based filter rule
++ * @hw: pointer to the hardware structure
++ * @em_list: list of ether type MAC filter, MAC is optional
 + */
-+int
-+nse_sched_cfg_vsi(struct nse_sched_info *si, struct nse_sched_node *tc_node,
-+		  u16 vsi_handle, u8 tc, u16 maxqs, u8 owner, bool enable)
++int nse_add_eth_mac_rule(struct nse_hw *hw, struct list_head *em_list)
 +{
-+	struct nse_hw *hw = tc_node->hw;
-+	struct nse_sched_node *vsi_node;
-+	struct nse_vsi_ctx *vsi_ctx;
-+	int status = NSE_SUCCESS;
++	struct nse_fltr_list_entry *em_list_itr;
 +
-+	nse_debug(hw, NSE_DBG_SCHED,
-+		  "sched_cfg_vsi(vsi_handle=%d, tc=%d, maxqs=%d, owner=%d, enable=%d)",
-+		  vsi_handle, tc, maxqs, owner, enable);
++	list_for_each_entry(em_list_itr, em_list, list_entry) {
++		enum nse_sw_lkup_type l_type;
++		struct nse_lut_info *lut;
 +
-+	vsi_ctx = nse_get_vsi_ctx(hw, vsi_handle);
-+	if (!vsi_ctx)
++		l_type = em_list_itr->fltr_info.lkup_type;
++		lut = &hw->switch_info->lut_list[l_type];
++
++		if (l_type != NSE_SW_LKUP_ETHERTYPE_MAC &&
++		    l_type != NSE_SW_LKUP_ETHERTYPE)
++			return NSE_ERR_PARAM;
++
++		em_list_itr->status = nse_add_rule_internal(hw, lut,
++							    em_list_itr);
++		if (em_list_itr->status)
++			return em_list_itr->status;
++	}
++	return NSE_SUCCESS;
++}
++
++/**
++ * nse_rem_update_vsi_list
++ * @hw: pointer to the hardware structure
++ * @vsi_handle: VSI handle of the VSI to remove
++ * @fm_entry: filter management entry for which the VSI list management needs to
++ *            be done
++ */
++static int
++nse_rem_update_vsi_list(struct nse_hw *hw, u16 vsi_handle,
++			struct nse_fltr_mgmt_list_entry *fm_entry)
++{
++	struct nse_vsi_list_map_info *vsi_list_info = fm_entry->vsi_list_info;
++	struct nse_fltr_info tmp_fltr_info = fm_entry->fltr_info;
++	u16 vsi_handle_arr[2], num_vsi = 1;
++	u16 vsi_list_id, rem_vsi_handle;
++	enum nse_sw_lkup_type lkup_type;
++	int status, ret;
++
++	if (fm_entry->fltr_info.fltr_act != NSE_FWD_TO_VSI_LIST ||
++	    fm_entry->vsi_count == 0)
 +		return NSE_ERR_PARAM;
 +
-+	vsi_node = nse_sched_get_vsi_node(si, tc_node, vsi_handle);
++	/* A rule with the VSI being removed does not exist */
++	if (!nse_is_bit_set(vsi_handle, vsi_list_info->vsi_map))
++		return NSE_ERR_DOES_NOT_EXIST;
 +
-+	/* suspend the VSI if TC is not enabled */
-+	if (!enable) {
-+		if (vsi_node && vsi_node->in_use) {
-+			status = nse_sched_suspend_node_one(hw, vsi_node->tnid);
-+			if (!status)
-+				vsi_node->in_use = false;
-+		}
-+		return status;
-+	}
++	lkup_type = fm_entry->fltr_info.lkup_type;
++	vsi_list_id = fm_entry->fltr_info.fwd_id.vsi_list_id;
 +
-+	/* TC is enabled, if it is a new VSI then add it to the tree */
-+	if (!vsi_node) {
-+		status = nse_sched_add_vsi_to_topo(si, tc_node, vsi_handle);
++	if (fm_entry->vsi_count > 2) {
++		status = nse_operate_vsi_list_rule(hw, &vsi_handle, 1,
++						   vsi_list_id, true,
++						   NSE_AQ_OPC_UPDATE_VSI_LIST,
++						   lkup_type);
 +		if (status)
 +			return status;
 +
-+		vsi_node = nse_sched_get_vsi_node(si, tc_node, vsi_handle);
-+		if (!vsi_node)
-+			return NSE_ERR_CFG;
-+
-+		vsi_ctx->sched.vsi_node[tc] = vsi_node;
-+		vsi_node->in_use = true;
-+		/* invalidate the max queues whenever VSI gets added first time
-+		 * into the scheduler tree (boot or after reset). We need to
-+		 * recreate the child nodes all the time in these cases.
-+		 */
-+		vsi_ctx->sched.max_lanq[tc] = 0;
++		fm_entry->vsi_count--;
++		nse_clear_bit(vsi_handle, vsi_list_info->vsi_map);
++		return NSE_SUCCESS;
 +	}
 +
-+	/* update the VSI child nodes */
-+	status = nse_sched_update_vsi_child_nodes(hw, vsi_handle, tc, maxqs,
-+						  owner);
++	vsi_handle_arr[0] = vsi_handle;
++	rem_vsi_handle = vsi_handle;
++	if (fm_entry->vsi_count == 2) {
++		nse_for_each_set_bit(rem_vsi_handle, vsi_list_info->vsi_map, NSE_MAX_VSI) {
++			if (rem_vsi_handle != vsi_handle)
++				break;
++		}
++		vsi_handle_arr[num_vsi++] = rem_vsi_handle;
++	}
++	if (!nse_is_vsi_valid(hw, rem_vsi_handle))
++		return NSE_ERR_CFG;
++
++	/* Keep the remaining VSI reachable before emptying the list. */
++	tmp_fltr_info.fltr_act = NSE_FWD_TO_VSI;
++	tmp_fltr_info.fwd_id.hw_vsi_id = nse_get_hw_vsi_num(hw, rem_vsi_handle);
++	tmp_fltr_info.vsi_handle = rem_vsi_handle;
++	status = nse_update_pkt_fwd_rule(hw, &tmp_fltr_info);
 +	if (status)
 +		return status;
 +
-+	/* TC is enabled, resume the VSI if it is in the suspend state */
-+	if (!vsi_node->in_use) {
-+		status = nse_sched_resume_node_one(hw, vsi_node->tnid);
-+		if (!status)
-+			vsi_node->in_use = true;
++	status = nse_operate_vsi_list_rule(hw, vsi_handle_arr, num_vsi,
++					   vsi_list_id, true,
++					   NSE_AQ_OPC_UPDATE_VSI_LIST,
++					   lkup_type);
++	if (status)
++		goto restore_rule;
++
++	status = nse_release_vsi_list(hw, vsi_list_id, lkup_type);
++	if (status) {
++		ret = nse_operate_vsi_list_rule(hw, vsi_handle_arr, num_vsi,
++						vsi_list_id, false,
++						NSE_AQ_OPC_UPDATE_VSI_LIST,
++						lkup_type);
++		if (ret) {
++			nse_err_s(hw, ret, "Failed to restore VSI list %u",
++				  vsi_list_id);
++			return status;
++		}
++		goto restore_rule;
 +	}
 +
++	fm_entry->fltr_info = tmp_fltr_info;
++	fm_entry->vsi_count = 1;
++	nse_acquire_lock(&hw->switch_info->vsi_list_lock);
++	list_del(&vsi_list_info->list_entry);
++	nse_release_lock(&hw->switch_info->vsi_list_lock);
++	rte_free(vsi_list_info);
++	fm_entry->vsi_list_info = NULL;
++	return NSE_SUCCESS;
++
++restore_rule:
++	ret = nse_update_pkt_fwd_rule(hw, &fm_entry->fltr_info);
++	if (ret)
++		nse_err_s(hw, ret, "Failed to restore forwarding rule %u",
++			  fm_entry->fltr_info.fltr_node_id);
 +	return status;
 +}
 +
 +/**
-+ * nse_sched_is_leaf_node_present - check for a leaf node in the sub-tree
-+ * @node: pointer to the sub-tree node
-+ *
-+ * This function checks for a leaf node presence in a given sub-tree node.
++ * nse_remove_rule_internal - Remove a filter rule of a given type
++ * @hw: pointer to the hardware structure
++ * @lut: lut info for which the rule needs to removed
++ * @f_entry: rule entry containing filter information
 + */
-+static bool nse_sched_is_leaf_node_present(struct nse_sched_node *node)
++static int
++nse_remove_rule_internal(struct nse_hw *hw, struct nse_lut_info *lut,
++		   struct nse_fltr_list_entry *f_entry)
 +{
-+	struct nse_hw *hw = node->hw;
-+	struct nse_sched_node *child;
-+	struct nse_sched_info *si;
++	struct nse_fltr_mgmt_list_entry *fm_entry;
++	struct nse_lock *rule_lock;
++	bool remove_node = false;
++	int status = NSE_SUCCESS;
++	u16 vsi_handle;
 +
-+	si = &hw->port_info->sched_info;
-+	list_for_each_entry(child, &node->direct_children_list,
-+			    direct_sibling) {
-+		if (nse_sched_is_leaf_node_present(child))
-+			return true;
++	if (!nse_is_vsi_valid(hw, f_entry->fltr_info.vsi_handle))
++		return NSE_ERR_PARAM;
++
++	f_entry->fltr_info.fwd_id.hw_vsi_id =
++		nse_get_hw_vsi_num(hw, f_entry->fltr_info.vsi_handle);
++
++	rule_lock = &lut->filt_rule_lock;
++	nse_acquire_lock(rule_lock);
++	fm_entry = nse_find_rule_entry(&lut->filt_rules, &f_entry->fltr_info);
++	if (!fm_entry) {
++		status = NSE_ERR_DOES_NOT_EXIST;
++		goto exit;
 +	}
 +
-+	/* check for a leaf node */
-+	return (node->layer_id == si->layer_id_leaf);
++	if (fm_entry->fltr_info.fltr_act != NSE_FWD_TO_VSI_LIST) {
++		if (fm_entry->fltr_info.fltr_act == NSE_FWD_TO_VSI &&
++		    fm_entry->fltr_info.vsi_handle != f_entry->fltr_info.vsi_handle) {
++			status = NSE_ERR_DOES_NOT_EXIST;
++			goto exit;
++		}
++		remove_node = true;
++	} else if (!fm_entry->vsi_list_info) {
++		status = NSE_ERR_DOES_NOT_EXIST;
++		goto exit;
++	} else if (rte_atomic_load_explicit(&fm_entry->vsi_list_info->ref_cnt,
++					    rte_memory_order_relaxed) > 1) {
++		/*not used now*/
++		rte_atomic_fetch_sub_explicit(&fm_entry->vsi_list_info->ref_cnt, 1,
++					      rte_memory_order_seq_cst);
++		remove_node = true;
++	} else {
++		/* a ref_cnt of 1 indicates the vsi_list is only used by one rule.
++		 * so clear the given vsi, remove rule when vsi list is empty
++		 */
++		vsi_handle = f_entry->fltr_info.vsi_handle;
++		status = nse_rem_update_vsi_list(hw, vsi_handle, fm_entry);
++		if (status)
++			goto exit;
++		/* A one-member list is converted before removing its rule. */
++		if (fm_entry->fltr_info.fltr_act == NSE_FWD_TO_VSI &&
++		    fm_entry->fltr_info.vsi_handle == vsi_handle)
++			remove_node = true;
++	}
++
++	if (remove_node) {
++		/* Remove the lut node */
++		struct nse_aqc_lut_node_elem *lut_node;
++		struct nse_aqc_lut_nodes *buf;
++		u16 buf_size;
++
++		buf_size = nse_struct_size(buf, elem, 1);
++		buf = rte_zmalloc(NULL, buf_size, 0);
++		if (!buf) {
++			status = NSE_ERR_NOMEM;
++			goto exit;
++		}
++
++		buf->count = cpu_to_le16(1);
++		lut_node = buf->elem;
++		nse_fill_lut_node(hw, &fm_entry->fltr_info, lut_node,
++				  NSE_AQ_OPC_REMOVE_LUT_NODE);
++
++		status = nse_aq_lut_nodes(hw, buf, buf_size,
++					  NSE_AQ_OPC_REMOVE_LUT_NODE);
++
++		rte_free(buf);
++		if (status)
++			goto exit;
++
++		/* Remove the software filter DB entry from the list */
++		list_del(&fm_entry->list_entry);
++		rte_free(fm_entry);
++	}
++exit:
++	nse_release_lock(rule_lock);
++	return status;
 +}
 +
 +/**
-+ * nse_sched_rm_vsi_cfg - remove the VSI and its children nodes
-+ * @hw: pointer to the HW struct
-+ * @vsi_handle: software VSI handle
-+ * @owner: LAN or RDMA
-+ *
-+ * This function removes the VSI and its LAN or RDMA children nodes from the
-+ * scheduler tree.
++ * nse_remove_rule_list - Remove filter rules of the allowed lookup types
++ * @hw: pointer to the hardware structure
++ * @list: list of filter entries to remove
++ * @allowed_types: bitmap of lookup types accepted in the list
 + */
 +int
-+nse_sched_rm_vsi_cfg(struct nse_hw *hw, u16 vsi_handle, u8 owner)
++nse_remove_rule_list(struct nse_hw *hw, struct list_head *list,
++		     u32 allowed_types)
 +{
-+	struct nse_sched_info *si = &hw->port_info->sched_info;
-+	struct nse_vsi_ctx *vsi_ctx;
-+	int status = NSE_ERR_PARAM;
-+	u8 i;
++	struct nse_fltr_list_entry *entry;
 +
-+	nse_debug(hw, NSE_DBG_SCHED, "[%s]: (vsi_handle=%d, owner=%d)",
-+		  __func__, vsi_handle, owner);
++	if (!list)
++		return NSE_ERR_PARAM;
++
++	list_for_each_entry(entry, list, list_entry) {
++		enum nse_sw_lkup_type l_type = entry->fltr_info.lkup_type;
++		struct nse_lut_info *lut;
++
++		if ((u32)l_type >= NSE_SW_LKUP_LAST ||
++		    !(allowed_types & RTE_BIT32(l_type)))
++			return NSE_ERR_PARAM;
++
++		lut = &hw->switch_info->lut_list[l_type];
++		entry->status = nse_remove_rule_internal(hw, lut, entry);
++		if (entry->status)
++			return entry->status;
++	}
++
++	return NSE_SUCCESS;
++}
++
++/**
++ * nse_add_entry_to_vsi_fltr_list - Add copy of fltr_list_entry to remove list
++ * @hw: pointer to the hardware structure
++ * @vsi_handle: VSI handle to remove filters from
++ * @vsi_list_head: pointer to the list to add entry to
++ * @fi: pointer to fltr_info of filter entry to copy & add
++ *
++ * Helper function, used when creating a list of filters to remove from
++ * a specific VSI. The entry added to vsi_list_head is a COPY of the
++ * original filter entry, with the exception of fltr_info.fltr_act and
++ * fltr_info.fwd_id fields. These are set such that later logic can
++ * extract which VSI to remove the fltr from, and pass on that information.
++ */
++static int
++nse_add_entry_to_vsi_fltr_list(struct nse_hw *hw, u16 vsi_handle,
++			       struct list_head *vsi_list_head,
++			       struct nse_fltr_info *fi)
++{
++	struct nse_fltr_list_entry *tmp;
++
++	/* this memory is freed up in the caller function
++	 * once filters for this VSI are removed
++	 */
++	tmp = rte_zmalloc(NULL, sizeof(*tmp), 0);
++	if (!tmp)
++		return NSE_ERR_NOMEM;
++
++	tmp->fltr_info = *fi;
++
++	/* Overwrite these fields to indicate which VSI to remove filter from,
++	 * so find and remove logic can extract the information from the
++	 * list entries. Note that original entries will still have proper values.
++	 */
++	tmp->fltr_info.fltr_act = NSE_FWD_TO_VSI;
++	tmp->fltr_info.vsi_handle = vsi_handle;
++	tmp->fltr_info.fwd_id.hw_vsi_id = nse_get_hw_vsi_num(hw, vsi_handle);
++
++	list_add_tail(&tmp->list_entry, vsi_list_head);
++
++	return NSE_SUCCESS;
++}
++
++/**
++ * nse_vsi_uses_fltr - Determine if given VSI uses specified filter
++ * @fm_entry: filter entry to inspect
++ * @vsi_handle: VSI handle to compare with filter info
++ */
++static bool
++nse_vsi_uses_fltr(struct nse_fltr_mgmt_list_entry *fm_entry, u16 vsi_handle)
++{
++	return ((fm_entry->fltr_info.fltr_act == NSE_FWD_TO_VSI &&
++		fm_entry->fltr_info.vsi_handle == vsi_handle) ||
++		(fm_entry->fltr_info.fltr_act == NSE_FWD_TO_VSI_LIST &&
++		fm_entry->vsi_list_info &&
++		(nse_is_bit_set(vsi_handle, fm_entry->vsi_list_info->vsi_map))));
++}
++
++/**
++ * nse_add_to_vsi_fltr_list - Add VSI filters to the list
++ * @hw: pointer to the hardware structure
++ * @vsi_handle: VSI handle to remove filters from
++ * @lkup_list_head: pointer to the list that has certain lookup type filters
++ * @vsi_list_head: pointer to the list pertaining to VSI with vsi_handle
++ *
++ * Locates all filters in lkup_list_head that are used by the given VSI,
++ * and adds COPIES of those entries to vsi_list_head (intended to be used
++ * to remove the listed filters).
++ * Note that this means all entries in vsi_list_head must be explicitly
++ * deallocated by the caller when done with list.
++ */
++static int
++nse_add_to_vsi_fltr_list(struct nse_hw *hw, u16 vsi_handle,
++			 struct list_head *lkup_list_head,
++			 struct list_head *vsi_list_head)
++{
++	struct nse_fltr_mgmt_list_entry *fm_entry;
++	int status = NSE_SUCCESS;
 +
 +	if (!nse_is_vsi_valid(hw, vsi_handle))
-+		return status;
++		return NSE_ERR_PARAM;
 +
-+	nse_acquire_lock(&si->sched_lock);
++	list_for_each_entry(fm_entry, lkup_list_head, list_entry) {
++		if (!nse_vsi_uses_fltr(fm_entry, vsi_handle))
++			continue;
 +
-+	vsi_ctx = nse_get_vsi_ctx(hw, vsi_handle);
-+	if (!vsi_ctx)
++		status = nse_add_entry_to_vsi_fltr_list(hw, vsi_handle,
++							vsi_list_head,
++							&fm_entry->fltr_info);
++		if (status)
++			return status;
++	}
++	return status;
++}
++
++/**
++ * nse_remove_vsi_lkup_fltr - Remove lookup type filters for a VSI
++ * @hw: pointer to the hardware structure
++ * @vsi_handle: VSI handle to remove filters from
++ * @lkup_type: switch rule filter lookup type
++ */
++static void
++nse_remove_vsi_lkup_fltr(struct nse_hw *hw, u16 vsi_handle,
++			 enum nse_sw_lkup_type lkup_type)
++{
++	struct nse_lut_info *lut = &hw->switch_info->lut_list[lkup_type];
++	struct nse_fltr_list_entry *f_entry;
++	struct list_head remove_list_head;
++	struct nse_fltr_list_entry *tmp;
++	struct list_head *rule_head;
++	struct nse_lock *rule_lock;
++	int status;
++
++	init_list_head(&remove_list_head);
++	rule_lock = &lut->filt_rule_lock;
++	rule_head = &lut->filt_rules;
++	nse_acquire_lock(rule_lock);
++	/* copy filter enties of this vsi from software DB to tmp list head
++	 * [Note] struct in rule_head is nse_fltr_mgmt_list_entry,
++	 *        but struct in remove_list_head is nse_fltr_list_entry
++	 */
++	status = nse_add_to_vsi_fltr_list(hw, vsi_handle, rule_head,
++					  &remove_list_head);
++	nse_release_lock(rule_lock);
++	if (status)
++		goto free_fltr_list;
++
++	/*remove the list entries including firmware and software DBs*/
++	switch (lkup_type) {
++	case NSE_SW_LKUP_MAC:
++	case NSE_SW_LKUP_VLAN:
++	case NSE_SW_LKUP_MAC_VLAN:
++	case NSE_SW_LKUP_ETHERTYPE:
++	case NSE_SW_LKUP_ETHERTYPE_MAC:
++	case NSE_SW_LKUP_PROMISC:
++	case NSE_SW_LKUP_PROMISC_VLAN:
++		nse_remove_rule_list(hw, &remove_list_head, RTE_BIT32(lkup_type));
++		break;
++	case NSE_SW_LKUP_BMC_MAC:
++		nse_debug(hw, NSE_DBG_SW, "BMC MAC should be removed by fw event");
++		break;
++	case NSE_SW_LKUP_ROCE_MAC:
++	case NSE_SW_LKUP_LAST:
++		nse_debug(hw, NSE_DBG_SW, "Unsupported lookup type");
++		break;
++	}
++
++free_fltr_list:
++	list_for_each_entry_safe(f_entry, tmp, &remove_list_head, list_entry) {
++		list_del(&f_entry->list_entry);
++		rte_free(f_entry);
++	}
++}
++
++/**
++ * nse_remove_vsi_fltr_rule - Remove all filters for a VSI
++ * @hw: pointer to the hardware structure
++ * @vsi_handle: VSI handle to remove filters from
++ */
++void
++nse_remove_vsi_fltr_rule(struct nse_hw *hw, u16 vsi_handle)
++{
++	nse_remove_vsi_lkup_fltr(hw, vsi_handle, NSE_SW_LKUP_MAC);
++	nse_remove_vsi_lkup_fltr(hw, vsi_handle, NSE_SW_LKUP_MAC_VLAN);
++	nse_remove_vsi_lkup_fltr(hw, vsi_handle, NSE_SW_LKUP_VLAN);
++	nse_remove_vsi_lkup_fltr(hw, vsi_handle, NSE_SW_LKUP_ETHERTYPE);
++	nse_remove_vsi_lkup_fltr(hw, vsi_handle,
++				 NSE_SW_LKUP_ETHERTYPE_MAC);
++	nse_remove_vsi_lkup_fltr(hw, vsi_handle, NSE_SW_LKUP_PROMISC);
++	nse_remove_vsi_lkup_fltr(hw, vsi_handle,
++				 NSE_SW_LKUP_PROMISC_VLAN);
++}
+diff --git a/drivers/net/nse/nse_switch.h b/drivers/net/nse/nse_switch.h
+index ba79e23cb2..5859dc3749 100644
+--- a/drivers/net/nse/nse_switch.h
++++ b/drivers/net/nse/nse_switch.h
+@@ -6,6 +6,10 @@
+ 
+ #define NSE_MAX_FLOW_ENCAP_CNT		2
+ 
++#define NSE_FLTR_RX		BIT(0)
++#define NSE_FLTR_TX		BIT(1)
++#define NSE_FLTR_TX_RX		(NSE_FLTR_RX | NSE_FLTR_TX)
++
+ enum nse_sw_mode {
+ 	NSE_SW_MODE_LEGACY = 0,
+ 	NSE_SW_MODE_SWITCHDEV,
+@@ -106,6 +110,16 @@ struct nse_fltr_info {
+ 	u8 lan_en;
+ };
+ 
++#define NSE_FILTER_DIR_INVD 0xFFFF
++#define NSE_FILTER_DIR_RX   0
++#define NSE_FILTER_DIR_TX   1
++
++struct nse_fltr_list_entry {
++	struct list_head list_entry;
++	int status;
++	struct nse_fltr_info fltr_info;
++};
++
+ struct nse_fltr_mgmt_list_entry {
+ 	/* back pointer to VSI list ID to VSI list mapping */
+ 	struct nse_vsi_list_map_info *vsi_list_info;
+@@ -115,8 +129,16 @@ struct nse_fltr_mgmt_list_entry {
+ 	struct nse_fltr_info fltr_info;
+ };
+ 
++#define NSE_NODE_STATE_ID_INVALD	0xffff
++
+ int nse_get_initial_sw_cfg(struct nse_hw *hw);
+ int nse_init_sw_fltr_mgmt(struct nse_hw *hw);
+ void nse_cleanup_sw_fltr_mgmt(struct nse_hw *hw);
+ 
++int nse_add_mac_rule(struct nse_hw *hw, struct list_head *m_list);
++int nse_add_eth_mac_rule(struct nse_hw *hw, struct list_head *em_list);
++int nse_remove_rule_list(struct nse_hw *hw, struct list_head *list,
++			 u32 allowed_types);
++void nse_remove_vsi_fltr_rule(struct nse_hw *hw, u16 vsi_handle);
++
+ #endif /* _NSE_SWITCH_H_ */
+diff --git a/drivers/net/nse/nse_switch_legacy.c b/drivers/net/nse/nse_switch_legacy.c
+new file mode 100644
+index 0000000000..2cf6ebdb63
+--- /dev/null
++++ b/drivers/net/nse/nse_switch_legacy.c
+@@ -0,0 +1,963 @@
++/* SPDX-License-Identifier: BSD-3-Clause */
++/* Copyright (c) 2015 - 2026 Beijing WangXun Technology Co., Ltd. */
++
++#include "nse_type.h"
++#include "nse_common.h"
++#include "nse_logs.h"
++#include "nse_lib.h"
++#include "nse_switch_legacy.h"
++
++static int
++nse_aq_cfg_legacy_sw_fltr(struct nse_hw *hw, void *buf, u16 buf_size,
++			  enum nse_adminq_opc_category_switch_subcodes opc)
++{
++	struct nse_aq_desc desc;
++	int status;
++
++	if (opc != NSE_AQ_OPC_SET_LEGACY_FILTER &&
++	    opc != NSE_AQ_OPC_GET_LEGACY_FILTER)
++		return NSE_ERR_PARAM;
++
++	nse_fill_dflt_aq_desc(&desc, NSE_AQ_OPC_CATEGORY_SWITCH, opc);
++
++	status = nse_aq_send_cmd(hw, &desc, buf, buf_size);
++	if (opc != NSE_AQ_OPC_SET_LEGACY_FILTER &&
++	    hw->adminq.sq_last_status == NSE_AQ_RC_ENOENT)
++		status = NSE_ERR_DOES_NOT_EXIST;
++
++	return status;
++}
++
++static int
++nse_legacy_sw_sync_mac_table(struct nse_hw *hw)
++{
++	struct nse_legacy_switch *sw = hw->legacy_switch;
++	struct nse_aqc_legacy_fltrs *buf = NULL;
++	struct nse_aqc_legacy_fltr_elem *elem;
++	int status = NSE_SUCCESS;
++	u16 i, buf_size;
++
++	buf_size = nse_struct_size(buf, elem, 1);
++	buf = rte_zmalloc(NULL, buf_size, 0);
++	if (!buf)
++		return NSE_ERR_NOMEM;
++
++	buf->count = cpu_to_le16(1);
++	elem = buf->elem;
++	elem->fltr_type = cpu_to_le16(NSE_AQC_LEGACY_MAC_FLTR);
++
++	for (i = 0; i < sw->num_mac_entries; i++) {
++		if (!(sw->mac_table[i].state & NSE_FLTR_STATE_MODIFIED))
++			continue;
++
++		u32 mac_fltr_reg0 = 0, mac_fltr_reg1 = 0;
++		u8 *addr = sw->mac_table[i].addr;
++		u16 addr_hi16;
++
++		elem->index = cpu_to_le16(i);
++		addr_hi16 = ((u32)addr[1] | ((u32)addr[0] << 8));
++		if (sw->mac_table[i].state & NSE_FLTR_STATE_IN_USE) {
++			mac_fltr_reg1 |= NSE_LEGACY_MAC_FLTR_EN;
++			mac_fltr_reg1 |= NSE_LEGACY_MAC_FLTR_VSI_LIST(sw->mac_table[i].vsi_list);
++			mac_fltr_reg1 |= NSE_LEGACY_MAC_FLTR_ADDR_HIGH_16(addr_hi16);
++			mac_fltr_reg0 = ((u32)addr[5] | ((u32)addr[4] << 8) |
++					((u32)addr[3] << 16) | ((u32)addr[2] << 24));
++		} else { /* remove */
++			mac_fltr_reg1 &= ~NSE_LEGACY_MAC_FLTR_EN;
++		}
++
++		elem->content0 = cpu_to_le32(mac_fltr_reg0);
++		elem->content1 = cpu_to_le32(mac_fltr_reg1);
++
++		nse_debug(hw, NSE_DBG_SW,
++			  "Real to config hw mac filter, idx = %d, reg0 = 0x%x, reg1 = 0x%x",
++			  i, mac_fltr_reg0, mac_fltr_reg1);
++		status = nse_aq_cfg_legacy_sw_fltr(hw, buf, buf_size,
++						   NSE_AQ_OPC_SET_LEGACY_FILTER);
++		if (status) {
++			nse_err_s(hw, status,
++				  "Failed to set mac filter");
++			break;
++		}
++		sw->mac_table[i].state &= ~NSE_FLTR_STATE_MODIFIED;
++	}
++
++	rte_free(buf);
++	return status;
++}
++
++int
++nse_legacy_sw_add_mac(struct nse_hw *hw, const u8 *addr, u16 vsi_handle)
++{
++	struct nse_legacy_switch *sw = NULL;
++	int status = NSE_ERR_MAX_LIMIT;
++	u16 hw_vsi_id;
++	u32 i;
++
++	if (!hw)
++		return NSE_ERR_BAD_PTR;
++
++	sw = hw->legacy_switch;
++	if (!sw) {
++		nse_err(hw, "[%s] legacy switch info is NULL", __func__);
++		return NSE_ERR_BAD_PTR;
++	}
++
++	if (is_zero_ether_addr(addr)) {
++		nse_err(hw, "[%s] mac address is zero", __func__);
++		return NSE_ERR_PARAM;
++	}
++
++	if (!nse_is_vsi_valid(hw, vsi_handle)) {
++		nse_err(hw, "[%s] invalid vsi handle", __func__);
++		return NSE_ERR_PARAM;
++	}
++
++	hw_vsi_id = nse_get_hw_vsi_num(hw, vsi_handle);
++
++	nse_acquire_lock(&sw->mac_tbl_lock);
++
++	/* if find existed, update vsi list */
++	for (i = 0; i < sw->num_mac_entries; i++) {
++		if (!(sw->mac_table[i].state & NSE_FLTR_STATE_IN_USE))
++			continue;
++		if (!ether_addr_equal(addr, sw->mac_table[i].addr))
++			continue;
++
++		if (!(sw->mac_table[i].vsi_list & BIT(hw_vsi_id))) {
++			sw->mac_table[i].state |= NSE_FLTR_STATE_MODIFIED;
++			sw->mac_table[i].vsi_list |= BIT(hw_vsi_id);
++
++			nse_debug(hw, NSE_DBG_SW,
++				  "Start to update mac filter into legacy switch:");
++			nse_debug(hw, NSE_DBG_SW,
++				  "\t mac addr: " ETHER_ADDR_PRT_FMT "",
++				  ETHER_ADDR_BYTES(addr));
++			nse_debug(hw, NSE_DBG_SW,
++				  "\t mac entry idx: %d, vsi_list: 0x%x, new vsi: %d",
++				  i, sw->mac_table[i].vsi_list, hw_vsi_id);
++			status = nse_legacy_sw_sync_mac_table(hw);
++		} else if (sw->mac_table[i].state & NSE_FLTR_STATE_MODIFIED) {
++			status = nse_legacy_sw_sync_mac_table(hw);
++		} else {
++			status = NSE_ERR_ALREADY_EXISTS;
++		}
++
 +		goto unlock;
++	}
 +
-+	for (i = 0; i < NSE_MAX_TRAFFIC_CLASS; i++) {
-+		struct nse_sched_node *vsi_node, *tc_node, *child;
-+		struct list_head *child_ptr, *tmp_ptr;
-+
-+		tc_node = nse_sched_get_tc_node(si, i);
-+		if (!tc_node)
++	/* not existed, get a new one */
++	for (i = 0; i < sw->num_mac_entries; i++) {
++		if (sw->mac_table[i].state & NSE_FLTR_STATE_IN_USE)
 +			continue;
 +
-+		vsi_node = nse_sched_get_vsi_node(si, tc_node, vsi_handle);
-+		if (!vsi_node)
++		sw->mac_table[i].state |= NSE_FLTR_STATE_MODIFIED |
++					       NSE_FLTR_STATE_IN_USE;
++		memcpy(sw->mac_table[i].addr, addr, ETH_ALEN);
++		sw->mac_table[i].vsi_list |= BIT(hw_vsi_id);
++
++		nse_debug(hw, NSE_DBG_SW,
++			"Start to add a new mac filter into legacy switch:");
++		nse_debug(hw, NSE_DBG_SW,
++			  "\t mac addr: " ETHER_ADDR_PRT_FMT "",
++			  ETHER_ADDR_BYTES(addr));
++		nse_debug(hw, NSE_DBG_SW,
++			  "\t mac entry idx: %d, vsi_list: 0x%x, new vsi: %d",
++			  i, sw->mac_table[i].vsi_list, hw_vsi_id);
++		status = nse_legacy_sw_sync_mac_table(hw);
++		goto unlock;
++	}
++
++unlock:
++	nse_release_lock(&sw->mac_tbl_lock);
++	return status;
++}
++
++static int
++nse_legacy_sw_replay_mac(struct nse_hw *hw, const u8 *addr, u16 vsi_handle)
++{
++	struct nse_legacy_switch *sw = hw->legacy_switch;
++	int status = NSE_ERR_MAX_LIMIT;
++	u16 hw_vsi_id;
++	u32 i;
++
++	hw_vsi_id = nse_get_hw_vsi_num(hw, vsi_handle);
++
++	nse_acquire_lock(&sw->mac_tbl_lock);
++
++	/* if find exsited, replay vsi list */
++	for (i = 0; i < sw->num_mac_entries; i++) {
++		if (!(sw->mac_table[i].state & NSE_FLTR_STATE_IN_USE))
 +			continue;
 +
-+		if (nse_sched_is_leaf_node_present(vsi_node)) {
-+			nse_err(hw, "VSI has leaf nodes in TC %d", i);
-+			status = NSE_ERR_IN_USE;
++		if (!ether_addr_equal(addr, sw->mac_table[i].addr))
++			continue;
++
++		sw->mac_table[i].state |= NSE_FLTR_STATE_MODIFIED;
++		sw->mac_table[i].vsi_list |= BIT(hw_vsi_id);
++
++		nse_debug(hw, NSE_DBG_SW,
++			  "Start to replay mac fltr into legacy switch:");
++		nse_debug(hw, NSE_DBG_SW,
++			  "\t mac addr: " ETHER_ADDR_PRT_FMT "",
++			  ETHER_ADDR_BYTES(addr));
++		nse_debug(hw, NSE_DBG_SW,
++			  "\t mac entry idx: %d, vsi_list: 0x%x, new vsi: %d",
++			  i, sw->mac_table[i].vsi_list, hw_vsi_id);
++		status = nse_legacy_sw_sync_mac_table(hw);
++		goto unlock;
++	}
++
++	/*not exsited, get a new one*/
++	for (i = 0; i < sw->num_mac_entries; i++) {
++		if (sw->mac_table[i].state & NSE_FLTR_STATE_IN_USE)
++			continue;
++
++		sw->mac_table[i].state |= NSE_FLTR_STATE_MODIFIED |
++					  NSE_FLTR_STATE_IN_USE;
++		memcpy(sw->mac_table[i].addr, addr, ETH_ALEN);
++		sw->mac_table[i].vsi_list |= BIT(hw_vsi_id);
++
++		nse_debug(hw, NSE_DBG_SW,
++			"Start to replay a new mac fltr into legacy switch:");
++		nse_debug(hw, NSE_DBG_SW,
++			  "\t mac addr: " ETHER_ADDR_PRT_FMT "",
++			  ETHER_ADDR_BYTES(addr));
++		nse_debug(hw, NSE_DBG_SW,
++			  "\t mac entry idx: %d, vsi_list: 0x%x, new vsi: %d",
++			  i, sw->mac_table[i].vsi_list, hw_vsi_id);
++		status = nse_legacy_sw_sync_mac_table(hw);
++		goto unlock;
++	}
++
++unlock:
++	nse_release_lock(&sw->mac_tbl_lock);
++	return status;
++}
++
++int
++nse_legacy_sw_remove_mac(struct nse_hw *hw, const u8 *addr, u16 vsi_handle)
++{
++	struct nse_legacy_switch *sw = hw->legacy_switch;
++	struct nse_legacy_mac_fltr old_entry;
++	int status = NSE_SUCCESS;
++	u16 hw_vsi_id;
++	u32 i;
++
++	hw_vsi_id = nse_get_hw_vsi_num(hw, vsi_handle);
++
++	nse_acquire_lock(&sw->mac_tbl_lock);
++
++	for (i = 0; i < sw->num_mac_entries; i++) {
++		if (!ether_addr_equal(addr, sw->mac_table[i].addr))
++			continue;
++
++		if (!(sw->mac_table[i].vsi_list & BIT(hw_vsi_id)))
++			continue;
++
++		/* Found with MAC address and HW VSI ID, sync it. */
++		old_entry = sw->mac_table[i];
++		sw->mac_table[i].state |= NSE_FLTR_STATE_MODIFIED;
++		if (sw->mac_table[i].vsi_list == BIT(hw_vsi_id)) {
++			/* If the MAC address belongs only to this VSI, free it. */
++			sw->mac_table[i].state &= ~NSE_FLTR_STATE_IN_USE;
++			memset(sw->mac_table[i].addr, 0, ETH_ALEN);
++			sw->mac_table[i].vsi_list = 0;
++		} else {
++			sw->mac_table[i].vsi_list &= ~BIT(hw_vsi_id);
++		}
++
++		nse_debug(hw, NSE_DBG_SW,
++			  "Start to remove mac fltr from legacy switch:");
++		nse_debug(hw, NSE_DBG_SW,
++			  "\t mac addr: " ETHER_ADDR_PRT_FMT "",
++			  ETHER_ADDR_BYTES(addr));
++		nse_debug(hw, NSE_DBG_SW,
++			  "\t mac entry idx: %d, vsi_list: 0x%x, removed vsi: %d",
++			  i, sw->mac_table[i].vsi_list, hw_vsi_id);
++
++		status = nse_legacy_sw_sync_mac_table(hw);
++		if (status) {
++			sw->mac_table[i] = old_entry;
++			sw->mac_table[i].state |= NSE_FLTR_STATE_MODIFIED;
++		}
++		goto unlock;
++	}
++
++	/* Not found. */
++	status = NSE_ERR_DOES_NOT_EXIST;
++
++unlock:
++	nse_release_lock(&sw->mac_tbl_lock);
++	return status;
++}
++
++static int
++nse_legacy_sw_sync_vlan_table(struct nse_hw *hw)
++{
++	struct nse_legacy_switch *sw = hw->legacy_switch;
++	struct nse_aqc_legacy_fltrs *buf = NULL;
++	struct nse_aqc_legacy_fltr_elem *elem;
++	int status = NSE_SUCCESS;
++	u16 i, buf_size;
++
++	buf_size = nse_struct_size(buf, elem, 1);
++	buf = rte_zmalloc(NULL, buf_size, 0);
++	if (!buf)
++		return NSE_ERR_NOMEM;
++
++	buf->count = cpu_to_le16(1);
++	elem = buf->elem;
++	elem->fltr_type = cpu_to_le16(NSE_AQC_LEGACY_VLAN_FLTR);
++
++	for (i = 0; i < sw->num_vlan_entries; i++) {
++		if (!(sw->vlan_table[i].state & NSE_FLTR_STATE_MODIFIED))
++			continue;
++
++		u32 vlan_fltr_reg = 0;
++
++		elem->index = cpu_to_le16(i);
++		if (sw->vlan_table[i].state & NSE_FLTR_STATE_IN_USE) {
++			vlan_fltr_reg |= NSE_LEGACY_VLAN_FLTR_EN;
++			vlan_fltr_reg |= NSE_LEGACY_VLAN_FLTR_VSI_LIST(sw->vlan_table[i].vsi_list);
++			vlan_fltr_reg |= NSE_LEGACY_VLAN_FLTR_VID(sw->vlan_table[i].vid);
++		} else { /* remove */
++			vlan_fltr_reg &= ~NSE_LEGACY_VLAN_FLTR_EN;
++		}
++
++		elem->content0 = cpu_to_le32(vlan_fltr_reg);
++
++		nse_debug(hw, NSE_DBG_SW,
++			  "Real to config hw vlan filter, idx = %d, reg = 0x%x",
++			  i, vlan_fltr_reg);
++		status = nse_aq_cfg_legacy_sw_fltr(hw, buf, buf_size,
++						   NSE_AQ_OPC_SET_LEGACY_FILTER);
++		if (status) {
++			nse_err_s(hw, status, "Failed to set vlan filter");
++			break;
++		}
++		sw->vlan_table[i].state &= ~NSE_FLTR_STATE_MODIFIED;
++	}
++
++	rte_free(buf);
++	return status;
++}
++
++static int
++nse_legacy_sw_replay_vlan(struct nse_hw *hw, u16 vid, u16 vsi_handle)
++{
++	struct nse_legacy_switch *sw = hw->legacy_switch;
++	int status = NSE_ERR_MAX_LIMIT;
++	u16 hw_vsi_id;
++	u32 i;
++
++	hw_vsi_id = nse_get_hw_vsi_num(hw, vsi_handle);
++
++	nse_acquire_lock(&sw->vlan_tbl_lock);
++
++	/* If found, replay the VSI list. */
++	for (i = 0; i < sw->num_vlan_entries; i++) {
++		if (!(sw->vlan_table[i].state & NSE_FLTR_STATE_IN_USE))
++			continue;
++
++		if (vid != sw->vlan_table[i].vid)
++			continue;
++
++		sw->vlan_table[i].state |= NSE_FLTR_STATE_MODIFIED;
++		sw->vlan_table[i].vsi_list |= BIT(hw_vsi_id);
++
++		nse_debug(hw, NSE_DBG_SW,
++			  "Start to replay vlan fltr into legacy switch:");
++		nse_debug(hw, NSE_DBG_SW,
++			  "\t vlan id: %d, vlan entry idx: %d, vsi_list: 0x%x, new vsi: %d",
++			  vid, i, sw->vlan_table[i].vsi_list, hw_vsi_id);
++		status = nse_legacy_sw_sync_vlan_table(hw);
++		goto unlock;
++	}
++
++	/* Not found, get a new entry. */
++	for (i = 0; i < sw->num_vlan_entries; i++) {
++		if (sw->vlan_table[i].state & NSE_FLTR_STATE_IN_USE)
++			continue;
++
++		sw->vlan_table[i].state |= NSE_FLTR_STATE_MODIFIED |
++					   NSE_FLTR_STATE_IN_USE;
++		sw->vlan_table[i].vid = vid;
++		sw->vlan_table[i].vsi_list |= BIT(hw_vsi_id);
++
++		nse_debug(hw, NSE_DBG_SW,
++			  "Start to replay a new vlan fltr into legacy switch:");
++		nse_debug(hw, NSE_DBG_SW,
++			  "\t vlan id: %d, vlan entry idx: %d, vsi_list: 0x%x, new vsi: %d",
++			  vid, i, sw->vlan_table[i].vsi_list, hw_vsi_id);
++		status = nse_legacy_sw_sync_vlan_table(hw);
++		goto unlock;
++	}
++
++unlock:
++	nse_release_lock(&sw->vlan_tbl_lock);
++	return status;
++}
++
++static int
++nse_legacy_sw_remove_vlan(struct nse_hw *hw, u16 vid, u16 vsi_handle)
++{
++	struct nse_legacy_switch *sw = hw->legacy_switch;
++	struct nse_legacy_vlan_fltr old_entry;
++	int status = NSE_SUCCESS;
++	u16 hw_vsi_id;
++	u32 i;
++
++	hw_vsi_id = nse_get_hw_vsi_num(hw, vsi_handle);
++
++	nse_acquire_lock(&sw->vlan_tbl_lock);
++
++	for (i = 0; i < sw->num_vlan_entries; i++) {
++		if (vid != sw->vlan_table[i].vid)
++			continue;
++
++		if (!(sw->vlan_table[i].vsi_list & BIT(hw_vsi_id)))
++			continue;
++
++		/* Found with VLAN ID and HW VSI ID, sync it. */
++		old_entry = sw->vlan_table[i];
++		sw->vlan_table[i].state |= NSE_FLTR_STATE_MODIFIED;
++		if (sw->vlan_table[i].vsi_list == BIT_ULL(hw_vsi_id)) {
++			/* If the VLAN belongs only to this VSI, free it. */
++			sw->vlan_table[i].state &= ~NSE_FLTR_STATE_IN_USE;
++			sw->vlan_table[i].vid = 0;
++			sw->vlan_table[i].vsi_list = 0;
++		} else {
++			sw->vlan_table[i].vsi_list &= ~BIT_ULL(hw_vsi_id);
++		}
++
++		nse_debug(hw, NSE_DBG_SW,
++			  "Start to remove vlan fltr from legacy switch:");
++		nse_debug(hw, NSE_DBG_SW,
++			  "\t vlan id: %d, vlan entry idx: %d, vsi_list: 0x%x, removed vsi: %d",
++			  vid, i, sw->vlan_table[i].vsi_list, hw_vsi_id);
++
++		status = nse_legacy_sw_sync_vlan_table(hw);
++		if (status) {
++			sw->vlan_table[i] = old_entry;
++			sw->vlan_table[i].state |= NSE_FLTR_STATE_MODIFIED;
++		}
++		goto unlock;
++	}
++
++	/* Not found. */
++	status = NSE_ERR_DOES_NOT_EXIST;
++
++unlock:
++	nse_release_lock(&sw->vlan_tbl_lock);
++	return status;
++}
++
++static int
++nse_legacy_sw_sync_ethtype_table(struct nse_hw *hw)
++{
++	struct nse_legacy_switch *sw = hw->legacy_switch;
++	struct nse_aqc_legacy_fltrs *buf = NULL;
++	struct nse_aqc_legacy_fltr_elem *elem;
++	int status = NSE_SUCCESS;
++	u16 i, buf_size;
++
++	buf_size = nse_struct_size(buf, elem, 1);
++	buf = rte_zmalloc(NULL, buf_size, 0);
++	if (!buf)
++		return NSE_ERR_NOMEM;
++
++	buf->count = cpu_to_le16(1);
++	elem = buf->elem;
++	elem->fltr_type = cpu_to_le16(NSE_AQC_LEGACY_ETHTYPE_FLTR);
++
++	for (i = 0; i < sw->num_ethtype_entries; i++) {
++		struct nse_legacy_ethtype_fltr *etype_fltr = &sw->ethtype_table[i];
++		u32 ethtype_reg0 = 0;
++		u32 ethtype_reg1 = 0;
++
++		if (!(etype_fltr->state & NSE_FLTR_STATE_MODIFIED))
++			continue;
++
++		elem->index = cpu_to_le16(i);
++		if (etype_fltr->state & NSE_FLTR_STATE_IN_USE) {
++			ethtype_reg0 |= NSE_LEGACY_ETYPE_FLTR_EN;
++			ethtype_reg0 |= NSE_LEGACY_ETYPE_FLTR_ETYPE(etype_fltr->ethtype);
++			ethtype_reg1 |= NSE_LEGACY_ETYPE_FLTR_VSI_LIST(etype_fltr->vsi_list);
++		} else { /* remove */
++			ethtype_reg0 &= ~NSE_LEGACY_ETYPE_FLTR_EN;
++		}
++
++		elem->content0 = cpu_to_le32(ethtype_reg0);
++		elem->content1 = cpu_to_le32(ethtype_reg1);
++
++		nse_debug(hw, NSE_DBG_SW,
++			  "Real to config hw ethtype filter, idx = %d, reg0 = 0x%x, reg1 = 0x%x",
++			  i, ethtype_reg0, ethtype_reg1);
++		status = nse_aq_cfg_legacy_sw_fltr(hw, buf, buf_size,
++						   NSE_AQ_OPC_SET_LEGACY_FILTER);
++		if (status) {
++			nse_err_s(hw, status,
++				  "Failed to set ethtype filter");
++			goto out;
++		}
++		etype_fltr->state &= ~NSE_FLTR_STATE_MODIFIED;
++	}
++
++out:
++	rte_free(buf);
++	return status;
++}
++
++int
++nse_legacy_sw_add_ethtype(struct nse_hw *hw, u16 ethtype, u16 vsi_handle)
++{
++	struct nse_legacy_switch *sw = NULL;
++	int status = NSE_ERR_MAX_LIMIT;
++	u16 hw_vsi_id;
++	u32 i;
++
++	if (!hw || !hw->legacy_switch)
++		return NSE_ERR_BAD_PTR;
++
++	if (!nse_is_vsi_valid(hw, vsi_handle))
++		return NSE_ERR_PARAM;
++
++	sw = hw->legacy_switch;
++	hw_vsi_id = nse_get_hw_vsi_num(hw, vsi_handle);
++	nse_acquire_lock(&sw->ethtype_tbl_lock);
++
++	for (i = 0; i < sw->num_ethtype_entries; i++) {
++		if (!(sw->ethtype_table[i].state & NSE_FLTR_STATE_IN_USE))
++			continue;
++
++		if (ethtype != sw->ethtype_table[i].ethtype)
++			continue;
++
++		if (sw->ethtype_table[i].vsi_list & BIT(hw_vsi_id)) {
++			if (sw->ethtype_table[i].state & NSE_FLTR_STATE_MODIFIED)
++				status = nse_legacy_sw_sync_ethtype_table(hw);
++			else
++				status = NSE_ERR_ALREADY_EXISTS;
 +			goto unlock;
 +		}
 +
-+		list_for_each_prev_safe(child_ptr, tmp_ptr,
-+					&vsi_node->direct_children_list) {
-+			child = list_entry(child_ptr, struct nse_sched_node,
-+					   direct_sibling);
-+			if (child->owner == owner)
-+				nse_free_sched_node(hw, child, NULL);
-+		}
-+
-+		/* remove the VSI if it has no children */
-+		if (!vsi_node->num_children) {
-+			nse_free_sched_node(hw, vsi_node, NULL);
-+			vsi_ctx->sched.vsi_node[i] = NULL;
-+		}
-+
-+		vsi_ctx->sched.max_lanq[i] = 0;
++		sw->ethtype_table[i].state |= NSE_FLTR_STATE_MODIFIED;
++		sw->ethtype_table[i].vsi_list |= BIT(hw_vsi_id);
++		nse_debug(hw, NSE_DBG_SW,
++			  "Start to update ethtype fltr into legacy switch:");
++		nse_debug(hw, NSE_DBG_SW,
++			  "\t etype: 0x%x, etype entry idx: %d, vsi_list: 0x%x, new vsi: %d",
++			  ethtype, i, sw->ethtype_table[i].vsi_list, hw_vsi_id);
++		status = nse_legacy_sw_sync_ethtype_table(hw);
++		goto unlock;
 +	}
-+	status = NSE_SUCCESS;
++
++	for (i = 0; i < sw->num_ethtype_entries; i++) {
++		if (sw->ethtype_table[i].state & NSE_FLTR_STATE_IN_USE)
++			continue;
++
++		sw->ethtype_table[i].state |= NSE_FLTR_STATE_MODIFIED |
++					   NSE_FLTR_STATE_IN_USE;
++		sw->ethtype_table[i].ethtype = ethtype;
++		sw->ethtype_table[i].vsi_list |= BIT(hw_vsi_id);
++		nse_debug(hw, NSE_DBG_SW,
++			  "Start to add a new ethtype fltr into legacy switch:");
++		nse_debug(hw, NSE_DBG_SW,
++			  "\t etype: 0x%x, etype entry idx: %d, vsi_list: 0x%x, new vsi: %d",
++			  ethtype, i, sw->ethtype_table[i].vsi_list, hw_vsi_id);
++		status = nse_legacy_sw_sync_ethtype_table(hw);
++		goto unlock;
++	}
 +
 +unlock:
-+	nse_release_lock(&si->sched_lock);
++	nse_release_lock(&sw->ethtype_tbl_lock);
 +	return status;
 +}
-diff --git a/drivers/net/nse/nse_sched.h b/drivers/net/nse/nse_sched.h
-index bee6e4477b..c198b638fa 100644
---- a/drivers/net/nse/nse_sched.h
-+++ b/drivers/net/nse/nse_sched.h
-@@ -61,4 +61,11 @@ static inline bool is_forward_twin(u32 prev_tnid, u32 next_tnid)
- int nse_sched_init(struct nse_hw *hw);
- void nse_sched_cleanup_all(struct nse_hw *hw);
- 
-+struct nse_sched_node *nse_sched_get_tc_node(struct nse_sched_info *si, u8 tc);
++
++static int
++nse_legacy_sw_replay_ethtype(struct nse_hw *hw, u16 ethtype, u16 vsi_handle)
++{
++	struct nse_legacy_switch *sw = hw->legacy_switch;
++	int status = NSE_ERR_MAX_LIMIT;
++	u16 hw_vsi_id;
++	u32 i;
++
++	hw_vsi_id = nse_get_hw_vsi_num(hw, vsi_handle);
++
++	nse_acquire_lock(&sw->ethtype_tbl_lock);
++
++	/* If found, replay the VSI list. */
++	for (i = 0; i < sw->num_ethtype_entries; i++) {
++		if (!(sw->ethtype_table[i].state & NSE_FLTR_STATE_IN_USE))
++			continue;
++
++		if (ethtype != sw->ethtype_table[i].ethtype)
++			continue;
++
++		sw->ethtype_table[i].state |= NSE_FLTR_STATE_MODIFIED;
++		sw->ethtype_table[i].vsi_list |= BIT_ULL(hw_vsi_id);
++
++		nse_debug(hw, NSE_DBG_SW,
++			  "Start to replay ethtype fltr into legacy switch:");
++		nse_debug(hw, NSE_DBG_SW,
++			  "\t etype: 0x%x, etype entry idx: %d, vsi_list: 0x%x, new vsi: %d",
++			  ethtype, i, sw->ethtype_table[i].vsi_list, hw_vsi_id);
++		status = nse_legacy_sw_sync_ethtype_table(hw);
++		goto unlock;
++	}
++
++	/* Not found, get a new entry. */
++	for (i = 0; i < sw->num_ethtype_entries; i++) {
++		if (sw->ethtype_table[i].state & NSE_FLTR_STATE_IN_USE)
++			continue;
++
++		sw->ethtype_table[i].state |= NSE_FLTR_STATE_MODIFIED |
++					      NSE_FLTR_STATE_IN_USE;
++		sw->ethtype_table[i].ethtype = ethtype;
++		sw->ethtype_table[i].vsi_list |= BIT_ULL(hw_vsi_id);
++
++		nse_debug(hw, NSE_DBG_SW,
++			  "Start to replay a new ethtype fltr into legacy switch:");
++		nse_debug(hw, NSE_DBG_SW,
++			  "\t etype: 0x%x, etype entry idx: %d, vsi_list: 0x%x, new vsi: %d",
++			  ethtype, i, sw->ethtype_table[i].vsi_list, hw_vsi_id);
++		status = nse_legacy_sw_sync_ethtype_table(hw);
++		goto unlock;
++	}
++
++unlock:
++	nse_release_lock(&sw->ethtype_tbl_lock);
++	return status;
++}
++
 +int
-+nse_sched_cfg_vsi(struct nse_sched_info *si, struct nse_sched_node *tc_node,
-+		  u16 vsi_handle, u8 tc, u16 maxqs, u8 owner, bool enable);
-+int
-+nse_sched_rm_vsi_cfg(struct nse_hw *hw, u16 vsi_handle, u8 owner);
++nse_legacy_sw_remove_ethtype(struct nse_hw *hw, u16 ethtype, u16 vsi_handle)
++{
++	struct nse_legacy_switch *sw = hw->legacy_switch;
++	struct nse_legacy_ethtype_fltr old_entry;
++	int status = NSE_SUCCESS;
++	u16 hw_vsi_id;
++	u32 i;
 +
- #endif /* _NSE_SCHED_H_ */
-diff --git a/drivers/net/nse/nse_type.h b/drivers/net/nse/nse_type.h
-index 189c7260cd..2b3c9b9910 100644
---- a/drivers/net/nse/nse_type.h
-+++ b/drivers/net/nse/nse_type.h
-@@ -25,10 +25,22 @@
- #define NSE_RESET_WAIT_TICK			10	/* ms */
- 
- #define NSE_MAX_TRAFFIC_CLASS	8
-+#define NSE_DFLT_TRAFFIC_CLASS	BIT(0)
- 
- #define NSE_VSI_INVAL_ID	0xFFFF
- /* this is static max-max value, sometimes should use nse_hw_conf->max_vsi_space */
- #define NSE_MAX_VSI		256
-+#define NSE_NO_VSI		0xFFFF
-+#define NSE_MAIN_VSI_MAX_QPS	256
++	hw_vsi_id = nse_get_hw_vsi_num(hw, vsi_handle);
 +
-+#define NSE_INVAL_Q_ID		0xFFFF
-+#define NSE_INVAL_Q_HANDLE	0xFFFF
-+#define NSE_IRQLL_INVALD_MSIX	0xFFFF
-+#define NSE_SCHED_INVAL_TNID	0xFFFFFFFF
++	nse_acquire_lock(&sw->ethtype_tbl_lock);
 +
-+#define NSE_RSS_KEY_SIZE	40 /* size of RSS Hash Key in bytes */
++	for (i = 0; i < sw->num_ethtype_entries; i++) {
++		if (ethtype != sw->ethtype_table[i].ethtype)
++			continue;
 +
-+#define NSE_FRAME_SIZE_MAX	9500
- 
- enum nse_pf_flags {
- 	NSE_PF_FW_LLDP_AGENT_DFLT_ENA,	/* FW-LLDP-agent default running from NVM setting */
-@@ -47,6 +59,14 @@ struct nse_res_tracker {
- 	u16 list[];
- };
- 
-+struct nse_sw {
-+	u16 sw_id; /* switch ID for this switch */
-+	u16 bridge_mode; /* VEB/VEPA/Port Virtualizer */
-+};
++		if (!(sw->ethtype_table[i].vsi_list & BIT(hw_vsi_id)))
++			continue;
 +
-+#define BRIDGE_MODE_VEB		0 /* Default loopback mode */
-+#define BRIDGE_MODE_VEPA	1 /* 802.1Qbg defined VEPA mode */
++		/*found with ethtype and hw vsi id, should sync it*/
++		old_entry = sw->ethtype_table[i];
++		sw->ethtype_table[i].state |= NSE_FLTR_STATE_MODIFIED;
++		if (sw->ethtype_table[i].vsi_list == BIT(hw_vsi_id)) {
++			/*if ethtype is only belong to current vsi, free it*/
++			sw->ethtype_table[i].state &= ~NSE_FLTR_STATE_IN_USE;
++			sw->ethtype_table[i].ethtype = 0;
++			sw->ethtype_table[i].vsi_list = 0;
++		} else {
++			sw->ethtype_table[i].vsi_list &= ~BIT(hw_vsi_id);
++		}
 +
- struct nse_pf {
- 	struct nse_adapter *adapter;
- 	nse_declare_bitmap(flags, NSE_PF_FLAGS_NBITS);
-@@ -58,6 +78,7 @@ struct nse_pf {
- 	u16 vxlan_gpe_port;
- 	u16 geneve_port;
- 
-+	struct nse_vsi *main_vsi;
- 	u16 vsi_space_start;
- 	u16 vsi_space_size;
- 	struct nse_res_tracker *vsi_tracker;
-@@ -94,10 +115,198 @@ struct nse_pf {
- 
- 	struct nse_dma_mem tso_hsb;
- 	bool tso_hsb_usable;
++		nse_debug(hw, NSE_DBG_SW,
++			  "Start to remove ethtype fltr from legacy switch:");
++		nse_debug(hw, NSE_DBG_SW,
++			  "\t etype: 0x%x, etype entry idx: %d, vsi_list: 0x%x, removed vsi: %d",
++			  ethtype, i, sw->ethtype_table[i].vsi_list, hw_vsi_id);
++		status = nse_legacy_sw_sync_ethtype_table(hw);
++		if (status) {
++			sw->ethtype_table[i] = old_entry;
++			sw->ethtype_table[i].state |= NSE_FLTR_STATE_MODIFIED;
++		}
++		goto unlock;
++	}
 +
-+	struct nse_sw first_sw; /* first switch created by firmware */
- };
- 
- #define NSE_RXQ_RSS_LUT_SCALE	4
- 
-+enum nse_rxdid {
-+	NSE_RXDID_FLEX_BLANK		= 0,
-+	NSE_RXDID_FLEX_NIC		= 1,
-+	NSE_RXDID_FLEX_SWITCHDEV	= 2,
-+	NSE_RXDID_MAX			= 16,
-+};
++	/*not found*/
++	status = NSE_ERR_DOES_NOT_EXIST;
 +
-+/* Software VSI types. */
-+enum nse_vsi_type {
-+	NSE_VSI_PF = 0,
-+	NSE_VSI_VF = 1,
-+	NSE_VSI_SWITCHDEV_CTRL = 2,
-+};
++unlock:
++	nse_release_lock(&sw->ethtype_tbl_lock);
++	return status;
++}
 +
-+enum nse_bw_type {
-+	NSE_BW_TYPE_PIR,
-+	NSE_BW_TYPE_CIR,
-+	NSE_BW_TYPE_CNT /* This must be last */
-+};
++static int
++nse_legacy_sw_get_mac_list_by_vsi(struct nse_legacy_switch *sw,
++				  u16 hw_vsi_id,
++				  struct list_head *remove_list)
++{
++	struct nse_legacy_sw_fltr_list_entry *tmp, *list_itr;
++	u32 i;
 +
-+struct nse_bw_type_info {
-+	nse_declare_bitmap(bw_t_bitmap, NSE_BW_TYPE_CNT);
-+	u32 pir_user_bw; /* in kbps */
-+	u32 cir_user_bw; /* in kbps */
-+};
++	for (i = 0; i < sw->num_mac_entries; i++) {
++		if (!(sw->mac_table[i].state & NSE_FLTR_STATE_IN_USE))
++			continue;
 +
-+/* VSI queue context structure for given TC */
-+struct nse_q_ctx {
-+	u16  q_handle;
-+	u32  q_tnid;
-+	/* bw_t_info saves queue BW information */
-+	struct nse_bw_type_info bw_t_info;
-+};
++		if (!(sw->mac_table[i].vsi_list & BIT(hw_vsi_id)))
++			continue;
 +
-+struct nse_sched_vsi_info {
-+	struct nse_sched_node *vsi_node[NSE_MAX_TRAFFIC_CLASS];
-+	struct nse_sched_node *ag_node[NSE_MAX_TRAFFIC_CLASS];
-+	u16 max_lanq[NSE_MAX_TRAFFIC_CLASS];
-+	/* bw_t_info saves VSI BW information */
-+	struct nse_bw_type_info bw_t_info[NSE_MAX_TRAFFIC_CLASS];
-+};
++		list_itr = rte_zmalloc(NULL, sizeof(*list_itr), 0);
++		if (!list_itr) {
++			list_for_each_entry_safe(list_itr, tmp, remove_list,
++						 list_entry) {
++				list_del(&list_itr->list_entry);
++				rte_free(list_itr);
++			}
++			return NSE_ERR_NOMEM;
++		}
++		memcpy(list_itr->fltr_info.mac_addr,
++			sw->mac_table[i].addr, ETH_ALEN);
++		list_add_tail(&list_itr->list_entry, remove_list);
++	}
 +
-+/* VSI context structure for add/get/update/free operations */
-+struct nse_vsi_ctx {
-+	u16 vsi_abs_num; /* VSI abs ID, always set to be nse_vsi->vsi_abs_num */
-+	struct nse_aqc_vsi_props info;
-+	struct nse_sched_vsi_info sched;
-+	u16 num_lan_q_entries[NSE_MAX_TRAFFIC_CLASS];
-+	struct nse_q_ctx *lan_q_ctx[NSE_MAX_TRAFFIC_CLASS];
-+};
++	return NSE_SUCCESS;
++}
 +
-+struct nse_vsi_sw_conf {
-+	bool lan_tx_use_cq; /* fixed, set from pf_sw_conf */
-+};
++static int
++nse_legacy_sw_get_vlan_list_by_vsi(struct nse_legacy_switch *sw,
++				   u16 hw_vsi_id,
++				   struct list_head *remove_list)
++{
++	struct nse_legacy_sw_fltr_list_entry *tmp, *list_itr;
++	u32 i;
 +
-+/* MAC filter structure */
-+struct nse_mac_filter_info {
-+	struct rte_ether_addr mac_addr;
-+};
++	for (i = 0; i < sw->num_vlan_entries; i++) {
++		if (!(sw->vlan_table[i].state & NSE_FLTR_STATE_IN_USE))
++			continue;
 +
-+/* MAC filter list structure */
-+struct nse_mac_filter {
-+	TAILQ_ENTRY(nse_mac_filter) next;
-+	struct nse_mac_filter_info mac_info;
-+};
++		if (!(sw->vlan_table[i].vsi_list & BIT(hw_vsi_id)))
++			continue;
 +
-+TAILQ_HEAD(nse_mac_filter_list, nse_mac_filter);
++		list_itr = rte_zmalloc(NULL, sizeof(*list_itr), 0);
++		if (!list_itr) {
++			list_for_each_entry_safe(list_itr, tmp, remove_list,
++						 list_entry) {
++				list_del(&list_itr->list_entry);
++				rte_free(list_itr);
++			}
++			return NSE_ERR_NOMEM;
++		}
++		list_itr->fltr_info.vlan_id = sw->vlan_table[i].vid;
++		list_add_tail(&list_itr->list_entry, remove_list);
++	}
 +
-+struct nse_vlan {
-+	u16 tpid;
-+	u16 vid;
-+	u8 prio;
-+};
++	return NSE_SUCCESS;
++}
 +
-+/* VLAN filter structure */
-+struct nse_vlan_filter_info {
-+	struct nse_vlan vlan;
-+};
++static int
++nse_legacy_sw_get_ethtype_list_by_vsi(struct nse_legacy_switch *sw,
++				      u16 hw_vsi_id,
++				      struct list_head *remove_list)
++{
++	struct nse_legacy_sw_fltr_list_entry *tmp, *list_itr;
++	u32 i;
 +
-+/* VLAN filter list structure */
-+struct nse_vlan_filter {
-+	TAILQ_ENTRY(nse_vlan_filter) next;
-+	struct nse_vlan_filter_info vlan_info;
-+};
++	for (i = 0; i < sw->num_ethtype_entries; i++) {
++		if (!(sw->ethtype_table[i].state & NSE_FLTR_STATE_IN_USE))
++			continue;
 +
-+TAILQ_HEAD(nse_vlan_filter_list, nse_vlan_filter);
++		if (!(sw->ethtype_table[i].vsi_list & BIT(hw_vsi_id)))
++			continue;
 +
-+struct nse_tc_cfg {
-+	u8 numtc; /* Total number of enabled TCs */
-+	u16 ena_tc; /* Tx map */
-+};
 +
-+struct nse_vsi {
-+	struct nse_adapter *adapter;
-+	struct nse_pf *pf;
-+	struct nse_hw *hw;
-+	struct nse_sw *vsw; /* switch this VSI is on */
-+	struct nse_port_info *port_info;
++		list_itr = rte_zmalloc(NULL, sizeof(*list_itr), 0);
++		if (!list_itr) {
++			list_for_each_entry_safe(list_itr, tmp, remove_list,
++						 list_entry) {
++				list_del(&list_itr->list_entry);
++				rte_free(list_itr);
++			}
++			return NSE_ERR_NOMEM;
++		}
++		list_itr->fltr_info.ethtype = sw->ethtype_table[i].ethtype;
++		list_add_tail(&list_itr->list_entry, remove_list);
++	}
 +
-+	struct nse_aqc_vsi_props info; /* VSI properties */
-+	enum nse_vsi_type type; /* VSI types */
-+	struct nse_vsi_sw_conf sw_conf;
-+	u32 rxdid;
++	return NSE_SUCCESS;
++}
 +
-+	struct nse_mac_filter_list main_vsi_mac_list; /* mac filter list */
-+	u16 main_vsi_mac_num; /* Total mac number */
-+	struct nse_vlan_filter_list main_vsi_vlan_list; /* vlan filter list */
-+	u16 main_vsi_vlan_num; /* Total VLAN number */
++static int
++nse_legacy_sw_replay_rm_vsi_mac_fltr(struct nse_hw *hw,
++				     u16 vsi_handle, bool is_replay)
++{
++	struct nse_legacy_sw_fltr_list_entry *tmp, *list_itr;
++	struct nse_legacy_switch *sw = hw->legacy_switch;
++	struct list_head temp_list;
++	int status = NSE_SUCCESS;
++	u16 hw_vsi_id;
 +
-+	struct nse_ring **rx_rings;
-+	struct nse_ring **tx_rings;
-+	struct nse_ring **txcq_rings;
++	init_list_head(&temp_list);
++	hw_vsi_id = nse_get_hw_vsi_num(hw, vsi_handle);
++	nse_acquire_lock(&sw->mac_tbl_lock);
++	status = nse_legacy_sw_get_mac_list_by_vsi(sw, hw_vsi_id, &temp_list);
++	nse_release_lock(&sw->mac_tbl_lock);
++	if (status) {
++		nse_err(hw, "[%s] Failed to get mac list by vsi(%d)",
++			__func__, hw_vsi_id);
++		return status;
++	}
 +
-+	/* queue information */
-+	u16 vsi_rxq_space_start; /* relative ID in PF rxq/txq space */
-+	u16 vsi_txq_space_start;
-+	u16 vsi_txcq_space_start; /* rel ID in PF space */
-+	u16 alloc_rxq; /* Allocated Rx queues */
-+	u16 alloc_txq; /* Allocated Tx queues */
-+	u16 alloc_txcq;
-+	u16 num_rxq; /* Used Rx queues */
-+	u16 num_txq; /* Used Tx queues */
-+	u16 num_txcq;
-+	u16 *rxq_vec_map;
-+	u16 *txq_vec_map;
-+	u16 *txcq_vec_map;
++	list_for_each_entry_safe(list_itr, tmp, &temp_list, list_entry) {
++		u8 *addr = list_itr->fltr_info.mac_addr;
 +
-+	u16 base_vector;
-+	u16 num_q_vectors;
++		if (is_zero_ether_addr(addr)) {
++			nse_err(hw, "[%s] mac address is zero", __func__);
++			status = NSE_ERR_PARAM;
++			goto out;
++		}
 +
-+	u16 vsi_abs_num; /* HW (absolute) index of this VSI */
-+	u16 vsi_rel_num; /* relative index of this VSI, inside PF VSI space */
-+	u16 idx; /* vsi_handle: SW index in hw->vsi_ctx, relative index in pf */
-+	u16 nonvf_vsi_res_owner_id; /* from nse_nonvf_vsi_owner_id(), only for nonVF VSI */
++		if (is_replay) {
++			status = nse_legacy_sw_replay_mac(hw,
++							  list_itr->fltr_info.mac_addr,
++							  vsi_handle);
++			if (status) {
++				nse_err(hw,
++					"[%s] Failed to replay mac addr(%pM) by vsi(%d)",
++					__func__, list_itr->fltr_info.mac_addr, hw_vsi_id);
++				goto out;
++			}
++		} else {
++			status = nse_legacy_sw_remove_mac(hw,
++							  list_itr->fltr_info.mac_addr,
++							  vsi_handle);
++			if (status && status != NSE_ERR_DOES_NOT_EXIST) {
++				nse_err(hw,
++					"[%s] Failed to remove mac addr(%pM) by vsi(%d)",
++					__func__, list_itr->fltr_info.mac_addr, hw_vsi_id);
++			}
++		}
++	}
++out:
++	/* memory of temp list need be freed always */
++	list_for_each_entry_safe(list_itr, tmp, &temp_list, list_entry) {
++		list_del(&list_itr->list_entry);
++		rte_free(list_itr);
++	}
 +
-+	u8 vlan_tx_flag;
++	return status;
++}
 +
-+	struct nse_tc_cfg tc_cfg;
++static int
++nse_legacy_sw_replay_rm_vsi_vlan_fltr(struct nse_hw *hw,
++				      u16 vsi_handle, bool is_replay)
++{
++	struct nse_legacy_sw_fltr_list_entry *tmp, *list_itr;
++	struct nse_legacy_switch *sw = hw->legacy_switch;
++	struct list_head temp_list;
++	int status = NSE_SUCCESS;
++	u16 hw_vsi_id;
 +
-+	/* rss information */
-+	u16 rss_key_size;
-+	u16 rss_lut_start;
-+	u16 rss_lut_size;
-+	u16 rss_lut_size_log2;
-+	u16 rss_lut_size_aligned; /* 1 << log2 */
-+	u32 rss_ctl;
-+	u32 rss_ctl_user_req_alg;
-+	u16 *rss_lut;
-+	u8 *rss_key;
-+};
++	init_list_head(&temp_list);
++	hw_vsi_id = nse_get_hw_vsi_num(hw, vsi_handle);
++	nse_acquire_lock(&sw->vlan_tbl_lock);
++	status = nse_legacy_sw_get_vlan_list_by_vsi(sw, hw_vsi_id, &temp_list);
++	nse_release_lock(&sw->vlan_tbl_lock);
++	if (status) {
++		nse_err(hw,
++			"[%s] Failed to get vlan list by vsi(%d)",
++			__func__, hw_vsi_id);
++		return status;
++	}
 +
-+struct nse_ring {
-+	struct nse_vsi *vsi; /* Backreference to associated VSI */
-+	struct nse_pf *pf; /* Backreference to associated VSI's owner PF */
-+	struct nse_hw *hw;
++	list_for_each_entry_safe(list_itr, tmp, &temp_list, list_entry) {
++		if (is_replay) {
++			status = nse_legacy_sw_replay_vlan(hw,
++							   list_itr->fltr_info.vlan_id,
++							   vsi_handle);
++			if (status) {
++				nse_err(hw,
++					"[%s] Failed to replay vlan(id=%d) by vsi(%d)",
++					__func__, list_itr->fltr_info.vlan_id, hw_vsi_id);
++				goto out;
++			}
++		} else {
++			status = nse_legacy_sw_remove_vlan(hw,
++							   list_itr->fltr_info.vlan_id,
++							   vsi_handle);
++			if (status && status != NSE_ERR_DOES_NOT_EXIST) {
++				nse_err(hw,
++					"[%s] Failed to remove vlan(id=%d) by vsi(%d)",
++					__func__, list_itr->fltr_info.vlan_id, hw_vsi_id);
++			}
++		}
++	}
++out:
++	/* memory of temp list need be freed always */
++	list_for_each_entry_safe(list_itr, tmp, &temp_list, list_entry) {
++		list_del(&list_itr->list_entry);
++		rte_free(list_itr);
++	}
++	return status;
++}
 +
-+	/* only used for non-VF VSI */
++static int
++nse_legacy_sw_replay_rm_vsi_ethtype_fltr(struct nse_hw *hw,
++					 u16 vsi_handle, bool is_replay)
++{
++	struct nse_legacy_sw_fltr_list_entry *tmp, *list_itr;
++	struct nse_legacy_switch *sw = hw->legacy_switch;
++	struct list_head temp_list;
++	int status = NSE_SUCCESS;
++	u16 hw_vsi_id;
++
++	init_list_head(&temp_list);
++	hw_vsi_id = nse_get_hw_vsi_num(hw, vsi_handle);
++	nse_acquire_lock(&sw->ethtype_tbl_lock);
++	status = nse_legacy_sw_get_ethtype_list_by_vsi(sw, hw_vsi_id, &temp_list);
++	nse_release_lock(&sw->ethtype_tbl_lock);
++	if (status) {
++		nse_err(hw, "[%s] Failed to get ethtype list by vsi(%d)",
++			__func__, hw_vsi_id);
++		return status;
++	}
++
++	list_for_each_entry_safe(list_itr, tmp, &temp_list, list_entry) {
++		if (is_replay) {
++			status = nse_legacy_sw_replay_ethtype(hw,
++							      list_itr->fltr_info.ethtype,
++							      vsi_handle);
++			if (status) {
++				nse_err(hw,
++					"[%s] Failed to replay ethtype(0x%x) by vsi(%d)",
++					__func__, list_itr->fltr_info.ethtype, hw_vsi_id);
++				goto out;
++			}
++		} else {
++			status = nse_legacy_sw_remove_ethtype(hw,
++							      list_itr->fltr_info.ethtype,
++							      vsi_handle);
++			if (status && status != NSE_ERR_DOES_NOT_EXIST) {
++				nse_err(hw,
++					"[%s] Failed to remove ethtype(0x%x) by vsi(%d)",
++					__func__, list_itr->fltr_info.ethtype, hw_vsi_id);
++			}
++		}
++	}
++out:
++	/* Always free the temporary filter list. */
++	list_for_each_entry_safe(list_itr, tmp, &temp_list, list_entry) {
++		list_del(&list_itr->list_entry);
++		rte_free(list_itr);
++	}
++
++	return status;
++}
++
++void
++nse_legacy_sw_remove_vsi_fltr(struct nse_hw *hw, u16 vsi_handle)
++{
++	if (!hw || !hw->legacy_switch)
++		return;
++
++	if (!nse_is_vsi_valid(hw, vsi_handle)) {
++		nse_err(hw, "[%s] invalid vsi handle", __func__);
++		return;
++	}
++
++	nse_legacy_sw_replay_rm_vsi_mac_fltr(hw, vsi_handle, false);
++	nse_legacy_sw_replay_rm_vsi_vlan_fltr(hw, vsi_handle, false);
++	nse_legacy_sw_replay_rm_vsi_ethtype_fltr(hw, vsi_handle, false);
++}
+diff --git a/drivers/net/nse/nse_switch_legacy.h b/drivers/net/nse/nse_switch_legacy.h
+new file mode 100644
+index 0000000000..11b5b7ce8b
+--- /dev/null
++++ b/drivers/net/nse/nse_switch_legacy.h
+@@ -0,0 +1,40 @@
++/* SPDX-License-Identifier: BSD-3-Clause */
++/* Copyright (c) 2015 - 2026 Beijing WangXun Technology Co., Ltd. */
++
++#ifndef _NSE_SWITCH_LEGACY_H_
++#define _NSE_SWITCH_LEGACY_H_
++
++#define NSE_FLTR_STATE_MODIFIED        0x1
++#define NSE_FLTR_STATE_IN_USE          0x2
++
++struct nse_legacy_sw_fltr_info {
 +	union {
-+		void *rxq; /* struct nse_rx_queue */
-+		void *txq; /* struct nse_tx_queue */
-+		void *txcq; /* struct nse_txcq_queue */
++		struct {
++			u8 mac_addr[ETH_ALEN];
++		};
++		struct {
++			u16 vlan_id;
++		};
++		struct {
++			u16 ethtype;
++		};
 +	};
-+
-+	/* Note, below fields are not common to rxq/txq/txcq */
-+
-+	volatile u8 *tail; /* register address of tail */
-+	u64 dma;
-+	u32 count; /* Number of descriptors, CQ count should be u32 to accommodate */
-+	u16 q_index; /* Queue number of ring */
-+	u16 q_handle; /* Queue handle per TC */
-+	u16 reg_idx; /* HW register index of the ring */
-+	u16 abs_id; /* lan-channel absolute ID */
-+	u32 txq_tnid; /* Added Tx queue TNID */
-+
-+	bool need_irqll;
-+	u16 irqll_msix;
-+	bool already_in_irqll;
-+
-+	/* from nse_rx_queue */
-+	u16 rx_buf_len; /* The packet buffer size */
-+	u16 rx_hdr_len; /* The header buffer size */
-+	u16 max_pkt_len; /* Maximum packet length */
-+	u32 rxseg_split_proto_hdr;
-+	bool enabled; /* is Q enabled, from HW prospective */
 +};
 +
- enum nse_probe_remove_state {
- 	NSE_PROBE_REMOVE_STATE_IN_PROBE  = 1,  /* in probe_first, not probe_again */
- 	NSE_PROBE_REMOVE_STATE_IN_REMOVE = 2,
-@@ -216,6 +425,10 @@ struct nse_mac_info {
- #define NSE_SCH_TREE_SCHEME_8_LAYERS	8
- #define NSE_SCH_TREE_SCHEME_10_LAYERS	10
- 
-+#define NSE_SCHED_NODE_OWNER_LAN	0
-+#define NSE_SCHED_NODE_OWNER_AE		1
-+#define NSE_SCHED_NODE_OWNER_RDMA	2
++struct nse_legacy_sw_fltr_list_entry {
++	struct list_head list_entry;
++	struct nse_legacy_sw_fltr_info fltr_info;
++};
 +
- struct nse_sched_node {
- 	void *hw;
- 	struct nse_sched_node *parent;
-@@ -235,6 +448,9 @@ struct nse_sched_node {
- 	u32 flags;
- 	u8 in_use; /* suspended or in use */
- 
-+	u16 vsi_handle;
-+	u16 vsi_abs_id;
++int
++nse_legacy_sw_add_mac(struct nse_hw *hw, const u8 *addr, u16 vsi_handle);
++int
++nse_legacy_sw_remove_mac(struct nse_hw *hw, const u8 *addr, u16 vsi_handle);
++int
++nse_legacy_sw_add_ethtype(struct nse_hw *hw, u16 ethtype, u16 vsi_handle);
++int
++nse_legacy_sw_remove_ethtype(struct nse_hw *hw, u16 ethtype, u16 vsi_handle);
++void
++nse_legacy_sw_remove_vsi_fltr(struct nse_hw *hw, u16 vsi_handle);
 +
- 	/* only make sense to LEAF-node */
- 	u16 qid;
- 	u16 qid_type;
-@@ -402,6 +618,7 @@ struct nse_hw {
- 	struct nse_port_info *port_info;
- 	struct nse_switch_info *switch_info; /* switch filter lists */
- 	struct nse_legacy_switch *legacy_switch; /*legacy switch filters*/
-+	struct nse_vsi_ctx *vsi_ctx[NSE_MAX_VSI];
- 	u8 evb_veb; /* true for VEB, false for VEPA */
- 
- 	unsigned int probe_remove_state;
++#endif /* _NSE_SWITCH_LEGACY_H_ */
 -- 
 2.51.0
 
