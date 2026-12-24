@@ -2,31 +2,31 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC089606A31A
-	for <dpdk-dev@archiver.kernel.org>; Thu, 24 Dec 2026 02:23:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55699606A339
+	for <dpdk-dev@archiver.kernel.org>; Thu, 24 Dec 2026 02:23:50 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 7FE71402BA;
-	Thu, 24 Dec 2026 03:23:08 +0100 (CET)
-Received: from out28-221.mail.aliyun.com (out28-221.mail.aliyun.com
- [115.124.28.221])
- by mails.dpdk.org (Postfix) with ESMTPS id 5BEBF40292
- for <dev@dpdk.org>; Thu, 24 Dec 2026 03:23:04 +0100 (CET)
-X-Alimail-AntiSpam: AC=CONTINUE; BC=0.07436449|-1; CH=green;
- DM=|CONTINUE|false|; DS=CONTINUE|ham_system_inform|0.018218-0.0141046-0.967677;
- FP=14877074062060718784|2|2|2|0|-1|-1|-1;
- HT=maildocker-contentspam033071069091; MF=dimon.zhao@nebula-matrix.com; NM=1;
- PH=DS; RN=4; RT=4; SR=0; TI=SMTPD_---.kUxB0Vz_1798078980; 
+	by mails.dpdk.org (Postfix) with ESMTP id 429C1402C1;
+	Thu, 24 Dec 2026 03:23:09 +0100 (CET)
+Received: from out28-4.mail.aliyun.com (out28-4.mail.aliyun.com [115.124.28.4])
+ by mails.dpdk.org (Postfix) with ESMTPS id C525340281
+ for <dev@dpdk.org>; Thu, 24 Dec 2026 03:23:03 +0100 (CET)
+X-Alimail-AntiSpam: AC=CONTINUE; BC=0.07436259|-1; CH=green;
+ DM=|CONTINUE|false|;
+ DS=CONTINUE|ham_regular_dialog|0.006847-0.000901027-0.992252;
+ FP=12139291294126213701|2|2|2|0|-1|-1|-1;
+ HT=maildocker-contentspam033045023102; MF=dimon.zhao@nebula-matrix.com; NM=1;
+ PH=DS; RN=4; RT=4; SR=0; TI=SMTPD_---.kUxB0WQ_1798078980; 
 Received: from
  dimonzhao-1.NEBULA-MATRIX.COM(mailfrom:dimon.zhao@nebula-matrix.com
- fp:SMTPD_---.kUxB0Vz_1798078980 cluster:ay29) by smtp.aliyun-inc.com;
+ fp:SMTPD_---.kUxB0WQ_1798078980 cluster:ay29) by smtp.aliyun-inc.com;
  Thu, 24 Dec 2026 10:23:00 +0800
 From: Dimon Zhao <dimon.zhao@nebula-matrix.com>
 To: dev@dpdk.org
 Cc: Dimon Zhao <dimon.zhao@nebula-matrix.com>,
  Leon Yu <leon.yu@nebula-matrix.com>, Sam Chen <sam.chen@nebula-matrix.com>
-Subject: [PATCH v8 07/11] net/nbl: add draco device layer
-Date: Thu, 24 Dec 2026 10:22:40 +0800
-Message-ID: <20261224022246.2272959-8-dimon.zhao@nebula-matrix.com>
+Subject: [PATCH v8 08/11] net/nbl: support draco queue setup and release
+Date: Thu, 24 Dec 2026 10:22:41 +0800
+Message-ID: <20261224022246.2272959-9-dimon.zhao@nebula-matrix.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261224022246.2272959-1-dimon.zhao@nebula-matrix.com>
 References: <20261126073430.3168813-1-dimon.zhao@nebula-matrix.com>
@@ -50,85 +50,174 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use common SNIC device lifecycle callbacks for leonis and draco.
-Connect draco channel setup and teardown, mailbox interrupts,
-MAC and multicast rules, basic statistics and link state.
+Add Draco Tx and Rx extended header definitions and initialize
+the default Tx header when setting up a queue.
 
-Reject draco PFs operating without kernel coexistence.
+Use 16-byte Tx and Rx extended headers for Draco. Reuse the common
+queue allocation and release paths.
 
 Signed-off-by: Dimon Zhao <dimon.zhao@nebula-matrix.com>
 ---
- drivers/net/nbl/nbl_dev/nbl_dev.c | 33 ++++++++++++++++++++++---------
- 1 file changed, 24 insertions(+), 9 deletions(-)
+ drivers/net/nbl/nbl_hw/nbl_resource.h | 77 +++++++++++++++++++++++++++
+ drivers/net/nbl/nbl_hw/nbl_txrx.c     | 20 +++++++
+ 2 files changed, 97 insertions(+)
 
-diff --git a/drivers/net/nbl/nbl_dev/nbl_dev.c b/drivers/net/nbl/nbl_dev/nbl_dev.c
-index d7181de710..541edf6282 100644
---- a/drivers/net/nbl/nbl_dev/nbl_dev.c
-+++ b/drivers/net/nbl/nbl_dev/nbl_dev.c
-@@ -837,12 +837,21 @@ static int nbl_dev_teardown_chan_queue(struct nbl_adapter *adapter)
- 	return ret;
- }
- 
--static int nbl_dev_leonis_init(void *adapter)
-+static int nbl_dev_snic_init(void *p)
- {
--	return nbl_dev_setup_chan_queue((struct nbl_adapter *)adapter);
-+	struct nbl_adapter *adapter = (struct nbl_adapter *)p;
-+	struct nbl_common_info *common = NBL_ADAPTER_TO_COMMON(adapter);
+diff --git a/drivers/net/nbl/nbl_hw/nbl_resource.h b/drivers/net/nbl/nbl_hw/nbl_resource.h
+index b29d5d1036..23f77d0ec9 100644
+--- a/drivers/net/nbl/nbl_hw/nbl_resource.h
++++ b/drivers/net/nbl/nbl_hw/nbl_resource.h
+@@ -75,8 +75,54 @@ union nbl_tx_extend_head {
+ 		u32 l3_csum_en :1;
+ 		u32 rsv1 :3;
+ 	} leonis;
 +
-+	if (adapter->caps.product_type == NBL_DRACO_TYPE &&
-+	    NBL_IS_NOT_COEXISTENCE(common) && !common->is_vf) {
-+		NBL_LOG(ERR, "draco PF only supports coexistence");
-+		return -ENOTSUP;
-+	}
++	struct nbl_tx_ehdr_draco {
++		/* DW0 */
++		u32 mac_len :5;
++		u32 ip_len :5;
++		u32 l4_len :4;
++		u32 l4_type :2;
++		u32 inner_ip_type :2;
++		u32 external_ip_type :2;
++		u32 external_ip_len :5;
++		u32 l4_tunnel_len :7;
++		/* DW1 */
++		u32 l4_tunnel_type :2;
++		u32 l4s_sid :15;
++		u32 l4s_sync_ind :1;
++		u32 l4s_redun_ind :1;
++		u32 l4s_redun_head_ind :1;
++		u32 l4s_hdl_ind :1;
++		u32 l4s_pbrac_mode :1;
++		u32 rsv0 :2;
++		u32 acl_tag :8;
++		/* DW2 */
++		u32 dport_info :9;
++		u32 dport_id :9;
++#define NBL_TX_DPORT_ID_LAG_OFT_DRACO	(2)
++		u32 dport :2;
++		u32 fwd :2;
++		u32 rss_lag_en :1;
++		u32 inner_l4_csum_en :1;
++		u32 inner_l3_csum_en :1;
++		u32 outer_l4_csum_en :1;
++		u32 outer_l3_csum_en :1;
++		u32 sc_idx :3;
++		u32 sc_vld :1;
++		u32 mc_en :1;
++		/* DW3 */
++		u32 vlan_tag :16;
++		u32 vlan_etype :1;
++#define NBL_TX_VLAN_ETYPE_0X8100	(0)
++#define NBL_TX_VLAN_ETYPE_0X88A8	(1)
++		u32 vlan_vld :1;
++		u32 rsv1 :14;
++	} draco;
+ };
+ 
++static_assert(sizeof(struct nbl_tx_ehdr_draco) == 16,
++	      "Invalid Draco Tx extension header");
 +
-+	return nbl_dev_setup_chan_queue(adapter);
- }
+ union nbl_rx_extend_head {
+ 	struct nbl_rx_ehdr_leonis {
+ 		/* DW0 */
+@@ -108,6 +154,34 @@ union nbl_rx_extend_head {
+ 		u32 rsv2 :4;
+ 		u32 num_buffers :8;
+ 	} leonis;
++	struct nbl_rx_ehdr_draco {
++		/* DW0 */
++		/* 0x0:eth, 0x1:host, 0x2:emp, 0x3:bmc */
++		u32 sport :2;
++		u32 dport_info :9;
++		/* sport = 0, sport_id[3:0] = eth id,
++		 * sport = 1, sport_id[9:0] = host vsi_id,
++		 */
++		u32 sport_id :9;
++		u32 ptype :8;
++		u32 checksum_report :4;
++		/* DW1 */
++		u32 checksum_status :1;
++		u32 rsv0 :2;
++		u32 l4s_sid :11;
++		u32 l4s_hdl_ind :1;
++		u32 l4s_tcp_offset :14;
++		u32 l4s_resync_ind :1;
++		u32 l4s_check_ind :1;
++		u32 l4s_dec_ind :1;
++		/* DW2 */
++		u32 error_code :4;
++		u32 rsv1 :4;
++		u32 vlan:16;
++		u32 num_buffers :8;
++		/* DW3 */
++		u32 udf_value_l :32;
++	} draco;
+ 	struct nbl_rx_ehdr_common {
+ 		u32 dw0;
+ 		u32 dw1;
+@@ -117,6 +191,9 @@ union nbl_rx_extend_head {
+ 	} common;
+ };
  
--static void nbl_dev_leonis_uninit(void *adapter)
-+static void nbl_dev_snic_uninit(void *adapter)
- {
- 	nbl_dev_teardown_chan_queue((struct nbl_adapter *)adapter);
- }
-@@ -959,7 +968,7 @@ static int nbl_dev_common_start(struct nbl_dev_mgt *dev_mgt)
- 	return ret;
- }
- 
--static int nbl_dev_leonis_start(void *p)
-+static int nbl_dev_snic_start(void *p)
- {
- 	struct nbl_adapter *adapter = (struct nbl_adapter *)p;
- 	struct nbl_dev_mgt *dev_mgt = NBL_ADAPTER_TO_DEV_MGT(adapter);
-@@ -977,7 +986,7 @@ static int nbl_dev_leonis_start(void *p)
++static_assert(sizeof(struct nbl_rx_ehdr_draco) == 16,
++	      "Invalid Draco Rx extension header");
++
+ struct nbl_packed_desc {
+ 	rte_le64_t addr;
+ 	rte_le32_t len;
+diff --git a/drivers/net/nbl/nbl_hw/nbl_txrx.c b/drivers/net/nbl/nbl_hw/nbl_txrx.c
+index d923c30b9a..703c89e9e0 100644
+--- a/drivers/net/nbl/nbl_hw/nbl_txrx.c
++++ b/drivers/net/nbl/nbl_hw/nbl_txrx.c
+@@ -121,6 +121,13 @@ static inline u16 nbl_prep_tx_ehdr_leonis(union nbl_tx_extend_head *head, struct
  	return 0;
  }
  
--static void nbl_dev_leonis_stop(void *p)
-+static void nbl_dev_snic_stop(void *p)
- {
- 	struct nbl_adapter *adapter = (struct nbl_adapter *)p;
- 	struct nbl_dev_mgt *dev_mgt = NBL_ADAPTER_TO_DEV_MGT(adapter);
-@@ -1328,10 +1337,16 @@ int nbl_dev_start(void *p)
++static inline u16 nbl_prep_tx_ehdr_draco(union nbl_tx_extend_head *head, struct rte_mbuf *mbuf)
++{
++	RTE_SET_USED(head);
++	RTE_SET_USED(mbuf);
++	return 0;
++}
++
+ static int nbl_res_txrx_start_tx_ring(void *priv,
+ 				      struct nbl_start_tx_ring_param *param,
+ 				      u64 *dma_addr)
+@@ -135,6 +142,7 @@ static int nbl_res_txrx_start_tx_ring(void *priv,
+ 	const struct rte_memzone *net_hdr_mz;
+ 	char vq_hdr_name[NBL_VQ_HDR_NAME_MAXSIZE];
+ 	struct nbl_tx_ehdr_leonis ext_hdr = {0};
++	struct nbl_tx_ehdr_draco draco_hdr = {0};
+ 	uint64_t offloads;
+ 	u32 size;
  
- const struct nbl_product_dev_ops nbl_product_dev_ops[NBL_PRODUCT_MAX] = {
- 	[NBL_LEONIS_TYPE] = {
--		.dev_init	= nbl_dev_leonis_init,
--		.dev_uninit	= nbl_dev_leonis_uninit,
--		.dev_start	= nbl_dev_leonis_start,
--		.dev_stop	= nbl_dev_leonis_stop,
-+		.dev_init	= nbl_dev_snic_init,
-+		.dev_uninit	= nbl_dev_snic_uninit,
-+		.dev_start	= nbl_dev_snic_start,
-+		.dev_stop	= nbl_dev_snic_stop,
-+	},
-+	[NBL_DRACO_TYPE] = {
-+		.dev_init	= nbl_dev_snic_init,
-+		.dev_uninit	= nbl_dev_snic_uninit,
-+		.dev_start	= nbl_dev_snic_start,
-+		.dev_stop	= nbl_dev_snic_stop,
- 	},
- };
- 
+@@ -159,6 +167,15 @@ static int nbl_res_txrx_start_tx_ring(void *priv,
+ 		ext_hdr.fwd = NBL_TX_FWD_TYPE_NORMAL;
+ 		memcpy(&tx_ring->default_hdr, &ext_hdr, sizeof(struct nbl_tx_ehdr_leonis));
+ 		break;
++	case NBL_DRACO_TYPE:
++		tx_ring->exthdr_len = sizeof(struct nbl_tx_ehdr_draco);
++		tx_ring->prep_tx_ehdr = nbl_prep_tx_ehdr_draco;
++		draco_hdr.mac_len = RTE_ETHER_HDR_LEN >> 1;
++		draco_hdr.ip_len = sizeof(struct rte_ipv4_hdr) >> 2;
++		draco_hdr.l4_len = sizeof(struct rte_tcp_hdr) >> 2;
++		draco_hdr.fwd = NBL_TX_FWD_TYPE_NORMAL;
++		memcpy(&tx_ring->default_hdr, &draco_hdr, sizeof(draco_hdr));
++		break;
+ 	default:
+ 		tx_ring->exthdr_len = sizeof(union nbl_tx_extend_head);
+ 		break;
+@@ -368,6 +385,9 @@ static int nbl_res_txrx_start_rx_ring(void *priv,
+ 	case NBL_LEONIS_TYPE:
+ 		rx_ring->exthdr_len = sizeof(struct nbl_rx_ehdr_leonis);
+ 		break;
++	case NBL_DRACO_TYPE:
++		rx_ring->exthdr_len = sizeof(struct nbl_rx_ehdr_draco);
++		break;
+ 	default:
+ 		rx_ring->exthdr_len = sizeof(union nbl_rx_extend_head);
+ 	};
 -- 
 2.53.0
 
