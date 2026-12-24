@@ -2,30 +2,30 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CD70606A31A
-	for <dpdk-dev@archiver.kernel.org>; Thu, 24 Dec 2026 02:55:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94A47606A31A
+	for <dpdk-dev@archiver.kernel.org>; Thu, 24 Dec 2026 02:55:08 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 4E86C40285;
-	Thu, 24 Dec 2026 03:54:53 +0100 (CET)
-Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
- by mails.dpdk.org (Postfix) with ESMTPS id C33EF402A4
+	by mails.dpdk.org (Postfix) with ESMTP id 24E344029E;
+	Thu, 24 Dec 2026 03:54:55 +0100 (CET)
+Received: from smtpbgbr1.qq.com (smtpbgbr1.qq.com [54.207.19.206])
+ by mails.dpdk.org (Postfix) with ESMTPS id AFFAD4029E
  for <dev@dpdk.org>; Thu, 24 Dec 2026 03:54:51 +0100 (CET)
-X-QQ-mid: zesmtpgz5t1798080885t0ca5fbd2
-X-QQ-Originating-IP: x6nRw6L/1uD1uqoO0Twt+KPdzx/J+VCbuCAXM4wY/kE=
+X-QQ-mid: zesmtpgz5t1798080883t5bc9e9ba
+X-QQ-Originating-IP: P3pKCLxIvo3fYvWmtnRl9lE10sGHmdQuyzbSx1D+xZQ=
 Received: from lap-jiawenwu.trustnetic.com ( [115.192.4.86])
  by bizesmtp.qq.com (ESMTP) with 
- id ; Thu, 24 Dec 2026 10:54:44 +0800 (CST)
+ id ; Thu, 24 Dec 2026 10:54:41 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 8888130915368792552
+X-BIZMAIL-ID: 8522794770776136218
 EX-QQ-RecipientCnt: 3
 From: Jiawen Wu <jiawenwu@trustnetic.com>
 To: dev@dpdk.org,
 	Stephen Hemminger <stephen@networkplumber.org>
 Cc: Jiawen Wu <jiawenwu@trustnetic.com>
-Subject: [RFC PATCH 02/29] net/nse: add status type and logging support
-Date: Thu, 24 Dec 2026 10:54:05 +0800
-Message-Id: <20261224025432.17972-3-jiawenwu@trustnetic.com>
+Subject: [RFC PATCH 01/29] net/nse: add initial driver skeleton
+Date: Thu, 24 Dec 2026 10:54:04 +0800
+Message-Id: <20261224025432.17972-2-jiawenwu@trustnetic.com>
 X-Mailer: git-send-email 2.21.0.windows.1
 In-Reply-To: <20261224025432.17972-1-jiawenwu@trustnetic.com>
 References: <20261224025432.17972-1-jiawenwu@trustnetic.com>
@@ -34,23 +34,23 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpgz:trustnetic.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: OfARS1tHiMjegqqI5lYc1TP0R81Zd58yAgjUy0/S6bTzdo/1lNZLjQI8
- B/S7D4H4SLBVOTfbqta6ZNv60COjda6tyiepOlnICKg0eyOuCB2KsKHCkErBg2IwOed+Qp8
- UPzmxIorOyzZZu0w5TNwJ6Ov5uNus57YUhqwTc4IAP7Re9fgYBbaNpqLJAb7nDIvcXfT5OX
- E/pKpbkjZoku6B+3glMy3G0uGROAQK3AL7QquyoQa6Hn8f5depIiq4fYzLJIHjdOH3+PxGG
- i140BM43N2D9iUcCvX83K7/D5s8ZLAGlmbTU0eANqb4yeIAiXnUBJl2hRJ2TWcvkAOb9bRw
- 5gSsA6RESklIrfzjF9VefDY2xLGE0RsiHd6a4uN00ekCL9GJlqZGKAV2GQJ55S+kkYZF7Jf
- FWfYMafcXvPhFhJ2oEIaywmHKwm/DPxLBXqUFJSGD00hawdGiRxIRfxoEEsELaYEU5FT0d9
- GasYlIQV1kf9ql0hU8d8Z/GMM7ACyXUPRUVxG6G73AQM1cbbAuu7ga+VMCD0ka3eJs3iz95
- LE/VbFxaNlv9fmtRo3sOWIhjgwc0cMAMh21lSLosy8olmGKAMcagRhWwWT3iWYszjg925lo
- tkXEkFTXQ7Hps2pgq+hjE/w4QoZ1HSsUrhW0CDf9LJKvCUsGYaqD6qlzk02UsribDZWtw+Z
- NpmeO8P2CUYXJ8siNc65W2biG4GzLasJo0EbGAR2zu4HZWmMWJFZYghsCbrVXZcS3IIwQHb
- MTPIZrH9HCRZOlk9b6COQSM9jUtfOkjbQ79AXy2LwAEdnTfRQPjqgS08afS+jM0S3lXcF4X
- +Fcgm2vaMmcdqV6VeCGHyEjJNSEQcRQ8LZGlq5jJUXFaY4/etUzTOZ92Pzw/Hda16R/ulva
- UPlX9J6ARqlrxowtLYiaRgbzidH38Pk1BqohLPjUnLm1xpm/+Ga2/NJiTU+VTmBeY4wgNv2
- zRhMCnf8OeDlzU84SHT/jy9bs8mS+B2B1Huwlt7urliuN/jmyGrAzKFXPapW4H0MfzXYIHv
- gR6vOMaeFdvwfKGNITPNY4YtYMJkg=
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+X-QQ-XMAILINFO: OE2SNMSfMbmOwWCB5zr55XkIpOGqlDgGY4JFnXH+7DS1rp2AbsU4Mb5h
+ VdxSiMPOs359cfpjbxrIz4WHz6L0Hrk5gbxBG6iEOeS/SmvscTzN6hQ1HIrPLPsWw5CPcL6
+ qHNvRw7UBUO1sJ8gwYbACJdEVt0yQN/Z0gOMu2lNnZUnX2GIZiG5vViSC1JeZLL6AoJUuIW
+ K4IP2JjaaV5PzbQ0Gp74gZjrbsNmIBwXzu5C7mm6A9gVDjCjXWaY2q5DR2yqH5PRcfxKWJ+
+ 1JPaNCp28eUoJLiH+wWktLz5+v72jSO5xkIy9Yyam+EscniPzJK6IkA4593FjORVNk15rCP
+ gjdTINiGlB8koBTmm6jXWxPAu/1Vd4TSzM0rl7lIBIx+UZh5lceGbF3BcjGCFSC3cHvd+C6
+ ZZ8V5bH+4AJA7HDdFjAcs0tOu3IG4BFunxyz/yzYq6NldgaK9PEfS/rXalINv3wmvAu8JqF
+ f6pAy4kvbBrX0GnOZmSyFFibeOIUrDrnaZGluJuGz8UHhv11vcq7tmL63+dgTlBMX5i6rse
+ UG3NM/+s2wweI9YJO0sHlSxBiLT12MmRP3tK6Nqi1OmT5nZuwfu+7BGZDLkPKPu/upx/Y34
+ rWnoMjbe4UdWA6K4emPRy4WYdG3xCEaVywFSK0+S50FIQWiPHYbHspxTdLC1U1fAAIIBZ3e
+ Ck9nmv1TiMMUk1Dwjhk4mdUeTthQDSBTyHrwqeOFmpV4ytdNP2kVZt2C2q2qpa55lx4iAlZ
+ VyDgb62adSAulUwWGO1jqh/r2uf1wZ56b3h9frbtwgxWYAZs/aVGiKtAgJtzwpDvaxTh9+e
+ YF2unVbHNIr656u042JcyWF3R9sru6yy0Mv0qbYtA9KzvzD7qVXVaIfjAQ+bAEmQwLb0SDu
+ 1SKcMlWZWBXEa5k4gRm0+b0fSd+QoCuWRe+DkGftde59CTwZ9bckU8jgQV0WBzneuL3wiqp
+ irrPFekb+NwU0bs7woIqG3x/+4KpIwB82KzizZ6JS7GkCsfgvdRrEZWk52HJ0FfG1ICANQl
+ E0rvqcp0qrBO/Llo21Tuqn2JdOixQ=
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
 X-QQ-RECHKSPAM: 0
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
@@ -68,540 +68,449 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the driver's logging macros and the devarg that selects which debug
-messages are printed.
+Introduce the NSE PMD skeleton for Wangxun 200G/100G/25G/10G devices.
+
+Register PCI device IDs and add probe and remove callbacks. Initialize
+adapter private data with the BAR0 address and PCI identification fields.
+
+Add hardware structures, OS abstraction types, driver logging and Meson
+build integration. Device operations and packet Rx/Tx will be added in
+subsequent patches.
+
+Add the initial NIC guide, feature file and release notes entry.
 
 Signed-off-by: Jiawen Wu <jiawenwu@trustnetic.com>
 ---
- doc/guides/nics/nse.rst      |  35 ++++++
- drivers/net/nse/nse_ethdev.c |  89 ++++++++++++++-
- drivers/net/nse/nse_logs.h   |  69 +++++++++++
- drivers/net/nse/nse_status.h | 215 +++++++++++++++++++++++++++++++++++
- drivers/net/nse/nse_type.h   |  10 ++
- 5 files changed, 417 insertions(+), 1 deletion(-)
- create mode 100644 drivers/net/nse/nse_status.h
+ doc/guides/nics/features/nse.ini       |   8 ++
+ doc/guides/nics/index.rst              |   1 +
+ doc/guides/nics/nse.rst                |   8 ++
+ doc/guides/rel_notes/release_27_03.rst |   4 +
+ drivers/net/meson.build                |   1 +
+ drivers/net/nse/meson.build            |  16 +++
+ drivers/net/nse/nse_devids.h           |  24 ++++
+ drivers/net/nse/nse_ethdev.c           | 145 +++++++++++++++++++++++++
+ drivers/net/nse/nse_ethdev.h           |  19 ++++
+ drivers/net/nse/nse_logs.h             |  38 +++++++
+ drivers/net/nse/nse_osdep.h            |  29 +++++
+ drivers/net/nse/nse_type.h             |  27 +++++
+ 12 files changed, 320 insertions(+)
+ create mode 100644 doc/guides/nics/features/nse.ini
+ create mode 100644 doc/guides/nics/nse.rst
+ create mode 100644 drivers/net/nse/meson.build
+ create mode 100644 drivers/net/nse/nse_devids.h
+ create mode 100644 drivers/net/nse/nse_ethdev.c
+ create mode 100644 drivers/net/nse/nse_ethdev.h
+ create mode 100644 drivers/net/nse/nse_logs.h
+ create mode 100644 drivers/net/nse/nse_osdep.h
+ create mode 100644 drivers/net/nse/nse_type.h
 
+diff --git a/doc/guides/nics/features/nse.ini b/doc/guides/nics/features/nse.ini
+new file mode 100644
+index 0000000000..61f41c945e
+--- /dev/null
++++ b/doc/guides/nics/features/nse.ini
+@@ -0,0 +1,8 @@
++;
++; Supported features of the 'nse' network poll mode driver.
++;
++; Refer to default.ini for the full list of available PMD features.
++;
++[Features]
++Linux                = Y
++x86-64               = Y
+diff --git a/doc/guides/nics/index.rst b/doc/guides/nics/index.rst
+index e20be478f8..d6cd9ee339 100644
+--- a/doc/guides/nics/index.rst
++++ b/doc/guides/nics/index.rst
+@@ -56,6 +56,7 @@ Network Interface Controller Drivers
+     nfb
+     nfp
+     ngbe
++    nse
+     ntnic
+     null
+     octeon_ep
 diff --git a/doc/guides/nics/nse.rst b/doc/guides/nics/nse.rst
-index 0597cfe155..356777f8ba 100644
---- a/doc/guides/nics/nse.rst
+new file mode 100644
+index 0000000000..0597cfe155
+--- /dev/null
 +++ b/doc/guides/nics/nse.rst
-@@ -6,3 +6,38 @@ NSE Poll Mode Driver
+@@ -0,0 +1,8 @@
++.. SPDX-License-Identifier: BSD-3-Clause
++   Copyright(c) 2015-2026 Beijing WangXun Technology Co., Ltd.
++
++NSE Poll Mode Driver
++====================
++
++The NSE PMD (**librte_net_nse**) provides poll mode driver support
++for Wangxun 200G/100G/25G/10G Ethernet NICs.
+diff --git a/doc/guides/rel_notes/release_27_03.rst b/doc/guides/rel_notes/release_27_03.rst
+index a91813faca..26d43773d3 100644
+--- a/doc/guides/rel_notes/release_27_03.rst
++++ b/doc/guides/rel_notes/release_27_03.rst
+@@ -55,6 +55,10 @@ New Features
+      Also, make sure to start the actual text at the margin.
+      =======================================================
  
- The NSE PMD (**librte_net_nse**) provides poll mode driver support
- for Wangxun 200G/100G/25G/10G Ethernet NICs.
++* **Added Wangxun nse ethernet driver.**
 +
-+Configuration
-+-------------
++  Added the PMD for Wangxun 200G/100G/25G/10G Ethernet NICs.
 +
-+Dynamic Logging Parameters
-+~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 
+ Removed Items
+ -------------
+diff --git a/drivers/net/meson.build b/drivers/net/meson.build
+index 4e8ccb945f..31411b0168 100644
+--- a/drivers/net/meson.build
++++ b/drivers/net/meson.build
+@@ -46,6 +46,7 @@ drivers = [
+         'nfb',
+         'nfp',
+         'ngbe',
++        'nse',
+         'ntnic',
+         'null',
+         'octeontx',
+diff --git a/drivers/net/nse/meson.build b/drivers/net/nse/meson.build
+new file mode 100644
+index 0000000000..3ad822f983
+--- /dev/null
++++ b/drivers/net/nse/meson.build
+@@ -0,0 +1,16 @@
++# SPDX-License-Identifier: BSD-3-Clause
++# Copyright(c) 2015-2026 Beijing WangXun Technology Co., Ltd.
 +
-+One may leverage EAL option "--log-level" to change default levels
-+for the log types supported by the driver. The option is used with
-+an argument typically consisting of two parts separated by a colon.
++sources = files(
++        'nse_ethdev.c',
++)
 +
-+NSE PMD provides the following log types available for control:
++deps += ['hash', 'net']
 +
-+- ``pmd.net.nse.driver`` (default level is **notice**)
++if arch_subdir == 'x86'
++    if is_windows and cc.get_id() != 'clang'
++        cflags += ['-fno-asynchronous-unwind-tables']
++    endif
++endif
 +
-+  Affects driver-wide messages unrelated to any particular devices.
++require_iova_in_mbuf = false
+diff --git a/drivers/net/nse/nse_devids.h b/drivers/net/nse/nse_devids.h
+new file mode 100644
+index 0000000000..d4d835b67f
+--- /dev/null
++++ b/drivers/net/nse/nse_devids.h
+@@ -0,0 +1,24 @@
++/* SPDX-License-Identifier: BSD-3-Clause */
++/* Copyright (c) 2015 - 2026 Beijing WangXun Technology Co., Ltd. */
 +
-+- ``pmd.net.nse.init`` (default level is **notice**)
++#ifndef _NSE_DEVIDS_H_
++#define _NSE_DEVIDS_H_
 +
-+  Extra logging of the messages during PMD initialization.
++/* Vendor ID */
++#ifndef PCI_VENDOR_ID_WANGXUN
++#define PCI_VENDOR_ID_WANGXUN                   0x8088
++#endif
 +
-+Runtime Configuration
-+~~~~~~~~~~~~~~~~~~~~~
++/* Amber Series */
++#define NSE_DEV_ID_AMBER_FPGA                   0x4000
++#define NSE_DEV_ID_AMBER_FDBTACXX               0x4103  /* 2 x 100G QSFP */
++#define NSE_DEV_ID_AMBER_FDBTACRX               0x4101  /* 2 x 100G QSFP */
++#define NSE_DEV_ID_AMBER_DDATACRX               0x4025  /* 2 x 25G SFP */
++#define NSE_DEV_ID_AMBER_DDATAIRX               0x4125  /* 2 x 25G SFP */
++#define NSE_DEV_ID_AMBER_FQATACRX               0x4425  /* 4 x 25G SFP */
++#define NSE_DEV_ID_AMBER_DQATACXX               0x4010  /* 4 x 10G SFP */
 +
-+The following ``devargs`` options can be enabled at runtime. They must
-+be passed as part of EAL arguments. For example,
++/* Moonstone Series */
++#define NSE_DEV_ID_MOONSTONE                    0x6000
 +
-+.. code-block:: console
-+
-+   dpdk-testpmd -a 01:00.0,hw_debug_mask=0x1 -- -i
-+
-+- ``hw_debug_mask`` (default **0**)
-+
-+  Bitmask of debug message categories to print. Value ``0`` disables
-+  driver debug messages.
++#endif /* _NSE_DEVIDS_H_ */
 diff --git a/drivers/net/nse/nse_ethdev.c b/drivers/net/nse/nse_ethdev.c
-index 21cad4608c..2544304873 100644
---- a/drivers/net/nse/nse_ethdev.c
+new file mode 100644
+index 0000000000..21cad4608c
+--- /dev/null
 +++ b/drivers/net/nse/nse_ethdev.c
-@@ -1,7 +1,10 @@
- /* SPDX-License-Identifier: BSD-3-Clause */
- /* Copyright (c) 2015 - 2026 Beijing WangXun Technology Co., Ltd. */
- 
-+#include <errno.h>
-+#include <stdlib.h>
- #include <ethdev_pci.h>
-+#include <rte_kvargs.h>
- #include <rte_log.h>
- 
- #include "nse_devids.h"
-@@ -9,6 +12,13 @@
- #include "nse_logs.h"
- #include "nse_ethdev.h"
- 
-+#define NSE_HW_DEBUG_MASK_ARG		"hw_debug_mask"
+@@ -0,0 +1,145 @@
++/* SPDX-License-Identifier: BSD-3-Clause */
++/* Copyright (c) 2015 - 2026 Beijing WangXun Technology Co., Ltd. */
 +
-+static const char * const nse_valid_devargs[] = {
-+	NSE_HW_DEBUG_MASK_ARG,
-+	NULL
++#include <ethdev_pci.h>
++#include <rte_log.h>
++
++#include "nse_devids.h"
++#include "nse_type.h"
++#include "nse_logs.h"
++#include "nse_ethdev.h"
++
++static const struct eth_dev_ops nse_eth_dev_ops;
++
++static const struct rte_pci_id pci_id_nse_map[] = {
++	{ RTE_PCI_DEVICE(PCI_VENDOR_ID_WANGXUN, NSE_DEV_ID_AMBER_FPGA) },
++	{ RTE_PCI_DEVICE(PCI_VENDOR_ID_WANGXUN, NSE_DEV_ID_AMBER_FDBTACXX) },
++	{ RTE_PCI_DEVICE(PCI_VENDOR_ID_WANGXUN, NSE_DEV_ID_AMBER_FDBTACRX) },
++	{ RTE_PCI_DEVICE(PCI_VENDOR_ID_WANGXUN, NSE_DEV_ID_AMBER_DDATACRX) },
++	{ RTE_PCI_DEVICE(PCI_VENDOR_ID_WANGXUN, NSE_DEV_ID_AMBER_DDATAIRX) },
++	{ RTE_PCI_DEVICE(PCI_VENDOR_ID_WANGXUN, NSE_DEV_ID_AMBER_FQATACRX) },
++	{ RTE_PCI_DEVICE(PCI_VENDOR_ID_WANGXUN, NSE_DEV_ID_AMBER_DQATACXX) },
++	{ RTE_PCI_DEVICE(PCI_VENDOR_ID_WANGXUN, NSE_DEV_ID_MOONSTONE) },
++	{ .vendor_id = 0, /* sentinel */ },
 +};
 +
- static const struct eth_dev_ops nse_eth_dev_ops;
- 
- static const struct rte_pci_id pci_id_nse_map[] = {
-@@ -23,6 +33,73 @@ static const struct rte_pci_id pci_id_nse_map[] = {
- 	{ .vendor_id = 0, /* sentinel */ },
- };
- 
 +static int
-+parse_u64_base16(__rte_unused const char *key, const char *value, void *args)
++nse_dev_init(struct rte_eth_dev *dev, void *param)
 +{
-+	uint64_t *num = args;
-+	unsigned long tmp;
-+	char *tailp;
++	struct nse_adapter_init_param *init_param = (struct nse_adapter_init_param *)param;
++	struct rte_pci_device *pci_dev = RTE_CLASS_TO_BUS_DEVICE(dev, *pci_dev);
++	struct nse_adapter *ad = dev->data->dev_private;
++	struct nse_hw *hw = &ad->hw;
 +
-+	if (value == NULL || args == NULL)
-+		return -EINVAL;
++	dev->dev_ops = &nse_eth_dev_ops;
 +
-+	errno = 0;
-+	tmp = strtoul(value, &tailp, 16);
-+	if (*value == '\0' || *tailp != '\0')
-+		return -EINVAL;
++	if (rte_eal_process_type() != RTE_PROC_PRIMARY)
++		return 0;
 +
-+	if (errno == ERANGE || tmp > UINT64_MAX)
-+		return -ERANGE;
++	hw->hw_addr = (uint8_t *)pci_dev->mem_resource[0].addr;
++	hw->vendor_id = pci_dev->id.vendor_id;
++	hw->device_id = pci_dev->id.device_id;
++	hw->subsystem_vendor_id = pci_dev->id.subsystem_vendor_id;
++	hw->subsystem_device_id = pci_dev->id.subsystem_device_id;
 +
-+	*num = (uint64_t)tmp;
++	if (init_param && init_param->in_probe_first)
++		hw->probe_remove_state = NSE_PROBE_REMOVE_STATE_IN_PROBE;
++
++	hw->probe_remove_state = 0;
 +
 +	return 0;
 +}
 +
 +static int
-+nse_parse_devargs(struct rte_eth_dev *dev)
++nse_pci_probe_first(struct rte_pci_device *pci_dev)
 +{
-+	struct nse_adapter *ad = (struct nse_adapter *)dev->data->dev_private;
-+	struct rte_devargs *devargs = dev->device->devargs;
-+	struct rte_kvargs *kvlist = NULL;
-+	struct nse_hw *hw = &ad->hw;
-+	int ret = 0, i = 0;
++	struct nse_adapter_init_param ad_init_param = {};
 +
-+	const struct {
-+		const char *name;
-+		arg_handler_t handler;
-+		void *data;
-+	} tbl[] = {
-+		{ NSE_HW_DEBUG_MASK_ARG, parse_u64_base16, &hw->debug_mask },
-+		{ NULL, NULL, NULL }
-+	};
++	PMD_INIT_FUNC_TRACE();
 +
-+	/* give some default values */
-+	hw->debug_mask = 0;
++	ad_init_param.in_probe_first = true;
 +
-+	if (devargs == NULL)
++	return rte_eth_dev_create(&pci_dev->device, pci_dev->device.name,
++				  sizeof(struct nse_adapter),
++				  eth_dev_pci_specific_init, pci_dev,
++				  nse_dev_init, &ad_init_param);
++}
++
++static int
++__nse_dev_close(struct rte_eth_dev *dev __rte_unused)
++{
++	return 0;
++}
++
++static int
++nse_dev_uninit(struct rte_eth_dev *dev)
++{
++	if (rte_eal_process_type() != RTE_PROC_PRIMARY)
 +		return 0;
 +
-+	kvlist = rte_kvargs_parse(devargs->args, nse_valid_devargs);
-+	if (kvlist == NULL) {
-+		PMD_INIT_LOG(ERR, "Invalid kvargs key");
-+		return -EINVAL;
-+	}
++	return __nse_dev_close(dev);
++}
 +
-+	for (i = 0; tbl[i].name; i++) {
-+		ret = rte_kvargs_process(kvlist, tbl[i].name,
-+			tbl[i].handler, tbl[i].data);
++static int
++nse_pci_probe(struct rte_pci_driver *pci_drv __rte_unused,
++	      struct rte_pci_device *pci_dev)
++{
++	struct rte_eth_dev *ethdev;
++	bool probe_again = false;
++	int ret;
++
++	PMD_INIT_FUNC_TRACE();
++
++	ethdev = rte_eth_dev_allocated(pci_dev->device.name);
++	if (ethdev)
++		probe_again = true;
++
++	if (!probe_again) {
++		ret = nse_pci_probe_first(pci_dev);
 +		if (ret) {
-+			PMD_INIT_LOG(ERR, "Invalid kvargs value for %s",
-+				     tbl[i].name);
-+			break;
++			PMD_INIT_LOG(ERR, "[%s] FAIL: probe_first(), ret=%d", __func__, ret);
++			return ret;
 +		}
 +	}
 +
-+	rte_kvargs_free(kvlist);
-+	return ret;
++	return 0;
 +}
 +
- static int
- nse_dev_init(struct rte_eth_dev *dev, void *param)
- {
-@@ -30,6 +107,7 @@ nse_dev_init(struct rte_eth_dev *dev, void *param)
- 	struct rte_pci_device *pci_dev = RTE_CLASS_TO_BUS_DEVICE(dev, *pci_dev);
- 	struct nse_adapter *ad = dev->data->dev_private;
- 	struct nse_hw *hw = &ad->hw;
-+	int ret = 0;
- 
- 	dev->dev_ops = &nse_eth_dev_ops;
- 
-@@ -41,10 +119,17 @@ nse_dev_init(struct rte_eth_dev *dev, void *param)
- 	hw->device_id = pci_dev->id.device_id;
- 	hw->subsystem_vendor_id = pci_dev->id.subsystem_vendor_id;
- 	hw->subsystem_device_id = pci_dev->id.subsystem_device_id;
-+	hw->bus.bus_num = pci_dev->addr.bus;
-+	hw->bus.device = pci_dev->addr.devid;
-+	hw->bus.func = pci_dev->addr.function;
- 
- 	if (init_param && init_param->in_probe_first)
- 		hw->probe_remove_state = NSE_PROBE_REMOVE_STATE_IN_PROBE;
- 
-+	ret = nse_parse_devargs(dev);
-+	if (ret)
-+		return ret;
++static int
++nse_pci_remove(struct rte_pci_device *pci_dev)
++{
++	struct rte_eth_dev *ethdev;
++	struct nse_adapter *ad;
 +
- 	hw->probe_remove_state = 0;
- 
- 	return 0;
-@@ -134,7 +219,9 @@ static const struct eth_dev_ops nse_eth_dev_ops = {
- RTE_PMD_REGISTER_PCI(net_nse, rte_nse_pmd);
- RTE_PMD_REGISTER_PCI_TABLE(net_nse, pci_id_nse_map);
- RTE_PMD_REGISTER_KMOD_DEP(net_nse, "* igb_uio | uio_pci_generic | vfio-pci");
--
-+RTE_PMD_REGISTER_PARAM_STRING(net_nse,
-+			      NSE_HW_DEBUG_MASK_ARG "=0xXXXX"
-+);
- RTE_LOG_REGISTER_SUFFIX(nse_logtype_init, init, NOTICE);
- RTE_LOG_REGISTER_SUFFIX(nse_logtype_driver, driver, NOTICE);
- #ifdef RTE_ETHDEV_DEBUG_RX
-diff --git a/drivers/net/nse/nse_logs.h b/drivers/net/nse/nse_logs.h
-index 74d69e62fb..c461c6b9b6 100644
---- a/drivers/net/nse/nse_logs.h
-+++ b/drivers/net/nse/nse_logs.h
-@@ -4,6 +4,11 @@
- #ifndef _NSE_LOGS_H_
- #define _NSE_LOGS_H_
- 
-+#include <inttypes.h>
-+#include <rte_log.h>
++	ethdev = rte_eth_dev_allocated(pci_dev->device.name);
++	if (!ethdev)
++		return 0;
 +
-+#include "nse_status.h"
++	ad = (struct nse_adapter *)ethdev->data->dev_private;
++	ad->hw.probe_remove_state = NSE_PROBE_REMOVE_STATE_IN_REMOVE;
 +
- extern int nse_logtype_init;
- extern int nse_logtype_driver;
- 
-@@ -17,6 +22,70 @@ extern int nse_logtype_driver;
- 
- #define PMD_INIT_FUNC_TRACE() PMD_INIT_LOG(DEBUG, " >>")
- 
-+#define nse_log(h, level, ...) \
-+do { \
-+	struct nse_hw *hw_ = (h);                                     \
-+	if (hw_ == NULL) {                                            \
-+		RTE_LOG_LINE(level, NSE_DRIVER, "nse: " __VA_ARGS__); \
-+	} else {                                                      \
-+		RTE_LOG_LINE_PREFIX(level, NSE_DRIVER,                \
-+				    "nse %02x:%02x.%x: ",             \
-+				    hw_->bus.bus_num RTE_LOG_COMMA    \
-+				    hw_->bus.device RTE_LOG_COMMA     \
-+				    hw_->bus.func,                    \
-+				    __VA_ARGS__);                     \
-+	} \
-+} while (0)
++	return rte_eth_dev_pci_generic_remove(pci_dev, nse_dev_uninit);
++}
 +
-+#define nse_info(hw, ...) nse_log(hw, INFO, __VA_ARGS__)
-+#define nse_warn(hw, ...) nse_log(hw, WARNING, __VA_ARGS__)
-+#define nse_err(hw, ...) nse_log(hw, ERR, __VA_ARGS__)
++static struct rte_pci_driver rte_nse_pmd = {
++	.id_table = pci_id_nse_map,
++	.drv_flags = RTE_PCI_DRV_NEED_MAPPING | RTE_PCI_DRV_INTR_LSC | RTE_PCI_DRV_PROBE_AGAIN,
++	.probe = nse_pci_probe,
++	.remove = nse_pci_remove,
++};
 +
-+/* Error logging with status */
-+#define nse_err_s(h, s, fmt, ...) \
-+do { \
-+	struct nse_hw *hw_ = (h);                                        \
-+	if (hw_ == NULL) {                                               \
-+		RTE_LOG_LINE(ERR, NSE_DRIVER,                            \
-+			     "nse : " fmt ", status=%d(%s)",             \
-+			     ##__VA_ARGS__, s, nse_stat_str(s));         \
-+	} else {                                                         \
-+		RTE_LOG_LINE(ERR, NSE_DRIVER,                            \
-+			     "nse %02x:%02x.%x: " fmt ", status=%d(%s)", \
-+			     hw_->bus.bus_num, hw_->bus.device,          \
-+			     hw_->bus.func,                              \
-+			     ##__VA_ARGS__, s, nse_stat_str(s));         \
-+	} \
-+} while (0)
++static const struct eth_dev_ops nse_eth_dev_ops = {
++};
 +
-+#define nse_debug(h, m, ...) \
-+do { \
-+	struct nse_hw *hw_ = (h);                                     \
-+	if (hw_ == NULL) {                                            \
-+		RTE_LOG_LINE(DEBUG, NSE_DRIVER, "nse: " __VA_ARGS__); \
-+	} else if (((m) & hw_->debug_mask)) {                         \
-+		RTE_LOG_LINE_PREFIX(DEBUG, NSE_DRIVER,                \
-+				    "nse %02x:%02x.%x: ",             \
-+				    hw_->bus.bus_num RTE_LOG_COMMA    \
-+				    hw_->bus.device RTE_LOG_COMMA     \
-+				    hw_->bus.func,                    \
-+				    __VA_ARGS__);                     \
-+	} \
-+} while (0)
++RTE_PMD_REGISTER_PCI(net_nse, rte_nse_pmd);
++RTE_PMD_REGISTER_PCI_TABLE(net_nse, pci_id_nse_map);
++RTE_PMD_REGISTER_KMOD_DEP(net_nse, "* igb_uio | uio_pci_generic | vfio-pci");
 +
-+#define nse_debug_array(hw, type, buf, len) \
-+do { \
-+	struct nse_hw *hw_l = hw;                      \
-+	u16 len_l = len;                               \
-+	u8 *buf_l = buf;                               \
-+	int i;                                         \
-+\
-+	for (i = 0; i < len_l; i += 8)                 \
-+		nse_debug(hw_l, type,                  \
-+			  "0x%04X  0x%016" PRIx64,     \
-+			  i, *((u64 *)((buf_l) + i))); \
-+} while (0)
-+
- #ifdef RTE_ETHDEV_DEBUG_RX
- extern int nse_logtype_rx;
- #define RTE_LOGTYPE_NSE_RX nse_logtype_rx
-diff --git a/drivers/net/nse/nse_status.h b/drivers/net/nse/nse_status.h
++RTE_LOG_REGISTER_SUFFIX(nse_logtype_init, init, NOTICE);
++RTE_LOG_REGISTER_SUFFIX(nse_logtype_driver, driver, NOTICE);
++#ifdef RTE_ETHDEV_DEBUG_RX
++	RTE_LOG_REGISTER_SUFFIX(nse_logtype_rx, rx, DEBUG);
++#endif
++#ifdef RTE_ETHDEV_DEBUG_TX
++	RTE_LOG_REGISTER_SUFFIX(nse_logtype_tx, tx, DEBUG);
++#endif
+diff --git a/drivers/net/nse/nse_ethdev.h b/drivers/net/nse/nse_ethdev.h
 new file mode 100644
-index 0000000000..dbd1b7058c
+index 0000000000..25d8b33166
 --- /dev/null
-+++ b/drivers/net/nse/nse_status.h
-@@ -0,0 +1,215 @@
++++ b/drivers/net/nse/nse_ethdev.h
+@@ -0,0 +1,19 @@
 +/* SPDX-License-Identifier: BSD-3-Clause */
 +/* Copyright (c) 2015 - 2026 Beijing WangXun Technology Co., Ltd. */
 +
-+#ifndef _NSE_STATUS_H_
-+#define _NSE_STATUS_H_
++#ifndef _NSE_ETHDEV_H_
++#define _NSE_ETHDEV_H_
 +
-+/* Status Error Codes */
-+enum nse_status {
-+	NSE_SUCCESS				= 0,
-+
-+	/* Generic codes : Range -1..-49 */
-+	NSE_ERR_PARAM				= -1,
-+	NSE_ERR_NOT_IMPL			= -2,
-+	NSE_ERR_NOT_READY			= -3,
-+	NSE_ERR_NOT_SUP				= -4,
-+	NSE_ERR_BAD_PTR				= -5,
-+	NSE_ERR_INVAL_SIZE			= -6,
-+	NSE_ERR_EPERM				= -7,
-+	NSE_ERR_DEV_NOT_SUP			= -8,
-+	NSE_ERR_RST_FAILED			= -9,
-+	NSE_ERR_FW_API_VER			= -10,
-+	NSE_ERR_NOMEM				= -11,
-+	NSE_ERR_CFG				= -12,
-+	NSE_ERR_RANGE				= -13,
-+	NSE_ERR_ALREADY_EXISTS			= -14,
-+	NSE_ERR_DOES_NOT_EXIST			= -15,
-+	NSE_ERR_IN_USE				= -16,
-+	NSE_ERR_MAX_LIMIT			= -17,
-+	NSE_ERR_HIGH_RST_ON			= -18,
-+	NSE_ERR_HW_TABLE			= -19,
-+	NSE_ERR_AGAIN				= -20,
-+	NSE_ERR_BUSY				= -21,
-+	NSE_ERR_IN_PROG				= -22,
-+	NSE_ERR_IO				= -23,
-+
-+	/* special error codes related to FW: Range: -80, -99*/
-+	NSE_ERR_FW_IN_UPDATE			= -80,
-+
-+	/* AQM SQ/RQ specific error codes. Range -100..-109 */
-+	NSE_ERR_AQ_ERROR			= -100,
-+	NSE_ERR_AQ_TIMEOUT			= -101,
-+	NSE_ERR_AQ_FULL				= -102,
-+	NSE_ERR_AQ_NO_WORK			= -103,
-+	NSE_ERR_AQ_EMPTY			= -104,
-+	NSE_ERR_AQ_FW_CRITICAL			= -105,
++struct nse_adapter_init_param {
++	bool in_probe_first;
 +};
 +
 +/**
-+ * nse_stat_str - convert status err code to a string
-+ * @stat_err: the status error code to convert
++ * Structure to store private data for each PF/VF instance.
 + */
-+static inline const char *nse_stat_str(int stat_err)
-+{
-+	switch (stat_err) {
-+	case NSE_SUCCESS:
-+		return "SUCCESS";
-+	case NSE_ERR_PARAM:
-+		return "ERR_PARAM";
-+	case NSE_ERR_NOT_IMPL:
-+		return "ERR_NOT_IMPL";
-+	case NSE_ERR_NOT_READY:
-+		return "ERR_NOT_READY";
-+	case NSE_ERR_NOT_SUP:
-+		return "ERR_NOT_SUPPORTED";
-+	case NSE_ERR_BAD_PTR:
-+		return "ERR_BAD_PTR";
-+	case NSE_ERR_INVAL_SIZE:
-+		return "ERR_INVAL_SIZE";
-+	case NSE_ERR_EPERM:
-+		return "ERR_EPERM";
-+	case NSE_ERR_DEV_NOT_SUP:
-+		return "ERR_DEVICE_NOT_SUPPORTED";
-+	case NSE_ERR_RST_FAILED:
-+		return "ERR_RESET_FAILED";
-+	case NSE_ERR_FW_API_VER:
-+		return "ERR_FW_API_VER";
-+	case NSE_ERR_NOMEM:
-+		return "ERR_NO_MEMORY";
-+	case NSE_ERR_CFG:
-+		return "ERR_CFG";
-+	case NSE_ERR_RANGE:
-+		return "ERR_OUT_OF_RANGE";
-+	case NSE_ERR_ALREADY_EXISTS:
-+		return "ERR_ALREADY_EXISTS";
-+	case NSE_ERR_DOES_NOT_EXIST:
-+		return "ERR_DOES_NOT_EXIST";
-+	case NSE_ERR_IN_USE:
-+		return "ERR_IN_USE";
-+	case NSE_ERR_MAX_LIMIT:
-+		return "ERR_MAX_LIMIT";
-+	case NSE_ERR_HIGH_RST_ON:
-+		return "ERR_HIGH_RESET_ONGOING";
-+	case NSE_ERR_HW_TABLE:
-+		return "ERR_HW_TABLE";
-+	case NSE_ERR_AGAIN:
-+		return "ERR_AGAIN";
-+	case NSE_ERR_BUSY:
-+		return "ERR_BUSY";
-+	case NSE_ERR_IN_PROG:
-+		return "ERR_IN_PROGRESS";
-+	case NSE_ERR_IO:
-+		return "ERR_IO";
-+	case NSE_ERR_FW_IN_UPDATE:
-+		return "ERR_FW_IN_UPDATE";
-+	case NSE_ERR_AQ_ERROR:
-+		return "ERR_AQ_ERROR";
-+	case NSE_ERR_AQ_TIMEOUT:
-+		return "ERR_AQ_TIMEOUT";
-+	case NSE_ERR_AQ_FULL:
-+		return "ERR_AQ_FULL";
-+	case NSE_ERR_AQ_NO_WORK:
-+		return "ERR_AQ_NO_WORK";
-+	case NSE_ERR_AQ_EMPTY:
-+		return "ERR_AQ_EMPTY";
-+	case NSE_ERR_AQ_FW_CRITICAL:
-+		return "ERR_AQ_FW_CRITICAL";
-+	default:
-+		return "ERR_UNKNOWN";
-+	}
-+}
-+
-+/* AdminQ Error Codes */
-+enum nse_aq_err {
-+	NSE_AQ_RC_OK			= 0,	/* Success */
-+	NSE_AQ_RC_EIO,				/* I/O error */
-+	NSE_AQ_RC_EINVAL,			/* Invalid argument */
-+	NSE_AQ_RC_ERANGE,			/* Parameter out of range */
-+	NSE_AQ_RC_EPERM,			/* Operation not permitted */
-+	NSE_AQ_RC_EFAULT,			/* Bad address */
-+	NSE_AQ_RC_ENOENT,			/* No such element */
-+	NSE_AQ_RC_EEXIST,			/* Object already exists */
-+	NSE_AQ_RC_EAGAIN,			/* Try again */
-+	NSE_AQ_RC_EBUSY,			/* Device or resource busy */
-+	NSE_AQ_RC_ETIMEOUT = NSE_AQ_RC_EBUSY,
-+	NSE_AQ_RC_EINPROGRESS,
-+	NSE_AQ_RC_ENOMEM,			/* Out of memory */
-+	NSE_AQ_RC_ENOSPC,			/* No space left or allocation failure */
-+	NSE_AQ_RC_ENOTSUPP,
-+	NSE_AQ_RC_EBADOP = NSE_AQ_RC_ENOTSUPP,
-+
-+	/* The range [96 - 127] starts here. */
-+	NSE_AQ_RC_EACCES_FW_IN_UPDATE	= 127, /* FW live Update in progress */
++struct nse_adapter {
++	/* Common for both PF and VF */
++	struct nse_hw hw;
 +};
 +
-+/**
-+ * nse_aq_err_to_status - convert AdminQ error code to status error code
-+ * @aq_err: the AdminQ error code to convert
-+ */
-+static inline int nse_aq_err_to_status(int aq_err)
-+{
-+	switch (aq_err) {
-+	case NSE_AQ_RC_OK:
-+		return NSE_SUCCESS;
-+	case NSE_AQ_RC_EIO:
-+		return NSE_ERR_CFG;
-+	case NSE_AQ_RC_EINVAL:
-+		return NSE_ERR_PARAM;
-+	case NSE_AQ_RC_ERANGE:
-+		return NSE_ERR_RANGE;
-+	case NSE_AQ_RC_EPERM:
-+		return NSE_ERR_EPERM;
-+	case NSE_AQ_RC_EFAULT:
-+		return NSE_ERR_BAD_PTR;
-+	case NSE_AQ_RC_ENOENT:
-+		return NSE_ERR_DOES_NOT_EXIST;
-+	case NSE_AQ_RC_EEXIST:
-+		return NSE_ERR_ALREADY_EXISTS;
-+	case NSE_AQ_RC_EAGAIN:
-+		return NSE_ERR_AGAIN;
-+	case NSE_AQ_RC_EBUSY:
-+		return NSE_ERR_BUSY;
-+	case NSE_AQ_RC_EINPROGRESS:
-+		return NSE_ERR_IN_PROG;
-+	case NSE_AQ_RC_ENOMEM:
-+		return NSE_ERR_NOMEM;
-+	case NSE_AQ_RC_ENOSPC:
-+		return NSE_ERR_MAX_LIMIT;
-+	case NSE_AQ_RC_ENOTSUPP:
-+		return NSE_ERR_NOT_SUP;
-+	case NSE_AQ_RC_EACCES_FW_IN_UPDATE:
-+		return NSE_ERR_FW_IN_UPDATE;
-+	default:
-+		return NSE_ERR_CFG;
-+	}
-+}
++#endif /* _NSE_ETHDEV_H_ */
+diff --git a/drivers/net/nse/nse_logs.h b/drivers/net/nse/nse_logs.h
+new file mode 100644
+index 0000000000..74d69e62fb
+--- /dev/null
++++ b/drivers/net/nse/nse_logs.h
+@@ -0,0 +1,38 @@
++/* SPDX-License-Identifier: BSD-3-Clause */
++/* Copyright (c) 2015 - 2026 Beijing WangXun Technology Co., Ltd. */
 +
-+/* debug masks - set these bits in hw->debug_mask to control output */
-+#define NSE_DBG_SYS			BIT_ULL(1)
-+#define NSE_DBG_MISC			BIT_ULL(2)
-+#define NSE_DBG_FW			BIT_ULL(3)
-+#define NSE_DBG_LMAC_PHY		BIT_ULL(4)
-+#define NSE_DBG_LAN			BIT_ULL(5)
-+#define NSE_DBG_DCB			BIT_ULL(6)
-+#define NSE_DBG_SCHED			BIT_ULL(7)
-+#define NSE_DBG_RCF			BIT_ULL(8)
-+#define NSE_DBG_PTP			BIT_ULL(9)
-+#define NSE_DBG_SW			BIT_ULL(10)
-+#define NSE_DBG_RDMA			BIT_ULL(11)
-+#define NSE_DBG_NVM			BIT_ULL(12)
-+#define NSE_DBG_SCHED_AQC		BIT_ULL(13)
-+#define NSE_DBG_SRIOV			BIT_ULL(14)
-+#define NSE_DBG_LMAC_PHY_DETAIL		BIT_ULL(15) /* for periodic logic */
-+#define NSE_DBG_MISC_DETAIL		BIT_ULL(16)
-+#define NSE_DBG_AQM_ERR			BIT_ULL(26)
-+#define NSE_DBG_AQM_MSG			BIT_ULL(27)
-+#define NSE_DBG_AQM_DESC		BIT_ULL(28)
-+#define NSE_DBG_AQM_BUF			BIT_ULL(29)
-+#define NSE_DBG_AQM_ALL			(NSE_DBG_AQM_ERR	| \
-+					 NSE_DBG_AQM_MSG	| \
-+					 NSE_DBG_AQM_DESC	| \
-+					 NSE_DBG_AQM_BUF)
-+#define NSE_DBG_USER			BIT_ULL(31)
-+#define NSE_DBG_ALL			0xFFFFFFFFFFFFFFFFULL
++#ifndef _NSE_LOGS_H_
++#define _NSE_LOGS_H_
 +
-+#endif /* _NSE_STATUS_H_ */
++extern int nse_logtype_init;
++extern int nse_logtype_driver;
++
++#define RTE_LOGTYPE_NSE_INIT nse_logtype_init
++#define PMD_INIT_LOG(level, ...) \
++	RTE_LOG_LINE_PREFIX(level, NSE_INIT, "%s(): ", __func__, __VA_ARGS__)
++
++#define RTE_LOGTYPE_NSE_DRIVER nse_logtype_driver
++#define PMD_DRV_LOG(level, ...) \
++	RTE_LOG_LINE_PREFIX(level, NSE_DRIVER, "%s(): ", __func__, __VA_ARGS__)
++
++#define PMD_INIT_FUNC_TRACE() PMD_INIT_LOG(DEBUG, " >>")
++
++#ifdef RTE_ETHDEV_DEBUG_RX
++extern int nse_logtype_rx;
++#define RTE_LOGTYPE_NSE_RX nse_logtype_rx
++#define PMD_RX_LOG(level, ...) \
++	RTE_LOG_LINE_PREFIX(level, NSE_RX, "%s(): ", __func__, __VA_ARGS__)
++#else
++#define PMD_RX_LOG(...) do { } while (0)
++#endif
++
++#ifdef RTE_ETHDEV_DEBUG_TX
++extern int nse_logtype_tx;
++#define RTE_LOGTYPE_NSE_TX nse_logtype_tx
++#define PMD_TX_LOG(level, ...) \
++	RTE_LOG_LINE_PREFIX(level, NSE_TX, "%s(): ", __func__, __VA_ARGS__)
++#else
++#define PMD_TX_LOG(...) do { } while (0)
++#endif
++
++#endif /* _NSE_LOGS_H_ */
+diff --git a/drivers/net/nse/nse_osdep.h b/drivers/net/nse/nse_osdep.h
+new file mode 100644
+index 0000000000..b82cd01745
+--- /dev/null
++++ b/drivers/net/nse/nse_osdep.h
+@@ -0,0 +1,29 @@
++/* SPDX-License-Identifier: BSD-3-Clause */
++/* Copyright (c) 2015 - 2026 Beijing WangXun Technology Co., Ltd. */
++
++#ifndef _NSE_OSDEP_H_
++#define _NSE_OSDEP_H_
++
++#include <string.h>
++#include <stdint.h>
++#include <stdio.h>
++
++typedef uint8_t         u8;
++typedef int8_t          s8;
++typedef uint16_t        u16;
++typedef int16_t         s16;
++typedef uint32_t        u32;
++typedef int32_t         s32;
++typedef uint64_t        u64;
++typedef int64_t         s64;
++
++#ifndef __le16
++#define __le16  u16
++#define __le32  u32
++#endif
++#ifndef __be16
++#define __be16  u16
++#define __be32  u32
++#endif
++
++#endif /* _NSE_OSDEP_H_ */
 diff --git a/drivers/net/nse/nse_type.h b/drivers/net/nse/nse_type.h
-index 3cd92d9bee..0ea1441a01 100644
---- a/drivers/net/nse/nse_type.h
+new file mode 100644
+index 0000000000..3cd92d9bee
+--- /dev/null
 +++ b/drivers/net/nse/nse_type.h
-@@ -11,15 +11,25 @@ enum nse_probe_remove_state {
- 	NSE_PROBE_REMOVE_STATE_IN_REMOVE = 2,
- };
- 
-+/* Bus parameters */
-+struct nse_bus_info {
-+	u16 device;
-+	u8 func;
-+	u8 bus_num;
+@@ -0,0 +1,27 @@
++/* SPDX-License-Identifier: BSD-3-Clause */
++/* Copyright (c) 2015 - 2026 Beijing WangXun Technology Co., Ltd. */
++
++#ifndef _NSE_TYPE_H_
++#define _NSE_TYPE_H_
++
++#include "nse_osdep.h"
++
++enum nse_probe_remove_state {
++	NSE_PROBE_REMOVE_STATE_IN_PROBE  = 1,  /* in probe_first, not probe_again */
++	NSE_PROBE_REMOVE_STATE_IN_REMOVE = 2,
 +};
 +
- /* Port hardware description */
- struct nse_hw {
- 	u8 *hw_addr;
- 
-+	u64 debug_mask; /* NSE_DBG_XXX */
++/* Port hardware description */
++struct nse_hw {
++	u8 *hw_addr;
 +
- 	/* pci info */
- 	u16 device_id;
- 	u16 vendor_id;
- 	u16 subsystem_device_id;
- 	u16 subsystem_vendor_id;
-+	struct nse_bus_info bus;
- 
- 	unsigned int probe_remove_state;
- };
++	/* pci info */
++	u16 device_id;
++	u16 vendor_id;
++	u16 subsystem_device_id;
++	u16 subsystem_vendor_id;
++
++	unsigned int probe_remove_state;
++};
++
++#endif /* _NSE_TYPE_H_ */
 -- 
 2.51.0
 
