@@ -2,32 +2,32 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AF8B606A33C
-	for <dpdk-dev@archiver.kernel.org>; Thu, 24 Dec 2026 02:23:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD611606A31A
+	for <dpdk-dev@archiver.kernel.org>; Thu, 24 Dec 2026 02:23:20 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 17E2B4028B;
+	by mails.dpdk.org (Postfix) with ESMTP id DB94440294;
 	Thu, 24 Dec 2026 03:23:04 +0100 (CET)
-Received: from out28-173.mail.aliyun.com (out28-173.mail.aliyun.com
- [115.124.28.173])
- by mails.dpdk.org (Postfix) with ESMTPS id 32E654024D
- for <dev@dpdk.org>; Thu, 24 Dec 2026 03:23:00 +0100 (CET)
-X-Alimail-AntiSpam: AC=CONTINUE; BC=0.07439664|-1; CH=green;
+Received: from out28-146.mail.aliyun.com (out28-146.mail.aliyun.com
+ [115.124.28.146])
+ by mails.dpdk.org (Postfix) with ESMTPS id D1DAD40234
+ for <dev@dpdk.org>; Thu, 24 Dec 2026 03:23:02 +0100 (CET)
+X-Alimail-AntiSpam: AC=CONTINUE; BC=0.07436259|-1; CH=green;
  DM=|CONTINUE|false|;
- DS=CONTINUE|ham_system_inform|0.107909-0.00223562-0.889855;
- FP=17370364094085334287|2|2|2|0|-1|-1|-1;
- HT=maildocker-contentspam033071069091; MF=dimon.zhao@nebula-matrix.com; NM=1;
- PH=DS; RN=4; RT=4; SR=0; TI=SMTPD_---.kUxB0Su_1798078976; 
+ DS=CONTINUE|ham_system_inform|0.0107432-0.0034234-0.985833;
+ FP=13724278124979949166|2|2|2|0|-1|-1|-1;
+ HT=maildocker-contentspam033045005058; MF=dimon.zhao@nebula-matrix.com; NM=1;
+ PH=DS; RN=4; RT=4; SR=0; TI=SMTPD_---.kUxB0UE_1798078978; 
 Received: from
  dimonzhao-1.NEBULA-MATRIX.COM(mailfrom:dimon.zhao@nebula-matrix.com
- fp:SMTPD_---.kUxB0Su_1798078976 cluster:ay29) by smtp.aliyun-inc.com;
- Thu, 24 Dec 2026 10:22:57 +0800
+ fp:SMTPD_---.kUxB0UE_1798078978 cluster:ay29) by smtp.aliyun-inc.com;
+ Thu, 24 Dec 2026 10:22:58 +0800
 From: Dimon Zhao <dimon.zhao@nebula-matrix.com>
 To: dev@dpdk.org
 Cc: Dimon Zhao <dimon.zhao@nebula-matrix.com>,
  Leon Yu <leon.yu@nebula-matrix.com>, Sam Chen <sam.chen@nebula-matrix.com>
-Subject: [PATCH v8 01/11] net/nbl: publish producer index in doorbells
-Date: Thu, 24 Dec 2026 10:22:34 +0800
-Message-ID: <20261224022246.2272959-2-dimon.zhao@nebula-matrix.com>
+Subject: [PATCH v8 04/11] net/nbl: add draco channel layer
+Date: Thu, 24 Dec 2026 10:22:37 +0800
+Message-ID: <20261224022246.2272959-5-dimon.zhao@nebula-matrix.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261224022246.2272959-1-dimon.zhao@nebula-matrix.com>
 References: <20261126073430.3168813-1-dimon.zhao@nebula-matrix.com>
@@ -51,201 +51,454 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Include the producer index and wrap flag in Tx doorbells and notify
-hardware after each Rx refill batch. Ring the Tx doorbell only when
-the burst publishes at least one packet.
-Use the same encoder for initial Rx, Rx refill and Tx doorbells.
-Convert the encoded value to little endian before each MMIO write.
+Use common channel initialization and removal callbacks for Leonis
+and draco, and remove the Leonis-specific management wrapper.
 
-Prepare the shared datapath for Draco, which requires these producer
-updates. Leonis uses the Tx queue ID and ignores the added tail and
-wrap fields and the Rx refill doorbells. It continues to discover
-refilled Rx descriptors through its existing mechanism.
-
-Check that the advertised descriptor limit fits the 15-bit index
-field.
-
-Verified the Tx doorbell format and Rx refill notifications on
-physical Leonis hardware.
+Add draco mailbox descriptor layouts and select descriptor field
+access using the product type in the channel manager. Both native
+mailbox and userdev channels use that field to select the layout.
+Preserve the Leonis descriptor layout and existing ACK synchronization.
 
 Signed-off-by: Dimon Zhao <dimon.zhao@nebula-matrix.com>
 ---
- drivers/net/nbl/nbl_dev/nbl_dev.c             |  4 +--
- drivers/net/nbl/nbl_hw/nbl_hw.h               |  1 -
- .../nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.c | 13 --------
- drivers/net/nbl/nbl_hw/nbl_txrx.c             | 32 +++++++++++++------
- drivers/net/nbl/nbl_include/nbl_def_hw.h      |  1 -
- drivers/net/nbl/nbl_include/nbl_include.h     |  1 +
- 6 files changed, 26 insertions(+), 26 deletions(-)
+ drivers/net/nbl/nbl_core.c                    |   6 +-
+ drivers/net/nbl/nbl_hw/nbl_channel.c          | 126 +++++++++++-------
+ drivers/net/nbl/nbl_hw/nbl_channel.h          |  53 ++++++--
+ drivers/net/nbl/nbl_include/nbl_def_channel.h |   4 +-
+ 4 files changed, 125 insertions(+), 64 deletions(-)
 
-diff --git a/drivers/net/nbl/nbl_dev/nbl_dev.c b/drivers/net/nbl/nbl_dev/nbl_dev.c
-index d28eea082f..a61b901eb9 100644
---- a/drivers/net/nbl/nbl_dev/nbl_dev.c
-+++ b/drivers/net/nbl/nbl_dev/nbl_dev.c
-@@ -448,14 +448,14 @@ int nbl_dev_infos_get(struct rte_eth_dev *eth_dev, struct rte_eth_dev_info *dev_
- 	dev_info->flow_type_rss_offloads = NBL_RSS_OFFLOAD_TYPE;
- 	dev_info->hash_key_size = NBL_EPRO_RSS_SK_SIZE;
- 	dev_info->tx_desc_lim = (struct rte_eth_desc_lim) {
--		.nb_max = 32768,
-+		.nb_max = NBL_MAX_QUEUE_DESC,
- 		.nb_min = 128,
- 		.nb_align = 1,
- 		.nb_seg_max = 128,
- 		.nb_mtu_seg_max = 128,
- 	};
- 	dev_info->rx_desc_lim = (struct rte_eth_desc_lim) {
--		.nb_max = 32768,
-+		.nb_max = NBL_MAX_QUEUE_DESC,
- 		.nb_min = 128,
- 		.nb_align = 1,
- 		.nb_seg_max = 128,
-diff --git a/drivers/net/nbl/nbl_hw/nbl_hw.h b/drivers/net/nbl/nbl_hw/nbl_hw.h
-index 03500a0d07..ab6aac6bf7 100644
---- a/drivers/net/nbl/nbl_hw/nbl_hw.h
-+++ b/drivers/net/nbl/nbl_hw/nbl_hw.h
-@@ -7,7 +7,6 @@
+diff --git a/drivers/net/nbl/nbl_core.c b/drivers/net/nbl/nbl_core.c
+index 3a79b362f1..9a6faf084e 100644
+--- a/drivers/net/nbl/nbl_core.c
++++ b/drivers/net/nbl/nbl_core.c
+@@ -10,12 +10,14 @@ const struct nbl_product_core_ops nbl_product_core_ops[NBL_PRODUCT_MAX] = {
+ 		.hw_remove	= nbl_hw_remove_snic,
+ 		.res_init	= nbl_res_init_leonis,
+ 		.res_remove	= nbl_res_remove_leonis,
+-		.chan_init	= nbl_chan_init_leonis,
+-		.chan_remove	= nbl_chan_remove_leonis,
++		.chan_init	= nbl_chan_init,
++		.chan_remove	= nbl_chan_remove,
+ 	},
+ 	[NBL_DRACO_TYPE] = {
+ 		.hw_init	= nbl_hw_init_snic,
+ 		.hw_remove	= nbl_hw_remove_snic,
++		.chan_init	= nbl_chan_init,
++		.chan_remove	= nbl_chan_remove,
+ 	},
+ };
  
- #include "nbl_ethdev.h"
+diff --git a/drivers/net/nbl/nbl_hw/nbl_channel.c b/drivers/net/nbl/nbl_hw/nbl_channel.c
+index c08269ff3d..0408919eeb 100644
+--- a/drivers/net/nbl/nbl_hw/nbl_channel.c
++++ b/drivers/net/nbl/nbl_hw/nbl_channel.c
+@@ -4,6 +4,25 @@
  
--#define NBL_NOTIFY_ADDR			(0x00000000)
- #define NBL_BYTES_IN_REG		(4)
- #define NBL_TAIL_PTR_OFT		(16)
- #define NBL_LO_DWORD(x)			((u32)((x) & 0xFFFFFFFF))
-diff --git a/drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.c b/drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.c
-index 69cbc38584..019599299b 100644
---- a/drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.c
-+++ b/drivers/net/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis_snic.c
-@@ -4,13 +4,6 @@
+ #include "nbl_channel.h"
  
- #include "nbl_hw_leonis_snic.h"
- 
--static inline void nbl_wr32(void *priv, u64 reg, u32 value)
--{
--	struct nbl_hw_mgt *hw_mgt = (struct nbl_hw_mgt *)priv;
--
--	rte_write32(rte_cpu_to_le_32(value), ((hw_mgt)->hw_addr + (reg)));
--}
--
- static inline u32 nbl_mbx_rd32(struct nbl_hw_mgt *hw_mgt, u64 reg)
- {
- 	return rte_le_to_cpu_32(rte_read32(hw_mgt->mailbox_bar_hw_addr + reg));
-@@ -51,11 +44,6 @@ static void nbl_hw_write_mbx_regs(struct nbl_hw_mgt *hw_mgt, u64 reg,
- 	rte_delay_us(NBL_DELAY_MIN_TIME_FOR_REGS);
- }
- 
--static void nbl_hw_update_tail_ptr(void *priv, u16 notify_qid, u16 tail_ptr)
--{
--	nbl_wr32(priv, NBL_NOTIFY_ADDR, ((u32)tail_ptr << NBL_TAIL_PTR_OFT | (u32)notify_qid));
--}
--
- static u8 *nbl_hw_get_tail_ptr(void *priv)
- {
- 	struct nbl_hw_mgt *hw_mgt = (struct nbl_hw_mgt *)priv;
-@@ -143,7 +131,6 @@ static void nbl_hw_update_mailbox_queue_tail_ptr(void *priv, u16 tail_ptr, u8 tx
- }
- 
- const struct nbl_hw_ops nbl_hw_ops = {
--	.update_tail_ptr		= nbl_hw_update_tail_ptr,
- 	.get_tail_ptr			= nbl_hw_get_tail_ptr,
- 
- 	/* mailbox */
-diff --git a/drivers/net/nbl/nbl_hw/nbl_txrx.c b/drivers/net/nbl/nbl_hw/nbl_txrx.c
-index c488bb7052..d923c30b9a 100644
---- a/drivers/net/nbl/nbl_hw/nbl_txrx.c
-+++ b/drivers/net/nbl/nbl_hw/nbl_txrx.c
-@@ -6,6 +6,16 @@
- #include "nbl_include.h"
- #include "nbl_txrx_ops.h"
- 
-+/* Doorbell bit 31 holds the wrap flag, leaving 15 bits for the tail index. */
-+static_assert(NBL_MAX_QUEUE_DESC <= (1U << 15),
-+	      "Queue size exceeds the doorbell tail field");
++static_assert(sizeof(struct nbl_chan_tx_desc) == 64 &&
++	      offsetof(struct nbl_chan_tx_desc, msg_type) == 18 &&
++	      offsetof(struct nbl_chan_tx_desc, data) == 20 &&
++	      offsetof(struct nbl_chan_tx_desc, msgid) == 36,
++	      "Invalid mailbox Tx descriptor layout");
++static_assert(offsetof(struct nbl_chan_tx_desc, buf_len) == 8 &&
++	      offsetof(struct nbl_chan_tx_desc, buf_addr) == 10 &&
++	      offsetof(struct nbl_chan_tx_desc, buf_addr_v2) == 8 &&
++	      offsetof(struct nbl_chan_tx_desc, buf_len_v2) == 16,
++	      "Invalid mailbox Tx buffer layout");
++static_assert(sizeof(struct nbl_chan_rx_desc) == 16 &&
++	      offsetof(struct nbl_chan_rx_desc, buf_addr) == 8,
++	      "Invalid mailbox Rx descriptor layout");
++static_assert(offsetof(struct nbl_chan_rx_desc, buf_len) == 2 &&
++	      offsetof(struct nbl_chan_rx_desc, buf_id) == 6 &&
++	      offsetof(struct nbl_chan_rx_desc, buf_id_v2) == 2 &&
++	      offsetof(struct nbl_chan_rx_desc, buf_len_v2) == 4,
++	      "Invalid mailbox Rx buffer layout");
 +
-+static inline u32 nbl_res_txrx_notify_value(u16 qid, u16 next_to_use, u16 flags)
+ static int nbl_chan_send_ack(void *priv, struct nbl_chan_ack_info *chan_ack);
+ static void nbl_chan_set_queue_state(void *priv, enum nbl_chan_queue_state state, u8 set);
+ 
+@@ -153,6 +172,15 @@ do {											\
+ 							_tail_ptr, _qid);		\
+ } while (0)
+ 
++static void nbl_chan_set_rx_desc(struct nbl_chan_rx_desc *desc,
++				enum nbl_product_type product_type,
++				uint64_t buf_addr, uint32_t buf_len)
 +{
-+	return rte_cpu_to_le_32(qid | ((u32)next_to_use << 16) |
-+				((u32)!!(flags & NBL_PACKED_DESC_F_AVAIL_BIT) << 31));
++	desc->flags = NBL_CHAN_RX_DESC_AVAIL;
++	desc->buf_addr = buf_addr;
++	NBL_CHAN_DESC_W(product_type, desc, buf_len, buf_len);
 +}
 +
- static int nbl_res_txrx_alloc_rings(void *priv, u16 tx_num, u16 rx_num, u16 queue_offset)
+ static int nbl_chan_prepare_rx_bufs(struct nbl_channel_mgt *chan_mgt,
+ 				    union nbl_chan_info *chan_info)
  {
- 	struct nbl_resource_mgt *res_mgt = (struct nbl_resource_mgt *)priv;
-@@ -443,15 +453,12 @@ static int nbl_res_alloc_rx_bufs(void *priv, u16 queue_idx)
- static void nbl_res_txrx_update_rx_ring(void *priv, u16 index)
- {
- 	struct nbl_resource_mgt *res_mgt = (struct nbl_resource_mgt *)priv;
--	const struct nbl_hw_ops *hw_ops = NBL_RES_MGT_TO_HW_OPS(res_mgt);
- 	struct nbl_res_rx_ring *rx_ring = NBL_RES_MGT_TO_RX_RING(res_mgt, index);
--	u16 tail_ptr;
--
--	tail_ptr = rx_ring->next_to_use |
--		   ((u16)!!(rx_ring->avail_used_flags & NBL_PACKED_DESC_F_AVAIL_BIT) << 15);
-+	u32 notify_val;
- 
--	hw_ops->update_tail_ptr(NBL_RES_MGT_TO_HW_PRIV(res_mgt),
--				 rx_ring->notify_qid, tail_ptr);
-+	notify_val = nbl_res_txrx_notify_value(rx_ring->notify_qid, rx_ring->next_to_use,
-+					       rx_ring->avail_used_flags);
-+	rte_write32(notify_val, rx_ring->notify);
- }
- 
- static inline void nbl_fill_rx_ring(struct nbl_res_rx_ring *rxq,
-@@ -489,6 +496,9 @@ static inline void nbl_fill_rx_ring(struct nbl_res_rx_ring *rxq,
- 		rx_desc->flags = flags;
+@@ -160,6 +188,7 @@ static int nbl_chan_prepare_rx_bufs(struct nbl_channel_mgt *chan_mgt,
+ 	struct nbl_chan_ring *rxq = &chan_info->mailbox.rxq;
+ 	struct nbl_chan_rx_desc *desc;
+ 	void *hw_priv;
++	uint64_t buf_addr;
+ 	u16 rx_tail_ptr;
+ 	u32 retry_times = 0;
+ 	u16 i;
+@@ -167,9 +196,9 @@ static int nbl_chan_prepare_rx_bufs(struct nbl_channel_mgt *chan_mgt,
+ 	hw_ops = NBL_CHAN_MGT_TO_HW_OPS(chan_mgt);
+ 	desc = rxq->desc;
+ 	for (i = 0; i < chan_info->mailbox.num_rxq_entries - 1; i++) {
+-		desc[i].flags = NBL_CHAN_RX_DESC_AVAIL;
+-		desc[i].buf_addr = rxq->buf_mem.pa + (u64)i * (u64)chan_info->mailbox.rxq_buf_size;
+-		desc[i].buf_len = chan_info->mailbox.rxq_buf_size;
++		buf_addr = rxq->buf_mem.pa + (u64)i * chan_info->mailbox.rxq_buf_size;
++		nbl_chan_set_rx_desc(&desc[i], chan_mgt->product_type, buf_addr,
++				     chan_info->mailbox.rxq_buf_size);
  	}
  
-+	rte_write32(nbl_res_txrx_notify_value(rxq->notify_qid, desc_index,
-+					    rxq->avail_used_flags), rxq->notify);
+ 	rxq->next_to_clean = 0;
+@@ -238,8 +267,7 @@ static int nbl_chan_kick_tx_ring(struct nbl_channel_mgt *chan_mgt,
+ 			NBL_UPDATE_QUEUE_TAIL_PTR(hw_ops, chan_mgt, txq->tail_ptr, NBL_MB_TX_QID);
+ 
+ 		if (i == NBL_CHAN_TX_WAIT_TIMES) {
+-			NBL_LOG(ERR, "chan send message type: %d timeout",
+-				tx_desc->msg_type);
++			NBL_LOG(ERR, "chan send message type: %d timeout", tx_desc->msg_type);
+ 			return -1;
+ 		}
+ 	}
+@@ -295,7 +323,7 @@ static void nbl_chan_recv_ack_msg(void *priv, uint16_t srcid, uint16_t msgid,
+ 	if (wait_head->ack_err >= 0 && (data_len > 3 * sizeof(uint32_t))) {
+ 		/* the mailbox msg parameter structure may change */
+ 		if (data_len - 3 * sizeof(uint32_t) != wait_head->ack_data_len)
+-			NBL_LOG(INFO, "payload_len does not match ack_len!,"
++			NBL_LOG(DEBUG, "payload_len does not match ack_len!,"
+ 				" srcid:%u, msgtype:%u, msgid:%u, ack_msgid %u,"
+ 				" data_len:%u, ack_data_len:%u",
+ 				srcid, ack_msgtype, msgid,
+@@ -328,11 +356,11 @@ static void nbl_chan_recv_msg(struct nbl_channel_mgt *chan_mgt, void *data)
+ 	}
+ 
+ 	if (tx_desc->data_len) {
+-		payload = (void *)tx_desc->data;
++		payload = tx_desc->data;
+ 		payload_len = tx_desc->data_len;
+ 	} else {
+ 		payload = (void *)(tx_desc + 1);
+-		payload_len = tx_desc->buf_len;
++		payload_len = NBL_CHAN_DESC_R(chan_mgt->product_type, tx_desc, buf_len);
+ 	}
+ 
+ 	msg_handler = &chan_mgt->msg_handler[msg_type];
+@@ -352,6 +380,7 @@ static void nbl_chan_advance_rx_ring(struct nbl_channel_mgt *chan_mgt,
+ {
+ 	const struct nbl_hw_ops *hw_ops;
+ 	struct nbl_chan_rx_desc *rx_desc;
++	uint64_t buf_addr;
+ 	u16 next_to_use;
+ 
+ 	hw_ops = NBL_CHAN_MGT_TO_HW_OPS(chan_mgt);
+@@ -359,10 +388,9 @@ static void nbl_chan_advance_rx_ring(struct nbl_channel_mgt *chan_mgt,
+ 	next_to_use = rxq->next_to_use;
+ 	rx_desc = NBL_CHAN_RX_DESC(rxq, next_to_use);
+ 
+-	rx_desc->flags = NBL_CHAN_RX_DESC_AVAIL;
+-	rx_desc->buf_addr = rxq->buf_mem.pa +
+-				(u64)chan_info->mailbox.rxq_buf_size * (u64)next_to_use;
+-	rx_desc->buf_len = chan_info->mailbox.rxq_buf_size;
++	buf_addr = rxq->buf_mem.pa + (u64)next_to_use * chan_info->mailbox.rxq_buf_size;
++	nbl_chan_set_rx_desc(rx_desc, chan_mgt->product_type, buf_addr,
++			     chan_info->mailbox.rxq_buf_size);
+ 
+ 	rte_wmb();
+ 	rxq->next_to_use++;
+@@ -400,14 +428,16 @@ static void nbl_chan_clean_queue(void *priv)
+ 	rxq->next_to_clean = next_to_clean;
+ }
+ 
+-static uint16_t nbl_chan_update_txqueue(union nbl_chan_info *chan_info,
++static uint16_t nbl_chan_update_txqueue(struct nbl_channel_mgt *chan_mgt,
+ 					uint16_t dstid,
+ 					enum nbl_chan_msg_type msg_type,
+ 					void *arg, size_t arg_len)
+ {
++	union nbl_chan_info *chan_info = NBL_CHAN_MGT_TO_CHAN_INFO(chan_mgt);
+ 	struct nbl_chan_ring *txq;
+ 	struct nbl_chan_tx_desc *tx_desc;
+ 	struct nbl_chan_waitqueue_head *wait_head;
++	enum nbl_product_type product_type = chan_mgt->product_type;
+ 	uint64_t pa;
+ 	void *va;
+ 	uint16_t next_to_use;
+@@ -438,12 +468,12 @@ static uint16_t nbl_chan_update_txqueue(union nbl_chan_info *chan_info,
+ 
+ 	if (arg_len > NBL_CHAN_TX_DESC_EMBEDDED_DATA_LEN) {
+ 		memcpy(va, arg, arg_len);
+-		tx_desc->buf_addr = pa;
+-		tx_desc->buf_len = arg_len;
++		NBL_CHAN_DESC_W(product_type, tx_desc, buf_addr, pa);
++		NBL_CHAN_DESC_W(product_type, tx_desc, buf_len, arg_len);
+ 		tx_desc->data_len = 0;
+ 	} else {
+ 		memcpy(tx_desc->data, arg, arg_len);
+-		tx_desc->buf_len = 0;
++		NBL_CHAN_DESC_W(product_type, tx_desc, buf_len, 0);
+ 		tx_desc->data_len = arg_len;
+ 	}
+ 	tx_desc->flags = NBL_CHAN_TX_DESC_AVAIL;
+@@ -473,7 +503,7 @@ static int nbl_chan_send_msg(void *priv, struct nbl_chan_send_info *chan_send)
+ 	chan_info = NBL_CHAN_MGT_TO_CHAN_INFO(chan_mgt);
+ 
+ 	rte_spinlock_lock(&chan_info->mailbox.txq_lock);
+-	msgid = nbl_chan_update_txqueue(chan_info, chan_send->dstid,
++	msgid = nbl_chan_update_txqueue(chan_mgt, chan_send->dstid,
+ 					chan_send->msg_type,
+ 					chan_send->arg, chan_send->arg_len);
+ 
+@@ -926,7 +956,7 @@ static void nbl_chan_remove_state_bitmap(void *priv)
+ }
+ 
+ static int nbl_chan_setup_chan_mgt(struct nbl_adapter *adapter,
+-				   struct nbl_channel_mgt_leonis **chan_mgt_leonis)
++				   struct nbl_channel_mgt **chan_mgt)
+ {
+ 	struct nbl_hw_ops_tbl *hw_ops_tbl;
+ 	union nbl_chan_info *mailbox;
+@@ -934,20 +964,21 @@ static int nbl_chan_setup_chan_mgt(struct nbl_adapter *adapter,
+ 
+ 	hw_ops_tbl = NBL_ADAPTER_TO_HW_OPS_TBL(adapter);
+ 
+-	*chan_mgt_leonis = rte_zmalloc("nbl_chan_mgt", sizeof(struct nbl_channel_mgt_leonis), 0);
+-	if (!*chan_mgt_leonis)
+-		goto alloc_channel_mgt_leonis_fail;
++	*chan_mgt = rte_zmalloc("nbl_chan_mgt", sizeof(struct nbl_channel_mgt), 0);
++	if (!*chan_mgt)
++		goto alloc_channel_mgt_fail;
+ 
+-	(*chan_mgt_leonis)->chan_mgt.hw_ops_tbl = hw_ops_tbl;
++	(*chan_mgt)->hw_ops_tbl = hw_ops_tbl;
++	(*chan_mgt)->product_type = adapter->caps.product_type;
+ 
+ 	mailbox = rte_zmalloc("nbl_mailbox", sizeof(union nbl_chan_info), 0);
+ 	if (!mailbox)
+ 		goto alloc_mailbox_fail;
+ 
+-	NBL_CHAN_MGT_TO_CHAN_INFO(&(*chan_mgt_leonis)->chan_mgt) = mailbox;
+-	NBL_CHAN_MGT_TO_COMMON(&(*chan_mgt_leonis)->chan_mgt) = &adapter->common;
++	NBL_CHAN_MGT_TO_CHAN_INFO(*chan_mgt) = mailbox;
++	NBL_CHAN_MGT_TO_COMMON(*chan_mgt) = &adapter->common;
+ 
+-	ret = nbl_chan_init_state_bitmap(*chan_mgt_leonis);
++	ret = nbl_chan_init_state_bitmap(*chan_mgt);
+ 	if (ret)
+ 		goto state_bitmap_init_fail;
+ 
+@@ -956,17 +987,18 @@ static int nbl_chan_setup_chan_mgt(struct nbl_adapter *adapter,
+ state_bitmap_init_fail:
+ 	rte_free(mailbox);
+ alloc_mailbox_fail:
+-	rte_free(*chan_mgt_leonis);
+-alloc_channel_mgt_leonis_fail:
++	rte_free(*chan_mgt);
++	*chan_mgt = NULL;
++alloc_channel_mgt_fail:
+ 	return -ENOMEM;
+ }
+ 
+-static void nbl_chan_remove_chan_mgt(struct nbl_channel_mgt_leonis **chan_mgt_leonis)
++static void nbl_chan_remove_chan_mgt(struct nbl_channel_mgt **chan_mgt)
+ {
+-	nbl_chan_remove_state_bitmap(*chan_mgt_leonis);
+-	rte_free(NBL_CHAN_MGT_TO_CHAN_INFO(&(*chan_mgt_leonis)->chan_mgt));
+-	rte_free(*chan_mgt_leonis);
+-	*chan_mgt_leonis = NULL;
++	nbl_chan_remove_state_bitmap(*chan_mgt);
++	rte_free(NBL_CHAN_MGT_TO_CHAN_INFO(*chan_mgt));
++	rte_free(*chan_mgt);
++	*chan_mgt = NULL;
+ }
+ 
+ static void nbl_chan_remove_ops(struct nbl_channel_ops_tbl **chan_ops_tbl)
+@@ -976,7 +1008,7 @@ static void nbl_chan_remove_ops(struct nbl_channel_ops_tbl **chan_ops_tbl)
+ }
+ 
+ static int nbl_chan_setup_ops(struct nbl_channel_ops_tbl **chan_ops_tbl,
+-			      struct nbl_channel_mgt_leonis *chan_mgt_leonis)
++			      struct nbl_channel_mgt *chan_mgt)
+ {
+ 	struct nbl_common_info *common;
+ 
+@@ -984,54 +1016,54 @@ static int nbl_chan_setup_ops(struct nbl_channel_ops_tbl **chan_ops_tbl,
+ 	if (!*chan_ops_tbl)
+ 		return -ENOMEM;
+ 
+-	common = NBL_CHAN_MGT_TO_COMMON(&chan_mgt_leonis->chan_mgt);
++	common = NBL_CHAN_MGT_TO_COMMON(chan_mgt);
+ 	if (NBL_IS_NOT_COEXISTENCE(common))
+ 		NBL_CHAN_OPS_TBL_TO_OPS(*chan_ops_tbl) = &nbl_chan_ops;
+ 	else
+ 		NBL_CHAN_OPS_TBL_TO_OPS(*chan_ops_tbl) = &nbl_userdev_ops;
+-	NBL_CHAN_OPS_TBL_TO_PRIV(*chan_ops_tbl) = chan_mgt_leonis;
++	NBL_CHAN_OPS_TBL_TO_PRIV(*chan_ops_tbl) = chan_mgt;
+ 
+-	chan_mgt_leonis->chan_mgt.msg_handler[NBL_CHAN_MSG_ACK].func = nbl_chan_recv_ack_msg;
+-	chan_mgt_leonis->chan_mgt.msg_handler[NBL_CHAN_MSG_ACK].priv = chan_mgt_leonis;
++	chan_mgt->msg_handler[NBL_CHAN_MSG_ACK].func = nbl_chan_recv_ack_msg;
++	chan_mgt->msg_handler[NBL_CHAN_MSG_ACK].priv = chan_mgt;
+ 
+ 	return 0;
+ }
+ 
+-int nbl_chan_init_leonis(void *p)
++int nbl_chan_init(void *p)
+ {
+ 	struct nbl_adapter *adapter = (struct nbl_adapter *)p;
+-	struct nbl_channel_mgt_leonis **chan_mgt_leonis;
++	struct nbl_channel_mgt **chan_mgt;
+ 	struct nbl_channel_ops_tbl **chan_ops_tbl;
+ 	int ret = 0;
+ 
+-	chan_mgt_leonis = (struct nbl_channel_mgt_leonis **)&NBL_ADAPTER_TO_CHAN_MGT(adapter);
++	chan_mgt = (struct nbl_channel_mgt **)&NBL_ADAPTER_TO_CHAN_MGT(adapter);
+ 	chan_ops_tbl = &NBL_ADAPTER_TO_CHAN_OPS_TBL(adapter);
+ 
+-	ret = nbl_chan_setup_chan_mgt(adapter, chan_mgt_leonis);
++	ret = nbl_chan_setup_chan_mgt(adapter, chan_mgt);
+ 	if (ret)
+ 		goto setup_mgt_fail;
+ 
+-	ret = nbl_chan_setup_ops(chan_ops_tbl, *chan_mgt_leonis);
++	ret = nbl_chan_setup_ops(chan_ops_tbl, *chan_mgt);
+ 	if (ret)
+ 		goto setup_ops_fail;
+ 
+ 	return 0;
+ 
+ setup_ops_fail:
+-	nbl_chan_remove_chan_mgt(chan_mgt_leonis);
++	nbl_chan_remove_chan_mgt(chan_mgt);
+ setup_mgt_fail:
+ 	return ret;
+ }
+ 
+-void nbl_chan_remove_leonis(void *p)
++void nbl_chan_remove(void *p)
+ {
+ 	struct nbl_adapter *adapter = (struct nbl_adapter *)p;
+-	struct nbl_channel_mgt_leonis **chan_mgt_leonis;
++	struct nbl_channel_mgt **chan_mgt;
+ 	struct nbl_channel_ops_tbl **chan_ops_tbl;
+ 
+-	chan_mgt_leonis = (struct nbl_channel_mgt_leonis **)&NBL_ADAPTER_TO_CHAN_MGT(adapter);
++	chan_mgt = (struct nbl_channel_mgt **)&NBL_ADAPTER_TO_CHAN_MGT(adapter);
+ 	chan_ops_tbl = &NBL_ADAPTER_TO_CHAN_OPS_TBL(adapter);
+ 
+-	nbl_chan_remove_chan_mgt(chan_mgt_leonis);
++	nbl_chan_remove_chan_mgt(chan_mgt);
+ 	nbl_chan_remove_ops(chan_ops_tbl);
+ }
+diff --git a/drivers/net/nbl/nbl_hw/nbl_channel.h b/drivers/net/nbl/nbl_hw/nbl_channel.h
+index 21fce7478d..f17229e8da 100644
+--- a/drivers/net/nbl/nbl_hw/nbl_channel.h
++++ b/drivers/net/nbl/nbl_hw/nbl_channel.h
+@@ -21,6 +21,24 @@
+ #define NBL_CHAN_RX_DESC(rx_ring, i) \
+ 	(&(((struct nbl_chan_rx_desc *)((rx_ring)->desc))[i]))
+ 
++/* Use these accessors for fields whose offsets differ between products. */
++#define NBL_CHAN_DESC_R(product_type, desc, field) \
++	({ \
++		typeof(desc) _desc = (desc); \
++		(product_type) == NBL_LEONIS_TYPE ? \
++			_desc->NBL_NAME(field) : _desc->NBL_NAME(field##_v2); \
++	})
 +
- 	rxq->vq_free_cnt -= fill_num;
- 	rxq->next_to_use = desc_index;
- }
-@@ -531,6 +541,7 @@ nbl_res_txrx_xmit_pkts(void *tx_queue, struct rte_mbuf **tx_pkts, u16 nb_pkts, u
- 	u16 required_headroom;
- 	u16 tx_extend_len;
- 	u16 addr_offset;
-+	u32 notify_val;
++#define NBL_CHAN_DESC_W(product_type, desc, field, value) \
++	do { \
++		typeof(value) _value = (value); \
++		typeof(desc) _desc = (desc); \
++		if ((product_type) == NBL_LEONIS_TYPE) \
++			_desc->NBL_NAME(field) = _value; \
++		else \
++			_desc->NBL_NAME(field##_v2) = _value; \
++	} while (0)
++
+ #define NBL_CHAN_QUEUE_LEN			64
+ #define NBL_CHAN_BUF_LEN			4096
  
- 	txq = tx_queue;
- 	tx_ring = txq->desc;
-@@ -659,8 +670,11 @@ nbl_res_txrx_xmit_pkts(void *tx_queue, struct rte_mbuf **tx_pkts, u16 nb_pkts, u
- 	}
+@@ -54,18 +72,34 @@ struct __rte_packed_begin nbl_chan_tx_desc {
+ 	uint16_t srcid;
+ 	uint16_t dstid;
+ 	uint16_t data_len;
+-	uint16_t buf_len;
+-	uint64_t buf_addr;
++	union {
++		struct __rte_packed_begin {
++			uint16_t buf_len;
++			uint64_t buf_addr;
++		} __rte_packed_end;
++		struct __rte_packed_begin {
++			uint64_t buf_addr_v2;
++			uint16_t buf_len_v2;
++		} __rte_packed_end;
++	};
+ 	uint16_t msg_type;
+-	uint8_t data[16];
++	uint8_t data[NBL_CHAN_TX_DESC_EMBEDDED_DATA_LEN];
+ 	uint16_t msgid;
+ 	uint8_t rsv[26];
+ } __rte_packed_end;
  
- exit:
--	/* kick hw_notify_addr */
--	rte_write32(txq->notify_qid, txq->notify);
-+	if (likely(nb_xmit_pkts)) {
-+		notify_val = nbl_res_txrx_notify_value(txq->notify_qid, txq->next_to_use,
-+						      txq->avail_used_flags);
-+		rte_write32(notify_val, txq->notify);
-+	}
- 	txq->txq_stats.tx_packets += nb_xmit_pkts;
- 	return nb_xmit_pkts;
- }
-diff --git a/drivers/net/nbl/nbl_include/nbl_def_hw.h b/drivers/net/nbl/nbl_include/nbl_def_hw.h
-index 285ca98570..0d1b3a67a6 100644
---- a/drivers/net/nbl/nbl_include/nbl_def_hw.h
-+++ b/drivers/net/nbl/nbl_include/nbl_def_hw.h
-@@ -12,7 +12,6 @@
+ struct __rte_packed_begin nbl_chan_rx_desc {
+ 	uint16_t flags;
+-	uint32_t buf_len;
+-	uint16_t buf_id;
++	union {
++		struct __rte_packed_begin {
++			uint32_t buf_len;
++			uint16_t buf_id;
++		} __rte_packed_end;
++		struct __rte_packed_begin {
++			uint16_t buf_id_v2;
++			uint32_t buf_len_v2;
++		} __rte_packed_end;
++	};
+ 	uint64_t buf_addr;
+ } __rte_packed_end;
  
- struct nbl_hw_ops {
- 	/* queue */
--	void (*update_tail_ptr)(void *priv, u16 notify_qid, u16 tail_ptr);
- 	u8 *(*get_tail_ptr)(void *priv);
+@@ -121,6 +155,7 @@ struct nbl_chan_msg_handler {
  
- 	/* mailbox */
-diff --git a/drivers/net/nbl/nbl_include/nbl_include.h b/drivers/net/nbl/nbl_include/nbl_include.h
-index ba99b9f8e7..fbe2d60146 100644
---- a/drivers/net/nbl/nbl_include/nbl_include.h
-+++ b/drivers/net/nbl/nbl_include/nbl_include.h
-@@ -60,6 +60,7 @@ typedef int8_t s8;
- #define NBL_NAME(x)				x
- #define BIT(a)					(1 << (a))
- #define NBL_SAFE_THREADS_WAIT_TIME		(20)
-+#define NBL_MAX_QUEUE_DESC			32768
+ struct nbl_channel_mgt {
+ 	uint32_t mode;
++	enum nbl_product_type product_type;
+ 	struct nbl_common_info *common;
+ 	struct nbl_hw_ops_tbl *hw_ops_tbl;
+ 	union nbl_chan_info *chan_info;
+@@ -128,12 +163,4 @@ struct nbl_channel_mgt {
+ 	enum nbl_chan_state state;
+ };
  
- enum {
- 	NBL_VSI_DATA = 0,	/* default vsi in kernel or independent dpdk */
+-/* Mgt structure for each product.
+- * Every individual mgt must have the common mgt as its first member, and contains its unique
+- * data structure in the reset of it.
+- */
+-struct nbl_channel_mgt_leonis {
+-	struct nbl_channel_mgt chan_mgt;
+-};
+-
+ #endif
+diff --git a/drivers/net/nbl/nbl_include/nbl_def_channel.h b/drivers/net/nbl/nbl_include/nbl_def_channel.h
+index 257c81e01e..9e36dfabdd 100644
+--- a/drivers/net/nbl/nbl_include/nbl_def_channel.h
++++ b/drivers/net/nbl/nbl_include/nbl_def_channel.h
+@@ -464,7 +464,7 @@ struct nbl_channel_ops_tbl {
+ 	void *priv;
+ };
+ 
+-int nbl_chan_init_leonis(void *p);
+-void nbl_chan_remove_leonis(void *p);
++int nbl_chan_init(void *p);
++void nbl_chan_remove(void *p);
+ 
+ #endif
 -- 
 2.53.0
 
