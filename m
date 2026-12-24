@@ -2,30 +2,30 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4A90606A31A
-	for <dpdk-dev@archiver.kernel.org>; Thu, 24 Dec 2026 02:58:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 193F8606A31A
+	for <dpdk-dev@archiver.kernel.org>; Thu, 24 Dec 2026 02:58:09 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 644D74068A;
-	Thu, 24 Dec 2026 03:55:33 +0100 (CET)
-Received: from smtpbgeu1.qq.com (smtpbgeu1.qq.com [52.59.177.22])
- by mails.dpdk.org (Postfix) with ESMTPS id 72B684063C
- for <dev@dpdk.org>; Thu, 24 Dec 2026 03:55:31 +0100 (CET)
-X-QQ-mid: zesmtpgz5t1798080926t4e98d90d
-X-QQ-Originating-IP: H4yTiJzc/o8Dp6OJrWPyP/GpEscSeqgti3X9PbUbU0M=
+	by mails.dpdk.org (Postfix) with ESMTP id 295D940622;
+	Thu, 24 Dec 2026 03:55:36 +0100 (CET)
+Received: from smtpbgsg2.qq.com (smtpbgsg2.qq.com [54.254.200.128])
+ by mails.dpdk.org (Postfix) with ESMTPS id E13224064C
+ for <dev@dpdk.org>; Thu, 24 Dec 2026 03:55:32 +0100 (CET)
+X-QQ-mid: zesmtpgz5t1798080928t1632f244
+X-QQ-Originating-IP: aD8f2Y0A0ZvaRcfBTPNqa4rDoy9EGlKE8pQxlwLornI=
 Received: from lap-jiawenwu.trustnetic.com ( [115.192.4.86])
  by bizesmtp.qq.com (ESMTP) with 
- id ; Thu, 24 Dec 2026 10:55:25 +0800 (CST)
+ id ; Thu, 24 Dec 2026 10:55:27 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 7533383786967255950
+X-BIZMAIL-ID: 327567121780768710
 EX-QQ-RecipientCnt: 3
 From: Jiawen Wu <jiawenwu@trustnetic.com>
 To: dev@dpdk.org,
 	Stephen Hemminger <stephen@networkplumber.org>
 Cc: Jiawen Wu <jiawenwu@trustnetic.com>
-Subject: [RFC PATCH 20/29] net/nse: add link status query and control
-Date: Thu, 24 Dec 2026 10:54:23 +0800
-Message-Id: <20261224025432.17972-21-jiawenwu@trustnetic.com>
+Subject: [RFC PATCH 21/29] net/nse: add link status change events
+Date: Thu, 24 Dec 2026 10:54:24 +0800
+Message-Id: <20261224025432.17972-22-jiawenwu@trustnetic.com>
 X-Mailer: git-send-email 2.21.0.windows.1
 In-Reply-To: <20261224025432.17972-1-jiawenwu@trustnetic.com>
 References: <20261224025432.17972-1-jiawenwu@trustnetic.com>
@@ -34,23 +34,23 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpgz:trustnetic.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: M9hLKyYEi/OGZlq/g1qBZtaf7II9znNqZcogQaLjsC9t5OJxoGqN6sZC
- aKMSlr05eobgcnk1RGJM7pS8NJ7PDiqWgi/6fkjBYQCbQU/eNuYc4pKkz94gGasgLiaxZG+
- YXXgmqUAZg3MdAzVGtGR0PMCGf2A8KEobVDFM4OCmSfhjUaLgNrwwfsT8sW+RGtfFzD/thc
- sD7GZisW2Z0e1DgFqw3jFrCsW4ZR7G1hADdM7uNVOLHoa2loJ55CWuea1oPcRcf+ZkLghd4
- CkqQAlslqH8KLrwbnqTHV0rrjW7lm1eNpIQhyUO6ZRf8fww6PB+ycY52d+tXU0GEiIFGWbk
- rPS90IkvOCDUTL5Ff2fe5/ExgGCkP8Hu+CcgLB8wHJKBFJW3TSHsVcfFvDtZJQezwRCoPlu
- GDFEiBHSd25NfSWJ/Mn/NaxM3CDB8oGPXo13TvC5sxKRbyqqgCY1sRIb9NTdfaoYdnua1SR
- ookwVdMJWFPxVb/hZ9Cj8jNjmhLd0rzvwF2l562kSXg3TdrY5hTportU1V3F24gLJ8bYuXD
- mslHnVWVQHqJ74s2BY9aPgFTYJJMijSg7ltC1Mvt4FFpaT+ihxT0D5/f76dxZVaPJRexBuz
- NjiKcF4yv8PXiFMWbE0qdIQxqQGc/GcoPGAOzlaDLHUNLxhXHQ01AMMV0IEid6IMI5aTBsq
- TgCZtX1/OY0nehDnC+2mHnH7xNZLz/sB/WJoJAKEAcKpxT+2BlMvENOVnKd2U2GZJmrftqG
- wF7nO18Pm8DAGM2SvPgZdlTJJPMEhCh7N6Wq+CDGdoGWT1dTI2NP6tf1VjnyrM99ZK0NZBg
- F10NntQ1ZNMcYCXcWrYwfXFFXEaPlbVavWuFFj5NCpqIEvKVJ/lov0An3+x8Lzni98I1f/5
- ppS2oVzmKSJnhrWH6wD6Ec8Hg/nAHH6bcqWVcof0DOjisqyriIHmPA9LgFsGvIXh5QkQwAz
- wfead+KeZfANiubGvZyerckhM1+7+IxOdFurFhn+8rG8J7cDuFOQkz+1/Jgsg/UPWS4+myH
- ePod9bBQrBvtA/A24G
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+X-QQ-XMAILINFO: MfMKp/VE+ZXd3vcaHRe/nNkuX288LEqEEvJTW1xWgwxkfIL8fTv8LGpD
+ tavGDJCqlIfJCPfqU9ZGuiDZCB9/UUK2OESFrSGbllC3fO82n/40byIeFxwJwiE3W9TX8As
+ JNBZ8ho5ntIHRN7yAMkhoa+klL598hsoBycHdHDI6nR5feg1lWn7FanE2BZ/H+45HfhiKQA
+ BDi/caM46B7Oq+khj6qGldoKhf//4ccWB+y4L8WUaRSDLV8GLQ1aDHSZpwK0pAsjfWwkukS
+ 6VIjAibWW6dHWvpb6WgkyR9s3roH2vKtkPj20y4fl3e3rZS8lW2s0hDAH8IAR26+hDqS4ut
+ w/t0aFx8psmHxhBXzstgA8CL5Ox1AqJJVUV6s21pYmc8JYYsznyRbHGo6VQw0M5bQRsBtIr
+ GT/vJudWjuvvBPCgr0RUf3LMeC0yHYyIXquSiaEjDIckn6olRI3mTxOVTmUqYKmiYWfSAfg
+ HMU6964IQLtRboyEaNExR6HZiMDdYZ7/gGMd+MsvqBzfhp3NUWbf1k//+jCh5kM+/Dx+LvB
+ XDXmOX1P3n6gkP9YT6uQru/0EoSR2LPW/FxGy35ytwd1scwRy7L8fHMRQVYjjEkWdjfHwQk
+ jfONfnqBbOmwkMnMaXFKO0d6U4UiTGvIi2cUkBtZc2ZuZQbxjjNPx5c75+JhodyD0vYWdzZ
+ X7qqbpUgVIQq3jh0H8TDbz/Nx3i6ocL46VKhW+rqeObOkjQ+NaxOh/waz69U6MScMYoMBab
+ FMWdVfQqZEDjU3NSrDJYk0PqP8djrNytxUvykFmphVFsSrHf/mIrKMHHtHmST2sZU09zCJM
+ D/7eoLOIRcLLTuSCa1O2liJM0eHfYafxtJQsHALaXQrQRc72+wwcQr8bJKYJTOt7YuTbXSe
+ w24dSpFtgpYiMwTV+jXHIYZE2iZe/AtO66Gybqgfu72ERiy/hvCFFylxbueXr7XLo5KixFZ
+ jmpsF1yL8IvEzk+UvSP7B0CuPdm6ljrLwH0SpKeCLxJj2kQhw/R2siEj0SVozorCwSto1xL
+ DjnR/VKykUZuqBwC/Z0xbkbHX2IuGFN2pAsX6ZWJ83+2H5AhNoI7T8YwqI6ak=
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
 X-QQ-RECHKSPAM: 0
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
@@ -68,541 +68,635 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add link status query through AdminQ and link speed conversion, and
-expose link update callbacks to report link state and speed.
+Handle AdminQ link status change and test PHY link events, setting pending
+link info update flags. Add link info notification to update device link
+status, raise LSC callbacks and update link polling state.
 
-Add device link up/down operations and handle initial link state during
-device start and stop. Resolve pending link info updates in the service
-task so synchronous link queries can complete.
+Extend the LMAC PHY service subtask to poll link info, notify link
+changes, and retry link updates on failure.
 
 Signed-off-by: Jiawen Wu <jiawenwu@trustnetic.com>
 ---
- doc/guides/nics/nse.rst        |   1 +
- drivers/net/nse/nse_adminq.h   |  11 ++
- drivers/net/nse/nse_common.h   |  13 +++
- drivers/net/nse/nse_ethdev.c   | 200 +++++++++++++++++++++++++++++++++
- drivers/net/nse/nse_lmac_phy.c | 169 ++++++++++++++++++++++++++++
- drivers/net/nse/nse_type.h     |   1 +
- 6 files changed, 395 insertions(+)
+ doc/guides/nics/features/nse.ini |   1 +
+ doc/guides/nics/nse.rst          |   1 +
+ drivers/net/nse/nse_adminq.h     |  68 +++++++
+ drivers/net/nse/nse_common.h     |   6 +
+ drivers/net/nse/nse_ethdev.c     |  40 ++--
+ drivers/net/nse/nse_ethdev.h     |   3 +
+ drivers/net/nse/nse_lmac_phy.c   | 336 +++++++++++++++++++++++++++++++
+ drivers/net/nse/nse_lmac_phy.h   |  16 ++
+ 8 files changed, 443 insertions(+), 28 deletions(-)
 
+diff --git a/doc/guides/nics/features/nse.ini b/doc/guides/nics/features/nse.ini
+index 6a8905bf3f..ffbc987197 100644
+--- a/doc/guides/nics/features/nse.ini
++++ b/doc/guides/nics/features/nse.ini
+@@ -5,6 +5,7 @@
+ ;
+ [Features]
+ Speed capabilities   = Y
++Link status event    = Y
+ Rx interrupt         = Y
+ Fast mbuf free       = Y
+ Free Tx mbuf on demand = Y
 diff --git a/doc/guides/nics/nse.rst b/doc/guides/nics/nse.rst
-index 9986eadf45..973cf00119 100644
+index 973cf00119..f056e3734b 100644
 --- a/doc/guides/nics/nse.rst
 +++ b/doc/guides/nics/nse.rst
-@@ -19,6 +19,7 @@ Features
- - Checksum offload
+@@ -20,6 +20,7 @@ Features
  - TSO offload
  - Interrupt mode for RX
-+- Link state information
+ - Link state information
++- Link status change events
  
  Configuration
  -------------
 diff --git a/drivers/net/nse/nse_adminq.h b/drivers/net/nse/nse_adminq.h
-index ddd511949f..728a02f310 100644
+index 728a02f310..6581dce90a 100644
 --- a/drivers/net/nse/nse_adminq.h
 +++ b/drivers/net/nse/nse_adminq.h
-@@ -813,6 +813,15 @@ struct __rte_packed_begin nse_aqc_lmac_get_set_basic_cfg {
+@@ -15,6 +15,8 @@
+ 	((u16)((((R)->next_to_clean > (R)->next_to_use) ? 0 : (R)->count) + \
+ 	       (R)->next_to_clean - (R)->next_to_use - 1))
+ 
++#define MAKE_AQC_OPCODE(category, subcode) (((category) << 8) | (subcode))
++
+ struct __rte_packed_begin nse_aq_desc {
+ 	__le16 flags;
+ 	union {
+@@ -813,6 +815,60 @@ struct __rte_packed_begin nse_aqc_lmac_get_set_basic_cfg {
  	};
  } __rte_packed_end;
  
-+/* struct for cmd: NSE_AQ_OPC_ETH_GET_LINK_STATUS */
-+struct __rte_packed_begin nse_aqc_eth_get_link_status {
-+	nse_aqc_generic_common_hdr_t hdr;
-+	__le32 link_status;
-+	__le32 link_speed; /* a NSE_ETH_LINK_SPEED_XXX */
-+	/* if link UP, return current local FEC setting: FEC_NONE, FEC_BASR, FEC_RS */
-+	__le32 fec;
++struct __rte_packed_begin nse_aqc_lmac_phy_event_ephy_sfp {
++	__le32 mod_abs;
++	__le32 tx_fault;
++	__le32 rx_los;
 +} __rte_packed_end;
++
++struct __rte_packed_begin nse_aqc_lmac_phy_event_ephy_qsfp {
++	__le32 modprsl;
++	__le32 mng_if_type;	/* enum xsfp_mng_if_type */
++	union {
++		struct __rte_packed_begin {
++			u8 status_indicators;
++			u8 interrupt_flags[19];
++		} __rte_packed_end sff8636;
++		struct __rte_packed_begin {
++			__le32 dummy;
++		} __rte_packed_end cmis;
++	};
++} __rte_packed_end;
++
++struct __rte_packed_begin nse_aqc_lmac_phy_event_ephy {
++	__le32 ephy_type;
++	union {
++		struct nse_aqc_lmac_phy_event_ephy_sfp sfp;
++		struct nse_aqc_lmac_phy_event_ephy_qsfp qsfp;
++	};
++} __rte_packed_end;
++
++struct __rte_packed_begin nse_aqc_lmac_phy_event_eth {
++	__le32 evt_id;
++	union {
++		struct __rte_packed_begin {
++			__le32 link_status;
++			__le32 link_speed;	/* NSE_ETH_LINK_SPEED_XXX */
++		} __rte_packed_end lsc;
++	};
++} __rte_packed_end;
++
++#define NSE_AQC_LMAC_PHY_EVT_ETH_LSC	0x0 /* link status change */
++
++/* struct for cmd: NSE_AQ_OPC_LMAC_PHY_EVENT */
++struct __rte_packed_begin nse_aqc_lmac_phy_event {
++	nse_aqc_generic_common_hdr_t hdr;
++	__le32 evt_src;
++	__le32 flags;
++	union {
++		struct nse_aqc_lmac_phy_event_ephy evt_ephy;
++		struct nse_aqc_lmac_phy_event_eth evt_eth;
++	};
++} __rte_packed_end;
++
++#define NSE_AQC_LMAC_PHY_EVT_SRC_EPHY		0x4
++#define NSE_AQC_LMAC_PHY_EVT_SRC_ETH		0x5 /* overall */
++
+ /* struct for cmd: NSE_AQ_OPC_ETH_GET_LINK_STATUS */
+ struct __rte_packed_begin nse_aqc_eth_get_link_status {
+ 	nse_aqc_generic_common_hdr_t hdr;
+@@ -822,6 +878,16 @@ struct __rte_packed_begin nse_aqc_eth_get_link_status {
+ 	__le32 fec;
+ } __rte_packed_end;
+ 
++/* struct for cmd: NSE_AQ_OPC_FPGA_PHY_LSE */
++struct __rte_packed_begin nse_aqc_fpga_phy_lse {
++	u8 lan_id;
++	u8 pad[3];
++	__le32 link_status;	/* 0 for DOWN, 1 for UP */
++	__le32 link_speed;
++} __rte_packed_end;
++
++typedef struct nse_aqc_fpga_phy_lse nse_aqc_test_phy_lse_t;
 +
  /* struct for cmd: NSE_AQ_OPC_WRITE_LAN_RXQ_CTX */
  /* struct for cmd: NSE_AQ_OPC_WRITE_LAN_TXQ_CTX */
  struct __rte_packed_begin nse_aqc_lan_rxq_txq_ctx {
-@@ -971,6 +980,8 @@ enum nse_adminq_opc_category_qos_subcodes {
+@@ -980,8 +1046,10 @@ enum nse_adminq_opc_category_qos_subcodes {
  
  enum nse_adminq_opc_category_lmac_phy_subcodes {
  	NSE_AQ_OPC_LMAC_GET_SET_BASIC_CFG		= 0x0,
-+	NSE_AQ_OPC_ETH_GET_LINK_STATUS			= 0x5,
-+	NSE_AQ_OPC_FPGA_PHY_GET_LINK_STATUS		= 0x11,
++	NSE_AQ_OPC_LMAC_PHY_EVENT			= 0x2,
+ 	NSE_AQ_OPC_ETH_GET_LINK_STATUS			= 0x5,
+ 	NSE_AQ_OPC_FPGA_PHY_GET_LINK_STATUS		= 0x11,
++	NSE_AQ_OPC_FPGA_PHY_LSE				= 0x13,
  	NSE_AQ_OPC_CATEGORY_LMAC_PHY_MAX,
  };
  
 diff --git a/drivers/net/nse/nse_common.h b/drivers/net/nse/nse_common.h
-index 08901aa4dc..7875b1e3e8 100644
+index 7875b1e3e8..0401a15d65 100644
 --- a/drivers/net/nse/nse_common.h
 +++ b/drivers/net/nse/nse_common.h
-@@ -43,4 +43,17 @@ void nse_high_reset_detect_on_oicr_core_reset(struct nse_hw *hw);
- int nse_switch_rpp_set_bypass(struct nse_hw *hw, bool en,
- 			      u16 vsi_abs_num, u8 ll_tc_map);
+@@ -46,6 +46,12 @@ int nse_switch_rpp_set_bypass(struct nse_hw *hw, bool en,
+ u32 nse_link_covert_to_rte_speed(struct nse_hw *hw, u32 aq_speed);
+ int nse_lmac_phy_link_info_update(struct nse_hw *hw);
  
-+u32 nse_link_covert_to_rte_speed(struct nse_hw *hw, u32 aq_speed);
-+int nse_lmac_phy_link_info_update(struct nse_hw *hw);
++void nse_lmac_phy_handle_event(struct nse_hw *hw,
++			       struct nse_rq_event_info *event);
++void nse_test_phy_handle_link_event(struct nse_hw *hw,
++				    struct nse_rq_event_info *event);
++void nse_lmac_phy_subtask(struct nse_pf *pf);
 +
-+static inline void nse_lmac_phy_lock(struct nse_hw *hw)
-+{
-+	nse_acquire_lock(&hw->port_info->lmac_phy_info.mtx);
-+}
-+
-+static inline void nse_lmac_phy_unlock(struct nse_hw *hw)
-+{
-+	nse_release_lock(&hw->port_info->lmac_phy_info.mtx);
-+}
-+
- #endif /* _NSE_COMMON_H_ */
+ static inline void nse_lmac_phy_lock(struct nse_hw *hw)
+ {
+ 	nse_acquire_lock(&hw->port_info->lmac_phy_info.mtx);
 diff --git a/drivers/net/nse/nse_ethdev.c b/drivers/net/nse/nse_ethdev.c
-index bcfc405fb7..32cb322e2e 100644
+index 32cb322e2e..a3024e7805 100644
 --- a/drivers/net/nse/nse_ethdev.c
 +++ b/drivers/net/nse/nse_ethdev.c
-@@ -462,6 +462,31 @@ nse_clean_adminq_subtask(struct nse_pf *pf)
+@@ -420,8 +420,17 @@ nse_handle_aq_msg(struct nse_pf *pf)
+ 		}
+ 
+ 		opcode = le16_to_cpu(event.desc.opcode);
+-		PMD_DRV_LOG(INFO, "Receive Queue unknown event 0x%04x ignored",
+-			    opcode);
++
++		if (opcode == MAKE_AQC_OPCODE(NSE_AQ_OPC_CATEGORY_LMAC_PHY,
++					      NSE_AQ_OPC_LMAC_PHY_EVENT))
++			nse_lmac_phy_handle_event(hw, &event);
++		else if (opcode == MAKE_AQC_OPCODE(NSE_AQ_OPC_CATEGORY_LMAC_PHY,
++						   NSE_AQ_OPC_FPGA_PHY_LSE))
++			nse_test_phy_handle_link_event(hw, &event);
++		else
++			PMD_DRV_LOG(INFO,
++				    "Receive Queue unknown event 0x%04x ignored",
++				    opcode);
+ 	}
+ 	rte_free(event.msg_buf);
+ }
+@@ -462,31 +471,6 @@ nse_clean_adminq_subtask(struct nse_pf *pf)
  		nse_handle_aq_msg(pf);
  }
  
+-static void
+-nse_lmac_phy_subtask(struct nse_pf *pf)
+-{
+-	struct nse_hw *hw = nse_pf_hw(pf);
+-	struct nse_lmac_phy_info *lpinfo = &hw->port_info->lmac_phy_info;
+-	int status;
+-
+-	if (pf->adapter_stopped || nse_is_reset_in_progress(hw))
+-		return;
+-
+-	nse_lmac_phy_lock(hw);
+-
+-	if (lpinfo->dyn_flags & LMAC_PHY_DYN_FLAG_NEED_UPDATE_LINK_INFO) {
+-		status = nse_lmac_phy_link_info_update(hw);
+-		if (status) {
+-			lpinfo->link_info.link_status = 0;
+-			lpinfo->link_info.link_speed = NSE_ETH_LINK_SPEED_UNKNOWN;
+-		}
+-
+-		lpinfo->dyn_flags &= ~LMAC_PHY_DYN_FLAG_NEED_UPDATE_LINK_INFO;
+-	}
+-
+-	nse_lmac_phy_unlock(hw);
+-}
+-
+ static void
+ nse_service_task_complete(struct nse_pf *pf)
+ {
+@@ -1085,7 +1069,7 @@ nse_atomic_read_link_status(struct rte_eth_dev *dev,
+ 	return 0;
+ }
+ 
+-static int
++int
+ nse_atomic_write_link_status(struct rte_eth_dev *dev,
+ 			     struct rte_eth_link *link)
+ {
+diff --git a/drivers/net/nse/nse_ethdev.h b/drivers/net/nse/nse_ethdev.h
+index 843d0e9bbd..58ccb67a90 100644
+--- a/drivers/net/nse/nse_ethdev.h
++++ b/drivers/net/nse/nse_ethdev.h
+@@ -120,6 +120,9 @@ nse_pf_hw(struct nse_pf *pf)
+ 
+ void nse_set_no_poll(struct nse_hw *hw, bool link_change);
+ 
++int nse_atomic_write_link_status(struct rte_eth_dev *dev,
++				 struct rte_eth_link *link);
++
+ #define NSE_SERVICE_TIMER_PERIOD	2000000	/* usec, 2 sec */
+ #define NSE_SERVICE_TASK_PERIOD		10	/* 10 usec, very soon */
+ 
+diff --git a/drivers/net/nse/nse_lmac_phy.c b/drivers/net/nse/nse_lmac_phy.c
+index 0e6de164fa..c331c8d6cd 100644
+--- a/drivers/net/nse/nse_lmac_phy.c
++++ b/drivers/net/nse/nse_lmac_phy.c
+@@ -2,9 +2,11 @@
+ /* Copyright (c) 2015 - 2026 Beijing WangXun Technology Co., Ltd. */
+ 
+ #include <ethdev_driver.h>
++#include <rte_random.h>
+ 
+ #include "nse_devids.h"
+ #include "nse_type.h"
++#include "nse_ethdev.h"
+ #include "nse_logs.h"
+ #include "nse_common.h"
+ 
+@@ -616,3 +618,337 @@ nse_link_covert_to_rte_speed(struct nse_hw *hw, u32 aq_speed)
+ 
+ 	return ret;
+ }
++
 +static void
++nse_lmac_phy_link_info_overwrite(struct nse_hw *hw, bool link_up,
++				 u32 link_speed)
++{
++	struct nse_lmac_phy_info *lpinfo = &hw->port_info->lmac_phy_info;
++	struct nse_link_info *li = &lpinfo->link_info;
++
++	nse_debug(hw, NSE_DBG_LMAC_PHY, "[%s] link_up=%d, link_speed=0x%X",
++		  __func__, link_up, link_speed);
++
++	li->link_status = link_up ? NSE_ETH_LINK_UP : 0;
++	li->link_speed = link_speed;
++}
++
++static void
++nse_vsi_link_event(struct nse_hw *hw, struct nse_vsi *vsi, bool link_up)
++{
++	if (!vsi)
++		return;
++
++	if (vsi->type == NSE_VSI_PF) {
++		if (hw->link_up != link_up) {
++			nse_debug(hw, NSE_DBG_LMAC_PHY,
++				  "[%s] notify link_up=%d to stack",
++				  __func__, link_up);
++			hw->link_up = link_up;
++
++			nse_set_no_poll(hw, true);
++		}
++	}
++}
++
++static int
++nse_lmac_phy_link_info_notify(struct nse_hw *hw, bool force)
++{
++	struct nse_adapter *ad = container_of(hw, struct nse_adapter, hw);
++	struct nse_pf *pf = &ad->pf;
++	struct nse_lmac_phy_info *lpinfo = &hw->port_info->lmac_phy_info;
++	struct nse_vsi *vsi;
++	struct rte_eth_link rte_link;
++	bool old_link, new_link;
++	u32 old_link_speed, new_link_speed;
++	int ret = 0;
++
++	vsi = pf->main_vsi;
++	if (!vsi || !vsi->port_info)
++		return -EINVAL;
++
++	old_link = !!(lpinfo->link_info_old.link_status);
++	new_link = !!(lpinfo->link_info.link_status);
++
++	old_link_speed = lpinfo->link_info_old.link_speed;
++	new_link_speed = lpinfo->link_info.link_speed;
++
++	nse_debug(hw, NSE_DBG_LMAC_PHY_DETAIL,
++		  "[%s] old_link=%d, old_speed=0x%X, new_link=%d, new_speed=0x%X, force=%d",
++		  __func__, old_link, old_link_speed, new_link, new_link_speed,
++		  force);
++
++	/* if the old link up/down and speed is the same as the new */
++	if (!force && (new_link == old_link) &&
++	    (old_link_speed == new_link_speed))
++		return ret;
++
++	nse_debug(hw, NSE_DBG_LMAC_PHY,
++		  "[%s] notify: old_link=%d, old_speed=0x%X, new_link=%d, new_speed=0x%X, force=%d",
++		  __func__, old_link, old_link_speed, new_link, new_link_speed,
++		  force);
++
++	memset(&rte_link, 0, sizeof(rte_link));
++	rte_link.link_status = new_link ? RTE_ETH_LINK_UP : RTE_ETH_LINK_DOWN;
++	rte_link.link_speed = nse_link_covert_to_rte_speed(hw,
++						lpinfo->link_info.link_speed);
++	if (new_link) {
++		rte_link.link_duplex = RTE_ETH_LINK_FULL_DUPLEX;
++		rte_link.link_autoneg = RTE_ETH_LINK_SPEED_FIXED;
++	}
++
++	nse_atomic_write_link_status(ad->eth_dev, &rte_link);
++
++	rte_eth_dev_callback_process(ad->eth_dev,
++				     RTE_ETH_EVENT_INTR_LSC, NULL);
++
++	lpinfo->prev_notify_link_down = !new_link;
++
++	nse_vsi_link_event(hw, vsi, new_link);
++
++	/* save current link_info as old */
++	lpinfo->link_info_old = lpinfo->link_info;
++
++	return ret;
++}
++
++void
++nse_lmac_phy_handle_event(struct nse_hw *hw, struct nse_rq_event_info *event)
++{
++	struct nse_lmac_phy_info *lpinfo = &hw->port_info->lmac_phy_info;
++	struct nse_aqc_lmac_phy_event *evt =
++		(struct nse_aqc_lmac_phy_event *)event->msg_buf;
++	struct nse_aqc_lmac_phy_event_eth *evt_eth = NULL;
++	u32 evt_src = le32_to_cpu(evt->evt_src);
++	u32 evt_id;
++
++	nse_debug(hw, NSE_DBG_LMAC_PHY, "[%s] enter: lan_id=%d, evt_src=%d",
++		  __func__, evt->hdr.lan_id, evt->evt_src);
++
++	nse_lmac_phy_lock(hw);
++
++	if (evt->hdr.lan_id != hw->lan_id) {
++		nse_info(hw, "[%s] BAD: evt lan_id=%d is not my lan_id=%d",
++			 __func__, evt->hdr.lan_id, hw->lan_id);
++		goto out;
++	}
++
++	if (evt_src == NSE_AQC_LMAC_PHY_EVT_SRC_ETH) {
++		evt_eth = &evt->evt_eth;
++
++		evt_id = le32_to_cpu(evt_eth->evt_id);
++
++		nse_debug(hw, NSE_DBG_LMAC_PHY,
++			  "[%s] evt_eth, evt_id=%d", __func__, evt_id);
++
++		if (evt_id == NSE_AQC_LMAC_PHY_EVT_ETH_LSC)
++			lpinfo->dyn_flags |= LMAC_PHY_DYN_FLAG_NEED_UPDATE_LINK_INFO;
++		else
++			nse_info(hw, "[%s] unknown evt_eth evt_id=%d",
++				 __func__, evt_id);
++	} else if (evt_src == NSE_AQC_LMAC_PHY_EVT_SRC_EPHY) {
++		nse_debug(hw, NSE_DBG_LMAC_PHY, "[%s] evt_ephy", __func__);
++
++		if (nse_is_nic_use_ephy(lpinfo->nic_type))
++			lpinfo->dyn_flags |=
++				(LMAC_PHY_DYN_FLAG_NEED_UPDATE_EPHY_STATUS |
++				 LMAC_PHY_DYN_FLAG_NEED_UPDATE_LINK_INFO);
++		else
++			nse_info(hw,
++				 "[%s] bad, nic_type=0x%X does not have ephy but receive evt_ephy",
++				 __func__, lpinfo->nic_type);
++	} else {
++		nse_info(hw, "[%s] unimpl evt_src=%d", __func__, evt_src);
++	}
++
++out:
++	nse_lmac_phy_unlock(hw);
++
++	nse_debug(hw, NSE_DBG_LMAC_PHY, "[%s] exit", __func__);
++}
++
++void
++nse_test_phy_handle_link_event(struct nse_hw *hw,
++			       struct nse_rq_event_info *event)
++{
++	nse_aqc_test_phy_lse_t *link_data =
++		(nse_aqc_test_phy_lse_t *)event->msg_buf;
++
++	nse_ftrace(hw, NSE_DBG_LMAC_PHY);
++
++	if (link_data->lan_id != hw->lan_id) {
++		nse_info(hw,
++			 "[%s] not my LSE, my lan_id is %d, but LSE lan_id is %d",
++			 __func__, hw->lan_id, link_data->lan_id);
++		return;
++	}
++
++	hw->port_info->lmac_phy_info.dyn_flags |=
++		LMAC_PHY_DYN_FLAG_NEED_UPDATE_LINK_INFO;
++}
++
++void
 +nse_lmac_phy_subtask(struct nse_pf *pf)
 +{
 +	struct nse_hw *hw = nse_pf_hw(pf);
 +	struct nse_lmac_phy_info *lpinfo = &hw->port_info->lmac_phy_info;
-+	int status;
++	uint64_t sw_cur_time;
++	bool link_status = false;
++	bool notify_by_force = false;
++	unsigned long random_delta, expect_time;
++	int status, ret;
 +
 +	if (pf->adapter_stopped || nse_is_reset_in_progress(hw))
 +		return;
 +
 +	nse_lmac_phy_lock(hw);
 +
-+	if (lpinfo->dyn_flags & LMAC_PHY_DYN_FLAG_NEED_UPDATE_LINK_INFO) {
-+		status = nse_lmac_phy_link_info_update(hw);
-+		if (status) {
-+			lpinfo->link_info.link_status = 0;
-+			lpinfo->link_info.link_speed = NSE_ETH_LINK_SPEED_UNKNOWN;
-+		}
++	if (lpinfo->dyn_flags)
++		nse_debug(hw, NSE_DBG_LMAC_PHY_DETAIL,
++			  "[%s] dyn_flags=0x%X", __func__, lpinfo->dyn_flags);
 +
-+		lpinfo->dyn_flags &= ~LMAC_PHY_DYN_FLAG_NEED_UPDATE_LINK_INFO;
-+	}
-+
-+	nse_lmac_phy_unlock(hw);
-+}
-+
- static void
- nse_service_task_complete(struct nse_pf *pf)
- {
-@@ -480,6 +505,8 @@ nse_service_task(void *cb_arg)
- 
- 	nse_clean_adminq_subtask(pf);
- 
-+	nse_lmac_phy_subtask(pf);
-+
- 	/* Clear NSE_SERVICE_SCHED flag to allow scheduling next event */
- 	nse_service_task_complete(pf);
- 
-@@ -1019,6 +1046,165 @@ nse_dev_configure(struct rte_eth_dev *dev)
- 	return 0;
- }
- 
-+static void
-+nse_get_init_link_status(struct rte_eth_dev *dev)
-+{
-+	struct nse_hw *hw = nse_dev_hw(dev);
-+	int status;
-+
-+	nse_lmac_phy_lock(hw);
-+
-+	status = nse_lmac_phy_link_info_update(hw);
-+
-+	if (status) {
-+		/* consider to be true */
-+		hw->init_link_up = true;
-+	} else {
-+		if (hw->port_info->lmac_phy_info.link_info.link_status)
-+			hw->init_link_up = true;
-+		else
-+			hw->init_link_up = false;
-+	}
-+
-+	nse_lmac_phy_unlock(hw);
-+}
-+
-+static inline int
-+nse_atomic_read_link_status(struct rte_eth_dev *dev,
-+			    struct rte_eth_link *link)
-+{
-+	struct rte_eth_link *src = &dev->data->dev_link;
-+	struct rte_eth_link *dst = link;
-+
-+	/* NOTE: review for potential ordering optimization */
-+	if (!__atomic_compare_exchange_n((uint64_t *)dst, (uint64_t *)dst,
-+			*(uint64_t *)src, 0,
-+			__ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST))
-+		return -1;
-+
-+	return 0;
-+}
-+
-+static int
-+nse_atomic_write_link_status(struct rte_eth_dev *dev,
-+			     struct rte_eth_link *link)
-+{
-+	struct rte_eth_link *dst = &dev->data->dev_link;
-+	struct rte_eth_link *src = link;
-+
-+	/* NOTE: review for potential ordering optimization */
-+	if (!__atomic_compare_exchange_n((uint64_t *)dst, (uint64_t *)dst,
-+			*(uint64_t *)src, 0,
-+			__ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST))
-+		return -1;
-+
-+	return 0;
-+}
-+
-+static int
-+nse_link_update(struct rte_eth_dev *dev, int wait_to_complete)
-+{
-+#define CHECK_INTERVAL 100  /* 100ms */
-+#define MAX_REPEAT_TIME 10  /* 1s (10 * 100ms) in total */
-+	struct nse_adapter *ad = nse_dev_adapter(dev);
-+	struct nse_pf *pf = &ad->pf;
-+	struct nse_hw *hw = &ad->hw;
-+	struct nse_lmac_phy_info *lpinfo = &hw->port_info->lmac_phy_info;
-+	struct rte_eth_link link_new, link_old;
-+	unsigned int rep_cnt = MAX_REPEAT_TIME;
-+
-+	nse_debug(hw, NSE_DBG_LMAC_PHY_DETAIL,
-+		  "[%s] wait_to_complete=%d", __func__, wait_to_complete);
-+
-+	memset(&link_new, 0, sizeof(link_new));
-+	memset(&link_old, 0, sizeof(link_old));
-+
-+	nse_atomic_read_link_status(dev, &link_old);
-+
-+	if (wait_to_complete) {
-+		nse_lmac_phy_lock(hw);
-+
-+		lpinfo->dyn_flags |= LMAC_PHY_DYN_FLAG_NEED_UPDATE_LINK_INFO;
-+
-+		(void)nse_service_task_schedule(pf);
-+
-+		nse_lmac_phy_unlock(hw);
-+	} else {
-+		link_new.link_status =
-+			(lpinfo->link_info.link_status & NSE_ETH_LINK_UP) ?
-+			RTE_ETH_LINK_UP : RTE_ETH_LINK_DOWN;
-+
-+		link_new.link_speed = nse_link_covert_to_rte_speed(hw,
-+							lpinfo->link_info.link_speed);
-+
++	if (lpinfo->dyn_flags & LMAC_PHY_DYN_FLAG_NOT_RUN_SUBTASK) {
++		nse_debug(hw, NSE_DBG_LMAC_PHY_DETAIL,
++			  "[%s] return early because NOT_RUN_SUBTASK flag",
++			  __func__);
 +		goto out;
 +	}
 +
-+	/* wait_to_complete */
-+	do {
-+		/* resolved by subtask */
-+		if (!(lpinfo->dyn_flags & LMAC_PHY_DYN_FLAG_NEED_UPDATE_LINK_INFO)) {
-+			link_new.link_status =
-+				(lpinfo->link_info.link_status & NSE_ETH_LINK_UP) ?
-+				RTE_ETH_LINK_UP : RTE_ETH_LINK_DOWN;
++	lpinfo->link_down_reason = LMAC_PHY_LINK_DOWN_REASON_UNKNOWN;
 +
-+			link_new.link_speed = nse_link_covert_to_rte_speed(hw,
-+						lpinfo->link_info.link_speed);
++	if (lpinfo->dyn_flags & LMAC_PHY_DYN_FLAG_NEED_FIRST_FORCE_NOTIFY_LINK_DOWN) {
++		nse_debug(hw, NSE_DBG_LMAC_PHY,
++			  "[%s, %d] NEED_FIRST_FORCE_NOTIFY_LINK_DOWN",
++			  __func__, __LINE__);
++
++		nse_lmac_phy_link_info_overwrite(hw, false,
++						 NSE_ETH_LINK_SPEED_UNKNOWN);
++
++		(void)nse_lmac_phy_link_info_notify(hw, true);
++	}
++
++	lpinfo->dyn_flags &= ~(LMAC_PHY_DYN_FLAG_NEED_FIRST_FORCE_NOTIFY_LINK_DOWN);
++
++	sw_cur_time = rte_get_timer_cycles();
++
++	if ((lpinfo->dyn_flags & LMAC_PHY_DYN_FLAG_NEED_UPDATE_LINK_INFO) ||
++	    ((sw_cur_time - lpinfo->poll_link_info_prev) >=
++	     lpinfo->poll_link_info_period)) {
++		nse_debug(hw, NSE_DBG_LMAC_PHY_DETAIL,
++			  "[%s, %d] poll_link_info_prev=%ld, cur_time=%ld, dyn_flags=0x%X",
++			  __func__, __LINE__, lpinfo->poll_link_info_prev,
++			  sw_cur_time, lpinfo->dyn_flags);
++
++		lpinfo->poll_link_info_prev = sw_cur_time;
++
++		status = nse_lmac_phy_link_info_update(hw);
++		if (status) {
++			nse_err(hw,
++				"[%s] FAIL: update_link_status(), status=%d, gonna retry again",
++				__func__, status);
++
++			lpinfo->link_info.link_status = 0;
++			lpinfo->link_info.link_speed = NSE_ETH_LINK_SPEED_UNKNOWN;
++			lpinfo->link_down_reason =
++				LMAC_PHY_LINK_DOWN_REASON_UPDATE_LINK_INFO_FAIL;
 +		} else {
-+			link_new.link_status = RTE_ETH_LINK_DOWN;
-+			link_new.link_speed = RTE_ETH_SPEED_NUM_NONE;
++			nse_debug(hw, NSE_DBG_LMAC_PHY_DETAIL,
++				  "[%s, %d] link_status=%d, link_speed=%X",
++				  __func__, __LINE__,
++				  lpinfo->link_info.link_status,
++				  lpinfo->link_info.link_speed);
++
++			if (lpinfo->link_info.link_status)
++				lpinfo->link_down_reason =
++					LMAC_PHY_LINK_DOWN_REASON_ALEADY_UP;
++			else
++				lpinfo->link_down_reason =
++					LMAC_PHY_LINK_DOWN_REASON_NOT_UP_YET;
 +		}
 +
-+		if (link_new.link_status == RTE_ETH_LINK_UP)
-+			break;
++		link_status = !!(lpinfo->link_info.link_status);
 +
-+		rte_delay_ms(CHECK_INTERVAL);
-+	} while (--rep_cnt);
++		if (!link_status)
++			notify_by_force = !lpinfo->prev_notify_link_down;
++		else
++			notify_by_force =
++				(lpinfo->dyn_flags &
++				 LMAC_PHY_DYN_FLAG_NEED_UPDATE_LINK_INFO);
++
++		ret = nse_lmac_phy_link_info_notify(hw, notify_by_force);
++		if (ret) {
++			nse_err(hw,
++				"[%s] FAIL: lmac_phy_link_info_notify(), ret=%d, gonna retry again",
++				__func__, ret);
++
++			lpinfo->link_info.link_status = 0;
++			lpinfo->link_info.link_speed = NSE_ETH_LINK_SPEED_UNKNOWN;
++			link_status = false;
++			lpinfo->prev_notify_link_down = false;
++
++			if (lpinfo->link_down_reason ==
++			    LMAC_PHY_LINK_DOWN_REASON_UNKNOWN)
++				lpinfo->link_down_reason =
++					LMAC_PHY_LINK_DOWN_REASON_NOTIFY_LINK_INFO_FAIL;
++		}
++
++		lpinfo->dyn_flags &= ~(LMAC_PHY_DYN_FLAG_NEED_UPDATE_LINK_INFO);
++
++		sw_cur_time = rte_get_timer_cycles();
++
++		if (!link_status) {
++			switch (lpinfo->link_down_reason) {
++			case LMAC_PHY_LINK_DOWN_REASON_EPHY_NOT_READY:
++				lpinfo->dyn_flags |=
++					LMAC_PHY_DYN_FLAG_NEED_UPDATE_EPHY_STATUS;
++				break;
++
++			case LMAC_PHY_LINK_DOWN_REASON_START_LINK_OR_AN_FAIL:
++			case LMAC_PHY_LINK_DOWN_REASON_AN_TIMEOUT:
++				lpinfo->dyn_flags |=
++					LMAC_PHY_DYN_FLAG_NEED_START_LINK_OR_AN;
++				break;
++
++			case LMAC_PHY_LINK_DOWN_REASON_UPDATE_LINK_INFO_FAIL:
++			case LMAC_PHY_LINK_DOWN_REASON_NOTIFY_LINK_INFO_FAIL:
++			case LMAC_PHY_LINK_DOWN_REASON_NOT_UP_YET:
++				lpinfo->dyn_flags |=
++					LMAC_PHY_DYN_FLAG_NEED_UPDATE_LINK_INFO;
++				break;
++
++			default:
++				lpinfo->dyn_flags |=
++					LMAC_PHY_DYN_FLAG_NEED_UPDATE_LINK_INFO;
++				break;
++			}
++
++			random_delta = (unsigned long)rte_rand() %
++				LMAC_PHY_RETRY_WHOLE_SUBTASK_PERIOD_RANDOM_DELTA;
++			expect_time =
++				lpinfo->link_down_retry_whole_subtask_prev +
++				lpinfo->link_down_retry_whole_subtask_period -
++				random_delta;
++
++			if (sw_cur_time >= expect_time) {
++				nse_debug(hw, NSE_DBG_LMAC_PHY,
++					  "[%s, %d] link down for long time, would retry the whole subtask",
++					  __func__, __LINE__);
++
++				lpinfo->link_down_retry_whole_subtask_prev =
++					sw_cur_time;
++
++				lpinfo->dyn_flags |=
++					(LMAC_PHY_DYN_FLAG_NEED_UPDATE_EPHY_STATUS |
++					 LMAC_PHY_DYN_FLAG_NEED_START_LINK_OR_AN |
++					 LMAC_PHY_DYN_FLAG_NEED_UPDATE_LINK_INFO);
++			}
++		} else {
++			lpinfo->link_down_reason =
++				LMAC_PHY_LINK_DOWN_REASON_ALEADY_UP;
++			lpinfo->link_down_retry_whole_subtask_prev = sw_cur_time;
++		}
++	}
 +
 +out:
-+	if (link_new.link_status) {
-+		link_new.link_duplex = RTE_ETH_LINK_FULL_DUPLEX;
-+		link_new.link_autoneg = RTE_ETH_LINK_SPEED_FIXED;
-+	}
-+
-+	nse_atomic_write_link_status(dev, &link_new);
-+
-+	return 0;
-+}
-+
-+static int
-+nse_dev_set_link_up(struct rte_eth_dev *dev)
-+{
-+	struct nse_adapter *ad = nse_dev_adapter(dev);
-+	struct nse_pf *pf = &ad->pf;
-+	struct nse_hw *hw = &ad->hw;
-+
-+	nse_ftrace(hw, NSE_DBG_LMAC_PHY);
-+
-+	nse_lmac_phy_lock(hw);
-+
-+	hw->port_info->lmac_phy_info.dyn_flags |=
-+		(LMAC_PHY_DYN_FLAG_NEED_UPDATE_EPHY_STATUS |
-+		 LMAC_PHY_DYN_FLAG_NEED_START_LINK_OR_AN |
-+		 LMAC_PHY_DYN_FLAG_NEED_UPDATE_LINK_INFO);
-+
-+	nse_service_task_schedule(pf);
-+
 +	nse_lmac_phy_unlock(hw);
-+
-+	return 0;
 +}
-+
-+static int
-+nse_dev_set_link_down(struct rte_eth_dev *dev)
-+{
-+	struct nse_hw *hw = nse_dev_hw(dev);
-+
-+	nse_ftrace(hw, NSE_DBG_LMAC_PHY);
-+
-+	return 0;
-+}
-+
- static int
- nse_dev_stop(struct rte_eth_dev *dev)
- {
-@@ -1027,6 +1213,7 @@ nse_dev_stop(struct rte_eth_dev *dev)
- 	struct nse_adapter *ad = nse_dev_adapter(dev);
- 	struct rte_eth_dev_data *data = dev->data;
- 	struct nse_pf *pf = &ad->pf;
-+	struct nse_hw *hw = &ad->hw;
- 	u16 i;
- 
- 	for (i = 0; i < data->nb_rx_queues; i++)
-@@ -1038,6 +1225,11 @@ nse_dev_stop(struct rte_eth_dev *dev)
- 	/* disable all queue interrupts */
- 	nse_vsi_disable_queues_intr(pf->main_vsi, dev);
- 
-+	if (hw->init_link_up)
-+		nse_dev_set_link_up(dev);
-+	else
-+		nse_dev_set_link_down(dev);
-+
- 	/* Clean datapath event and queue/vec mapping */
- 	rte_intr_efd_disable(intr_handle);
- 	rte_intr_vec_list_free(intr_handle);
-@@ -1078,6 +1270,11 @@ nse_dev_start(struct rte_eth_dev *dev)
- 		return ret;
- 
- 	pf->adapter_stopped = false;
-+
-+	nse_get_init_link_status(dev);
-+
-+	nse_dev_set_link_up(dev);
-+
- 	return 0;
- }
- 
-@@ -1442,7 +1639,10 @@ static const struct eth_dev_ops nse_eth_dev_ops = {
- 	.dev_start = nse_dev_start,
- 	.dev_stop = nse_dev_stop,
- 	.dev_close = nse_dev_close,
-+	.dev_set_link_up = nse_dev_set_link_up,
-+	.dev_set_link_down = nse_dev_set_link_down,
- 	.dev_infos_get = nse_dev_info_get,
-+	.link_update = nse_link_update,
- 	.dev_supported_ptypes_get = nse_dev_supported_ptypes_get,
- 	.rx_queue_start = nse_rx_queue_start,
- 	.rx_queue_stop = nse_rx_queue_stop,
-diff --git a/drivers/net/nse/nse_lmac_phy.c b/drivers/net/nse/nse_lmac_phy.c
-index 56ff41a3f6..0e6de164fa 100644
---- a/drivers/net/nse/nse_lmac_phy.c
-+++ b/drivers/net/nse/nse_lmac_phy.c
-@@ -1,11 +1,48 @@
- /* SPDX-License-Identifier: BSD-3-Clause */
- /* Copyright (c) 2015 - 2026 Beijing WangXun Technology Co., Ltd. */
- 
-+#include <ethdev_driver.h>
-+
- #include "nse_devids.h"
- #include "nse_type.h"
- #include "nse_logs.h"
- #include "nse_common.h"
- 
-+static int
-+nse_aq_test_phy_get_link_status(struct nse_hw *hw, u32 *ls, u32 *speed)
-+{
-+	struct nse_aq_desc desc;
-+	int ret;
-+
-+	nse_fill_dflt_aq_desc(&desc, NSE_AQ_OPC_CATEGORY_LMAC_PHY,
-+			      NSE_AQ_OPC_FPGA_PHY_GET_LINK_STATUS);
-+
-+	desc.param0 = cpu_to_le32(hw->lan_id);
-+
-+	ret = nse_aq_send_cmd(hw, &desc, NULL, 0);
-+	if (!ret) {
-+		*ls = le32_to_cpu(desc.param0);
-+		*speed = le32_to_cpu(desc.param1);
-+	}
-+
-+	return ret;
-+}
-+
-+static int
-+nse_aq_eth_get_link_status(struct nse_hw *hw,
-+			   struct nse_aqc_eth_get_link_status *lk_sts)
-+{
-+	struct nse_aq_desc desc;
-+
-+	nse_fill_dflt_aq_desc(&desc, NSE_AQ_OPC_CATEGORY_LMAC_PHY,
-+			      NSE_AQ_OPC_ETH_GET_LINK_STATUS);
-+
-+	memset(lk_sts, 0, sizeof(*lk_sts));
-+	nse_fill_dflt_aq_common_hdr(hw, &lk_sts->hdr, NSE_VSI_INVAL_ID);
-+
-+	return nse_aq_send_cmd(hw, &desc, lk_sts, sizeof(*lk_sts));
-+}
-+
- static int
- nse_aq_lmac_get_basic_cfg(struct nse_hw *hw,
- 			  struct nse_aqc_lmac_get_set_basic_cfg *basic_cfg)
-@@ -447,3 +484,135 @@ int nse_lmac_phy_init_early(struct nse_hw *hw)
- 
- 	return NSE_SUCCESS;
- }
-+
-+static int
-+nse_test_phy_link_info_update(struct nse_hw *hw)
-+{
-+	struct nse_link_info *li;
-+	u32 ls, speed;
-+	int status;
-+
-+	li = &hw->port_info->lmac_phy_info.link_info;
-+	li->link_status = 0;
-+
-+	status = nse_aq_test_phy_get_link_status(hw, &ls, &speed);
-+	if (!status) {
-+		/* update current link status information */
-+		li->link_status = ls ? NSE_ETH_LINK_UP : 0;
-+
-+		switch (speed) {
-+		case 1:
-+			li->link_speed = NSE_ETH_LINK_SPEED_10MB;
-+			break;
-+		case 2:
-+			li->link_speed = NSE_ETH_LINK_SPEED_100MB;
-+			break;
-+		case 3:
-+			li->link_speed = NSE_ETH_LINK_SPEED_1000MB;
-+			break;
-+		default:
-+			li->link_speed = NSE_ETH_LINK_SPEED_UNKNOWN;
-+			break;
-+		}
-+
-+		if (li->link_speed != NSE_ETH_LINK_SPEED_1000MB) {
-+			nse_debug(hw, NSE_DBG_LMAC_PHY,
-+				  "[%s] test_phy speed=0x%X, not 1000MB, consider link DOWN",
-+				  __func__, li->link_speed);
-+			li->link_status = 0;
-+		}
-+	}
-+
-+	return status;
-+}
-+
-+int
-+nse_lmac_phy_link_info_update(struct nse_hw *hw)
-+{
-+	struct nse_lmac_phy_info *lpinfo = &hw->port_info->lmac_phy_info;
-+	struct nse_link_info *li = &lpinfo->link_info;
-+	struct nse_aqc_eth_get_link_status lk_sts;
-+	int status;
-+
-+	nse_ftrace(hw, NSE_DBG_LMAC_PHY_DETAIL);
-+
-+	if (lpinfo->static_flags & LMAC_PHY_STATIC_FLAG_USE_TEST_PHY) {
-+		status = nse_test_phy_link_info_update(hw);
-+	} else if (lpinfo->static_flags & LMAC_PHY_STATIC_FLAG_CONSIDER_ALWAYS_LINK_UP) {
-+		nse_debug(hw, NSE_DBG_LMAC_PHY_DETAIL,
-+			  "[%s, %d] mac_type=%d, now consider always link UP and link speed=100G",
-+			  __func__, __LINE__, hw->mac_type);
-+
-+		li->link_status = NSE_ETH_LINK_UP;
-+		li->link_speed = NSE_ETH_LINK_SPEED_100GB;
-+
-+		status = NSE_SUCCESS;
-+	} else {
-+		status = nse_aq_eth_get_link_status(hw, &lk_sts);
-+		if (!status) {
-+			li->link_status = le32_to_cpu(lk_sts.link_status);
-+			li->link_speed = le32_to_cpu(lk_sts.link_speed);
-+		}
-+	}
-+
-+	return status;
-+}
-+
-+u32
-+nse_link_covert_to_rte_speed(struct nse_hw *hw, u32 aq_speed)
-+{
-+	struct nse_lmac_phy_info *lpinfo = &hw->port_info->lmac_phy_info;
-+	u32 ret = RTE_ETH_SPEED_NUM_NONE;
-+
-+	switch (aq_speed) {
-+	case NSE_ETH_LINK_SPEED_10MB:
-+		ret = RTE_ETH_SPEED_NUM_10M;
-+		break;
-+	case NSE_ETH_LINK_SPEED_100MB:
-+		ret = RTE_ETH_SPEED_NUM_100M;
-+		break;
-+	case NSE_ETH_LINK_SPEED_1000MB:
-+		ret = RTE_ETH_SPEED_NUM_1G;
-+		break;
-+	case NSE_ETH_LINK_SPEED_2500MB:
-+		ret = RTE_ETH_SPEED_NUM_2_5G;
-+		break;
-+	case NSE_ETH_LINK_SPEED_5GB:
-+		ret = RTE_ETH_SPEED_NUM_5G;
-+		break;
-+	case NSE_ETH_LINK_SPEED_10GB:
-+		ret = RTE_ETH_SPEED_NUM_10G;
-+		break;
-+	case NSE_ETH_LINK_SPEED_20GB:
-+		ret = RTE_ETH_SPEED_NUM_20G;
-+		break;
-+	case NSE_ETH_LINK_SPEED_25GB:
-+		ret = RTE_ETH_SPEED_NUM_25G;
-+		break;
-+	case NSE_ETH_LINK_SPEED_40GB:
-+		ret = RTE_ETH_SPEED_NUM_40G;
-+		break;
-+	case NSE_ETH_LINK_SPEED_50GB:
-+		ret = RTE_ETH_SPEED_NUM_50G;
-+		break;
-+	case NSE_ETH_LINK_SPEED_100GB:
-+		ret = RTE_ETH_SPEED_NUM_100G;
-+		break;
-+	case NSE_ETH_LINK_SPEED_200GB:
-+		ret = RTE_ETH_SPEED_NUM_200G;
-+		break;
-+	case NSE_ETH_LINK_SPEED_400GB:
-+	case NSE_ETH_LINK_SPEED_800GB:
-+		ret = RTE_ETH_SPEED_NUM_400G;
-+		break;
-+	case NSE_ETH_LINK_SPEED_UNKNOWN:
-+	default:
-+		if (lpinfo->static_flags & LMAC_PHY_STATIC_FLAG_USE_TEST_PHY)
-+			ret = RTE_ETH_SPEED_NUM_1G;
-+		else
-+			ret = RTE_ETH_SPEED_NUM_UNKNOWN;
-+		break;
-+	}
-+
-+	return ret;
-+}
-diff --git a/drivers/net/nse/nse_type.h b/drivers/net/nse/nse_type.h
-index fe7ef32558..e91587af4c 100644
---- a/drivers/net/nse/nse_type.h
-+++ b/drivers/net/nse/nse_type.h
-@@ -678,6 +678,7 @@ struct nse_hw {
- 
- 	bool no_poll;
- 	bool link_up;
-+	bool init_link_up;
- 
- 	struct nse_aqm adminq; /* Also use it to acchieve PF mailboxq */
+diff --git a/drivers/net/nse/nse_lmac_phy.h b/drivers/net/nse/nse_lmac_phy.h
+index 6bd5bad208..41663c5a84 100644
+--- a/drivers/net/nse/nse_lmac_phy.h
++++ b/drivers/net/nse/nse_lmac_phy.h
+@@ -13,6 +13,13 @@ enum nse_nic_type {
+ 	NSE_NIC_TYPE_MAX,
  };
+ 
++static inline bool nse_is_nic_use_ephy(enum nse_nic_type nic_type)
++{
++	return (nic_type == NSE_NIC_TYPE_1000BASE_T ||
++		nic_type == NSE_NIC_TYPE_SFP ||
++		nic_type == NSE_NIC_TYPE_QSFP);
++}
++
+ enum nse_ephy_type {
+ 	NSE_EPHY_TYPE_NONE, /* backplane is none */
+ 	NSE_EPHY_TYPE_SFP,
+@@ -326,6 +333,15 @@ struct nse_lmac_phy_info {
+ #define LMAC_PHY_DYN_FLAG_NEED_UPDATE_LINK_INFO			BIT(4)
+ #define LMAC_PHY_DYN_FLAG_NOT_RUN_SUBTASK			BIT(31)
+ 
++#define LMAC_PHY_LINK_DOWN_REASON_UNKNOWN		0x0
++#define LMAC_PHY_LINK_DOWN_REASON_EPHY_NOT_READY	0x1
++#define LMAC_PHY_LINK_DOWN_REASON_START_LINK_OR_AN_FAIL	0x2
++#define LMAC_PHY_LINK_DOWN_REASON_AN_TIMEOUT		0x3
++#define LMAC_PHY_LINK_DOWN_REASON_UPDATE_LINK_INFO_FAIL	0x4
++#define LMAC_PHY_LINK_DOWN_REASON_NOTIFY_LINK_INFO_FAIL	0x5
++#define LMAC_PHY_LINK_DOWN_REASON_NOT_UP_YET		0x6
++#define LMAC_PHY_LINK_DOWN_REASON_ALEADY_UP		0xFF
++
+ #define LMAC_PHY_POLL_LINK_INFO_PERIOD	(5 * rte_get_timer_hz())
+ 
+ /* used when AN enabled */
 -- 
 2.51.0
 
