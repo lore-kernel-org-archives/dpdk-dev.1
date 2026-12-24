@@ -2,30 +2,30 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 193F8606A31A
-	for <dpdk-dev@archiver.kernel.org>; Thu, 24 Dec 2026 02:58:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D119606A31A
+	for <dpdk-dev@archiver.kernel.org>; Thu, 24 Dec 2026 02:58:16 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 295D940622;
+	by mails.dpdk.org (Postfix) with ESMTP id EB8E44042F;
 	Thu, 24 Dec 2026 03:55:36 +0100 (CET)
-Received: from smtpbgsg2.qq.com (smtpbgsg2.qq.com [54.254.200.128])
- by mails.dpdk.org (Postfix) with ESMTPS id E13224064C
+Received: from smtpbgbr2.qq.com (smtpbgbr2.qq.com [54.207.22.56])
+ by mails.dpdk.org (Postfix) with ESMTPS id DF426402BA
  for <dev@dpdk.org>; Thu, 24 Dec 2026 03:55:32 +0100 (CET)
-X-QQ-mid: zesmtpgz5t1798080928t1632f244
-X-QQ-Originating-IP: aD8f2Y0A0ZvaRcfBTPNqa4rDoy9EGlKE8pQxlwLornI=
+X-QQ-mid: zesmtpgz5t1798080924t9a3c3e6e
+X-QQ-Originating-IP: gQzw4kXLUXF/zLHUqQm+yqG86c6y1ZkKSQSYsB4fH+0=
 Received: from lap-jiawenwu.trustnetic.com ( [115.192.4.86])
  by bizesmtp.qq.com (ESMTP) with 
- id ; Thu, 24 Dec 2026 10:55:27 +0800 (CST)
+ id ; Thu, 24 Dec 2026 10:55:23 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 327567121780768710
+X-BIZMAIL-ID: 8283250498108923663
 EX-QQ-RecipientCnt: 3
 From: Jiawen Wu <jiawenwu@trustnetic.com>
 To: dev@dpdk.org,
 	Stephen Hemminger <stephen@networkplumber.org>
 Cc: Jiawen Wu <jiawenwu@trustnetic.com>
-Subject: [RFC PATCH 21/29] net/nse: add link status change events
-Date: Thu, 24 Dec 2026 10:54:24 +0800
-Message-Id: <20261224025432.17972-22-jiawenwu@trustnetic.com>
+Subject: [RFC PATCH 19/29] net/nse: add service task and AdminQ event handling
+Date: Thu, 24 Dec 2026 10:54:22 +0800
+Message-Id: <20261224025432.17972-20-jiawenwu@trustnetic.com>
 X-Mailer: git-send-email 2.21.0.windows.1
 In-Reply-To: <20261224025432.17972-1-jiawenwu@trustnetic.com>
 References: <20261224025432.17972-1-jiawenwu@trustnetic.com>
@@ -34,23 +34,24 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpgz:trustnetic.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: MfMKp/VE+ZXd3vcaHRe/nNkuX288LEqEEvJTW1xWgwxkfIL8fTv8LGpD
- tavGDJCqlIfJCPfqU9ZGuiDZCB9/UUK2OESFrSGbllC3fO82n/40byIeFxwJwiE3W9TX8As
- JNBZ8ho5ntIHRN7yAMkhoa+klL598hsoBycHdHDI6nR5feg1lWn7FanE2BZ/H+45HfhiKQA
- BDi/caM46B7Oq+khj6qGldoKhf//4ccWB+y4L8WUaRSDLV8GLQ1aDHSZpwK0pAsjfWwkukS
- 6VIjAibWW6dHWvpb6WgkyR9s3roH2vKtkPj20y4fl3e3rZS8lW2s0hDAH8IAR26+hDqS4ut
- w/t0aFx8psmHxhBXzstgA8CL5Ox1AqJJVUV6s21pYmc8JYYsznyRbHGo6VQw0M5bQRsBtIr
- GT/vJudWjuvvBPCgr0RUf3LMeC0yHYyIXquSiaEjDIckn6olRI3mTxOVTmUqYKmiYWfSAfg
- HMU6964IQLtRboyEaNExR6HZiMDdYZ7/gGMd+MsvqBzfhp3NUWbf1k//+jCh5kM+/Dx+LvB
- XDXmOX1P3n6gkP9YT6uQru/0EoSR2LPW/FxGy35ytwd1scwRy7L8fHMRQVYjjEkWdjfHwQk
- jfONfnqBbOmwkMnMaXFKO0d6U4UiTGvIi2cUkBtZc2ZuZQbxjjNPx5c75+JhodyD0vYWdzZ
- X7qqbpUgVIQq3jh0H8TDbz/Nx3i6ocL46VKhW+rqeObOkjQ+NaxOh/waz69U6MScMYoMBab
- FMWdVfQqZEDjU3NSrDJYk0PqP8djrNytxUvykFmphVFsSrHf/mIrKMHHtHmST2sZU09zCJM
- D/7eoLOIRcLLTuSCa1O2liJM0eHfYafxtJQsHALaXQrQRc72+wwcQr8bJKYJTOt7YuTbXSe
- w24dSpFtgpYiMwTV+jXHIYZE2iZe/AtO66Gybqgfu72ERiy/hvCFFylxbueXr7XLo5KixFZ
- jmpsF1yL8IvEzk+UvSP7B0CuPdm6ljrLwH0SpKeCLxJj2kQhw/R2siEj0SVozorCwSto1xL
- DjnR/VKykUZuqBwC/Z0xbkbHX2IuGFN2pAsX6ZWJ83+2H5AhNoI7T8YwqI6ak=
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+X-QQ-XMAILINFO: OPtS5Xt3l5tA7ZC6/sXXpGKGetb86O92SM2L6KJISzCh9yaoIOx0q1JG
+ kapUuJtjVzssBV1WUaoDTHdTGD9qNYDRXmyTzA15pfCrKpcWhf/EATE93d22cKkdyMW6AF8
+ q8sgFsTttfocktDGoCgrBbih1MD3wltbh651+vVZDiMkGhqK1myOsj5wm0NLxSbHQDxsdeC
+ Gg1Zn0Jdsiycvl2U9i7AhVruXgZ6UwJAdFADNOzEROHTFkJDTAQrDfMfdRXBaoyc6N3xp+J
+ WOlkKZ1bDyR4EHnHVCUmQnWSbog7eeBORgC1x9GC076z7Zrx4txauAbsupkcVXDob6BvWGG
+ AwEDgfYSVQ7Mv4JZxz2mLajGLO6Zi+kmERlaQOJGEm4lq68sCfK8DfKI6+FDanAtCmJaRGg
+ hyNCiUwq9rx3Yv5sCOJi4jK0VKWE8chzf0nmoh4Wxcy6MG4mto0vCtyXaSQBas2g1kvNM+Y
+ 2bRFv4CalFw2LmhlRe3uZ/L1B/qgLTwcJW5DsFelaueyh06mGOb8Y1B9QT5uz0ne9psbHs7
+ f4x5hRyJwpK/unEEa3rWpJ1yq+lH6a3uE+IQEgIFSxFpYz/TCAHnr3dPi8TD8zmYbHqcgiH
+ x9i39TFAn/u6THoP2Kxk/sl582ATqiOcGi48nHKlr+e9r3mG/0Aj2cCnbZDRnf4NqwMYB1t
+ 8BoO5DiW49ILP7KLUpCvJ/KnV0EgD5RnObkSN2WG+Um3UxUuyeHaZojkXqZPMPoiqtlpbJR
+ giZ3Dlp4OPU7PgRdyQDngz5HoC5pRTP71p7+ZFwAtTr88fDC2A/pOiVxAwEdkPdSoeFjogG
+ tTLXsn5BtpRqKjTm3Y8xUO9gMb4ry7OYB+b1Zc2ANSQQN/u0AOOvsnGoV13gY8/TB4AXihE
+ 5o69jtR5lLiw0C0XFWLirocuO69+GRlG31ehIgg3HKtELGVixazIpCx4iRVkh9BLYmsk6jD
+ +TZrBMCFcIq03r26gBcPPtHpXQ6RhlPe63tOPWkPeQf2RUP5Uv5vyhd7jML6sRVrzcZH0Tn
+ 3vO8ZiO2q0TCzyxpYPpQPu9ReUowT1Kk0kci53BFqCKchM9i8p9SlYa/uNx0qTX+XC3naf1
+ IbKqs2EvXkp
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
 X-QQ-RECHKSPAM: 0
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
@@ -68,635 +69,692 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Handle AdminQ link status change and test PHY link events, setting pending
-link info update flags. Add link info notification to update device link
-status, raise LSC callbacks and update link polling state.
+Read events from the AdminQ receive queue, restoring cleaned descriptors
+and reclaiming event buffers.
 
-Extend the LMAC PHY service subtask to poll link info, notify link
-changes, and retry link updates on failure.
+Add the background service task, its timer and scheduling helpers, and
+start and stop it during device initialization and close. Schedule the
+service task from the PF interrupt handler and drain pending AdminQ
+events from the clean AdminQ subtask.
+
+Add an event handler thread to deliver ethdev events asynchronously and
+manage its lifetime during device probe and remove.
 
 Signed-off-by: Jiawen Wu <jiawenwu@trustnetic.com>
 ---
- doc/guides/nics/features/nse.ini |   1 +
- doc/guides/nics/nse.rst          |   1 +
- drivers/net/nse/nse_adminq.h     |  68 +++++++
- drivers/net/nse/nse_common.h     |   6 +
- drivers/net/nse/nse_ethdev.c     |  40 ++--
- drivers/net/nse/nse_ethdev.h     |   3 +
- drivers/net/nse/nse_lmac_phy.c   | 336 +++++++++++++++++++++++++++++++
- drivers/net/nse/nse_lmac_phy.h   |  16 ++
- 8 files changed, 443 insertions(+), 28 deletions(-)
+ drivers/net/nse/nse_aqm.c    | 116 ++++++++++++++++++-
+ drivers/net/nse/nse_aqm.h    |   9 ++
+ drivers/net/nse/nse_common.c | 171 +++++++++++++++++++++++++++
+ drivers/net/nse/nse_common.h |   2 +
+ drivers/net/nse/nse_ethdev.c | 218 +++++++++++++++++++++++++++++++++--
+ drivers/net/nse/nse_ethdev.h |  11 ++
+ 6 files changed, 519 insertions(+), 8 deletions(-)
 
-diff --git a/doc/guides/nics/features/nse.ini b/doc/guides/nics/features/nse.ini
-index 6a8905bf3f..ffbc987197 100644
---- a/doc/guides/nics/features/nse.ini
-+++ b/doc/guides/nics/features/nse.ini
-@@ -5,6 +5,7 @@
- ;
- [Features]
- Speed capabilities   = Y
-+Link status event    = Y
- Rx interrupt         = Y
- Fast mbuf free       = Y
- Free Tx mbuf on demand = Y
-diff --git a/doc/guides/nics/nse.rst b/doc/guides/nics/nse.rst
-index 973cf00119..f056e3734b 100644
---- a/doc/guides/nics/nse.rst
-+++ b/doc/guides/nics/nse.rst
-@@ -20,6 +20,7 @@ Features
- - TSO offload
- - Interrupt mode for RX
- - Link state information
-+- Link status change events
+diff --git a/drivers/net/nse/nse_aqm.c b/drivers/net/nse/nse_aqm.c
+index 973a8053be..719168a448 100644
+--- a/drivers/net/nse/nse_aqm.c
++++ b/drivers/net/nse/nse_aqm.c
+@@ -36,7 +36,7 @@ static void nse_aq_rq_unlock(struct nse_aqm *aqm)
+ 	nse_release_lock(&aqm->rq_lock);
+ }
  
- Configuration
- -------------
-diff --git a/drivers/net/nse/nse_adminq.h b/drivers/net/nse/nse_adminq.h
-index 728a02f310..6581dce90a 100644
---- a/drivers/net/nse/nse_adminq.h
-+++ b/drivers/net/nse/nse_adminq.h
-@@ -15,6 +15,8 @@
- 	((u16)((((R)->next_to_clean > (R)->next_to_use) ? 0 : (R)->count) + \
- 	       (R)->next_to_clean - (R)->next_to_use - 1))
+-static bool nse_is_regval_reset_magic(u32 regval)
++bool nse_is_regval_reset_magic(u32 regval)
+ {
+ 	return (regval == NSE_REG_VALUE_RESET_MAGIC_1) ||
+ 	       (regval == NSE_REG_VALUE_RESET_MAGIC_2) ||
+@@ -682,6 +682,120 @@ static void nse_debug_aqm(struct nse_hw *hw, struct nse_aq_desc *desc,
+ 	}
+ }
  
-+#define MAKE_AQC_OPCODE(category, subcode) (((category) << 8) | (subcode))
++/**
++ * nse_clean_rq_elem
++ * @hw: pointer to the HW struct
++ * @e: event info from the receive descriptor, includes any buffers
++ * @pending: number of events that could be left to process
++ *
++ * This function cleans one Admin Receive Queue element and returns
++ * the contents through e. It can also return how many events are
++ * left to process through 'pending'.
++ */
++int nse_clean_rq_elem(struct nse_hw *hw, struct nse_rq_event_info *e,
++		      u16 *pending)
++{
++	struct nse_aqm *aqm = &hw->adminq;
++	struct nse_aqm_ring *rq = &aqm->rq;
++	u16 ntc = rq->next_to_clean;
++	u16 desc_idx, datalen, flags;
++	enum nse_aq_err rq_last_status;
++	struct nse_aq_desc *desc;
++	struct nse_dma_mem *bi;
++	u32 head_val;
++	u16 ntu;
++	int ret_code = NSE_SUCCESS;
 +
- struct __rte_packed_begin nse_aq_desc {
- 	__le16 flags;
- 	union {
-@@ -813,6 +815,60 @@ struct __rte_packed_begin nse_aqc_lmac_get_set_basic_cfg {
- 	};
- } __rte_packed_end;
- 
-+struct __rte_packed_begin nse_aqc_lmac_phy_event_ephy_sfp {
-+	__le32 mod_abs;
-+	__le32 tx_fault;
-+	__le32 rx_los;
-+} __rte_packed_end;
++	if (nse_is_reset_in_progress(hw)) {
++		nse_debug(hw, NSE_DBG_AQM_MSG,
++			  "[%s, %d] reset_in_progress() = TRUE, return AQ_NO_WORK",
++			  __func__, __LINE__);
++		return NSE_ERR_AQ_NO_WORK;
++	}
 +
-+struct __rte_packed_begin nse_aqc_lmac_phy_event_ephy_qsfp {
-+	__le32 modprsl;
-+	__le32 mng_if_type;	/* enum xsfp_mng_if_type */
-+	union {
-+		struct __rte_packed_begin {
-+			u8 status_indicators;
-+			u8 interrupt_flags[19];
-+		} __rte_packed_end sff8636;
-+		struct __rte_packed_begin {
-+			__le32 dummy;
-+		} __rte_packed_end cmis;
-+	};
-+} __rte_packed_end;
++	/* pre-clean the event info */
++	memset(&e->desc, 0, sizeof(e->desc));
 +
-+struct __rte_packed_begin nse_aqc_lmac_phy_event_ephy {
-+	__le32 ephy_type;
-+	union {
-+		struct nse_aqc_lmac_phy_event_ephy_sfp sfp;
-+		struct nse_aqc_lmac_phy_event_ephy_qsfp qsfp;
-+	};
-+} __rte_packed_end;
++	/* take the lock before we start messing with the ring */
++	nse_aq_rq_lock(aqm);
 +
-+struct __rte_packed_begin nse_aqc_lmac_phy_event_eth {
-+	__le32 evt_id;
-+	union {
-+		struct __rte_packed_begin {
-+			__le32 link_status;
-+			__le32 link_speed;	/* NSE_ETH_LINK_SPEED_XXX */
-+		} __rte_packed_end lsc;
-+	};
-+} __rte_packed_end;
++	if (!rq->count) {
++		nse_err(hw, "Control Receive queue not initialized.");
++		ret_code = NSE_ERR_AQ_EMPTY;
++		goto clean_rq_elem_err;
++	}
 +
-+#define NSE_AQC_LMAC_PHY_EVT_ETH_LSC	0x0 /* link status change */
++	/* set next_to_use to head */
++	head_val = rd32(hw, rq->head);
++	if (nse_is_regval_reset_magic(head_val)) {
++		nse_err(hw, "[%s] reset detected, return early", __func__);
++		ret_code = NSE_ERR_AQ_EMPTY;
++		goto clean_rq_elem_err;
++	}
 +
-+/* struct for cmd: NSE_AQ_OPC_LMAC_PHY_EVENT */
-+struct __rte_packed_begin nse_aqc_lmac_phy_event {
-+	nse_aqc_generic_common_hdr_t hdr;
-+	__le32 evt_src;
-+	__le32 flags;
-+	union {
-+		struct nse_aqc_lmac_phy_event_ephy evt_ephy;
-+		struct nse_aqc_lmac_phy_event_eth evt_eth;
-+	};
-+} __rte_packed_end;
++	ntu = (u16)(head_val & NSE_REG_AQM_QHEAD_M);
 +
-+#define NSE_AQC_LMAC_PHY_EVT_SRC_EPHY		0x4
-+#define NSE_AQC_LMAC_PHY_EVT_SRC_ETH		0x5 /* overall */
++	if (ntu == ntc) {
++		/* nothing to do - shouldn't need to update ring's values */
++		ret_code = NSE_ERR_AQ_NO_WORK;
++		goto clean_rq_elem_out;
++	}
 +
- /* struct for cmd: NSE_AQ_OPC_ETH_GET_LINK_STATUS */
- struct __rte_packed_begin nse_aqc_eth_get_link_status {
- 	nse_aqc_generic_common_hdr_t hdr;
-@@ -822,6 +878,16 @@ struct __rte_packed_begin nse_aqc_eth_get_link_status {
- 	__le32 fec;
- } __rte_packed_end;
- 
-+/* struct for cmd: NSE_AQ_OPC_FPGA_PHY_LSE */
-+struct __rte_packed_begin nse_aqc_fpga_phy_lse {
-+	u8 lan_id;
-+	u8 pad[3];
-+	__le32 link_status;	/* 0 for DOWN, 1 for UP */
-+	__le32 link_speed;
-+} __rte_packed_end;
++	/* now clean the next descriptor */
++	desc = NSE_AQ_DESC(rq, ntc);
++	desc_idx = ntc;
 +
-+typedef struct nse_aqc_fpga_phy_lse nse_aqc_test_phy_lse_t;
++	flags = le16_to_cpu(desc->flags);
++	rq_last_status = NSE_AQ_FLAG_RC(flags);
++	if (rq_last_status != NSE_AQ_RC_OK) {
++		ret_code = NSE_ERR_AQ_ERROR;
++		nse_err(hw,
++			"Control Receive Queue Event 0x%04X received with error 0x%X",
++			le16_to_cpu(desc->opcode), rq_last_status);
++	}
++	memcpy(&e->desc, desc, sizeof(e->desc));
++	datalen = le16_to_cpu(desc->datalen);
++	e->msg_len = MIN_T(u16, datalen, e->buf_len);
++	if (e->msg_buf && e->msg_len)
++		memcpy(e->msg_buf, rq->bi[desc_idx].va, e->msg_len);
 +
- /* struct for cmd: NSE_AQ_OPC_WRITE_LAN_RXQ_CTX */
- /* struct for cmd: NSE_AQ_OPC_WRITE_LAN_TXQ_CTX */
- struct __rte_packed_begin nse_aqc_lan_rxq_txq_ctx {
-@@ -980,8 +1046,10 @@ enum nse_adminq_opc_category_qos_subcodes {
- 
- enum nse_adminq_opc_category_lmac_phy_subcodes {
- 	NSE_AQ_OPC_LMAC_GET_SET_BASIC_CFG		= 0x0,
-+	NSE_AQ_OPC_LMAC_PHY_EVENT			= 0x2,
- 	NSE_AQ_OPC_ETH_GET_LINK_STATUS			= 0x5,
- 	NSE_AQ_OPC_FPGA_PHY_GET_LINK_STATUS		= 0x11,
-+	NSE_AQ_OPC_FPGA_PHY_LSE				= 0x13,
- 	NSE_AQ_OPC_CATEGORY_LMAC_PHY_MAX,
++	nse_debug(hw, NSE_DBG_AQM_DESC, "ARQ: desc and buffer:");
++	nse_debug_aqm(hw, desc, e->msg_buf, rq->buf_size);
++
++	/* Restore the original datalen and buffer address in the desc,
++	 * FW updates datalen to indicate the event message size
++	 */
++	bi = &rq->bi[ntc];
++	memset(desc, 0, sizeof(*desc));
++	desc->flags = cpu_to_le16(NSE_AQ_FLAG_BUF);
++	if (rq->buf_size > NSE_AQ_LARGE_BUF)
++		desc->flags |= cpu_to_le16(NSE_AQ_FLAG_LB);
++	desc->datalen = cpu_to_le16(bi->size);
++	desc->addr_high = cpu_to_le32(HI_DWORD(bi->pa));
++	desc->addr_low = cpu_to_le32(LO_DWORD(bi->pa));
++
++	/* set tail = the last cleaned desc index. */
++	wr32(hw, rq->tail, ntc);
++	/* ntc is updated to tail + 1 */
++	ntc++;
++	if (ntc == rq->count)
++		ntc = 0;
++	rq->next_to_clean = ntc;
++	rq->next_to_use = ntu;
++
++clean_rq_elem_out:
++	/* Set pending if needed, unlock and return */
++	if (pending) {
++		/* re-read HW head to calculate actual pending messages */
++		ntu = (u16)(rd32(hw, rq->head) & NSE_REG_AQM_QHEAD_M);
++		*pending = (u16)((ntc > ntu ? rq->count : 0) + (ntu - ntc));
++	}
++clean_rq_elem_err:
++	nse_aq_rq_unlock(aqm);
++
++	return ret_code;
++}
++
+ static bool
+ nse_sq_cmd_is_need_retry(u8 opc_category, u8 opc_subcode,
+ 			 u32 *retry_times, u32 *retry_interval_us)
+diff --git a/drivers/net/nse/nse_aqm.h b/drivers/net/nse/nse_aqm.h
+index aac24d72ec..4a9ca2914e 100644
+--- a/drivers/net/nse/nse_aqm.h
++++ b/drivers/net/nse/nse_aqm.h
+@@ -50,7 +50,16 @@ struct nse_aqm {
+ 	struct nse_lock rq_lock;	/* receive queue lock */
  };
  
-diff --git a/drivers/net/nse/nse_common.h b/drivers/net/nse/nse_common.h
-index 7875b1e3e8..0401a15d65 100644
---- a/drivers/net/nse/nse_common.h
-+++ b/drivers/net/nse/nse_common.h
-@@ -46,6 +46,12 @@ int nse_switch_rpp_set_bypass(struct nse_hw *hw, bool en,
- u32 nse_link_covert_to_rte_speed(struct nse_hw *hw, u32 aq_speed);
- int nse_lmac_phy_link_info_update(struct nse_hw *hw);
- 
-+void nse_lmac_phy_handle_event(struct nse_hw *hw,
-+			       struct nse_rq_event_info *event);
-+void nse_test_phy_handle_link_event(struct nse_hw *hw,
-+				    struct nse_rq_event_info *event);
-+void nse_lmac_phy_subtask(struct nse_pf *pf);
++/* rq event information */
++struct nse_rq_event_info {
++	struct nse_aq_desc desc;
++	u16 msg_len;
++	u16 buf_len;
++	u8 *msg_buf;
++};
 +
- static inline void nse_lmac_phy_lock(struct nse_hw *hw)
- {
- 	nse_acquire_lock(&hw->port_info->lmac_phy_info.mtx);
-diff --git a/drivers/net/nse/nse_ethdev.c b/drivers/net/nse/nse_ethdev.c
-index 32cb322e2e..a3024e7805 100644
---- a/drivers/net/nse/nse_ethdev.c
-+++ b/drivers/net/nse/nse_ethdev.c
-@@ -420,8 +420,17 @@ nse_handle_aq_msg(struct nse_pf *pf)
- 		}
+ void nse_fill_dflt_aq_desc(struct nse_aq_desc *desc,
+ 			   u8 opc_category, u8 opc_subcode);
++bool nse_is_regval_reset_magic(u32 regval);
  
- 		opcode = le16_to_cpu(event.desc.opcode);
--		PMD_DRV_LOG(INFO, "Receive Queue unknown event 0x%04x ignored",
--			    opcode);
-+
-+		if (opcode == MAKE_AQC_OPCODE(NSE_AQ_OPC_CATEGORY_LMAC_PHY,
-+					      NSE_AQ_OPC_LMAC_PHY_EVENT))
-+			nse_lmac_phy_handle_event(hw, &event);
-+		else if (opcode == MAKE_AQC_OPCODE(NSE_AQ_OPC_CATEGORY_LMAC_PHY,
-+						   NSE_AQ_OPC_FPGA_PHY_LSE))
-+			nse_test_phy_handle_link_event(hw, &event);
-+		else
-+			PMD_DRV_LOG(INFO,
-+				    "Receive Queue unknown event 0x%04x ignored",
-+				    opcode);
- 	}
- 	rte_free(event.msg_buf);
- }
-@@ -462,31 +471,6 @@ nse_clean_adminq_subtask(struct nse_pf *pf)
- 		nse_handle_aq_msg(pf);
- }
- 
--static void
--nse_lmac_phy_subtask(struct nse_pf *pf)
--{
--	struct nse_hw *hw = nse_pf_hw(pf);
--	struct nse_lmac_phy_info *lpinfo = &hw->port_info->lmac_phy_info;
--	int status;
--
--	if (pf->adapter_stopped || nse_is_reset_in_progress(hw))
--		return;
--
--	nse_lmac_phy_lock(hw);
--
--	if (lpinfo->dyn_flags & LMAC_PHY_DYN_FLAG_NEED_UPDATE_LINK_INFO) {
--		status = nse_lmac_phy_link_info_update(hw);
--		if (status) {
--			lpinfo->link_info.link_status = 0;
--			lpinfo->link_info.link_speed = NSE_ETH_LINK_SPEED_UNKNOWN;
--		}
--
--		lpinfo->dyn_flags &= ~LMAC_PHY_DYN_FLAG_NEED_UPDATE_LINK_INFO;
--	}
--
--	nse_lmac_phy_unlock(hw);
--}
--
- static void
- nse_service_task_complete(struct nse_pf *pf)
- {
-@@ -1085,7 +1069,7 @@ nse_atomic_read_link_status(struct rte_eth_dev *dev,
- 	return 0;
- }
- 
--static int
-+int
- nse_atomic_write_link_status(struct rte_eth_dev *dev,
- 			     struct rte_eth_link *link)
- {
-diff --git a/drivers/net/nse/nse_ethdev.h b/drivers/net/nse/nse_ethdev.h
-index 843d0e9bbd..58ccb67a90 100644
---- a/drivers/net/nse/nse_ethdev.h
-+++ b/drivers/net/nse/nse_ethdev.h
-@@ -120,6 +120,9 @@ nse_pf_hw(struct nse_pf *pf)
- 
- void nse_set_no_poll(struct nse_hw *hw, bool link_change);
- 
-+int nse_atomic_write_link_status(struct rte_eth_dev *dev,
-+				 struct rte_eth_link *link);
-+
- #define NSE_SERVICE_TIMER_PERIOD	2000000	/* usec, 2 sec */
- #define NSE_SERVICE_TASK_PERIOD		10	/* 10 usec, very soon */
- 
-diff --git a/drivers/net/nse/nse_lmac_phy.c b/drivers/net/nse/nse_lmac_phy.c
-index 0e6de164fa..c331c8d6cd 100644
---- a/drivers/net/nse/nse_lmac_phy.c
-+++ b/drivers/net/nse/nse_lmac_phy.c
-@@ -2,9 +2,11 @@
+ #endif /* _NSE_AQM_H_ */
+diff --git a/drivers/net/nse/nse_common.c b/drivers/net/nse/nse_common.c
+index 6ab3e1b1bb..43f540384c 100644
+--- a/drivers/net/nse/nse_common.c
++++ b/drivers/net/nse/nse_common.c
+@@ -1,6 +1,14 @@
+ /* SPDX-License-Identifier: BSD-3-Clause */
  /* Copyright (c) 2015 - 2026 Beijing WangXun Technology Co., Ltd. */
  
- #include <ethdev_driver.h>
-+#include <rte_random.h>
- 
- #include "nse_devids.h"
- #include "nse_type.h"
-+#include "nse_ethdev.h"
- #include "nse_logs.h"
- #include "nse_common.h"
- 
-@@ -616,3 +618,337 @@ nse_link_covert_to_rte_speed(struct nse_hw *hw, u32 aq_speed)
- 
- 	return ret;
- }
++#include <errno.h>
++#include <sys/queue.h>
++#include <unistd.h>
 +
-+static void
-+nse_lmac_phy_link_info_overwrite(struct nse_hw *hw, bool link_up,
-+				 u32 link_speed)
++#include <rte_stdatomic.h>
++#include <rte_tailq.h>
++#include <rte_thread.h>
++
+ #include "ethdev_driver.h"
+ 
+ #include "nse_osdep.h"
+@@ -15,6 +23,169 @@
+ #include "nse_switch.h"
+ #include "nse_sched.h"
+ 
++#define NSE_MAX_EVENT_PENDING	16
++
++struct nse_event_element {
++	TAILQ_ENTRY(nse_event_element) next;
++	struct rte_eth_dev *dev;
++	enum rte_eth_event_type event;
++	void *param;
++	size_t param_alloc_size;
++	uint8_t param_alloc_data[];
++};
++
++struct nse_event_handler {
++	RTE_ATOMIC(uint16_t) ndev;
++	rte_thread_t tid;
++	int fd[2];
++	struct nse_lock lock;
++	TAILQ_HEAD(event_list, nse_event_element) pending;
++};
++
++static struct nse_event_handler event_handler = {
++	.fd = { -1, -1 },
++};
++
++static RTE_ATOMIC(uint32_t) nse_event_thread_run;
++
++static uint32_t
++nse_dev_event_handle(void *param __rte_unused)
 +{
-+	struct nse_lmac_phy_info *lpinfo = &hw->port_info->lmac_phy_info;
-+	struct nse_link_info *li = &lpinfo->link_info;
++	struct nse_event_handler *handler = &event_handler;
++	TAILQ_HEAD(event_list, nse_event_element) pending;
++	struct nse_event_element *pos, *tmp;
++	char unused[NSE_MAX_EVENT_PENDING];
++	ssize_t nr;
 +
-+	nse_debug(hw, NSE_DBG_LMAC_PHY, "[%s] link_up=%d, link_speed=0x%X",
-+		  __func__, link_up, link_speed);
++	while (rte_atomic_load_explicit(&nse_event_thread_run,
++				       rte_memory_order_relaxed)) {
++		nr = read(handler->fd[0], unused, sizeof(unused));
++		if (nr <= 0)
++			break;
 +
-+	li->link_status = link_up ? NSE_ETH_LINK_UP : 0;
-+	li->link_speed = link_speed;
-+}
++		TAILQ_INIT(&pending);
++		nse_acquire_lock(&handler->lock);
++		TAILQ_CONCAT(&pending, &handler->pending, next);
++		nse_release_lock(&handler->lock);
 +
-+static void
-+nse_vsi_link_event(struct nse_hw *hw, struct nse_vsi *vsi, bool link_up)
-+{
-+	if (!vsi)
-+		return;
-+
-+	if (vsi->type == NSE_VSI_PF) {
-+		if (hw->link_up != link_up) {
-+			nse_debug(hw, NSE_DBG_LMAC_PHY,
-+				  "[%s] notify link_up=%d to stack",
-+				  __func__, link_up);
-+			hw->link_up = link_up;
-+
-+			nse_set_no_poll(hw, true);
++		RTE_TAILQ_FOREACH_SAFE(pos, &pending, next, tmp) {
++			TAILQ_REMOVE(&pending, pos, next);
++			rte_eth_dev_callback_process(pos->dev, pos->event,
++						     pos->param);
++			rte_free(pos);
 +		}
 +	}
++
++	return 0;
 +}
 +
-+static int
-+nse_lmac_phy_link_info_notify(struct nse_hw *hw, bool force)
++void
++nse_dev_event_post(struct rte_eth_dev *dev,
++		   enum rte_eth_event_type event,
++		   void *param, size_t param_alloc_size)
 +{
-+	struct nse_adapter *ad = container_of(hw, struct nse_adapter, hw);
-+	struct nse_pf *pf = &ad->pf;
-+	struct nse_lmac_phy_info *lpinfo = &hw->port_info->lmac_phy_info;
-+	struct nse_vsi *vsi;
-+	struct rte_eth_link rte_link;
-+	bool old_link, new_link;
-+	u32 old_link_speed, new_link_speed;
-+	int ret = 0;
++	struct nse_event_handler *handler = &event_handler;
++	struct nse_event_element *elem;
++	char notify_byte = 0;
++	ssize_t nw;
 +
-+	vsi = pf->main_vsi;
-+	if (!vsi || !vsi->port_info)
-+		return -EINVAL;
++	if (handler->fd[1] < 0)
++		return;
 +
-+	old_link = !!(lpinfo->link_info_old.link_status);
-+	new_link = !!(lpinfo->link_info.link_status);
++	elem = rte_malloc(NULL, sizeof(*elem) + param_alloc_size, 0);
++	if (elem == NULL)
++		return;
 +
-+	old_link_speed = lpinfo->link_info_old.link_speed;
-+	new_link_speed = lpinfo->link_info.link_speed;
-+
-+	nse_debug(hw, NSE_DBG_LMAC_PHY_DETAIL,
-+		  "[%s] old_link=%d, old_speed=0x%X, new_link=%d, new_speed=0x%X, force=%d",
-+		  __func__, old_link, old_link_speed, new_link, new_link_speed,
-+		  force);
-+
-+	/* if the old link up/down and speed is the same as the new */
-+	if (!force && (new_link == old_link) &&
-+	    (old_link_speed == new_link_speed))
-+		return ret;
-+
-+	nse_debug(hw, NSE_DBG_LMAC_PHY,
-+		  "[%s] notify: old_link=%d, old_speed=0x%X, new_link=%d, new_speed=0x%X, force=%d",
-+		  __func__, old_link, old_link_speed, new_link, new_link_speed,
-+		  force);
-+
-+	memset(&rte_link, 0, sizeof(rte_link));
-+	rte_link.link_status = new_link ? RTE_ETH_LINK_UP : RTE_ETH_LINK_DOWN;
-+	rte_link.link_speed = nse_link_covert_to_rte_speed(hw,
-+						lpinfo->link_info.link_speed);
-+	if (new_link) {
-+		rte_link.link_duplex = RTE_ETH_LINK_FULL_DUPLEX;
-+		rte_link.link_autoneg = RTE_ETH_LINK_SPEED_FIXED;
++	elem->dev = dev;
++	elem->event = event;
++	elem->param = param;
++	elem->param_alloc_size = param_alloc_size;
++	if (param != NULL && param_alloc_size != 0) {
++		memcpy(elem->param_alloc_data, param, param_alloc_size);
++		elem->param = elem->param_alloc_data;
 +	}
 +
-+	nse_atomic_write_link_status(ad->eth_dev, &rte_link);
++	nse_acquire_lock(&handler->lock);
++	TAILQ_INSERT_TAIL(&handler->pending, elem, next);
++	nse_release_lock(&handler->lock);
 +
-+	rte_eth_dev_callback_process(ad->eth_dev,
-+				     RTE_ETH_EVENT_INTR_LSC, NULL);
++	nw = write(handler->fd[1], &notify_byte, sizeof(notify_byte));
++	RTE_SET_USED(nw);
++}
 +
-+	lpinfo->prev_notify_link_down = !new_link;
++int
++nse_dev_event_handler_init(void)
++{
++	struct nse_event_handler *handler = &event_handler;
++	int ret;
 +
-+	nse_vsi_link_event(hw, vsi, new_link);
++	if (rte_atomic_fetch_add_explicit(&handler->ndev, 1,
++					  rte_memory_order_acq_rel) >= 1)
++		return 0;
 +
-+	/* save current link_info as old */
-+	lpinfo->link_info_old = lpinfo->link_info;
++	ret = pipe(handler->fd);
++	if (ret != 0) {
++		ret = -errno;
++		goto err_ndev;
++	}
 +
++	TAILQ_INIT(&handler->pending);
++	nse_init_lock(&handler->lock);
++	rte_atomic_store_explicit(&nse_event_thread_run, 1,
++				  rte_memory_order_relaxed);
++
++	ret = rte_thread_create_control(&handler->tid, "nse-event",
++					nse_dev_event_handle, NULL);
++	if (ret != 0) {
++		close(handler->fd[0]);
++		close(handler->fd[1]);
++		handler->fd[0] = -1;
++		handler->fd[1] = -1;
++		goto err_ndev;
++	}
++
++	return 0;
++
++err_ndev:
++	rte_atomic_fetch_sub_explicit(&handler->ndev, 1,
++				      rte_memory_order_release);
 +	return ret;
 +}
 +
 +void
-+nse_lmac_phy_handle_event(struct nse_hw *hw, struct nse_rq_event_info *event)
++nse_dev_event_handler_fini(void)
 +{
-+	struct nse_lmac_phy_info *lpinfo = &hw->port_info->lmac_phy_info;
-+	struct nse_aqc_lmac_phy_event *evt =
-+		(struct nse_aqc_lmac_phy_event *)event->msg_buf;
-+	struct nse_aqc_lmac_phy_event_eth *evt_eth = NULL;
-+	u32 evt_src = le32_to_cpu(evt->evt_src);
-+	u32 evt_id;
++	struct nse_event_handler *handler = &event_handler;
++	struct nse_event_element *pos, *tmp;
++	char notify_byte = 0;
++	ssize_t nw;
 +
-+	nse_debug(hw, NSE_DBG_LMAC_PHY, "[%s] enter: lan_id=%d, evt_src=%d",
-+		  __func__, evt->hdr.lan_id, evt->evt_src);
-+
-+	nse_lmac_phy_lock(hw);
-+
-+	if (evt->hdr.lan_id != hw->lan_id) {
-+		nse_info(hw, "[%s] BAD: evt lan_id=%d is not my lan_id=%d",
-+			 __func__, evt->hdr.lan_id, hw->lan_id);
-+		goto out;
-+	}
-+
-+	if (evt_src == NSE_AQC_LMAC_PHY_EVT_SRC_ETH) {
-+		evt_eth = &evt->evt_eth;
-+
-+		evt_id = le32_to_cpu(evt_eth->evt_id);
-+
-+		nse_debug(hw, NSE_DBG_LMAC_PHY,
-+			  "[%s] evt_eth, evt_id=%d", __func__, evt_id);
-+
-+		if (evt_id == NSE_AQC_LMAC_PHY_EVT_ETH_LSC)
-+			lpinfo->dyn_flags |= LMAC_PHY_DYN_FLAG_NEED_UPDATE_LINK_INFO;
-+		else
-+			nse_info(hw, "[%s] unknown evt_eth evt_id=%d",
-+				 __func__, evt_id);
-+	} else if (evt_src == NSE_AQC_LMAC_PHY_EVT_SRC_EPHY) {
-+		nse_debug(hw, NSE_DBG_LMAC_PHY, "[%s] evt_ephy", __func__);
-+
-+		if (nse_is_nic_use_ephy(lpinfo->nic_type))
-+			lpinfo->dyn_flags |=
-+				(LMAC_PHY_DYN_FLAG_NEED_UPDATE_EPHY_STATUS |
-+				 LMAC_PHY_DYN_FLAG_NEED_UPDATE_LINK_INFO);
-+		else
-+			nse_info(hw,
-+				 "[%s] bad, nic_type=0x%X does not have ephy but receive evt_ephy",
-+				 __func__, lpinfo->nic_type);
-+	} else {
-+		nse_info(hw, "[%s] unimpl evt_src=%d", __func__, evt_src);
-+	}
-+
-+out:
-+	nse_lmac_phy_unlock(hw);
-+
-+	nse_debug(hw, NSE_DBG_LMAC_PHY, "[%s] exit", __func__);
-+}
-+
-+void
-+nse_test_phy_handle_link_event(struct nse_hw *hw,
-+			       struct nse_rq_event_info *event)
-+{
-+	nse_aqc_test_phy_lse_t *link_data =
-+		(nse_aqc_test_phy_lse_t *)event->msg_buf;
-+
-+	nse_ftrace(hw, NSE_DBG_LMAC_PHY);
-+
-+	if (link_data->lan_id != hw->lan_id) {
-+		nse_info(hw,
-+			 "[%s] not my LSE, my lan_id is %d, but LSE lan_id is %d",
-+			 __func__, hw->lan_id, link_data->lan_id);
++	if (rte_atomic_fetch_sub_explicit(&handler->ndev, 1,
++					  rte_memory_order_acq_rel) > 1)
 +		return;
-+	}
 +
-+	hw->port_info->lmac_phy_info.dyn_flags |=
-+		LMAC_PHY_DYN_FLAG_NEED_UPDATE_LINK_INFO;
++	rte_atomic_store_explicit(&nse_event_thread_run, 0,
++				  rte_memory_order_relaxed);
++	if (handler->fd[1] >= 0) {
++		nw = write(handler->fd[1], &notify_byte,
++			   sizeof(notify_byte));
++		RTE_SET_USED(nw);
++	}
++	rte_thread_join(handler->tid, NULL);
++
++	close(handler->fd[0]);
++	close(handler->fd[1]);
++	handler->fd[0] = -1;
++	handler->fd[1] = -1;
++
++	nse_acquire_lock(&handler->lock);
++	RTE_TAILQ_FOREACH_SAFE(pos, &handler->pending, next, tmp) {
++		TAILQ_REMOVE(&handler->pending, pos, next);
++		rte_free(pos);
++	}
++	nse_release_lock(&handler->lock);
 +}
 +
-+void
-+nse_lmac_phy_subtask(struct nse_pf *pf)
+ static int nse_set_mac_type(struct nse_hw *hw)
+ {
+ 	if (hw->vendor_id != PCI_VENDOR_ID_WANGXUN)
+diff --git a/drivers/net/nse/nse_common.h b/drivers/net/nse/nse_common.h
+index 8e3876317d..08901aa4dc 100644
+--- a/drivers/net/nse/nse_common.h
++++ b/drivers/net/nse/nse_common.h
+@@ -22,6 +22,8 @@ int nse_aq_send_cmd(struct nse_hw *hw, struct nse_aq_desc *desc,
+ 		    void *buf, u16 buf_size);
+ int nse_init_adminq(struct nse_hw *hw);
+ void nse_shutdown_adminq(struct nse_hw *hw, bool drv_unloading);
++int nse_clean_rq_elem(struct nse_hw *hw, struct nse_rq_event_info *e,
++		      u16 *pending);
+ int nse_init_hw(struct nse_hw *hw);
+ void nse_deinit_hw(struct nse_hw *hw);
+ 
+diff --git a/drivers/net/nse/nse_ethdev.c b/drivers/net/nse/nse_ethdev.c
+index 730c3ecd69..bcfc405fb7 100644
+--- a/drivers/net/nse/nse_ethdev.c
++++ b/drivers/net/nse/nse_ethdev.c
+@@ -4,6 +4,7 @@
+ #include <errno.h>
+ #include <stdlib.h>
+ #include <ethdev_pci.h>
++#include <rte_alarm.h>
+ #include <rte_interrupts.h>
+ #include <rte_kvargs.h>
+ #include <rte_log.h>
+@@ -383,6 +384,179 @@ nse_interrupt_handler(void *param)
+ 	/* Enable interrupt */
+ 	nse_pf_enable_irq0(pf);
+ 	rte_intr_ack(dev->intr_handle);
++
++	nse_service_task_schedule(pf);
++}
++
++static void
++nse_handle_aq_msg(struct nse_pf *pf)
 +{
 +	struct nse_hw *hw = nse_pf_hw(pf);
-+	struct nse_lmac_phy_info *lpinfo = &hw->port_info->lmac_phy_info;
-+	uint64_t sw_cur_time;
-+	bool link_status = false;
-+	bool notify_by_force = false;
-+	unsigned long random_delta, expect_time;
-+	int status, ret;
++	struct nse_rq_event_info event;
++	u16 pending, opcode;
++	int ret;
 +
-+	if (pf->adapter_stopped || nse_is_reset_in_progress(hw))
++	if (nse_is_bit_set(NSE_RESET_STATE_FAILED, hw->reset_state) ||
++	    nse_is_reset_in_progress(hw))
 +		return;
 +
-+	nse_lmac_phy_lock(hw);
-+
-+	if (lpinfo->dyn_flags)
-+		nse_debug(hw, NSE_DBG_LMAC_PHY_DETAIL,
-+			  "[%s] dyn_flags=0x%X", __func__, lpinfo->dyn_flags);
-+
-+	if (lpinfo->dyn_flags & LMAC_PHY_DYN_FLAG_NOT_RUN_SUBTASK) {
-+		nse_debug(hw, NSE_DBG_LMAC_PHY_DETAIL,
-+			  "[%s] return early because NOT_RUN_SUBTASK flag",
-+			  __func__);
-+		goto out;
++	event.buf_len = NSE_AQ_MAX_BUF_LEN;
++	event.msg_buf = rte_zmalloc(NULL, event.buf_len, 0);
++	if (!event.msg_buf) {
++		PMD_DRV_LOG(ERR, "Failed to allocate mem");
++		return;
 +	}
 +
-+	lpinfo->link_down_reason = LMAC_PHY_LINK_DOWN_REASON_UNKNOWN;
-+
-+	if (lpinfo->dyn_flags & LMAC_PHY_DYN_FLAG_NEED_FIRST_FORCE_NOTIFY_LINK_DOWN) {
-+		nse_debug(hw, NSE_DBG_LMAC_PHY,
-+			  "[%s, %d] NEED_FIRST_FORCE_NOTIFY_LINK_DOWN",
-+			  __func__, __LINE__);
-+
-+		nse_lmac_phy_link_info_overwrite(hw, false,
-+						 NSE_ETH_LINK_SPEED_UNKNOWN);
-+
-+		(void)nse_lmac_phy_link_info_notify(hw, true);
-+	}
-+
-+	lpinfo->dyn_flags &= ~(LMAC_PHY_DYN_FLAG_NEED_FIRST_FORCE_NOTIFY_LINK_DOWN);
-+
-+	sw_cur_time = rte_get_timer_cycles();
-+
-+	if ((lpinfo->dyn_flags & LMAC_PHY_DYN_FLAG_NEED_UPDATE_LINK_INFO) ||
-+	    ((sw_cur_time - lpinfo->poll_link_info_prev) >=
-+	     lpinfo->poll_link_info_period)) {
-+		nse_debug(hw, NSE_DBG_LMAC_PHY_DETAIL,
-+			  "[%s, %d] poll_link_info_prev=%ld, cur_time=%ld, dyn_flags=0x%X",
-+			  __func__, __LINE__, lpinfo->poll_link_info_prev,
-+			  sw_cur_time, lpinfo->dyn_flags);
-+
-+		lpinfo->poll_link_info_prev = sw_cur_time;
-+
-+		status = nse_lmac_phy_link_info_update(hw);
-+		if (status) {
-+			nse_err(hw,
-+				"[%s] FAIL: update_link_status(), status=%d, gonna retry again",
-+				__func__, status);
-+
-+			lpinfo->link_info.link_status = 0;
-+			lpinfo->link_info.link_speed = NSE_ETH_LINK_SPEED_UNKNOWN;
-+			lpinfo->link_down_reason =
-+				LMAC_PHY_LINK_DOWN_REASON_UPDATE_LINK_INFO_FAIL;
-+		} else {
-+			nse_debug(hw, NSE_DBG_LMAC_PHY_DETAIL,
-+				  "[%s, %d] link_status=%d, link_speed=%X",
-+				  __func__, __LINE__,
-+				  lpinfo->link_info.link_status,
-+				  lpinfo->link_info.link_speed);
-+
-+			if (lpinfo->link_info.link_status)
-+				lpinfo->link_down_reason =
-+					LMAC_PHY_LINK_DOWN_REASON_ALEADY_UP;
-+			else
-+				lpinfo->link_down_reason =
-+					LMAC_PHY_LINK_DOWN_REASON_NOT_UP_YET;
++	pending = 1;
++	while (pending) {
++		ret = nse_clean_rq_elem(hw, &event, &pending);
++		if (ret == NSE_ERR_AQ_NO_WORK || ret == NSE_ERR_AQ_EMPTY)
++			break;
++		if (ret != NSE_SUCCESS) {
++			PMD_DRV_LOG(INFO,
++				    "Failed to read msg from AdminQ, ret=%d",
++				    ret);
++			break;
 +		}
 +
-+		link_status = !!(lpinfo->link_info.link_status);
++		opcode = le16_to_cpu(event.desc.opcode);
++		PMD_DRV_LOG(INFO, "Receive Queue unknown event 0x%04x ignored",
++			    opcode);
++	}
++	rte_free(event.msg_buf);
++}
 +
-+		if (!link_status)
-+			notify_by_force = !lpinfo->prev_notify_link_down;
-+		else
-+			notify_by_force =
-+				(lpinfo->dyn_flags &
-+				 LMAC_PHY_DYN_FLAG_NEED_UPDATE_LINK_INFO);
++static bool
++nse_aq_pending(struct nse_hw *hw)
++{
++	struct nse_aqm_ring *rq = &hw->adminq.rq;
++	u32 rq_head;
++	u16 ntu;
 +
-+		ret = nse_lmac_phy_link_info_notify(hw, notify_by_force);
++	rq_head = rd32(hw, rq->head);
++	if (nse_is_regval_reset_magic(rq_head))
++		return false;
++
++	ntu = (u16)(rq_head & NSE_REG_AQM_QHEAD_M);
++	return rq->next_to_clean != ntu;
++}
++
++static void
++nse_clean_adminq_subtask(struct nse_pf *pf)
++{
++	struct nse_hw *hw = nse_pf_hw(pf);
++
++	if (nse_is_reset_in_progress(hw)) {
++		nse_clear_bit(NSE_ADMINQ_EVENT_PENDING, pf->state);
++		return;
++	}
++
++	if (!nse_is_bit_set(NSE_ADMINQ_EVENT_PENDING, pf->state))
++		return;
++
++	nse_handle_aq_msg(pf);
++
++	nse_clear_bit(NSE_ADMINQ_EVENT_PENDING, pf->state);
++
++	if (nse_aq_pending(hw))
++		nse_handle_aq_msg(pf);
++}
++
++static void
++nse_service_task_complete(struct nse_pf *pf)
++{
++	struct nse_hw *hw = nse_pf_hw(pf);
++
++	if (!nse_is_bit_set(NSE_SERVICE_SCHED, pf->state))
++		nse_warn(hw, "[%s] NSE_SERVICE_SCHED unset?", __func__);
++
++	nse_clear_bit(NSE_SERVICE_SCHED, pf->state);
++}
++
++static void
++nse_service_task(void *cb_arg)
++{
++	struct nse_pf *pf = (struct nse_pf *)cb_arg;
++
++	nse_clean_adminq_subtask(pf);
++
++	/* Clear NSE_SERVICE_SCHED flag to allow scheduling next event */
++	nse_service_task_complete(pf);
++
++	if (nse_is_bit_set(NSE_ADMINQ_EVENT_PENDING, pf->state))
++		nse_service_task_schedule(pf);
++}
++
++int
++nse_service_task_schedule(struct nse_pf *pf)
++{
++	struct nse_hw *hw = nse_pf_hw(pf);
++	int ret = 0;
++
++	if (!nse_is_bit_set(NSE_SERVICE_DIS, pf->state) &&
++	    !nse_test_and_set_bit(NSE_SERVICE_SCHED, pf->state) &&
++	    !nse_is_bit_set(NSE_NEEDS_RESTART, pf->state)) {
++		ret = rte_eal_alarm_set(NSE_SERVICE_TASK_PERIOD,
++					&nse_service_task, (void *)pf);
 +		if (ret) {
 +			nse_err(hw,
-+				"[%s] FAIL: lmac_phy_link_info_notify(), ret=%d, gonna retry again",
++				"[%s] FAIL schedule service_task, ret=%d",
 +				__func__, ret);
-+
-+			lpinfo->link_info.link_status = 0;
-+			lpinfo->link_info.link_speed = NSE_ETH_LINK_SPEED_UNKNOWN;
-+			link_status = false;
-+			lpinfo->prev_notify_link_down = false;
-+
-+			if (lpinfo->link_down_reason ==
-+			    LMAC_PHY_LINK_DOWN_REASON_UNKNOWN)
-+				lpinfo->link_down_reason =
-+					LMAC_PHY_LINK_DOWN_REASON_NOTIFY_LINK_INFO_FAIL;
-+		}
-+
-+		lpinfo->dyn_flags &= ~(LMAC_PHY_DYN_FLAG_NEED_UPDATE_LINK_INFO);
-+
-+		sw_cur_time = rte_get_timer_cycles();
-+
-+		if (!link_status) {
-+			switch (lpinfo->link_down_reason) {
-+			case LMAC_PHY_LINK_DOWN_REASON_EPHY_NOT_READY:
-+				lpinfo->dyn_flags |=
-+					LMAC_PHY_DYN_FLAG_NEED_UPDATE_EPHY_STATUS;
-+				break;
-+
-+			case LMAC_PHY_LINK_DOWN_REASON_START_LINK_OR_AN_FAIL:
-+			case LMAC_PHY_LINK_DOWN_REASON_AN_TIMEOUT:
-+				lpinfo->dyn_flags |=
-+					LMAC_PHY_DYN_FLAG_NEED_START_LINK_OR_AN;
-+				break;
-+
-+			case LMAC_PHY_LINK_DOWN_REASON_UPDATE_LINK_INFO_FAIL:
-+			case LMAC_PHY_LINK_DOWN_REASON_NOTIFY_LINK_INFO_FAIL:
-+			case LMAC_PHY_LINK_DOWN_REASON_NOT_UP_YET:
-+				lpinfo->dyn_flags |=
-+					LMAC_PHY_DYN_FLAG_NEED_UPDATE_LINK_INFO;
-+				break;
-+
-+			default:
-+				lpinfo->dyn_flags |=
-+					LMAC_PHY_DYN_FLAG_NEED_UPDATE_LINK_INFO;
-+				break;
-+			}
-+
-+			random_delta = (unsigned long)rte_rand() %
-+				LMAC_PHY_RETRY_WHOLE_SUBTASK_PERIOD_RANDOM_DELTA;
-+			expect_time =
-+				lpinfo->link_down_retry_whole_subtask_prev +
-+				lpinfo->link_down_retry_whole_subtask_period -
-+				random_delta;
-+
-+			if (sw_cur_time >= expect_time) {
-+				nse_debug(hw, NSE_DBG_LMAC_PHY,
-+					  "[%s, %d] link down for long time, would retry the whole subtask",
-+					  __func__, __LINE__);
-+
-+				lpinfo->link_down_retry_whole_subtask_prev =
-+					sw_cur_time;
-+
-+				lpinfo->dyn_flags |=
-+					(LMAC_PHY_DYN_FLAG_NEED_UPDATE_EPHY_STATUS |
-+					 LMAC_PHY_DYN_FLAG_NEED_START_LINK_OR_AN |
-+					 LMAC_PHY_DYN_FLAG_NEED_UPDATE_LINK_INFO);
-+			}
-+		} else {
-+			lpinfo->link_down_reason =
-+				LMAC_PHY_LINK_DOWN_REASON_ALEADY_UP;
-+			lpinfo->link_down_retry_whole_subtask_prev = sw_cur_time;
++			nse_clear_bit(NSE_SERVICE_SCHED, pf->state);
 +		}
 +	}
 +
-+out:
-+	nse_lmac_phy_unlock(hw);
++	return ret;
 +}
-diff --git a/drivers/net/nse/nse_lmac_phy.h b/drivers/net/nse/nse_lmac_phy.h
-index 6bd5bad208..41663c5a84 100644
---- a/drivers/net/nse/nse_lmac_phy.h
-+++ b/drivers/net/nse/nse_lmac_phy.h
-@@ -13,6 +13,13 @@ enum nse_nic_type {
- 	NSE_NIC_TYPE_MAX,
- };
- 
-+static inline bool nse_is_nic_use_ephy(enum nse_nic_type nic_type)
++
++static void
++nse_service_timer(void *cb_arg)
 +{
-+	return (nic_type == NSE_NIC_TYPE_1000BASE_T ||
-+		nic_type == NSE_NIC_TYPE_SFP ||
-+		nic_type == NSE_NIC_TYPE_QSFP);
++	struct nse_pf *pf = (struct nse_pf *)cb_arg;
++
++	nse_service_task_schedule(pf);
++
++	rte_eal_alarm_set(NSE_SERVICE_TIMER_PERIOD,
++			  &nse_service_timer, (void *)pf);
 +}
 +
- enum nse_ephy_type {
- 	NSE_EPHY_TYPE_NONE, /* backplane is none */
- 	NSE_EPHY_TYPE_SFP,
-@@ -326,6 +333,15 @@ struct nse_lmac_phy_info {
- #define LMAC_PHY_DYN_FLAG_NEED_UPDATE_LINK_INFO			BIT(4)
- #define LMAC_PHY_DYN_FLAG_NOT_RUN_SUBTASK			BIT(31)
- 
-+#define LMAC_PHY_LINK_DOWN_REASON_UNKNOWN		0x0
-+#define LMAC_PHY_LINK_DOWN_REASON_EPHY_NOT_READY	0x1
-+#define LMAC_PHY_LINK_DOWN_REASON_START_LINK_OR_AN_FAIL	0x2
-+#define LMAC_PHY_LINK_DOWN_REASON_AN_TIMEOUT		0x3
-+#define LMAC_PHY_LINK_DOWN_REASON_UPDATE_LINK_INFO_FAIL	0x4
-+#define LMAC_PHY_LINK_DOWN_REASON_NOTIFY_LINK_INFO_FAIL	0x5
-+#define LMAC_PHY_LINK_DOWN_REASON_NOT_UP_YET		0x6
-+#define LMAC_PHY_LINK_DOWN_REASON_ALEADY_UP		0xFF
++static int
++nse_service_task_restart(struct nse_pf *pf)
++{
++	struct nse_hw *hw = nse_pf_hw(pf);
++	int ret = 0;
 +
- #define LMAC_PHY_POLL_LINK_INFO_PERIOD	(5 * rte_get_timer_hz())
++	nse_clear_bit(NSE_SERVICE_DIS, pf->state);
++
++	ret = nse_service_task_schedule(pf);
++	if (ret) {
++		nse_err(hw, "[%s] FAIL: service_task_schedule(), ret=%d",
++			__func__, ret);
++		return ret;
++	}
++
++	ret = rte_eal_alarm_set(NSE_SERVICE_TIMER_PERIOD,
++				&nse_service_timer, (void *)pf);
++	if (ret) {
++		nse_err(hw, "[%s] FAIL: start service_timer, ret=%d",
++			__func__, ret);
++		return ret;
++	}
++
++	return ret;
++}
++
++static void
++nse_service_task_stop(struct nse_pf *pf)
++{
++	struct nse_hw *hw = nse_pf_hw(pf);
++
++	nse_ftrace(hw, NSE_DBG_SYS);
++
++	nse_set_bit(NSE_SERVICE_DIS, pf->state);
++	rte_eal_alarm_cancel(&nse_service_timer, (void *)pf);
++	rte_eal_alarm_cancel(&nse_service_task, (void *)pf);
++	nse_clear_bit(NSE_SERVICE_SCHED, pf->state);
+ }
  
- /* used when AN enabled */
+ static void
+@@ -715,12 +889,18 @@ nse_dev_init(struct rte_eth_dev *dev, void *param)
+ 		goto err_free_mac_addr;
+ 	}
+ 
++	ret = nse_service_task_restart(pf);
++	if (ret) {
++		PMD_INIT_LOG(ERR, "FAIL: service_task_restart(), ret=%d", ret);
++		goto err_stop_service_task;
++	}
++
+ 	/* register callback func to eal lib */
+ 	ret = rte_intr_callback_register(intr_handle,
+ 					 nse_interrupt_handler, dev);
+ 	if (ret) {
+ 		PMD_INIT_LOG(ERR, "FAIL: intr_callback_register(), ret=%d", ret);
+-		goto err_release_vsi;
++		goto err_stop_service_task;
+ 	}
+ 
+ 	nse_pf_enable_irq0(pf);
+@@ -740,7 +920,8 @@ nse_dev_init(struct rte_eth_dev *dev, void *param)
+ 	rte_intr_disable(intr_handle);
+ 	nse_pf_disable_irq0(pf);
+ 	rte_intr_callback_unregister(intr_handle, nse_interrupt_handler, dev);
+-err_release_vsi:
++err_stop_service_task:
++	nse_service_task_stop(pf);
+ 	nse_vsi_release_all(pf);
+ 	pf->main_vsi = NULL;
+ err_free_mac_addr:
+@@ -768,15 +949,29 @@ static int
+ nse_pci_probe_first(struct rte_pci_device *pci_dev)
+ {
+ 	struct nse_adapter_init_param ad_init_param = {};
++	int ret;
+ 
+ 	PMD_INIT_FUNC_TRACE();
+ 
+ 	ad_init_param.in_probe_first = true;
+ 
+-	return rte_eth_dev_create(&pci_dev->device, pci_dev->device.name,
+-				  sizeof(struct nse_adapter),
+-				  eth_dev_pci_specific_init, pci_dev,
+-				  nse_dev_init, &ad_init_param);
++	ret = nse_dev_event_handler_init();
++	if (ret) {
++		PMD_INIT_LOG(ERR,
++			     "FAIL: dev_event_handler_init(), ret=%d", ret);
++		return ret;
++	}
++
++	ret = rte_eth_dev_create(&pci_dev->device, pci_dev->device.name,
++				 sizeof(struct nse_adapter),
++				 eth_dev_pci_specific_init, pci_dev,
++				 nse_dev_init, &ad_init_param);
++	if (ret) {
++		PMD_INIT_LOG(ERR, "FAIL: dev_create(), ret=%d", ret);
++		nse_dev_event_handler_fini();
++	}
++
++	return ret;
+ }
+ 
+ static int
+@@ -909,6 +1104,8 @@ __nse_dev_close(struct rte_eth_dev *dev)
+ 	rte_intr_callback_unregister_sync(intr_handle,
+ 					  nse_interrupt_handler, dev);
+ 
++	nse_service_task_stop(pf);
++
+ 	ret = nse_dev_stop(dev);
+ 	if (ret)
+ 		return ret;
+@@ -1215,6 +1412,7 @@ nse_pci_remove(struct rte_pci_device *pci_dev)
+ {
+ 	struct rte_eth_dev *ethdev;
+ 	struct nse_adapter *ad;
++	int ret;
+ 
+ 	ethdev = rte_eth_dev_allocated(pci_dev->device.name);
+ 	if (!ethdev)
+@@ -1223,7 +1421,13 @@ nse_pci_remove(struct rte_pci_device *pci_dev)
+ 	ad = (struct nse_adapter *)ethdev->data->dev_private;
+ 	ad->hw.probe_remove_state = NSE_PROBE_REMOVE_STATE_IN_REMOVE;
+ 
+-	return rte_eth_dev_pci_generic_remove(pci_dev, nse_dev_uninit);
++	ret = rte_eth_dev_pci_generic_remove(pci_dev, nse_dev_uninit);
++	if (ret)
++		return ret;
++
++	nse_dev_event_handler_fini();
++
++	return 0;
+ }
+ 
+ static struct rte_pci_driver rte_nse_pmd = {
+diff --git a/drivers/net/nse/nse_ethdev.h b/drivers/net/nse/nse_ethdev.h
+index 0e865fab38..843d0e9bbd 100644
+--- a/drivers/net/nse/nse_ethdev.h
++++ b/drivers/net/nse/nse_ethdev.h
+@@ -120,4 +120,15 @@ nse_pf_hw(struct nse_pf *pf)
+ 
+ void nse_set_no_poll(struct nse_hw *hw, bool link_change);
+ 
++#define NSE_SERVICE_TIMER_PERIOD	2000000	/* usec, 2 sec */
++#define NSE_SERVICE_TASK_PERIOD		10	/* 10 usec, very soon */
++
++int nse_service_task_schedule(struct nse_pf *pf);
++
++int nse_dev_event_handler_init(void);
++void nse_dev_event_handler_fini(void);
++void nse_dev_event_post(struct rte_eth_dev *dev,
++			enum rte_eth_event_type event,
++			void *param, size_t param_alloc_size);
++
+ #endif /* _NSE_ETHDEV_H_ */
 -- 
 2.51.0
 
