@@ -2,30 +2,30 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9693F606A31A
-	for <dpdk-dev@archiver.kernel.org>; Thu, 24 Dec 2026 02:57:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8917606A31A
+	for <dpdk-dev@archiver.kernel.org>; Thu, 24 Dec 2026 02:57:48 +0000 (UTC)
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 40AED40638;
-	Thu, 24 Dec 2026 03:55:31 +0100 (CET)
-Received: from smtpbgau2.qq.com (smtpbgau2.qq.com [54.206.34.216])
- by mails.dpdk.org (Postfix) with ESMTPS id 83D4740624
- for <dev@dpdk.org>; Thu, 24 Dec 2026 03:55:27 +0100 (CET)
-X-QQ-mid: zesmtpgz5t1798080920t95c54311
-X-QQ-Originating-IP: 7CZLPOVm3ar4TtuVXttj6uXI7gS1aaMe8Jj6kqQgYTM=
+	by mails.dpdk.org (Postfix) with ESMTP id 072E440640;
+	Thu, 24 Dec 2026 03:55:32 +0100 (CET)
+Received: from smtpbgsg2.qq.com (smtpbgsg2.qq.com [54.254.200.128])
+ by mails.dpdk.org (Postfix) with ESMTPS id 926044062C
+ for <dev@dpdk.org>; Thu, 24 Dec 2026 03:55:28 +0100 (CET)
+X-QQ-mid: zesmtpgz5t1798080922t6183c02a
+X-QQ-Originating-IP: 8ohqPXk4o17hoAhvXr+dKiQ56//zWLQ7GhMeRPkPWag=
 Received: from lap-jiawenwu.trustnetic.com ( [115.192.4.86])
  by bizesmtp.qq.com (ESMTP) with 
- id ; Thu, 24 Dec 2026 10:55:19 +0800 (CST)
+ id ; Thu, 24 Dec 2026 10:55:21 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 13149439432423014109
+X-BIZMAIL-ID: 9977018285135156935
 EX-QQ-RecipientCnt: 3
 From: Jiawen Wu <jiawenwu@trustnetic.com>
 To: dev@dpdk.org,
 	Stephen Hemminger <stephen@networkplumber.org>
 Cc: Jiawen Wu <jiawenwu@trustnetic.com>
-Subject: [RFC PATCH 17/29] net/nse: add scalar packet transmission
-Date: Thu, 24 Dec 2026 10:54:20 +0800
-Message-Id: <20261224025432.17972-18-jiawenwu@trustnetic.com>
+Subject: [RFC PATCH 18/29] net/nse: add PF interrupt support
+Date: Thu, 24 Dec 2026 10:54:21 +0800
+Message-Id: <20261224025432.17972-19-jiawenwu@trustnetic.com>
 X-Mailer: git-send-email 2.21.0.windows.1
 In-Reply-To: <20261224025432.17972-1-jiawenwu@trustnetic.com>
 References: <20261224025432.17972-1-jiawenwu@trustnetic.com>
@@ -34,23 +34,23 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpgz:trustnetic.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: MAu4Ycv3Xufao1+1+Cd/ec6oBIkZhIcCSvnhEcqUvcu5KhDZqBNsf2Pf
- EmrylrXzTaAoBv/SFnSzRxWojv9jf34SQWTnX4evLLxHa3k9Xzd6EUXR416DjiM2GJB0DMM
- 1ns1sKA/LpgthM+J4CAeiPPfCo6NzpwM54HA0pIzgN8Y7cG0nPM0GmyQ0E7HcCpsc63V0ch
- mEqiNkCC7hx7LQ4JMXGNVHHllVR09yZltEfBi6KSwbigwwQX6yJFilKOZl+dgApi3vA4hsI
- +FIf724Tvt8JwzFQrN7TVvwp0iGPX0LQxrqmZVaSbuvN8Tt1qLYkrhVcuCHBWVLCHNMdohR
- s4tCdkSkhOIQi5fSh9s5Zi0rgB6n7qQkAJlX9qaX4umoTDnJG7xRNxTcHSx4pM3pRyPWzwj
- Eo5XYY0m0rMyTuQGyex19+symmbDe/Gr+WmGK/cNmEwimefJo9sO97MngYaebOlBEWZQYUc
- wg+iDnm5dxn+0Qi1KZAfo4dV5sennnyt2iCcQXBV0ZnjPe67ZoWtNnR/cm04HHhMSjWkl5V
- BXb7eefLxecmnCUObGkxGj04YIEQ3x3bHDLIACnEgTvErQWekLFOmsFiiTWhOnH20fO/cHi
- /FQqv7IPIPTmhGTd3FV/LpigtplkAv1dAfLkNP4ESixbQ+fB+Ch8/P1PDGC6TFTwLTiHrRH
- RPaXD2jTNe+4M0J2TZq9Jyub4drKE5z9ivC+how3JfNuvoI8pPmYqxkPAlPG38HkDN8Lpta
- jbR3LlnB7I3wsNgRN5M/+5j9sgG4entJeYyFG8sgdvsXYm6Ef4rDaQIAGcW0c8wyyc4cL2u
- PBLGssImA2R1mhR8BeFq43yHQN32FhvU70ljcre8pXiWDRhY0cKLJ7qjNAcxc3bck6Sjccf
- Rcwt4jUeKPfQxFLM7dc158gVQX7G+Zn+VbJpmlhUHkjQwQaqmEEL0MFJhqlyGPFVwJZ935U
- jQsZkkOKnwnUv6MDLYGmqB/yLOa+ceR6ZpIrisT7gyEHRb+EIRa/f8v43IHp+ogg2jDME24
- rG0R2EEFEexPpVlw7Df8EC5+dSKPk7yJz9BHafrEAHdXJUrH2r
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+X-QQ-XMAILINFO: MAu4Ycv3Xufa7VjAg4uPdJSbMO+YkaBYUvyA1Cj1SgBqrm1a8CPwED5A
+ hnS8SAhedRtTh3Ox1BUkmHKr6++8figEgXNGOn78Bktjaoac5FFxNihTjuNSdXcSpdXjFbR
+ OoKtdWR4LAte6oEP+ed9qjDpF8OMGco3NB8iKFU7Lvsz18aXFFB0pUTwPWVZ1nH/kK+WKWy
+ O+0b9puV5j1qlo3iDxLpRXx/glmIO0s4AOewETNxBqoDJvjrQaKuJlyKr6dEr6RT1MFeGgh
+ yTSsEWASPaagzW2n41lioLwMGbAi69LCj3wmR2NMEM17saCi5qIdrJl7rihIuFtVdXYNtG0
+ qy+y6cy5m1IzQnA2+IexDR1mpU5Qa4SuP7oV47UvHjnM6iwtWHsNaGEuTQdmar0UujR04gl
+ WfSlgSrHmg9lsljF6GPjuU/BKEoj7yZbcZlDcdqHPqoR7urVrR614nmYTiO8Dyq5C/jZeBg
+ EQFPDMO9ZbL+K3ZFn/N/fGMOP4NuA6IvHE4wFa7MBLH5uRAcfEAALISB8qUERX+AE3v+L75
+ awVGu5i/Ve3qedEYVs4bBCu8QbjB1RZoWGA7Nc3l7GrxQPRpSfnOC9lv8V86X+/IZhGXLAJ
+ TswZC6nfNAmNqHgYN0+iZQ+DmEbVFD5626VcFo8907F4tab7aLw9gRGfphiJyk/Xyqb4h90
+ TCtzuLk2NHh+ZEHekBQBcoKWCqUytRuzyaokWrFS0p5S8uN6/K0YXnMU3W3QFvj0HEhXC3i
+ VvxWCxmGWG7NfUpgrIyhKuLn4wGakkn5Lgg1LBj3F/r3VodgPJnWsh46pZ50ksAgyCvGQCT
+ qTxMjjLIkpGDTK97thSHvEybPf84Wzh/J5HHAfTgegYRNA7VQMVXgkRNmOYL2f/oDRaQai/
+ IIww4scu53mYLbHs8GVtkcHQUNFTLPXVIWrR0/o4ACK1GDw9tZT7K7T3y+eKSeZQzy+KLHK
+ SoVVHXMtXi3g+xhnaqIW13/q2JFIbyIgWLO3Rfj5z+Jxblfvscmo55UfVznD7osiI65yFpk
+ /1TXrWQT+MIDUHWXvZUmc4vXxO0tqEaLVWDQeELQX+QCsNXe9xvMYeuEqjcm8=
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
 X-QQ-RECHKSPAM: 0
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
@@ -68,1402 +68,933 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Implement scalar Tx paths for multi-segment packets and simple
-transmission without offloads. Support descriptor writeback and
-completion queue processing to reclaim transmitted buffers.
+Add OICR interrupt handling, interrupt vector initialization and misc IRQ
+resource setup. Register the EAL interrupt callback and enable the PF
+interrupt during device initialization, and clean them up on close.
 
-Build data and context descriptors for VLAN and QinQ insertion,
-checksum offloads, tunneling and TCP/UDP segmentation. Add packet
-preparation to validate offload parameters and prepare checksums.
-
-Select the Tx burst function according to queue configuration and
-provide Tx cleanup, descriptor status and burst mode callbacks.
+Add Rx queue interrupt setup and teardown, bind queues to MSI-X vectors,
+and provide rx_queue_intr_enable/disable callbacks.
 
 Signed-off-by: Jiawen Wu <jiawenwu@trustnetic.com>
 ---
- doc/guides/nics/features/nse.ini |  10 +
- doc/guides/nics/nse.rst          |   9 +-
- drivers/net/nse/nse_ethdev.c     |  12 +
- drivers/net/nse/nse_lan_tx_rx.h  | 113 +++-
- drivers/net/nse/nse_rxtx.c       | 992 +++++++++++++++++++++++++++++++
- drivers/net/nse/nse_rxtx.h       |  65 ++
- drivers/net/nse/nse_type.h       |   1 +
- 7 files changed, 1200 insertions(+), 2 deletions(-)
+ doc/guides/nics/features/nse.ini |   1 +
+ doc/guides/nics/nse.rst          |   1 +
+ drivers/net/nse/nse_common.c     |  24 ++
+ drivers/net/nse/nse_common.h     |   3 +
+ drivers/net/nse/nse_ethdev.c     | 439 ++++++++++++++++++++++++++++++-
+ drivers/net/nse/nse_ethdev.h     |  29 ++
+ drivers/net/nse/nse_hw_reg.h     |  58 ++++
+ drivers/net/nse/nse_lib.c        |  34 ++-
+ drivers/net/nse/nse_lib.h        |   3 +
+ drivers/net/nse/nse_type.h       |  32 +++
+ 10 files changed, 621 insertions(+), 3 deletions(-)
 
 diff --git a/doc/guides/nics/features/nse.ini b/doc/guides/nics/features/nse.ini
-index 3d310e27b1..a9242990a3 100644
+index a9242990a3..6a8905bf3f 100644
 --- a/doc/guides/nics/features/nse.ini
 +++ b/doc/guides/nics/features/nse.ini
-@@ -5,10 +5,20 @@
+@@ -5,6 +5,7 @@
  ;
  [Features]
  Speed capabilities   = Y
-+Fast mbuf free       = Y
-+Free Tx mbuf on demand = Y
++Rx interrupt         = Y
+ Fast mbuf free       = Y
+ Free Tx mbuf on demand = Y
  Queue start/stop     = Y
-+Burst mode info      = Y
- Buffer split on Rx   = P
- Scattered Rx         = Y
-+TSO                  = Y
-+L3 checksum offload  = Y
-+L4 checksum offload  = Y
-+Inner L3 checksum    = P
-+Inner L4 checksum    = P
- Packet type parsing  = Y
-+Descriptor status    = Y
- FW version           = Y
-+Multiprocess aware   = Y
- Linux                = Y
- x86-64               = Y
 diff --git a/doc/guides/nics/nse.rst b/doc/guides/nics/nse.rst
-index f4a22531de..47f38903f9 100644
+index 47f38903f9..9986eadf45 100644
 --- a/doc/guides/nics/nse.rst
 +++ b/doc/guides/nics/nse.rst
-@@ -15,7 +15,9 @@ Features
- - Multiple queues for Tx and Rx
- - Buffer split on Rx
- - Packet type information
--- Scattered and gather for RX
-+- Scattered and gather for TX and RX
-+- Checksum offload
-+- TSO offload
+@@ -18,6 +18,7 @@ Features
+ - Scattered and gather for TX and RX
+ - Checksum offload
+ - TSO offload
++- Interrupt mode for RX
  
  Configuration
  -------------
-@@ -94,3 +96,8 @@ be passed as part of EAL arguments. For example,
- 
-   Bitmask of descriptor cache modes: ``1`` enables Tx descriptor caching,
-   ``2`` enables Rx descriptor caching and ``3`` enables both.
-+
-+- ``lan_tx_rs`` (default **1**)
-+
-+  Enable Tx report status optimization. When disabled, the RS bit is set
-+  on the last descriptor of every packet.
-diff --git a/drivers/net/nse/nse_ethdev.c b/drivers/net/nse/nse_ethdev.c
-index 7a32348239..6a364e33c3 100644
---- a/drivers/net/nse/nse_ethdev.c
-+++ b/drivers/net/nse/nse_ethdev.c
-@@ -27,6 +27,7 @@
- #define NSE_BYPASS_SCHED_ARG		"bypass_sched"
- #define NSE_SCH_TREE_SCHEME_ARG		"sch_tree_scheme"
- #define NSE_LAN_DESC_CACHE_ARG		"lan_desc_cache"
-+#define NSE_LAN_TX_RS_ARG		"lan_tx_rs"
- 
- static const char * const nse_valid_devargs[] = {
- 	NSE_HW_DEBUG_MASK_ARG,
-@@ -39,6 +40,7 @@ static const char * const nse_valid_devargs[] = {
- 	NSE_BYPASS_SCHED_ARG,
- 	NSE_SCH_TREE_SCHEME_ARG,
- 	NSE_LAN_DESC_CACHE_ARG,
-+	NSE_LAN_TX_RS_ARG,
- 	NULL
- };
- 
-@@ -149,6 +151,7 @@ nse_parse_devargs(struct rte_eth_dev *dev)
- 		{ NSE_BYPASS_SCHED_ARG, parse_bool, &hw->devargs.bypass_sched},
- 		{ NSE_SCH_TREE_SCHEME_ARG, parse_u32_base10, &hw->devargs.sch_tree_scheme},
- 		{ NSE_LAN_DESC_CACHE_ARG, parse_u32_base10, &hw->devargs.lan_desc_cache},
-+		{ NSE_LAN_TX_RS_ARG, parse_bool, &hw->devargs.lan_tx_rs},
- 		{ NULL, NULL, NULL }
- 	};
- 
-@@ -163,6 +166,7 @@ nse_parse_devargs(struct rte_eth_dev *dev)
- 	hw->devargs.bypass_sched = 0;
- 	hw->devargs.sch_tree_scheme = NSE_SCH_TREE_SCHEME_10_LAYERS;
- 	hw->devargs.lan_desc_cache = NSE_LAN_DESC_CACHE_RX;
-+	hw->devargs.lan_tx_rs = 1;
- 
- 	if (devargs == NULL)
- 		return 0;
-@@ -227,10 +231,14 @@ nse_dev_init(struct rte_eth_dev *dev, void *param)
- 	dev->dev_ops = &nse_eth_dev_ops;
- 	dev->rx_queue_count = nse_rx_queue_count;
- 	dev->rx_descriptor_status = nse_rx_descriptor_status;
-+	dev->tx_descriptor_status = nse_tx_descriptor_status;
- 	dev->rx_pkt_burst = nse_recv_pkts;
-+	dev->tx_pkt_burst = nse_xmit_pkts;
-+	dev->tx_pkt_prepare = nse_prep_pkts;
- 
- 	if (rte_eal_process_type() != RTE_PROC_PRIMARY) {
- 		nse_set_rx_function(dev);
-+		nse_set_tx_function(dev);
- 		return 0;
- 	}
- 
-@@ -448,6 +456,7 @@ nse_dev_start(struct rte_eth_dev *dev)
- 		return -EIO;
- 
- 	nse_set_rx_function(dev);
-+	nse_set_tx_function(dev);
- 
- 	ret = nse_start_queues(dev);
- 	if (ret)
-@@ -804,10 +813,12 @@ static const struct eth_dev_ops nse_eth_dev_ops = {
- 	.rx_queue_release = nse_dev_rx_queue_release,
- 	.tx_queue_setup = nse_dev_tx_queue_setup,
- 	.tx_queue_release = nse_dev_tx_queue_release,
-+	.tx_done_cleanup = nse_tx_done_cleanup,
- 	.buffer_split_supported_hdr_ptypes_get = nse_buffer_split_supported_hdr_ptypes_get,
- 	.rxq_info_get = nse_dev_rxq_info_get,
- 	.txq_info_get = nse_dev_txq_info_get,
- 	.rx_burst_mode_get = nse_rx_burst_mode_get,
-+	.tx_burst_mode_get = nse_tx_burst_mode_get,
- 	.fw_version_get = nse_fw_version_get,
- };
- 
-@@ -825,6 +836,7 @@ RTE_PMD_REGISTER_PARAM_STRING(net_nse,
- 			      NSE_BYPASS_SCHED_ARG "=<0|1>"
- 			      NSE_SCH_TREE_SCHEME_ARG "=<8|10>"
- 			      NSE_LAN_DESC_CACHE_ARG "=<1|2|3>"
-+			      NSE_LAN_TX_RS_ARG "=<0|1>"
- );
- RTE_LOG_REGISTER_SUFFIX(nse_logtype_init, init, NOTICE);
- RTE_LOG_REGISTER_SUFFIX(nse_logtype_driver, driver, NOTICE);
-diff --git a/drivers/net/nse/nse_lan_tx_rx.h b/drivers/net/nse/nse_lan_tx_rx.h
-index c5c8a5082f..4015eb5203 100644
---- a/drivers/net/nse/nse_lan_tx_rx.h
-+++ b/drivers/net/nse/nse_lan_tx_rx.h
-@@ -377,7 +377,109 @@ struct __rte_packed_begin nse_tx_desc {
- } __rte_packed_end;
- 
- /* @nse_tx_desc.cmd_type_offset_bsz */
--#define NSE_TXD_DD			BIT_ULL(0)
-+#define NSE_TXD_DD				BIT_ULL(0)
-+#define NSE_TXD_DTYPE_S				1
-+#define NSE_TXD_DTYPE_M				BIT_ULL(1)
-+#define NSE_TXD_L4TYPE_NONE			NSE_S(0x0ULL, 0x3ULL, 2)
-+#define NSE_TXD_L4TYPE_TCP			NSE_S(0x1ULL, 0x3ULL, 2)
-+#define NSE_TXD_L4TYPE_SCTP			NSE_S(0x2ULL, 0x3ULL, 2)
-+#define NSE_TXD_L4TYPE_UDP			NSE_S(0x3ULL, 0x3ULL, 2)
-+#define NSE_TXD_IIPT_NONE			NSE_S(0x0ULL, 0x3ULL, 4)
-+#define NSE_TXD_IIPT_IPV6			NSE_S(0x1ULL, 0x3ULL, 4)
-+#define NSE_TXD_IIPT_IPV4_NO_CSUM		NSE_S(0x2ULL, 0x3ULL, 4)
-+#define NSE_TXD_IIPT_IPV4_CSUM			NSE_S(0x3ULL, 0x3ULL, 4)
-+#define NSE_TXD_L4LEN(v)			NSE_S((v), 0xFULL, 6)
-+#define NSE_TXD_L4LEN_MAX_IN_DWORD		0xF
-+#define NSE_TXD_L4LEN_MAX_IN_BYTE		0x3C
-+#define NSE_TXD_EOP				BIT_ULL(10)
-+#define NSE_TXD_RS				BIT_ULL(11)
-+#define NSE_TXD_L4CSUM				BIT_ULL(12)
-+#define NSE_TXD_RSV_1				BIT_ULL(13)
-+#define NSE_TXD_LOCAL_DATA			BIT_ULL(14)
-+#define NSE_TXD_CC				BIT_ULL(15)
-+#define NSE_TXD_TLEN(v)				NSE_S((v), 0x3FFFFULL, 16)
-+#define NSE_TXD_MACLEN(v)			NSE_S((v), 0x7FULL, 34)
-+#define NSE_TXD_CTX_MACLEN_MAX_IN_WORD		0x7F
-+#define NSE_TXD_CTX_MACLEN_MAX_IN_BYTE		0xFE
-+#define NSE_TXD_IPLEN(v)			NSE_S((v), 0x7FULL, 41)
-+#define NSE_TXD_IPLEN_MAX_IN_DWORD		0x7F
-+#define NSE_TXD_IPLEN_MAX_IN_BYTE		0x1FC
-+#define NSE_TXD_RSV_2_S				48
-+#define NSE_TXD_RSV_2_M				NSE_M(0x3ULL, 48)
-+#define NSE_TXD_BSIZE(v)			NSE_S((v), 0x3FFFULL, 50)
-+
-+/* Tx Context Descriptor */
-+struct __rte_packed_begin nse_tx_ctx_desc {
-+	__le32 tunneling_params;
-+	__le16 l2tag2;
-+	__le16 control;
-+	__le64 qw1;
-+} __rte_packed_end;
-+
-+#define NSE_TXD_CTX_EIPT_NONE			NSE_S(0x0, 0x3, 0)
-+#define NSE_TXD_CTX_EIPT_IPV6			NSE_S(0x1, 0x3, 0)
-+#define NSE_TXD_CTX_EIPT_IPV4_NO_CSUM		NSE_S(0x2, 0x3, 0)
-+#define NSE_TXD_CTX_EIPT_IPV4_CSUM		NSE_S(0x3, 0x3, 0)
-+#define NSE_TXD_CTX_EIPLEN(v)			NSE_S((v), 0x7F, 2)
-+#define NSE_TXD_CTX_EIPLEN_MAX_IN_DWORD		0x7F
-+#define NSE_TXD_CTX_EIPLEN_MAX_IN_BYTE		0x1FC
-+#define NSE_TXD_CTX_L4TUNT_NONE			NSE_S(0x0, 0x3, 9)
-+#define NSE_TXD_CTX_L4TUNT_UDP			NSE_S(0x1, 0x3, 9)
-+#define NSE_TXD_CTX_L4TUNT_GRE			NSE_S(0x2, 0x3, 9)
-+#define NSE_TXD_CTX_L4TUNT_RSV			NSE_S(0x3, 0x3, 9)
-+#define NSE_TXD_CTX_L4TUNLE(v)			NSE_S((v), 0x7F, 12)
-+#define NSE_TXD_CTX_L4TUNLEN_MAX_IN_WORD	0x7F
-+#define NSE_TXD_CTX_L4TUNLEN_MAX_IN_BYTE	0xFE
-+#define NSE_TXD_CTX_DECTTL_S			19
-+#define NSE_TXD_CTX_DECTTL_M			NSE_M(0xF, 19)
-+#define NSE_TXD_CTX_L4T_CS_S			23
-+#define NSE_TXD_CTX_L4T_CS_M			BIT(23)
-+#define NSE_TXD_CTX_TSEC_S			0
-+#define NSE_TXD_CTX_TSEC_M			BIT(0)
-+#define NSE_TXD_CTX_PORTID_S			1
-+#define NSE_TXD_CTX_PORTID_M			NSE_M(0x3, 1)
-+#define NSE_TXD_CTX_CRCP_S			4
-+#define NSE_TXD_CTX_CRCP_M			BIT(4)
-+#define NSE_TXD_CTX_TLS_S			5
-+#define NSE_TXD_CTX_TLS_M			BIT(5)
-+#define NSE_TXD_CTX_TX_MD_S			6
-+#define NSE_TXD_CTX_TX_MD_M			NSE_M(0xF, 6)
-+#define NSE_TXD_CTX_TSYN_REG_S			10
-+#define NSE_TXD_CTX_TSYN_REG_M			NSE_M(0x3F, 10)
-+#define NSE_TXD_CTX_DTYPE_S			1
-+#define NSE_TXD_CTX_DTYPE_M			BIT_ULL(1)
-+#define NSE_TXQ_CTX_PORT_VLD_S			2
-+#define NSE_TXQ_CTX_PORT_VLD_M			BIT_ULL(2)
-+#define NSE_TXQ_CTX_PORT_LOCK_S			3
-+#define NSE_TXQ_CTX_PORT_LOCK_M			BIT_ULL(3)
-+#define NSE_TXD_CTX_TSO_S			4
-+#define NSE_TXD_CTX_TSO_M			BIT_ULL(4)
-+#define NSE_TXD_CTX_TSYN_S			5
-+#define NSE_TXD_CTX_TSYN_M			BIT_ULL(5)
-+#define NSE_TXD_CTX_IL2TAG2			BIT_ULL(6)
-+#define NSE_TXD_CTX_IL2TAG_IL2H_S		7
-+#define NSE_TXD_CTX_IL2TAG_IL2H_M		BIT_ULL(7)
-+#define NSE_TXD_CTX_SWITCH_NONE			NSE_S(0x0ULL, 0x3ULL, 8)
-+#define NSE_TXD_CTX_SWITCH_UPLINK		NSE_S(0x1ULL, 0x3ULL, 8)
-+#define NSE_TXD_CTX_SWITCH_LOCAL		NSE_S(0x2ULL, 0x3ULL, 8)
-+#define NSE_TXD_CTX_SWITCH_VSI			NSE_S(0x3ULL, 0x3ULL, 8)
-+#define NSE_TXD_CTX_DEST_QUEUE_VLD_S		10
-+#define NSE_TXD_CTX_DEST_QUEUE_VLD_M		BIT_ULL(10)
-+#define NSE_TXD_CTX_DEST_QUEUE_S		11
-+#define NSE_TXD_CTX_DEST_QUEUE_M		NSE_M(0x3FFULL, 11)
-+#define NSE_TXD_CTX_DEST_VSI_S			21
-+#define NSE_TXD_CTX_DEST_VSI_M			NSE_M(0xFFULL, 21)
-+#define NSE_TXD_CTX_L2TAG1(v)			NSE_S((v), 0xFFFFULL, 30)
-+#define NSE_TXD_CTX_IL2TAG1			BIT_ULL(46)
-+#define NSE_TXD_CTX_MSS(v)			NSE_S((v), 0x3FFFULL, 50)
-+#define NSE_TXD_CTX_MSS_MIN			88
-+#define NSE_TXD_CTX_MSS_MAX			8088
-+
-+/* Values used with NSE_TXD_DTYPE_S or NSE_TXD_CTX_DTYPE_S. */
-+enum nse_tx_desc_dtype_value {
-+	NSE_TX_DESC_DTYPE_DATA		= 0x0ULL,
-+	NSE_TX_DESC_DTYPE_CTX		= 0x1ULL,
-+};
- 
- /*****************************************************************************
-  * LAN TXQ Context
-@@ -573,6 +675,15 @@ struct __rte_packed_begin nse_lan_txcq_desc {
- 	__le32 data;
- } __rte_packed_end;
- 
-+#define NSE_LAN_TXCQD_TXQ_ID(v)			NSE_G((v), 0x3FF, 0)
-+#define NSE_LAN_TXCQD_GENERATION(v)		NSE_G((v), 0x1, 15)
-+#define NSE_LAN_TXCQD_TX_HEAD(v)		NSE_G((v), 0x1FFF, 16)
-+#define NSE_LAN_TXCQD_COMPLETION_TYPE_S		29
-+#define NSE_LAN_TXCQD_COMPLETION_TYPE_M		NSE_M(0x7, 29)
-+#define NSE_LAN_TXCQD_COMPLETION_TYPE_ITR	0x0
-+#define NSE_LAN_TXCQD_COMPLETION_TYPE_RS	0x1
-+
-+
- /*****************************************************************************
-  * LAN TXCQ Context
-  *****************************************************************************/
-diff --git a/drivers/net/nse/nse_rxtx.c b/drivers/net/nse/nse_rxtx.c
-index ae16012dd2..24da518aef 100644
---- a/drivers/net/nse/nse_rxtx.c
-+++ b/drivers/net/nse/nse_rxtx.c
-@@ -5,6 +5,7 @@
- #include <rte_mbuf.h>
- #include <rte_mbuf_ptype.h>
- #include <rte_prefetch.h>
-+#include <rte_net.h>
- 
- #include "nse_type.h"
- #include "nse_ethdev.h"
-@@ -1544,6 +1545,31 @@ nse_rx_descriptor_status(void *rx_queue, u16 offset)
- 	return RTE_ETH_RX_DESC_AVAIL;
+diff --git a/drivers/net/nse/nse_common.c b/drivers/net/nse/nse_common.c
+index bae4cf9416..6ab3e1b1bb 100644
+--- a/drivers/net/nse/nse_common.c
++++ b/drivers/net/nse/nse_common.c
+@@ -151,6 +151,30 @@ static int nse_pf_reset(struct nse_hw *hw)
+ 	return nse_reset_wait_complete(hw, reset_wait_flags);
  }
  
-+int
-+nse_tx_descriptor_status(void *tx_queue, u16 offset)
++bool nse_is_reset_in_progress(struct nse_hw *hw)
 +{
-+	struct nse_tx_queue *txq = tx_queue;
-+	u32 desc;
-+
-+	if (unlikely(offset >= txq->nb_tx_desc))
-+		return -EINVAL;
-+
-+	desc = txq->tx_tail + offset;
-+	/* go to next desc that has the RS bit */
-+	desc = ((desc + txq->tx_rs_thresh - 1) / txq->tx_rs_thresh) *
-+		txq->tx_rs_thresh;
-+	if (desc >= txq->nb_tx_desc) {
-+		desc -= txq->nb_tx_desc;
-+		if (desc >= txq->nb_tx_desc)
-+			desc -= txq->nb_tx_desc;
-+	}
-+
-+	if (le64_to_cpu(txq->tx_ring[desc].cmd_type_offset_bsz) & NSE_TXD_DD)
-+		return RTE_ETH_TX_DESC_DONE;
-+
-+	return RTE_ETH_TX_DESC_FULL;
++	return nse_is_bit_set(NSE_RESET_STATE_PFR_IN_PROGRESS, hw->reset_state) ||
++	       nse_is_bit_set(NSE_RESET_STATE_PFLR_IN_PROGRESS, hw->reset_state) ||
++	       nse_is_bit_set(NSE_RESET_STATE_OICR_RECV, hw->reset_state) ||
++	       nse_is_bit_set(NSE_RESET_STATE_HIGH_RESET_CORER_REQ, hw->reset_state) ||
++	       nse_is_bit_set(NSE_RESET_STATE_HIGH_RESET_CORER_RECV, hw->reset_state);
 +}
 +
- static inline void
- nse_rxd_to_vlan_tci(struct rte_mbuf *mb, union nse_rx_desc *rxd)
- {
-@@ -2310,3 +2336,969 @@ nse_rx_burst_mode_get(struct rte_eth_dev *dev, __rte_unused u16 queue_id,
- 
- 	return ret;
- }
-+
-+static int
-+nse_xmit_cleanup_by_dd(struct nse_tx_queue *txq)
++void nse_high_reset_detect_on_oicr_core_reset(struct nse_hw *hw)
 +{
-+	volatile struct nse_tx_desc *txd = txq->tx_ring;
-+	u16 last_desc_cleaned = txq->last_desc_cleaned;
-+	struct nse_tx_entry *sw_ring = txq->sw_ring;
-+	u16 nb_tx_desc = txq->nb_tx_desc;
-+	u16 desc_to_clean_to;
-+	u16 nb_tx_to_clean;
++	nse_info(hw, "[%s] detect high_reset", __func__);
 +
-+	/* Determine the last descriptor needing to be cleaned */
-+	desc_to_clean_to = (u16)(last_desc_cleaned + txq->tx_rs_thresh);
-+	if (desc_to_clean_to >= nb_tx_desc)
-+		desc_to_clean_to = (u16)(desc_to_clean_to - nb_tx_desc);
++	hw->high_reset_oicr_corer_count++;
 +
-+	/* Check to make sure the last descriptor to clean is done */
-+	desc_to_clean_to = sw_ring[desc_to_clean_to].last_id;
-+	if (!(txd[desc_to_clean_to].cmd_type_offset_bsz &
-+	    cpu_to_le64(NSE_TXD_DD))) {
-+		PMD_TX_LOG(DEBUG, "TX descriptor %4u is not done "
-+			   "(port=%d queue=%d) value=0x%" PRIx64,
-+			   desc_to_clean_to,
-+			   txq->port_id, txq->queue_id,
-+			   txd[desc_to_clean_to].cmd_type_offset_bsz);
-+		/* Failed to clean any descriptors */
-+		return -1;
++	if (!nse_test_and_set_bit(NSE_RESET_STATE_OICR_RECV, hw->reset_state)) {
++		nse_set_bit(NSE_RESET_STATE_HIGH_RESET_CORER_RECV, hw->reset_state);
++
++		nse_set_no_poll(hw, false);
++
++		hw->high_reset_ongoing = true;
++	}
++}
++
+ /**
+  * nse_aq_discover_func_caps
+  * @hw: pointer to the HW struct
+diff --git a/drivers/net/nse/nse_common.h b/drivers/net/nse/nse_common.h
+index 08ad6c37ba..8e3876317d 100644
+--- a/drivers/net/nse/nse_common.h
++++ b/drivers/net/nse/nse_common.h
+@@ -35,6 +35,9 @@ int nse_lmac_phy_init_early(struct nse_hw *hw);
+ int nse_init_pf(struct nse_pf *pf);
+ void nse_deinit_pf(struct nse_pf *pf);
+ 
++bool nse_is_reset_in_progress(struct nse_hw *hw);
++void nse_high_reset_detect_on_oicr_core_reset(struct nse_hw *hw);
++
+ int nse_switch_rpp_set_bypass(struct nse_hw *hw, bool en,
+ 			      u16 vsi_abs_num, u8 ll_tc_map);
+ 
+diff --git a/drivers/net/nse/nse_ethdev.c b/drivers/net/nse/nse_ethdev.c
+index 6a364e33c3..730c3ecd69 100644
+--- a/drivers/net/nse/nse_ethdev.c
++++ b/drivers/net/nse/nse_ethdev.c
+@@ -11,6 +11,7 @@
+ #include "nse_osdep.h"
+ #include "nse_devids.h"
+ #include "nse_type.h"
++#include "nse_hw_reg.h"
+ #include "nse_logs.h"
+ #include "nse_common.h"
+ #include "nse_ethdev.h"
+@@ -218,14 +219,370 @@ nse_init_mac_address(struct rte_eth_dev *dev)
+ 	return 0;
+ }
+ 
++void
++nse_set_no_poll(struct nse_hw *hw, bool link_change)
++{
++	hw->no_poll = (link_change && !hw->link_up) ||
++		      hw->high_reset_ongoing ||
++		      nse_is_reset_in_progress(hw) ||
++		      nse_is_bit_set(NSE_RESET_STATE_PREPARED_FOR_RESET,
++				     hw->reset_state) ||
++		      nse_is_bit_set(NSE_RESET_STATE_IN_AUTO_RESET_REBUILD,
++				     hw->reset_state);
++
++	nse_debug(hw, NSE_DBG_SYS,
++		  "[%s] no_poll=%d, link_up=%d, reset_in_progress=%d, "
++		  "prepared_for_reset=%d, auto_reset_rebuild=%d",
++		  __func__,
++		  hw->no_poll, hw->link_up,
++		  nse_is_reset_in_progress(hw),
++		  nse_is_bit_set(NSE_RESET_STATE_PREPARED_FOR_RESET,
++				 hw->reset_state),
++		  nse_is_bit_set(NSE_RESET_STATE_IN_AUTO_RESET_REBUILD,
++				 hw->reset_state));
++}
++
++static void
++nse_pf_enable_irq0(struct nse_pf *pf)
++{
++	struct nse_hw *hw = &pf->adapter->hw;
++	u32 val;
++
++	/* reset the registers */
++	wr32(hw, NSE_REG_OICR_ENA, 0); /* disable all first */
++	wr32(hw, NSE_REG_OICR, 0xFFFFFFFF); /* write one to clear */
++	nse_flush(hw);
++
++	val = (NSE_REG_OICR_CORE_RESET |
++	       NSE_REG_OICR_OVERHEAT |
++	       NSE_REG_OICR_REG_TIMEOUT |
++	       NSE_REG_OICR_HI_INT |
++	       NSE_REG_OICR_ME_INT |
++	       NSE_REG_OICR_LO_INT |
++	       NSE_REG_OICR_PCORE_EVENT |
++	       NSE_REG_OICR_TSC_REKEY |
++	       NSE_REG_OICR_FDIR |
++	       NSE_REG_OICR_HMC_ERR |
++	       NSE_REG_OICR_PEC_WDT |
++	       NSE_REG_OICR_MAL_DETECT);
++
++	pf->oicr_ena = val;
++
++	wr32(hw, NSE_REG_OICR_ENA, val);
++	wr32(hw, NSE_REG_OICR_MASK, ~val); /* unmask all ENA, mask !ENA */
++	nse_flush(hw);
++
++	val = NSE_REG_OICR_CTL_MSIX_INDEX_S(pf->misc_irq_idx) |
++	      NSE_REG_OICR_CTL_CAUSE_ENA;
++	wr32(hw, NSE_REG_OICR_CTL, val);
++
++	val = NSE_REG_PMBX_CTL_MSIX_IDX(pf->misc_irq_idx) |
++	      NSE_REG_PMBX_CTL_CAUSE_EN |
++	      NSE_REG_PMBX_CTL_PF_IDX_S(hw->pcore_pf_id);
++	wr32(hw, NSE_REG_PMBX_CTL, val);
++	nse_flush(hw);
++
++	wr32(hw, NSE_REG_INT_DYN_CTLN(pf->misc_irq_idx),
++	     NSE_REG_INT_DYN_CTLN_CLEARPBA | NSE_REG_INT_DYN_CTLN_INTMSK_VLD);
++	nse_flush(hw);
++}
++
++static void
++nse_pf_disable_irq0(struct nse_pf *pf)
++{
++	struct nse_hw *hw = &pf->adapter->hw;
++
++	/* Disable all interrupt types */
++	wr32(hw, NSE_REG_INT_DYN_CTLN(pf->misc_irq_idx),
++	     NSE_REG_INT_DYN_CTLN_WB_ON_ITR |
++	     NSE_REG_INT_DYN_CTLN_INTMSK_VLD |
++	     NSE_REG_INT_DYN_CTLN_INTMSK);
++
++	nse_flush(hw);
++}
++
++static void
++nse_init_interrupt_irqvec(struct nse_pf *pf)
++{
++	struct nse_hw *hw = nse_pf_hw(pf);
++	u32 i;
++	u32 regval;
++	u32 itr;
++
++	nse_ftrace(hw, NSE_DBG_SYS);
++
++	itr = nse_calc_itr_interval(NSE_ITR_INTERVAL_DEFAULT);
++
++	regval = (NSE_REG_INT_DYN_CTLN_INTMSK_VLD |
++		  NSE_REG_INT_DYN_CTLN_INTMSK |
++		  NSE_REG_INT_DYN_CTLN_CLEARPBA |
++		  NSE_REG_INT_DYN_CTLN_ITR_VALID |
++		  NSE_REG_INT_DYN_CTLN_ITR_INTERVAL_S(itr) |
++		  NSE_REG_INT_DYN_CTLN_WB_ON_ITR);
++
++	for (i = 0; i < pf->irq_space_size; i++)
++		wr32(hw, NSE_REG_INT_DYN_CTLN(i), regval);
++}
++
++static void
++nse_interrupt_handler(void *param)
++{
++	struct rte_eth_dev *dev = param;
++	u32 oicr, oicr_ena, oicr_remain;
++	struct nse_hw *hw;
++	struct nse_pf *pf;
++
++	hw = nse_dev_hw(dev);
++	pf = nse_dev_pf(dev);
++
++	/* Disable interrupt */
++	nse_pf_disable_irq0(pf);
++
++	/* read out interrupt causes */
++	oicr = rd32(hw, NSE_REG_OICR);
++	oicr_ena = rd32(hw, NSE_REG_OICR_ENA);
++
++	if (oicr_ena != pf->oicr_ena) {
++		nse_warn(hw, "configuration mismatch between OICR_ENA register and pf->oicr_ena");
++		nse_warn(hw, "\t OICR_ENA register: %X", oicr_ena);
++		nse_warn(hw, "\t pf->oicr_ena: %X", pf->oicr_ena);
 +	}
 +
-+	/* Figure out how many descriptors will be cleaned */
-+	if (last_desc_cleaned > desc_to_clean_to)
-+		nb_tx_to_clean = (u16)((nb_tx_desc - last_desc_cleaned) +
-+				       desc_to_clean_to);
++	if (oicr & (NSE_REG_OICR_HI_INT | NSE_REG_OICR_ME_INT |
++		    NSE_REG_OICR_LO_INT)) {
++		oicr_ena &= ~(NSE_REG_OICR_HI_INT | NSE_REG_OICR_ME_INT |
++			      NSE_REG_OICR_LO_INT);
++
++		if (oicr & NSE_REG_OICR_HI_INT)
++			nse_err(hw,
++				"[%s] receive HI_INT, expect FW should start high-reset flow soon",
++				__func__);
++		if (oicr & NSE_REG_OICR_ME_INT)
++			nse_info(hw, "[%s] receive ME_INT, can ignore",
++				 __func__);
++		if (oicr & NSE_REG_OICR_LO_INT)
++			nse_info(hw, "[%s] receive LO_INT, can ignore",
++				 __func__);
++	}
++
++	if (oicr & NSE_REG_OICR_CORE_RESET) {
++		/* we have a reset warning */
++		oicr_ena &= ~NSE_REG_OICR_CORE_RESET;
++		nse_high_reset_detect_on_oicr_core_reset(hw);
++	}
++
++	/* Report any remaining unexpected interrupts */
++	oicr_remain = oicr & oicr_ena;
++	if (oicr_remain)
++		nse_err(hw, "unhandled interrupt oicr=0x%08x", oicr_remain);
++
++	wr32(hw, NSE_REG_OICR, oicr); /* write one to clear */
++
++	nse_set_bit(NSE_ADMINQ_EVENT_PENDING, pf->state);
++
++	/* Enable interrupt */
++	nse_pf_enable_irq0(pf);
++	rte_intr_ack(dev->intr_handle);
++}
++
++static void
++nse_vsi_queues_bind_intr(struct nse_vsi *vsi, struct rte_eth_dev *dev)
++{
++	struct rte_pci_device *pci_dev = RTE_CLASS_TO_BUS_DEVICE(dev, *pci_dev);
++	struct rte_intr_handle *intr_handle = pci_dev->intr_handle;
++	u16 nb_msix = RTE_MIN(vsi->num_q_vectors,
++			      rte_intr_nb_efd_get(intr_handle));
++	u16 msix_vect = vsi->base_vector;
++	u16 queue_idx = 0;
++	int record = 0;
++	int i;
++
++	/* PF bind interrupt */
++	if (rte_intr_dp_is_en(intr_handle)) {
++		queue_idx = 0;
++		record = 1;
++	}
++
++	/* bind RXQ to lan-irq-vector */
++	for (i = 0; i < vsi->num_rxq; i++) {
++		if (nb_msix <= 1) {
++			if (!rte_intr_allow_others(intr_handle))
++				msix_vect = NSE_MISC_VEC_ID;
++
++			/* uio mapping all queue to one msix_vect */
++			for (; i < vsi->num_rxq; i++) {
++				vsi->rxq_vec_map[i] = msix_vect;
++
++				if (!!record)
++					rte_intr_vec_list_index_set(intr_handle,
++								    queue_idx + i,
++								    msix_vect);
++			}
++
++			break;
++		}
++
++		vsi->rxq_vec_map[i] = msix_vect;
++
++		/* vfio 1:1 queue/msix_vect mapping */
++		if (!!record)
++			rte_intr_vec_list_index_set(intr_handle,
++						    queue_idx + i,
++						    msix_vect);
++
++		msix_vect++;
++		nb_msix--;
++	}
++}
++
++static void
++nse_vsi_disable_queues_intr(struct nse_vsi *vsi, struct rte_eth_dev *dev)
++{
++	struct rte_pci_device *pci_dev = RTE_CLASS_TO_BUS_DEVICE(dev, *pci_dev);
++	struct rte_intr_handle *intr_handle = pci_dev->intr_handle;
++	struct nse_hw *hw = vsi->hw;
++
++	if (rte_intr_allow_others(intr_handle))
++		/* vfio-pci */
++		nse_vsi_dis_irq(vsi);
 +	else
-+		nb_tx_to_clean = (u16)(desc_to_clean_to - last_desc_cleaned);
++		/* igb_uio */
++		wr32(hw, NSE_REG_INT_DYN_CTLN(0),
++		     NSE_REG_INT_DYN_CTLN_INTMSK_VLD |
++		     NSE_REG_INT_DYN_CTLN_INTMSK |
++		     NSE_REG_INT_DYN_CTLN_WB_ON_ITR);
++}
 +
-+	/* The last descriptor to clean is done, so that means all the
-+	 * descriptors from the last descriptor that was cleaned
-+	 * up to the last descriptor with the RS bit set
-+	 * are done. Only reset the threshold descriptor.
-+	 */
-+	txd[desc_to_clean_to].cmd_type_offset_bsz = 0;
++static void
++nse_vsi_enable_queues_intr(struct nse_vsi *vsi, struct rte_eth_dev *dev)
++{
++	struct rte_pci_device *pci_dev = RTE_CLASS_TO_BUS_DEVICE(dev, *pci_dev);
++	struct rte_intr_handle *intr_handle = pci_dev->intr_handle;
++	struct nse_hw *hw = vsi->hw;
++	u16 msix_intr, i;
++	u32 regval;
 +
-+	/* Update the txq to reflect the last descriptor that was cleaned */
-+	txq->last_desc_cleaned = desc_to_clean_to;
-+	txq->nb_tx_free = (u16)(txq->nb_tx_free + nb_tx_to_clean);
++	if (dev->data->dev_conf.intr_conf.rxq)
++		regval = NSE_REG_INT_DYN_CTLN_CLEARPBA |
++			 NSE_REG_INT_DYN_CTLN_INTMSK_VLD |
++			 NSE_REG_INT_DYN_CTLN_WB_ON_ITR;
++	else
++		regval = NSE_REG_INT_DYN_CTLN_CLEARPBA |
++			 NSE_REG_INT_DYN_CTLN_INTMSK_VLD |
++			 NSE_REG_INT_DYN_CTLN_INTMSK |
++			 NSE_REG_INT_DYN_CTLN_WB_ON_ITR;
++
++	if (rte_intr_allow_others(intr_handle)) {
++		for (i = 0; i < vsi->num_rxq; i++) {
++			msix_intr = vsi->base_vector + i;
++			wr32(hw, NSE_REG_INT_DYN_CTLN(msix_intr), regval);
++		}
++	} else {
++		wr32(hw, NSE_REG_INT_DYN_CTLN(0), regval);
++	}
++}
++
++static int
++nse_rxq_intr_setup(struct rte_eth_dev *dev)
++{
++	struct rte_pci_device *pci_dev = RTE_CLASS_TO_BUS_DEVICE(dev, *pci_dev);
++	struct rte_intr_handle *intr_handle = pci_dev->intr_handle;
++	struct nse_vsi *vsi = nse_dev_adapter(dev)->pf.main_vsi;
++	u32 intr_vector = 0;
++
++	rte_intr_disable(intr_handle);
++
++	/* check and configure queue intr-vector mapping */
++	if ((rte_intr_cap_multiple(intr_handle) ||
++	     dev->data->dev_conf.intr_conf.rxq != 0)) {
++		intr_vector = dev->data->nb_rx_queues;
++		if (intr_vector > NSE_MAX_INTR_QUEUE_NUM ||
++		    intr_vector > vsi->num_q_vectors) {
++			PMD_DRV_LOG(ERR, "At most %d or %d intr queues supported",
++				    NSE_MAX_INTR_QUEUE_NUM, vsi->num_q_vectors);
++			return -ENOTSUP;
++		}
++		if (rte_intr_efd_enable(intr_handle, intr_vector))
++			return -1;
++	}
++
++	if (rte_intr_dp_is_en(intr_handle)) {
++		if (rte_intr_vec_list_alloc(intr_handle, NULL,
++					    dev->data->nb_rx_queues)) {
++			PMD_DRV_LOG(ERR,
++				    "Failed to allocate %d rx_queues intr_vec",
++				    dev->data->nb_rx_queues);
++			return -ENOMEM;
++		}
++	}
++
++	/* Map queues with MSIX interrupt */
++	nse_vsi_queues_bind_intr(vsi, dev);
++
++	/* Enable interrupts for all the queues */
++	nse_vsi_enable_queues_intr(vsi, dev);
++
++	rte_intr_enable(intr_handle);
 +
 +	return 0;
 +}
 +
 +static int
-+nse_xmit_cleanup_by_txcq_one_cqd(struct nse_tx_queue *txq, u32 cqd)
++nse_rx_queue_intr_disable(struct rte_eth_dev *dev, u16 queue_id)
 +{
-+	u16 cqd_txq_q_index = (u16)NSE_LAN_TXCQD_TXQ_ID(cqd);
-+	u16 cqd_txq_head = (u16)NSE_LAN_TXCQD_TX_HEAD(cqd);
-+	struct nse_tx_entry *sw_ring = txq->sw_ring;
-+	u16 nb_tx_desc = txq->nb_tx_desc;
-+	u16 last_desc_cleaned;
-+	u16 desc_to_clean_to;
-+	u16 nb_tx_to_clean;
-+	int ret = -1;
++	struct rte_pci_device *pci_dev = RTE_CLASS_TO_BUS_DEVICE(dev, *pci_dev);
++	struct rte_intr_handle *intr_handle = pci_dev->intr_handle;
++	struct nse_hw *hw = nse_dev_hw(dev);
++	u16 msix_intr;
 +
-+	if (cqd_txq_q_index != txq->queue_id) {
-+		PMD_TX_LOG(DEBUG,
-+			   "[%s] BAD case: cqd_txq_q_index=%d, txq->queue_id=%d",
-+			   __func__, cqd_txq_q_index, txq->queue_id);
-+		return -1;
++	msix_intr = rte_intr_vec_list_index_get(intr_handle, queue_id);
++
++	if (msix_intr == NSE_MISC_VEC_ID) {
++		/* don't disable misc-irq-vector */
++		return 0;
 +	}
 +
-+	while (1) {
-+		nb_tx_to_clean = 0;
++	wr32(hw, NSE_REG_INT_DYN_CTLN(msix_intr),
++	     NSE_REG_INT_DYN_CTLN_INTMSK_VLD |
++	     NSE_REG_INT_DYN_CTLN_INTMSK |
++	     NSE_REG_INT_DYN_CTLN_WB_ON_ITR);
 +
-+		last_desc_cleaned = txq->last_desc_cleaned;
++	nse_flush(hw);
 +
-+		desc_to_clean_to = (u16)(last_desc_cleaned + txq->tx_rs_thresh);
-+		if (desc_to_clean_to >= nb_tx_desc)
-+			desc_to_clean_to = (u16)(desc_to_clean_to - nb_tx_desc);
-+
-+		desc_to_clean_to = sw_ring[desc_to_clean_to].last_id;
-+
-+		if (last_desc_cleaned < desc_to_clean_to) {
-+			/* Without wrap, a head inside this range is not done. */
-+			if (cqd_txq_head >= last_desc_cleaned &&
-+			    cqd_txq_head <= desc_to_clean_to)
-+				break;
-+
-+			nb_tx_to_clean = (u16)(desc_to_clean_to - last_desc_cleaned);
-+			ret = 0;
-+		} else {
-+			/* With wrap, the head must be between the two endpoints. */
-+			if (cqd_txq_head >= last_desc_cleaned ||
-+			    cqd_txq_head <= desc_to_clean_to)
-+				break;
-+
-+			nb_tx_to_clean = (u16)(nb_tx_desc - last_desc_cleaned + desc_to_clean_to);
-+			ret = 0;
-+		}
-+
-+		txq->last_desc_cleaned = desc_to_clean_to;
-+		txq->nb_tx_free = (u16)(txq->nb_tx_free + nb_tx_to_clean);
-+	}
-+
-+	return ret;
++	return 0;
 +}
 +
 +static int
-+nse_xmit_cleanup_by_txcq(struct nse_vsi *vsi, struct nse_tx_queue *txq,
-+			 bool one_cqd)
++nse_rx_queue_intr_enable(struct rte_eth_dev *dev, u16 queue_id)
 +{
-+	volatile struct nse_lan_txcq_desc *cq_desc;
-+	struct nse_txcq_queue *cq;
-+	u32 cqd_generation;
-+	int ret_one_cqd;
-+	u32 cqd;
-+	u32 ntc;
-+	int ret;
++	struct rte_pci_device *pci_dev = RTE_CLASS_TO_BUS_DEVICE(dev, *pci_dev);
++	struct rte_intr_handle *intr_handle = pci_dev->intr_handle;
++	struct nse_hw *hw = nse_dev_hw(dev);
++	u16 msix_intr;
 +
-+	cq = (struct nse_txcq_queue *)vsi->txcq_rings[txq->queue_id]->txcq;
-+	ntc = cq->next_to_clean;
-+	ret = -1;
-+	ret_one_cqd = -1;
++	msix_intr = rte_intr_vec_list_index_get(intr_handle, queue_id);
 +
-+	do {
-+		cq_desc = &cq->desc[ntc];
-+		cqd = le32_to_cpu(cq_desc->data);
-+		cqd_generation = NSE_LAN_TXCQD_GENERATION(cqd);
++	wr32(hw, NSE_REG_INT_DYN_CTLN(msix_intr),
++	     NSE_REG_INT_DYN_CTLN_CLEARPBA |
++	     NSE_REG_INT_DYN_CTLN_INTMSK_VLD);
 +
-+		if (cqd_generation == cq->generation)
-+			break;
++	nse_flush(hw);
 +
-+		ret_one_cqd = nse_xmit_cleanup_by_txcq_one_cqd(txq, cqd);
-+		if (!ret_one_cqd) /* some tx-desc are DONE */
-+			ret = 0;
++	rte_intr_ack(pci_dev->intr_handle);
 +
-+		ntc++;
-+		if (ntc == cq->count) {
-+			ntc = 0;
-+			cq->generation = !cq->generation;
-+		}
-+	} while (!one_cqd);
-+
-+	cq->next_to_clean = ntc;
-+
-+	return ret;
++	return 0;
 +}
 +
-+static int
-+nse_xmit_cleanup(struct nse_tx_queue *txq)
-+{
-+	if (txq->vsi->sw_conf.lan_tx_use_cq)
-+		return nse_xmit_cleanup_by_txcq(txq->vsi, txq, true);
-+	else
-+		return nse_xmit_cleanup_by_dd(txq);
-+}
+ static int
+ nse_dev_init(struct rte_eth_dev *dev, void *param)
+ {
+ 	struct nse_adapter_init_param *init_param = (struct nse_adapter_init_param *)param;
+ 	struct rte_pci_device *pci_dev = RTE_CLASS_TO_BUS_DEVICE(dev, *pci_dev);
++	struct rte_intr_handle *intr_handle = pci_dev->intr_handle;
+ 	struct nse_adapter *ad = dev->data->dev_private;
+ 	struct nse_hw *hw = &ad->hw;
+ 	struct nse_pf *pf = &ad->pf;
++	u16 misc_irq_idx;
+ 	int ret = 0;
+ 
+ 	dev->dev_ops = &nse_eth_dev_ops;
+@@ -264,6 +621,9 @@ nse_dev_init(struct rte_eth_dev *dev, void *param)
+ 	if (dev->data->dev_conf.lpbk_mode)
+ 		hw->devargs.loopback_mode = NSE_LOOPBACK_MODE_SWITCH;
+ 
++	/* pre set here, actually request later in local var: misc_irq_idx */
++	pf->misc_irq_idx = 0;
 +
-+/* HW requires that TX buffer size ranges from 1B up to (16K-1)B. */
-+#define NSE_MAX_DATA_PER_TXD	0x3FFFULL
+ 	ret = nse_init_hw(hw);
+ 	if (ret) {
+ 		PMD_INIT_LOG(ERR, "FAIL: init_hw(), ret=%d", ret);
+@@ -327,10 +687,26 @@ nse_dev_init(struct rte_eth_dev *dev, void *param)
+ 		goto err_clear_interrupt;
+ 	}
+ 
++	nse_init_interrupt_irqvec(pf);
 +
-+/* Calculate the number of TX descriptors needed for each pkt */
-+static inline u16
-+nse_calc_pkt_desc(struct rte_mbuf *tx_pkt)
-+{
-+	struct rte_mbuf *txd = tx_pkt;
-+	u16 count = 0;
-+
-+	while (txd != NULL) {
-+		count += DIV_ROUND_UP(txd->data_len, NSE_MAX_DATA_PER_TXD);
-+		txd = txd->next;
++	ret = nse_get_res(pf->irq_tracker_self_region, 1,
++			  NSE_RES_IRQ_ID_MISC, &misc_irq_idx);
++	if (ret) {
++		PMD_INIT_LOG(ERR, "FAIL: get_res() for misc irq, ret=%d", ret);
++		goto err_clear_interrupt;
++	}
++	if (misc_irq_idx != 0) {
++		PMD_INIT_LOG(ERR, "FAIL: misc irq idx %u is not 0", misc_irq_idx);
++		nse_free_res(pf->irq_tracker_self_region, misc_irq_idx,
++			     NSE_RES_IRQ_ID_MISC);
++		ret = -EIO;
++		goto err_clear_interrupt;
 +	}
 +
-+	return count;
-+}
-+
-+static inline void
-+nse_build_tx_offload_params(struct nse_tx_offload_params *off,
-+			    struct nse_tx_queue *txq, struct rte_mbuf *m,
-+			    u16 *nb_desc_ctx)
-+{
-+	u64 cd_mss, td_tlen_tso;
-+	struct nse_vsi *vsi;
-+	struct nse_hw *hw;
-+	u64 val64;
-+
-+	vsi = txq->vsi;
-+	hw = vsi->hw;
-+
-+	*nb_desc_ctx = 0;
-+
-+	if (m->ol_flags & RTE_MBUF_F_TX_TUNNEL_MASK)
-+		val64 = m->outer_l2_len;
-+	else
-+		val64 = m->l2_len;
-+
-+	if (val64 < RTE_ETHER_HDR_LEN)
-+		val64 = RTE_ETHER_HDR_LEN;
-+
-+	off->td_cmd_type_offset_bsz |= NSE_TXD_MACLEN(val64 >> 1);
-+
-+	if (m->ol_flags & RTE_MBUF_F_TX_QINQ) {
-+		*nb_desc_ctx = 1;
-+
-+		off->tx_flags |= NSE_TX_FLAGS_VLAN_QINQ;
-+
-+		off->cd_qw1 |= NSE_TXD_CTX_IL2TAG2 | NSE_TXD_CTX_IL2TAG1;
-+		off->cd_qw1 |= (u64)NSE_TXD_CTX_L2TAG1(m->vlan_tci);
-+		off->cd_l2tag2 = m->vlan_tci_outer;
-+	} else if (m->ol_flags & RTE_MBUF_F_TX_VLAN) {
-+		*nb_desc_ctx = 1;
-+
-+		off->tx_flags |= NSE_TX_FLAGS_VLAN;
-+
-+		if (vsi->vlan_tx_flag & NSE_VLAN_TX_FLAG_TAG_LOC_L2TAG2) {
-+			off->cd_qw1 |= NSE_TXD_CTX_IL2TAG2;
-+			off->cd_l2tag2 = m->vlan_tci;
-+		} else {
-+			off->cd_qw1 |= NSE_TXD_CTX_IL2TAG1;
-+			off->cd_qw1 |= (u64)NSE_TXD_CTX_L2TAG1(m->vlan_tci);
-+		}
+ 	ret = nse_init_mac_address(dev);
+ 	if (ret) {
+ 		PMD_INIT_LOG(ERR, "FAIL: init_mac_address(), ret=%d", ret);
+-		goto err_clear_interrupt;
++		goto err_free_misc_irq;
+ 	}
+ 
+ 	ret = nse_setup_pf_sw(pf);
+@@ -339,13 +715,40 @@ nse_dev_init(struct rte_eth_dev *dev, void *param)
+ 		goto err_free_mac_addr;
+ 	}
+ 
++	/* register callback func to eal lib */
++	ret = rte_intr_callback_register(intr_handle,
++					 nse_interrupt_handler, dev);
++	if (ret) {
++		PMD_INIT_LOG(ERR, "FAIL: intr_callback_register(), ret=%d", ret);
++		goto err_release_vsi;
 +	}
 +
-+	off->td_tlen = m->pkt_len;
++	nse_pf_enable_irq0(pf);
 +
-+	if (m->ol_flags & (RTE_MBUF_F_TX_TCP_SEG | RTE_MBUF_F_TX_UDP_SEG)) {
-+		*nb_desc_ctx = 1;
-+
-+		off->tx_flags |= NSE_TX_FLAGS_TSO;
-+		off->header_len = m->l2_len + m->l3_len + m->l4_len;
-+		off->header_len += (m->ol_flags & RTE_MBUF_F_TX_TUNNEL_MASK) ?
-+				   (m->outer_l2_len + m->outer_l3_len) : 0;
-+
-+		td_tlen_tso = m->pkt_len - off->header_len;
-+		cd_mss = m->tso_segsz;
-+
-+		off->cd_qw1 |= NSE_TXD_CTX_TSO_M | NSE_TXD_CTX_MSS(cd_mss);
-+
-+		off->td_tlen = td_tlen_tso;
++	/* enable uio intr after callback register */
++	ret = rte_intr_enable(intr_handle);
++	if (ret) {
++		PMD_INIT_LOG(ERR, "FAIL: intr_enable(), ret=%d", ret);
++		goto err_unregister_intr;
 +	}
 +
-+	if (m->ol_flags & NSE_TX_CKSUM_OFFLOAD_MASK) {
-+		if (!(off->tx_flags & NSE_TX_FLAGS_TSO))
-+			off->tx_flags |= NSE_TX_FLAGS_TCSUM;
+ 	hw->probe_remove_state = 0;
+ 
+ 	return 0;
+ 
++err_unregister_intr:
++	rte_intr_disable(intr_handle);
++	nse_pf_disable_irq0(pf);
++	rte_intr_callback_unregister(intr_handle, nse_interrupt_handler, dev);
++err_release_vsi:
++	nse_vsi_release_all(pf);
++	pf->main_vsi = NULL;
+ err_free_mac_addr:
+ 	rte_free(dev->data->mac_addrs);
+ 	dev->data->mac_addrs = NULL;
++err_free_misc_irq:
++	nse_free_res(pf->irq_tracker_self_region, misc_irq_idx,
++		     NSE_RES_IRQ_ID_MISC);
+ err_clear_interrupt:
+ 	nse_clear_interrupt_scheme(pf);
+ err_clear_rss:
+@@ -410,12 +813,22 @@ nse_dev_configure(struct rte_eth_dev *dev)
+ 	vsi->num_txq = data->nb_tx_queues;
+ 
+ 	nse_vsi_map_rings_to_vectors_default(vsi);
 +
-+		if (m->ol_flags & RTE_MBUF_F_TX_TUNNEL_MASK) {
-+			if (m->ol_flags & RTE_MBUF_F_TX_OUTER_IP_CKSUM)
-+				off->cd_tunneling_params |= NSE_TXD_CTX_EIPT_IPV4_CSUM;
-+			else if (m->ol_flags & RTE_MBUF_F_TX_OUTER_IPV4)
-+				off->cd_tunneling_params |= NSE_TXD_CTX_EIPT_IPV4_NO_CSUM;
-+			else if (m->ol_flags & RTE_MBUF_F_TX_OUTER_IPV6)
-+				off->cd_tunneling_params |= NSE_TXD_CTX_EIPT_IPV6;
-+
-+			/* EIPLEN: External (outer) IP header length, in DWords */
-+			off->cd_tunneling_params |=
-+				NSE_TXD_CTX_EIPLEN((u32)m->outer_l3_len >> 2);
-+
-+			switch (m->ol_flags & RTE_MBUF_F_TX_TUNNEL_MASK) {
-+			case RTE_MBUF_F_TX_TUNNEL_IPIP:
-+				break;
-+			case RTE_MBUF_F_TX_TUNNEL_VXLAN:
-+			case RTE_MBUF_F_TX_TUNNEL_VXLAN_GPE:
-+			case RTE_MBUF_F_TX_TUNNEL_GENEVE:
-+				off->cd_tunneling_params |= NSE_TXD_CTX_L4TUNT_UDP;
-+				if (m->ol_flags & RTE_MBUF_F_TX_OUTER_UDP_CKSUM)
-+					off->cd_tunneling_params |= NSE_TXD_CTX_L4T_CS_M;
-+				break;
-+			case RTE_MBUF_F_TX_TUNNEL_GRE:
-+				off->cd_tunneling_params |= NSE_TXD_CTX_L4TUNT_GRE;
-+				break;
-+			default:
-+				/* prep_pkts() already checked unsupported tunnel types */
-+				break;
-+			}
-+
-+			/* L4TUNLEN: L4 Tunneling Length, in Words
-+			 *
-+			 * We depend on app to set rte_mbuf.l2_len correctly.
-+			 * For IP in GRE it should be set to the length of the GRE
-+			 * header;
-+			 * For MAC in GRE or MAC in UDP it should be set to the length
-+			 * of the GRE or UDP headers plus the inner MAC up to including
-+			 * its last Ethertype.
-+			 * If MPLS labels exists, it should include them as well.
-+			 */
-+			off->cd_tunneling_params |=
-+				NSE_TXD_CTX_L4TUNLE((u32)m->l2_len >> 1);
-+
-+			off->tx_flags |= NSE_TX_FLAGS_TUNNEL;
-+
-+			*nb_desc_ctx = 1;
-+		}
-+
-+		if (m->ol_flags & RTE_MBUF_F_TX_IP_CKSUM) {
-+			off->td_cmd_type_offset_bsz |= NSE_TXD_IIPT_IPV4_CSUM;
-+			off->td_cmd_type_offset_bsz |=
-+				NSE_TXD_IPLEN((u64)m->l3_len >> 2);
-+		} else if (m->ol_flags & RTE_MBUF_F_TX_IPV4) {
-+			off->td_cmd_type_offset_bsz |= NSE_TXD_IIPT_IPV4_NO_CSUM;
-+			off->td_cmd_type_offset_bsz |=
-+				NSE_TXD_IPLEN((u64)m->l3_len >> 2);
-+		} else if (m->ol_flags & RTE_MBUF_F_TX_IPV6) {
-+			off->td_cmd_type_offset_bsz |= NSE_TXD_IIPT_IPV6;
-+			off->td_cmd_type_offset_bsz |=
-+				NSE_TXD_IPLEN((u64)m->l3_len >> 2);
-+		}
-+
-+		if ((m->ol_flags & RTE_MBUF_F_TX_TCP_SEG) ||
-+		    ((m->ol_flags & RTE_MBUF_F_TX_L4_MASK) == RTE_MBUF_F_TX_TCP_CKSUM)) {
-+			/* TSO or TCP CSUM offload */
-+			off->td_cmd_type_offset_bsz |=
-+				(NSE_TXD_L4TYPE_TCP | NSE_TXD_L4CSUM);
-+			off->td_cmd_type_offset_bsz |=
-+				NSE_TXD_L4LEN((u64)m->l4_len >> 2);
-+		} else if ((m->ol_flags & RTE_MBUF_F_TX_UDP_SEG) ||
-+			   ((m->ol_flags & RTE_MBUF_F_TX_L4_MASK) ==
-+			    RTE_MBUF_F_TX_UDP_CKSUM)) {
-+			/* USO or UDP CSUM offload */
-+			off->td_cmd_type_offset_bsz |=
-+				(NSE_TXD_L4TYPE_UDP | NSE_TXD_L4CSUM);
-+			off->td_cmd_type_offset_bsz |=
-+				NSE_TXD_L4LEN((u64)m->l4_len >> 2);
-+		} else if ((m->ol_flags & RTE_MBUF_F_TX_L4_MASK) ==
-+			   RTE_MBUF_F_TX_SCTP_CKSUM) {
-+			/* SCTP CRC offload */
-+			off->td_cmd_type_offset_bsz |=
-+				(NSE_TXD_L4TYPE_SCTP | NSE_TXD_L4CSUM);
-+			off->td_cmd_type_offset_bsz |=
-+				NSE_TXD_L4LEN((u64)m->l4_len >> 2);
-+		}
++	/* enable Rx interrupt and mapping Rx queue to interrupt vector */
++	ret = nse_rxq_intr_setup(dev);
++	if (ret) {
++		PMD_DRV_LOG(ERR, "FAIL: rxq_intr_setup(), ret=%d", ret);
++		return ret;
 +	}
 +
-+	if (hw->devargs.loopback_mode == NSE_LOOPBACK_MODE_SWITCH) {
-+		*nb_desc_ctx = 1;
-+		off->cd_qw1 |= (NSE_TX_DESC_DTYPE_CTX << NSE_TXD_CTX_DTYPE_S) |
-+				NSE_TXD_CTX_SWITCH_UPLINK;
-+	}
+ 	return 0;
+ }
+ 
+ static int
+ nse_dev_stop(struct rte_eth_dev *dev)
+ {
++	struct rte_pci_device *pci_dev = RTE_CLASS_TO_BUS_DEVICE(dev, *pci_dev);
++	struct rte_intr_handle *intr_handle = pci_dev->intr_handle;
+ 	struct nse_adapter *ad = nse_dev_adapter(dev);
+ 	struct rte_eth_dev_data *data = dev->data;
+ 	struct nse_pf *pf = &ad->pf;
+@@ -427,6 +840,13 @@ nse_dev_stop(struct rte_eth_dev *dev)
+ 	for (i = data->nb_tx_queues; i > 0; i--)
+ 		nse_tx_queue_stop(dev, i - 1);
+ 
++	/* disable all queue interrupts */
++	nse_vsi_disable_queues_intr(pf->main_vsi, dev);
 +
-+	if (*nb_desc_ctx) {
-+		off->cd_qw1 |= (NSE_TX_DESC_DTYPE_CTX << NSE_TXD_CTX_DTYPE_S);
-+		off->td_cmd_type_offset_bsz |= NSE_TXD_CC;
-+	}
-+}
++	/* Clean datapath event and queue/vec mapping */
++	rte_intr_efd_disable(intr_handle);
++	rte_intr_vec_list_free(intr_handle);
 +
-+static inline void
-+nse_fill_data_desc(volatile struct nse_tx_desc *desc,
-+		   struct nse_tx_offload_params *off, u16 buffsz,
-+		   u64 buffer_addr)
-+{
-+	/* fill data descriptor qw1 from template */
-+	desc->cmd_type_offset_bsz =
-+		cpu_to_le64((NSE_TX_DESC_DTYPE_DATA << NSE_TXD_DTYPE_S) |
-+			    off->td_cmd_type_offset_bsz |
-+			    NSE_TXD_TLEN(off->td_tlen) |
-+			    NSE_TXD_BSIZE((u64)buffsz));
-+
-+	desc->buf_addr = cpu_to_le64(buffer_addr);
-+}
-+
-+static inline void
-+nse_fill_data_desc_simple(volatile struct nse_tx_desc *desc,
-+	u64 td_cmd_type_offset_bsz, u64 td_tlen, u16 buffsz,
-+	u64 buffer_addr)
-+{
-+	/* fill data descriptor qw1 from template */
-+	desc->cmd_type_offset_bsz =
-+		cpu_to_le64((NSE_TX_DESC_DTYPE_DATA << NSE_TXD_DTYPE_S) |
-+			    td_cmd_type_offset_bsz |
-+			    NSE_TXD_TLEN(td_tlen) |
-+			    NSE_TXD_BSIZE((u64)buffsz));
-+
-+	desc->buf_addr = cpu_to_le64(buffer_addr);
-+}
-+
-+u16
-+nse_xmit_pkts(void *tx_queue, struct rte_mbuf **tx_pkts, u16 nb_pkts)
-+{
-+	u16 nb_desc_ctx, nb_desc_data, nb_desc_required;
-+	struct nse_tx_offload_params tx_offload;
-+	volatile struct nse_tx_desc *tx_ring;
-+	volatile struct nse_tx_desc *txd;
-+	struct nse_tx_entry *txe, *txn;
-+	struct nse_tx_entry *sw_ring;
-+	struct nse_tx_queue *txq;
-+	struct rte_mbuf *tx_pkt;
-+	struct rte_mbuf *m_seg;
-+	u64 buf_dma_addr;
-+	u16 tx_last;
-+	u16 tx_id;
-+	u16 nb_tx;
-+	u16 slen;
-+
-+	txq = tx_queue;
-+	sw_ring = txq->sw_ring;
-+	tx_ring = txq->tx_ring;
-+	tx_id = txq->tx_tail;
-+	txe = &sw_ring[tx_id];
-+
-+	/* Check if the descriptor ring needs to be cleaned. */
-+	if (txq->nb_tx_free < txq->tx_free_thresh)
-+		(void)nse_xmit_cleanup(txq);
-+
-+	for (nb_tx = 0; nb_tx < nb_pkts; nb_tx++) {
-+		memset(&tx_offload, 0, sizeof(tx_offload));
-+
-+		tx_pkt = *tx_pkts++;
-+
-+		nb_desc_data = tx_pkt->nb_segs;
-+
-+		nse_build_tx_offload_params(&tx_offload, txq, tx_pkt, &nb_desc_ctx);
-+
-+		/* The number of descriptors that must be allocated for
-+		 * a packet equals to the number of the segments of that
-+		 * packet plus the number of context descriptor if needed.
-+		 * Recalculate the needed tx descs when TSO enabled in case
-+		 * the mbuf data size exceeds max data size that hw allows
-+		 * per tx desc.
-+		 */
-+		if (tx_pkt->ol_flags & (RTE_MBUF_F_TX_TCP_SEG | RTE_MBUF_F_TX_UDP_SEG))
-+			nb_desc_required = nse_calc_pkt_desc(tx_pkt) + nb_desc_ctx;
-+		else
-+			nb_desc_required = nb_desc_data + nb_desc_ctx;
-+
-+		tx_last = (u16)(tx_id + nb_desc_required - 1);
-+
-+		/* Circular ring */
-+		if (tx_last >= txq->nb_tx_desc)
-+			tx_last = (u16)(tx_last - txq->nb_tx_desc);
-+
-+		if (nb_desc_required > txq->nb_tx_free) {
-+			if (nse_xmit_cleanup(txq) != 0)
-+				goto cleanup_failed;
-+			if (unlikely(nb_desc_required > txq->tx_rs_thresh)) {
-+				while (nb_desc_required > txq->nb_tx_free) {
-+					if (nse_xmit_cleanup(txq) != 0)
-+						goto cleanup_failed;
-+				}
-+			}
-+		}
-+
-+		/* Setup TX context descriptor if required */
-+		if (nb_desc_ctx) {
-+			volatile struct nse_tx_ctx_desc *cdesc =
-+				(volatile struct nse_tx_ctx_desc *)&tx_ring[tx_id];
-+
-+			txn = &sw_ring[txe->next_id];
-+			RTE_MBUF_PREFETCH_TO_FREE(txn->mbuf);
-+			if (txe->mbuf) {
-+				rte_pktmbuf_free_seg(txe->mbuf);
-+				txe->mbuf = NULL;
-+			}
-+
-+			/* setup context descriptor */
-+			cdesc->tunneling_params = cpu_to_le32(tx_offload.cd_tunneling_params);
-+			cdesc->l2tag2 = cpu_to_le16(tx_offload.cd_l2tag2);
-+			cdesc->control = cpu_to_le16(tx_offload.cd_control);
-+			cdesc->qw1 = cpu_to_le64(tx_offload.cd_qw1);
-+
-+			txe->last_id = tx_last;
-+			tx_id = txe->next_id;
-+			txe = txn;
-+		}
-+
-+		m_seg = tx_pkt;
-+
-+		do {
-+			txd = &tx_ring[tx_id];
-+			txn = &sw_ring[txe->next_id];
-+
-+			if (txe->mbuf)
-+				rte_pktmbuf_free_seg(txe->mbuf);
-+
-+			txe->mbuf = m_seg;
-+
-+			/* Setup TX Descriptor */
-+			slen = m_seg->data_len;
-+
-+			buf_dma_addr = rte_mbuf_data_iova(m_seg);
-+
-+			while ((m_seg->ol_flags & (RTE_MBUF_F_TX_TCP_SEG |
-+						   RTE_MBUF_F_TX_UDP_SEG)) &&
-+			       unlikely(slen > NSE_MAX_DATA_PER_TXD)) {
-+				nse_fill_data_desc(txd, &tx_offload,
-+						   NSE_MAX_DATA_PER_TXD,
-+						   buf_dma_addr);
-+
-+				buf_dma_addr += NSE_MAX_DATA_PER_TXD;
-+				slen -= NSE_MAX_DATA_PER_TXD;
-+
-+				txe->last_id = tx_last;
-+				tx_id = txe->next_id;
-+				txe = txn;
-+				txd = &tx_ring[tx_id];
-+				txn = &sw_ring[txe->next_id];
-+			}
-+
-+			if (slen) {
-+				nse_fill_data_desc(txd, &tx_offload,
-+						   slen, buf_dma_addr);
-+
-+				txe->last_id = tx_last;
-+				tx_id = txe->next_id;
-+				txe = txn;
-+			}
-+
-+			m_seg = m_seg->next;
-+		} while (m_seg);
-+
-+		/* fill the last descriptor with End of Packet (EOP) bit */
-+		tx_offload.td_cmd_type_offset_bsz |= NSE_TXD_EOP;
-+		/* set RS bit on the last descriptor of one packet */
-+		if (!txq->vsi->hw->devargs.lan_tx_rs)
-+			tx_offload.td_cmd_type_offset_bsz |= NSE_TXD_RS;
-+
-+		txq->nb_tx_used = (u16)(txq->nb_tx_used + nb_desc_required);
-+		txq->nb_tx_free = (u16)(txq->nb_tx_free - nb_desc_required);
-+
-+		if (txq->nb_tx_used >= txq->tx_rs_thresh) {
-+			PMD_TX_LOG(DEBUG,
-+				   "Setting RS bit on TXD id="
-+				   "%4u (port=%d queue=%d)",
-+				   tx_last, txq->port_id, txq->queue_id);
-+
-+			tx_offload.td_cmd_type_offset_bsz |= NSE_TXD_RS;
-+
-+			/* Update txq RS bit counters */
-+			txq->nb_tx_used = 0;
-+		}
-+
-+		/* add EOP and RS if any */
-+		txd->cmd_type_offset_bsz |= cpu_to_le64(tx_offload.td_cmd_type_offset_bsz);
-+	}
-+
-+end_of_tx:
-+	rte_wmb();
-+
-+	/* update Tail register */
-+	writel(tx_id, txq->qtx_tail);
-+	txq->tx_tail = tx_id;
-+
-+	return nb_tx;
-+
-+cleanup_failed:
-+	if (nb_tx == 0)
-+		return 0;
-+	goto end_of_tx;
-+}
-+
-+static inline int
-+nse_tx_free_bufs(struct nse_tx_queue *txq)
-+{
-+	struct nse_tx_entry *txep;
-+	u16 i;
-+
-+	if (!(txq->tx_ring[txq->tx_next_dd].cmd_type_offset_bsz &
-+	      cpu_to_le64(NSE_TXD_DD)))
-+		return 0;
-+
-+	txep = &txq->sw_ring[txq->tx_next_dd - (txq->tx_rs_thresh - 1)];
-+
-+	for (i = 0; i < txq->tx_rs_thresh; i++)
-+		rte_prefetch0((txep + i)->mbuf);
-+
-+	if (txq->offloads & RTE_ETH_TX_OFFLOAD_MBUF_FAST_FREE) {
-+		for (i = 0; i < txq->tx_rs_thresh; ++i, ++txep) {
-+			rte_mempool_put(txep->mbuf->pool, txep->mbuf);
-+			txep->mbuf = NULL;
-+		}
-+	} else {
-+		for (i = 0; i < txq->tx_rs_thresh; ++i, ++txep) {
-+			rte_pktmbuf_free_seg(txep->mbuf);
-+			txep->mbuf = NULL;
-+		}
-+	}
-+
-+	txq->nb_tx_free = (u16)(txq->nb_tx_free + txq->tx_rs_thresh);
-+	txq->tx_next_dd = (u16)(txq->tx_next_dd + txq->tx_rs_thresh);
-+	if (txq->tx_next_dd >= txq->nb_tx_desc)
-+		txq->tx_next_dd = (u16)(txq->tx_rs_thresh - 1);
-+
-+	return txq->tx_rs_thresh;
-+}
-+
-+static int
-+nse_tx_done_cleanup_full(struct nse_tx_queue *txq,
-+			u32 free_cnt)
-+{
-+	struct nse_tx_entry *swr_ring = txq->sw_ring;
-+	u16 i, tx_last, tx_id;
-+	u16 nb_tx_free_last;
-+	u16 nb_tx_to_clean;
-+	u32 pkt_cnt;
-+
-+	/* Start free mbuf from the next of tx_tail */
-+	tx_last = txq->tx_tail;
-+	tx_id  = swr_ring[tx_last].next_id;
-+
-+	if (txq->nb_tx_free == 0 && nse_xmit_cleanup(txq))
-+		return 0;
-+
-+	nb_tx_to_clean = txq->nb_tx_free;
-+	nb_tx_free_last = txq->nb_tx_free;
-+	if (!free_cnt)
-+		free_cnt = txq->nb_tx_desc;
-+
-+	/* Loop through swr_ring to count the amount of
-+	 * freeable mbufs and packets.
+ 	pf->adapter_stopped = true;
+ 	data->dev_started = 0;
+ 	return 0;
+@@ -469,6 +889,8 @@ nse_dev_start(struct rte_eth_dev *dev)
+ static int
+ __nse_dev_close(struct rte_eth_dev *dev)
+ {
++	struct rte_pci_device *pci_dev = RTE_CLASS_TO_BUS_DEVICE(dev, *pci_dev);
++	struct rte_intr_handle *intr_handle = pci_dev->intr_handle;
+ 	struct nse_adapter *ad = dev->data->dev_private;
+ 	struct nse_hw *hw = &ad->hw;
+ 	struct nse_pf *pf = &ad->pf;
+@@ -477,6 +899,16 @@ __nse_dev_close(struct rte_eth_dev *dev)
+ 	if (rte_eal_process_type() != RTE_PROC_PRIMARY)
+ 		return 0;
+ 
++	/* Since stop will make link down, then the link event will be
++	 * triggered, disable the irq firstly to avoid the port_info etc
++	 * resources deallocation causing the interrupt service thread
++	 * crash.
 +	 */
-+	for (pkt_cnt = 0; pkt_cnt < free_cnt; ) {
-+		for (i = 0; i < nb_tx_to_clean &&
-+		     pkt_cnt < free_cnt &&
-+		     tx_id != tx_last; i++) {
-+			if (swr_ring[tx_id].mbuf != NULL) {
-+				rte_pktmbuf_free_seg(swr_ring[tx_id].mbuf);
-+				swr_ring[tx_id].mbuf = NULL;
++	nse_pf_disable_irq0(pf);
 +
-+				/* Count the last segment in the packet. */
-+				pkt_cnt += (swr_ring[tx_id].last_id == tx_id);
-+			}
++	rte_intr_callback_unregister_sync(intr_handle,
++					  nse_interrupt_handler, dev);
 +
-+			tx_id = swr_ring[tx_id].next_id;
-+		}
+ 	ret = nse_dev_stop(dev);
+ 	if (ret)
+ 		return ret;
+@@ -488,6 +920,9 @@ __nse_dev_close(struct rte_eth_dev *dev)
+ 	nse_clear_lanq_scheme(pf);
+ 	nse_clear_vsi_scheme(pf);
+ 
++	/* disable uio intr before deinit_hw */
++	rte_intr_disable(intr_handle);
 +
-+		if (txq->tx_rs_thresh > txq->nb_tx_desc -
-+		    txq->nb_tx_free || tx_id == tx_last)
-+			break;
+ 	nse_deinit_pf(pf);
+ 	nse_deinit_hw(hw);
+ 
+@@ -811,6 +1246,8 @@ static const struct eth_dev_ops nse_eth_dev_ops = {
+ 	.tx_queue_stop = nse_tx_queue_stop,
+ 	.rx_queue_setup = nse_dev_rx_queue_setup,
+ 	.rx_queue_release = nse_dev_rx_queue_release,
++	.rx_queue_intr_enable = nse_rx_queue_intr_enable,
++	.rx_queue_intr_disable = nse_rx_queue_intr_disable,
+ 	.tx_queue_setup = nse_dev_tx_queue_setup,
+ 	.tx_queue_release = nse_dev_tx_queue_release,
+ 	.tx_done_cleanup = nse_tx_done_cleanup,
+diff --git a/drivers/net/nse/nse_ethdev.h b/drivers/net/nse/nse_ethdev.h
+index d97b2121c7..0e865fab38 100644
+--- a/drivers/net/nse/nse_ethdev.h
++++ b/drivers/net/nse/nse_ethdev.h
+@@ -6,6 +6,24 @@
+ 
+ #define NSE_BUF_SIZE_MIN		1024
+ 
++#define NSE_MAX_INTR_QUEUE_NUM		256
 +
-+		if (pkt_cnt < free_cnt) {
-+			if (nse_xmit_cleanup(txq))
-+				break;
++#define NSE_MISC_VEC_ID			RTE_INTR_VEC_ZERO_OFFSET
 +
-+			nb_tx_to_clean = txq->nb_tx_free - nb_tx_free_last;
-+			nb_tx_free_last = txq->nb_tx_free;
-+		}
-+	}
++#define NSE_ITR_INTERVAL_MAX_USEC	8190
++#define NSE_ITR_INTERVAL_20K		50
++#define NSE_ITR_INTERVAL_DEFAULT	NSE_ITR_INTERVAL_20K
 +
-+	return (int)pkt_cnt;
-+}
-+
-+static int
-+nse_tx_done_cleanup_simple(struct nse_tx_queue *txq,
-+			u32 free_cnt)
++static inline uint16_t
++nse_calc_itr_interval(int16_t interval_in_us)
 +{
-+	int i, n, cnt;
++	if (interval_in_us > NSE_ITR_INTERVAL_MAX_USEC)
++		interval_in_us = NSE_ITR_INTERVAL_DEFAULT;
 +
-+	if (free_cnt == 0 || free_cnt > txq->nb_tx_desc)
-+		free_cnt = txq->nb_tx_desc;
-+
-+	cnt = free_cnt - free_cnt % txq->tx_rs_thresh;
-+
-+	for (i = 0; i < cnt; i += n) {
-+		if (txq->nb_tx_desc - txq->nb_tx_free < txq->tx_rs_thresh)
-+			break;
-+
-+		n = nse_tx_free_bufs(txq);
-+
-+		if (n == 0)
-+			break;
-+	}
-+
-+	return i;
++	/* Convert to hardware count, as writing each 1 represents 2 us */
++	return interval_in_us / 2;
 +}
 +
-+int
-+nse_tx_done_cleanup(void *txq, u32 free_cnt)
-+{
-+	struct nse_tx_queue *q = txq;
-+	struct nse_adapter *ad;
-+
-+	ad = nse_dev_adapter(&rte_eth_devices[q->port_id]);
-+
-+	if (ad->tx_simple_allowed)
-+		return nse_tx_done_cleanup_simple(q, free_cnt);
-+	else
-+		return nse_tx_done_cleanup_full(q, free_cnt);
-+}
-+
-+/* Populate 4 descriptors with data from 4 mbufs */
-+static inline void
-+nse_tx4(volatile struct nse_tx_desc *txdp, struct rte_mbuf **pkts)
-+{
-+	u64 dma_addr, cmd_type_offset_bsz;
-+	u32 i;
-+
-+	for (i = 0; i < 4; i++, txdp++, pkts++) {
-+		dma_addr = rte_mbuf_data_iova(*pkts);
-+
-+		if ((*pkts)->l2_len >= RTE_ETHER_HDR_LEN)
-+			cmd_type_offset_bsz = NSE_TXD_MACLEN((u64)((*pkts)->l2_len >> 1));
-+		else
-+			cmd_type_offset_bsz = NSE_TXD_MACLEN((u64)(RTE_ETHER_HDR_LEN >> 1));
-+
-+		cmd_type_offset_bsz |= (u64)NSE_TXD_EOP;
-+
-+		nse_fill_data_desc_simple(txdp, cmd_type_offset_bsz,
-+					  (*pkts)->data_len, (*pkts)->data_len, dma_addr);
-+	}
-+}
-+
-+/* Populate 1 descriptor with data from 1 mbuf */
-+static inline void
-+nse_tx1(volatile struct nse_tx_desc *txdp, struct rte_mbuf **pkts)
-+{
-+	u64 dma_addr, cmd_type_offset_bsz;
-+
-+	dma_addr = rte_mbuf_data_iova(*pkts);
-+
-+	if ((*pkts)->l2_len >= RTE_ETHER_HDR_LEN)
-+		cmd_type_offset_bsz = NSE_TXD_MACLEN((u64)((*pkts)->l2_len >> 1));
-+	else
-+		cmd_type_offset_bsz = NSE_TXD_MACLEN((u64)(RTE_ETHER_HDR_LEN >> 1));
-+
-+	cmd_type_offset_bsz |= (u64)NSE_TXD_EOP;
-+
-+	nse_fill_data_desc_simple(txdp, cmd_type_offset_bsz,
-+				  (*pkts)->data_len, (*pkts)->data_len, dma_addr);
-+}
-+
-+#define NSE_TX_DESCS_PER_LOOP 4
-+#define NSE_TX_DESCS_PER_LOOP_MASK (NSE_TX_DESCS_PER_LOOP - 1)
-+
-+static inline void
-+nse_tx_fill_hw_ring(struct nse_tx_queue *txq, struct rte_mbuf **pkts,
-+		    u16 nb_pkts)
-+{
-+	volatile struct nse_tx_desc *txdp = &txq->tx_ring[txq->tx_tail];
-+	struct nse_tx_entry *txep = &txq->sw_ring[txq->tx_tail];
-+	int mainpart, leftover;
-+	int i, j;
-+
-+	/**
-+	 * Process most of the packets in chunks of N pkts.  Any
-+	 * leftover packets will get processed one at a time.
-+	 */
-+	mainpart = nb_pkts & ((u32)~NSE_TX_DESCS_PER_LOOP_MASK);
-+	leftover = nb_pkts & ((u32)NSE_TX_DESCS_PER_LOOP_MASK);
-+	for (i = 0; i < mainpart; i += NSE_TX_DESCS_PER_LOOP) {
-+		/* Copy N mbuf pointers to the S/W ring */
-+		for (j = 0; j < NSE_TX_DESCS_PER_LOOP; ++j)
-+			(txep + i + j)->mbuf = *(pkts + i + j);
-+		nse_tx4(txdp + i, pkts + i);
-+	}
-+
-+	if (unlikely(leftover > 0)) {
-+		for (i = 0; i < leftover; ++i) {
-+			(txep + mainpart + i)->mbuf = *(pkts + mainpart + i);
-+			nse_tx1(txdp + mainpart + i, pkts + mainpart + i);
-+		}
-+	}
-+}
-+
-+static inline u16
-+nse_tx_xmit_pkts(struct nse_tx_queue *txq, struct rte_mbuf **tx_pkts,
-+		 u16 nb_pkts)
-+{
-+	volatile struct nse_tx_desc *txr = txq->tx_ring;
-+	u16 n = 0;
-+
-+	/**
-+	 * Begin scanning the H/W ring for done descriptors when the number
-+	 * of available descriptors drops below tx_free_thresh. For each done
-+	 * descriptor, free the associated buffer.
-+	 */
-+	if (txq->nb_tx_free < txq->tx_free_thresh)
-+		nse_tx_free_bufs(txq);
-+
-+	/* Use available descriptor only */
-+	nb_pkts = (u16)RTE_MIN(txq->nb_tx_free, nb_pkts);
-+	if (unlikely(!nb_pkts))
-+		return 0;
-+
-+	txq->nb_tx_free = (u16)(txq->nb_tx_free - nb_pkts);
-+	if ((txq->tx_tail + nb_pkts) > txq->nb_tx_desc) {
-+		n = (u16)(txq->nb_tx_desc - txq->tx_tail);
-+		nse_tx_fill_hw_ring(txq, tx_pkts, n);
-+		txr[txq->tx_next_rs].cmd_type_offset_bsz |=
-+			cpu_to_le64((u64)NSE_TXD_RS);
-+		txq->tx_next_rs = (u16)(txq->tx_rs_thresh - 1);
-+		txq->tx_tail = 0;
-+	}
-+
-+	/* Fill hardware descriptor ring with mbuf data */
-+	nse_tx_fill_hw_ring(txq, tx_pkts + n, (u16)(nb_pkts - n));
-+	txq->tx_tail = (u16)(txq->tx_tail + (nb_pkts - n));
-+
-+	/* Determine if RS bit needs to be set */
-+	if (txq->tx_tail > txq->tx_next_rs) {
-+		txr[txq->tx_next_rs].cmd_type_offset_bsz |=
-+			cpu_to_le64(((u64)NSE_TXD_RS));
-+		txq->tx_next_rs = (u16)(txq->tx_next_rs + txq->tx_rs_thresh);
-+		if (txq->tx_next_rs >= txq->nb_tx_desc)
-+			txq->tx_next_rs = (u16)(txq->tx_rs_thresh - 1);
-+	}
-+
-+	if (txq->tx_tail >= txq->nb_tx_desc)
-+		txq->tx_tail = 0;
-+
-+	/* Update the tx tail register */
-+	rte_write32_wc(cpu_to_le32(txq->tx_tail), txq->qtx_tail);
-+
-+	return nb_pkts;
-+}
-+
-+static u16
-+nse_xmit_pkts_simple(void *tx_queue, struct rte_mbuf **tx_pkts, u16 nb_pkts)
-+{
-+	u16 nb_tx = 0;
-+
-+	if (likely(nb_pkts <= NSE_TX_MAX_BURST))
-+		return nse_tx_xmit_pkts((struct nse_tx_queue *)tx_queue,
-+					tx_pkts, nb_pkts);
-+
-+	while (nb_pkts) {
-+		u16 ret, num;
-+
-+		num = (u16)RTE_MIN(nb_pkts, NSE_TX_MAX_BURST);
-+		ret = nse_tx_xmit_pkts((struct nse_tx_queue *)tx_queue,
-+				       &tx_pkts[nb_tx], num);
-+		nb_tx = (u16)(nb_tx + ret);
-+		nb_pkts = (u16)(nb_pkts - ret);
-+		if (ret < num)
-+			break;
-+	}
-+
-+	return nb_tx;
-+}
-+
-+u16
-+nse_prep_pkts(void *tx_queue, struct rte_mbuf **tx_pkts, u16 nb_pkts)
-+{
-+	struct nse_tx_queue *txq = tx_queue;
-+	struct rte_mbuf *m;
-+	u64 ol_flags;
-+	int i, ret;
-+
-+	for (i = 0; i < nb_pkts; i++) {
-+		m = tx_pkts[i];
-+		ol_flags = m->ol_flags;
-+
-+		if (!(ol_flags & (RTE_MBUF_F_TX_TCP_SEG | RTE_MBUF_F_TX_UDP_SEG))) {
-+			if (m->nb_segs > NSE_TX_MAX_MTU_SEG ||
-+			    m->pkt_len > NSE_FRAME_SIZE_MAX) {
-+				rte_errno = EINVAL;
-+				return i;
-+			}
-+		} else {
-+			if (ol_flags & RTE_MBUF_F_TX_IEEE1588_TMST) {
-+				rte_errno = EINVAL;
-+				return i;
-+			}
-+
-+			if (m->tso_segsz < NSE_MIN_TSO_MSS ||
-+			    m->tso_segsz > NSE_MAX_TSO_MSS ||
-+			    m->pkt_len > NSE_MAX_TSO_FRAME_SIZE ||
-+			    m->nb_segs > txq->nb_tx_desc) {
-+				/* MSS outside the range are considered malicious */
-+				rte_errno = EINVAL;
-+				return i;
-+			}
-+		}
-+
-+		if (ol_flags & NSE_TX_OFFLOAD_NOTSUP_MASK) {
-+			rte_errno = ENOTSUP;
-+			return i;
-+		}
-+
-+		if (m->pkt_len < NSE_MIN_TX_LEN) {
-+			rte_errno = EINVAL;
-+			return i;
-+		}
-+
-+		if (m->ol_flags & RTE_MBUF_F_TX_TUNNEL_MASK) {
-+			/* unsupported tunnel types */
-+			if (((m->ol_flags & RTE_MBUF_F_TX_TUNNEL_MASK) |
-+			     NSE_SUPPORT_TUNNEL_TYPES) !=
-+			    NSE_SUPPORT_TUNNEL_TYPES) {
-+				rte_errno = EINVAL;
-+				return i;
-+			}
-+
-+			if (m->outer_l2_len > NSE_TXD_CTX_MACLEN_MAX_IN_BYTE ||
-+			    (m->outer_l2_len & 0x1)) {
-+				rte_errno = EINVAL;
-+				return i;
-+			}
-+
-+			if (m->outer_l3_len > NSE_TXD_IPLEN_MAX_IN_BYTE ||
-+			    (m->outer_l3_len & 0x3)) {
-+				rte_errno = EINVAL;
-+				return i;
-+			}
-+		} else {
-+			if (m->l2_len > NSE_TXD_CTX_MACLEN_MAX_IN_BYTE ||
-+			    (m->l2_len & 0x1)) {
-+				rte_errno = EINVAL;
-+				return i;
-+			}
-+
-+			if (m->l3_len > NSE_TXD_IPLEN_MAX_IN_BYTE ||
-+			    (m->l3_len & 0x3)) {
-+				rte_errno = EINVAL;
-+				return i;
-+			}
-+		}
-+
-+		if (m->l4_len > NSE_TXD_L4LEN_MAX_IN_BYTE || (m->l4_len & 0x3)) {
-+			rte_errno = EINVAL;
-+			return i;
-+		}
-+
-+#ifdef RTE_ETHDEV_DEBUG_TX
-+		ret = rte_validate_tx_offload(m);
-+		if (ret != 0) {
-+			rte_errno = -ret;
-+			return i;
-+		}
-+#endif
-+		ret = rte_net_intel_cksum_prepare(m);
-+		if (ret != 0) {
-+			rte_errno = -ret;
-+			return i;
-+		}
-+	}
-+	return i;
-+}
-+
-+void __rte_cold
-+nse_set_tx_function(struct rte_eth_dev *dev)
+ #define NSE_DEFAULT_RX_FREE_THRESH	32
+ #define NSE_DEFAULT_RX_PTHRESH		8
+ #define NSE_DEFAULT_RX_HTHRESH		8
+@@ -71,6 +89,15 @@ nse_dev_adapter(struct rte_eth_dev *dev)
+ 	return ad;
+ }
+ 
++static inline struct nse_pf *
++nse_dev_pf(struct rte_eth_dev *dev)
 +{
 +	struct nse_adapter *ad = nse_dev_adapter(dev);
++	struct nse_pf *pf = &ad->pf;
 +
-+	if (ad->tx_simple_allowed) {
-+		PMD_INIT_LOG(DEBUG, "Simple tx finally be used.");
-+		dev->tx_pkt_burst = nse_xmit_pkts_simple;
-+		dev->tx_pkt_prepare = NULL;
-+	} else {
-+		PMD_INIT_LOG(DEBUG, "Normal tx finally be used.");
-+		dev->tx_pkt_burst = nse_xmit_pkts;
-+		dev->tx_pkt_prepare = nse_prep_pkts;
-+	}
++	return pf;
 +}
 +
-+static const struct {
-+	eth_tx_burst_t pkt_burst;
-+	const char *info;
-+} nse_tx_burst_infos[] = {
-+	{ nse_xmit_pkts_simple,   "Scalar Simple" },
-+	{ nse_xmit_pkts,          "Scalar" },
-+};
+ static inline struct nse_hw *
+ nse_dev_hw(struct rte_eth_dev *dev)
+ {
+@@ -91,4 +118,6 @@ nse_pf_hw(struct nse_pf *pf)
+ 
+ #define NSE_MAIN_VSI_NUM_MACADDR_MAX		64
+ 
++void nse_set_no_poll(struct nse_hw *hw, bool link_change);
 +
+ #endif /* _NSE_ETHDEV_H_ */
+diff --git a/drivers/net/nse/nse_hw_reg.h b/drivers/net/nse/nse_hw_reg.h
+index 92327fc5dd..3fb73c2f01 100644
+--- a/drivers/net/nse/nse_hw_reg.h
++++ b/drivers/net/nse/nse_hw_reg.h
+@@ -23,6 +23,49 @@
+ 
+ #define NSE_REG_RSP_BUF(_i)		(0x30 + ((_i) * 4))
+ 
++#define NSE_REG_OICR_CTL		0x80
++#define NSE_REG_OICR_CTL_CAUSE_ENA		BIT(16)
++#define NSE_REG_OICR_CTL_MSIX_INDEX_S(v)	NSE_S((v), 0x3FF, 0)
++#define NSE_REG_OICR_CTL_MSIX_INDEX_G(v)	NSE_G((v), 0x3FF, 0)
++
++#define NSE_REG_OICR			0x84
++#define NSE_REG_OICR_CORE_RESET		BIT(31)
++#define NSE_REG_OICR_PERST		BIT(30)
++#define NSE_REG_OICR_OVERHEAT		BIT(29)
++#define NSE_REG_OICR_SPI		BIT(28)
++#define NSE_REG_OICR_REG_TIMEOUT	BIT(27)
++#define NSE_REG_OICR_HI_INT		BIT(26)
++#define NSE_REG_OICR_ME_INT		BIT(25)
++#define NSE_REG_OICR_LO_INT		BIT(24)
++#define NSE_REG_OICR_INT_FLUSH_DN	BIT(23)
++#define NSE_REG_OICR_PCORE_EVENT	BIT(22)
++#define NSE_REG_OICR_TCP_TIMER		BIT(21)
++#define NSE_REG_OICR_SWINT		BIT(20)
++#define NSE_REG_OICR_PAUSE_DN		BIT(19)
++#define NSE_REG_OICR_RPB_B_RX_MISS	BIT(18)
++#define NSE_REG_OICR_RPB_A_RX_MISS	BIT(17)
++#define NSE_REG_OICR_ETH_PCS_B		BIT(16)
++#define NSE_REG_OICR_ETH_PCS_A		BIT(15)
++#define NSE_REG_OICR_MNG_WDT		BIT(14)
++#define NSE_REG_OICR_PFC_DEADLOCK	BIT(13)
++#define NSE_REG_OICR_ETH_PHY_EVENT	BIT(12)
++#define NSE_REG_OICR_ETH_MAC_B_EVENT	BIT(11)
++#define NSE_REG_OICR_ETH_MAC_A_EVENT	BIT(10)
++#define NSE_REG_OICR_TSC_REKEY		BIT(9)
++#define NSE_REG_OICR_FDIR		BIT(8)
++#define NSE_REG_OICR_TC_MRK		BIT(7)
++#define NSE_REG_OICR_STORM_DETECT	BIT(6)
++#define NSE_REG_OICR_WAKE		BIT(5)
++#define NSE_REG_OICR_HMC_ERR		BIT(4)
++#define NSE_REG_OICR_PEC_WDT		BIT(3)
++#define NSE_REG_OICR_QUEUE_TIMEOUT	BIT(2)
++#define NSE_REG_OICR_MAL_DETECT		BIT(1)
++#define NSE_REG_OICR_QUEUE		BIT(0)
++
++#define NSE_REG_OICR_ENA		0x88
++#define NSE_REG_OICR_MASK		0x8c
++#define NSE_REG_OICR_SET		0x90
++
+ /***************** PF BAR0 Registers *****************/
+ #define NSE_REG_PMBX_ATQBAH		0x700
+ #define NSE_REG_PMBX_ATQBAL		0x704
+@@ -39,6 +82,21 @@
+ #define NSE_REG_PMBX_CTL		0x728
+ #define  NSE_REG_PMBX_CTL_MSIX_IDX(v)	NSE_S((v), 0x3FF, 13)
+ #define  NSE_REG_PMBX_CTL_CAUSE_EN	BIT(12)
++#define  NSE_REG_PMBX_CTL_PF_IDX_S(v)	NSE_S((v), 0x3, 23)
++#define  NSE_REG_PMBX_CTL_PF_IDX_G(v)	NSE_G((v), 0x3, 23)
++
++#define NSE_REG_INT_DYN_CTLN(_i)	(0x5000 + ((_i) * 4))
++#define NSE_REG_INT_DYN_CTLN_WB_ON_ITR		BIT(30)
++#define NSE_REG_INT_DYN_CTLN_AUTO_MSK_DIS_VLD	BIT(25)
++#define NSE_REG_INT_DYN_CTLN_AUTO_MSK_DIS	BIT(24)
++#define NSE_REG_INT_DYN_CTLN_ITR_VALID		BIT(20)
++#define NSE_REG_INT_DYN_CTLN_ITR_INTERVAL_S(v)	NSE_S((v), 0xFFF, 8)
++#define NSE_REG_INT_DYN_CTLN_ITR_INTERVAL_G(v)	NSE_G((v), 0xFFF, 8)
++#define NSE_REG_INT_DYN_CTLN_SWINT_TYPE		BIT(5)
++#define NSE_REG_INT_DYN_CTLN_SWINT_TRIG		BIT(4)
++#define NSE_REG_INT_DYN_CTLN_CLEARPBA		BIT(2)
++#define NSE_REG_INT_DYN_CTLN_INTMSK_VLD		BIT(1)
++#define NSE_REG_INT_DYN_CTLN_INTMSK		BIT(0)
+ 
+ #define NSE_REG_QTX_DBELL(_i)		(0x6000 + ((_i) * 8))
+ #define NSE_REG_QRX_TAIL(_i)		(0x6004 + ((_i) * 8))
+diff --git a/drivers/net/nse/nse_lib.c b/drivers/net/nse/nse_lib.c
+index 50b8d43780..baba52dbdc 100644
+--- a/drivers/net/nse/nse_lib.c
++++ b/drivers/net/nse/nse_lib.c
+@@ -12,6 +12,7 @@
+ #include "nse_logs.h"
+ #include "nse_lib.h"
+ #include "nse_common.h"
++#include "nse_hw_reg.h"
+ 
+ const char *nse_vsi_type_str(enum nse_vsi_type vsi_type)
+ {
+@@ -257,7 +258,7 @@ static int nse_search_res(struct nse_res_tracker *res, u16 needed, u16 id)
+  *
+  * Returns 0 on success, or a negative error code on failure
+  */
+-static int
 +int
-+nse_tx_burst_mode_get(struct rte_eth_dev *dev, __rte_unused u16 queue_id,
-+		      struct rte_eth_burst_mode *mode)
+ nse_get_res(struct nse_res_tracker *res, u16 needed, u16 id, u16 *index)
+ {
+ 	int ret;
+@@ -286,7 +287,7 @@ nse_get_res(struct nse_res_tracker *res, u16 needed, u16 id, u16 *index)
+  * @index: starting index previously provided by nse_get_res
+  * @id: identifier to track owner
+  */
+-static void
++void
+ nse_free_res(struct nse_res_tracker *res, u16 index, u16 id)
+ {
+ 	int i;
+@@ -2174,6 +2175,33 @@ nse_vsi_setup(struct nse_pf *pf, enum nse_vsi_type type)
+ 	return NULL;
+ }
+ 
++static u16
++nse_calc_lan_irq_vector_reg_idx(struct nse_vsi *vsi, u16 v_idx)
 +{
-+	eth_tx_burst_t pkt_burst = dev->tx_pkt_burst;
-+	unsigned int i;
-+	int ret = -EINVAL;
++	return v_idx + vsi->base_vector;
++}
 +
-+	for (i = 0; i < RTE_DIM(nse_tx_burst_infos); ++i) {
-+		if (pkt_burst == nse_tx_burst_infos[i].pkt_burst) {
-+			snprintf(mode->info, sizeof(mode->info), "%s",
-+				 nse_tx_burst_infos[i].info);
-+			ret = 0;
-+			break;
-+		}
++void nse_vsi_dis_irq(struct nse_vsi *vsi)
++{
++	struct nse_hw *hw = vsi->hw;
++	u16 reg_idx, i;
++
++	if (!vsi->base_vector || vsi->base_vector == NSE_INVAL_IRQ_ID)
++		return;
++
++	for (i = 0; i < vsi->num_q_vectors; i++) {
++		reg_idx = nse_calc_lan_irq_vector_reg_idx(vsi, i);
++
++		/* mask it: INTMSK_VLD=1, INTMSK=1 */
++		wr32(hw, NSE_REG_INT_DYN_CTLN(reg_idx),
++		     (NSE_REG_INT_DYN_CTLN_INTMSK_VLD |
++		      NSE_REG_INT_DYN_CTLN_INTMSK |
++		      NSE_REG_INT_DYN_CTLN_WB_ON_ITR));
 +	}
 +
-+	return ret;
++	nse_flush(hw);
 +}
-diff --git a/drivers/net/nse/nse_rxtx.h b/drivers/net/nse/nse_rxtx.h
-index ca142ee2ff..9ff18db7af 100644
---- a/drivers/net/nse/nse_rxtx.h
-+++ b/drivers/net/nse/nse_rxtx.h
-@@ -131,6 +131,63 @@ struct nse_tx_ring_meta {
- 	u8 tc;		/* TC number that Tx queue belongs to */
- };
++
+ static void nse_vsi_release(struct nse_vsi *vsi)
+ {
+ 	struct nse_hw *hw = vsi->hw;
+@@ -2181,6 +2209,8 @@ static void nse_vsi_release(struct nse_vsi *vsi)
+ 	nse_debug(hw, NSE_DBG_SYS, "[%s] VSI (idx=%d, rel_id=%d, abs_id=%d)",
+ 		  __func__, vsi->idx, vsi->vsi_rel_num, vsi->vsi_abs_num);
  
-+struct nse_tx_offload_params {
-+	u64 td_cmd_type_offset_bsz;
-+	u64 td_tlen;
-+	u32 cd_tunneling_params;
-+	u16 cd_l2tag2;
-+	u16 cd_control;
-+	u64 cd_qw1;
-+	u32 header_len;
-+	u32 tx_flags;
-+};
++	nse_vsi_dis_irq(vsi);
 +
-+#define NSE_TX_FLAGS_TSO		BIT(0)
-+#define NSE_TX_FLAGS_VLAN	BIT(1)
-+#define NSE_TX_FLAGS_VLAN_QINQ	BIT(2)
-+#define NSE_TX_FLAGS_TCSUM	BIT(3)
-+#define NSE_TX_FLAGS_IPV4	BIT(5)
-+#define NSE_TX_FLAGS_IPV6	BIT(6)
-+#define NSE_TX_FLAGS_TUNNEL	BIT(7)
-+
-+/* The default values of TSO MSS */
-+#define NSE_MIN_TX_LEN			17
-+#define NSE_MIN_TSO_MSS			88
-+#define NSE_MAX_TSO_MSS			8088
-+#define NSE_MAX_TSO_FRAME_SIZE		262144
-+
-+#define NSE_SUPPORT_TUNNEL_TYPES	(RTE_MBUF_F_TX_TUNNEL_IPIP | \
-+					 RTE_MBUF_F_TX_TUNNEL_VXLAN | \
-+					 RTE_MBUF_F_TX_TUNNEL_VXLAN_GPE | \
-+					 RTE_MBUF_F_TX_TUNNEL_GENEVE | \
-+					 RTE_MBUF_F_TX_TUNNEL_GRE)
-+
-+#define NSE_TX_CKSUM_OFFLOAD_MASK	(RTE_MBUF_F_TX_IPV4 | \
-+					 RTE_MBUF_F_TX_IPV6 | \
-+					 RTE_MBUF_F_TX_IP_CKSUM | \
-+					 RTE_MBUF_F_TX_L4_MASK | \
-+					 RTE_MBUF_F_TX_TCP_SEG | \
-+					 RTE_MBUF_F_TX_UDP_SEG | \
-+					 RTE_MBUF_F_TX_OUTER_IP_CKSUM | \
-+					 RTE_MBUF_F_TX_OUTER_UDP_CKSUM)
-+
-+#define NSE_TX_OFFLOAD_MASK	(RTE_MBUF_F_TX_OUTER_IPV6 | \
-+				 RTE_MBUF_F_TX_OUTER_IPV4 | \
-+				 RTE_MBUF_F_TX_IPV6 | \
-+				 RTE_MBUF_F_TX_IPV4 | \
-+				 RTE_MBUF_F_TX_VLAN | \
-+				 RTE_MBUF_F_TX_QINQ | \
-+				 RTE_MBUF_F_TX_IP_CKSUM | \
-+				 RTE_MBUF_F_TX_L4_MASK | \
-+				 RTE_MBUF_F_TX_TCP_SEG | \
-+				 RTE_MBUF_F_TX_UDP_SEG | \
-+				 RTE_MBUF_F_TX_TUNNEL_MASK | \
-+				 RTE_MBUF_F_TX_OUTER_IP_CKSUM | \
-+				 RTE_MBUF_F_TX_OUTER_UDP_CKSUM)
-+
-+#define NSE_TX_OFFLOAD_NOTSUP_MASK \
-+		(RTE_MBUF_F_TX_OFFLOAD_MASK ^ NSE_TX_OFFLOAD_MASK)
-+
- int nse_rx_queue_start(struct rte_eth_dev *dev, u16 queue_id);
- int nse_rx_queue_stop(struct rte_eth_dev *dev, u16 queue_id);
- int nse_tx_queue_start(struct rte_eth_dev *dev, u16 queue_id);
-@@ -154,6 +211,7 @@ void nse_free_queues(struct rte_eth_dev *dev);
+ 	if (vsi->type != NSE_VSI_VF)
+ 		nse_vsi_release_lanq_irq_space(vsi);
  
- int nse_rx_queue_count(void *rx_queue);
- int nse_rx_descriptor_status(void *rx_queue, u16 offset);
-+int nse_tx_descriptor_status(void *tx_queue, u16 offset);
- u16 nse_recv_pkts(void *rx_queue, struct rte_mbuf **rx_pkts, u16 nb_pkts);
- const u32 *nse_dev_supported_ptypes_get(struct rte_eth_dev *dev,
- 					size_t *no_of_elements);
-@@ -161,4 +219,11 @@ void nse_set_rx_function(struct rte_eth_dev *dev);
- int nse_rx_burst_mode_get(struct rte_eth_dev *dev, u16 queue_id,
- 			  struct rte_eth_burst_mode *mode);
+diff --git a/drivers/net/nse/nse_lib.h b/drivers/net/nse/nse_lib.h
+index 1d6d629f7e..cd5d759e4e 100644
+--- a/drivers/net/nse/nse_lib.h
++++ b/drivers/net/nse/nse_lib.h
+@@ -85,6 +85,9 @@ struct nse_vsi_ctx *nse_get_vsi_ctx(struct nse_hw *hw, u16 vsi_handle);
+ int nse_vsi_cfg_rx_max(struct nse_vsi *vsi, u32 rxmax);
+ void nse_vsi_map_rings_to_vectors_default(struct nse_vsi *vsi);
+ void nse_vsi_release_all(struct nse_pf *pf);
++void nse_vsi_dis_irq(struct nse_vsi *vsi);
++int nse_get_res(struct nse_res_tracker *res, u16 needed, u16 id, u16 *index);
++void nse_free_res(struct nse_res_tracker *res, u16 index, u16 id);
+ int nse_setup_pf_sw(struct nse_pf *pf);
  
-+u16 nse_xmit_pkts(void *tx_queue, struct rte_mbuf **tx_pkts, u16 nb_pkts);
-+u16 nse_prep_pkts(void *tx_queue, struct rte_mbuf **tx_pkts, u16 nb_pkts);
-+void nse_set_tx_function(struct rte_eth_dev *dev);
-+int nse_tx_done_cleanup(void *tx_queue, u32 free_cnt);
-+int nse_tx_burst_mode_get(struct rte_eth_dev *dev, u16 queue_id,
-+			  struct rte_eth_burst_mode *mode);
-+
- #endif /* _NSE_RXTX_H_ */
+ int nse_vsi_update_switch(struct nse_vsi *vsi,
 diff --git a/drivers/net/nse/nse_type.h b/drivers/net/nse/nse_type.h
-index babcf0081a..b85cd444fc 100644
+index b85cd444fc..fe7ef32558 100644
 --- a/drivers/net/nse/nse_type.h
 +++ b/drivers/net/nse/nse_type.h
-@@ -341,6 +341,7 @@ struct nse_devargs {
- 	bool bypass_sched;
- 	u32 sch_tree_scheme;
- 	u32 lan_desc_cache;
-+	bool lan_tx_rs;
+@@ -53,6 +53,17 @@ enum nse_pf_flags {
+ 	NSE_PF_FLAGS_NBITS		/* must be last */
  };
  
- /* Bus parameters */
++enum nse_pf_state {
++	NSE_NEEDS_RESTART,
++	NSE_ADMINQ_EVENT_PENDING,
++	NSE_VF_DIS,
++	NSE_SERVICE_SCHED,
++	NSE_SERVICE_DIS,
++	NSE_OICR_INTR_DIS,		/* Global OICR interrupt disabled */
++	NSE_VF_RESETS_DISABLED,		/* disable resets during remove */
++	NSE_STATE_NBITS			/* must be last */
++};
++
+ struct nse_pf_sw_conf {
+ 	/* fixed, only set at init time, not changed after */
+ 	bool lan_tx_use_cq;
+@@ -78,6 +89,7 @@ struct nse_pf {
+ 	struct rte_eth_dev_data *dev_data;
+ 	bool adapter_stopped;
+ 	nse_declare_bitmap(flags, NSE_PF_FLAGS_NBITS);
++	nse_declare_bitmap(state, NSE_STATE_NBITS);
+ 
+ 	struct nse_pf_sw_conf sw_conf;
+ 
+@@ -121,6 +133,9 @@ struct nse_pf {
+ 	u16 irq_tracker_self_region_size;
+ 	struct nse_lock irq_tracker_self_region_mutex;
+ 
++	u16 misc_irq_idx;
++	u32 oicr_ena;
++
+ 	struct nse_dma_mem tso_hsb;
+ 	bool tso_hsb_usable;
+ 
+@@ -593,6 +608,18 @@ struct nse_legacy_switch {
+ 	struct nse_legacy_ethtype_fltr ethtype_table[NSE_LEGACY_ETHTYPE_TALBE_ENTRY_NUM];
+ };
+ 
++enum nse_reset_state {
++	NSE_RESET_STATE_PREPARED_FOR_RESET,
++	NSE_RESET_STATE_PFR_IN_PROGRESS,	/* PFR */
++	NSE_RESET_STATE_PFLR_IN_PROGRESS,	/* PFLR */
++	NSE_RESET_STATE_OICR_RECV,
++	NSE_RESET_STATE_HIGH_RESET_CORER_REQ,	/* this driver instance is requesting core-reset */
++	NSE_RESET_STATE_HIGH_RESET_CORER_RECV,	/* set by OICR handler */
++	NSE_RESET_STATE_IN_AUTO_RESET_REBUILD,
++	NSE_RESET_STATE_FAILED,			/* set by reset/rebuild */
++	NSE_RESET_STATE_NBITS			/* must be last */
++};
++
+ /* Port hardware description */
+ struct nse_hw {
+ 	u8 *hw_addr;
+@@ -644,9 +671,14 @@ struct nse_hw {
+ 	struct nse_aqc_xchg_ver_fw_ver fw_ver;
+ 	bool refused_by_fw;
+ 
++	nse_declare_bitmap(reset_state, NSE_RESET_STATE_NBITS);
+ 	bool high_reset_ongoing;
++	u16 high_reset_oicr_corer_count;
+ 	u16 reset_wait_flags_mask;
+ 
++	bool no_poll;
++	bool link_up;
++
+ 	struct nse_aqm adminq; /* Also use it to acchieve PF mailboxq */
+ };
+ 
 -- 
 2.51.0
 
