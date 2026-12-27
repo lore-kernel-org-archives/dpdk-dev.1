@@ -2,78 +2,76 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A76A3606A31A
-	for <dpdk-dev@archiver.kernel.org>; Sat, 26 Dec 2026 23:48:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14F54606A31A
+	for <dpdk-dev@archiver.kernel.org>; Sun, 27 Dec 2026 00:07:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=sqV4FH4H
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=QbL7nOiO
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id E5857401B9;
-	Sun, 27 Dec 2026 00:48:51 +0100 (CET)
-Received: from mail-pl1-x632.google.com (mail-pl1-x632.google.com
- [IPv6:2607:f8b0:4864:20::632])
- by mails.dpdk.org (Postfix) with ESMTPS id BF9AB401B8
- for <dev@dpdk.org>; Sun, 27 Dec 2026 00:48:50 +0100 (CET)
-Received: by mail-pl1-x632.google.com with SMTP id
- d9443c01a7336-2f712c0186cso25485535ad.3
- for <dev@dpdk.org>; Sat, 26 Dec 2026 15:48:50 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 41E44401B9;
+	Sun, 27 Dec 2026 01:07:09 +0100 (CET)
+Received: from mail-pg1-x52a.google.com (mail-pg1-x52a.google.com
+ [IPv6:2607:f8b0:4864:20::52a])
+ by mails.dpdk.org (Postfix) with ESMTPS id 44812401B8
+ for <dev@dpdk.org>; Sun, 27 Dec 2026 01:07:08 +0100 (CET)
+Received: by mail-pg1-x52a.google.com with SMTP id
+ 41be03b00d2f7-ce1d97764b4so3456874a12.1
+ for <dev@dpdk.org>; Sat, 26 Dec 2026 16:07:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1798328929;
- x=1798933729; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1798330026;
+ x=1798934826; darn=dpdk.org; 
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=Ir/sAXp1R6r3dqmHSisBMFipSt5f7jaLtRmN1kHmWQk=;
- b=sqV4FH4HuBkzlinpC8MlftGq5LgLUCSiFw2NlE2lNdg2+oBoqxlGzZ8bjC0RTaw/RG
- 2ffkO6uIhD/BJS+vUxQu9L2lQPDoZanFSQnQqgQQGUJ2s1Gc1MlMfi1rPz13PLkxhR0Q
- rTfUpq3EwU0aSGQ9A5H0rRvmSM0A2s343LE+1VVvLuuyET/kzjuYHRmmEUPdYWqcpiQt
- tBCErNigFL5bLeI1wB9wqKgXpNutYn0LOYBmMn/ZnLM/rO08MZc8RxAnvgL6afEPjWHx
- bEzyeT4HDeLU7f3VWo9HsKk2zRYSCNmcmXUknAN9x47OLNqLST2/kyJq2/yxW26uRXC5
- O0ew==
+ bh=Xepk1FozgP92gssCFW+pKkk93ftWqxal07lJUiE/q3U=;
+ b=QbL7nOiObwYV6cBFjfcdMfFw03Ou2+9Mx3tr+hDZrIZLiGkUEn+Q/KEjtNn3tz7Ouk
+ YhFWgH8/1QJnQSZRsrfd3sc9Nr3tnxmZOClMWddGuPWPv+JMemaLPXmUFGCkskj4wDMx
+ jdijyvVwuDdiOXn7simhEPzpkHhf/P05i/VdnfaNjM0zEIaIu4Ox8DUzus5izfL4TpGj
+ QfoKBSm6P2gomG1HpqY07Bx5BkdqsedOaGj9JOvExcYVwnCDk+tjTc+BJYRDVNadfsEE
+ WepiV6O9T9bH25ugSvYuseyAvA1DInAhf7lN6uXSTtzlKJegl9zFL+uhIEQE9dq0I1Fa
+ w8SA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798328929; x=1798933729;
+ d=1e100.net; s=20260707; t=1798330026; x=1798934826;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=Ir/sAXp1R6r3dqmHSisBMFipSt5f7jaLtRmN1kHmWQk=;
- b=v0Kze8Zqw63iX/81FN1ExglS3NHTJCtlnmTnM2lJfSUB7veVY6A3voBXLrHjDmAzXp
- yWkSYk/U+2ceoFcSb5UbHo/1qHC0nXOjUu6FP3damY972Xll4wfyn2VQVnt1UAO+6yZa
- UF6DixqgoeNfAEsxqrGLyiuB2Eq4OsrQa2JbRIGrPZa415gV1YX1WFaRfUB5BcscS49L
- 5DG8MiA0Q9OYrU9Vub57mJusS5x3BTVb4zjJlGTZYIj7TEHCpinyboWcXgYjwaIwPVBF
- kv/QACkXWHyo0G5x0G3B7EWWFbUq00c6JSRAbTZ/YPI8iRswDXfvPvviqCMksag7YLY/
- MFJw==
+ bh=Xepk1FozgP92gssCFW+pKkk93ftWqxal07lJUiE/q3U=;
+ b=cJw9x8zNIlnlCvViMpPfxwgkxVYe+kepNNekwfpKNq4mroho/4CnkN6xQ6iCmMQlo+
+ owUAii8pA6G9kEo9bCVFvC1U85Ui9BD0QsOM9PD8p9JuxgzR5+ryPa59J+UnHuKoPUgi
+ vppdUFaD+mloTVinOTs+LKUc3NNAYB+S3a9imob9cPrvpAyQkGopqzTDWICixmVfCZ5H
+ eIJZAUsgAiDNvl2Xneind8T3YGJc22CvW9lonocnOTmid0iKQePi2Hiy1+8RxvyDq9MX
+ Uhhi7mZCVEwPsuFVf2bziUZ6d3lqA69SkB4yjHvo5IqZ7yKxTHvCHaOyql4WCLnbpinC
+ 15CA==
 X-Forwarded-Encrypted: i=1;
- AL+hErEDSomkxwdio5pbJJkntBINpDSc8KIFa2WQ+kFoSZ4RYVhPGOrVHEH7otMLFD/0E10b8r4=@dpdk.org
-X-Gm-Message-State: AB4q+uFmJvhcY1Qi+FKiWfwK6haFCMhFiZzo4Y7K/dLRiiLKdty7+rKi
- A5UglMHDlePwFrLpWUheTVQLLLRXOYkNbqCUl/IRQMjbiq5BYbPlN0UND3SOudCGeCE=
-X-Gm-Gg: AZFdTZeDSBK03BoZFxuDGo7XBvAsxLGvz1/1oXxj33hLAHxUinhoF24mo4X7tzoitoI
- nAPtLFN7A0EQbe7zfmdMzott9r7WikFH1h21xeEGNfVfRBZGjvAvIAqkqh/dTPwe52os/aahX7w
- +saohG37ORBJq+VEyITDbDaHmR6ttWWYAbkZzJxQaOB+Z0PeFHYAlmi9zEWLIK2pyAXVtW2A8tj
- NLAJ3P+85SJYt/9ZNbBQOSpYvDma8gdngso1KXcAueSsGU7agmH47WyTkNQ4w13AvEtJu19n8+8
- Sh0Po92SK/Bf4QzmFYLlop3EMNCREAG1RdcjXejsnoID0Y+mynbuHo+ePjQ0V0Tn7jDL5f97RUv
- 5938aHVed/ehVVKtTTiUToOmwBJUlakcWHCcJuehMoqGPkKwPzwmHpRMBqlIX3rKyz5sIp2/Lm9
- ySvEqYCiwzXCMlqHPIjcLqyMCzIKD9IBPItXFMfwYrXmqudMQwpg1YgS0mVX8BlExJOAjHQ2hPG
- Q4xtoPcno3EOrVI6dfNYySKkdwR+OF70fwCAnFHhwiMdQbkJGwQiELkBdv5ZVZQ0PkttK5xoxck
- CTf0vbGj0mJ8jlTqCJji5EGylb5Wy3Ce/Spz37sYi2PDufspYfXpD2Eem3gCXixSg3pruHt2Vek
- cbvTT/rB4hAuyKfq03w47HdCbB8XO1v5nwMHwiw==
-X-Received: by 2002:a17:902:ce07:b0:2f7:4663:be52 with SMTP id
- d9443c01a7336-2f7722c987cmr128647125ad.26.1798328928974; 
- Sat, 26 Dec 2026 15:48:48 -0800 (PST)
+ AL+hErFvhyzt+be8BVsIAaket/HRVS4ezhV+j/ocEPlXhUsD/g/ldtp818+qan3TKHL1peY53wU=@dpdk.org
+X-Gm-Message-State: AB4q+uGqHlkmeq629H0MXcw+LkSbRDTBNY2RbB9fccG2iG8MRan4XK38
+ oP8flVO6cwix7sB4RJclL4NVwF3jhrHAHkq/NEiZXbJz6/1x8+fleq4gksw1xpFjggA=
+X-Gm-Gg: AZFdTZcA/zR5772fj+6LirVFXPMPYVLrAZebNJqE/4QRhMU1DZCyQNuB69I5BcGth+0
+ ZnYXt1KloGgeJzvdwvncZH/UEKQVkOv85nhNyNP5N2QsGvZ5a/PRPVKBDd2jvpNLpKxs7TBFbEO
+ GFF7Dwn9N/e1Sy1yDiOrqJfQGhLPBVlQu63rTdIkVh0u7bf1S2t6Y8T6evWCeV6Z6Wnfk8rX7k8
+ CjqPvHwiujKLOygXNnCpkFBG7PwUEJYSn0uAMlXKr82K/OOp7F0OoxhaMay5QzNgtB01IIHSlhh
+ W+DzGNRyVA/9YlC6jmZP6DGQEKLiWJh5q/j9C7hvwt7TF2kNIN9jf0GpC3PrHKVGJ07ouzvr5O7
+ 3p+7jIN0FeCs5TkTvfWWB4FFX8t2gWhHL0maABsQmPBHPLwT0iArWG1BWANL/aUXrWGtG57ihaS
+ ZJWRLGOuPV4sp0kqEkECbs7Qr22fSGL9hCOa2C/VQr+EVM15S8DAGN6gUiO4zVyfmNpQwvXj+RB
+ hOWRQxSbspvhVM+L6Sw52pYgmuWUX9caSad26uhn4yIwe1M8kT72PP9b2iY5v4UWxC0xi1W/iTb
+ rDIZUEl/SbbZtLl1Ceboun42s5iH3vr6kkVdeRG6K6wvOBLqJ2OkLGeB35/5GZ8hZ9ScuILi5Lk
+ K/7AccP5z05MyzYtf
+X-Received: by 2002:a05:6a21:e081:b0:42f:9446:a1f8 with SMTP id
+ adf61e73a8af0-430dce3ab7emr13969206637.17.1798330026486; 
+ Sat, 26 Dec 2026 16:07:06 -0800 (PST)
 Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f789e4669dsm83102245ad.32.2026.12.26.15.48.47
+ 41be03b00d2f7-ce41d08f7c0sm17284554a12.1.2026.12.26.16.07.06
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 26 Dec 2026 15:48:48 -0800 (PST)
-Date: Sat, 26 Dec 2026 15:48:45 -0800
+ Sat, 26 Dec 2026 16:07:06 -0800 (PST)
+Date: Sat, 26 Dec 2026 16:07:04 -0800
 From: Stephen Hemminger <stephen@networkplumber.org>
-To: Zhang Tengfei <zhtfdev@gmail.com>
-Cc: Jiawen Wu <jiawenwu@trustnetic.com>, Zaiyu Wang
- <zaiyuwang@trustnetic.com>, dev@dpdk.org, stable@dpdk.org, Bruce Richardson
- <bruce.richards@intel.com>
-Subject: Re: [PATCH] net/txgbe: mask E-tag tunnel ID to 14 bits
-Message-ID: <20261226154845.3ee792da@phoenix.local>
-In-Reply-To: <20261226111535.12223-1-zhtfdev@gmail.com>
-References: <20261226111535.12223-1-zhtfdev@gmail.com>
+To: Liangxing Wang <wangliangxing@hygon.cn>
+Cc: <aman.deep.singh@intel.com>, <dev@dpdk.org>, <stable@dpdk.org>
+Subject: Re: [PATCH] app/testpmd: fix reading peer MAC addresses from a file
+Message-ID: <20261226160704.465a07bd@phoenix.local>
+In-Reply-To: <20261225065926.3841202-1-wangliangxing@hygon.cn>
+References: <20261225065926.3841202-1-wangliangxing@hygon.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
@@ -94,51 +92,128 @@ X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, 26 Dec 2026 19:15:35 +0800
-Zhang Tengfei <zhtfdev@gmail.com> wrote:
+On Fri, 25 Dec 2026 14:59:26 +0800
+Liangxing Wang <wangliangxing@hygon.cn> wrote:
 
-> The L2 tunnel parser stores the full 16-bit E-tag field as tunnel_id.
-> Hardware delete looks up the rule with ETHADDRL bits [13:0], so a spec
-> with the reserved bits set cannot be matched. Destroy then reports
-> success after the software rule is removed, and the filter stays in
-> hardware.
+> When using --eth-peers-configfile, fgets() retains the trailing
+> newline, causing rte_ether_unformat_addr() to reject an otherwise
+> valid MAC address with the following error:
 > 
-> Apply TXGBE_ETHADDRL_ETAG() when parsing, so tunnel_id keeps only the
-> 14 bits accepted by the 0x3FFF mask.
+>     Bad MAC address format on line 1
 > 
-> Fixes: 2ec4b0e2765d ("net/txgbe: parse L2 tunnel filter")
+> This affects all multi-line configuration files as well as
+> single-line files ending with a newline.
+> 
+> Strip trailing CR and LF characters before parsing each MAC address.
+> 
+> Fixes: d036e6a149b7 ("net: be more restrictive with ethernet address format")
 > Cc: stable@dpdk.org
-> Signed-off-by: Zhang Tengfei <zhtfdev@gmail.com>
+> 
+> Signed-off-by: Liangxing Wang <wangliangxing@hygon.cn>
 > ---
 
-Ok, merged to next-net but ixgbe has the same bug.
-Having Intel and clones drivers be split that we risk having
-bugs fixed only one place.
+Yes, this code is broken. Probably no one ever used it.
+But CR shouldn't be in Linux files.
 
+More verbose AI answer.
 
+On Fri, 25 Dec 2026 14:59:26 +0800
+Liangxing Wang <wangliangxing@hygon.cn> wrote:
 
-Info:
+> +		len = strlen(buf);
+> +		while (len > 0 && (buf[len - 1] == '\n' || buf[len - 1] == '\r'))
+> +			buf[--len] = '\0';
+> +
 
-net/ixgbe has the same bug. txgbe was derived from it, and the
-problem is still there after the recent parser rewrite.
+The bug is real, but the open-coded loop is more than is needed.
 
-ixgbe_process_l2_tunnel_e_tag() stores all 16 bits of
-rsvd_grp_ecid_b, and ixgbe_e_tag_filter_del() compares that with
-(rar_low & IXGBE_RAL_ETAG_FILTER_MASK), which is 0x3FFF. If the
-reserved bits are set in the spec there is no match, the function
-returns 0, and the RAR entry is leaked.
+Warning: replace the loop with strcspn(). Is there a real use case for
+CR? If not, drop it and just do:
 
-Please send a matching patch for ixgbe_flow_l2tun.c:
+	/* fgets() keeps the newline, the address parser rejects it */
+	buf[strcspn(buf, "\n")] = '\0';
 
-	/* top 2 bits are reserved and not covered by the mask */
-	l2tun_ctx->l2_tunnel.tunnel_id =
-		rte_be_to_cpu_16(e_tag_spec->rsvd_grp_ecid_b) & 0x3FFF;
+Then size_t len is not needed.
 
-The bug dates back to the original parser:
+Info: the rest of this function is fragile. All of this is pre-existing:
 
-Fixes: 99e7003831c3 ("net/ixgbe: parse L2 tunnel filter")
-Cc: stable@dpdk.org
+ - A blank line, including one at the end of the file, is reported as
+   a bad MAC address.
+ - Read errors are ignored. Passing a directory succeeds with zero
+   addresses, because fopen() works and fgets() then fails.
+ - Lines after RTE_MAX_ETHPORTS are silently ignored.
+ - The error messages do not include the file name.
+ - There is no way to put comments in the file.
 
-The parser was rewritten in 54e22cacc416 ("net/ixgbe: reimplement
-L2 tunnel parser"), so stable branches without that commit will need
-a separate backport.
+Please consider a second patch, without Cc: stable, to harden this.
+Something like the following. Splitting on white space takes care of
+the newline (and CR) without special code.
+
+static int
+init_peer_eth_addrs(const char *config_filename)
+{
+	static const char whitespace[] = " \t\r\n";
+	FILE *config_file;
+	unsigned int line = 0;
+	portid_t n = 0;
+	char buf[128];
+	int ret = -1;
+
+	config_file = fopen(config_filename, "r");
+	if (config_file == NULL) {
+		fprintf(stderr, "Failed to open %s: %s\n",
+			config_filename, strerror(errno));
+		return -1;
+	}
+
+	while (fgets(buf, sizeof(buf), config_file) != NULL) {
+		char *addr, *save;
+
+		line++;
+
+		/* No newline before EOF means the line did not fit in buf */
+		if (strchr(buf, '\n') == NULL && !feof(config_file)) {
+			fprintf(stderr, "%s:%u: line too long\n",
+				config_filename, line);
+			goto out;
+		}
+
+		/* Skip blank lines and anything after '#' */
+		buf[strcspn(buf, "#")] = '\0';
+		addr = strtok_r(buf, whitespace, &save);
+		if (addr == NULL)
+			continue;
+
+		if (n == RTE_MAX_ETHPORTS) {
+			fprintf(stderr, "%s:%u: more than %u addresses\n",
+				config_filename, line, RTE_MAX_ETHPORTS);
+			goto out;
+		}
+
+		if (strtok_r(NULL, whitespace, &save) != NULL ||
+		    rte_ether_unformat_addr(addr, &peer_eth_addrs[n]) < 0) {
+			fprintf(stderr, "%s:%u: bad MAC address format\n",
+				config_filename, line);
+			goto out;
+		}
+		n++;
+	}
+
+	if (ferror(config_file)) {
+		fprintf(stderr, "Error reading %s: %s\n",
+			config_filename, strerror(errno));
+		goto out;
+	}
+
+	nb_peer_eth_addrs = n;
+	ret = 0;
+out:
+	fclose(config_file);
+	return ret;
+}
+
+The description of --eth-peers-configfile in run_app.rst should also
+say that blank lines and '#' comments are allowed.
+
+Info: also pre-existing, the caller prints "Cannot open logfile" for
+any failure here. That should refer to the peer address file.
