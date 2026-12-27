@@ -2,76 +2,77 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14F54606A31A
-	for <dpdk-dev@archiver.kernel.org>; Sun, 27 Dec 2026 00:07:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36256606A31A
+	for <dpdk-dev@archiver.kernel.org>; Sun, 27 Dec 2026 00:16:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=QbL7nOiO
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=L1n5MNvK
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 41E44401B9;
-	Sun, 27 Dec 2026 01:07:09 +0100 (CET)
-Received: from mail-pg1-x52a.google.com (mail-pg1-x52a.google.com
- [IPv6:2607:f8b0:4864:20::52a])
- by mails.dpdk.org (Postfix) with ESMTPS id 44812401B8
- for <dev@dpdk.org>; Sun, 27 Dec 2026 01:07:08 +0100 (CET)
-Received: by mail-pg1-x52a.google.com with SMTP id
- 41be03b00d2f7-ce1d97764b4so3456874a12.1
- for <dev@dpdk.org>; Sat, 26 Dec 2026 16:07:08 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id D0A4D401B9;
+	Sun, 27 Dec 2026 01:16:36 +0100 (CET)
+Received: from mail-pj1-x1029.google.com (mail-pj1-x1029.google.com
+ [IPv6:2607:f8b0:4864:20::1029])
+ by mails.dpdk.org (Postfix) with ESMTPS id 96EEC401B8
+ for <dev@dpdk.org>; Sun, 27 Dec 2026 01:16:35 +0100 (CET)
+Received: by mail-pj1-x1029.google.com with SMTP id
+ 98e67ed59e1d1-3bba3c1e0ccso1615507a91.3
+ for <dev@dpdk.org>; Sat, 26 Dec 2026 16:16:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1798330026;
- x=1798934826; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1798330594;
+ x=1798935394; darn=dpdk.org; 
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=Xepk1FozgP92gssCFW+pKkk93ftWqxal07lJUiE/q3U=;
- b=QbL7nOiObwYV6cBFjfcdMfFw03Ou2+9Mx3tr+hDZrIZLiGkUEn+Q/KEjtNn3tz7Ouk
- YhFWgH8/1QJnQSZRsrfd3sc9Nr3tnxmZOClMWddGuPWPv+JMemaLPXmUFGCkskj4wDMx
- jdijyvVwuDdiOXn7simhEPzpkHhf/P05i/VdnfaNjM0zEIaIu4Ox8DUzus5izfL4TpGj
- QfoKBSm6P2gomG1HpqY07Bx5BkdqsedOaGj9JOvExcYVwnCDk+tjTc+BJYRDVNadfsEE
- WepiV6O9T9bH25ugSvYuseyAvA1DInAhf7lN6uXSTtzlKJegl9zFL+uhIEQE9dq0I1Fa
- w8SA==
+ bh=9uwIO86LzFI8yT9RvdL6c+SvLfoK7RNCXzxx1Chwy9E=;
+ b=L1n5MNvK+q1TIFVEHAvhko9Fwal4majw7vsa+0eqLPPh9of6wh5g0lcKeETJ9GkkpN
+ 855zd2FrwPKuR/8Nm6046RVXHVFsfwx0I4v135O9xlg8JUsEXmPbQ/+l4YL02KifYM/J
+ Bl4Fur56Cih0EPfPLvYnHwx+KYBHtNmyQvo3nqRePWPLK/mG18lxhECQJZm+qmbJdKWb
+ s0Cvm+3k1TgCN04g/9NVw4hZWArWD7R9W6rRTnzhD8J2w00fwNoIxRLm8E5eFwJUlMqu
+ VW7gMm1QOra1c0DROLtuSI9ugy75x+UqVFI906Bpom/RffQw3m0rW8lPWuUgrC7B2JjG
+ 527w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798330026; x=1798934826;
+ d=1e100.net; s=20260707; t=1798330594; x=1798935394;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=Xepk1FozgP92gssCFW+pKkk93ftWqxal07lJUiE/q3U=;
- b=cJw9x8zNIlnlCvViMpPfxwgkxVYe+kepNNekwfpKNq4mroho/4CnkN6xQ6iCmMQlo+
- owUAii8pA6G9kEo9bCVFvC1U85Ui9BD0QsOM9PD8p9JuxgzR5+ryPa59J+UnHuKoPUgi
- vppdUFaD+mloTVinOTs+LKUc3NNAYB+S3a9imob9cPrvpAyQkGopqzTDWICixmVfCZ5H
- eIJZAUsgAiDNvl2Xneind8T3YGJc22CvW9lonocnOTmid0iKQePi2Hiy1+8RxvyDq9MX
- Uhhi7mZCVEwPsuFVf2bziUZ6d3lqA69SkB4yjHvo5IqZ7yKxTHvCHaOyql4WCLnbpinC
- 15CA==
+ bh=9uwIO86LzFI8yT9RvdL6c+SvLfoK7RNCXzxx1Chwy9E=;
+ b=HOl2Pk+H96QkNltopYly6TSVIxGwuPb+drU8jobY6fRk6iD0ozAh1FQlZM9lwRw3Td
+ V0ciQKUn4ViFeWD+1GFAK0k+oMMEYCKh9iXVdPuUcES2WAodV9exjFET2KcRDd/rLFpG
+ mfe/ACMmOHk0RR/vTT9yj64krZROrUXQQYCAlLN4fCPOnuklcGGlIINEsb+Gqh3w4EHF
+ GM8+p2/ZiYYUmFZcc0eog9MGY/Swt2sKiW/fMTj+7pC0MorvrccMrMlf7yDGqFG+nX+l
+ 6iSMcdfCT57l1w8nAriDhG1dMkGoVe4ury1+NoAUEemg0q/Ely6c5aB12GC+PqZ/NXQo
+ NpSg==
 X-Forwarded-Encrypted: i=1;
- AL+hErFvhyzt+be8BVsIAaket/HRVS4ezhV+j/ocEPlXhUsD/g/ldtp818+qan3TKHL1peY53wU=@dpdk.org
-X-Gm-Message-State: AB4q+uGqHlkmeq629H0MXcw+LkSbRDTBNY2RbB9fccG2iG8MRan4XK38
- oP8flVO6cwix7sB4RJclL4NVwF3jhrHAHkq/NEiZXbJz6/1x8+fleq4gksw1xpFjggA=
-X-Gm-Gg: AZFdTZcA/zR5772fj+6LirVFXPMPYVLrAZebNJqE/4QRhMU1DZCyQNuB69I5BcGth+0
- ZnYXt1KloGgeJzvdwvncZH/UEKQVkOv85nhNyNP5N2QsGvZ5a/PRPVKBDd2jvpNLpKxs7TBFbEO
- GFF7Dwn9N/e1Sy1yDiOrqJfQGhLPBVlQu63rTdIkVh0u7bf1S2t6Y8T6evWCeV6Z6Wnfk8rX7k8
- CjqPvHwiujKLOygXNnCpkFBG7PwUEJYSn0uAMlXKr82K/OOp7F0OoxhaMay5QzNgtB01IIHSlhh
- W+DzGNRyVA/9YlC6jmZP6DGQEKLiWJh5q/j9C7hvwt7TF2kNIN9jf0GpC3PrHKVGJ07ouzvr5O7
- 3p+7jIN0FeCs5TkTvfWWB4FFX8t2gWhHL0maABsQmPBHPLwT0iArWG1BWANL/aUXrWGtG57ihaS
- ZJWRLGOuPV4sp0kqEkECbs7Qr22fSGL9hCOa2C/VQr+EVM15S8DAGN6gUiO4zVyfmNpQwvXj+RB
- hOWRQxSbspvhVM+L6Sw52pYgmuWUX9caSad26uhn4yIwe1M8kT72PP9b2iY5v4UWxC0xi1W/iTb
- rDIZUEl/SbbZtLl1Ceboun42s5iH3vr6kkVdeRG6K6wvOBLqJ2OkLGeB35/5GZ8hZ9ScuILi5Lk
- K/7AccP5z05MyzYtf
-X-Received: by 2002:a05:6a21:e081:b0:42f:9446:a1f8 with SMTP id
- adf61e73a8af0-430dce3ab7emr13969206637.17.1798330026486; 
- Sat, 26 Dec 2026 16:07:06 -0800 (PST)
+ AL+hErFLn3Ys5ICJYhjZgKLYJg3EJhs6Z4zAVnX5zS8j3Cjrv12JPQgud0BwntbcYfBoxYeMFd8=@dpdk.org
+X-Gm-Message-State: AB4q+uFtXMla6uPSduhSM647kwrJIhDm8B4cw2z845zVFPizsy1JPAv2
+ MziGapQgympeb0EPYpq2mt6MA+pmwpjJAhANjG2sep8ypOZ+dyS38PdtH5aWloi1xNo=
+X-Gm-Gg: AZFdTZfx0zx+k8GqOt4tSXCXxNNHHzFnk4OnJaweGWU22YZ7o5CZ2uav5+xL+rXc77d
+ kTsp3/vepMbvD2MFjwgl8lBVYsChvtsw7XcB/CbNYRKYAMTrH05WezqgQ7U1lHmqPVtPvVkIKV3
+ x+FzoDPHJAbTh0E4+f8wsljYQ3zh2OGgQGan7q8e7oWKao8vNRLdj+AXsgz7wmetmBgxkHuBPaf
+ eGRZGpNQR+MXXQY8fizo6yqboNmQUefyFlXigFNYTtc9bem2n/qQoKttSI+UQXuJf0KKIuvP2rR
+ 72aF1GxGvGXBz9faPATEOm7/Ty4QP+LJkI5xIKvTGQ3gEL2BJ5itb7dDl5F5eOmHdQNI+6S87TL
+ +s5O/fCMqLdZ4D/H8k7FB95r491irDAjJTk3ckPzt7DXGRgiSJJyCi24Ond5hEXC7VbC1izoXbA
+ HrpueCSxO8tPyGwGfxEobGu7B+jSHDMZx5+nKaNofoyVw62Ilo8mrtilsFlyF7pHPiFiI5DS2fv
+ JKUUuEGE6yDeVeCgabN6urn1j/QN2YA9mZZ+4fqmqUDQqDtDrCsalrsCXcwM5KJReRRrHAZZ/x+
+ JgcR28oEI6gHIO/R94/Jcycoq9G8KZLuaZdgToq4b1sVtwbM32jP5rRho/THxg3v0QRa9mbMsCP
+ 7r9SNBDnpYzXH/kvx
+X-Received: by 2002:a17:90a:d88c:b0:3b8:bc19:ba83 with SMTP id
+ 98e67ed59e1d1-3bbbb48b3afmr12182516a91.14.1798330593968; 
+ Sat, 26 Dec 2026 16:16:33 -0800 (PST)
 Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- 41be03b00d2f7-ce41d08f7c0sm17284554a12.1.2026.12.26.16.07.06
+ 98e67ed59e1d1-3bb830e7970sm33324275a91.15.2026.12.26.16.16.32
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 26 Dec 2026 16:07:06 -0800 (PST)
-Date: Sat, 26 Dec 2026 16:07:04 -0800
+ Sat, 26 Dec 2026 16:16:33 -0800 (PST)
+Date: Sat, 26 Dec 2026 16:16:31 -0800
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: Liangxing Wang <wangliangxing@hygon.cn>
-Cc: <aman.deep.singh@intel.com>, <dev@dpdk.org>, <stable@dpdk.org>
-Subject: Re: [PATCH] app/testpmd: fix reading peer MAC addresses from a file
-Message-ID: <20261226160704.465a07bd@phoenix.local>
-In-Reply-To: <20261225065926.3841202-1-wangliangxing@hygon.cn>
-References: <20261225065926.3841202-1-wangliangxing@hygon.cn>
+Cc: <aman.deep.singh@intel.com>, <dev@dpdk.org>, <pascal.mazon@6wind.com>,
+ <stable@dpdk.org>
+Subject: Re: [PATCH] app/testpmd: fix stale source MAC on forwarding restart
+Message-ID: <20261226161631.3a2450a0@phoenix.local>
+In-Reply-To: <20261225085605.3863629-1-wangliangxing@hygon.cn>
+References: <20261225085605.3863629-1-wangliangxing@hygon.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
@@ -92,128 +93,29 @@ X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 25 Dec 2026 14:59:26 +0800
+On Fri, 25 Dec 2026 16:56:04 +0800
 Liangxing Wang <wangliangxing@hygon.cn> wrote:
 
-> When using --eth-peers-configfile, fgets() retains the trailing
-> newline, causing rte_ether_unformat_addr() to reject an otherwise
-> valid MAC address with the following error:
+> The "mac_addr set" command updates the default MAC address in ethdev
+> but not the copy cached by testpmd. If forwarding is restarted
+> without restarting the port, modes such as txonly and mac still send
+> packets with the old source MAC address.
 > 
->     Bad MAC address format on line 1
+> Refresh the cached MAC address of each forwarding port before
+> starting the forwarding engines.
 > 
-> This affects all multi-line configuration files as well as
-> single-line files ending with a newline.
-> 
-> Strip trailing CR and LF characters before parsing each MAC address.
-> 
-> Fixes: d036e6a149b7 ("net: be more restrictive with ethernet address format")
+> Fixes: 5852bf6ae1fa ("app/testpmd: add default MAC set command")
 > Cc: stable@dpdk.org
 > 
 > Signed-off-by: Liangxing Wang <wangliangxing@hygon.cn>
 > ---
 
-Yes, this code is broken. Probably no one ever used it.
-But CR shouldn't be in Linux files.
+Looks good, applied to next-net.
 
-More verbose AI answer.
+Note: the same problem can happen due to the default start behavior
 
-On Fri, 25 Dec 2026 14:59:26 +0800
-Liangxing Wang <wangliangxing@hygon.cn> wrote:
-
-> +		len = strlen(buf);
-> +		while (len > 0 && (buf[len - 1] == '\n' || buf[len - 1] == '\r'))
-> +			buf[--len] = '\0';
-> +
-
-The bug is real, but the open-coded loop is more than is needed.
-
-Warning: replace the loop with strcspn(). Is there a real use case for
-CR? If not, drop it and just do:
-
-	/* fgets() keeps the newline, the address parser rejects it */
-	buf[strcspn(buf, "\n")] = '\0';
-
-Then size_t len is not needed.
-
-Info: the rest of this function is fragile. All of this is pre-existing:
-
- - A blank line, including one at the end of the file, is reported as
-   a bad MAC address.
- - Read errors are ignored. Passing a directory succeeds with zero
-   addresses, because fopen() works and fgets() then fails.
- - Lines after RTE_MAX_ETHPORTS are silently ignored.
- - The error messages do not include the file name.
- - There is no way to put comments in the file.
-
-Please consider a second patch, without Cc: stable, to harden this.
-Something like the following. Splitting on white space takes care of
-the newline (and CR) without special code.
-
-static int
-init_peer_eth_addrs(const char *config_filename)
-{
-	static const char whitespace[] = " \t\r\n";
-	FILE *config_file;
-	unsigned int line = 0;
-	portid_t n = 0;
-	char buf[128];
-	int ret = -1;
-
-	config_file = fopen(config_filename, "r");
-	if (config_file == NULL) {
-		fprintf(stderr, "Failed to open %s: %s\n",
-			config_filename, strerror(errno));
-		return -1;
-	}
-
-	while (fgets(buf, sizeof(buf), config_file) != NULL) {
-		char *addr, *save;
-
-		line++;
-
-		/* No newline before EOF means the line did not fit in buf */
-		if (strchr(buf, '\n') == NULL && !feof(config_file)) {
-			fprintf(stderr, "%s:%u: line too long\n",
-				config_filename, line);
-			goto out;
-		}
-
-		/* Skip blank lines and anything after '#' */
-		buf[strcspn(buf, "#")] = '\0';
-		addr = strtok_r(buf, whitespace, &save);
-		if (addr == NULL)
-			continue;
-
-		if (n == RTE_MAX_ETHPORTS) {
-			fprintf(stderr, "%s:%u: more than %u addresses\n",
-				config_filename, line, RTE_MAX_ETHPORTS);
-			goto out;
-		}
-
-		if (strtok_r(NULL, whitespace, &save) != NULL ||
-		    rte_ether_unformat_addr(addr, &peer_eth_addrs[n]) < 0) {
-			fprintf(stderr, "%s:%u: bad MAC address format\n",
-				config_filename, line);
-			goto out;
-		}
-		n++;
-	}
-
-	if (ferror(config_file)) {
-		fprintf(stderr, "Error reading %s: %s\n",
-			config_filename, strerror(errno));
-		goto out;
-	}
-
-	nb_peer_eth_addrs = n;
-	ret = 0;
-out:
-	fclose(config_file);
-	return ret;
-}
-
-The description of --eth-peers-configfile in run_app.rst should also
-say that blank lines and '#' comments are allowed.
-
-Info: also pre-existing, the caller prints "Cannot open logfile" for
-any failure here. That should refer to the peer address file.
+The "mac_addr set" command updates the default MAC address in ethdev
+but not the copy cached by testpmd when the port was started. Since
+ports are started at launch by default, setting the address and then
+starting forwarding in modes such as txonly and mac sends packets
+with the old source MAC address.
