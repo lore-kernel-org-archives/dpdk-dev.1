@@ -2,77 +2,74 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1998C606A31F
-	for <dpdk-dev@archiver.kernel.org>; Mon, 28 Dec 2026 23:17:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE8D0606A31F
+	for <dpdk-dev@archiver.kernel.org>; Mon, 28 Dec 2026 23:33:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=sV3h2MXW
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Mdopq5QO
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id D6E29401E7;
-	Tue, 29 Dec 2026 00:17:42 +0100 (CET)
-Received: from mail-pl1-x629.google.com (mail-pl1-x629.google.com
- [IPv6:2607:f8b0:4864:20::629])
- by mails.dpdk.org (Postfix) with ESMTPS id E84C4401D7
- for <dev@dpdk.org>; Tue, 29 Dec 2026 00:17:39 +0100 (CET)
-Received: by mail-pl1-x629.google.com with SMTP id
- d9443c01a7336-2f7c08fa3bdso15974265ad.0
- for <dev@dpdk.org>; Mon, 28 Dec 2026 15:17:39 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id ACB2D401E0;
+	Tue, 29 Dec 2026 00:33:14 +0100 (CET)
+Received: from mail-pl1-x633.google.com (mail-pl1-x633.google.com
+ [IPv6:2607:f8b0:4864:20::633])
+ by mails.dpdk.org (Postfix) with ESMTPS id 942C6401D8
+ for <dev@dpdk.org>; Tue, 29 Dec 2026 00:33:13 +0100 (CET)
+Received: by mail-pl1-x633.google.com with SMTP id
+ d9443c01a7336-2f7726a6457so26505465ad.2
+ for <dev@dpdk.org>; Mon, 28 Dec 2026 15:33:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1798499858;
- x=1799104658; darn=dpdk.org; 
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=iGvbl5nLEyB3HGfkMRZfZMeuHnbon8inLC0luesL82g=;
- b=sV3h2MXWUqySMxfuZOd5Awi1viFEPSOxjlX+2dspGlr9LbDeCGJC9jYpkqFc8Zv4xi
- JG6l5fEuQm4bwVX4JUAQk3mqb6ZLDLLpQ+RnqwsxA5S8jGbgfMUTj9lmWassp0bYQG3q
- 4PmX1vtSPcWc/xlz/g6wbUAN3oXSiaprgjJVpDQssBrxSzVZeSYQJXqoVeu7tey8GWcm
- mFlf2DVFJPMvNb7p4Jv31ho9PeOIHhpixQDGS/FXF6A/SgLNVbmL9zMBu6Xp6JjkGeEk
- 5fhmRoc5iqZSfAmhCphuer5zQENo/MctFn1uEVN4lrp9kXXe2oQ4QxpXN3LM9mkCl+ml
- W3xw==
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1798500792;
+ x=1799105592; darn=dpdk.org; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=y5Z1hZlNXGmUJ5Dce3S5wwtjPHN3NQTeXjzi5UTwdhs=;
+ b=Mdopq5QOT8Wmv/9mZJqqjz83KmIe1hKvLsvXKLvzkLgyjHCjN5wU0GEN5LiHloY31Q
+ 8Vd7rQHyCte3oT7Tl50HUGfaNcdsaJKmQ1BLVSkkGRQNkqD0Wn2T5WF8kbnT0k1aTKTV
+ 6fzaZwC01oxrXo9uMlYoRTLzTNhlaLMom/UUbTNlX8zgB7F2L2HL7HNSkxozX1RQO3ub
+ QGEFg5qT7WVL4iK817VcXjmiNXsSa/O6e5mHMics3Tj1+PuD/Wnr3+eY5qmEOwc7gSGB
+ 3igNez2d48KHVSpxgt75qFf7udlQ+x44Y0gHyp6XxSHbEDNAQOsyrFdtw8KCVgyHIgzY
+ qkvw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798499858; x=1799104658;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=iGvbl5nLEyB3HGfkMRZfZMeuHnbon8inLC0luesL82g=;
- b=TMxvGAoeYs5ZAWxXzwtD2CF5Y8SntslfXMM5SAKH2oMSz0mT1W5/kcJgEgyN3tJOuU
- BFHUENzMFRogA5ZkiRkd2IzRqKMvVmjiNVFowjpMcZYWaUhK1kR0lVyJCyU5HnH/nC5u
- pEOqSDacBn/PI9LysyLiZ2N2D8cpNb2hSeW/5LZgXeXKnyeNUfjO2byn5QQyVulYjaVr
- Oud0e54jjHhIJ64rKRtfcS/8z1xutTRB0xgtsG/oQuUtdhOlkw8UWUMD06Cmht/M2ZDq
- X+58wXGTGatVrkszeHyky/9gocK2XE5NAcsY1UmT6nVwExjKO2TSK/jlJyDyQO57V6K1
- 0ANg==
-X-Gm-Message-State: AB4q+uHrWqvWP8rn1gO5g8FgBp38N0Z/PaqHRusNkL1h2bNjhHJEVMTz
- z70R7O/VQ/HoYlcLUWzJuBeIgE2QSDYA74zrAdGyR6L/9EGV1KTehqX1JxeIzcBsOJ5Ci/KO6Ym
- r0ZZMHu0=
-X-Gm-Gg: AZFdTZeM78m7S3m5NSd2K4T/TELNroYaH6IBbD2+cQzBaavww2MO8Rakdqf+jv5bfNV
- qwacP0+9qbczZwwlxOIX/VJW0W2U94G9R2V/Tb6wwKZXnvnVSi0RXnZ7KSmbGyLt4XmfRYbepQV
- hoR+hf+9Dk8IsW9Tv1OwV+OHFOEm0ROOYOLNzYnAS5ewIqm0TrHOxiZ60S1JLiAMGpXVf30Kt2y
- r9qwNgvVKGWIqZsWTZk8mxv2/ESAVxoFclRQC0t6TvwBMLmCpJdb4By7KRwgS2rCYQ42WjhWZt0
- rMfArUJMFcYI+wfjRVuMlbH9nc0fwjOg2qc0V2arXZL8KbneZF29SZaVVRxPwK/sbY26rQVsd6L
- XslmPfFg8Byk3BXM9HO04JLVss5vS/LhoijCGEPY22Yu/LNfKrz6uQStVPmu1wTKEfUylvqQgGw
- VbXWuyEoMYpyJzxwn2RX186bL868b2uEX0yE+YHFLJ+eyWf2exeJ7hNuINvQ3gQUQcSKko9vkgI
- DuP1EtSWxpi8NKJMfyT2+TO7HuLAu9GBX2/Xbeik8vJGTxIneFvyJSS2BtKVp51oV10GuxSn4J+
- RbWGNlLZfMdKZzL69wLzoYGq+i81OvbE+MJEFpFjCO2/PRzC9GYPIhoU/1Xe90vZ4zkLM3JD8qT
- VBqpQNd+jfpFo+g==
-X-Received: by 2002:a17:903:9cc:b0:2f4:f8ec:3501 with SMTP id
- d9443c01a7336-2f772372536mr213489995ad.53.1798499858386; 
- Mon, 28 Dec 2026 15:17:38 -0800 (PST)
+ d=1e100.net; s=20260707; t=1798500792; x=1799105592;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=y5Z1hZlNXGmUJ5Dce3S5wwtjPHN3NQTeXjzi5UTwdhs=;
+ b=pR6ANV+MK18EF7Bo9PLIe+7MygZAAfYpEBEF2xw2OIS9CIWGpVFAoIUQo+zMBWpNVE
+ 774zZbQ8rw8lYAJUTH8WFyavTtp+6NOauZuVPYDGQ4y/Aq8PR9H6heTze1a26VK8tRWY
+ TfMD8vOxB5f3gwYl8gpg72M5jcTcak5siHM82Fe8cRwu4Ngpx0pkhXBta8izJDTEtWWC
+ EFJyCheIKIubCz9illhlJWTdQQr+tTvmA2TaKaNsct88SKQP4xMAJXOrYdv7PByvbnYv
+ jyHQMxlxgOSTkjdOcrv12DqG1G5qp6BWcwhUW3O/sNfP5imN4+TDaydBb+u/VHlQoKVz
+ ccJQ==
+X-Gm-Message-State: AB4q+uEQonISz9KXcOAda8j9N5xTIkh6vNqGjW/oaw6al7EGniaWgZm0
+ D3zTZQ8kF/28VVwWZOBTQmUgRoxLLgsk5/HOdvUm2bzHQH8+1Jq9Qw0fF6JbmbkBiwO/4zDdTda
+ l9fMcrRI=
+X-Gm-Gg: AZFdTZfy+7lui8Nss4z6bRrsUbar/rW5XARwuSsJ0WM8Qx0y50mnrICR5HbNJIF8bHN
+ p7qWhB/ZAw9A6wVlaIAt99W0FWHlOES6FiE/SYXepzkHOWwG45ocXGWl2qHS31xTuXVr47lsAr7
+ tObHgy6ex2Tiyhja7QlO2s5X3UDcf2sbTQM2f04/oBELyebFUovUMyQjEe9+6/Vhs49jrAxZxFU
+ TTTUeWoxd0yhm2sMh386dP7sV/9XrCrHWIL/uVI8nPVppPUq/Vlm+h2kfa8ZjV6gTQtunWSaqvX
+ KUmGh8DCsWnEQOWN5KkNeB9u6r0jtXFRU3runKAnH/jko4iAkfDS47cZN2f6/ElNG1ds6VbyqCQ
+ lddpRkRDJTd5A8MI7iwJ8w97cEgS8Lw6EPzuuFHFPkV5cJvvpZQKAosv+lM0Dba1CcPHszOUhFl
+ vUR2yceD6ZaGq1HJYzNFuPqpdYKysnehfkEDWuxshu1QkovIuzFaunCiVW7LAeGommotTHK/mj+
+ YHRpffQBHYvtnT8kUCbbtKAMS/g9eIjmUqHwQf6f+uw2ELA9Vmxbn8apv9OUYTMLaUc4IAB1gDK
+ 1iQVjiov57m9QoXHCWtfKeRZxHMjWJw4k+ew77kWov1UbVxpLopodJ7UhvVgprQ1r2Kg24N8Ap8
+ R1HQze9+5+9OYfQ==
+X-Received: by 2002:a17:902:cec8:b0:2db:733c:fd1f with SMTP id
+ d9443c01a7336-2f771d481d2mr171143135ad.8.1798500791910; 
+ Mon, 28 Dec 2026 15:33:11 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f83ecbd24fsm13590635ad.26.2026.12.28.15.17.37
+ d9443c01a7336-2f720de1eb5sm180022135ad.40.2026.12.28.15.33.11
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 28 Dec 2026 15:17:38 -0800 (PST)
+ Mon, 28 Dec 2026 15:33:11 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: dev@dpdk.org
 Cc: Stephen Hemminger <stephen@networkplumber.org>, stable@dpdk.org,
- Chaoyong He <chaoyong.he@corigine.com>,
- =?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@corigine.com>
-Subject: [PATCH 2/2] net/nfp: fix out of range port id in flow action
-Date: Mon, 28 Dec 2026 15:16:19 -0800
-Message-ID: <20261228231733.1506248-3-stephen@networkplumber.org>
+ Christian Koue Muf <ckm@napatech.com>,
+ Serhii Iliushyk <sil-plv@napatech.com>
+Subject: [PATCH] net/ntnic: do not set flow error on success
+Date: Mon, 28 Dec 2026 15:33:09 -0800
+Message-ID: <20261228233309.1953898-1-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261228231733.1506248-1-stephen@networkplumber.org>
-References: <20261228231733.1506248-1-stephen@networkplumber.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -92,55 +89,31 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The id of a PORT_ID flow action is 32 bit wide while a DPDK port id is
-16 bit. nfp_flow_action_check_port() passes it to
-rte_eth_dev_is_valid_port(), which takes a uint16_t, so an id of
-0x10000 is narrowed to 0 and accepted as port 0.
+eth_flow_query() reports an error of "Success" before returning 0.
+Since rte_flow_error_set() assigns its code to rte_errno, this clears
+rte_errno on a successful query. The error struct is only meaningful
+when a call fails.
 
-The action is then compiled by nfp_flow_action_output(), which uses the
-id unnarrowed to index rte_eth_devices[] and reads dev_private from
-whatever that lands on.
-
-Check the range before narrowing. REPRESENTED_PORT carries a uint16_t
-and is unaffected.
-
-Fixes: 4d946034bf9c ("net/nfp: support basic flow actions")
+Fixes: 75216f73259f ("net/ntnic: support flow query with count action")
 Cc: stable@dpdk.org
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- drivers/net/nfp/flower/nfp_flower_flow.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ drivers/net/ntnic/ntnic_filter/ntnic_filter.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/drivers/net/nfp/flower/nfp_flower_flow.c b/drivers/net/nfp/flower/nfp_flower_flow.c
-index fa353b9eb0..ad9ad3c7a7 100644
---- a/drivers/net/nfp/flower/nfp_flower_flow.c
-+++ b/drivers/net/nfp/flower/nfp_flower_flow.c
-@@ -1304,6 +1304,14 @@ struct nfp_action_calculate_param {
- typedef int (*nfp_flow_key_check_action_fn)(struct nfp_action_calculate_param *param);
- typedef void (*nfp_flow_key_calculate_action_fn)(struct nfp_action_calculate_param *param);
- 
-+/*
-+ * The id of a PORT_ID action is 32 bit wide while a DPDK port id is not,
-+ * so the range has to be checked before it is narrowed. Otherwise an id
-+ * such as 0x10000 is taken for port 0 here and used unnarrowed to index
-+ * rte_eth_devices[] in nfp_flow_action_output().
-+ *
-+ * REPRESENTED_PORT carries a uint16_t and needs no range check.
-+ */
- static int
- nfp_flow_action_check_port(struct nfp_action_calculate_param *param)
- {
-@@ -1324,7 +1332,8 @@ nfp_flow_action_check_port(struct nfp_action_calculate_param *param)
- 		port_id = action_port_id->id;
+diff --git a/drivers/net/ntnic/ntnic_filter/ntnic_filter.c b/drivers/net/ntnic/ntnic_filter/ntnic_filter.c
+index cace4f1f71..25556967f5 100644
+--- a/drivers/net/ntnic/ntnic_filter/ntnic_filter.c
++++ b/drivers/net/ntnic/ntnic_filter/ntnic_filter.c
+@@ -1353,7 +1353,6 @@ static int eth_flow_query(struct rte_eth_dev *eth_dev,
+ 		return -1;
  	}
  
--	if (rte_eth_dev_is_valid_port(port_id) == 0)
-+	if (port_id >= RTE_MAX_ETHPORTS ||
-+			rte_eth_dev_is_valid_port(port_id) == 0)
- 		return -ERANGE;
- 
+-	rte_flow_error_set(err, 0, RTE_FLOW_ERROR_TYPE_NONE, NULL, "Success");
  	return 0;
+ }
+ 
 -- 
 2.53.0
 
