@@ -2,60 +2,83 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6453F606A31F
-	for <dpdk-dev@archiver.kernel.org>; Mon, 28 Dec 2026 11:31:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69E89606A31F
+	for <dpdk-dev@archiver.kernel.org>; Mon, 28 Dec 2026 16:07:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=3QqWw7Kz
+	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=fIm/J3TN
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id CD41A400FF;
-	Mon, 28 Dec 2026 12:31:40 +0100 (CET)
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
- by mails.dpdk.org (Postfix) with ESMTPS id 87258400E2;
- Mon, 28 Dec 2026 12:31:38 +0100 (CET)
-Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jyZ136CDTz8Xrnt;
- Mon, 28 Dec 2026 19:31:35 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
- s=z202610; t=1798457495;
- bh=PS9difqCius8CwQIKLatxxm56AlfWM0hNOdWojpJbsA=;
- h=From:To:Cc:Subject:Date;
- b=3QqWw7Kz9NInWZsJZxe0Mgloi6diEyXlWDlIZ1BokYviUnbLMezfnmAF+6AMG6Mbh
- T1wTn0BU0K5FqmGoTv2Ao+PaabeMaWfDln11gD8IjuB9yqXqkYNmPi+IM/TqO36nq9
- gumnavWwLbrpBRnCrRrogXcnFltmlxnPHxpGBFSWPP+NLtz54Zx6FYG/7Mp/mujAj1
- JEgYQiRW6H/RgKE0jluq7R7DH24/OqRWLAZhv6V7KJXZH0ITXpr3HFObzykpZJC8Tu
- Egscb9l36UK79BuWa46jE+bgfSqgJoBUa9RFl0DLjpCZ8sZFgivcxeF7NiiEFAtsoI
- WpDMsav4FCgOQ==
-Received: from szxlzmapp01.zte.com.cn ([10.5.231.85])
- by mse-fl2.zte.com.cn with SMTP id 6BSBVR6b036168;
- Mon, 28 Dec 2026 19:31:27 +0800 (+08)
- (envelope-from wang.junlong1@zte.com.cn)
-Received: from localhost.localdomain (unknown [192.168.6.15])
- by smtp (Zmail) with SMTP; Mon, 28 Dec 2026 19:31:29 +0800
-X-Zmail-TransId: 3e816b32488d03d-0ad1a
-X-Zmail-LocalSMTP: 1
-X-Zmail-RealSender: wang.junlong1@zte.com.cn
-From: Junlong Wang <wang.junlong1@zte.com.cn>
-To: stephen@networkplumber.org
-Cc: dev@dpdk.org, Junlong Wang <wang.junlong1@zte.com.cn>, stable@dpdk.org
-Subject: [PATCH v1] net/zxdh: zero mailbox reply buffer
-Date: Mon, 28 Dec 2026 19:16:35 +0800
-Message-ID: <20261228111635.547575-1-wang.junlong1@zte.com.cn>
-X-Mailer: git-send-email 2.43.0
+	by mails.dpdk.org (Postfix) with ESMTP id 71F5F400FF;
+	Mon, 28 Dec 2026 17:07:02 +0100 (CET)
+Received: from mail-pj1-x102d.google.com (mail-pj1-x102d.google.com
+ [IPv6:2607:f8b0:4864:20::102d])
+ by mails.dpdk.org (Postfix) with ESMTPS id B6782400FF
+ for <dev@dpdk.org>; Mon, 28 Dec 2026 17:06:59 +0100 (CET)
+Received: by mail-pj1-x102d.google.com with SMTP id
+ 98e67ed59e1d1-3bbd771b6edso2033031a91.3
+ for <dev@dpdk.org>; Mon, 28 Dec 2026 08:06:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1798474018;
+ x=1799078818; darn=dpdk.org; 
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=jZoNiz+v/2YzAvlu2lY5ZsSBtyzyvT205fJOv0OhQks=;
+ b=fIm/J3TNYtmcT+++DJbPRz8NDQcjUBj02Q4g/iR1Jj1utVojt+X2Gk2BC9pxRPEEF1
+ H5k8YuVMpUzoQK1dl1zWHsaUaxzjixmyjHYcjDHb98mLgm5MTaYrkMIRTK5ssfUSDg6J
+ obKIHpSRuR1EM9jCKN3f0pEXqKfY06fkj7oO0o+9NF07Vib7NAQ49396e8VD7zS8OEm6
+ u6FPOCOh7a41J+6aqX98o2XtZt0btaUKXyXborx8DFuUK7qw3db25V3Wo6XnCnXO9Z3n
+ iEpILnAorf2WpoyIamoXrlACvetefyGz8/gFuHMPojXemMvnzcrdiKg3bK4SNzBAyf23
+ wzbg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798474018; x=1799078818;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=jZoNiz+v/2YzAvlu2lY5ZsSBtyzyvT205fJOv0OhQks=;
+ b=EPPRHedEu2hPpLj6hIO+JpMDJNa8pTjq+NsQYqoGVyvaE4reAtkv4YhZTj7ayu7Iip
+ 19MGielPxMiVND8AZ2/GhXW8Trm2T2LXDZnpEmsHenq65kDxX9GJqQ8wlj/f1ocsOdow
+ klibPj5EsMOoHro15daZit3OOEGFrD/pINnt5h58C6EAzQXcZ3HHW6wn8c9dc8h/Lzhq
+ XfxmNukzJmLGPamSnFjswJNziA9QzTgNuYHctfH+ee0Zc9crQbvVX5eOYuX3S11SZJsk
+ 0O8pGChCnDjZtYUDVKFKRQxEyvY1Q4HcZzhC2hweGy0TMIqOmT7dOy1q3Q1MM0R6IXXU
+ azfg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErELelo+yRtXdOBxo9lyjY94Md5+DlcUl8VtRF2c72XqqVa9cDy3OX9vVuq3bKpWgUHyUuk=@dpdk.org
+X-Gm-Message-State: AB4q+uGv1W1nxGWvl56/DjzWKKkRE/fDmrz7q8Va7BQfgY68Q8n+Ge89
+ vW58RKsC5I3OQlztc0TYKOysfFlJBNTTEs6lnEE4Cb762cE1xYQ49KNeHgUMz8632gM=
+X-Gm-Gg: AZFdTZfSFtsfK6mmbOFJBBtCTDkwqRannZfmFZfgF9+O7ewP/PavFv+xyddIpSBhzyS
+ X9RKWUWWk+YA/X0MvPUEuBAOQoMc2jz+WGjwFqPLUtmzfeQm8rOjvGrZgRExk08fPmKTxK3tHvl
+ dTsqHpZBndzfdbUCHZO8C/aw1vajXgMt6I/3YVs2TN7lExdu+ZhZ6j5sQIXz29B5D/aeQsk/DSg
+ NZsjzUfXnQrvXf8jifV9CmFDY1fnbFbxdHXGSDCZG38VjYlUM/OlrNJUSJjgjL46KBFTxHRM06L
+ NQSlR07nfXRpdQ3JAXKP/D9Wy32DmbUL8pecnZHOK9Bbze0dVB1HaGaRP2uIPF/cDpho6TjJLH/
+ gpAJqAIH1WI/WpzD3wzzYTRWRUbtGqopY0l0FPuT98AG3VDfi7HJ6VKFTQapMD0PXn7BYoc60Hu
+ aqRCYJKYyI6gPmOP7zzE8pZQ179rxVFLfCQWRLkv5WBhX91JE8S9o75lNt+jUirbOi0TSv+4Wac
+ c3Dbb9EtmvZn/HF3o83b7CUEY21NWC/yn4x5Ocfg9RkrzcYHBOKygQIT+N11LmF8QGxg4Fxfioa
+ E34Tnj2+POx+fOvobey88Fg9V+UXf3Q+FrsxTc9dQhhtiOOZgfMmOYhiqCOEpr2vl+BCac0HLgL
+ 1jSjl1nFjgXtBiTJ4
+X-Received: by 2002:a17:90a:d2ce:b0:3b9:57dc:fd09 with SMTP id
+ 98e67ed59e1d1-3bbbb31d4b6mr14110631a91.14.1798474017834; 
+ Mon, 28 Dec 2026 08:06:57 -0800 (PST)
+Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b9ae221f3esm49151195a91.0.2026.12.28.08.06.56
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 28 Dec 2026 08:06:57 -0800 (PST)
+Date: Mon, 28 Dec 2026 08:06:54 -0800
+From: Stephen Hemminger <stephen@networkplumber.org>
+To: Liangxing Wang <wangliangxing@hygon.cn>
+Cc: "aman.deep.singh@intel.com" <aman.deep.singh@intel.com>, "dev@dpdk.org"
+ <dev@dpdk.org>, "stable@dpdk.org" <stable@dpdk.org>
+Subject: Re: [PATCH] app/testpmd: fix reading peer MAC addresses from a file
+Message-ID: <20261228080654.60254ef2@phoenix.local>
+In-Reply-To: <0548f930bc8e41649115b3ea0c4670b0@hygon.cn>
+References: <20261225065926.3841202-1-wangliangxing@hygon.cn>
+ <20261226160704.465a07bd@phoenix.local>
+ <0548f930bc8e41649115b3ea0c4670b0@hygon.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: multipart/mixed;
-	boundary="=====_001_next====="
-X-MAIL: mse-fl2.zte.com.cn 6BSBVR6b036168
-X-TLS: YES
-X-ENVELOPE-SENDER: wang.junlong1@zte.com.cn
-X-SOURCE-IP: 10.5.228.133 unknown Mon, 28 Dec 2026 19:31:35 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B324897.000/4jyZ136CDTz8Xrnt
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,135 +88,49 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Mon, 28 Dec 2026 11:10:43 +0000
+Liangxing Wang <wangliangxing@hygon.cn> wrote:
 
+> On Sat, Dec 26, 2026 at 04:07:04PM -0800, Stephen Hemminger wrote:
+> > 
+> > On Fri, 25 Dec 2026 14:59:26 +0800
+> > Liangxing Wang <wangliangxing@hygon.cn> wrote:
+> >   
+> > > When using --eth-peers-configfile, fgets() retains the trailing
+> > > newline, causing rte_ether_unformat_addr() to reject an otherwise
+> > > valid MAC address with the following error:
+> > >
+> > >     Bad MAC address format on line 1
+> > >
+> > > This affects all multi-line configuration files as well as single-line
+> > > files ending with a newline.
+> > >
+> > > Strip trailing CR and LF characters before parsing each MAC address.
+> > >
+> > > Fixes: d036e6a149b7 ("net: be more restrictive with ethernet address
+> > > format")
+> > > Cc: stable@dpdk.org
+> > >
+> > > Signed-off-by: Liangxing Wang <wangliangxing@hygon.cn>
+> > > ---  
+> > 
+> > Yes, this code is broken. Probably no one ever used it.
+> > But CR shouldn't be in Linux files.  
+> 
+> Thanks for the review. I was considering the case where a MAC configuration file created on Windows with CRLF line endings is used on Linux. Admittedly, this is a fairly narrow use case, but stripping only LF would leave a trailing CR, which the MAC address parser rejects.
+> 
+> Do you think it is worth supporting CRLF in this case?
 
---=====_001_next=====
-Content-Type: multipart/related;
-	boundary="=====_002_next====="
-
-
---=====_002_next=====
-Content-Type: multipart/alternative;
-	boundary="=====_003_next====="
-
-
---=====_003_next=====
-Content-Type: text/plain;
-	charset="UTF-8"
-Content-Transfer-Encoding: base64
-
-enhkaF9iYXJfbXNnX3N5bmNfbXNnX3Byb2MoKSBhbGxvY2F0ZXMgdGhlIHJlcGx5IGJ1ZmZlciB3
-aXRoIHJ0ZV9tYWxsb2MoKQ0KYW5kIHBhc3NlcyBpdCB0byB0aGUgcmVnaXN0ZXJlZCByZWNlaXZl
-IGhhbmRsZXIsIHdoaWNoIGlzIGV4cGVjdGVkIHRvDQpmaWxsIGluIHRoZSByZXBseSBhbmQgc2V0
-IGl0cyBsZW5ndGguIEEgaGFuZGxlciB0aGF0IHNldHMgYSBsZW5ndGgNCmNvdmVyaW5nIGJ5dGVz
-IGl0IGRpZCBub3Qgd3JpdGUgbGVhdmVzIHRoZSBzdGFsZSBoZWFwIGNvbnRlbnRzIG9mIHRoYXQN
-CmFsbG9jYXRpb24gaW4gdGhlIHJlcGx5LCBhbmQgdGhlIHdob2xlIGRlY2xhcmVkIGxlbmd0aCBp
-cyB0aGVuIGNvcGllZA0KaW50byB0aGUgQkFSIGNoYW5uZWwgYW5kIHJlYWQgYnkgdGhlIHBlZXIu
-DQoNCnp4ZGhfdmZfbnBfc3RhdHNfdXBkYXRlKCkgZG9lcyBleGFjdGx5IHRoYXQ6IGl0IGZldGNo
-ZXMgZWFjaCBjb3VudGVyDQpncm91cCBpbnRvIGEgbG9jYWwgc3RydWN0IGFuZCBieXRlLXN3YXBz
-IHRoZSByZXBseSBpbiBwbGFjZSB3aXRoDQp6eGRoX2RhdGFfaGlfdG9fbG8oKSwgYnV0IG5ldmVy
-IGNvcGllcyB0aGUgZmV0Y2hlZCB2YWx1ZXMgaW50byB0aGUgcmVwbHkNCmJvZHksIHlldCBzdGls
-bCByZXBvcnRzIHNpemVvZihzdHJ1Y3QgenhkaF9od19ucF9zdGF0cykuIE9uIGEgUEYgdGhlIHBl
-ZXINCmlzIGEgVkYsIHNvIGEgVkYgYXNraW5nIGZvciBpdHMgTlAgc3RhdGlzdGljcyBnZXRzIGJh
-Y2sgd2hhdGV2ZXIgd2FzIGxhc3QNCmluIHRoYXQgcGFydCBvZiB0aGUgUEYgaGVhcC4NCg0KQWxs
-b2NhdGUgdGhlIGJ1ZmZlciB6ZXJvZWQgc28gYW4gaW5jb21wbGV0ZWx5IHdyaXR0ZW4gcmVwbHkg
-ZGlzY2xvc2VzDQpub3RoaW5nLiBUaGUgbWlzc2luZyBjb3B5IGluIHRoZSBzdGF0aXN0aWNzIGhh
-bmRsZXIgaXMgYSBzZXBhcmF0ZSBidWcgYW5kDQppcyBub3QgYWRkcmVzc2VkIGhlcmUuDQoNCkZp
-eGVzOiAzNjMwYWM4YmQ4MWYgKCJuZXQvenhkaDogY29uZmlndXJlIGludGVycnVwdCIpDQpDYzog
-c3RhYmxlQGRwZGsub3JnDQoNClNpZ25lZC1vZmYtYnk6IEp1bmxvbmcgV2FuZyA8d2FuZy5qdW5s
-b25nMUB6dGUuY29tLmNuPg0KLS0tDQogZHJpdmVycy9uZXQvenhkaC96eGRoX21zZy5jIHwgNiAr
-KysrKy0NCiAxIGZpbGUgY2hhbmdlZCwgNSBpbnNlcnRpb25zKCspLCAxIGRlbGV0aW9uKC0pDQoN
-CmRpZmYgLS1naXQgYS9kcml2ZXJzL25ldC96eGRoL3p4ZGhfbXNnLmMgYi9kcml2ZXJzL25ldC96
-eGRoL3p4ZGhfbXNnLmMNCmluZGV4IDRkNzlkNTBhYjYuLjhiZDc2NWJmYTAgMTAwNjQ0DQotLS0g
-YS9kcml2ZXJzL25ldC96eGRoL3p4ZGhfbXNnLmMNCisrKyBiL2RyaXZlcnMvbmV0L3p4ZGgvenhk
-aF9tc2cuYw0KQEAgLTkyNiw3ICs5MjYsMTEgQEAgenhkaF9iYXJfbXNnX3N5bmNfbXNnX3Byb2Mo
-dWludDY0X3QgcmVwbHlfYWRkciwNCiAJdWludDE2X3QgcmVwc19sZW4gPSAwOw0KIAl1aW50OF90
-ICpyZXBzX2J1ZmZlciA9IE5VTEw7DQogDQotCXJlcHNfYnVmZmVyID0gcnRlX21hbGxvYyhOVUxM
-LCBaWERIX0JBUl9NU0dfUEFZTE9BRF9NQVhfTEVOLCAwKTsNCisJLyoNCisJICogWmVyb2VkOiBh
-IGhhbmRsZXIgdGhhdCBsZWF2ZXMgcGFydCBvZiBpdHMgcmVwbHkgdW53cml0dGVuIG11c3Qgbm90
-DQorCSAqIHNlbmQgc3RhbGUgaGVhcCBjb250ZW50cyBiYWNrIHRvIHRoZSBwZWVyLg0KKwkgKi8N
-CisJcmVwc19idWZmZXIgPSBydGVfem1hbGxvYyhOVUxMLCBaWERIX0JBUl9NU0dfUEFZTE9BRF9N
-QVhfTEVOLCAwKTsNCiAJaWYgKHJlcHNfYnVmZmVyID09IE5VTEwpDQogCQlyZXR1cm47DQogDQot
-LSANCjIuMjcuMA==
-
-
---=====_003_next=====
-Content-Type: text/html ;
-	charset="UTF-8"
-Content-Transfer-Encoding: base64
-
-enhkaF9iYXJfbXNnX3N5bmNfbXNnX3Byb2MoKSZuYnNwO2FsbG9jYXRlcyZuYnNwO3RoZSZuYnNw
-O3JlcGx5Jm5ic3A7YnVmZmVyJm5ic3A7d2l0aCZuYnNwO3J0ZV9tYWxsb2MoKTxiciAvPmFuZCZu
-YnNwO3Bhc3NlcyZuYnNwO2l0Jm5ic3A7dG8mbmJzcDt0aGUmbmJzcDtyZWdpc3RlcmVkJm5ic3A7
-cmVjZWl2ZSZuYnNwO2hhbmRsZXIsJm5ic3A7d2hpY2gmbmJzcDtpcyZuYnNwO2V4cGVjdGVkJm5i
-c3A7dG88YnIgLz5maWxsJm5ic3A7aW4mbmJzcDt0aGUmbmJzcDtyZXBseSZuYnNwO2FuZCZuYnNw
-O3NldCZuYnNwO2l0cyZuYnNwO2xlbmd0aC4mbmJzcDtBJm5ic3A7aGFuZGxlciZuYnNwO3RoYXQm
-bmJzcDtzZXRzJm5ic3A7YSZuYnNwO2xlbmd0aDxiciAvPmNvdmVyaW5nJm5ic3A7Ynl0ZXMmbmJz
-cDtpdCZuYnNwO2RpZCZuYnNwO25vdCZuYnNwO3dyaXRlJm5ic3A7bGVhdmVzJm5ic3A7dGhlJm5i
-c3A7c3RhbGUmbmJzcDtoZWFwJm5ic3A7Y29udGVudHMmbmJzcDtvZiZuYnNwO3RoYXQ8YnIgLz5h
-bGxvY2F0aW9uJm5ic3A7aW4mbmJzcDt0aGUmbmJzcDtyZXBseSwmbmJzcDthbmQmbmJzcDt0aGUm
-bmJzcDt3aG9sZSZuYnNwO2RlY2xhcmVkJm5ic3A7bGVuZ3RoJm5ic3A7aXMmbmJzcDt0aGVuJm5i
-c3A7Y29waWVkPGJyIC8+aW50byZuYnNwO3RoZSZuYnNwO0JBUiZuYnNwO2NoYW5uZWwmbmJzcDth
-bmQmbmJzcDtyZWFkJm5ic3A7YnkmbmJzcDt0aGUmbmJzcDtwZWVyLjxiciAvPg08YnIgLz56eGRo
-X3ZmX25wX3N0YXRzX3VwZGF0ZSgpJm5ic3A7ZG9lcyZuYnNwO2V4YWN0bHkmbmJzcDt0aGF0OiZu
-YnNwO2l0Jm5ic3A7ZmV0Y2hlcyZuYnNwO2VhY2gmbmJzcDtjb3VudGVyPGJyIC8+Z3JvdXAmbmJz
-cDtpbnRvJm5ic3A7YSZuYnNwO2xvY2FsJm5ic3A7c3RydWN0Jm5ic3A7YW5kJm5ic3A7Ynl0ZS1z
-d2FwcyZuYnNwO3RoZSZuYnNwO3JlcGx5Jm5ic3A7aW4mbmJzcDtwbGFjZSZuYnNwO3dpdGg8YnIg
-Lz56eGRoX2RhdGFfaGlfdG9fbG8oKSwmbmJzcDtidXQmbmJzcDtuZXZlciZuYnNwO2NvcGllcyZu
-YnNwO3RoZSZuYnNwO2ZldGNoZWQmbmJzcDt2YWx1ZXMmbmJzcDtpbnRvJm5ic3A7dGhlJm5ic3A7
-cmVwbHk8YnIgLz5ib2R5LCZuYnNwO3lldCZuYnNwO3N0aWxsJm5ic3A7cmVwb3J0cyZuYnNwO3Np
-emVvZihzdHJ1Y3QmbmJzcDt6eGRoX2h3X25wX3N0YXRzKS4mbmJzcDtPbiZuYnNwO2EmbmJzcDtQ
-RiZuYnNwO3RoZSZuYnNwO3BlZXI8YnIgLz5pcyZuYnNwO2EmbmJzcDtWRiwmbmJzcDtzbyZuYnNw
-O2EmbmJzcDtWRiZuYnNwO2Fza2luZyZuYnNwO2ZvciZuYnNwO2l0cyZuYnNwO05QJm5ic3A7c3Rh
-dGlzdGljcyZuYnNwO2dldHMmbmJzcDtiYWNrJm5ic3A7d2hhdGV2ZXImbmJzcDt3YXMmbmJzcDts
-YXN0PGJyIC8+aW4mbmJzcDt0aGF0Jm5ic3A7cGFydCZuYnNwO29mJm5ic3A7dGhlJm5ic3A7UEYm
-bmJzcDtoZWFwLjxiciAvPg08YnIgLz5BbGxvY2F0ZSZuYnNwO3RoZSZuYnNwO2J1ZmZlciZuYnNw
-O3plcm9lZCZuYnNwO3NvJm5ic3A7YW4mbmJzcDtpbmNvbXBsZXRlbHkmbmJzcDt3cml0dGVuJm5i
-c3A7cmVwbHkmbmJzcDtkaXNjbG9zZXM8YnIgLz5ub3RoaW5nLiZuYnNwO1RoZSZuYnNwO21pc3Np
-bmcmbmJzcDtjb3B5Jm5ic3A7aW4mbmJzcDt0aGUmbmJzcDtzdGF0aXN0aWNzJm5ic3A7aGFuZGxl
-ciZuYnNwO2lzJm5ic3A7YSZuYnNwO3NlcGFyYXRlJm5ic3A7YnVnJm5ic3A7YW5kPGJyIC8+aXMm
-bmJzcDtub3QmbmJzcDthZGRyZXNzZWQmbmJzcDtoZXJlLjxiciAvPg08YnIgLz5GaXhlczombmJz
-cDszNjMwYWM4YmQ4MWYmbmJzcDsoJnF1b3Q7bmV0L3p4ZGg6Jm5ic3A7Y29uZmlndXJlJm5ic3A7
-aW50ZXJydXB0JnF1b3Q7KTxiciAvPkNjOiZuYnNwO3N0YWJsZUBkcGRrLm9yZzxiciAvPg08YnIg
-Lz5TaWduZWQtb2ZmLWJ5OiZuYnNwO0p1bmxvbmcmbmJzcDtXYW5nJm5ic3A7Jmx0O3dhbmcuanVu
-bG9uZzFAenRlLmNvbS5jbiZndDsNPGJyIC8+LS0tPGJyIC8+Jm5ic3A7ZHJpdmVycy9uZXQvenhk
-aC96eGRoX21zZy5jJm5ic3A7fCZuYnNwOzYmbmJzcDsrKysrKy08YnIgLz4mbmJzcDsxJm5ic3A7
-ZmlsZSZuYnNwO2NoYW5nZWQsJm5ic3A7NSZuYnNwO2luc2VydGlvbnMoKyksJm5ic3A7MSZuYnNw
-O2RlbGV0aW9uKC0pPGJyIC8+DTxiciAvPmRpZmYmbmJzcDstLWdpdCZuYnNwO2EvZHJpdmVycy9u
-ZXQvenhkaC96eGRoX21zZy5jJm5ic3A7Yi9kcml2ZXJzL25ldC96eGRoL3p4ZGhfbXNnLmM8YnIg
-Lz5pbmRleCZuYnNwOzRkNzlkNTBhYjYuLjhiZDc2NWJmYTAmbmJzcDsxMDA2NDQ8YnIgLz4tLS0m
-bmJzcDthL2RyaXZlcnMvbmV0L3p4ZGgvenhkaF9tc2cuYzxiciAvPisrKyZuYnNwO2IvZHJpdmVy
-cy9uZXQvenhkaC96eGRoX21zZy5jPGJyIC8+QEAmbmJzcDstOTI2LDcmbmJzcDsrOTI2LDExJm5i
-c3A7QEAmbmJzcDt6eGRoX2Jhcl9tc2dfc3luY19tc2dfcHJvYyh1aW50NjRfdCZuYnNwO3JlcGx5
-X2FkZHIsPGJyIC8+Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7dWludDE2X3QmbmJzcDty
-ZXBzX2xlbiZuYnNwOz0mbmJzcDswOzxiciAvPiZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNw
-O3VpbnQ4X3QmbmJzcDsqcmVwc19idWZmZXImbmJzcDs9Jm5ic3A7TlVMTDs8YnIgLz4mbmJzcDsN
-PGJyIC8+LSZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwO3JlcHNfYnVmZmVyJm5ic3A7PSZuYnNwO3J0
-ZV9tYWxsb2MoTlVMTCwmbmJzcDtaWERIX0JBUl9NU0dfUEFZTE9BRF9NQVhfTEVOLCZuYnNwOzAp
-OzxiciAvPismbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsvKjxiciAvPismbmJzcDsmbmJzcDsmbmJz
-cDsmbmJzcDsmbmJzcDsqJm5ic3A7WmVyb2VkOiZuYnNwO2EmbmJzcDtoYW5kbGVyJm5ic3A7dGhh
-dCZuYnNwO2xlYXZlcyZuYnNwO3BhcnQmbmJzcDtvZiZuYnNwO2l0cyZuYnNwO3JlcGx5Jm5ic3A7
-dW53cml0dGVuJm5ic3A7bXVzdCZuYnNwO25vdDxiciAvPismbmJzcDsmbmJzcDsmbmJzcDsmbmJz
-cDsmbmJzcDsqJm5ic3A7c2VuZCZuYnNwO3N0YWxlJm5ic3A7aGVhcCZuYnNwO2NvbnRlbnRzJm5i
-c3A7YmFjayZuYnNwO3RvJm5ic3A7dGhlJm5ic3A7cGVlci48YnIgLz4rJm5ic3A7Jm5ic3A7Jm5i
-c3A7Jm5ic3A7Jm5ic3A7Ki88YnIgLz4rJm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7cmVwc19idWZm
-ZXImbmJzcDs9Jm5ic3A7cnRlX3ptYWxsb2MoTlVMTCwmbmJzcDtaWERIX0JBUl9NU0dfUEFZTE9B
-RF9NQVhfTEVOLCZuYnNwOzApOzxiciAvPiZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwO2lm
-Jm5ic3A7KHJlcHNfYnVmZmVyJm5ic3A7PT0mbmJzcDtOVUxMKTxiciAvPiZuYnNwOyZuYnNwOyZu
-YnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwO3JldHVybjs8YnIgLz4mbmJz
-cDsNPGJyIC8+LS0mbmJzcDsNPGJyIC8+Mi4yNy4wPGJyIC8+
-
-
---=====_003_next=====--
-
---=====_002_next=====--
-
---=====_001_next=====--
+I would just treat it as whitespace then. Would be good to allow whitespace after the address for comments etc.
+Like:
+	
+	/* address ends at whitespace or comment */
+	buf[strcspn(buf, "# \t\r\n")] = '\0';
 
