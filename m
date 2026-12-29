@@ -2,78 +2,77 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE476606A31F
-	for <dpdk-dev@archiver.kernel.org>; Tue, 29 Dec 2026 14:45:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F731606A31F
+	for <dpdk-dev@archiver.kernel.org>; Tue, 29 Dec 2026 15:01:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Kad1y+Zg
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ou6TAtnf
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 2924940214;
-	Tue, 29 Dec 2026 15:45:38 +0100 (CET)
-Received: from mail-pl1-x62a.google.com (mail-pl1-x62a.google.com
- [IPv6:2607:f8b0:4864:20::62a])
- by mails.dpdk.org (Postfix) with ESMTPS id A3E1F40214
- for <dev@dpdk.org>; Tue, 29 Dec 2026 15:45:35 +0100 (CET)
-Received: by mail-pl1-x62a.google.com with SMTP id
- d9443c01a7336-2f738ca2c22so37588065ad.2
- for <dev@dpdk.org>; Tue, 29 Dec 2026 06:45:35 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 6FEA5401F7;
+	Tue, 29 Dec 2026 16:01:18 +0100 (CET)
+Received: from mail-pj1-x102e.google.com (mail-pj1-x102e.google.com
+ [IPv6:2607:f8b0:4864:20::102e])
+ by mails.dpdk.org (Postfix) with ESMTPS id 5464F40034
+ for <dev@dpdk.org>; Tue, 29 Dec 2026 16:01:17 +0100 (CET)
+Received: by mail-pj1-x102e.google.com with SMTP id
+ 98e67ed59e1d1-3bca87acdd7so861379a91.0
+ for <dev@dpdk.org>; Tue, 29 Dec 2026 07:01:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1798555534;
- x=1799160334; darn=dpdk.org; 
+ d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1798556476;
+ x=1799161276; darn=dpdk.org; 
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=nRsYJq5c2xUOj4NIDYRq71N8Y07zQ3ofa4kx+UOSxpQ=;
- b=Kad1y+ZglvIBtmmDXhK7qQpruxXjcuvHfuHgbm+TGr37YKUcGXpODHkGcqVmpqK4wv
- woYjgH3AqFUE7PZzoC4Ldd1OptzZ94iDLtI39khT55TQSE5w5uJJbdafF1HB5W38tYfx
- W9xy6WNT6g9Xcewh5NweAo9x/w8cmlxM9hl6zGimK7CYvEPqzJ4ckKo/KyJ6SlVm5zEt
- l4acsp3sX+lICm0nB4Ilo48eMFs7SmV7GYaE3JkWfkciOTHOXU2Jb8+u6kdaPBcTZgd1
- Lcx9TjB0KWxwxmwxgGPQOQExfmguHvgQe0H2NqGtoHgY9ImTCevarB/KVSL+ACdiAKfs
- 4KAg==
+ bh=Bs/KRR/ywrsRbIPb9EEXFS6y96jYwKjsiO+h+fzyUyk=;
+ b=ou6TAtnf8mKbVPBE8EhadPeB8ahMmWa4oDJl8EOhPp9HCYYekdf9dt9OXZXkY24TSU
+ SF0qdOz3BxQvl032QBE5nS8QPtlibG2jsa78gvt4sKYNyGXP5a6bfeom5zwEk/OwxYB4
+ ILCjPDAXWtowI0S/1yXMMU9ZgeB7QXl7lxniVcyTaGU/PyxV9QIc4ItGCk71+U/vDhgL
+ afn1wayh08lpNM8O105RUcGDcwYcT04agL0+CkbNbzHW0beSSQssckV/CjC3II7ev4SL
+ icoLZW0U0154CAmoyZ3RQJCzXaDnng7dWM2jZhBWzOvpf5DCt/8R2t9iadwEc2AdNaa/
+ e7uA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798555534; x=1799160334;
+ d=1e100.net; s=20260707; t=1798556476; x=1799161276;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=nRsYJq5c2xUOj4NIDYRq71N8Y07zQ3ofa4kx+UOSxpQ=;
- b=KtxkO6WnvOVxryu0cx8+oHr7hkHybkxy70t952r24ND1JWijZjEIdzThnp+cYlEGme
- v5LzZwZNfqVOHoX8eykucJoQ+kdR7k0ezFwhf6aCK6ePY0NtmaU4PNLydyhzwoXkYEf3
- C5ZSkWf+Ictpw4fw+o/YKtWQmAmWruggtgi2Q9Z/Of8YMLc6GvM96JoCrGKHoK4fm2/F
- Rrfh2Mx3r5M4O+0mA/6OsBMxzUB/n25hn+kB5EnTymwQGhwo+Q5YiL0jk3FlOvDqio/x
- ZWm77eYes9eyr8raBTcziKhk/O410viLYc/uL6NybZ3Th6GkCep9Tm5maqnoqxPMTBtr
- O8YQ==
-X-Gm-Message-State: AB4q+uEp60N7rcvQQAghCzbfa99ElptlLbtoj0jKpH2D6mA3b7Ufw6lr
- WsbI24jz4fMkW8t8pISUBOx8Pw9/kitUYUNkbHlsSaZFwYIRZxZVaBBrz40U66CyT/0Zd4PaXFn
- xm9kTAck=
-X-Gm-Gg: AZFdTZfGlwVsq8Zf+3dhninNav+MRa/kdyD7TD2Ld0fnCLqWLQ8VSVpUqIu3vD95QGV
- cRCQERAzuhln1u1kcmlRL0AypXbjqMdVPZahJYJ4m9EZkjPFgomVsc06D/nvB/IXAaHkeevQU7l
- YmUx2NePgyNaJ7C3jj26Jsh2mxiLGrlSURAkSP3Y7TASKNrsBsh+jnqXIc5kEC+XAZRIj/qayYs
- 0qvo3RzxtbzR+Uv4WtEUb2UudPA6VGRB/0UOYESeNgnpD73LnAX/gqtT24w4GV6zAyfY4RPH/D5
- qwow7WtaFB8qPyf9f87C4RtlGb17PLqiquWOSoH/PTUsa7xC7WeJB/i7Gw8Bhvqv9+lS7++3Dcr
- voXMQBL5TsGHn0j+B/L9+uqc0d9L79dceP84FYQxn0wXVqf4BfWhWTAR3EQIUUTLiK3j8M17IEB
- 3HNIb9zY/3UtLbCIKiPUCha2N/mno8MIjukUdMe9aaJ5ACzIyqChsv/pMHqfnfEHSX+FgaUndre
- kijIR3ah6RSgZ8GMbh+bt8UVAGVnKn8uBO8c9i/8XDU5kq28YzGKV/M5y7HNP3qJhNuV6+fYQ+/
- QOBCC7ma0hbQ2N1xvjk26qMnItv2dzAhgD77gK2Eogp7f3beosq7UNFBG8evXc9xASefaTJPV1C
- m+CgDYe31PZTm8tbq
-X-Received: by 2002:a17:902:e80a:b0:2f7:61a8:1092 with SMTP id
- d9443c01a7336-2f7723345d5mr187426725ad.44.1798555534125; 
- Tue, 29 Dec 2026 06:45:34 -0800 (PST)
+ bh=Bs/KRR/ywrsRbIPb9EEXFS6y96jYwKjsiO+h+fzyUyk=;
+ b=23buJGodUzAYwx+PZ30dPKxNCZqqUggjdoBBMv/KpcXbF+MxbBwmi6dlJUO3cjl+QZ
+ 2/N4p8Hpyr4dO9ZvBfHl/c6w11qKqm6k0JyD9tHE6+h/8+aQwH8n9LDH69VWL6HfPajZ
+ EsBqYsaI0rXpC19/NxTYtd5GpDTpJU1PV5/hii3/n5/qvgeWhwEukubwHdXDR6ZZlgb3
+ UCozayiZoo6+GV5zVgCRL4CkuBA+H3x4A20ZITA/yJQLXcE0oQ0E46wQrCQG2hYZ0aCa
+ //fZxZbDSKmQzht6hrfeOjhPhw6U440jkBWx2AfjDDHbcrCNp6ajUJ94Bb/XW/9a6esA
+ FWHg==
+X-Gm-Message-State: AB4q+uF01HPZzbN4qC04eIQWleomO1ucOQs00f0S+Moh1Ng3Sibu+CFf
+ HJOucD9ZcLatzEl8lRwg5OjjQsWncCohcD3TvK5udlMl/3c9X2oG3V9kGrl15heAPG3nXw+BK52
+ BnOl+u6E=
+X-Gm-Gg: AZFdTZePubfAFvO5yMvOPEzpkZ+gqCn6uXqhfBIHcdCnJrAYewmj7JasyOnpTqpWwwz
+ pYe9OTipdWJs5rXXtrz2KOiFUMMvPaPPU05przcO64UsEdSRkgwP/OPb/f0Y7V2gaTp+7s7qcNo
+ 5tB+hw8heBZe1YhuQcKL6mhpGvHtyR8ShWdit2HRFKGEVF72zIIO08JuZ3EWNskQbUeCs+qnznV
+ pwbbRKbloFrzhVeAcIauX/+vAVqMLOxRIj7QNjQIwqYWA3iLRh7Q5naBC5P6ckx56aAPo/Wl9nA
+ c5o7CmOIaCJOz1IYUoibvrYdeVkHlrWDv6+L7Qz2fpn4LdZ0hJqtAXakASRXqq7pgIMk27DNjuf
+ CVZ121Q5z36FvxQBsJB57yQWJFiNOemQWW8yK3LvaxQiQhoIyvmcsvxwgK8gq26KkHtFkbzn16K
+ Tv7TurfSFu7DW3GFiWHwL0We7SAyfitEMAGu6FpKIwUJNS+FjHly3/RpXDO+2UZ2JmgLfwiTrqf
+ wn5TgEerH1Rd446UVELXUqF0S77EVhthEaJCNOc32+zyo5uy7Dwx+gV9oIcJ72eW7EGrl/7D1Up
+ QQ9OwkCzhsW2arTrYDVY4KdHmGIU0s9bU50v05o3fK7Qn8VdnwNeFx63AdhQKsGsx/Rjo1ZOIbt
+ ootewMO5biUD1XNrM
+X-Received: by 2002:a17:90b:5346:b0:3b0:a7b5:c044 with SMTP id
+ 98e67ed59e1d1-3bbbaead3b1mr11790226a91.1.1798556475416; 
+ Tue, 29 Dec 2026 07:01:15 -0800 (PST)
 Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f746e6667esm180392635ad.62.2026.12.29.06.45.33
+ 98e67ed59e1d1-3bc659bf16fsm8513797a91.4.2026.12.29.07.01.13
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 06:45:33 -0800 (PST)
-Date: Tue, 29 Dec 2026 06:41:13 -0800
+ Tue, 29 Dec 2026 07:01:14 -0800 (PST)
+Date: Tue, 29 Dec 2026 07:01:12 -0800
 From: Stephen Hemminger <stephen@networkplumber.org>
-To: Dimon Zhao <dimon.zhao@nebula-matrix.com>
-Cc: dev@dpdk.org, Leon Yu <leon.yu@nebula-matrix.com>, Sam Chen
- <sam.chen@nebula-matrix.com>
-Subject: Re: [PATCH v3 1/1] net/nbl: add Draco hardware xstats
-Message-ID: <20261229064059.06c57e41@phoenix.local>
-In-Reply-To: <20261229020916.768389-2-dimon.zhao@nebula-matrix.com>
-References: <20261228034648.46598-2-dimon.zhao@nebula-matrix.com>
- <20261229020916.768389-1-dimon.zhao@nebula-matrix.com>
- <20261229020916.768389-2-dimon.zhao@nebula-matrix.com>
+To: dev@dpdk.org
+Cc: stable@dpdk.org, Chaoyong He <chaoyong.he@corigine.com>, Niklas
+ =?UTF-8?B?U8O2ZGVybHVuZA==?= <niklas.soderlund@corigine.com>
+Subject: Re: [PATCH 2/2] net/nfp: fix out of range port id in flow action
+Message-ID: <20261229070112.52cc76ad@phoenix.local>
+In-Reply-To: <20261228231733.1506248-3-stephen@networkplumber.org>
+References: <20261228231733.1506248-1-stephen@networkplumber.org>
+ <20261228231733.1506248-3-stephen@networkplumber.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
@@ -94,17 +93,25 @@ X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 29 Dec 2026 10:09:16 +0800
-Dimon Zhao <dimon.zhao@nebula-matrix.com> wrote:
+On Mon, 28 Dec 2026 15:16:19 -0800
+Stephen Hemminger <stephen@networkplumber.org> wrote:
 
-> Expose Draco 64-bit Ethernet counters through the xstats API.
+> The id of a PORT_ID flow action is 32 bit wide while a DPDK port id is
+> 16 bit. nfp_flow_action_check_port() passes it to
+> rte_eth_dev_is_valid_port(), which takes a uint16_t, so an id of
+> 0x10000 is narrowed to 0 and accepted as port 0.
 > 
-> Draco GET_ETH_STATS replies start with 48 per-priority packet, byte and
-> drop counters. Their 32-bit packet/drop and 48-bit byte values are not
-> extended to 64-bit totals, so this patch skips them and exposes the
-> 64-bit Ethernet counters that follow.
+> The action is then compiled by nfp_flow_action_output(), which uses the
+> id unnarrowed to index rte_eth_devices[] and reads dev_private from
+> whatever that lands on.
 > 
-> Signed-off-by: Dimon Zhao <dimon.zhao@nebula-matrix.com>
+> Check the range before narrowing. REPRESENTED_PORT carries a uint16_t
+> and is unaffected.
+> 
+> Fixes: 4d946034bf9c ("net/nfp: support basic flow actions")
+> Cc: stable@dpdk.org
+> 
+> Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 > ---
 
-Applied to next-net
+Recheck-request: ci/iol-broadcom-Functional
