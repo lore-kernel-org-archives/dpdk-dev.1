@@ -2,48 +2,48 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48DD9606A31F
-	for <dpdk-dev@archiver.kernel.org>; Thu, 31 Dec 2026 02:41:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D965C606A31F
+	for <dpdk-dev@archiver.kernel.org>; Thu, 31 Dec 2026 02:42:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jaguarmicro.com header.i=@jaguarmicro.com header.a=rsa-sha256 header.s=selector2 header.b=Vuaj/CUb
+	dkim=pass (2048-bit key, unprotected) header.d=jaguarmicro.com header.i=@jaguarmicro.com header.a=rsa-sha256 header.s=selector2 header.b=n7y0en0s
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id E0D044028B;
-	Thu, 31 Dec 2026 03:41:32 +0100 (CET)
-Received: from TYDPR03CU002.outbound.protection.outlook.com
- (mail-japaneastazon11023092.outbound.protection.outlook.com [52.101.127.92])
- by mails.dpdk.org (Postfix) with ESMTPS id 86A3D40232
- for <dev@dpdk.org>; Thu, 31 Dec 2026 03:41:30 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id 285074029D;
+	Thu, 31 Dec 2026 03:41:39 +0100 (CET)
+Received: from SEYPR02CU001.outbound.protection.outlook.com
+ (mail-koreacentralazon11023083.outbound.protection.outlook.com
+ [40.107.44.83]) by mails.dpdk.org (Postfix) with ESMTPS id A0ABD40269
+ for <dev@dpdk.org>; Thu, 31 Dec 2026 03:41:36 +0100 (CET)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=x28+tWK6za9om+qMjXYqPdtkIfVRhwkKN0gXF0J+VtMiWr0hVr3PdbN09e0xFWvTRo6NkcUJCJw2uZQPuiEQ/5TNbRLS8qeOy0Fnv9w8w1LXPlKmLi7WrhRZhWpKsx9xq6vXbgiAoe37ckuh+CWBtMs6FFLCkWrjxm2dcWXzxLKX1sQsgmslOv7sHaNcRyDF4GG3fR37J2vbUpsJlpLszJVL+A0dBF7Z8m+WruK2De1Vn+vMMqUSOI4ntYqrn6/8yQE6/+2m1I8pTy7JtsQ8lx88OB5/02Zc3/+Gcp37mC3KuTTdtqaTxmTRSaoLr5Ekw1DPn9fC01ukFFlFVgPVkg==
+ b=Qx/IlwbM3ul8zEAR0G4SsEWbZnspw+Dk7UFZmwUapc6XmxgX64+ZeQdPedQiVPQuEwN+zwEoUxoFwBw4rhNfazGfB6qR09Udm12+8sLfdo9MSEjnwbcboWgE8+Erar18meBrismCphNsFSCDg0+oSOqyKmBvwGn6YAb1wroIw7s/NIAqdNEdU4ajELCmABiWcp9F0bnmMXFiUCCdB5qmRuJPVZxcXDLdMk8y+AtWEAYIJPaaFMLDstp2xV28gSNPmhDXgqNbMEdG6sGbzgw25GqlQdbZT1nfjzCkrCM0PQveCKzgI9vXCvpnqIYQ3nrR/c/sd9q4bdJUZvIxOvMITQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2TM3rXMgFcApX2lgYqZHi7aWONUGFNxvw8nf9LnERLw=;
- b=QhA4kS3nOF3AiEeUpfyf6c/WpJdJrJrbapaPqp9PconWSsziohw/BggbvrZzBHBN+lV6EejEV2vicenciUFpmTDGaYxd0Z297vYffFiCD4VggqtkLv2tCP1Y+s0iD9QciQiXFqaGEAGALLwB8gy8rztVSX2Vkb2vsaL2ePTY9jJYtoounrp45JnJBcgt7GkxLI9G0jaoIzHzWO2tLYrDTunxFjZ5A6VzxsYKY9ZUoU0uWCbo5NPj+B31TVjuNw8CunNfc/TkxpzUt7ycFb49uqHLNp444YIb0sDzOxhZ/7+xGrSliGLTaVJqnijErv0Ic+fQeHeeYfLtZ2LPJUTXog==
+ bh=OfCnnexujKSBW5FpH8xkzQB6Ebrya1X7mWLtKsaTSN8=;
+ b=f6H0+0n5zh+TyTZMCwayV/jCy53ZDn6iZ5FNG0Fqaq0Q41xntg8WVZ/KGX8FlSU3Eptcf/OkWdWIFaBUqW7smLmiRLeNpYFlWg1KC/fvTZ313Y6iGxfxGV+B1QmSnRi8hWNqvIdHQ3CkQorS9yeCuiArnrPpnNJ7mA0B62emaukx/t53WQ6i6x+mX3twftD5Uy9FuuD59LlOVdq1XuQofiI0BuNafSbndIJ0z+ZqYuwpoCThOVK1bLeieTl5/y/JQDB7FEyqGJO0N6rQ77gfxj5Nw+YzdWqF7zRL0YMHJilXzDm2X6KjNG3K7t5zExCpxOMa43o0OS4CqLy8qu/Esw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=jaguarmicro.com; dmarc=pass action=none
  header.from=jaguarmicro.com; dkim=pass header.d=jaguarmicro.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaguarmicro.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2TM3rXMgFcApX2lgYqZHi7aWONUGFNxvw8nf9LnERLw=;
- b=Vuaj/CUb3q3Cw6zUImsQSY/M9czioZ33/ZycpfZOauMSTE+es4T88Os2iO7IZqCBBXX2nR0envFXuTf42QaitByeTK0AwgYY6qxvfTjssiah5QDhEgj26Qh1ezP4clktmYRKfvG0XI4NL2Yp0qJQzb34AV3121ktTd5DHjxBRP0pa1a4AA+R37KTU7UW4tPqy+CMxt3lHFVZZQsV6tcvyrF4HFIRcnMlGpjTYaYrZ5E/ZUOFS6KE0OACHNoWgfzg9YRnO3177ejV9wtNMZQ6okt8BCDyeHRbN2BUQ4GNB82Ll+SQC+2wF/e4KIvcD0RBqNaRD3w6B4D0utZzNZpXAA==
+ bh=OfCnnexujKSBW5FpH8xkzQB6Ebrya1X7mWLtKsaTSN8=;
+ b=n7y0en0sszAJBX3kVusKCLqhPRAWJBcprxeZET5C4SHNxsEh5qOn/ttvEDY8tgazmEkO1yqRaswHgsb4qblGB7NTqq7XgKJbzomx87cr8+myEerfE7/23Sa5kqC8Gm0Aq8jAvQcmWcGBu5rOsieB6gJFWiGtS4uxu2E1Mbd9aFsNBTJTK9iuNydy0BbSu6Fpps5T2uI3pjoasvccJgXNVOhWYxNQiBMGiDiczzZquZSGXcTCxrdWFQBRz/addveUCW9BM4n+BcrP24JPEADfimObM5h72OBIFCJRXscwSCm39nhno2SXvFUI+BnPmoptgui28XMgk/t9phvEE0ezPg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=jaguarmicro.com;
 Received: from TY0PR06MB5305.apcprd06.prod.outlook.com (2603:1096:400:210::12)
- by OSNPR06MB121535.apcprd06.prod.outlook.com with HTTP via P2P;
- Thu, 31 Dec 2026 02:41:26 +0000
+ by KUXPR06MB8293.apcprd06.prod.outlook.com with HTTP via P2P;
+ Thu, 31 Dec 2026 02:41:32 +0000
 Received: from TY0PR06MB5305.apcprd06.prod.outlook.com
  ([fe80::b027:f83d:d9c2:9edb]) by TY0PR06MB5305.apcprd06.prod.outlook.com
  ([fe80::b027:f83d:d9c2:9edb%3]) with mapi id 15.21.0779.008; Thu, 31 Dec 2026
- 02:41:26 +0000
+ 02:41:32 +0000
 From: Jayden Tian <jayden.tian@jaguarmicro.com>
 To: dev@dpdk.org
 Cc: stephen@networkplumber.org, thomas@monjalon.net, david.marchand@redhat.com,
  gibson.yang@jaguarmicro.com
-Subject: [PATCH v1 13/15] net/jmnd2: support RSS
-Date: Thu, 31 Dec 2026 10:39:14 +0800
-Message-ID: <20261231023917.245044-14-jayden.tian@jaguarmicro.com>
+Subject: [PATCH v1 14/15] net/jmnd2: support packet types
+Date: Thu, 31 Dec 2026 10:39:15 +0800
+Message-ID: <20261231023917.245044-15-jayden.tian@jaguarmicro.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261231023917.245044-1-jayden.tian@jaguarmicro.com>
 References: <20261231023917.245044-1-jayden.tian@jaguarmicro.com>
@@ -54,62 +54,62 @@ X-ClientProxiedBy: JH0PR01CA0088.apcprd01.prod.exchangelabs.com
  (2603:1096:400:210::12)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: TY0PR06MB5305:EE_|OSNPR06MB121535:EE_
+X-MS-TrafficTypeDiagnostic: TY0PR06MB5305:EE_|KUXPR06MB8293:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 76dca851-6839-40d8-a6c5-389af13ff4ae
-request-id: 6375d74d-44eb-4a4c-37f6-08df66e790e8
-X-MS-Office365-Filtering-Correlation-Id: 6375d74d-44eb-4a4c-37f6-08df66e790e8
+client-request-id: b776728d-50f3-42cc-a6c9-40697d016853
+request-id: b169ee63-2b88-4f39-df54-08df66e79401
+X-MS-Office365-Filtering-Correlation-Id: b169ee63-2b88-4f39-df54-08df66e79401
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|261223233116899003|366016|376014|52116014|23010399003|1800799024|56012099006|6133799003|3023799007|22082099003|18002099003|55112099003|261026121527099003|260925022911599003|260925021911599003|260925021311599003|261026135527099003|261026140227099003|261028144727099003|261026130827099003|261009223027099003|261021121427099003|261021135927099003|261021133027099003|261021130227099003|261021123027099003|261022115727099003|261022113327099003|261022105027099003|261022075727099003|261102123227099003|38350700014|10067099003;
-X-Microsoft-Antispam-Message-Info: HcqJ7scoI6Ci0ATAmYopYjxxTbVMSuglHnP2QFGdny0atSVhsIUd9TFHLm19Vcg+uRYMYSKrrS3FtP4zbIUGxS2KtJXK99hUTEtng1tkUmbhVXAXdwdM5JTcxUjcc6LFGSWN8jsrSvtCpTk+WiqFV3PZLpolM+pSGrk82lm7F9kjeO3bbq169cr+zHmit+5fY4JxHq3406/Q5UDuDoxLMXlr01EhwjD4LLllh6TKa8Jv6PqIVgcgsVD01eYKWH+pKgeWhX9lUfNgaa+KyNF1HuK0wToK44P4yRfnjgzT4Dd0UMz5ajNqS8V8vN/zfy5KG3gt5wS6MdYqzCfD50Fj+iTExOWAApxOAdB/Nw+/95oX9r4N0inrBYmimGgXN53A4M1F9/U9eUJhkpCp8FshxonRhDI5eLj0B4xnTJZ1zVxS7C5EpP1K2p6UDE1PbjobRiztF6ncfYmKGWXzYu3DIzKCy5B+4huJ5cYaLC8wihTx0pzDdxv6vGdqtUTxORtq+aeiBEtSznqMIlby7UqFnyWvagU45A7j0zEBGyc4eiHqfFxtnR52qvOwyGnzt5SrGA+VYozaaW9fvRxGd+67ZyoNy7qV7judLp53usdZPnB1AHR7rQlsAyKyTB1lSe/IevWo3kxJyuAgYvYGqPZgDDWppLdUPrspKs61rZoXCudKmb/rGt5xgHUxLr6wcFnTsyX2v8WQEU+pn2OaTkVjCkTEWFztlUTObO14NhE4URA=
+ ARA:13230040|376014|52116014|1800799024|366016|23010399003|261223233116899003|22082099003|18002099003|55112099003|38350700014|10067099003|261009223027099003|261021121427099003|261102123227099003|261021135927099003|261026121527099003|56012099006;
+X-Microsoft-Antispam-Message-Info: zlXQaEOZoPNYmzIMsLhJAlKWXZ/GH4r9Tx5Y+odK7fxnx76gQFOXx80dgfvBgfCq+MXME2lWZDwtNUI8tvow6eCtxNQ1q+WIMuG5LE+rhDxMuPMNghBKLM4n//JDZZyOosOEjjsgd7IXr+4/rua6p/2+C4JVwYBuTGZZfiYp0smPMOxfEAeW5JpXFP9JRC55Ii9NSjDU58mDTBEciZJ4pbSdw5QUJtnOhEVJ48weihpxccWweMtgaKO4szW8aroTmH7GAJ4WKebvuSgNMN2yi0hFumWL1huExnvhGBqzz05CGyTk8lDoV1MahP1SECfnfbuGs5Rckiab/wSEFK+WuDfzSyyH0vUcxfmrzjYX1whF93Wrt/XDXpwKkdsSppGhdXStosxE8beLP9AyeBmwtWMA74nKyjTKwl8CTW6e9j4ZAVuoFyRoyexv/B5tftOoAs606UgkVYBOUihB+VxkmfM3h/rQ8Swcn1uaRsoNFhYEnsYFg1KP7mrwM+XLthEsynll4ytQ8ffev+ZcJNdBkcbaG2AedSJkoRFQNnoqYHH+R1HRQ9HOePbFCeX5T3lO5Qr79PJ9pK35EhmxfErY5CXzjitpkb7Hrpog1LzytiotesOlZACzwI8EgliKI4+ZBG3YwcQq9v0PbGIeavn+ZvFZP0YlvS/EM9CtcM7CjsWq6TDU6sDam4ldWdxxW7CmEIA0uMYQX5VgX2bo9Zt2l3O87+QgRC7XrZ0lekq6NCE=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(261223233116899003)(366016)(376014)(52116014)(23010399003)(1800799024)(56012099006)(6133799003)(3023799007)(22082099003)(18002099003)(55112099003)(261026121527099003)(260925022911599003)(260925021911599003)(260925021311599003)(261026135527099003)(261026140227099003)(261028144727099003)(261026130827099003)(261009223027099003)(261021121427099003)(261021135927099003)(261021133027099003)(261021130227099003)(261021123027099003)(261022115727099003)(261022113327099003)(261022105027099003)(261022075727099003)(261102123227099003)(38350700014)(10067099003);
+ SFS:(13230040)(376014)(52116014)(1800799024)(366016)(23010399003)(261223233116899003)(22082099003)(18002099003)(55112099003)(38350700014)(10067099003)(261009223027099003)(261021121427099003)(261102123227099003)(261021135927099003)(261026121527099003)(56012099006);
  DIR:OUT; SFP:1102; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?4cvL+QIUdB69GpVor41uMHWfJu/trv9H3OFCCEv28kqi9ldMO7xyXD1yzL0b?=
- =?us-ascii?Q?tT085WstansOySQFPp9BwZheM6fLF/KbxrK7QT244By+eWdoXEKxSgJVRqLI?=
- =?us-ascii?Q?a8wVQ7f8jJ5ahZ+0FAaWRf1MZdnF2a7jCUCTtRvUPbDcKJfB8Mlmt7Fs+dJL?=
- =?us-ascii?Q?MRGvGX9Md/hejLlz8+z2d/1P72wfoOHxwnvivHvcXJx7eBUSOGhqOSUNh8hw?=
- =?us-ascii?Q?q5Pr4iH6M0pXLn9H/Zr/kxxSMLcZrV3j2o/Lj3q5qhP/9wHi3tgvQZP5mHny?=
- =?us-ascii?Q?LHGUMt2bvmLAR0SoOGohYDTPsqHzbuDnml1/UR9/Aj8SbizK8sR72pTze3iE?=
- =?us-ascii?Q?dK9ahw3mVefmrJyQJXmcMi5Uvbjz/b20yQXNLaS+7KDdq6vRrxHSBxrg8+q5?=
- =?us-ascii?Q?noR6z5/7EB3lbGxA0fb7T1Roh5dzpNZmpIR8swkRLV9QxxfVHceZj8YBnKwc?=
- =?us-ascii?Q?RrJ+WIovm6fLAFhqWHILfPQlXxCImQ7taQA4OPmRGSKuDxiDYliwKv1GRECF?=
- =?us-ascii?Q?dN6NA73dDKGqOISJV+ahOADeBulbCmwQhE4v4Z+X5uWzbttvKdVCDxOtprRY?=
- =?us-ascii?Q?5KHi+TsG50OJhGfklUMO53K//R+QDroL2Rzu77VZ9DCxzTx2FSrqibDBYcNP?=
- =?us-ascii?Q?+XCEOHh47XMjY1XMG5Do1xdQPdhyI1+kwPEbMP61aCeKwhoMp4u8fe5B9SI1?=
- =?us-ascii?Q?PmtuCtF0ksWDiyoQwTtOlYY/tdbH9Wu1gIc1JkAUJ/sWM2bZCKaib+hQNV3x?=
- =?us-ascii?Q?Zvcnq0wG26IGDekcs4w8uzUKHIOQ/IBqWzSCI9jTrYyloZ5HY4tVAtFCCEdt?=
- =?us-ascii?Q?eLJGg3iM8nl0/V5vEdLqu63GEomTNAUVj7HlHGfqbWf38TkuJfBPv826RUOc?=
- =?us-ascii?Q?L0BDiqjvReBHQgIWwBqsjcXzGoovaWZmPJBtgjryTy8P8CEoeKPjuNw8UWsf?=
- =?us-ascii?Q?QJ2NHKgtVDKDgD9+MDYoO4X9WosyCp87uHXQyittHKTm7DKPur6GArDsW5P6?=
- =?us-ascii?Q?fvXoZwkTZ0uqBlhkkTFi09SS4SqdNQxah8kUt3KkA8kkun0QSE8p/GKsvUMm?=
- =?us-ascii?Q?zJ58YxUVzOcbIwuL9j2Vha+I3m0GjWEEBV6SLtmKOgoLZpNDTp6/Wr7Sd6oi?=
- =?us-ascii?Q?DH1CM1FhMj2CB23C5uEG7J8yXbkFnO7lrcxX7NsA10URm/EG4yjceOJHkLuv?=
- =?us-ascii?Q?xYi7o7rQncWa6lpnjXc2cHr0cnAPPXE1QNNWbYSTF3EPpuy3Tf3bev0SteOC?=
- =?us-ascii?Q?9pIoKTKcNEmowBupYyDUHflWjZRMkTSGDAYkvtf1orkenKXAFdpQwod2gr3i?=
- =?us-ascii?Q?6wOcLB3QXklR+lXxUFamvR3L5hWstkhdAz9nZK0qW//lW9MV4DAKXxFiMvET?=
- =?us-ascii?Q?Dq04AuD2IX5dKCKOeXYVx2OKV27GIjkGsPXMukpfUheN6OS/gtoYcNYpvon7?=
- =?us-ascii?Q?VhKQxRWPlJEqjZmadUSTkOGTYzbATDmp+fu1UUzIBX3PiknNcFbJTAZpw88n?=
- =?us-ascii?Q?n6S47OextHiAp2lzR7kRpm2W0L1xaVChUydmTZOSNhX1/BS1pcNLPLadsRjy?=
- =?us-ascii?Q?g2peNmdrqK4vzKtCUKmIXWdDziZSDK1SsPWepHmz9DlH1U+FtT3lNMSRwl+w?=
- =?us-ascii?Q?JvWn7ZeandPmpmnihWamoX08zrfmIBh2UA7cy5n/cZc0PoUHJK/zRhV65tkL?=
- =?us-ascii?Q?drMgK5aE86jEcEcinCP4edVUg1NM8cLcOhtG1svGCCHTRHPOMIqvg2LAvPCb?=
- =?us-ascii?Q?b8mfnZ+TEvhBtNfxz6QDuAVhMpdzGJ8=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?17O7LXak96EOMLxWzPvskkkRRWIpR68p52V1xk03Yb0phWdANh1RppsKdsWE?=
+ =?us-ascii?Q?7PGaSuBkuvjuGq0ITUUb6KrnCfkHLfvSlFtGsuRsAIIF4i9YbYgxOyZB4tbi?=
+ =?us-ascii?Q?EwzZWsZd/YvgVN+mrMcWyqzs4NmcHjVGhjGHkfCX9c3SKseah/zoBCzjY+zr?=
+ =?us-ascii?Q?Ax6qJ/wrZlA0CaXS6qD3bghjCc81c/snXjw3LPAm1MEQJ05aUc1W31IeAomq?=
+ =?us-ascii?Q?aMXEMYQ4AKR7P0KeKgcSevKFXcLt6WdxrQVOzE3zqozod2x1rUQcEk3xIuv1?=
+ =?us-ascii?Q?DQ7ZPs2kprucFNxp5n4rdy+fSZ2DSeZeIlDlpo6dZ92o3M4mJuvHFj3mvIDX?=
+ =?us-ascii?Q?kAomtBLNTqXyKZG8n6IgqkMQDgzmwNK5hkNL2VNhBlOWUW9XjGh2g/2cKJkd?=
+ =?us-ascii?Q?hVe42UcHfhuH2+JccHbdKblGW+HnHh/QWuT5OYy83ww2DE35QgXNcnnesgly?=
+ =?us-ascii?Q?/+3pIK2tB9pzY2KdsNdYTD4mTHFX/nH2G93DZSJEZgn0zIWyN0FP3wwj/Y+K?=
+ =?us-ascii?Q?KeqNqd3vof0FcfifYjnOxGrgtZ0bwlHQoJoCtB33DahO+4oZlZxB5fz/1GEi?=
+ =?us-ascii?Q?Sb27QmuUl5APvXZD40NlqwqVfI4HaIH4EZM+ljjB6zXnfOs9bRW9f7yCeq5U?=
+ =?us-ascii?Q?xalipPSxN585dHW+vg1i6v+HAFx8mImKzJSpzwHAexRbzdynFYCk48eNYecf?=
+ =?us-ascii?Q?Yxqxfkb0N5MamVZNnhM+Ky1kpeP1LMoTPV4GQkgfs7v2KBxaKo/ENdrZAVrI?=
+ =?us-ascii?Q?4b5C9KCDC0azze/7ghH2/lCzkpxaM8vQCB93IFgGYmoNY31gg4/bn5G9vtvy?=
+ =?us-ascii?Q?M7V5eDnnz/HRVgFKoOcEzA8VpqeGKJBa5rWjXyBHb1sIsCAZSO++fjHf+kha?=
+ =?us-ascii?Q?rNxwHVzb9wX9YFM07c7WBXsBciNICoadd1Nj+UlZH9by2gya5C833E32i6og?=
+ =?us-ascii?Q?fW8e4NCcCidz6f+SlPMUP7ijcCHk8nQfwuFYxhWVA6TWR7Z7D5q1fkjLq69g?=
+ =?us-ascii?Q?4FIr8/HC/jl+NfF/JI+wkG5nyiv9yWzO0DfJr/0NBUWbHn782SXqJQToAGR8?=
+ =?us-ascii?Q?kRqojT/jmm23ipF4frXtv506waKCN6XrsqRuEl+U6KS64rgOwFXnIvZ/6p8l?=
+ =?us-ascii?Q?k7yEtQwOAV4Mf43OKp3Hb+XSnqscfPMcBLqwdz/YZ/GusAMOtw+mlIS9nvXx?=
+ =?us-ascii?Q?a4nPvJLUJpzwi0Xp2h9HnNh2rTBLhqbLrPOtXseIZJtaKyuIQo8tcjJr2F+I?=
+ =?us-ascii?Q?2mG3q+6x3s39gxODn7YoYukFRjcmvo41rQHfKX/rvi+cmVeZ/czjAhRlF4zN?=
+ =?us-ascii?Q?C7SdS/z1sFLzigiOA2XjxhTlPOHh3j4wg7nyU0miVgElyH0HEwKG9NI6NPfk?=
+ =?us-ascii?Q?vG1ZMUWp3qnaXULKjHfwUJAf73xclFdH0Uf3vdY0ovkSrLJGMZwAzosWObod?=
+ =?us-ascii?Q?zMd20xhSn6Gw06v9yugZv5ZQd74Z2ztzUmhNpvdg8wxA04Wf7YydpT7b/yPK?=
+ =?us-ascii?Q?LJOXVB5iIe77aUXn22FFpzhSImmIbeyjbaIJsI+seq5+RVmfJiGHVfII2Fep?=
+ =?us-ascii?Q?T6SbVl8KEMuff8DmBQnkprZcbxMUl0+wQFoHzYXEU3TD4gKuKZZ/wHu80PjA?=
+ =?us-ascii?Q?I40EDZ6F2gEU4D28FsdkeoCSdIB62/NTIbUCBNJ0nx0xaB0RzAsYWWLV3D0/?=
+ =?us-ascii?Q?I+5o98N6iREyh+saEFqou6OgyIFRU46clbAV9nLTHvnAz7NU5NVCGJMZHhb4?=
+ =?us-ascii?Q?7aworKk7gg2YdebRTOhxooaiLsg6AYQ=3D?=
 X-OriginatorOrg: jaguarmicro.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6375d74d-44eb-4a4c-37f6-08df66e790e8
+X-MS-Exchange-CrossTenant-Network-Message-Id: b169ee63-2b88-4f39-df54-08df66e79401
 X-MS-Exchange-CrossTenant-AuthSource: TY0PR06MB5305.apcprd06.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 02:41:26.6490 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 02:41:32.0181 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 1e45a5c2-d3e1-46b3-a0e6-c5ebf6d8ba7b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: dFVZ2QpZaUoZzXkyasOoEoSExNvoIpHE03b+iDkfY9Fcg1XH+TyWPc5zu/d6dPH/C24bePOrFv+6JnjueA8RwlznetOlbGKXEyIfRXrmc9o=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSNPR06MB121535
+X-MS-Exchange-CrossTenant-UserPrincipalName: bc48THDPih842OqV7oa+E/gVo5WzGsPKeWtwJWUWpg7+E+lNHuHvvO5okZnHdKYtddObXQutaPI4neAwlVoIYJyaQQ8xs4Bg9OlH54uU5rM=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUXPR06MB8293
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -122,779 +122,815 @@ List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
 X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,UPPERCASE_50_75,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Support RSS hash configuration, key update and redirection table
-update. The hash value is reported in the mbuf when RSS hash offload
-is enabled.
+Translate the packet type flags of the Rx CQE through a table
+indexed by the L2, L3, L4 and tunnel bits.
 
 Signed-off-by: Jayden Tian <jayden.tian@jaguarmicro.com>
 ---
- doc/guides/nics/features/jmnd2.ini |   3 +
- doc/guides/nics/jmnd2.rst          |  19 ++
- drivers/net/jmnd2/jmnd2.h          |   3 +
- drivers/net/jmnd2/jmnd2_ethdev.c   |  73 ++++++
- drivers/net/jmnd2/jmnd2_features.c |   5 +
- drivers/net/jmnd2/jmnd2_features.h |   3 +-
- drivers/net/jmnd2/jmnd2_rss.c      | 382 +++++++++++++++++++++++++++++
- drivers/net/jmnd2/jmnd2_rss.h      |  67 +++++
- drivers/net/jmnd2/jmnd2_rxtx.c     |  14 ++
- drivers/net/jmnd2/meson.build      |   1 +
- 10 files changed, 569 insertions(+), 1 deletion(-)
- create mode 100644 drivers/net/jmnd2/jmnd2_rss.c
- create mode 100644 drivers/net/jmnd2/jmnd2_rss.h
+ doc/guides/nics/features/jmnd2.ini |   1 +
+ doc/guides/nics/jmnd2.rst          |   1 +
+ drivers/net/jmnd2/jmnd2_ethdev.c   |   1 +
+ drivers/net/jmnd2/jmnd2_rxtx.c     | 676 +++++++++++++++++++++++++++++
+ drivers/net/jmnd2/jmnd2_rxtx.h     |  37 ++
+ 5 files changed, 716 insertions(+)
 
 diff --git a/doc/guides/nics/features/jmnd2.ini b/doc/guides/nics/features/jmnd2.ini
-index 171b231443..8af199902f 100644
+index 8af199902f..c5dbd0d9f3 100644
 --- a/doc/guides/nics/features/jmnd2.ini
 +++ b/doc/guides/nics/features/jmnd2.ini
-@@ -14,6 +14,9 @@ Promiscuous mode     = Y
- Allmulticast mode    = Y
- Unicast MAC filter   = Y
- Multicast MAC filter = Y
-+RSS hash             = Y
-+RSS key update       = Y
-+RSS reta update      = Y
+@@ -18,6 +18,7 @@ RSS hash             = Y
+ RSS key update       = Y
+ RSS reta update      = Y
  CRC offload          = Y
++Packet type parsing  = Y
  Stats per queue      = Y
  Multiprocess aware   = Y
+ Linux                = Y
 diff --git a/doc/guides/nics/jmnd2.rst b/doc/guides/nics/jmnd2.rst
-index 8c00fd0dae..09f3ff914a 100644
+index 09f3ff914a..bed243e8ba 100644
 --- a/doc/guides/nics/jmnd2.rst
 +++ b/doc/guides/nics/jmnd2.rst
-@@ -68,6 +68,8 @@ Features of the JMND2 PMD are:
- - Link state information and link status event
- - Promiscuous and allmulticast mode
- - Unicast and multicast MAC filter
-+- RSS hash on inner or outer headers, with a 40 bytes key
-+- RETA update
+@@ -71,6 +71,7 @@ Features of the JMND2 PMD are:
+ - RSS hash on inner or outer headers, with a 40 bytes key
+ - RETA update
  - CRC keeping
++- Packet type parsing
  - Basic statistics per queue
  - Multi-process, with the data path only in secondary processes
-@@ -215,10 +217,27 @@ and the offloads implemented by the PMD.
-    +-------------------------------------+---------------------------------------+
-    | ``RTE_ETH_RX_OFFLOAD_KEEP_CRC``     |                                       |
-    +-------------------------------------+---------------------------------------+
-+   | ``RTE_ETH_RX_OFFLOAD_RSS_HASH``     | Toeplitz, symmetric Toeplitz or       |
-+   |                                     | simple XOR                            |
-+   +-------------------------------------+---------------------------------------+
-    | ``RTE_ETH_TX_OFFLOAD_MULTI_SEGS``   | always advertised                     |
-    +-------------------------------------+---------------------------------------+
- 
- 
-+Notes for testpmd
-+-----------------
-+
-+testpmd configures RSS for IPv4 only by default.
-+To enable RSS on the other protocols supported by the driver,
-+issue the following commands from the testpmd prompt:
-+
-+.. code-block:: console
-+
-+   testpmd> port stop all
-+   testpmd> port config all rss all
-+   testpmd> port start all
-+
-+
- Usage Example
- -------------
- 
-diff --git a/drivers/net/jmnd2/jmnd2.h b/drivers/net/jmnd2/jmnd2.h
-index 5c74058058..e04a992233 100644
---- a/drivers/net/jmnd2/jmnd2.h
-+++ b/drivers/net/jmnd2/jmnd2.h
-@@ -19,6 +19,7 @@
- #include "jmnd2_common_core.h"
- #include "jmnd2_common_priv.h"
- #include "jmnd2_dev_cmds.h"
-+#include "jmnd2_rss.h"
- #include "jmnd2_features.h"
- #include "jmnd2_logs.h"
- #include "jmnd2_common.h"
-@@ -231,6 +232,8 @@ struct jmnd2_priv {
- 	uint16_t started;
- 	/* Device properties. */
- 	uint8_t link_status;
-+	/* The configuration info of RSS */
-+	struct jmnd2_rss_info rss_info;
- 	struct jmnd2_vport_info vport_info;
- 
- 	bool mtu_inited;
+   (see :ref:`jmnd2_limitations`)
 diff --git a/drivers/net/jmnd2/jmnd2_ethdev.c b/drivers/net/jmnd2/jmnd2_ethdev.c
-index 618514e2cb..d0791a6d45 100644
+index d0791a6d45..7aea55dfbc 100644
 --- a/drivers/net/jmnd2/jmnd2_ethdev.c
 +++ b/drivers/net/jmnd2/jmnd2_ethdev.c
-@@ -7,6 +7,7 @@
- #include <stdio.h>
- #include <errno.h>
- #include <stdint.h>
-+#include <stdbool.h>
- #include <stdlib.h>
- #include <stdarg.h>
- 
-@@ -29,6 +30,7 @@
- #include "jmnd2_rxtx.h"
- #include "jmnd2_logs.h"
- #include "jmnd2_common_core.h"
-+#include "jmnd2_rss.h"
- #include "jmnd2_features.h"
- #include "jmnd2_ethdev.h"
- #include "jmnd2_common.h"
-@@ -404,6 +406,10 @@ jmnd2_dev_configure(struct rte_eth_dev *dev)
- 	uint64_t req_feature = 0;
- 	uint64_t neo_feature = 0;
- 	uint64_t net_feature = hw->features.netdev;
-+	const bool use_app_rss_key =
-+		dev->data->dev_conf.rx_adv_conf.rss_conf.rss_key != NULL;
-+	struct rte_eth_rss_conf rss_conf = {0};
-+	uint8_t rss_key[JMND2_RSS_HASH_KEY_LEN] = {0};
- 
- 	if (rte_eal_process_type() != RTE_PROC_PRIMARY)
- 		return -E_RTE_SECONDARY;
-@@ -411,6 +417,58 @@ jmnd2_dev_configure(struct rte_eth_dev *dev)
- 	JMND2_DRV_LOG(DEBUG, "JMND2 DEV configure, (dev-port: 0x%x-%u).",
- 		      hw->device_id, dev->data->port_id);
- 
-+	if ((dev->data->dev_conf.rxmode.mq_mode & ~RTE_ETH_MQ_RX_RSS_FLAG) != 0) {
-+		JMND2_DRV_LOG(ERR, "port %u unsupported Rx mq_mode 0x%x",
-+			      dev->data->port_id, dev->data->dev_conf.rxmode.mq_mode);
-+		return -EINVAL;
-+	}
-+
-+	if (dev->data->dev_conf.rxmode.mq_mode & RTE_ETH_MQ_RX_RSS_FLAG) {
-+		if (use_app_rss_key &&
-+		    dev->data->dev_conf.rx_adv_conf.rss_conf.rss_key_len !=
-+		    JMND2_RSS_HASH_KEY_LEN) {
-+			JMND2_DRV_LOG(ERR, "port %u RSS key len must be %s Bytes long",
-+				      dev->data->port_id, RTE_STR(JMND2_RSS_HASH_KEY_LEN));
-+			return -EINVAL;
-+		}
-+		memcpy(rss_key,
-+		       use_app_rss_key ?
-+		       dev->data->dev_conf.rx_adv_conf.rss_conf.rss_key :
-+		       jmnd2_rss_hash_default_key,
-+		       JMND2_RSS_HASH_KEY_LEN);
-+		rss_conf.rss_hf = dev->data->dev_conf.rx_adv_conf.rss_conf.rss_hf;
-+		switch (dev->data->dev_conf.rx_adv_conf.rss_conf.algorithm) {
-+		case RTE_ETH_HASH_FUNCTION_DEFAULT:
-+		case RTE_ETH_HASH_FUNCTION_TOEPLITZ:
-+			rss_conf.algorithm = RTE_ETH_HASH_FUNCTION_TOEPLITZ;
-+			break;
-+		case RTE_ETH_HASH_FUNCTION_SIMPLE_XOR:
-+		case RTE_ETH_HASH_FUNCTION_SYMMETRIC_TOEPLITZ:
-+			rss_conf.algorithm = dev->data->dev_conf.rx_adv_conf.rss_conf.algorithm;
-+			break;
-+		default:
-+			JMND2_DRV_LOG(WARNING,
-+				      "port %u unsupported RSS hash algorithm %u, using Toeplitz",
-+				      dev->data->port_id,
-+				      dev->data->dev_conf.rx_adv_conf.rss_conf.algorithm);
-+			rss_conf.algorithm = RTE_ETH_HASH_FUNCTION_TOEPLITZ;
-+			break;
-+		}
-+	} else {
-+		memcpy(rss_key, jmnd2_rss_hash_default_key, JMND2_RSS_HASH_KEY_LEN);
-+		rss_conf.rss_hf = 0;
-+		rss_conf.algorithm = RTE_ETH_HASH_FUNCTION_TOEPLITZ;
-+	}
-+	rss_conf.rss_key = rss_key;
-+	rss_conf.rss_key_len = JMND2_RSS_HASH_KEY_LEN;
-+	ret = jmnd2_rss_hash_update(dev, &rss_conf);
-+	if (ret != 0) {
-+		JMND2_DRV_LOG(ERR, "JMND2 init rss failed, (dev-port: 0x%x-%u).",
-+			      hw->device_id, dev->data->port_id);
-+		return ret;
-+	}
-+	if (dev->data->dev_conf.rxmode.mq_mode & RTE_ETH_MQ_RX_RSS_FLAG)
-+		dev->data->dev_conf.rxmode.offloads |= RTE_ETH_RX_OFFLOAD_RSS_HASH;
- 	jmnd2_handle_offload_features(dev, &net_feature, &req_feature);
- 	neo_feature = req_feature & hw->fs_cap.offloads;
- 
-@@ -1210,6 +1268,7 @@ jmnd2_allmulticast_disable(struct rte_eth_dev *dev)
- static int
- jmnd2_infos_get(struct rte_eth_dev *dev, struct rte_eth_dev_info *info)
- {
-+	uint64_t rss_hash_types = 0;
- 	struct jmnd2_priv *priv = JMND2_DEV_PRIVATE(dev->data->dev_private);
- 
- 	info->min_rx_bufsize = JMND2_MIN_RX_BUFSIZE;
-@@ -1225,11 +1284,21 @@ jmnd2_infos_get(struct rte_eth_dev *dev, struct rte_eth_dev_info *info)
- 	info->max_rx_queues = priv->max_queue_pairs;
- 	info->max_tx_queues = priv->max_queue_pairs;
- 	info->max_mac_addrs = priv->vport_info.uc_num;
-+	info->hash_key_size = JMND2_RSS_HASH_KEY_LEN;
- 	info->speed_capa = JMND2_SPEED_CAPA;
- 
- 	jmnd2_get_rte_offloads(dev, &info->rx_offload_capa);
- 	info->tx_offload_capa |= RTE_ETH_TX_OFFLOAD_MULTI_SEGS;
- 
-+	jmnd2_get_default_rss_config(&rss_hash_types);
-+	info->reta_size = RTE_MIN((uint32_t)priv->dev_attr.rss_max_ind_tbl_len,
-+				  (uint32_t)RTE_ETH_RSS_RETA_SIZE_512);
-+	info->flow_type_rss_offloads = rss_hash_types;
-+	info->rss_algo_capa = RTE_ETH_HASH_ALGO_CAPA_MASK(DEFAULT) |
-+			      RTE_ETH_HASH_ALGO_CAPA_MASK(TOEPLITZ) |
-+			      RTE_ETH_HASH_ALGO_CAPA_MASK(SIMPLE_XOR) |
-+			      RTE_ETH_HASH_ALGO_CAPA_MASK(SYMMETRIC_TOEPLITZ);
-+
- 	info->rx_desc_lim = (struct rte_eth_desc_lim) {
- 		.nb_max = JMND2_MAX_QSIZE,
- 		.nb_min = JMND2_MIN_QSIZE,
-@@ -2090,6 +2159,10 @@ static const struct eth_dev_ops jmnd2_eth_ops = {
- 	.mac_addr_add = jmnd2_mac_addr_add,
- 	.mac_addr_remove = jmnd2_mac_addr_remove,
- 	.set_mc_addr_list = jmnd2_mc_mac_addr_list_set,
-+	.reta_update = jmnd2_rss_reta_update,
-+	.reta_query = jmnd2_rss_reta_query,
-+	.rss_hash_update = jmnd2_rss_hash_update,
-+	.rss_hash_conf_get = jmnd2_rss_hash_conf_get,
- };
- 
- static void
-diff --git a/drivers/net/jmnd2/jmnd2_features.c b/drivers/net/jmnd2/jmnd2_features.c
-index 7b3fad2ff4..01c1698c47 100644
---- a/drivers/net/jmnd2/jmnd2_features.c
-+++ b/drivers/net/jmnd2/jmnd2_features.c
-@@ -25,6 +25,8 @@ jmnd2_handle_offload_features(struct rte_eth_dev *dev, uint64_t *p_net_fs, uint6
- 
- 	if (rxmode->offloads & RTE_ETH_RX_OFFLOAD_KEEP_CRC)
- 		*p_ol_fs |= JMND2_OFFLOAD_F_RX_KEEP_CRC;
-+	if (rxmode->offloads & RTE_ETH_RX_OFFLOAD_RSS_HASH)
-+		*p_ol_fs |= JMND2_OFFLOAD_F_RX_RSS_HASH;
- }
- 
- void
-@@ -39,6 +41,9 @@ jmnd2_get_rte_offloads(struct rte_eth_dev *dev, uint64_t *rx_offloads)
- 
- 	if (ol_fs & JMND2_OFFLOAD_F_RX_KEEP_CRC)
- 		*rx_offloads |= RTE_ETH_RX_OFFLOAD_KEEP_CRC;
-+
-+	/* RSS hash is enabled by firmware by default. */
-+	*rx_offloads |= RTE_ETH_RX_OFFLOAD_RSS_HASH;
- }
- 
- int
-diff --git a/drivers/net/jmnd2/jmnd2_features.h b/drivers/net/jmnd2/jmnd2_features.h
-index 09d08d8fc8..779ad2ce25 100644
---- a/drivers/net/jmnd2/jmnd2_features.h
-+++ b/drivers/net/jmnd2/jmnd2_features.h
-@@ -39,7 +39,8 @@
- #define JMND2_OFFLOAD_F_TX_SEND_ON_TIMESTAMP	RTE_BIT64(43)
- 
- #define JMND2_PMD_SUPPORTED_OFFLOAD_FEATURES	\
--	(JMND2_OFFLOAD_F_RX_KEEP_CRC)
-+	(JMND2_OFFLOAD_F_RX_RSS_HASH | \
-+	JMND2_OFFLOAD_F_RX_KEEP_CRC)
- 
- #define JMND2_TEMPL_RX RTE_BIT32(0)
- #define JMND2_TEMPL_TX RTE_BIT32(1)
-diff --git a/drivers/net/jmnd2/jmnd2_rss.c b/drivers/net/jmnd2/jmnd2_rss.c
-new file mode 100644
-index 0000000000..20510d6a06
---- /dev/null
-+++ b/drivers/net/jmnd2/jmnd2_rss.c
-@@ -0,0 +1,382 @@
-+/* SPDX-License-Identifier: BSD-3-Clause
-+ * Copyright(c) 2026 Shenzhen Yunbao Microsystems Co., Ltd.
-+ * All rights reserved.
-+ */
-+#include <sys/queue.h>
-+#include <stdio.h>
-+#include <errno.h>
-+#include <stdint.h>
-+#include <stdarg.h>
-+
-+#include <rte_common.h>
-+#include <rte_debug.h>
-+#include <rte_eal.h>
-+#include <rte_errno.h>
-+#include <rte_ether.h>
-+#include <ethdev_driver.h>
-+#include <rte_dev.h>
-+
-+#include "jmnd2.h"
-+#include "jmnd2_logs.h"
-+#include "jmnd2_rss.h"
-+#include "jmnd2_common_core.h"
-+
-+#define RSS_L3_SRC	0x8
-+#define RSS_L3_DST	0x4
-+#define RSS_L4_SRC	0x2
-+#define RSS_L4_DST	0x1
-+
-+#define RSS_L2_TYPE	0x4
-+#define RSS_L2_SRC	0x2
-+#define RSS_L2_DST	0x1
-+
-+const uint8_t jmnd2_rss_hash_default_key[JMND2_RSS_HASH_KEY_LEN] = {
-+	0xDA, 0x56, 0x5A, 0x6D,
-+	0xC2, 0x0E, 0x5B, 0x25,
-+	0x3D, 0x25, 0x67, 0x41,
-+	0xB0, 0x8F, 0xA3, 0x43,
-+	0xCB, 0x2B, 0xCA, 0xD0,
-+	0xB4, 0x30, 0x7B, 0xAE,
-+	0xA3, 0x2D, 0xCB, 0x77,
-+	0x0C, 0xF2, 0x30, 0x80,
-+	0x3B, 0xB7, 0x42, 0x6A,
-+	0xFA, 0x01, 0xAC, 0xBE
-+};
-+
-+static const uint64_t jmnd2_supported_hf =
-+	RTE_ETH_RSS_IPV4 | RTE_ETH_RSS_FRAG_IPV4 | RTE_ETH_RSS_NONFRAG_IPV4_TCP |
-+	RTE_ETH_RSS_NONFRAG_IPV4_UDP | RTE_ETH_RSS_NONFRAG_IPV4_SCTP |
-+	RTE_ETH_RSS_NONFRAG_IPV4_OTHER | RTE_ETH_RSS_IPV6 | RTE_ETH_RSS_FRAG_IPV6 |
-+	RTE_ETH_RSS_NONFRAG_IPV6_TCP | RTE_ETH_RSS_NONFRAG_IPV6_UDP |
-+	RTE_ETH_RSS_NONFRAG_IPV6_SCTP | RTE_ETH_RSS_NONFRAG_IPV6_OTHER |
-+	RTE_ETH_RSS_L2_PAYLOAD | RTE_ETH_RSS_PORT | RTE_ETH_RSS_ETH | RTE_ETH_RSS_L3_SRC_ONLY |
-+	RTE_ETH_RSS_L3_DST_ONLY | RTE_ETH_RSS_L4_SRC_ONLY | RTE_ETH_RSS_L4_DST_ONLY |
-+	RTE_ETH_RSS_L2_SRC_ONLY | RTE_ETH_RSS_L2_DST_ONLY | RTE_ETH_RSS_LEVEL_OUTERMOST |
-+	RTE_ETH_RSS_IPV6_EX | RTE_ETH_RSS_IPV6_UDP_EX | RTE_ETH_RSS_IPV6_TCP_EX |
-+	RTE_ETH_RSS_LEVEL_INNERMOST;
-+
-+int
-+jmnd2_get_default_rss_config(uint64_t *rss_hf)
-+{
-+	*rss_hf = jmnd2_supported_hf;
-+	return 0;
-+}
-+
-+static uint64_t jmnd2_get_rss_hash_l3_mask(uint64_t rss_hash_types)
-+{
-+	uint64_t mask = 0;
-+
-+	if (rss_hash_types & RTE_ETH_RSS_L3_SRC_ONLY)
-+		mask |= RSS_L3_SRC;
-+	if (rss_hash_types & RTE_ETH_RSS_L3_DST_ONLY)
-+		mask |= RSS_L3_DST;
-+
-+	if (mask == 0)
-+		mask = RSS_L3_SRC | RSS_L3_DST;
-+	return mask;
-+}
-+
-+static uint64_t jmnd2_get_rss_hash_l4_mask(uint64_t rss_hash_types)
-+{
-+	uint64_t mask = 0;
-+
-+	if (rss_hash_types & RTE_ETH_RSS_L4_SRC_ONLY)
-+		mask |= RSS_L4_SRC;
-+	if (rss_hash_types & RTE_ETH_RSS_L4_DST_ONLY)
-+		mask |= RSS_L4_DST;
-+
-+	if (mask == 0)
-+		mask = RSS_L4_SRC | RSS_L4_DST;
-+	return mask;
-+}
-+
-+static uint64_t
-+jmnd2_get_rss_hash_l3l4_mask(uint64_t rss_hash_types)
-+{
-+	return jmnd2_get_rss_hash_l3_mask(rss_hash_types) |
-+	       jmnd2_get_rss_hash_l4_mask(rss_hash_types);
-+}
-+
-+static uint64_t jmnd2_get_rss_hash_l2_mask(uint64_t rss_hash_types)
-+{
-+	uint64_t mask = 0;
-+
-+	if (rss_hash_types & RTE_ETH_RSS_L2_SRC_ONLY)
-+		mask |= RSS_L2_SRC;
-+	if (rss_hash_types & RTE_ETH_RSS_L2_DST_ONLY)
-+		mask |= RSS_L2_DST;
-+	if (rss_hash_types & RTE_ETH_RSS_L2_PAYLOAD)
-+		mask |= RSS_L2_TYPE;
-+
-+	if (mask == 0)
-+		mask = RSS_L2_SRC | RSS_L2_DST | RSS_L2_TYPE;
-+	return mask;
-+}
-+
-+static void
-+jmnd2_get_rss_hash_mask(uint64_t *hash_mask, uint64_t rss_hash_types)
-+{
-+	uint64_t mask = 0;
-+
-+	if (rss_hash_types & RTE_ETH_RSS_IPV4 ||
-+	    rss_hash_types & RTE_ETH_RSS_NONFRAG_IPV4_OTHER) {
-+		mask |= (jmnd2_get_rss_hash_l3_mask(rss_hash_types) << 12);
-+		rss_hash_types |= RTE_ETH_RSS_NONFRAG_IPV4_TCP;
-+		rss_hash_types |= RTE_ETH_RSS_NONFRAG_IPV4_UDP;
-+		rss_hash_types |= RTE_ETH_RSS_NONFRAG_IPV4_SCTP;
-+	}
-+
-+	if (rss_hash_types & RTE_ETH_RSS_FRAG_IPV4)
-+		mask |= (jmnd2_get_rss_hash_l3_mask(rss_hash_types) << 16);
-+
-+	if (rss_hash_types & RTE_ETH_RSS_NONFRAG_IPV4_TCP)
-+		mask |= (jmnd2_get_rss_hash_l3l4_mask(rss_hash_types) << 4);
-+
-+	if (rss_hash_types & RTE_ETH_RSS_NONFRAG_IPV4_UDP)
-+		mask |= (jmnd2_get_rss_hash_l3l4_mask(rss_hash_types));
-+
-+	if (rss_hash_types & RTE_ETH_RSS_NONFRAG_IPV4_SCTP)
-+		mask |= (jmnd2_get_rss_hash_l3l4_mask(rss_hash_types) << 8);
-+
-+	if (rss_hash_types & RTE_ETH_RSS_IPV6_EX)
-+		rss_hash_types |= RTE_ETH_RSS_IPV6;
-+
-+	if (rss_hash_types & RTE_ETH_RSS_IPV6 ||
-+	    rss_hash_types & RTE_ETH_RSS_NONFRAG_IPV6_OTHER) {
-+		mask |= (jmnd2_get_rss_hash_l3_mask(rss_hash_types) << 32);
-+		rss_hash_types |= RTE_ETH_RSS_NONFRAG_IPV6_TCP;
-+		rss_hash_types |= RTE_ETH_RSS_NONFRAG_IPV6_UDP;
-+		rss_hash_types |= RTE_ETH_RSS_NONFRAG_IPV6_SCTP;
-+	}
-+
-+	if (rss_hash_types & RTE_ETH_RSS_FRAG_IPV6)
-+		mask |= (jmnd2_get_rss_hash_l3_mask(rss_hash_types) << 36);
-+
-+	if (rss_hash_types & RTE_ETH_RSS_IPV6_TCP_EX)
-+		rss_hash_types |= RTE_ETH_RSS_NONFRAG_IPV6_TCP;
-+
-+	if (rss_hash_types & RTE_ETH_RSS_NONFRAG_IPV6_TCP)
-+		mask |= (jmnd2_get_rss_hash_l3l4_mask(rss_hash_types) << 24);
-+
-+	if (rss_hash_types & RTE_ETH_RSS_IPV6_UDP_EX)
-+		rss_hash_types |= RTE_ETH_RSS_NONFRAG_IPV6_UDP;
-+
-+	if (rss_hash_types & RTE_ETH_RSS_NONFRAG_IPV6_UDP)
-+		mask |= (jmnd2_get_rss_hash_l3l4_mask(rss_hash_types) << 20);
-+
-+	if (rss_hash_types & RTE_ETH_RSS_NONFRAG_IPV6_SCTP)
-+		mask |= (jmnd2_get_rss_hash_l3l4_mask(rss_hash_types) << 28);
-+
-+	if (rss_hash_types & RTE_ETH_RSS_L2_PAYLOAD ||
-+	    rss_hash_types & RTE_ETH_RSS_ETH) {
-+		mask |= (jmnd2_get_rss_hash_l2_mask(rss_hash_types) << 40);
-+	}
-+
-+	if (rss_hash_types & RTE_ETH_RSS_PORT) {
-+		mask |= (jmnd2_get_rss_hash_l4_mask(rss_hash_types));
-+		mask |= (jmnd2_get_rss_hash_l4_mask(rss_hash_types) << 4);
-+		mask |= (jmnd2_get_rss_hash_l4_mask(rss_hash_types) << 8);
-+		mask |= (jmnd2_get_rss_hash_l4_mask(rss_hash_types) << 20);
-+		mask |= (jmnd2_get_rss_hash_l4_mask(rss_hash_types) << 24);
-+		mask |= (jmnd2_get_rss_hash_l4_mask(rss_hash_types) << 28);
-+	}
-+	*hash_mask = ~(mask);
-+}
-+
-+int
-+jmnd2_rss_hash_update(struct rte_eth_dev *dev,
-+		      struct rte_eth_rss_conf *rss_conf)
-+{
-+	struct jmnd2_priv *priv = JMND2_DEV_PRIVATE(dev->data->dev_private);
-+	struct jmnd2_rss_info *priv_rss = &priv->rss_info;
-+	struct jmnd_cmd_channel *cmd_channel = jmnd2_get_cmd_channel(dev);
-+	struct jmnd_rss_info rss_info = {0};
-+	int ret;
-+
-+	if (rte_eal_process_type() != RTE_PROC_PRIMARY)
-+		return -E_RTE_SECONDARY;
-+
-+	/* Check rss_hf. */
-+	if ((rss_conf->rss_hf & ~jmnd2_supported_hf) != 0)
-+		return -EINVAL;
-+
-+	/* Check rss_key. */
-+	if (rss_conf->rss_key != NULL && rss_conf->rss_key_len != JMND2_RSS_HASH_KEY_LEN) {
-+		JMND2_DRV_LOG(ERR, "invalid RSS key length:%u, should be:%u",
-+			      rss_conf->rss_key_len, JMND2_RSS_HASH_KEY_LEN);
-+		return -EINVAL;
-+	}
-+
-+	/* Check if consistent with the previous */
-+	if (rss_conf->rss_hf == priv_rss->rss_hf && rss_conf->algorithm == priv_rss->rss_htype) {
-+		if (rss_conf->rss_key == NULL)
-+			return 0;
-+
-+		ret = memcmp(rss_conf->rss_key, priv_rss->rss_key, JMND2_RSS_HASH_KEY_LEN);
-+		if (ret == 0)
-+			return 0;
-+	}
-+
-+	rss_info.set_hash_mask_flag = 1;
-+	rss_info.vport_id = priv->dev_attr.vnic_id;
-+
-+	switch (rss_conf->algorithm) {
-+	case RTE_ETH_HASH_FUNCTION_TOEPLITZ:
-+		rss_info.hash_alg = JMND_HASH_ALGO_TOEPLITZ;
-+		break;
-+	case RTE_ETH_HASH_FUNCTION_SIMPLE_XOR:
-+		rss_info.hash_alg = JMND_HASH_ALGO_XOR;
-+		break;
-+	case RTE_ETH_HASH_FUNCTION_SYMMETRIC_TOEPLITZ:
-+		rss_info.hash_alg = JMND_HASH_ALGO_SYMMETRIC_TOEPLITZ;
-+		break;
-+	default:
-+		rss_info.hash_alg = JMND_HASH_ALGO_TOEPLITZ;
-+		break;
-+	}
-+
-+	switch (rss_conf->rss_hf & RTE_ETH_RSS_LEVEL_MASK) {
-+	case RTE_ETH_RSS_LEVEL_OUTERMOST:
-+		rss_info.ot_tunnel_num = JMND_HASH_LEVEL_OUTER_TUNNEL;
-+		rss_info.it_tunnel_num = JMND_HASH_LEVEL_INNER_TUNNEL;
-+		break;
-+	case RTE_ETH_RSS_LEVEL_INNERMOST:
-+		rss_info.ot_tunnel_num = JMND_HASH_LEVEL_INNER_PACKET;
-+		rss_info.it_tunnel_num = JMND_HASH_LEVEL_INNER_PACKET;
-+		break;
-+	default:
-+		rss_info.ot_tunnel_num = JMND_HASH_LEVEL_INNER_PACKET;
-+		rss_info.it_tunnel_num = JMND_HASH_LEVEL_INNER_PACKET;
-+		break;
-+	}
-+
-+	if (rss_conf->rss_key != NULL) {
-+		rss_info.set_key_flag = 1;
-+		rss_info.key_len = rss_conf->rss_key_len;
-+		memcpy(rss_info.key, rss_conf->rss_key, rss_conf->rss_key_len);
-+	}
-+
-+	jmnd2_get_rss_hash_mask(&rss_info.hash_mask, rss_conf->rss_hf);
-+
-+	ret = jmnd2_cmd_set_rss(cmd_channel, &rss_info);
-+	if (ret != 0) {
-+		JMND2_DRV_LOG(ERR, "Failed to apply new RSS config to the device, ret=%d", ret);
-+		return ret;
-+	}
-+
-+	priv_rss->rss_htype = rss_conf->algorithm;
-+	priv_rss->rss_hf = rss_conf->rss_hf;
-+	if (rss_conf->rss_key != NULL) {
-+		priv_rss->rss_key_len = rss_conf->rss_key_len;
-+		memcpy(priv_rss->rss_key, rss_conf->rss_key, rss_conf->rss_key_len);
-+	}
-+	return 0;
-+}
-+
-+int
-+jmnd2_rss_hash_conf_get(struct rte_eth_dev *dev,
-+			struct rte_eth_rss_conf *rss_conf)
-+{
-+	struct jmnd2_priv *priv = JMND2_DEV_PRIVATE(dev->data->dev_private);
-+	struct jmnd2_rss_info *priv_rss = &priv->rss_info;
-+
-+	if (rss_conf == NULL)
-+		return -EINVAL;
-+
-+	if (rss_conf->rss_key != NULL && rss_conf->rss_key_len >= priv_rss->rss_key_len)
-+		memcpy(rss_conf->rss_key, priv_rss->rss_key, priv_rss->rss_key_len);
-+
-+	rss_conf->rss_key_len = priv_rss->rss_key_len;
-+	rss_conf->rss_hf = priv_rss->rss_hf;
-+	rss_conf->algorithm = priv_rss->rss_htype;
-+	return 0;
-+}
-+
-+int
-+jmnd2_rss_reta_update(struct rte_eth_dev *dev,
-+		      struct rte_eth_rss_reta_entry64 *reta_conf,
-+		      uint16_t reta_size)
-+{
-+	struct jmnd2_priv *priv = JMND2_DEV_PRIVATE(dev->data->dev_private);
-+	struct jmnd2_rss_info *priv_rss = &priv->rss_info;
-+	struct jmnd_cmd_channel *cmd_channel = jmnd2_get_cmd_channel(dev);
-+	struct jmnd_rss_info rss_info = {0};
-+	int ret;
-+	uint32_t idx;
-+	uint32_t shift;
-+	uint32_t reta_size_max = RTE_MIN((uint32_t)priv->dev_attr.rss_max_ind_tbl_len,
-+					 (uint32_t)RTE_ETH_RSS_RETA_SIZE_512);
-+
-+	if (rte_eal_process_type() != RTE_PROC_PRIMARY)
-+		return -E_RTE_SECONDARY;
-+
-+	if (reta_size == 0)
-+		return 0;
-+
-+	if (reta_size > reta_size_max) {
-+		JMND2_DRV_LOG(ERR, "reta_size should not exceed %u", reta_size_max);
-+		return -EINVAL;
-+	}
-+
-+	rss_info.vport_id = priv->dev_attr.vnic_id;
-+	rss_info.set_reta_flag = 1;
-+	rss_info.reta_table_size = reta_size;
-+	memcpy(rss_info.reta_table, priv_rss->rss_ind_tbl, reta_size_max);
-+
-+	for (uint32_t i = 0; i < reta_size; i++) {
-+		idx = i / RTE_ETH_RETA_GROUP_SIZE;
-+		shift = i % RTE_ETH_RETA_GROUP_SIZE;
-+		if ((reta_conf[idx].mask & RTE_BIT64(shift)) == 0)
-+			continue;
-+
-+		if (reta_conf[idx].reta[shift] >= dev->data->nb_rx_queues) {
-+			JMND2_DRV_LOG(ERR, "queue id(%u) should not exceed %u",
-+				      reta_conf[idx].reta[shift], dev->data->nb_rx_queues);
-+			return -EINVAL;
-+		}
-+
-+		rss_info.reta_table[i] = reta_conf[idx].reta[shift];
-+	}
-+
-+	ret = jmnd2_cmd_set_rss(cmd_channel, &rss_info);
-+	if (ret != 0) {
-+		JMND2_DRV_LOG(ERR, "Failed to apply new RSS config to the device, ret=%d", ret);
-+		return ret;
-+	}
-+
-+	priv_rss->rss_ind_tbl_len = reta_size;
-+	for (uint32_t i = 0; i < reta_size; i++) {
-+		idx = i / RTE_ETH_RETA_GROUP_SIZE;
-+		shift = i % RTE_ETH_RETA_GROUP_SIZE;
-+
-+		if ((reta_conf[idx].mask & RTE_BIT64(shift)) != 0)
-+			priv_rss->rss_ind_tbl[i] = reta_conf[idx].reta[shift];
-+	}
-+
-+	return 0;
-+}
-+
-+int
-+jmnd2_rss_reta_query(struct rte_eth_dev *dev,
-+		     struct rte_eth_rss_reta_entry64 *reta_conf,
-+		     uint16_t reta_size)
-+{
-+	struct jmnd2_priv *priv = JMND2_DEV_PRIVATE(dev->data->dev_private);
-+	struct jmnd2_rss_info *priv_rss = &priv->rss_info;
-+	uint32_t idx;
-+	uint32_t shift;
-+	uint32_t reta_size_max = RTE_MIN((uint32_t)priv->dev_attr.rss_max_ind_tbl_len,
-+					 (uint32_t)RTE_ETH_RSS_RETA_SIZE_512);
-+
-+	if (reta_size == 0 || reta_size > reta_size_max)
-+		return -EINVAL;
-+
-+	for (uint32_t i = 0; i < reta_size; i++) {
-+		idx = i / RTE_ETH_RETA_GROUP_SIZE;
-+		shift = i % RTE_ETH_RETA_GROUP_SIZE;
-+		if ((reta_conf[idx].mask & RTE_BIT64(shift)) != 0)
-+			reta_conf[idx].reta[shift] = priv_rss->rss_ind_tbl[i];
-+	}
-+
-+	return 0;
-+}
-diff --git a/drivers/net/jmnd2/jmnd2_rss.h b/drivers/net/jmnd2/jmnd2_rss.h
-new file mode 100644
-index 0000000000..da8725263d
---- /dev/null
-+++ b/drivers/net/jmnd2/jmnd2_rss.h
-@@ -0,0 +1,67 @@
-+/* SPDX-License-Identifier: BSD-3-Clause
-+ * Copyright(c) 2026 Shenzhen Yunbao Microsystems Co., Ltd.
-+ * All rights reserved.
-+ */
-+#ifndef _JMND2_RSS_H_
-+#define _JMND2_RSS_H_
-+
-+#include <rte_ethdev.h>
-+
-+#define JMND2_RSS_HASH_KEY_LEN 40
-+
-+extern const uint8_t jmnd2_rss_hash_default_key[JMND2_RSS_HASH_KEY_LEN];
-+
-+struct jmnd2_rss_info {
-+	uint64_t rss_hf;
-+	uint8_t rss_htype;
-+	uint8_t rss_key_len;
-+	uint8_t rss_key[JMND2_RSS_HASH_KEY_LEN];
-+	uint16_t rss_ind_tbl_len;
-+	uint8_t rss_ind_tbl[RTE_ETH_RSS_RETA_SIZE_512];
-+};
-+
-+enum jmnd2_hash_algo {
-+	JMND_HASH_ALGO_TOEPLITZ = 0,
-+	JMND_HASH_ALGO_SYMMETRIC_TOEPLITZ,
-+	JMND_HASH_ALGO_XOR,
-+};
-+
-+enum jmnd2_rss_hash_level {
-+	/**
-+	 * select inner packet
-+	 */
-+	JMND_HASH_LEVEL_INNER_PACKET = 0,
-+
-+	/**
-+	 * when packet has two tunnel header, use inner tunnel
-+	 * when has one tunnel, use tunnel
-+	 */
-+	JMND_HASH_LEVEL_INNER_TUNNEL,
-+
-+	/**
-+	 * when packet has two tunnel, use outer tunnel
-+	 */
-+	JMND_HASH_LEVEL_OUTER_TUNNEL,
-+};
-+
-+int
-+jmnd2_rss_reta_update(struct rte_eth_dev *dev,
-+		      struct rte_eth_rss_reta_entry64 *reta_conf,
-+		      uint16_t reta_size);
-+
-+int
-+jmnd2_rss_reta_query(struct rte_eth_dev *dev,
-+		     struct rte_eth_rss_reta_entry64 *reta_conf,
-+		     uint16_t reta_size);
-+
-+int
-+jmnd2_rss_hash_update(struct rte_eth_dev *dev,
-+		      struct rte_eth_rss_conf *rss_conf);
-+
-+int
-+jmnd2_rss_hash_conf_get(struct rte_eth_dev *dev,
-+			struct rte_eth_rss_conf *rss_conf);
-+
-+int
-+jmnd2_get_default_rss_config(uint64_t *rss_hash_types);
-+#endif
+@@ -2146,6 +2146,7 @@ static const struct eth_dev_ops jmnd2_eth_ops = {
+ 	.stats_get = jmnd2_stats_get,
+ 	.stats_reset = jmnd2_stats_reset,
+ 	.dev_infos_get = jmnd2_infos_get,
++	.dev_supported_ptypes_get = jmnd2_dev_supported_ptypes_get,
+ 	.mtu_set = jmnd2_mtu_set,
+ 	.rx_queue_start = jmnd2_rx_queue_start,
+ 	.rx_queue_stop = jmnd2_rx_queue_stop,
 diff --git a/drivers/net/jmnd2/jmnd2_rxtx.c b/drivers/net/jmnd2/jmnd2_rxtx.c
-index a85e732ec9..90aae8677b 100644
+index 90aae8677b..a4cf394964 100644
 --- a/drivers/net/jmnd2/jmnd2_rxtx.c
 +++ b/drivers/net/jmnd2/jmnd2_rxtx.c
-@@ -1076,6 +1076,19 @@ jmnd2_handle_cqe_event(struct jnet_queue *jq, uint16_t index)
+@@ -19,6 +19,625 @@
+ #include "jmnd2_common_chl.h"
+ #include "jmnd2_hwrm.h"
+ 
++const uint32_t *
++jmnd2_dev_supported_ptypes_get(struct rte_eth_dev *dev,
++			       size_t *no_of_elements)
++{
++	static const uint32_t ptypes[] = {
++		RTE_PTYPE_L2_ETHER,
++		RTE_PTYPE_L3_IPV4,
++		RTE_PTYPE_L3_IPV4_EXT,
++		RTE_PTYPE_L3_IPV6,
++		RTE_PTYPE_L3_IPV6_EXT,
++		RTE_PTYPE_L4_TCP,
++		RTE_PTYPE_L4_UDP,
++		RTE_PTYPE_L4_FRAG,
++		RTE_PTYPE_L4_NONFRAG,
++		RTE_PTYPE_INNER_L2_ETHER,
++		RTE_PTYPE_INNER_L3_IPV4,
++		RTE_PTYPE_INNER_L3_IPV4_EXT,
++		RTE_PTYPE_INNER_L3_IPV6,
++		RTE_PTYPE_INNER_L3_IPV6_EXT,
++		RTE_PTYPE_INNER_L4_TCP,
++		RTE_PTYPE_INNER_L4_UDP,
++		RTE_PTYPE_INNER_L4_FRAG,
++		RTE_PTYPE_INNER_L4_NONFRAG,
++	};
++
++	if (!dev->rx_pkt_burst)
++		return NULL;
++
++	*no_of_elements = RTE_DIM(ptypes);
++	return ptypes;
++}
++
++/* a table to translate rx_cqe flags to packet type. */
++static const alignas(RTE_CACHE_LINE_SIZE) uint32_t jmnd2_ptype_table[0x360] = {
++	/*
++	 * The index to the array should have:
++	 *  bit[9] - TUNNEL_IP_EXT
++	 *  bit[8] - TUNNEL_IPV6
++	 *  bit[7] - TUNNEL_IPV4
++	 *  bit[6] - UDP
++	 *  bit[5] - TCP
++	 *  bit[4] - IPF
++	 *  bit[3] - IP_EXT
++	 *  bit[2] - IPV6
++	 *  bit[1] - IPV4
++	 *  bit[0] - L2
++	 * giving a total of up to 864 entries.
++	 */
++
++	/* L2 */
++	[0x01] = RTE_PTYPE_L2_ETHER,
++
++	/* L3 */
++	[0x03] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++		     RTE_PTYPE_L4_NONFRAG,
++	[0x05] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++		     RTE_PTYPE_L4_NONFRAG,
++	[0x0b] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++		     RTE_PTYPE_L4_NONFRAG,
++	[0x0d] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++		     RTE_PTYPE_L4_NONFRAG,
++	[0x13] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++		     RTE_PTYPE_L4_FRAG,
++	[0x15] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++		     RTE_PTYPE_L4_FRAG,
++	[0x1b] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++		     RTE_PTYPE_L4_FRAG,
++	[0x1d] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++		     RTE_PTYPE_L4_FRAG,
++
++	/* TCP */
++	[0x23] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++		     RTE_PTYPE_L4_TCP,
++	[0x25] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++		     RTE_PTYPE_L4_TCP,
++	[0x2b] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++		     RTE_PTYPE_L4_TCP,
++	[0x2d] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++		     RTE_PTYPE_L4_TCP,
++	[0x33] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++		     RTE_PTYPE_L4_FRAG,
++	[0x35] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++		     RTE_PTYPE_L4_FRAG,
++	[0x3b] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++		     RTE_PTYPE_L4_FRAG,
++	[0x3d] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++		     RTE_PTYPE_L4_FRAG,
++
++	/* UDP */
++	[0x43] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++		     RTE_PTYPE_L4_UDP,
++	[0x45] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++		     RTE_PTYPE_L4_UDP,
++	[0x4b] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++		     RTE_PTYPE_L4_UDP,
++	[0x4d] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++		     RTE_PTYPE_L4_UDP,
++	[0x53] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++		     RTE_PTYPE_L4_FRAG,
++	[0x55] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++		     RTE_PTYPE_L4_FRAG,
++	[0x5b] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++		     RTE_PTYPE_L4_FRAG,
++	[0x5d] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++		     RTE_PTYPE_L4_FRAG,
++
++	/* Tunneled - L3_IPV4 L2/L3 */
++	[0x81] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++		RTE_PTYPE_INNER_L2_ETHER,
++	[0x82] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++		RTE_PTYPE_INNER_L3_IPV4 | RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x83] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4 |
++		RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x84] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++		RTE_PTYPE_INNER_L3_IPV6 | RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x85] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6 |
++		RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x8a] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++		RTE_PTYPE_INNER_L3_IPV4_EXT | RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x8b] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4_EXT |
++		RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x8c] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++		RTE_PTYPE_INNER_L3_IPV6_EXT | RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x8d] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6_EXT |
++		RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x92] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++		RTE_PTYPE_INNER_L3_IPV4 | RTE_PTYPE_INNER_L4_FRAG,
++	[0x93] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4 |
++		RTE_PTYPE_INNER_L4_FRAG,
++	[0x94] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++		RTE_PTYPE_INNER_L3_IPV6 | RTE_PTYPE_INNER_L4_FRAG,
++	[0x95] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6 |
++		RTE_PTYPE_INNER_L4_FRAG,
++	[0x9a] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++		RTE_PTYPE_INNER_L3_IPV4_EXT | RTE_PTYPE_INNER_L4_FRAG,
++	[0x9b] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4_EXT |
++		RTE_PTYPE_INNER_L4_FRAG,
++	[0x9c] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++		RTE_PTYPE_INNER_L3_IPV6_EXT | RTE_PTYPE_INNER_L4_FRAG,
++	[0x9d] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6_EXT |
++		RTE_PTYPE_INNER_L4_FRAG,
++
++	/* Tunneled - L3_IPV4 TCP */
++	[0xa2] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			RTE_PTYPE_INNER_L3_IPV4 | RTE_PTYPE_INNER_L4_TCP,
++	[0xa3] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4 |
++		     RTE_PTYPE_INNER_L4_TCP,
++	[0xa4] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			 RTE_PTYPE_INNER_L3_IPV6 | RTE_PTYPE_INNER_L4_TCP,
++	[0xa5] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6 |
++		     RTE_PTYPE_INNER_L4_TCP,
++	[0xaa] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			 RTE_PTYPE_INNER_L3_IPV4_EXT | RTE_PTYPE_INNER_L4_TCP,
++	[0xab] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4_EXT |
++		    RTE_PTYPE_INNER_L4_TCP,
++	[0xac] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			 RTE_PTYPE_INNER_L3_IPV6_EXT | RTE_PTYPE_INNER_L4_TCP,
++	[0xad] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6_EXT |
++		     RTE_PTYPE_INNER_L4_TCP,
++	[0xb2] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			 RTE_PTYPE_INNER_L3_IPV4 | RTE_PTYPE_INNER_L4_FRAG,
++	[0xb3] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4 |
++		     RTE_PTYPE_INNER_L4_FRAG,
++	[0xb4] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			 RTE_PTYPE_INNER_L3_IPV6 | RTE_PTYPE_INNER_L4_FRAG,
++	[0xb5] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6 |
++		     RTE_PTYPE_INNER_L4_FRAG,
++	[0xba] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			 RTE_PTYPE_INNER_L3_IPV4_EXT | RTE_PTYPE_INNER_L4_FRAG,
++	[0xbb] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4_EXT |
++		     RTE_PTYPE_INNER_L4_FRAG,
++	[0xbc] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			 RTE_PTYPE_INNER_L3_IPV6_EXT | RTE_PTYPE_INNER_L4_FRAG,
++	[0xbd] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6_EXT |
++		     RTE_PTYPE_INNER_L4_FRAG,
++
++	/* Tunneled - L3_IPV4 UDP */
++	[0xc2] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			 RTE_PTYPE_INNER_L3_IPV4 | RTE_PTYPE_INNER_L4_UDP,
++	[0xc3] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4 |
++		     RTE_PTYPE_INNER_L4_UDP,
++	[0xc4] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			 RTE_PTYPE_INNER_L3_IPV6 | RTE_PTYPE_INNER_L4_UDP,
++	[0xc5] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6 |
++		     RTE_PTYPE_INNER_L4_UDP,
++	[0xca] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			 RTE_PTYPE_INNER_L3_IPV4_EXT | RTE_PTYPE_INNER_L4_UDP,
++	[0xcb] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4_EXT |
++		     RTE_PTYPE_INNER_L4_UDP,
++	[0xcc] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			 RTE_PTYPE_INNER_L3_IPV6_EXT | RTE_PTYPE_INNER_L4_UDP,
++	[0xcd] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6_EXT |
++		     RTE_PTYPE_INNER_L4_UDP,
++	[0xd2] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			 RTE_PTYPE_INNER_L3_IPV4 | RTE_PTYPE_INNER_L4_FRAG,
++	[0xd3] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4 |
++		     RTE_PTYPE_INNER_L4_FRAG,
++	[0xd4] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			 RTE_PTYPE_INNER_L3_IPV6 | RTE_PTYPE_INNER_L4_FRAG,
++	[0xd5] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6 |
++		     RTE_PTYPE_INNER_L4_FRAG,
++	[0xda] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			 RTE_PTYPE_INNER_L3_IPV4_EXT | RTE_PTYPE_INNER_L4_FRAG,
++	[0xdb] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4_EXT |
++		     RTE_PTYPE_INNER_L4_FRAG,
++	[0xdc] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			 RTE_PTYPE_INNER_L3_IPV6_EXT | RTE_PTYPE_INNER_L4_FRAG,
++	[0xdd] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4 |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6_EXT |
++		     RTE_PTYPE_INNER_L4_FRAG,
++
++	/* Tunneled - L3_IPV6 L2/L3 */
++	[0x101] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++		RTE_PTYPE_INNER_L2_ETHER,
++	[0x102] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++		RTE_PTYPE_INNER_L3_IPV4 | RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x103] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4 |
++		RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x104] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++		RTE_PTYPE_INNER_L3_IPV6 | RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x105] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6 |
++		RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x10a] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++		RTE_PTYPE_INNER_L3_IPV4_EXT | RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x10b] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4_EXT |
++		RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x10c] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++		RTE_PTYPE_INNER_L3_IPV6_EXT | RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x10d] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6_EXT |
++		RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x112] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++		RTE_PTYPE_INNER_L3_IPV4 | RTE_PTYPE_INNER_L4_FRAG,
++	[0x113] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4 |
++		RTE_PTYPE_INNER_L4_FRAG,
++	[0x114] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++		RTE_PTYPE_INNER_L3_IPV6 | RTE_PTYPE_INNER_L4_FRAG,
++	[0x115] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6 |
++		RTE_PTYPE_INNER_L4_FRAG,
++	[0x11a] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++		RTE_PTYPE_INNER_L3_IPV4_EXT | RTE_PTYPE_INNER_L4_FRAG,
++	[0x11b] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4_EXT |
++		RTE_PTYPE_INNER_L4_FRAG,
++	[0x11c] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++		RTE_PTYPE_INNER_L3_IPV6_EXT | RTE_PTYPE_INNER_L4_FRAG,
++	[0x11d] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6_EXT |
++		RTE_PTYPE_INNER_L4_FRAG,
++
++	/* Tunneled - L3_IPV6 TCP */
++	[0x122] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			 RTE_PTYPE_INNER_L3_IPV4 | RTE_PTYPE_INNER_L4_TCP,
++	[0x123] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4 |
++		     RTE_PTYPE_INNER_L4_TCP,
++	[0x124] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			 RTE_PTYPE_INNER_L3_IPV6 | RTE_PTYPE_INNER_L4_TCP,
++	[0x125] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6 |
++		     RTE_PTYPE_INNER_L4_TCP,
++	[0x12a] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			RTE_PTYPE_INNER_L3_IPV4_EXT | RTE_PTYPE_INNER_L4_TCP,
++	[0x12b] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4_EXT |
++		    RTE_PTYPE_INNER_L4_TCP,
++	[0x12c] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			 RTE_PTYPE_INNER_L3_IPV6_EXT | RTE_PTYPE_INNER_L4_TCP,
++	[0x12d] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6_EXT |
++		     RTE_PTYPE_INNER_L4_TCP,
++	[0x132] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			 RTE_PTYPE_INNER_L3_IPV4 | RTE_PTYPE_INNER_L4_FRAG,
++	[0x133] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4 |
++		     RTE_PTYPE_INNER_L4_FRAG,
++	[0x134] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			 RTE_PTYPE_INNER_L3_IPV6 | RTE_PTYPE_INNER_L4_FRAG,
++	[0x135] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6 |
++		     RTE_PTYPE_INNER_L4_FRAG,
++	[0x13a] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			 RTE_PTYPE_INNER_L3_IPV4_EXT | RTE_PTYPE_INNER_L4_FRAG,
++	[0x13b] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4_EXT |
++		     RTE_PTYPE_INNER_L4_FRAG,
++	[0x13c] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			 RTE_PTYPE_INNER_L3_IPV6_EXT | RTE_PTYPE_INNER_L4_FRAG,
++	[0x13d] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6_EXT |
++		     RTE_PTYPE_INNER_L4_FRAG,
++
++	/* Tunneled - L3_IPV6 UDP */
++	[0x142] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			 RTE_PTYPE_INNER_L3_IPV4 | RTE_PTYPE_INNER_L4_UDP,
++	[0x143] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4 |
++		     RTE_PTYPE_INNER_L4_UDP,
++	[0x144] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			 RTE_PTYPE_INNER_L3_IPV6 | RTE_PTYPE_INNER_L4_UDP,
++	[0x145] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6 |
++		     RTE_PTYPE_INNER_L4_UDP,
++	[0x14a] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			 RTE_PTYPE_INNER_L3_IPV4_EXT | RTE_PTYPE_INNER_L4_UDP,
++	[0x14b] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4_EXT |
++		     RTE_PTYPE_INNER_L4_UDP,
++	[0x14c] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			 RTE_PTYPE_INNER_L3_IPV6_EXT | RTE_PTYPE_INNER_L4_UDP,
++	[0x14d] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6_EXT |
++		     RTE_PTYPE_INNER_L4_UDP,
++	[0x152] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			 RTE_PTYPE_INNER_L3_IPV4 | RTE_PTYPE_INNER_L4_FRAG,
++	[0x153] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4 |
++		     RTE_PTYPE_INNER_L4_FRAG,
++	[0x154] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			 RTE_PTYPE_INNER_L3_IPV6 | RTE_PTYPE_INNER_L4_FRAG,
++	[0x155] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6 |
++		     RTE_PTYPE_INNER_L4_FRAG,
++	[0x15a] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			 RTE_PTYPE_INNER_L3_IPV4_EXT | RTE_PTYPE_INNER_L4_FRAG,
++	[0x15b] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4_EXT |
++		     RTE_PTYPE_INNER_L4_FRAG,
++	[0x15c] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			 RTE_PTYPE_INNER_L3_IPV6_EXT | RTE_PTYPE_INNER_L4_FRAG,
++	[0x15d] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6 |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6_EXT |
++		     RTE_PTYPE_INNER_L4_FRAG,
++
++	/* Tunneled - L3_IPV4_EXT L2/L3 */
++	[0x281] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++		RTE_PTYPE_INNER_L2_ETHER,
++	[0x282] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++		RTE_PTYPE_INNER_L3_IPV4 | RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x283] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4 |
++		RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x284] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++		RTE_PTYPE_INNER_L3_IPV6 | RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x285] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6 |
++		RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x28a] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++		RTE_PTYPE_INNER_L3_IPV4_EXT | RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x28b] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4_EXT |
++		RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x28c] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++		RTE_PTYPE_INNER_L3_IPV6_EXT | RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x28d] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6_EXT |
++		RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x292] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++		RTE_PTYPE_INNER_L3_IPV4 | RTE_PTYPE_INNER_L4_FRAG,
++	[0x293] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4 |
++		RTE_PTYPE_INNER_L4_FRAG,
++	[0x294] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++		RTE_PTYPE_INNER_L3_IPV6 | RTE_PTYPE_INNER_L4_FRAG,
++	[0x295] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6 |
++		RTE_PTYPE_INNER_L4_FRAG,
++	[0x29a] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++		RTE_PTYPE_INNER_L3_IPV4_EXT | RTE_PTYPE_INNER_L4_FRAG,
++	[0x29b] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4_EXT |
++		RTE_PTYPE_INNER_L4_FRAG,
++	[0x29c] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++		RTE_PTYPE_INNER_L3_IPV6_EXT | RTE_PTYPE_INNER_L4_FRAG,
++	[0x29d] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6_EXT |
++		RTE_PTYPE_INNER_L4_FRAG,
++
++	/* Tunneled - L3_IPV4_EXT TCP */
++	[0x2a2] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			 RTE_PTYPE_INNER_L3_IPV4 | RTE_PTYPE_INNER_L4_TCP,
++	[0x2a3] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4 |
++		     RTE_PTYPE_INNER_L4_TCP,
++	[0x2a4] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			 RTE_PTYPE_INNER_L3_IPV6 | RTE_PTYPE_INNER_L4_TCP,
++	[0x2a5] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6 |
++		     RTE_PTYPE_INNER_L4_TCP,
++	[0x2aa] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			RTE_PTYPE_INNER_L3_IPV4_EXT | RTE_PTYPE_INNER_L4_TCP,
++	[0x2ab] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4_EXT |
++		    RTE_PTYPE_INNER_L4_TCP,
++	[0x2ac] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			 RTE_PTYPE_INNER_L3_IPV6_EXT | RTE_PTYPE_INNER_L4_TCP,
++	[0x2ad] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6_EXT |
++		     RTE_PTYPE_INNER_L4_TCP,
++	[0x2b2] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			 RTE_PTYPE_INNER_L3_IPV4 | RTE_PTYPE_INNER_L4_FRAG,
++	[0x2b3] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4 |
++		     RTE_PTYPE_INNER_L4_FRAG,
++	[0x2b4] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			 RTE_PTYPE_INNER_L3_IPV6 | RTE_PTYPE_INNER_L4_FRAG,
++	[0x2b5] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6 |
++		     RTE_PTYPE_INNER_L4_FRAG,
++	[0x2ba] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			 RTE_PTYPE_INNER_L3_IPV4_EXT | RTE_PTYPE_INNER_L4_FRAG,
++	[0x2bb] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4_EXT |
++		     RTE_PTYPE_INNER_L4_FRAG,
++	[0x2bc] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			 RTE_PTYPE_INNER_L3_IPV6_EXT | RTE_PTYPE_INNER_L4_FRAG,
++	[0x2bd] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6_EXT |
++		     RTE_PTYPE_INNER_L4_FRAG,
++
++	/* Tunneled - L3_IPV4_EXT UDP */
++	[0x2c2] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			 RTE_PTYPE_INNER_L3_IPV4 | RTE_PTYPE_INNER_L4_UDP,
++	[0x2c3] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4 |
++		     RTE_PTYPE_INNER_L4_UDP,
++	[0x2c4] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			 RTE_PTYPE_INNER_L3_IPV6 | RTE_PTYPE_INNER_L4_UDP,
++	[0x2c5] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6 |
++		     RTE_PTYPE_INNER_L4_UDP,
++	[0x2ca] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			 RTE_PTYPE_INNER_L3_IPV4_EXT | RTE_PTYPE_INNER_L4_UDP,
++	[0x2cb] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4_EXT |
++		     RTE_PTYPE_INNER_L4_UDP,
++	[0x2cc] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			 RTE_PTYPE_INNER_L3_IPV6_EXT | RTE_PTYPE_INNER_L4_UDP,
++	[0x2cd] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6_EXT |
++		     RTE_PTYPE_INNER_L4_UDP,
++	[0x2d2] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			 RTE_PTYPE_INNER_L3_IPV4 | RTE_PTYPE_INNER_L4_FRAG,
++	[0x2d3] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4 |
++		     RTE_PTYPE_INNER_L4_FRAG,
++	[0x2d4] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			 RTE_PTYPE_INNER_L3_IPV6 | RTE_PTYPE_INNER_L4_FRAG,
++	[0x2d5] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6 |
++		     RTE_PTYPE_INNER_L4_FRAG,
++	[0x2da] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			 RTE_PTYPE_INNER_L3_IPV4_EXT | RTE_PTYPE_INNER_L4_FRAG,
++	[0x2db] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4_EXT |
++		     RTE_PTYPE_INNER_L4_FRAG,
++	[0x2dc] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			 RTE_PTYPE_INNER_L3_IPV6_EXT | RTE_PTYPE_INNER_L4_FRAG,
++	[0x2dd] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV4_EXT |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6_EXT |
++		     RTE_PTYPE_INNER_L4_FRAG,
++
++	/* Tunneled - L3_IPV6_EXT L2/L3 */
++	[0x301] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++		RTE_PTYPE_INNER_L2_ETHER,
++	[0x302] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++		RTE_PTYPE_INNER_L3_IPV4 | RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x303] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4 |
++		RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x304] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++		RTE_PTYPE_INNER_L3_IPV6 | RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x305] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6 |
++		RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x30a] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++		RTE_PTYPE_INNER_L3_IPV4_EXT | RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x30b] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4_EXT |
++		RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x30c] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++		RTE_PTYPE_INNER_L3_IPV6_EXT | RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x30d] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6_EXT |
++		RTE_PTYPE_INNER_L4_NONFRAG,
++	[0x312] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++		RTE_PTYPE_INNER_L3_IPV4 | RTE_PTYPE_INNER_L4_FRAG,
++	[0x313] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4 |
++		RTE_PTYPE_INNER_L4_FRAG,
++	[0x314] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++		RTE_PTYPE_INNER_L3_IPV6 | RTE_PTYPE_INNER_L4_FRAG,
++	[0x315] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6 |
++		RTE_PTYPE_INNER_L4_FRAG,
++	[0x31a] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++		RTE_PTYPE_INNER_L3_IPV4_EXT | RTE_PTYPE_INNER_L4_FRAG,
++	[0x31b] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4_EXT |
++		RTE_PTYPE_INNER_L4_FRAG,
++	[0x31c] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++		RTE_PTYPE_INNER_L3_IPV6_EXT | RTE_PTYPE_INNER_L4_FRAG,
++	[0x31d] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++		RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6_EXT |
++		RTE_PTYPE_INNER_L4_FRAG,
++
++	/* Tunneled - L3_IPV6_EXT TCP */
++	[0x322] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			 RTE_PTYPE_INNER_L3_IPV4 | RTE_PTYPE_INNER_L4_TCP,
++	[0x323] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4 |
++		     RTE_PTYPE_INNER_L4_TCP,
++	[0x324] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			 RTE_PTYPE_INNER_L3_IPV6 | RTE_PTYPE_INNER_L4_TCP,
++	[0x325] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6 |
++		     RTE_PTYPE_INNER_L4_TCP,
++	[0x32a] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			RTE_PTYPE_INNER_L3_IPV4_EXT | RTE_PTYPE_INNER_L4_TCP,
++	[0x32b] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4_EXT |
++		    RTE_PTYPE_INNER_L4_TCP,
++	[0x32c] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			 RTE_PTYPE_INNER_L3_IPV6_EXT | RTE_PTYPE_INNER_L4_TCP,
++	[0x32d] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6_EXT |
++		     RTE_PTYPE_INNER_L4_TCP,
++	[0x332] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			 RTE_PTYPE_INNER_L3_IPV4 | RTE_PTYPE_INNER_L4_FRAG,
++	[0x333] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4 |
++		     RTE_PTYPE_INNER_L4_FRAG,
++	[0x334] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			 RTE_PTYPE_INNER_L3_IPV6 | RTE_PTYPE_INNER_L4_FRAG,
++	[0x335] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6 |
++		     RTE_PTYPE_INNER_L4_FRAG,
++	[0x33a] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			 RTE_PTYPE_INNER_L3_IPV4_EXT | RTE_PTYPE_INNER_L4_FRAG,
++	[0x33b] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4_EXT |
++		     RTE_PTYPE_INNER_L4_FRAG,
++	[0x33c] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			 RTE_PTYPE_INNER_L3_IPV6_EXT | RTE_PTYPE_INNER_L4_FRAG,
++	[0x33d] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6_EXT |
++		     RTE_PTYPE_INNER_L4_FRAG,
++
++	/* Tunneled - L3_IPV6_EXT UDP */
++	[0x342] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			 RTE_PTYPE_INNER_L3_IPV4 | RTE_PTYPE_INNER_L4_UDP,
++	[0x343] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4 |
++		     RTE_PTYPE_INNER_L4_UDP,
++	[0x344] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			 RTE_PTYPE_INNER_L3_IPV6 | RTE_PTYPE_INNER_L4_UDP,
++	[0x345] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6 |
++		     RTE_PTYPE_INNER_L4_UDP,
++	[0x34a] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			 RTE_PTYPE_INNER_L3_IPV4_EXT | RTE_PTYPE_INNER_L4_UDP,
++	[0x34b] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4_EXT |
++		     RTE_PTYPE_INNER_L4_UDP,
++	[0x34c] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			 RTE_PTYPE_INNER_L3_IPV6_EXT | RTE_PTYPE_INNER_L4_UDP,
++	[0x34d] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6_EXT |
++		     RTE_PTYPE_INNER_L4_UDP,
++	[0x352] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			 RTE_PTYPE_INNER_L3_IPV4 | RTE_PTYPE_INNER_L4_FRAG,
++	[0x353] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4 |
++		     RTE_PTYPE_INNER_L4_FRAG,
++	[0x354] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			 RTE_PTYPE_INNER_L3_IPV6 | RTE_PTYPE_INNER_L4_FRAG,
++	[0x355] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6 |
++		     RTE_PTYPE_INNER_L4_FRAG,
++	[0x35a] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			 RTE_PTYPE_INNER_L3_IPV4_EXT | RTE_PTYPE_INNER_L4_FRAG,
++	[0x35b] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV4_EXT |
++		     RTE_PTYPE_INNER_L4_FRAG,
++	[0x35c] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			 RTE_PTYPE_INNER_L3_IPV6_EXT | RTE_PTYPE_INNER_L4_FRAG,
++	[0x35d] = RTE_PTYPE_L2_ETHER | RTE_PTYPE_L3_IPV6_EXT |
++			 RTE_PTYPE_INNER_L2_ETHER | RTE_PTYPE_INNER_L3_IPV6_EXT |
++		     RTE_PTYPE_INNER_L4_FRAG,
++};
++
+ void
+ jmnd2_init_jq_ring(struct rte_eth_dev *dev, uint16_t queue_idx)
+ {
+@@ -1076,6 +1695,61 @@ jmnd2_handle_cqe_event(struct jnet_queue *jq, uint16_t index)
  	jnet_doorbell_evtq(jq, 1);
  }
  
 +static inline void
-+jmnd2_set_rx_offload(struct rte_mbuf *mbuf, const struct jmnd2_rq_cqe_32B *cqe)
++jmnd2_set_rx_packet_type(struct rte_mbuf *mbuf,
++			 const struct jmnd2_rq_cqe_32B *cqe)
 +{
-+	uint64_t ol_flags = 0;
++	uint32_t idx = 0;
 +
-+	if (cqe->rss_level != 0) {
-+		ol_flags |= RTE_MBUF_F_RX_RSS_HASH;
-+		mbuf->hash.rss = cqe->rss_hash;
++	/*
++	 * The index to the array should have:
++	 *  bit[9] - TUNNEL_IP_EXT
++	 *  bit[8] - TUNNEL_IPV6
++	 *  bit[7] - TUNNEL_IPV4
++	 *  bit[6] - UDP
++	 *  bit[5] - TCP
++	 *  bit[4] - IPF
++	 *  bit[3] - IP_EXT
++	 *  bit[2] - IPV6
++	 *  bit[1] - IPV4
++	 *  bit[0] - L2
++	 * giving a total of up to 864 entries.
++	 */
++
++	if (unlikely(cqe->tunnel_mode == JMND2_RX_TUNNEL_ERROR ||
++		     (cqe->tunnel_mode == JMND2_RX_NOT_TUNNEL && !cqe->l2_valid))) {
++		mbuf->packet_type = RTE_PTYPE_UNKNOWN;
++		return;
 +	}
 +
-+	mbuf->ol_flags |= ol_flags;
++	if (cqe->l2_valid)
++		idx |= JMND2_L2_BIT_POS;
++
++	if (cqe->l3_hdr_type)
++		idx |= (cqe->l3_hdr_type == JMND2_L3_HDR_TYPE_IPV6) ?
++				JMND2_IPV6_BIT_POS : JMND2_IPV4_BIT_POS;
++
++	if (cqe->l4_hdr_type)
++		idx |= (cqe->l4_hdr_type == JMND2_L4_HDR_TYPE_UDP) ?
++				JMND2_UDP_BIT_POS : JMND2_TCP_BIT_POS;
++
++	if (cqe->ip_ext_opts)
++		idx |= JMND2_IP_EXT_BIT_POS;
++
++	if (cqe->ip_frag)
++		idx |= JMND2_IPF_BIT_POS;
++
++	if (cqe->tunnel_mode == JMND2_RX_FIRST_FLOOR_TUNNEL) {
++		idx |= cqe->tunnel_l3_type ? JMND2_TUNNEL_IPV6_BIT_POS : JMND2_TUNNEL_IPV4_BIT_POS;
++		idx |= cqe->tunnel_ip_ext_opts ?  JMND2_TUNNEL_IP_EXT_BIT_POS : 0;
++	} else if (cqe->tunnel_mode == JMND2_RX_SECOND_FLOOR_TUNNEL) {
++		idx |= cqe->outer_l3_type ? JMND2_TUNNEL_IPV6_BIT_POS : JMND2_TUNNEL_IPV4_BIT_POS;
++		idx |= cqe->outer_ip_ext_opts ? JMND2_TUNNEL_IP_EXT_BIT_POS : 0;
++	}
++
++	mbuf->packet_type = jmnd2_ptype_table[idx];
 +}
 +
  static inline void
- jmnd2_rx_reclaim_bufs(struct jnet_queue *jq, uint16_t start_id, uint16_t end_id)
+ jmnd2_set_rx_offload(struct rte_mbuf *mbuf, const struct jmnd2_rq_cqe_32B *cqe)
  {
-@@ -1250,6 +1263,7 @@ jmnd2_dequeue_burst_rx(struct jnet_queue *jq, struct rte_mbuf **rx_pkts, uint32_
+@@ -1087,6 +1761,8 @@ jmnd2_set_rx_offload(struct rte_mbuf *mbuf, const struct jmnd2_rq_cqe_32B *cqe)
+ 	}
  
- 		rte_prefetch0(mbuf);
- 		rte_prefetch1(rte_pktmbuf_mtod(mbuf, void *));
-+		jmnd2_set_rx_offload(mbuf, &cqe[used_idx]);
- 		rx_pkts[i] = mbuf;
+ 	mbuf->ol_flags |= ol_flags;
++
++	jmnd2_set_rx_packet_type(mbuf, cqe);
+ }
  
- 		jq->rxq.next_buf_id = (id + 1) & (jq->que_nentries - 1);
-diff --git a/drivers/net/jmnd2/meson.build b/drivers/net/jmnd2/meson.build
-index c94c6eb895..94a619b638 100644
---- a/drivers/net/jmnd2/meson.build
-+++ b/drivers/net/jmnd2/meson.build
-@@ -15,6 +15,7 @@ sources = files(
-         'jmnd2_features.c',
-         'jmnd2_hwrm.c',
-         'jmnd2_logs.c',
-+        'jmnd2_rss.c',
-         'jmnd2_rxtx.c',
-         'jmnd2_stats.c',
- )
+ static inline void
+diff --git a/drivers/net/jmnd2/jmnd2_rxtx.h b/drivers/net/jmnd2/jmnd2_rxtx.h
+index 0c98cabfec..598eb298a7 100644
+--- a/drivers/net/jmnd2/jmnd2_rxtx.h
++++ b/drivers/net/jmnd2/jmnd2_rxtx.h
+@@ -33,6 +33,41 @@ struct __rte_packed_begin jmnd2_rqe_bd {
+ #define JMND2_RX_CQE_BD_SIZE_MASK 0x7
+ #define JMND2_RX_CQE_BD_TYPE_MASK (0x3 << 3)
+ 
++enum jmnd2_rx_cqe_l3_hdr_type {
++	JMND2_L3_HDR_TYPE_NONE = 0,
++	JMND2_L3_HDR_TYPE_IPV6,
++	JMND2_L3_HDR_TYPE_IPV4,
++	JMND2_L3_HDR_TYPE_END
++};
++
++enum jmnd2_rx_cqe_l4_hdr_type {
++	JMND2_L4_HDR_TYPE_NONE = 0,
++	JMND2_L4_HDR_TYPE_TCP,
++	JMND2_L4_HDR_TYPE_UDP,
++	JMND2_L4_HDR_TYPE_TCP_WITHOUT_ACK,
++	JMND2_L4_HDR_TYPE_TCP_WITH_ACK,
++	JMND2_L4_HDR_TYPE_END
++};
++
++enum jmnd2_rx_cqe_tunnel_mode {
++	JMND2_RX_NOT_TUNNEL = 0,
++	JMND2_RX_TUNNEL_ERROR,
++	JMND2_RX_FIRST_FLOOR_TUNNEL,
++	JMND2_RX_SECOND_FLOOR_TUNNEL,
++	JMND2_RX_TUNNEL_MODE_END
++};
++
++#define JMND2_L2_BIT_POS				RTE_BIT32(0)
++#define JMND2_IPV4_BIT_POS				RTE_BIT32(1)
++#define JMND2_IPV6_BIT_POS				RTE_BIT32(2)
++#define JMND2_IP_EXT_BIT_POS			RTE_BIT32(3)
++#define JMND2_IPF_BIT_POS				RTE_BIT32(4)
++#define JMND2_TCP_BIT_POS				RTE_BIT32(5)
++#define JMND2_UDP_BIT_POS				RTE_BIT32(6)
++#define JMND2_TUNNEL_IPV4_BIT_POS		RTE_BIT32(7)
++#define JMND2_TUNNEL_IPV6_BIT_POS		RTE_BIT32(8)
++#define JMND2_TUNNEL_IP_EXT_BIT_POS		RTE_BIT32(9)
++
+ struct __rte_packed_begin jmnd2_rq_cqe_32B {
+ 	/* dw0 */
+ 	uint16_t bd_size : 3;
+@@ -225,6 +260,8 @@ void jmnd2_set_rxtx_funcs(struct rte_eth_dev *eth_dev);
+ 
+ int jmnd2_rx_queue_mbufs_refill(struct jnet_queue *jq, struct rte_mbuf **cookies, uint16_t num);
+ void jmnd2_rx_queue_mbufs_release(struct jnet_queue *jq);
++const uint32_t *jmnd2_dev_supported_ptypes_get(struct rte_eth_dev *dev,
++					       size_t *no_of_elements);
+ 
+ void jmnd2_init_jq_ring(struct rte_eth_dev *dev, uint16_t queue_idx);
+ int jmnd2_alloc_one_queue(struct rte_eth_dev *dev, uint16_t queue_id, uint16_t queue_nentries,
 -- 
 2.43.0
 
