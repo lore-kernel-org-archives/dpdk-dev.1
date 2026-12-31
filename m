@@ -2,50 +2,115 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1035606A683
-	for <dpdk-dev@archiver.kernel.org>; Thu, 31 Dec 2026 11:30:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B13606A31F
+	for <dpdk-dev@archiver.kernel.org>; Thu, 31 Dec 2026 13:10:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=sna4Cpem
+	dkim=pass (2048-bit key, unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=HPuW+Pp7
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 0B4AB40237;
-	Thu, 31 Dec 2026 12:30:03 +0100 (CET)
-Received: from forward504a.mail.yandex.net (forward504a.mail.yandex.net
- [IPv6:2a02:6b8:c0e:500:1:45:d181:d504])
- by mails.dpdk.org (Postfix) with ESMTPS id 63696401F4;
- Thu, 31 Dec 2026 12:30:01 +0100 (CET)
-Received: from mail-nwsmtp-smtp-production-main-62
- (mail-nwsmtp-smtp-production-main-62.yp-c.yandex.net)
- by forward504a.mail.yandex.net (postfix) with ESMTPS id 7359BC0149;
- Thu, 31 Dec 2026 14:29:59 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-62 with ESMTPSA id
- tTmsKUhZCOs0-GYnRR1WL; Thu, 31 Dec 2026 14:29:58 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
- t=1798716598; bh=bYQK5A9cN1ejV39peYBkCb40NuJOUN8WL7OU21w7xC0=;
- h=In-Reply-To:Cc:Date:References:To:Subject:Message-ID:From;
- b=sna4Cpem/rfPCV07G2U9jbmJGmzjjni/FVFkP/Mppc5g1STQ0a88gLrf396lfzLjk
- BgrdhS4qUuaRZ84Wjq4BVfyIRu9tkH+X4Bw/hvsmoGqz1cp7pwLcfkedzO+a/5dcUX
- nvrJI7GDGZaZ4ZRkCPvVSH045chBmRQfGilZQVY4=
-Authentication-Results: mail-nwsmtp-smtp-production-main-62;
- dkim=pass header.i=@yandex.ru
-Content-Type: multipart/alternative;
- boundary="------------wcLDMaUirAixpUP91D9EdsDk"
-Message-ID: <072d3520-375f-4797-9b02-cf160e5123a8@yandex.ru>
-Date: Thu, 31 Dec 2026 11:29:55 +0000
+	by mails.dpdk.org (Postfix) with ESMTP id 6D0DD40203;
+	Thu, 31 Dec 2026 14:10:04 +0100 (CET)
+Received: from CO1PR03CU002.outbound.protection.outlook.com
+ (mail-westus2azon11010014.outbound.protection.outlook.com [52.101.46.14])
+ by mails.dpdk.org (Postfix) with ESMTPS id 007A8401F4
+ for <dev@dpdk.org>; Thu, 31 Dec 2026 14:10:02 +0100 (CET)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=kliK1/DoWqU51R5qGGkll6zkGRzAR31y0ONXMFvdUyfoLR8+eNzQo9VVen4qJNbPA1pideGVhkA95J2uVZW+esck8oulBaocsp8KHSa6p/pE+K1tL9xVZTBSuVgugsULK3bd+BwVpt4v5a6dq5lVVtKvjUCmAtuoU0xvS+1qeBiCNXTIHWbA0Z3JVawv6uQITyp0aezIjRNkjhF3SGIZlI9WapnfBVmGKl5Nve6otEv2wgt2Ai0M4BSkZD40fWPv9KwakcPSi0ywf0+tjlg55fmUZt7TGY02u7C9ybP18Zxv2dxXZZnGFHFKW9bFGNpgje+hJ4OvoY2iKS4aKxg42A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=F2ASZK3FEZ7gWHntx9iVGvyO+CnpqC3+Sh2cVEj4das=;
+ b=b1KPUv/Yit+lkCIOtaQcdOAtKhmS0HYsW/r7OzkHahKFP2C0iWVGraibwWhlF1I+qG/GG7drC7K+Y8Bmg9JZHDHkdcLKFqGiLJLupje7e7FtAlncRX9PHejelV2hR2TfgVPygFSmTpBMcrx4GmunXCNz5u7Vt7rJyfKBNUHr4zOPLMAOz97M5EKeMPgQsjBPITGIi6ByW1LPoHuj+cwhRpY1TlrQhYuzLAn7Etn+dELeaNd4gNXJ9JMlyVKFwBUdskKY1gNcBb1aD0d5TJmEZ9jFccAJTpTiGFVjWILlk1BauTxq1uuikanVrRvUXFNjkwMsn87rULAAGNKmQZiejw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=altera.com; dmarc=pass action=none header.from=altera.com;
+ dkim=pass header.d=altera.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=altera.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=F2ASZK3FEZ7gWHntx9iVGvyO+CnpqC3+Sh2cVEj4das=;
+ b=HPuW+Pp7HZ9nnOkqauZ1fF3MkYb9F/svf0htEmRYHXX33+UnCmq9p20PLx8fRohgMX6xqGRM3ZU6avi0zJjNhh8xWDD/hb/3fn+YnhUWCBrzipfArelXCBqE4FoifUof8Dm/+PCo6ZKYpKNF44ajTnUc57lZxfT9AwzUEitl/kEc+vcL8vRBCqWWEk+TXmrw+bsE4K9ICOwIoYmwpgERWFMNmz40w1qgOdFRVs6ziV0+vSTWsaUbh5h99NlqjUEKfb4Vz35AFqDyeQH79fMBK8zBnC/rUboiljvQvQNuiUo0ir7TGBBaLdXEP9lPQTorl4vcD2c7A/wWSScdNz1FMg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=altera.com;
+Received: from DS4PR03MB8131.namprd03.prod.outlook.com (2603:10b6:8:280::9) by
+ DM6PR03MB5337.namprd03.prod.outlook.com (2603:10b6:5:229::17) with
+ Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.13; Thu, 31 Dec 2026 13:09:58 +0000
+Received: from DS4PR03MB8131.namprd03.prod.outlook.com
+ ([fe80::5759:ab24:f49c:ac71]) by DS4PR03MB8131.namprd03.prod.outlook.com
+ ([fe80::5759:ab24:f49c:ac71%4]) with mapi id 15.21.0755.012; Thu, 31 Dec 2026
+ 13:09:57 +0000
+From: Cheryl Bansal <cheryl.bansal@altera.com>
+To: David Marchand <david.marchand@redhat.com>
+Cc: Cheryl Bansal <cheryl.bansal@altera.com>, dev@dpdk.org,
+ Chenbo Xia <chenbox@nvidia.com>, Nipun Gupta <nipun.gupta@amd.com>,
+ Anatoly Burakov <anatoly.burakov@intel.com>
+Subject: Re: [PATCH] bus/pci: factor kernel-driver dispatch into ops table
+Date: Thu, 31 Dec 2026 18:39:47 +0530
+Message-Id: <20261231130947.1117944-1-cheryl.bansal@altera.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261207103301.859340-1-david.marchand@redhat.com>
+References: <20261207103301.859340-1-david.marchand@redhat.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SIAPR03CA0028.apcprd03.prod.outlook.com
+ (2603:1096:4:289::16) To DS4PR03MB8131.namprd03.prod.outlook.com
+ (2603:10b6:8:280::9)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] test/ipsec: fix crash on security session creation
-To: Thilak Raj Surendra Babu <s.thilakraj@gmail.com>,
- Konstantin Ananyev <konstantin.ananyev@huawei.com>,
- Vladimir Medvedkin <vladimir.medvedkin@intel.com>,
- Akhil Goyal <gakhil@marvell.com>, anoobj@marvell.com
-Cc: dev@dpdk.org, stable@dpdk.org
-References: <cover.1798690858.git.s.thilakraj@gmail.com>
- <9ad7bbadfc2d0af8b806a8656f6bdd18fde40715.1798690858.git.s.thilakraj@gmail.com>
-Content-Language: en-US
-From: Konstantin Ananyev <konstantin.v.ananyev@yandex.ru>
-In-Reply-To: <9ad7bbadfc2d0af8b806a8656f6bdd18fde40715.1798690858.git.s.thilakraj@gmail.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS4PR03MB8131:EE_|DM6PR03MB5337:EE_
+X-MS-Office365-Filtering-Correlation-Id: 437cbd7c-11e6-4126-62e1-08df673f5e35
+X-MS-Exchange-AtpMessageProperties: SA
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|1800799024|366016|261223233116899003|23010399003|18002099003|55112099003|22082099003|261026121527099003|10067099003|261026140227099003|261028144727099003|261022105027099003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info: lOIhLjE370oFi6nqhOGBUi59soG0EYz63462Ozo0SFWZkcTAJ5NrZQpTV74o1SXhJYySE9GuCfFd3E1UueBH+L/JHV89kNox3UHb/7bzMhFDPKD3LdqAcJBarX5TnLPkLkkUmslQOqq4Lk1OVNbsjHHsrWrvVD3EaodWQ4wNjvUWYFLAweM1sz71B6PkKVFKQAKL4oSeJk4M//fk7LWwUIwaYyHJfKbQyDZzoQpkjIlWfGoa3/uL9qOEK7PXygIAIy/4cQe2O5/kRoeKvvsAndOktBEoI4VrSdu+IkRiOS9t20D/YBLR/awgQ9YxY18tEjebGquWCJJmpr8g8fPTYVsfvkuazaSu8Wc+V2RRMTyJ6fMvkzThodk2kVpnlCd9ogM3m2oBHKx8xeZtDaSQ5gc87v0A1aeHw/7KdiPhafnDPWCw6R4SKrE0ba8yeG757Pgnpld/qcUGlncRF7bo4XipFVklhlSoiBB9QDu2MdIZCs3sI4N000+7FLlL3CIMFDtMPDhf6b+wUADS+IUWz99osKFFtJTvNyKQUPGWoK8+M6FL0zDWqRDrdeREKkoF6ChHcVDe7lHGc7y7wtldmVY901gED/Xdo34AG1CkC4Y9+XJMm80B2BRTPNXkj2FHSZeP+nCG4CN2vHyWGmJNpaOV8jVOdsTEb0K94nf/eoI=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DS4PR03MB8131.namprd03.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(1800799024)(366016)(261223233116899003)(23010399003)(18002099003)(55112099003)(22082099003)(261026121527099003)(10067099003)(261026140227099003)(261028144727099003)(261022105027099003)(11063799006)(56012099006);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?bq2GPaEv2H8YvX1h6yK1AJ0Q95jMPn0cRVAAH79hv3PyUwc8ScaHfg32QXlW?=
+ =?us-ascii?Q?UW9nnew2jzfJ077f+Sdd+vlI9PdhYyVNhNVtswdey+2AWnq27TcZviiMyf2k?=
+ =?us-ascii?Q?VCOCV3zsWkuJq1bsikdmzV8s094OIWJdiI+Vlru9rEYxJAkrKCsuPG+G2ZaT?=
+ =?us-ascii?Q?iAJV4uFz0vJqnuHOUANyApcZpIeT+s1/qDUosRdTbTder69+TCphAYwkLBVE?=
+ =?us-ascii?Q?YaQHx75Eh9Yu54ho/+L+2UP194yjUGqEaWJPvEE269tjHAjI1jUE3evDMtD+?=
+ =?us-ascii?Q?9/Mfvz/veEd45Z3zxmD1iinqwNNS6fsz31wMhAZKmbRGetp35eovWKjbX3m3?=
+ =?us-ascii?Q?U0a2kemNb3cO1aw5TYUEYl8ilRxIA60RN0LckbcT4UwOJJyKWmuAKqVEumbI?=
+ =?us-ascii?Q?JdA4+mMHfS77vQq2yeIMk520QdCYqZ69aQvNkCtsqBXseK/+4UjBjxZjRtuu?=
+ =?us-ascii?Q?5MG0dSkPPPTyznWmSyktEUOTF0Ugu6z/jhyG9TCuIgZNZswCZt5X/fc46NSM?=
+ =?us-ascii?Q?nbpaHHV+wu3qalurTokuSWooCVSPJaFUbHhIzFfkutI1OmIJI5986uwmTWuK?=
+ =?us-ascii?Q?tg6/SMvBuoqnFTNeS5ecJ0XLv23DpOJVM6tiB8oV5XFtMQZvOVcuE3NSg3n7?=
+ =?us-ascii?Q?KT2/gDIQYvOAbALhRf4SAeHb0OEcq7nyc7ws6Khe299hSPxpMgro+FSL78wG?=
+ =?us-ascii?Q?Lr0ONc9vezzRfjiIU9Xr6DH1lKActQzydnaQXjxWWlw1z2YQn07j+xpQBW67?=
+ =?us-ascii?Q?CD8efD9tk56Zcb13Ae+05JQNE8vNtQO+06g2Iy0QEsFHKLAdeJ+tkyPlOI/3?=
+ =?us-ascii?Q?0VDTeaR7a8m5waiF0vyz3E9i4DllPj9kSJZJfrvGYXWLtW/PGWfMb1ibTF9X?=
+ =?us-ascii?Q?SzWHIQ34pSJBSx3JpP8gl4T0UFctldxX0gQ5PmqsDvM/JUMYocQ4DINu7Ewn?=
+ =?us-ascii?Q?/GriGYza/bpNfcBeKP4IIGI8c5GkXqkFbBkPMtL6fA10oI2oPeOgBDcANA5r?=
+ =?us-ascii?Q?ImiQjxa49KG7NMBkps5FppFx3o7FqnxrCj027AHnQ/nHxY9ney86iMnrDwQx?=
+ =?us-ascii?Q?jwS8WqOXlINDwtTTrJrMEuOMqV/nNHxI9OTLICtsXYT27H5NxIqa/DT+UEfJ?=
+ =?us-ascii?Q?sRqk5yCokONbjuKoUxyosCVAVncthu9BxnY7Rvwy1ndkocxPmjuHJgERpc/m?=
+ =?us-ascii?Q?d6jMZ1Nh3GUuRK2fhRr72u3iG6/FtBDkZdxLe3DkhIZYguv7D1fY0HxEdQip?=
+ =?us-ascii?Q?LHG+JPrhg6X6vusQw1PAlZHpS1O2wdCS2MTDp6m5txL8LyDAXUJhFr7r1KRp?=
+ =?us-ascii?Q?Bmncsp8NBMks8ODZMjxOuSs5um2bpprq5Znrqh0wbq+38EwXFF56gsP4nROK?=
+ =?us-ascii?Q?W6owk0YoeceLa2F1DMRzBlWnjH9swNWdgZDWfZ/ksFq3//6fgeZgucAg1d0Y?=
+ =?us-ascii?Q?vrS4ncs9Yj3jqNegM3Sstq46yUA3JNht4RB5CYBugBbiAMAE+fdlaBVxGZXZ?=
+ =?us-ascii?Q?Qm1u6EyBxRI7Gw7++ZUFMx6Ek+5KRIXc7ZodnieygNv+VlufzOyEl1lbYvkM?=
+ =?us-ascii?Q?2JMXaGd7pni0WaVG+ZsMP277cXwu6bIH+vrgm1zUncZnTrBW9qkoRqRHr12l?=
+ =?us-ascii?Q?JvVdJ89/aFVrPaWWeUWdZPfydxA7Kpz2UslgpCgcS0ATGWgAlIIenp77sqW0?=
+ =?us-ascii?Q?OzjYHjTJrEc4zzpSCfR9DLONkDcOqaG2pcavq0bnx+/6LD28PuM2zHNQMpNF?=
+ =?us-ascii?Q?oJz9WZPNRg=3D=3D?=
+X-OriginatorOrg: altera.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 437cbd7c-11e6-4126-62e1-08df673f5e35
+X-MS-Exchange-CrossTenant-AuthSource: DS4PR03MB8131.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 13:09:57.8489 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: fbd72e03-d4a5-4110-adce-614d51f2077a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ZKhrdyjs9I6DSjSgp3Sxh7nBC2vvhsKQlMHcKrLxuoi1Dg9NgvAkFq8zZxmgmuXqR9aMjRWloTqk9xT578gRmgvOTpx9M1DBntyfRERh2BE=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR03MB5337
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -55,206 +120,24 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is a multi-part message in MIME format.
---------------wcLDMaUirAixpUP91D9EdsDk
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Hi David,
 
+I tested this patch on main (8aac630670) with an Altera MCDMA FPGA PF
+bound to vfio-pci (x86_64, Linux 6.6.63, IOVA as VA), using testpmd
+and the MCDMA PMD from our RFC series.
 
-> Since the private mempool of security sessions was removed,
-> rte_security_session_create() calls the session_get_size callback of
-> the security context unconditionally. The dummy context of the IPsec
-> unit tests has none, so ipsec_autotest crashes in its first test with
-> an inline session, and the tests after it never run:
->
->    $ DPDK_TEST=ipsec_autotest dpdk-test --no-huge --vdev crypto_null
->    RTE>>ipsec_autotest
->    Segmentation fault (core dumped)
->
->    #0  0x0000000000000000 in ?? ()
->    #1  rte_security_session_create ()
->    #2  create_sa ()
->    #3  test_ipsec_inline_crypto_inb_burst_null_null_wrapper ()
->
-> Add a session_get_size callback that returns 0: the dummy sessions
-> have no private data.
->
-> Fixes: 3f3fc3308bd0 ("security: remove private mempool usage")
-> Cc:stable@dpdk.org
->
-> Signed-off-by: Thilak Raj Surendra Babu<s.thilakraj@gmail.com>
-> ---
->   .mailmap              | 1 +
->   app/test/test_ipsec.c | 8 ++++++++
->   2 files changed, 9 insertions(+)
->
-> diff --git a/.mailmap b/.mailmap
-> index a0096fb97a..224d4546ac 100644
-> --- a/.mailmap
-> +++ b/.mailmap
-> @@ -1719,6 +1719,7 @@ Thiago Martins<thiagocmartinsc@gmail.com>
->   Thibaut Collet<thibaut.collet@6wind.com>
->   Thierry Herbelot<thierry.herbelot@6wind.com>
->   Thierry Martin<thierry.martin.public@gmail.com>
-> +Thilak Raj Surendra Babu<s.thilakraj@gmail.com>
->   Thinh Tran<thinhtr@linux.vnet.ibm.com>
->   Thiyagarajan P<thiyagarajan.p@amd.com>
->   Thomas F Herbert<therbert@redhat.com>
-> diff --git a/app/test/test_ipsec.c b/app/test/test_ipsec.c
-> index b5a430996d..b02602f517 100644
-> --- a/app/test/test_ipsec.c
-> +++ b/app/test/test_ipsec.c
-> @@ -178,8 +178,16 @@ dummy_sec_destroy(void *device, struct rte_security_session *sess)
->   	return 0;
->   }
->   
-> +static unsigned int
-> +dummy_sec_get_size(void *device)
-> +{
-> +	RTE_SET_USED(device);
-> +	return 0;
-> +}
-> +
->   static const struct rte_security_ops dummy_sec_ops = {
->   	.session_create = dummy_sec_create,
-> +	.session_get_size = dummy_sec_get_size,
->   	.session_destroy = dummy_sec_destroy,
->   };
->   
+The two BARs were mapped at probe and unmapped at exit, and the testpmd
+logs with and without the patch were identical. This only covers
+map/unmap: traffic does not complete with our RFC driver, with or
+without your patch.
 
-Thanks for the catch and for the patch.
-Though looking at it a bit I think the fix is incomplete:
-rte_security_create() shouldn't call instance->ops->session_get_size()
-unconditionally.
-Instead it is has to check that the pointer is not NULL.
-If it is, then I suppose we have two choices:
-a) if session_get_size() is a mandatory ops, then rte_security_session_create() should fail
-b) if it is optional, then just skip the call and set sess_priv_size = 0.
-Something like:
--       sess_priv_size = instance->ops->session_get_size(instance->device);
-+       sess_priv_size = (instance->ops->session_get_size == NULL) ? 0 :
-+               instance->ops->session_get_size(instance->device);
+Not tested: secondary processes, hotplug, FreeBSD and Windows.
 
-I am for variant b).
-Akhil and Anoob what would be your preference here?
-Konstantin
-    
-
-
-
---------------wcLDMaUirAixpUP91D9EdsDk
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  </head>
-  <body>
-    <p><br>
-    </p>
-    <pre class="moz-cite-prefix">
-</pre>
-    <blockquote type="cite"
-cite="mid:9ad7bbadfc2d0af8b806a8656f6bdd18fde40715.1798690858.git.s.thilakraj@gmail.com">
-      <pre wrap="" class="moz-quote-pre">Since the private mempool of security sessions was removed,
-rte_security_session_create() calls the session_get_size callback of
-the security context unconditionally. The dummy context of the IPsec
-unit tests has none, so ipsec_autotest crashes in its first test with
-an inline session, and the tests after it never run:
-
-  $ DPDK_TEST=ipsec_autotest dpdk-test --no-huge --vdev crypto_null
-  RTE&gt;&gt;ipsec_autotest
-  Segmentation fault (core dumped)
-
-  #0  0x0000000000000000 in ?? ()
-  #1  rte_security_session_create ()
-  #2  create_sa ()
-  #3  test_ipsec_inline_crypto_inb_burst_null_null_wrapper ()
-
-Add a session_get_size callback that returns 0: the dummy sessions
-have no private data.
-
-Fixes: 3f3fc3308bd0 ("security: remove private mempool usage")
-Cc: <a class="moz-txt-link-abbreviated" href="mailto:stable@dpdk.org">stable@dpdk.org</a>
-
-Signed-off-by: Thilak Raj Surendra Babu <a class="moz-txt-link-rfc2396E" href="mailto:s.thilakraj@gmail.com">&lt;s.thilakraj@gmail.com&gt;</a>
----
- .mailmap              | 1 +
- app/test/test_ipsec.c | 8 ++++++++
- 2 files changed, 9 insertions(+)
-
-diff --git a/.mailmap b/.mailmap
-index a0096fb97a..224d4546ac 100644
---- a/.mailmap
-+++ b/.mailmap
-@@ -1719,6 +1719,7 @@ Thiago Martins <a class="moz-txt-link-rfc2396E" href="mailto:thiagocmartinsc@gmail.com">&lt;thiagocmartinsc@gmail.com&gt;</a>
- Thibaut Collet <a class="moz-txt-link-rfc2396E" href="mailto:thibaut.collet@6wind.com">&lt;thibaut.collet@6wind.com&gt;</a>
- Thierry Herbelot <a class="moz-txt-link-rfc2396E" href="mailto:thierry.herbelot@6wind.com">&lt;thierry.herbelot@6wind.com&gt;</a>
- Thierry Martin <a class="moz-txt-link-rfc2396E" href="mailto:thierry.martin.public@gmail.com">&lt;thierry.martin.public@gmail.com&gt;</a>
-+Thilak Raj Surendra Babu <a class="moz-txt-link-rfc2396E" href="mailto:s.thilakraj@gmail.com">&lt;s.thilakraj@gmail.com&gt;</a>
- Thinh Tran <a class="moz-txt-link-rfc2396E" href="mailto:thinhtr@linux.vnet.ibm.com">&lt;thinhtr@linux.vnet.ibm.com&gt;</a>
- Thiyagarajan P <a class="moz-txt-link-rfc2396E" href="mailto:thiyagarajan.p@amd.com">&lt;thiyagarajan.p@amd.com&gt;</a>
- Thomas F Herbert <a class="moz-txt-link-rfc2396E" href="mailto:therbert@redhat.com">&lt;therbert@redhat.com&gt;</a>
-diff --git a/app/test/test_ipsec.c b/app/test/test_ipsec.c
-index b5a430996d..b02602f517 100644
---- a/app/test/test_ipsec.c
-+++ b/app/test/test_ipsec.c
-@@ -178,8 +178,16 @@ dummy_sec_destroy(void *device, struct rte_security_session *sess)
- 	return 0;
- }
- 
-+static unsigned int
-+dummy_sec_get_size(void *device)
-+{
-+	RTE_SET_USED(device);
-+	return 0;
-+}
-+
- static const struct rte_security_ops dummy_sec_ops = {
- 	.session_create = dummy_sec_create,
-+	.session_get_size = dummy_sec_get_size,
- 	.session_destroy = dummy_sec_destroy,
- };
- </pre>
-    </blockquote>
-    <pre>Thanks for the catch and for the patch.
-Though looking at it a bit I think the fix is incomplete:
-rte_security_create() shouldn't call instance-&gt;ops-&gt;session_get_size()
-unconditionally.
-Instead it is has to check that the pointer is not NULL.
-If it is, then I suppose we have two choices:
-a) if session_get_size() is a mandatory ops, then rte_security_session_create() should fail
-b) if it is optional, then just skip the call and set sess_priv_size = 0.
-Something like:
--       sess_priv_size = instance-&gt;ops-&gt;session_get_size(instance-&gt;device);
-+       sess_priv_size = (instance-&gt;ops-&gt;session_get_size == NULL) ? 0 :
-+               instance-&gt;ops-&gt;session_get_size(instance-&gt;device);
-
-I am for variant b).
-Akhil and Anoob what would be your preference here?
-Konstantin
-   </pre>
-    <p><br>
-    </p>
-    <p><br>
-    </p>
-    <blockquote type="cite"
-cite="mid:9ad7bbadfc2d0af8b806a8656f6bdd18fde40715.1798690858.git.s.thilakraj@gmail.com">
-      <pre wrap="" class="moz-quote-pre">
-</pre>
-    </blockquote>
-  </body>
-</html>
-
---------------wcLDMaUirAixpUP91D9EdsDk--
+Tested-by: Cheryl Bansal <cheryl.bansal@altera.com>
