@@ -2,71 +2,75 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8920C606A683
-	for <dpdk-dev@archiver.kernel.org>; Thu, 31 Dec 2026 04:26:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7710F606A689
+	for <dpdk-dev@archiver.kernel.org>; Thu, 31 Dec 2026 04:26:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N6my+rFe
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k568T6F1
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 60A7F401E6;
-	Thu, 31 Dec 2026 05:26:43 +0100 (CET)
-Received: from mail-dy1-x132d.google.com (mail-dy1-x132d.google.com
- [IPv6:2607:f8b0:4864:20::132d])
- by mails.dpdk.org (Postfix) with ESMTPS id 266A940117
- for <dev@dpdk.org>; Thu, 31 Dec 2026 05:26:42 +0100 (CET)
-Received: by mail-dy1-x132d.google.com with SMTP id
- 5a478bee46e88-38ab8092b33so11768926eec.1
- for <dev@dpdk.org>; Wed, 30 Dec 2026 20:26:42 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id 54BE240234;
+	Thu, 31 Dec 2026 05:26:54 +0100 (CET)
+Received: from mail-dl1-x122a.google.com (mail-dl1-x122a.google.com
+ [IPv6:2607:f8b0:4864:20::122a])
+ by mails.dpdk.org (Postfix) with ESMTPS id 5298840214
+ for <dev@dpdk.org>; Thu, 31 Dec 2026 05:26:53 +0100 (CET)
+Received: by mail-dl1-x122a.google.com with SMTP id
+ a92af1059eb24-1b546061d58so3023632c88.1
+ for <dev@dpdk.org>; Wed, 30 Dec 2026 20:26:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798691200; x=1799296000; darn=dpdk.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=6kNXSr3JkkSIgzHN6DuDMkAteOkYtN8MkN/RixDyvdA=;
- b=N6my+rFezws3BvXQv4i6azINR/VXbosNVjFdz0HkjaPjOExTCsPpVU1pCewEw156+Q
- /8VVR+Wmp58EWLAQVE+eSAgBJFC7RlJIaLaajK7L0EvHk4z2o5Qfg6g3z5n1YDeavYLS
- kdE6ToKyYLWp5YlhiVTVz9+xtvafEVSLrj6+Sydr0uaYmPF/TEa4gm6VHc9j8MK4WF6H
- BdLpHebVIoROn570JXIp3wc1HvCHdCdJYVSnU3NmXf3EyO9EJpQH4Nk9ksWq2XyNYirs
- wyBleO/W53ECt0+PQbFY3DZd8iv7IPoMsjTPdkYMBmQUaA1bRAANnRWP+Njh9/SJH3dD
- 5dgQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798691200; x=1799296000;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1798691212; x=1799296012; darn=dpdk.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=6kNXSr3JkkSIgzHN6DuDMkAteOkYtN8MkN/RixDyvdA=;
- b=wgfDU/bvqWyjwCJtmmB/Y3GB9UZAC8mytiqprXHlHDVDC6dWKJUNr7wXU8OJrlG7zJ
- T3BIlICa2DzpZ/hC3gnFgGbnkG3ZCJUJVd3Vf+jlZIN+dDORrfY7MnCR4KjXw+Mq7cCH
- WoXL6u/t+62tJUu7ZKfF9P6FB2txD71xeIiwv4heNo16JJEMvCumgJA3J3JbWse/ddfh
- U77I34HN/FkTXPGmKJlA4DwekVnDleH4Bozs+3IvIbOatm7C09v6ExSJ0lZF15Y+oE/b
- FQhMsS2LqXCq62lYtCjz+AChLqzf96S66VT8z76EMxIijh7b5VKkgyoNmdQNcJjicSUr
- Q6/A==
-X-Gm-Message-State: AB4q+uFlNm0zuB6r/7wrSklXnBap27UIkjcUjOcNA1dDqnXGOBvKxrHO
- LEOnHuSquOmmiLU3woL+LUf49sAPIcva+G+i42m8mesn9+9hOoy1cOuv
-X-Gm-Gg: AZFdTZffpOSlUs2+LnvoaH+2nXnkHUiSlc3QzQMuqhb4GQH5KtPwOpI9OKf76XnZm8H
- lxWZNkdp/gNhM0h0L5/RNofjtRZO2fysfQgoBMEGkLhO2gHrSbpbdtK9gh1LdXPRa+uSJZQD0lt
- O0AeZ2So6+FmPrZEeUlGvrz9XK4UbCYtJuXxU9bOdreKM2xQcqyUodaazcnf4z5jN3NKxO7cj6x
- ZQCI54aMp9TsJ0+6Vh6W+eCVDgto0PHMk6JdmyGc+2FuhXMUyZdxUkqGhnxdKT7T/EiOnhUCA0j
- S/5ByfHqM8Yv89rATNQz6VQcxia1KvWCrEvoJ6uRAC63pRVFbAXsqVYhxEKa+5CZmf1hvnx6obJ
- NmHjomW0zj7YVYZPCHs8hrHYO5/hNtzPUasfnwQr2qxSu45RXFRYiYWJM8rKbuCxaVp1MHb4E2f
- 4KDxM8sI8xF43WBkzisCz2Z+Y7wl/h+FuMyDI8nW7yl4ns2zB/86Ibxipq3/o4y95QhaPPKgaZ/
- b1MXwkTADO7E7YHMd4Jh67HfBJnIYXKGLKPsvQV0JPyrfoLSRWyQPYE5+swsgjOAeS/QpAczQ4g
- AwCJ96MYr6pJFaR2EKHSrzkVtMB6ixxN3E1lBNzJrh+3fukSTw==
-X-Received: by 2002:a05:7300:f692:b0:38a:808c:bc57 with SMTP id
- 5a478bee46e88-38b278e403cmr39652819eec.22.1798691200168; 
- Wed, 30 Dec 2026 20:26:40 -0800 (PST)
+ bh=XkPnCixHSO0kVJiK+m2W2gUUEDS7HaHPiITpXVUE4ys=;
+ b=k568T6F1C6IYNttoA6BDS436MqztApTwQflh9hy8m5VOMhdg3VhkQTCs0JcKXLpzHW
+ a5nduDmaOpKI9HvL3EVBB0IupffRpgNLhQJYd9EZt3quUR4/FvOypCqTOCE7e3IW8wzN
+ gi4PjysKaSNDxUrsXb6FzXr7G6QbvGWiYWjv5E49KBIrHjdPk66uhCS7oixHDxrLFDMy
+ AOSCZ47IjB6NYL8iP4XsXpQSBeXoJrdKuUhZfoQqxMRBaKrpkOaCxkbTbxjuj0V+k+lJ
+ GENYsoOskkItuZ/6WQD1i0lxuyQW4kNTeZaTwIeZzH5R5/8LZRo+pNWCsJF0XIMnMyZM
+ 0LRQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798691212; x=1799296012;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=XkPnCixHSO0kVJiK+m2W2gUUEDS7HaHPiITpXVUE4ys=;
+ b=nhIyHyElpWoVHIGhAQBOz199rzZN9mBhNVGkXV+X0YZB8rQib+kL6D4qN6CbLvisZR
+ MKSFoUpacl3vUITRbKWawECp2544UzAQ+5QYS7Fhc6ICHMJeqS6sEa6zMMXUv3HUWoGB
+ mltSW6PC5rlgESydQYr25/LifLwur0ZAgnNW+d73qy0nxVJTwMKCXEQ+S3/3B87f8GxK
+ lmLFotnp3a0qGB4nxIYcQPzXKgA+UxiqxSUximn7LUgwyzqJDx9UwPlAwLGOO36mOtye
+ 5WWVCm+DM6zxGQh7jNt352QW7OEFPWf8QJwQWsvloDpots/Gry1lB3gBtOr7gjaP2fl0
+ J0Kg==
+X-Gm-Message-State: AB4q+uEbhCpsnL705DmwLKXWJRMYlsqXF8TAZgMe2FsMM+YArbXRuNvi
+ qeLRiJBPwQ4Fq/7PNxYn3xosp9GwrNiLRqACaQWGFU30Lr2UPu5phhd9
+X-Gm-Gg: AZFdTZdIde/CnQq8z6OtWmfmPmRvXMNOXR1InvXgK1x53fevDWDTUcb4EGPJLWAtTOU
+ 19yAa1LAvypZoz8t4JYQ/Vgh0weAn/4g/dUAbs3mYxcEQUoWb1sp/XQxL0X7dio2Tqpg6JFbx4W
+ xw0hZ1mZBEosDTcgwp5TI1khZ8hlmHMOmvKgvwxHCAsU59TKFcLMLgD03AEVt7P01MQdF0sbjgY
+ QTsNOKrwyGlvf8Y+jrS8jx8P0yVOg7OZlLQW3lxTNEs3ga1rw+JC3rEKtHou1u/S/14xSawBGOC
+ vS4fpFi26VeHp/4mNaZgC37Bri0lo9WM22PIDU8rqSxFcd5RkUlSy66s3ALm38Ysly35a3wLfHh
+ 0iq8wmfbJiSAH0OoJRdr+v2ZKFxAVatKP2JEoG9d1nItF3YJXzOWTAiPOUZTLgzh6TrHwmf57mF
+ C46wZXSfcLYw8GwN6OsEYfeOlJlKLHQe5i/lN4/ypDVdhOTJixLnVnzWxaCz20oGvMmozkGBKqu
+ VROAqkUQlcmObsiCfaSTf5N6ROtmKfRXMP7X/5zISbdOJfypNUquBqN6ioJtHVhVE5Xg1wYioHf
+ XY/F7/xNofmVHmRPK0fdgD3kRGaKHsytFIHuUQZ+5CQQN3F18w==
+X-Received: by 2002:a05:693c:41dc:10b0:38c:6400:f717 with SMTP id
+ 5a478bee46e88-38c6400f907mr27346152eec.6.1798691211492; 
+ Wed, 30 Dec 2026 20:26:51 -0800 (PST)
 Received: from zizu.. ([2601:646:8985:9d0e:4bc0:f54d:1e61:4d6c])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38d3c3397f5sm52778722eec.6.2026.12.30.20.26.39
+ 5a478bee46e88-38d3c3397f5sm52778722eec.6.2026.12.30.20.26.49
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 30 Dec 2026 20:26:39 -0800 (PST)
+ Wed, 30 Dec 2026 20:26:51 -0800 (PST)
 From: Thilak Raj Surendra Babu <s.thilakraj@gmail.com>
 To: Konstantin Ananyev <konstantin.ananyev@huawei.com>,
  Vladimir Medvedkin <vladimir.medvedkin@intel.com>,
  Akhil Goyal <gakhil@marvell.com>
-Cc: dev@dpdk.org
-Subject: [PATCH 0/2] test/ipsec: make the unit tests run
-Date: Thu, 31 Dec 2026 04:25:46 +0000
-Message-ID: <cover.1798690858.git.s.thilakraj@gmail.com>
+Cc: dev@dpdk.org,
+	stable@dpdk.org
+Subject: [PATCH 1/2] test/ipsec: fix crash on security session creation
+Date: Thu, 31 Dec 2026 04:25:47 +0000
+Message-ID: <9ad7bbadfc2d0af8b806a8656f6bdd18fde40715.1798690858.git.s.thilakraj@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1798690858.git.s.thilakraj@gmail.com>
+References: <cover.1798690858.git.s.thilakraj@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -79,45 +83,74 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ipsec_autotest runs none of its tests:
+Since the private mempool of security sessions was removed,
+rte_security_session_create() calls the session_get_size callback of
+the security context unconditionally. The dummy context of the IPsec
+unit tests has none, so ipsec_autotest crashes in its first test with
+an inline session, and the tests after it never run:
 
-- It does not create the crypto device it needs, so it is skipped
-  unless one is given on the command line. This is the case in the fast
-  tests of the CI, e.g. in the UNH lab:
+  $ DPDK_TEST=ipsec_autotest dpdk-test --no-huge --vdev crypto_null
+  RTE>>ipsec_autotest
+  Segmentation fault (core dumped)
 
-    81/154 DPDK:fast-tests / ipsec_autotest  SKIP  0.19s  exit status 77
-    USER1: No crypto devices found?
-     + Tests Total :       15
-     + Tests Skipped :     15
-     + Tests Executed :     0
+  #0  0x0000000000000000 in ?? ()
+  #1  rte_security_session_create ()
+  #2  create_sa ()
+  #3  test_ipsec_inline_crypto_inb_burst_null_null_wrapper ()
 
-- With a device, e.g. --vdev crypto_null, it crashes in its first test
-  with an inline session, since rte_security_session_create() requires
-  a session_get_size callback, which the dummy security context of the
-  tests does not have.
+Add a session_get_size callback that returns 0: the dummy sessions
+have no private data.
 
-The first patch fixes the crash, the second creates a NULL crypto device
-when no compatible device is found, so that the 15 tests run in the
-fast tests. They pass with and without ASan and UBSan, and when the NULL
-crypto driver is not built, the suite is still skipped.
+Fixes: 3f3fc3308bd0 ("security: remove private mempool usage")
+Cc: stable@dpdk.org
 
+Signed-off-by: Thilak Raj Surendra Babu <s.thilakraj@gmail.com>
+---
+ .mailmap              | 1 +
+ app/test/test_ipsec.c | 8 ++++++++
+ 2 files changed, 9 insertions(+)
 
-Thilak Raj Surendra Babu (2):
-  test/ipsec: fix crash on security session creation
-  test/ipsec: create a null crypto device if none is found
-
- .mailmap              |  1 +
- app/test/test_ipsec.c | 65 ++++++++++++++++++++++++++++++-------------
- 2 files changed, 46 insertions(+), 20 deletions(-)
-
+diff --git a/.mailmap b/.mailmap
+index a0096fb97a..224d4546ac 100644
+--- a/.mailmap
++++ b/.mailmap
+@@ -1719,6 +1719,7 @@ Thiago Martins <thiagocmartinsc@gmail.com>
+ Thibaut Collet <thibaut.collet@6wind.com>
+ Thierry Herbelot <thierry.herbelot@6wind.com>
+ Thierry Martin <thierry.martin.public@gmail.com>
++Thilak Raj Surendra Babu <s.thilakraj@gmail.com>
+ Thinh Tran <thinhtr@linux.vnet.ibm.com>
+ Thiyagarajan P <thiyagarajan.p@amd.com>
+ Thomas F Herbert <therbert@redhat.com>
+diff --git a/app/test/test_ipsec.c b/app/test/test_ipsec.c
+index b5a430996d..b02602f517 100644
+--- a/app/test/test_ipsec.c
++++ b/app/test/test_ipsec.c
+@@ -178,8 +178,16 @@ dummy_sec_destroy(void *device, struct rte_security_session *sess)
+ 	return 0;
+ }
+ 
++static unsigned int
++dummy_sec_get_size(void *device)
++{
++	RTE_SET_USED(device);
++	return 0;
++}
++
+ static const struct rte_security_ops dummy_sec_ops = {
+ 	.session_create = dummy_sec_create,
++	.session_get_size = dummy_sec_get_size,
+ 	.session_destroy = dummy_sec_destroy,
+ };
+ 
 -- 
 2.43.0
 
