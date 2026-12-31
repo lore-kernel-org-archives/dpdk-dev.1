@@ -2,75 +2,74 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A74A606A683
-	for <dpdk-dev@archiver.kernel.org>; Thu, 31 Dec 2026 09:47:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD62D606A31F
+	for <dpdk-dev@archiver.kernel.org>; Thu, 31 Dec 2026 09:47:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SyEsGEu+
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WLu76s9W
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id A187940255;
-	Thu, 31 Dec 2026 10:47:05 +0100 (CET)
-Received: from mail-ed1-x534.google.com (mail-ed1-x534.google.com
- [IPv6:2a00:1450:4864:20::534])
- by mails.dpdk.org (Postfix) with ESMTPS id 31AB34024B
- for <dev@dpdk.org>; Thu, 31 Dec 2026 10:47:03 +0100 (CET)
-Received: by mail-ed1-x534.google.com with SMTP id
- 4fb4d7f45d1cf-6c9883dbd62so8868888a12.0
- for <dev@dpdk.org>; Thu, 31 Dec 2026 01:47:03 -0800 (PST)
+	by mails.dpdk.org (Postfix) with ESMTP id EAD3240264;
+	Thu, 31 Dec 2026 10:47:07 +0100 (CET)
+Received: from mail-ed1-x52c.google.com (mail-ed1-x52c.google.com
+ [IPv6:2a00:1450:4864:20::52c])
+ by mails.dpdk.org (Postfix) with ESMTPS id 103C140253
+ for <dev@dpdk.org>; Thu, 31 Dec 2026 10:47:04 +0100 (CET)
+Received: by mail-ed1-x52c.google.com with SMTP id
+ 4fb4d7f45d1cf-6d9f4089debso6813025a12.3
+ for <dev@dpdk.org>; Thu, 31 Dec 2026 01:47:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798710423; x=1799315223; darn=dpdk.org;
+ d=gmail.com; s=20260707; t=1798710424; x=1799315224; darn=dpdk.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=X+N4AZdAgF7BRqSljT4Ld3ZufiP75QRSYf9vIbDMp5I=;
- b=SyEsGEu+sa9xID6mjMZYBZGPqlhKr+DCQrkSrixniNKKhN+UoyuUJ0ogkqY4C6Hcmo
- 484l/OvlojgDFuA6Bl/cR/xjf74qgPvHHiAcH8CZHqkNeCeU9F7NuexH0FVbAXm//hri
- hQCxLZ9qn6mJ5QktWF5GwINpAJ7STZI33QimGbkzh1JQGFn717MHUfItu7qw7Tvv9hBP
- kQXWFxYOFSCBsj3IyLwOQ11GadyPLTqLotTY0j+orj7oUROZRimuxKOrwJHFWb4Gi08H
- LpDaFNGsmWPnRNLx5xEYgktZHsJCzHmJcVoSpvzmvKP/SLFMMK6ZqY1O5vUBaXxJUsIo
- 3ZGQ==
+ bh=bmSBHWkKzvXtfNIduERkE/K8h3hC77P1WrJR0VOQYKo=;
+ b=WLu76s9WNReiOSqySGjmFhUIWW8+aB+dzXdcQF8CwzCpUFBnvzd3dPZ0U+OFfCrrtP
+ fDJGQoR3dAvcmoKvpW8kQkW4p6RgIZV0bwHQqbhMcsE6Qn0g4VbB85rb7DrSv9lo54Q4
+ K9q2XUHz3thovAJKckjXVCTiWcPqYcR17XugM37ih4veF3CaVEb9Mooz0Na6Is1NtiaQ
+ ISb9yORRBHkayLuemz5uEBL5CvCL53ercsXNe0PGYYLBfNEoRdNKi20b4PSjOIW+z2I3
+ N6caBwWElC9Cta+OpMLVTMLmkTBZIxVsTUfSUdzY+O/OhtJN7N5muALvf81btv7riNya
+ /Rww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798710423; x=1799315223;
+ d=1e100.net; s=20260707; t=1798710424; x=1799315224;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=X+N4AZdAgF7BRqSljT4Ld3ZufiP75QRSYf9vIbDMp5I=;
- b=zejmjWWTGgRXjJvQI9/baxaV2h0h2MVojkPUcc/sMGe41RoFQPTgIuAHeWoscAFQ3A
- eWBzD0x7ANmP7VsQ6z787WOh/dS3M//EN78+z+Nx0MsAfCwFKUn/VsllJBXwZb1YEjhx
- QIJFr/FmF7oE3L0j62D3Y4gF/GvMJBB3jq5TUSOERub0M4siWOp9iz/ZhdLwrpXkqumM
- LhSAs8nO7LTMTkjslTfskn5Fp+O9RpaE2j+0FT+nZRO42yDYqDATM61ebjwIndSdj2a7
- rLKBqLMTdIIydwH5lhtKmA/EPhVvz99LfoenHj4pMgDCeZsZDa9IJ2cvZzDXjuQC1hdg
- yEog==
-X-Gm-Message-State: AB4q+uGFKp9u05ypwAwSNs58b+7JnOwP8j8CrU5L+gNDv9+3yksWYIXp
- KBQyjkjshcn055EDSnRshsUgwbPgRaXRuOPMGbslgfIxOyaX45HP0Tel
-X-Gm-Gg: AZFdTZfaHLLLpKHQNPtZbi6U0VyIR7wTghzlSIacwOVFNvqqifDHF2LRJuMIR1uQ7wU
- fhYK4/IxfCGhSkSvJfIUQGyCPSfdHSWdQGSbza9ndybNj2NWuIENUQfDyuL0GYL748LCa+vkF23
- 9GBUt1kKk0nbi5VeCciF9hoWhPi6SEhudz1Cj3HNn/Jzvr02M/eB6Vekf6jXDpUKgvwFGjswB5i
- qsuVbKrW/dNT/nI3kfqEMZZLYo5drhQDeKt742AgkgDkCVM+bu6UAXzgOK8mbwYs3bJVFwL7UbV
- vxKdHM6AuluoCzCbtS2IXumFAVOcjfOAlYncWeAit3qoZRPd6KBluCwXStCEwFd1/VEkZiMQggK
- wNp7oxx+iRyRDZiQbwBMVQhF60gqe/b4PhxoB97/Ew8OqcD6b/best/x77RxrZTiJGpjeoAb7YO
- AkYU8sbuzCvhCd+poh5p425EZ7ED+fY/UDDjKkJua1xwTK+XMNPv5jqm2v4NwkeuqOnmJPgcHpf
- ZSivIK9V2k37KQNFxWpeTI3BmV6iO5Vz0IafmGqVl6hg1OcLcKiD4fIsCXkFT1O4H2sk7X6Dal6
- fY+KrUZURmzI4CKHLggNzhPifROShOIafMtGC5jTkNn9QXUY8i15Y44mr3EjIMHigDWOCqNKbsy
- H9w+WzdHjkybBcO0IKEwp91qFrDrIbAtKrlpjeJU98QF5+/Qsj97bCF6/R/vYjGUMfxFn67sudh
- /zsJofOw6MV2oyBz/y
-X-Received: by 2002:a05:6402:4591:b0:6b7:b872:27b4 with SMTP id
- 4fb4d7f45d1cf-6d2ff8cb66bmr15516496a12.21.1798710422709; 
- Thu, 31 Dec 2026 01:47:02 -0800 (PST)
+ bh=bmSBHWkKzvXtfNIduERkE/K8h3hC77P1WrJR0VOQYKo=;
+ b=LhxS+1e+jsDv77reZLO0n95OOkyrLwqQv7QM8jabGQCA6bm5em+tco3XJ13WQCWJUi
+ X3LRBlE+hYUurODx32SifG0V7pLtag5emOxNo+jzRd9/fierjmp8rswSi7KjEU/8PiS4
+ OHTVbidU3IfM+lAOw6FrI3ACsgbtsXuKrTTAosmg7CrotW+QXW0qoZHKYglCfhZktVnV
+ mfc2IJFkCAaZDoZ8wkYJGXZlcOcKdKmBAlckMyzPRdg7NvN3im8FO67QgPGtRJ6t5MyG
+ p2mUpX/pZMYWh7saEf5G5ufqWZXwSkE6C9/+twvvsy8gZkpTXynTLooyqrrhwPFJh0RI
+ xP/A==
+X-Gm-Message-State: AB4q+uENNJJHUFi7FRrG9u45cwJ+6BnAPtBmbOC6u/1uyg7jedNTh62W
+ f7KHp/LSswp8X+Pgw1x+PqH42k4/m6pH48SArHfY4uihFCJCCqMggRQ0EhbCQ9Vs
+X-Gm-Gg: AZFdTZdaYS+jua5BDM46ltaVle2vmCisQJv/15HHZ7BENjDe7KN2Vf48g/sA8xrYDdV
+ Dbz7x7XOcvIVeZc6a938HhTHgbsNjkeQkAu+Zyo+8zomLj0UnHQFAWSapWRpuXxOY5MgYBQWrz5
+ PXIeN5/EA0SCq41RMJNhlksj9tH4qX9lwW+lprKe7FTi5mS0gykdvdFxTgQK+LB4uHp09l3ACPS
+ P7qT9qyaVM6+p8Vs1LkdXJyRJjAaXjqpl6aUSyLXD9B7+8hQb6U411xM24s3giSGxlLmn9wIF0I
+ OBp8OBXQhTp1v5yUKhcZgVZA8pFDogqcGekmJqzpQ4NHiqJBYSToHjFMN+glvuKH+Eu/8z8qjTZ
+ klOzJVU3hq4xfSimwLT6nrJON22oB6ioCOBecmHewAzdM1VLiMIZrEc9XHMIgvVlKZUhneBC16Y
+ WEF7iKjy7HP1yAhRMnXSrQ/BUJ4YU4DUj0VkNE8KFqCUI5FwvhAMfZ3889IR/wFTElUPAdEONJw
+ 3T1aKS2hr1clS6Ztn9W6oG4uk2uCaahU+0NeUS9NShKXiOZs1dQ6VAdhjm3pDQ30f5gXGptMAWo
+ X2/ZdQcoxzkTm6FQS1KGC/xdY8c9CI4pTQWNINMbtVCGcGP4pBGyzWArY4HfuZRFJ7HI9nCVip1
+ PyjCwEhh/DVaWoq/TTCF/a9rX+wp0ij3nIKr9qZiXamZbOMoaJSYZWDalVPHpyOH61nZDWHc=
+X-Received: by 2002:a05:6402:1944:b0:6d6:e284:106c with SMTP id
+ 4fb4d7f45d1cf-6d6e2841416mr9345141a12.45.1798710423588; 
+ Thu, 31 Dec 2026 01:47:03 -0800 (PST)
 Received: from debian13.8.myguest.virtualbox.org
  (ip-095-091-209-135.vkd80.pools.vodafone-ip.de. [95.91.209.135])
  by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-6cf01f800ddsm9925998a12.37.2026.12.31.01.47.02
+ 4fb4d7f45d1cf-6cf01f800ddsm9925998a12.37.2026.12.31.01.47.03
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 31 Dec 2026 01:47:02 -0800 (PST)
+ Thu, 31 Dec 2026 01:47:03 -0800 (PST)
 From: Aleksei Oladko <aleks.oladko@gmail.com>
 To: Jack Bond-Preston <jack.bond-preston@foss.arm.com>,
- Kai Ji <kai.ji@intel.com>, Ruifeng Wang <ruifeng.wang@arm.com>,
- Akhil Goyal <gakhil@marvell.com>, Fan Zhang <fanzhang.oss@gmail.com>
+ Kai Ji <kai.ji@intel.com>
 Cc: dev@dpdk.org,
 	Aleksei Oladko <aleks.oladko@gmail.com>
-Subject: [PATCH v2 4/6] crypto/openssl: fix double free in session reset
-Date: Thu, 31 Dec 2026 10:46:53 +0100
-Message-ID: <20261231094655.12928-5-aleks.oladko@gmail.com>
+Subject: [PATCH v2 5/6] crypto/openssl: reject unsupported auth and cipher
+ combinations
+Date: Thu, 31 Dec 2026 10:46:54 +0100
+Message-ID: <20261231094655.12928-6-aleks.oladko@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261231094655.12928-1-aleks.oladko@gmail.com>
 References: <20261219103234.8309-1-aleks.oladko@gmail.com>
@@ -95,41 +94,39 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a session object is reused for a different transform type,
-openssl_reset_session() may attempt to free a context that was
-already freed during a previous session, resulting in a double free.
+When processing a chained auth and cipher transform, the AES-GMAC auth
+algorithm and any cipher algorithm both use sess->cipher.ctx
+to store their context. As a result, initializing the auth transform
+overwrites the context created for the cipher transform, causing
+a memory leak.
 
-Zero the session structure after allocating it from the mempool
-in get_session() to prevent stale pointers from being reused.
-
-Fixes: bdce2564dbf7 ("cryptodev: rework session framework")
+Add a sanity check to reject such configurations with -ENOTSUP to
+prevent the memory leak.
 
 Signed-off-by: Aleksei Oladko <aleks.oladko@gmail.com>
 ---
- drivers/crypto/openssl/rte_openssl_pmd.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/crypto/openssl/rte_openssl_pmd.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/drivers/crypto/openssl/rte_openssl_pmd.c b/drivers/crypto/openssl/rte_openssl_pmd.c
-index e4a8e77ab6..8806f57e1c 100644
+index 8806f57e1c..f515f9c62c 100644
 --- a/drivers/crypto/openssl/rte_openssl_pmd.c
 +++ b/drivers/crypto/openssl/rte_openssl_pmd.c
-@@ -1007,13 +1007,15 @@ get_session(struct openssl_qp *qp, struct rte_crypto_op *op)
- 			return NULL;
- 
- 		sess = (struct openssl_session *)_sess->driver_priv_data;
-+		memset(_sess->driver_priv_data, 0, sizeof(*sess));
- 
- 		if (unlikely(openssl_set_session_parameters(sess,
- 				op->sym->xform, 1) != 0)) {
- 			rte_mempool_put(qp->sess_mp, _sess);
- 			sess = NULL;
-+		} else {
-+			op->sym->session = (struct rte_cryptodev_sym_session *)_sess;
- 		}
--		op->sym->session = (struct rte_cryptodev_sym_session *)_sess;
- 
- 	}
- 
+@@ -875,10 +875,14 @@ openssl_set_session_parameters(struct openssl_session *sess,
+ 	case OPENSSL_CHAIN_CIPHER_AUTH:
+ 		cipher_xform = xform;
+ 		auth_xform = xform->next;
++		if (auth_xform->auth.algo == RTE_CRYPTO_AUTH_AES_GMAC)
++			return -ENOTSUP;
+ 		break;
+ 	case OPENSSL_CHAIN_AUTH_CIPHER:
+ 		auth_xform = xform;
+ 		cipher_xform = xform->next;
++		if (auth_xform->auth.algo == RTE_CRYPTO_AUTH_AES_GMAC)
++			return -ENOTSUP;
+ 		break;
+ 	case OPENSSL_CHAIN_COMBINED:
+ 		aead_xform = xform;
 -- 
 2.47.3
 
