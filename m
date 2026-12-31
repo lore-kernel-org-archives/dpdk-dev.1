@@ -2,48 +2,49 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E226606A31F
-	for <dpdk-dev@archiver.kernel.org>; Thu, 31 Dec 2026 02:40:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0B5B606A31F
+	for <dpdk-dev@archiver.kernel.org>; Thu, 31 Dec 2026 02:40:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jaguarmicro.com header.i=@jaguarmicro.com header.a=rsa-sha256 header.s=selector2 header.b=WbfUz2Lc
+	dkim=pass (2048-bit key, unprotected) header.d=jaguarmicro.com header.i=@jaguarmicro.com header.a=rsa-sha256 header.s=selector2 header.b=gw7fi8O0
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id BEF7840232;
-	Thu, 31 Dec 2026 03:39:53 +0100 (CET)
-Received: from TYDPR03CU002.outbound.protection.outlook.com
- (mail-japaneastazon11023134.outbound.protection.outlook.com [52.101.127.134])
- by mails.dpdk.org (Postfix) with ESMTPS id 11B2F4022E
- for <dev@dpdk.org>; Thu, 31 Dec 2026 03:39:51 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id 80D0D4023A;
+	Thu, 31 Dec 2026 03:39:57 +0100 (CET)
+Received: from SEYPR02CU001.outbound.protection.outlook.com
+ (mail-koreacentralazon11023142.outbound.protection.outlook.com
+ [40.107.44.142])
+ by mails.dpdk.org (Postfix) with ESMTPS id 5017940238
+ for <dev@dpdk.org>; Thu, 31 Dec 2026 03:39:55 +0100 (CET)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YHq7QdLuwTnnDN8ViW23NRjf8bNN5FStgDg36W54r0eLeOWJcrV/CtaWU6Oj3vkK8zV1ruW6qKRM5KZSHDExuUT7ve+VFNbfYGDgY0d6kOfFp8F6oruCg2nOjjxiOOJn37pKT6d2Yr6K1jeWOneG+ghunf1gaTBjdpUMDNz4e4ptrrqVxN4jlDqW6lA2kJkL63D8e9gdnq9wGuaX0OnNMAYWEtW+VJhliy7E4nLLG3ARqJ7nqbHO3Vt/oIHCURj9Kuklcgcc6ZUGQL/5QXljRC1EtwfUBckiu6xfw78GiRHWVxH3MfpP0Gtk06f5qtcglRjloQ5Rc8cM7050hUUjCw==
+ b=zLb3JKFB3ZdhcGgHCWBLFDRQZ4y6TiGa1CUmecmSLoV6riI+DHEksHZQNtfYgafcivGyINSPQJLqXVFNZiFGisUESnnf5JwVyZhgEgv0zyLqIv/KIuXejnc1I6ENZsjeVs7EGsnDPGl7uL6mp7ZyDfJx5KAnGdke42CuNpONjUYoANjaAfgjKlMND0Bjx3T627D13LpbuPxnyWwMVj+zURRfL5pyCP+/CNGkgaEye73WFKMX0OYR88kaeF5Jmn2AFmHgIIkkHMiOxHInsk1FPG+uxSTH2uamvQbTOicdfN86imOlDs4zXA1ByVyJUhDzXmkIHiA6mNLWbKCgDCBuPA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0YqRgBNCdqzKEUMSVKgfIEK/gA1DmAKmvHr97W0Uu2g=;
- b=TaUersiNf1j/pbtIC0RYvB8h89F0oPBDPvzPyePyHAU+enCU7x35+e/tZxx7CDa176gJBkP7MRckZwG1zdDrHlQUbeZ9qlRXcmhEyLIMo3/LDugj0pqMWthQw1vXhJxeJqRtE9BOj6BixpESBhbJu5o3wHPBwDol2Hedwn/o0kOOZOo0uussigWgRRWqjkn5bryeSHvHRFF23YN8tcSlAtfr4geDWQq/x/EooA5hNl8S25sbpMikVk2c2t7hue32amEKu/5Fky3sqytY1CLfYNnP5Qpchpjw8/iExsvfcJ2dwIP0MABJK/ZTGQ90r0pn0IxwfvV1QJnLer74s/VH1A==
+ bh=D76mVIghXdKAdacNtAY6ZrZ4+bvJ43L1Gtoa/4aQvCM=;
+ b=T7oZzsco2NLTfpuQM2rnNjzACyt1nO8dmIM1i5A2ItIRACGIpvmP9ccXLUet5lSYUkzBemFa71SWsTYt5QnQ0So8pmhw9nO3SWTdeaOsJI4JLRrtXjHk2lhsr9Gdrfiy9rPdVRzY0VzV7SbJarQkBjOcT/Mg2CZF3eNsFGGq8mwcJ4HKoTjM/8TGeQ0R/lQOC2uRs8bS0WXkHrSeZkGjH/qxkGAEv5OAbG8zNLJzFIU2Z7Kz7WnUM9hk9PjYYzM70ByM4RsV7aqx+Wris0XHuxYC4CZCQAQWhhQ7KBDtjCasyyX/WJMV7Dek6w7dqTGVr7w3GYFkS/PHYBJqnzPChg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=jaguarmicro.com; dmarc=pass action=none
  header.from=jaguarmicro.com; dkim=pass header.d=jaguarmicro.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaguarmicro.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0YqRgBNCdqzKEUMSVKgfIEK/gA1DmAKmvHr97W0Uu2g=;
- b=WbfUz2LcNh912myYyz9exeBZwKIA6uNV9unU+X8aT+JfiZFJwu/RQAlQ2B9pH76yaX9eJIN8KEg0d5v5xNGMG6pxMpJnUR9+4JEotiBCMIWd/gBU6svSzwU931P8ueojBwdW4ozvAUEjqNDCDOJ/eESemPwze3227L25ZJ9qlGd+Ajs7po3PqrW5UeHgyDn6QgOkw9IHq4BZZlUhBVfa5HQWh3JTNFQeU0RxjczXf0EeaKiJEEopUdproMa9nAPdcDGea71+FxHare+rMhzfF8CpVpvhRO8vjakHCvMVkzrnDF9TysJbiF19l4UGs19XmkOi9o7NyYtvk5kBGbqqMw==
+ bh=D76mVIghXdKAdacNtAY6ZrZ4+bvJ43L1Gtoa/4aQvCM=;
+ b=gw7fi8O0CTjGQrB06Pg5PBX52hVKf876h1e/gSn4N4+PkHFydfjNqcgKCdJt0Lqa1arFsh9f0g2aKPlpEEwrBtCmP7n86dasalv7Lpay0zihdjVm0jp6+vkoyUPv6wwYmtr4tx5+Vgk+V66gonEVkUHxG5cdtP5lzcDpz+DnA60eYhOEX+ylhr+OHXyKjQtkTM9vH5Upr6+/w4h0/r0f5AukY+W4IiViFYl2rjHtAbiyyCd5Jyv0lIzBglsozPKDnDUDYFtOVnfes6861puZnjekLI2uprbeXH81JCKJwRGlvk9JjZXfZgh0LIUKIZwQNvjLJ8IR563WU2bMMtk+ng==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=jaguarmicro.com;
 Received: from TY0PR06MB5305.apcprd06.prod.outlook.com (2603:1096:400:210::12)
- by KUXPR06MB8414.apcprd06.prod.outlook.com with HTTP via P2P;
- Thu, 31 Dec 2026 02:39:46 +0000
+ by TYNPR06MB8903.apcprd06.prod.outlook.com with HTTP via P2P;
+ Thu, 31 Dec 2026 02:39:49 +0000
 Received: from TY0PR06MB5305.apcprd06.prod.outlook.com
  ([fe80::b027:f83d:d9c2:9edb]) by TY0PR06MB5305.apcprd06.prod.outlook.com
  ([fe80::b027:f83d:d9c2:9edb%3]) with mapi id 15.21.0779.008; Thu, 31 Dec 2026
- 02:39:46 +0000
+ 02:39:49 +0000
 From: Jayden Tian <jayden.tian@jaguarmicro.com>
 To: dev@dpdk.org
 Cc: stephen@networkplumber.org, thomas@monjalon.net, david.marchand@redhat.com,
  gibson.yang@jaguarmicro.com
-Subject: [PATCH v1 02/15] net/jmnd2: add skeleton
-Date: Thu, 31 Dec 2026 10:39:03 +0800
-Message-ID: <20261231023917.245044-3-jayden.tian@jaguarmicro.com>
+Subject: [PATCH v1 03/15] common/jmnd2: add PCI driver and class registration
+Date: Thu, 31 Dec 2026 10:39:04 +0800
+Message-ID: <20261231023917.245044-4-jayden.tian@jaguarmicro.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261231023917.245044-1-jayden.tian@jaguarmicro.com>
 References: <20261231023917.245044-1-jayden.tian@jaguarmicro.com>
@@ -54,62 +55,62 @@ X-ClientProxiedBy: JH0PR01CA0062.apcprd01.prod.exchangelabs.com
  (2603:1096:400:210::12)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: TY0PR06MB5305:EE_|KUXPR06MB8414:EE_
+X-MS-TrafficTypeDiagnostic: TY0PR06MB5305:EE_|TYNPR06MB8903:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: ad97f3c7-40f4-48c8-9bd8-7ee56e11496c
-request-id: f86ae91d-d8f0-40ae-eaee-08df66e75524
-X-MS-Office365-Filtering-Correlation-Id: f86ae91d-d8f0-40ae-eaee-08df66e75524
+client-request-id: 41858327-1d39-49dd-8e8f-7e5269f45e92
+request-id: acde48c3-f013-4c7d-d1f2-08df66e756f7
+X-MS-Office365-Filtering-Correlation-Id: acde48c3-f013-4c7d-d1f2-08df66e756f7
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|376014|52116014|261223233116899003|366016|1800799024|56012099006|6133799003|55112099003|18002099003|22082099003|261022075727099003|261022105027099003|261021121427099003|260925022911599003|260925021911599003|260925021311599003|261102123227099003|261021135927099003|261009223027099003|261026140227099003|261026121527099003|261028144727099003|38350700014|10067099003;
-X-Microsoft-Antispam-Message-Info: TiCdd6GP3iSiNr4ECcSp1c7N7LI8gXFqdc60i3yANSUXGOkZt2bQn3hDbpPGc5nUbA0WFibST2GxxbOFMnpvg2IRzN9lTnIzrT8XKcpSXRwYLMPS0VsYuE62TFwcKN3MxuGfj2Xr+aTi1z9xkiS+UmWkDWyeasfP3ndg18lAvwSZXsuutt8LczVfnB6RrScHDNS5k6IuZ1LbeYfTZPlPJF8QcklvkVl/8LxlHeO7ScrOe6M5sehHGJJ1DPRXwvxUIfmLueMDfVYXSnDI3kIQ3v6/pMzOjhIHBzTnEQVe/ljdjuXA6896lZkX4RAm/WxY7rRPvNjoFQJ/ny0MNBGsleuztbs81/lfffqxLYdZi23BB2/fMYyrfUz1oE9afVPEFgJ7lE0S9vy+THnzb6G6z99x/EedteZjK0s27PVxORsMoyBjKk/syeOPk5RxXThOXpSFJ2WUvdB/ZTEzC/6w66l80GOP60RwVK1HmDazzNiRgsfZYaeHdPy8pWyh3G5qZwRRZNIeibwehxQkDrR5aJDk9K4rYFvU4ceb81Byb+ih0wuYMldz8CLuyfvunho9gvUqA4M7T5npg5bL4D79o3zt755VDjFShhYdY1HnOlkQ4YZTM88m6tiNcl7MF89OZxZeqxNQSu43GAt3lIc4OboRXOLF2hom/xU96OKr6Ck=
+ ARA:13230040|52116014|261223233116899003|366016|23010399003|1800799024|376014|22082099003|18002099003|55112099003|261022105027099003|261021121427099003|261022113327099003|38350700014|10067099003|260925022911599003|261009223027099003|260925021311599003|260925021911599003|261102130727099003|261102123227099003|261028144727099003|261026140227099003|261026121527099003|261022075727099003|6133799003|56012099006;
+X-Microsoft-Antispam-Message-Info: RezwkCBwKzQiq1xMbXTkswxifq5H+477GoNQEENbqH1c3Owt4W3wXZpUcekFRBR5+z3CrvTIEEpQA7DdKpz1FIKiDxK7mPatkd4NR7nHh1i3nLjyrr6KduH9AVogD21YiaIAXBNFfW4nfxY0xJKtvaeFliO7Udr9XJFMQ8fCnnTzVpkNmGvy1W4C39FQzc2TvHUOCg8t0dgessfDKMRux4gst0i7Z7gvbg20on0CW6LnTfzKtIZj1sUFK7lfEOVqOacRf59VjdDY1F/hlRiLfy2UvhibqyE6Pooawwx7lVXPcKohZ9rwDpN/BjwJvwsDJ5VAfxzQr4ZUqIV7AKAHof0tHcLVfWZ5cyEQWv3Bf0uKTQmYrUsB6z1S83oRPelCx33khOTe7TIZhBFV0nNmU3ebhm9jJd4BNjskYjY+oPc0IOBK85CadCJo6h2qIgynUS2Qz9seQS+7J86mio3fNyzlzlEKU7+1N99fFdeO8LNzngFeRKVJFNkhp8IQm3S98GVnhNlSG4Zo5o1kbBqVz8Cql1Vp+fmgJEDtMrjBHXxb6dKhw01eSAM42RJeDnCl2IZ+a8r63pMUhxorevDpwHZ7RmZcM6/NamnN5Qv1bWw1/4yblp8K+DIZDQ4JkKJAL89rNytJn4l5V1wyGFOWVgZsMImgFtfC6VaC3GqWU0fUEVHSzY01WCNvCguoOeKwHonTahMux2XBSCQqn6WopAW3wdIONUWggMnU/8E34kI=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(376014)(52116014)(261223233116899003)(366016)(1800799024)(56012099006)(6133799003)(55112099003)(18002099003)(22082099003)(261022075727099003)(261022105027099003)(261021121427099003)(260925022911599003)(260925021911599003)(260925021311599003)(261102123227099003)(261021135927099003)(261009223027099003)(261026140227099003)(261026121527099003)(261028144727099003)(38350700014)(10067099003);
+ SFS:(13230040)(52116014)(261223233116899003)(366016)(23010399003)(1800799024)(376014)(22082099003)(18002099003)(55112099003)(261022105027099003)(261021121427099003)(261022113327099003)(38350700014)(10067099003)(260925022911599003)(261009223027099003)(260925021311599003)(260925021911599003)(261102130727099003)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(261022075727099003)(6133799003)(56012099006);
  DIR:OUT; SFP:1102; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?zulkZR2oXo5y3/ITC+FNfU/uI12oe9skgQdE8KUlNLQDm5ENbsPSMpvdMf3R?=
- =?us-ascii?Q?Nuh1TBzsw9N8Xq8Be3pow2IaPSqNJ202RC34aylh3HU55Hid7FbVdPD9Oe+K?=
- =?us-ascii?Q?07kM/PFJanvAbMQ3HrXRQQ2uWDpgdtoqPcNCdosnEE/mttGyVgNoQDdFEWCO?=
- =?us-ascii?Q?vqRgE0CCFAnxFc1zSAvn50tsYrMUPIasMiMOXUBUjfjzIU0gCjL7zzEYaV3t?=
- =?us-ascii?Q?Mar7Dihq7Gsq4F39FQWAW5WnPKhpXh1xEwUJGgRccEnIVERDYzV6nVFNKDid?=
- =?us-ascii?Q?+ipYM7GsP2nACV2/984Vq2J+bdidRwRS/S0dCyCo+pnnmif4hO05TXLkumlo?=
- =?us-ascii?Q?8ugm/NX6xx9R4R37utFHZBfmpmEvFjVLc2SP/ek17iYFIRS+tkZwoUYXmRpp?=
- =?us-ascii?Q?4M3227uwtvaI8dTBrlxfgKIgCRlI6Zsz6/nLBdHl+UkxAe4yp0fNgbMjFvBz?=
- =?us-ascii?Q?uqYo9o32i2OUTs70+1S2Y794jZNbi7gdMWpjUIWrldLDQJxBCeBGH9egeh0T?=
- =?us-ascii?Q?gih4rtQgBMq4BrblMz6eh7La7HJLBViiFKrvSKcf+e+S/aEfSJJ7jR6UOUUI?=
- =?us-ascii?Q?fpU4eJ2ZdJlvsowag5dp+k3W/pshZs7D9tdeN+ZFWTQcqbnbIC3UkLdrJZAK?=
- =?us-ascii?Q?QDwBJm0qpZG6LVHPmgBuwWH2xxN3jH3+UEa15C7yfJp9ySlIxCcDWm3AJ1/Q?=
- =?us-ascii?Q?bAhvBba0ENMsAztWETY/zSgNBL+5m2uKdRbDADcXm4z5W9ib+RblTBP5AjU4?=
- =?us-ascii?Q?Qqnj5QNMNMhvvL+ZqNsVEqAEFvhVF4EOHg/0jgWJuAmtkdAY+LW3cgQ/A0nX?=
- =?us-ascii?Q?vgvgludVHqoe6YCpfsQ1RbKvBeSqRy+zUoJSR/ZN4QgjopzUXe4KjmrHBp7m?=
- =?us-ascii?Q?K4evUl1ApTCHnwFOshDtpeQsNMNLTGHqEyWGilD2rPR0lc1nxgLSuYu8idrv?=
- =?us-ascii?Q?jk4MtLSO5u5yLXk0qfOFLlUL6Q0Pfd8bWQU1FaIk6yZqo/du40YBORlzvoLB?=
- =?us-ascii?Q?9aGVvp5QFsxXJ1GRgEyHOwLW6HBJt1cNIa2W3odQBv2W0CJ0uhlnpdh+Buk9?=
- =?us-ascii?Q?Hol9wPvb6RT5G343gYiHPZbvfYh2qUO5sQUItom2cOhxMZRDS0gfV0vJE4yN?=
- =?us-ascii?Q?guqTz5vu9t6E/pzFjrFh6S5VSa9yM0vWyZSrbdmPqvfeXLi/iRji/70l39dc?=
- =?us-ascii?Q?NCn+MLHJQc6z5wjvH7zP3V826JhMGV+iA2jyYz5z/RaBVt3qJY+hB6Pkrl0N?=
- =?us-ascii?Q?JFDCBQ5hC36muyXU88v33lv/brbL34j0nnIhHE12sZDh1wbUI2z4iDPslI/5?=
- =?us-ascii?Q?Zg59uRQfRU+vJs/Dj9sDrBqQd4pvQVdLR5tLOGFvzkoJ3weE8gjLrXStPFL3?=
- =?us-ascii?Q?hiAQmQwvg8ILqgiIvPR7d3ikRo3nfOsIfQZDPm+lUkxQIEM85rh5a4JGcALL?=
- =?us-ascii?Q?tWJUwrIToZivaQeWxiWqeHoa7TFHJ6jXy4AtsY9NbNT4MAgMs+HBNWkg68Fg?=
- =?us-ascii?Q?NYTeJV9yOgMz8rpL2p5bjDgudVgrja4Sk0ZMZs3NaCQRiX1WVNGi0KR3qHmO?=
- =?us-ascii?Q?tuve/8qEI614GBIw98pAE4mTSvnKXE6z5Sv4rfzeyzK7BHJa9aOQEcIhF6fh?=
- =?us-ascii?Q?D2Cq8j5iyDYr+NiG1OdmS1Aaluv6E6OFtEAGiCMvXpjM/zYnU/1/TXiTpeJd?=
- =?us-ascii?Q?/C2eSc772X9z/JkcmF41deNhOrrTEjJQAFoRBoeNPbcFVLRZKu65iZvTTka4?=
- =?us-ascii?Q?eoWdiuV3+jUiE14rF12aP7Y6c/khGt8=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?9lVkrZW8FZtDlJYaJ0AKKChpTd7hJM5be6DldOJ+fickbf6eUtzhD/XG+h1E?=
+ =?us-ascii?Q?g0c15fKikjaBeZjb4VbgVw6Zk8Uf/S9PHFThKw/hLpQPxxEwc/Xe+4sg6S8i?=
+ =?us-ascii?Q?Bbq5swrkj8DwltFMNeUEUiCHu2kj7FfIrfTMqVoJaq1ONqibkEcBfVJS05e/?=
+ =?us-ascii?Q?iPyVLwzWU9XMxMDnXWwNCCyZ39iNIx5+BpZBnuQ0uffdR5QamecjzZJVcd8t?=
+ =?us-ascii?Q?O9PEsq20T7YyeHo5Ujv8AZZqashRWUms6/ffVb7XIJ9M4wBhig88o6JQHkvV?=
+ =?us-ascii?Q?G8yRiN4PDOYUsigzjR7jSbnRtuPHHOnZXYLAo7PRtxbsHWKblb+/ATScN0+w?=
+ =?us-ascii?Q?s3OCHKcveNyZ3HevSgX58Gp6jgVYa+qTFrD/qfdHqsiwbOXGhUhocHcVXV2s?=
+ =?us-ascii?Q?PJrVOLyaPDtOjhuHa+c/DTj7XtM2NAm/10O34LVh4hJ0FRZmC4TuffetjeQa?=
+ =?us-ascii?Q?+uqB+fXj8uglPt/DhC7BNdLSCkPVV6FjeZIkjvEjHamk0QSfk7L56gA0rjCj?=
+ =?us-ascii?Q?0Tvt7O+F7jA/FTihIz3QVCPoiJ+oE2Hnnd0bhTiQa1BpiDoMjYVknjPzzMFy?=
+ =?us-ascii?Q?coBKE/jKPq6w64BTWpv9hcx0f9rieq0EQ1DtUv/pNvY+i7WC2JM5M/nGL81D?=
+ =?us-ascii?Q?HNFJFriX6dDPVB97+Iwamiu5kuBr/+YF3zFmNAWBlmHrSFWGYXHg8UBri5/t?=
+ =?us-ascii?Q?pdNmflxl3Ig8YOaLY/9TrwphrTtdSvvfyqPdinnVPTCKbjtVubmWwFaA17Sa?=
+ =?us-ascii?Q?MHJt7cQf6P7rXSgNKU2lYC2ZtY2iUKuczp0vJeFqy2325DVaLw14+Z2653ln?=
+ =?us-ascii?Q?ogFOauISjavgIUYB+rouLOSU+L/nwn7TE5hV0GvRMHtwjBCgH/HuzkZoT2h1?=
+ =?us-ascii?Q?HVpPUMRk5ib3awn29x1l0WH0Wqr+fFxYQo5o+Z+qEvJpwzdtNoMWKUG4fjTU?=
+ =?us-ascii?Q?TkNNNW/yih9PD0YdjGdVAQT3aWkQOxgGyapecd6RA6Qs6jgVT2hniPwIURa7?=
+ =?us-ascii?Q?bHQJFDFmgNdZ5eE/MDehqOFB/BACY4xo6sEq5S64v7I1uewDHGf4+JiyovB7?=
+ =?us-ascii?Q?wut/fJFKgfyNVoehAibvoIvgDsT1oZ2jGYs0j4fPkU0iok9yytR2J1kbTirv?=
+ =?us-ascii?Q?U2EZCA/HN81061sXHBztZZZsXtJUYNkKUpkltBn8nBJuEKY6sKPq9pTTT6pe?=
+ =?us-ascii?Q?jFqW4q9UPoILoWGGbAIdfgONMSVo2igq0EqFTxKImdW6961nUfV8MRyQIEtO?=
+ =?us-ascii?Q?zVsUiSZs6rW5E0iF4eXppv+XbdIYmUxdsJSvfwezyqMzKj3m/aeKGD5mCrL2?=
+ =?us-ascii?Q?8p+Ywm/WtwMU5GReqxSqXlx2rA6hyU9Wyoav7Pfoau1zS4ADlmGBxDJ+vjFL?=
+ =?us-ascii?Q?407O/fMdtnKEKs1/ByZTMm0nY0XAQ86kjnCyL1RmUFiZ0YfazpVqVExzc/kC?=
+ =?us-ascii?Q?HGA5abtwtOD8e1xQNd/XsB1pKGOQNgBT9u2WXAXXon41PDQG855F/3h8L7Q0?=
+ =?us-ascii?Q?HSKxZUtIj1HA+dKut+glGUAVJkbugsO27ExDMHLyFyZ3GKas899zcKu+1nX3?=
+ =?us-ascii?Q?2heJLq+4YoEE3BpYHLo+YpmpsWehjlKrOfeRtZlLdNHbXf5GVzkQF+En0Z9i?=
+ =?us-ascii?Q?Cy9R/KZV9HTsxCxle4BBiQ+QQaJsIH++RoHfX+ipfKkzG5mEkIqqFX8X4P1d?=
+ =?us-ascii?Q?UG7qVZLgpzvbn62yWbIx0vr5ppUmzlb5jFDhhVwq2+Q9Cekf0TONZdhL4Xuf?=
+ =?us-ascii?Q?lehmisJ363VIsDnvnM1NtEDb02OLeRw=3D?=
 X-OriginatorOrg: jaguarmicro.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f86ae91d-d8f0-40ae-eaee-08df66e75524
+X-MS-Exchange-CrossTenant-Network-Message-Id: acde48c3-f013-4c7d-d1f2-08df66e756f7
 X-MS-Exchange-CrossTenant-AuthSource: TY0PR06MB5305.apcprd06.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 02:39:46.3505 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 02:39:49.5752 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 1e45a5c2-d3e1-46b3-a0e6-c5ebf6d8ba7b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: OklBXOkCE7FFaVLeUTFIt0BMFMoF4AdeBjRcn2I0Jvkcdjf0TS0X3rqh/mER60vNCBcR3vSoVYHxienw7Sda5R9snHAjtqsEf7zNLCXHsKY=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUXPR06MB8414
+X-MS-Exchange-CrossTenant-UserPrincipalName: G+XN2YnEP5asYjTQRF3M6NO74urnucCj9lGKvCQ4iPMp+3HNU5UN45+vHL8wAklAoSWX1mtXh7mQPh0DMxccC9OUOtlBjKS6m5+g9yVPkLo=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYNPR06MB8903
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -126,247 +127,709 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the build infrastructure, the documentation skeleton
-and the release notes of the Yunbao JMND2 network poll mode driver
-for the YunbaoFengchi 2.0 NIC series of adapters.
+The PCI device of a JMND2 function is probed by the common library,
+which maps the BARs once and then hands the device to the registered
+class drivers.
+
+Add the class driver registration API and the PCI driver whose ID
+table is the union of the tables of the registered class drivers.
 
 Signed-off-by: Jayden Tian <jayden.tian@jaguarmicro.com>
 ---
- MAINTAINERS                            |   3 +
- doc/guides/nics/features/jmnd2.ini     |   9 ++
- doc/guides/nics/index.rst              |   1 +
- doc/guides/nics/jmnd2.rst              | 117 +++++++++++++++++++++++++
- doc/guides/rel_notes/release_27_03.rst |   5 ++
- drivers/net/jmnd2/jmnd2_ethdev.c       |   4 +
- drivers/net/jmnd2/meson.build          |  13 +++
- drivers/net/meson.build                |   1 +
- 8 files changed, 153 insertions(+)
- create mode 100644 doc/guides/nics/features/jmnd2.ini
- create mode 100644 doc/guides/nics/jmnd2.rst
- create mode 100644 drivers/net/jmnd2/jmnd2_ethdev.c
- create mode 100644 drivers/net/jmnd2/meson.build
+ drivers/common/jmnd2/jmnd2_common_core.c | 326 +++++++++++++++++++++++
+ drivers/common/jmnd2/jmnd2_common_core.h |  27 ++
+ drivers/common/jmnd2/jmnd2_common_pci.c  | 179 +++++++++++++
+ drivers/common/jmnd2/jmnd2_common_priv.h | 115 ++++++++
+ drivers/common/jmnd2/meson.build         |   2 +
+ 5 files changed, 649 insertions(+)
+ create mode 100644 drivers/common/jmnd2/jmnd2_common_core.c
+ create mode 100644 drivers/common/jmnd2/jmnd2_common_core.h
+ create mode 100644 drivers/common/jmnd2/jmnd2_common_pci.c
+ create mode 100644 drivers/common/jmnd2/jmnd2_common_priv.h
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 6057a5f510..c12877409b 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -1065,6 +1065,9 @@ Yunbao jmnd2
- M: Jayden Tian <jayden.tian@jaguarmicro.com>
- M: Gibson Yang <gibson.yang@jaguarmicro.com>
- F: drivers/common/jmnd2/
-+F: drivers/net/jmnd2/
-+F: doc/guides/nics/jmnd2.rst
-+F: doc/guides/nics/features/jmnd2.ini
- 
- Yunsilicon xsc
- M: Renyong Wan <wanry@yunsilicon.com>
-diff --git a/doc/guides/nics/features/jmnd2.ini b/doc/guides/nics/features/jmnd2.ini
+diff --git a/drivers/common/jmnd2/jmnd2_common_core.c b/drivers/common/jmnd2/jmnd2_common_core.c
 new file mode 100644
-index 0000000000..07a9f82aad
+index 0000000000..35d7bfa3e7
 --- /dev/null
-+++ b/doc/guides/nics/features/jmnd2.ini
-@@ -0,0 +1,9 @@
-+;
-+; Supported features of the 'jmnd2' network poll mode driver.
-+;
-+; Refer to default.ini for the full list of available PMD features.
-+;
-+[Features]
-+Linux                = Y
-+ARMv8                = Y
-+x86-64               = Y
-diff --git a/doc/guides/nics/index.rst b/doc/guides/nics/index.rst
-index e20be478f8..f421546793 100644
---- a/doc/guides/nics/index.rst
-+++ b/doc/guides/nics/index.rst
-@@ -45,6 +45,7 @@ Network Interface Controller Drivers
-     ionic
-     ipn3ke
-     ixgbe
-+    jmnd2
-     mana
-     memif
-     mlx4
-diff --git a/doc/guides/nics/jmnd2.rst b/doc/guides/nics/jmnd2.rst
++++ b/drivers/common/jmnd2/jmnd2_common_core.c
+@@ -0,0 +1,326 @@
++/* SPDX-License-Identifier: BSD-3-Clause
++ * Copyright(c) 2026 Shenzhen Yunbao Microsystems Co., Ltd.
++ * All rights reserved.
++ *
++ * Small portions derived from code Copyright(c) 2010-2014 Intel Corporation
++ * and Copyright 2013-2014 6WIND S.A.
++ */
++#include <errno.h>
++#include <pthread.h>
++#include <stdlib.h>
++#include <string.h>
++
++#include <bus_pci_driver.h>
++#include <eal_export.h>
++#include <rte_common.h>
++#include <rte_errno.h>
++
++#include "jmnd2_common_core.h"
++
++static pthread_mutex_t devices_list_lock = PTHREAD_MUTEX_INITIALIZER;
++static bool jmnd_common_initialized;
++
++/* Head of list of drivers. */
++static TAILQ_HEAD(jmnd_drivers, jmnd_class_driver) drivers_list =
++				TAILQ_HEAD_INITIALIZER(drivers_list);
++
++/* Head of devices. */
++static TAILQ_HEAD(jmnd_devices, jmnd_common_device) devices_list =
++				TAILQ_HEAD_INITIALIZER(devices_list);
++
++/* Match the PCI Driver and Device using the ID Table */
++static bool
++jmnd_pci_match(const struct rte_pci_id *id_table_map,
++	       const struct rte_pci_device *pci_dev)
++{
++	const struct rte_pci_id *id_table;
++
++	for (id_table = id_table_map; id_table->vendor_id != 0;
++	     id_table++) {
++		/* check if device's identifiers match the driver's ones */
++		if (id_table->vendor_id != pci_dev->id.vendor_id &&
++		    id_table->vendor_id != RTE_PCI_ANY_ID)
++			continue;
++		if (id_table->device_id != pci_dev->id.device_id &&
++		    id_table->device_id != RTE_PCI_ANY_ID)
++			continue;
++		if (id_table->subsystem_vendor_id !=
++		    pci_dev->id.subsystem_vendor_id &&
++		    id_table->subsystem_vendor_id != RTE_PCI_ANY_ID)
++			continue;
++		if (id_table->subsystem_device_id !=
++		    pci_dev->id.subsystem_device_id &&
++		    id_table->subsystem_device_id != RTE_PCI_ANY_ID)
++			continue;
++		if (id_table->class_id != pci_dev->id.class_id &&
++		    id_table->class_id != RTE_CLASS_ANY_ID)
++			continue;
++
++		return true;
++	}
++
++	return false;
++}
++
++static bool
++jmnd_cdev_match(struct jmnd_class_driver *driver, struct jmnd_common_device *cdev)
++{
++	struct rte_pci_device *pci_dev = NULL;
++
++	if (jmnd2_dev_is_pci(cdev->dev) && driver->id_table) {
++		pci_dev = RTE_BUS_DEVICE(cdev->dev, struct rte_pci_device);
++		return jmnd_pci_match(driver->id_table, pci_dev);
++	}
++
++	JMND2_COMMON_LOG(DEBUG, "device bus %s, driver name %s, not match",
++			cdev->dev->bus->name,
++			driver->name);
++	if (jmnd2_dev_is_pci(cdev->dev)) {
++		pci_dev = RTE_BUS_DEVICE(cdev->dev, struct rte_pci_device);
++		JMND2_COMMON_LOG(DEBUG, "pcie bdf %u:%u:%u", pci_dev->addr.bus,
++				pci_dev->addr.devid, pci_dev->addr.function);
++	}
++	return false;
++}
++
++static struct jmnd_class_driver *
++driver_get(struct jmnd_common_device *cdev, uint32_t class)
++{
++	struct jmnd_class_driver *driver;
++
++	TAILQ_FOREACH(driver, &drivers_list, next) {
++		if ((uint32_t)driver->drv_class == class) {
++			if (jmnd_cdev_match(driver, cdev))
++				return driver;
++		}
++	}
++	return NULL;
++}
++
++static int
++drivers_remove(struct jmnd_common_device *cdev, uint32_t enabled_classes)
++{
++	struct jmnd_class_driver *driver;
++	int local_ret = -ENODEV;
++	unsigned int i = 0;
++	int ret = 0;
++
++	while (enabled_classes) {
++		if ((enabled_classes & RTE_BIT32(i)) != 0) {
++			driver = driver_get(cdev, RTE_BIT32(i));
++			if (driver != NULL) {
++				local_ret = driver->remove(cdev);
++				if (local_ret == 0)
++					cdev->classes_loaded &= ~RTE_BIT32(i);
++				else if (ret == 0)
++					ret = local_ret;
++			}
++			enabled_classes &= ~RTE_BIT32(i);
++		}
++		i++;
++	}
++	if (local_ret != 0 && ret == 0)
++		ret = local_ret;
++	return ret;
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(jmnd2_class_driver_register)
++int
++jmnd2_class_driver_register(struct jmnd_class_driver *driver)
++{
++	int ret;
++
++	ret = jmnd2_common_driver_on_register_pci(driver);
++	if (ret != 0)
++		return ret;
++
++	TAILQ_INSERT_TAIL(&drivers_list, driver, next);
++	return 0;
++}
++
++static void
++jmnd_common_driver_init(void)
++{
++	jmnd2_common_pci_init();
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(jmnd2_common_init)
++void
++jmnd2_common_init(void)
++{
++	if (jmnd_common_initialized)
++		return;
++
++	jmnd_common_driver_init();
++	jmnd_common_initialized = true;
++}
++
++static int
++drivers_probe(uint32_t user_classes, struct jmnd_common_device *cdev)
++{
++	struct jmnd_class_driver *driver;
++	uint32_t enabled_classes = 0;
++	int ret = -EINVAL;
++
++	TAILQ_FOREACH(driver, &drivers_list, next) {
++		if ((driver->drv_class & user_classes) == 0)
++			continue;
++
++		if (!jmnd_cdev_match(driver, cdev))
++			continue;
++
++		if ((cdev->classes_loaded & driver->drv_class) && !driver->probe_again) {
++			JMND2_COMMON_LOG(ERR, "device %s is already probed by %s",
++					cdev->dev->name, driver->name);
++			ret = -EEXIST;
++			goto probe_err;
++		}
++
++		ret = driver->probe(cdev);
++		if (ret != 0) {
++			JMND2_COMMON_LOG(ERR, "Failed to load driver %s",
++					driver->name);
++			goto probe_err;
++		}
++		enabled_classes |= driver->drv_class;
++	}
++	if (!ret) {
++		cdev->classes_loaded |= enabled_classes;
++		return 0;
++	}
++
++probe_err:
++	enabled_classes &= ~cdev->classes_loaded;
++	drivers_remove(cdev, enabled_classes);
++
++	return ret;
++}
++
++static struct jmnd_common_device *
++to_jmnd_device(struct rte_device *dev)
++{
++	struct jmnd_common_device *cdev;
++
++	pthread_mutex_lock(&devices_list_lock);
++	TAILQ_FOREACH(cdev, &devices_list, next) {
++		if (dev == cdev->dev)
++			break;
++	}
++	pthread_mutex_unlock(&devices_list_lock);
++	return cdev;
++}
++
++static void
++jmnd_common_dev_release(struct jmnd_common_device *cdev)
++{
++	if (cdev == NULL)
++		return;
++
++	pthread_mutex_lock(&devices_list_lock);
++	TAILQ_REMOVE(&devices_list, cdev, next);
++	pthread_mutex_unlock(&devices_list_lock);
++
++	free(cdev);
++}
++
++int
++jmnd2_common_dev_remove(struct rte_device *dev)
++{
++	int ret = -ENODEV;
++	struct jmnd_common_device *cdev = to_jmnd_device(dev);
++
++	if (cdev) {
++		ret = drivers_remove(cdev, cdev->classes_loaded);
++		if (ret == 0) {
++			if (jmnd2_dev_is_pci(cdev->dev))
++				rte_pci_unmap_device(RTE_BUS_DEVICE(cdev->dev,
++						struct rte_pci_device));
++
++			jmnd_common_dev_release(cdev);
++		}
++	}
++
++	return ret;
++}
++
++static struct jmnd_common_device *
++jmnd_common_dev_create(struct rte_device *dev)
++{
++	struct jmnd_common_device *cdev;
++
++	cdev = calloc(1, sizeof(*cdev));
++	if (!cdev) {
++		JMND2_COMMON_LOG(ERR, "Device allocation failure.");
++		rte_errno = ENOMEM;
++		return NULL;
++	}
++	cdev->dev = dev;
++
++	pthread_mutex_lock(&devices_list_lock);
++	TAILQ_INSERT_HEAD(&devices_list, cdev, next);
++	pthread_mutex_unlock(&devices_list_lock);
++	return cdev;
++}
++
++int
++jmnd2_common_dev_probe(struct rte_device *dev, uint32_t dev_class)
++{
++	uint32_t classes = dev_class;
++	int ret = 0;
++	struct jmnd_common_device *cdev = NULL;
++	struct rte_pci_device *pci_dev = NULL;
++	bool pci_dev_mapped = false;
++
++	JMND2_COMMON_LOG(INFO, "probe device \"%s\".", dev->name);
++	cdev = to_jmnd_device(dev);
++	if (cdev != NULL) {
++		/*
++		 * Probe again: the device is already mapped and initialized,
++		 * only let the class drivers probe again.
++		 */
++		if (classes & ~cdev->classes_loaded) {
++			JMND2_COMMON_LOG(ERR, "cannot add classes 0x%x to probed device %s",
++					classes & ~cdev->classes_loaded, dev->name);
++			ret = -ENOTSUP;
++		} else {
++			ret = drivers_probe(classes, cdev);
++		}
++		return ret;
++	}
++
++	cdev = jmnd_common_dev_create(dev);
++	if (!cdev) {
++		JMND2_COMMON_LOG(ERR, "create jmnd dev err!");
++		ret = -ENOMEM;
++		goto class_err;
++	}
++
++	if (jmnd2_dev_is_pci(dev)) {
++		pci_dev = RTE_BUS_DEVICE(cdev->dev, struct rte_pci_device);
++		ret = rte_pci_map_device(pci_dev);
++		if (ret) {
++			JMND2_COMMON_LOG(WARNING, "failed to map pci device, ret=%d!", ret);
++			goto class_err;
++		}
++		pci_dev_mapped = true;
++		cdev->pub_data.bar_addr[0] = (void *)pci_dev->mem_resource[0].addr;
++		JMND2_COMMON_LOG(DEBUG, "bar0 mapped, len=%zu",
++				 (size_t)pci_dev->mem_resource[0].len);
++	}
++
++	/* load the class drivers */
++	ret = drivers_probe(classes, cdev);
++	if (ret != 0) {
++		JMND2_COMMON_LOG(ERR, "classes 0x%x, no matching driver loaded", classes);
++		goto class_err;
++	}
++
++	return 0;
++class_err:
++	if (pci_dev_mapped && jmnd2_dev_is_pci(dev)) {
++		pci_dev = RTE_BUS_DEVICE(cdev->dev, struct rte_pci_device);
++		rte_pci_unmap_device(pci_dev);
++	}
++	jmnd_common_dev_release(cdev);
++	return ret;
++}
+diff --git a/drivers/common/jmnd2/jmnd2_common_core.h b/drivers/common/jmnd2/jmnd2_common_core.h
 new file mode 100644
-index 0000000000..6c38ef6358
+index 0000000000..f9eb652532
 --- /dev/null
-+++ b/doc/guides/nics/jmnd2.rst
-@@ -0,0 +1,117 @@
-+..  SPDX-License-Identifier: BSD-3-Clause
-+    Copyright(c) 2026 Shenzhen Yunbao Microsystems Co., Ltd.
-+    All rights reserved.
-+
-+.. include:: <isonum.txt>
-+
-+JMND2 Poll Mode Driver
-+======================
-+
-+The JMND2 Ethernet poll mode driver library (``librte_net_jmnd2``)
-+provides support for the YunbaoFengchi\ |reg| 2.0 NIC series
-+of 25/100/200/400 Gb/s adapters,
-+as well as their virtual functions (VF) in SR-IOV context.
-+The series covers single-port and dual-port adapters
-+in PCIe (CEM) and OCP form factors.
-+
-+More information about the adapters can be found on the
-+`official product page <https://www.jaguarmicro.com/en/products1-5.html>`_.
-+
-+The PMD relies on the common library ``librte_common_jmnd2``,
-+which registers the PCI driver
-+and owns the firmware command channel.
-+
-+
-+Design
-+------
-+
-+JMND2 is a pure user space PMD:
-+it does not depend on a vendor kernel module nor on a verbs library.
-+The data path programs the queues and rings their doorbells directly,
-+while the control path (link, MTU, filters, RSS, statistics
-+and firmware queries) is carried over a BAR based command channel
-+to the device firmware.
-+
-+The driver is split into two parts:
-+
-+``drivers/common/jmnd2``
-+   Registers the PCI driver ``jmnd2_pci``,
-+   negotiates capabilities with the firmware
-+   and provides the command channel.
-+
-+``drivers/net/jmnd2``
-+   Registers the ``jmnd2_eth`` class driver
-+   which implements the ethdev operations.
-+   Every PCI function probed by ``jmnd2_pci`` is handed to it.
-+
-+As the ethdev port is attached to the PCI device,
-+the driver name reported in ``rte_eth_dev_info.driver_name``
-+(``Driver name`` in testpmd ``show port info``) is ``jmnd2_pci``.
-+
-+As the PMD is not a bifurcated driver,
-+the PF and the VF must be unbound from the vendor kernel driver
-+before the DPDK application starts,
-+and a given function cannot be shared with the Linux network stack.
-+
-+
-+.. _jmnd2_limitations:
-+
-+Limitations
-+-----------
-+
-+- The PMD is not bifurcated.
-+  The PF and VF must be bound to ``vfio-pci``, ``igb_uio`` or ``uio_pci_generic``,
-+  see :ref:`linux_gsg_binding_kernel`.
-+
-+- 32-bit architectures, FreeBSD and Windows are not supported.
-+
-+
-+Configuration
-+-------------
-+
-+Environment Configuration
-+~~~~~~~~~~~~~~~~~~~~~~~~~
-+
-+The PMD has no specific environment requirement beyond the generic ones.
-+Both IOVA modes are supported,
-+so ``vfio-pci`` with or without IOMMU and ``igb_uio`` can be used.
-+
-+Firmware Configuration
-+~~~~~~~~~~~~~~~~~~~~~~
-+
-+There is no user visible firmware configuration step.
-+The capabilities are negotiated with the firmware when the device is probed:
-+the PMD keeps the intersection of the firmware capabilities
-+and what it implements, and reports the result through ``rte_eth_dev_info``.
-+
-+Runtime Configuration
-+~~~~~~~~~~~~~~~~~~~~~
-+
-+The PMD has no device argument.
-+
-+
-+Supported NICs
-+--------------
-+
-+The following YunbaoFengchi\ |reg| 2.0 NIC series adapters
-+are supported by the same driver.
-+
-+Single port adapters:
-+
-+- YunbaoFengchi\ |reg| 2.0 NIC N1400 Series (1x400GbE)
-+
-+Dual port adapters:
-+
-+- YunbaoFengchi\ |reg| 2.0 NIC N2025 Series (2x25GbE)
-+- YunbaoFengchi\ |reg| 2.0 NIC N2100 Series (2x100GbE)
-+- YunbaoFengchi\ |reg| 2.0 NIC N2200 Series (2x200GbE)
-+
-+Each PCI function is exposed as one ethdev port.
-+A port is identified by the vendor ID ``0x1f53``
-+and the device ID ``0x1b20`` for a PF or ``0x1b21`` for a VF.
-+
-+
-+Supported Firmware Versions
-+---------------------------
-+
-+The PMD requires firmware version 10.1.27 or later.
-diff --git a/doc/guides/rel_notes/release_27_03.rst b/doc/guides/rel_notes/release_27_03.rst
-index a91813faca..b6e4e4075e 100644
---- a/doc/guides/rel_notes/release_27_03.rst
-+++ b/doc/guides/rel_notes/release_27_03.rst
-@@ -55,6 +55,11 @@ New Features
-      Also, make sure to start the actual text at the margin.
-      =======================================================
- 
-+* **Added Yunbao jmnd2 net driver.**
-+
-+  Added network driver for the YunbaoFengchi 2.0 NIC series of adapters.
-+  See the :doc:`../nics/jmnd2` guide for more details.
-+
- 
- Removed Items
- -------------
-diff --git a/drivers/net/jmnd2/jmnd2_ethdev.c b/drivers/net/jmnd2/jmnd2_ethdev.c
-new file mode 100644
-index 0000000000..4f4b1ea215
---- /dev/null
-+++ b/drivers/net/jmnd2/jmnd2_ethdev.c
-@@ -0,0 +1,4 @@
++++ b/drivers/common/jmnd2/jmnd2_common_core.h
+@@ -0,0 +1,27 @@
 +/* SPDX-License-Identifier: BSD-3-Clause
 + * Copyright(c) 2026 Shenzhen Yunbao Microsystems Co., Ltd.
 + * All rights reserved.
 + */
-diff --git a/drivers/net/jmnd2/meson.build b/drivers/net/jmnd2/meson.build
++#ifndef _JMND2_COMMON_CORE_H_
++#define _JMND2_COMMON_CORE_H_
++
++#include <stdbool.h>
++#include <stdint.h>
++
++#include <rte_compat.h>
++
++#include "jmnd2_common_logs.h"
++#include "jmnd2_common_priv.h"
++
++bool
++jmnd2_dev_is_pci(const struct rte_device *dev);
++
++__rte_internal
++int
++jmnd2_class_driver_register(struct jmnd_class_driver *driver);
++
++__rte_internal
++void
++jmnd2_common_init(void);
++
++#endif /* _JMND2_COMMON_CORE_H_ */
+diff --git a/drivers/common/jmnd2/jmnd2_common_pci.c b/drivers/common/jmnd2/jmnd2_common_pci.c
 new file mode 100644
-index 0000000000..99c0da996d
+index 0000000000..3b4b5b0f11
 --- /dev/null
-+++ b/drivers/net/jmnd2/meson.build
-@@ -0,0 +1,13 @@
-+# SPDX-License-Identifier: BSD-3-Clause
-+# Copyright(c) 2026 Shenzhen Yunbao Microsystems Co., Ltd.
-+# All rights reserved.
++++ b/drivers/common/jmnd2/jmnd2_common_pci.c
+@@ -0,0 +1,179 @@
++/* SPDX-License-Identifier: BSD-3-Clause
++ * Copyright(c) 2026 Shenzhen Yunbao Microsystems Co., Ltd.
++ * All rights reserved.
++ *
++ * Small portions derived from code Copyright 2020 Mellanox Technologies Ltd.
++ */
 +
-+if not is_linux or not dpdk_conf.get('RTE_ARCH_64')
-+    build = false
-+    reason = 'only supported on 64-bit Linux'
-+    subdir_done()
-+endif
++#include <stdlib.h>
++#include <string.h>
 +
-+sources = files(
-+        'jmnd2_ethdev.c',
-+)
-diff --git a/drivers/net/meson.build b/drivers/net/meson.build
-index 4e8ccb945f..dc85055e18 100644
---- a/drivers/net/meson.build
-+++ b/drivers/net/meson.build
-@@ -35,6 +35,7 @@ drivers = [
-         'intel/ixgbe',
-         'intel/cpfl',  # depends on idpf, so must come after it
-         'ionic',
-+        'jmnd2',
-         'mana',
-         'memif',
-         'mlx4',
++#include <bus_pci_driver.h>
++#include <rte_common.h>
++
++#include "jmnd2_common_core.h"
++
++static struct rte_pci_id *jmnd_pci_id_table;
++
++static int
++jmnd_common_pci_probe(struct rte_pci_driver *pci_drv __rte_unused,
++		      struct rte_pci_device *pci_dev)
++{
++	return jmnd2_common_dev_probe(&pci_dev->device, JMND_CLASS_ETH);
++}
++
++static int
++jmnd_common_pci_remove(struct rte_pci_device *pci_dev)
++{
++	return jmnd2_common_dev_remove(&pci_dev->device);
++}
++
++static struct rte_pci_driver jmnd_common_pci_driver = {
++	.driver = {
++		.name = "jmnd2_pci",
++	},
++	.probe = jmnd_common_pci_probe,
++	.remove = jmnd_common_pci_remove,
++	.drv_flags = RTE_PCI_DRV_INTR_LSC,
++};
++
++static int
++pci_id_table_size_get(const struct rte_pci_id *id_table)
++{
++	int table_size = 0;
++
++	for (; id_table->vendor_id != 0; id_table++)
++		table_size++;
++	return table_size;
++}
++
++static bool
++pci_id_exists(const struct rte_pci_id *id, const struct rte_pci_id *table,
++	      int next_idx)
++{
++	int i;
++
++	for (i = 0; i < next_idx; i++) {
++		if (id->device_id == table[i].device_id &&
++		    id->vendor_id == table[i].vendor_id &&
++		    id->subsystem_vendor_id == table[i].subsystem_vendor_id &&
++		    id->subsystem_device_id == table[i].subsystem_device_id)
++			return true;
++	}
++	return false;
++}
++
++static void
++pci_id_insert(struct rte_pci_id *new_table, int *next_idx,
++	      const struct rte_pci_id *id_table)
++{
++	/* Traverse the id_table, check if entry exists in new_table;
++	 * Add non duplicate entries to new table.
++	 */
++	for (; id_table->vendor_id != 0; id_table++) {
++		if (!pci_id_exists(id_table, new_table, *next_idx)) {
++			/* New entry; add to the table. */
++			new_table[*next_idx] = *id_table;
++			(*next_idx)++;
++		}
++	}
++}
++
++bool
++jmnd2_dev_is_pci(const struct rte_device *dev)
++{
++	return strcmp(dev->bus->name, "pci") == 0;
++}
++
++static int
++pci_ids_table_update(const struct rte_pci_id *driver_id_table)
++{
++	const struct rte_pci_id *id_iter;
++	struct rte_pci_id *updated_table;
++	struct rte_pci_id *old_table;
++	int num_ids = 0;
++	int i = 0;
++
++	old_table = jmnd_pci_id_table;
++	if (old_table)
++		num_ids = pci_id_table_size_get(old_table);
++	num_ids += pci_id_table_size_get(driver_id_table);
++	/* Increase size by one for the termination entry of vendor_id = 0. */
++	num_ids += 1;
++	updated_table = calloc(num_ids, sizeof(*updated_table));
++	if (!updated_table)
++		return -ENOMEM;
++	if (old_table == NULL) {
++		/* Copy the first driver's ID table. */
++		for (id_iter = driver_id_table; id_iter->vendor_id != 0;
++		     id_iter++, i++)
++			updated_table[i] = *id_iter;
++	} else {
++		/* First copy existing table entries. */
++		for (id_iter = old_table; id_iter->vendor_id != 0;
++		     id_iter++, i++)
++			updated_table[i] = *id_iter;
++		/* New id to be added at the end of current ID table. */
++		pci_id_insert(updated_table, &i, driver_id_table);
++	}
++	/* Terminate table with empty entry. */
++	updated_table[i].vendor_id = 0;
++	jmnd_common_pci_driver.id_table = updated_table;
++	jmnd_pci_id_table = updated_table;
++	free(old_table);
++	return 0;
++}
++
++int
++jmnd2_common_driver_on_register_pci(struct jmnd_class_driver *driver)
++{
++	int ret;
++
++	if (driver->id_table != NULL) {
++		ret = pci_ids_table_update(driver->id_table);
++		if (ret != 0) {
++			JMND2_COMMON_LOG(ERR, "failed to update PCI ID table for %s: %d",
++					driver->name, ret);
++			return ret;
++		}
++	}
++
++	if (driver->probe_again)
++		jmnd_common_pci_driver.drv_flags |= RTE_PCI_DRV_PROBE_AGAIN;
++	if (driver->intr_lsc)
++		jmnd_common_pci_driver.drv_flags |= RTE_PCI_DRV_INTR_LSC;
++	if (driver->intr_rmv)
++		jmnd_common_pci_driver.drv_flags |= RTE_PCI_DRV_INTR_RMV;
++
++	return 0;
++}
++
++void
++jmnd2_common_pci_init(void)
++{
++	const struct rte_pci_id empty_table[] = {
++		{
++			.vendor_id = 0
++		},
++	};
++
++	/* All jmnd PMDs constructor runs at same priority. So any of the PMD
++	 * including this one can register the PCI table first. If any other
++	 * PMD(s) have registered the PCI ID table, No need to register an empty
++	 * default one.
++	 */
++	if (jmnd_pci_id_table == NULL && pci_ids_table_update(empty_table))
++		return;
++	rte_pci_register(&jmnd_common_pci_driver);
++}
++
++RTE_FINI(jmnd_common_pci_finish)
++{
++	if (jmnd_pci_id_table != NULL) {
++		/* Constructor doesn't register with PCI bus if it failed
++		 * to build the table.
++		 */
++		rte_pci_unregister(&jmnd_common_pci_driver);
++		free(jmnd_pci_id_table);
++	}
++}
+diff --git a/drivers/common/jmnd2/jmnd2_common_priv.h b/drivers/common/jmnd2/jmnd2_common_priv.h
+new file mode 100644
+index 0000000000..dc55a16e22
+--- /dev/null
++++ b/drivers/common/jmnd2/jmnd2_common_priv.h
+@@ -0,0 +1,115 @@
++/* SPDX-License-Identifier: BSD-3-Clause
++ * Copyright(c) 2026 Shenzhen Yunbao Microsystems Co., Ltd.
++ * All rights reserved.
++ */
++#ifndef _JMND2_COMMON_PRIV_H_
++#define _JMND2_COMMON_PRIV_H_
++
++
++#include <stdbool.h>
++#include <stdint.h>
++#include <sys/queue.h>
++
++#include <rte_bitops.h>
++#include <rte_pci.h>
++
++#ifdef __cplusplus
++extern "C" {
++#endif /* __cplusplus */
++
++#define PCI_MAX_BAR_NUM 6
++
++#define PCI_VENDOR_ID_JMND			0x1F53
++#define PCI_DEVICE_ID_JMND2_PF 0x1B20
++#define PCI_DEVICE_ID_JMND2_VF 0x1B21
++
++enum jmnd_eswitch_mode {
++	JMND_ESWITCH_LEGACY,
++};
++
++enum e_jmnd_evt_entry_type {
++	E_EVT_ENTRY_LSC = 0x201,
++};
++
++struct jmnd_evt_entry {
++	uint16_t event_data_length : 8;
++	uint16_t event_sub_type : 8;
++	uint16_t event_type;
++	uint8_t event_data[];
++};
++
++/* sizes in double words */
++#define JMND_EVT_ENTRY_LEN_MAX 7
++#define JMND_EVT_ENTRY_HDR_SIZE 1
++#define JMND_EVT_BUFF_HDR_SIZE 1
++
++struct jmnd_evt_buff {
++	/* dw0 */
++	uint8_t bd_size : 3; /* for cq event */
++	uint8_t bd_type : 2; /* for cq event */
++	uint8_t rsv : 2; /* for cq event */
++	uint8_t wrap_counter : 1; /* for cq event */
++	uint8_t event_seq;
++	uint8_t event_signature;
++	uint8_t event_entry_length;
++	/* dw1-dw7 event_entries, max JMND_EVT_ENTRY_LEN_MAX DWORDS */
++	uint8_t event_entries[JMND_EVT_ENTRY_LEN_MAX * 4];
++};
++
++enum jmnd_class {
++	JMND_CLASS_ETH = RTE_BIT32(0),
++};
++
++struct jmnd_public_data {
++	void *bar_addr[PCI_MAX_BAR_NUM];
++};
++
++struct jmnd_common_device {
++	struct rte_device *dev;
++
++	TAILQ_ENTRY(jmnd_common_device) next;
++	struct jmnd_public_data pub_data;
++	uint32_t classes_loaded;
++};
++
++/**
++ * Initialization function for the driver called during device probing.
++ */
++typedef int (jmnd_class_driver_probe_t)(struct jmnd_common_device *cdev);
++
++/**
++ * Uninitialization function for the driver called during hot-unplugging.
++ */
++typedef int (jmnd_class_driver_remove_t)(struct jmnd_common_device *cdev);
++
++/**
++ * A structure describing a jmnd common class driver.
++ */
++struct jmnd_class_driver {
++	TAILQ_ENTRY(jmnd_class_driver) next;
++	enum jmnd_class drv_class;            /**< Class of this driver. */
++	const char *name;                     /**< Driver name. */
++	jmnd_class_driver_probe_t *probe;     /**< Device probe function. */
++	jmnd_class_driver_remove_t *remove;   /**< Device remove function. */
++	const struct rte_pci_id *id_table;    /**< ID table, NULL terminated. */
++	uint8_t probe_again;
++	/**< Device already probed can be probed again to check new device. */
++	uint8_t intr_lsc; /**< Supports link state interrupt. */
++	uint8_t intr_rmv; /**< Supports device remove interrupt. */
++};
++
++/* Common bus driver: */
++
++int jmnd2_common_dev_probe(struct rte_device *pci_dev, uint32_t dev_class);
++int jmnd2_common_dev_remove(struct rte_device *pci_dev);
++
++/* Common PCI bus driver: */
++
++void jmnd2_common_pci_init(void);
++int jmnd2_common_driver_on_register_pci(struct jmnd_class_driver *driver);
++
++#ifdef __cplusplus
++}
++#endif /* __cplusplus */
++
++#endif /* _JMND2_COMMON_PRIV_H_ */
+diff --git a/drivers/common/jmnd2/meson.build b/drivers/common/jmnd2/meson.build
+index 47e438062b..84a851e890 100644
+--- a/drivers/common/jmnd2/meson.build
++++ b/drivers/common/jmnd2/meson.build
+@@ -10,5 +10,7 @@ endif
+ 
+ deps += ['bus_pci', 'pci']
+ sources = files(
++        'jmnd2_common_core.c',
+         'jmnd2_common_logs.c',
++        'jmnd2_common_pci.c',
+ )
 -- 
 2.43.0
 
