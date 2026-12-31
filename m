@@ -2,103 +2,80 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE4EA606A683
-	for <dpdk-dev@archiver.kernel.org>; Thu, 31 Dec 2026 07:49:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23F3F606A31F
+	for <dpdk-dev@archiver.kernel.org>; Thu, 31 Dec 2026 09:47:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=iD/RVW03
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iFYT62db
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id F2555401F4;
-	Thu, 31 Dec 2026 08:49:34 +0100 (CET)
-Received: from SN4PR2101CU001.outbound.protection.outlook.com
- (mail-southcentralusazon11012047.outbound.protection.outlook.com
- [40.93.195.47])
- by mails.dpdk.org (Postfix) with ESMTPS id DF028401F3;
- Thu, 31 Dec 2026 08:49:32 +0100 (CET)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=GxMkhtgGOWtG4AkSz17O32AcNsmaQByAR8VY9l15EGLaMcN5eBxVDG2J0klNmRk+1NOysGtubLKYK3M0VbafPXJqtuJIKgOfB3PxyuZqcUAEoOr9EifGq9OXY5L9QJBh+aVFoeRACOfV6RC8yOhjykZV5owgQ/bOdunnXCktyH5mGMk96N+XpJxhfYPo2ZW+mDKXsBUqLjq5Y04hqmMT/Bvb9dcMkmv+j2jbCV32kTUXNKSDKpUqTRDRKakNIzYkmByC8ftPYXG2Gg+ZS5dJNKUHvM6/ggTBZwgQXa26TN9ywwwCX1dFPfnD0HxXJRrkbO3w5USUTBBxBWcaDJ5jFw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=PrzZlJdhjwDfsJqiTPIzqaJ5v/gQ1XIEvvpTSTufYWM=;
- b=hzzKVDke+looLZPbk/Tlawyji9/U3h5Vw7IIzE00dhuMnmOOj1JQL2Vq3p/a1VkA3ol3EzsxGAsYCruQRTFsYeK0EKpw2MDtN3vI7lRUqxBDFHOaIPAcyHbEk+D/c592Fhln1q5nhXSOJbybr64QIvwpPIKgPVeczOyUXDwYBMNR7W9uhQL9q1LpdLwqdf0AKqCMRTlyl8oqnMCH2E6LqSd20U2PQxDBHxyTxpksiHRcrPnKXYqkC0FSf2JIcETY/jF21xIYhlcCQ/42l1JM6eki5a2UavC+xKGx7dzD+eU3MxpSVTTTczmWQ28+/ayRlMYyd/Boq5OzwqTGGhi5gQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.160) smtp.rcpttodomain=dpdk.org smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=PrzZlJdhjwDfsJqiTPIzqaJ5v/gQ1XIEvvpTSTufYWM=;
- b=iD/RVW03kbZqRv354ct+6Q5GrvNYs6qHUM6+KWl4YqPOwDWNgJMwNb/5D9nnc0QDIhgUtIqSSgv4jpxOnSpa5tRbXIHJSPIPu8icoyhEvcc4EkZAEKNQIGvPojYOrgYhGwXhWgcDbjKRInNKP7qjAJ3tCyXOytNMc6z8FzV9HpRMNOPhmuhRoYbRP9E9wOcPjv2OJOnh1L7Nvn5NvzSXBf7M3Rikxhkp3/PAO95ENg8caLYOXDQwPfZx14xUrWoBAwC2TRLsIOXKk/UeUp1xYJOJLXi38z45k5N9TLx+KtUMTA7nHlHFcnIjdw52uqHut7dLszq73j2hpcgdaGliLw==
-Received: from DS1P220CA0025.NAMP220.PROD.OUTLOOK.COM (2603:10b6:8:44c::11) by
- DM3PR12MB9288.namprd12.prod.outlook.com (2603:10b6:0:4a::18) with
- Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.9; Thu, 31 Dec 2026 07:49:27 +0000
-Received: from CY8PEPF0000005C.namprd21.prod.outlook.com
- (2603:10b6:8:44c:cafe::6d) by DS1P220CA0025.outlook.office365.com
- (2603:10b6:8:44c::11) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9 via Frontend
- Transport; Thu, 31 Dec 2026 07:49:27 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.160)
- smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.160) by
- CY8PEPF0000005C.mail.protection.outlook.com (10.167.247.26) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.0 via Frontend Transport; Thu, 31 Dec 2026 07:49:26 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Wed, 30 Dec
- 2026 23:49:13 -0800
-Received: from nvidia.com (10.126.231.37) by rnnvmail201.nvidia.com
- (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Wed, 30 Dec
- 2026 23:49:11 -0800
-From: Bing Zhao <bingz@nvidia.com>
-To: <dev@dpdk.org>
-CC: <thomas@monjalon.net>, <david.marchand@redhat.com>,
- <scott.k.mitch1@gmail.com>, <stable@dpdk.org>
-Subject: [PATCH] eal: restore GCC 11 pointer arithmetic macros
-Date: Thu, 31 Dec 2026 09:48:59 +0200
-Message-ID: <20261231074859.97159-1-bingz@nvidia.com>
-X-Mailer: git-send-email 2.34.1
+	by mails.dpdk.org (Postfix) with ESMTP id 2BC3D40203;
+	Thu, 31 Dec 2026 10:47:00 +0100 (CET)
+Received: from mail-ed1-x533.google.com (mail-ed1-x533.google.com
+ [IPv6:2a00:1450:4864:20::533])
+ by mails.dpdk.org (Postfix) with ESMTPS id 9AB67401F3
+ for <dev@dpdk.org>; Thu, 31 Dec 2026 10:46:58 +0100 (CET)
+Received: by mail-ed1-x533.google.com with SMTP id
+ 4fb4d7f45d1cf-6b87a92c17eso8574787a12.3
+ for <dev@dpdk.org>; Thu, 31 Dec 2026 01:46:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798710418; x=1799315218; darn=dpdk.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=y7StqnUC0WYuI93K0Dp8xZ/t+dBXfXaxVVoj62yu13s=;
+ b=iFYT62dbf1EpKlMv9Ajk1XKW8NIYtiRVO9VjfnzwK2RNfhAFP5izGHmb4/QUtHtI6r
+ oKIcHiXgwjIxjeMKyVe4ccHB83uRpeu+MpfWVwFQR3fgRt+RmCO36ZTQY6KCRIGNWFHT
+ QUlL1J5MU/+hjui6CMsbaUeW6aSpMSYpOzcfFgIllK9Yl6P4o6PNdiVy9+niEvvQqZbr
+ CtNaWrIukrIf9y99D17AcSjJeqR545nV43L3XSAJwKNPiNxYS4gGetWICgJwufUeKZtP
+ ZLxP52L2QdIdgs50Rxcydysewu65TeN6fvpIBIJwAXDxJMR+7/hx3Nj9q5qBPm7QNRl6
+ rDeg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798710418; x=1799315218;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=y7StqnUC0WYuI93K0Dp8xZ/t+dBXfXaxVVoj62yu13s=;
+ b=j5vsNwI+7am/sIN/JXwNF9BImA+AZd8nXFU+EbSBeWcEsYImxopSfqHeolzZu3vrJ1
+ Eec9+TqCcXTnzm6fOG2p5fohdmufH5+TR7Tm4W6PDpZ4bV2C8GecOkStqf7CmOXF2wSJ
+ CIV30Z1skqJxrPP6ZAG1yhfmwVnBKkXo2rAN3L8wIXij+pfP8oPf4rNWMbHaOfHSqRNf
+ NJvkU8ReR8foZBkQftxASfKo6zvy87WhBBvcQo5EQu8zdzZsuvqnrFCXdYq575x5juar
+ e33HBblWUmmM0jyeHWiPB+Vctpm9Dgxn6DWnGCASAMDGeZT+zJ7AeN1eomP+1yoQZdk6
+ t91g==
+X-Gm-Message-State: AB4q+uGlEcjTEOvSkQQzRC2l1taUMmYnxqtuxfy8n2KgWeB6sSnlGEFN
+ jzqgtLF6NFcU5/Fxl8x14n2zNw+G5d02BD6BZ9ecL9j1CeP4Isg+TBuZ
+X-Gm-Gg: AZFdTZeRbtUTnlPJkh6qhJ52cUlN3korQgqJys+dygucLmDknBrfQq7h5EbnLGeVFmb
+ BTW39llW6DVa1Q9tpwzVdBxHckKQ+NW1qSfyT+Ahysshfu1sxojk1k7LixsTWLwyf5qMAVJGSFN
+ hzRaTRQ/F3rRDrniK+kU/GfTXUU8pxuvonMg6HmX+8h8/Ulp0KG+LSUKxI74iDTgVxJRdqoFUjK
+ npPGdZzwlrYxAt2BuPiDYGtReTTXugT6kbaLbQuDuu6oh3/TYG9lI3SOwshwwppkwzp38yq75fC
+ hJxyyN3/IDUHtDFUVmBbFy5Om+ZbmqiB2/TVTLKx7wfT+svIP5lBNXoYBHyb2z3rtStSqAoVn8f
+ 4BIRyIHgnK/UStCmx6A4LSgewLtOj48WpXXRqKBrTRmmgPpmJbpsA/MMZT/mpEzbduKNBqhY6i+
+ y6gBQY8/Fq85lk2yMGraKA9mhsi9KH/iWcRRmGxinCJbTtJp+SrldOVVZNFqX9nSFghMGmKsH1i
+ FaggnIgZH5Qh1yoK28gzxeXfkJUvM+QCrnjBjYeC8ODuEeP9JIB1JFpvbYEzhvt/d/831Ga9KCy
+ 8iRl4VfYQB6rRYkmw7g+epx1GAPZlma9OnIaKVJkejRpuje2HQm8I4loygvZgPak2pf0vMUl9A8
+ zFK2u1UOkT90w6eNgX2k0B+eDECpmFIxeFZ8NwlkNpuXW21j6PkLnRkvQpxYgOyHiI6yWC57Mn3
+ c9vBa77+JFm41mHEfS
+X-Received: by 2002:a05:6402:1f13:b0:6d3:806d:cd83 with SMTP id
+ 4fb4d7f45d1cf-6d3806dcf08mr13761264a12.16.1798710417870; 
+ Thu, 31 Dec 2026 01:46:57 -0800 (PST)
+Received: from debian13.8.myguest.virtualbox.org
+ (ip-095-091-209-135.vkd80.pools.vodafone-ip.de. [95.91.209.135])
+ by smtp.gmail.com with ESMTPSA id
+ 4fb4d7f45d1cf-6cf01f800ddsm9925998a12.37.2026.12.31.01.46.57
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 31 Dec 2026 01:46:57 -0800 (PST)
+From: Aleksei Oladko <aleks.oladko@gmail.com>
+To: Jack Bond-Preston <jack.bond-preston@foss.arm.com>
+Cc: dev@dpdk.org,
+	Aleksei Oladko <aleks.oladko@gmail.com>
+Subject: [PATCH v2 0/6] crypto/openssl: fix memory management and input
+ validation
+Date: Thu, 31 Dec 2026 10:46:49 +0100
+Message-ID: <20261231094655.12928-1-aleks.oladko@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261219103234.8309-1-aleks.oladko@gmail.com>
+References: <20261219103234.8309-1-aleks.oladko@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: rnnvmail201.nvidia.com (10.129.68.8) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY8PEPF0000005C:EE_|DM3PR12MB9288:EE_
-X-MS-Office365-Filtering-Correlation-Id: c4d5f56e-1ffb-4b51-a175-08df67129813
-X-LD-Processed: 43083d15-7273-40c1-b7db-39efd9ccc17a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|36860700016|82310400026|261223233116899003|23010399003|1800799024|376014|56012099006|5023799004|11063799006|261009223027099003|3023799007|18002099003|261026121527099003|261102123227099003|261021121427099003|261022075727099003|261021123027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: Ejyio8RZ6FvCImsEWwammpYD75BJUQ/z6nlU4FyeV7dLn4P7wb7ZG5qLyQPgkjUBQ03ZRMEJOLyawD0gyKBfaRED4kOXmZa2yvgRljteBY8QtALb4wIa4e2cRCdmS912UC0tLUM1w80L2iAhX+CJr5LDV9aRN4PTcBvc0Xxly9tOhmgwZYUWBkcKqhpMRn5KhS/ZuQ8JOBmiEaRirgS0sE2e5buV3T4tkK/4zEx6vhV32x7BS1/gZM6Az+6UswS5pz1D/3cMzdADK0zNEvrZuXt1bbCMuh9vSVScty7SCmFDSSbY0gamSGzpi53ZXTtl6wQ94Z2qVTNKFP/UqVUDNZifHtmzwh8nu04cQI08iG7a50B1dPb0HXXyuGcVXDTd6xpiVcHowo9z33DAxhodoe7+xYacS7PGZlu/iM67U7PFQXZ0WQUAOd4WlBzCds6f49yCbyyh6HQeXHwUbgY1SvzxIPLNPV7EOnDdMmB1m3lfQXo3Iz53D4EFEAUJ+rK0M26V+6b40dRnoI17yqz7+O4jlY/6OCfb2n7cEdU8KjycsLg0QzkguhqLH+r4928JHNxenRhj7z3ddU2XhCu+cuMP9VnRfXh4uCIQsMWi0782HT+MXJOoCDHqNt5xpGqDCSJVNnBpYwx7aNPPKb8qr84UDpuZn1EiNx9iLiutx6MyOb4wOtGGzr04yqbRirgWYWOe+UX6pWtSVTe42DVndw==
-X-Forefront-Antispam-Report: CIP:216.228.117.160; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:mail.nvidia.com; PTR:dc6edge1.nvidia.com; CAT:NONE;
- SFS:(13230040)(36860700016)(82310400026)(261223233116899003)(23010399003)(1800799024)(376014)(56012099006)(5023799004)(11063799006)(261009223027099003)(3023799007)(18002099003)(261026121527099003)(261102123227099003)(261021121427099003)(261022075727099003)(261021123027099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: CkfOB9F9Pj5S3vLVhLt3rLh79NfC3hj8AFGzs81YEx8gkzxTJnGEf0ZPnDLhBVthf1n3pZ93c2zATQjAlpemSU9pWhOzRCUWiSkAqtSl5Oi6F+Y4K3Pq3T2MVAjo43YQvgGECsItVNuphvlPifn51h3l93iQTohrZsDRU9fI06U7s4wVj34vd1gViIoXT30NSFdvqUgrhJZpdLd4n//f+Jf/T62lMMQY+P3uf3nfL5atU4ost/Q8bIKFmWd3hfv58QQ4upzeOSdpDUO/eTvfb7tLShQVzWR20fY6WSXjgwgAf04pT/eppjrg3hw62m/kirDngTSyOfKOXz1wxK/5GR4B+Ryd7nItnu8rYPz9JZ+60YG+WAmQir8WzznjHKdEPCi0zO4JVIgXrWX3L7tmBRw6G/7/tI2e4UYUsBRoILg53WV9AmNKxNm2/g+Wtwhv
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 07:49:26.7557 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: c4d5f56e-1ffb-4b51-a175-08df67129813
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a; Ip=[216.228.117.160];
- Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource: CY8PEPF0000005C.namprd21.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM3PR12MB9288
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -108,77 +85,47 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-GCC 11 rejects the current pointer arithmetic macros after preprocessing
-because their _Pragma expansions become #pragma directives inside nested
-statement expressions. Restore the pre-47cdad82a14e uintptr_t
-implementations for GCC 11 only. GCC 12 and later, Clang, and MSVC keep
-the unmodified upstream implementations.
+This patch series fixes several issues in the OpenSSL PMD related to memory
+management and input parameter validation.
 
-Fixes: 47cdad82a14e ("eal: improve pointer add/sub/align macros")
-Cc: stable@dpdk.org
+The changes include:
 
-Signed-off-by: Bing Zhao <bingz@nvidia.com>
----
- lib/eal/include/rte_common.h | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+Check the return values of OpenSSL context allocation functions and free
+allocated contexts on initialization failures.
+Free cipher resources if auth parameter initialization fails.
+Initialize session objects allocated from the mempool to avoid stale pointers
+and potential double frees.
+Reject unsupported auth and cipher transform combinations that may cause
+context pointers to be overwritten.
+Validate cipher key length to prevent buffer overflows.
+These fixes prevent memory leaks, NULL pointer dereferences, double frees
+and buffer overflows in the OpenSSL PMD.
 
-diff --git a/lib/eal/include/rte_common.h b/lib/eal/include/rte_common.h
-index fed373f412..329dd9a13a 100644
---- a/lib/eal/include/rte_common.h
-+++ b/lib/eal/include/rte_common.h
-@@ -624,7 +624,9 @@ static void __attribute__((destructor(RTE_PRIO(prio)), used)) func(void)
-  *   which is important when doing byte-offset arithmetic
-  *   that may cross struct boundaries or result in unaligned pointers.
-  */
--#if defined(RTE_CC_GCC) || defined(RTE_CC_CLANG)
-+#if defined(RTE_CC_GCC) && GCC_VERSION < 120000
-+#define RTE_PTR_ADD(ptr, x) ((void *)((uintptr_t)(ptr) + (x)))
-+#elif defined(RTE_CC_GCC) || defined(RTE_CC_CLANG)
- #define RTE_PTR_ADD(ptr, x) \
- (__extension__ ({ \
- 	/* (1) Force array decay and ensure single evaluation */ \
-@@ -659,7 +661,9 @@ static void __attribute__((destructor(RTE_PRIO(prio)), used)) func(void)
-  *   which is important when doing byte-offset arithmetic
-  *   that may cross struct boundaries or result in unaligned pointers.
-  */
--#if defined(RTE_CC_GCC) || defined(RTE_CC_CLANG)
-+#if defined(RTE_CC_GCC) && GCC_VERSION < 120000
-+#define RTE_PTR_SUB(ptr, x) ((void *)((uintptr_t)(ptr) - (x)))
-+#elif defined(RTE_CC_GCC) || defined(RTE_CC_CLANG)
- #define RTE_PTR_SUB(ptr, x) \
- (__extension__ ({ \
- 	/* (1) Force array decay and ensure single evaluation */ \
-@@ -739,7 +743,10 @@ static void __attribute__((destructor(RTE_PRIO(prio)), used)) func(void)
-  *   Since alignment operations guarantee proper alignment,
-  *   the return type matches the input type.
-  */
--#if defined(RTE_CC_GCC) || defined(RTE_CC_CLANG)
-+#if defined(RTE_CC_GCC) && GCC_VERSION < 120000
-+#define RTE_PTR_ALIGN_FLOOR(ptr, align) \
-+	((typeof(ptr))RTE_ALIGN_FLOOR((uintptr_t)(ptr), align))
-+#elif defined(RTE_CC_GCC) || defined(RTE_CC_CLANG)
- #define RTE_PTR_ALIGN_FLOOR(ptr, align) \
- (__extension__ ({ \
- 	/* (1) Force array decay and ensure single evaluation */ \
-@@ -785,7 +792,10 @@ static void __attribute__((destructor(RTE_PRIO(prio)), used)) func(void)
-  *   Since alignment operations guarantee proper alignment,
-  *   the return type matches the input type.
-  */
--#if defined(RTE_CC_GCC) || defined(RTE_CC_CLANG)
-+#if defined(RTE_CC_GCC) && GCC_VERSION < 120000
-+#define RTE_PTR_ALIGN_CEIL(ptr, align) \
-+	RTE_PTR_ALIGN_FLOOR((typeof(ptr))RTE_PTR_ADD(ptr, (align) - 1), align)
-+#elif defined(RTE_CC_GCC) || defined(RTE_CC_CLANG)
- #define RTE_PTR_ALIGN_CEIL(ptr, align) \
- (__extension__ ({ \
- 	/* (1) Force array decay and ensure single evaluation */ \
+v2:
+- Reduce error-handling duplication with a goto label and set *ctx to
+  NULL on error.
+- Check EVP_CIPHER_CTX_copy() return value and free *lctx on failure.
+- Add patch checking get_local_cipher_ctx() callers for NULL.
+
+Aleksei Oladko (6):
+  crypto/openssl: fix memory leaks and NULL pointer dereferences
+  crypto/openssl: check for NULL in get_local_cipher_ctx callers
+  crypto/openssl: fix memory leak on auth parameter init failure
+  crypto/openssl: fix double free in session reset
+  crypto/openssl: reject unsupported auth and cipher combinations
+  crypto/openssl: check cipher key length to prevent buffer overflow
+
+ drivers/crypto/openssl/rte_openssl_pmd.c | 137 ++++++++++++++++++-----
+ 1 file changed, 109 insertions(+), 28 deletions(-)
+
 -- 
-2.34.1
+2.47.3
 
