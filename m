@@ -2,48 +2,49 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E544606A31F
-	for <dpdk-dev@archiver.kernel.org>; Thu, 31 Dec 2026 02:40:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EE00606A31F
+	for <dpdk-dev@archiver.kernel.org>; Thu, 31 Dec 2026 02:40:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jaguarmicro.com header.i=@jaguarmicro.com header.a=rsa-sha256 header.s=selector2 header.b=qfdbvsnQ
+	dkim=pass (2048-bit key, unprotected) header.d=jaguarmicro.com header.i=@jaguarmicro.com header.a=rsa-sha256 header.s=selector2 header.b=sqR4u3bJ
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 790AD40239;
-	Thu, 31 Dec 2026 03:40:25 +0100 (CET)
-Received: from TYDPR03CU002.outbound.protection.outlook.com
- (mail-japaneastazon11023083.outbound.protection.outlook.com [52.101.127.83])
- by mails.dpdk.org (Postfix) with ESMTPS id BBD5440117
- for <dev@dpdk.org>; Thu, 31 Dec 2026 03:40:22 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id B1E7D40232;
+	Thu, 31 Dec 2026 03:40:33 +0100 (CET)
+Received: from SEYPR02CU001.outbound.protection.outlook.com
+ (mail-koreacentralazon11023126.outbound.protection.outlook.com
+ [40.107.44.126])
+ by mails.dpdk.org (Postfix) with ESMTPS id 16A0240203
+ for <dev@dpdk.org>; Thu, 31 Dec 2026 03:40:31 +0100 (CET)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=R2ClE6hOMurJCHnpYwAPu85p2BklLOI/gsjBVv97tvgXp2nMcLtQofiAAdqy6c/aJkHMB+j0FPaUHc9pyz7sjlOpWJVqfNJC9+74nE4xOcUrWZYRHj+E4cufJvfcqrSQFqZ3msvvqcV+3uZcm7R1cLBfjch0d+Nk4S1a1Y5QKAjcq4bKD2o5BzUREktjnPQCNdb/SHZl4w7Smv7A53Uye083WBmHmr5O/gqVZ1pCdif67TtxnWhXBUcAAiWbPKrAxyUpqlA5++hotlwbTAX4UXzOExp/cDH3LH3r8yZPVfekMd0haUrYJawyVKzhvXgdTvilefN0cM96L5OhderaXQ==
+ b=HYarBL505i5VqXrVfixuPEZUrUSVcCkkS1OpXyCGGCQ8Bau8BVEhfUcVZxVeIE6bp1qIan4yWq/oOm70+Xh+vkWy4SKs8vzM7rj4TEkxzRHECoHfcfZxrKl6jdaS0pk0U4eeNgVO+PTMGpIIeRtLF6WrOwfRMd9Z9ayfuiqSS2rx/H3sMt0za3bxEfUMVxvBNTrZq65sFsexzA9cgTN/H7Jip7ijmJ7Rgf7cxDdqeC28mrVYjNZzVyZvO+NNLQElseiL3MnpUQRE0pq1u6S58TfIDtno+4NMlbJh6He/CKPGjEXfwLAwz5kORjIcslWfgb4FuV20Y5uJuWKcM09Q8A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ffL7mcG/d4jNFmyYR8dInm7DCrehFR8abfPiXJN/Wl4=;
- b=IPa2VV5A+N0PrutfMF9/s1gNF8d7BMYgzQji3r1FlODjs8cv9smF4tCUguDIcrFKa6SGa/QnL8Sg/7m1nnkhRfu0798svLrNtBhjrjODmj5L+6rdbCR5c7ry/7EuUWaLyH9MHmy473j7bl40ioX46tFaUaK7CoIY8U+HpSH47Y0E4iKKZjtwPimoZqtJtq1okOJi6VVRhjyye3YvbuJOqyab+N1s+NYNUyispZ3Scms7xF4RD8JV3UZmsl5T/EbHQWDL4CR17QKC2S1X3CGtHheTiENaExWKZeNzq3FoIYy9hAMoe+TLW3nsU6VC+PfRmMd9BaL06UJAKTwmGieTmQ==
+ bh=sL/wXAMihnOz4OenPSE4Htp3rLgtZzjxhPuQ75Vh39U=;
+ b=zEzeqeQRoloxuAyvZl0ifvYFnWzCGngekNlBho4JkgdmPOZYo0xPZeDEhRE99IGfi6IXCwEjHJESlQj/jUbtIEDYRHDQpc4/dPANdP8lj75pEgUGhDuxgxZj7fQYZok0I6GE4XGr9MFrelaxlQ/TY/EaLCyMz2maHgyDRjUyh5KzX5LK2qFLd2R/RD2ImSwr2njwZOiWiwn/jFWjZJdZWlmIWqIokgf4WEFdi6nYKgNzBnQJuWr57qFeoYS+kv03sxTSl1KrO3IRuqYZc/8Bpoa9+rRobllBZA3VJUkYo2T/b645xe/pUAgYu6fKHtT4stYzCIPRS9vwVQ493JK0WA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=jaguarmicro.com; dmarc=pass action=none
  header.from=jaguarmicro.com; dkim=pass header.d=jaguarmicro.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaguarmicro.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ffL7mcG/d4jNFmyYR8dInm7DCrehFR8abfPiXJN/Wl4=;
- b=qfdbvsnQR6DjXp3/+1rA+FZGFD6++5eZ6vcinIdK5VHVQxW4uYR4p6/yqzknt1pWEw87jkR1P11bMIG5AhySaHNJ1gp21zuNuvypg9RYnzNs2U96n14Gqk6b/GEb4m0VXXIBXAb1wA88a8b0cC0D7DY9y6wT23v7Fh98EHld1LWdFqK1QtIehPf6NyG35aOyTbYu0ooG7lLG0W4Yx5OhmoEzTCjEUYnJwilHKUwgAdFMTyeqlJfsLwwgMsOfC6yXtnxrt1zL6d2kfpVzGHl1mCRZGP+QAoo/0QwjRDRPXlIH2YjrggS97yEWnubP7B7PAg1soBls8h3C442MrjBg9w==
+ bh=sL/wXAMihnOz4OenPSE4Htp3rLgtZzjxhPuQ75Vh39U=;
+ b=sqR4u3bJOCO3GfOoE89FR48KmJjxCbaFw5W6Az3CXSLLXTT/IXKMW+0qZVp2e8jH9MDUEkacyeZtompyCfOAQc7Onr1pCFXvj+8Tj0KqdTTi9jZAgO5HPD8BHshUn7Aem8076ADdn9ejFHT5ovKo429zkr+1Pm4hVRdunYNnWg3kx884kpZD6h2ErNjcxX0S9tF9i2WGiSGnQE+lrHU6pMPVFOo7EDJMZDvnAiyicldX0q3akcAftEx30Ywye8mh/3KubTOm7UZ3p36lHmxc9gOjDIhlAJExFKICACmPjvVHHebn91Lg8pG0HMHwXaSN/IYRCyZNlZzu8IiAh/cBCg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=jaguarmicro.com;
 Received: from TY0PR06MB5305.apcprd06.prod.outlook.com (2603:1096:400:210::12)
- by KL1PR06MB6044.apcprd06.prod.outlook.com with HTTP via P2P;
- Thu, 31 Dec 2026 02:40:17 +0000
+ by KL1PR06MB6346.apcprd06.prod.outlook.com with HTTP via P2P;
+ Thu, 31 Dec 2026 02:40:25 +0000
 Received: from TY0PR06MB5305.apcprd06.prod.outlook.com
  ([fe80::b027:f83d:d9c2:9edb]) by TY0PR06MB5305.apcprd06.prod.outlook.com
  ([fe80::b027:f83d:d9c2:9edb%3]) with mapi id 15.21.0779.008; Thu, 31 Dec 2026
- 02:40:17 +0000
+ 02:40:25 +0000
 From: Jayden Tian <jayden.tian@jaguarmicro.com>
 To: dev@dpdk.org
 Cc: stephen@networkplumber.org, thomas@monjalon.net, david.marchand@redhat.com,
  gibson.yang@jaguarmicro.com
-Subject: [PATCH v1 05/15] common/jmnd2: add command path
-Date: Thu, 31 Dec 2026 10:39:06 +0800
-Message-ID: <20261231023917.245044-6-jayden.tian@jaguarmicro.com>
+Subject: [PATCH v1 06/15] common/jmnd2: add device commands
+Date: Thu, 31 Dec 2026 10:39:07 +0800
+Message-ID: <20261231023917.245044-7-jayden.tian@jaguarmicro.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261231023917.245044-1-jayden.tian@jaguarmicro.com>
 References: <20261231023917.245044-1-jayden.tian@jaguarmicro.com>
@@ -54,62 +55,62 @@ X-ClientProxiedBy: SG2PR03CA0110.apcprd03.prod.outlook.com
  (2603:1096:400:210::12)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: TY0PR06MB5305:EE_|KL1PR06MB6044:EE_
+X-MS-TrafficTypeDiagnostic: TY0PR06MB5305:EE_|KL1PR06MB6346:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 0bdd724a-8482-49f0-aad7-47feabe083c4
-request-id: 5e95d419-8cc2-46b5-ca0e-08df66e76751
-X-MS-Office365-Filtering-Correlation-Id: 5e95d419-8cc2-46b5-ca0e-08df66e76751
+client-request-id: 4a8ce38a-5756-46e6-bcbb-ef7c1ece8928
+request-id: 4e11eefc-601b-4a4a-f52e-08df66e76c61
+X-MS-Office365-Filtering-Correlation-Id: 4e11eefc-601b-4a4a-f52e-08df66e76c61
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|52116014|376014|261223233116899003|18002099003|22082099003|55112099003|38350700014|10067099003|260925021311599003|260925022911599003|260925021911599003|261022105027099003|261022113327099003|261022115727099003|261022075727099003|261021133027099003|261021121427099003|261021135927099003|261021130227099003|261021123027099003|261009223027099003|261102130727099003|261102123227099003|261026135527099003|261026121527099003|261026140227099003|261026130827099003|261028144727099003|6133799003|56012099006|3023799007;
-X-Microsoft-Antispam-Message-Info: Q20jDia1iN6WaAx58gL9wkV7h+cvHnB8FRhzJMX+eaCSxoyYbYa+zAdtis1xd/BI/8soAZneaeZi0UQAo58S9qsBwbHzbW7Vkodntvh/F89/e0vkJcveUytCF378d8WmkIKT22qyNYaZ9Om4FjBxSTaT2Hg7TvpUmjyAB6htBkO37RG1RDnWTfq2PGribmjg2Pqib7n2PEDl8wi3nkpVMnm8fwMCCxKj7p+NTSPb8cUjqXtGOBkWGDm0OgfeLH2p5kVUKip8OSn2yWHymZzCyX5FbRSD5MSEbkyAFeqZ1hgBJsp3QEAHIT6JcEPUol4Z2bcHemdb2K+InSqTApuE/0Mxsfzlan/VFPYQcWy9czV485/e3v15vc1QqrhSYX90x7LeVdsSDL4yh2/4hpYE/KZhYf3+agylQ34COnTRqkJZ5MoHxhev2tnt0XH1NL0tOACy4YFAj2xyudJ29iZDSkXUH83t24XTsXc/Oj67HzTyx5vZeW0rHLwECDyejt5Q9vygc4tB0YcbrUnkFLMSR2sT7muw/2DMPgtnrDM/9OX4+8Y56Uq4MfGAohh2aYXfH4TMXVuvmgbR/1iVhOMTrOjaR+o+L/ywZ4PncvDTwE/GlLJvn2TVbtvn09xwjgpOuse2fmlfx/rqQRZjHSRU55/JRfYEvLESkMd1NAe4YRZPpxH1wrDYrAlVEUWJEKkKQSh2u3V4+kJTdcsA7zf/0pvPD4U4a5FAIHGoXqfodP0=
+ ARA:13230040|261223233116899003|52116014|376014|366016|23010399003|1800799024|56012099006|6133799003|3023799007|55112099003|22082099003|18002099003|261022075727099003|261021123027099003|261026140227099003|261021121427099003|261022105027099003|261021133027099003|261021135927099003|261021130227099003|261022113327099003|260925021311599003|260925022911599003|260925021911599003|261028144727099003|261102130727099003|261009223027099003|261026135527099003|261026130827099003|261026121527099003|261022115727099003|38350700014|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: keb1mkRbvH7kKYJW+AOVZpMHQ6ej8o7LHaAfDIj57LrSGnlJDUa4UnBedt2iFwg4d6iROx/Qmge7TT1bxqWXj9SPf/pF5sdyXOATkAXZtufy0AfKZ38IbfQ1xVF9VrTGK+u21XArPvtPNb9fO1Vbi38XcpN5VWAUUZm1p8G4/qy43y8o5/BUeAXdDVGW7Q6DpZspNKwRcxBjGBFwoZWc6boJDH16lXfH1yPf9R4TZS1CwGNighexOi6z2F5eJFVILq0mJZhotFuetd5uO1ptPsSTbLOclPYLM/6kRV/9Yrm/rUfsYkahXjdbPOcd5ZUy9T77oigxGOfeB17joaSIFM/HaHeLXzlR/LItYYPxTLsfkhd/V1FAJEEK+N87dSs3Y07lgxUtS0Pbe+MFS8C2CFat65rls05lLAlolq03A5PbA+z0IBAyKm3tOrjb3E4ltGnrnXbUlHyu8GwGXyM6G2FUe+p42+D0Yqe1F9YazpQPs6eVaeXINJKtvaZ+4HzIVn76LbrGwoiyzJ8/78xhTHLgzBJlnB18qewKaf6m2xmYkxNGpx/GTIa/rWzh4owNWMS0ULXg/36akrZrmDnxcAaMp5aZnetSqe2iHh8ptA+1KZPVbIo6jTBXC6vpJ9G0m1eZ7ZodQnNAGlOz/naXfdmT43U1HK2KA1Cxnfz/XAQq7SrDBS6K19X7FKse6VbSKNyUfulR/+J4KydHdHgSqNR8Co5tcZLQI8JzTOMcIMo=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(52116014)(376014)(261223233116899003)(18002099003)(22082099003)(55112099003)(38350700014)(10067099003)(260925021311599003)(260925022911599003)(260925021911599003)(261022105027099003)(261022113327099003)(261022115727099003)(261022075727099003)(261021133027099003)(261021121427099003)(261021135927099003)(261021130227099003)(261021123027099003)(261009223027099003)(261102130727099003)(261102123227099003)(261026135527099003)(261026121527099003)(261026140227099003)(261026130827099003)(261028144727099003)(6133799003)(56012099006)(3023799007);
+ SFS:(13230040)(261223233116899003)(52116014)(376014)(366016)(23010399003)(1800799024)(56012099006)(6133799003)(3023799007)(55112099003)(22082099003)(18002099003)(261022075727099003)(261021123027099003)(261026140227099003)(261021121427099003)(261022105027099003)(261021133027099003)(261021135927099003)(261021130227099003)(261022113327099003)(260925021311599003)(260925022911599003)(260925021911599003)(261028144727099003)(261102130727099003)(261009223027099003)(261026135527099003)(261026130827099003)(261026121527099003)(261022115727099003)(38350700014)(261102123227099003)(10067099003);
  DIR:OUT; SFP:1102; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?0d0sQfq2QRZQCLewvB6zO6DV3rnuv4Eqm3BP5ITSoFXdvHPXgvnYmw0JusJv?=
- =?us-ascii?Q?tNwNjfWYBfAfPHm76BY1sVvpdNltUuV6CZ6tc50Y92ef1m7f7J4Ln/DOSfVR?=
- =?us-ascii?Q?eUQRgdjGYkmtp4pFhioPFBxrhu6nPKPPF//bjLqgNLCPoutrM/Taee0ul/cq?=
- =?us-ascii?Q?udeRXrlAmtU/kwWzfuvAfPy5DMvQ2YnewaCgTs8UpgCP9x1jTT0KZyZiaTG/?=
- =?us-ascii?Q?Yj7ycEXyaGRC9Iorr6AVKNo60ZBb+PZYBd9YxYWVTQ18IMAMpnpTlhIqBIKD?=
- =?us-ascii?Q?CtcLNA+dLFjxCFueaeFEsZ6IEq2SbKe7vj5yUeWmdoZEOxKMMbLHLqRKEbIc?=
- =?us-ascii?Q?abP1HsW1m9ah4CdJhRfQUwYqsrawckqubxZmuaeDJzyy4HCpZmHszXRH5jY/?=
- =?us-ascii?Q?2Wg8w3dmFmt2ZXGScQ0ScCV+IH8DYSe4dhbdD51Rr9Zbxgy5gc+mlfa0rxbI?=
- =?us-ascii?Q?Bvk1iWn209/zvPajcjOYPo1imxHjDeWjv/87oSYA8gYOVGxY2WZ/wBLBqDJU?=
- =?us-ascii?Q?pKZRRn94x+p2Gf4qRSJ/0XqRtsyEYBQWtalccHBXv4qY0Vlp2VxeYtOr8W96?=
- =?us-ascii?Q?fM5glZIGIHase5ncnXBYHIMsE+h3lwZ2elQp8uAyPBC7Vh853bLU8bva7Tp+?=
- =?us-ascii?Q?yHJS1KMg1hsOmgu2vdIAFre4eK+SDYrj2U3iyataSxPsHJxa4wpWEC+JwNGA?=
- =?us-ascii?Q?PKWgvoP1X8xQR1PDNT0jVQCWhcUFYizR/Ij5j9GL7chgHaD67UISyxxQHO+F?=
- =?us-ascii?Q?2ZHlXb21gdYhfymXMgmJ4ou869bq5029xElroNIF/MYPH5XmSzdzYPHGI8Zs?=
- =?us-ascii?Q?o/bo2YEMsVQqqt7L6zWHDf6vOdOrOegfzu/S3ECbuZs0f8nhN+dxayb8wb/N?=
- =?us-ascii?Q?s1s3KwtTLWxebewdbLpYpHeH38lU5bUgV0JGTYKznjQPLpiLthYwfN4jSSQA?=
- =?us-ascii?Q?muz7PjGpTC+sS42v00zHo927jnbUCR9lDmhX4209LsIb11VYYLaGu07dnD1G?=
- =?us-ascii?Q?Dn9lIF00BnorexrcpxCOZbfwHT1GildZ1/agh1bE3SG9Iy/EYqQ1lPb7WH9A?=
- =?us-ascii?Q?otm+2u1j8Atwgjjgu1G2CRjsrjqdDNN/x5yDxRX1ASau+UUhK9laXWFYeKv1?=
- =?us-ascii?Q?h02DEYSLX/ACmFcgCWXofYNXmez2ZvU3ZSevzdK5tsPoreOIJg0/7KW7Wh5W?=
- =?us-ascii?Q?sQWvE/ap5raMTgJIUY5+WWpIMOY3MmndFDrXtMx2WK/uzFkgSyOIchaXJCEE?=
- =?us-ascii?Q?baC0O0PMbh1UlEL0EfeiPw+ws9yZTj3kIEAzgTZkPdk5A9c6+rSFSt90EadS?=
- =?us-ascii?Q?5Z6nT7fSWdN6TF588tHWrYVgqbrgYxr216C+zumz6uPwfxsovvAoEK7ITc8i?=
- =?us-ascii?Q?nYZbJS5+mh6Dv2RvkDGzHwzUA+Wrl/+nx2ODn7uLbaU/XEClT03W2ZdIKyGE?=
- =?us-ascii?Q?PfB7aDi2ubPG0gmG6dqJH4TBMX0OJlLv1ipc3IFyV/G4HheJHiRg5KRy+vme?=
- =?us-ascii?Q?J/NOlCe4c7/hJclbWFE9A8lSEtufwHJQl0wA+FZjv6TjeP1o0Ja3HMSK1B71?=
- =?us-ascii?Q?Z6RQJQPu53IjoUQoz3BNyPfJX9453ntcFlMm4aEbZXiOGxuvk7Pf9BY3WEeY?=
- =?us-ascii?Q?wEP8KH2Xn0SyKlo1Xn/i5mcts8Ucm+a8/psC0Zxl8FR2s++X4Kbbe3QJLu9H?=
- =?us-ascii?Q?mGMpdpP4jKxQUdSg7svhBEGHSmmwF+DDWqkM6FR5iPVcmq6z9XVFbrV6lG6w?=
- =?us-ascii?Q?FDah9YesIc2cv9c2isX6x13atZnnRaI=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?vS0SCaCL17egQPKrCaK1CiHmKoyDJ8m9dKoPiXxr0D1ycpdhjBgd0ks9HLJO?=
+ =?us-ascii?Q?NdU8HVDk/Fs8ZSgRNUQMkvnVTMQOvCT6iiTsl58/D+e9aAm6aPhMc/8Kdovk?=
+ =?us-ascii?Q?IEb4hDDY8MXiehVsZN1Fb0BHemWV7SBkJGmX/z6apFE7pPQUDmyblSxRrK9K?=
+ =?us-ascii?Q?4YObvWZJpDCGXUwePgjwuEzel+t7p+pCga83gskkFPmWHx2cmOHCt8a8KwmS?=
+ =?us-ascii?Q?q1qvqgxfjvM4yN9hyIR1d5saukP/vUC9ixLHLP/oE1sRNnfG7jKRo/7J+sRO?=
+ =?us-ascii?Q?aSY6pyr1NN0dSlXyTiQ/HkpfZJ4GXavyNWvRV8nbKXKTRu188D4dw/1wUlHc?=
+ =?us-ascii?Q?sainhSjVyh6FEf21wm0cqhDJi3YdXgFw2wn4lxG17u690FwpMoUTOFLTN7JB?=
+ =?us-ascii?Q?F236K5tQ/nf29j2PqVV0Rmu7OZr+CC2hcYVIiTxk733IaOAFMI92mDQ2ftvN?=
+ =?us-ascii?Q?VVPDfLEgjhehJ0kt9QGz9aohWyRm4VWVu9dvdn4gEbq3C3ZJYmLP7YQ8oJLZ?=
+ =?us-ascii?Q?Ckd2ouJvStCVm8INaofKGGKWencytbFK20LSP7mXqIhUv5e2iwxk5XmejqOU?=
+ =?us-ascii?Q?rTOTAuBf2KNwm3UV27JBDvEh5Cw0X8L0i6e8ZV26iOe6MyyYPsi+jbt5cYWi?=
+ =?us-ascii?Q?j35UZKOueMsfTPyen5UggsQPsKyZjJYWZnyzQjGnDLbJVaeXLv5i45mxULka?=
+ =?us-ascii?Q?yQqQJXMHHiLB295I4IDRRkGEIFfiDXQNqpzlmNr+zTeKSwH1hWVBcyWJlmc6?=
+ =?us-ascii?Q?z7CnxM1Nl7xZFsZvdWMum+vUYcUd5PohaYIFLSSLy31IiwHZtyJEWWuSuivp?=
+ =?us-ascii?Q?GNFVHnJlYO42pmuOa6WF9jr401yOlTbAm6WMyvCqedJY1lDukD/RyNByI07b?=
+ =?us-ascii?Q?ttBO5YmuM/ZnSD/sugTF0QCaVJjurArAKjtH27dlcL1zB7XevbPW3yWbaJon?=
+ =?us-ascii?Q?eJdH+iAELFHXEeK0AT816TlgUNFMB9Ita72iJvRmDoON9UQ0nNTlJdbVGVtY?=
+ =?us-ascii?Q?yt2wOBqvVaHu6GOCpg7Q/FpoK5LR4OEgAUN0Sohx1+bqMCJFAYDdpdayaUil?=
+ =?us-ascii?Q?LY61QyAmOVZyUpWtIxElyvRD8YKfCQhTKXtHoBEjCGO/JXLfs5KZ1VfStV6S?=
+ =?us-ascii?Q?vDoLXhxKeZwWOhdNtVff4pEteFfQrgVlFB6GllYJnHrvKSNW9s4lz8UPWp/k?=
+ =?us-ascii?Q?hV5bteHRDaEsCPCHZZUOzsi0IWPXMzYq2g+XlDDxxVtuDTpByYexrv1mlqN+?=
+ =?us-ascii?Q?BjyHVH9ufWFL4r8YaQ4TdNe4NTWN8laILAWovucX9j2oVipIgcUtEEIEsdAS?=
+ =?us-ascii?Q?mWB+863Z5ouoFwonuo9+A1dzVC/VTkf6DwsGyVOJHNN/+S2c5S7v6hjWAO85?=
+ =?us-ascii?Q?/meGyGfxWHIghRcJPi26jm4+iIuZUjt/iFWbLDZEYyHPCssO/eaac3I6QWP1?=
+ =?us-ascii?Q?h1xnU9tboSoNjvWSaE6oB0X6x4Dsft/lnnskNjJKssck7wvyavFdv0HCsnDy?=
+ =?us-ascii?Q?wZPiLGGZhXsevSNvNYbz0TVfv7eDHb30JIsCaGk4v/uHgqbowiQNtwHuPbq5?=
+ =?us-ascii?Q?XZqSrqsCnVA8xJ8G4AglwYax/HI6EcKPPWIoY+3S0fqIPdYQzQUAndK9uu74?=
+ =?us-ascii?Q?VDc0XGyPi3K0a8zg1MahjETNmOE/o/HWdPTebsCQmtSYnLM1fEGAgEuCc5Wc?=
+ =?us-ascii?Q?rd/Lp+ZBr0bza/2n7hMNBzAZWBas5uaoIc2RZdKy5Vrp+uXkTmSk3u4OLIca?=
+ =?us-ascii?Q?KBHs0TPnKvMNNpv3kaTyJQSgmPTR/fg=3D?=
 X-OriginatorOrg: jaguarmicro.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5e95d419-8cc2-46b5-ca0e-08df66e76751
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4e11eefc-601b-4a4a-f52e-08df66e76c61
 X-MS-Exchange-CrossTenant-AuthSource: TY0PR06MB5305.apcprd06.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 02:40:17.1015 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 02:40:25.5604 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 1e45a5c2-d3e1-46b3-a0e6-c5ebf6d8ba7b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 6UWcOy7pa6Ze9R4ySDOlxxLB5DW8NGyDhPltPGBrYq+3Mc029a1BlrYZJtdaiN2F0hhl8zw518YTgo/joHvz7URjvSIkY+Zx9NjuJgX2g1k=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: KL1PR06MB6044
+X-MS-Exchange-CrossTenant-UserPrincipalName: LnID9JeWVZMrZBgsox0E4ogTeVXVks8GdTF58+8kOTbhCuvc1S3qSHImQyewDg8dRRoEShc2+nzLYbnAKRqKJ9qN3k31ooBNDbj6QWpI730=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: KL1PR06MB6346
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -126,1519 +127,1681 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The firmware is controlled through a command path located in the
-common configuration space of BAR0. Commands are written into a ring
-of BD entries shared with the firmware, and the result is polled
-from the same entry.
-
-At probe the driver resets the function, walks the capability
-descriptors at the start of BAR0 to locate the configuration spaces,
-and creates the command channel if the firmware reports it.
-The command channel is only used by the primary process.
-
-Add the command channel abstraction, the command path backend
-and the capability negotiation which creates the channel.
+Add the firmware command definitions and the wrappers used by the
+net driver: device attributes and capabilities, feature negotiation,
+CQE and interrupt aggregation templates, queue management, MTU, RSS,
+link, L2 filter and vport context.
 
 Signed-off-by: Jayden Tian <jayden.tian@jaguarmicro.com>
 ---
- drivers/common/jmnd2/jmnd2_common_core.c      | 232 ++++++
- drivers/common/jmnd2/jmnd2_common_core.h      |   2 +
- drivers/common/jmnd2/jmnd2_common_priv.h      |  76 ++
- .../common/jmnd2/jnet_channel/jmnd2_cmd_api.c | 100 +++
- .../common/jmnd2/jnet_channel/jmnd2_cmd_api.h | 232 ++++++
- .../common/jmnd2/jnet_channel/jmnd2_cmdpath.c | 723 ++++++++++++++++++
- drivers/common/jmnd2/meson.build              |   3 +
- 7 files changed, 1368 insertions(+)
- create mode 100644 drivers/common/jmnd2/jnet_channel/jmnd2_cmd_api.c
- create mode 100644 drivers/common/jmnd2/jnet_channel/jmnd2_cmd_api.h
- create mode 100644 drivers/common/jmnd2/jnet_channel/jmnd2_cmdpath.c
+ drivers/common/jmnd2/jmnd2_common_chl.c       |  87 +++
+ drivers/common/jmnd2/jmnd2_common_chl.h       |  24 +
+ drivers/common/jmnd2/jmnd2_dev_cmds.c         | 701 ++++++++++++++++++
+ drivers/common/jmnd2/jmnd2_dev_cmds.h         | 203 +++++
+ .../common/jmnd2/jnet_channel/jmnd2_cmd_api.c |  15 +
+ .../common/jmnd2/jnet_channel/jmnd2_cmd_api.h |  18 +
+ drivers/common/jmnd2/jnet_cmd/jnet_cmd_enum.h | 114 +++
+ .../common/jmnd2/jnet_cmd/jnet_cmd_struct.h   | 407 ++++++++++
+ drivers/common/jmnd2/meson.build              |   4 +-
+ 9 files changed, 1572 insertions(+), 1 deletion(-)
+ create mode 100644 drivers/common/jmnd2/jmnd2_common_chl.c
+ create mode 100644 drivers/common/jmnd2/jmnd2_common_chl.h
+ create mode 100644 drivers/common/jmnd2/jmnd2_dev_cmds.c
+ create mode 100644 drivers/common/jmnd2/jmnd2_dev_cmds.h
+ create mode 100644 drivers/common/jmnd2/jnet_cmd/jnet_cmd_enum.h
+ create mode 100644 drivers/common/jmnd2/jnet_cmd/jnet_cmd_struct.h
 
-diff --git a/drivers/common/jmnd2/jmnd2_common_core.c b/drivers/common/jmnd2/jmnd2_common_core.c
-index 35d7bfa3e7..ca27518a9c 100644
---- a/drivers/common/jmnd2/jmnd2_common_core.c
-+++ b/drivers/common/jmnd2/jmnd2_common_core.c
-@@ -13,8 +13,11 @@
- #include <bus_pci_driver.h>
- #include <eal_export.h>
- #include <rte_common.h>
-+#include <rte_cycles.h>
- #include <rte_errno.h>
-+#include <rte_io.h>
- 
-+#include "jmnd2_cmd_api.h"
- #include "jmnd2_common_core.h"
- 
- static pthread_mutex_t devices_list_lock = PTHREAD_MUTEX_INITIALIZER;
-@@ -28,6 +31,30 @@ static TAILQ_HEAD(jmnd_drivers, jmnd_class_driver) drivers_list =
- static TAILQ_HEAD(jmnd_devices, jmnd_common_device) devices_list =
- 				TAILQ_HEAD_INITIALIZER(devices_list);
- 
-+/* Read a structure from the BAR with 32-bit accesses. */
-+static void
-+jmnd_bar_read(const void *addr, void *dst, size_t len)
-+{
-+	const uint8_t *src = addr;
-+	uint8_t *out = dst;
-+	uint32_t val;
-+	size_t i;
-+
-+	for (i = 0; i + sizeof(val) <= len; i += sizeof(val)) {
-+		val = rte_read32(src + i);
-+		memcpy(out + i, &val, sizeof(val));
-+	}
-+
-+	for (; i < len; i++)
-+		out[i] = rte_read8(src + i);
-+}
-+
-+static void
-+jmnd_dev_status_set(struct jmnd_common_space *space, uint8_t status)
-+{
-+	rte_write8(rte_read8(&space->dev_status) | status, &space->dev_status);
-+}
-+
- /* Match the PCI Driver and Device using the ID Table */
- static bool
- jmnd_pci_match(const struct rte_pci_id *id_table_map,
-@@ -196,6 +223,201 @@ drivers_probe(uint32_t user_classes, struct jmnd_common_device *cdev)
- 	return ret;
- }
- 
-+static int
-+jmnd_cap_get(struct jmnd_public_data *pub_data, struct jmnd_desc_header *desc_header,
-+	     uint64_t bar0_len)
-+{
-+	uint8_t *p = NULL;
-+	struct jmnd_desc_body_type desc_body = { 0 };
-+	uint8_t *space_addr = NULL;
-+	uint64_t desc_end;
-+	uint64_t cap_offset;
-+
-+	if (desc_header->magic_num != JMND_MAGIC_NUM) {
-+		JMND2_COMMON_LOG(ERR, "invalid desc!");
-+		return INIT_DESC_HEADER_ERR;
-+	}
-+
-+	desc_end = (uint64_t)JMND_BAR0_FOR_VIRTIO + sizeof(struct jmnd_desc_header) +
-+		(uint64_t)desc_header->cap_cnt * JMND_CAP_DESC_LEN;
-+	if (desc_end > bar0_len) {
-+		JMND2_COMMON_LOG(ERR, "cap desc table (cnt %u) exceeds bar0!",
-+				desc_header->cap_cnt);
-+		return INIT_DESC_HEADER_ERR;
-+	}
-+
-+	p = (uint8_t *)pub_data->bar_addr[0] +
-+		JMND_BAR0_FOR_VIRTIO + sizeof(struct jmnd_desc_header);
-+	for (uint16_t i = 0; i < desc_header->cap_cnt; i++) {
-+		jmnd_bar_read(p, &desc_body, sizeof(desc_body));
-+		JMND2_COMMON_LOG(DEBUG, "cap type %u, offset %u, len %u", desc_body.cap_type,
-+				desc_body.offset, desc_body.length);
-+		cap_offset = (uint64_t)desc_body.offset * 4096;
-+		if (cap_offset >= bar0_len) {
-+			JMND2_COMMON_LOG(ERR, "cap offset %u exceeds bar0!",
-+					desc_body.offset);
-+			return INIT_DESC_HEADER_ERR;
-+		}
-+		space_addr = (uint8_t *)pub_data->bar_addr[0] + cap_offset;
-+		if (desc_body.cap_type == JMND_NET_SPACE_TYPE) {
-+			if (sizeof(struct jmnd_net_cfg_space) > bar0_len - cap_offset) {
-+				JMND2_COMMON_LOG(ERR, "net cfg space exceeds bar0!");
-+				return INIT_DESC_HEADER_ERR;
-+			}
-+			pub_data->cfg.p_net_cfg_space =
-+				(struct jmnd_net_cfg_space *)space_addr;
-+		}
-+		p += JMND_CAP_DESC_LEN;
-+	}
-+
-+	if (!pub_data->cfg.p_net_cfg_space) {
-+		JMND2_COMMON_LOG(ERR, "no net cfg space!");
-+		return INIT_NO_NET_CAP_ERR;
-+	}
-+
-+	return INIT_NO_ERR;
-+}
-+
-+static int
-+jmnd_event_path_setup(struct jmnd_public_data *pub_data)
-+{
-+	struct jmnd_common_space *p_com_space = pub_data->cfg.p_common_cfg_space;
-+
-+	rte_write16(JMND_MSI_NO_VECTOR, &p_com_space->event_vector);
-+
-+	return INIT_NO_ERR;
-+}
-+
-+static int
-+jmnd_cmd_path_setup(struct jmnd_common_device *cdev)
-+{
-+	char name[JMND_CMD_CHANNEL_NAME_SIZE] = {0};
-+	char devname[PCI_PRI_STR_SIZE];
-+	struct rte_pci_device *pci_dev = RTE_BUS_DEVICE(cdev->dev, struct rte_pci_device);
-+	struct jmnd_cmd_channel_param param = {};
-+	struct jmnd_public_data *pub_data = &cdev->pub_data;
-+
-+	/* The name is used for memzones, it must be unique across PCI domains. */
-+	rte_pci_device_name(&pci_dev->addr, devname, sizeof(devname));
-+	snprintf(name, sizeof(name), "%s_cmdp", devname);
-+	param.channel_type = JMND_CMD_CHANNEL_CMD_PATH;
-+	param.param.adminq.cfg = pub_data->cfg.p_common_cfg_space;
-+	param.param.adminq.entry_num = 1;
-+	pub_data->cmd_channel = jmnd2_cmd_channel_create(name, &param);
-+
-+	if (pub_data->cmd_channel == NULL)
-+		return -1;
-+	return 0;
-+}
-+
-+static int
-+jmnd_cap_nego(struct jmnd_common_device *cdev, uint64_t bar0_len)
-+{
-+	uint8_t *p = NULL;
-+	struct jmnd_desc_header desc_header = { 0 };
-+	struct jmnd_common_space *space;
-+	uint32_t wait_times = 0;
-+	uint8_t dev_status;
-+	int ret;
-+	uint8_t ctrl_path_caps = 0;
-+	uint8_t ctrl_path_status = 0;
-+	struct jmnd_public_data *pub_data = &cdev->pub_data;
-+	uint64_t common_offset;
-+
-+	if (pub_data->bar_addr[0] == NULL ||
-+	    bar0_len < JMND_BAR0_FOR_VIRTIO + sizeof(desc_header)) {
-+		JMND2_COMMON_LOG(ERR, "invalid bar0 addr or len!");
-+		return INIT_DESC_HEADER_ERR;
-+	}
-+
-+	/* load the descriptor header */
-+	p = (uint8_t *)pub_data->bar_addr[0] + JMND_BAR0_FOR_VIRTIO;
-+	jmnd_bar_read(p, &desc_header, sizeof(desc_header));
-+	JMND2_COMMON_LOG(DEBUG, "desc header magic num 0x%x", desc_header.magic_num);
-+	JMND2_COMMON_LOG(DEBUG, "cap_count = %#x len = %#x offset = %#x",
-+			desc_header.cap_cnt, desc_header.config_len, desc_header.config_offset);
-+
-+	if (desc_header.magic_num != JMND_MAGIC_NUM) {
-+		JMND2_COMMON_LOG(ERR, "invalid desc magic 0x%x!", desc_header.magic_num);
-+		return INIT_DESC_HEADER_ERR;
-+	}
-+
-+	/* the offset is in units of 4 bytes */
-+	common_offset = (uint64_t)desc_header.config_offset * sizeof(uint32_t);
-+	if (common_offset >= bar0_len ||
-+	    sizeof(struct jmnd_common_space) > bar0_len - common_offset) {
-+		JMND2_COMMON_LOG(ERR, "common cfg space offset %u exceeds bar0!",
-+				desc_header.config_offset);
-+		return INIT_DESC_HEADER_ERR;
-+	}
-+	space = (struct jmnd_common_space *)((uint32_t *)pub_data->bar_addr[0] +
-+					     desc_header.config_offset);
-+	pub_data->cfg.p_common_cfg_space = space;
-+
-+	/* reset the device and wait for dev_status to be cleared */
-+	rte_write8(JMND_DEV_RESET, &space->reset_dev);
-+	do {
-+		rte_delay_us_sleep(100);
-+		wait_times++;
-+		dev_status = rte_read8(&space->dev_status);
-+	} while (wait_times < JMND_WAIT_DEV_STATUS_TO_INIT_TIMES &&
-+		 dev_status != JMND_DEV_STATUS_INIT);
-+
-+	if (dev_status != JMND_DEV_STATUS_INIT) {
-+		JMND2_COMMON_LOG(ERR, "device reset(%d) failed!", dev_status);
-+		jmnd_dev_status_set(space, JMND_DEV_STATUS_FAIL);
-+		return INIT_RESET_FAIL;
-+	}
-+
-+	jmnd_dev_status_set(space, JMND_DEV_STATUS_ACK | JMND_DEV_STATUS_DRIVER);
-+	JMND2_COMMON_LOG(DEBUG, "set common config space dev status to ACK and DRIVER");
-+	ret = jmnd_cap_get(pub_data, &desc_header, bar0_len);
-+	if (ret < 0) {
-+		JMND2_COMMON_LOG(ERR, "get cap err! ret = %d", ret);
-+		return ret;
-+	}
-+
-+	jmnd_dev_status_set(space, JMND_DEV_STATUS_CAPS_OK);
-+	JMND2_COMMON_LOG(DEBUG, "set common config space dev status to CAPS OK");
-+
-+	/* read ctrl path caps and config path */
-+	ctrl_path_caps = rte_read8(&space->ctrl_path_caps);
-+
-+	if (ctrl_path_caps & JMND_COMMAND_PATH) {
-+		JMND2_COMMON_LOG(DEBUG, "need init command path!");
-+		ret = jmnd_cmd_path_setup(cdev);
-+	} else {
-+		JMND2_COMMON_LOG(ERR, "need cap command path!");
-+		return -1;
-+	}
-+
-+	if (ret < 0) {
-+		JMND2_COMMON_LOG(ERR, "cmd path setup err! ret = %d", ret);
-+		return ret;
-+	}
-+
-+	if (ctrl_path_caps & JMND_EVENT_PATH) {
-+		ret = jmnd_event_path_setup(pub_data);
-+		if (ret < 0) {
-+			JMND2_COMMON_LOG(ERR, "event_path setup err! ret = %d", ret);
-+			return ret;
-+		}
-+	}
-+
-+	ctrl_path_status = rte_read8(&space->ctrl_path_status);
-+
-+	if (!(ctrl_path_status & JMND_COMMAND_PATH_OK) && !(ctrl_path_status & JMND_ADMIN_Q_OK)) {
-+		JMND2_COMMON_LOG(ERR, "ctrl path status err! (%d)", ctrl_path_status);
-+		jmnd_dev_status_set(space, JMND_DEV_STATUS_FAIL);
-+		return INIT_CTRL_PATH_ERR;
-+	}
-+
-+	jmnd_dev_status_set(space, JMND_DEV_STATUS_CTRL_PATH_OK);
-+	JMND2_COMMON_LOG(DEBUG, "ctrl path(%d) init success!", ctrl_path_status);
-+
-+	return INIT_NO_ERR;
-+}
-+
- static struct jmnd_common_device *
- to_jmnd_device(struct rte_device *dev)
- {
-@@ -220,6 +442,8 @@ jmnd_common_dev_release(struct jmnd_common_device *cdev)
- 	TAILQ_REMOVE(&devices_list, cdev, next);
- 	pthread_mutex_unlock(&devices_list_lock);
- 
-+	if (rte_eal_process_type() == RTE_PROC_PRIMARY && cdev->pub_data.cmd_channel != NULL)
-+		jmnd2_cmd_channel_destroy(cdev->pub_data.cmd_channel);
- 	free(cdev);
- }
- 
-@@ -306,6 +530,14 @@ jmnd2_common_dev_probe(struct rte_device *dev, uint32_t dev_class)
- 		cdev->pub_data.bar_addr[0] = (void *)pci_dev->mem_resource[0].addr;
- 		JMND2_COMMON_LOG(DEBUG, "bar0 mapped, len=%zu",
- 				 (size_t)pci_dev->mem_resource[0].len);
-+		/* The command channel is only used by the primary process. */
-+		if (rte_eal_process_type() == RTE_PROC_PRIMARY) {
-+			ret = jmnd_cap_nego(cdev, pci_dev->mem_resource[0].len);
-+			if (ret < 0) {
-+				JMND2_COMMON_LOG(ERR, "cap nego or channel init failed");
-+				goto class_err;
-+			}
-+		}
- 	}
- 
- 	/* load the class drivers */
-diff --git a/drivers/common/jmnd2/jmnd2_common_core.h b/drivers/common/jmnd2/jmnd2_common_core.h
-index f9eb652532..f08f70ff11 100644
---- a/drivers/common/jmnd2/jmnd2_common_core.h
-+++ b/drivers/common/jmnd2/jmnd2_common_core.h
-@@ -13,6 +13,8 @@
- #include "jmnd2_common_logs.h"
- #include "jmnd2_common_priv.h"
- 
-+#define JMND_MAGIC_NUM		0xdeadbeef
-+
- bool
- jmnd2_dev_is_pci(const struct rte_device *dev);
- 
-diff --git a/drivers/common/jmnd2/jmnd2_common_priv.h b/drivers/common/jmnd2/jmnd2_common_priv.h
-index dc55a16e22..5b5d469cf2 100644
---- a/drivers/common/jmnd2/jmnd2_common_priv.h
-+++ b/drivers/common/jmnd2/jmnd2_common_priv.h
-@@ -13,10 +13,20 @@
- #include <rte_bitops.h>
- #include <rte_pci.h>
- 
-+#include "jmnd2_cmd_api.h"
-+
- #ifdef __cplusplus
- extern "C" {
- #endif /* __cplusplus */
- 
-+#define JMND_CAP_DESC_LEN         8
-+#define JMND_DEV_RESET            1
-+
-+#define JMND_BAR0_FOR_VIRTIO 0
-+#define JMND_MSI_NO_VECTOR 0xFFFF
-+
-+#define JMND_WAIT_DEV_STATUS_TO_INIT_TIMES 1000
-+
- #define PCI_MAX_BAR_NUM 6
- 
- #define PCI_VENDOR_ID_JMND			0x1F53
-@@ -27,6 +37,61 @@ enum jmnd_eswitch_mode {
- 	JMND_ESWITCH_LEGACY,
- };
- 
-+enum jmnd_dev_status {
-+	JMND_DEV_STATUS_INIT            = (0),
-+	JMND_DEV_STATUS_ACK             = (1 << 0),
-+	JMND_DEV_STATUS_DRIVER          = (1 << 1),
-+	JMND_DEV_STATUS_CAPS_OK         = (1 << 2),
-+	JMND_DEV_STATUS_CTRL_PATH_OK    = (1 << 3),
-+	JMND_DEV_STATUS_FAIL            = (1 << 7),
-+	JMND_DEV_STATUS_INITING         = (0xFF),
-+};
-+
-+enum jmnd_space_type {
-+	JMND_COMMON_SPACE_TYPE = 1,
-+	JMND_NET_SPACE_TYPE,
-+	JMND_RDMA_SPACE_TYPE,
-+	JMND_OFFLOAD_SPACE_TYPE,
-+	JMND_RESOURCE_SPACE_TYPE,
-+};
-+
-+enum jmnd_ctrl_path_cap {
-+	JMND_COMMAND_PATH = 1 << 0,
-+	JMND_ADMIN_Q      = 1 << 1,
-+	JMND_EVENT_PATH   = 1 << 2,
-+	JMND_EVENT_CQ     = 1 << 3,
-+};
-+
-+enum jmnd_ctrl_path_status {
-+	JMND_COMMAND_PATH_OK = 1 << 0,
-+	JMND_ADMIN_Q_OK      = 1 << 1,
-+	JMND_EVENT_PATH_OK   = 1 << 2,
-+	JMND_EVENT_CQ_OK     = 1 << 3,
-+};
-+
-+enum jmnd_init_code {
-+	INIT_NO_ERR,
-+	INIT_NO_NET_CAP_ERR = -2,
-+	INIT_RESET_FAIL = -3,
-+	INIT_CTRL_PATH_ERR = -4,
-+	INIT_DESC_HEADER_ERR = -5,
-+};
-+
-+struct jmnd_desc_header {
-+	uint32_t magic_num;
-+	uint32_t cap_cnt : 8;
-+	uint32_t config_len : 12;
-+	uint32_t config_offset : 12;
-+};
-+
-+struct jmnd_desc_body_type {
-+	uint32_t cap_type:8;
-+	uint32_t ru_size:12;
-+	uint32_t ru_max:12;
-+	uint32_t length:12;
-+	uint32_t offset:20;
-+};
-+
- enum e_jmnd_evt_entry_type {
- 	E_EVT_ENTRY_LSC = 0x201,
- };
-@@ -56,12 +121,23 @@ struct jmnd_evt_buff {
- 	uint8_t event_entries[JMND_EVT_ENTRY_LEN_MAX * 4];
- };
- 
-+struct jmnd_net_cfg_space {
-+	uint32_t doorbell;
-+};
-+
-+struct jmnd_p_cfg {
-+	struct jmnd_common_space *p_common_cfg_space;
-+	struct jmnd_net_cfg_space *p_net_cfg_space;
-+};
-+
- enum jmnd_class {
- 	JMND_CLASS_ETH = RTE_BIT32(0),
- };
- 
- struct jmnd_public_data {
- 	void *bar_addr[PCI_MAX_BAR_NUM];
-+	struct jmnd_cmd_channel *cmd_channel;
-+	struct jmnd_p_cfg cfg;
- };
- 
- struct jmnd_common_device {
-diff --git a/drivers/common/jmnd2/jnet_channel/jmnd2_cmd_api.c b/drivers/common/jmnd2/jnet_channel/jmnd2_cmd_api.c
+diff --git a/drivers/common/jmnd2/jmnd2_common_chl.c b/drivers/common/jmnd2/jmnd2_common_chl.c
 new file mode 100644
-index 0000000000..bde89fd9a2
+index 0000000000..f8b289a354
 --- /dev/null
-+++ b/drivers/common/jmnd2/jnet_channel/jmnd2_cmd_api.c
-@@ -0,0 +1,100 @@
++++ b/drivers/common/jmnd2/jmnd2_common_chl.c
+@@ -0,0 +1,87 @@
 +/* SPDX-License-Identifier: BSD-3-Clause
 + * Copyright(c) 2026 Shenzhen Yunbao Microsystems Co., Ltd.
 + * All rights reserved.
 + */
 +
-+#include <stdio.h>
-+#include <stdlib.h>
++#include <errno.h>
++#include <string.h>
 +
++#include <eal_export.h>
 +#include <rte_spinlock.h>
-+#include <rte_string_fns.h>
 +
-+#include "jmnd2_cmd_api.h"
++#include "jmnd2_common_chl.h"
 +#include "jmnd2_common_logs.h"
 +
-+void
-+jmnd2_cmd_set_status_and_error_type(void *out_data,
-+				   uint8_t status,
-+				   uint32_t error_type)
++/* jmnd cmd send
++ * b: block
++ * c: copy
++ * r: raw
++ */
++RTE_EXPORT_INTERNAL_SYMBOL(jmnd2_cmd_send_bcr)
++int
++jmnd2_cmd_send_bcr(struct jmnd_cmd_channel *channel,
++		  void *input, uint32_t input_len,
++		  void *output, uint32_t *out_len)
 +{
-+	struct jmnd_cmd_output_header *out_header;
-+
-+	out_header = (struct jmnd_cmd_output_header *)out_data;
-+	out_header->status = status;
-+	out_header->error_type = error_type;
-+}
-+
-+static const struct jmnd_cmd_channel_ops *g_ops_table[JMND_CMD_CHANNEL_MAX];
-+
-+void
-+jmnd2_cmd_channel_register(jmnd_cmd_channel_type_t type,
-+			  const struct jmnd_cmd_channel_ops *ops)
-+{
-+	if (type >= JMND_CMD_CHANNEL_MAX)
-+		return;
-+
-+	g_ops_table[type] = ops;
-+}
-+
-+static const struct jmnd_cmd_channel_ops *
-+jmnd_cmd_get_channel_ops(jmnd_cmd_channel_type_t type)
-+{
-+	if (type >= JMND_CMD_CHANNEL_MAX || !g_ops_table[type]) {
-+		JMND2_COMMON_LOG(WARNING, "unsupported channel type %u!", type);
-+		return NULL;
-+	}
-+
-+	return g_ops_table[type];
-+}
-+
-+struct jmnd_cmd_channel *
-+jmnd2_cmd_channel_create(const char *name,
-+			struct jmnd_cmd_channel_param *param)
-+{
-+	const struct jmnd_cmd_channel_ops *ops = jmnd_cmd_get_channel_ops(param->channel_type);
-+	struct jmnd_cmd_channel *channel = NULL;
-+	int ret;
-+
-+	if (ops == NULL)
-+		return NULL;
-+
-+	channel = calloc(1, sizeof(*channel));
-+	if (channel == NULL) {
-+		JMND2_COMMON_LOG(WARNING, "failed to alloc memory for channel %s", name);
-+		return NULL;
-+	}
-+
-+	if (strlcpy(channel->name, name, sizeof(channel->name)) >=
-+	    sizeof(channel->name)) {
-+		JMND2_COMMON_LOG(WARNING, "channel %s namesize err", name);
-+		goto ERR;
-+	}
-+
-+	channel->type = param->channel_type;
-+	ret = ops->init(channel, param);
-+	if (ret)
-+		goto ERR;
-+	channel->ops = *ops;
-+	rte_spinlock_init(&channel->lock);
-+	return channel;
-+
-+ERR:
-+	free(channel);
-+	return NULL;
-+}
-+
-+int32_t
-+jmnd2_cmd_channel_destroy(struct jmnd_cmd_channel *channel)
-+{
-+	struct jmnd_cmd_channel_ops *ops = NULL;
 +	int32_t ret;
 +
-+	if (!channel) {
-+		JMND2_COMMON_LOG(WARNING, "cannot destroy NULL channel");
-+		return -1;
++	rte_spinlock_lock(&channel->lock);
++
++	ret = jmnd2_cmd_send(channel, input, input_len, *out_len);
++
++	if (ret != 0) {
++		JMND2_COMMON_LOG(WARNING, "cmd send error!");
++		rte_spinlock_unlock(&channel->lock);
++		jmnd2_cmd_set_status_and_error_type(output,
++						   CMD_SEND_STAT_SEND_ERR, 0);
++		return -EIO;
 +	}
-+	ops = &channel->ops;
-+	ret = ops->cleanup(channel);
-+	free(channel);
++	ret = jmnd2_cmd_poll_result(channel, output, (int32_t *)out_len);
++	if (ret != 0) {
++		JMND2_COMMON_LOG(WARNING, "cmd poll result err %d!", ret);
++		ret = -EIO;
++	}
++
++	rte_spinlock_unlock(&channel->lock);
++
 +	return ret;
 +}
-diff --git a/drivers/common/jmnd2/jnet_channel/jmnd2_cmd_api.h b/drivers/common/jmnd2/jnet_channel/jmnd2_cmd_api.h
++
++int
++jmnd2_cmd_internal(struct jmnd_cmd_channel *cmd_channel,
++		  uint16_t cmd_id, uint16_t cmd_op,
++		  void *input, uint32_t input_len,
++		  void *output, uint32_t expect_out_len)
++{
++	int ret;
++	uint32_t out_len = expect_out_len;
++	struct jmnd_cmd_input_header *in_hdr = NULL;
++	struct jmnd_cmd_output_header *out_hdr = NULL;
++
++	in_hdr = (struct jmnd_cmd_input_header *)input;
++	out_hdr = (struct jmnd_cmd_output_header *)output;
++
++	memset(output, 0, expect_out_len);
++	in_hdr->command_id = cmd_id;
++	in_hdr->command_op = cmd_op;
++
++	ret = jmnd2_cmd_send_bcr(cmd_channel, input, input_len, output, &out_len);
++	if (ret) {
++		JMND2_COMMON_LOG(WARNING, "send cmd 0x%x, op %u err %d", cmd_id, cmd_op, ret);
++		return ret;
++	}
++
++	if (out_hdr->status) {
++		JMND2_COMMON_LOG(WARNING, "cmd 0x%x, op %u return status %u, err_type %u",
++			     cmd_id, cmd_op, out_hdr->status, out_hdr->error_type);
++		return -EIO;
++	}
++
++	if (out_len != expect_out_len) {
++		JMND2_COMMON_LOG(WARNING, "cmd 0x%x, op %u out len %u != expected len %u",
++			     cmd_id, cmd_op, out_len, expect_out_len);
++		return -EBADMSG;
++	}
++
++	return 0;
++}
+diff --git a/drivers/common/jmnd2/jmnd2_common_chl.h b/drivers/common/jmnd2/jmnd2_common_chl.h
 new file mode 100644
-index 0000000000..9c9f7506b2
+index 0000000000..fcbc0413a7
 --- /dev/null
-+++ b/drivers/common/jmnd2/jnet_channel/jmnd2_cmd_api.h
-@@ -0,0 +1,232 @@
++++ b/drivers/common/jmnd2/jmnd2_common_chl.h
+@@ -0,0 +1,24 @@
 +/* SPDX-License-Identifier: BSD-3-Clause
 + * Copyright(c) 2026 Shenzhen Yunbao Microsystems Co., Ltd.
 + * All rights reserved.
 + */
-+#ifndef _JMND2_CMD_API_H_
-+#define _JMND2_CMD_API_H_
++#ifndef _JMND2_COMMON_CHL_H_
++#define _JMND2_COMMON_CHL_H_
 +
 +#include <stdint.h>
 +
-+#include <rte_common.h>
-+#include <rte_memzone.h>
-+#include <rte_spinlock.h>
++#include <rte_compat.h>
 +
-+#define JMND_DESC_CMD_DATA_LEN		1024
++#include "jmnd2_cmd_api.h"
 +
-+#define JMND_ADMIN_Q_ENTRY_NUM_MAX	32
-+#define JMND_CMD_PATH_ENTRY_NUM_MAX	1
-+#define JMND_INLINE_CMD_DATA_LEN_MAX	36 /* in bytes */
-+#define JMND_CMD_POLL_MAX_NUM		(1000000)
++__rte_internal
++int
++jmnd2_cmd_send_bcr(struct jmnd_cmd_channel *channel, void *input, uint32_t input_len, void *output,
++		uint32_t *out_len);
 +
-+#define JMND_CMD_DATA_DIRECTION_INPUT	0
-+#define JMND_CMD_DATA_DIRECTION_OUTPUT	1
++int
++jmnd2_cmd_internal(struct jmnd_cmd_channel *cmd_channel,
++		  uint16_t cmd_id, uint16_t cmd_op,
++		  void *input, uint32_t input_len,
++		  void *output, uint32_t expect_out_len);
++#endif
+diff --git a/drivers/common/jmnd2/jmnd2_dev_cmds.c b/drivers/common/jmnd2/jmnd2_dev_cmds.c
+new file mode 100644
+index 0000000000..a1887fd56e
+--- /dev/null
++++ b/drivers/common/jmnd2/jmnd2_dev_cmds.c
+@@ -0,0 +1,701 @@
++/* SPDX-License-Identifier: BSD-3-Clause
++ * Copyright(c) 2026 Shenzhen Yunbao Microsystems Co., Ltd.
++ * All rights reserved.
++ */
++#include <errno.h>
++#include <stdint.h>
++#include <string.h>
 +
-+enum jmnd_cmd_send_status {
-+	CMD_SEND_STAT_SEND_ERR = -2,
-+	CMD_SEND_STAT_OUT_BUF_ERR = -4,
++#include <eal_export.h>
++
++#include "jmnd2_common_chl.h"
++#include "jmnd2_common_logs.h"
++#include "jmnd2_dev_cmds.h"
++
++RTE_EXPORT_INTERNAL_SYMBOL(jmnd2_cmd_get_dev_attr)
++int
++jmnd2_cmd_get_dev_attr(struct jmnd_cmd_channel *cmd_channel,
++			  struct jmnd_input_dev_attr *cmd_in,
++			  struct jmnd_output_dev_attr *cmd_out)
++{
++	return jmnd2_cmd_internal(cmd_channel, JMND_OPC_GET_DEV_ATTR, 0,
++				 cmd_in,
++				 sizeof(struct jmnd_input_dev_attr),
++				 cmd_out,
++				 sizeof(struct jmnd_output_dev_attr));
++
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(jmnd2_cmd_get_dev_link_attr)
++int
++jmnd2_cmd_get_dev_link_attr(struct jmnd_cmd_channel *cmd_channel,
++			       struct jmnd_input_dev_attr *cmd_in,
++			       struct jmnd_output_dev_attr *cmd_out)
++{
++	return jmnd2_cmd_internal(cmd_channel, JMND_OPC_GET_DEV_ATTR, 1,
++				 cmd_in,
++				 sizeof(struct jmnd_input_dev_attr),
++				 cmd_out,
++				 sizeof(struct jmnd_output_dev_attr));
++
++}
++
++static bool
++jmnd_dev_cap_type_valid(enum jmnd_dev_cap_type type)
++{
++	return (unsigned int)type <= JMND_DEV_CAP_IPSEC;
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(jmnd2_cmd_get_dev_cap)
++int
++jmnd2_cmd_get_dev_cap(struct jmnd_cmd_channel *cmd_channel,
++		     enum jmnd_dev_cap_type type, uint16_t sfi,
++		     uint32_t cap_len, uint8_t *cap)
++{
++	struct jmnd_dev_cap_get_cmd_in cmd_in = {0};
++	struct jmnd_dev_cap_get_cmd_out cmd_out = {0};
++	uint32_t expect_out_size;
++	uint32_t out_size;
++	int ret;
++
++	if (cmd_channel == NULL || !jmnd_dev_cap_type_valid(type) || cap == NULL ||
++	    cap_len == 0 || cap_len > JMND_DEV_CAP_MAX_LEN)
++		return -EINVAL;
++
++	memset(cap, 0, cap_len);
++
++	cmd_in.header.command_id = JMND_OPC_DEV_CAPABILITY;
++	cmd_in.header.command_op = JMND_DEV_CAP_OP_GET;
++	cmd_in.info.type_id = type;
++	cmd_in.info.sfi = sfi;
++	expect_out_size = sizeof(cmd_out) - sizeof(cmd_out.cap) + cap_len;
++	out_size = expect_out_size;
++
++	ret = jmnd2_cmd_send_bcr(cmd_channel, &cmd_in, sizeof(cmd_in),
++				&cmd_out, &out_size);
++	if (ret != 0 || cmd_out.header.status != 0) {
++		JMND2_COMMON_LOG(DEBUG,
++				"get dev cap failed: type=%u sfi=%u ret=%d status=%u err_type=%u",
++				type, sfi, ret, cmd_out.header.status,
++				cmd_out.header.error_type);
++		return ret < 0 ? ret : -EIO;
++	}
++
++	if (out_size != expect_out_size || cmd_out.len != cap_len) {
++		JMND2_COMMON_LOG(DEBUG,
++				"get dev cap length mismatch: type=%u expect=%u actual_out=%u actual_cap=%u",
++				type, expect_out_size, out_size, cmd_out.len);
++		return -EBADMSG;
++	}
++
++	memcpy(cap, cmd_out.cap, cap_len);
++
++	return 0;
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(jmnd2_cmd_set_dev_data)
++int
++jmnd2_cmd_set_dev_data(struct jmnd_cmd_channel *cmd_channel,
++			  void *in_mem, void *out_mem,
++			  uint16_t cmd_id, uint16_t cmd_op,
++			  void *cmd_data, uint32_t cmd_len)
++{
++	uint32_t cmd_in_size;
++	uint32_t out_size = sizeof(struct jmnd_cmd_output_header);
++	struct jmnd_cmd_input_header *cmd_in = in_mem;
++	struct jmnd_cmd_output_header *cmd_out = out_mem;
++	int ret;
++
++	if (cmd_in == NULL || cmd_out == NULL) {
++		JMND2_COMMON_LOG(ERR, "invalid cmd buffer (in_null=%d, out_null=%d)",
++				 cmd_in == NULL, cmd_out == NULL);
++		return -EINVAL;
++	}
++
++	if ((cmd_len > 0 && cmd_data == NULL) ||
++	    cmd_len > UINT32_MAX - sizeof(struct jmnd_cmd_input_header)) {
++		JMND2_COMMON_LOG(ERR, "invalid cmd_len %u", cmd_len);
++		return -EINVAL;
++	}
++	cmd_in_size = sizeof(struct jmnd_cmd_input_header) + cmd_len;
++
++	cmd_in->command_id = cmd_id;
++	cmd_in->command_op = cmd_op;
++	if (cmd_len > 0 && cmd_data != NULL)
++		memcpy(jmnd_cmd_in_data(cmd_in), cmd_data, cmd_len);
++	ret = jmnd2_cmd_send_bcr(cmd_channel, cmd_in, cmd_in_size,
++				cmd_out, &out_size);
++	if (ret != 0 || cmd_out->status != 0) {
++		JMND2_COMMON_LOG(ERR, "cmd error! [cmd_id=%u,op=%u] ret=%d,status=%d.",
++				cmd_in->command_id, cmd_in->command_op,
++				ret, cmd_out->status);
++		return ret < 0 ? ret : -EIO;
++	}
++
++	JMND2_COMMON_LOG(DEBUG, "cmd set dev! [cmd_id=%u,op=%u] ret=%d,status=%d.",
++			cmd_in->command_id, cmd_in->command_op,
++			ret, cmd_out->status);
++	return 0;
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(jmnd2_cmd_get_dev_data)
++int
++jmnd2_cmd_get_dev_data(struct jmnd_cmd_channel *cmd_channel,
++			  void *in_mem, void *out_mem,
++			  uint16_t cmd_id, uint16_t cmd_op,
++			  uint32_t out_len, void *out_data)
++{
++	uint32_t cmd_in_size = sizeof(struct jmnd_cmd_input_header);
++	uint32_t expect_out_size;
++	uint32_t out_size;
++	struct jmnd_cmd_input_header *cmd_in = in_mem;
++	struct jmnd_cmd_output_header *cmd_out = out_mem;
++	int ret;
++
++	if (cmd_in == NULL || cmd_out == NULL) {
++		JMND2_COMMON_LOG(ERR, "invalid cmd buffer (in_null=%d, out_null=%d)",
++				 cmd_in == NULL, cmd_out == NULL);
++		return -EINVAL;
++	}
++
++	if ((out_len > 0 && out_data == NULL) ||
++	    out_len > UINT32_MAX - sizeof(struct jmnd_cmd_output_header)) {
++		JMND2_COMMON_LOG(ERR, "invalid out_len %u", out_len);
++		return -EINVAL;
++	}
++	expect_out_size = sizeof(struct jmnd_cmd_output_header) + out_len;
++	out_size = expect_out_size;
++
++	cmd_in->command_id = cmd_id;
++	cmd_in->command_op = cmd_op;
++	ret = jmnd2_cmd_send_bcr(cmd_channel, cmd_in, cmd_in_size,
++				cmd_out, &out_size);
++	if (ret != 0 || cmd_out->status != 0) {
++		JMND2_COMMON_LOG(ERR, "cmd error! [cmd_id=%u,op=%u] ret=%d,status=%d.",
++				cmd_in->command_id, cmd_in->command_op,
++				ret, cmd_out->status);
++		return ret < 0 ? ret : -EIO;
++	}
++
++	if (out_size < expect_out_size) {
++		JMND2_COMMON_LOG(ERR, "cmd %u short response: out_size=%u expect=%u",
++				cmd_in->command_id, out_size, expect_out_size);
++		return -EBADMSG;
++	}
++
++	if (out_len > 0)
++		memcpy(out_data, jmnd_cmd_out_data(cmd_out), out_len);
++	JMND2_COMMON_LOG(DEBUG, "cmd get dev! [cmd_id=%u,op=%u] ret=%d,status=%d.",
++			cmd_in->command_id, cmd_in->command_op,
++			ret, cmd_out->status);
++
++	return 0;
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(jmnd2_cmd_get_dev_val)
++int
++jmnd2_cmd_get_dev_val(struct jmnd_cmd_channel *cmd_channel,
++			 void *in_mem, void *out_mem,
++			 uint16_t cmd_id, uint16_t cmd_op,
++			 uint32_t *in_val, uint32_t *out_val)
++{
++	uint32_t cmd_in_size = sizeof(struct jmnd_cmd_input_header) + sizeof(*in_val);
++	uint32_t expect_out_size = sizeof(struct jmnd_cmd_output_header) + sizeof(*out_val);
++	uint32_t out_size = expect_out_size;
++	struct jmnd_cmd_input_header *cmd_in = in_mem;
++	struct jmnd_cmd_output_header *cmd_out = out_mem;
++	int ret;
++
++	if (cmd_in == NULL || cmd_out == NULL || in_val == NULL || out_val == NULL) {
++		JMND2_COMMON_LOG(ERR,
++				 "invalid cmd buffer (in=%d, out=%d, in_val=%d, out_val=%d)",
++				 cmd_in == NULL, cmd_out == NULL,
++				 in_val == NULL, out_val == NULL);
++		return -EINVAL;
++	}
++
++	cmd_in->command_id = cmd_id;
++	cmd_in->command_op = cmd_op;
++	memcpy(jmnd_cmd_in_data(cmd_in), in_val, sizeof(*in_val));
++	ret = jmnd2_cmd_send_bcr(cmd_channel, cmd_in, cmd_in_size,
++				cmd_out, &out_size);
++	if (ret != 0 || cmd_out->status != 0) {
++		JMND2_COMMON_LOG(ERR, "cmd=%u,op=%u, get_val err(%d,%d).", cmd_id,
++				cmd_op, ret, cmd_out->status);
++		return ret < 0 ? ret : -EIO;
++	}
++
++	if (out_size < expect_out_size) {
++		JMND2_COMMON_LOG(ERR, "cmd %u short response: out_size=%u expect=%u",
++				cmd_in->command_id, out_size, expect_out_size);
++		return -EBADMSG;
++	}
++
++	memcpy(out_val, jmnd_cmd_out_data(cmd_out), sizeof(*out_val));
++
++	JMND2_COMMON_LOG(DEBUG, "cmd=%u,op=%u, get_val success val=%u.", cmd_id,
++			cmd_op, *out_val);
++	return 0;
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(jmnd2_cmd_get_net_feature)
++int
++jmnd2_cmd_get_net_feature(struct jmnd_cmd_channel *cmd_channel, uint16_t sfi,
++			 uint16_t cmd_op, uint16_t *en)
++{
++	int ret;
++	struct jmnd_cmd_dev_feature_input cmd_in = {0};
++	struct jmnd_cmd_dev_feature_output cmd_out = {0};
++
++	cmd_in.sfi = sfi;
++	ret = jmnd2_cmd_internal(cmd_channel, JMND_OPC_GET_FEATURE_STATE, cmd_op, &cmd_in,
++				sizeof(struct jmnd_cmd_dev_feature_input), &cmd_out,
++				sizeof(struct jmnd_cmd_dev_feature_output));
++	if (ret != 0)
++		return ret;
++
++	*en = cmd_out.en;
++	return 0;
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(jmnd2_cmd_set_dev_cqe_templ)
++int
++jmnd2_cmd_set_dev_cqe_templ(struct jmnd_cmd_channel *cmd_channel, uint16_t cmd_op,
++			   struct jmnd_set_cqe_agg_templ *cqe_templ)
++{
++	struct jmnd_cmd_set_cqe_agg_templ_input cmd_in = {0};
++	struct jmnd_cmd_set_agg_templ_output cmd_out = {0};
++
++	memcpy(&cmd_in.cqe_templ, cqe_templ, sizeof(struct jmnd_set_cqe_agg_templ));
++	return jmnd2_cmd_internal(cmd_channel, JMND_OPC_SETUP_CQE_AGG_TEMPL, cmd_op, &cmd_in,
++				 sizeof(struct jmnd_cmd_set_cqe_agg_templ_input), &cmd_out,
++				 sizeof(struct jmnd_cmd_set_agg_templ_output));
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(jmnd2_cmd_set_dev_intr_templ)
++int
++jmnd2_cmd_set_dev_intr_templ(struct jmnd_cmd_channel *cmd_channel, uint16_t cmd_op,
++			    struct jmnd_set_intr_agg_templ *intr_templ)
++{
++	struct jmnd_cmd_set_intr_agg_templ_input cmd_in = {0};
++	struct jmnd_cmd_set_agg_templ_output cmd_out = {0};
++
++	memcpy(&cmd_in.intr_templ, intr_templ, sizeof(struct jmnd_set_intr_agg_templ));
++	return jmnd2_cmd_internal(cmd_channel, JMND_OPC_SETUP_INTR_AGG_TEMPL, cmd_op, &cmd_in,
++				 sizeof(struct jmnd_cmd_set_intr_agg_templ_input), &cmd_out,
++				 sizeof(struct jmnd_cmd_set_agg_templ_output));
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(jmnd2_cmd_dev_unbind_templates)
++int
++jmnd2_cmd_dev_unbind_templates(struct jmnd_cmd_channel *cmd_channel, uint16_t cmd_id,
++			      uint16_t cmd_op, uint16_t sfi)
++{
++	struct jmnd_cmd_unbind_agg_templ_input cmd_in = { 0 };
++	struct jmnd_cmd_output_header cmd_out = { 0 };
++
++	cmd_in.sfi = sfi;
++	return jmnd2_cmd_internal(cmd_channel, cmd_id, cmd_op, &cmd_in,
++				 sizeof(struct jmnd_cmd_unbind_agg_templ_input), &cmd_out,
++				 sizeof(struct jmnd_cmd_output_header));
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(jmnd2_cmd_set_mtu)
++int
++jmnd2_cmd_set_mtu(struct jmnd_cmd_channel *cmd_channel,
++		     struct jmnd_cmd_mtu_set_info *mtu_info)
++{
++	struct jmnd_mtu_set_cmd_in cmd_in = {0};
++	struct jmnd_cmd_output_header cmd_out = {0};
++
++	memcpy(&cmd_in.mtu_info, mtu_info, sizeof(struct jmnd_cmd_mtu_set_info));
++	return jmnd2_cmd_internal(cmd_channel, JMND_OPC_SET_MTU, 0, &cmd_in, sizeof(cmd_in),
++				 &cmd_out, sizeof(cmd_out));
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(jmnd2_cmd_set_traffic_en)
++int
++jmnd2_cmd_set_traffic_en(struct jmnd_cmd_channel *cmd_channel,
++			    struct jmnd_cmd_traffic_en_set_info *traffic_en_info)
++{
++	struct jmnd_traffic_en_set_cmd_in cmd_in = {0};
++	struct jmnd_cmd_output_header cmd_out = {0};
++
++	memcpy(&cmd_in.traffic_en_info, traffic_en_info,
++		   sizeof(struct jmnd_cmd_traffic_en_set_info));
++	return jmnd2_cmd_internal(cmd_channel, JMND_OPC_SET_PORT_TRAFFIC_EN, 0,
++			     &cmd_in, sizeof(cmd_in), &cmd_out, sizeof(cmd_out));
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(jmnd2_cmd_set_speed_duplex)
++int
++jmnd2_cmd_set_speed_duplex(struct jmnd_cmd_channel *cmd_channel,
++			      struct jmnd_cmd_speed_duplex_set_info *speed_duplex_info)
++{
++	struct jmnd_speed_duplex_set_cmd_in cmd_in = {0};
++	struct jmnd_cmd_output_header cmd_out = {0};
++
++	memcpy(&cmd_in.speed_duplex_info, speed_duplex_info,
++		   sizeof(struct jmnd_cmd_speed_duplex_set_info));
++	return jmnd2_cmd_internal(cmd_channel, JMND_OPC_SET_PORT_SPEED_DUPLEX, 0, &cmd_in,
++			     sizeof(cmd_in), &cmd_out, sizeof(cmd_out));
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(jmnd2_cmd_get_speed_duplex)
++int
++jmnd2_cmd_get_speed_duplex(struct jmnd_cmd_channel *cmd_channel,
++			      void *in_mem, void *out_mem,
++			      struct jmnd_in_ctx_speed_duplex *in_info,
++			      struct jmnd_out_ctx_speed_duplex *out_info)
++{
++	uint32_t cmd_in_size = sizeof(struct jmnd_cmd_input_header) + sizeof(*in_info);
++	uint32_t expect_out_size = sizeof(struct jmnd_cmd_output_header) + sizeof(*out_info);
++	uint32_t out_size = expect_out_size;
++	struct jmnd_cmd_input_header *cmd_in = in_mem;
++	struct jmnd_cmd_output_header *cmd_out = out_mem;
++	int ret;
++
++	if (cmd_in == NULL || cmd_out == NULL) {
++		JMND2_COMMON_LOG(ERR, "invalid cmd buffer (in_null=%d, out_null=%d)",
++				 cmd_in == NULL, cmd_out == NULL);
++		return -EINVAL;
++	}
++
++	cmd_in->command_id = JMND_OPC_GET_PORT_SPEED_DUPLEX;
++	cmd_in->command_op = 0;
++	memcpy(jmnd_cmd_in_data(cmd_in), in_info, sizeof(*in_info));
++
++	ret = jmnd2_cmd_send_bcr(cmd_channel, cmd_in, cmd_in_size,
++				cmd_out, &out_size);
++	if (ret != 0 || cmd_out->status != 0) {
++		JMND2_COMMON_LOG(ERR, "cmd error! [cmd_id=%u,op=%u] ret=%d,status=%d.",
++				cmd_in->command_id, cmd_in->command_op,
++				ret, cmd_out->status);
++		return ret < 0 ? ret : -EIO;
++	}
++
++	if (out_size < expect_out_size) {
++		JMND2_COMMON_LOG(ERR, "cmd %u short response: out_size=%u expect=%u",
++				cmd_in->command_id, out_size, expect_out_size);
++		return -EBADMSG;
++	}
++
++	memcpy(out_info, jmnd_cmd_out_data(cmd_out), sizeof(*out_info));
++	JMND2_COMMON_LOG(DEBUG, "cmd speed_duplex! [cmd_id=%u,op=%u] ret=%d,status=%d.",
++			cmd_in->command_id, cmd_in->command_op,
++			ret, cmd_out->status);
++	return 0;
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(jmnd2_cmd_fw_queue_enable)
++int
++jmnd2_cmd_fw_queue_enable(struct jmnd_cmd_channel *cmd_channel,
++			     void *in_mem, void *out_mem,
++			     uint16_t vnic_id, uint16_t qid, uint16_t enable)
++{
++	uint32_t input_size = sizeof(struct jmnd_cmd_input_header) +
++			      sizeof(struct jmnd_cmd_qid_set_info);
++	uint32_t expect_out_size = sizeof(struct jmnd_cmd_output_header) +
++				   sizeof(struct jmnd_cmd_io_queue_result);
++	uint32_t out_size = expect_out_size;
++	struct jmnd_cmd_input_header *cmd_in = in_mem;
++	struct jmnd_cmd_output_header *cmd_out = out_mem;
++	struct jmnd_cmd_io_queue_result *out_result;
++	struct jmnd_cmd_qid_set_info qid_set_info = {0};
++	int ret;
++
++	if (cmd_in == NULL || cmd_out == NULL) {
++		JMND2_COMMON_LOG(ERR, "invalid cmd buffer (in_null=%d, out_null=%d)",
++				 cmd_in == NULL, cmd_out == NULL);
++		return -EINVAL;
++	}
++
++	if (enable)
++		cmd_in->command_id = JMND_OPC_ENABLE_QUEUE;
++	else
++		cmd_in->command_id = JMND_OPC_DISABLE_QUEUE;
++	cmd_in->command_op = 1;
++	qid_set_info.sfi = vnic_id;
++	qid_set_info.qid = qid;
++	memcpy(jmnd_cmd_in_data(cmd_in), &qid_set_info, sizeof(qid_set_info));
++
++	ret = jmnd2_cmd_send_bcr(cmd_channel, cmd_in, input_size,
++				cmd_out, &out_size);
++	if (ret != 0 || cmd_out->status != 0) {
++		JMND2_COMMON_LOG(ERR, "set queue_enable failed ret=%d, status=%d",
++				ret, cmd_out->status);
++		return ret < 0 ? ret : -EIO;
++	}
++
++	if (out_size < expect_out_size) {
++		JMND2_COMMON_LOG(ERR, "cmd %u short response: out_size=%u expect=%u",
++				cmd_in->command_id, out_size, expect_out_size);
++		return -EBADMSG;
++	}
++
++	out_result = (struct jmnd_cmd_io_queue_result *)jmnd_cmd_out_data(cmd_out);
++	if (out_result->op_result != JMND_QUEUE_OP_SUCCESS) {
++		JMND2_COMMON_LOG(ERR, "in_qid:%u, cmd=0x%x err!out_result=%u,q=%u,state=%u.",
++				qid, cmd_in->command_id, out_result->op_result,
++				out_result->qid, out_result->state);
++		return -EIO;
++	}
++
++	JMND2_COMMON_LOG(DEBUG, "in_qid:%u, cmd=0x%x success!out_result=%u,q=%u,state=%u.",
++			qid, cmd_in->command_id, out_result->op_result,
++			out_result->qid, out_result->state);
++	return 0;
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(jmnd2_cmd_set_rss)
++int
++jmnd2_cmd_set_rss(struct jmnd_cmd_channel *cmd_channel,
++		     struct jmnd_rss_info *rss)
++{
++	struct jmnd_input_rss cmd_in = {0};
++	struct jmnd_cmd_output_header cmd_out = {0};
++
++	memcpy(&cmd_in.rss, rss, sizeof(struct jmnd_rss_info));
++	return jmnd2_cmd_internal(cmd_channel, JMND_OPC_SET_RX_RSS, 0,
++				 &cmd_in,
++				 sizeof(struct jmnd_input_rss),
++				 &cmd_out,
++				 sizeof(struct jmnd_cmd_output_header));
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(jmnd2_cmd_get_permanent_mac)
++int
++jmnd2_cmd_get_permanent_mac(struct jmnd_cmd_channel *cmd_channel,
++			       struct jmnd_input_get_permanet_mac *in,
++			       struct jmnd_output_get_permanet_mac *out)
++{
++	return jmnd2_cmd_internal(cmd_channel, JMND_OPC_GET_PERMANET_MAC, 0,
++				 in,
++				 sizeof(struct jmnd_input_get_permanet_mac),
++				 out,
++				 sizeof(struct jmnd_output_get_permanet_mac));
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(jmnd2_cmd_set_rx_mode)
++int
++jmnd2_cmd_set_rx_mode(struct jmnd_cmd_channel *cmd_channel,
++			 struct jmnd_rx_mode *rx_mode,
++			 uint16_t op)
++{
++	struct jmnd_input_rx_mode cmd_in = {0};
++	struct jmnd_cmd_output_header cmd_out = {0};
++
++	memcpy(&cmd_in.rx_mode, rx_mode, sizeof(struct jmnd_rx_mode));
++	return jmnd2_cmd_internal(cmd_channel, JMND_OPC_SET_VPORT_RX_MODE, op,
++				 &cmd_in,
++				 sizeof(struct jmnd_input_rx_mode),
++				 &cmd_out,
++				 sizeof(struct jmnd_cmd_output_header));
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(jmnd2_cmd_set_l2_filter)
++int
++jmnd2_cmd_set_l2_filter(struct jmnd_cmd_channel *cmd_channel,
++			 struct jmnd_l2_filter_data *l2_filter)
++{
++	int ret;
++	struct jmnd_cmd_l2_filter cmd_in = {0};
++	struct jmnd_cmd_l2_filter_out cmd_out = {0};
++
++	memcpy(&cmd_in.data, l2_filter, sizeof(struct jmnd_l2_filter_data));
++	ret = jmnd2_cmd_internal(cmd_channel, JMND_OPC_SET_L2_FILETER,
++				 JMND_MAC_ADD,
++				 &cmd_in,
++				 sizeof(struct jmnd_cmd_l2_filter),
++				 &cmd_out,
++				 sizeof(cmd_out));
++	if (ret != 0) {
++		JMND2_COMMON_LOG(ERR, "cmd error! [cmd_id=%u,op=%u] ret=%d,status=%u.",
++				JMND_OPC_SET_L2_FILETER, JMND_MAC_ADD,
++				ret, cmd_out.header.status);
++		return ret;
++	}
++
++	return 0;
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(jmnd2_cmd_set_l2_filter_rx_flag)
++int
++jmnd2_cmd_set_l2_filter_rx_flag(struct jmnd_cmd_channel *cmd_channel,
++				   struct jmnd_cmd_l2filter_rx_flag *rx_flag)
++{
++	int ret;
++	struct jmnd_cmd_l2_filter_rx_flag cmd_in = {0};
++	struct jmnd_cmd_l2_filter_rx_flag_out cmd_out = {0};
++
++	memcpy(&cmd_in.data, rx_flag, sizeof(struct jmnd_cmd_l2filter_rx_flag));
++	ret = jmnd2_cmd_internal(cmd_channel, JMND_OPC_SET_L2_FILETER,
++				 JMND_SET_RX_FLAG,
++				 &cmd_in,
++				 sizeof(struct jmnd_cmd_l2_filter_rx_flag),
++				 &cmd_out,
++				 sizeof(cmd_out));
++	if (ret != 0) {
++		JMND2_COMMON_LOG(ERR, "cmd error! [cmd_id=%u,op=%u] ret=%d,status=%u.",
++				JMND_OPC_SET_L2_FILETER, JMND_SET_RX_FLAG,
++				ret, cmd_out.header.status);
++		return ret;
++	}
++
++	return 0;
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(jmnd2_cmd_reset_l2_filter)
++int
++jmnd2_cmd_reset_l2_filter(struct jmnd_cmd_channel *cmd_channel,
++			 struct jmnd_l2_filter_reset_t *l2_reset)
++{
++	int ret;
++	struct jmnd_cmd_l2_filter_reset cmd_in = {0};
++	struct jmnd_cmd_output_header cmd_out = {0};
++
++	memcpy(&cmd_in.reset, l2_reset, sizeof(struct jmnd_l2_filter_reset_t));
++	ret = jmnd2_cmd_internal(cmd_channel, JMND_OPC_RESET_L2_FILETER,
++				 0,
++				 &cmd_in,
++				 sizeof(struct jmnd_cmd_l2_filter_reset),
++				 &cmd_out,
++				 sizeof(struct jmnd_cmd_output_header));
++	if (ret != 0) {
++		JMND2_COMMON_LOG(ERR, "cmd error! [cmd_id=%u,op=%u] ret=%d,status=%u.",
++				JMND_OPC_RESET_L2_FILETER, 0,
++				ret, cmd_out.status);
++		return ret;
++	}
++	return 0;
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(jmnd2_cmd_del_l2_filter)
++int
++jmnd2_cmd_del_l2_filter(struct jmnd_cmd_channel *cmd_channel,
++			 struct jmnd_l2_filter_data *l2_filter)
++{
++	int ret;
++	struct jmnd_cmd_l2_filter cmd_in = {0};
++	struct jmnd_cmd_output_header cmd_out = {0};
++
++	memcpy(&cmd_in.data, l2_filter, sizeof(struct jmnd_l2_filter_data));
++	ret = jmnd2_cmd_internal(cmd_channel, JMND_OPC_SET_L2_FILETER,
++				 JMND_MAC_DEL,
++				 &cmd_in,
++				 sizeof(struct jmnd_cmd_l2_filter),
++				 &cmd_out,
++				 sizeof(struct jmnd_cmd_output_header));
++	if (ret != 0) {
++		JMND2_COMMON_LOG(ERR, "cmd error! [cmd_id=%u,op=%u] ret=%d,status=%u.",
++				JMND_OPC_SET_L2_FILETER, JMND_MAC_DEL,
++				ret, cmd_out.status);
++		return ret;
++	}
++	return 0;
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(jmnd2_cmd_set_vport_context)
++int
++jmnd2_cmd_set_vport_context(struct jmnd_cmd_channel *cmd_channel,
++			 struct jmnd_cmd_vport_ctx_upd *vport_ctx,
++			uint32_t len)
++{
++	int ret;
++	struct jmnd_cmd_output_header cmd_out = {0};
++
++	ret = jmnd2_cmd_internal(cmd_channel, JMND_OPC_SET_VPORT_CTX_UPD,
++				 JMND_VPORT_CONTEXT_OP_USER,
++				 (void *)vport_ctx,
++				 len,
++				 &cmd_out,
++				 sizeof(struct jmnd_cmd_output_header));
++	if (ret != 0) {
++		JMND2_COMMON_LOG(ERR, "cmd error! [cmd_id=%u,op=%u] ret=%d,status=%u.",
++				JMND_OPC_SET_VPORT_CTX_UPD, JMND_VPORT_CONTEXT_OP_USER,
++				ret, cmd_out.status);
++		return ret;
++	}
++	return 0;
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(jmnd2_cmd_clean_vport_context)
++int
++jmnd2_cmd_clean_vport_context(struct jmnd_cmd_channel *cmd_channel,
++				 struct jmnd_cmd_vport_ctx_upd *vport_ctx,
++				 uint32_t len)
++{
++	int ret;
++	struct jmnd_cmd_output_header cmd_out = {0};
++
++	ret = jmnd2_cmd_internal(cmd_channel, JMND_OPC_SET_VPORT_CTX_UPD,
++				 JMND_VPORT_CONTEXT_OP_CLEAN,
++				 (void *)vport_ctx,
++				 len,
++				 &cmd_out,
++				 sizeof(struct jmnd_cmd_output_header));
++	if (ret != 0) {
++		JMND2_COMMON_LOG(ERR, "cmd error! [cmd_id=%u,op=%u] ret=%d,status=%u.",
++				JMND_OPC_SET_VPORT_CTX_UPD, JMND_VPORT_CONTEXT_OP_CLEAN,
++				ret, cmd_out.status);
++		return ret;
++	}
++	return 0;
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(jmnd2_cmd_set_eswitch_mode)
++int
++jmnd2_cmd_set_eswitch_mode(struct jmnd_cmd_channel *cmd_channel,
++			  struct jmnd_set_eswitch *in,
++			  struct jmnd_set_eswitch_mode_out *out,
++			  uint16_t op)
++{
++	int ret;
++	struct jmnd_set_eswitch_mode_in cmd_in;
++
++	memcpy(&cmd_in.set_eswitch, in, sizeof(*in));
++	ret = jmnd2_cmd_internal(cmd_channel, JMND_OPC_SET_ESWITCH_MODE, op,
++				&cmd_in,
++				sizeof(cmd_in),
++				out,
++				sizeof(*out));
++
++	return ret;
++}
++
++RTE_EXPORT_INTERNAL_SYMBOL(jmnd2_cmd_fw_qp_set)
++int
++jmnd2_cmd_fw_qp_set(struct jmnd_cmd_channel *cmd_channel,
++		       void *in_mem, void *out_mem,
++		       uint16_t vnic_id, uint32_t qp_num)
++{
++	uint32_t cmd_in_size = sizeof(struct jmnd_cmd_input_header) +
++			       sizeof(struct jmnd_cmd_qp_num_set_info);
++	uint32_t out_size = sizeof(struct jmnd_cmd_output_header);
++	struct jmnd_cmd_input_header *cmd_in = (struct jmnd_cmd_input_header *)in_mem;
++	struct jmnd_cmd_output_header *cmd_out = (struct jmnd_cmd_output_header *)out_mem;
++	struct jmnd_cmd_qp_num_set_info qp_num_info = {0};
++	int ret;
++
++	if (cmd_in == NULL || cmd_out == NULL) {
++		JMND2_COMMON_LOG(ERR, "invalid cmd buffer (in_null=%d, out_null=%d)",
++				 cmd_in == NULL, cmd_out == NULL);
++		return -EINVAL;
++	}
++
++	cmd_in->command_id = JMND_OPC_SET_QP_NUM;
++	cmd_in->command_op = 0;
++	qp_num_info.sfi = vnic_id;
++	qp_num_info.qp_num = qp_num;
++	memcpy(jmnd_cmd_in_data(cmd_in), &qp_num_info, sizeof(qp_num_info));
++
++	ret = jmnd2_cmd_send_bcr(cmd_channel, cmd_in, cmd_in_size,
++				cmd_out, &out_size);
++	if (ret != 0 || cmd_out->status != 0)
++		ret = ret < 0 ? ret : -EIO;
++
++	JMND2_COMMON_LOG(DEBUG, "fw_qp_set: cmd=0x%x,qp_num=%u,ret=%d,state=%u.",
++			cmd_in->command_id, qp_num, ret, cmd_out->status);
++
++	return ret;
++}
+diff --git a/drivers/common/jmnd2/jmnd2_dev_cmds.h b/drivers/common/jmnd2/jmnd2_dev_cmds.h
+new file mode 100644
+index 0000000000..134bcdced5
+--- /dev/null
++++ b/drivers/common/jmnd2/jmnd2_dev_cmds.h
+@@ -0,0 +1,203 @@
++/* SPDX-License-Identifier: BSD-3-Clause
++ * Copyright(c) 2026 Shenzhen Yunbao Microsystems Co., Ltd.
++ * All rights reserved.
++ */
++#ifndef _JMND2_DEV_CMDS_H_
++#define _JMND2_DEV_CMDS_H_
++
++#include <stdint.h>
++
++#include <rte_compat.h>
++
++#include "jmnd2_cmd_api.h"
++#include "jnet_cmd_enum.h"
++#include "jnet_cmd_struct.h"
++
++#define JMND_FW_VERSION_LEN	32
++
++#define JMND_RX_MODE_VLAN_RANGE_SET          RTE_BIT32(5)
++#define JMND_RX_MODE_VLAN_FILTER_EN          RTE_BIT32(7)
++#define JMND_RX_MODE_VLAN_STRIP_EN           RTE_BIT32(8)
++
++#define JMND_DEV_CAP_MAX_LEN 128
++
++enum jmnd_dev_cap_op {
++	JMND_DEV_CAP_OP_GET = 1,
++	JMND_DEV_CAP_OP_SET,
 +};
 +
-+struct jmnd_cmd_output_header {
-+	uint32_t error_type : 24;
-+	uint32_t status : 8;
++enum jmnd_dev_cap_type {
++	JMND_DEV_CAP_COMMON = 0,
++	JMND_DEV_CAP_OFFLOADS,
++	JMND_DEV_CAP_ROCE,
++	JMND_DEV_CAP_FLOW_TABLE,
++	JMND_DEV_CAP_ESWTICH,
++	JMND_DEV_CAP_QOS,
++	JMND_DEV_CAP_IPSEC,
++};
++
++enum {
++	JMND_QUEUE_OP_SUCCESS = 0, /* hw q is enabled and ready to send/recv packets */
++	JMND_QUEUE_OP_FAILED, /* hw q is disabled and ready to reset */
++	JMND_QUEUE_OP_NB_MAX,
++};
++
++struct __rte_packed_begin jmnd_cmd_dev_cap_get_info {
++	uint16_t type_id;
++	uint16_t rsv0;
++	uint16_t sfi;
++	uint16_t rsv1;
++} __rte_packed_end;
++
++struct __rte_packed_begin jmnd_dev_cap_get_cmd_in {
++	struct jmnd_cmd_input_header header;
++	struct jmnd_cmd_dev_cap_get_info info;
++} __rte_packed_end;
++
++struct __rte_packed_begin jmnd_dev_cap_get_cmd_out {
++	struct jmnd_cmd_output_header header;
++	uint16_t rsv0;
++	uint16_t len;
++	uint8_t cap[JMND_DEV_CAP_MAX_LEN];
++} __rte_packed_end;
++
++struct __rte_packed_begin jmnd_dev_common_cap {
++	uint32_t rsv0;
++	uint32_t link_force_down_supported : 1;
++	uint32_t rsv1 : 31;
++	uint32_t rsv2;
++	uint32_t mru_frag_supported : 1;
++	uint32_t rsv3 : 31;
++	uint32_t rsv4[28];
++} __rte_packed_end;
++
++__rte_internal
++int
++jmnd2_cmd_get_dev_attr(struct jmnd_cmd_channel *cmd_channel, struct jmnd_input_dev_attr *cmd_in,
++		struct jmnd_output_dev_attr *cmd_out);
++
++__rte_internal
++int
++jmnd2_cmd_get_dev_cap(struct jmnd_cmd_channel *cmd_channel, enum jmnd_dev_cap_type type,
++		uint16_t sfi, uint32_t cap_len, uint8_t *cap);
++
++__rte_internal
++int
++jmnd2_cmd_get_dev_link_attr(struct jmnd_cmd_channel *cmd_channel,
++		struct jmnd_input_dev_attr *cmd_in, struct jmnd_output_dev_attr *cmd_out);
++
++__rte_internal
++int
++jmnd2_cmd_set_dev_data(struct jmnd_cmd_channel *cmd_channel, void *in_mem, void *out_mem,
++		uint16_t cmd_id, uint16_t cmd_op, void *cmd_data, uint32_t cmd_len);
++
++__rte_internal
++int
++jmnd2_cmd_get_dev_data(struct jmnd_cmd_channel *cmd_channel, void *in_mem, void *out_mem,
++		uint16_t cmd_id, uint16_t cmd_op, uint32_t out_len, void *out_data);
++
++__rte_internal
++int
++jmnd2_cmd_get_net_feature(struct jmnd_cmd_channel *cmd_channel, uint16_t sfi, uint16_t cmd_op,
++		uint16_t *en);
++
++__rte_internal
++int
++jmnd2_cmd_get_dev_val(struct jmnd_cmd_channel *cmd_channel, void *in_mem, void *out_mem,
++		uint16_t cmd_id, uint16_t cmd_op, uint32_t *in_val, uint32_t *out_val);
++
++__rte_internal
++int
++jmnd2_cmd_set_mtu(struct jmnd_cmd_channel *cmd_channel, struct jmnd_cmd_mtu_set_info *mtu_info);
++
++__rte_internal
++int
++jmnd2_cmd_set_traffic_en(struct jmnd_cmd_channel *cmd_channel,
++		struct jmnd_cmd_traffic_en_set_info *traffic_en_info);
++
++__rte_internal
++int
++jmnd2_cmd_set_speed_duplex(struct jmnd_cmd_channel *cmd_channel,
++		struct jmnd_cmd_speed_duplex_set_info *speed_duplex_info);
++
++__rte_internal
++int
++jmnd2_cmd_get_speed_duplex(struct jmnd_cmd_channel *cmd_channel, void *in_mem, void *out_mem,
++		struct jmnd_in_ctx_speed_duplex *in_info,
++		struct jmnd_out_ctx_speed_duplex *out_info);
++
++__rte_internal
++int
++jmnd2_cmd_fw_queue_enable(struct jmnd_cmd_channel *cmd_channel, void *in_mem, void *out_mem,
++		uint16_t vnic_id, uint16_t qid, uint16_t enable);
++
++__rte_internal
++int
++jmnd2_cmd_set_rss(struct jmnd_cmd_channel *cmd_channel, struct jmnd_rss_info *rss);
++
++__rte_internal
++int
++jmnd2_cmd_set_rx_mode(struct jmnd_cmd_channel *cmd_channel, struct jmnd_rx_mode *rx_mode,
++		uint16_t op);
++
++__rte_internal
++int
++jmnd2_cmd_set_l2_filter(struct jmnd_cmd_channel *cmd_channel,
++		struct jmnd_l2_filter_data *l2_filter);
++
++__rte_internal
++int
++jmnd2_cmd_del_l2_filter(struct jmnd_cmd_channel *cmd_channel,
++		struct jmnd_l2_filter_data *l2_filter);
++
++__rte_internal
++int
++jmnd2_cmd_set_l2_filter_rx_flag(struct jmnd_cmd_channel *cmd_channel,
++		struct jmnd_cmd_l2filter_rx_flag *l2_filter);
++
++__rte_internal
++int
++jmnd2_cmd_reset_l2_filter(struct jmnd_cmd_channel *cmd_channel,
++		struct jmnd_l2_filter_reset_t *l2_reset);
++
++__rte_internal
++int
++jmnd2_cmd_set_vport_context(struct jmnd_cmd_channel *cmd_channel,
++		struct jmnd_cmd_vport_ctx_upd *vport_ctx, uint32_t len);
++
++__rte_internal
++int
++jmnd2_cmd_get_permanent_mac(struct jmnd_cmd_channel *cmd_channel,
++		struct jmnd_input_get_permanet_mac *in, struct jmnd_output_get_permanet_mac *out);
++
++__rte_internal
++int
++jmnd2_cmd_set_eswitch_mode(struct jmnd_cmd_channel *cmd_channel, struct jmnd_set_eswitch *in,
++		struct jmnd_set_eswitch_mode_out *out, uint16_t op);
++
++__rte_internal
++int
++jmnd2_cmd_set_dev_cqe_templ(struct jmnd_cmd_channel *cmd_channel, uint16_t cmd_op,
++		struct jmnd_set_cqe_agg_templ *cqe_templ);
++
++__rte_internal
++int
++jmnd2_cmd_set_dev_intr_templ(struct jmnd_cmd_channel *cmd_channel, uint16_t cmd_op,
++		struct jmnd_set_intr_agg_templ *intr_templ);
++
++__rte_internal
++int
++jmnd2_cmd_dev_unbind_templates(struct jmnd_cmd_channel *cmd_channel, uint16_t cmd_id,
++		uint16_t cmd_op, uint16_t sfi);
++
++__rte_internal
++int
++jmnd2_cmd_fw_qp_set(struct jmnd_cmd_channel *cmd_channel, void *in_mem, void *out_mem,
++		uint16_t vnic_id, uint32_t qp_num);
++
++__rte_internal
++int
++jmnd2_cmd_clean_vport_context(struct jmnd_cmd_channel *cmd_channel,
++		struct jmnd_cmd_vport_ctx_upd *vport_ctx, uint32_t len);
++
++#endif /* _JMND2_DEV_CMDS_H_ */
+diff --git a/drivers/common/jmnd2/jnet_channel/jmnd2_cmd_api.c b/drivers/common/jmnd2/jnet_channel/jmnd2_cmd_api.c
+index bde89fd9a2..fdef4214d6 100644
+--- a/drivers/common/jmnd2/jnet_channel/jmnd2_cmd_api.c
++++ b/drivers/common/jmnd2/jnet_channel/jmnd2_cmd_api.c
+@@ -98,3 +98,18 @@ jmnd2_cmd_channel_destroy(struct jmnd_cmd_channel *channel)
+ 	free(channel);
+ 	return ret;
+ }
++
++int32_t
++jmnd2_cmd_send(struct jmnd_cmd_channel *channel, char *cmd_data,
++	      int32_t cmd_data_size, int32_t result_buf_size)
++{
++	return channel->ops.send_cpy(channel, cmd_data, cmd_data_size, result_buf_size);
++}
++
++int32_t
++jmnd2_cmd_poll_result(struct jmnd_cmd_channel *channel, char *result_addr,
++		     int32_t *result_length)
++{
++	/* The command path has a single entry, its ID is always 0. */
++	return channel->ops.poll_result(channel, 0, result_addr, result_length);
++}
+diff --git a/drivers/common/jmnd2/jnet_channel/jmnd2_cmd_api.h b/drivers/common/jmnd2/jnet_channel/jmnd2_cmd_api.h
+index 9c9f7506b2..36b62746b2 100644
+--- a/drivers/common/jmnd2/jnet_channel/jmnd2_cmd_api.h
++++ b/drivers/common/jmnd2/jnet_channel/jmnd2_cmd_api.h
+@@ -26,6 +26,17 @@ enum jmnd_cmd_send_status {
+ 	CMD_SEND_STAT_OUT_BUF_ERR = -4,
+ };
+ 
++struct jmnd_cmd_input_header {
++	uint16_t command_op;
++	uint16_t command_id;
 +};
 +
 +static inline void *
-+jmnd_cmd_out_data(struct jmnd_cmd_output_header *hdr)
++jmnd_cmd_in_data(struct jmnd_cmd_input_header *hdr)
 +{
 +	return hdr + 1;
 +}
 +
-+struct jmnd_channel_mem {
-+	void *addr;
-+	rte_iova_t iova;
-+	const struct rte_memzone *mz;
-+	uint32_t len;
-+};
-+
-+struct jmnd_cmd_channel;
-+struct jmnd_cmd_channel_param;
-+
-+/*
-+ * OPs
-+ */
-+typedef int32_t (*jmnd_cmd_channel_init_t)(struct jmnd_cmd_channel *channel,
-+					   struct jmnd_cmd_channel_param *param);
-+typedef int32_t (*jmnd_cmd_channel_cleanup_t)(struct jmnd_cmd_channel *channel);
-+typedef int32_t (*jmnd_cmd_send_cpy_t)(struct jmnd_cmd_channel *channel, char *cmd_data,
-+				       int32_t cmd_data_size, int32_t result_buf_size);
-+typedef int32_t (*jmnd_cmd_poll_result_t)(struct jmnd_cmd_channel *channel, uint8_t cid,
-+					  char *result_addr, int32_t *result_length);
-+
-+struct jmnd_cmd_channel_ops {
-+	jmnd_cmd_channel_init_t init;
-+	jmnd_cmd_channel_cleanup_t cleanup;
-+	jmnd_cmd_send_cpy_t send_cpy;
-+	jmnd_cmd_poll_result_t poll_result;
-+};
-+
-+/*
-+ * Data Structures
-+ */
-+/*Command Transport Layer - Mem Entry*/
-+struct __rte_packed_begin jmnd_cmd_bd {
-+	uint8_t signature;
-+	uint8_t block_num;
-+	uint8_t reserved;
-+	uint8_t cid;
-+	uint32_t cmd_data_length;
-+	uint64_t next_pointer;
-+	uint32_t next_length;
-+	char cmd_data[];
-+} __rte_packed_end;
-+
-+struct __rte_packed_begin jmnd_cmd_entry {
-+	uint32_t input_length;
-+	uint32_t output_length;
-+	uint32_t input_bd_iova_lo;
-+	uint32_t input_bd_iova_hi;
-+	uint32_t output_bd_iova_lo;
-+	uint32_t output_bd_iova_hi;
-+	uint32_t inline_cmd_data[9];
-+	uint8_t owner:1;
-+	uint8_t output_inline:1;
-+	uint8_t input_inline:1;
-+	uint8_t event_notify:1;
-+	uint8_t status:4;
-+	uint8_t signature;
-+#define JMND_CMD_PROTOCOL_RAW 0
-+	uint8_t cmd_encap_type;
-+	uint8_t cid;
-+} __rte_packed_end;
-+
-+enum cmd_entry_owner {
-+	CMD_ENTRY_DRV_PROCESSING,
-+	CMD_ENTRY_DEV_PROCESSING = 1,
-+};
-+
-+enum jmnd_cmd_entry_status {
-+	CMD_ENTRY_NO_ERR,
-+	CMD_ENTRY_DEV_CHECK_ERR = 1,
-+	CMD_ENTRY_CMD_BD_CID_ERR = 2,
-+	CMD_ENTRY_CMD_BD_FORMAT_ERR = 3,
-+	CMD_ENTRY_OUT_BUF_ERR = 4,
-+	CMD_ENTRY_OWNER_BIT_ERR = 5,
-+};
-+
-+/*Command Channel Layer - Common*/
-+typedef enum {
-+	JMND_CMD_CHANNEL_CMD_PATH = 0,
-+	JMND_CMD_CHANNEL_MAX,
-+} jmnd_cmd_channel_type_t;
-+
-+#define JMND_CMD_CHANNEL_NAME_SIZE 32
-+
-+struct jmnd_cmd_channel {
-+	char name[JMND_CMD_CHANNEL_NAME_SIZE];
-+	jmnd_cmd_channel_type_t type;
-+	/* Serializes channel send/poll access; held by callers (e.g. jmnd2_cmd_send_bcr()). */
-+	rte_spinlock_t lock;
-+	struct jmnd_cmd_channel_ops ops;
-+	void *info;
-+};
-+
-+/*Command Channel Layer - Adminq & Cmd Path*/
-+union jmnd_evt_path_status {
-+	struct {
-+		uint8_t event_busy : 1;
-+		uint8_t event_inline : 1;
-+		uint8_t reserved2 : 6;
-+	};
-+	uint8_t event_path_status;
-+};
-+
-+struct jmnd_common_space {
-+	uint16_t fw_ver_minor;
-+	uint16_t fw_ver_major;
-+	uint16_t fw_revision;
-+	uint16_t cmd_interface_rev;
-+	uint8_t ctrl_path_status;
-+	uint8_t ctrl_path_caps;
-+	uint8_t dev_status;
-+	uint8_t reset_dev;
-+	union {
-+		uint32_t cmd_doorbell;
-+		struct {
-+			uint32_t cmd_path_doorbell : 1;
-+			uint32_t reserved0 : 31;
-+		};
-+	};
-+
-+	uint8_t cmd_path_entry[64];
-+	uint8_t reserved1[32];
-+	uint8_t event_buffer[32];
-+	uint32_t event_buffer_base_addr_low;
-+	uint32_t event_buffer_base_addr_high;
-+	union jmnd_evt_path_status evt_status;
-+	uint8_t event_buffer_size;
-+	uint16_t event_vector;
-+	uint16_t event_credit_doorbell;
-+	uint16_t reserved3;
-+	uint16_t reserved4;
-+	uint16_t admin_queue_size;
-+	uint32_t admin_queue_doorbell;
-+	uint32_t admin_queue_base_addr_low;
-+	uint32_t admin_queue_base_addr_high;
-+	uint32_t shared_resource_lock;
-+	uint32_t shared_resource_doorbell;
-+	uint32_t extra_admin_doorbell;
-+	uint8_t reserved5[52];
-+	uint64_t timestamp;
-+	uint8_t debug_info[64];
-+};
-+
-+struct jmnd_cmd_param_adminq {
-+	uint32_t entry_num;
-+	struct jmnd_common_space *cfg;
-+};
-+
-+struct jmnd_cmd_entry_item {
-+	int16_t entry_id;
-+	struct jmnd_cmd_channel *channel;
-+	volatile struct jmnd_cmd_entry *entry; /*VA*/
-+	struct jmnd_cmd_bd *input_bd; /*VA*/
-+	struct jmnd_cmd_bd *output_bd; /*VA*/
-+	struct jmnd_cmd_entry_item *next;
-+};
-+
-+struct jmnd_cmd_channel_adminq {
-+	struct jmnd_channel_mem **entry_input_bd_mems;
-+	struct jmnd_channel_mem **entry_output_bd_mems;
-+	struct jmnd_cmd_entry *entry_base;
-+	int32_t entry_num;
-+	void *doorbell_addr;
-+	struct jmnd_cmd_entry_item *entry_items;
-+	struct jmnd_cmd_entry_item *free_entry_head;
-+	struct jmnd_cmd_entry_item *busy_entry_head;
-+};
-+
-+struct jmnd_cmd_channel_param {
-+	jmnd_cmd_channel_type_t channel_type;
-+	union {
-+		struct jmnd_cmd_param_adminq adminq;
-+	} param;
-+};
-+
-+/*
-+ * APIs
-+ */
-+struct jmnd_cmd_channel *
-+jmnd2_cmd_channel_create(const char *name, struct jmnd_cmd_channel_param *param);
+ struct jmnd_cmd_output_header {
+ 	uint32_t error_type : 24;
+ 	uint32_t status : 8;
+@@ -220,6 +231,13 @@ jmnd2_cmd_channel_create(const char *name, struct jmnd_cmd_channel_param *param)
+ int32_t
+ jmnd2_cmd_channel_destroy(struct jmnd_cmd_channel *channel);
+ 
 +int32_t
-+jmnd2_cmd_channel_destroy(struct jmnd_cmd_channel *channel);
++jmnd2_cmd_send(struct jmnd_cmd_channel *channel, char *cmd_data,
++	       int32_t cmd_data_size, int32_t result_buf_size);
++int32_t
++jmnd2_cmd_poll_result(struct jmnd_cmd_channel *channel, char *result_addr,
++		     int32_t *result_length);
 +
-+void
-+jmnd2_cmd_set_status_and_error_type(void *out_data,
-+				   uint8_t status,
-+				   uint32_t error_type);
-+
-+void
-+jmnd2_cmd_channel_register(jmnd_cmd_channel_type_t type,
-+			   const struct jmnd_cmd_channel_ops *ops);
-+
-+#endif /* _JMND2_CMD_API_H_ */
-diff --git a/drivers/common/jmnd2/jnet_channel/jmnd2_cmdpath.c b/drivers/common/jmnd2/jnet_channel/jmnd2_cmdpath.c
+ void
+ jmnd2_cmd_set_status_and_error_type(void *out_data,
+ 				   uint8_t status,
+diff --git a/drivers/common/jmnd2/jnet_cmd/jnet_cmd_enum.h b/drivers/common/jmnd2/jnet_cmd/jnet_cmd_enum.h
 new file mode 100644
-index 0000000000..f046ab6479
+index 0000000000..656bea2696
 --- /dev/null
-+++ b/drivers/common/jmnd2/jnet_channel/jmnd2_cmdpath.c
-@@ -0,0 +1,723 @@
++++ b/drivers/common/jmnd2/jnet_cmd/jnet_cmd_enum.h
+@@ -0,0 +1,114 @@
 +/* SPDX-License-Identifier: BSD-3-Clause
 + * Copyright(c) 2026 Shenzhen Yunbao Microsystems Co., Ltd.
 + * All rights reserved.
 + */
 +
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+
-+#include <rte_common.h>
-+#include <rte_cycles.h>
-+#include <rte_io.h>
-+#include <rte_lcore.h>
-+#include <rte_memzone.h>
-+
-+#include "jmnd2_cmd_api.h"
-+#include "jmnd2_common_logs.h"
-+
-+#define JMND_BYTE2DW(x) ((uint32_t)(((uint64_t)(x) + 3) >> 2))
-+#define JMND_DW2BYTE(x) ((x) << 2)
-+
-+static uint8_t
-+jmnd_xor(const uint8_t *start, uint32_t size)
-+{
-+	uint8_t result = start[0];
-+
-+	for (uint32_t i = 1; i < size; i++)
-+		result = result ^ start[i];
-+
-+	return result;
-+}
-+
-+/* sub func */
-+static void
-+jmnd_bar_write_by_8bytes(const void *from, volatile void *to, size_t size)
-+{
-+	const uint8_t *src = from;
-+	volatile uint8_t *dest = to;
-+	uint64_t val;
-+	size_t i;
-+
-+	for (i = 0; i + sizeof(val) <= size; i += sizeof(val)) {
-+		memcpy(&val, src + i, sizeof(val));
-+		rte_write64(val, dest + i);
-+	}
-+
-+	for (; i < size; i++)
-+		rte_write8(src[i], dest + i);
-+}
-+
-+static void
-+jmnd_bar_read_by_8bytes(const volatile void *from, void *to, size_t size)
-+{
-+	const volatile uint8_t *src = from;
-+	uint8_t *dest = to;
-+	uint64_t val;
-+	size_t i;
-+
-+	for (i = 0; i + sizeof(val) <= size; i += sizeof(val)) {
-+		val = rte_read64(src + i);
-+		memcpy(dest + i, &val, sizeof(val));
-+	}
-+
-+	for (; i < size; i++)
-+		dest[i] = rte_read8(src + i);
-+}
-+
-+static void
-+jmnd_memset_zero_by_8bytes(volatile void *to, size_t size)
-+{
-+	volatile uint8_t *dest = to;
-+	size_t i;
-+
-+	for (i = 0; i + sizeof(uint64_t) <= size; i += sizeof(uint64_t))
-+		rte_write64(0, dest + i);
-+
-+	for (; i < size; i++)
-+		rte_write8(0, dest + i);
-+}
-+
-+static struct jmnd_cmd_entry_item *
-+jmnd_entry_list_init(struct jmnd_cmd_entry *entry_base,
-+		     struct jmnd_cmd_channel *channel, int32_t entry_num)
-+{
-+	struct jmnd_cmd_entry_item *head_item = NULL;
-+	struct jmnd_cmd_entry_item *tail = NULL;
-+
-+	if (entry_num < JMND_CMD_PATH_ENTRY_NUM_MAX ||
-+	    entry_num > JMND_ADMIN_Q_ENTRY_NUM_MAX) {
-+		JMND2_COMMON_LOG(WARNING, "unsupport entry number %d", entry_num);
-+		goto ERR;
-+	}
-+
-+	head_item = calloc(entry_num, sizeof(struct jmnd_cmd_entry_item));
-+	if (head_item == NULL) {
-+		JMND2_COMMON_LOG(WARNING, "Failed to alloc memory for entry_list");
-+		goto ERR;
-+	}
-+
-+	/* the command path entry is in the BAR, access it 8 bytes at a time */
-+	jmnd_memset_zero_by_8bytes(entry_base, entry_num * sizeof(struct jmnd_cmd_entry));
-+
-+	tail = head_item;
-+	for (int32_t i = 0; i < entry_num; i++) {
-+		struct jmnd_cmd_entry_item *entry_item = head_item + i;
-+
-+		entry_item->channel = channel;
-+		entry_item->entry_id = i;
-+		entry_item->entry = (struct jmnd_cmd_entry *)(entry_base + i);
-+		entry_item->next = NULL;
-+
-+		if (i != 0) {
-+			while (tail->next != NULL)
-+				tail = tail->next;
-+
-+			tail->next = entry_item;
-+		}
-+	}
-+
-+	return head_item;
-+
-+ERR:
-+	free(head_item);
-+
-+	return NULL;
-+}
-+
-+static struct jmnd_cmd_entry_item *
-+jmnd_cmd_entry_alloc(struct jmnd_cmd_channel_adminq *info)
-+{
-+	struct jmnd_cmd_entry_item *current_item = NULL;
-+
-+	if (info->free_entry_head == NULL) {
-+		JMND2_COMMON_LOG(WARNING, "free entry list null!");
-+		return NULL;
-+	}
-+
-+	current_item = info->free_entry_head;
-+
-+	info->free_entry_head = current_item->next;
-+	current_item->next = NULL;
-+
-+	return current_item;
-+}
-+
-+static void
-+jmnd_reset_entry_item(struct jmnd_cmd_entry_item *entry_item)
-+{
-+	volatile struct jmnd_cmd_entry *entry = entry_item->entry;
-+
-+	entry_item->input_bd = NULL;
-+	entry_item->output_bd = NULL;
-+	entry_item->next = NULL;
-+
-+	if (entry)
-+		jmnd_memset_zero_by_8bytes(entry, sizeof(struct jmnd_cmd_entry));
-+}
-+
-+static int32_t
-+jmnd_cmd_entry_free(struct jmnd_cmd_entry_item *entry_item)
-+{
-+	struct jmnd_cmd_channel_adminq *info = NULL;
-+	struct jmnd_cmd_channel *channel = entry_item->channel;
-+	struct jmnd_cmd_entry_item *last_item = NULL;
-+
-+	info = (struct jmnd_cmd_channel_adminq *)channel->info;
-+	if (entry_item->next) {
-+		JMND2_COMMON_LOG(WARNING, "entry item not in inflight, can't free");
-+		return -1;
-+	}
-+	jmnd_reset_entry_item(entry_item);
-+
-+	last_item = info->free_entry_head;
-+
-+	if (last_item == NULL) {
-+		info->free_entry_head = entry_item;
-+	} else {
-+		/* To be optimized */
-+		while (last_item->next != NULL)
-+			last_item = last_item->next;
-+		last_item->next = entry_item;
-+	}
-+
-+	return 0;
-+}
-+
-+static int32_t
-+jmnd_build_cmd_bd(void *bd_ptr, char *cmd_data,
-+		  int32_t cmd_data_size, uint8_t is_input)
-+{
-+	struct jmnd_cmd_bd *cmd_bd;
-+	uint8_t signature;
-+
-+	cmd_bd = (struct jmnd_cmd_bd *)bd_ptr;
-+
-+	memset(cmd_bd, 0, cmd_data_size + sizeof(struct jmnd_cmd_bd));
-+	cmd_bd->block_num = 0;
-+	cmd_bd->cmd_data_length = JMND_BYTE2DW(cmd_data_size);
-+	cmd_bd->next_pointer = 0;
-+	cmd_bd->next_length = 0;
-+	if (is_input && cmd_data) {
-+		memcpy(cmd_bd->cmd_data, cmd_data, cmd_data_size);
-+		signature = jmnd_xor((uint8_t *)cmd_bd, cmd_data_size + sizeof(struct jmnd_cmd_bd));
-+		cmd_bd->signature = ~signature;
-+	}
-+
-+	return 0;
-+}
-+
-+static inline void
-+jmnd_set_entry_parameter(struct jmnd_cmd_entry *entry,
-+			 int32_t cmd_data_size, int32_t result_buf_size)
-+{
-+	entry->cmd_encap_type = JMND_CMD_PROTOCOL_RAW;
-+	entry->input_inline = cmd_data_size <= JMND_INLINE_CMD_DATA_LEN_MAX;
-+	entry->output_inline = result_buf_size <= JMND_INLINE_CMD_DATA_LEN_MAX;
-+	entry->input_length = JMND_BYTE2DW(cmd_data_size);
-+	entry->output_length = JMND_BYTE2DW(JMND_INLINE_CMD_DATA_LEN_MAX);
-+	entry->status = CMD_ENTRY_NO_ERR;
-+	entry->owner = CMD_ENTRY_DEV_PROCESSING;
-+}
-+
-+static inline int32_t
-+jmnd_entry_indata_prepare(struct jmnd_cmd_entry *entry,
-+			  struct jmnd_cmd_entry_item *entry_item,
-+			  struct jmnd_channel_mem *input_mem,
-+			  char *cmd_data, int32_t cmd_data_size)
-+{
-+	if (entry->input_inline) {
-+		if (cmd_data_size > 0)
-+			memcpy(entry->inline_cmd_data, cmd_data, cmd_data_size);
-+	} else if (input_mem != NULL) {
-+		if ((uint64_t)cmd_data_size + sizeof(struct jmnd_cmd_bd) > input_mem->len) {
-+			JMND2_COMMON_LOG(WARNING, "cmd len %d exceeds max supported %u",
-+					cmd_data_size, input_mem->len);
-+			return -1;
-+		}
-+		jmnd_build_cmd_bd(input_mem->addr, cmd_data, cmd_data_size, true);
-+		entry->input_bd_iova_lo = (uint32_t)input_mem->iova & 0xFFFFFFFF;
-+		entry->input_bd_iova_hi = (uint32_t)(input_mem->iova >> 32) & 0xFFFFFFFF;
-+		entry->input_length += JMND_BYTE2DW(sizeof(struct jmnd_cmd_bd));
-+		entry_item->input_bd = input_mem->addr;
-+	} else {
-+		JMND2_COMMON_LOG(WARNING, "no suitable bd mem for no-inline input cmd");
-+		return -1;
-+	}
-+	return 0;
-+}
-+
-+static inline int32_t
-+jmnd_entry_outdata_prepare(struct jmnd_cmd_entry *entry,
-+			   struct jmnd_cmd_entry_item *entry_item,
-+			   struct jmnd_channel_mem *output_mem,
-+			   int32_t result_buf_size)
-+{
-+	if (entry->output_inline)
-+		return 0;
-+
-+	if (output_mem != NULL) {
-+		if ((uint64_t)result_buf_size + sizeof(struct jmnd_cmd_bd) > output_mem->len) {
-+			JMND2_COMMON_LOG(WARNING, "result len %d exceeds max supported %u",
-+					result_buf_size, output_mem->len);
-+			return -1;
-+		}
-+		jmnd_build_cmd_bd(output_mem->addr, NULL,
-+				  output_mem->len - sizeof(struct jmnd_cmd_bd), false);
-+		entry->output_bd_iova_lo = (uint32_t)output_mem->iova & 0xFFFFFFFF;
-+		entry->output_bd_iova_hi = (uint32_t)(output_mem->iova >> 32) & 0xFFFFFFFF;
-+		entry->output_length = JMND_BYTE2DW(output_mem->len);
-+		entry_item->output_bd = output_mem->addr;
-+	} else {
-+		JMND2_COMMON_LOG(WARNING, "no suitable bd mem for no-inline result");
-+		return -1;
-+	}
-+	return 0;
-+}
-+
-+static struct jmnd_cmd_entry_item *
-+jmnd_data_copy_build_entry(struct jmnd_cmd_channel_adminq *info,
-+			   char *cmd_data, int32_t cmd_data_size,
-+			   int32_t result_buf_size)
-+{
-+	struct jmnd_cmd_entry_item *entry_item;
-+	struct jmnd_cmd_entry entry = {0};
-+	struct jmnd_channel_mem *input_mem, *output_mem;
-+	uint8_t signature;
-+	int16_t entry_id = 0;
-+
-+	entry_item = jmnd_cmd_entry_alloc(info);
-+	if (!entry_item) {
-+		JMND2_COMMON_LOG(WARNING, "entry item alloc fail!");
-+		return NULL;
-+	}
-+
-+	entry_id = entry_item->entry_id;
-+	input_mem = info->entry_input_bd_mems[entry_id];
-+	output_mem = info->entry_output_bd_mems[entry_id];
-+
-+	jmnd_set_entry_parameter(&entry, cmd_data_size, result_buf_size);
-+
-+	if (jmnd_entry_indata_prepare(&entry, entry_item, input_mem,
-+				      cmd_data, cmd_data_size))
-+		goto ERR;
-+
-+	if (jmnd_entry_outdata_prepare(&entry, entry_item, output_mem,
-+				       result_buf_size))
-+		goto ERR;
-+
-+	signature = jmnd_xor((const uint8_t *)&entry, sizeof(struct jmnd_cmd_entry));
-+	entry.signature = ~signature;
-+	jmnd_bar_write_by_8bytes(&entry, entry_item->entry, sizeof(struct jmnd_cmd_entry));
-+
-+	return entry_item;
-+
-+ERR:
-+	jmnd_cmd_entry_free(entry_item);
-+
-+	return NULL;
-+}
-+
-+static inline int32_t
-+jmnd_channel_doorbell(struct jmnd_cmd_channel_adminq *info,
-+		      struct jmnd_cmd_entry_item *send_item)
-+{
-+	uint32_t entry_mask = 0;
-+	int32_t ret = 0;
-+
-+	entry_mask |= RTE_BIT32(send_item->entry_id);
-+	/* the command path doorbell bit is followed by a 31-bit reserved field */
-+	rte_write32(entry_mask, info->doorbell_addr);
-+	return ret;
-+}
-+
-+static void
-+jmnd_entry_link_busy(struct jmnd_cmd_channel_adminq *info,
-+		     struct jmnd_cmd_entry_item *entry_item)
-+{
-+	struct jmnd_cmd_entry_item *last_item = info->busy_entry_head;
-+
-+	if (last_item == NULL) {
-+		info->busy_entry_head = entry_item;
-+	} else {
-+		while (last_item->next != NULL)
-+			last_item = last_item->next;
-+
-+		last_item->next = entry_item;
-+	}
-+}
-+
-+static struct jmnd_cmd_entry_item *
-+jmnd_entry_free_busy(struct jmnd_cmd_channel_adminq *info, uint8_t entry_id)
-+{
-+	struct jmnd_cmd_entry_item *current_item = info->busy_entry_head;
-+	struct jmnd_cmd_entry_item *prev_item = NULL;
-+
-+	while (current_item != NULL) {
-+		if (current_item->entry_id == entry_id)
-+			break;
-+
-+		prev_item = current_item;
-+		current_item = current_item->next;
-+	}
-+
-+	if (current_item != NULL) {
-+		if (prev_item == NULL)
-+			info->busy_entry_head = current_item->next;
-+		else
-+			prev_item->next = current_item->next;
-+		current_item->next = NULL;
-+	}
-+
-+	return current_item;
-+}
-+
-+static struct jmnd_cmd_entry_item *
-+jmnd_cmd_entry_poll_busy(struct jmnd_cmd_channel_adminq *info, uint8_t cid)
-+{
-+	struct jmnd_cmd_entry_item *current_item = info->busy_entry_head;
-+	struct jmnd_cmd_entry_item *prev_item = NULL;
-+	volatile struct jmnd_cmd_entry *entry = NULL;
-+
-+	while (current_item != NULL) {
-+		if (current_item->entry_id == cid) {
-+			entry = current_item->entry;
-+			if (entry->owner == CMD_ENTRY_DRV_PROCESSING) {
-+				/* need driver process */
-+				rte_io_rmb();
-+				break;
-+			}
-+			return NULL;
-+		}
-+
-+		prev_item = current_item;
-+		current_item = current_item->next;
-+	}
-+
-+	if (current_item != NULL) {
-+		if (prev_item == NULL)
-+			info->busy_entry_head = current_item->next;
-+		else
-+			prev_item->next = current_item->next;
-+		current_item->next = NULL;
-+	}
-+
-+	return current_item;
-+}
-+
-+static volatile void *
-+jmnd_cmd_entry_get_data(struct jmnd_cmd_entry_item *entry_item,
-+			int32_t direction, uint32_t *data_length)
-+{
-+	volatile void *data_ptr = NULL;
-+	volatile struct jmnd_cmd_entry *entry = entry_item->entry;
-+
-+	if (direction == JMND_CMD_DATA_DIRECTION_INPUT) {
-+		if (entry->input_inline)
-+			data_ptr = entry->inline_cmd_data;
-+		else
-+			data_ptr = entry_item->input_bd->cmd_data;
-+
-+		*data_length = JMND_DW2BYTE(entry->input_length);
-+	}
-+
-+	if (direction == JMND_CMD_DATA_DIRECTION_OUTPUT) {
-+		if (entry->output_inline)
-+			data_ptr = entry->inline_cmd_data;
-+		else
-+			data_ptr = entry_item->output_bd->cmd_data;
-+
-+		*data_length = JMND_DW2BYTE(entry->output_length);
-+	}
-+
-+	return data_ptr;
-+}
-+
-+static struct jmnd_channel_mem *
-+jmnd_cmd_alloc_bd_mem(char *name, uint32_t bd_size)
-+{
-+	struct jmnd_channel_mem *mem = NULL;
-+	const struct rte_memzone *mz = NULL;
-+
-+	mem = calloc(1, sizeof(struct jmnd_channel_mem));
-+	if (mem == NULL)
-+		return NULL;
-+
-+	mem->len = bd_size;
-+	mz = rte_memzone_reserve_aligned(name,
-+					 bd_size, rte_socket_id(),
-+					 RTE_MEMZONE_IOVA_CONTIG,
-+					 RTE_CACHE_LINE_SIZE);
-+	if (mz == NULL) {
-+		free(mem);
-+		return NULL;
-+	}
-+
-+	mem->addr = mz->addr;
-+	mem->iova = mz->iova;
-+	mem->mz = mz;
-+	return mem;
-+}
-+
-+static void
-+jmnd_cmd_free_bd_mem(struct jmnd_channel_mem *bd_mem)
-+{
-+	rte_memzone_free(bd_mem->mz);
-+	free(bd_mem);
-+}
-+
-+static struct jmnd_channel_mem **
-+jmnd_cmd_alloc_entrybd_mem(char *name, int32_t entry_num)
-+{
-+	char mem_name[RTE_MEMZONE_NAMESIZE] = {0};
-+	struct jmnd_channel_mem **entry = NULL;
-+	uint32_t bd_mem_size = sizeof(struct jmnd_cmd_bd) + JMND_DESC_CMD_DATA_LEN + 512;
-+	int32_t i;
-+
-+	entry = calloc(entry_num, sizeof(struct jmnd_channel_mem *));
-+	if (!entry) {
-+		JMND2_COMMON_LOG(WARNING, "alloc mem for entry array failed");
-+		return NULL;
-+	}
-+
-+	for (i = 0; i < entry_num; i++) {
-+		snprintf(mem_name, sizeof(mem_name), "mz_%s_%d", name, i);
-+		entry[i] = jmnd_cmd_alloc_bd_mem(mem_name, bd_mem_size);
-+		if (entry[i] == NULL) {
-+			JMND2_COMMON_LOG(WARNING, "alloc mem for entry failed");
-+			goto ERR;
-+		}
-+	}
-+
-+	return entry;
-+
-+ERR:
-+	for (; i > 0; i--) {
-+		if (entry[i - 1] != NULL)
-+			jmnd_cmd_free_bd_mem(entry[i - 1]);
-+	}
-+
-+	free(entry);
-+	return NULL;
-+}
-+
-+static void
-+jmnd_cmd_free_entrybd_mem(struct jmnd_channel_mem **input_mem,
-+			  struct jmnd_channel_mem **output_mem, int32_t entry_num)
-+{
-+	int32_t i = 0;
-+
-+	if (input_mem) {
-+		for (i = 0; i < entry_num; i++) {
-+			if (input_mem[i])
-+				jmnd_cmd_free_bd_mem(input_mem[i]);
-+		}
-+		free(input_mem);
-+	}
-+
-+	if (output_mem) {
-+		for (i = 0; i < entry_num; i++) {
-+			if (output_mem[i])
-+				jmnd_cmd_free_bd_mem(output_mem[i]);
-+		}
-+		free(output_mem);
-+	}
-+}
-+
-+/* ops */
-+static int32_t
-+jmnd_cmdpath_channel_init(struct jmnd_cmd_channel *channel,
-+			  struct jmnd_cmd_channel_param *channel_param)
-+{
-+	struct jmnd_cmd_param_adminq *param = &channel_param->param.adminq;
-+	struct jmnd_cmd_channel_adminq *cmdpath = NULL;
-+	char in_name[RTE_MEMZONE_NAMESIZE] = {0};
-+	char out_name[RTE_MEMZONE_NAMESIZE] = {0};
-+
-+	cmdpath = calloc(1, sizeof(*cmdpath));
-+	if (cmdpath == NULL) {
-+		JMND2_COMMON_LOG(WARNING, "Failed to alloc memory for cmdpath %s", channel->name);
-+		return -1;
-+	}
-+	cmdpath->entry_num = param->entry_num;
-+	cmdpath->doorbell_addr = &param->cfg->cmd_doorbell;
-+	cmdpath->entry_base = (struct jmnd_cmd_entry *)param->cfg->cmd_path_entry;
-+
-+	snprintf(in_name, sizeof(in_name), "%s_in", channel->name);
-+	snprintf(out_name, sizeof(out_name), "%s_out", channel->name);
-+
-+	cmdpath->entry_input_bd_mems =
-+		jmnd_cmd_alloc_entrybd_mem(in_name, cmdpath->entry_num);
-+	cmdpath->entry_output_bd_mems =
-+		jmnd_cmd_alloc_entrybd_mem(out_name, cmdpath->entry_num);
-+
-+	if (cmdpath->entry_input_bd_mems == NULL ||
-+	    cmdpath->entry_output_bd_mems == NULL) {
-+		JMND2_COMMON_LOG(WARNING, "Failed to init bd mems");
-+		goto ERR;
-+	}
-+	cmdpath->entry_items =
-+		jmnd_entry_list_init(cmdpath->entry_base, channel, cmdpath->entry_num);
-+	if (cmdpath->entry_items == NULL) {
-+		JMND2_COMMON_LOG(WARNING, "Failed to init entry list");
-+		goto ERR;
-+	}
-+	cmdpath->free_entry_head = cmdpath->entry_items;
-+	channel->info = cmdpath;
-+
-+	return 0;
-+
-+ERR:
-+	jmnd_cmd_free_entrybd_mem(cmdpath->entry_input_bd_mems,
-+				  cmdpath->entry_output_bd_mems,
-+				  cmdpath->entry_num);
-+	free(cmdpath);
-+	return -1;
-+}
-+
-+static int32_t
-+jmnd_cmdpath_channel_cleanup(struct jmnd_cmd_channel *channel)
-+{
-+	int32_t entry_num;
-+	struct jmnd_channel_mem **input_mem, **output_mem;
-+	struct jmnd_cmd_channel_adminq *info = NULL;
-+
-+	info = (struct jmnd_cmd_channel_adminq *)channel->info;
-+	if (info == NULL)
-+		return 0;
-+
-+	entry_num = info->entry_num;
-+	input_mem = info->entry_input_bd_mems;
-+	output_mem = info->entry_output_bd_mems;
-+
-+	jmnd_cmd_free_entrybd_mem(input_mem, output_mem, entry_num);
-+	free(info->entry_items);
-+	free(info);
-+	channel->info = NULL;
-+	return 0;
-+}
-+
-+static int32_t
-+jmnd_cmdpath_send_copy(struct jmnd_cmd_channel *channel, char *cmd_data,
-+		       int32_t cmd_data_size, int32_t result_buf_size)
-+{
-+	struct jmnd_cmd_entry_item *entry_send = NULL;
-+	int32_t ret = 0;
-+	struct jmnd_cmd_channel_adminq *info = NULL;
-+
-+	info = (struct jmnd_cmd_channel_adminq *)channel->info;
-+	if (cmd_data_size < 0 || result_buf_size < 0 ||
-+	    (cmd_data_size > 0 && cmd_data == NULL)) {
-+		JMND2_COMMON_LOG(WARNING, "invalid cmd size(%d) or result size(%d)!",
-+				 cmd_data_size, result_buf_size);
-+		return -1;
-+	}
-+
-+	entry_send = jmnd_data_copy_build_entry(info, cmd_data, cmd_data_size,
-+						result_buf_size);
-+	if (!entry_send) {
-+		JMND2_COMMON_LOG(WARNING, "entry to send NULL!");
-+		return -1;
-+	}
-+	jmnd_entry_link_busy(info, entry_send);
-+	ret = jmnd_channel_doorbell(info, entry_send);
-+	if (ret) {
-+		JMND2_COMMON_LOG(WARNING, "channel kick doorbell fail! ret:%d", ret);
-+		goto ERR;
-+	}
-+
-+	return 0;
-+ERR:
-+	jmnd_entry_free_busy(info, entry_send->entry_id);
-+	jmnd_cmd_entry_free(entry_send);
-+	return ret;
-+}
-+
-+static int32_t
-+jmnd_cmdpath_poll_result(struct jmnd_cmd_channel *channel, uint8_t cid,
-+			 char *result_addr, int32_t *result_length)
-+{
-+	int32_t poll_num = JMND_CMD_POLL_MAX_NUM;
-+	uint32_t outlen = 0;
-+	uint32_t expect_outlen;
-+	uint32_t max_src_len;
-+	struct jmnd_cmd_entry_item *polled_item = NULL;
-+	volatile void *data;
-+	struct jmnd_cmd_channel_adminq *info = NULL;
-+
-+	if (result_length == NULL || *result_length < 0 ||
-+	    (*result_length > 0 && result_addr == NULL)) {
-+		JMND2_COMMON_LOG(WARNING, "invalid result buffer parameters!");
-+		return -1;
-+	}
-+
-+	expect_outlen = (uint32_t)*result_length;
-+	info = (struct jmnd_cmd_channel_adminq *)channel->info;
-+	while (1) {
-+		polled_item = jmnd_cmd_entry_poll_busy(info, cid);
-+		if (polled_item != NULL)
-+			break;
-+		rte_delay_us(1);
-+		poll_num--;
-+		if (poll_num == 0) {
-+			JMND2_COMMON_LOG(WARNING, "msg timeout!");
-+			goto ERR;
-+		}
-+	}
-+
-+	data = jmnd_cmd_entry_get_data(polled_item, JMND_CMD_DATA_DIRECTION_OUTPUT,
-+				       &outlen);
-+	if (polled_item->entry->output_inline) {
-+		max_src_len = JMND_INLINE_CMD_DATA_LEN_MAX;
-+	} else {
-+		struct jmnd_channel_mem *output_mem =
-+			info->entry_output_bd_mems[polled_item->entry_id];
-+
-+		if (output_mem == NULL || polled_item->output_bd == NULL ||
-+		    output_mem->len < sizeof(struct jmnd_cmd_bd)) {
-+			*result_length = 0;
-+			jmnd_cmd_entry_free(polled_item);
-+			return -1;
-+		}
-+		max_src_len = output_mem->len - sizeof(struct jmnd_cmd_bd);
-+	}
-+	if (outlen > max_src_len || outlen > expect_outlen) {
-+		JMND2_COMMON_LOG(WARNING,
-+				 "result buf size %u invalid (max_src %u, expect %u)!",
-+				 outlen, max_src_len, expect_outlen);
-+		if (expect_outlen >= sizeof(struct jmnd_cmd_output_header))
-+			jmnd2_cmd_set_status_and_error_type(result_addr,
-+							   CMD_SEND_STAT_OUT_BUF_ERR, 0);
-+		*result_length = 0;
-+		jmnd_cmd_entry_free(polled_item);
-+		return -1;
-+	}
-+	*result_length = outlen;
-+	if (outlen > 0) {
-+		if (polled_item->entry->output_inline)
-+			jmnd_bar_read_by_8bytes(data, result_addr, outlen);
-+		else
-+			memcpy(result_addr, polled_item->output_bd->cmd_data, outlen);
-+	}
-+	jmnd_cmd_entry_free(polled_item);
-+	return 0;
-+ERR:
-+	polled_item = jmnd_entry_free_busy(info, cid);
-+	if (polled_item)
-+		jmnd_cmd_entry_free(polled_item);
-+	else
-+		JMND2_COMMON_LOG(WARNING, "cid %u is not in busy list", cid);
-+	return -1;
-+}
-+
-+static const struct jmnd_cmd_channel_ops jmnd_cmdpath_ops = {
-+	.init = jmnd_cmdpath_channel_init,
-+	.cleanup = jmnd_cmdpath_channel_cleanup,
-+	.send_cpy = jmnd_cmdpath_send_copy,
-+	.poll_result = jmnd_cmdpath_poll_result,
++#ifndef JNET_CMD_ENUM_H
++#define JNET_CMD_ENUM_H
++
++/* ==== Device commands ==== */
++enum jmnd_opcode_type {
++	JMND_OPC_GET_STATUS = 0x100,
++	JMND_OPC_SET_STATUS = 0x101,
++	JMND_OPC_GET_FEATURES = 0x102,
++	JMND_OPC_SET_FEATURES = 0x103,
++	JMND_OPC_GET_DEV_TYPE = 0x104,
++	JMND_OPC_SET_DEV_TYPE = 0x105,
++	JMND_OPC_SET_QP_NUM = 0x10a,
++	JMND_OPC_GET_DEV_SFI = 0x110,
++	JMND_OPC_GET_DEV_TSE_QNUM = 0x111,
++	JMND_OPC_SET_VPORT_CTX_UPD = 0x118,
++	JMND_OPC_GET_QP_CAP = 0x300,
++	JMND_OPC_CREATE_QP = 0x301,
++	JMND_OPC_DESTROY_QP = 0x302,
++	JMND_OPC_CREATE_QUEUE = 0x303,
++	JMND_OPC_DESTROY_QUEUE = 0x304,
++	JMND_OPC_ENABLE_QUEUE = 0x305,
++	JMND_OPC_DISABLE_QUEUE = 0x306,
++	JMND_OPC_RESET_QUEUE = 0x309,
++	JMND_OPC_GET_QUEUE_STATE = 0x30a,
++	JMND_OPC_SET_QUEUE_VEC = 0x30b,
++	JMND_OPC_DIAG_GET_QUE_INFO = 0x3a0,
++	JMND_OPC_GET_FEATURE_STATE = 0x402,
++	JMND_OPC_SETUP_INTR_AGG_TEMPL = 0x403,
++	JMND_OPC_GET_INTR_AGG_TEMPL_CFG = 0x404,
++	JMND_OPC_DEV_BIND_INTR_AGG_TEMPL = 0x405,
++	JMND_OPC_DEV_UNBIND_INTR_AGG_TEMPL = 0x406,
++	JMND_OPC_SETUP_CQE_AGG_TEMPL = 0x407,
++	JMND_OPC_GET_CQE_AGG_TEMPL_CFG = 0x408,
++	JMND_OPC_DEV_BIND_CQE_AGG_TEMPL = 0x409,
++	JMND_OPC_DEV_UNBIND_CQE_AGG_TEMPL = 0x40a,
++	JMND_OPC_DEV_ENABLE_UMB_STATS = 0x40b,
++	JMND_OPC_DEV_DISABLE_UMB_STATS = 0x40c,
++	JMND_OPC_GET_DEV_UMB_STATS = 0x40d,
++	JMND_OPC_CLEAR_DEV_UMB_STATS = 0x40e,
++	JMND_OPC_SET_CACHELINE_SIZE = 0x414,
++	JMND_OPC_DIAG_GET_DEV_INFO = 0x4a0,
++	JMND_OPC_DIAG_GET_INTR_DFX_INFO = 0x4a2,
++	JMND_OPC_SET_VPORT_RX_MODE = 0x500,
++	JMND_OPC_SET_ESWITCH_MODE = 0x501,
++	JMND_OPC_GET_DEV_ATTR = 0x502,
++	JMND_OPC_GET_BOND_CAP = 0x503,
++	JMND_OPC_SET_BOND_CONF = 0x504,
++	JMND_OPC_SET_VF_LINK_STATE = 0x505,
++	JMND_OPC_SET_MTU = 0x506,
++	JMND_OPC_SET_INPUT_TX = 0x507,
++	JMND_OPC_SET_TRUST = 0x508,
++	JMND_OPC_GET_PORT_PKT_STATS = 0x509,
++	JMND_OPC_SET_ESWITCH_UPLINK_GRP = 0x50a,
++	JMND_OPC_SET_RX_RSS = 0x50b,
++	JMND_OPC_SET_TSO = 0x50d,
++	JMND_OPC_SET_P4_PRESET_TABLE = 0x50f,
++	JMND_OPC_SET_BATCH_DATA = 0x510,
++	JMND_OPC_SET_RX_TIMESTAMP_EN = 0x512,
++	JMND_OPC_GET_ESW_UPLINK_GRP_MODE = 0x51f,
++	JMND_OPC_SET_L2_FILETER = 0x522,
++	JMND_OPC_RESET_L2_FILETER = 0x523,
++	JMND_OPC_SET_SHAPER = 0x556,
++	JMND_OPC_GET_SHAPER = 0x557,
++	JMND_OPC_SET_TCP_LRO = 0x558,
++	JMND_OPC_GET_PORT_SPEED_DUPLEX = 0x80b,
++	JMND_OPC_SET_PORT_SPEED_DUPLEX = 0x80c,
++	JMND_OPC_SET_PTP_TIMER = 0x812,
++	JMND_OPC_GET_PTP_TIMER = 0x813,
++	JMND_OPC_SET_PORT_TRAFFIC_EN = 0x817,
++	JMND_OPC_GET_DIAG_STATISTIC = 0xa00,
++	JMND_OPC_GET_DIAG_BP = 0xa01,
++	JMND_OPC_GET_SOFT_INTR = 0xa02,
++	JMND_OPC_SET_SDMA_PT_PARAMS = 0xb00,
++	JMND_OPC_SET_PERMANET_MAC = 0x8100,
++	JMND_OPC_GET_PERMANET_MAC = 0x8101,
++	JMND_OPC_DEV_CAPABILITY = 0x117,
++	JMND_OPC_TO_BE_DEFINED = 0x600,
++	JMND_OPC_VPORT_MAX = 0x559,
 +};
 +
-+RTE_INIT(jmnd_cmdpath_register)
-+{
-+	jmnd2_cmd_channel_register(JMND_CMD_CHANNEL_CMD_PATH, &jmnd_cmdpath_ops);
-+}
++/* ==== Command operation enums ==== */
++/* GET_DEV_SFI; side: dpdk */
++enum jmnd_get_sfi_op {
++	JMND_GET_DEV_SFI_OP_SELF = 0,
++	JMND_GET_DEV_SFI_OP_BDF = 1,
++	JMND_GET_DEV_SFI_OP_VF_ID = 2,
++	JMND_GET_DEV_SFI_OP_SID = 3,
++};
++
++/* SET_VPORT_CONTEXT_UPDATE; side: dpdk */
++#define JMND_VPORT_CONTEXT_OP_NORMAL 0
++#define JMND_VPORT_CONTEXT_OP_TRUST 1
++#define JMND_VPORT_CONTEXT_OP_CLEAN 2
++#define JMND_VPORT_CONTEXT_OP_USER 3
++
++/* SET_ESWITCH_MODE; side: dpdk */
++#define JMND_DPE_ESWTICH_MODE_SET 0
++#define JMND_DPE_ESWTICH_UPLINK_UPDATE 1
++#define JMND_DPE_UPLINK_PREL2_SET 2
++#define JMND_DPE_UPLINK_PREL2_RESET 3
++
++/* SET_L2_FILTER; side: dpdk */
++enum jmnd_l2filter_op_cmd {
++	JMND_MAC_ADD = 1,
++	JMND_MAC_DEL = 2,
++	JMND_SET_RX_FLAG = 3,
++};
++
++#endif /* JNET_CMD_ENUM_H */
+diff --git a/drivers/common/jmnd2/jnet_cmd/jnet_cmd_struct.h b/drivers/common/jmnd2/jnet_cmd/jnet_cmd_struct.h
+new file mode 100644
+index 0000000000..1b286b7e00
+--- /dev/null
++++ b/drivers/common/jmnd2/jnet_cmd/jnet_cmd_struct.h
+@@ -0,0 +1,407 @@
++/* SPDX-License-Identifier: BSD-3-Clause
++ * Copyright(c) 2026 Shenzhen Yunbao Microsystems Co., Ltd.
++ * All rights reserved.
++ */
++
++#ifndef JNET_CMD_STRUCT_H
++#define JNET_CMD_STRUCT_H
++
++#include <stdint.h>
++
++#include <rte_common.h>
++
++#include "jmnd2_cmd_api.h"
++
++#define JMND_MAC_LEN				(6)
++#define JMND_UC_MAC_MAX				(4)
++#define JMND_MC_MAC_MAX				(8)
++#define JMND_VLAN_RANGE_MAX			(4)
++
++/* ==== Shared inner structs ==== */
++struct jmnd_cmd_io_queue_result {
++	uint16_t qid;
++	uint8_t op_result;
++	uint8_t state;
++};
++
++struct __rte_packed_begin jmnd_cmd_dev_feature_input {
++	struct jmnd_cmd_input_header header;
++	uint16_t sfi;
++	uint16_t rsv;
++} __rte_packed_end;
++
++struct __rte_packed_begin jmnd_queue_umb_stats_input_para {
++	uint16_t sfi;
++	uint16_t qp_id;
++} __rte_packed_end;
++
++struct __rte_packed_begin jmnd_umb_stats {
++	uint64_t rx_ucast_pkt;
++	uint64_t rx_mcast_pkt;
++	uint64_t rx_bcast_pkt;
++	uint64_t rx_drop_pkt;
++	uint64_t rx_ucast_byte;
++	uint64_t rx_mcast_byte;
++	uint64_t rx_bcast_byte;
++	uint64_t tx_ucast_pkt;
++	uint64_t tx_mcast_pkt;
++	uint64_t tx_bcast_pkt;
++	uint64_t tx_ucast_byte;
++	uint64_t tx_mcast_byte;
++	uint64_t tx_bcast_byte;
++} __rte_packed_end;
++
++struct __rte_packed_begin jmnd_cmd_unbind_agg_templ_input {
++	struct jmnd_cmd_input_header header;
++	uint16_t sfi;
++	uint16_t rsv;
++} __rte_packed_end;
++
++struct __rte_packed_begin jmnd_rss_hash_mask {
++	uint32_t non_frag_ipv4_udp : 4;
++	uint32_t non_frag_ipv4_tcp : 4;
++	uint32_t non_frag_ipv4_sctp : 4;
++	uint32_t non_frag_ipv4_other : 4;
++	uint32_t frag_ipv4 : 4;
++	uint32_t non_frag_ipv6_udp : 4;
++	uint32_t non_frag_ipv6_tcp : 4;
++	uint32_t non_frag_ipv6_sctp : 4;
++	uint32_t non_frag_ipv6_other : 4;
++	uint32_t frag_ipv6 : 4;
++	uint32_t l2_pkt : 4;
++	uint32_t rsv2 : 20;
++} __rte_packed_end;
++
++/* DPDK RSS config info */
++struct __rte_packed_begin jmnd_rss_info {
++	uint16_t vport_id;
++	uint16_t rsv;
++	uint16_t reta_table_size;
++	uint8_t key_len;
++	uint8_t hash_alg : 2;
++	uint8_t set_reta_flag : 1;
++	uint8_t set_key_flag : 1;
++	uint8_t ot_tunnel_num : 2;
++	uint8_t it_tunnel_num : 1;
++	uint8_t set_hash_mask_flag : 1;
++	union {
++		struct jmnd_rss_hash_mask detail;
++		uint64_t hash_mask;
++	};
++	uint8_t key[40];
++	uint8_t reta_table[512];
++} __rte_packed_end;
++
++struct __rte_packed_begin jmnd_input_dev_attr {
++	struct jmnd_cmd_input_header header;
++	uint16_t vnic_id;
++} __rte_packed_end;
++
++struct jmnd_l2_filter_reset_t {
++	uint16_t svport_id;
++	uint16_t eswitch_reset;
++	uint32_t rsv;
++};
++
++struct jmnd_cmd_l2_filter_reset {
++	struct jmnd_cmd_input_header header;
++	struct jmnd_l2_filter_reset_t reset;
++};
++
++struct jmnd_mac {
++	uint8_t mac[JMND_MAC_LEN];
++};
++
++struct jmnd_l2_filter_data {
++	uint16_t svport_id;
++	uint16_t destination;
++	struct jmnd_mac mac;
++	uint16_t rsvd1;
++	uint32_t rsvd2;
++};
++
++struct jmnd_cmd_l2_filter {
++	struct jmnd_cmd_input_header header;
++	struct jmnd_l2_filter_data data;
++};
++
++struct jmnd_cmd_l2_filter_out {
++	struct jmnd_cmd_output_header header;
++};
++
++struct jmnd_cmd_l2filter_rx_flag {
++	uint16_t svport_id;
++	uint16_t dvport_id;
++	uint8_t bc_flag : 1;
++	uint8_t allmulticast_flag : 1;
++	uint8_t promisc_flag : 1;
++	uint8_t bc_on : 1;
++	uint8_t allmulticast_on : 1;
++	uint8_t promisc_on : 1;
++	uint8_t rsv : 2;
++	uint8_t rsv1[3];
++};
++
++struct jmnd_cmd_traffic_en_set_info {
++	uint16_t vport_id;
++	uint16_t enable;
++};
++
++struct __rte_packed_begin jmnd_traffic_en_set_cmd_in {
++	struct jmnd_cmd_input_header header;
++	struct jmnd_cmd_traffic_en_set_info traffic_en_info;
++} __rte_packed_end;
++
++struct __rte_packed_begin jmnd_dev_umb_stats_output_para {
++	uint16_t group_id;
++	uint16_t rsv;
++} __rte_packed_end;
++
++struct jmnd_cmd_qp_num_set_info {
++	uint16_t sfi;
++	uint16_t rsv;
++	uint32_t qp_num;
++};
++
++struct jmnd_input_get_permanet_mac {
++	struct jmnd_cmd_input_header header;
++};
++
++struct jmnd_vlan_range {
++	uint16_t start_vlan;
++	uint16_t end_vlan;
++};
++
++struct jmnd_l2_filter_index_list {
++	uint16_t priv_index_num;
++	uint16_t priv_index_valid;
++	uint16_t priv_index_list[8];
++};
++
++struct jmnd_cmd_vport_ctx_upd_info {
++	uint16_t vport_id;
++	uint8_t uc_chg_flag : 1;
++	uint8_t mc_chg_flag : 1;
++	uint8_t allmulticast_chg_flag : 1;
++	uint8_t promisc_chg_flag : 1;
++	uint8_t bc_chg_flag : 1;
++	uint8_t allmulticast_on : 1;
++	uint8_t promisc_on : 1;
++	uint8_t bc_on : 1;
++	uint8_t rsv;
++	uint16_t uc_list_num;
++	uint16_t mc_list_num;
++	struct jmnd_mac mac_list[];
++};
++
++struct __rte_packed_begin jmnd_cmd_qp_capbility_result {
++	uint8_t ctrl_queue_size;
++	uint8_t max_qp_num;
++	uint16_t max_queue_size;
++	uint16_t rdma_vec;
++	uint16_t rsv;
++} __rte_packed_end;
++
++struct __rte_packed_begin jmnd_cmd_io_q_context {
++	uint16_t qid;
++	uint16_t event_credit;
++	uint16_t queue_size;
++	uint16_t cq_size;
++	uint16_t rsv;
++	uint16_t queue_vec;
++	uint64_t sq_base;
++	uint64_t cq_base;
++} __rte_packed_end;
++
++struct jmnd_cmd_qid_set_info {
++	uint16_t sfi;
++	uint16_t rsv;
++	uint32_t qid;
++};
++
++struct __rte_packed_begin jmnd_set_intr_agg_templ {
++	uint16_t templ_id;
++	uint16_t sfi;
++	uint16_t intr_timer_min;
++	uint16_t intr_timer_max;
++	uint16_t coalesced_frames;
++	uint16_t dir : 1;
++	uint16_t rsv : 15;
++} __rte_packed_end;
++
++struct __rte_packed_begin jmnd_set_cqe_agg_templ {
++	uint16_t templ_id;
++	uint16_t sfi;
++	uint16_t agg_timeout;
++	uint16_t agg_count;
++	uint32_t dir : 1;
++	uint32_t rsv : 31;
++} __rte_packed_end;
++
++struct jmnd_rx_mode {
++	uint16_t svport_id;
++	uint16_t dvport_id;
++	uint8_t mc_list_num;
++	uint8_t uc_list_num;
++	uint8_t multicast : 1;
++	uint8_t rsv : 6;
++	uint8_t vlan_insert : 1;
++	uint8_t vst_flag : 1;
++	uint8_t vlan_filter_mode : 2;
++	uint8_t vlan_strip : 1;
++	uint8_t vlan_filter : 1;
++	uint8_t promiscuous : 1;
++	uint8_t broadcast : 1;
++	uint8_t all_multicast : 1;
++	uint16_t vlan_tp_id;
++	uint8_t rsvd2;
++	uint8_t vlan_range_num;
++	struct jmnd_mac uc_mac_list[JMND_UC_MAC_MAX];
++	struct jmnd_mac mc_mac_list[JMND_MC_MAC_MAX];
++	struct jmnd_vlan_range vlan_range_list[JMND_VLAN_RANGE_MAX];
++};
++
++struct jmnd_set_eswitch {
++	uint16_t vport_id;
++	uint16_t eswitch_mode;
++};
++
++struct __rte_packed_begin jmnd_dev_attr {
++	uint16_t vnic_id;
++	uint16_t flow_ver;
++	uint32_t fw_uc_list_num : 8;
++	uint32_t fw_vst_vlan_layer : 4;
++	uint32_t fw_vgt_vlan_layer : 4;
++	uint32_t fw_mtu_max_size : 16;
++	uint32_t eswitch_uc_mac_num;
++	uint32_t eswitch_mc_mac_num;
++	uint32_t rsvd1[5];
++	uint8_t default_mac[JMND_MAC_LEN];
++	uint16_t is_pf : 1;
++	uint16_t is_trust : 1;
++	uint16_t mac_port_id : 3;
++	uint16_t lag_id : 3;
++	uint16_t lag_enable : 1;
++	uint16_t link_state : 1;
++	uint16_t is_sriov : 1;
++	uint16_t is_vf0 : 1;
++	uint16_t allmulticast_en : 1;
++	uint16_t promisc_en : 1;
++	uint16_t allmulticast_chg_flag : 1;
++	uint16_t promisc_chg_flag : 1;
++	uint32_t fw_mc_mac_list_num : 8;
++	uint32_t rss_max_ind_tbl_len : 16;
++	uint32_t rss_max_key_len : 8;
++} __rte_packed_end;
++
++struct jmnd_cmd_mtu_set_info {
++	uint16_t svport_id;
++	uint16_t dvport_id;
++	uint32_t mtu;
++};
++
++struct jmnd_in_ctx_speed_duplex {
++	uint16_t vport_id;
++	uint16_t rsvd;
++};
++
++struct jmnd_out_ctx_speed_duplex {
++	uint16_t speed;
++	uint16_t duplex_mode;
++	uint32_t duplex_cap;
++	uint32_t speed_cap;
++};
++
++struct jmnd_cmd_speed_duplex_set_info {
++	uint16_t vport_id;
++	uint16_t auto_neg;
++	uint16_t speed;
++	uint16_t duplex_mode;
++};
++
++struct jmnd_get_permanet_mac {
++	uint8_t mac[JMND_MAC_LEN];
++	uint16_t rsv;
++};
++
++/* ==== Shared wrapper structs ==== */
++struct jmnd_cmd_l2_filter_rx_flag {
++	struct jmnd_cmd_input_header header;
++	struct jmnd_cmd_l2filter_rx_flag data;
++};
++
++/* DPDK outer wrapper for RX_RSS_SET (0x50b) */
++struct jmnd_input_rss {
++	struct jmnd_cmd_input_header header;
++	struct jmnd_rss_info rss;
++};
++
++struct jmnd_cmd_vport_ctx_upd {
++	struct jmnd_cmd_input_header header;
++	struct jmnd_cmd_vport_ctx_upd_info data;
++};
++
++struct __rte_packed_begin jmnd_cmd_dev_feature_output {
++	struct jmnd_cmd_output_header header;
++	uint16_t en;
++	uint16_t rsv;
++} __rte_packed_end;
++
++struct __rte_packed_begin jmnd_cmd_set_intr_agg_templ_input {
++	struct jmnd_cmd_input_header header;
++	struct jmnd_set_intr_agg_templ intr_templ;
++} __rte_packed_end;
++
++struct __rte_packed_begin jmnd_cmd_set_cqe_agg_templ_input {
++	struct jmnd_cmd_input_header header;
++	struct jmnd_set_cqe_agg_templ cqe_templ;
++} __rte_packed_end;
++
++struct __rte_packed_begin jmnd_cmd_set_agg_templ_output {
++	struct jmnd_cmd_output_header header;
++	uint16_t templ_id;
++	uint16_t rsv;
++} __rte_packed_end;
++
++struct jmnd_input_rx_mode {
++	struct jmnd_cmd_input_header header;
++	struct jmnd_rx_mode rx_mode;
++};
++
++struct jmnd_set_eswitch_mode_in {
++	struct jmnd_cmd_input_header header;
++	struct jmnd_set_eswitch set_eswitch;
++};
++
++struct __rte_packed_begin jmnd_output_dev_attr {
++	struct jmnd_cmd_output_header header;
++	struct jmnd_dev_attr output;
++} __rte_packed_end;
++
++struct __rte_packed_begin jmnd_mtu_set_cmd_in {
++	struct jmnd_cmd_input_header header;
++	struct jmnd_cmd_mtu_set_info mtu_info;
++} __rte_packed_end;
++
++struct __rte_packed_begin jmnd_speed_duplex_set_cmd_in {
++	struct jmnd_cmd_input_header header;
++	struct jmnd_cmd_speed_duplex_set_info speed_duplex_info;
++} __rte_packed_end;
++
++struct jmnd_output_get_permanet_mac {
++	struct jmnd_cmd_output_header header;
++	struct jmnd_get_permanet_mac get_mac;
++};
++
++/* ==== Per-command structs ==== */
++/* 0x501 SET_ESWITCH_MODE - output */
++struct jmnd_set_eswitch_mode_out {
++	struct jmnd_cmd_output_header header;
++};
++
++/* 0x522 SET_L2_FILTER - output */
++struct jmnd_cmd_l2_filter_rx_flag_out {
++	struct jmnd_cmd_output_header header;
++};
++
++#endif /* JNET_CMD_STRUCT_H */
 diff --git a/drivers/common/jmnd2/meson.build b/drivers/common/jmnd2/meson.build
-index 84a851e890..8d77a177f7 100644
+index 8d77a177f7..0754317065 100644
 --- a/drivers/common/jmnd2/meson.build
 +++ b/drivers/common/jmnd2/meson.build
-@@ -8,8 +8,11 @@ if not is_linux
+@@ -8,12 +8,14 @@ if not is_linux
      subdir_done()
  endif
  
-+includes += include_directories('jnet_channel')
+-includes += include_directories('jnet_channel')
++includes += include_directories('jnet_channel', 'jnet_cmd')
  deps += ['bus_pci', 'pci']
  sources = files(
-+        'jnet_channel/jmnd2_cmd_api.c',
-+        'jnet_channel/jmnd2_cmdpath.c',
+         'jnet_channel/jmnd2_cmd_api.c',
+         'jnet_channel/jmnd2_cmdpath.c',
++        'jmnd2_common_chl.c',
          'jmnd2_common_core.c',
          'jmnd2_common_logs.c',
          'jmnd2_common_pci.c',
++        'jmnd2_dev_cmds.c',
+ )
 -- 
 2.43.0
 
