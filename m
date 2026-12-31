@@ -2,48 +2,48 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27A71606A31F
-	for <dpdk-dev@archiver.kernel.org>; Thu, 31 Dec 2026 02:41:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48DD9606A31F
+	for <dpdk-dev@archiver.kernel.org>; Thu, 31 Dec 2026 02:41:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jaguarmicro.com header.i=@jaguarmicro.com header.a=rsa-sha256 header.s=selector2 header.b=FnGk+nSj
+	dkim=pass (2048-bit key, unprotected) header.d=jaguarmicro.com header.i=@jaguarmicro.com header.a=rsa-sha256 header.s=selector2 header.b=Vuaj/CUb
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 2006E40292;
-	Thu, 31 Dec 2026 03:41:31 +0100 (CET)
-Received: from OS8PR02CU002.outbound.protection.outlook.com
- (mail-japanwestazon11022101.outbound.protection.outlook.com [40.107.75.101])
- by mails.dpdk.org (Postfix) with ESMTPS id 29BB640232
- for <dev@dpdk.org>; Thu, 31 Dec 2026 03:41:29 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id E0D044028B;
+	Thu, 31 Dec 2026 03:41:32 +0100 (CET)
+Received: from TYDPR03CU002.outbound.protection.outlook.com
+ (mail-japaneastazon11023092.outbound.protection.outlook.com [52.101.127.92])
+ by mails.dpdk.org (Postfix) with ESMTPS id 86A3D40232
+ for <dev@dpdk.org>; Thu, 31 Dec 2026 03:41:30 +0100 (CET)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=OwIt+AFCv0qS43yu3VteJ5TP6Nl8mOJrnvvxCG6Lp7isybEFlBPgYYXhBK0qJ+JZaXknW4/QokJnZEsEglOccFycNfMpWSSkYan3YwZ7RuF6yB+Ftb85mjIqAFghgfH2Z3bKbTOGLc3UMPbdvBGm8MOILjAUCU/+J91K0gEiG6bOyl5Em/UzXH5m/o1dlTURBGeGBzhWmAhey48x+tLNxYvj2LyiV7Wrm6ZWxs9erQ5GlRXt+81pASM0TEJJxOGjLXMNNgAGJugCBCd+xj9ICHUnrBqoaAse38zcCAXarSZ2Xy6OwGJHkF5oGRDX+aSxgSupv63EMCblMAsiotvPWw==
+ b=x28+tWK6za9om+qMjXYqPdtkIfVRhwkKN0gXF0J+VtMiWr0hVr3PdbN09e0xFWvTRo6NkcUJCJw2uZQPuiEQ/5TNbRLS8qeOy0Fnv9w8w1LXPlKmLi7WrhRZhWpKsx9xq6vXbgiAoe37ckuh+CWBtMs6FFLCkWrjxm2dcWXzxLKX1sQsgmslOv7sHaNcRyDF4GG3fR37J2vbUpsJlpLszJVL+A0dBF7Z8m+WruK2De1Vn+vMMqUSOI4ntYqrn6/8yQE6/+2m1I8pTy7JtsQ8lx88OB5/02Zc3/+Gcp37mC3KuTTdtqaTxmTRSaoLr5Ekw1DPn9fC01ukFFlFVgPVkg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mORv3Rh8c9bojQpC6dxCxQdsBbpxTH/hToMMnAGT8pY=;
- b=iPi/zvCu6dKpSQQJnCQQjjO+zWdHpAXXPSV4ZQfIvA0/Za+pMk8d1FClDWxG0hFEWMxYAFBQALzLeXekzY59pUZs1Q2z4nHHryzMgIVYyjoHcQmRgo9xV4ciUx2WjOPukiRjUO7NL6PAZqFJhYSr4DqWYVYONwG8cw6rDrmsP8XqlSbm2vKLMapM6TP5JRMAwOi2OSuoNDMq3Q0zi55tGqBfuIH4M/fgPx74bq5a4rq6rvp3WTpzfwFiNGax1wh1MwKg6wXfmPS2xXYHqj1CyzceNi5bTSl726NMB73t8i3ISC1xadJJnAFL3+yUj2aOPdt5PE3viZvVcXf59qbaXA==
+ bh=2TM3rXMgFcApX2lgYqZHi7aWONUGFNxvw8nf9LnERLw=;
+ b=QhA4kS3nOF3AiEeUpfyf6c/WpJdJrJrbapaPqp9PconWSsziohw/BggbvrZzBHBN+lV6EejEV2vicenciUFpmTDGaYxd0Z297vYffFiCD4VggqtkLv2tCP1Y+s0iD9QciQiXFqaGEAGALLwB8gy8rztVSX2Vkb2vsaL2ePTY9jJYtoounrp45JnJBcgt7GkxLI9G0jaoIzHzWO2tLYrDTunxFjZ5A6VzxsYKY9ZUoU0uWCbo5NPj+B31TVjuNw8CunNfc/TkxpzUt7ycFb49uqHLNp444YIb0sDzOxhZ/7+xGrSliGLTaVJqnijErv0Ic+fQeHeeYfLtZ2LPJUTXog==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=jaguarmicro.com; dmarc=pass action=none
  header.from=jaguarmicro.com; dkim=pass header.d=jaguarmicro.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaguarmicro.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=mORv3Rh8c9bojQpC6dxCxQdsBbpxTH/hToMMnAGT8pY=;
- b=FnGk+nSjkfh/qJST6T4kNssveTpeI0n7Du6u0EBshdefioCY+89z9ET9bjb7IOJ/Qu6fqA1KGdQ8KslWRQ16F2VXRsV+3aq69WJUOjwDESDqVDNyl5Vl+qFqyqbJ64z8vBc/vKvUH6F2MMKo2qivhvCYgJHOBkSkg/UoJsfg7DFYzBUYtxDKqG+5PBgUtushVQWlSjlqH91/0A+lejzj8I2q4qKwJOLTJsWv0Khw8EfQf7AWHAYHwaGoWTjuxR8brnzNZqU5Kdg7qBVTWKaC73P3fs7s5aEMDtm4j7II5PBmJSc0dS3GVCMiC9t4LrEUk+RD2L592w3TxE6kKPnSaQ==
+ bh=2TM3rXMgFcApX2lgYqZHi7aWONUGFNxvw8nf9LnERLw=;
+ b=Vuaj/CUb3q3Cw6zUImsQSY/M9czioZ33/ZycpfZOauMSTE+es4T88Os2iO7IZqCBBXX2nR0envFXuTf42QaitByeTK0AwgYY6qxvfTjssiah5QDhEgj26Qh1ezP4clktmYRKfvG0XI4NL2Yp0qJQzb34AV3121ktTd5DHjxBRP0pa1a4AA+R37KTU7UW4tPqy+CMxt3lHFVZZQsV6tcvyrF4HFIRcnMlGpjTYaYrZ5E/ZUOFS6KE0OACHNoWgfzg9YRnO3177ejV9wtNMZQ6okt8BCDyeHRbN2BUQ4GNB82Ll+SQC+2wF/e4KIvcD0RBqNaRD3w6B4D0utZzNZpXAA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=jaguarmicro.com;
 Received: from TY0PR06MB5305.apcprd06.prod.outlook.com (2603:1096:400:210::12)
- by SEZPR06MB7292.apcprd06.prod.outlook.com with HTTP via P2P;
- Thu, 31 Dec 2026 02:41:17 +0000
+ by OSNPR06MB121535.apcprd06.prod.outlook.com with HTTP via P2P;
+ Thu, 31 Dec 2026 02:41:26 +0000
 Received: from TY0PR06MB5305.apcprd06.prod.outlook.com
  ([fe80::b027:f83d:d9c2:9edb]) by TY0PR06MB5305.apcprd06.prod.outlook.com
  ([fe80::b027:f83d:d9c2:9edb%3]) with mapi id 15.21.0779.008; Thu, 31 Dec 2026
- 02:41:17 +0000
+ 02:41:26 +0000
 From: Jayden Tian <jayden.tian@jaguarmicro.com>
 To: dev@dpdk.org
 Cc: stephen@networkplumber.org, thomas@monjalon.net, david.marchand@redhat.com,
  gibson.yang@jaguarmicro.com
-Subject: [PATCH v1 11/15] net/jmnd2: support basic stats
-Date: Thu, 31 Dec 2026 10:39:12 +0800
-Message-ID: <20261231023917.245044-12-jayden.tian@jaguarmicro.com>
+Subject: [PATCH v1 13/15] net/jmnd2: support RSS
+Date: Thu, 31 Dec 2026 10:39:14 +0800
+Message-ID: <20261231023917.245044-14-jayden.tian@jaguarmicro.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261231023917.245044-1-jayden.tian@jaguarmicro.com>
 References: <20261231023917.245044-1-jayden.tian@jaguarmicro.com>
@@ -54,62 +54,62 @@ X-ClientProxiedBy: JH0PR01CA0088.apcprd01.prod.exchangelabs.com
  (2603:1096:400:210::12)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: TY0PR06MB5305:EE_|SEZPR06MB7292:EE_
+X-MS-TrafficTypeDiagnostic: TY0PR06MB5305:EE_|OSNPR06MB121535:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 1a87eaba-6d50-48c0-8519-56a01afd47ea
-request-id: f8d43c65-30a2-4c67-3a47-08df66e78b5d
-X-MS-Office365-Filtering-Correlation-Id: f8d43c65-30a2-4c67-3a47-08df66e78b5d
+client-request-id: 76dca851-6839-40d8-a6c5-389af13ff4ae
+request-id: 6375d74d-44eb-4a4c-37f6-08df66e790e8
+X-MS-Office365-Filtering-Correlation-Id: 6375d74d-44eb-4a4c-37f6-08df66e790e8
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|261223233116899003|376014|52116014|23010399003|366016|1800799024|260925022911599003|260925021311599003|260925021911599003|56012099006|261009223027099003|6133799003|3023799007|18002099003|22082099003|55112099003|261102123227099003|261021123027099003|261021121427099003|261022115727099003|261022075727099003|261022105027099003|261022113327099003|261021133027099003|261021135927099003|261028144727099003|261021130227099003|261026121527099003|261026130827099003|261026135527099003|261026140227099003|38350700014|10067099003;
-X-Microsoft-Antispam-Message-Info: 0r17thuwZHN9o0x9k8aSrypB2oBULhZfntglF5S9StO3bdJge/S/MvJ45OiM1mjdDiHk6efMMbKhfy2DjgLx7SdK9pAX3YIlNnQDl+q3sTt7R3fF95izU44fH402N4KABj5Gu3+A+RbXOU+YKm/1mD9GObwfj2TzE9ygEhRRDcbW581MH86lZYNDr6qJfYBUp4IHOaTw6QCzNw2IoMRU1k3kYgkVwQguH8xwSgaL/ZgJYVytdiG/DbNzicTsZCaCUTWH+NR9C0WdKQTdIZ4tvAkl+xuLFa508fSjdi6SNkP779/7ZSTV6bHasQnWouc9SdCOQ4m/66natw/7eqX1ckC3kpVIN0pnsJLYsEE6t/5YbN6HSfL42BHd/MbDaTjXB4IXQIf7JIYUqqBT6WjlIc33F7Jem1tpXLpk4sXRadGpmWn2WPg54RoLHrY+IrBNa4gA4YqkUkyn+2g85uH7kQY4nWzupfs6HFgsFMDraBsFTSVwvh1gmKQO3fb6Zf/L7h4fGIGu9uXXWE92i4VlI1pCpfa0UksXkLHnJqAkhdV+RnPwYyCDVkCEgcdaXLuaK8+8tV4WU/IaXdU2AaN1PSmwC/eC6eMXP/K04X3OZeeoeJCj6TyOjr4J4ML5BGjc6sZWZLCiIS0TDkBKf85TqhAfqMBgh6txD3QX8aj08za+cGMG7WGO5kUxO7M2WXRqe8T98H3uYwd19/9JnzDcQdEZYHYqf+Q5dzEhLXwr1PI=
+ ARA:13230040|261223233116899003|366016|376014|52116014|23010399003|1800799024|56012099006|6133799003|3023799007|22082099003|18002099003|55112099003|261026121527099003|260925022911599003|260925021911599003|260925021311599003|261026135527099003|261026140227099003|261028144727099003|261026130827099003|261009223027099003|261021121427099003|261021135927099003|261021133027099003|261021130227099003|261021123027099003|261022115727099003|261022113327099003|261022105027099003|261022075727099003|261102123227099003|38350700014|10067099003;
+X-Microsoft-Antispam-Message-Info: HcqJ7scoI6Ci0ATAmYopYjxxTbVMSuglHnP2QFGdny0atSVhsIUd9TFHLm19Vcg+uRYMYSKrrS3FtP4zbIUGxS2KtJXK99hUTEtng1tkUmbhVXAXdwdM5JTcxUjcc6LFGSWN8jsrSvtCpTk+WiqFV3PZLpolM+pSGrk82lm7F9kjeO3bbq169cr+zHmit+5fY4JxHq3406/Q5UDuDoxLMXlr01EhwjD4LLllh6TKa8Jv6PqIVgcgsVD01eYKWH+pKgeWhX9lUfNgaa+KyNF1HuK0wToK44P4yRfnjgzT4Dd0UMz5ajNqS8V8vN/zfy5KG3gt5wS6MdYqzCfD50Fj+iTExOWAApxOAdB/Nw+/95oX9r4N0inrBYmimGgXN53A4M1F9/U9eUJhkpCp8FshxonRhDI5eLj0B4xnTJZ1zVxS7C5EpP1K2p6UDE1PbjobRiztF6ncfYmKGWXzYu3DIzKCy5B+4huJ5cYaLC8wihTx0pzDdxv6vGdqtUTxORtq+aeiBEtSznqMIlby7UqFnyWvagU45A7j0zEBGyc4eiHqfFxtnR52qvOwyGnzt5SrGA+VYozaaW9fvRxGd+67ZyoNy7qV7judLp53usdZPnB1AHR7rQlsAyKyTB1lSe/IevWo3kxJyuAgYvYGqPZgDDWppLdUPrspKs61rZoXCudKmb/rGt5xgHUxLr6wcFnTsyX2v8WQEU+pn2OaTkVjCkTEWFztlUTObO14NhE4URA=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(261223233116899003)(376014)(52116014)(23010399003)(366016)(1800799024)(260925022911599003)(260925021311599003)(260925021911599003)(56012099006)(261009223027099003)(6133799003)(3023799007)(18002099003)(22082099003)(55112099003)(261102123227099003)(261021123027099003)(261021121427099003)(261022115727099003)(261022075727099003)(261022105027099003)(261022113327099003)(261021133027099003)(261021135927099003)(261028144727099003)(261021130227099003)(261026121527099003)(261026130827099003)(261026135527099003)(261026140227099003)(38350700014)(10067099003);
+ SFS:(13230040)(261223233116899003)(366016)(376014)(52116014)(23010399003)(1800799024)(56012099006)(6133799003)(3023799007)(22082099003)(18002099003)(55112099003)(261026121527099003)(260925022911599003)(260925021911599003)(260925021311599003)(261026135527099003)(261026140227099003)(261028144727099003)(261026130827099003)(261009223027099003)(261021121427099003)(261021135927099003)(261021133027099003)(261021130227099003)(261021123027099003)(261022115727099003)(261022113327099003)(261022105027099003)(261022075727099003)(261102123227099003)(38350700014)(10067099003);
  DIR:OUT; SFP:1102; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?UHXIIbTjfRzCt6oREZsKH+Jx2Zx28Vde8f/k2DZ2xU+ULc8eOwwkHRCj0PAR?=
- =?us-ascii?Q?NiDAfrk5ClDuFxG2aSwthdtekJMJ9p2pjPhdmbuJXY36EKRISGHuXY3L//ls?=
- =?us-ascii?Q?AxcqIlISabrslNxBhMb0D2KZn6vFNiFF40LDRHNWQq75jTov75VQVomjj9rN?=
- =?us-ascii?Q?99PaZMxaZE4/KAHTcfLd0Me9vXq3TxeIB9eaUJi6N/rhQuUUqTHbKI+lQEVe?=
- =?us-ascii?Q?Nke752Ald7AcRB46A4VkiRS6mJcXsi5/TX4y63Pgfp8O//QQ5eH940uIxJf2?=
- =?us-ascii?Q?6EtQdsAjF2wtnpB964VIhsEPewoZDMNdFaoNW3QdMEmmcKjH1lQh3pDxPD91?=
- =?us-ascii?Q?R7G7VpIv+3+1o8+NmD7eigIPJwe6ClnUXQIJqvRE8h5z/MCfSHIeH37NyzJ+?=
- =?us-ascii?Q?k/Yo8uOHgWRsrTcRIEFxfmKoo/u/HsirXb71f40vjmW+VjVmzWzYsjwAPwxl?=
- =?us-ascii?Q?WK7JQll3vQMkwYOGf3zAu5dsjvFaI7nRxwzQM2LcLNBFbcv7lmJmL6HKAnaj?=
- =?us-ascii?Q?w5Q9SzaEHK4OzwS6rWum97eNenyaO1slOxaxtPu3Wtwhb8MmOvV03STOM4CP?=
- =?us-ascii?Q?rVtEXPwf71ufmFQMs3dzluRLLxY7SQgSy1AGQMRGjtzKr2RsvbtxV5p7Qdh7?=
- =?us-ascii?Q?FtXypOpCt5sQD7ptsoz1e14vHvzcUF/LIx9or/1+ujpsu9zD2jBSm7hDKEt0?=
- =?us-ascii?Q?ysxcgiV84WePA2U+h1YUzIK4+Q3SjON+2+1H1CkFaT4XSNV3gauLfBvCthn4?=
- =?us-ascii?Q?iKHj5v1dXTCB/LXktNtk9ijaPL7V32JF2WdF+7xpd0thsPIlF7nAdIn4UkPb?=
- =?us-ascii?Q?FUlof57L1aW5h6JgjtEeRxmIEk3ILfJnTXbHNdtzWiDM+lQVuV5brFNhrqf/?=
- =?us-ascii?Q?r48mmz3TVwciCOVhXbbJBXDUngRUsMEkNaDe8zBLkMLc6GYQMA+DBbrCflKy?=
- =?us-ascii?Q?6QljntiEFlILhS0i5o45N23cYhWzx8JrnxuGMVH/TMoC7eSNPdTAfpifAVLg?=
- =?us-ascii?Q?/2SOGkJP4DcOwGpJ6aQPf6yH5S15ArFKFF6K9pFoO0PivFOgjDyjbOqkIcq1?=
- =?us-ascii?Q?ikGeivvXAmuMpMZMNBL5g/Gpo38H4kOBPfnYEG/kma70Owv/rvA6++vmw6Pu?=
- =?us-ascii?Q?KGVF0X2vbJZHXU2PV3qJRaCnNatia4qPNx0wEHupwWzWhPzBGkTX2PBi93kl?=
- =?us-ascii?Q?JIkmFkewUXMURFwUIYrzQsaM7o6omDFHBYHmSci7kLsWErO+32lGir5loYgQ?=
- =?us-ascii?Q?3vMssItYoZeCibAXNwHrpY1/0O/EJjGDE96a2Gm0h5Qkj7EfSjxlq0X4AM4R?=
- =?us-ascii?Q?5UCwEPHaJu5wPcSKMxT92mroJyPNev0K32WQA7sjvKSlWfFPFfjSEQbjZLAh?=
- =?us-ascii?Q?TuW8H+AaWgwUVYpwvkBzYJzHjccY2EPE7/asXehtgxnyP3JbJA2Tx9vs6vxy?=
- =?us-ascii?Q?dBoYEFzN9UGQC5Ti5s1hW6AHXND7moSw2EZgVHzlZWZwNBUdcMTXXApIA7Ah?=
- =?us-ascii?Q?Mtz1xxEcOxAlyNyN+oqRWk18RPFgDCK0g7IGJ/rOIPp8Bwkrtyi/YX5055Ew?=
- =?us-ascii?Q?+1zKNyAJuia+LQqwEdQShGGgasO8lKtGcjRsyzg8zJaBIBRp81ba3x9YyZN4?=
- =?us-ascii?Q?XqsEG0MLT79F5oSrHf/ML/Czs/I27tZ9cuQMWIbPRWk6Cd45gPcU2Eur5HMB?=
- =?us-ascii?Q?8cKPq/u03eUWyKOZBWRW/TFo56dGb+9RPJ4Lt2pTgsZIAdbdn/FtZjYCTPgK?=
- =?us-ascii?Q?3b/CBed2g/Ixwf5s+PRk/uAPXOLsqDI=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?4cvL+QIUdB69GpVor41uMHWfJu/trv9H3OFCCEv28kqi9ldMO7xyXD1yzL0b?=
+ =?us-ascii?Q?tT085WstansOySQFPp9BwZheM6fLF/KbxrK7QT244By+eWdoXEKxSgJVRqLI?=
+ =?us-ascii?Q?a8wVQ7f8jJ5ahZ+0FAaWRf1MZdnF2a7jCUCTtRvUPbDcKJfB8Mlmt7Fs+dJL?=
+ =?us-ascii?Q?MRGvGX9Md/hejLlz8+z2d/1P72wfoOHxwnvivHvcXJx7eBUSOGhqOSUNh8hw?=
+ =?us-ascii?Q?q5Pr4iH6M0pXLn9H/Zr/kxxSMLcZrV3j2o/Lj3q5qhP/9wHi3tgvQZP5mHny?=
+ =?us-ascii?Q?LHGUMt2bvmLAR0SoOGohYDTPsqHzbuDnml1/UR9/Aj8SbizK8sR72pTze3iE?=
+ =?us-ascii?Q?dK9ahw3mVefmrJyQJXmcMi5Uvbjz/b20yQXNLaS+7KDdq6vRrxHSBxrg8+q5?=
+ =?us-ascii?Q?noR6z5/7EB3lbGxA0fb7T1Roh5dzpNZmpIR8swkRLV9QxxfVHceZj8YBnKwc?=
+ =?us-ascii?Q?RrJ+WIovm6fLAFhqWHILfPQlXxCImQ7taQA4OPmRGSKuDxiDYliwKv1GRECF?=
+ =?us-ascii?Q?dN6NA73dDKGqOISJV+ahOADeBulbCmwQhE4v4Z+X5uWzbttvKdVCDxOtprRY?=
+ =?us-ascii?Q?5KHi+TsG50OJhGfklUMO53K//R+QDroL2Rzu77VZ9DCxzTx2FSrqibDBYcNP?=
+ =?us-ascii?Q?+XCEOHh47XMjY1XMG5Do1xdQPdhyI1+kwPEbMP61aCeKwhoMp4u8fe5B9SI1?=
+ =?us-ascii?Q?PmtuCtF0ksWDiyoQwTtOlYY/tdbH9Wu1gIc1JkAUJ/sWM2bZCKaib+hQNV3x?=
+ =?us-ascii?Q?Zvcnq0wG26IGDekcs4w8uzUKHIOQ/IBqWzSCI9jTrYyloZ5HY4tVAtFCCEdt?=
+ =?us-ascii?Q?eLJGg3iM8nl0/V5vEdLqu63GEomTNAUVj7HlHGfqbWf38TkuJfBPv826RUOc?=
+ =?us-ascii?Q?L0BDiqjvReBHQgIWwBqsjcXzGoovaWZmPJBtgjryTy8P8CEoeKPjuNw8UWsf?=
+ =?us-ascii?Q?QJ2NHKgtVDKDgD9+MDYoO4X9WosyCp87uHXQyittHKTm7DKPur6GArDsW5P6?=
+ =?us-ascii?Q?fvXoZwkTZ0uqBlhkkTFi09SS4SqdNQxah8kUt3KkA8kkun0QSE8p/GKsvUMm?=
+ =?us-ascii?Q?zJ58YxUVzOcbIwuL9j2Vha+I3m0GjWEEBV6SLtmKOgoLZpNDTp6/Wr7Sd6oi?=
+ =?us-ascii?Q?DH1CM1FhMj2CB23C5uEG7J8yXbkFnO7lrcxX7NsA10URm/EG4yjceOJHkLuv?=
+ =?us-ascii?Q?xYi7o7rQncWa6lpnjXc2cHr0cnAPPXE1QNNWbYSTF3EPpuy3Tf3bev0SteOC?=
+ =?us-ascii?Q?9pIoKTKcNEmowBupYyDUHflWjZRMkTSGDAYkvtf1orkenKXAFdpQwod2gr3i?=
+ =?us-ascii?Q?6wOcLB3QXklR+lXxUFamvR3L5hWstkhdAz9nZK0qW//lW9MV4DAKXxFiMvET?=
+ =?us-ascii?Q?Dq04AuD2IX5dKCKOeXYVx2OKV27GIjkGsPXMukpfUheN6OS/gtoYcNYpvon7?=
+ =?us-ascii?Q?VhKQxRWPlJEqjZmadUSTkOGTYzbATDmp+fu1UUzIBX3PiknNcFbJTAZpw88n?=
+ =?us-ascii?Q?n6S47OextHiAp2lzR7kRpm2W0L1xaVChUydmTZOSNhX1/BS1pcNLPLadsRjy?=
+ =?us-ascii?Q?g2peNmdrqK4vzKtCUKmIXWdDziZSDK1SsPWepHmz9DlH1U+FtT3lNMSRwl+w?=
+ =?us-ascii?Q?JvWn7ZeandPmpmnihWamoX08zrfmIBh2UA7cy5n/cZc0PoUHJK/zRhV65tkL?=
+ =?us-ascii?Q?drMgK5aE86jEcEcinCP4edVUg1NM8cLcOhtG1svGCCHTRHPOMIqvg2LAvPCb?=
+ =?us-ascii?Q?b8mfnZ+TEvhBtNfxz6QDuAVhMpdzGJ8=3D?=
 X-OriginatorOrg: jaguarmicro.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f8d43c65-30a2-4c67-3a47-08df66e78b5d
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6375d74d-44eb-4a4c-37f6-08df66e790e8
 X-MS-Exchange-CrossTenant-AuthSource: TY0PR06MB5305.apcprd06.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 02:41:17.2453 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 02:41:26.6490 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 1e45a5c2-d3e1-46b3-a0e6-c5ebf6d8ba7b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Sq0PrVsVL8wbYIyvBfM4jg6i4rmzXi1i7pjhlnseyAYZfYqLqd7sl98OWi73p8uUOkeZGE62tHezpP0KYGmfEpC50kk10YMUA3DHxlu2/Q0=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEZPR06MB7292
+X-MS-Exchange-CrossTenant-UserPrincipalName: dFVZ2QpZaUoZzXkyasOoEoSExNvoIpHE03b+iDkfY9Fcg1XH+TyWPc5zu/d6dPH/C24bePOrFv+6JnjueA8RwlznetOlbGKXEyIfRXrmc9o=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSNPR06MB121535
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -126,455 +126,774 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Count packets, bytes and errors per queue in software. The number
-of dropped packets is read from the device UMB counters, which are
-enabled when the port is started.
+Support RSS hash configuration, key update and redirection table
+update. The hash value is reported in the mbuf when RSS hash offload
+is enabled.
 
 Signed-off-by: Jayden Tian <jayden.tian@jaguarmicro.com>
 ---
- doc/guides/nics/features/jmnd2.ini |   1 +
- doc/guides/nics/jmnd2.rst          |  21 ++++-
- drivers/net/jmnd2/jmnd2.h          |   2 +
- drivers/net/jmnd2/jmnd2_ethdev.c   |  15 ++++
- drivers/net/jmnd2/jmnd2_hwrm.c     | 126 +++++++++++++++++++++++++++++
- drivers/net/jmnd2/jmnd2_hwrm.h     |   5 ++
- drivers/net/jmnd2/jmnd2_stats.c    | 118 +++++++++++++++++++++++++++
- drivers/net/jmnd2/jmnd2_stats.h    |  14 ++++
+ doc/guides/nics/features/jmnd2.ini |   3 +
+ doc/guides/nics/jmnd2.rst          |  19 ++
+ drivers/net/jmnd2/jmnd2.h          |   3 +
+ drivers/net/jmnd2/jmnd2_ethdev.c   |  73 ++++++
+ drivers/net/jmnd2/jmnd2_features.c |   5 +
+ drivers/net/jmnd2/jmnd2_features.h |   3 +-
+ drivers/net/jmnd2/jmnd2_rss.c      | 382 +++++++++++++++++++++++++++++
+ drivers/net/jmnd2/jmnd2_rss.h      |  67 +++++
+ drivers/net/jmnd2/jmnd2_rxtx.c     |  14 ++
  drivers/net/jmnd2/meson.build      |   1 +
- 9 files changed, 302 insertions(+), 1 deletion(-)
- create mode 100644 drivers/net/jmnd2/jmnd2_stats.c
- create mode 100644 drivers/net/jmnd2/jmnd2_stats.h
+ 10 files changed, 569 insertions(+), 1 deletion(-)
+ create mode 100644 drivers/net/jmnd2/jmnd2_rss.c
+ create mode 100644 drivers/net/jmnd2/jmnd2_rss.h
 
 diff --git a/doc/guides/nics/features/jmnd2.ini b/doc/guides/nics/features/jmnd2.ini
-index aaf0b7b3eb..c5cccdf806 100644
+index 171b231443..8af199902f 100644
 --- a/doc/guides/nics/features/jmnd2.ini
 +++ b/doc/guides/nics/features/jmnd2.ini
-@@ -10,6 +10,7 @@ Link status event    = Y
- Queue start/stop     = Y
- Scattered Rx         = Y
+@@ -14,6 +14,9 @@ Promiscuous mode     = Y
+ Allmulticast mode    = Y
+ Unicast MAC filter   = Y
+ Multicast MAC filter = Y
++RSS hash             = Y
++RSS key update       = Y
++RSS reta update      = Y
  CRC offload          = Y
-+Stats per queue      = Y
+ Stats per queue      = Y
  Multiprocess aware   = Y
- Linux                = Y
- ARMv8                = Y
 diff --git a/doc/guides/nics/jmnd2.rst b/doc/guides/nics/jmnd2.rst
-index 57c7361dfa..fb4f868b70 100644
+index 8c00fd0dae..09f3ff914a 100644
 --- a/doc/guides/nics/jmnd2.rst
 +++ b/doc/guides/nics/jmnd2.rst
-@@ -65,6 +65,7 @@ Features of the JMND2 PMD are:
- - Speed capabilities and link speed configuration
+@@ -68,6 +68,8 @@ Features of the JMND2 PMD are:
  - Link state information and link status event
+ - Promiscuous and allmulticast mode
+ - Unicast and multicast MAC filter
++- RSS hash on inner or outer headers, with a 40 bytes key
++- RETA update
  - CRC keeping
-+- Basic statistics per queue
+ - Basic statistics per queue
  - Multi-process, with the data path only in secondary processes
-   (see :ref:`jmnd2_limitations`)
+@@ -215,10 +217,27 @@ and the offloads implemented by the PMD.
+    +-------------------------------------+---------------------------------------+
+    | ``RTE_ETH_RX_OFFLOAD_KEEP_CRC``     |                                       |
+    +-------------------------------------+---------------------------------------+
++   | ``RTE_ETH_RX_OFFLOAD_RSS_HASH``     | Toeplitz, symmetric Toeplitz or       |
++   |                                     | simple XOR                            |
++   +-------------------------------------+---------------------------------------+
+    | ``RTE_ETH_TX_OFFLOAD_MULTI_SEGS``   | always advertised                     |
+    +-------------------------------------+---------------------------------------+
  
-@@ -113,6 +114,23 @@ Limitations
- - 32-bit architectures, FreeBSD and Windows are not supported.
  
- 
-+Statistics
-+----------
++Notes for testpmd
++-----------------
 +
-+Port statistics are queried with ``rte_eth_stats_get()``.
-+Packet and byte counters, as well as the error counters,
-+are accumulated per queue in software by the burst functions.
-+Byte counters accumulate ``mbuf->pkt_len`` and do not include the CRC.
++testpmd configures RSS for IPv4 only by default.
++To enable RSS on the other protocols supported by the driver,
++issue the following commands from the testpmd prompt:
 +
-+The ``imissed`` counter is read from the firmware UMB statistics block of the port.
-+The block is allocated when the port starts and released when it stops,
-+so ``imissed`` restarts from zero after a stop and start cycle.
-+If the allocation fails, ``imissed`` is not reported.
++.. code-block:: console
 +
-+``rte_eth_stats_reset()`` clears the per queue counters and,
-+in the primary process, the UMB block.
++   testpmd> port stop all
++   testpmd> port config all rss all
++   testpmd> port start all
 +
 +
- Configuration
+ Usage Example
  -------------
  
-@@ -210,7 +228,8 @@ with a YunbaoFengchi\ |reg| 2.0 NIC adapter.
-       Port MAC Address       Name         Driver         Status   Link
-       0    56:48:4D:47:42:AD 0000:8a:00.1 jmnd2_pci      up       200 Gbps
- 
--#. Run the traffic::
-+#. Run the traffic and read the counters::
- 
-       testpmd> start
-+      testpmd> show port stats 0
-       testpmd> stop
 diff --git a/drivers/net/jmnd2/jmnd2.h b/drivers/net/jmnd2/jmnd2.h
-index 17a3d7d200..dc308e7574 100644
+index 5c74058058..e04a992233 100644
 --- a/drivers/net/jmnd2/jmnd2.h
 +++ b/drivers/net/jmnd2/jmnd2.h
-@@ -217,6 +217,8 @@ struct jmnd2_priv {
+@@ -19,6 +19,7 @@
+ #include "jmnd2_common_core.h"
+ #include "jmnd2_common_priv.h"
+ #include "jmnd2_dev_cmds.h"
++#include "jmnd2_rss.h"
+ #include "jmnd2_features.h"
+ #include "jmnd2_logs.h"
+ #include "jmnd2_common.h"
+@@ -231,6 +232,8 @@ struct jmnd2_priv {
+ 	uint16_t started;
+ 	/* Device properties. */
  	uint8_t link_status;
++	/* The configuration info of RSS */
++	struct jmnd2_rss_info rss_info;
  	struct jmnd2_vport_info vport_info;
  
-+	bool dev_umb_stats_enable;
-+	uint16_t dev_umb_stats_group_id;
- 	uint8_t last_event_path_seq;
- 	uint8_t msix_en; /* MSI-X enable bit of the MSI-X capability */
- 	/*
+ 	bool mtu_inited;
 diff --git a/drivers/net/jmnd2/jmnd2_ethdev.c b/drivers/net/jmnd2/jmnd2_ethdev.c
-index 882c1c23e5..b67a048ffb 100644
+index 618514e2cb..d0791a6d45 100644
 --- a/drivers/net/jmnd2/jmnd2_ethdev.c
 +++ b/drivers/net/jmnd2/jmnd2_ethdev.c
-@@ -34,6 +34,7 @@
+@@ -7,6 +7,7 @@
+ #include <stdio.h>
+ #include <errno.h>
+ #include <stdint.h>
++#include <stdbool.h>
+ #include <stdlib.h>
+ #include <stdarg.h>
+ 
+@@ -29,6 +30,7 @@
+ #include "jmnd2_rxtx.h"
+ #include "jmnd2_logs.h"
+ #include "jmnd2_common_core.h"
++#include "jmnd2_rss.h"
+ #include "jmnd2_features.h"
+ #include "jmnd2_ethdev.h"
  #include "jmnd2_common.h"
- #include "jmnd2_common_chl.h"
- #include "jmnd2_hwrm.h"
-+#include "jmnd2_stats.h"
- 
- /* Vector value used to disable MSI for queue. */
- #define JMND2_MSI_NO_VECTOR 0xFFFF
-@@ -700,6 +701,11 @@ jmnd2_dev_stop_internal(struct rte_eth_dev *dev)
- 	struct jmnd2_priv *priv = JMND2_DEV_PRIVATE(dev->data->dev_private);
- 	struct rte_eth_link link;
- 
-+	if (priv->dev_umb_stats_enable) {
-+		(void)jmnd2_hwrm_clear_dev_umb_stats(priv);
-+		(void)jmnd2_hwrm_disable_dev_umb_stats(priv);
-+	}
-+
- 	for (i = 0; i < dev->data->nb_rx_queues; i++) {
- 		if (dev->data->rx_queue_state[i] != RTE_ETH_QUEUE_STATE_STARTED)
- 			continue;
-@@ -806,6 +812,7 @@ jmnd2_dev_start(struct rte_eth_dev *dev)
- {
- 	int ret;
- 	uint16_t i;
-+	uint16_t group_id = 0;
- 	struct jmnd2_priv *hw = JMND2_DEV_PRIVATE(dev->data->dev_private);
+@@ -404,6 +406,10 @@ jmnd2_dev_configure(struct rte_eth_dev *dev)
+ 	uint64_t req_feature = 0;
+ 	uint64_t neo_feature = 0;
+ 	uint64_t net_feature = hw->features.netdev;
++	const bool use_app_rss_key =
++		dev->data->dev_conf.rx_adv_conf.rss_conf.rss_key != NULL;
++	struct rte_eth_rss_conf rss_conf = {0};
++	uint8_t rss_key[JMND2_RSS_HASH_KEY_LEN] = {0};
  
  	if (rte_eal_process_type() != RTE_PROC_PRIMARY)
-@@ -840,6 +847,12 @@ jmnd2_dev_start(struct rte_eth_dev *dev)
- 		goto failed;
- 	}
+ 		return -E_RTE_SECONDARY;
+@@ -411,6 +417,58 @@ jmnd2_dev_configure(struct rte_eth_dev *dev)
+ 	JMND2_DRV_LOG(DEBUG, "JMND2 DEV configure, (dev-port: 0x%x-%u).",
+ 		      hw->device_id, dev->data->port_id);
  
-+	ret = jmnd2_hwrm_enable_dev_umb_stats(hw, &group_id);
-+	if (ret == 0) {
-+		hw->dev_umb_stats_group_id = group_id;
-+		hw->dev_umb_stats_enable = true;
++	if ((dev->data->dev_conf.rxmode.mq_mode & ~RTE_ETH_MQ_RX_RSS_FLAG) != 0) {
++		JMND2_DRV_LOG(ERR, "port %u unsupported Rx mq_mode 0x%x",
++			      dev->data->port_id, dev->data->dev_conf.rxmode.mq_mode);
++		return -EINVAL;
 +	}
 +
- 	dev->data->scattered_rx = jmnd2_get_rx_scattered(dev);
- 	jmnd2_set_rxtx_funcs(dev);
- 	/*
-@@ -1221,6 +1234,8 @@ static const struct eth_dev_ops jmnd2_eth_ops = {
- 	.dev_set_link_down = jmnd2_dev_set_link_down,
- 	.dev_close = jmnd2_dev_close,
- 	.link_update = jmnd2_link_update,
-+	.stats_get = jmnd2_stats_get,
-+	.stats_reset = jmnd2_stats_reset,
- 	.dev_infos_get = jmnd2_infos_get,
- 	.rx_queue_start = jmnd2_rx_queue_start,
- 	.rx_queue_stop = jmnd2_rx_queue_stop,
-diff --git a/drivers/net/jmnd2/jmnd2_hwrm.c b/drivers/net/jmnd2/jmnd2_hwrm.c
-index e9e8a6bbce..f32d5c55df 100644
---- a/drivers/net/jmnd2/jmnd2_hwrm.c
-+++ b/drivers/net/jmnd2/jmnd2_hwrm.c
-@@ -131,6 +131,132 @@ int jmnd2_hwrm_set_dev_qp_num(struct jmnd2_priv *hw, uint32_t qp_num)
- 				 hw->dev_attr.vnic_id, qp_num);
++	if (dev->data->dev_conf.rxmode.mq_mode & RTE_ETH_MQ_RX_RSS_FLAG) {
++		if (use_app_rss_key &&
++		    dev->data->dev_conf.rx_adv_conf.rss_conf.rss_key_len !=
++		    JMND2_RSS_HASH_KEY_LEN) {
++			JMND2_DRV_LOG(ERR, "port %u RSS key len must be %s Bytes long",
++				      dev->data->port_id, RTE_STR(JMND2_RSS_HASH_KEY_LEN));
++			return -EINVAL;
++		}
++		memcpy(rss_key,
++		       use_app_rss_key ?
++		       dev->data->dev_conf.rx_adv_conf.rss_conf.rss_key :
++		       jmnd2_rss_hash_default_key,
++		       JMND2_RSS_HASH_KEY_LEN);
++		rss_conf.rss_hf = dev->data->dev_conf.rx_adv_conf.rss_conf.rss_hf;
++		switch (dev->data->dev_conf.rx_adv_conf.rss_conf.algorithm) {
++		case RTE_ETH_HASH_FUNCTION_DEFAULT:
++		case RTE_ETH_HASH_FUNCTION_TOEPLITZ:
++			rss_conf.algorithm = RTE_ETH_HASH_FUNCTION_TOEPLITZ;
++			break;
++		case RTE_ETH_HASH_FUNCTION_SIMPLE_XOR:
++		case RTE_ETH_HASH_FUNCTION_SYMMETRIC_TOEPLITZ:
++			rss_conf.algorithm = dev->data->dev_conf.rx_adv_conf.rss_conf.algorithm;
++			break;
++		default:
++			JMND2_DRV_LOG(WARNING,
++				      "port %u unsupported RSS hash algorithm %u, using Toeplitz",
++				      dev->data->port_id,
++				      dev->data->dev_conf.rx_adv_conf.rss_conf.algorithm);
++			rss_conf.algorithm = RTE_ETH_HASH_FUNCTION_TOEPLITZ;
++			break;
++		}
++	} else {
++		memcpy(rss_key, jmnd2_rss_hash_default_key, JMND2_RSS_HASH_KEY_LEN);
++		rss_conf.rss_hf = 0;
++		rss_conf.algorithm = RTE_ETH_HASH_FUNCTION_TOEPLITZ;
++	}
++	rss_conf.rss_key = rss_key;
++	rss_conf.rss_key_len = JMND2_RSS_HASH_KEY_LEN;
++	ret = jmnd2_rss_hash_update(dev, &rss_conf);
++	if (ret != 0) {
++		JMND2_DRV_LOG(ERR, "JMND2 init rss failed, (dev-port: 0x%x-%u).",
++			      hw->device_id, dev->data->port_id);
++		return ret;
++	}
++	if (dev->data->dev_conf.rxmode.mq_mode & RTE_ETH_MQ_RX_RSS_FLAG)
++		dev->data->dev_conf.rxmode.offloads |= RTE_ETH_RX_OFFLOAD_RSS_HASH;
+ 	jmnd2_handle_offload_features(dev, &net_feature, &req_feature);
+ 	neo_feature = req_feature & hw->fs_cap.offloads;
+ 
+@@ -1210,6 +1268,7 @@ jmnd2_allmulticast_disable(struct rte_eth_dev *dev)
+ static int
+ jmnd2_infos_get(struct rte_eth_dev *dev, struct rte_eth_dev_info *info)
+ {
++	uint64_t rss_hash_types = 0;
+ 	struct jmnd2_priv *priv = JMND2_DEV_PRIVATE(dev->data->dev_private);
+ 
+ 	info->min_rx_bufsize = JMND2_MIN_RX_BUFSIZE;
+@@ -1225,11 +1284,21 @@ jmnd2_infos_get(struct rte_eth_dev *dev, struct rte_eth_dev_info *info)
+ 	info->max_rx_queues = priv->max_queue_pairs;
+ 	info->max_tx_queues = priv->max_queue_pairs;
+ 	info->max_mac_addrs = priv->vport_info.uc_num;
++	info->hash_key_size = JMND2_RSS_HASH_KEY_LEN;
+ 	info->speed_capa = JMND2_SPEED_CAPA;
+ 
+ 	jmnd2_get_rte_offloads(dev, &info->rx_offload_capa);
+ 	info->tx_offload_capa |= RTE_ETH_TX_OFFLOAD_MULTI_SEGS;
+ 
++	jmnd2_get_default_rss_config(&rss_hash_types);
++	info->reta_size = RTE_MIN((uint32_t)priv->dev_attr.rss_max_ind_tbl_len,
++				  (uint32_t)RTE_ETH_RSS_RETA_SIZE_512);
++	info->flow_type_rss_offloads = rss_hash_types;
++	info->rss_algo_capa = RTE_ETH_HASH_ALGO_CAPA_MASK(DEFAULT) |
++			      RTE_ETH_HASH_ALGO_CAPA_MASK(TOEPLITZ) |
++			      RTE_ETH_HASH_ALGO_CAPA_MASK(SIMPLE_XOR) |
++			      RTE_ETH_HASH_ALGO_CAPA_MASK(SYMMETRIC_TOEPLITZ);
++
+ 	info->rx_desc_lim = (struct rte_eth_desc_lim) {
+ 		.nb_max = JMND2_MAX_QSIZE,
+ 		.nb_min = JMND2_MIN_QSIZE,
+@@ -2090,6 +2159,10 @@ static const struct eth_dev_ops jmnd2_eth_ops = {
+ 	.mac_addr_add = jmnd2_mac_addr_add,
+ 	.mac_addr_remove = jmnd2_mac_addr_remove,
+ 	.set_mc_addr_list = jmnd2_mc_mac_addr_list_set,
++	.reta_update = jmnd2_rss_reta_update,
++	.reta_query = jmnd2_rss_reta_query,
++	.rss_hash_update = jmnd2_rss_hash_update,
++	.rss_hash_conf_get = jmnd2_rss_hash_conf_get,
+ };
+ 
+ static void
+diff --git a/drivers/net/jmnd2/jmnd2_features.c b/drivers/net/jmnd2/jmnd2_features.c
+index 7b3fad2ff4..01c1698c47 100644
+--- a/drivers/net/jmnd2/jmnd2_features.c
++++ b/drivers/net/jmnd2/jmnd2_features.c
+@@ -25,6 +25,8 @@ jmnd2_handle_offload_features(struct rte_eth_dev *dev, uint64_t *p_net_fs, uint6
+ 
+ 	if (rxmode->offloads & RTE_ETH_RX_OFFLOAD_KEEP_CRC)
+ 		*p_ol_fs |= JMND2_OFFLOAD_F_RX_KEEP_CRC;
++	if (rxmode->offloads & RTE_ETH_RX_OFFLOAD_RSS_HASH)
++		*p_ol_fs |= JMND2_OFFLOAD_F_RX_RSS_HASH;
  }
  
-+int
-+jmnd2_hwrm_enable_dev_umb_stats(struct jmnd2_priv *hw, uint16_t *group_id)
-+{
-+	uint32_t sfi = (uint32_t)hw->dev_attr.vnic_id;
-+	struct jmnd_dev_umb_stats_output_para output_para = {0};
-+	uint32_t cmd_in_size = sizeof(struct jmnd_cmd_input_header) + sizeof(sfi);
-+	uint32_t expect_out_size = sizeof(struct jmnd_cmd_output_header) + sizeof(output_para);
-+	uint32_t out_size = expect_out_size;
-+	struct jmnd_cmd_input_header *cmd_in = hw->cmd_mem.cmd_in_mem;
-+	struct jmnd_cmd_output_header *cmd_out = hw->cmd_mem.cmd_out_mem;
-+	int ret;
-+
-+	if (cmd_in == NULL || cmd_out == NULL) {
-+		JMND2_INIT_LOG(ERR, "invalid cmd buffer (in_null=%d, out_null=%d)",
-+			       cmd_in == NULL, cmd_out == NULL);
-+		return -EINVAL;
-+	}
-+
-+	cmd_in->command_id = JMND_OPC_DEV_ENABLE_UMB_STATS;
-+	cmd_in->command_op = 0;
-+	memcpy(jmnd_cmd_in_data(cmd_in), &sfi, sizeof(sfi));
-+
-+	ret = jmnd2_cmd_send_bcr(hw->pub_data->cmd_channel, cmd_in, cmd_in_size,
-+				cmd_out, &out_size);
-+	if (ret != 0 || cmd_out->status != 0) {
-+		JMND2_INIT_LOG(ERR, "cmd error! [cmd_id=%u,op=%u] ret=%d,status=%d.",
-+			cmd_in->command_id, cmd_in->command_op, ret, cmd_out->status);
-+		return ret < 0 ? ret : -EIO;
-+	}
-+
-+	if (out_size < expect_out_size) {
-+		JMND2_INIT_LOG(ERR, "cmd %u short response: out_size=%u expect=%u",
-+			       cmd_in->command_id, out_size, expect_out_size);
-+		return -EBADMSG;
-+	}
-+
-+	memcpy(&output_para, jmnd_cmd_out_data(cmd_out), sizeof(output_para));
-+
-+	*group_id = output_para.group_id;
-+
-+	return 0;
-+}
-+
-+int
-+jmnd2_hwrm_disable_dev_umb_stats(struct jmnd2_priv *hw)
-+{
-+	int ret;
-+	uint32_t sfi = (uint32_t)hw->dev_attr.vnic_id;
-+
-+	ret = jmnd2_cmd_set_dev_data(hw->pub_data->cmd_channel,
-+				    hw->cmd_mem.cmd_in_mem, hw->cmd_mem.cmd_out_mem,
-+				    JMND_OPC_DEV_DISABLE_UMB_STATS, 0,
-+				    (void *)&sfi, sizeof(sfi));
-+	if (ret) {
-+		JMND2_INIT_LOG(ERR, "port=%u disable_dev_umb_stats failed!", hw->dev_port);
-+		return ret;
-+	}
-+
-+	hw->dev_umb_stats_group_id = 0;
-+	hw->dev_umb_stats_enable = false;
-+	JMND2_INIT_LOG(DEBUG, "port=%u disable_dev_umb_stats success!", hw->dev_port);
-+	return ret;
-+}
-+
-+int
-+jmnd2_hwrm_clear_dev_umb_stats(struct jmnd2_priv *hw)
-+{
-+	int ret;
-+	uint32_t sfi = (uint32_t)hw->dev_attr.vnic_id;
-+
-+	ret = jmnd2_cmd_set_dev_data(hw->pub_data->cmd_channel,
-+				    hw->cmd_mem.cmd_in_mem, hw->cmd_mem.cmd_out_mem,
-+				    JMND_OPC_CLEAR_DEV_UMB_STATS, 0,
-+				    (void *)&sfi, sizeof(sfi));
-+	if (ret) {
-+		JMND2_INIT_LOG(ERR, "port=%u clear_dev_umb_stats failed", hw->dev_port);
-+		return ret;
-+	}
-+
-+	JMND2_INIT_LOG(DEBUG, "port=%u clear_dev_umb_stats success!", hw->dev_port);
-+	return ret;
-+}
-+
-+int
-+jmnd2_hwrm_get_port_umb_stats(struct jmnd2_priv *hw, struct jmnd_umb_stats *umb_stats)
-+{
-+	struct jmnd_queue_umb_stats_input_para input_para = {
-+		.qp_id = 0,
-+		.sfi = hw->dev_attr.vnic_id,
-+	};
-+	uint32_t cmd_in_size = sizeof(struct jmnd_cmd_input_header) + sizeof(input_para);
-+	uint32_t expect_out_size = sizeof(struct jmnd_cmd_output_header) + sizeof(*umb_stats);
-+	uint32_t out_size = expect_out_size;
-+	struct jmnd_cmd_input_header *cmd_in = hw->cmd_mem.cmd_in_mem;
-+	struct jmnd_cmd_output_header *cmd_out = hw->cmd_mem.cmd_out_mem;
-+	int ret;
-+
-+	if (cmd_in == NULL || cmd_out == NULL) {
-+		JMND2_INIT_LOG(ERR, "invalid cmd buffer (in_null=%d, out_null=%d)",
-+			       cmd_in == NULL, cmd_out == NULL);
-+		return -EINVAL;
-+	}
-+
-+	cmd_in->command_id = JMND_OPC_GET_DEV_UMB_STATS;
-+	cmd_in->command_op = 0;
-+	memcpy(jmnd_cmd_in_data(cmd_in), &input_para, sizeof(input_para));
-+
-+	ret = jmnd2_cmd_send_bcr(hw->pub_data->cmd_channel, cmd_in, cmd_in_size,
-+				cmd_out, &out_size);
-+	if (ret != 0 || cmd_out->status != 0) {
-+		JMND2_INIT_LOG(ERR, "port=%u get_dev_umb_stats failed, ret=%d, status=%d",
-+			       hw->dev_port, ret, cmd_out->status);
-+		return ret < 0 ? ret : -EIO;
-+	}
-+
-+	if (out_size < expect_out_size) {
-+		JMND2_INIT_LOG(ERR, "port=%u get_dev_umb_stats short response: %u < %u",
-+			       hw->dev_port, out_size, expect_out_size);
-+		return -EBADMSG;
-+	}
-+
-+	memcpy(umb_stats, jmnd_cmd_out_data(cmd_out), sizeof(*umb_stats));
-+
-+	return 0;
-+}
-+
- int
- jmnd2_hwrm_set_cacheline_size(struct jmnd2_priv *hw, uint16_t size)
- {
-diff --git a/drivers/net/jmnd2/jmnd2_hwrm.h b/drivers/net/jmnd2/jmnd2_hwrm.h
-index 9b4662dea0..bb9a00e15e 100644
---- a/drivers/net/jmnd2/jmnd2_hwrm.h
-+++ b/drivers/net/jmnd2/jmnd2_hwrm.h
-@@ -16,5 +16,10 @@ int jmnd2_hwrm_set_dev_status(struct jmnd2_priv *priv, uint32_t dev_status);
- int jmnd2_hwrm_set_dev_qp_num(struct jmnd2_priv *hw, uint32_t qp_num);
- int jmnd2_hwrm_set_dev_type(struct jmnd2_priv *hw, uint16_t dev_type);
+ void
+@@ -39,6 +41,9 @@ jmnd2_get_rte_offloads(struct rte_eth_dev *dev, uint64_t *rx_offloads)
  
-+int jmnd2_hwrm_enable_dev_umb_stats(struct jmnd2_priv *hw, uint16_t *group_id);
-+int jmnd2_hwrm_disable_dev_umb_stats(struct jmnd2_priv *hw);
-+int jmnd2_hwrm_clear_dev_umb_stats(struct jmnd2_priv *hw);
-+int jmnd2_hwrm_get_port_umb_stats(struct jmnd2_priv *hw, struct jmnd_umb_stats *umb_stats);
+ 	if (ol_fs & JMND2_OFFLOAD_F_RX_KEEP_CRC)
+ 		*rx_offloads |= RTE_ETH_RX_OFFLOAD_KEEP_CRC;
 +
- int jmnd2_hwrm_set_cacheline_size(struct jmnd2_priv *hw, uint16_t size);
- #endif
-diff --git a/drivers/net/jmnd2/jmnd2_stats.c b/drivers/net/jmnd2/jmnd2_stats.c
++	/* RSS hash is enabled by firmware by default. */
++	*rx_offloads |= RTE_ETH_RX_OFFLOAD_RSS_HASH;
+ }
+ 
+ int
+diff --git a/drivers/net/jmnd2/jmnd2_features.h b/drivers/net/jmnd2/jmnd2_features.h
+index 09d08d8fc8..779ad2ce25 100644
+--- a/drivers/net/jmnd2/jmnd2_features.h
++++ b/drivers/net/jmnd2/jmnd2_features.h
+@@ -39,7 +39,8 @@
+ #define JMND2_OFFLOAD_F_TX_SEND_ON_TIMESTAMP	RTE_BIT64(43)
+ 
+ #define JMND2_PMD_SUPPORTED_OFFLOAD_FEATURES	\
+-	(JMND2_OFFLOAD_F_RX_KEEP_CRC)
++	(JMND2_OFFLOAD_F_RX_RSS_HASH | \
++	JMND2_OFFLOAD_F_RX_KEEP_CRC)
+ 
+ #define JMND2_TEMPL_RX RTE_BIT32(0)
+ #define JMND2_TEMPL_TX RTE_BIT32(1)
+diff --git a/drivers/net/jmnd2/jmnd2_rss.c b/drivers/net/jmnd2/jmnd2_rss.c
 new file mode 100644
-index 0000000000..d01caaddc3
+index 0000000000..20510d6a06
 --- /dev/null
-+++ b/drivers/net/jmnd2/jmnd2_stats.c
-@@ -0,0 +1,118 @@
++++ b/drivers/net/jmnd2/jmnd2_rss.c
+@@ -0,0 +1,382 @@
 +/* SPDX-License-Identifier: BSD-3-Clause
 + * Copyright(c) 2026 Shenzhen Yunbao Microsystems Co., Ltd.
 + * All rights reserved.
 + */
++#include <sys/queue.h>
++#include <stdio.h>
 +#include <errno.h>
-+#include <stdbool.h>
 +#include <stdint.h>
++#include <stdarg.h>
 +
++#include <rte_common.h>
++#include <rte_debug.h>
 +#include <rte_eal.h>
++#include <rte_errno.h>
++#include <rte_ether.h>
++#include <ethdev_driver.h>
++#include <rte_dev.h>
 +
 +#include "jmnd2.h"
-+#include "jmnd2_hwrm.h"
-+#include "jmnd2_stats.h"
++#include "jmnd2_logs.h"
++#include "jmnd2_rss.h"
++#include "jmnd2_common_core.h"
 +
-+#define JMND2_DEV_UMB_STATS_GROUP_CNT 512
-+#define JMND2_VALID_UMB_GROUP_ID(group_id)				\
-+	((group_id) < JMND2_DEV_UMB_STATS_GROUP_CNT)
++#define RSS_L3_SRC	0x8
++#define RSS_L3_DST	0x4
++#define RSS_L4_SRC	0x2
++#define RSS_L4_DST	0x1
 +
-+/* UMB counters are read through the command channel, owned by the primary process. */
-+static inline bool
-+jmnd2_umb_stats_avail(const struct jmnd2_priv *hw)
++#define RSS_L2_TYPE	0x4
++#define RSS_L2_SRC	0x2
++#define RSS_L2_DST	0x1
++
++const uint8_t jmnd2_rss_hash_default_key[JMND2_RSS_HASH_KEY_LEN] = {
++	0xDA, 0x56, 0x5A, 0x6D,
++	0xC2, 0x0E, 0x5B, 0x25,
++	0x3D, 0x25, 0x67, 0x41,
++	0xB0, 0x8F, 0xA3, 0x43,
++	0xCB, 0x2B, 0xCA, 0xD0,
++	0xB4, 0x30, 0x7B, 0xAE,
++	0xA3, 0x2D, 0xCB, 0x77,
++	0x0C, 0xF2, 0x30, 0x80,
++	0x3B, 0xB7, 0x42, 0x6A,
++	0xFA, 0x01, 0xAC, 0xBE
++};
++
++static const uint64_t jmnd2_supported_hf =
++	RTE_ETH_RSS_IPV4 | RTE_ETH_RSS_FRAG_IPV4 | RTE_ETH_RSS_NONFRAG_IPV4_TCP |
++	RTE_ETH_RSS_NONFRAG_IPV4_UDP | RTE_ETH_RSS_NONFRAG_IPV4_SCTP |
++	RTE_ETH_RSS_NONFRAG_IPV4_OTHER | RTE_ETH_RSS_IPV6 | RTE_ETH_RSS_FRAG_IPV6 |
++	RTE_ETH_RSS_NONFRAG_IPV6_TCP | RTE_ETH_RSS_NONFRAG_IPV6_UDP |
++	RTE_ETH_RSS_NONFRAG_IPV6_SCTP | RTE_ETH_RSS_NONFRAG_IPV6_OTHER |
++	RTE_ETH_RSS_L2_PAYLOAD | RTE_ETH_RSS_PORT | RTE_ETH_RSS_ETH | RTE_ETH_RSS_L3_SRC_ONLY |
++	RTE_ETH_RSS_L3_DST_ONLY | RTE_ETH_RSS_L4_SRC_ONLY | RTE_ETH_RSS_L4_DST_ONLY |
++	RTE_ETH_RSS_L2_SRC_ONLY | RTE_ETH_RSS_L2_DST_ONLY | RTE_ETH_RSS_LEVEL_OUTERMOST |
++	RTE_ETH_RSS_IPV6_EX | RTE_ETH_RSS_IPV6_UDP_EX | RTE_ETH_RSS_IPV6_TCP_EX |
++	RTE_ETH_RSS_LEVEL_INNERMOST;
++
++int
++jmnd2_get_default_rss_config(uint64_t *rss_hf)
 +{
-+	return rte_eal_process_type() == RTE_PROC_PRIMARY && hw->dev_umb_stats_enable &&
-+	       JMND2_VALID_UMB_GROUP_ID(hw->dev_umb_stats_group_id);
++	*rss_hf = jmnd2_supported_hf;
++	return 0;
++}
++
++static uint64_t jmnd2_get_rss_hash_l3_mask(uint64_t rss_hash_types)
++{
++	uint64_t mask = 0;
++
++	if (rss_hash_types & RTE_ETH_RSS_L3_SRC_ONLY)
++		mask |= RSS_L3_SRC;
++	if (rss_hash_types & RTE_ETH_RSS_L3_DST_ONLY)
++		mask |= RSS_L3_DST;
++
++	if (mask == 0)
++		mask = RSS_L3_SRC | RSS_L3_DST;
++	return mask;
++}
++
++static uint64_t jmnd2_get_rss_hash_l4_mask(uint64_t rss_hash_types)
++{
++	uint64_t mask = 0;
++
++	if (rss_hash_types & RTE_ETH_RSS_L4_SRC_ONLY)
++		mask |= RSS_L4_SRC;
++	if (rss_hash_types & RTE_ETH_RSS_L4_DST_ONLY)
++		mask |= RSS_L4_DST;
++
++	if (mask == 0)
++		mask = RSS_L4_SRC | RSS_L4_DST;
++	return mask;
++}
++
++static uint64_t
++jmnd2_get_rss_hash_l3l4_mask(uint64_t rss_hash_types)
++{
++	return jmnd2_get_rss_hash_l3_mask(rss_hash_types) |
++	       jmnd2_get_rss_hash_l4_mask(rss_hash_types);
++}
++
++static uint64_t jmnd2_get_rss_hash_l2_mask(uint64_t rss_hash_types)
++{
++	uint64_t mask = 0;
++
++	if (rss_hash_types & RTE_ETH_RSS_L2_SRC_ONLY)
++		mask |= RSS_L2_SRC;
++	if (rss_hash_types & RTE_ETH_RSS_L2_DST_ONLY)
++		mask |= RSS_L2_DST;
++	if (rss_hash_types & RTE_ETH_RSS_L2_PAYLOAD)
++		mask |= RSS_L2_TYPE;
++
++	if (mask == 0)
++		mask = RSS_L2_SRC | RSS_L2_DST | RSS_L2_TYPE;
++	return mask;
++}
++
++static void
++jmnd2_get_rss_hash_mask(uint64_t *hash_mask, uint64_t rss_hash_types)
++{
++	uint64_t mask = 0;
++
++	if (rss_hash_types & RTE_ETH_RSS_IPV4 ||
++	    rss_hash_types & RTE_ETH_RSS_NONFRAG_IPV4_OTHER) {
++		mask |= (jmnd2_get_rss_hash_l3_mask(rss_hash_types) << 12);
++		rss_hash_types |= RTE_ETH_RSS_NONFRAG_IPV4_TCP;
++		rss_hash_types |= RTE_ETH_RSS_NONFRAG_IPV4_UDP;
++		rss_hash_types |= RTE_ETH_RSS_NONFRAG_IPV4_SCTP;
++	}
++
++	if (rss_hash_types & RTE_ETH_RSS_FRAG_IPV4)
++		mask |= (jmnd2_get_rss_hash_l3_mask(rss_hash_types) << 16);
++
++	if (rss_hash_types & RTE_ETH_RSS_NONFRAG_IPV4_TCP)
++		mask |= (jmnd2_get_rss_hash_l3l4_mask(rss_hash_types) << 4);
++
++	if (rss_hash_types & RTE_ETH_RSS_NONFRAG_IPV4_UDP)
++		mask |= (jmnd2_get_rss_hash_l3l4_mask(rss_hash_types));
++
++	if (rss_hash_types & RTE_ETH_RSS_NONFRAG_IPV4_SCTP)
++		mask |= (jmnd2_get_rss_hash_l3l4_mask(rss_hash_types) << 8);
++
++	if (rss_hash_types & RTE_ETH_RSS_IPV6_EX)
++		rss_hash_types |= RTE_ETH_RSS_IPV6;
++
++	if (rss_hash_types & RTE_ETH_RSS_IPV6 ||
++	    rss_hash_types & RTE_ETH_RSS_NONFRAG_IPV6_OTHER) {
++		mask |= (jmnd2_get_rss_hash_l3_mask(rss_hash_types) << 32);
++		rss_hash_types |= RTE_ETH_RSS_NONFRAG_IPV6_TCP;
++		rss_hash_types |= RTE_ETH_RSS_NONFRAG_IPV6_UDP;
++		rss_hash_types |= RTE_ETH_RSS_NONFRAG_IPV6_SCTP;
++	}
++
++	if (rss_hash_types & RTE_ETH_RSS_FRAG_IPV6)
++		mask |= (jmnd2_get_rss_hash_l3_mask(rss_hash_types) << 36);
++
++	if (rss_hash_types & RTE_ETH_RSS_IPV6_TCP_EX)
++		rss_hash_types |= RTE_ETH_RSS_NONFRAG_IPV6_TCP;
++
++	if (rss_hash_types & RTE_ETH_RSS_NONFRAG_IPV6_TCP)
++		mask |= (jmnd2_get_rss_hash_l3l4_mask(rss_hash_types) << 24);
++
++	if (rss_hash_types & RTE_ETH_RSS_IPV6_UDP_EX)
++		rss_hash_types |= RTE_ETH_RSS_NONFRAG_IPV6_UDP;
++
++	if (rss_hash_types & RTE_ETH_RSS_NONFRAG_IPV6_UDP)
++		mask |= (jmnd2_get_rss_hash_l3l4_mask(rss_hash_types) << 20);
++
++	if (rss_hash_types & RTE_ETH_RSS_NONFRAG_IPV6_SCTP)
++		mask |= (jmnd2_get_rss_hash_l3l4_mask(rss_hash_types) << 28);
++
++	if (rss_hash_types & RTE_ETH_RSS_L2_PAYLOAD ||
++	    rss_hash_types & RTE_ETH_RSS_ETH) {
++		mask |= (jmnd2_get_rss_hash_l2_mask(rss_hash_types) << 40);
++	}
++
++	if (rss_hash_types & RTE_ETH_RSS_PORT) {
++		mask |= (jmnd2_get_rss_hash_l4_mask(rss_hash_types));
++		mask |= (jmnd2_get_rss_hash_l4_mask(rss_hash_types) << 4);
++		mask |= (jmnd2_get_rss_hash_l4_mask(rss_hash_types) << 8);
++		mask |= (jmnd2_get_rss_hash_l4_mask(rss_hash_types) << 20);
++		mask |= (jmnd2_get_rss_hash_l4_mask(rss_hash_types) << 24);
++		mask |= (jmnd2_get_rss_hash_l4_mask(rss_hash_types) << 28);
++	}
++	*hash_mask = ~(mask);
 +}
 +
 +int
-+jmnd2_stats_get(struct rte_eth_dev *dev, struct rte_eth_stats *stats,
-+		struct eth_queue_stats *qstats)
++jmnd2_rss_hash_update(struct rte_eth_dev *dev,
++		      struct rte_eth_rss_conf *rss_conf)
 +{
-+	struct jmnd2_priv *hw = JMND2_DEV_PRIVATE(dev->data->dev_private);
-+	unsigned int i;
++	struct jmnd2_priv *priv = JMND2_DEV_PRIVATE(dev->data->dev_private);
++	struct jmnd2_rss_info *priv_rss = &priv->rss_info;
++	struct jmnd_cmd_channel *cmd_channel = jmnd2_get_cmd_channel(dev);
++	struct jmnd_rss_info rss_info = {0};
++	int ret;
 +
-+	for (i = 0; i < dev->data->nb_tx_queues; i++) {
-+		struct jnet_queue *jq = dev->data->tx_queues[i];
-+		const struct jnet_tx *txq;
++	if (rte_eal_process_type() != RTE_PROC_PRIMARY)
++		return -E_RTE_SECONDARY;
 +
-+		if (jq == NULL)
-+			continue;
-+		txq = &jq->txq;
++	/* Check rss_hf. */
++	if ((rss_conf->rss_hf & ~jmnd2_supported_hf) != 0)
++		return -EINVAL;
 +
-+		stats->opackets += txq->stats.packets;
-+		stats->obytes += txq->stats.bytes;
-+		stats->oerrors += txq->stats.errors;
-+
-+		if (qstats != NULL) {
-+			qstats[i].q_opackets = txq->stats.packets;
-+			qstats[i].q_obytes = txq->stats.bytes;
-+		}
++	/* Check rss_key. */
++	if (rss_conf->rss_key != NULL && rss_conf->rss_key_len != JMND2_RSS_HASH_KEY_LEN) {
++		JMND2_DRV_LOG(ERR, "invalid RSS key length:%u, should be:%u",
++			      rss_conf->rss_key_len, JMND2_RSS_HASH_KEY_LEN);
++		return -EINVAL;
 +	}
 +
-+	for (i = 0; i < dev->data->nb_rx_queues; i++) {
-+		struct jnet_queue *jq = dev->data->rx_queues[i];
-+		const struct jnet_rx *rxq;
++	/* Check if consistent with the previous */
++	if (rss_conf->rss_hf == priv_rss->rss_hf && rss_conf->algorithm == priv_rss->rss_htype) {
++		if (rss_conf->rss_key == NULL)
++			return 0;
 +
-+		if (jq == NULL)
-+			continue;
-+		rxq = &jq->rxq;
-+
-+		stats->ipackets += rxq->stats.packets;
-+		stats->ibytes += rxq->stats.bytes;
-+		stats->ierrors += rxq->stats.errors;
-+
-+		if (qstats != NULL) {
-+			qstats[i].q_ipackets = rxq->stats.packets;
-+			qstats[i].q_ibytes = rxq->stats.bytes;
-+		}
++		ret = memcmp(rss_conf->rss_key, priv_rss->rss_key, JMND2_RSS_HASH_KEY_LEN);
++		if (ret == 0)
++			return 0;
 +	}
 +
-+	stats->rx_nombuf = dev->data->rx_mbuf_alloc_failed;
++	rss_info.set_hash_mask_flag = 1;
++	rss_info.vport_id = priv->dev_attr.vnic_id;
 +
-+	if (jmnd2_umb_stats_avail(hw)) {
-+		struct jmnd_umb_stats umb_stats = { 0 };
++	switch (rss_conf->algorithm) {
++	case RTE_ETH_HASH_FUNCTION_TOEPLITZ:
++		rss_info.hash_alg = JMND_HASH_ALGO_TOEPLITZ;
++		break;
++	case RTE_ETH_HASH_FUNCTION_SIMPLE_XOR:
++		rss_info.hash_alg = JMND_HASH_ALGO_XOR;
++		break;
++	case RTE_ETH_HASH_FUNCTION_SYMMETRIC_TOEPLITZ:
++		rss_info.hash_alg = JMND_HASH_ALGO_SYMMETRIC_TOEPLITZ;
++		break;
++	default:
++		rss_info.hash_alg = JMND_HASH_ALGO_TOEPLITZ;
++		break;
++	}
 +
-+		if (jmnd2_hwrm_get_port_umb_stats(hw, &umb_stats) == 0)
-+			stats->imissed = umb_stats.rx_drop_pkt;
++	switch (rss_conf->rss_hf & RTE_ETH_RSS_LEVEL_MASK) {
++	case RTE_ETH_RSS_LEVEL_OUTERMOST:
++		rss_info.ot_tunnel_num = JMND_HASH_LEVEL_OUTER_TUNNEL;
++		rss_info.it_tunnel_num = JMND_HASH_LEVEL_INNER_TUNNEL;
++		break;
++	case RTE_ETH_RSS_LEVEL_INNERMOST:
++		rss_info.ot_tunnel_num = JMND_HASH_LEVEL_INNER_PACKET;
++		rss_info.it_tunnel_num = JMND_HASH_LEVEL_INNER_PACKET;
++		break;
++	default:
++		rss_info.ot_tunnel_num = JMND_HASH_LEVEL_INNER_PACKET;
++		rss_info.it_tunnel_num = JMND_HASH_LEVEL_INNER_PACKET;
++		break;
++	}
++
++	if (rss_conf->rss_key != NULL) {
++		rss_info.set_key_flag = 1;
++		rss_info.key_len = rss_conf->rss_key_len;
++		memcpy(rss_info.key, rss_conf->rss_key, rss_conf->rss_key_len);
++	}
++
++	jmnd2_get_rss_hash_mask(&rss_info.hash_mask, rss_conf->rss_hf);
++
++	ret = jmnd2_cmd_set_rss(cmd_channel, &rss_info);
++	if (ret != 0) {
++		JMND2_DRV_LOG(ERR, "Failed to apply new RSS config to the device, ret=%d", ret);
++		return ret;
++	}
++
++	priv_rss->rss_htype = rss_conf->algorithm;
++	priv_rss->rss_hf = rss_conf->rss_hf;
++	if (rss_conf->rss_key != NULL) {
++		priv_rss->rss_key_len = rss_conf->rss_key_len;
++		memcpy(priv_rss->rss_key, rss_conf->rss_key, rss_conf->rss_key_len);
++	}
++	return 0;
++}
++
++int
++jmnd2_rss_hash_conf_get(struct rte_eth_dev *dev,
++			struct rte_eth_rss_conf *rss_conf)
++{
++	struct jmnd2_priv *priv = JMND2_DEV_PRIVATE(dev->data->dev_private);
++	struct jmnd2_rss_info *priv_rss = &priv->rss_info;
++
++	if (rss_conf == NULL)
++		return -EINVAL;
++
++	if (rss_conf->rss_key != NULL && rss_conf->rss_key_len >= priv_rss->rss_key_len)
++		memcpy(rss_conf->rss_key, priv_rss->rss_key, priv_rss->rss_key_len);
++
++	rss_conf->rss_key_len = priv_rss->rss_key_len;
++	rss_conf->rss_hf = priv_rss->rss_hf;
++	rss_conf->algorithm = priv_rss->rss_htype;
++	return 0;
++}
++
++int
++jmnd2_rss_reta_update(struct rte_eth_dev *dev,
++		      struct rte_eth_rss_reta_entry64 *reta_conf,
++		      uint16_t reta_size)
++{
++	struct jmnd2_priv *priv = JMND2_DEV_PRIVATE(dev->data->dev_private);
++	struct jmnd2_rss_info *priv_rss = &priv->rss_info;
++	struct jmnd_cmd_channel *cmd_channel = jmnd2_get_cmd_channel(dev);
++	struct jmnd_rss_info rss_info = {0};
++	int ret;
++	uint32_t idx;
++	uint32_t shift;
++	uint32_t reta_size_max = RTE_MIN((uint32_t)priv->dev_attr.rss_max_ind_tbl_len,
++					 (uint32_t)RTE_ETH_RSS_RETA_SIZE_512);
++
++	if (rte_eal_process_type() != RTE_PROC_PRIMARY)
++		return -E_RTE_SECONDARY;
++
++	if (reta_size == 0)
++		return 0;
++
++	if (reta_size > reta_size_max) {
++		JMND2_DRV_LOG(ERR, "reta_size should not exceed %u", reta_size_max);
++		return -EINVAL;
++	}
++
++	rss_info.vport_id = priv->dev_attr.vnic_id;
++	rss_info.set_reta_flag = 1;
++	rss_info.reta_table_size = reta_size;
++	memcpy(rss_info.reta_table, priv_rss->rss_ind_tbl, reta_size_max);
++
++	for (uint32_t i = 0; i < reta_size; i++) {
++		idx = i / RTE_ETH_RETA_GROUP_SIZE;
++		shift = i % RTE_ETH_RETA_GROUP_SIZE;
++		if ((reta_conf[idx].mask & RTE_BIT64(shift)) == 0)
++			continue;
++
++		if (reta_conf[idx].reta[shift] >= dev->data->nb_rx_queues) {
++			JMND2_DRV_LOG(ERR, "queue id(%u) should not exceed %u",
++				      reta_conf[idx].reta[shift], dev->data->nb_rx_queues);
++			return -EINVAL;
++		}
++
++		rss_info.reta_table[i] = reta_conf[idx].reta[shift];
++	}
++
++	ret = jmnd2_cmd_set_rss(cmd_channel, &rss_info);
++	if (ret != 0) {
++		JMND2_DRV_LOG(ERR, "Failed to apply new RSS config to the device, ret=%d", ret);
++		return ret;
++	}
++
++	priv_rss->rss_ind_tbl_len = reta_size;
++	for (uint32_t i = 0; i < reta_size; i++) {
++		idx = i / RTE_ETH_RETA_GROUP_SIZE;
++		shift = i % RTE_ETH_RETA_GROUP_SIZE;
++
++		if ((reta_conf[idx].mask & RTE_BIT64(shift)) != 0)
++			priv_rss->rss_ind_tbl[i] = reta_conf[idx].reta[shift];
 +	}
 +
 +	return 0;
 +}
 +
 +int
-+jmnd2_stats_reset(struct rte_eth_dev *dev)
++jmnd2_rss_reta_query(struct rte_eth_dev *dev,
++		     struct rte_eth_rss_reta_entry64 *reta_conf,
++		     uint16_t reta_size)
 +{
-+	struct jmnd2_priv *hw = JMND2_DEV_PRIVATE(dev->data->dev_private);
-+	uint16_t i;
-+	int ret = 0;
++	struct jmnd2_priv *priv = JMND2_DEV_PRIVATE(dev->data->dev_private);
++	struct jmnd2_rss_info *priv_rss = &priv->rss_info;
++	uint32_t idx;
++	uint32_t shift;
++	uint32_t reta_size_max = RTE_MIN((uint32_t)priv->dev_attr.rss_max_ind_tbl_len,
++					 (uint32_t)RTE_ETH_RSS_RETA_SIZE_512);
 +
-+	for (i = 0; i < dev->data->nb_tx_queues; i++) {
-+		struct jnet_queue *jq = dev->data->tx_queues[i];
-+		struct jnet_tx *txq;
++	if (reta_size == 0 || reta_size > reta_size_max)
++		return -EINVAL;
 +
-+		if (jq == NULL)
-+			continue;
-+		txq = &jq->txq;
-+		txq->stats.packets = 0;
-+		txq->stats.bytes = 0;
-+		txq->stats.errors = 0;
++	for (uint32_t i = 0; i < reta_size; i++) {
++		idx = i / RTE_ETH_RETA_GROUP_SIZE;
++		shift = i % RTE_ETH_RETA_GROUP_SIZE;
++		if ((reta_conf[idx].mask & RTE_BIT64(shift)) != 0)
++			reta_conf[idx].reta[shift] = priv_rss->rss_ind_tbl[i];
 +	}
 +
-+	for (i = 0; i < dev->data->nb_rx_queues; i++) {
-+		struct jnet_queue *jq = dev->data->rx_queues[i];
-+		struct jnet_rx *rxq;
-+
-+		if (jq == NULL)
-+			continue;
-+		rxq = &jq->rxq;
-+		rxq->stats.packets = 0;
-+		rxq->stats.bytes = 0;
-+		rxq->stats.errors = 0;
-+	}
-+
-+	if (jmnd2_umb_stats_avail(hw) &&
-+	    jmnd2_hwrm_clear_dev_umb_stats(hw) != 0)
-+		ret = -EIO;
-+
-+	return ret;
++	return 0;
 +}
-diff --git a/drivers/net/jmnd2/jmnd2_stats.h b/drivers/net/jmnd2/jmnd2_stats.h
+diff --git a/drivers/net/jmnd2/jmnd2_rss.h b/drivers/net/jmnd2/jmnd2_rss.h
 new file mode 100644
-index 0000000000..f8eeeabe7a
+index 0000000000..da8725263d
 --- /dev/null
-+++ b/drivers/net/jmnd2/jmnd2_stats.h
-@@ -0,0 +1,14 @@
++++ b/drivers/net/jmnd2/jmnd2_rss.h
+@@ -0,0 +1,67 @@
 +/* SPDX-License-Identifier: BSD-3-Clause
 + * Copyright(c) 2026 Shenzhen Yunbao Microsystems Co., Ltd.
 + * All rights reserved.
 + */
-+#ifndef _JMND2_STATS_H_
-+#define _JMND2_STATS_H_
++#ifndef _JMND2_RSS_H_
++#define _JMND2_RSS_H_
 +
-+#include <ethdev_driver.h>
 +#include <rte_ethdev.h>
 +
-+int jmnd2_stats_get(struct rte_eth_dev *dev, struct rte_eth_stats *stats,
-+		struct eth_queue_stats *qstats);
-+int jmnd2_stats_reset(struct rte_eth_dev *dev);
++#define JMND2_RSS_HASH_KEY_LEN 40
++
++extern const uint8_t jmnd2_rss_hash_default_key[JMND2_RSS_HASH_KEY_LEN];
++
++struct jmnd2_rss_info {
++	uint64_t rss_hf;
++	uint8_t rss_htype;
++	uint8_t rss_key_len;
++	uint8_t rss_key[JMND2_RSS_HASH_KEY_LEN];
++	uint16_t rss_ind_tbl_len;
++	uint8_t rss_ind_tbl[RTE_ETH_RSS_RETA_SIZE_512];
++};
++
++enum jmnd2_hash_algo {
++	JMND_HASH_ALGO_TOEPLITZ = 0,
++	JMND_HASH_ALGO_SYMMETRIC_TOEPLITZ,
++	JMND_HASH_ALGO_XOR,
++};
++
++enum jmnd2_rss_hash_level {
++	/**
++	 * select inner packet
++	 */
++	JMND_HASH_LEVEL_INNER_PACKET = 0,
++
++	/**
++	 * when packet has two tunnel header, use inner tunnel
++	 * when has one tunnel, use tunnel
++	 */
++	JMND_HASH_LEVEL_INNER_TUNNEL,
++
++	/**
++	 * when packet has two tunnel, use outer tunnel
++	 */
++	JMND_HASH_LEVEL_OUTER_TUNNEL,
++};
++
++int
++jmnd2_rss_reta_update(struct rte_eth_dev *dev,
++		      struct rte_eth_rss_reta_entry64 *reta_conf,
++		      uint16_t reta_size);
++
++int
++jmnd2_rss_reta_query(struct rte_eth_dev *dev,
++		     struct rte_eth_rss_reta_entry64 *reta_conf,
++		     uint16_t reta_size);
++
++int
++jmnd2_rss_hash_update(struct rte_eth_dev *dev,
++		      struct rte_eth_rss_conf *rss_conf);
++
++int
++jmnd2_rss_hash_conf_get(struct rte_eth_dev *dev,
++			struct rte_eth_rss_conf *rss_conf);
++
++int
++jmnd2_get_default_rss_config(uint64_t *rss_hash_types);
 +#endif
+diff --git a/drivers/net/jmnd2/jmnd2_rxtx.c b/drivers/net/jmnd2/jmnd2_rxtx.c
+index a85e732ec9..90aae8677b 100644
+--- a/drivers/net/jmnd2/jmnd2_rxtx.c
++++ b/drivers/net/jmnd2/jmnd2_rxtx.c
+@@ -1076,6 +1076,19 @@ jmnd2_handle_cqe_event(struct jnet_queue *jq, uint16_t index)
+ 	jnet_doorbell_evtq(jq, 1);
+ }
+ 
++static inline void
++jmnd2_set_rx_offload(struct rte_mbuf *mbuf, const struct jmnd2_rq_cqe_32B *cqe)
++{
++	uint64_t ol_flags = 0;
++
++	if (cqe->rss_level != 0) {
++		ol_flags |= RTE_MBUF_F_RX_RSS_HASH;
++		mbuf->hash.rss = cqe->rss_hash;
++	}
++
++	mbuf->ol_flags |= ol_flags;
++}
++
+ static inline void
+ jmnd2_rx_reclaim_bufs(struct jnet_queue *jq, uint16_t start_id, uint16_t end_id)
+ {
+@@ -1250,6 +1263,7 @@ jmnd2_dequeue_burst_rx(struct jnet_queue *jq, struct rte_mbuf **rx_pkts, uint32_
+ 
+ 		rte_prefetch0(mbuf);
+ 		rte_prefetch1(rte_pktmbuf_mtod(mbuf, void *));
++		jmnd2_set_rx_offload(mbuf, &cqe[used_idx]);
+ 		rx_pkts[i] = mbuf;
+ 
+ 		jq->rxq.next_buf_id = (id + 1) & (jq->que_nentries - 1);
 diff --git a/drivers/net/jmnd2/meson.build b/drivers/net/jmnd2/meson.build
-index e5355dd203..c94c6eb895 100644
+index c94c6eb895..94a619b638 100644
 --- a/drivers/net/jmnd2/meson.build
 +++ b/drivers/net/jmnd2/meson.build
-@@ -16,4 +16,5 @@ sources = files(
+@@ -15,6 +15,7 @@ sources = files(
+         'jmnd2_features.c',
          'jmnd2_hwrm.c',
          'jmnd2_logs.c',
++        'jmnd2_rss.c',
          'jmnd2_rxtx.c',
-+        'jmnd2_stats.c',
+         'jmnd2_stats.c',
  )
 -- 
 2.43.0
