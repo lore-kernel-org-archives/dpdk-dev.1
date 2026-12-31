@@ -2,48 +2,48 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91D7D606A31F
-	for <dpdk-dev@archiver.kernel.org>; Thu, 31 Dec 2026 02:40:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B56C7606A31F
+	for <dpdk-dev@archiver.kernel.org>; Thu, 31 Dec 2026 02:41:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jaguarmicro.com header.i=@jaguarmicro.com header.a=rsa-sha256 header.s=selector2 header.b=bXc5MrY1
+	dkim=pass (2048-bit key, unprotected) header.d=jaguarmicro.com header.i=@jaguarmicro.com header.a=rsa-sha256 header.s=selector2 header.b=i4qp2Ful
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id EDE7E40235;
-	Thu, 31 Dec 2026 03:40:42 +0100 (CET)
+	by mails.dpdk.org (Postfix) with ESMTP id 4FA8840262;
+	Thu, 31 Dec 2026 03:40:46 +0100 (CET)
 Received: from OS8PR02CU002.outbound.protection.outlook.com
- (mail-japanwestazon11022110.outbound.protection.outlook.com [40.107.75.110])
- by mails.dpdk.org (Postfix) with ESMTPS id 489FB40203
- for <dev@dpdk.org>; Thu, 31 Dec 2026 03:40:40 +0100 (CET)
+ (mail-japanwestazon11022118.outbound.protection.outlook.com [40.107.75.118])
+ by mails.dpdk.org (Postfix) with ESMTPS id DC04740260
+ for <dev@dpdk.org>; Thu, 31 Dec 2026 03:40:44 +0100 (CET)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Edm87j8nMG/9l9GVN0nuRpPMbSzlbWS67wuvaY+0lZFtq3CHmuuqy0VKXwaU6kqW6scj/LCAGxTgZj6Osvpq3IxtWq+Slwne4c6raR4fDrlMunx613q1URM6W0rkfVvwv925KoayXkOhcjn26sftQ5F+gpa8MEF63ZNWeeG5Ge5DpoFOWfqjj9io7YSSD2sMb1gltU/G9MIpcDOeM6WQdAJWV5X7hoK3c/S2UUSDAHhuXok+a33xxXrcLgDQ/XFjn/NjACjA6pLpyMkR2NwrtqmkB+2TEcYOO2SdjC0RSUeR/FGyMCGNsp+0YSvZC8QLtfhWv0bU/qO+Q8zGvh+8EQ==
+ b=I9yexsVspbeaKalVCb5mjSeilF5Ag++Ouey7LPwKuwDJWN8QG727TULyazcHnq5+D34fjZlHKGwNoq8OSm7l6aTvv9BJzt/Mm9XEbce6Y6xzYuoCm4+fhNM3+fbYvfvDPi3qa0x7u/g1I3CU7/zhRKp0xtdkGEUouum1ZF8xXYaPhV8Zf0y6ZQ0I1PfjxB/7HbgYqdvYWCmTkc6DUqfVlxUhsI388Dm9rXyuBeTfhLfVDieu7n5YpLY+PkGHcUiyqt7JP54f6/KYb3mJz54jaRfXv01PjbfavNmjaLMV9L7tO8y9b6o0Ya3jYk3bHVPPQukNWYSPce+lqGHVQhiDTA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=GpcvQrU0K2diJ9BEUZwGOasffgbWHjc1nfuN0uvOAoA=;
- b=BJtoHPt2UTbdYdaj1ZROubSDTnGIFtWn2w34vMCidJIomlHPjbk71ILlkk3/q4KmdXJrgR8gRuWH0nPeQKc7v720vIdZqnacz7oJcWJY+T7ekGR7OxNyYjz3HPlKo9W/5q5v/HDMXuFRYnfPlegKGf2I2IpYWJZGkeppBbRfE4Mmhz+opbWV0vBteoju8nrBLs1o1qwZy9D0I18Em64vUvxuW+cV60+sFzfzb0cPoNGVUSTTj+RdDlA7XE8oDZYxYYpzOAgbn4YykHIyjhxNQd5Z6WIVk3vsnZfFu2bamkyAw7MNRcH18JC0hi6aT45eBjkQ02J4QiVjXAsyreAZbg==
+ bh=L+TiJT/A7Zfyg4+GiB5/YyzoF0VG1cicPwTDCrlhXfY=;
+ b=heWpoowkb3ZA2Et/pdY8YZoDOXusLVioYY3qAzkn4gOlim3uTyfsCuEzHe7H6BKxkVAk/Jt4B9zLT4vQHDzsnw6ri4LAu8AG+vjDdsbZ38ndNFXVOrzN8nPIcP1uLTUbG/5q2IVzUv0HJ+trk2IpooANxVOrslrgK9G0fmc1926Ip6WKs8W1LAeXnXAXxBNib/7QS+fcmamF3yvil2dq04omKz1iqQlURDgj9geulqsaKzoQZSJ62xhyuboD0sVXQa+6S6d/kxRFGYJx2hayakbzIUBxNeuv/9V47H1+h4H+V+PGcAyeKUb+fJ4oMfnWp3Gta46GNSoTTfBfsBRHCA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=jaguarmicro.com; dmarc=pass action=none
  header.from=jaguarmicro.com; dkim=pass header.d=jaguarmicro.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaguarmicro.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=GpcvQrU0K2diJ9BEUZwGOasffgbWHjc1nfuN0uvOAoA=;
- b=bXc5MrY1ACPPFWNTfDDm/0BgHMvS4kbXH87wwwV+j7D5f1b+7J+kxdCqY92oLg9z5aaGY/cgEaLJgILN9+dZtmjmPD1rKxK0XZs+7ES6E1prElpVC9AqkUiS6V92S8OXk7wvEQtkvcoKQ9RnJov+Bdl/Dto2G88tZp3dZUVRAv8jdnQWuZZTVqErfXW6wtsvkNdK32EWFhCJ0qNiNR8pOq3d8Yyizqmw2NqZiPlAEYYFrc0GLNBBWsWI8pTftURLQoZUupCUwowIRjd5h97lIHI0THK6Xcu4DbOtL4V36GS21TUT/f6xtaVEb8Q/kk1tTvnCAqaUnrdqJrgvsjcQZw==
+ bh=L+TiJT/A7Zfyg4+GiB5/YyzoF0VG1cicPwTDCrlhXfY=;
+ b=i4qp2Fulcs92gr0ONe39lc0UvLF00S4M/s/BBHZorEMDIRnxuPruYg/NG7euQc/AJeNHcSe/n2We6baObDr6n0U+RWRsUs8zeYMiz5kz2yBP5X3hx2fM8DVr0Jp4RAltYP47olKStjYCig9iBzUTfB5ppTJTWP8cxeJwl4tng4XKOIpNmW6/unbOrTkcIFRVmyZGTFb6n6NL/hRZkOrYEYjV6LWaGL7YG5S2skZpGBFT68nqmXaxs4iyDgdQafDF/WAMLR2gzYKU+BF7FEoHWgxmsqKrfrrdrH0HORa5mNAQM0ChCgwm4Oc9FKeZwZHs+7qD+TUGupKLo0m17fpRrQ==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=jaguarmicro.com;
 Received: from TY0PR06MB5305.apcprd06.prod.outlook.com (2603:1096:400:210::12)
- by TYNPR06MB8853.apcprd06.prod.outlook.com with HTTP via P2P;
- Thu, 31 Dec 2026 02:40:34 +0000
+ by KUXPR06MB8293.apcprd06.prod.outlook.com with HTTP via P2P;
+ Thu, 31 Dec 2026 02:40:39 +0000
 Received: from TY0PR06MB5305.apcprd06.prod.outlook.com
  ([fe80::b027:f83d:d9c2:9edb]) by TY0PR06MB5305.apcprd06.prod.outlook.com
  ([fe80::b027:f83d:d9c2:9edb%3]) with mapi id 15.21.0779.008; Thu, 31 Dec 2026
- 02:40:34 +0000
+ 02:40:38 +0000
 From: Jayden Tian <jayden.tian@jaguarmicro.com>
 To: dev@dpdk.org
 Cc: stephen@networkplumber.org, thomas@monjalon.net, david.marchand@redhat.com,
  gibson.yang@jaguarmicro.com
-Subject: [PATCH v1 07/15] net/jmnd2: add device init
-Date: Thu, 31 Dec 2026 10:39:08 +0800
-Message-ID: <20261231023917.245044-8-jayden.tian@jaguarmicro.com>
+Subject: [PATCH v1 08/15] net/jmnd2: support Rx and Tx queues
+Date: Thu, 31 Dec 2026 10:39:09 +0800
+Message-ID: <20261231023917.245044-9-jayden.tian@jaguarmicro.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261231023917.245044-1-jayden.tian@jaguarmicro.com>
 References: <20261231023917.245044-1-jayden.tian@jaguarmicro.com>
@@ -54,62 +54,62 @@ X-ClientProxiedBy: SG2PR03CA0110.apcprd03.prod.outlook.com
  (2603:1096:400:210::12)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: TY0PR06MB5305:EE_|TYNPR06MB8853:EE_
+X-MS-TrafficTypeDiagnostic: TY0PR06MB5305:EE_|KUXPR06MB8293:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 33080615-6801-4e8d-b51e-a7743d9c3cee
-request-id: 689076b0-026c-457f-7c9d-08df66e771ae
-X-MS-Office365-Filtering-Correlation-Id: 689076b0-026c-457f-7c9d-08df66e771ae
+client-request-id: b63976f2-ebe2-45a4-8a51-5c8b63996329
+request-id: e2e74a86-4b4a-4061-8809-08df66e77431
+X-MS-Office365-Filtering-Correlation-Id: e2e74a86-4b4a-4061-8809-08df66e77431
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|1800799024|23010399003|52116014|261223233116899003|376014|18002099003|22082099003|55112099003|38350700014|10067099003|261026135527099003|261026130827099003|261026140227099003|261022115727099003|261028144727099003|261022105027099003|261022113327099003|261021130227099003|261021121427099003|261022075727099003|261021133027099003|261021123027099003|261026121527099003|261021135927099003|261102123227099003|261009223027099003|6133799003|21046099003|260925021311599003|260925021911599003|260925022911599003|5023799004|56012099006|3023799007;
-X-Microsoft-Antispam-Message-Info: 8jThD26RW/Rn7m0VIAECAAnL8GXkiCZSas/O5r1tO0sunwrkLMD4T9vplzN0PCZxZa5S7Cd2bqD6FqaocYfVNA0kJbDSz9D3CDYfSiYWLc1inhIpfKIy/LMfWsjuCVZlFP+Gd+YclcYEHdVGjyiB8JX6m24l7GcPnuGJIXzfU4A0NorcJjjsPMsLjzUj8lwVTL6so5Vfwb9So85IbRLxp8yKAzhWexRAAg0N+L/KVnVFngmHBoEJMU5DKhAbCTKKbjPvqtW3BxBxCF3kWjm89WRVpaollRDpE4xmPGqM2VlFFGaSUx/M1U7gPUhsyNyX7nTyjgrZp6D/wTicqAhBYRcDzobBfxE2RAM7NaSf2aUiV4kvQ0Z3uQuNfd6FVvLLl27ellwSMmVFnUAygx3GG+0BEriWBZfNxDifb2e5A11dlCTrw8/k5jb1IGr01CNuB4pUUI2GqEoydAhtQuorQv8QYSJreWj5MDD8iRNp28BqO1SVzhaDS+nhR36PNrgZhVjdzjblc4x05kl9Z19f9pwznYa2Q1Y6eLn6oMtusbZaAybCuuvEtWC8zUSOtIPdiOlna853JrUuyGgJZBKlRDhUddr9c6cG/Bi6E2Qzjn9IAeT/Tk2X+farCiyEK8BqQ/iRTJ+BkXtjp/X6fE9NCRlqdAPT41hcYLy6KYpn28B8aJ+tdsGRpWEWuLwpIeRKNMQ6ajb1JRBbHX6UTx723RmO6Odc8AcRtfqaDrwdh30=
+ ARA:13230040|376014|52116014|1800799024|366016|23010399003|261223233116899003|22082099003|18002099003|55112099003|38350700014|10067099003|260925021911599003|260925022911599003|260925021311599003|261009223027099003|261021121427099003|261021123027099003|261102123227099003|261022113327099003|261022075727099003|261021135927099003|261022105027099003|261028144727099003|261026140227099003|261026121527099003|6133799003|56012099006|3023799007;
+X-Microsoft-Antispam-Message-Info: 2ihMoB/XZ1/DCtRG7ZhvhY9amWy0obWVXrhbaXnxqxvtReiatilOtpflcIPIIHi5vUPAAZlwQVr+FkeQUvspWZGVtYckWhdhl3lqQCJzOt9PAPjemedN3dbGbw8cSXqDUILjEcxaB7Ux5iF6PZyFNAWMhNVyXas4CS38cqtfZfteIZe1CewgIG9UmgsctIc5Z391VeO0wD00eCzBavlzKr98qy4Xo5h78gsLQ/jaHYoRQWdFUE7hI+yjsPOMbFgqs7hGb9euPCez7tjLS0GrJLzy4eab/tnko3KkZg3aEIeXNv5B4e43DKXFHG5+ybQTOAuWG9s3313UeRQ8XIRHNxeJ7kXaVEDqrdzzmMDmPFTQkCvQOrCKJJk671qCru+PniDUEH1CrBaFV1l1vKV/+o2HQ1Od5A9w64p4ai2uUZw3QAHmsjUZa9VEAoQgMdw55a0imdXT1UNCHrIn1BVoF68Hr0rD3+DnBWYscPzy7RO5JfyGjGkaVEZAssUzZ6ttCeeWOKoXLdyNhxUfVgkejOA4oby6F9KIDt/Z6AYeuMq7IDBU4lmeof1MnyRSY5oxRgOBectKmIIcpozmDbeWs5ucJdugzj45U+H978oivUarGXAUZmjxLTGUsU9KiAshXsJJOXe0NbHMlUJUOvTrbYIwUIYhd1MsuDfy0A9VQa00umASEiDTGgVugCgE4hM3HehHSDV8yRxfj132CsP11bZ7+ijSdTMz6R6StS+X8z8=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(1800799024)(23010399003)(52116014)(261223233116899003)(376014)(18002099003)(22082099003)(55112099003)(38350700014)(10067099003)(261026135527099003)(261026130827099003)(261026140227099003)(261022115727099003)(261028144727099003)(261022105027099003)(261022113327099003)(261021130227099003)(261021121427099003)(261022075727099003)(261021133027099003)(261021123027099003)(261026121527099003)(261021135927099003)(261102123227099003)(261009223027099003)(6133799003)(21046099003)(260925021311599003)(260925021911599003)(260925022911599003)(5023799004)(56012099006)(3023799007);
+ SFS:(13230040)(376014)(52116014)(1800799024)(366016)(23010399003)(261223233116899003)(22082099003)(18002099003)(55112099003)(38350700014)(10067099003)(260925021911599003)(260925022911599003)(260925021311599003)(261009223027099003)(261021121427099003)(261021123027099003)(261102123227099003)(261022113327099003)(261022075727099003)(261021135927099003)(261022105027099003)(261028144727099003)(261026140227099003)(261026121527099003)(6133799003)(56012099006)(3023799007);
  DIR:OUT; SFP:1102; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?5jSueavFsdUyv4T5CpirqzBavTC42ncLz4x83onh85YQWT6N0N8iIFrbwK5q?=
- =?us-ascii?Q?KSY4s5HZARyNnsRiomle/ptL9pM2MOQLOjncyzSfPS6AHd3JTSZFSJgbWcNN?=
- =?us-ascii?Q?jVO9JHZUENdJzOEDZ1Eea4AYNX71x+ash149JeT7Y75PRo9Aig42uPLkBQp3?=
- =?us-ascii?Q?ms23b31bLCJf2ced9n8KXConfrVwW/eoFzi3YK0zTAMdSgTkOIDAkS0CNxGF?=
- =?us-ascii?Q?rNz94Y4Q5/UoaA6dArE57LzE9jBVs6pRdDYaNYcHYBucJ+QS5gh61Xj3Wsqg?=
- =?us-ascii?Q?YyKfSrJX3lIR8mTORkgcBLaB5GrQRM2Eog+sQ7h+0Z+bctk69xtNaL4wmTIw?=
- =?us-ascii?Q?wXh5Rb1n6Ktvloxj4y83DQEEHmAJhkQwAokqyZokoqmLfSyBSE0Ywyhjo2kw?=
- =?us-ascii?Q?CmlmJKnCh4d6nfW1yLRC+ihseyWRHhwisC3WeE2sTKdY26teT2/maoW1YOW6?=
- =?us-ascii?Q?c0Yj7sqNXAhQvg/DIV9V7bE8hScOf5LTrC0ynw+uUJqQfZglvmiN4nfxfjpL?=
- =?us-ascii?Q?7ydYabfznSaw3u5E8g3MZ72ESeVlMk2Uwur2+2rieamJh5h7YYtNWZrb+Z6J?=
- =?us-ascii?Q?fHfDOGSK3poxTKV02tVmne6dfxRagtDku76xftJaTx0+UPj+BrgMyi2RC6FW?=
- =?us-ascii?Q?M95fPbQMZKgHGjsRj71d9HvMazP1FwjF0PhhKwseueMjAOxKHMt81gfmbHvM?=
- =?us-ascii?Q?JvxliHYXF9otDWlpVJMUI9SNwQfWLeCxxi4jfyMf9wGCGNhwZSjoI8M2/u+c?=
- =?us-ascii?Q?BLRF4oLzsFGI2By2hC/bADewTiM95/U8LcWj3hWS0lAEP1Yb8ZsqbCVBb2wj?=
- =?us-ascii?Q?uImA0sbzR/avVIADVmlRl9+xXz9zkVOKs31RucSL833JO43dCO8lFg2UNUum?=
- =?us-ascii?Q?9us1tXZmpCIgQozDyIQYX7gUQ1eKiO4Uzx63x/MH4+LW20UR5j7bKKpXgCnK?=
- =?us-ascii?Q?W2Qe+TjGwpPeVuj5KtKftEImLHJHRoBgxynwl/kAoIy9HiQ1/ObF3CvO251e?=
- =?us-ascii?Q?Bmm+hOPHVggYbEhHazz/DGM5x1eWGLkce5zACMOVcEBUGTHAJxk3W48jEohH?=
- =?us-ascii?Q?TmP2LP75koQv5IxRgO6IDXbXTmszZ4yYpn3XG2Bu8IvKee8RledivtFN5T8k?=
- =?us-ascii?Q?XBmIgfuOWZIj7IhnplNyEWrNMPV51gTDYRX/MuxTGCz1GHmEPNbMvahAelR0?=
- =?us-ascii?Q?AAHQ+sa2vpFl7Y24wSCPot3/iCsjDgtxq3mk+/i0hxJTMRkqAs/roiYaGxrO?=
- =?us-ascii?Q?YqcTtUMruRk8jnVYjHgtZ6gMH261tQwshu5KQYeSZs8OSK/k/Ymg+ClAe64e?=
- =?us-ascii?Q?8m41KupVKmpURMYHDZyrPsKJegY/IfaBSbebfwcmOeLtPLEhXx4yoXayuUhA?=
- =?us-ascii?Q?EWRuj8IVouqC5K1ZOegppW0z3j2vE7/qpumxiaBoowjob30udYBAv7SZaZgU?=
- =?us-ascii?Q?edsg5t19IifK37porWAqYHqyRX66tvvWPfP/MwnAShssKn/JgB2Bye7dfnRv?=
- =?us-ascii?Q?S+NdshyrJhuQ36aXnEBS2E2ciARXPmMBGjVc73are5hBMr1cCg/N+kYwdb4O?=
- =?us-ascii?Q?KFFpIasfZ9L/+ztV64oQAJkJ15t50HmHUzamozbvPCJWukm/Xa8EBYgCYRc5?=
- =?us-ascii?Q?OrjHibOh0d0JXX/ZFGFSZunm4ATmylz+Rk1GCcWARfT1CnK5KgGXLa3zi4uk?=
- =?us-ascii?Q?QWRQqM2W+SJZe8JMERn+myAklVjv4jU8p3EOOabvnWF7Ve7PRiydMjhULs5T?=
- =?us-ascii?Q?M/cG1kCapPNXV3yyuqzSqZ2TIByfgB8=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?dwkdy2x934Nl7Ga0RTyEuYGYbA0Vb6msefajZ3p06Go0YyXTGCc7x6ilzOH+?=
+ =?us-ascii?Q?dxjtNx550WfJKeF5oz1SOcWxSNELq1tQ6ctfX5wXG3tAdvUchhPcXav8Zmlv?=
+ =?us-ascii?Q?U2vfiIARDfJoW4TZx0/5D37K7lfDhAfRELNe4XMw+ekxGLXifici2Sysoto1?=
+ =?us-ascii?Q?Css8AWDv63Kg/waMVQWKPIF47bW+zpF0N/VhcU5DvKs9uRjoPWczGo889EpX?=
+ =?us-ascii?Q?+7QgUIHxrB/733SM6tHiX+ny46nxk3wG0ErTiYt+mALQRUussbk7HbDGVFTT?=
+ =?us-ascii?Q?0T7KSsEo5owrhcYWi+rC6yzHF3I/0MzwKOrkHhHLblUQrOvLlscZlP5FssOE?=
+ =?us-ascii?Q?AQcB6RmHmxgta54BtKcbRK86ZsO7FN0bZvoZOaoNW650YiedyzF6EGB/XTQ6?=
+ =?us-ascii?Q?mtosqXpfLqnyzgMeC283ij7f3CCvJT17DEHdaUVxvmH0y/O2civi6b7uNgZe?=
+ =?us-ascii?Q?WxASQ2aliORPslL7io9q9fHYEX+4TjDp/yxJXBGvBWtPERfr4T61EmwKtiIg?=
+ =?us-ascii?Q?1BC9L0shmk39r1hrJs0RZoCUs+ljWRQB7y6Y8h9CcmV42hSod5spaiqA0LJy?=
+ =?us-ascii?Q?4NEtZbNPDEJEhJSiVVM7xmlVrZ+ONLCKeyB9odW4Sfc8J/4Ad192L23g7VWV?=
+ =?us-ascii?Q?BtaRGpiKc5JePd9Ti+vgaZpo+C3pmes06ZLucUtaGx56jy6fGNghEIbRdw0L?=
+ =?us-ascii?Q?eif87Yvmnb9F1erwu47lWzm/mJZLwo764qYJ+hZbHPfosA/t79Oeb2Loh8rp?=
+ =?us-ascii?Q?J/TYK1Jlnmn3W0rBUssbuTZMv1HPDRmkvTtEZuMoF1ca0hSFyehqMgIcSBP9?=
+ =?us-ascii?Q?Bghp+Haq69a4H4EwlSsd8fZ4/hCFQSBM6B9a/4WcTjT96v6bTtLs8vmSlAN0?=
+ =?us-ascii?Q?KOq7bdWDpvSQWztPbCwYQc/FDP8aJOQQIqO2D7QOIk+Id1CKLZwLtCV2lX6n?=
+ =?us-ascii?Q?ghfBy9GIM3Omll36eBotDvSP9i8ZpI8E3QDCZhLsiMbh+ifc7UM/LQ9ZccXy?=
+ =?us-ascii?Q?/iUvMHVzAhkVdIeF4kXnGH51e664FYHg6MKSG+W/3bR1Q7ATeoeU9WP4OXNS?=
+ =?us-ascii?Q?ywuU3BTiYqlChz47FQWnuLZi+b8ZN0znD/n+dEvO1LNOJA9lfMizARPf+tAI?=
+ =?us-ascii?Q?EqwApAMrlQ0vMDEw4/DqxSUEnvTlSl4KDJ6W52iSiGCwEP5ge5wzBe6RQmg8?=
+ =?us-ascii?Q?hq9UC3esYJHKIOu7c9HHVV8HXwcxnwnD/qJbQ1mO0RDaNXZJWnJSLn9pHdV/?=
+ =?us-ascii?Q?BIOQUyLj20fQUoIbj1bP6zWgqk4tfbsd3XdtaEhtDeTUTXPwTEIdNGfAhe1k?=
+ =?us-ascii?Q?NVjFJoMDCuYBCOWJvG0wedYNOrBPgoAd6yCJr3l1l6IJYwGYE+CVnSIB/TBu?=
+ =?us-ascii?Q?WZlGME2mGQ4lkXnfZA8EJEsZgimNF2qqLZ7h125RXZgGaRiFQyXGpkT/nay9?=
+ =?us-ascii?Q?FwHPAxjhM82cswduYb2KvkY/wV1supOwPPbwHe7/xkDf4lg3jEZXFYD9s7LI?=
+ =?us-ascii?Q?kHs543hqB8Oo8/lMS9wR/zDU2x1T/ddg5Luo+h8xeAMCh21JCy574NYcaQsh?=
+ =?us-ascii?Q?QOO3HPmKrtUdFqKm1Bog8r9xKlHtd23BxKH2GnRL62+9cGm7c56T0U8lVIDR?=
+ =?us-ascii?Q?QC5GnkOLAUdPiLWtgnx15S69X0SOA7Wze+i1kZz/T0UpdKxJd4ZMjfeYUyGe?=
+ =?us-ascii?Q?9p0u4p5tP0weCqEUt+GFv9piPcNEDYgiFyg8qbViB9Npu+4wq2Cs/UwHF0rf?=
+ =?us-ascii?Q?wcqMZw+fhMLkryQkWwzdKVnkU6Z3U6U=3D?=
 X-OriginatorOrg: jaguarmicro.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 689076b0-026c-457f-7c9d-08df66e771ae
+X-MS-Exchange-CrossTenant-Network-Message-Id: e2e74a86-4b4a-4061-8809-08df66e77431
 X-MS-Exchange-CrossTenant-AuthSource: TY0PR06MB5305.apcprd06.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 02:40:34.2833 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 02:40:38.7314 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 1e45a5c2-d3e1-46b3-a0e6-c5ebf6d8ba7b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: HBEqpXJU+baOXnn3OhPvV5CCkC+sd29qjUK98j2Jmsg+BlQa5NFYo7jzbbhfrB0TkVJvlPFhYlIOHmPCP9FT9A0v8su2i/Ov3T+Aq3nsS78=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYNPR06MB8853
+X-MS-Exchange-CrossTenant-UserPrincipalName: FLi4Go9AlU+CcBahC2queNcdNr+jwwTY2V6bkWSHfFuTixrtLr2BwMS3OojvBcN3QFmmd3IRfSCWIcMIfHvmy4YUGmklFtmDOwJhStTKhAM=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUXPR06MB8293
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -126,1472 +126,1381 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Initialize the function at probe: read the firmware version, set the
-device type, get the function index (SFI) and the device attributes,
-negotiate the netdev and offload features, and bind the default CQE
-and interrupt aggregation templates.
+Each Rx or Tx queue is a descriptor ring and a completion ring.
+Rx queue N and Tx queue N use the hardware queue indexes 2N and 2N + 1.
+The rings are registered to the firmware when the queue is set up.
 
-Read the permanent MAC address: a PF gets it from the device
-attributes, a VF asks the firmware, and a random address is used
-when none is set. Reset the L2 filter of a PF, clear the vport context
-and the VLAN filter that a previous user may have left on a VF,
-and program the default MAC address into the device.
-
-Report the device limits and capabilities.
+Starting an Rx queue fills its ring with mbufs and rings the
+doorbell. Stopping a queue disables and resets it in the firmware,
+then releases the mbufs it still owns.
 
 Signed-off-by: Jayden Tian <jayden.tian@jaguarmicro.com>
 ---
  doc/guides/nics/features/jmnd2.ini |   1 +
- doc/guides/nics/jmnd2.rst          |  15 +
- drivers/net/jmnd2/jmnd2.h          | 101 +++-
- drivers/net/jmnd2/jmnd2_common.c   |  18 +
- drivers/net/jmnd2/jmnd2_common.h   |  14 +
- drivers/net/jmnd2/jmnd2_ethdev.c   | 790 +++++++++++++++++++++++++++++
- drivers/net/jmnd2/jmnd2_ethdev.h   |  12 +
- drivers/net/jmnd2/jmnd2_features.c | 116 +++++
- drivers/net/jmnd2/jmnd2_features.h |  85 ++++
- drivers/net/jmnd2/jmnd2_hwrm.c     |  98 ++++
- drivers/net/jmnd2/jmnd2_hwrm.h     |  17 +
- drivers/net/jmnd2/meson.build      |   3 +
- 12 files changed, 1269 insertions(+), 1 deletion(-)
- create mode 100644 drivers/net/jmnd2/jmnd2_common.c
- create mode 100644 drivers/net/jmnd2/jmnd2_common.h
- create mode 100644 drivers/net/jmnd2/jmnd2_ethdev.h
- create mode 100644 drivers/net/jmnd2/jmnd2_features.c
- create mode 100644 drivers/net/jmnd2/jmnd2_features.h
- create mode 100644 drivers/net/jmnd2/jmnd2_hwrm.c
- create mode 100644 drivers/net/jmnd2/jmnd2_hwrm.h
+ doc/guides/nics/jmnd2.rst          |   9 +
+ drivers/net/jmnd2/jmnd2.h          | 149 +++++
+ drivers/net/jmnd2/jmnd2_ethdev.c   |  15 +
+ drivers/net/jmnd2/jmnd2_hwrm.c     |  21 +
+ drivers/net/jmnd2/jmnd2_hwrm.h     |   1 +
+ drivers/net/jmnd2/jmnd2_logs.h     |   5 +
+ drivers/net/jmnd2/jmnd2_rxtx.c     | 904 +++++++++++++++++++++++++++++
+ drivers/net/jmnd2/jmnd2_rxtx.h     | 121 ++++
+ drivers/net/jmnd2/meson.build      |   1 +
+ 10 files changed, 1227 insertions(+)
+ create mode 100644 drivers/net/jmnd2/jmnd2_rxtx.c
+ create mode 100644 drivers/net/jmnd2/jmnd2_rxtx.h
 
 diff --git a/doc/guides/nics/features/jmnd2.ini b/doc/guides/nics/features/jmnd2.ini
-index 07a9f82aad..93b5e0fcfb 100644
+index 93b5e0fcfb..6f51ed86e6 100644
 --- a/doc/guides/nics/features/jmnd2.ini
 +++ b/doc/guides/nics/features/jmnd2.ini
-@@ -4,6 +4,7 @@
- ; Refer to default.ini for the full list of available PMD features.
+@@ -5,6 +5,7 @@
  ;
  [Features]
-+Speed capabilities   = Y
+ Speed capabilities   = Y
++Queue start/stop     = Y
  Linux                = Y
  ARMv8                = Y
  x86-64               = Y
 diff --git a/doc/guides/nics/jmnd2.rst b/doc/guides/nics/jmnd2.rst
-index 6c38ef6358..adfe7f5c08 100644
+index adfe7f5c08..6c7b1ce283 100644
 --- a/doc/guides/nics/jmnd2.rst
 +++ b/doc/guides/nics/jmnd2.rst
-@@ -54,6 +54,14 @@ before the DPDK application starts,
- and a given function cannot be shared with the Linux network stack.
+@@ -59,6 +59,8 @@ Features
+ 
+ Features of the JMND2 PMD are:
+ 
++- Multiple Tx and Rx queues
++- Queue start/stop
+ - Speed capabilities
  
  
-+Features
-+--------
-+
-+Features of the JMND2 PMD are:
-+
-+- Speed capabilities
-+
-+
- .. _jmnd2_limitations:
- 
- Limitations
-@@ -63,6 +71,13 @@ Limitations
+@@ -71,6 +73,13 @@ Limitations
    The PF and VF must be bound to ``vfio-pci``, ``igb_uio`` or ``uio_pci_generic``,
    see :ref:`linux_gsg_binding_kernel`.
  
-+- MAC addresses:
++- Rx and Tx queues:
 +
-+  - ``max_mac_addrs`` is 8 on a VF.
-+    On a PF it is the unicast filter count reported by the firmware,
-+    capped at ``RTE_ETH_NUM_RECEIVE_MAC_ADDR``.
-+  - The default MAC address occupies the first entry of the unicast list.
++  - Runtime queue setup is not supported.
++    Queues can only be configured while the port is stopped.
++  - The requested number of descriptors is clamped to the firmware limit
++    and rounded up to a power of two.
 +
- - 32-bit architectures, FreeBSD and Windows are not supported.
+ - MAC addresses:
  
- 
+   - ``max_mac_addrs`` is 8 on a VF.
 diff --git a/drivers/net/jmnd2/jmnd2.h b/drivers/net/jmnd2/jmnd2.h
-index e58e7bdfe5..e259e88ce7 100644
+index e259e88ce7..1b2a0985e1 100644
 --- a/drivers/net/jmnd2/jmnd2.h
 +++ b/drivers/net/jmnd2/jmnd2.h
-@@ -6,20 +6,119 @@
- #define _JMND2_H_
+@@ -58,6 +58,102 @@
+ #define JMND2_FEATURE_OK 1
+ #define JMND2_DEV_OK 2
  
- #include <stdint.h>
-+#include <unistd.h>
-+#include <sys/queue.h>
-+#include <rte_bitops.h>
-+#include <rte_time.h>
-+#include <rte_pci.h>
-+#include <rte_io.h>
- #include <ethdev_driver.h>
- 
-+#include "jmnd2_cmd_api.h"
- #include "jmnd2_common_core.h"
- #include "jmnd2_common_priv.h"
-+#include "jmnd2_dev_cmds.h"
-+#include "jmnd2_features.h"
- #include "jmnd2_logs.h"
-+#include "jmnd2_common.h"
-+
-+#define COMMON_CAP_TYPE 0x1
-+#define NET_CAP_TYPE 0x2
-+#define RDMA_CAP_TYPE 0x3
-+#define RESOURCE_CAP_TYPE 0x4
-+
-+#define JMND2_MAX_UC_MAC_NUM 8
-+#define JMND2_MAX_MC_MAC_NUM 8
-+
-+#define JMND2_SPEED_CAPA ( \
-+			 RTE_ETH_LINK_SPEED_200G | \
-+			 RTE_ETH_LINK_SPEED_100G | \
-+			 RTE_ETH_LINK_SPEED_25G)
- 
- #define JMND2_DEV_PRIVATE(priv) ((struct jmnd2_priv *)priv)
- 
-+/* QSIZE: number of ring descs */
-+#define JMND2_MIN_QSIZE 64
-+#define JMND2_MAX_QSIZE 8192
-+#define JMND2_QSIZE_ALIGN 2
-+
-+#define JMND2_NUM_VLANS 2
-+#define JMND2_PKT_OVERHEAD_MAX (RTE_ETHER_HDR_LEN + RTE_VLAN_HLEN * JMND2_NUM_VLANS)
-+
-+#define JMND2_MRU_MAX 10240
-+#define JMND2_MRU(mtu)\
-+			((mtu) + JMND2_PKT_OVERHEAD_MAX)
-+
-+#define JMND2_MTU_MAX (JMND2_MRU_MAX - JMND2_PKT_OVERHEAD_MAX)
-+#define JMND2_MAX_PKT_LEN JMND2_MRU_MAX
-+#define JMND2_MIN_RX_BUFSIZE 256
-+#define JMND2_MAX_SFI_NUM 4096
-+
-+#define JMND2_STARTUP 0
-+#define JMND2_FEATURE_OK 1
-+#define JMND2_DEV_OK 2
-+
-+struct jmnd2_cmd_transport_mem {
-+	void *cmd_in_mem;
-+	void *cmd_out_mem;
-+};
-+
-+#define JMND2_VPORT_VF				RTE_BIT32(0)
-+#define JMND2_VPORT_TRUSTED_VF_EN		RTE_BIT32(1)
-+
-+struct jmnd2_vport_info {
-+	uint16_t attr_flag;
-+	uint32_t uc_num;
-+	uint32_t mc_num;
-+	struct rte_ether_addr *uc_addrs;
-+
-+	struct rte_ether_addr *mc_addrs;
-+};
-+
-+struct jmnd2_cmd_chnl {
-+	struct jmnd_cmd_channel *adminq;
-+	struct jmnd_cmd_channel *cmdp;
-+	const struct rte_memzone *entry_base;
-+	uint8_t adminq_valid;
-+	uint8_t cmdp_valid;
-+};
-+
- struct jmnd2_init_info {
- 	struct jmnd_public_data *pub_data;
- };
- 
- struct jmnd2_priv {
--	struct jmnd_public_data *pub_data;
++union jnet_doorbell {
++	uint32_t doorbell;
 +	struct {
-+		void *bar_addr[PCI_MAX_BAR_NUM];
-+		struct jmnd_p_cfg cfg;
-+		struct jmnd2_features features;
-+		struct jmnd2_cmd_chnl cmd_chnl;
-+		uint8_t dev_type;
-+		uint16_t device_id;
-+		uint16_t vendor_id;
-+		uint16_t fw_ver_major;
-+		uint16_t fw_ver_minor;
-+		uint16_t fw_revision;
-+		uint16_t max_queue_size;
-+		struct jmnd2_cmd_transport_mem cmd_mem;
-+		struct jmnd_public_data *pub_data;
-+		struct jmnd2_features fs_cap;
-+	};
-+	uint16_t subsystem_vendor_id;
-+	uint16_t subsystem_device_id;
-+	uint8_t revision_id;
-+	uint16_t max_queue_pairs;
-+	uint16_t started;
-+	/* Device properties. */
-+	uint8_t link_status;
-+	struct jmnd2_vport_info vport_info;
++		uint32_t index : 16;
++		uint32_t vqn : 11;
++		uint32_t debug_trace : 1;
++		uint32_t type : 4;
++	} field;
++};
 +
-+	uint32_t dev_port;			/* Device port number */
-+	uint32_t priv_port;			/* priv code for vnet or jmnd*/
-+	struct jmnd_dev_attr dev_attr;
- };
++struct jnet_stats {
++	uint64_t packets;
++	uint64_t bytes;
++	uint64_t errors;
++	uint64_t multicast;
++	uint64_t broadcast;
++	uint64_t size_bins[8];
++	uint64_t events;
++	uint64_t err_events;
++	uint64_t err_event_type;
++	uint64_t drop_counter_stats;
++	uint64_t max_drop_counter_stats;
++	uint64_t cq_wrap_stats;
++};
++
++struct jnet_tx {
++	uint8_t tx_deferred_start;
++	uint16_t queue_id; /**< DPDK queue index. */
++	uint16_t port_id; /**< Device port identifier. */
++	uint16_t next_buf_id;
++	uint16_t tx_free_thresh;
++	uint64_t offloads;
++	/* Statistics */
++	struct jnet_stats stats;
++	const struct rte_memzone *mz; /**< mem zone to populate TX ring. */
++	const struct rte_memzone *mz_cq;
++	rte_iova_t txq_ring_mem_iova;
++	rte_iova_t cq_ring_mem_iova;
++	void *txq_ring_addr;
++	void *cq_ring_addr;
++};
++
++struct jnet_rx {
++	struct rte_mempool *mpool; /**< mempool for mbuf allocation */
++	uint8_t rx_deferred_start;
++	uint8_t rx_offset_padding;
++	uint16_t queue_id; /**< DPDK queue index. */
++	uint16_t port_id; /**< Device port identifier. */
++	uint16_t next_buf_id;
++	uint16_t rx_free_thresh;
++	struct rte_mbuf			fake_mbuf;
++	/* reserve num for eq, installed buffer des equal to que_nentries subtract evt_rsv*/
++	uint16_t evt_rsv;
++	/* Statistics */
++	struct jnet_stats stats;
++	const struct rte_memzone *mz; /**< mem zone to populate RX ring. */
++	const struct rte_memzone *mz_cq;
++	rte_iova_t rxq_ring_mem_iova;
++	rte_iova_t cq_ring_mem_iova;
++	void *rxq_ring_addr;
++	void *cq_ring_addr;
++};
++
++struct que_desc_extra {
++	void *cookie;
++};
++
++struct jmnd2_priv;
++
++#define JMND2_CQ_WRAP_CNT 1
++struct __rte_cache_aligned jnet_queue {
++	uint8_t swq_started;/*0: stopped, 1: started*/
++	uint8_t last_evt_seq;
++	uint16_t queue_index;
++	uint16_t que_nentries;
++	uint16_t cq_cons_idx;
++	uint16_t cq_nentries;
++	uint16_t que_free_cnt;
++	uint16_t que_avail_idx;
++	uint16_t que_ring_size;
++	uint16_t cq_wrap_cnt;
++	uint32_t que_ring_mem_size;
++	uint32_t cq_ring_mem_size;
++	uint32_t mbuf_addr_offset;
++	uint16_t cq_doorbell_idx;
++	uint16_t cq_cons_buf_idx;
++	union {
++		struct jnet_rx rxq;
++		struct jnet_tx txq;
++	};
++	rte_iova_t que_ring_mem;
++	uint32_t *doorbell_addr;
++	struct jmnd2_priv *hw;
++	alignas(RTE_CACHE_LINE_SIZE) struct que_desc_extra que_descx[];
++};
++
+ struct jmnd2_cmd_transport_mem {
+ 	void *cmd_in_mem;
+ 	void *cmd_out_mem;
+@@ -121,4 +217,57 @@ struct jmnd2_priv {
+ #define JMND2_PF(vport)		(!((vport)->attr_flag & JMND2_VPORT_VF))
+ #define JMND2_VF(vport)		((vport)->attr_flag & JMND2_VPORT_VF)
  
-+#define JMND2_PF(vport)		(!((vport)->attr_flag & JMND2_VPORT_VF))
-+#define JMND2_VF(vport)		((vport)->attr_flag & JMND2_VPORT_VF)
++enum { JNET_RQ = 0, JNET_TQ = 1 };
++
++static inline int
++jnet_get_queue_type(uint16_t vq_idx)
++{
++	if (vq_idx % 2 == 0)
++		return JNET_RQ;
++	else
++		return JNET_TQ;
++}
++
++static inline struct jnet_queue *
++jmnd2_get_jnet_queue(const struct rte_eth_dev *dev, uint16_t queue_idx)
++{
++	if (queue_idx % 2 == 0)
++		return dev->data->rx_queues[queue_idx / 2];
++	else
++		return dev->data->tx_queues[queue_idx / 2];
++}
++
++#define JNET_QUEUE_MAX_NAME_SZ 64
++#define JNET_SQ_BD_SZ 16
++#define JNET_SCQ_BD_SZ 16
++#define JNET_RQ_BD_SZ 16
++#define JNET_RCQ_BD_SZ 32
++#define JNET_EQ_SIZE 8 /* must be even */
++#define JNET_HW_BD_BASESIZE 16
++#define JNET_QUEUE_ADDR_ALIGN 4096
++
++#define JMND2_MBUF_ADDR(mbuf_addr, jq)   \
++	((uint64_t)(*(uintptr_t *)((uintptr_t)(mbuf_addr) + (jq)->mbuf_addr_offset)))
++
++#define jnet_rxq_to_que(rxq_p) container_of(rxq_p, struct jnet_queue, rxq)
++
++#define JMND_TX_DIR 0
++#define JMND_RX_DIR 1
++#define JMND_DOORBELL_RQ 0
++#define JMND_DOORBELL_SQ 1
++#define JMND_DOORBELL_RX_CQ 2
++#define JMND_DOORBELL_TX_CQ 3
++
++static inline void
++jnet_doorbell_rq(struct jnet_queue *jq)
++{
++	union jnet_doorbell db = {0};
++
++	db.field.type = JMND_DOORBELL_RQ;
++	db.field.index = jq->que_avail_idx;
++	db.field.vqn = jq->queue_index;
++
++	rte_write32(db.doorbell, jq->doorbell_addr);
++}
 +
  #endif
-diff --git a/drivers/net/jmnd2/jmnd2_common.c b/drivers/net/jmnd2/jmnd2_common.c
-new file mode 100644
-index 0000000000..78dcf0feb3
---- /dev/null
-+++ b/drivers/net/jmnd2/jmnd2_common.c
-@@ -0,0 +1,18 @@
-+/* SPDX-License-Identifier: BSD-3-Clause
-+ * Copyright(c) 2026 Shenzhen Yunbao Microsystems Co., Ltd.
-+ * All rights reserved.
-+ */
-+#include <rte_pci.h>
-+#include <bus_driver.h>
-+#include <bus_pci_driver.h>
-+#include "jmnd2_common.h"
-+#include "jmnd2_ethdev.h"
-+#include "jmnd2.h"
-+
-+struct jmnd_cmd_channel *
-+jmnd2_get_cmd_channel(struct rte_eth_dev *dev)
-+{
-+	struct jmnd2_priv *priv = dev->data->dev_private;
-+
-+	return priv->pub_data->cmd_channel;
-+}
-diff --git a/drivers/net/jmnd2/jmnd2_common.h b/drivers/net/jmnd2/jmnd2_common.h
-new file mode 100644
-index 0000000000..7a37cec9e5
---- /dev/null
-+++ b/drivers/net/jmnd2/jmnd2_common.h
-@@ -0,0 +1,14 @@
-+/* SPDX-License-Identifier: BSD-3-Clause
-+ * Copyright(c) 2026 Shenzhen Yunbao Microsystems Co., Ltd.
-+ * All rights reserved.
-+ */
-+#ifndef _JMND2_COMMON_H_
-+#define _JMND2_COMMON_H_
-+
-+#include "ethdev_driver.h"
-+#include "jmnd2_dev_cmds.h"
-+
-+struct jmnd_cmd_channel *
-+jmnd2_get_cmd_channel(struct rte_eth_dev *dev);
-+
-+#endif
 diff --git a/drivers/net/jmnd2/jmnd2_ethdev.c b/drivers/net/jmnd2/jmnd2_ethdev.c
-index 7a97be4258..ac8b20afe6 100644
+index ac8b20afe6..fb635b7efb 100644
 --- a/drivers/net/jmnd2/jmnd2_ethdev.c
 +++ b/drivers/net/jmnd2/jmnd2_ethdev.c
-@@ -2,16 +2,42 @@
-  * Copyright(c) 2026 Shenzhen Yunbao Microsystems Co., Ltd.
-  * All rights reserved.
-  */
-+#include <inttypes.h>
-+#include <sys/queue.h>
-+#include <stdio.h>
-+#include <errno.h>
-+#include <stdint.h>
-+#include <stdlib.h>
-+#include <stdarg.h>
-+
- #include <rte_common.h>
-+#include <rte_interrupts.h>
-+#include <rte_byteorder.h>
-+#include <rte_debug.h>
- #include <rte_pci.h>
- #include <rte_bus_pci.h>
-+#include <rte_ether.h>
- #include <ethdev_driver.h>
- #include <ethdev_pci.h>
-+#include <rte_memory.h>
- #include <rte_eal.h>
-+#include <rte_errno.h>
-+#include <rte_malloc.h>
-+#include <rte_dev.h>
+@@ -26,6 +26,7 @@
+ #include <rte_dev.h>
  
  #include "jmnd2.h"
++#include "jmnd2_rxtx.h"
  #include "jmnd2_logs.h"
  #include "jmnd2_common_core.h"
-+#include "jmnd2_features.h"
-+#include "jmnd2_ethdev.h"
-+#include "jmnd2_common.h"
+ #include "jmnd2_features.h"
+@@ -228,6 +229,12 @@ jmnd2_dev_close(struct rte_eth_dev *dev)
+ 	if (ret != 0)
+ 		JMND2_DRV_LOG(ERR, "jmnd2 unbind templates fail");
+ 
++	for (int i = 0; i < dev->data->nb_rx_queues; i++)
++		jmnd2_free_one_queue(dev, i * 2);
++
++	for (int i = 0; i < dev->data->nb_tx_queues; i++)
++		jmnd2_free_one_queue(dev, i * 2 + 1);
++
+ 	if (dev->data->mac_addrs) {
+ 		rte_free(dev->data->mac_addrs);
+ 		dev->data->mac_addrs = NULL;
+@@ -500,6 +507,14 @@ jmnd2_default_mac_addr_set(struct rte_eth_dev *dev, struct rte_ether_addr *mac_a
+ static const struct eth_dev_ops jmnd2_eth_ops = {
+ 	.dev_close = jmnd2_dev_close,
+ 	.dev_infos_get = jmnd2_infos_get,
++	.rx_queue_start = jmnd2_rx_queue_start,
++	.rx_queue_stop = jmnd2_rx_queue_stop,
++	.tx_queue_start = jmnd2_tx_queue_start,
++	.tx_queue_stop = jmnd2_tx_queue_stop,
++	.rx_queue_setup = jmnd2_rx_queue_setup,
++	.rx_queue_release = jmnd2_rx_queue_release,
++	.tx_queue_setup = jmnd2_tx_queue_setup,
++	.tx_queue_release = jmnd2_tx_queue_release,
+ };
+ 
+ static void
+diff --git a/drivers/net/jmnd2/jmnd2_hwrm.c b/drivers/net/jmnd2/jmnd2_hwrm.c
+index 5ca67ef6f1..2037bd50d7 100644
+--- a/drivers/net/jmnd2/jmnd2_hwrm.c
++++ b/drivers/net/jmnd2/jmnd2_hwrm.c
+@@ -34,6 +34,27 @@ jmnd2_hwrm_get_dev_sfi(struct rte_eth_dev *dev, uint16_t command_op, uint32_t va
+ 	return ret;
+ }
+ 
++int
++jmnd2_hwrm_queue_enable(struct jmnd2_priv *hw, uint16_t qid, uint16_t enable)
++{
++	int ret;
++	uint64_t cmd_in[RTE_ALIGN_CEIL(sizeof(struct jmnd_cmd_input_header) +
++				       sizeof(struct jmnd_cmd_qid_set_info),
++				       sizeof(uint64_t)) / sizeof(uint64_t)] = {0};
++	uint64_t cmd_out[RTE_ALIGN_CEIL(sizeof(struct jmnd_cmd_output_header) +
++					sizeof(struct jmnd_cmd_io_queue_result),
++					sizeof(uint64_t)) / sizeof(uint64_t)] = {0};
++
++	/* Use per-call buffers to avoid clobbering shared cmd_mem from the LSC thread. */
++	ret = jmnd2_cmd_fw_queue_enable(hw->pub_data->cmd_channel, cmd_in,
++				       cmd_out, hw->dev_attr.vnic_id, qid,
++				       enable);
++	if (ret)
++		JMND2_INIT_LOG(ERR, "Queue %s operation failed: port=%u qid=%u (error=%d)",
++			       (enable == 0) ? "disable" : "enable", hw->dev_port, qid, ret);
++	return ret;
++}
++
+ int
+ jmnd2_hwrm_set_dev_type(struct jmnd2_priv *hw, uint16_t dev_type)
+ {
+diff --git a/drivers/net/jmnd2/jmnd2_hwrm.h b/drivers/net/jmnd2/jmnd2_hwrm.h
+index 1fef571021..534c9e195b 100644
+--- a/drivers/net/jmnd2/jmnd2_hwrm.h
++++ b/drivers/net/jmnd2/jmnd2_hwrm.h
+@@ -11,6 +11,7 @@
+ 
+ int jmnd2_hwrm_get_dev_sfi(struct rte_eth_dev *dev, uint16_t command_op, uint32_t value,
+ 			   uint16_t *sfi);
++int jmnd2_hwrm_queue_enable(struct jmnd2_priv *hw, uint16_t qid, uint16_t enable);
+ int jmnd2_hwrm_set_dev_type(struct jmnd2_priv *hw, uint16_t dev_type);
+ 
+ int jmnd2_hwrm_set_cacheline_size(struct jmnd2_priv *hw, uint16_t size);
+diff --git a/drivers/net/jmnd2/jmnd2_logs.h b/drivers/net/jmnd2/jmnd2_logs.h
+index 30d75481f4..0ab5a8ba33 100644
+--- a/drivers/net/jmnd2/jmnd2_logs.h
++++ b/drivers/net/jmnd2/jmnd2_logs.h
+@@ -18,7 +18,12 @@ extern int jmnd2_logtype_driver;
+ #define JMND2_INIT_LOG_RAW(level, ...) \
+ 	RTE_LOG_LINE(level, JMND2_INIT, __VA_ARGS__)
+ 
++#define JMND2_INIT_FUNC_TRACE() JMND2_INIT_LOG(DEBUG, ">>")
++
+ #define JMND2_DRV_LOG(level, ...) \
+ 	RTE_LOG_LINE_PREFIX(level, JMND2_DRIVER, "%s(): ", __func__, __VA_ARGS__)
+ 
++#define JMND2_TX_LOG(level, ...) \
++	RTE_LOG_DP_LINE_PREFIX(level, JMND2_DRIVER, "%s() tx: ", __func__, __VA_ARGS__)
++
+ #endif /* _JMND2_LOGS_H_ */
+diff --git a/drivers/net/jmnd2/jmnd2_rxtx.c b/drivers/net/jmnd2/jmnd2_rxtx.c
+new file mode 100644
+index 0000000000..09ccc5f16b
+--- /dev/null
++++ b/drivers/net/jmnd2/jmnd2_rxtx.c
+@@ -0,0 +1,904 @@
++/* SPDX-License-Identifier: BSD-3-Clause
++ * Copyright(c) 2026 Shenzhen Yunbao Microsystems Co., Ltd.
++ * All rights reserved.
++ *
++ * Small portions derived from code Copyright(c) 2014-2018 Netronome Systems, Inc.
++ * and Copyright(c) 2010-2015 Intel Corporation.
++ */
++#include <inttypes.h>
++#include <stdlib.h>
++
++#include <ethdev_driver.h>
++#include <rte_eal.h>
++#include <rte_errno.h>
++#include <rte_malloc.h>
++#include <rte_net.h>
++#include <rte_string_fns.h>
++
++#include "jmnd2_rxtx.h"
 +#include "jmnd2_common_chl.h"
 +#include "jmnd2_hwrm.h"
 +
-+/* Vector value used to disable MSI for queue. */
-+#define JMND2_MSI_NO_VECTOR 0xFFFF
-+#define JMND2_JNET_DEFAULT_TEMPL_ID 0xFFFF /* jnet use 8-15 templ */
-+#define JMND2_JNET_DEFAULT_AGG_CNT 8
- 
- static const struct rte_pci_id pci_id_jmnd2_map[] = {
- 	{ RTE_PCI_DEVICE(PCI_VENDOR_ID_JMND, PCI_DEVICE_ID_JMND2_PF) },
-@@ -21,25 +47,679 @@ static const struct rte_pci_id pci_id_jmnd2_map[] = {
- 	},
- };
- 
-+/* Default interrupt moderation templates */
-+static const struct jmnd_set_intr_agg_templ jmnd2_intr_mod_templ[] = {
-+	{
-+		.templ_id = JMND2_JNET_DEFAULT_TEMPL_ID,
-+		.coalesced_frames = JMND2_DEFAULT_FRAMES_MAX,
-+		.intr_timer_min = JMND2_DEFAULT_INTR_MIN,
-+		.intr_timer_max = JMND2_DEFAULT_INTR_MAX,
-+		.dir = JMND2_TX,
-+	},
-+	{
-+		.templ_id = JMND2_JNET_DEFAULT_TEMPL_ID,
-+		.coalesced_frames = JMND2_DEFAULT_FRAMES_MAX,
-+		.intr_timer_min = JMND2_DEFAULT_INTR_MIN,
-+		.intr_timer_max = JMND2_DEFAULT_INTR_MAX,
-+		.dir = JMND2_RX,
-+	},
-+};
-+
-+/* Default CQE aggregation templates */
-+static const struct jmnd_set_cqe_agg_templ jmnd2_cqe_agg_templ[] = {
-+	{
-+		.templ_id = JMND2_JNET_DEFAULT_TEMPL_ID,
-+		.dir = JMND2_TX,
-+		.agg_timeout = JMND2_DEFAULT_AGG_TIMEOUT,
-+		.agg_count = JMND2_JNET_DEFAULT_AGG_CNT,
-+	},
-+	{
-+		.templ_id = JMND2_JNET_DEFAULT_TEMPL_ID,
-+		.dir = JMND2_RX,
-+		.agg_timeout = JMND2_DEFAULT_AGG_TIMEOUT,
-+		.agg_count = JMND2_JNET_DEFAULT_AGG_CNT,
-+	},
-+};
-+
-+static void
-+jmnd2_mac_swap(struct jmnd_mac *jmac)
++void
++jmnd2_init_jq_ring(struct rte_eth_dev *dev, uint16_t queue_idx)
 +{
-+	for (uint8_t idx = 0, tmp; idx < 3; idx++) {
-+		tmp = jmac->mac[idx];
-+		jmac->mac[idx] = jmac->mac[5 - idx];
-+		jmac->mac[5 - idx] = tmp;
++	int queue_type = jnet_get_queue_type(queue_idx);
++	struct jnet_queue *jq = jmnd2_get_jnet_queue(dev, queue_idx);
++	struct jnet_rx *rxq = NULL;
++	struct jnet_tx *txq = NULL;
++
++	if (!jq) {
++		JMND2_INIT_LOG(ERR, "port[%u] has no queue[%u], need alloct first.",
++			       dev->data->port_id, queue_idx);
++		return;
 +	}
++
++	if (queue_type == JNET_RQ) {
++		rxq = &jq->rxq;
++		rxq->next_buf_id = 0;
++		jq->que_free_cnt = jq->que_nentries - rxq->evt_rsv;
++		memset(rxq->mz->addr, 0, rxq->mz->len);
++		memset(rxq->mz_cq->addr, 0, rxq->mz_cq->len);
++	} else {
++		txq = &jq->txq;
++		txq->next_buf_id = 0;
++		jq->que_free_cnt = jq->que_nentries - SQ_RSV_CNT;
++		memset(txq->mz->addr, 0, txq->mz->len);
++		memset(txq->mz_cq->addr, 0, txq->mz_cq->len);
++	}
++
++	jq->last_evt_seq = 0;
++	jq->cq_wrap_cnt = JMND2_CQ_WRAP_CNT;
++	jq->cq_cons_idx = 0;
++	jq->que_avail_idx = 0;
++	jq->cq_doorbell_idx = 0;
++	jq->cq_cons_buf_idx = 0;
++	memset(jq->que_descx, 0, sizeof(struct que_desc_extra) * jq->que_nentries);
 +}
 +
++/*
++ * queue_index: index of queues, even value means rx, odd value means tx;
++ *
++ * return: 0 -> success
++ *         non-0 -> failed
++ */
 +static int
-+jmnd2_negotiate_all_features(struct rte_eth_dev *eth_dev)
++jmnd2_alloc_jq_ring(struct rte_eth_dev *dev, uint16_t queue_index)
 +{
-+	struct jmnd2_priv *priv = JMND2_DEV_PRIVATE(eth_dev->data->dev_private);
-+	uint64_t req_netdev_fs = priv->features.netdev;
-+	uint64_t req_offloads_fs = priv->features.offloads;
-+	int ret;
++	char mz_nm[JNET_QUEUE_MAX_NAME_SZ];
++	char mz_cq_nm[JNET_QUEUE_MAX_NAME_SZ];
++	const struct rte_memzone *mz = NULL;
++	const struct rte_memzone *mz_cq = NULL;
 +
-+	ret = jmnd2_negotiate_features(eth_dev, JMND2_F_OP_NETDEV,
-+				       req_netdev_fs, &priv->fs_cap.netdev, &priv->features.netdev);
-+	if (ret) {
-+		JMND2_INIT_LOG(ERR, "port %d nego net features failed! 0x%" PRIx64 "-0x%" PRIx64 ", ret=%d.",
-+			       eth_dev->data->port_id, req_netdev_fs, priv->features.netdev, ret);
-+		return ret;
++	struct jnet_rx *rxq = NULL;
++	struct jnet_tx *txq = NULL;
++	struct jnet_queue *jq = jmnd2_get_jnet_queue(dev, queue_index);
++	int queue_type = jnet_get_queue_type(queue_index);
++	int numa_node = dev->device->numa_node;
++
++	snprintf(mz_nm, sizeof(mz_nm), "port%d_q%d", dev->data->port_id, queue_index);
++	snprintf(mz_cq_nm, sizeof(mz_cq_nm), "port%d_cq%d", dev->data->port_id, queue_index);
++
++	JMND2_INIT_LOG(DEBUG, "%s queue mem size: 0x%x,cq mem size: 0x%x",
++		       mz_nm, jq->que_ring_mem_size, jq->cq_ring_mem_size);
++
++	mz = rte_memzone_reserve_aligned(mz_nm, jq->que_ring_mem_size, numa_node,
++					 RTE_MEMZONE_IOVA_CONTIG, JNET_QUEUE_ADDR_ALIGN);
++	if (mz == NULL) {
++		JMND2_INIT_LOG(ERR, "fail to alloc mz_nm:%s! mem size:0x%x.",
++			       mz_nm, jq->que_ring_mem_size);
++		return -ENOMEM;
 +	}
-+	priv->fs_cap.netdev &= JMND2_PMD_SUPPORTED_NETDEV_FEATURES;
-+
-+	ret = jmnd2_negotiate_features(eth_dev, JMND2_F_OP_OFFLOAD, req_offloads_fs,
-+				       &priv->fs_cap.offloads, &priv->features.offloads);
-+	if (ret) {
-+		JMND2_INIT_LOG(ERR,
-+			       "port %d nego offload features failed! 0x%" PRIx64 "-0x%" PRIx64
-+			       ", ret=%d.", eth_dev->data->port_id, req_offloads_fs,
-+			       priv->features.offloads, ret);
-+		return ret;
++	mz_cq = rte_memzone_reserve_aligned(mz_cq_nm, jq->cq_ring_mem_size, numa_node,
++					    RTE_MEMZONE_IOVA_CONTIG, JNET_QUEUE_ADDR_ALIGN);
++	if (mz_cq == NULL) {
++		rte_memzone_free(mz);
++		JMND2_INIT_LOG(ERR, "fail to alloc mz_cq_nm:%s! mem size:0x%x.",
++			       mz_cq_nm, jq->cq_ring_mem_size);
++		return -ENOMEM;
 +	}
-+	priv->fs_cap.offloads &= JMND2_PMD_SUPPORTED_OFFLOAD_FEATURES;
 +
-+#if defined(RTE_ARCH_ARM64) || defined(RTE_ARCH_ARM)
-+	ret = jmnd2_hwrm_set_cacheline_size(priv, RTE_CACHE_LINE_SIZE);
-+	if (ret) {
-+		JMND2_INIT_LOG(ERR, "port %u set cacheline size failed, ret=%d.",
-+			eth_dev->data->port_id, ret);
-+		return ret;
++	JMND2_INIT_LOG(DEBUG, "%s q addr %p,iova: 0x%" PRIx64, mz_nm, mz->addr, mz->iova);
++	JMND2_INIT_LOG(DEBUG, "%s cq addr %p,iova: 0x%" PRIx64, mz_cq_nm, mz_cq->addr, mz_cq->iova);
++
++	if (queue_type == JNET_RQ) {
++		rxq = &jq->rxq;
++		rxq->rxq_ring_addr = mz->addr;
++		rxq->rxq_ring_mem_iova = mz->iova;
++		rxq->cq_ring_addr = mz_cq->addr;
++		rxq->cq_ring_mem_iova = mz_cq->iova;
++		rxq->port_id = dev->data->port_id;
++		rxq->mz = mz;
++		rxq->mz_cq = mz_cq;
++		rxq->queue_id = queue_index / 2;
++		rxq->evt_rsv = JNET_EQ_SIZE;
++	} else {
++		txq = &jq->txq;
++		txq->txq_ring_addr = mz->addr;
++		txq->txq_ring_mem_iova = mz->iova;
++		txq->cq_ring_addr = mz_cq->addr;
++		txq->cq_ring_mem_iova = mz_cq->iova;
++		txq->port_id = dev->data->port_id;
++		txq->mz = mz;
++		txq->mz_cq = mz_cq;
++		txq->queue_id = queue_index / 2;
 +	}
-+#endif
 +
++	jmnd2_init_jq_ring(dev, queue_index);
 +	return 0;
 +}
 +
-+static int
-+jmnd2_setup_net_features(struct rte_eth_dev *eth_dev)
++/*
++ * queue_id: index of (tx or rx) queues;
++ * queue_nentries: number of 16B entries;
++ * queue_type: tx or rx;
++ *
++ * return: 0 -> alloc success
++ *         non-0 -> alloc failed
++ */
++int
++jmnd2_alloc_one_queue(struct rte_eth_dev *dev, uint16_t queue_id, uint16_t queue_nentries,
++		      int queue_type, int socket_id)
 +{
-+	uint16_t i, templ_cnt;
-+	int ret;
-+	struct jmnd_set_cqe_agg_templ cqe_info;
-+	struct jmnd_set_intr_agg_templ intr_info;
-+	struct jmnd2_priv *priv = JMND2_DEV_PRIVATE(eth_dev->data->dev_private);
-+	uint16_t cqe_padd_en = 0;
-+
-+	templ_cnt = RTE_DIM(jmnd2_cqe_agg_templ);
-+	for (i = 0; i < templ_cnt; i++) {
-+		cqe_info = jmnd2_cqe_agg_templ[i];
-+		cqe_info.sfi = priv->dev_attr.vnic_id;
-+		ret = jmnd2_set_dev_cqe_templates(eth_dev, 0, &cqe_info);
-+		if (ret != 0) {
-+			JMND2_DRV_LOG(ERR, "[port%u] set cqe agg templ fail, ret=%d",
-+				      eth_dev->data->port_id, ret);
-+			return ret;
-+		}
-+	}
-+
-+	templ_cnt = RTE_DIM(jmnd2_intr_mod_templ);
-+	for (i = 0; i < templ_cnt; i++) {
-+		intr_info = jmnd2_intr_mod_templ[i];
-+		intr_info.sfi = priv->dev_attr.vnic_id;
-+		ret = jmnd2_set_dev_intr_templates(eth_dev, 0, &intr_info);
-+		if (ret != 0) {
-+			JMND2_DRV_LOG(ERR, "[port%u] set intr agg templ fail, ret=%d",
-+				      eth_dev->data->port_id, ret);
-+			return ret;
-+		}
-+	}
-+
-+	priv->features.net_global_features = 0;
-+	ret = jmnd2_get_net_feature(eth_dev, JMND2_NET_FEAT_OP_RX_CQE_PADDING, &cqe_padd_en);
-+	if (ret != 0) {
-+		JMND2_DRV_LOG(ERR, "[port%u] get rx cqe padding stat failed, ret=%d",
-+			      eth_dev->data->port_id, ret);
-+		return ret;
-+	}
-+
-+	if (cqe_padd_en != 0)
-+		priv->features.net_global_features |= JMND2_GLOBAL_F_RX_CQE_PADDING;
-+
-+	ret = jmnd2_get_net_feature(eth_dev, JMND2_NET_FEAT_OP_TX_CQE_PADDING, &cqe_padd_en);
-+	if (ret != 0) {
-+		JMND2_DRV_LOG(ERR, "[port%u] get tx cqe padding stat failed, ret=%d",
-+			      eth_dev->data->port_id, ret);
-+		return ret;
-+	}
-+	if (cqe_padd_en != 0)
-+		priv->features.net_global_features |= JMND2_GLOBAL_F_TX_CQE_PADDING;
-+
-+	return 0;
-+}
-+
-+static int
-+jmnd2_unbind_net_templates(struct rte_eth_dev *eth_dev)
-+{
-+	int ret;
-+
-+	ret = jmnd2_dev_unbind_templates(eth_dev, JMND_OPC_DEV_UNBIND_INTR_AGG_TEMPL,
-+					 JMND2_TEMPL_RX | JMND2_TEMPL_TX);
-+	if (ret != 0) {
-+		JMND2_DRV_LOG(ERR, "[port%u] unbind intr agg templ fail, ret=%d",
-+			      eth_dev->data->port_id, ret);
-+		return ret;
-+	}
-+
-+	ret = jmnd2_dev_unbind_templates(eth_dev, JMND_OPC_DEV_UNBIND_CQE_AGG_TEMPL,
-+					 JMND2_TEMPL_RX | JMND2_TEMPL_TX);
-+	if (ret != 0) {
-+		JMND2_DRV_LOG(ERR, "[port%u] unbind cqe agg templ fail, ret=%d",
-+			      eth_dev->data->port_id, ret);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
- static int
- jmnd2_dev_close(struct rte_eth_dev *dev)
- {
-+	struct jmnd2_priv *priv = JMND2_DEV_PRIVATE(dev->data->dev_private);
++	char jq_name[JNET_QUEUE_MAX_NAME_SZ];
++	struct jmnd2_priv *hw = JMND2_DEV_PRIVATE(dev->data->dev_private);
++	struct jnet_queue *jq = NULL;
 +	int ret = 0;
++	uint32_t size = 0;
++	uint16_t rsv_entries, que_nentries;
++	uint32_t q_idx;
 +
- 	JMND2_DRV_LOG(DEBUG, "port %u dev close, process type %u", dev->data->port_id,
- 		      rte_eal_process_type());
- 
-+	if (rte_eal_process_type() != RTE_PROC_PRIMARY)
-+		return 0;
-+
-+	ret = jmnd2_unbind_net_templates(dev);
-+	if (ret != 0)
-+		JMND2_DRV_LOG(ERR, "jmnd2 unbind templates fail");
-+
-+	if (dev->data->mac_addrs) {
-+		rte_free(dev->data->mac_addrs);
-+		dev->data->mac_addrs = NULL;
++	if (queue_nentries > hw->max_queue_size) {
++		JMND2_INIT_LOG(ERR, "err queue_nentries exceeds the HW capability! (%u>%u).",
++			       queue_nentries, hw->max_queue_size);
++		queue_nentries = hw->max_queue_size;
 +	}
 +
-+	if (priv->cmd_mem.cmd_in_mem) {
-+		rte_free(priv->cmd_mem.cmd_in_mem);
-+		priv->cmd_mem.cmd_in_mem = NULL;
++	if (!rte_is_power_of_2(queue_nentries))
++		queue_nentries = rte_align32pow2(queue_nentries);
++
++	que_nentries = queue_nentries <= JMND2_MAX_QSIZE ? queue_nentries : JMND2_MAX_QSIZE;
++
++	if (queue_type == JNET_RQ) {
++		rsv_entries = JMND2_RX_DESCS_PER_LOOP_VEC;
++		q_idx = 2 * queue_id;
++	} else {
++		rsv_entries = 0;
++		q_idx = 2 * queue_id + 1;
 +	}
 +
-+	if (priv->cmd_mem.cmd_out_mem) {
-+		rte_free(priv->cmd_mem.cmd_out_mem);
-+		priv->cmd_mem.cmd_out_mem = NULL;
++	snprintf(jq_name, sizeof(jq_name), "port%d_q%d", dev->data->port_id, q_idx);
++	size = RTE_ALIGN_CEIL(sizeof(struct jnet_queue) + (que_nentries + rsv_entries) *
++								  sizeof(struct que_desc_extra),
++			      RTE_CACHE_LINE_SIZE);
++	jq = rte_zmalloc_socket(jq_name, size, RTE_CACHE_LINE_SIZE, socket_id);
++	if (jq == NULL) {
++		JMND2_INIT_LOG(ERR, "%s alloc jq failed!! need mem size:0x%x.", jq_name, size);
++		return -ENOMEM;
 +	}
-+	rte_free(priv->vport_info.uc_addrs);
-+	priv->vport_info.uc_addrs = NULL;
++	jq->que_nentries = que_nentries;
++	jq->hw = hw;
++	jq->queue_index = q_idx;
++	jq->cq_wrap_cnt = JMND2_CQ_WRAP_CNT;
++	jq->que_avail_idx = 0;
++	if (rte_eal_iova_mode() == RTE_IOVA_VA)
++		jq->mbuf_addr_offset = offsetof(struct rte_mbuf, buf_addr);
++	else
++		jq->mbuf_addr_offset = offsetof(struct rte_mbuf, buf_iova);
++	jq->doorbell_addr = (uint32_t *)hw->cfg.p_net_cfg_space;
++	jq->swq_started = 0;
 +
-+	rte_free(priv->vport_info.mc_addrs);
-+	priv->vport_info.mc_addrs = NULL;
++	/* HW device's default rq/sq and rcq/tcq ring entry base size are both 16B and
++	 * HW device allowed max rcq/tcq nentries is 32K. Due to 64B rx cqe supporting,
++	 * rcq ring size should be 4*rq ring size (max rq/sq ring size is 8K * 16B).
++	 */
 +
++	if (queue_type == JNET_RQ) {
++		jq->que_ring_mem_size = jq->que_nentries * JNET_RQ_BD_SZ;
++		/* PMD: rcq nentries should be 2*rq nentries for 64B rx cqe supporting. */
++		jq->cq_nentries = jq->que_nentries * 2;
++		jq->cq_ring_mem_size = (jq->cq_nentries + rsv_entries) * JNET_RCQ_BD_SZ;
++		dev->data->rx_queues[queue_id] = jq;
++	} else {
++		/* HW device's default sq and scq ring entry base size are both 16B. */
++		jq->que_nentries = queue_nentries;
++		jq->que_ring_mem_size = jq->que_nentries * JNET_SQ_BD_SZ;
++		/* Due to the need to support CQE padding, the TX CQE will */
++		/* be 4 times the size of the SQE. */
++		jq->cq_nentries = jq->que_nentries * SQ_CQE_MULT;
++		jq->cq_ring_mem_size = jq->cq_nentries * JNET_SCQ_BD_SZ;
++		dev->data->tx_queues[queue_id] = jq;
++	}
++
++	ret = jmnd2_alloc_jq_ring(dev, q_idx);
++	if (ret)
++		goto free_jq;
++
++	ret = jmnd2_hw_queues_manage(dev, JMND_OPC_CREATE_QUEUE, q_idx, 1);
++	if (ret)
++		goto free_jq;
++
++	JMND2_INIT_LOG(DEBUG,
++		       "setup queue: %s on socket %d, queue_size =%u, queue type=%u done.",
++		       jq_name, socket_id, queue_nentries, queue_type);
++	return 0;
++
++free_jq:
++	jmnd2_free_one_queue(dev, q_idx);
++	JMND2_INIT_LOG(ERR,
++		"setup queue: %s on socket %d, queue_size =%u, queue type=%u failed.(ret=%d).",
++		jq_name, socket_id, queue_nentries, queue_type, ret);
 +	return ret;
 +}
 +
-+static int
-+jmnd2_infos_get(struct rte_eth_dev *dev, struct rte_eth_dev_info *info)
++void
++jmnd2_free_one_queue(struct rte_eth_dev *dev, uint16_t queue_idx)
 +{
-+	struct jmnd2_priv *priv = JMND2_DEV_PRIVATE(dev->data->dev_private);
++	struct jnet_queue *jq = jmnd2_get_jnet_queue(dev, queue_idx);
++	int queue_type = jnet_get_queue_type(queue_idx);
 +
-+	info->min_rx_bufsize = JMND2_MIN_RX_BUFSIZE;
-+	info->max_rx_pktlen = JMND2_MAX_PKT_LEN;
++	if (jq == NULL)
++		return;
 +
-+	info->min_mtu = RTE_ETHER_MIN_MTU;
-+	info->max_mtu = JMND2_MTU_MAX;
++	/* free jq ring mem*/
++	if (queue_type == JNET_RQ) {
++		rte_memzone_free(jq->rxq.mz);
++		rte_memzone_free(jq->rxq.mz_cq);
++		dev->data->rx_queues[queue_idx / 2] = NULL;
++	} else {
++		rte_memzone_free(jq->txq.mz);
++		rte_memzone_free(jq->txq.mz_cq);
++		dev->data->tx_queues[queue_idx / 2] = NULL;
++	}
 +
-+	/*
-+	 * Since we need one CQ per QP, the limit is the minimum number
-+	 * between the two values.
-+	 */
-+	info->max_rx_queues = priv->max_queue_pairs;
-+	info->max_tx_queues = priv->max_queue_pairs;
-+	info->max_mac_addrs = priv->vport_info.uc_num;
-+	info->speed_capa = JMND2_SPEED_CAPA;
-+
-+	info->rx_desc_lim = (struct rte_eth_desc_lim) {
-+		.nb_max = JMND2_MAX_QSIZE,
-+		.nb_min = JMND2_MIN_QSIZE,
-+		.nb_align = JMND2_QSIZE_ALIGN, /*power of 2*/
-+	};
-+
-+	info->tx_desc_lim = (struct rte_eth_desc_lim) {
-+		.nb_max = JMND2_MAX_QSIZE,
-+		.nb_min = JMND2_MIN_QSIZE,
-+		.nb_align = JMND2_QSIZE_ALIGN, /*power of 2*/
-+	};
-+
-+	info->default_txconf = (struct rte_eth_txconf){
-+		.tx_free_thresh = 32,
-+	};
-+
-+	return 0;
-+}
-+
-+static int
-+jmnd2_vlan_filter_clear(struct rte_eth_dev *dev)
-+{
-+	struct jmnd2_priv *priv = JMND2_DEV_PRIVATE(dev->data->dev_private);
-+	struct jmnd_rx_mode rx_mode = {0};
-+
-+	rx_mode.svport_id = priv->dev_attr.vnic_id;
-+	rx_mode.dvport_id = priv->dev_attr.vnic_id;
-+	rx_mode.vlan_filter = 0;
-+	rx_mode.vlan_range_num = 0;
-+
-+	return jmnd2_cmd_set_rx_mode(jmnd2_get_cmd_channel(dev), &rx_mode,
-+				     JMND_RX_MODE_VLAN_RANGE_SET |
-+				     JMND_RX_MODE_VLAN_FILTER_EN);
++	/* free jq mem */
++	rte_free(jq);
 +}
 +
 +int
-+jmnd2_vport_ctx_clean(struct rte_eth_dev *dev)
++jmnd2_reset_queues(struct rte_eth_dev *dev, uint16_t que_start, uint16_t nb_queues)
 +{
-+	int ret;
-+	uint32_t len = 0;
-+	struct jmnd_cmd_vport_ctx_upd *vport_ctx = NULL;
-+	struct jmnd_cmd_channel *cmd_channel = jmnd2_get_cmd_channel(dev);
++	uint16_t q_idx, max_free_cnt;
++	int queue_type;
++	struct jnet_queue *jq = NULL;
 +
-+	len = sizeof(struct jmnd_cmd_vport_ctx_upd);
-+	len = RTE_ALIGN(len, sizeof(uint32_t));
-+	vport_ctx = calloc(1, len);
-+	if (vport_ctx == NULL) {
-+		JMND2_DRV_LOG(ERR, "vf failed to get vport ctx memory");
-+		return -ENOMEM;
++	for (q_idx = que_start; q_idx < (que_start + nb_queues); q_idx++) {
++		jq = jmnd2_get_jnet_queue(dev, q_idx);
++		queue_type = jnet_get_queue_type(q_idx);
++
++		if (queue_type == JNET_TQ) {
++			jmnd2_xmit_cleanup(jq, jq->que_nentries - jq->que_free_cnt);
++			max_free_cnt = jq->que_nentries - SQ_RSV_CNT;
++		} else {
++			jmnd2_rx_queue_mbufs_release(jq);
++			max_free_cnt = jq->que_nentries - jq->rxq.evt_rsv;
++		}
++
++		if (jq->que_free_cnt != max_free_cnt)
++			JMND2_DRV_LOG(WARNING,
++				"port%u que%u reset, free_cnt:%u not equal to max_free_cnt:%u",
++				dev->data->port_id, q_idx, jq->que_free_cnt, max_free_cnt);
++
++		jmnd2_init_jq_ring(dev, jq->queue_index);
 +	}
 +
-+	vport_ctx->data.uc_chg_flag = 1;
-+	vport_ctx->data.mc_chg_flag = 1;
-+	vport_ctx->data.allmulticast_chg_flag = 1;
-+	vport_ctx->data.promisc_chg_flag = 1;
-+	vport_ctx->data.bc_chg_flag = 1;
-+	vport_ctx->data.allmulticast_on = 0;
-+	vport_ctx->data.promisc_on = 0;
-+	vport_ctx->data.bc_on = 0;
-+	vport_ctx->data.uc_list_num = 0;
-+	vport_ctx->data.mc_list_num = 0;
++	return 0;
++}
 +
-+	ret = jmnd2_cmd_clean_vport_context(cmd_channel, vport_ctx, len);
-+	if (ret) {
-+		JMND2_DRV_LOG(ERR, "vf failed to clean vport ctx");
-+		free(vport_ctx);
-+		return -EAGAIN;
++static void
++fill_io_q_contex(struct rte_eth_dev *eth_dev, struct jnet_queue *jq,
++				 struct jmnd_cmd_io_q_context *ctx)
++{
++	int queue_type = jnet_get_queue_type(jq->queue_index);
++	const struct rte_memzone *mz = NULL;
++	const struct rte_memzone *mz_cq = NULL;
++
++	if (queue_type == JNET_RQ) {
++		mz = jq->rxq.mz;
++		mz_cq = jq->rxq.mz_cq;
++		ctx->queue_size = jq->que_nentries;
++		ctx->cq_size = jq->cq_nentries * 2;
++		if (eth_dev->data->dev_conf.intr_conf.rxq)
++			ctx->queue_vec = jq->queue_index / 2 + 1;
++		else
++			ctx->queue_vec = 0xFFFF;
++	} else {
++		mz = jq->txq.mz;
++		mz_cq = jq->txq.mz_cq;
++		ctx->queue_size = jq->que_ring_mem_size / JNET_HW_BD_BASESIZE;
++		ctx->cq_size = jq->cq_ring_mem_size / JNET_HW_BD_BASESIZE;
++		ctx->queue_vec = 0xFFFF;
 +	}
 +
-+	free(vport_ctx);
++	ctx->qid = jq->queue_index; /* Rx and Tx are distinguished by parity */
++	ctx->event_credit = JNET_EQ_SIZE;
++	if (rte_eal_iova_mode() == RTE_IOVA_VA) {
++		ctx->sq_base = (uint64_t)mz->addr;
++		ctx->cq_base = (uint64_t)mz_cq->addr;
++	} else {
++		ctx->sq_base = mz->iova;
++		ctx->cq_base = mz_cq->iova;
++	}
++}
++
++int
++jmnd2_hw_queues_manage(struct rte_eth_dev *eth_dev, uint16_t cmd_id,
++		       uint32_t qid_start, uint16_t nb_queues)
++{
++	int i, ret = 0;
++	struct jnet_queue *jq;
++	uint32_t *op_data;
++	struct jmnd_cmd_io_q_context *op_ctx;
++	struct jmnd_cmd_io_queue_result *out_result;
++
++	struct jmnd_cmd_input_header *cmd_in = NULL;
++	uint32_t in_len = sizeof(struct jmnd_cmd_input_header);
++	struct jmnd_cmd_output_header *cmd_out = NULL;
++	uint32_t out_len = sizeof(struct jmnd_cmd_output_header);
++	uint32_t expect_out_len = 0;
++
++	struct jmnd2_priv *priv = JMND2_DEV_PRIVATE(eth_dev->data->dev_private);
++
++	if (cmd_id < JMND_OPC_CREATE_QUEUE ||
++	    cmd_id > JMND_OPC_GET_QUEUE_STATE) {
++		JMND2_DRV_LOG(ERR, "port %u hwq mng unsupported cmd(0x%x) !!",
++			      eth_dev->data->port_id, cmd_id);
++		return -EINVAL;
++	}
++
++	if (nb_queues == 0 || qid_start + nb_queues > JMND2_NB_QUEUES_MAX) {
++		JMND2_DRV_LOG(ERR, "port %u hwq mng failed! qid_start %u, nb_queues %u.",
++			      eth_dev->data->port_id, qid_start, nb_queues);
++		return -EINVAL;
++	}
++
++	in_len += (cmd_id == JMND_OPC_CREATE_QUEUE ?
++		   nb_queues * sizeof(struct jmnd_cmd_io_q_context) :
++		   nb_queues * sizeof(uint32_t));
++	out_len += (nb_queues * sizeof(struct jmnd_cmd_io_queue_result));
++	expect_out_len = out_len;
++
++	cmd_in = calloc(1, in_len);
++	cmd_out = calloc(1, out_len);
++	if (cmd_in == NULL || cmd_out == NULL) {
++		JMND2_DRV_LOG(ERR, "port %u hwq mng alloc cmd buf failed",
++			      eth_dev->data->port_id);
++		ret = -ENOMEM;
++		goto out;
++	}
++
++	op_data = (uint32_t *)jmnd_cmd_in_data(cmd_in);
++	op_ctx = (struct jmnd_cmd_io_q_context *)op_data;
++	cmd_in->command_id = cmd_id;
++	cmd_in->command_op = nb_queues;
++
++	out_result = (struct jmnd_cmd_io_queue_result *)jmnd_cmd_out_data(cmd_out);
++
++	for (i = 0; i < nb_queues; i++) {
++		if (cmd_id == JMND_OPC_CREATE_QUEUE) {
++			jq = jmnd2_get_jnet_queue(eth_dev, qid_start + i);
++			fill_io_q_contex(eth_dev, jq, &op_ctx[i]);
++		} else {
++			op_data[i] = qid_start + i;
++		}
++	}
++
++	ret = jmnd2_cmd_send_bcr(priv->pub_data->cmd_channel, cmd_in, in_len, cmd_out, &out_len);
++	if (ret != 0 || out_len != expect_out_len || cmd_out->status != 0) {
++		JMND2_DRV_LOG(ERR, "port %u mng hwq failed(cmd=0x%x), ret=%d, out: %u, %u--%u.",
++			      eth_dev->data->port_id, cmd_in->command_id, ret, cmd_out->status,
++			      out_len, expect_out_len);
++		ret = -EIO;
++		goto out;
++	}
++
++	for (i = 0; i < nb_queues; i++) {
++		if (out_result[i].op_result != JMND_QUEUE_OP_SUCCESS) {
++			JMND2_DRV_LOG(ERR, "p-q %u-%u cmd 0x%x err! op_result:%u, hw state:%u.",
++				      eth_dev->data->port_id, out_result[i].qid,
++				      cmd_in->command_id, out_result[i].op_result,
++				      out_result[i].state);
++			ret = -EIO;
++			goto out;
++		}
++
++		if (cmd_id == JMND_OPC_GET_QUEUE_STATE)
++			JMND2_DRV_LOG(DEBUG, "port %u que %u hw state:%u.",
++				      eth_dev->data->port_id, qid_start + i,
++				      out_result[i].state);
++	}
++
++out:
++	free(cmd_in);
++	free(cmd_out);
 +	return ret;
 +}
 +
-+static int
-+jmnd2_vport_ctx_upd_uc(struct jmnd2_priv *priv,
-+		       struct jmnd2_vport_info *vport,
-+		       struct jmnd_cmd_channel *cmd_channel,
-+		       struct rte_ether_addr *mac_addr,
-+		       bool default_mac)
++int
++jmnd2_rx_queue_setup(struct rte_eth_dev *dev, uint16_t rx_queue_id,
++		     uint16_t nb_rx_desc, unsigned int socket_id,
++		     const struct rte_eth_rxconf *rx_conf, struct rte_mempool *mb_pool)
 +{
 +	int ret;
-+	uint32_t uc_list_num = 0;
-+	uint32_t mc_list_num = 0;
-+	uint32_t i = 0;
-+	uint32_t j = 0;
-+	uint32_t pos = 0;
-+	uint32_t len = 0;
-+	bool exist = false;
-+	struct jmnd_cmd_vport_ctx_upd *vport_ctx = NULL;
-+
-+	if (default_mac)
-+		uc_list_num = 1;
-+
-+	for (i = default_mac ? 1 : 0; i < vport->uc_num; i++) {
-+		if (rte_is_same_ether_addr(&vport->uc_addrs[i], mac_addr)) {
-+			exist = true;
-+			continue;
-+		}
-+		if (!rte_is_zero_ether_addr(&vport->uc_addrs[i]))
-+			uc_list_num++;
-+	}
-+
-+	for (j = 0; j < vport->mc_num; j++) {
-+		if (rte_is_same_ether_addr(&vport->mc_addrs[j], mac_addr)) {
-+			exist = true;
-+			continue;
-+		}
-+		if (!rte_is_zero_ether_addr(&vport->mc_addrs[j]))
-+			mc_list_num++;
-+	}
-+	if (!exist && !default_mac)
-+		uc_list_num++;
-+
-+	len = sizeof(struct jmnd_cmd_vport_ctx_upd) +
-+				(uc_list_num + mc_list_num) * sizeof(struct jmnd_mac);
-+	len = RTE_ALIGN(len, sizeof(uint32_t));
-+	vport_ctx = calloc(1, len);
-+	if (vport_ctx == NULL) {
-+		JMND2_DRV_LOG(ERR, "vf Failed to get mac memory");
-+		return -ENOMEM;
-+	}
-+	vport_ctx->data.uc_list_num = uc_list_num;
-+	vport_ctx->data.mc_list_num = mc_list_num;
-+
-+	vport_ctx->data.uc_chg_flag = 1;
-+	vport_ctx->data.allmulticast_on = priv->dev_attr.allmulticast_en;
-+	vport_ctx->data.promisc_on = priv->dev_attr.promisc_en;
-+	vport_ctx->data.allmulticast_chg_flag = priv->dev_attr.allmulticast_chg_flag;
-+	vport_ctx->data.promisc_chg_flag = priv->dev_attr.promisc_chg_flag;
-+
-+	if (default_mac) {
-+		rte_ether_addr_copy(mac_addr,
-+				    (struct rte_ether_addr *)&vport_ctx->data.mac_list[pos]);
-+		pos++;
-+	}
-+	for (i = default_mac ? 1 : 0; i < vport->uc_num; i++) {
-+		if (rte_is_same_ether_addr(&vport->uc_addrs[i], mac_addr))
-+			continue;
-+		if (!rte_is_zero_ether_addr(&vport->uc_addrs[i])) {
-+			rte_ether_addr_copy(&vport->uc_addrs[i],
-+				(struct rte_ether_addr *)&vport_ctx->data.mac_list[pos]);
-+			pos++;
-+		}
-+	}
-+	if (!exist && !default_mac) {
-+		rte_ether_addr_copy(mac_addr,
-+			    (struct rte_ether_addr *)&vport_ctx->data.mac_list[pos]);
-+		pos++;
-+	}
-+	for (j = 0; j < vport->mc_num; j++) {
-+		if (rte_is_same_ether_addr(&vport->mc_addrs[j], mac_addr))
-+			continue;
-+		if (!rte_is_zero_ether_addr(&vport->mc_addrs[j])) {
-+			rte_ether_addr_copy(&vport->mc_addrs[j],
-+			    (struct rte_ether_addr *)&vport_ctx->data.mac_list[pos]);
-+			pos++;
-+		}
-+	}
-+
-+	ret = jmnd2_cmd_set_vport_context(cmd_channel, vport_ctx, len);
-+	if (ret) {
-+		JMND2_DRV_LOG(ERR, "vf Failed to set mac address");
-+		free(vport_ctx);
-+		return -EAGAIN;
-+	}
-+	free(vport_ctx);
-+	return ret;
-+}
-+
-+static int
-+jmnd2_default_mac_addr_set(struct rte_eth_dev *dev, struct rte_ether_addr *mac_addr)
-+{
-+	struct jmnd2_priv *priv = JMND2_DEV_PRIVATE(dev->data->dev_private);
-+	struct jmnd2_vport_info *vport = &priv->vport_info;
-+	struct jmnd_cmd_channel *cmd_channel = jmnd2_get_cmd_channel(dev);
-+	struct jmnd_l2_filter_data l2_filter = {};
-+	int ret;
++	struct jnet_queue *jq;
++	struct jnet_rx *rxq;
++	uint32_t data_room_size;
++	uint16_t buffer_size;
++	uint64_t offloads;
 +
 +	if (rte_eal_process_type() != RTE_PROC_PRIMARY)
 +		return -E_RTE_SECONDARY;
 +
-+	/* Check mac_addr. */
-+	if (!rte_is_unicast_ether_addr(mac_addr) || rte_is_zero_ether_addr(mac_addr)) {
-+		JMND2_DRV_LOG(ERR, "invalid macs, mac_addr=" RTE_ETHER_ADDR_PRT_FMT ".",
-+			      RTE_ETHER_ADDR_BYTES(mac_addr));
++	JMND2_INIT_FUNC_TRACE();
++
++	if (dev->data->rx_queues[rx_queue_id] != NULL) {
++		JMND2_INIT_LOG(ERR, "rx queue is exist! (port=%u queue=%u).",
++			       dev->data->port_id, rx_queue_id);
 +		return -EINVAL;
 +	}
 +
-+	if (rte_is_same_ether_addr(&vport->uc_addrs[0], mac_addr))
-+		return 0;
-+
-+	/*pf notify one cell*/
-+	if (priv->dev_attr.is_pf) {
-+		l2_filter.svport_id = priv->dev_attr.vnic_id;
-+		l2_filter.destination = priv->dev_attr.vnic_id;
-+		rte_ether_addr_copy(&vport->uc_addrs[0], (struct rte_ether_addr *)&l2_filter.mac);
-+		jmnd2_mac_swap(&l2_filter.mac);
-+		ret = jmnd2_cmd_del_l2_filter(cmd_channel, &l2_filter);
-+		if (ret) {
-+			JMND2_DRV_LOG(ERR, "pf Failed to del mac address");
-+			return -EAGAIN;
-+		}
-+
-+		rte_ether_addr_copy(mac_addr, (struct rte_ether_addr *)&l2_filter.mac);
-+		jmnd2_mac_swap(&l2_filter.mac);
-+		ret = jmnd2_cmd_set_l2_filter(cmd_channel, &l2_filter);
-+		if (ret) {
-+			JMND2_DRV_LOG(ERR, "pf Failed to set mac address");
-+			return -EAGAIN;
-+		}
-+		rte_ether_addr_copy(mac_addr, &vport->uc_addrs[0]);
++	if (nb_rx_desc < JMND2_MIN_QSIZE) {
++		JMND2_INIT_LOG(ERR,
++			       "Unsupported rx ring size: %u,min size: %u (port=%u queue=%u).",
++			       nb_rx_desc, JMND2_MIN_QSIZE, dev->data->port_id, rx_queue_id);
++		return -EINVAL;
 +	}
 +
-+	/*vf notify all cell */
-+	if (JMND2_VF(vport)) {
-+		ret = jmnd2_vport_ctx_upd_uc(priv, vport, cmd_channel, mac_addr, true);
-+		if (ret) {
-+			JMND2_DRV_LOG(ERR, "vf Failed to set default mac address");
-+			return ret;
-+		}
-+		rte_ether_addr_copy(mac_addr, &vport->uc_addrs[0]);
++	data_room_size = rte_pktmbuf_data_room_size(mb_pool);
++	if (data_room_size < (uint32_t)RTE_PKTMBUF_HEADROOM + JMND2_MIN_RX_BUFSIZE) {
++		JMND2_INIT_LOG(ERR,
++			"Unsupported rx mbuf data room: %u, min: %u (port=%u queue=%u).",
++			data_room_size,
++			(uint32_t)RTE_PKTMBUF_HEADROOM + JMND2_MIN_RX_BUFSIZE,
++			dev->data->port_id, rx_queue_id);
++		return -EINVAL;
++	}
++	buffer_size = (uint16_t)(data_room_size - RTE_PKTMBUF_HEADROOM);
++
++	if (JMND2_MRU((uint32_t)dev->data->mtu) > buffer_size) {
++		JMND2_INIT_LOG(ERR,
++			       "Rx buf size %u < MRU %u (port=%u queue=%u).",
++			       buffer_size, JMND2_MRU((uint32_t)dev->data->mtu),
++			       dev->data->port_id, rx_queue_id);
++		return -ENOTSUP;
 +	}
 +
- 	return 0;
- }
- 
- static const struct eth_dev_ops jmnd2_eth_ops = {
- 	.dev_close = jmnd2_dev_close,
-+	.dev_infos_get = jmnd2_infos_get,
- };
- 
-+static void
-+jmnd2_priv_fw_version_fill(struct jmnd2_priv *priv)
-+{
-+	struct jmnd_common_space *common_cfg = priv->cfg.p_common_cfg_space;
-+
-+	if (common_cfg) {
-+		priv->fw_ver_major = rte_read16((void *)&common_cfg->fw_ver_major);
-+		priv->fw_ver_minor = rte_read16((void *)&common_cfg->fw_ver_minor);
-+		priv->fw_revision = rte_read16((void *)&common_cfg->fw_revision);
-+	}
-+}
-+
-+static int
-+jmnd2_get_qp_capability(struct jmnd2_priv *priv)
-+{
-+	int ret;
-+	struct jmnd_cmd_qp_capbility_result result = {0};
-+
-+	ret = jmnd2_cmd_get_dev_data(priv->pub_data->cmd_channel,
-+				    priv->cmd_mem.cmd_in_mem, priv->cmd_mem.cmd_out_mem,
-+				    JMND_OPC_GET_QP_CAP, 0,
-+				    sizeof(result), &result);
-+	if (ret) {
-+		JMND2_INIT_LOG(ERR, "sfi=%u failed get_qp_capability.", priv->dev_attr.vnic_id);
++	ret = jmnd2_alloc_one_queue(dev, rx_queue_id, nb_rx_desc, JNET_RQ, socket_id);
++	if (ret)
 +		return ret;
-+	}
 +
-+	priv->max_queue_pairs = result.max_qp_num;
-+	priv->max_queue_size = result.max_queue_size;
-+	/* ctrl_queue_size = result.ctrl_queue_size; */
-+	JMND2_INIT_LOG(DEBUG, "sfi=%u get_qp_capability success! qp_num=%u,q_size=%u,ctrl_qsize=%u)",
-+		       priv->dev_attr.vnic_id, result.max_qp_num,
-+		       result.max_queue_size, result.ctrl_queue_size);
-+	return ret;
-+}
++	jq = dev->data->rx_queues[rx_queue_id];
 +
-+/*only no sriov and pf*/
-+static int
-+jmnd2_reset_l2_filter(struct rte_eth_dev *dev)
-+{
-+	int ret;
-+	struct jmnd2_priv *hw = JMND2_DEV_PRIVATE(dev->data->dev_private);
-+	struct jmnd_cmd_channel *cmd_channel = jmnd2_get_cmd_channel(dev);
-+	struct jmnd_l2_filter_reset_t l2_filter_reset = {};
++	rxq = &jq->rxq;
++	rxq->mpool = mb_pool;
++	rxq->rx_deferred_start = rx_conf->rx_deferred_start;
 +
-+	if (!hw->dev_attr.is_pf)
-+		return 0;
++	rxq->rx_free_thresh = RTE_MIN((uint16_t)(rte_align32pow2(nb_rx_desc) >> 2),
++				      (uint16_t)JNET_BURST_MAX);
 +
-+	l2_filter_reset.svport_id =  hw->dev_attr.vnic_id;
-+	l2_filter_reset.eswitch_reset = 0;
++	if (jq->hw->features.netdev & JMND2_NETDEV_F_SOP_PADDING)
++		rxq->rx_offset_padding = JMND2_SOP_PADDING_LEN;
++	else
++		rxq->rx_offset_padding = 0;
 +
-+	ret = jmnd2_cmd_reset_l2_filter(cmd_channel, &l2_filter_reset);
-+	if (ret) {
-+		JMND2_DRV_LOG(ERR, "pf = %u reset l2 filter fail",
-+				l2_filter_reset.svport_id);
-+		return -EAGAIN;
-+	}
++	if (!rxq->rx_deferred_start)
++		jq->swq_started = 1;
++
++	offloads = dev->data->dev_conf.rxmode.offloads | rx_conf->offloads;
++
++	JMND2_INIT_LOG_RAW(INFO, "port %u rx queue %u rx free thresh %d, offloads 0x%" PRIx64 ".",
++		       dev->data->port_id, rx_queue_id, rxq->rx_free_thresh, offloads);
 +
 +	return 0;
 +}
++
++static void
++jmnd2_rx_queue_rqe_init(struct jnet_queue *jq)
++{
++	uint32_t i;
++	struct jmnd2_rqe_bd *rqe_base = jq->rxq.rxq_ring_addr;
++	struct que_desc_extra *dxp;
++
++	for (i = 0; i < jq->que_nentries + JMND2_RX_DESCS_PER_LOOP_VEC; i++) {
++		dxp = &jq->que_descx[i];
++		dxp->cookie = &jq->rxq.fake_mbuf;
++		if (i < jq->que_nentries) {
++			rqe_base[i].buf_len = rte_pktmbuf_data_room_size(jq->rxq.mpool) -
++					      RTE_PKTMBUF_HEADROOM;
++			rqe_base[i].buf_id = i;
++		}
++	}
++}
++
 +int
-+jmnd2_get_dev_attr(struct rte_eth_dev *dev)
++jmnd2_rx_queue_setup_finish(struct rte_eth_dev *dev, uint16_t queue_id)
 +{
-+	int rtn;
-+	uint32_t len = 0;
-+	struct jmnd2_priv *hw = JMND2_DEV_PRIVATE(dev->data->dev_private);
-+	struct jmnd2_vport_info *vport = &hw->vport_info;
-+	struct jmnd_cmd_channel *cmd_channel = jmnd2_get_cmd_channel(dev);
-+	struct jmnd_input_dev_attr cmd_in;
-+	struct jmnd_output_dev_attr cmd_out;
++	struct jnet_queue *jq = dev->data->rx_queues[queue_id];
++	struct jnet_rx *rxq = &jq->rxq;
++	uint16_t free_cnt = jq->que_free_cnt;
++	struct rte_mbuf **pkts;
++	int ret, i;
 +
-+	cmd_in.vnic_id = hw->dev_attr.vnic_id;
-+	rtn = jmnd2_cmd_get_dev_attr(cmd_channel, &cmd_in, &cmd_out);
-+	if (rtn) {
-+		JMND2_DRV_LOG(ERR, "get dev attr failed!");
-+		return -EIO;
-+	}
++	jmnd2_rx_queue_rqe_init(jq);
 +
-+	if (hw->dev_attr.vnic_id == cmd_out.output.vnic_id) {
-+		memcpy(&hw->dev_attr, &cmd_out.output, sizeof(hw->dev_attr));
-+	} else {
-+		JMND2_DRV_LOG(ERR, "the return sfi %d and expected sfi %d are not equal",
-+			      cmd_out.output.vnic_id, hw->dev_attr.vnic_id);
-+		return -EIO;
-+	}
-+
-+	if (hw->dev_attr.is_trust)
-+		vport->attr_flag |= JMND2_VPORT_TRUSTED_VF_EN;
-+
-+	if (hw->dev_attr.is_pf)
-+		vport->uc_num = hw->dev_attr.fw_uc_list_num;
-+	else
-+		vport->uc_num = JMND2_MAX_UC_MAC_NUM;
-+	vport->uc_num = RTE_MIN(vport->uc_num,
-+				(uint32_t)RTE_ETH_NUM_RECEIVE_MAC_ADDR);
-+
-+	if (hw->dev_attr.is_pf)
-+		vport->mc_num = hw->dev_attr.eswitch_mc_mac_num;
-+	else
-+		vport->mc_num = JMND2_MAX_MC_MAC_NUM;
-+
-+	if (vport->uc_num) {
-+		len = vport->uc_num * sizeof(struct rte_ether_addr);
-+		vport->uc_addrs = rte_zmalloc(NULL, len, 0);
-+		if (vport->uc_addrs == NULL) {
-+			JMND2_DRV_LOG(ERR, "dev attr uc addr mem failed");
-+			rtn = -ENOMEM;
-+			goto error;
-+		}
-+	}
-+	if (vport->mc_num) {
-+		len = vport->mc_num * sizeof(struct rte_ether_addr);
-+		vport->mc_addrs = rte_zmalloc(NULL, len, 0);
-+		if (vport->mc_addrs == NULL) {
-+			JMND2_DRV_LOG(ERR, "dev attr mc addr mem failed");
-+			rtn = -ENOMEM;
-+			goto error;
-+		}
-+	}
-+
-+	JMND2_DRV_LOG(DEBUG, "DEV_ATTR vnic_id=%d", hw->dev_attr.vnic_id);
-+	JMND2_DRV_LOG(DEBUG, "DEV_ATTR fw_uc_list_num=%u", hw->dev_attr.fw_uc_list_num);
-+	JMND2_DRV_LOG(DEBUG, "DEV_ATTR fw_vst_vlan_layer=%u", hw->dev_attr.fw_vst_vlan_layer);
-+	JMND2_DRV_LOG(DEBUG, "DEV_ATTR fw_vgt_vlan_layer=%u", hw->dev_attr.fw_vgt_vlan_layer);
-+	JMND2_DRV_LOG(DEBUG, "DEV_ATTR fw_mtu_max_size=%u", hw->dev_attr.fw_mtu_max_size);
-+	JMND2_DRV_LOG(DEBUG, "DEV_ATTR eswitch_uc_mac_num=%u", hw->dev_attr.eswitch_uc_mac_num);
-+	JMND2_DRV_LOG(DEBUG, "DEV_ATTR eswitch_mc_mac_num=%u", hw->dev_attr.eswitch_mc_mac_num);
-+
-+	JMND2_DRV_LOG(DEBUG, "DEV_ATTR default_mac=0x%x-%x-%x-%x-%x-%x",
-+		      hw->dev_attr.default_mac[5],
-+		      hw->dev_attr.default_mac[4], hw->dev_attr.default_mac[3],
-+		      hw->dev_attr.default_mac[2], hw->dev_attr.default_mac[1],
-+		      hw->dev_attr.default_mac[0]);
-+	JMND2_DRV_LOG(DEBUG, "DEV_ATTR is_pf=%d", hw->dev_attr.is_pf);
-+	JMND2_DRV_LOG(DEBUG, "DEV_ATTR is_trust=%d", hw->dev_attr.is_trust);
-+	JMND2_DRV_LOG(DEBUG, "DEV_ATTR mac_port_id=%d", hw->dev_attr.mac_port_id);
-+	JMND2_DRV_LOG(DEBUG, "DEV_ATTR lag_id=%d", hw->dev_attr.lag_id);
-+	JMND2_DRV_LOG(DEBUG, "DEV_ATTR lag_enable=%d", hw->dev_attr.lag_enable);
-+	JMND2_DRV_LOG(DEBUG, "DEV_ATTR link_state=%d", hw->dev_attr.link_state);
-+	JMND2_DRV_LOG(DEBUG, "DEV_ATTR is_sriov=%d", hw->dev_attr.is_sriov);
-+	JMND2_DRV_LOG(DEBUG, "DEV_ATTR is_vf0=%d", hw->dev_attr.is_vf0);
-+	JMND2_DRV_LOG(DEBUG, "DEV_ATTR fw_mc_mac_list_num=%d", hw->dev_attr.fw_mc_mac_list_num);
-+
-+	return 0;
-+error:
-+	rte_free(vport->uc_addrs);
-+	vport->uc_addrs = NULL;
-+	rte_free(vport->mc_addrs);
-+	vport->mc_addrs = NULL;
-+	return rtn;
-+}
-+
-+static int
-+jmnd2_get_hwaddr(struct rte_eth_dev *eth_dev)
-+{
-+	struct jmnd2_priv *priv = JMND2_DEV_PRIVATE(eth_dev->data->dev_private);
-+	struct jmnd_cmd_channel *cmd_channel = jmnd2_get_cmd_channel(eth_dev);
-+	struct jmnd_input_get_permanet_mac in = {0};
-+	struct jmnd_output_get_permanet_mac out = {0};
-+	uint32_t max_mac = priv->vport_info.uc_num;
-+	int ret;
-+
-+	if (max_mac == 0) {
-+		JMND2_DRV_LOG(ERR, "no unicast MAC address entry");
-+		return -EINVAL;
-+	}
-+
-+	/* The table size must match max_mac_addrs reported in dev_infos_get. */
-+	if (eth_dev->data->mac_addrs == NULL)
-+		eth_dev->data->mac_addrs =
-+		    rte_zmalloc("jmnd2_mac_tbl", RTE_ETHER_ADDR_LEN * max_mac, 0);
-+	if (eth_dev->data->mac_addrs == NULL) {
-+		JMND2_DRV_LOG(ERR, "failed to allocate MAC address table");
++	pkts = malloc(sizeof(*pkts) * free_cnt);
++	if (pkts == NULL) {
++		JMND2_INIT_LOG(ERR, "alloc mbuf array failed (port=%u queue=%u)",
++			       dev->data->port_id, queue_id);
 +		return -ENOMEM;
 +	}
 +
-+	/* default use random mac */
-+	rte_eth_random_addr((uint8_t *)&eth_dev->data->mac_addrs[0]);
-+
-+	/* try to get pf mac from crete */
-+	if (priv->dev_attr.is_pf) {
-+		if (rte_is_zero_ether_addr((struct rte_ether_addr *)priv->dev_attr.default_mac)) {
-+			JMND2_DRV_LOG(WARNING, "get pf mac is all zero");
-+			return 0;
++	ret = rte_pktmbuf_alloc_bulk(rxq->mpool, pkts, free_cnt);
++	if (ret == 0) {
++		ret = jmnd2_rx_queue_mbufs_refill(jq, pkts, free_cnt);
++		if (unlikely(ret != 0)) {
++			for (i = 0; i < free_cnt; i++)
++				rte_pktmbuf_free(pkts[i]);
++			JMND2_INIT_LOG(ERR, "rx fill bufs failed (port=%u queue=%u)",
++				       dev->data->port_id, queue_id);
++			free(pkts);
++			return ret;
 +		}
++		JMND2_INIT_LOG(DEBUG, "Allocated %d bufs done !(port=%u queue=%u)", free_cnt,
++			       dev->data->port_id, queue_id);
++	} else {
++		JMND2_INIT_LOG(ERR, "Allocated %d bufs failed (port=%u queue=%u)", free_cnt,
++			       dev->data->port_id, queue_id);
++	}
++	free(pkts);
++	return ret;
++}
 +
-+		rte_ether_addr_copy((struct rte_ether_addr *)priv->dev_attr.default_mac,
-+				    &eth_dev->data->mac_addrs[0]);
-+		jmnd2_mac_swap((struct jmnd_mac *)&eth_dev->data->mac_addrs[0]);
-+		return 0;
++void
++jmnd2_rx_queue_release(struct rte_eth_dev *dev, uint16_t queue_id)
++{
++	struct jnet_queue *jq = dev->data->rx_queues[queue_id];
++	struct jnet_rx *rxq = &jq->rxq;
++
++	JMND2_INIT_FUNC_TRACE();
++	rte_memzone_free(rxq->mz);
++	rte_memzone_free(rxq->mz_cq);
++	rte_free(jq);
++}
++
++int
++jmnd2_tx_queue_setup(struct rte_eth_dev *dev, uint16_t tx_queue_id,
++		     uint16_t nb_tx_desc, unsigned int socket_id,
++		     const struct rte_eth_txconf *tx_conf)
++{
++	int ret;
++	struct jnet_queue *jq;
++	struct jnet_tx *txq;
++
++	if (rte_eal_process_type() != RTE_PROC_PRIMARY)
++		return -E_RTE_SECONDARY;
++
++	JMND2_INIT_FUNC_TRACE();
++
++	if (dev->data->tx_queues[tx_queue_id] != NULL) {
++		JMND2_INIT_LOG(ERR, "tx queue is exist!! (port=%u,tx_queue_id=%u).",
++			       dev->data->port_id, tx_queue_id);
++		return -EINVAL;
 +	}
 +
-+	/* try to get vf mac from crete */
-+	ret = jmnd2_cmd_get_permanent_mac(cmd_channel, &in, &out);
-+	if (ret) {
-+		JMND2_DRV_LOG(WARNING, "can not get vf mac");
-+		return 0;
++	if (nb_tx_desc < JMND2_MIN_QSIZE) {
++		JMND2_INIT_LOG(ERR,
++			       "Unsupported tx ring size: %u,min size: %u (port=%u queue=%u).",
++			       nb_tx_desc, JMND2_MIN_QSIZE, dev->data->port_id, tx_queue_id);
++		return -EINVAL;
 +	}
 +
-+	if (rte_is_zero_ether_addr((struct rte_ether_addr *)out.get_mac.mac)) {
-+		JMND2_DRV_LOG(WARNING, "get vf mac is all zero");
-+		return 0;
-+	}
++	ret = jmnd2_alloc_one_queue(dev, tx_queue_id, nb_tx_desc, JNET_TQ, socket_id);
++	if (ret)
++		return ret;
++	jq = dev->data->tx_queues[tx_queue_id];
++	txq = &jq->txq;
++	txq->tx_free_thresh = RTE_MIN(rte_align32pow2(nb_tx_desc) / 4, RTE_JMND2_MAX_TX_BURST);
++	txq->tx_deferred_start = tx_conf->tx_deferred_start;
++	txq->offloads = dev->data->dev_conf.txmode.offloads | tx_conf->offloads;
 +
-+	rte_ether_addr_copy((struct rte_ether_addr *)out.get_mac.mac,
-+			    &eth_dev->data->mac_addrs[0]);
++	JMND2_INIT_LOG_RAW(INFO, "port %u tx queue %u tx free thresh %d, offloads 0x%" PRIx64 ".",
++		       dev->data->port_id, tx_queue_id, txq->tx_free_thresh, txq->offloads);
++
++	if (!txq->tx_deferred_start)
++		jq->swq_started = 1;
++
 +	return 0;
 +}
 +
- static int
- jmnd2_dev_init(struct rte_eth_dev *eth_dev, void *params)
- {
-+	int ret;
-+	uint16_t sfi;
- 	struct rte_pci_device *pci_dev = RTE_CLASS_TO_BUS_DEVICE(eth_dev, struct rte_pci_device);
- 	struct jmnd2_priv *priv = JMND2_DEV_PRIVATE(eth_dev->data->dev_private);
- 	struct jmnd2_init_info *dev_params = (struct jmnd2_init_info *)params;
-+	struct jmnd2_vport_info *vport = &priv->vport_info;
- 
- 	eth_dev->dev_ops = &jmnd2_eth_ops;
- 
-@@ -50,7 +730,117 @@ jmnd2_dev_init(struct rte_eth_dev *eth_dev, void *params)
- 
- 	priv->pub_data = dev_params->pub_data;
- 
-+	memcpy(&priv->cfg, &dev_params->pub_data->cfg, sizeof(struct jmnd_p_cfg));
-+	memset(&priv->features, 0, sizeof(priv->features));
-+	priv->dev_port = eth_dev->data->port_id;
-+	priv->vendor_id = pci_dev->id.vendor_id;
-+	priv->device_id = pci_dev->id.device_id;
-+	if (priv->device_id  == PCI_DEVICE_ID_JMND2_VF)
-+		priv->vport_info.attr_flag |= JMND2_VPORT_VF;
++void
++jmnd2_tx_queue_release(struct rte_eth_dev *dev, uint16_t queue_id)
++{
++	struct jnet_queue *jq = dev->data->tx_queues[queue_id];
++	struct jnet_tx *txq = &jq->txq;
 +
-+	priv->cmd_mem.cmd_in_mem = rte_malloc("cmd_input_mem", 1024, 0);
-+	if (priv->cmd_mem.cmd_in_mem == NULL) {
-+		JMND2_DRV_LOG(ERR, "reserve mem for cmd in desc fail!");
-+		ret = -ENOMEM;
-+		goto err_exit;
-+	}
-+
-+	priv->cmd_mem.cmd_out_mem = rte_malloc("cmd_output_mem", 1024, 0);
-+	if (priv->cmd_mem.cmd_out_mem == NULL) {
-+		JMND2_DRV_LOG(ERR, "reserve mem for cmd out desc fail!");
-+		ret = -ENOMEM;
-+		goto err_exit;
-+	}
-+
-+	jmnd2_priv_fw_version_fill(priv);
-+	JMND2_INIT_LOG(DEBUG, "fw_ver_major=%d, fw_ver_minor=%d, fw_revision=%d",
-+			priv->fw_ver_major, priv->fw_ver_minor, priv->fw_revision);
-+
-+	ret = jmnd2_hwrm_set_dev_type(priv, JMND2_DEV_TYPE_JMND_NET);
-+	if (ret)
-+		goto err_exit;
-+
-+	priv->dev_type = JMND2_DEV_TYPE_JMND_NET;
-+	ret = jmnd2_hwrm_get_dev_sfi(eth_dev, JMND_GET_DEV_SFI_OP_SELF, 0, &sfi);
-+	if (ret != 0) {
-+		JMND2_INIT_LOG(ERR, "Fail to get dev sfi, ret=%d", ret);
-+		goto err_exit;
-+	}
-+
-+	priv->dev_attr.vnic_id = sfi;
-+	JMND2_INIT_LOG(DEBUG, "port_id %d[sfi %u] vendorID=0x%x deviceID=0x%x",
-+		       eth_dev->data->port_id, priv->dev_attr.vnic_id, pci_dev->id.vendor_id,
-+		       pci_dev->id.device_id);
-+	ret = jmnd2_get_dev_attr(eth_dev);
-+	if (ret != 0) {
-+		JMND2_INIT_LOG(ERR, "Fail to get dev attr,sfi=%d ret=%d", sfi, ret);
-+		goto err_exit;
-+	}
-+
-+	ret = jmnd2_reset_l2_filter(eth_dev);
-+	if (ret != 0) {
-+		JMND2_INIT_LOG(ERR, "Fail to reset l2 filter,sfi=%d ret=%d", sfi, ret);
-+		goto err_exit;
-+	}
-+
-+	if (JMND2_VF(vport)) {
-+		ret = jmnd2_vport_ctx_clean(eth_dev);
-+		if (ret)
-+			goto err_exit;
-+
-+		/* A previous process may have left its vlan filter on this VF. */
-+		ret = jmnd2_vlan_filter_clear(eth_dev);
-+		if (ret)
-+			goto err_exit;
-+	}
-+
-+	/* configure mac address */
-+	ret = jmnd2_get_hwaddr(eth_dev);
-+	if (ret)
-+		goto err_exit;
-+	ret = jmnd2_default_mac_addr_set(eth_dev, &eth_dev->data->mac_addrs[0]);
-+	if (ret)
-+		goto err_exit;
-+
-+	priv->features.netdev = JMND2_PMD_SUPPORTED_NETDEV_FEATURES;
-+	priv->features.offloads = JMND2_PMD_SUPPORTED_OFFLOAD_FEATURES;
-+	ret = jmnd2_negotiate_all_features(eth_dev);
-+	if (ret)
-+		goto err_exit;
-+
-+	ret = jmnd2_setup_net_features(eth_dev);
-+	if (ret)
-+		goto err_exit;
-+
-+	ret = jmnd2_get_qp_capability(priv);
-+	if (ret)
-+		goto err_exit;
-+
-+	JMND2_INIT_LOG(DEBUG, "port %u queue pair capability: max_qp=%u, max_qsize=%u.",
-+		       eth_dev->data->port_id, priv->max_queue_pairs, priv->max_queue_size);
- 	return 0;
-+err_exit:
-+
-+	if (priv->cmd_mem.cmd_in_mem) {
-+		rte_free(priv->cmd_mem.cmd_in_mem);
-+		priv->cmd_mem.cmd_in_mem = NULL;
-+	}
-+
-+	if (priv->cmd_mem.cmd_out_mem) {
-+		rte_free(priv->cmd_mem.cmd_out_mem);
-+		priv->cmd_mem.cmd_out_mem = NULL;
-+	}
-+
-+	rte_free(vport->uc_addrs);
-+	vport->uc_addrs = NULL;
-+	rte_free(vport->mc_addrs);
-+	vport->mc_addrs = NULL;
-+
-+	if (eth_dev->data->mac_addrs) {
-+		rte_free(eth_dev->data->mac_addrs);
-+		eth_dev->data->mac_addrs = NULL;
-+	}
-+	return ret;
- }
- 
- static int
-diff --git a/drivers/net/jmnd2/jmnd2_ethdev.h b/drivers/net/jmnd2/jmnd2_ethdev.h
-new file mode 100644
-index 0000000000..3f49f4f4b9
---- /dev/null
-+++ b/drivers/net/jmnd2/jmnd2_ethdev.h
-@@ -0,0 +1,12 @@
-+/* SPDX-License-Identifier: BSD-3-Clause
-+ * Copyright(c) 2026 Shenzhen Yunbao Microsystems Co., Ltd.
-+ * All rights reserved.
-+ */
-+#ifndef _JMND2_ETHDEV_H_
-+#define _JMND2_ETHDEV_H_
-+#include "ethdev_driver.h"
-+#include "jmnd2.h"
-+
-+int jmnd2_get_dev_attr(struct rte_eth_dev *dev);
-+int jmnd2_vport_ctx_clean(struct rte_eth_dev *dev);
-+#endif
-diff --git a/drivers/net/jmnd2/jmnd2_features.c b/drivers/net/jmnd2/jmnd2_features.c
-new file mode 100644
-index 0000000000..2a854053f4
---- /dev/null
-+++ b/drivers/net/jmnd2/jmnd2_features.c
-@@ -0,0 +1,116 @@
-+/* SPDX-License-Identifier: BSD-3-Clause
-+ * Copyright(c) 2026 Shenzhen Yunbao Microsystems Co., Ltd.
-+ * All rights reserved.
-+ */
-+#include <errno.h>
-+#include <inttypes.h>
-+#include <rte_common.h>
-+#include <rte_memory.h>
-+#include <rte_malloc.h>
-+#include <rte_dev.h>
-+#include <ethdev_driver.h>
-+
-+#include "jmnd2.h"
-+#include "jmnd2_logs.h"
-+#include "jmnd2_cmd_api.h"
-+#include "jmnd2_dev_cmds.h"
++	JMND2_INIT_FUNC_TRACE();
++	rte_memzone_free(txq->mz);
++	rte_memzone_free(txq->mz_cq);
++	rte_free(jq);
++}
 +
 +int
-+jmnd2_get_dev_feature(struct rte_eth_dev *dev, uint16_t feature_type, uint64_t *payload)
++jmnd2_rx_queue_start(struct rte_eth_dev *eth_dev, uint16_t rx_qid)
 +{
-+	int ret;
-+	struct jmnd2_priv *priv = JMND2_DEV_PRIVATE(dev->data->dev_private);
++	int ret = 0;
++	uint32_t q_idx = 2 * rx_qid;
++	struct jnet_queue *jq = eth_dev->data->rx_queues[rx_qid];
++	struct jmnd2_priv *hw = JMND2_DEV_PRIVATE(eth_dev->data->dev_private);
 +
-+	if (feature_type > JMND2_F_OP_OFFLOAD) {
-+		JMND2_INIT_LOG(ERR, "unknown feature_type %u", feature_type);
-+		return -EINVAL;
-+	}
++	if (rte_eal_process_type() != RTE_PROC_PRIMARY)
++		return -E_RTE_SECONDARY;
 +
-+	ret = jmnd2_cmd_get_dev_data(priv->pub_data->cmd_channel,
-+				    priv->cmd_mem.cmd_in_mem, priv->cmd_mem.cmd_out_mem,
-+				    JMND_OPC_GET_FEATURES, feature_type,
-+				    sizeof(*payload), payload);
++	ret = jmnd2_rx_queue_setup_finish(eth_dev, rx_qid);
++	if (ret != 0)
++		return ret;
++
++	ret = jmnd2_hwrm_queue_enable(hw, q_idx, 1);
 +	if (ret) {
-+		JMND2_INIT_LOG(ERR, "port=%u failed get_dev_feature.", priv->dev_port);
++		jmnd2_rx_queue_mbufs_release(jq);
++		jmnd2_init_jq_ring(eth_dev, q_idx);
 +		return ret;
 +	}
 +
-+	JMND2_INIT_LOG(DEBUG, "port=%u get_dev_feature success! type=%u,val=%" PRIx64 ".",
-+		       priv->dev_port, feature_type, *payload);
-+	return ret;
++	/* Sends db before swq started, prevents multi-cores
++	 * from operating on the same queue in parallel.
++	 */
++	jnet_doorbell_rq(jq);
++	eth_dev->data->rx_queue_state[rx_qid] = RTE_ETH_QUEUE_STATE_STARTED;
++	jq->swq_started = 1;
++	return 0;
 +}
 +
 +int
-+jmnd2_set_dev_feature(struct rte_eth_dev *dev, uint16_t feature_type, uint64_t payload)
++jmnd2_rx_queue_stop(struct rte_eth_dev *eth_dev, uint16_t rx_qid)
 +{
 +	int ret;
-+	struct jmnd2_priv *priv = JMND2_DEV_PRIVATE(dev->data->dev_private);
++	uint32_t q_idx = 2 * rx_qid;
++	struct jnet_queue *jq = eth_dev->data->rx_queues[rx_qid];
++	struct jmnd2_priv *hw = JMND2_DEV_PRIVATE(eth_dev->data->dev_private);
 +
-+	if (feature_type > JMND2_F_OP_OFFLOAD) {
-+		JMND2_INIT_LOG(ERR, "unknown feature_type %u", feature_type);
-+		return -EINVAL;
-+	}
++	if (rte_eal_process_type() != RTE_PROC_PRIMARY)
++		return -E_RTE_SECONDARY;
 +
-+	ret = jmnd2_cmd_set_dev_data(priv->pub_data->cmd_channel,
-+				    priv->cmd_mem.cmd_in_mem, priv->cmd_mem.cmd_out_mem,
-+				    JMND_OPC_SET_FEATURES, feature_type,
-+				    (void *)&payload, sizeof(payload));
-+	if (ret) {
-+		JMND2_INIT_LOG(ERR, "port=%u failed set_dev_feature.", priv->dev_port);
-+		return ret;
-+	}
-+
-+	JMND2_INIT_LOG(DEBUG, "port=%u set_dev_feature success! type=%u, val=%" PRIx64 ".",
-+		       priv->dev_port, feature_type, payload);
-+	return ret;
-+}
-+
-+int
-+jmnd2_get_net_feature(struct rte_eth_dev *dev, uint16_t op_type, uint16_t *en)
-+{
-+	struct jmnd2_priv *priv = JMND2_DEV_PRIVATE(dev->data->dev_private);
-+
-+	return jmnd2_cmd_get_net_feature(priv->pub_data->cmd_channel,
-+				       priv->dev_attr.vnic_id, op_type, en);
-+}
-+
-+int
-+jmnd2_set_dev_cqe_templates(struct rte_eth_dev *dev, uint16_t cmd_op,
-+			    struct jmnd_set_cqe_agg_templ *cqe_templ)
-+{
-+	struct jmnd2_priv *priv = JMND2_DEV_PRIVATE(dev->data->dev_private);
-+
-+	return jmnd2_cmd_set_dev_cqe_templ(priv->pub_data->cmd_channel, cmd_op, cqe_templ);
-+}
-+
-+int
-+jmnd2_set_dev_intr_templates(struct rte_eth_dev *dev, uint16_t cmd_op,
-+			     struct jmnd_set_intr_agg_templ *intr_templ)
-+{
-+	struct jmnd2_priv *priv = JMND2_DEV_PRIVATE(dev->data->dev_private);
-+
-+	return jmnd2_cmd_set_dev_intr_templ(priv->pub_data->cmd_channel, cmd_op, intr_templ);
-+}
-+
-+int
-+jmnd2_dev_unbind_templates(struct rte_eth_dev *dev, uint16_t cmd_id, uint16_t cmd_op)
-+{
-+	struct jmnd2_priv *priv = JMND2_DEV_PRIVATE(dev->data->dev_private);
-+
-+	return jmnd2_cmd_dev_unbind_templates(priv->pub_data->cmd_channel, cmd_id, cmd_op,
-+					 priv->dev_attr.vnic_id);
-+}
-+
-+int
-+jmnd2_negotiate_features(struct rte_eth_dev *eth_dev, uint64_t feature_type,
-+			 uint64_t req_features, uint64_t *hw_features, uint64_t *neg_feature)
-+{
-+	int ret;
-+
-+	ret = jmnd2_get_dev_feature(eth_dev, feature_type, hw_features);
++	ret = jmnd2_hwrm_queue_enable(hw, q_idx, 0);
 +	if (ret)
 +		return ret;
 +
-+	*neg_feature = *hw_features & req_features;
-+	return jmnd2_set_dev_feature(eth_dev, feature_type, *neg_feature);
++	ret = jmnd2_hw_queues_manage(eth_dev, JMND_OPC_RESET_QUEUE, q_idx, 1);
++	if (ret)
++		return ret;
++
++	/*Wait for swq_started to take effect to prevent multi-core accessing jq sw resource*/
++	rte_delay_ms(1);
++
++	ret = jmnd2_reset_queues(eth_dev, q_idx, 1);
++	if (ret) {
++		JMND2_DRV_LOG(ERR, "port %u rxq %u resource reset err! ret=%d.",
++			      eth_dev->data->port_id, rx_qid, ret);
++		return ret;
++	}
++	eth_dev->data->rx_queue_state[rx_qid] = RTE_ETH_QUEUE_STATE_STOPPED;
++	jq->swq_started = 0;
++	return 0;
 +}
-diff --git a/drivers/net/jmnd2/jmnd2_features.h b/drivers/net/jmnd2/jmnd2_features.h
++
++int
++jmnd2_tx_queue_start(struct rte_eth_dev *eth_dev, uint16_t tx_qid)
++{
++	int ret = 0;
++	uint32_t q_idx = 2 * tx_qid + 1;
++	struct jnet_queue *jq = eth_dev->data->tx_queues[tx_qid];
++	struct jmnd2_priv *hw = JMND2_DEV_PRIVATE(eth_dev->data->dev_private);
++
++	if (rte_eal_process_type() != RTE_PROC_PRIMARY)
++		return -E_RTE_SECONDARY;
++
++	ret = jmnd2_hwrm_queue_enable(hw, q_idx, 1);
++	if (ret)
++		return ret;
++
++	eth_dev->data->tx_queue_state[tx_qid] = RTE_ETH_QUEUE_STATE_STARTED;
++	jq->swq_started = 1;
++	return 0;
++}
++
++int
++jmnd2_tx_queue_stop(struct rte_eth_dev *eth_dev, uint16_t tx_qid)
++{
++	int ret = 0;
++	uint32_t q_idx = 2 * tx_qid + 1;
++	struct jnet_queue *jq = eth_dev->data->tx_queues[tx_qid];
++	struct jmnd2_priv *hw = JMND2_DEV_PRIVATE(eth_dev->data->dev_private);
++
++	if (rte_eal_process_type() != RTE_PROC_PRIMARY)
++		return -E_RTE_SECONDARY;
++
++	ret = jmnd2_hwrm_queue_enable(hw, q_idx, 0);
++	if (ret)
++		return ret;
++
++	ret = jmnd2_hw_queues_manage(eth_dev, JMND_OPC_RESET_QUEUE, q_idx, 1);
++	if (ret)
++		return ret;
++
++	/*Wait for swq_started to take effect to prevent multi-core accessing jq sw resource*/
++	rte_delay_ms(1);
++
++	ret = jmnd2_reset_queues(eth_dev, q_idx, 1);
++	if (ret) {
++		JMND2_DRV_LOG(ERR, "port %u txq %u resource reset err! ret=%d.",
++			      eth_dev->data->port_id, tx_qid, ret);
++		return ret;
++	}
++	eth_dev->data->tx_queue_state[tx_qid] = RTE_ETH_QUEUE_STATE_STOPPED;
++	jq->swq_started = 0;
++
++	return 0;
++}
++
++void
++jmnd2_rx_queue_mbufs_release(struct jnet_queue *jq)
++{
++	uint16_t i, count = 0;
++	uint16_t rx_max_free_cnt = jq->que_nentries - jq->rxq.evt_rsv;
++
++	if (jq->que_free_cnt == rx_max_free_cnt)
++		goto free_done;
++
++	for (i = 0; i < jq->que_nentries; i++) {
++		if (jq->que_descx[i].cookie != NULL &&
++		    jq->que_descx[i].cookie != &jq->rxq.fake_mbuf) {
++			rte_pktmbuf_free_seg(jq->que_descx[i].cookie);
++			jq->que_descx[i].cookie = NULL;
++			count++;
++		}
++	}
++	JMND2_DRV_LOG(DEBUG, "port %u rxq %u release mbufs! (used cnt %u,max %u,need free %u).",
++		      jq->rxq.port_id, jq->queue_index / 2, jq->que_free_cnt, rx_max_free_cnt,
++		      count);
++free_done:
++	jq->que_avail_idx = 0;
++	jq->cq_cons_buf_idx = 0;
++	jq->que_free_cnt = rx_max_free_cnt;
++}
++
++int
++jmnd2_rx_queue_mbufs_refill(struct jnet_queue *jq, struct rte_mbuf **cookies, uint16_t num)
++{
++	struct que_desc_extra *dxp;
++	struct jmnd2_rqe_bd *rqe_base;
++	uint16_t head_idx, idx, i = 0;
++
++	if (unlikely(jq->que_free_cnt == 0))
++		return -ENOSPC;
++	if (unlikely(jq->que_free_cnt < num))
++		return -EMSGSIZE;
++
++	head_idx = jq->que_avail_idx & (jq->que_nentries - 1);
++	rqe_base = jq->rxq.rxq_ring_addr;
++
++	while (i < num) {
++		idx = head_idx & (jq->que_nentries - 1);
++		dxp = &jq->que_descx[idx];
++		dxp->cookie = cookies[i];
++		rqe_base[idx].addr = JMND2_MBUF_ADDR(cookies[i], jq) + cookies[i]->data_off;
++		rqe_base[idx].buf_len = cookies[i]->buf_len - RTE_PKTMBUF_HEADROOM;
++		rqe_base[idx].buf_id = idx;
++		head_idx++;
++		i++;
++	}
++	jq->que_avail_idx += num;
++	jq->que_free_cnt = (uint16_t)(jq->que_free_cnt - num);
++	return 0;
++}
++
++static inline uint16_t
++jmnd2_free_send_mbuf(struct jnet_queue *jq, struct que_desc_extra *dxp, uint16_t buf_idx)
++{
++	struct rte_mbuf *send_mbuf;
++	uint16_t step = 0;
++
++	send_mbuf = dxp->cookie;
++	if (likely(send_mbuf != NULL)) {
++		step = send_mbuf->nb_segs;
++		rte_pktmbuf_free(send_mbuf);
++		dxp->cookie = NULL;
++	} else {
++		JMND2_TX_LOG(ERR, "queue %d-%d buf idx 0x%x mbuf is NULL", jq->txq.port_id,
++			     jq->txq.queue_id, buf_idx);
++	}
++
++	return step;
++}
++
++static inline uint16_t
++jmnd2_xmit_free_bufs_inorder(struct jnet_queue *jq, uint16_t used_idx, uint16_t last_buf_id,
++			     uint16_t buf_id)
++{
++	struct que_desc_extra *dxp;
++	uint16_t i, step = 0;
++	uint16_t free_cnt = 0;
++
++	if (unlikely(buf_id >= jq->que_nentries)) {
++		JMND2_TX_LOG(ERR, "queue %u-%u cqe idx 0x%x invalid buf_id 0x%x",
++			     jq->txq.port_id, jq->txq.queue_id, used_idx, buf_id);
++		return 0;
++	}
++
++	for (i = last_buf_id; i != buf_id; i = (i + step) & (jq->que_nentries - 1)) {
++		dxp = &jq->que_descx[i];
++		step = jmnd2_free_send_mbuf(jq, dxp, i);
++		if (step == 0)
++			return free_cnt;
++
++		free_cnt += step;
++	}
++
++	dxp = &jq->que_descx[buf_id];
++	step = jmnd2_free_send_mbuf(jq, dxp, buf_id);
++	if (step == 0)
++		return free_cnt;
++
++	free_cnt += step;
++	jq->txq.next_buf_id = (buf_id + step) & (jq->que_nentries - 1);
++
++	if (unlikely(free_cnt > jq->que_nentries)) {
++		JMND2_TX_LOG(ERR,
++			"queue %d-%d cqe idx 0x%x, invalid free cnt %d,buf idx 0x%x",
++			jq->txq.port_id, jq->txq.queue_id, used_idx, free_cnt, buf_id);
++		return 0;
++	}
++	return free_cnt;
++}
++
++uint16_t
++jmnd2_xmit_cleanup(struct jnet_queue *jq, uint16_t num)
++{
++	uint16_t used_idx, id, free_cnt = 0;
++	uint16_t size = jq->cq_nentries;
++	struct jmnd2_sq_cqe *cqe = jq->txq.cq_ring_addr;
++	uint16_t entry_free_cnt;
++	int nb = num;
++	uint16_t next_buf_id;
++	uint16_t padding_step;
++
++	used_idx = jq->cq_cons_idx;
++	while (nb > 0 && (jq->que_free_cnt + free_cnt < jq->que_nentries) &&
++	       sq_cqe_is_used(&cqe[used_idx], jq)) {
++		if (cqe[used_idx].bd_type == CQE_TYPE_PADDING) {
++			padding_step =
++				SQ_CQE_CACHE_SEGMENTS - (used_idx & SQ_CQE_PADDING_MASK);
++			used_idx += padding_step;
++			if (used_idx >= size) {
++				used_idx -= size;
++				jq->cq_wrap_cnt ^= 1;
++				jq->txq.stats.cq_wrap_stats++;
++			}
++			jq->cq_doorbell_idx += padding_step;
++			continue;
++		}
++		next_buf_id = jq->txq.next_buf_id;
++		id = cqe[used_idx].buf_id;
++		if (unlikely(id >= jq->que_nentries)) {
++			JMND2_TX_LOG(ERR, "queue %u-%u cqe idx 0x%x invalid buf_id 0x%x",
++				     jq->txq.port_id, jq->txq.queue_id, used_idx, id);
++			break;
++		}
++		entry_free_cnt = jmnd2_xmit_free_bufs_inorder(jq, used_idx, next_buf_id, id);
++		free_cnt += entry_free_cnt;
++		nb -= entry_free_cnt;
++		used_idx++;
++		if (used_idx >= size) {
++			used_idx -= size;
++			jq->cq_wrap_cnt ^= 1;
++			jq->txq.stats.cq_wrap_stats++;
++		}
++		jq->cq_doorbell_idx++;
++	}
++
++	jq->cq_cons_idx = used_idx;
++	jq->que_free_cnt += free_cnt;
++	jq->cq_cons_buf_idx += free_cnt;
++
++	return jq->que_free_cnt;
++}
+diff --git a/drivers/net/jmnd2/jmnd2_rxtx.h b/drivers/net/jmnd2/jmnd2_rxtx.h
 new file mode 100644
-index 0000000000..7b2d02ece2
+index 0000000000..ee265c8111
 --- /dev/null
-+++ b/drivers/net/jmnd2/jmnd2_features.h
-@@ -0,0 +1,85 @@
++++ b/drivers/net/jmnd2/jmnd2_rxtx.h
+@@ -0,0 +1,121 @@
 +/* SPDX-License-Identifier: BSD-3-Clause
 + * Copyright(c) 2026 Shenzhen Yunbao Microsystems Co., Ltd.
 + * All rights reserved.
 + */
-+#ifndef __JMND2_FEATURES_H__
-+#define __JMND2_FEATURES_H__
++#ifndef __JMND2_RXTX_H__
++#define __JMND2_RXTX_H__
 +
 +#include <stdint.h>
++#include <rte_memory.h>
++#include <rte_mempool.h>
 +#include <rte_ethdev.h>
 +
-+/* Crete netdev Features(negotiated by driver and device) */
-+#define JMND2_NETDEV_F_SOP_PADDING RTE_BIT64(0)
-+#define JMND2_NETDEV_F_EOP_PADDING RTE_BIT64(1)/*only decided by device, driver does nothing*/
-+#define JMND2_NETDEV_F_AUTO_SUPPRESS RTE_BIT64(2)
-+#define JMND2_NETDEV_F_INT_MODERATION RTE_BIT64(3)
-+#define JMND2_NETDEV_F_TX_INORDER RTE_BIT64(4)
-+#define JMND2_NETDEV_F_CQE_AGGREGATION RTE_BIT64(5)
-+#define JMND2_NETDEV_F_RX_MERGE RTE_BIT64(6)
-+
-+#define JMND2_GLOBAL_F_TX_CQE_PADDING RTE_BIT32(0)
-+#define JMND2_GLOBAL_F_RX_CQE_PADDING RTE_BIT32(1)
-+
-+#define JMND2_NET_FEAT_OP_RX_CQE_PADDING (5)
-+#define JMND2_NET_FEAT_OP_TX_CQE_PADDING (6)
-+
-+#define JMND2_PMD_SUPPORTED_NETDEV_FEATURES \
-+	(JMND2_NETDEV_F_SOP_PADDING | \
-+	JMND2_NETDEV_F_EOP_PADDING  | \
-+	JMND2_NETDEV_F_AUTO_SUPPRESS    | \
-+	JMND2_NETDEV_F_INT_MODERATION   | \
-+	JMND2_NETDEV_F_TX_INORDER       | \
-+	JMND2_NETDEV_F_CQE_AGGREGATION  | \
-+	JMND2_NETDEV_F_RX_MERGE)
-+
-+/* Crete Offload Features(negotiated by driver and device) */
-+#define JMND2_OFFLOAD_F_RX_RSS_HASH			RTE_BIT64(11)
-+#define JMND2_OFFLOAD_F_RX_TIMESTAMP		RTE_BIT64(12)
-+#define JMND2_OFFLOAD_F_RX_KEEP_CRC			RTE_BIT64(13)
-+#define JMND2_OFFLOAD_F_TX_SEND_ON_TIMESTAMP	RTE_BIT64(43)
-+
-+#define JMND2_PMD_SUPPORTED_OFFLOAD_FEATURES	\
-+	(JMND2_OFFLOAD_F_RX_KEEP_CRC)
-+
-+#define JMND2_TEMPL_RX RTE_BIT32(0)
-+#define JMND2_TEMPL_TX RTE_BIT32(1)
-+
-+enum jmnd2_features_op_type {
-+	JMND2_F_OP_NETDEV = 0,
-+	JMND2_F_OP_VIRTIO,
-+	JMND2_F_OP_OFFLOAD,
-+};
-+
-+enum jmnd2_dev_type {
-+	JMND2_DEV_TYPE_VIRTIO_NET = 0,
-+	JMND2_DEV_TYPE_JMND_NET = 1,
-+};
-+
-+struct jmnd2_features {
-+	uint64_t netdev; /*See JMND2_NETDEV_F_* above*/
-+	uint64_t virtio;
-+	uint64_t offloads; /*See JMND2_OFFLOAD_F_* above*/
-+	uint32_t net_global_features; /*cqe padding */
-+};
-+
-+#define JMND2_TX 1
-+#define JMND2_RX 0
-+#define JMND2_DEFAULT_FRAMES_MAX 20
-+#define JMND2_DEFAULT_INTR_MIN 1
-+#define JMND2_DEFAULT_INTR_MAX 2
-+#define JMND2_DEFAULT_AGG_TIMEOUT 50
-+
-+struct rte_eth_dev;
-+
-+int jmnd2_get_dev_feature(struct rte_eth_dev *dev, uint16_t feature_type, uint64_t *payload);
-+int jmnd2_set_dev_feature(struct rte_eth_dev *dev, uint16_t feature_type, uint64_t payload);
-+int jmnd2_get_net_feature(struct rte_eth_dev *dev, uint16_t op_type, uint16_t *en);
-+int jmnd2_set_dev_cqe_templates(struct rte_eth_dev *dev, uint16_t cmd_op,
-+				struct jmnd_set_cqe_agg_templ *cqe_templ);
-+int jmnd2_set_dev_intr_templates(struct rte_eth_dev *dev, uint16_t cmd_op,
-+				 struct jmnd_set_intr_agg_templ *intr_templ);
-+int jmnd2_dev_unbind_templates(struct rte_eth_dev *dev, uint16_t cmd_id, uint16_t cmd_op);
-+int jmnd2_negotiate_features(struct rte_eth_dev *eth_dev, uint64_t feature_type,
-+			     uint64_t req_features, uint64_t *hw_features, uint64_t *neg_feature);
-+
-+#endif
-diff --git a/drivers/net/jmnd2/jmnd2_hwrm.c b/drivers/net/jmnd2/jmnd2_hwrm.c
-new file mode 100644
-index 0000000000..5ca67ef6f1
---- /dev/null
-+++ b/drivers/net/jmnd2/jmnd2_hwrm.c
-@@ -0,0 +1,98 @@
-+/* SPDX-License-Identifier: BSD-3-Clause
-+ * Copyright(c) 2026 Shenzhen Yunbao Microsystems Co., Ltd.
-+ * All rights reserved.
-+ */
-+#include <errno.h>
-+#include <string.h>
-+#include <unistd.h>
-+#include <rte_common.h>
-+
++#include "jmnd2_common_core.h"
 +#include "jmnd2_logs.h"
-+#include "jmnd2_common_chl.h"
-+#include "jmnd2_dev_cmds.h"
-+#include "jmnd2_hwrm.h"
-+
-+int
-+jmnd2_hwrm_get_dev_sfi(struct rte_eth_dev *dev, uint16_t command_op, uint32_t value,
-+		       uint16_t *sfi)
-+{
-+	int ret;
-+	struct jmnd2_priv *priv = JMND2_DEV_PRIVATE(dev->data->dev_private);
-+	struct jmnd_public_data *pub_data = priv->pub_data;
-+	uint32_t out_val = 0;
-+
-+	ret = jmnd2_cmd_get_dev_val(pub_data->cmd_channel, priv->cmd_mem.cmd_in_mem,
-+				   priv->cmd_mem.cmd_out_mem, JMND_OPC_GET_DEV_SFI, command_op,
-+				   &value, &out_val);
-+	if (ret) {
-+		JMND2_INIT_LOG(ERR, "port=%u failed get_dev_sfi.", priv->dev_port);
-+		return ret;
-+	}
-+
-+	*sfi = (uint16_t)out_val;
-+	JMND2_INIT_LOG(DEBUG, "port=%u get_dev_sfi(%u) success!.", priv->dev_port, out_val);
-+	return ret;
-+}
-+
-+int
-+jmnd2_hwrm_set_dev_type(struct jmnd2_priv *hw, uint16_t dev_type)
-+{
-+	int ret;
-+	uint32_t fw_dev_type = (uint32_t)-1;
-+
-+	ret = jmnd2_cmd_set_dev_data(hw->pub_data->cmd_channel,
-+				    hw->cmd_mem.cmd_in_mem, hw->cmd_mem.cmd_out_mem,
-+				    JMND_OPC_SET_DEV_TYPE, 0,
-+				    (void *)&dev_type, sizeof(dev_type));
-+	if (ret) {
-+		JMND2_INIT_LOG(ERR, "port=%u failed set_dev_type.", hw->dev_port);
-+		return ret;
-+	}
-+
-+	ret = jmnd2_cmd_get_dev_data(hw->pub_data->cmd_channel,
-+				    hw->cmd_mem.cmd_in_mem, hw->cmd_mem.cmd_out_mem,
-+				    JMND_OPC_GET_DEV_TYPE, 0,
-+				    sizeof(fw_dev_type), &fw_dev_type);
-+	if (ret) {
-+		JMND2_INIT_LOG(ERR, "port=%u failed get_dev_type.", hw->dev_port);
-+		return ret;
-+	}
-+
-+	if (dev_type != fw_dev_type) {
-+		JMND2_INIT_LOG(ERR, "port=%u get_dev_type (in:%u,out:%u).",
-+			       hw->dev_port, dev_type, fw_dev_type);
-+		return -EIO;
-+	}
-+
-+	JMND2_INIT_LOG(DEBUG, "port=%u set_dev_type success! val=%u.",
-+		       hw->dev_port, dev_type);
-+	return ret;
-+}
-+
-+int
-+jmnd2_hwrm_set_cacheline_size(struct jmnd2_priv *hw, uint16_t size)
-+{
-+	uint32_t cmd_in_size = sizeof(struct jmnd_cmd_input_header) + sizeof(uint32_t);
-+	uint32_t out_size = sizeof(struct jmnd_cmd_output_header);
-+	uint64_t cmd_in_tmp[RTE_ALIGN_CEIL(sizeof(struct jmnd_cmd_input_header) + sizeof(uint32_t),
-+				       sizeof(uint64_t)) / sizeof(uint64_t)] = {0};
-+	uint64_t cmd_out_tmp[RTE_ALIGN_CEIL(sizeof(struct jmnd_cmd_output_header),
-+					sizeof(uint64_t)) / sizeof(uint64_t)] = {0};
-+	struct jmnd_cmd_input_header *cmd_in = (struct jmnd_cmd_input_header *)cmd_in_tmp;
-+	struct jmnd_cmd_output_header *cmd_out = (struct jmnd_cmd_output_header *)cmd_out_tmp;
-+	int ret;
-+
-+	cmd_in->command_id = JMND_OPC_SET_CACHELINE_SIZE;
-+	cmd_in->command_op = 0;
-+	memcpy(jmnd_cmd_in_data(cmd_in), &size, sizeof(size));
-+
-+	ret = jmnd2_cmd_send_bcr(hw->pub_data->cmd_channel, cmd_in, cmd_in_size,
-+				cmd_out, &out_size);
-+	if (ret != 0 || cmd_out->status != 0) {
-+		JMND2_INIT_LOG(ERR, "cmd error! [cmd_id=%u,op=%u] ret=%d,status=%d.",
-+			cmd_in->command_id, cmd_in->command_op, ret, cmd_out->status);
-+		return ret < 0 ? ret : -EIO;
-+	}
-+
-+	return ret;
-+}
-diff --git a/drivers/net/jmnd2/jmnd2_hwrm.h b/drivers/net/jmnd2/jmnd2_hwrm.h
-new file mode 100644
-index 0000000000..1fef571021
---- /dev/null
-+++ b/drivers/net/jmnd2/jmnd2_hwrm.h
-@@ -0,0 +1,17 @@
-+/* SPDX-License-Identifier: BSD-3-Clause
-+ * Copyright(c) 2026 Shenzhen Yunbao Microsystems Co., Ltd.
-+ * All rights reserved.
-+ */
-+#ifndef _JMND2_HWRM_H_
-+#define _JMND2_HWRM_H_
-+
-+#include <inttypes.h>
-+#include <stdbool.h>
 +#include "jmnd2.h"
++#include "jmnd2_dev_cmds.h"
 +
-+int jmnd2_hwrm_get_dev_sfi(struct rte_eth_dev *dev, uint16_t command_op, uint32_t value,
-+			   uint16_t *sfi);
-+int jmnd2_hwrm_set_dev_type(struct jmnd2_priv *hw, uint16_t dev_type);
++#define Q_STOPPED_WAIT_LOOP_CNT 10
++#define JMND2_NB_QPS_MAX 128
++#define JMND2_NB_QUEUES_MAX (JMND2_NB_QPS_MAX * 2)
++#define JNET_BURST_MAX 64
++#define JMND2_RX_DESCS_PER_LOOP_VEC 8U
 +
-+int jmnd2_hwrm_set_cacheline_size(struct jmnd2_priv *hw, uint16_t size);
++struct __rte_packed_begin jmnd2_rqe_bd {
++	uint16_t bd_size : 3;
++	uint16_t rsv1 : 13;
++	uint16_t buf_id;
++	uint16_t buf_len;
++	uint16_t rsv2;
++	uint64_t addr;
++} __rte_packed_end;
++
++#define JMND2_RX_CQE_BD_SIZE_MASK 0x7
++#define JMND2_RX_CQE_BD_TYPE_MASK (0x3 << 3)
++
++#define JNET_SQE_BD_SIZE_SHIFT 0
++
++/* Maximum transmit burst for JMND vector mode.  */
++#define RTE_JMND2_MAX_TX_BURST 64U
++
++struct __rte_packed_begin jmnd2_sq_cqe {
++	/* dw 0 */
++	uint16_t bd_size : 3;
++	uint16_t bd_type : 2;
++	uint16_t rsv0 : 2;
++	uint16_t wrap_counter : 1;
++	uint16_t rsv1 : 8;
++	uint16_t buf_id;
++	/* dw 1 */
++	uint32_t errors;
++	/* dw 2 */
++	uint32_t rsv2;
++	/* dw 3 */
++	uint32_t timestamp;
++} __rte_packed_end;
++
++#define CQE_SIZE_16B 0
++#define CQE_SIZE_32B 1
++#define CQE_SIZE_64B 3
++
++#define CQE_TYPE_DATA 0
++#define CQE_TYPE_PADDING 1
++#define CQE_TYPE_EVT 2
++#define SQ_CQE_MULT 4
++#define SQ_CQE_PADDING_MASK 0x3
++#define SQ_CQE_CACHE_SEGMENTS 0x4
++#define SQ_RSV_CNT 2
++
++#define JMND2_SOP_PADDING_LEN 2
++
++enum jmnd2_event_type {
++	/* completion group */
++	CMD_PATH_COMPLETE = 0x100,
++	ADMIN_QUEUE_COMPLETE = 0x101,
++	/* error report group */
++	RX_REPORT_TEST = 0x300,
++	/* data transfer group */
++	PTP_TIMESTAMP = 0x400,
++};
++
++static inline int
++sq_cqe_is_used(volatile struct jmnd2_sq_cqe *cqe, struct jnet_queue *jq)
++{
++	uint16_t wrap_cnt = cqe->wrap_counter;
++
++	rte_io_rmb();
++	return wrap_cnt == jq->cq_wrap_cnt;
++}
++
++int jmnd2_rx_queue_mbufs_refill(struct jnet_queue *jq, struct rte_mbuf **cookies, uint16_t num);
++void jmnd2_rx_queue_mbufs_release(struct jnet_queue *jq);
++
++void jmnd2_init_jq_ring(struct rte_eth_dev *dev, uint16_t queue_idx);
++int jmnd2_alloc_one_queue(struct rte_eth_dev *dev, uint16_t queue_id, uint16_t queue_nentries,
++			  int queue_type, int socket_id);
++void jmnd2_free_one_queue(struct rte_eth_dev *dev, uint16_t queue_idx);
++int jmnd2_reset_queues(struct rte_eth_dev *dev, uint16_t que_start, uint16_t nb_queues);
++int jmnd2_rx_queue_stop(struct rte_eth_dev *eth_dev, uint16_t rx_qid);
++int jmnd2_rx_queue_start(struct rte_eth_dev *eth_dev, uint16_t rx_qid);
++int jmnd2_tx_queue_stop(struct rte_eth_dev *eth_dev, uint16_t tx_qid);
++int jmnd2_tx_queue_start(struct rte_eth_dev *eth_dev, uint16_t tx_qid);
++int jmnd2_hw_queues_manage(struct rte_eth_dev *eth_dev, uint16_t cmd_id,
++			   uint32_t qid_start, uint16_t nb_queues);
++
++int jmnd2_rx_queue_setup(struct rte_eth_dev *dev, uint16_t rx_queue_id,
++			 uint16_t nb_rx_desc, unsigned int socket_id,
++			 const struct rte_eth_rxconf *rx_conf,
++			 struct rte_mempool *mb_pool);
++
++int jmnd2_rx_queue_setup_finish(struct rte_eth_dev *dev, uint16_t queue_id);
++
++void jmnd2_rx_queue_release(struct rte_eth_dev *dev, uint16_t queue_id);
++int jmnd2_tx_queue_setup(struct rte_eth_dev *dev, uint16_t tx_queue_id,
++			 uint16_t nb_tx_desc, unsigned int socket_id,
++			 const struct rte_eth_txconf *tx_conf);
++
++void jmnd2_tx_queue_release(struct rte_eth_dev *dev, uint16_t queue_id);
++
++uint16_t jmnd2_xmit_cleanup(struct jnet_queue *jq, uint16_t num);
++
 +#endif
 diff --git a/drivers/net/jmnd2/meson.build b/drivers/net/jmnd2/meson.build
-index 5c60e44aeb..a8095872bd 100644
+index a8095872bd..e5355dd203 100644
 --- a/drivers/net/jmnd2/meson.build
 +++ b/drivers/net/jmnd2/meson.build
-@@ -10,6 +10,9 @@ endif
- 
- deps += 'common_jmnd2'
- sources = files(
-+        'jmnd2_common.c',
-         'jmnd2_ethdev.c',
-+        'jmnd2_features.c',
-+        'jmnd2_hwrm.c',
+@@ -15,4 +15,5 @@ sources = files(
+         'jmnd2_features.c',
+         'jmnd2_hwrm.c',
          'jmnd2_logs.c',
++        'jmnd2_rxtx.c',
  )
 -- 
 2.43.0
