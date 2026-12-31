@@ -2,81 +2,50 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85CD6606A687
-	for <dpdk-dev@archiver.kernel.org>; Thu, 31 Dec 2026 09:47:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1035606A683
+	for <dpdk-dev@archiver.kernel.org>; Thu, 31 Dec 2026 11:30:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=COAR4eyS
+	dkim=pass (1024-bit key, unprotected) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=sna4Cpem
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id C143A40270;
-	Thu, 31 Dec 2026 10:47:08 +0100 (CET)
-Received: from mail-ed1-x52e.google.com (mail-ed1-x52e.google.com
- [IPv6:2a00:1450:4864:20::52e])
- by mails.dpdk.org (Postfix) with ESMTPS id 1E73E40254
- for <dev@dpdk.org>; Thu, 31 Dec 2026 10:47:05 +0100 (CET)
-Received: by mail-ed1-x52e.google.com with SMTP id
- 4fb4d7f45d1cf-6d0207e15b8so10383902a12.0
- for <dev@dpdk.org>; Thu, 31 Dec 2026 01:47:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798710424; x=1799315224; darn=dpdk.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=9Kcb8bZD/MqEcg5M7pzE9gOeE1kPMT74oFX+ax7af1Y=;
- b=COAR4eySxFSk1BdvMP2uyoGBVde2p+eFN7q/qCK8+vJtiQ1SZ20tqrYElZfc92blUh
- fkgdNVUvhHOzsqVmZWq1Bh3kdMNfRlrDUrUz7l79PrCXzdTum4ZLAKF2f2aJ85iZ2jVQ
- GdUv5dnHnP8mMy0l0yLnm/1IgaCwsTCmR7m/pkjh24zOGp4ZjYFMJRJqMdlc9J1MZHzg
- ogBGkgc8+ommE6secK35ldvwfh/7RtMdIi6E6cLovVtrOZaSBIrnJx/b6k1PegilicIO
- Bh4Sade51LurSgQQ8FCXa5/ST5ILrMOX7iGmm3m5riUKbWTkPAsOzAz8YWjg/PLFtGFL
- 2MTg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798710424; x=1799315224;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=9Kcb8bZD/MqEcg5M7pzE9gOeE1kPMT74oFX+ax7af1Y=;
- b=Ulya+FWG+4AsAzqKumCbBCnONgstXKLgjncUglod5IM3w5G+LSb0TdT4uwtUQOE5b6
- jXNL8vCQy79rq0CVfRhF/p+HQlOIv9SKt33Oc+EjDNZWbwAHx3rf9tUU4AYiwp5Ug2FG
- G/LCTtuunTl3eboM8BZbNEhLRAZ59pg8fdun44d4nVVpKaOIllOvZB/6E9RC6CRdyjs4
- XuVpGxZ8xh0C6v48+xbPml9zODBLaf6ejdiawnOJPzy2xp40bTCMaXw/amhOknXGG5mG
- LXKy+OmGW6uzLvUrhGGo2SSMehYCSXH0skuXBOFOc/GklyknAr1BwPILiP7DmZwePQcP
- y4tw==
-X-Gm-Message-State: AB4q+uGdQOxKvEpSlVSogsUTe9N2pcRMBMWbTf5aKyHN0nriK9xQdD+k
- nGuUt22G0fsz7D2q+yCTq2MDrYZ8oA0wDG6kygjb+6HAweWdQTNogNkQ
-X-Gm-Gg: AZFdTZfGMoWO7WQApKNVb7nR3/88xtdFPtO6W/juYCADWtWKJwTd9kactW8rIUzgCYB
- N7uoI412aGwlMu85Ba1CYUuk1T5KLPyT+61vxS+Bbnr2OattRIJCo6VAcXK748GdMCa/BKKsqs2
- IWD/x4FCS8go398E9KOkJwP6SQX2/J5U4xE5YQMBFRJXhWSnbVystoJEyomD51qMisw9DqRctXz
- XGrxGM+3Ho9TOzm3+IWZc2X7Bj8eTZNtN0Or+CFDvuzYTKA6N9TSH4COkTcUoLHjjpJxO2ul+Qu
- QddlHwK74xtjIotsuwdK4pgapbVx5Er9BN9k5uxHVc8yvPUCkJuTeZOQfg0LcDWREld0o6Mk5bW
- 2UkolflJCqy0GoZPxfuRFbnoio0JWQuhpBMwZZi5QGsJIC8zZcqLSRzxQwbrPuXYWE5CuU3hJIj
- tpmzbb6Bn2jOc2t2HtkVrGR0g9y5gmjO1PrkSicuScSbo8qnu+IqQLD4fBuXYZFppj678eGLPVO
- z51Qz1G7Vqy7v2heSfb06SwvB9pAID7xnShPpiG7WqzmY54x8WDRg1fAhxsFhUP0q6LnjR1T4G7
- ScsNhEazsmZZRSxoWerDIJtRNO7nB2V/KjcJORwq6JfWbG64yQqVcrnly3hZXakzN3PvAyJHxhh
- t7ef5c3RHLcio9Z0eHOSCyJCIjUX62lQXkbN2jFehG8knJlTh2/Tlo5fxd8xLeAcphQl+RVs=
-X-Received: by 2002:a05:6402:c4d7:20b0:6cf:e189:681f with SMTP id
- 4fb4d7f45d1cf-6d30083c185mr9596261a12.37.1798710424632; 
- Thu, 31 Dec 2026 01:47:04 -0800 (PST)
-Received: from debian13.8.myguest.virtualbox.org
- (ip-095-091-209-135.vkd80.pools.vodafone-ip.de. [95.91.209.135])
- by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-6cf01f800ddsm9925998a12.37.2026.12.31.01.47.04
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 31 Dec 2026 01:47:04 -0800 (PST)
-From: Aleksei Oladko <aleks.oladko@gmail.com>
-To: Jack Bond-Preston <jack.bond-preston@foss.arm.com>,
- Kai Ji <kai.ji@intel.com>
-Cc: dev@dpdk.org,
-	Aleksei Oladko <aleks.oladko@gmail.com>
-Subject: [PATCH v2 6/6] crypto/openssl: check cipher key length to prevent
- buffer overflow
-Date: Thu, 31 Dec 2026 10:46:55 +0100
-Message-ID: <20261231094655.12928-7-aleks.oladko@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261231094655.12928-1-aleks.oladko@gmail.com>
-References: <20261219103234.8309-1-aleks.oladko@gmail.com>
- <20261231094655.12928-1-aleks.oladko@gmail.com>
+	by mails.dpdk.org (Postfix) with ESMTP id 0B4AB40237;
+	Thu, 31 Dec 2026 12:30:03 +0100 (CET)
+Received: from forward504a.mail.yandex.net (forward504a.mail.yandex.net
+ [IPv6:2a02:6b8:c0e:500:1:45:d181:d504])
+ by mails.dpdk.org (Postfix) with ESMTPS id 63696401F4;
+ Thu, 31 Dec 2026 12:30:01 +0100 (CET)
+Received: from mail-nwsmtp-smtp-production-main-62
+ (mail-nwsmtp-smtp-production-main-62.yp-c.yandex.net)
+ by forward504a.mail.yandex.net (postfix) with ESMTPS id 7359BC0149;
+ Thu, 31 Dec 2026 14:29:59 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-62 with ESMTPSA id
+ tTmsKUhZCOs0-GYnRR1WL; Thu, 31 Dec 2026 14:29:58 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
+ t=1798716598; bh=bYQK5A9cN1ejV39peYBkCb40NuJOUN8WL7OU21w7xC0=;
+ h=In-Reply-To:Cc:Date:References:To:Subject:Message-ID:From;
+ b=sna4Cpem/rfPCV07G2U9jbmJGmzjjni/FVFkP/Mppc5g1STQ0a88gLrf396lfzLjk
+ BgrdhS4qUuaRZ84Wjq4BVfyIRu9tkH+X4Bw/hvsmoGqz1cp7pwLcfkedzO+a/5dcUX
+ nvrJI7GDGZaZ4ZRkCPvVSH045chBmRQfGilZQVY4=
+Authentication-Results: mail-nwsmtp-smtp-production-main-62;
+ dkim=pass header.i=@yandex.ru
+Content-Type: multipart/alternative;
+ boundary="------------wcLDMaUirAixpUP91D9EdsDk"
+Message-ID: <072d3520-375f-4797-9b02-cf160e5123a8@yandex.ru>
+Date: Thu, 31 Dec 2026 11:29:55 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] test/ipsec: fix crash on security session creation
+To: Thilak Raj Surendra Babu <s.thilakraj@gmail.com>,
+ Konstantin Ananyev <konstantin.ananyev@huawei.com>,
+ Vladimir Medvedkin <vladimir.medvedkin@intel.com>,
+ Akhil Goyal <gakhil@marvell.com>, anoobj@marvell.com
+Cc: dev@dpdk.org, stable@dpdk.org
+References: <cover.1798690858.git.s.thilakraj@gmail.com>
+ <9ad7bbadfc2d0af8b806a8656f6bdd18fde40715.1798690858.git.s.thilakraj@gmail.com>
+Content-Language: en-US
+From: Konstantin Ananyev <konstantin.v.ananyev@yandex.ru>
+In-Reply-To: <9ad7bbadfc2d0af8b806a8656f6bdd18fde40715.1798690858.git.s.thilakraj@gmail.com>
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -86,41 +55,206 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Check the cipher key length in openssl_set_session_parameters() to ensure
-it does not exceed the size of sess->cipher.key.data. Without this check,
-copying an oversized key may cause a buffer overflow.
+This is a multi-part message in MIME format.
+--------------wcLDMaUirAixpUP91D9EdsDk
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Return -EINVAL if the key length exceeds the available buffer size to
-prevent the buffer overflow.
 
-Signed-off-by: Aleksei Oladko <aleks.oladko@gmail.com>
+> Since the private mempool of security sessions was removed,
+> rte_security_session_create() calls the session_get_size callback of
+> the security context unconditionally. The dummy context of the IPsec
+> unit tests has none, so ipsec_autotest crashes in its first test with
+> an inline session, and the tests after it never run:
+>
+>    $ DPDK_TEST=ipsec_autotest dpdk-test --no-huge --vdev crypto_null
+>    RTE>>ipsec_autotest
+>    Segmentation fault (core dumped)
+>
+>    #0  0x0000000000000000 in ?? ()
+>    #1  rte_security_session_create ()
+>    #2  create_sa ()
+>    #3  test_ipsec_inline_crypto_inb_burst_null_null_wrapper ()
+>
+> Add a session_get_size callback that returns 0: the dummy sessions
+> have no private data.
+>
+> Fixes: 3f3fc3308bd0 ("security: remove private mempool usage")
+> Cc:stable@dpdk.org
+>
+> Signed-off-by: Thilak Raj Surendra Babu<s.thilakraj@gmail.com>
+> ---
+>   .mailmap              | 1 +
+>   app/test/test_ipsec.c | 8 ++++++++
+>   2 files changed, 9 insertions(+)
+>
+> diff --git a/.mailmap b/.mailmap
+> index a0096fb97a..224d4546ac 100644
+> --- a/.mailmap
+> +++ b/.mailmap
+> @@ -1719,6 +1719,7 @@ Thiago Martins<thiagocmartinsc@gmail.com>
+>   Thibaut Collet<thibaut.collet@6wind.com>
+>   Thierry Herbelot<thierry.herbelot@6wind.com>
+>   Thierry Martin<thierry.martin.public@gmail.com>
+> +Thilak Raj Surendra Babu<s.thilakraj@gmail.com>
+>   Thinh Tran<thinhtr@linux.vnet.ibm.com>
+>   Thiyagarajan P<thiyagarajan.p@amd.com>
+>   Thomas F Herbert<therbert@redhat.com>
+> diff --git a/app/test/test_ipsec.c b/app/test/test_ipsec.c
+> index b5a430996d..b02602f517 100644
+> --- a/app/test/test_ipsec.c
+> +++ b/app/test/test_ipsec.c
+> @@ -178,8 +178,16 @@ dummy_sec_destroy(void *device, struct rte_security_session *sess)
+>   	return 0;
+>   }
+>   
+> +static unsigned int
+> +dummy_sec_get_size(void *device)
+> +{
+> +	RTE_SET_USED(device);
+> +	return 0;
+> +}
+> +
+>   static const struct rte_security_ops dummy_sec_ops = {
+>   	.session_create = dummy_sec_create,
+> +	.session_get_size = dummy_sec_get_size,
+>   	.session_destroy = dummy_sec_destroy,
+>   };
+>   
+
+Thanks for the catch and for the patch.
+Though looking at it a bit I think the fix is incomplete:
+rte_security_create() shouldn't call instance->ops->session_get_size()
+unconditionally.
+Instead it is has to check that the pointer is not NULL.
+If it is, then I suppose we have two choices:
+a) if session_get_size() is a mandatory ops, then rte_security_session_create() should fail
+b) if it is optional, then just skip the call and set sess_priv_size = 0.
+Something like:
+-       sess_priv_size = instance->ops->session_get_size(instance->device);
++       sess_priv_size = (instance->ops->session_get_size == NULL) ? 0 :
++               instance->ops->session_get_size(instance->device);
+
+I am for variant b).
+Akhil and Anoob what would be your preference here?
+Konstantin
+    
+
+
+
+--------------wcLDMaUirAixpUP91D9EdsDk
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  </head>
+  <body>
+    <p><br>
+    </p>
+    <pre class="moz-cite-prefix">
+</pre>
+    <blockquote type="cite"
+cite="mid:9ad7bbadfc2d0af8b806a8656f6bdd18fde40715.1798690858.git.s.thilakraj@gmail.com">
+      <pre wrap="" class="moz-quote-pre">Since the private mempool of security sessions was removed,
+rte_security_session_create() calls the session_get_size callback of
+the security context unconditionally. The dummy context of the IPsec
+unit tests has none, so ipsec_autotest crashes in its first test with
+an inline session, and the tests after it never run:
+
+  $ DPDK_TEST=ipsec_autotest dpdk-test --no-huge --vdev crypto_null
+  RTE&gt;&gt;ipsec_autotest
+  Segmentation fault (core dumped)
+
+  #0  0x0000000000000000 in ?? ()
+  #1  rte_security_session_create ()
+  #2  create_sa ()
+  #3  test_ipsec_inline_crypto_inb_burst_null_null_wrapper ()
+
+Add a session_get_size callback that returns 0: the dummy sessions
+have no private data.
+
+Fixes: 3f3fc3308bd0 ("security: remove private mempool usage")
+Cc: <a class="moz-txt-link-abbreviated" href="mailto:stable@dpdk.org">stable@dpdk.org</a>
+
+Signed-off-by: Thilak Raj Surendra Babu <a class="moz-txt-link-rfc2396E" href="mailto:s.thilakraj@gmail.com">&lt;s.thilakraj@gmail.com&gt;</a>
 ---
- drivers/crypto/openssl/rte_openssl_pmd.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ .mailmap              | 1 +
+ app/test/test_ipsec.c | 8 ++++++++
+ 2 files changed, 9 insertions(+)
 
-diff --git a/drivers/crypto/openssl/rte_openssl_pmd.c b/drivers/crypto/openssl/rte_openssl_pmd.c
-index f515f9c62c..fb786aa2ba 100644
---- a/drivers/crypto/openssl/rte_openssl_pmd.c
-+++ b/drivers/crypto/openssl/rte_openssl_pmd.c
-@@ -864,6 +864,10 @@ openssl_set_session_parameters(struct openssl_session *sess,
- 	const struct rte_crypto_sym_xform *aead_xform = NULL;
- 	int ret;
+diff --git a/.mailmap b/.mailmap
+index a0096fb97a..224d4546ac 100644
+--- a/.mailmap
++++ b/.mailmap
+@@ -1719,6 +1719,7 @@ Thiago Martins <a class="moz-txt-link-rfc2396E" href="mailto:thiagocmartinsc@gmail.com">&lt;thiagocmartinsc@gmail.com&gt;</a>
+ Thibaut Collet <a class="moz-txt-link-rfc2396E" href="mailto:thibaut.collet@6wind.com">&lt;thibaut.collet@6wind.com&gt;</a>
+ Thierry Herbelot <a class="moz-txt-link-rfc2396E" href="mailto:thierry.herbelot@6wind.com">&lt;thierry.herbelot@6wind.com&gt;</a>
+ Thierry Martin <a class="moz-txt-link-rfc2396E" href="mailto:thierry.martin.public@gmail.com">&lt;thierry.martin.public@gmail.com&gt;</a>
++Thilak Raj Surendra Babu <a class="moz-txt-link-rfc2396E" href="mailto:s.thilakraj@gmail.com">&lt;s.thilakraj@gmail.com&gt;</a>
+ Thinh Tran <a class="moz-txt-link-rfc2396E" href="mailto:thinhtr@linux.vnet.ibm.com">&lt;thinhtr@linux.vnet.ibm.com&gt;</a>
+ Thiyagarajan P <a class="moz-txt-link-rfc2396E" href="mailto:thiyagarajan.p@amd.com">&lt;thiyagarajan.p@amd.com&gt;</a>
+ Thomas F Herbert <a class="moz-txt-link-rfc2396E" href="mailto:therbert@redhat.com">&lt;therbert@redhat.com&gt;</a>
+diff --git a/app/test/test_ipsec.c b/app/test/test_ipsec.c
+index b5a430996d..b02602f517 100644
+--- a/app/test/test_ipsec.c
++++ b/app/test/test_ipsec.c
+@@ -178,8 +178,16 @@ dummy_sec_destroy(void *device, struct rte_security_session *sess)
+ 	return 0;
+ }
  
-+	if (xform->cipher.key.length > sizeof(sess->cipher.key.data) ||
-+	   (xform->next && xform->next->cipher.key.length > sizeof(sess->cipher.key.data)))
-+		return -EINVAL;
++static unsigned int
++dummy_sec_get_size(void *device)
++{
++	RTE_SET_USED(device);
++	return 0;
++}
 +
- 	sess->chain_order = openssl_get_chain_order(xform);
- 	switch (sess->chain_order) {
- 	case OPENSSL_CHAIN_ONLY_CIPHER:
--- 
-2.47.3
+ static const struct rte_security_ops dummy_sec_ops = {
+ 	.session_create = dummy_sec_create,
++	.session_get_size = dummy_sec_get_size,
+ 	.session_destroy = dummy_sec_destroy,
+ };
+ </pre>
+    </blockquote>
+    <pre>Thanks for the catch and for the patch.
+Though looking at it a bit I think the fix is incomplete:
+rte_security_create() shouldn't call instance-&gt;ops-&gt;session_get_size()
+unconditionally.
+Instead it is has to check that the pointer is not NULL.
+If it is, then I suppose we have two choices:
+a) if session_get_size() is a mandatory ops, then rte_security_session_create() should fail
+b) if it is optional, then just skip the call and set sess_priv_size = 0.
+Something like:
+-       sess_priv_size = instance-&gt;ops-&gt;session_get_size(instance-&gt;device);
++       sess_priv_size = (instance-&gt;ops-&gt;session_get_size == NULL) ? 0 :
++               instance-&gt;ops-&gt;session_get_size(instance-&gt;device);
 
+I am for variant b).
+Akhil and Anoob what would be your preference here?
+Konstantin
+   </pre>
+    <p><br>
+    </p>
+    <p><br>
+    </p>
+    <blockquote type="cite"
+cite="mid:9ad7bbadfc2d0af8b806a8656f6bdd18fde40715.1798690858.git.s.thilakraj@gmail.com">
+      <pre wrap="" class="moz-quote-pre">
+</pre>
+    </blockquote>
+  </body>
+</html>
+
+--------------wcLDMaUirAixpUP91D9EdsDk--
