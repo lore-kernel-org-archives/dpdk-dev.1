@@ -2,78 +2,103 @@ Received: from mails.dpdk.org (mails.dpdk.org [217.70.189.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 322C7606A31F
-	for <dpdk-dev@archiver.kernel.org>; Thu, 31 Dec 2026 04:27:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE4EA606A683
+	for <dpdk-dev@archiver.kernel.org>; Thu, 31 Dec 2026 07:49:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QrrSbyiZ
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=iD/RVW03
 Received: from mails.dpdk.org (localhost [IPv6:::1])
-	by mails.dpdk.org (Postfix) with ESMTP id 25584401F3;
-	Thu, 31 Dec 2026 05:27:12 +0100 (CET)
-Received: from mail-dy1-x132b.google.com (mail-dy1-x132b.google.com
- [IPv6:2607:f8b0:4864:20::132b])
- by mails.dpdk.org (Postfix) with ESMTPS id 863BB401E6
- for <dev@dpdk.org>; Thu, 31 Dec 2026 05:27:10 +0100 (CET)
-Received: by mail-dy1-x132b.google.com with SMTP id
- 5a478bee46e88-386bd881d39so12848941eec.1
- for <dev@dpdk.org>; Wed, 30 Dec 2026 20:27:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798691229; x=1799296029; darn=dpdk.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=3lUAC4/jd9G5AmgUFdOt9xGx37o0ZwpJA7PCkZmGnkA=;
- b=QrrSbyiZ/WqgnzM64g/L2j3wbLYcEYT0qY64TELyRSW854Qk6sdnGvlSdBua7H76l2
- DtG1LMcK2ZTVctkn2hxzqhbMIB6qwCNfcbYeETGV2M88jOsUR9PNRNCG+6kXxKmYY2Vn
- UNk9KZUpOCqt/mY+PVwLozvoQEpQM+rjhCeDod5w4hB/v+ycgeejLiA++xX0iZijfKZV
- SxiZgjSK9UYQ5vt+eenYpgJQKpuofdbzmejbWYzhA6ge2C5x7F9w5MmmJQ/PF/GPUgsl
- ffz8niPKEFMyz84j/47qK4GK3HylYdTXxonXScRzAKmvvdN5vztoOs8izjyeSI6CgxGD
- yZ5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798691229; x=1799296029;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=3lUAC4/jd9G5AmgUFdOt9xGx37o0ZwpJA7PCkZmGnkA=;
- b=QlgS8CvBrbxfzPLzMMzqTAICxNgcYY8+T9PAB6T5psPYJf6tR8uYGdrXQ37+5IVsEj
- sxrtIvmwP+CljoOwgHjtSCGowcvXNYQvgng+7+s71jy7ZEbmc7jUp4lB9pZ6zQg4cy2K
- TlyB0whJaKG7nCS5H4Lh8ZXBXM2JGdcyTPa6kyx0dYGmxAaa1r1ls85BQlo8p0PP7zB/
- /VGia14UUz4Sa8XPfo1/fZlgyTwF+1dX+MpfOYb03PsAYWalV5mPXP0wzfMWD3HMGuNT
- IU13cdBjEvbAjkZVrE/so2ARcg1STMc6Uwe/eGT8fuxES4bVhBu13WskovRsRfijpSnR
- IPSw==
-X-Gm-Message-State: AB4q+uG0WLe6fXSprisIfeogBMoixSJ1tOv6sy+/zhesnbWpuj4QV9ez
- KO1KJlmWcxZ9RWmCI+iua+z3dOW+oK9mfSKhfQVWVlI7KaXsUlUN9Erh5ke2+QDZ
-X-Gm-Gg: AZFdTZdw6rxDzywvs7y50wqMF6Y6Oy9Smf/b/vWvGldDEjfsAmETARXgyN1z5d5M4at
- zqLmVS4HlscZuy/yUJMSqCHmGVcUspg+ptcBr41CakzVjiIBTkXXioa2hPj/F6MxpoxEv5cWchP
- WPdObsRhWCznO31cfugprulca2zH+W8wRc4+OCeioLahqm8ItpYTkCRXqCzBh0W/gBunmctSXgz
- +mixFJsIr75Rqg7xrH1ZVFwq8fRBQaQ5KGHNgITr78NKAunqPcKu6PmV7vjYLsSI2qxUMKHN5vl
- pRFflnC6hwvaeO7kAtBzYqoxsAia4Ks9vaFtRg6CbKL4KJCfAqEZ6fUOMT2F2VEFbk4tt4AOtYT
- TL0V+8VTavXJntyWXxY5SFNgoXDxr6AnTFtlXzRvIklhr3zLZDYb+yFY8T4uA3IGIPfaoDHFwMw
- 2wUlFUjFNejHm2PDsvBECxjqMNcidnTZsgAPcvOmN9n76FKxKEJ6ApeaqtzZLoBg+RJIVH/XwwC
- 06w4ydy6MuOtpPEYPsnsL2DlFFaOsHMhtSJ/VaMR7ZodT+cZbULo4m47TnVaagifgUdWi9fUTgq
- acOJ+4IOIF64b6dak7lGF8xEzfhUEBdtnUv34eSaiHYrv6fePA==
-X-Received: by 2002:a05:7300:df02:b0:38a:b414:e20a with SMTP id
- 5a478bee46e88-38b278d04fbmr42049816eec.22.1798691228784; 
- Wed, 30 Dec 2026 20:27:08 -0800 (PST)
-Received: from zizu.. ([2601:646:8985:9d0e:4bc0:f54d:1e61:4d6c])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38d3c3397f5sm52778722eec.6.2026.12.30.20.27.07
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 30 Dec 2026 20:27:08 -0800 (PST)
-From: Thilak Raj Surendra Babu <s.thilakraj@gmail.com>
-To: Konstantin Ananyev <konstantin.ananyev@huawei.com>,
- Vladimir Medvedkin <vladimir.medvedkin@intel.com>,
- Akhil Goyal <gakhil@marvell.com>
-Cc: dev@dpdk.org,
-	stable@dpdk.org
-Subject: [PATCH 2/2] test/ipsec: create a null crypto device if none is found
-Date: Thu, 31 Dec 2026 04:25:48 +0000
-Message-ID: <3c3c03106104ceb600ca0ad34a9cd2a35c4b1534.1798690858.git.s.thilakraj@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1798690858.git.s.thilakraj@gmail.com>
-References: <cover.1798690858.git.s.thilakraj@gmail.com>
+	by mails.dpdk.org (Postfix) with ESMTP id F2555401F4;
+	Thu, 31 Dec 2026 08:49:34 +0100 (CET)
+Received: from SN4PR2101CU001.outbound.protection.outlook.com
+ (mail-southcentralusazon11012047.outbound.protection.outlook.com
+ [40.93.195.47])
+ by mails.dpdk.org (Postfix) with ESMTPS id DF028401F3;
+ Thu, 31 Dec 2026 08:49:32 +0100 (CET)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GxMkhtgGOWtG4AkSz17O32AcNsmaQByAR8VY9l15EGLaMcN5eBxVDG2J0klNmRk+1NOysGtubLKYK3M0VbafPXJqtuJIKgOfB3PxyuZqcUAEoOr9EifGq9OXY5L9QJBh+aVFoeRACOfV6RC8yOhjykZV5owgQ/bOdunnXCktyH5mGMk96N+XpJxhfYPo2ZW+mDKXsBUqLjq5Y04hqmMT/Bvb9dcMkmv+j2jbCV32kTUXNKSDKpUqTRDRKakNIzYkmByC8ftPYXG2Gg+ZS5dJNKUHvM6/ggTBZwgQXa26TN9ywwwCX1dFPfnD0HxXJRrkbO3w5USUTBBxBWcaDJ5jFw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=PrzZlJdhjwDfsJqiTPIzqaJ5v/gQ1XIEvvpTSTufYWM=;
+ b=hzzKVDke+looLZPbk/Tlawyji9/U3h5Vw7IIzE00dhuMnmOOj1JQL2Vq3p/a1VkA3ol3EzsxGAsYCruQRTFsYeK0EKpw2MDtN3vI7lRUqxBDFHOaIPAcyHbEk+D/c592Fhln1q5nhXSOJbybr64QIvwpPIKgPVeczOyUXDwYBMNR7W9uhQL9q1LpdLwqdf0AKqCMRTlyl8oqnMCH2E6LqSd20U2PQxDBHxyTxpksiHRcrPnKXYqkC0FSf2JIcETY/jF21xIYhlcCQ/42l1JM6eki5a2UavC+xKGx7dzD+eU3MxpSVTTTczmWQ28+/ayRlMYyd/Boq5OzwqTGGhi5gQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.160) smtp.rcpttodomain=dpdk.org smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=PrzZlJdhjwDfsJqiTPIzqaJ5v/gQ1XIEvvpTSTufYWM=;
+ b=iD/RVW03kbZqRv354ct+6Q5GrvNYs6qHUM6+KWl4YqPOwDWNgJMwNb/5D9nnc0QDIhgUtIqSSgv4jpxOnSpa5tRbXIHJSPIPu8icoyhEvcc4EkZAEKNQIGvPojYOrgYhGwXhWgcDbjKRInNKP7qjAJ3tCyXOytNMc6z8FzV9HpRMNOPhmuhRoYbRP9E9wOcPjv2OJOnh1L7Nvn5NvzSXBf7M3Rikxhkp3/PAO95ENg8caLYOXDQwPfZx14xUrWoBAwC2TRLsIOXKk/UeUp1xYJOJLXi38z45k5N9TLx+KtUMTA7nHlHFcnIjdw52uqHut7dLszq73j2hpcgdaGliLw==
+Received: from DS1P220CA0025.NAMP220.PROD.OUTLOOK.COM (2603:10b6:8:44c::11) by
+ DM3PR12MB9288.namprd12.prod.outlook.com (2603:10b6:0:4a::18) with
+ Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.779.9; Thu, 31 Dec 2026 07:49:27 +0000
+Received: from CY8PEPF0000005C.namprd21.prod.outlook.com
+ (2603:10b6:8:44c:cafe::6d) by DS1P220CA0025.outlook.office365.com
+ (2603:10b6:8:44c::11) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9 via Frontend
+ Transport; Thu, 31 Dec 2026 07:49:27 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160)
+ smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ CY8PEPF0000005C.mail.protection.outlook.com (10.167.247.26) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.779.0 via Frontend Transport; Thu, 31 Dec 2026 07:49:26 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Wed, 30 Dec
+ 2026 23:49:13 -0800
+Received: from nvidia.com (10.126.231.37) by rnnvmail201.nvidia.com
+ (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Wed, 30 Dec
+ 2026 23:49:11 -0800
+From: Bing Zhao <bingz@nvidia.com>
+To: <dev@dpdk.org>
+CC: <thomas@monjalon.net>, <david.marchand@redhat.com>,
+ <scott.k.mitch1@gmail.com>, <stable@dpdk.org>
+Subject: [PATCH] eal: restore GCC 11 pointer arithmetic macros
+Date: Thu, 31 Dec 2026 09:48:59 +0200
+Message-ID: <20261231074859.97159-1-bingz@nvidia.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail201.nvidia.com (10.129.68.8) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY8PEPF0000005C:EE_|DM3PR12MB9288:EE_
+X-MS-Office365-Filtering-Correlation-Id: c4d5f56e-1ffb-4b51-a175-08df67129813
+X-LD-Processed: 43083d15-7273-40c1-b7db-39efd9ccc17a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|36860700016|82310400026|261223233116899003|23010399003|1800799024|376014|56012099006|5023799004|11063799006|261009223027099003|3023799007|18002099003|261026121527099003|261102123227099003|261021121427099003|261022075727099003|261021123027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: Ejyio8RZ6FvCImsEWwammpYD75BJUQ/z6nlU4FyeV7dLn4P7wb7ZG5qLyQPgkjUBQ03ZRMEJOLyawD0gyKBfaRED4kOXmZa2yvgRljteBY8QtALb4wIa4e2cRCdmS912UC0tLUM1w80L2iAhX+CJr5LDV9aRN4PTcBvc0Xxly9tOhmgwZYUWBkcKqhpMRn5KhS/ZuQ8JOBmiEaRirgS0sE2e5buV3T4tkK/4zEx6vhV32x7BS1/gZM6Az+6UswS5pz1D/3cMzdADK0zNEvrZuXt1bbCMuh9vSVScty7SCmFDSSbY0gamSGzpi53ZXTtl6wQ94Z2qVTNKFP/UqVUDNZifHtmzwh8nu04cQI08iG7a50B1dPb0HXXyuGcVXDTd6xpiVcHowo9z33DAxhodoe7+xYacS7PGZlu/iM67U7PFQXZ0WQUAOd4WlBzCds6f49yCbyyh6HQeXHwUbgY1SvzxIPLNPV7EOnDdMmB1m3lfQXo3Iz53D4EFEAUJ+rK0M26V+6b40dRnoI17yqz7+O4jlY/6OCfb2n7cEdU8KjycsLg0QzkguhqLH+r4928JHNxenRhj7z3ddU2XhCu+cuMP9VnRfXh4uCIQsMWi0782HT+MXJOoCDHqNt5xpGqDCSJVNnBpYwx7aNPPKb8qr84UDpuZn1EiNx9iLiutx6MyOb4wOtGGzr04yqbRirgWYWOe+UX6pWtSVTe42DVndw==
+X-Forefront-Antispam-Report: CIP:216.228.117.160; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:mail.nvidia.com; PTR:dc6edge1.nvidia.com; CAT:NONE;
+ SFS:(13230040)(36860700016)(82310400026)(261223233116899003)(23010399003)(1800799024)(376014)(56012099006)(5023799004)(11063799006)(261009223027099003)(3023799007)(18002099003)(261026121527099003)(261102123227099003)(261021121427099003)(261022075727099003)(261021123027099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: CkfOB9F9Pj5S3vLVhLt3rLh79NfC3hj8AFGzs81YEx8gkzxTJnGEf0ZPnDLhBVthf1n3pZ93c2zATQjAlpemSU9pWhOzRCUWiSkAqtSl5Oi6F+Y4K3Pq3T2MVAjo43YQvgGECsItVNuphvlPifn51h3l93iQTohrZsDRU9fI06U7s4wVj34vd1gViIoXT30NSFdvqUgrhJZpdLd4n//f+Jf/T62lMMQY+P3uf3nfL5atU4ost/Q8bIKFmWd3hfv58QQ4upzeOSdpDUO/eTvfb7tLShQVzWR20fY6WSXjgwgAf04pT/eppjrg3hw62m/kirDngTSyOfKOXz1wxK/5GR4B+Ryd7nItnu8rYPz9JZ+60YG+WAmQir8WzznjHKdEPCi0zO4JVIgXrWX3L7tmBRw6G/7/tI2e4UYUsBRoILg53WV9AmNKxNm2/g+Wtwhv
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 07:49:26.7557 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: c4d5f56e-1ffb-4b51-a175-08df67129813
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a; Ip=[216.228.117.160];
+ Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource: CY8PEPF0000005C.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM3PR12MB9288
 X-BeenThere: dev@dpdk.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -83,139 +108,77 @@ List-Post: <mailto:dev@dpdk.org>
 List-Help: <mailto:dev-request@dpdk.org?subject=help>
 List-Subscribe: <https://mails.dpdk.org/listinfo/dev>,
  <mailto:dev-request@dpdk.org?subject=subscribe>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ipsec_autotest needs a crypto device that supports the NULL algorithms,
-but does not create one. Unless one is given on the command line, e.g.
-with --vdev crypto_null, the whole suite is skipped, including in the
-fast tests run by meson test, so its tests do not run in the CI:
+GCC 11 rejects the current pointer arithmetic macros after preprocessing
+because their _Pragma expansions become #pragma directives inside nested
+statement expressions. Restore the pre-47cdad82a14e uintptr_t
+implementations for GCC 11 only. GCC 12 and later, Clang, and MSVC keep
+the unmodified upstream implementations.
 
-  $ meson test -C build --suite fast-tests ipsec_autotest
-  1/1 DPDK:fast-tests / ipsec_autotest SKIP  0.06s  exit status 77
-
-  USER1: No crypto devices found?
-   + Tests Total :       15
-   + Tests Skipped :     15
-   + Tests Executed :     0
-
-Create a NULL crypto device when no compatible device is found, and
-remove it in the teardown. The suite is still skipped if the NULL
-crypto driver is not built.
-
-Fixes: 05fe65eb66b2 ("test/ipsec: introduce functional test")
+Fixes: 47cdad82a14e ("eal: improve pointer add/sub/align macros")
 Cc: stable@dpdk.org
 
-Signed-off-by: Thilak Raj Surendra Babu <s.thilakraj@gmail.com>
+Signed-off-by: Bing Zhao <bingz@nvidia.com>
 ---
- app/test/test_ipsec.c | 57 ++++++++++++++++++++++++++++---------------
- 1 file changed, 37 insertions(+), 20 deletions(-)
+ lib/eal/include/rte_common.h | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/app/test/test_ipsec.c b/app/test/test_ipsec.c
-index b02602f517..7cae7e7586 100644
---- a/app/test/test_ipsec.c
-+++ b/app/test/test_ipsec.c
-@@ -72,6 +72,7 @@ struct ipsec_testsuite_params {
- 
- 	uint8_t valid_dev;
- 	uint8_t valid_dev_found;
-+	uint8_t null_dev_created;
- };
- 
- struct ipsec_unitest_params {
-@@ -287,6 +288,25 @@ check_cryptodev_capability(const struct ipsec_unitest_params *ut,
- 	return rc;
- }
- 
-+/* Find the first crypto device that supports the algorithms of the tests. */
-+static int
-+find_valid_dev(struct ipsec_testsuite_params *ts_params,
-+	const struct ipsec_unitest_params *ut_params)
-+{
-+	uint8_t i, nb_devs;
-+
-+	nb_devs = rte_cryptodev_count();
-+	for (i = 0; i < nb_devs; i++) {
-+		if (check_cryptodev_capability(ut_params, i) == 0) {
-+			ts_params->valid_dev = i;
-+			ts_params->valid_dev_found = 1;
-+			return 0;
-+		}
-+	}
-+
-+	return -ENODEV;
-+}
-+
- static int
- testsuite_setup(void)
- {
-@@ -295,9 +315,8 @@ testsuite_setup(void)
- 	const struct supported_auth_algo *auth_algo;
- 	const struct supported_cipher_algo *cipher_algo;
- 	struct rte_cryptodev_info info;
--	uint32_t i, nb_devs, dev_id;
-+	uint32_t dev_id;
- 	size_t sess_sz;
--	int rc;
- 
- 	memset(ts_params, 0, sizeof(*ts_params));
- 	memset(ut_params, 0, sizeof(*ut_params));
-@@ -313,27 +332,20 @@ testsuite_setup(void)
- 	cipher_algo = find_match_cipher_algo(uparams.cipher_algo);
- 	fill_crypto_xform(ut_params, auth_algo, cipher_algo);
- 
--	nb_devs = rte_cryptodev_count();
--	if (nb_devs < 1) {
--		RTE_LOG(WARNING, USER1, "No crypto devices found?\n");
--		return TEST_SKIPPED;
--	}
--
--	/* Find first valid crypto device */
--	for (i = 0; i < nb_devs; i++) {
--		rc = check_cryptodev_capability(ut_params, i);
--		if (rc == 0) {
--			ts_params->valid_dev = i;
--			ts_params->valid_dev_found = 1;
--			break;
-+	/*
-+	 * Without a compatible device given on the command line, create a
-+	 * NULL crypto device, so that the tests run by default.
-+	 */
-+	if (find_valid_dev(ts_params, ut_params) != 0) {
-+		if (rte_vdev_init(RTE_STR(CRYPTODEV_NAME_NULL_PMD), NULL) == 0)
-+			ts_params->null_dev_created = 1;
-+		if (find_valid_dev(ts_params, ut_params) != 0) {
-+			RTE_LOG(WARNING, USER1,
-+				"No compatible crypto device found.\n");
-+			return TEST_SKIPPED;
- 		}
- 	}
- 
--	if (ts_params->valid_dev_found == 0) {
--		RTE_LOG(WARNING, USER1, "No compatible crypto device found.\n");
--		return TEST_SKIPPED;
--	}
--
- 	ts_params->mbuf_pool = rte_pktmbuf_pool_create(
- 			"CRYPTO_MBUFPOOL",
- 			NUM_MBUFS, MBUF_CACHE_SIZE, 0, MBUF_SIZE,
-@@ -426,6 +438,11 @@ testsuite_teardown(void)
- 		rte_mempool_free(ts_params->qp_conf.mp_session);
- 		ts_params->qp_conf.mp_session = NULL;
- 	}
-+
-+	if (ts_params->null_dev_created) {
-+		rte_vdev_uninit(RTE_STR(CRYPTODEV_NAME_NULL_PMD));
-+		ts_params->null_dev_created = 0;
-+	}
- }
- 
- static int
+diff --git a/lib/eal/include/rte_common.h b/lib/eal/include/rte_common.h
+index fed373f412..329dd9a13a 100644
+--- a/lib/eal/include/rte_common.h
++++ b/lib/eal/include/rte_common.h
+@@ -624,7 +624,9 @@ static void __attribute__((destructor(RTE_PRIO(prio)), used)) func(void)
+  *   which is important when doing byte-offset arithmetic
+  *   that may cross struct boundaries or result in unaligned pointers.
+  */
+-#if defined(RTE_CC_GCC) || defined(RTE_CC_CLANG)
++#if defined(RTE_CC_GCC) && GCC_VERSION < 120000
++#define RTE_PTR_ADD(ptr, x) ((void *)((uintptr_t)(ptr) + (x)))
++#elif defined(RTE_CC_GCC) || defined(RTE_CC_CLANG)
+ #define RTE_PTR_ADD(ptr, x) \
+ (__extension__ ({ \
+ 	/* (1) Force array decay and ensure single evaluation */ \
+@@ -659,7 +661,9 @@ static void __attribute__((destructor(RTE_PRIO(prio)), used)) func(void)
+  *   which is important when doing byte-offset arithmetic
+  *   that may cross struct boundaries or result in unaligned pointers.
+  */
+-#if defined(RTE_CC_GCC) || defined(RTE_CC_CLANG)
++#if defined(RTE_CC_GCC) && GCC_VERSION < 120000
++#define RTE_PTR_SUB(ptr, x) ((void *)((uintptr_t)(ptr) - (x)))
++#elif defined(RTE_CC_GCC) || defined(RTE_CC_CLANG)
+ #define RTE_PTR_SUB(ptr, x) \
+ (__extension__ ({ \
+ 	/* (1) Force array decay and ensure single evaluation */ \
+@@ -739,7 +743,10 @@ static void __attribute__((destructor(RTE_PRIO(prio)), used)) func(void)
+  *   Since alignment operations guarantee proper alignment,
+  *   the return type matches the input type.
+  */
+-#if defined(RTE_CC_GCC) || defined(RTE_CC_CLANG)
++#if defined(RTE_CC_GCC) && GCC_VERSION < 120000
++#define RTE_PTR_ALIGN_FLOOR(ptr, align) \
++	((typeof(ptr))RTE_ALIGN_FLOOR((uintptr_t)(ptr), align))
++#elif defined(RTE_CC_GCC) || defined(RTE_CC_CLANG)
+ #define RTE_PTR_ALIGN_FLOOR(ptr, align) \
+ (__extension__ ({ \
+ 	/* (1) Force array decay and ensure single evaluation */ \
+@@ -785,7 +792,10 @@ static void __attribute__((destructor(RTE_PRIO(prio)), used)) func(void)
+  *   Since alignment operations guarantee proper alignment,
+  *   the return type matches the input type.
+  */
+-#if defined(RTE_CC_GCC) || defined(RTE_CC_CLANG)
++#if defined(RTE_CC_GCC) && GCC_VERSION < 120000
++#define RTE_PTR_ALIGN_CEIL(ptr, align) \
++	RTE_PTR_ALIGN_FLOOR((typeof(ptr))RTE_PTR_ADD(ptr, (align) - 1), align)
++#elif defined(RTE_CC_GCC) || defined(RTE_CC_CLANG)
+ #define RTE_PTR_ALIGN_CEIL(ptr, align) \
+ (__extension__ ({ \
+ 	/* (1) Force array decay and ensure single evaluation */ \
 -- 
-2.43.0
+2.34.1
 
